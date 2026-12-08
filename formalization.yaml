@@ -66372,6 +66372,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: (d), when F = k(x, y, W) zeta is transcendental over the exchanged field l prime_0.'
+    - name: Singularity.Monomialization.eq_pow_mul_inv_of_secondCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the chart: for zeta = U^p / x and zeta_2 = (zeta - 1) / U^N, x = U^p (1 + U^N zeta_2)^(-1), U^p - x = U^(p + N) zeta_2 / (1 + U^N zeta_2) and zeta_2 = (U^p - x) / (x U^N).'
+    - name: Singularity.Monomialization.pow_eq_mul_one_add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: for x = t and U = x^(1/p) (1 + f) in characteristic p, U^p = x (1 + f^p).'
+    - name: Singularity.Monomialization.absVal_one_add_of_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: used: an element 1 + g with |g| < 1 has absolute value 1.'
+    - name: Singularity.Monomialization.ne_zero_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: used: an element of absolute value 1 is non-zero.'
+    - name: Singularity.Monomialization.absVal_pow_eq_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |U|^p = |x| when f has positive order.'
+    - name: Singularity.Monomialization.div_eq_one_add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the unit monomial zeta = U^p / x is 1 + f^p.'
+    - name: Singularity.Monomialization.residue_div_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residue of zeta is 1.'
+    - name: Singularity.Monomialization.pow_sub_eq_mul_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: psi(U) = U^p - x = x (zeta - 1).'
+    - name: Singularity.Monomialization.absVal_div_sub_one_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |zeta - 1| = |f|^p.'
+    - name: Singularity.Monomialization.residue_mul_single_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: used: for f of order m, the residue of f t^(-m) is the leading coefficient of f.'
+    - name: Singularity.Monomialization.absVal_mul_single_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: used: for f non-zero of order m, |f t^(-m)| = 1.'
+    - name: Singularity.Monomialization.secondCoord_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: zeta_2 = (zeta - 1) / U^(p^2 m) is (f t^(-m))^p / (1 + f^p)^(p m).'
+    - name: Singularity.Monomialization.absVal_secondCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |zeta_2| = 1 for m the order of f, m >= 1.'
+    - name: Singularity.Monomialization.residue_secondCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residue of zeta_2 is f_m^p, f_m the leading coefficient of f.'
+    - name: Singularity.Monomialization.absVal_div_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |zeta - 1| = |U|^(p^2 m).'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved

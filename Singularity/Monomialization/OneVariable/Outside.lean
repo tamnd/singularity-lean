@@ -50,7 +50,7 @@ The basis check is in additive form: the group `Γ_S + ℤ|u|` is the image of `
 
 ## What is not proved
 
-That `l'_0` has transcendence degree `d` is not stated, and the exchanged field when the chart needs an étale generator is open in the book. The residual count is in `OneVariable/ResidualCount.lean`. Examples 16.5.4 and 16.5.5 are not formalized. Statement O (Statement 16.5.6) is `StatementO` of `Statements/StatementO.lean`, an open statement that stays a hypothesis.
+That `l'_0` has transcendence degree `d` is not stated, and the exchanged field when the chart needs an étale generator is open in the book. The residual count is in `OneVariable/ResidualCount.lean`. Example 16.5.4 is in `OneVariable/OutsideRoot.lean`; Example 16.5.5 is not formalized. Statement O (Statement 16.5.6) is `StatementO` of `Statements/StatementO.lean`, an open statement that stays a hypothesis.
 -/
 
 open NNReal Polynomial
