@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.CorankZero
 import Singularity.MainTheorem.SmallDimTwoOmega
 import Singularity.Monomialization.Main.StatementsFromLM
 
@@ -65,5 +66,28 @@ theorem statementX_one (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResoluti
     (p : ℕ) : StatementX k p 1 := fun κ _ _ hκ =>
   haveI := hκ.isAlgClosed
   statementXIn_one hL hC (hS κ hκ) (hH κ hκ) p
+
+
+/-- **Corollary 14.4.3, in `Ω`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree one has LM. Its rational rank is at least `1`, since its absolute value is not trivial, so its corank `1 - rr(L) - s(L)` is zero, and Theorem 13.4.5 applies. -/
+theorem lmInDim_one [IsAlgClosed (HahnSeries ℝ κ)] (hS : GeneralizedStability k κ)
+    (hH : HenselizationInvariance k κ) : LMInDim k κ 1 := by
+  intro L hL htr
+  refine lm_of_corank_eq_zero hS hH hL ?_
+  obtain ⟨π, hπL, hπ0, hπ1⟩ := hL.exists_absVal_lt_one
+  have h1 := one_le_toNat_ratRank (π := ⟨π, hπL⟩) (pos_iff_ne_zero.2 ((map_ne_zero _).2 hπ0)) hπ1
+    (ratRank_add_residueTrdeg_le hL.1).1
+  rw [corank, htr, Cardinal.toNat_natCast]
+  omega
+
+/-- **Proposition 20.4.5 for `n = 2`**, with no open hypothesis. Over a perfect field `k`, every subfield `K₀ ⊆ Ω` finitely generated over `k` with `trdeg_k K₀ ≤ 2` has LM at all embeddings. Here `LM_1(Ω)` is Corollary 14.4.3 (`lmInDim_one`) and `LM_2(Ω)` is Proposition 22.3.4 (`lmInDim_two`), in place of Corollary 17.4.2. -/
+theorem hasLMAtAllEmbeddings_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
+    (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
+    (hS : GeneralizedStability k κ) (hH : HenselizationInvariance k κ)
+    {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG) (hn : Algebra.trdeg k K₀ ≤ 2) :
+    HasLMAtAllEmbeddings K₀ :=
+  Charts.hasLMAtAllEmbeddings_of_lmInDim (n := 2) (fun m hm1 hm2 => by
+    obtain rfl | rfl : m = 1 ∨ m = 2 := by omega
+    · exact lmInDim_one hS hH
+    · exact lmInDim_two hL hC hS hH) hK (by exact_mod_cast hn)
 
 end Singularity.Monomialization
