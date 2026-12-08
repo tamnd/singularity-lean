@@ -17,6 +17,7 @@ multiplicatively with values `|a|_w` in `ℝ≥0`.
 1. The valuation ring of `v_w` is `{a : |a|_w ≤ 1}`, it contains `k` when `|·|_w` is trivial on `k`,
    and `v_w` has rank at most one: its value group lies in `ℝ≥0`.
 2. Every valuation of `κ(ξ)` of rank at most one is equivalent to `v_w` for a point `w` over `ξ`.
+   If the valuation is trivial on `k`, then so is `|·|_w`.
 3. Two points `w`, `w'` over `ξ` give equivalent valuations, equivalently the same valuation ring, if
    and only if `|·|_{w'} = |·|_w^t` for a real `t > 0`.
 
@@ -36,6 +37,8 @@ an embedding exists (`Valuation.nonempty_rankOne_iff_mulArchimedean`).
 * `Singularity.valuationSubring_absValuation_eq_iff`: Proposition 7.1.4(3).
 * `Singularity.AnPoint.valuation`, `Singularity.AnPoint.exists_isEquiv_valuation`: the same for
   points of `X^an`.
+* `Singularity.AnPoint.exists_isEquiv_valuation_of_isTrivialOn`: Proposition 7.1.4(2) with `k`, the
+  point `w` can be taken trivial on `k`.
 -/
 
 open AlgebraicGeometry
@@ -173,6 +176,29 @@ theorem exists_isEquiv_valuation (ξ : X) {Γ₀ : Type*} [LinearOrderedCommGrou
       (AnPoint.mk ξ a ha).valuation.IsEquiv ν :=
   ⟨absoluteValueOfRankLeOne ν, isNonarchimedean_absoluteValueOfRankLeOne ν,
     isEquiv_absValuation_absoluteValueOfRankLeOne ν⟩
+
+/-- **Proposition 7.1.4(2)** of Volume 10, trivial on `k`: if `v_w` is equivalent to a valuation
+`ν` of `κ(ξ)` trivial on a field `k`, then `|c|_w = 1` for every nonzero `c ∈ k`. -/
+theorem absValue_algebraMap_eq_one_of_isEquiv {ξ : X} {a : AbsoluteValue (X.residueField ξ) ℝ}
+    {ha : IsNonarchimedean a} {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    {ν : Valuation (X.residueField ξ) Γ₀} (h : (AnPoint.mk ξ a ha).valuation.IsEquiv ν)
+    {k : Type*} [Field k] [Algebra k (X.residueField ξ)] [ν.IsTrivialOn k] {c : k}
+    (hc : c ≠ 0) : a (algebraMap k (X.residueField ξ) c) = 1 := by
+  have : (AnPoint.mk ξ a ha).valuation.IsTrivialOn k := (h.isTrivialOn_iff (A := k)).2 ‹_›
+  have h1 := Valuation.IsTrivialOn.eq_one (v := (AnPoint.mk ξ a ha).valuation) c hc
+  simpa [AnPoint.valuation] using congrArg (fun r : ℝ≥0 => (r : ℝ)) h1
+
+/-- **Proposition 7.1.4(2)** of Volume 10 over a field `k`: every valuation of `κ(ξ)` of rank at
+most one and trivial on `k` is equivalent to `v_w` for a point `w` of `X^an` over `ξ` whose absolute
+value is trivial on `k`. -/
+theorem exists_isEquiv_valuation_of_isTrivialOn (ξ : X) {Γ₀ : Type*}
+    [LinearOrderedCommGroupWithZero Γ₀] (ν : Valuation (X.residueField ξ) Γ₀) [ν.RankLeOne]
+    (k : Type*) [Field k] [Algebra k (X.residueField ξ)] [ν.IsTrivialOn k] :
+    ∃ (a : AbsoluteValue (X.residueField ξ) ℝ) (ha : IsNonarchimedean a),
+      (AnPoint.mk ξ a ha).valuation.IsEquiv ν ∧
+        ∀ c : k, c ≠ 0 → a (algebraMap k (X.residueField ξ) c) = 1 := by
+  obtain ⟨a, ha, h⟩ := exists_isEquiv_valuation ξ ν
+  exact ⟨a, ha, h, fun c hc => absValue_algebraMap_eq_one_of_isEquiv h hc⟩
 
 /-- **Proposition 7.1.4(3)** of Volume 10: two points over `ξ` have the same valuation ring if and
 only if `|·|_{w'} = |·|_w^t` for a real `t > 0`. -/
