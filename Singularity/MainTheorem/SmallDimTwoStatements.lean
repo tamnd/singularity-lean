@@ -11,11 +11,15 @@ import Singularity.Monomialization.Main.StatementsFromLM
 
 Corollary 22.3.5 of Volume 10 of the handbook. Over a perfect field `k`, Proposition 22.3.4 (`lmInDim_two`) gives `LM_2(Ω)`. With Proposition 17.3.4 this gives `RC(l, U, ψ)` for every state `(l, U)` of transcendence degree one, and with Corollary 17.3.5 for `d = 1` it gives Statements O and X in transcendence degree one. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), through Proposition 22.3.4. Theorem 13.4.5 uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`GeneralizedStability`) and Theorem 13.3.7 (`HenselizationInvariance`).
 
+The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now holds with no open hypothesis: `LM_1(Ω)` (Corollary 14.4.3) and `LM_2(Ω)` (Proposition 22.3.4) replace Corollary 17.4.2 and its Statements O, X and T.
+
 ## Main results
 
 * `resolvingChartsExist_of_trdeg_eq_one`: `RC(l, U, ψ)` for every state `(l, U)` with `trdeg_k l = 1` and every non-zero `ψ ∈ l[Y]`.
 * `statementOIn_one`, `statementXIn_one`: Statements O and X in transcendence degree one in the big field `Ω = κ((t^ℝ))`.
 * `statementO_one`, `statementX_one`: Statements O and X in transcendence degree one over `k`, for every big field of constants `κ`.
+* `lmInDim_one`: Corollary 14.4.3 in `Ω`, `LM_1(Ω)`, from Theorem 13.4.5.
+* `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
 -/
 
 universe u
