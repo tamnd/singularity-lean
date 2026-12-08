@@ -1899,6 +1899,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 3, the value group: for a Q-basis delta of a complement of the Q-span of the orders of F, the orders of F(t^delta) span R over Q, and an isometric embedding sigma of F, which need not fix k, extends isometrically to F(t^delta) fixing every t^delta_j.'
+    - name: Singularity.Charts.isImmediate_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4: the model is an immediate extension of a field R with a map into it, which need not fix k, when R has all values of the model and its residues are all of kappa.'
+    - name: Singularity.Charts.satisfiesHypothesisA_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4: for kappa algebraically closed, a field R with a map into the model, with all values of the model and all residues in kappa, satisfies hypothesis A (Definition 5.2.1) for the valuation pulled back from the model.'
+    - name: Singularity.Charts.isMaximalImmediateExtension_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4: the model is a maximal immediate extension of a field R with a map into it, when R has all values of the model and all residues in kappa.'
+    - name: Singularity.Charts.exists_isIsometric_of_kaplanskyUniqueness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4, under Kaplansky uniqueness theorem (Theorem 5.2.4, Appendix A.4.15): for kappa algebraically closed of characteristic p, an isometric embedding sigma of a subfield E with value group R and residue field kappa, which need not fix k and whose image also has residue field kappa, extends to an isometric automorphism of the model.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
