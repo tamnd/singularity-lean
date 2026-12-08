@@ -251,6 +251,7 @@ import Singularity.AllFields.FU
 import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
+import Singularity.AllFields.GenusOne
 import Singularity.AllFields.NoDescent
 import Singularity.AllFields.WeierstrassProj
 import Singularity.AllFields.OutsideFU

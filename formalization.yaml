@@ -67432,6 +67432,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): W(E) is smooth over F when E is elliptic, by the Jacobian criterion on the three standard charts and Euler''s relation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.genus
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the genus dim_k H^0(D, Omega^1_(D/k)) of a scheme D over a field k, with the global 1-forms written as compatible families of Kaehler differentials on the affine open sets. For a nonsingular projective curve over an algebraically closed field it is the genus dim H^1(D, O_D) of the book by Serre duality, Appendix A.6.8(d).'
+    - name: Singularity.weierstrassInfinity
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the point at infinity (0 : 1 : 0) of the Weierstrass cubic W(E), the point X = Z = 0 of the chart Y != 0.'
+    - name: Singularity.weierstrassInfinity_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the point at infinity is a section of W(E) -> Spec F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ConnectedRationalPointGeometricallyConnected
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV): a connected scheme over a field k with a k-rational point is geometrically connected. A cited result, used for Step 2 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.ProperDimOneIsProjective
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(b) of the handbook (Stacks Tag 0A26): a proper scheme of dimension 1 over an algebraically closed field is projective. A cited result, used for Step 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.GenusBaseChange
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(c) of the handbook, first equality (flat base change, Hartshorne Proposition III.9.3): for D proper over an algebraically closed field and a field extension Omega, dim H^0(D_Omega, Omega^1) = dim H^0(D, Omega^1). A cited result, used for Step 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.WeierstrassGenusOneCurve
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(c) of the handbook (Silverman Proposition III.3.1(c) and Theorem II.5.4(a)): over an algebraically closed field the cubic of a Weierstrass equation with nonzero discriminant is integral of dimension 1 with dim H^0(Omega^1) = 1. A cited result, used for Steps 2 and 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.GenusOneWeierstrassModel
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(d) of the handbook (Silverman Proposition III.3.1(a)): a nonsingular projective curve of genus 1 over an algebraically closed field with a rational point O is isomorphic to the cubic of a Weierstrass equation with nonzero discriminant, by an isomorphism carrying O to the point at infinity. The genus is dim H^0(Omega^1), which is dim H^1(O) by Serre duality, Appendix A.6.8(d). A cited result, used for Step 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.WeierstrassIsoVariableChange
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(e) of the handbook (Silverman Proposition III.3.1(b)): over an algebraically closed field, an isomorphism between the cubics of two Weierstrass equations with nonzero discriminant that carries the point at infinity to the point at infinity is a change of Weierstrass coordinates. A cited result, used for Step 4 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.WeierstrassTranslation
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(f) of the handbook (Silverman Example III.4.7): translations of an elliptic curve are automorphisms, in the form that some automorphism of W(E) over F carries a given rational point to the point at infinity. A cited result, used for Step 4 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
