@@ -320,7 +320,6 @@ theorem isMonomialChart_twoChart [PerfectField k] (htr : Algebra.trdeg k L = (2 
 
 end TwoChart
 
-set_option synthInstance.maxHeartbeats 100000 in
 /-- **Proposition 22.3.4, `LM_2(Ω)`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`hS`) and Theorem 13.3.7 (`henselizationInvariance`). -/
 theorem lmInDim_two [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
     (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
