@@ -60830,6 +60830,14 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, L(aU) = L(U) for a non-zero a in L.'
+    - name: Singularity.Monomialization.IsTerminalPair.corank_add_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.2 of the handbook: for a terminal pair (l, T) for K, cork(l) = cork(K) - 1, that is cork(l) + 1 = cork(K). Uses Abhyankar''s inequality for l.'
+    - name: Singularity.Monomialization.IsTerminalPair.corank_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.2 of the handbook: a field with a terminal pair has corank at least 1.'
     - name: Singularity.Monomialization.IsTerminalPair.transcendental
       kind: theorem
       status: proved

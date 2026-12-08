@@ -3,13 +3,14 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.FinTrdeg
+import Singularity.Monomialization.Abhyankar.Inequality
 import Singularity.Monomialization.Induction.State
 import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 
 /-!
 # Terminal pairs, states and the relative statement
 
-Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: the variable of a terminal pair adds neither values nor residues (Lemma 14.2.3), it can be normalized to have absolute value less than `1` (Lemma 14.2.4), so a terminal pair gives a state (Lemma 14.3.4), and the relative statement, Proposition 14.3.5(b), in the direction that is used.
+Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: a field with a terminal pair has positive corank (Lemma 14.2.2), the variable of a terminal pair adds neither values nor residues (Lemma 14.2.3), it can be normalized to have absolute value less than `1` (Lemma 14.2.4), so a terminal pair gives a state (Lemma 14.3.4), and the relative statement, Proposition 14.3.5(b), in the direction that is used.
 
 ## Main definitions
 
@@ -17,11 +18,14 @@ Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((
 
 ## Main results
 
+* `IsTerminalPair.corank_add_one`, `IsTerminalPair.corank_pos`: Lemma 14.2.2. For a terminal pair `(l, T)` for `K`, `cork(l) = cork(K) - 1`, so `cork(K) ≥ 1`.
 * `IsTerminalPair.transcendental`, `IsTerminalPair.ratRank_adjoinOne`, `IsTerminalPair.residueTrdeg_adjoinOne`: Lemma 14.2.3. For a terminal pair `(l, T)`, `T` is transcendental over `l`, and `l(T)` has the rational rank and the residue transcendence degree of `l`.
 * `IsTerminalPair.exists_isState`: Lemmas 14.2.4 and 14.3.4. A terminal pair `(l, T)` gives a state `(l, U)` with `|U| < 1` and `l(U) = l(T)`.
 * `oneVariableProperty_of_states`: Proposition 14.3.5(b), the direction "if", given Theorem 13.3.7.
 
 ## The proof
+
+Lemma 14.2.2 is the book's computation: `cork(l) = trdeg_k l - rr(l) - s(l) = trdeg_k K - 1 - rr(K) - s(K)`, and Abhyankar's inequality for `l` (`ratRank_add_residueTrdeg_le`) makes the subtractions of natural numbers exact.
 
 The book reads Lemma 14.2.3 off the fact that the henselization is an immediate extension (H1). The proof here uses less. Every element of `K` is separable algebraic over `l(T)`, and every element of `l(T)` over `K`, because `K^h = l(T)^h` and a henselization is algebraic. An algebraic extension does not change the transcendence degree, the rational rank or the residue transcendence degree, and these three only grow with the field. So `trdeg_k K ≤ trdeg_k l(T)`, which forces `T` to be transcendental over `l`, and `rr(l) ≤ rr(l(T)) ≤ rr(K) = rr(l)`, and the same for `s`.
 
@@ -126,6 +130,21 @@ theorem adjoinOne_mul_eq {L : IntermediateField k (HahnSeries ℝ κ)} {a U : Ha
 variable {K l : IntermediateField k (HahnSeries ℝ κ)} {T : HahnSeries ℝ κ}
 
 namespace IsTerminalPair
+
+/-- **Lemma 14.2.2**: for a terminal pair `(l, T)` for `K`, `cork(l) = cork(K) - 1`, that is `cork(l) + 1 = cork(K)`. -/
+theorem corank_add_one (hlT : IsTerminalPair K l T) : corank l + 1 = corank K := by
+  have hl := hlT.isFunctionFieldIn.1
+  obtain ⟨-, -, hle⟩ := ratRank_add_residueTrdeg_le hl
+  have hK : (Algebra.trdeg k K).toNat = (Algebra.trdeg k l).toNat + 1 := by
+    rw [← hlT.trdeg_add_one, Cardinal.toNat_add (trdeg_lt_aleph0_of_fg hl) Cardinal.one_lt_aleph0,
+      Cardinal.one_toNat]
+  unfold corank
+  rw [hK, ← hlT.ratRank_eq, ← hlT.residueTrdeg_eq]
+  omega
+
+/-- **Lemma 14.2.2**: a field `K` with a terminal pair has positive corank, `cork(K) ≥ 1`. -/
+theorem corank_pos (hlT : IsTerminalPair K l T) : 0 < corank K :=
+  hlT.corank_add_one ▸ Nat.succ_pos _
 
 /-- Lemma 14.2.3: the variable `T` of a terminal pair `(l, T)` is transcendental over `l`. -/
 theorem transcendental (hlT : IsTerminalPair K l T) : Transcendental l T := by
