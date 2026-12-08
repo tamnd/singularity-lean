@@ -58896,6 +58896,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook: for an integral normal scheme of finite type over an F-finite field, an admissible I and a point w of the link, the value of Tc_R(J R) at a point over w on a normalized blowup along I does not depend on the normalized blowup, the point, the log chart, the lifts of a p-basis or the log Taylor map, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue_eq_seminormIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2 of the handbook: for a seminorm v at most 1 and a Taylor map tau with constant coefficient the identity, the Gauss value of f is the value of the Taylor coefficient ideal of the principal ideal f R, by Proposition 9.2.2(4) and the multiplicativity of the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue_eq_of_taylorCoeffIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook, the reduction: two Taylor maps with the same Taylor coefficient ideal of f R give the same Gauss value of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussValue_eq_of_isLogTaylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook on one local ring: the Gauss value of f does not depend on the log chart, the lifts of a p-basis or the log Taylor map, since the Taylor coefficient ideals agree by Lemma 9.1.6(1), given KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.gaussBeth_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook: for an integral normal locally Noetherian scheme of finite type over an F-finite field, two choices of normalized blowup along I, point over w, log chart, lifts of a p-basis and log Taylor map give the same Gauss point in X^beth, since the norms of all ideal sheaves agree and ideal sheaves separate the points of X^beth, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.comapSeminorm
       kind: definition
       status: proved
