@@ -430,16 +430,6 @@ theorem valuation_comap_le_one_iff (f : K →+* F) (a : K) :
   rw [ValuationSubring.valuation_le_one_iff, ValuationSubring.valuation_le_one_iff,
     ValuationSubring.mem_comap]
 
-/-- An element of value less than `1` for the restriction of `V`. -/
-theorem valuation_comap_lt_one_iff (f : K →+* F) (a : K) :
-    (V.comap f).valuation a < 1 ↔ V.valuation (f a) < 1 := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp only [map_zero, zero_lt_one]
-  have hfa : f a ≠ 0 := (_root_.map_ne_zero f).mpr ha
-  rw [← not_le, ← not_le, ← inv_le_one₀ ((Valuation.pos_iff _).mpr ha),
-    ← inv_le_one₀ ((Valuation.pos_iff _).mpr hfa), ← map_inv₀ (V.comap f).valuation a,
-    ← map_inv₀ V.valuation (f a), valuation_comap_le_one_iff, map_inv₀ f a]
-
 /-- An element of value `1` for the restriction of `V`. -/
 theorem valuation_comap_eq_one_iff (f : K →+* F) (a : K) :
     (V.comap f).valuation a = 1 ↔ V.valuation (f a) = 1 := by
@@ -654,12 +644,12 @@ theorem exists_chart_of_rep (hk : ∀ c : k, algebraMap k F c ∈ V)
   have hBv1 : ∀ a : B, IsUnit a → V.valuation (((a : K) : F)) = 1 := fun a ha =>
     (valuation_comap_eq_one_iff (algebraMap K F) (a : K)).mp (hB.valuation_eq_one_of_isUnit ha)
   have hBvlt : ∀ a : B, ¬ IsUnit a → V.valuation (((a : K) : F)) < 1 := fun a ha =>
-    (valuation_comap_lt_one_iff (algebraMap K F) (a : K)).mp (hBlt a ha)
+    (valuation_comap_lt_one_iff V (algebraMap K F) (a : K)).mp (hBlt a ha)
   have hresW : ∀ z ∈ V.comap (algebraMap K F), ∃ c : k,
       (V.comap (algebraMap K F)).valuation (z - algebraMap k K c) < 1 := by
     intro z hz
     obtain ⟨c, hc⟩ := hres _ (ValuationSubring.mem_comap.mp hz)
-    refine ⟨c, (valuation_comap_lt_one_iff _ _).mpr ?_⟩
+    refine ⟨c, (valuation_comap_lt_one_iff _ _ _).mpr ?_⟩
     rwa [map_sub, ← IsScalarTower.algebraMap_apply]
   have hresB := residue_of_isState hresW hB
   have hE0 : ∀ e ∈ E, e ≠ 0 := by
