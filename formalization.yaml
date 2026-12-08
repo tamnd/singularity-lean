@@ -5379,6 +5379,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 at the stalks: f is integral over the n th power of I at x if and only if v(f) is at least n v(I) for every Rees valuation, stated as membership in the n th power of the principal ideal I O at each Rees point over a generization of x. The book assumes a quasi-excellent Noetherian domain; here the local rings of X are assumed integrally closed.'
+    - name: Singularity.seminormKer
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(1) of Volume 10: the kernel of a multiplicative ring seminorm, a prime ideal (instance seminormKer_isPrime).'
+    - name: Singularity.extendAbsoluteValue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(1) of Volume 10: for a ring map A to a field K with the same kernel as a multiplicative seminorm v and every element of K a fraction of images, the absolute value on K given by a over b to v(a) over v(b).'
+    - name: Singularity.existsUnique_absoluteValue_of_ker_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(1) of Volume 10, general form: the extension of v along a ring map to a field with the same kernel, whose elements are fractions of images, is the unique absolute value restricting to v.'
+    - name: Singularity.existsUnique_absoluteValue_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(1) of Volume 10: a multiplicative seminorm v on A extends uniquely to an absolute value on the residue field at its kernel, and the extension is ultrametric when v is.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
