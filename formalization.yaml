@@ -57922,6 +57922,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook: for Omega algebraically closed, conjugates over the henselization l^h have the same absolute value: |p(y)| = |p(x)| for a conjugate y of x and p in l^h[X]. Used by Lemma 17.1.5.'
+    - name: Singularity.Monomialization.exists_pow_lt_valuationSubring_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, Step 1 of the proof: the value group of Omega is archimedean, so w(e)^n < w(y) for some n when w(e) < 1 and y is not 0.'
+    - name: Singularity.Monomialization.henselizationIn_le_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H2) of the handbook: for Omega algebraically closed, every henselian subfield of Omega that contains F contains F^h.'
+    - name: Singularity.Monomialization.isHenselianIn_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: for Omega algebraically closed, the henselization F^h of F in Omega is henselian.'
+    - name: Singularity.Monomialization.isHenselianIn_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H2) of the handbook: for Omega algebraically closed, an algebraic extension of a henselian subfield of Omega is henselian.'
+    - name: Singularity.Monomialization.isHenselianIn_of_isClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H2) of the handbook: for Omega algebraically closed, a subfield of Omega that contains each limit in Omega of its elements is henselian. This is the complete field case of the book inside Omega.'
+    - name: Singularity.Monomialization.henselizationIn_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H5) of the handbook: for Omega algebraically closed and a algebraic over F, F(a)^h = F^h(a).'
     - name: Singularity.Monomialization.distance_henselizationIn
       kind: theorem
       status: proved
