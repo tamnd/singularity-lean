@@ -40,6 +40,7 @@ import Singularity.Frames.CubeFlowBound
 import Singularity.Frames.CubeFlowWeight
 import Singularity.Frames.CubeFrameExists
 import Singularity.Frames.FrameLogFns
+import Singularity.Frames.FrameCoords
 import Singularity.Frames.CubeGraded
 import Singularity.Frames.CubeWeight
 import Singularity.Frames.CubeRestrict
