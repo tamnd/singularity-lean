@@ -37,6 +37,7 @@ import Singularity.Control.GaussLink
 import Singularity.Control.BoundaryControl
 import Singularity.Control.LogRefinement
 import Singularity.Control.ValueTransfer
+import Singularity.Control.ValidLocus
 
 /-!
 # Control
@@ -88,4 +89,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `exists_taylorIdeal_logRegularLocus`: Proposition 9.3.5(1), the ideal sheaf on the log regular locus whose stalks are the Taylor coefficient ideals, for a Noetherian normal scheme of finite type over an F-finite field, from `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections`.
 * `taylorIdealSheaf_of_locus`: the extension of the Taylor ideal from the log regular locus in the proof of Proposition 9.3.5(2).
 * `taylorIdealSheaf_of_logPBasisAt`, `exists_isStepAt_of_logPBasisAt`: Proposition 9.3.5(1) with that extension, and the step of Proposition 9.3.5(1) and (2), for a scheme of finite type over an F-finite field from `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections`.
+* `validLocus`, `visibleSet`, `validLocus_eq_setOf_liesOver`, `isClosed_validLocus`: Definition 9.4.1, the valid locus `Val(I)` and the visible set `Vis_I(J)`, and Proposition 9.4.2(a), the log regular locus `U` of `X_I` is open, `Val(I)` is the tube of `U` and is closed in `L(X, π)`, given `KatoChartNear` and `LogPBasisAt`.
 -/

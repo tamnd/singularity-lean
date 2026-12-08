@@ -59796,6 +59796,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, for an integral normal Noetherian scheme of finite type over an F-finite field, from the inputs of taylorValueTransfer. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.validLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.4.1 of the handbook: the valid locus Val(I), the set of points w of the link L(X, pi) at which I controls the unit ideal, that is, at which I is good.'
+    - name: Singularity.visibleSet
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.4.1 of the handbook: the visible set Vis_I(J), the set of points w of the link L(X, pi) at which I controls J.'
+    - name: Singularity.visibleSet_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Definition 9.4.1 of the handbook: the visible set of the unit ideal is the valid locus. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.visibleSet_subset_validLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Definition 9.4.1 of the handbook: every visible set Vis_I(J) lies in the valid locus Val(I). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegular_pullbackIdealAt_of_iso
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, a step in the proof of Proposition 9.4.2(a) of the handbook: log regularity of a normalized blowup at a point is carried along an isomorphism over X to another normalized blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_logRegularLocus_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim: the log regular locus U of a normalized blowup X_I for the pullback of pi is open, for X locally Noetherian of finite type over an F-finite field and pi with nowhere dense support, from Appendix A.3.1(b) through KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.validLocus_eq_setOf_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the second claim: the valid locus Val(I) is the set of points of the link whose centre on a normalized blowup X_I lies in the log regular locus U, from Proposition 9.2.5(4) and the uniqueness of normalized blowups, given LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isClosed_validLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook: the valid locus Val(I) is closed in the link, for an integral normal locally Noetherian scheme of finite type over an F-finite field, pi with nowhere dense support and I admissible, by Proposition 7.3.8(2) for the model X_I, given KatoChartNear and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
