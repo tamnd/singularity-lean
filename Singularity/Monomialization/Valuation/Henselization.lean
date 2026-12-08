@@ -15,9 +15,9 @@ Facts of Proposition 13.3.2 of Volume 10 of the handbook on the henselization `F
 * `mem_henselizationOver_iff_forall_fixed`: `x ∈ F^h` if and only if `x` is separable over `F` and fixed by the decomposition group.
 * `henselizationOver_mono`: for subfields `F ⊆ F'` of `Ω`, `F^h ⊆ F'^h`. For `a ∈ F'` this gives the inclusion `F^h(a) ⊆ F(a)^h` of Proposition 13.3.2 (H5).
 
-## What is not proved
+## The other inclusion
 
-The inclusion `F(a)^h ⊆ F^h(a)` of Proposition 13.3.2 (H5) is not proved here.
+The inclusion `F(a)^h ⊆ F^h(a)` of Proposition 13.3.2 (H5) needs (H2), and it is `Singularity.Monomialization.henselizationIn_adjoinOne` in `Singularity/Monomialization/OneVariable/Henselian.lean`, for `Ω = κ((t^ℝ))` algebraically closed.
 
 ## Proof outline
 
