@@ -63,7 +63,7 @@ theorem IsNormalization.morphismRestrict {Y B : Scheme.{u}} {ν : Y ⟶ B} (hν 
     (isNormal_opens (fun y => ⟨hν.isDomain y, hν.isIntegrallyClosed y⟩) (ν ⁻¹ᵁ V) y).1
   isIntegrallyClosed y :=
     (isNormal_opens (fun y => ⟨hν.isDomain y, hν.isIntegrallyClosed y⟩) (ν ⁻¹ᵁ V) y).2
-  isFinite := IsZariskiLocalAtTarget.restrict (P := @IsFinite) hν.isFinite V
+  isFinite := haveI := hν.isFinite; inferInstance
   birational := by
     obtain ⟨U₀, hU₀, hνU₀, hiso⟩ := hν.birational
     refine ⟨V.ι ⁻¹ᵁ U₀, hU₀.preimage V.ι.isOpenEmbedding.isOpenMap, ?_, ?_⟩
@@ -179,7 +179,7 @@ theorem exists_isLogRefinement_step [IsIntegral X] [IsNoetherian X]
   obtain ⟨s', hadm, hstep, hT⟩ := exists_step_taylorIdeal hnormal hπ hs hJ hCN hK k hk h
   refine ⟨s', hadm, fun Z g hg => ?_, hstep⟩
   obtain ⟨Y, f, q, hf, hqf, U, hU, T, hqT, hTτ⟩ := hT Z g hg
-  refine ⟨Y, f, q, hf, hqf, U, hU, T, hqT, fun z => ?_⟩
+  refine ⟨Y, f, q, hf, hqf, U, hU, T, hqT, fun (z : U.toScheme) => ?_⟩
   have := hg.isLocallyNoetherian
   have := hg.isProper
   have : IsNoetherian Z := hg.isNoetherian
