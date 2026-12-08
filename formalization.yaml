@@ -55846,6 +55846,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Definition 23.3.1 of the handbook: K is an own-hull field, K = C_K(S) for some finite subset S.'
+    - name: Singularity.sepHull_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.7(c) of the handbook (map node SG0V102306): the hull of S in the field C_K(S) is C_K(S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOwnHull_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), without countability: for a finite set S, the hull C_K(S) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolution_of_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(b) of the handbook (map node SG0V10230F): if Res_n(C_K(S)) holds for every finite S in K, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited results SchemeOverFilteredUnion, FpqcDescentSeparated, KrullDimBaseChangeField, SeparableGeometricallyRegular and BlowupFlatBaseChange of Appendix A.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isFU_iff_isFFiniteField_of_isOwnHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(c) of the handbook (map node SG0V10230F): an own-hull field is in class (FU) if and only if it is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolution_of_ownHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(d) of the handbook (map node SG0V10230F): if Res_n(E) holds for every own-hull field E of characteristic p, then Res_n(K) holds for every field K of characteristic p. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited results SchemeOverFilteredUnion, FpqcDescentSeparated, KrullDimBaseChangeField, SeparableGeometricallyRegular and BlowupFlatBaseChange of Appendix A.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolution_iff_ownHull_infinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.7 of the handbook (map node SG0V10230J), without its last sentence: if Res_n(k) holds for every F-finite field k of characteristic p, then Res_n(K) holds for every field K of characteristic p if and only if it holds for every own-hull field K of characteristic p with [K : K^p] infinite. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited results SchemeOverFilteredUnion, FpqcDescentSeparated, KrullDimBaseChangeField, SeparableGeometricallyRegular and BlowupFlatBaseChange of Appendix A.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.InfRatFun
       kind: definition
       status: proved
