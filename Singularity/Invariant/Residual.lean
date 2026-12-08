@@ -67,6 +67,8 @@ states Moh's bound for one blowup as a proposition, `moh_bound`. The bound is pr
   divides `G`.
 * `pointChartZ_purelyInseparable`: the chart sends `z^q + F` to `x_j^q (z^q + F')` when
   `π(F) = x_j^q F'`, so `z^q + F'` is the weak transform.
+* `isClean_map_iff`, `ord_map`, `residualOrderAlong_map`: an injective change of coefficients
+  keeps cleanness, the order and the residual order.
 
 ## References
 
@@ -383,6 +385,46 @@ theorem residualOrderAlong_empty (q : ℕ) (F : MvPolynomial σ k) :
   rw [residualOrderAlong, residualFactor, divisorExponent, Finset.sum_empty, divMonomial_zero]
 
 end Divisor
+
+/-! ### Change of the coefficient field -/
+
+section Map
+
+variable {σ k L : Type*} [CommSemiring k] [CommSemiring L] {φ : k →+* L}
+
+/-- An injective change of coefficients keeps a polynomial clean, and only a clean one. -/
+theorem isClean_map_iff (hφ : Function.Injective φ) {q : ℕ} {F : MvPolynomial σ k} :
+    IsClean q (map φ F) ↔ IsClean q F := by
+  rw [IsClean, IsClean, support_map_of_injective F hφ]
+
+theorem cleanPart_map (q : ℕ) (F : MvPolynomial σ k) :
+    cleanPart q (map φ F) = map φ (cleanPart q F) := by
+  classical
+  ext d
+  rw [coeff_cleanPart, coeff_map, coeff_map, coeff_cleanPart]
+  split_ifs <;> simp
+
+theorem divisorExponent_map (hφ : Function.Injective φ) (Δ : Finset σ) (F : MvPolynomial σ k) :
+    divisorExponent Δ (map φ F) = divisorExponent Δ F := by
+  rw [divisorExponent, divisorExponent, support_map_of_injective F hφ]
+
+theorem residualFactor_map (hφ : Function.Injective φ) (Δ : Finset σ) (F : MvPolynomial σ k) :
+    residualFactor Δ (map φ F) = map φ (residualFactor Δ F) := by
+  ext d
+  rw [residualFactor, residualFactor, coeff_divMonomial, coeff_map, coeff_map, coeff_divMonomial,
+    divisorExponent_map hφ]
+
+/-- An injective change of coefficients keeps the order. -/
+theorem ord_map (hφ : Function.Injective φ) (F : MvPolynomial σ k) : ord (map φ F) = ord F :=
+  ENat.eq_of_forall_natCast_le_iff fun n => by
+    simp only [le_ord_iff, coeff_map, map_eq_zero_iff φ hφ]
+
+/-- An injective change of coefficients keeps the residual order along a divisor. -/
+theorem residualOrderAlong_map (hφ : Function.Injective φ) (Δ : Finset σ) (q : ℕ)
+    (F : MvPolynomial σ k) : residualOrderAlong Δ q (map φ F) = residualOrderAlong Δ q F := by
+  rw [residualOrderAlong, residualOrderAlong, cleanPart_map, residualFactor_map hφ, ord_map hφ]
+
+end Map
 
 /-! ### Purely inseparable equations, the choice of `z`, and point blowups -/
 

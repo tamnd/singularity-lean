@@ -26,6 +26,10 @@ The binomial coefficients are computed in characteristic `p` with `(1 + s)^(p^v 
 * `Singularity.residualOrderAlong_pointChart_le`: Moh's bound `d' ≤ d + p^(e-1)`.
 * `Singularity.residualOrderAlong_pointChart_le_of_not_dvd`: if `q ∤ ord F`, then `d' ≤ d`.
 * `Singularity.moh_bound_holds`: the proposition `moh_bound` of `Singularity/Invariant/Residual.lean` holds.
+* `Singularity.residualOrderAlong_pointChart_map_le`,
+  `Singularity.residualOrderAlong_pointChart_map_le_of_not_dvd`: the same bounds at a point with
+  translations in an extension field `L` of `k`, for `F` defined over `k`. This is Proposition
+  1.4.6 of Volume 10 in the coordinates of a point after base change to its residue field.
 -/
 
 open MvPolynomial Finsupp
@@ -756,5 +760,49 @@ theorem moh_bound_holds : moh_bound := fun _ _ _ _ p _ _ _ _ Δ j t _ _ _ hF hor
   residualOrderAlong_pointChart_le p Δ j t hF hord hπ
 
 end Main
+
+/-! ### Points with a larger residue field -/
+
+section Extension
+
+variable {σ k L : Type*} [Field k] [Field L] [Algebra k L] [DecidableEq σ] [DecidableEq L]
+  (p : ℕ) [Fact p.Prime] [CharP k p]
+
+/-- **Moh's bound at a point with translations in an extension field.** Let `F` over `k` be
+clean with `ord F ≥ q`, `q = p^e`, and let `L` be an extension field of `k`, for instance the
+residue field of a closed point over the origin. Let the `x_j`-chart with translations
+`t : σ → L` send the image of `F` in `L[x]` to `x_j^q F'`. Then the residual order of `F'` along
+the transformed divisor is at most the residual order of `F` plus `p^(e-1)`. Over `L` the point
+with coordinates `t` is rational, and cleanness, the order and the residual order do not change
+under the base change `k → L` (`residualOrderAlong_map`). This is Proposition 1.4.6 of Volume 10
+of the handbook (map node SG0V10010R) in the coordinates of the point after base change to its
+residue field. -/
+theorem residualOrderAlong_pointChart_map_le (Δ : Finset σ) (j : σ) (t : σ → L) {e : ℕ}
+    {F : MvPolynomial σ k} {F' : MvPolynomial σ L} (hF : IsClean (p ^ e) F)
+    (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F)
+    (hπ : pointChart j t (map (algebraMap k L) F) = X j ^ p ^ e * F') :
+    residualOrderAlong (blowupDivisor Δ j t) (p ^ e) F' ≤
+      residualOrderAlong Δ (p ^ e) F + ((p ^ (e - 1) : ℕ) : ℕ∞) := by
+  have hφ := (algebraMap k L).injective
+  have : CharP L p := charP_of_injective_algebraMap hφ p
+  rw [← residualOrderAlong_map hφ]
+  exact residualOrderAlong_pointChart_le p Δ j t ((isClean_map_iff hφ).2 hF)
+    (by rwa [ord_map hφ]) hπ
+
+/-- If `q` does not divide `ord F`, then the residual order does not go up at a point with
+translations in an extension field `L` of `k`. This is the second part of Theorem 24.2.2 of
+Volume 10 of the handbook, at a point whose residue field is `L`. -/
+theorem residualOrderAlong_pointChart_map_le_of_not_dvd (Δ : Finset σ) (j : σ) (t : σ → L)
+    {e m : ℕ} {F : MvPolynomial σ k} {F' : MvPolynomial σ L} (hF : IsClean (p ^ e) F)
+    (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F) (hm : ord F = m) (hdvd : ¬ p ^ e ∣ m)
+    (hπ : pointChart j t (map (algebraMap k L) F) = X j ^ p ^ e * F') :
+    residualOrderAlong (blowupDivisor Δ j t) (p ^ e) F' ≤ residualOrderAlong Δ (p ^ e) F := by
+  have hφ := (algebraMap k L).injective
+  have : CharP L p := charP_of_injective_algebraMap hφ p
+  rw [← residualOrderAlong_map hφ]
+  exact residualOrderAlong_pointChart_le_of_not_dvd p Δ j t ((isClean_map_iff hφ).2 hF)
+    (by rwa [ord_map hφ]) (by rwa [ord_map hφ]) hdvd hπ
+
+end Extension
 
 end Singularity
