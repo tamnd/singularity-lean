@@ -356,7 +356,11 @@ theorem IsGaussTuple.mono {F E : IntermediateField k (HahnSeries ℝ κ)} {ι : 
   have h' := h (MvPolynomial.map (IntermediateField.inclusion hFE).toRingHom P)
   rw [MvPolynomial.support_map_of_injective _ (IntermediateField.inclusion hFE).toRingHom.injective,
     MvPolynomial.aeval_def, MvPolynomial.eval₂_map] at h'
-  simpa only [MvPolynomial.coeff_map] using h'
+  have hcomp : (algebraMap E (HahnSeries ℝ κ)).comp (IntermediateField.inclusion hFE).toRingHom =
+      algebraMap F (HahnSeries ℝ κ) := RingHom.ext fun _ => rfl
+  rw [hcomp, ← MvPolynomial.aeval_def] at h'
+  simp only [MvPolynomial.coeff_map] at h'
+  exact h'
 
 /-- **Example 21.1.9**, Step 8 (Volume 10): a translation `α_l` that is norm-nonincreasing at `1` forces every solution to use its cap, `c_{ℓ(l)} = cap(α_l)`. By Lemma 21.1.8(a) the extension `α'_l` is norm-nonincreasing at `1` on `K(u)`, so for `e ≥ 1` the elements `v^e coeff_e α'_l(f)` with `f ∈ R` and `v^e coeff_e α'_l(z_i) / z_i` have absolute value at most `c_{ℓ(l)} < 1`, and clause (3c) rules out `c_{ℓ(l)} < cap(α_l)`. Nothing about the chart is used. -/
 theorem Datum.Solution.IsSolution.c_eq_cap {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
