@@ -4807,6 +4807,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. A power a^n of an element a of K_l lies in K_{nl}.'
+    - name: Singularity.LinkFrame.zpow_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. A power a^n with n an integer of an element a of K_l lies in K_{nl}. Used in Lemma 8.4.4(4).'
+    - name: Singularity.LinkFrame.prod_zpow_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. A Laurent monomial t^e in elements t_i of K_{l_i}, with e in Z^m, lies in K_{sum e_i l_i}. Used in Lemma 8.4.4(4).'
     - name: Singularity.LinkFrame.prod_pow_mem_weight
       kind: theorem
       status: proved
@@ -5230,6 +5238,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): the point of X^beth given by a multiplicative norm on the sections over an affine open set (Proposition 7.1.5(4)) is valuative.'
+    - name: Singularity.BethPoint.functionFieldValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): the valuation of the function field K given by a valuative point w, the extension of |.|_w from the local ring at the centre to its fraction field K.'
+    - name: Singularity.BethPoint.functionFieldValuation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): the valuation of K given by a valuative point w extends |.|_w on the local ring at the centre.'
+    - name: Singularity.BethPoint.functionFieldValuation_sectionsToFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): at the image in K of a section over an open set containing the centre of w, the valuation of w is the seminorm of the germ.'
     - name: Singularity.LinkFrame.sectionWeight
       kind: definition
       status: proved
@@ -5285,7 +5305,27 @@ status:
     - name: Singularity.LinkFrame.torusLink_mem_levelFibre
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): w^T lies in the level fibre Fib(w), since every stable ideal is torus invariant. Part 4, the Gauss norm description of w^T on K, needs Lemma 11.1.2(2) and is not proved.'
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(3) (node SG0V10080K): w^T lies in the level fibre Fib(w), since every stable ideal is torus invariant.'
+    - name: Singularity.LinkFrame.torusValuation_stableSectionsMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): for valuative w, the valuation of w^T on K at the image of a section over U_x is |.|_{w^T}.'
+    - name: Singularity.LinkFrame.torusValuation_stableSectionsMap_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): for valuative w, the valuations of w^T and w on K agree at the image of a homogeneous section over U_x.'
+    - name: Singularity.LinkFrame.torusValuation_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): for valuative w, the valuations of w^T and w on K agree on each K_l, by Lemma 11.1.2(5).'
+    - name: Singularity.LinkFrame.torusValuation_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): for valuative w and f = sum_i g_i with g_i in K_{l_i} for distinct weights l_i, the valuation of w^T at f is max_i |g_i|_w.'
+    - name: Singularity.LinkFrame.torusValuation_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(4) (node SG0V10080K): for valuative w, t_i in K_{l_i} with linearly independent weights l_i, and f = sum_e c_e t^e with c_e in K^T and e in Z^m, the valuation of w^T at f is max_e |c_e|_w |t|_w^e. So the extension of w^T to K is the Gauss norm over the restriction of w to K^T with radii |t_i|_w.'
     - name: Singularity.LinkFrame.isGradedBy_top
       kind: theorem
       status: proved

@@ -68,16 +68,37 @@ theorem pow_mem_weight {ℓ : Fin A.rank → ℤ} {a : A.X.functionField} (ha : 
     rw [pow_succ, Nat.cast_succ, add_smul, one_smul]
     exact A.mul_mem_weight _ _ _ _ ih ha
 
-/-- A monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
-theorem prod_pow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} {t : Fin m → A.X.functionField}
-    (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℕ) :
-    ∏ i, t i ^ e i ∈ A.weight (∑ i, (e i : ℤ) • ℓ i) := by
+/-- A power `a^n` with `n ∈ ℤ` of `a ∈ K_ℓ` lies in `K_{nℓ}`. -/
+theorem zpow_mem_weight {ℓ : Fin A.rank → ℤ} {a : A.X.functionField} (ha : a ∈ A.weight ℓ)
+    (n : ℤ) : a ^ n ∈ A.weight (n • ℓ) := by
+  cases n with
+  | ofNat n =>
+    rw [Int.ofNat_eq_coe, zpow_natCast]
+    exact A.pow_mem_weight ha n
+  | negSucc n =>
+    have h := A.pow_mem_weight ha (n + 1)
+    rw [natCast_zsmul] at h
+    rw [zpow_negSucc, negSucc_zsmul]
+    exact A.inv_mem_weight _ _ h
+
+/-- A Laurent monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
+theorem prod_zpow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℤ) :
+    ∏ i, t i ^ e i ∈ A.weight (∑ i, e i • ℓ i) := by
   classical
   induction (Finset.univ : Finset (Fin m)) using Finset.induction_on with
   | empty => simpa using A.one_mem_weight
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.sum_insert hi]
-    exact A.mul_mem_weight _ _ _ _ (A.pow_mem_weight (ht i) _) ih
+    exact A.mul_mem_weight _ _ _ _ (A.zpow_mem_weight (ht i) _) ih
+
+/-- A monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
+theorem prod_pow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} {t : Fin m → A.X.functionField}
+    (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℕ) :
+    ∏ i, t i ^ e i ∈ A.weight (∑ i, (e i : ℤ) • ℓ i) := by
+  have h := A.prod_zpow_mem_weight ht fun i => (e i : ℤ)
+  simp only [zpow_natCast] at h
+  exact h
 
 /-- `K_ℓ ≠ 0` if and only if `K_ℓ` has a nonzero element. -/
 theorem weight_ne_bot_iff {ℓ : Fin A.rank → ℤ} :
