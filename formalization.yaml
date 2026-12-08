@@ -1555,6 +1555,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(b): an isometric automorphism g of the Hahn field has g(Hens(D)) = Hens(g(D)).'
+    - name: Singularity.Charts.limitClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): the closure of a subfield F of the Hahn field, the field of limits of elements of F.'
+    - name: Singularity.Charts.mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): f is in the closure of F exactly when it is a limit of elements of F.'
+    - name: Singularity.Charts.le_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): F lies in its closure.'
+    - name: Singularity.Charts.limitClosure_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): the closure is monotone.'
+    - name: Singularity.Charts.limitClosure_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): the closure is closed, so F2 inside the closure of F gives the closure of F2 inside the closure of F.'
+    - name: Singularity.Charts.exists_absVal_eq_of_mem_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): a non-zero limit of elements of F has its absolute value in |F^x|.'
+    - name: Singularity.Charts.henselizationField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): the henselization F^h of Definition 20.2.5 as a field, the separable closure of F met with the closure of F.'
+    - name: Singularity.Charts.mem_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): membership in the field F^h.'
+    - name: Singularity.Charts.coe_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): the field F^h has the henselization of Definition 20.2.5 as its underlying set.'
+    - name: Singularity.Charts.le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): F^h contains F.'
+    - name: Singularity.Charts.exists_absVal_eq_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): a non-zero element of F^h has its absolute value in |F^x|.'
+    - name: Singularity.Charts.isSeparable_iff_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): if F <= F2 and every element of F2 is separable over F, then an element of the Hahn field is separable over F2 exactly when it is separable over F.'
+    - name: Singularity.Charts.henselization_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): F <= F2 <= F^h gives F2^h = F^h.'
+    - name: Singularity.Charts.isSeparable_image_of_image_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): a ring automorphism g of the Hahn field with g(F) = F2 maps elements separable over F to elements separable over F2.'
+    - name: Singularity.Charts.image_henselization_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(d): an isometric automorphism g with g(F) = F2 maps F^h into F2^h.'
+    - name: Singularity.Charts.image_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(d): an isometric automorphism g of the Hahn field with g(F) = F2 has g(F^h) = F2^h.'
+    - name: Singularity.Charts.exists_taylor_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(e): Taylor expansion over the valuation ring, G(x + y) = G(x) + G1(x) y + q y^2 and G1(x + y) = G1(x) + r y with |q|, |r| <= 1, where G1 is the derivative of G.'
+    - name: Singularity.Charts.isSeparable_of_eval_derivative_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.2.6(e): a root of a monic polynomial over E at which the derivative does not vanish is separable over E.'
+    - name: Singularity.Charts.isHenselClosed_henselization_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(e): the ring F^h meet the valuation ring is Hensel closed. Proved by Newton iteration towards the root, without completeness.'
+    - name: Singularity.Charts.hensClosure_le_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.6(e): for a subring D of the valuation ring contained in F, Hens(D) lies in F^h meet the valuation ring.'
     - name: Singularity.Charts.IsTorusFlow.moves_eqOn
       kind: theorem
       status: proved

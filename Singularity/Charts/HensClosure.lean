@@ -19,7 +19,7 @@ This file proves parts (a) to (c) of Lemma 20.2.6 of Volume 10, about the Hensel
 
 The book takes the intersection over the Hensel closed subrings of the valuation ring `𝒪` of `Ω`, while `Charts.hensClosure` intersects over all Hensel closed subrings of `Ω`. The family is not empty, because `Ω` itself is Hensel closed (`Charts.isHenselClosed_top`). Since `𝒪` is Hensel closed (`Charts.isHenselClosed_integer`), the two intersections agree for `D ⊆ 𝒪`, and then `Hens(D) ⊆ 𝒪` (`Charts.hensClosure_le_integer`). The results here hold for every subring `D` of `Ω`.
 
-Parts (d) and (e) of Lemma 20.2.6, about the henselization `F^h`, are not proved here.
+Parts (d) and (e) of Lemma 20.2.6, about the henselization `F^h`, are in `Singularity/Charts/Henselization.lean`.
 -/
 
 universe u
