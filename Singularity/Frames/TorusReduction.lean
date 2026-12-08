@@ -247,6 +247,7 @@ theorem isValuative_ofSeminorm (h : ∀ f, v f = 0 → f = 0) : (ofSeminorm hU v
   obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (centreIdeal v hv).primeCompl y
   have ha : v a = 0 :=
     (extendAtCentre_eq v hv _ (IsLocalization.mk'_spec _ a s)).symm.trans hy
+  show IsLocalization.mk' _ a s = 0
   rw [h a ha, IsLocalization.mk'_zero]
 
 end BethPoint
