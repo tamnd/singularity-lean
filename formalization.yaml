@@ -57502,6 +57502,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: (R''; x''; y; W, ζ) is a monomial chart of F(a).'
+    - name: Singularity.Monomialization.isMonomial_adjMonomial_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: every Laurent monomial in a and x is a monomial of (R''; x''; y; W, ζ).'
+    - name: Singularity.Monomialization.exists_adjMonomial_mul_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: a Laurent monomial in a and x times a high power of a x_1 ... x_r lies in R_S[a].'
+    - name: Singularity.Monomialization.isMonomial_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: a monomial of the chart S of F is a monomial of (R''; x''; y; W, ζ).'
+    - name: Singularity.Monomialization.isMonomial_self_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: a is a monomial of (R''; x''; y; W, ζ).'
+    - name: Singularity.Monomialization.hasMonomialDenominators_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8 in Case 2: (R''; x''; y; W, ζ) has monomial denominators over A_F[a].'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
