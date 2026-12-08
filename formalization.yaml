@@ -5899,6 +5899,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.3(3) of Volume 10, centre: for an affine scheme the centre of a point w of X^beth is the prime ideal of the f with value less than 1.'
+    - name: Singularity.IsPair
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.3.1 of Volume 10, pair: X is reduced, separated and of finite type over k, the boundary V(pi) has empty interior and contains the singular locus.'
+    - name: Singularity.IsModel
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.3.1 of Volume 10, model: p is proper, the source is reduced, p is an isomorphism over the complement U of V(pi), and the preimage of U is dense.'
+    - name: Singularity.IsModel.comap_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5 of Volume 10 for a model of a pair: the restriction map of normalized links is a bijection.'
+    - name: Singularity.IsModel.comapHomeomorph
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(3) of Volume 10 for a model of a pair with X quasi-compact and locally Noetherian: the restriction map of normalized links is a homeomorphism.'
+    - name: Singularity.IsModel.comapHomeomorph_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The homeomorphism of Theorem 7.3.5 for a model is the restriction map.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
