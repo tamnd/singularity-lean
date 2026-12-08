@@ -31,6 +31,9 @@ The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` t
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only, with Statement `T_3` from Corollary 17.2.14(b).
 -/
 
+-- With all of Mathlib imported, `HahnSeries.powerSeriesAlgebra` gives a second `Algebra k (HahnSeries ℝ κ)`; the fields of `Ω` use `HahnSeries.instAlgebra`.
+attribute [-instance] HahnSeries.powerSeriesAlgebra
+
 universe u
 
 open NNReal
