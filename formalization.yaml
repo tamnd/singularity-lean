@@ -63776,6 +63776,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, the third check after Definition 16.5.3 of the handbook: u = x prime^(g_m) zeta^B times the product of the x_i^(B g_i) for i different from m.'
+    - name: Singularity.Monomialization.exchangedCoord
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(d) of the handbook: the coordinates (x prime, x_2, ..., x_r, y, W) of the exchanged field, the chart coordinates with x_m replaced by x prime.'
+    - name: Singularity.Monomialization.exchangedField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(d) of the handbook: the exchanged field l prime_0 = k(x prime, x_2, ..., x_r, y, W).'
+    - name: Singularity.Monomialization.zMonomial_mem_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Definition 16.5.3(d) of the handbook: a Laurent monomial in elements of an intermediate field lies in it.'
+    - name: Singularity.Monomialization.adjoin_insert_exchangedCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(d) of the handbook: when F = k(x, y, W) and c_0 is in F, the exchanged field and zeta generate F(U), that is, l prime_0(zeta) = F(U).'
+    - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the residual count after Definition 16.5.3 of the handbook: for f over the valuation ring of Omega with non-zero reduction, the zeros tau of f with |tau - t| < 1 number the multiplicity of the residue of t as a root of the reduction. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.leastDominant_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: the least dominant index n_0 is at most every dominant index.'
+    - name: Singularity.Monomialization.coeff_residualPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(c) of the handbook: for e > 0 the m-th coefficient of the residual polynomial is the residue of c_m for every m.'
+    - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the residual count after Definition 16.5.3 of the handbook: the zeros tau of phi with |u - tau| < |u| number e times the multiplicity of the residue of zeta as a root of the residual polynomial. Assumes Omega algebraically closed and the chart adapted to phi.'
+    - name: Singularity.Monomialization.pot_eq_mul_rootMultiplicity
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the residual count after Definition 16.5.3 of the handbook: pot(F, U, psi) = e times the multiplicity of the residue of zeta as a root of the residual polynomial. Assumes Omega algebraically closed, U not in F and the chart adapted to phi(Y) = psi(Y + c_0).'
     - name: Singularity.Monomialization.rescaledRoot
       kind: definition
       status: proved
