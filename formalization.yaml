@@ -60139,7 +60139,11 @@ status:
     - name: Singularity.Monomialization.exists_monic_gaussNorm_sub_le
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Theorem 15.4.5, the coefficients: by (H1) of Proposition 13.3.2, a monic f0 in l^h[Y] is approximated within any epsilon > 0 in the Gauss norm by a monic f in l[Y] of the same degree.'
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Theorem 15.4.5, the coefficients: for subfields F and G of Omega with every element of G a limit of elements of F, a monic f0 in G[Y] is approximated within any epsilon > 0 in the Gauss norm by a monic f in F[Y] of the same degree. Used with G = l^h and F = l by (H1) of Proposition 13.3.2.'
+    - name: Singularity.Monomialization.exists_isRoot_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, continuity of roots over a dense subfield: for F dense in G, a root alpha of a monic f0 in G[Y] of positive degree is within any gamma > 0 of a root of a monic f in F[Y] of the same degree, by (H9). Used by Theorem 15.4.5, (H7) and Proposition 17.2.2.'
     - name: Singularity.Monomialization.exists_isSeparable_near
       kind: theorem
       status: proved
@@ -60332,6 +60336,14 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Steps 1 to 4 of the proof of Lemma 17.2.1: for Omega algebraically closed, if M is inside K^h, T is in K^h and K is inside (M^s(T))^h, then ((M^s meet K^h)(T))^h = K^h, by (H2).'
+    - name: Singularity.Monomialization.exists_isSeparable_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, (H7) of Section 14.1, density: if the absolute value is nontrivial on a subfield F of Omega, every element algebraic over F is a limit of elements separable over F, by (H9) applied to g + c^j Y. Used by Proposition 17.2.2.'
+    - name: Singularity.Monomialization.exists_absVal_sub_lt_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.5.3 for single elements: if C is relatively algebraically closed in Omega and every element of G is a limit of elements of C, then every element algebraic over G is a limit of elements of C. Used by Proposition 17.2.2.'
     - name: Singularity.Monomialization.exists_separableDescent
       kind: theorem
       status: proved
