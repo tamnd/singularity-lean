@@ -4,6 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.52 - 2026-12-09
+
+This release proves Proposition 13.5.1, the first claims of Proposition 19.3.2, the computations of Example 16.5.4, and the level 0 part of Worked example 20.4.6.
+
+### Added
+- Proposition 13.5.1: the rank one valuation O_w = (O_v)_q below a valuation of a function field (`exists_smallest_prime_ne_bot`, `le_ofPrime_of_ne_top`, `valuation_composite`, `Abhyankar/RankOne.lean`) (#2179).
+- Example 16.5.4, the p-th root example of the outside case, computations only (`secondCoord_eq`, `residue_secondCoord`, `absVal_div_sub_one`, `OneVariable/OutsideRoot.lean`) (#2180).
+- Proposition 19.3.2(a), (b) and the first claim of (c): initial-form p-bases (`exists_isInitialFormPBasis`, `valuation_sum_initialMonomial`, `linearIndependent_initialMonomial`, `Flows/PBasis.lean`); the extension to a p-basis, (d) and (e) stay open (#2181).
+- Worked example 20.4.6 at level 0: the chart C_0, its toric refinement, the torus flow and the rescaled translation (`Charts/Examples/CorankOneLevelZero.lean`) (#2182).
+
 ## 0.11.51 - 2026-12-09
 
 This release proves Theorem 4.2.3, completes Proposition 9.3.8 from its cited inputs, adds the round frame and closure frames of Section 11.4, proves Example 18.5.3, and shows that the model of Statement C is large for every admissible field.
@@ -13,6 +23,7 @@ This release proves Theorem 4.2.3, completes Proposition 9.3.8 from its cited in
 - Definition 11.4.8, closure frames (`LinkFrame.ClosureFrame`, `Frames/ClosureFrame.lean`), and n(Z) + j(Z) < n(A) + j(A) (`ClosureFrame.n_add_j_lt`, Proposition 11.2.3(2)); n(Z) ≤ n(A) and m(Z) ≤ m(A) are not proved (#2171).
 - Theorem 4.2.3, valuative criteria for centres on models (`subsingleton_isCenter_of_isSeparated`, `existsUnique_isCenter_of_isProper`, `Valuation/ValuativeCriterion.lean`) (#2172).
 - Example 18.5.3: the radius drops through an Artin-Schreier extension (`CorankOne.radius_artinSchreierExtend_asElement`, `Flows/ArtinSchreierDrop.lean`) (#2173).
+- Lemma 8.4.7: a chart ring as a local ring of a normalized blowup (`Frames/ChartBlowup.lean`) (#2177).
 
 ### Changed
 - Proposition 20.2.4: `isLarge_model` and `exists_isIsometric_of_isGaussTuple` take `[CharP k p]`, so they apply to every κ of Definition 20.2.1 (#2170).
