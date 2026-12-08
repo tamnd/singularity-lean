@@ -9,7 +9,7 @@ import Singularity.Monomialization.Basic.Setting
 
 Definition 14.2.1 of Volume 10 of the handbook. A terminal pair for a function field `K` in `Ω` is a function field `l` in `Ω` of transcendence degree one less, and an element `T ∈ Ω`, such that `l(T)` and `K` have the same henselization in `Ω` and `l` has the rational rank and the residue transcendence degree of `K`. Neither `l ⊆ K` nor `T ∈ K` is required.
 
-The henselization `F^h` of a subfield `F` of `Ω` is `Singularity.Charts.henselization F` of `Singularity/Statements/StableChart.lean`: the elements of `Ω` separable algebraic over `F` that are limits of elements of `F`, the characterization of Lemma 20.2.5. The field `l(T)` is `adjoinOne l T`.
+The henselization `F^h` of a subfield `F` of `Ω` is `Singularity.Charts.henselization F` of `Singularity/Statements/StableChart.lean`: the elements of `Ω` separable algebraic over `F` that are limits of elements of `F`, Definition 20.2.5 (a). For `Ω` algebraically closed it is the henselization `henselizationIn F` of Definition 4.5.1, by `Singularity.Charts.henselization_eq_henselizationIn` of `Singularity/Monomialization/OneVariable/Measure.lean`. The field `l(T)` is `adjoinOne l T`.
 
 ## Main definitions
 
