@@ -123,6 +123,7 @@ import Singularity.Link.ValuationRing
 import Singularity.Link.DominatingDVR
 import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
+import Singularity.Link.BethAn
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
 import Singularity.Link.CentreCriterion
