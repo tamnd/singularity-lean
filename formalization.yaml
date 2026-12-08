@@ -9812,6 +9812,18 @@ status:
       kind: theorem
       status: proved
       note: The Zariski-Riemann space of the valuation subrings of K that contain the image of A is quasi-compact (Theorem 1.5.3 of Volume 3 of the handbook, node SG0000000X).
+    - name: Singularity.ZariskiRiemann.specializes_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. If W is contained in V in the Zariski-Riemann space, then V specializes to W. Used for Volume 10, Proposition 2.2.1 of the handbook.'
+    - name: Singularity.ZariskiRiemann.mem_of_le_of_mem_isOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.2.1 of the handbook (map node SG0V100203), first claim: if O_2 is contained in O_1 in ZR(K/k), every open set that contains O_2 contains O_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ZariskiRiemann.not_t2Space_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.2.1 of the handbook (map node SG0V100203), second claim: if ZR(K/k) has two points with O_2 strictly inside O_1, it is not Hausdorff. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.KeyPolynomial.natDegree_pos
       kind: theorem
       status: proved
