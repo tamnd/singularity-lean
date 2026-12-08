@@ -3815,6 +3815,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, powers: the blowup along J is the blowup along J^(n+1).'
+    - name: Singularity.IsBlowup.isBlowup_comp_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, Step 4: if K O_{X1} = J^d J1, the blowup along J1 of the blowup along J is the blowup along J K.'
+    - name: Singularity.IsBlowup.exists_isBlowup_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7(2) of Volume 10: for large d the blowup along J1 of the blowup along J is the blowup along J K_d, and V(J K_d) lies in V(J) union p(V(J1)).'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
