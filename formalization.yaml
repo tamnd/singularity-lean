@@ -7891,6 +7891,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.4 (node SG0V10060P), last sentence, local form: a Noetherian local ring has a log chart for P with a free monoid if and only if it is regular and the radical of P is snc (IsSncAt). For a point of a scheme the ideal of V(pi) at x is the radical of pi_x.'
+    - name: Singularity.mem_span_C_mul_X_sub_C_of_C_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), step of Step 1: if a is a nonzerodivisor and b a nonzerodivisor modulo a, then a is a nonzerodivisor on A[X]/(aX - b).'
+    - name: Singularity.mem_span_C_mul_X_sub_C_of_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), step of Step 1: under the same hypotheses, a^N F in (aX - b) implies F in (aX - b).'
+    - name: Singularity.stratumChartMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), the map A[X] -> A_a with X sent to b/a.'
+    - name: Singularity.range_stratumChartMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), the image of A[X] -> A_a, X to b/a, is the chart A[(a, b)/a] of the blowup along (a, b).'
+    - name: Singularity.exists_pow_mul_sub_C_mem_span_C_mul_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), step of Step 1: every F has a^d F congruent to a constant c modulo (aX - b), with a^d F(b/a) = c in A_a.'
+    - name: Singularity.ker_stratumChartMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2: if a is a nonzerodivisor and b a nonzerodivisor modulo a, the kernel of A[X] -> A[b/a] is (aX - b). Step 1 for s >= 3 (a regular sequence in place of the pair) is not formalized.'
+    - name: Singularity.ker_stratumChartMap_of_span_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2 in a regular local ring: for two members z_i, z_j of a regular system of parameters, the chart R[z_j/z_i] is R[X]/(z_i X - z_j). Step 2 (the chart is regular, which needs the regularity of localizations of polynomial rings over a regular local ring), the snc conclusion of parts 2 and 3 and the scheme statements are not formalized.'
+    - name: Singularity.algebraMap_prod_pow_eq_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), part 3 and Step 3: in R_f a monomial in the g_j is f to the sum of the exponents over S, times a monomial in the T_j = g_j/f for j in S, times a monomial in the g_j for j outside S. Part 1 in its local form is Singularity.Algebra.isRegularLocalRing_quotient_span_range; part 4 cites [Gow05] and is not formalized.'
     - name: Singularity.isNowhereDense_union_image
       kind: theorem
       status: proved
