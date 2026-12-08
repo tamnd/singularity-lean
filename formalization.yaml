@@ -1363,6 +1363,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Corollary 8.1.6 of Volume 10: a strong resolution of the pair (X, Sing X) is a resolution.'
+    - name: Singularity.OneBlowupInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The assertion OB_n(k) of Definition 8.1.3: every pair (X, B) over k of dimension at most n has a strong resolution. Conclusion (1) of Theorem 22.1.1.'
+    - name: Singularity.NormalOneBlowupInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. The hypothesis of Proposition 8.1.10: every pair (Y, C) over k with Y normal, integral and of dimension at most n has a strong resolution.'
     - name: Singularity.IsMonomialIn.isPrincipalRegular
       kind: theorem
       status: proved
@@ -3898,14 +3906,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1 for the unit ideal, from Propositions 12.1.4 and 12.2.6: the blowup of X along an ideal with the support of B is proper with regular source, the preimage of B is an snc divisor and the unit ideal is monomial along it. The conclusion of Proposition 12.1.4, where global property (R) enters, is a hypothesis, since it needs Proposition 12.1.2, the toric step and the composition lemma for normalized blowups.'
-    - name: Singularity.OneBlowup.isInvertibleInverseImage_comp
+    - name: Singularity.IsBlowup.isNormalizedBlowup
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. An invertible inverse image stays invertible along a morphism that is injective on stalks into a scheme whose local rings are domains. Used in the proof of Proposition 8.1.10.'
-    - name: Singularity.OneBlowup.oneBlowup_of_integral
+      note: 'Milestone M2, issue #1432. A blowup with regular source is the normalized blowup along the same ideal, since regular local rings are integrally closed domains. Step 2 of the proof of Proposition 8.1.10.'
+    - name: Singularity.NormalOneBlowupInDim.exists_isBlowup_of_isIntegral
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 8.1.10, descent from the normalization: a strong resolution of X1 whose composite to the normalization is a blowup descends by Proposition 12.2.6 to a strong resolution of (X, B) by one blowup. The components of X1, the passage from normalized to honest blowups and the composition lemma for normalized blowups (Steps 1 to 3) are hypotheses.'
+      note: 'Milestone M2, issue #1432. Steps 1 to 3 of the proof of Proposition 8.1.10 on a normal integral variety Y with a boundary D: the normalized blowup Y1 along D (exists_normalizedBlowup_model), a strong resolution of (Y1, D O_Y1) from the hypothesis, which is a normalized blowup since its source is regular, and Proposition 6.2.10 with Lemma 12.2.2 (exists_comp_of_support_subset, exists_isBlowup_integralClosurePowSheaf) make the composite one blowup of Y along an ideal over D, with regular source, snc preimage of D and invertible inverse image of D.'
+    - name: Singularity.NormalOneBlowupInDim.oneBlowupInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 8.1.10: OB_n(k) for normal integral pairs gives OB_n(k). Steps 1 to 3 on each component of the normalization (exists_isNormalization_sigmaDesc), glued by exists_isBlowup_sigma, and Step 4 is Proposition 12.2.6 (strongResolution_of_resolution_X1) with a power of the boundary inside the conductor. Nothing is assumed beyond the hypothesis of the book.'
     - name: Singularity.IsRegularSystemOfParameters.notMem_sq
       kind: theorem
       status: proved
@@ -4153,7 +4165,7 @@ status:
     - name: Singularity.exists_comap_eq_of_isOpenImmersion
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Ideal sheaves on finitely many open immersions with closed, pairwise disjoint images glue: the infimum of their push-forwards restricts to each of them. Used to glue the blowup centres and the snc divisors over the components of the normalization in Theorem 12.3.1.'
+      note: 'Milestone M2, issue #1432. Ideal sheaves on finitely many open immersions with closed, pairwise disjoint images glue: the infimum of their push-forwards restricts to each of them. Used to glue the blowup centres and the snc divisors over the components of the normalization in exists_isBlowup_sigma.'
     - name: Singularity.isInvertibleInverseImage_of_cover
       kind: theorem
       status: proved
@@ -4162,6 +4174,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The blowup of an open subscheme along the restriction of D, followed by the open immersion, is the blowup of the open set along D (IsBlowupOver).'
+    - name: Singularity.exists_isBlowup_sigma
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Blowups of the finitely many pieces of a disjoint union glue: blowups of the pieces along ideals over a boundary, with regular sources, snc preimages of the boundary and invertible inverse images of the boundary, glue to one blowup of the union with the same properties, which over each piece is the given blowup. Used in Theorem 12.3.1 and Proposition 8.1.10.'
     - name: Singularity.IsStableFactorization
       kind: definition
       status: proved
@@ -4185,7 +4201,7 @@ status:
     - name: Singularity.HasGlobalRTrivialFrames.oneBlowupMonomial
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Theorem 12.3.1 for one pair (X, B) with the hypothesis of the book, global property (R) of the trivial frames of (X, B), from KatoChartNear, KatoBoundarySections, LogPBasisAt, KatoLogRefinement, TaylorCoeffBoundaryGenerated, DominatingDVR and ToricResolutionOfLogRegular: Steps 1 to 5 on each component of the normalization (exists_isNormalization_sigmaDesc), glued by exists_comap_eq_of_isOpenImmersion and IsBlowup.isBlowupOver_comp, then Proposition 12.2.6 and Lemma 12.3.3 (strongResolution_of_hasGlobalR). Part (3) on every component: the blowup sigma is b followed by the normalization, W is the disjoint union of the open pieces over the components Y_Z, and on each piece b factors as in IsStableFactorization.'
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 for one pair (X, B) with the hypothesis of the book, global property (R) of the trivial frames of (X, B), from KatoChartNear, KatoBoundarySections, LogPBasisAt, KatoLogRefinement, TaylorCoeffBoundaryGenerated, DominatingDVR and ToricResolutionOfLogRegular: Steps 1 to 5 on each component of the normalization (exists_isNormalization_sigmaDesc), glued by exists_isBlowup_sigma, then Proposition 12.2.6 and Lemma 12.3.3 (strongResolution_of_hasGlobalR). Part (3) on every component: the blowup sigma is b followed by the normalization, W is the disjoint union of the open pieces over the components Y_Z, and on each piece b factors as in IsStableFactorization.'
     - name: Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim
       kind: theorem
       status: proved

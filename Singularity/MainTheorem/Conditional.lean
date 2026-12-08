@@ -54,10 +54,7 @@ namespace Singularity
 3. For every pair `(X, B)` over `k` with `dim X ≤ n` and every ideal sheaf `I` with `V(I) ⊆ B`, there is a strong resolution `σ : W ⟶ X` of `(X, B)` such that `I 𝒪_W` is invertible and is generated at every point of `W` by a monomial in local equations of the components of `σ⁻¹(B)`. -/
 structure ResolutionConclusionsOver (n : ℕ) (k : Type u) [Field k] : Prop where
   /-- Conclusion (1), `OB_n(k)`. -/
-  oneBlowup : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
-    topologicalKrullDim X ≤ n → ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
-      interior (B.support : Set X) = ∅ →
-        ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolutionOfPair π J B
+  oneBlowup : OneBlowupInDim n k
   /-- Conclusion (2), resolution by one blowup along an ideal with the singular locus as support. -/
   resolution : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f],
     topologicalKrullDim X ≤ n →

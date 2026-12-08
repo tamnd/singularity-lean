@@ -70,6 +70,7 @@ import Singularity.Frames.PropertyRCases
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
+import Singularity.Frames.ComponentGlue
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
 import Singularity.Frames.OneNormalizedBlowup
