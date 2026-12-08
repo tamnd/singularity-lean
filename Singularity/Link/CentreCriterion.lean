@@ -30,12 +30,14 @@ book asks `X` to be separated over `k`; this implies that `X` is separated over 
 every point of `Spec κ°` specializes to the closed point, and open sets are stable under
 generization.
 
-## What is not proved here
+## The other parts
 
-Part (5) is stated for morphisms out of `Spec κ°`: the space `U^an` is not identified here with the
-open subset of `X^an` of points over `U`, since their residue fields are different types. Parts
-(1) and (4), which describe the extension through the local ring at the centre, are the form in
-which `Singularity.BethPoint` records a point of `X^beth`.
+Part (1), through the local ring at the centre, is
+`Singularity.AnPoint.exists_isExtension_iff_isCentre` in `Singularity.Link.CentreStalk`. Part (4)
+is `Singularity.AnPoint.bethEquiv` in `Singularity.Link.CentreBijection`. Part (5) for points of
+`U^an`, with `U^an` identified with the points of `X^an` over `U`, is
+`Singularity.AnPoint.isBeth_iff_red_mem` and `Singularity.AnPoint.red_map` in
+`Singularity.Link.CentreOpen`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
