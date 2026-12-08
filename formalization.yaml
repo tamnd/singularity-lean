@@ -58220,18 +58220,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, given the remark after it, TaylorValueTransfer, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ControlsAt.isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.3 of the handbook: an ideal that controls some ideal at a point is good there, since the Taylor coefficient ideal of the unit ideal has value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussPointOnLink
       kind: structure
       status: known
-      note: 'Milestone M2, issue #1432. Volume 10, Definition 9.2.1 and Propositions 9.2.2(3), 9.2.2(4), 9.2.4 (through 9.2.2(2)) and 9.2.5(5) of the handbook: the Gauss point of a good admissible ideal at a point of the link is a point of the link, it keeps the values of boundary sections, it bounds every ideal value from above, control is the equality of the values at the Gauss point and at the point, and a good ideal controls itself. One field per result. The book proves them from Lemmas 9.1.6(1) and 9.1.8, and GaussPointOnLink.ofLogPBasisAt constructs the structure for an integral normal scheme of finite type over an F-finite field with pi invertible, given KatoBoundarySections and LogPBasisAt (Milestone M1, issue #1431). It is a structure, not an axiom.'
+      note: 'Milestone M2, issue #1432. Volume 10, Definition 9.2.1 and Propositions 9.2.2(2), 9.2.2(3), 9.2.2(4) and 9.2.5(5) of the handbook: the Gauss point of a good admissible ideal at a point of the link is a point of the link, it keeps the values of boundary sections, its value on every ideal J is the value of the Taylor coefficient ideal of J at any point over w on any normalized blowup along I for any choice of chart, p-basis and log Taylor map, and a good ideal controls itself. Proposition 9.2.4 and parts (1), (2), (3) and (5) of Proposition 9.2.5 are proved from the fields (Milestone M1, issue #1431). The book proves them from Lemmas 9.1.6(1) and 9.1.8, and GaussPointOnLink.ofLogPBasisAt constructs the structure for an integral normal scheme of finite type over an F-finite field with pi invertible, given KatoBoundarySections and LogPBasisAt (Milestone M1, issue #1431). It is a structure, not an axiom.'
     - name: Singularity.GaussPointOnLink.idealNorm_eq_of_isGoodAt
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Proposition 9.2.5(5) with Proposition 9.2.4 of the handbook: the value of a good admissible ideal I at its Gauss point is its value at the point, given the structure GaussPointOnLink. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.idealNorm_eq_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook for ideals: if J is admissible and its pullback to the centre of a point over w on a normalized blowup along I is principal, then the value of J at the Gauss point is its value at w, given KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.idealNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of every ideal sheaf J at w is at most its value at the Gauss point, since J R lies in its Taylor coefficient ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook at a point where I is good: I controls an admissible J at w if and only if the value of J at the Gauss point is its value at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_iff_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook: I controls J at w if and only if I is good at w and the value of J at the Gauss point is its value at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_iff_of_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook at a point where I is good, without the admissibility of J: I controls J at w if and only if the value of J at the Gauss point is its value at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(1) of the handbook: for admissible a and b, I controls a b at w if and only if it controls a and b at w. The values at w are positive and at most the values at the Gauss point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_of_controlsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(5) of the handbook: if I controls some ideal at w, then I controls the unit ideal, I itself and pi at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(3) of the handbook: for n nonzero, I controls a^n at w if and only if it controls a at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink.controlsAt_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(2) of the handbook: if I controls a and b at w, then it controls a + b at w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussPointOnLink.ofLogPBasisAt
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 and Propositions 9.2.2(2), 9.2.2(3), 9.2.2(4), 9.2.4 and 9.2.5(5) of the handbook: the Gauss point on the link for an integral normal locally Noetherian scheme of finite type over an F-finite field of characteristic p with pi invertible, given KatoBoundarySections and LogPBasisAt. The point is the Gauss point of one choice of data, and the independence of choices gives Proposition 9.2.4.'
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 and Propositions 9.2.2(2), 9.2.2(3), 9.2.2(4), 9.2.4 and 9.2.5(5) of the handbook: the Gauss point on the link for an integral normal locally Noetherian scheme of finite type over an F-finite field of characteristic p with pi invertible, given KatoBoundarySections and LogPBasisAt. The point is the Gauss point of one choice of data, and the independence of choices gives Proposition 9.2.2(4) for every choice.'
     - name: Singularity.GaussPointOnLink.ofLogPBasisAt_point
       kind: theorem
       status: proved
