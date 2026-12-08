@@ -59947,7 +59947,7 @@ status:
     - name: Singularity.isOpen_logRegularLocus_comap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim: the log regular locus U of a normalized blowup X_I for the pullback of pi is open, for X locally Noetherian of finite type over an F-finite field and pi with nowhere dense support, from Appendix A.3.1(b) through KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim: the log regular locus U of a normalized blowup X_I for the pullback of pi is open, for X locally Noetherian of finite type over an F-finite field and pi with nowhere dense support, by Proposition 9.1.2(a), which the book cites from Kato and Niziol; it rests on the hypothesis KatoChartNear, the cited Kato chart result of Appendix A.3.2 with the openness of A.3.1(b). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.validLocus_eq_setOf_liesOver
       kind: theorem
       status: proved
@@ -59955,7 +59955,19 @@ status:
     - name: Singularity.isClosed_validLocus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook: the valid locus Val(I) is closed in the link, for an integral normal locally Noetherian scheme of finite type over an F-finite field, pi with nowhere dense support and I admissible, by Proposition 7.3.8(2) for the model X_I, given KatoChartNear and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook: the valid locus Val(I) is closed in the link, for an integral normal locally Noetherian scheme of finite type over an F-finite field, pi with nowhere dense support and I admissible, by Proposition 7.3.8(2) for the model X_I, given KatoChartNear (the cited Kato chart result of Appendix A.3.2) and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.setOf_liesOver_centre_mem_support_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.4.3 of the handbook, the equality: the tube of the support of an ideal sheaf K on a locally Noetherian scheme over X is the set of points of the link with norm of K less than 1, by Proposition 7.1.6(4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_setOf_liesOver_centre_mem_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.4.3 of the handbook, the openness: the tube of a closed set of a normalized blowup X_I along an admissible I is open in the link, since X_I is a model and Proposition 7.3.8(1) applies. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_setOf_liesOver_idealNorm_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.4.3 of the handbook: for an ideal sheaf I_Z on a normalized blowup X_I along an admissible I, the set of points of the link with norm of I_Z on X_I less than 1 is open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
