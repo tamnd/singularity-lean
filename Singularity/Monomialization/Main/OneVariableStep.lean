@@ -150,8 +150,8 @@ theorem exists_aeval_eq_of_mem_adjoin {l : IntermediateField k (HahnSeries ℝ �
 
 /-- Theorem 17.4.1, the one variable property, for `κ` algebraically closed: fix `d ≥ 1`. If Statements O and X hold in `Ω = κ((t^ℝ))` in transcendence degree `d`, then `OV_d` holds.
 
-The proof is the book's. Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and the inputs of Theorem 17.3.2 from Chapter 15 (`MeasureInductionInputs`) are the hypotheses `h1337` and `h1732`, Lemma 13.1.8(d) is `isMonomial_of_mul_isMonomial`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic enters through `2 ≤ p`. -/
-theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} (hp : 2 ≤ p)
+The proof is the book's. Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and the inputs of Theorem 17.3.2 from Chapter 15 (`MeasureInductionInputs`) are the hypotheses `h1337` and `h1732`, Lemma 13.1.8(d) is `isMonomial_of_mul_isMonomial`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic exponent `p ≥ 2` of `k` enters through Lemma 15.5.1(b) and the measure. -/
+theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} [ExpChar k p] (hp : 2 ≤ p)
     (h1337 : HenselizationInvariance k κ)
     (h1732 : MeasureInductionInputs k κ p)
     (hO : StatementOIn k κ p d)
@@ -198,7 +198,7 @@ theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} (hp : 2
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
 /-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the inputs of Theorem 17.2.3 are `h1716` and `h1722`, and the inputs of Theorem 17.4.1 are `h1337` and `h1732`. -/
-theorem lm_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ} (hp : 2 ≤ p)
+theorem lm_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ} [ExpChar k p] (hp : 2 ≤ p)
     (h1442 : LMOfOneVariableTerminal k κ n) (h1337 : HenselizationInvariance k κ)
     (h1732 : MeasureInductionInputs k κ p)
     (h1716 : BoundedOfPositiveDistances k κ) (h1722 : TerminalPairOfZeroDistance k κ)
