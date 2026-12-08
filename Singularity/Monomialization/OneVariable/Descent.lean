@@ -28,10 +28,6 @@ The proof is the book's. Step 1 bounds the coefficients of `f` by Proposition 13
 * `natDegree_minpoly_eq_relfinrank`: `[l(U)(a) : l(U)] = [l(a) : l]` for `U` transcendental over `l`.
 * `IsSmallFor.of_ring_le`: smallness passes to a refinement in which the old full monomial is adapted.
 * `resolvingChartsExist_of_adjoin`: Lemma 15.5.2.
-
-## What is not proved
-
-Proposition 13.3.4(c) is the named input `RescaledRootDescent` of `Chart/RescaledRoot.lean`, a hypothesis here.
 -/
 
 open NNReal Polynomial
@@ -229,9 +225,9 @@ theorem IsSmallFor.of_ring_le {L : IntermediateField k (HahnSeries ℝ κ)} {C C
     rw [← div_mul_div_cancel₀ hz0]
     exact mul_mem (hR hf) (hz.2.2 hz1)
 
-/-- **Lemma 15.5.2**, descent from `l(a)`, in the big field `Ω = κ((t^ℝ))`, for `Ω` algebraically closed, with Proposition 13.3.4(c): let `(l, U)` be a state such that `l` has LM, and `ψ ∈ l[Y]`. Let `a ∈ Ω` be separable over `l`, with the same minimal polynomial `f` over `l` and over `l^h`. Let `ρ ≤ 1` be such that `a` is an isolated simple root of `f` at radius `ρ`, and let `q` be such that `|U^q - a| < ρ`. Assume that for every `h ∈ l[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C'` for `(l(a), U, ψ; A', Ψ')`, small for `h`, and a monomial `β` of `C'` with `|β| < ρ` and `(U^q - a) / β ∈ R_{C'}`. Then `RC(l, U, ψ)` holds. -/
+/-- **Lemma 15.5.2**, descent from `l(a)`, in the big field `Ω = κ((t^ℝ))`, for `Ω` algebraically closed, from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`): let `(l, U)` be a state such that `l` has LM, and `ψ ∈ l[Y]`. Let `a ∈ Ω` be separable over `l`, with the same minimal polynomial `f` over `l` and over `l^h`. Let `ρ ≤ 1` be such that `a` is an isolated simple root of `f` at radius `ρ`, and let `q` be such that `|U^q - a| < ρ`. Assume that for every `h ∈ l[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C'` for `(l(a), U, ψ; A', Ψ')`, small for `h`, and a monomial `β` of `C'` with `|β| < ρ` and `(U^q - a) / β ∈ R_{C'}`. Then `RC(l, U, ψ)` holds. -/
 theorem resolvingChartsExist_of_adjoin [IsAlgClosed (HahnSeries ℝ κ)]
-    (h1334 : RescaledRootDescent k κ) (hs : IsState l U) (hLM : HasLM l) {ψ : l[X]}
+    (hs : IsState l U) (hLM : HasLM l) {ψ : l[X]}
     (ha : IsSeparable l a)
     (hdeg : (minpoly (henselizationIn l) a).natDegree = (minpoly l a).natDegree) {ρ : ℝ≥0}
     (hρ : ρ ≤ 1)
@@ -398,10 +394,10 @@ theorem resolvingChartsExist_of_adjoin [IsAlgClosed (HahnSeries ℝ κ)]
     have := hC''.hasMonomialDenominators
     rw [Algebra.adjoin_insert_adjoin, Set.insert_comm, ← Algebra.adjoin_insert_adjoin] at this
     exact this
-  obtain ⟨-, -, C, hCm, hCD, -, -, htr⟩ := h1334 (adjoinOne l U)
-    (isFunctionFieldIn_adjoinOne hs.isFunctionFieldIn U) D hDfg hDK f hfm hfD a hiso.2.2.1
-    (natDegree_minpoly_eq_relfinrank hs.transcendental hai) (U ^ q)
-    (pow_mem (Algebra.subset_adjoin (Set.mem_insert _ _)) q) C''
+  obtain ⟨-, -, C, hCm, hCD, -, -, htr⟩ := exists_isMonomialChart_rescaledRoot
+    (isFunctionFieldIn_adjoinOne hs.isFunctionFieldIn U) hDfg hDK hfm hfD hiso.2.2.1
+    (natDegree_minpoly_eq_relfinrank hs.transcendental hai)
+    (pow_mem (Algebra.subset_adjoin (Set.mem_insert _ _)) q)
     (by rw [adjoinOne_comm]; exact hm) hden (hC''.isAdapted _ hf'Ψ').1 hη
   -- Step 6: `C` is a resolving chart for `(l, U, ψ; A, Ψ)`, small for `h`.
   have hCmod : ∀ x ∈ C.model, absVal x ≤ 1 := hCm.model.2.2.2
