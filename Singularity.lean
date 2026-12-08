@@ -213,6 +213,7 @@ import Singularity.Scheme.NormalizedBlowupGeneric
 import Singularity.Scheme.NormalIsoCriterion
 import Singularity.Scheme.NormalizedBlowupUniversal
 import Singularity.Scheme.NormalizedBlowupLift
+import Singularity.Scheme.IdealIntegralClosure
 import Singularity.Scheme.NormalizedBlowupProduct
 import Singularity.Scheme.NormalizedBlowupComposite
 import Singularity.Scheme.BlowupComposite
