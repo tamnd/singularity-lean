@@ -78,6 +78,7 @@ import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Link.Gauss
 import Singularity.Scheme.StalkIdeal
+import Singularity.Scheme.StalkFiniteType
 import Singularity.Scheme.LocallyPrincipal
 import Singularity.Scheme.LiftGlue
 import Singularity.Scheme.IdealComap
