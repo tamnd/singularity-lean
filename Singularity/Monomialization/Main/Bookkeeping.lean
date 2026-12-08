@@ -72,9 +72,9 @@ theorem fst_measure_lt_of_absVal_lt' {p : ℕ} (hp : 2 ≤ p)
   rw [fst_measure_of_absVal_lt hU'']
   omega
 
-/-- Lemma 17.3.1(c), bookkeeping for case T, for `κ` algebraically closed, with (H1): let `(a, 0)` be a Krasner pair for `(l, U)` and let the first measure entry of `(l, U, ψ)` be positive. Then `μ(l(a), U - a, ψ(Y + a)) < μ(l, U, ψ)`. That `(l(a), U - a)` is a state is Proposition 15.1.5(c), `IsState.adjoin_algebraic_sub`. -/
+/-- Lemma 17.3.1(c), bookkeeping for case T, for `κ` algebraically closed: let `(a, 0)` be a Krasner pair for `(l, U)` and let the first measure entry of `(l, U, ψ)` be positive. Then `μ(l(a), U - a, ψ(Y + a)) < μ(l, U, ψ)`. That `(l(a), U - a)` is a state is Proposition 15.1.5(c), `IsState.adjoin_algebraic_sub`. -/
 theorem IsKrasnerPair.measure_comp_X_add_C_lt [IsAlgClosed κ]
-    (hcl : HenselizationInClosure k κ) {p : ℕ} {a : HahnSeries ℝ κ}
+    {p : ℕ} {a : HahnSeries ℝ κ}
     (hK : IsKrasnerPair p l U a 0) (hn : 0 < (ofLex (measure l U ψ)).1) :
     measure (adjoinOne l a) (U - a)
         ((ψ.map (IntermediateField.inclusion (le_adjoinOne l a) : l →+* adjoinOne l a)).comp
@@ -99,6 +99,6 @@ theorem IsKrasnerPair.measure_comp_X_add_C_lt [IsAlgClosed κ]
     omega
   rw [fst_measure_of_absVal_lt (lt_of_le_of_ne hK.isState.absVal_le_one hU)] at heq hn
   have hpos : 0 < pot (adjoinOne l a) U ψa := by omega
-  exact rootDegreeSum_lt hcl hK.isSeparable.isIntegral.isAlgebraic hUa hK.mem_adjoin hpos
+  exact rootDegreeSum_lt hK.isSeparable.isIntegral.isAlgebraic hUa hK.mem_adjoin hpos
 
 end Singularity.Monomialization
