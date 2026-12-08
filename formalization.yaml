@@ -7599,6 +7599,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, uniqueness: the divisorial point w_E is the only point of the link centred at the generic point of E.'
+    - name: Singularity.ordExp
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: the function exp(-ord / c) on a discrete valuation ring, 0 at 0.'
+    - name: Singularity.ordExp_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: exp(-ord / c) is nonnegative.'
+    - name: Singularity.ordExp_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: exp(-ord / c) is at most 1.'
+    - name: Singularity.ordExp_le_of_addVal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: exp(-ord / c) is antitone in ord.'
+    - name: Singularity.ordExp_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: exp(-ord / c) is multiplicative, because ord is additive.'
+    - name: Singularity.ordExp_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: exp(-ord / c) satisfies the triangle inequality, because ord(a + b) is at least min(ord a, ord b).'
+    - name: Singularity.ordSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1: the multiplicative seminorm exp(-ord / c) of a discrete valuation ring, the seminorm of w_E at the generic point of E.'
+    - name: Singularity.ordSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: the value of exp(-ord / c).'
+    - name: Singularity.mem_maximalIdeal_pow_iff_le_addVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: in a discrete valuation ring, f lies in m^n if and only if ord(f) is at least n.'
+    - name: Singularity.ordSeminorm_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1: exp(-ord / c) is exp(-n / c) on m^n minus m^(n + 1).'
+    - name: Singularity.ordSeminorm_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: for c nonzero, exp(-ord / c) is smaller than 1 on the maximal ideal.'
+    - name: Singularity.seminormIdeal_ordSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, auxiliary: for c nonzero, exp(-ord / c) gives m^c the norm e^(-1).'
+    - name: Singularity.LinkPoint.exists_isDivisorialPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, existence: for a prime divisor E in V(pi) of W with generic point eta, where the local ring of W at eta is a discrete valuation ring and pi is nonzero at eta, exp(-ord_E / ord_E(pi)) is a point of the link of W centred at eta, the divisorial point w_E. The book takes ord_E(pi) to be a positive integer; here pi is asked to be nonzero at eta, and eta in V(pi) makes the order positive.'
+    - name: Singularity.LinkPoint.exists_isDivisorial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.6.1, existence on X: for a model p of (X, pi) and a prime divisor E in V(pi O_W) with generic point eta as above, the restriction of w_E is a divisorial point of L(X, pi) with reduction eta.'
     - name: Singularity.LinkPoint.tubeOver
       kind: definition
       status: proved

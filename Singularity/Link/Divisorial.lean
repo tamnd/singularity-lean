@@ -3,12 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.RegularLocalRing.Defs
+import Singularity.Algebra.Regular
 import Singularity.Link.BoundaryCentres
 
 /-!
 # Divisorial points and tube partitions
 
-This file formalizes Definitions 7.6.1 and 7.6.2 of Volume 10 and proves Theorem 7.6.3(2), (3) and Proposition 7.6.4. For Proposition 7.6.4(1), the inclusion `p⁻¹(V(π)) ⊆ red_W(L(X, π))` uses Proposition 7.3.6(4) for `W`, which is proved from the cited result A.1.16 (`Singularity.DominatingDVR`), so it carries that hypothesis.
+This file formalizes Definitions 7.6.1 and 7.6.2 of Volume 10, proves that the divisorial point `w_E` of Definition 7.6.1 exists and is unique, and proves Theorem 7.6.3(2), (3) and Proposition 7.6.4. For Proposition 7.6.4(1), the inclusion `p⁻¹(V(π)) ⊆ red_W(L(X, π))` uses Proposition 7.3.6(4) for `W`, which is proved from the cited result A.1.16 (`Singularity.DominatingDVR`), so it carries that hypothesis.
 
 A point `v` of the link of a model `W` is the divisorial point `w_E = exp(-ord_E / ord_E(π))` of the prime divisor `E` with generic point the centre of `v`, if the local ring `𝒪_{W,η_E}` is a discrete valuation ring and `v` is `exp(-ord_E / c)` on it with `c = ord_E(π)`. A point of `L(X, π)` is divisorial if it is the restriction of such a point for some model.
 
@@ -17,19 +18,22 @@ A model `p : W ⟶ X` acts on the link through the reduction map `red_W : L(X, �
 ## Formalization choices
 
 * Models are `Singularity.IsModel` (Definition 7.3.1).
-* A discrete valuation ring is a regular local ring of dimension `1`, and `ord_E(f)` is the largest `n` with `f ∈ 𝔪^n`. The condition on the seminorm is stated for `f ∈ 𝔪^n \ 𝔪^(n + 1)`; a nonzero element of a discrete valuation ring lies in exactly one such set, and `f = 0` has seminorm `0`.
+* A discrete valuation ring is a regular local ring of dimension `1`, and `ord_E(f)` is the largest `n` with `f ∈ 𝔪^n`. The prime divisor `E` is given by its generic point `η_E`. The book takes `ord_E(π)` to be a positive integer; here `π'` is asked to be nonzero at `η_E`, and `η_E ∈ V(π')` makes the order positive. The condition on the seminorm is stated for `f ∈ 𝔪^n \ 𝔪^(n + 1)`; a nonzero element of a discrete valuation ring lies in exactly one such set, and `f = 0` has seminorm `0`.
 * The tube of `y ∈ W` is the set of points of the link that lift to a point of `W^beth` centred at `y` (`LinkPoint.tubeOver`), as in Proposition 7.3.8 for models. For a model it is the fibre of the reduction map (`LinkPoint.mem_tubeOver_iff`).
 * The book proves `p⁻¹(V(π)) ⊆ red_W(L(X, π))` by applying Proposition 7.3.6(4) to the pair `(W, π 𝒪_W)`. The proof here needs less than a pair: `W` is reduced and locally Noetherian, and `p⁻¹(V(π))` has empty interior because the preimage of the complement of `V(π)` is dense. So `(X, π)` need not be a pair.
 
 ## Main definitions
 
 * `Singularity.LinkPoint.IsDivisorialPoint`, `Singularity.LinkPoint.IsDivisorial`: Definition 7.6.1.
+* `Singularity.ordSeminorm`: the seminorm `exp(-ord / c)` of a discrete valuation ring, the seminorm of `w_E` at the generic point of `E`.
 * `Singularity.LinkPoint.lift`: the lift of a point of `L(X, π)` to `L(W, π 𝒪_W)` for a model.
 * `Singularity.LinkPoint.reduction`, `Singularity.LinkPoint.tubeOver`, `Singularity.LinkPoint.tubePartition`: Definition 7.6.2.
 
 ## Main results
 
 * `Singularity.LinkPoint.IsDivisorialPoint.eq_of_centre_eq`: Definition 7.6.1, `w_E` is the only point of the link centred at `η_E`.
+* `Singularity.LinkPoint.exists_isDivisorialPoint`: Definition 7.6.1, `w_E` exists: for a prime divisor `E ⊆ V(π')` of `W` with generic point `η_E`, where `𝒪_{W,η_E}` is a discrete valuation ring and `π'` is nonzero, `exp(-ord_E / ord_E(π'))` is a point of `L(W, π')` centred at `η_E`.
+* `Singularity.LinkPoint.exists_isDivisorial`: Definition 7.6.1 on `X`: for a model `p : W ⟶ X`, the restriction of `w_E` is a divisorial point of `L(X, π)` with reduction `η_E`.
 * `Singularity.LinkPoint.mem_tubeOver_iff`: the tube of `y` is the fibre of `red_W` over `y`.
 * `Singularity.LinkPoint.reduction_eq_apply_reduction`: Definition 7.6.2, `red_W = q ∘ red_W'` for a morphism `q : W' ⟶ W` of models over `X`.
 * `Singularity.LinkPoint.apply_reduction`: Theorem 7.6.3(2), `p(red_W(w)) = red_X(w)` for every model.
@@ -138,6 +142,118 @@ theorem seminorm_ext_of_mem_pow {s' : MulRingSeminorm R}
 
 end RegularLocalRing
 
+section DiscreteValuationRing
+
+open IsDiscreteValuationRing
+
+variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (c : ℕ)
+
+open scoped Classical in
+/-- The function `exp(-ord / c)` on a discrete valuation ring, where `ord` is the valuation
+`IsDiscreteValuationRing.addVal`. It is `0` at `0`. -/
+noncomputable def ordExp (f : R) : ℝ :=
+  if f = 0 then 0 else Real.exp (-((addVal R f).toNat / c))
+
+variable {R c}
+
+theorem ordExp_nonneg (f : R) : 0 ≤ ordExp R c f := by
+  unfold ordExp
+  split_ifs
+  exacts [le_rfl, (Real.exp_pos _).le]
+
+theorem ordExp_le_one (f : R) : ordExp R c f ≤ 1 := by
+  unfold ordExp
+  split_ifs
+  · exact zero_le_one
+  · exact Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
+
+/-- `exp(-ord / c)` is antitone in `ord`. -/
+theorem ordExp_le_of_addVal_le {a b : R} (h : addVal R a ≤ addVal R b) :
+    ordExp R c b ≤ ordExp R c a := by
+  by_cases hb : b = 0
+  · rw [ordExp, ite_eq_left hb]
+    exact ordExp_nonneg a
+  have ha : a ≠ 0 := by
+    rintro rfl
+    rw [addVal_zero, top_le_iff, addVal_eq_top_iff] at h
+    exact hb h
+  rw [ordExp, ordExp, ite_eq_right hb, ite_eq_right ha, Real.exp_le_exp, neg_le_neg_iff]
+  have := ENat.toNat_le_toNat h (addVal_eq_top_iff.not.mpr hb)
+  gcongr
+
+theorem ordExp_mul (a b : R) : ordExp R c (a * b) = ordExp R c a * ordExp R c b := by
+  by_cases ha : a = 0
+  · simp [ordExp, ha]
+  by_cases hb : b = 0
+  · simp [ordExp, hb]
+  rw [ordExp, ordExp, ordExp, ite_eq_right (mul_ne_zero ha hb), ite_eq_right ha, ite_eq_right hb, ← Real.exp_add,
+    addVal_mul, ENat.toNat_add (addVal_eq_top_iff.not.mpr ha) (addVal_eq_top_iff.not.mpr hb)]
+  congr 1
+  push_cast
+  ring
+
+theorem ordExp_add_le (a b : R) : ordExp R c (a + b) ≤ ordExp R c a + ordExp R c b := by
+  rcases min_le_iff.mp (addVal_add (a := a) (b := b)) with h | h
+  · exact (ordExp_le_of_addVal_le h).trans (le_add_of_nonneg_right (ordExp_nonneg b))
+  · exact (ordExp_le_of_addVal_le h).trans (le_add_of_nonneg_left (ordExp_nonneg a))
+
+variable (R c) in
+/-- Definition 7.6.1 of Volume 10: the multiplicative seminorm `exp(-ord / c)` of a discrete
+valuation ring. -/
+noncomputable def ordSeminorm : MulRingSeminorm R where
+  toFun := ordExp R c
+  map_zero' := ite_eq_left rfl
+  add_le' := ordExp_add_le
+  neg' a := by rw [ordExp, ordExp, neg_eq_zero, AddValuation.map_neg]
+  map_one' := by simp [ordExp]
+  map_mul' := ordExp_mul
+
+theorem ordSeminorm_apply (f : R) : ordSeminorm R c f = ordExp R c f :=
+  rfl
+
+/-- In a discrete valuation ring, `f ∈ 𝔪^n` if and only if `ord(f) ≥ n`. -/
+theorem mem_maximalIdeal_pow_iff_le_addVal {f : R} (n : ℕ) :
+    f ∈ maximalIdeal R ^ n ↔ (n : ℕ∞) ≤ addVal R f := by
+  obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
+  rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← addVal_le_iff_dvd,
+    addVal_pow, addVal_uniformizer hϖ, nsmul_one]
+
+/-- On `𝔪^n \ 𝔪^(n + 1)` the seminorm `exp(-ord / c)` is `exp(-n / c)`. -/
+theorem ordSeminorm_of_mem_pow {f : R} {n : ℕ} (hf : f ∈ maximalIdeal R ^ n)
+    (hf' : f ∉ maximalIdeal R ^ (n + 1)) : ordSeminorm R c f = Real.exp (-(n / c)) := by
+  have hf0 : f ≠ 0 := by
+    rintro rfl
+    exact hf' (zero_mem _)
+  rw [mem_maximalIdeal_pow_iff_le_addVal] at hf hf'
+  have hle : addVal R f ≤ n := by
+    push_cast at hf'
+    exact (ENat.lt_add_one_iff (ENat.natCast_ne_top n)).mp (not_le.mp hf')
+  rw [ordSeminorm_apply, ordExp, ite_eq_right hf0, le_antisymm hle hf, ENat.toNat_natCast]
+
+/-- For `c ≠ 0` the seminorm `exp(-ord / c)` is smaller than `1` on the maximal ideal. -/
+theorem ordSeminorm_lt_one (hc : c ≠ 0) {f : R} (hf : f ∈ maximalIdeal R) :
+    ordSeminorm R c f < 1 := by
+  rw [ordSeminorm_apply, ordExp]
+  split_ifs with hf0
+  · exact zero_lt_one
+  rw [← pow_one (maximalIdeal R), mem_maximalIdeal_pow_iff_le_addVal] at hf
+  have h1 := ENat.toNat_le_toNat hf (addVal_eq_top_iff.not.mpr hf0)
+  rw [ENat.toNat_natCast] at h1
+  refine Real.exp_lt_one_iff.mpr (neg_neg_iff_pos.mpr (div_pos ?_ ?_))
+  · exact_mod_cast h1
+  · exact_mod_cast Nat.pos_of_ne_zero hc
+
+/-- For `c ≠ 0` the seminorm `exp(-ord / c)` gives `𝔪^c` the norm `e⁻¹`. -/
+theorem seminormIdeal_ordSeminorm (hc : c ≠ 0) :
+    seminormIdeal (ordSeminorm R c) (maximalIdeal R ^ c) = Real.exp (-1) := by
+  obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
+  rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow, ← Finset.coe_singleton,
+    seminormIdeal_span ordExp_le_one _ (Finset.singleton_nonempty _), Finset.sup'_singleton,
+    ordSeminorm_apply, ordExp, ite_eq_right (pow_ne_zero _ hϖ.ne_zero), addVal_pow,
+    addVal_uniformizer hϖ, nsmul_one, ENat.toNat_natCast, div_self (by exact_mod_cast hc)]
+
+end DiscreteValuationRing
+
 namespace LinkPoint
 
 variable {X W : Scheme.{u}} {π : X.IdealSheafData}
@@ -171,6 +287,31 @@ theorem IsDivisorialPoint.eq_of_centre_eq {π' : W.IdealSheafData} {v v' : LinkP
     (seminorm_eq_exp_of_mem_pow hdim hs1' hb'' h h').trans (hf f n h h').symm
   rfl
 
+/-- Definition 7.6.1 of Volume 10, existence: the divisorial point `w_E` of a prime divisor `E`
+of `W` in `V(π')`. Let `η` be the generic point of `E`, so that `R = 𝒪_{W,η}` is a discrete
+valuation ring, a regular local ring of dimension `1`, and let `π'` be nonzero at `η`. Then
+`π'_η = 𝔪^c` with `c = ord_E(π') ≥ 1`, and `exp(-ord_E / c)` is a point of the link centred at
+`η` (`Singularity.ordSeminorm`). By `Singularity.LinkPoint.IsDivisorialPoint.eq_of_centre_eq` it
+is the only point of the link centred at `η`. -/
+theorem exists_isDivisorialPoint {π' : W.IdealSheafData} {η : W}
+    [IsRegularLocalRing (W.presheaf.stalk η)] (hdim : ringKrullDim (W.presheaf.stalk η) = 1)
+    (hη : η ∈ π'.support) (hπ : stalkIdeal π' η ≠ ⊥) :
+    ∃ v : LinkPoint W π', v.centre = η ∧ v.IsDivisorialPoint := by
+  have := Algebra.isDomain_of_isRegularLocalRing (W.presheaf.stalk η)
+  have := (Algebra.isRegularLocalRing_iff_isDiscreteValuationRing hdim).mp inferInstance
+  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (W.presheaf.stalk η)
+  obtain ⟨c, hc⟩ := IsDiscreteValuationRing.ideal_eq_span_pow_irreducible hπ hϖ
+  rw [← Ideal.span_singleton_pow, ← hϖ.maximalIdeal_eq] at hc
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [pow_zero, Ideal.one_eq_top] at hc
+    exact (maximalIdeal.isMaximal _).ne_top (top_le_iff.mp (hc ▸ stalkIdeal_le_maximalIdeal hη))
+  refine ⟨⟨⟨η, ordSeminorm _ c, ordExp_le_one, fun f hf => ordSeminorm_lt_one hc0 hf⟩, ?_⟩, rfl,
+    inferInstance, hdim, c, hc, fun f n h h' => ordSeminorm_of_mem_pow h h'⟩
+  change seminormIdeal (ordSeminorm _ c) (stalkIdeal π' η) = Real.exp (-1)
+  rw [hc]
+  exact seminormIdeal_ordSeminorm hc0
+
 variable (p : W ⟶ X)
 
 /-- Definition 7.6.2: the tube of the point `y` of `W` in `L(X, π)`, the set of points that lift to a point of `W^beth` centred at `y`. -/
@@ -200,6 +341,17 @@ noncomputable def reduction (w : LinkPoint X π) : W :=
 /-- The reduction of the restriction of a point `v` of `L(W, π 𝒪_W)` is the centre of `v`. -/
 theorem reduction_comap (v : LinkPoint W (π.comap p)) : reduction hp (comap p v) = v.centre := by
   rw [reduction, ← Equiv.ofBijective_apply _ hp.comap_bijective, Equiv.symm_apply_apply]
+
+/-- Definition 7.6.1 of Volume 10, existence on `X`: for a model `p : W ⟶ X` of `(X, π)` and a
+prime divisor `E ⊆ V(π 𝒪_W)` of `W` with generic point `η`, at which `𝒪_{W,η}` is a discrete
+valuation ring and `π 𝒪_W` is nonzero, the restriction of `w_E` to `L(X, π)` is a divisorial point
+with reduction `η` (`Singularity.LinkPoint.exists_isDivisorialPoint`). -/
+theorem exists_isDivisorial {η : W} [IsRegularLocalRing (W.presheaf.stalk η)]
+    (hdim : ringKrullDim (W.presheaf.stalk η) = 1) (hη : η ∈ (π.comap p).support)
+    (hπ : stalkIdeal (π.comap p) η ≠ ⊥) :
+    ∃ w : LinkPoint X π, w.IsDivisorial ∧ reduction hp w = η := by
+  obtain ⟨v, hv, hdv⟩ := exists_isDivisorialPoint hdim hη hπ
+  exact ⟨comap p v, ⟨W, p, hp, v, rfl, hdv⟩, (reduction_comap hp v).trans hv⟩
 
 /-- The lift of a point of `L(X, π)` to `L(W, π 𝒪_W)` for a model `p : W ⟶ X` (Theorem 7.3.5). -/
 noncomputable def lift (w : LinkPoint X π) : LinkPoint W (π.comap p) :=
