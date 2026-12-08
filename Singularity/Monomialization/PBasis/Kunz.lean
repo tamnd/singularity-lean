@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Kaehler.Basic
 import Singularity.Monomialization.PBasis.Basic
