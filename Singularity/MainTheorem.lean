@@ -16,6 +16,7 @@ import Singularity.MainTheorem.Questions
 import Singularity.MainTheorem.SmallDim
 import Singularity.MainTheorem.SmallDimTwo
 import Singularity.MainTheorem.SmallDimTwoLM
+import Singularity.MainTheorem.SmallDimTwoOmega
 import Singularity.MainTheorem.SmallDimTwoRatRank
 import Singularity.MainTheorem.TerminalPairLowDim
 
@@ -48,6 +49,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
 * `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the book's form with `rr(V)` parameters, for every field `k`, from the same cited theorems.
 * `exists_isRegularScheme_affineModel`, `exists_unitsMulZPowers_of_isRegularScheme`: Steps 2 to 6 of the proof of Proposition 22.3.4, a regular affine model in `V` and a model over it whose local ring at the center has a parameter `z` making a finite set units times powers of `z`, with denominators of the same form.
+* `lmInDim_two`: Proposition 22.3.4, `LM_2(Ω)` over perfect fields, from [Lip78], [CJS20, Theorem 0.3] and Theorem 13.4.5, given Theorems 13.4.3 and 13.3.7.
 * `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14, Statements `T_2` and `T_3` from Propositions 17.2.12 and 17.2.13 and the cited resolution theorems.
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
