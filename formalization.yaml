@@ -63408,6 +63408,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: when the distance is attained, the first measure entry drops for every new state with potential at most m and |U| < 1. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.insideExchangedField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(b) of the handbook, the exchanged field l_i = k(z_j : j not i)(T) in direction i.'
+    - name: Singularity.Monomialization.adjoin_insert_insideExchangedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(b) of the handbook: l_i(z_i) = F(U) when F = k(z), for T = (U - c) / b with c, b in F and b nonzero.'
+    - name: Singularity.Monomialization.exchangeVar
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook, the substitution z_i to Y, z_j to z_j for j not i and T to T into l_i[Y].'
+    - name: Singularity.Monomialization.exchangePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook, the exchange polynomial Phi_i(Y) = N(z_1, ..., Y, ..., z_d, T) in l_i[Y].'
+    - name: Singularity.Monomialization.aeval_exchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook: Phi_i(z_i) = N(z, T).'
+    - name: Singularity.Monomialization.exists_aeval_eq_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook: a polynomial over k(z) is N(z, T) / D(z) with N in k[z, T], D in k[z] and D(z) nonzero.'
+    - name: Singularity.Monomialization.exists_eval_add_mul_eq_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook: psi(c + bT) = N(z, T) / D(z) for psi over F = k(z) and c, b in F.'
+    - name: Singularity.Monomialization.eval_eq_aeval_exchangePoly_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(c) of the handbook: psi(U) = Phi_i(z_i) / D(z).'
+    - name: Singularity.Monomialization.exchangeNumerator
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(d) of the handbook, the numerator A - T^q B over l_i of the normalized approximant minus T^q, with z_i replaced by Y.'
+    - name: Singularity.Monomialization.IsExchangePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(d) of the handbook, an exchange point: a zero w_0 of the numerator with the absolute value of z_i - w_0 as small as possible.'
+    - name: Singularity.Monomialization.exists_isExchangePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(d) of the handbook: over an algebraically closed Omega an exchange point exists when the numerator is not constant.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved

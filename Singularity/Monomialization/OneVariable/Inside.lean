@@ -41,7 +41,7 @@ Proposition 16.6.3 is proved from the count `pot(F, U, ψ) = q m`, which is Coro
 
 ## What is not proved
 
-Definition 16.6.2(b) to (d), the exchanged field, the exchange polynomial and the exchange point for `F = k(z)`, and the checks on them are not formalized. Example 16.6.5 and Remark 16.6.6 are not formalized. Statement X (Statement 16.6.4) is `StatementX` of `Statements/StatementX.lean`, an open statement that stays a hypothesis, and the seven claims after it are open or only outlined in the book.
+Definition 16.6.2(b) to (d), the exchanged field, the exchange polynomial and the exchange point for `F = k(z)`, are in `OneVariable/Exchange.lean`; the checks on them that need transcendence degrees are not formalized. Example 16.6.5 and Remark 16.6.6 are not formalized. Statement X (Statement 16.6.4) is `StatementX` of `Statements/StatementX.lean`, an open statement that stays a hypothesis, and the seven claims after it are open or only outlined in the book.
 -/
 
 open NNReal Polynomial
