@@ -59304,10 +59304,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook: for t_1, ..., t_d algebraically independent over the F-finite field k and K separable algebraic over k(t), pdeg K = d + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.pDegree_adjoin_eq_card_add
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook: for t_1, ..., t_d algebraically independent over the F-finite field k, pdeg k(t) = d + pdeg k.'
     - name: Singularity.pDegree_eq_card_add_of_isTranscendenceBasis
       kind: theorem
       status: proved
@@ -59356,10 +59352,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook: for L/M algebraic and M F-finite, pdeg L is at most pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.pDegree_le_trdeg_add
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4 of the handbook, used for Proposition 16.4.3: for k F-finite and L/k of finite transcendence degree, pdeg L is at most trdeg_k L + pdeg k.'
     - name: Singularity.pDegree_eq_ringKrullDim_add
       kind: theorem
       status: proved

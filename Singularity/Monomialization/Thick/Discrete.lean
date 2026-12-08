@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Abhyankar.Inequality
 import Singularity.Monomialization.Abhyankar.ResidueField
 import Singularity.Monomialization.Chart.Gauss
-import Singularity.Monomialization.PBasis.DegreeCount
+import Singularity.Flows.Known.FrobeniusDefect
 import Singularity.Monomialization.Thick.Completion
 
 /-!
@@ -136,7 +136,7 @@ theorem exists_isPBasis_residueField [Fact p.Prime] [CharP k p] [PerfectField k]
     charP_of_injective_algebraMap (algebraMap k (residueField L)).injective p
   have hk : IsFFiniteField k p := isFFiniteField_of_perfectRing k p
   have hk0 : pDegree k p = 0 := pDegree_eq_zero_iff.2 inferInstance
-  have hle := pDegree_le_trdeg_add (L := residueField L) hk
+  have hle := pDegree_le_trdeg_add (κ := residueField L) hk
     (residueTrdeg_eq_trdeg (L := L) ▸ (ratRank_add_residueTrdeg_le hL).2.1)
   rw [hk0, add_zero, ← residueTrdeg_eq_trdeg] at hle
   obtain ⟨T, hT⟩ := isFFiniteField_iff_hasPBasis.1
