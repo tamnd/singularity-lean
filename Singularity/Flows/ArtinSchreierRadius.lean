@@ -8,12 +8,13 @@ import Singularity.Flows.GroupLaw
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
 import Singularity.Monomialization.PBasis.Degree
+import Singularity.Monomialization.Valuation.Kaplansky
 import Singularity.Valuation.Temkin.ArtinSchreierRamified
 
 /-!
 # Artin-Schreier lifts of exact translations
 
-This file proves parts (a) and (b) of Proposition 19.3.1 of Volume 10 and the first criterion of (c). Let `K` be a field of characteristic `p` with a rank one valuation `v`, written multiplicatively as an absolute value, let `θ` be a Hasse-Schmidt map of `K` and let `L = K[Z]/(Z^p - Z - h)` with `Z^p - Z - h` irreducible, `z` the class of `Z`. Let `w` be a valuation of `L` extending `v`. Assume `θ(h) = h - λ t + λ^p t^p` with `λ ∈ K`, so that the extension `Θ` of `θ` to `L` of Proposition 18.5.4 sends `z` to `z + λ t`, and that the powers of `z` are orthogonal:
+This file proves Proposition 19.3.1 of Volume 10. Let `K` be a field of characteristic `p` with a rank one valuation `v`, written multiplicatively as an absolute value, let `θ` be a Hasse-Schmidt map of `K` and let `L = K[Z]/(Z^p - Z - h)` with `Z^p - Z - h` irreducible, `z` the class of `Z`. Let `w` be a valuation of `L` extending `v`. Assume `θ(h) = h - λ t + λ^p t^p` with `λ ∈ K`, so that the extension `Θ` of `θ` to `L` of Proposition 18.5.4 sends `z` to `z + λ t`, and that the powers of `z` are orthogonal:
 
   `|∑_{j < p} g_j z^j| = max_j |g_j| |z|^j` for all `g_0, ..., g_{p-1} ∈ K`.
 
@@ -21,11 +22,11 @@ Then:
 
 * (a) if `λ ≠ 0`, the radius of `Θ` is `min(r(θ), |z| / |λ|)`;
 * (b) for `Λ > 0` with `|λ| Λ < |z|`, conditions (F1), (F3), (F4) and (F5) at `Λ` pass from `θ` to `Θ`. If in addition `θ(λ) = λ` and `θ` satisfies (F2) at `Λ` with the constant `c₀`, then so does `Θ`, with the same `c₀`; and if `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative. In particular, if `θ` is an approximate additive flow of radius `Λ` and `θ(λ) = λ`, then so is `Θ`.
-* (c) if `|h| > 1` and `|h|` is not the `p`-th power of a value of `K`, the powers of `z` are orthogonal and `|z|^p = |h|`.
+* (c) if `|h| > 1` and `|h|` is not the `p`-th power of a value of `K`, the powers of `z` are orthogonal and `|z|^p = |h|`. If `|h| ≤ 1` and the reduction `Z^p - Z - h̄` has no root in the residue field `κ_v`, the powers of `z` are orthogonal and `|z| = 1`. The orthogonality fails if `e(w/v) = f(w/v) = 1`.
 
-The other two statements of (c), for `|h| ≤ 1` and for `e(w/v) = f(w/v) = 1`, are not in this file. The orthogonality is the hypothesis (19.3.1) of the book, nothing stronger; it is the defectless case, since by (c) it fails when `e(w/v) = f(w/v) = 1`.
+The orthogonality is the hypothesis (19.3.1) of the book, nothing stronger; by (c) it fails in the immediate case `e(w/v) = f(w/v) = 1`.
 
-The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and `Θ(G) = ∑_j θ(g_j) (z + λ t)^j`. At a radius `Λ` with `|λ| Λ ≤ |z|`, each coefficient of `t^n` in `z + λ t` has size at most `|z| Λ^{-n}`, so each coefficient of `t^m` in a term has size at most `|g_j| |z|^j Λ^{-m}`, and the orthogonality says the largest of the numbers `|g_j| |z|^j` is `|G|`. The bounds are kept coefficientwise, through the ultrametric inequality: if `|F_n| Λ^n ≤ c` and `|F'_n| Λ^n ≤ c'` for all `n`, then `|(F F')_n| Λ^n ≤ c c'`, with strict inequality for `n ≥ 1` when both bounds are strict for `n ≥ 1`. For (F4), a series whose terms `|F_n| Λ^n` tend to `0` keeps this property after multiplication by a polynomial. For (F2) and iterativity, the two ring maps `Θ^{(s)} Θ^{(t)}` and `Θ^{(s + t)}` from `L` to `L[[s, t]]` both send `z` to `z + λ (s + t)` because `θ(λ) = λ`. So their difference at `G` is `∑_j D(g_j) (z + λ (s + t))^j`, where `D(g_j)` is their difference at `g_j ∈ K`, and the same coefficientwise bounds, now in two variables with the weight `Λ^{l + m}` on `s^l t^m`, give (F2) with the same `c₀`. For (F5), `L / K` is separable, so a `p`-basis of `K` is one of `L` (Lemma 3.2.6), and `Θ` agrees with `θ` on it.
+The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and `Θ(G) = ∑_j θ(g_j) (z + λ t)^j`. At a radius `Λ` with `|λ| Λ ≤ |z|`, each coefficient of `t^n` in `z + λ t` has size at most `|z| Λ^{-n}`, so each coefficient of `t^m` in a term has size at most `|g_j| |z|^j Λ^{-m}`, and the orthogonality says the largest of the numbers `|g_j| |z|^j` is `|G|`. The bounds are kept coefficientwise, through the ultrametric inequality: if `|F_n| Λ^n ≤ c` and `|F'_n| Λ^n ≤ c'` for all `n`, then `|(F F')_n| Λ^n ≤ c c'`, with strict inequality for `n ≥ 1` when both bounds are strict for `n ≥ 1`. For (F4), a series whose terms `|F_n| Λ^n` tend to `0` keeps this property after multiplication by a polynomial. For (F2) and iterativity, the two ring maps `Θ^{(s)} Θ^{(t)}` and `Θ^{(s + t)}` from `L` to `L[[s, t]]` both send `z` to `z + λ (s + t)` because `θ(λ) = λ`. So their difference at `G` is `∑_j D(g_j) (z + λ (s + t))^j`, where `D(g_j)` is their difference at `g_j ∈ K`, and the same coefficientwise bounds, now in two variables with the weight `Λ^{l + m}` on `s^l t^m`, give (F2) with the same `c₀`. For (F5), `L / K` is separable, so a `p`-basis of `K` is one of `L` (Lemma 3.2.6), and `Θ` agrees with `θ` on it. For the second criterion of (c), a polynomial of degree less than `p` over `κ_v` is coprime to the irreducible reduction `Z^p - Z - h̄`, so the residues of `1, z, ..., z^{p-1}` are linearly independent over `κ_v`. For the last statement, `e = 1` gives `c ∈ K` with `|z| = |c|`, `f = 1` gives `d ∈ K` with `|z / c - d| < 1`, and then `|z - c d| < |z|` contradicts the orthogonality.
 
 ## Main results
 
@@ -38,6 +39,8 @@ The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and 
 * `Singularity.HasseSchmidtMap.isIterative_artinSchreierExtend`: Proposition 19.3.1(b), `Θ` is iterative if `θ` is and `θ(λ) = λ`.
 * `Singularity.HasseSchmidtMap.isApproximateAdditiveFlow_artinSchreierExtend`: Proposition 19.3.1(b), an approximate additive flow with `θ(λ) = λ` lifts to one.
 * `Singularity.HasseSchmidtMap.orthogonal_of_one_lt`: Proposition 19.3.1(c), the first criterion for the orthogonality.
+* `Singularity.HasseSchmidtMap.orthogonal_of_le_one`: Proposition 19.3.1(c), the second criterion for the orthogonality.
+* `Singularity.HasseSchmidtMap.not_orthogonal_of_isImmediate`: Proposition 19.3.1(c), the orthogonality fails if `e(w/v) = f(w/v) = 1`.
 -/
 
 open PowerSeries NNReal ENNReal Filter Topology
@@ -554,6 +557,175 @@ theorem orthogonal_of_one_lt (hw : ∀ g, w (ι g) = v g) (hh : 1 < v h)
     · exact Finset.le_sup (f := fun i : Fin p => v (g i) * w z ^ (i : ℕ))
         (Finset.mem_univ ⟨j, Finset.mem_range.1 hj⟩)
   · rw [valuation_pow_eq_of_artinSchreier hp.out.two_le hz hf, AdjoinRoot.algebraMap_eq, hw]
+
+omit hp [CharP K p] in
+/-- If `|z| ≤ 1`, a polynomial over the valuation ring of `v` has a value at `z` at most `1`, and less than `1` if all its coefficients are. -/
+private theorem valuation_eval₂_root_le (hw : ∀ g, w (ι g) = v g) (hz : w z ≤ 1)
+    (F : Polynomial v.valuationSubring) :
+    w (F.eval₂ (RingHom.comp ι v.valuationSubring.subtype) z) ≤ 1 := by
+  rw [Polynomial.eval₂_eq_sum_range, ← mul_one (w _)]
+  refine map_sum_mul_le w fun i _ => ?_
+  rw [map_mul, map_pow, mul_one]
+  exact mul_le_one' (by exact (hw _).trans_le (F.coeff i).2) (pow_le_one₀ zero_le hz)
+
+omit hp [CharP K p] in
+/-- If `|z| ≤ 1` and all coefficients of a polynomial over the valuation ring of `v` have value less than `1`, so does its value at `z`. -/
+private theorem valuation_eval₂_root_lt (hw : ∀ g, w (ι g) = v g) (hz : w z ≤ 1)
+    (F : Polynomial v.valuationSubring) (hF : ∀ i, v (F.coeff i) < 1) :
+    w (F.eval₂ (RingHom.comp ι v.valuationSubring.subtype) z) < 1 := by
+  rw [Polynomial.eval₂_eq_sum_range, ← mul_one (w _)]
+  refine map_sum_mul_lt w one_pos fun i _ => ?_
+  rw [map_mul, map_pow, mul_one]
+  exact mul_lt_one_of_lt_of_le (by exact (hw _).trans_lt (hF i)) (pow_le_one₀ zero_le hz)
+
+/-- **Proposition 19.3.1(c)**, the second criterion: if `|h| ≤ 1` and the reduction `Z^p - Z - h̄` has no root in the residue field `κ_v`, then the powers of `z` are orthogonal and `|z| = 1`. A nonzero polynomial of degree less than `p` over `κ_v` is coprime to the irreducible `Z^p - Z - h̄`, so the residues of `1, z, ..., z^{p-1}` are linearly independent over `κ_v`. -/
+theorem orthogonal_of_le_one (hw : ∀ g, w (ι g) = v g) (hh : v h ≤ 1)
+    (hroot : ∀ x : IsLocalRing.ResidueField v.valuationSubring,
+      x ^ p - x - IsLocalRing.residue v.valuationSubring ⟨h, hh⟩ ≠ 0) :
+    (∀ g : ℕ → K, w (∑ j ∈ Finset.range p, ι (g j) * z ^ j) =
+      (Finset.range p).sup fun j => v (g j) * w z ^ j) ∧ w z = 1 := by
+  have hz : z ^ p - z - ι h = 0 := root_pow_sub_root_artinSchreierPoly p h
+  have hzh : w (z ^ p - z) = v h := by rw [sub_eq_zero.1 hz, hw]
+  have hp0 := hp.out.ne_zero
+  have hwz : w z = 1 := by
+    rcases lt_trichotomy (w z) 1 with hlt | heq | hgt
+    · have hvh : w (z ^ p - z) < 1 := (w.map_sub _ _).trans_lt
+        (max_lt (by rw [map_pow]; exact pow_lt_one₀ zero_le hlt hp0) hlt)
+      rw [hzh] at hvh
+      refine absurd ?_ (hroot 0)
+      rw [zero_pow hp0, sub_zero, zero_sub, neg_eq_zero, IsLocalRing.residue_eq_zero_iff,
+        Valuation.mem_maximalIdeal_iff]
+      exact hvh
+    · exact heq
+    · have h1 : w (z ^ p) ≤ max (v h) (w z) := by
+        rw [← hzh]
+        simpa using w.map_add (z ^ p - z) z
+      rw [map_pow] at h1
+      exact absurd h1 (not_le.2 (max_lt (hh.trans_lt (one_lt_pow₀ hgt hp0))
+        (lt_self_pow₀ hgt hp.out.one_lt)))
+  have : CharP (IsLocalRing.ResidueField v.valuationSubring) p := by
+    refine (CharP.charP_iff_prime_eq_zero hp.out).2 ?_
+    rw [← map_natCast (IsLocalRing.residue v.valuationSubring) p,
+      show (p : v.valuationSubring) = 0 from Subtype.ext (by simp), map_zero]
+  -- If all `|d_j| ≤ 1` and `|∑_j d_j z^j| < 1`, then all `|d_j| < 1`: the residues of `1, ..., z^{p-1}` are independent.
+  have hcore (d : Fin p → K) (hd : ∀ j, v (d j) ≤ 1)
+      (hS : w (∑ j, ι (d j) * z ^ (j : ℕ)) < 1) (k : Fin p) : v (d k) < 1 := by
+    by_contra hdk
+    let P : Polynomial v.valuationSubring :=
+      ∑ j, Polynomial.C (⟨d j, hd j⟩ : v.valuationSubring) * Polynomial.X ^ (j : ℕ)
+    let Q : Polynomial v.valuationSubring := artinSchreierPoly p ⟨h, hh⟩
+    have hQmap : Q.map (IsLocalRing.residue v.valuationSubring) =
+        artinSchreierPoly p (IsLocalRing.residue v.valuationSubring ⟨h, hh⟩) :=
+      map_artinSchreierPoly _ p _
+    have hdeg : (P.map (IsLocalRing.residue v.valuationSubring)).degree <
+        (artinSchreierPoly p (IsLocalRing.residue v.valuationSubring ⟨h, hh⟩)).degree := by
+      rw [Polynomial.degree_eq_natDegree (artinSchreierPoly_monic p _).ne_zero,
+        artinSchreierPoly_natDegree]
+      exact Polynomial.degree_map_le.trans_lt (Polynomial.degree_sum_fin_lt _)
+    have hk0 : IsLocalRing.residue v.valuationSubring ⟨d k, hd k⟩ ≠ 0 := by
+      rw [Ne, IsLocalRing.residue_eq_zero_iff, Valuation.mem_maximalIdeal_iff]
+      exact hdk
+    obtain ⟨a, b, hab⟩ := ((artinSchreierPoly_irreducible p hroot).coprime_iff_not_dvd).2
+      fun hdvd => hk0 (by
+        have := congrArg (Polynomial.coeff · (k : ℕ))
+          (Polynomial.eq_zero_of_dvd_of_degree_lt hdvd hdeg)
+        simpa [P, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Fin.val_inj] using this)
+    obtain ⟨A, rfl⟩ := Polynomial.map_surjective _ IsLocalRing.residue_surjective a
+    obtain ⟨B, rfl⟩ := Polynomial.map_surjective _ IsLocalRing.residue_surjective b
+    have hR (i : ℕ) : v ((A * Q + B * P - 1).coeff i) < 1 := by
+      have h0 : (A * Q + B * P - 1).map (IsLocalRing.residue v.valuationSubring) = 0 := by
+        rw [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_mul,
+          Polynomial.map_one, hQmap, hab, sub_self]
+      have := congrArg (Polynomial.coeff · i) h0
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
+      rwa [IsLocalRing.residue_eq_zero_iff, Valuation.mem_maximalIdeal_iff] at this
+    have hRz : (A * Q + B * P - 1).eval₂ (RingHom.comp ι v.valuationSubring.subtype) z =
+        B.eval₂ (RingHom.comp ι v.valuationSubring.subtype) z * ∑ j, ι (d j) * z ^ (j : ℕ) - 1 := by
+      have hQz : Q.eval₂ (RingHom.comp ι v.valuationSubring.subtype) z = 0 := by
+        show (artinSchreierPoly p (⟨h, hh⟩ : v.valuationSubring)).eval₂ _ z = 0
+        rw [← Polynomial.eval_map, map_artinSchreierPoly, eval_artinSchreierPoly]
+        exact hz
+      have hPz : P.eval₂ (RingHom.comp ι v.valuationSubring.subtype) z = ∑ j, ι (d j) * z ^ (j : ℕ) := by
+        simp [P, Polynomial.eval₂_finsetSum]
+      rw [Polynomial.eval₂_sub, Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_mul,
+        Polynomial.eval₂_one, hQz, hPz, mul_zero, zero_add]
+    have hlt := (w.map_sub _ _).trans_lt (max_lt (by
+        rw [map_mul]
+        exact (mul_le_of_le_one_left zero_le (valuation_eval₂_root_le hw hwz.le B)).trans_lt hS)
+      (valuation_eval₂_root_lt hw hwz.le _ hR))
+    rw [hRz, _root_.sub_sub_cancel, map_one] at hlt
+    exact lt_irrefl _ hlt
+  refine ⟨fun g => ?_, hwz⟩
+  simp only [hwz, one_pow, mul_one]
+  obtain ⟨k, hk, hmax⟩ := Finset.exists_max_image (Finset.range p) (fun j => v (g j))
+    ⟨0, Finset.mem_range.2 hp.out.pos⟩
+  rw [le_antisymm (Finset.sup_le hmax) (Finset.le_sup (f := fun j => v (g j)) hk),
+    ← Fin.sum_univ_eq_sum_range (fun j => ι (g j) * z ^ j)]
+  rcases eq_or_ne (g k) 0 with hg | hg
+  · have h0 (j : Fin p) : g j = 0 := by
+      simpa [hg] using hmax j (Finset.mem_range.2 j.2)
+    simp [h0, hg]
+  have hd (j : Fin p) : v (g j / g k) ≤ 1 := by
+    rw [map_div₀, div_le_one₀ (v.pos_iff.2 hg)]
+    exact hmax j (Finset.mem_range.2 j.2)
+  have hsum : ∑ j : Fin p, ι (g j) * z ^ (j : ℕ) =
+      ι (g k) * ∑ j : Fin p, ι (g j / g k) * z ^ (j : ℕ) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← mul_assoc, ← map_mul, mul_div_cancel₀ _ hg]
+  have hone : w (∑ j : Fin p, ι (g j / g k) * z ^ (j : ℕ)) = 1 := by
+    refine le_antisymm (w.map_sum_le fun j _ => ?_) (not_lt.1 fun hlt => ?_)
+    · rw [map_mul, map_pow, hwz, one_pow, mul_one, hw]
+      exact hd j
+    · have := hcore _ hd hlt ⟨k, Finset.mem_range.1 hk⟩
+      rw [div_self hg, map_one] at this
+      exact lt_irrefl _ this
+  rw [hsum, map_mul, hone, mul_one, hw]
+
+/-- **Proposition 19.3.1(c)**, the last statement: if `e(w/v) = f(w/v) = 1`, the powers of `z` are not orthogonal. Indeed `|z| = |c|` for some `c ∈ K`, the residue of `z / c` is that of some `d ∈ K`, and `|z - c d| < |z|`. -/
+theorem not_orthogonal_of_isImmediate
+    (himm : Monomialization.IsImmediate K w.valuationSubring) :
+    ¬ ∀ g : ℕ → K, w (∑ j ∈ Finset.range p, ι (g j) * z ^ j) =
+      (Finset.range p).sup fun j => v (g j) * w z ^ j := by
+  intro horth
+  have hequiv : w.IsEquiv w.valuationSubring.valuation := w.isEquiv_valuation_valuationSubring
+  have hz0 : z ≠ 0 := fun h0 => by
+    rw [← AdjoinRoot.mk_X, AdjoinRoot.mk_eq_zero] at h0
+    have := Polynomial.natDegree_le_of_dvd h0 Polynomial.X_ne_zero
+    rw [artinSchreierPoly_natDegree, Polynomial.natDegree_X] at this
+    exact absurd this (not_le.2 hp.out.one_lt)
+  obtain ⟨c, hc⟩ := Monomialization.exists_valuation_eq_of_ramificationIndex_eq_one himm.1 hz0
+  rw [AdjoinRoot.algebraMap_eq] at hc
+  have hc0 : ι c ≠ 0 := fun h0 => hz0 (by
+    rwa [h0, map_zero, eq_comm, Valuation.zero_iff] at hc)
+  have hy : w.valuationSubring.valuation (z / ι c) = 1 := by
+    rw [map_div₀, hc, div_self ((Valuation.ne_zero_iff _).2 hz0)]
+  obtain ⟨d, hd⟩ := Monomialization.exists_valuation_sub_lt_one himm.2 hy
+  rw [AdjoinRoot.algebraMap_eq, ← map_one w.valuationSubring.valuation, ← hequiv.lt_iff_lt,
+    map_one] at hd
+  have hcz : w (ι c) = w z := hequiv.eq_iff.2 hc
+  have hlt : w (z - ι (c * d)) < w z := by
+    have : z - ι (c * d) = ι c * (z / ι c - ι d) := by
+      rw [map_mul, mul_sub, mul_div_cancel₀ _ hc0]
+    rw [this, map_mul, hcz]
+    exact mul_lt_of_lt_one_right ((w.pos_iff).2 hz0) hd
+  let g : ℕ → K := fun j => if j = 0 then -(c * d) else if j = 1 then 1 else 0
+  have hsum : ∑ j ∈ Finset.range p, ι (g j) * z ^ j = z - ι (c * d) := by
+    rw [← Finset.sum_subset (s₁ := {0, 1}) ?_ fun j _ hj => ?_]
+    · simp [g, sub_eq_neg_add]
+    · intro j hj
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hj
+      rcases hj with rfl | rfl
+      · exact Finset.mem_range.2 hp.out.pos
+      · exact Finset.mem_range.2 hp.out.one_lt
+    · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+      simp [g, hj.1, hj.2]
+  have hle : w z ≤ (Finset.range p).sup fun j => v (g j) * w z ^ j := by
+    refine le_trans ?_ (Finset.le_sup (f := fun j => v (g j) * w z ^ j)
+      (Finset.mem_range.2 hp.out.one_lt))
+    simp [g]
+  rw [← horth, hsum] at hle
+  exact absurd hlt (not_lt.2 hle)
 
 end Lift
 
