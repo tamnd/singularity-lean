@@ -2243,6 +2243,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 with parts (a) and (b): the chart of corankZero_model can be taken with ring essentially etale over k[z, w]_(z), and equal to the local ring at the centre of k[z, w, theta] for theta with minimal polynomial G over k(z, w) monic with coefficients in k[z, w], whose derivative has absolute value 1 at theta. Lemma 13.3.3(b), (c) are the hypothesis StandardEtalePresentation.'
+    - name: Singularity.Charts.CorankOnePoint.isMonomialChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(1) for a general point: if y has positive order, rational exponents and coefficients in k, and x = t and y are algebraically independent over k, then (k[x, y]_(x, y); x; y; ) is a monomial chart of k(x, y).'
+    - name: Singularity.Charts.CorankOnePoint.transcendental_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 18.3.9(1) in the form used by Example 20.1.10: the corank one point y is transcendental over k[x], from Singularity.CorankOne.eval₂_ne_zero.'
+    - name: Singularity.Charts.CorankOnePoint.isMonomialChart_corankOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(1), the first part of Worked example 20.4.6: for the corank one point y of Example 18.3.9 and x = t, the chart (k[x, y]_(x, y); x; y; ) is a monomial chart of L = k(x, y), with r = 1, c = 1 and s = 0.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
