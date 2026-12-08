@@ -6,6 +6,7 @@ import Singularity.Control.ValueTransfer
 import Singularity.Frames.ConductorSupport
 import Singularity.Scheme.NormalIsoCriterion
 import Singularity.Scheme.NormalizedBlowupIso
+import Singularity.Scheme.NormalizedBlowupProjective
 
 /-!
 # The trivial frame of a pair is an isomorphism off the boundary
@@ -18,7 +19,7 @@ Proposition 8.2.2 of Volume 10 starts from a pair `(X, B)`: a locally Noetherian
 
 The inverse image of `X ∖ B` under a morphism `f` is the complement of the support of `B 𝒪` (`preimage_supportCompl`), so the open set of part (3) is the complement of the support of `(B 𝒪_X̃) 𝒪_{X₁}`.
 
-The projectivity of `ρ` in part (2) is not formalized: Mathlib has no projective morphisms of schemes. The library proves that `ρ` is proper (`IsNormalizedBlowup.isProper`).
+The projectivity of `ρ` in part (2) is proved under a named hypothesis (`trivialFrame_isLocallyProjective`). Projective morphisms are `Singularity.IsLocallyProjective` from `Singularity/Scheme/Projective.lean`, and the blowup is projective there. Step 3 then uses that a finite morphism followed by a projective one over an affine base is projective [EGA II, 6.1.11 and 5.5.5(ii)]. The library does not prove that step; it is the hypothesis `Singularity.FiniteCompProjOver`. Without the hypothesis, `ρ` is proper (`IsNormalizedBlowup.isProper`).
 
 ## Main results
 
@@ -26,6 +27,7 @@ The projectivity of `ρ` in part (2) is not formalized: Mathlib has no projectiv
 * `Singularity.IsNormalizedBlowup.isIso_restrict_supportCompl_of_isDomain`: a normalized blowup along `I` is an isomorphism off the support of `I` where the local rings are integrally closed domains.
 * `Singularity.isIso_restrict_comp_of_isNormalizedBlowup`: Proposition 8.2.2(3).
 * `Singularity.trivialFrame_isIso`: the isomorphism claims of Proposition 8.2.2 and part (3).
+* `Singularity.trivialFrame_isLocallyProjective`: Proposition 8.2.2(2), `ρ` is projective, under the named hypothesis `FiniteCompProjOver`.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -88,7 +90,7 @@ theorem isIso_restrict_comp_of_isNormalizedBlowup [IsLocallyNoetherian X] {ν : 
 * `ρ` is an isomorphism over `X̃ ∖ V(π)` (part (2));
 * `ν ∘ ρ` is an isomorphism over `X ∖ B`, the inverse image of `X ∖ B` in `X₁` is `X₁ ∖ V(π 𝒪_{X₁})`, and `X ∖ B` is regular (part (3)).
 
-The projectivity of `ρ` is not part of this statement, since Mathlib has no projective morphisms; `ρ` is proper (`IsNormalizedBlowup.isProper`). -/
+The projectivity of `ρ` is `trivialFrame_isLocallyProjective`, under a named hypothesis. -/
 theorem trivialFrame_isIso [IsLocallyNoetherian X] {ν : X' ⟶ X} (hν : IsNormalization ν)
     {B : X.IdealSheafData} (hB : (regularLocus X)ᶜ ⊆ B.support) {ρ : X₁ ⟶ X'}
     (hρ : IsNormalizedBlowup ρ (B.comap ν)) :
@@ -102,5 +104,17 @@ theorem trivialFrame_isIso [IsLocallyNoetherian X] {ν : X' ⟶ X} (hν : IsNorm
       (fun x _ => hν.isIntegrallyClosed x),
     isIso_restrict_comp_of_isNormalizedBlowup hν hB hρ, ?_, Set.compl_subset_comm.1 hB⟩
   rw [Scheme.Hom.comp_preimage, preimage_supportCompl, preimage_supportCompl]
+
+/-- **Proposition 8.2.2(2), `ρ` is projective, under the named hypothesis `FiniteCompProjOver`
+[EGA II, 6.1.11 and 5.5.5(ii)].** Let `X` be locally Noetherian, `ν : X̃ ⟶ X` a normalization, `B`
+an ideal sheaf on `X` and `ρ : X₁ ⟶ X̃` a normalized blowup along `π = B 𝒪_X̃`. The normalization
+`X̃` is locally Noetherian, so `ρ` is locally projective (`IsNormalizedBlowup.isLocallyProjective`).
+The hypothesis is the step of the book from "the blowup is projective and the normalization is
+finite" to "the composite is projective"; the library does not prove it. -/
+theorem trivialFrame_isLocallyProjective (H : FiniteCompProjOver.{u}) [IsLocallyNoetherian X]
+    {ν : X' ⟶ X} (hν : IsNormalization ν) {B : X.IdealSheafData} {ρ : X₁ ⟶ X'}
+    (hρ : IsNormalizedBlowup ρ (B.comap ν)) : IsLocallyProjective ρ := by
+  have : IsLocallyNoetherian X' := hν.isLocallyNoetherian
+  exact hρ.isLocallyProjective H
 
 end Singularity
