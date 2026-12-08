@@ -4,14 +4,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.35 - 2026-12-08
+
+Example 19.2.8 is complete: the Frobenius defect of the corank one point is 1. Definition 11.1.10 now has the book's form, with the orbit rank and the codimension. Proposition 7.3.6(1) holds on all of X^an, and Theorem 7.2.4 holds for restricted power series. The projective Weierstrass scheme of an elliptic curve is proper and smooth.
+
+### Added
+
+- Chapter 7: Proposition 7.3.6(1) on X^an, the power w^t of a point (#2059); Definition 7.2.2 and Theorem 7.2.4 for restricted power series, the Gauss seminorm on A<T>_r (#2061).
+- Chapter 11: transport along an isomorphism of cube frames (#1980).
+- Chapter 19: Example 19.2.8, the Frobenius defect of the corank one point is 1 (#2066).
+- Chapter 21: Example 21.2.2, a residue-transcendental torus chart (#2063).
+- Chapter 23: the projective Weierstrass scheme W(E), proper over F and smooth when E is elliptic, with the Jacobian criterion for hypersurfaces and properness of Proj over Spec R (#2062).
+
+### Changed
+
+- Definition 11.1.10 in the form of the book: `codim` is a natural number, trdeg K minus the orbit rank, and clause (R3) of Property (R) asks the new flow to raise the orbit rank (#2064).
+- The dehomogenization of `Scheme/ProjChart.lean` is renamed `projDehomogenize`, since it differs from the one in `Invariant/OrderBlowup.lean` (#2067).
+- The 0.11.34 entry now lists Theorem 7.6.3(2) and (3) (#2058), and says that Proposition 13.3.4(b) is only in a weaker form.
+
 ## 0.11.34 - 2026-12-08
 
-Lemma 13.3.5 and Proposition 13.3.4 are complete. The named input KaplanskyUniqueness is now only the uniqueness half of Theorem 5.2.4, and the embedding half is proved from it. Theorem 5.2.5(c), Lemma 5.2.6 for every radius and Proposition 7.1.5(5) are proved.
+Lemma 13.3.5 is complete, and Proposition 13.3.4 has (a), (c) and a weaker form of (b). The named input KaplanskyUniqueness is now only the uniqueness half of Theorem 5.2.4, and the embedding half is proved from it. Theorem 5.2.5(c), Lemma 5.2.6 for every radius and Proposition 7.1.5(5) are proved.
 
 ### Added
 
 - Chapter 5: Theorem 5.2.5(c), t^(-log c) has absolute value c (#2052); Lemma 5.2.6, Gauss tuples of every radius (#2053); the passage from Steps 1 to 3 to Step 4 of Theorem 5.2.5(b), value group and residue field of algebraically closed subfields of the model (#2055).
-- Chapter 7: Proposition 7.1.5(5) for points of U^an (#2056); Proposition 7.2.5, maximality of monomial points, for positive weights (#2057).
+- Chapter 7: Proposition 7.1.5(5) for points of U^an (#2056); Proposition 7.2.5, maximality of monomial points, for positive weights (#2057); Theorem 7.6.3(2) and (3), uniqueness of w_E and red_W = q o red_W' (#2058).
 - Chapter 9: Proposition 9.4.2(b), the valid locus of three lines is not open (#2050).
 - Chapter 13: Proposition 13.3.4(a), ascent along the root of a unit Hensel datum (#2049); Lemma 13.3.5(a), Hensel up (#2051).
 
