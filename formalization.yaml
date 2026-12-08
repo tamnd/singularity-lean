@@ -69209,6 +69209,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(c) of the handbook, for fields with finite p-bases: if K / k is separable, k has a finite p-basis and K is F-finite, then K tensor_k Omega_k to Omega_K is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_of_injective_mapBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(c) of the handbook, the converse: if k has a finite p-basis and K tensor_k Omega_k to Omega_K is injective, then K / k is separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.injective_mapBaseChange_iff_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(c) of the handbook, first claim, for fields with finite p-bases: K tensor_k Omega_k to Omega_K is injective if and only if K / k is separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.range_mapBaseChange_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(c) of the handbook, proof: the image of K tensor_k Omega_k in Omega_K is the K-span of the dc, c in k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.kaehlerDifferentialQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(c) of the handbook, last assertion: Omega_{K/k} = Omega_K / sum of K dc over c in k, for any field extension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.flat_frobeniusPushforward_of_isFFinite
       kind: theorem
       status: proved
