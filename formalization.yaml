@@ -1019,6 +1019,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.8 of the handbook: on such a field, for derivations dual to a finite set containing x and y, no inequality max_b |b D_b(a)| <= C dist(a, L^p) holds, so the second inequality of Theorem 16.4.6 fails without thickness.'
+    - name: Singularity.Monomialization.laurentEmbedding
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7 of the handbook: the embedding of k((x)) into Omega with x mapped to t.'
+    - name: Singularity.Monomialization.laurentField
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7 of the handbook: the subfield k((x)) of Omega.'
+    - name: Singularity.Monomialization.valueSet_eq_range_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 1, of the handbook: a subfield of k((x)) containing x has value group |x|^Z.'
+    - name: Singularity.Monomialization.adjoin_residueSet_eq_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 1, of the handbook: a subfield of k((x)) has residue field k.'
+    - name: Singularity.Monomialization.isMonomialChart_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 1, of the handbook: for f in k((x)) with |f| < 1, transcendental over k(x), the chart (k[x, f]; x; f; ) is a monomial chart of k(x, f).'
+    - name: Singularity.Monomialization.corank_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 1, of the handbook: the arc valuation field k(x, f) has rr = 1, s = 0 and corank 1.'
+    - name: Singularity.Monomialization.arc_terminalPair
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 2, the example after Definition 14.2.1 and Example 17.2.5 of the handbook: (k(x), f) is a terminal pair for k(x, f).'
+    - name: Singularity.Monomialization.isState_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 2, of the handbook: (k(x), f) is a state.'
+    - name: Singularity.Monomialization.distance_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 2, of the handbook: the state (k(x), f) has distance 0.'
+    - name: Singularity.Monomialization.hasLM_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 3, of the handbook: k(x) has corank 0 and has LM by Theorem 13.4.5, from Theorem 13.4.3.'
+    - name: Singularity.Monomialization.isMonomialChart_arcPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 4, of the handbook: for f = x + x^3 + x^4 h_0, the chart (k[x, zeta]; x; zeta - 1; ) is a monomial chart of k(x, f), so its ring is regular of dimension 2.'
+    - name: Singularity.Monomialization.isMonomial_psi_of_two_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 4, of the handbook: for p != 2, y^2 - x^2 = x^4 zeta (2 + x^2 zeta) is a unit times x^4 in the chart.'
+    - name: Singularity.Monomialization.isMonomial_psi_of_two_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 4, of the handbook: for p = 2, y^2 - x^2 = x^6 zeta^2 is a unit times x^6 in the chart.'
     - name: Singularity.Monomialization.pPowerDistance_eq_one
       kind: theorem
       status: proved
