@@ -54090,10 +54090,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10(1) of the handbook, the composition of normalized blowups: for d at least some d0 the ideal p_*(J^d J2) pulls back to J^d J2 on the normalized blowup of J, with support inside V(J) and the image of V(J2). This is a definition of a proposition.'
-    - name: Singularity.NormalizedBlowupExists
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.2 and Theorem 6.2.4 of the handbook with the remark after it: an integral Noetherian scheme locally of finite type over a field has a normalized blowup along every ideal sheaf whose support is nowhere dense, since the normalization of the blowup is finite. This is a definition of a proposition.'
     - name: Singularity.TaylorIdealSheaf
       kind: statement
       status: known
@@ -54209,7 +54205,7 @@ status:
     - name: Singularity.taylorValueTransfer
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from NormalizedBlowupExists, KatoBoundarySections, LogPBasisAt, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from Theorem 6.2.4 (exists_isNormalizedBlowup), KatoBoundarySections, LogPBasisAt, KatoLogRefinement, TaylorCoeffBoundaryGenerated and TaylorIdealOnLocus, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.controlsAt_trans_of_logPBasisAt
       kind: theorem
       status: proved
