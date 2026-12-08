@@ -616,6 +616,7 @@ import Singularity.Algebra.Frobenius
 import Singularity.Algebra.FlatLocal
 import Singularity.Algebra.EtalePair
 import Singularity.Algebra.ArtinRees
+import Singularity.Algebra.ArtinSchreierGalois
 import Singularity.Algebra.Completion
 import Singularity.Algebra.Hensel
 import Singularity.Algebra.Equicharacteristic
