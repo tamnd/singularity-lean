@@ -21,6 +21,7 @@ import Singularity.Monomialization.Chart.LogDual
 import Singularity.Monomialization.Chart.Unramified
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.MonomialCriterion
+import Singularity.Monomialization.Chart.MonomialExponents
 import Singularity.Monomialization.Chart.NewtonIterates
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Chart.Refinement

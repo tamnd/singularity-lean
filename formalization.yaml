@@ -64020,6 +64020,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(d) of the handbook: in a monomial chart C, if f and g lie in R_C and f g is a monomial, then f is a monomial. Used by Theorem 17.4.1.'
+    - name: Singularity.Monomialization.IsMonomialChart.mul_prod_zpow_mem_ring_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(e) of the handbook: in a monomial chart C, for e a unit of R_C and a in Z^r, the monomial e z^a lies in R_C if and only if a >= 0, since a coordinate z_i with a_i < 0 would be a prime of R_C dividing e z^(a+) (Lemma 13.1.8(c)).'
+    - name: Singularity.Monomialization.IsMonomialChart.mul_prod_zpow_div_prod_mem_ring_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(e) of the handbook: in a monomial chart C, for e a unit of R_C and a in Z^r, the monomial e z^a is a multiple of z_1 ... z_r in R_C if and only if every a_i > 0.'
+    - name: Singularity.Monomialization.IsMonomialChart.absVal_mul_prod_zpow_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(e) of the handbook: in a monomial chart C, for e a unit of R_C and a in Z^r, |e z^a| = 1 if and only if a = 0, by Lemma 13.1.8(b) and (C2).'
+    - name: Singularity.Monomialization.IsMonomialChart.isAdapted_mul_prod_zpow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(e) of the handbook: in a monomial chart C, for e a unit of R_C and a in Z^r, the monomial e z^a is adapted if and only if a = 0, or every a_i > 0, or |e z^a| > 1.'
     - name: Singularity.Monomialization.statementM_of_hasLM
       kind: theorem
       status: proved
