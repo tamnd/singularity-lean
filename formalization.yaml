@@ -48033,7 +48033,7 @@ status:
       kind: theorem
       target: G11.3(a)
       status: proved
-      note: 'Sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. For a polynomial f over a perfect field of characteristic p and an arc x(t), there is a unique z(t) with z(t)^p = f(x(t)) if and only if d/dt f(x(t)) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 24.4.2 of the handbook (map node SG0V102403), and sub-target G11.3(a) of the general target tree (issue #1255), note 11, Section 3.6. For a polynomial f over a perfect field of characteristic p and an arc x(t), there is a unique z(t) with z(t)^p = f(x(t)) if and only if d/dt f(x(t)) = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G11
       kind: definition
       target: G11
