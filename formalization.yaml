@@ -66664,6 +66664,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.1 (map node SG0V101903), the precise form: if trdeg_k K <= 1, a nontrivial valuation of K trivial on k has corank zero, rr(v) + s(v) = trdeg_k K, since rr(v) >= 1 and Abhyankar gives rr(v) + s(v) <= trdeg_k K. The first sentence, Statement F_1(k), is approximateAdditiveFlowOver_one.'
+    - name: Singularity.shape_of_rank_add_trdeg_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.9 (map node SG0V101909): for k perfect, trdeg_k K = n <= 4 and v nontrivial with rr(v) + s(v) < n, the triple (n, rr(v), s(v)) is one of the ten triples of Table 19.2.1, and cork(v) <= delta(v) <= n. The book also assumes v thick; the proof does not use it. The last sentence, that the value group is not cyclic when rr(v) = 1, is Proposition 19.2.2 and is not proved here.'
     - name: Singularity.ApproximateAdditiveFlowOver.shift
       kind: theorem
       status: proved
