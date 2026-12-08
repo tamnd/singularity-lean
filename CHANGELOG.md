@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.61 - 2026-12-09
+
+This release proves Proposition 3.6.4, Theorem 3.3.4(c) and the last sentence of Proposition 14.1.1(b), and parts of Propositions 3.3.7 and 3.5.4.
+
+### Added
+- Theorem 3.3.4(c): for K / k separable, with k having a finite p-basis and K F-finite, the map K ⊗_k Ω_k → Ω_K is injective (`injective_mapBaseChange_of_isTranscendentalSeparable`, `Monomialization/PBasis/DifferentialsSeparable.lean`) (#2238).
+- Proposition 3.3.7, in part: the absolute Jacobian matrix under a separable base change and its ideals of minors (`IsRingPBasis.minorIdeal_absoluteJacobianMatrix_map`, `Monomialization/PBasis/JacobianBaseChange.lean`). The Fitting ideal form and the statement on singular loci are not in Lean (#2241).
+- Proposition 3.5.4, in part: the ground field need not lie in a coefficient field (`not_forall_mem_coefficientField_groundCompletion`, `Algebra/CoefficientFieldGround.lean`). The residue field of the example is not in Lean yet (#2239).
+- Proposition 3.6.4: Artin-Schreier extensions of a discretely valued field, with e = p and f = 1 (`irreducible_artinSchreierPoly_of_valuation`, `valuation_artinSchreier_root`, `exists_artinSchreier_reduct`, `Algebra/ArtinSchreierDiscrete.lean`) (#2237).
+- Proposition 14.1.1(b), last sentence: σ(K) is a function field in Ω with the invariants of (K, v), from the cited KaplanskyUniqueness and KrullBound (`Monomialization.IsBigFieldConstants.exists_isometric_invariants`, `Monomialization/Induction/BigFieldInvariants.lean`) (#2240).
+
 ## 0.11.60 - 2026-12-09
 
 This release proves Proposition 17.2.13, which removes the named input MonomialChartsFromResolution from the main theorems in dimension three. It also proves Proposition 13.1.10(a) and Proposition 19.3.1(c), and Step 1 of Proposition 20.4.7(b).
