@@ -13,11 +13,14 @@ Proposition 6.2.11(1) of Volume 10 says: let `R ⊆ A ⊆ Q(R)` with `A` a finit
 `g ∈ R` be a nonzerodivisor with `g A ⊆ R`. Then `𝔞 = g A` is an ideal of `R` and
 `Spec A ⟶ Spec R` is the blowup of `Spec R` along `𝔞`.
 
-We prove this for a Noetherian ring `R` and an `R`-algebra `A` with `R ⟶ A` injective, for an
-element `g` of `R` that is a nonzerodivisor of `A` with `g A ⊆ R`. The ideal `𝔞` is the set of
-`r ∈ R` whose image lies in `g A`, which is `g A` itself. We do not ask that `A` is finite over `R`
-or that `A` lies in `Q(R)`: multiplication by `g` maps `A` onto `𝔞`, so `A` is a finite `R`-module
-anyway, and in the setting of the book `g` is a nonzerodivisor of `A` since `A ⊆ Q(R)`.
+We prove this for any ring `R` and an `R`-algebra `A` with `R ⟶ A` injective, for an element `g`
+of `R` that is a nonzerodivisor of `A` with `g A ⊆ R`. The ideal `𝔞` is the set of `r ∈ R` whose
+image lies in `g A`, which is `g A` itself, and `𝔞^n = g^n A` for `n ≥ 1`. We do not ask that `A`
+is finite over `R` or that `A` lies in `Q(R)`; in the setting of the book `g` is a nonzerodivisor
+of `A` since `A ⊆ Q(R)`. For a general ring `R` the conclusion is that the blowup
+`Bl = Proj (⊕ 𝔞^n t^n)` is isomorphic to `Spec A` over `Spec R`. The predicate
+`Singularity.IsBlowup` is a notion for locally Noetherian schemes, and for a Noetherian ring `R` we
+also conclude that `Spec A ⟶ Spec R` is the blowup along `𝔞` in that sense.
 
 The proof is the one of the book, on the charts of the blowup `Bl = Proj (⊕ 𝔞^n t^n)`.
 
@@ -46,8 +49,14 @@ if and only if `𝔭 ⊉ 𝔠`.
 
 * `Singularity.IsBlowup.iso_hom_comp`: a blowup composed with an isomorphism is a blowup.
 * `Singularity.map_comap_span_singleton_eq`: `𝔞 A = g A`.
-* `Singularity.isBlowup_spec_of_mul_mem_range`: Proposition 6.2.11(1).
-* `Singularity.isBlowup_spec_subalgebra`: Proposition 6.2.11(1) for a subalgebra of `Q(R)`.
+* `Singularity.comap_span_singleton_pow`: `𝔞^n = g^n A` for `n ≥ 1`.
+* `Singularity.exists_iso_blowupScheme_of_mul_mem_range`: Proposition 6.2.11(1), for any ring.
+* `Singularity.isBlowup_spec_of_mul_mem_range`: Proposition 6.2.11(1), for a Noetherian ring, as
+  an `IsBlowup`.
+* `Singularity.subalgebra_mul_mem_range`: a subalgebra of `Q(R)` meets the hypotheses.
+* `Singularity.exists_iso_blowupScheme_subalgebra`: Proposition 6.2.11(1) for a subalgebra of
+  `Q(R)`, for any ring, in the form of the book.
+* `Singularity.isBlowup_spec_subalgebra`: the same for a Noetherian ring, as an `IsBlowup`.
 * `Singularity.exists_mem_nonZeroDivisors_isInteger_smul`: a subalgebra of `Q(R)` that is a finite
   `R`-module has a nonzerodivisor of `R` in its conductor.
 * `Singularity.isInteger_smul_of_mem_comap_span`: the ideal `g A` lies in the conductor.
@@ -89,16 +98,39 @@ theorem map_comap_span_singleton_eq (g : R) :
   le_antisymm Ideal.map_comap_le ((Ideal.span_singleton_le_iff_mem _).2
     (Ideal.mem_map_of_mem _ (Ideal.mem_comap.2 (Ideal.mem_span_singleton_self _))))
 
-/-- **Proposition 6.2.11(1) of Volume 10.** Let `R` be a Noetherian ring and `A` an `R`-algebra
-with `R ⟶ A` injective. Let `g ∈ R` be a nonzerodivisor of `A` with `g A ⊆ R`, and let `𝔞` be
-the set of `r ∈ R` whose image lies in `g A`, that is, `𝔞 = g A`. Then `Spec A ⟶ Spec R` is the
-blowup of `Spec R` along `𝔞`. -/
-theorem isBlowup_spec_of_mul_mem_range [IsNoetherianRing R]
+/-- Proposition 6.2.11(1) of Volume 10, the powers of `𝔞`. Let `R ⟶ A` be injective and `g ∈ R`
+with `g A ⊆ R`, and let `𝔞` be the set of `r ∈ R` whose image lies in `g A`, that is, `𝔞 = g A`.
+Then `𝔞^n = g^n A` for `n ≥ 1`: an element `g^n a` of `g^n A` is `g^(n-1) (g a)` with `g ∈ 𝔞` and
+`g a ∈ 𝔞`. -/
+theorem comap_span_singleton_pow (hinj : Function.Injective (algebraMap R A)) {g : R}
+    (hgA : ∀ a : A, ∃ r : R, algebraMap R A r = algebraMap R A g * a) {n : ℕ} (hn : n ≠ 0) :
+    ((Ideal.span {algebraMap R A g}).comap (algebraMap R A)) ^ n =
+      (Ideal.span {algebraMap R A g ^ n}).comap (algebraMap R A) := by
+  have hmem : ∀ {r : R} (a : A), algebraMap R A r = algebraMap R A g * a →
+      r ∈ (Ideal.span {algebraMap R A g}).comap (algebraMap R A) :=
+    fun a ha => Ideal.mem_comap.2 (Ideal.mem_span_singleton'.2 ⟨a, by rw [ha, mul_comm]⟩)
+  refine le_antisymm ((Ideal.le_comap_pow _ n).trans_eq (by rw [Ideal.span_singleton_pow]))
+    fun r hr => ?_
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 :=
+    ⟨n - 1, (Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hn)).symm⟩
+  obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (Ideal.mem_comap.1 hr)
+  obtain ⟨s, hs⟩ := hgA a
+  have hr' : r = g ^ m * s := hinj (by rw [map_mul, map_pow, hs, ← ha]; ring)
+  rw [hr', pow_succ]
+  exact Ideal.mul_mem_mul (Ideal.pow_mem_pow (hmem 1 (mul_one _).symm) m) (hmem a hs)
+
+/-- **Proposition 6.2.11(1) of Volume 10.** Let `R` be a ring and `A` an `R`-algebra with
+`R ⟶ A` injective. Let `g ∈ R` be a nonzerodivisor of `A` with `g A ⊆ R`, and let `𝔞` be the set
+of `r ∈ R` whose image lies in `g A`, that is, `𝔞 = g A`. Then the blowup
+`Bl = Proj (⊕ 𝔞^n t^n)` of `Spec R` along `𝔞` is isomorphic to `Spec A` over `Spec R`. No
+Noetherian hypothesis is needed. -/
+theorem exists_iso_blowupScheme_of_mul_mem_range
     (hinj : Function.Injective (algebraMap R A)) {g : R}
     (hg : algebraMap R A g ∈ nonZeroDivisors A)
     (hgA : ∀ a : A, ∃ r : R, algebraMap R A r = algebraMap R A g * a) :
-    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R A g}).comap (algebraMap R A))) := by
+    ∃ e : Spec (CommRingCat.of A) ≅
+        Algebra.blowupScheme ((Ideal.span {algebraMap R A g}).comap (algebraMap R A)),
+      e.hom ≫ Algebra.blowupSchemeToSpec _ = Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
   set I := (Ideal.span {algebraMap R A g}).comap (algebraMap R A) with hI_def
   have hmem : ∀ {r : R} (a : A), algebraMap R A r = algebraMap R A g * a → r ∈ I :=
     fun a ha => Ideal.mem_comap.2 (Ideal.mem_span_singleton'.2 ⟨a, by rw [ha, mul_comm]⟩)
@@ -159,9 +191,22 @@ theorem isBlowup_spec_of_mul_mem_range [IsNoetherianRing R]
   have : IsIso (Algebra.blowupSchemeLift hgI hIA hg) := by
     rw [Algebra.blowupSchemeLift]
     infer_instance
-  rw [← Algebra.blowupSchemeLift_toSpec hgI hIA hg]
-  exact (Algebra.isBlowup_blowupSchemeToSpec I).iso_hom_comp
-    (asIso (Algebra.blowupSchemeLift hgI hIA hg))
+  exact ⟨asIso (Algebra.blowupSchemeLift hgI hIA hg), Algebra.blowupSchemeLift_toSpec hgI hIA hg⟩
+
+/-- **Proposition 6.2.11(1) of Volume 10**, as a blowup in the sense of `Singularity.IsBlowup`,
+which is a notion for locally Noetherian schemes. Let `R` be a Noetherian ring and `A` an
+`R`-algebra with `R ⟶ A` injective. Let `g ∈ R` be a nonzerodivisor of `A` with `g A ⊆ R`, and let
+`𝔞` be the set of `r ∈ R` whose image lies in `g A`, that is, `𝔞 = g A`. Then `Spec A ⟶ Spec R`
+is the blowup of `Spec R` along `𝔞`. -/
+theorem isBlowup_spec_of_mul_mem_range [IsNoetherianRing R]
+    (hinj : Function.Injective (algebraMap R A)) {g : R}
+    (hg : algebraMap R A g ∈ nonZeroDivisors A)
+    (hgA : ∀ a : A, ∃ r : R, algebraMap R A r = algebraMap R A g * a) :
+    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R A)))
+      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R A g}).comap (algebraMap R A))) := by
+  obtain ⟨e, he⟩ := exists_iso_blowupScheme_of_mul_mem_range hinj hg hgA
+  rw [← he]
+  exact (Algebra.isBlowup_blowupSchemeToSpec _).iso_hom_comp e
 
 variable (R) in
 /-- Proposition 6.2.11(2) of Volume 10, the conductor. Let `K` be the total ring of fractions of
@@ -190,18 +235,17 @@ theorem exists_mem_nonZeroDivisors_isInteger_smul {K : Type u} [CommRing K] [Alg
       exact IsLocalization.isInteger_smul hx
   exact ⟨g, hg, fun a ha => key ⟨a, ha⟩ (hs ▸ Submodule.mem_top)⟩
 
-/-- **Proposition 6.2.11(1) of Volume 10, in the form of the book.** Let `K` be the total ring of
-fractions of a Noetherian ring `R`, let `B` be an `R`-subalgebra of `K`, and let `g` be a
-nonzerodivisor of `R` with `g B ⊆ R`. Then `Spec B ⟶ Spec R` is the blowup of `Spec R` along
-`𝔞 = g B`. -/
-theorem isBlowup_spec_subalgebra [IsNoetherianRing R] {K : Type u} [CommRing K] [Algebra R K]
+/-- The hypotheses of `Singularity.exists_iso_blowupScheme_of_mul_mem_range` for an
+`R`-subalgebra `B` of the total ring of fractions `K` of `R` and a nonzerodivisor `g` of `R` with
+`g B ⊆ R`. -/
+theorem subalgebra_mul_mem_range {K : Type u} [CommRing K] [Algebra R K]
     [IsLocalization (nonZeroDivisors R) K] (B : Subalgebra R K) {g : R}
     (hg : g ∈ nonZeroDivisors R) (hgA : ∀ a ∈ B, IsLocalization.IsInteger R (g • a)) :
-    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R B)))
-      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R B g}).comap (algebraMap R B))) := by
+    Function.Injective (algebraMap R B) ∧ algebraMap R B g ∈ nonZeroDivisors B ∧
+      ∀ a : B, ∃ r : R, algebraMap R B r = algebraMap R B g * a := by
   have hK : Function.Injective (algebraMap R K) := IsLocalization.injective K le_rfl
   have hu : IsUnit (algebraMap R K g) := IsLocalization.map_units K ⟨g, hg⟩
-  refine isBlowup_spec_of_mul_mem_range (fun x y h => hK ?_) ?_ fun a => ?_
+  refine ⟨fun x y h => hK ?_, ?_, fun a => ?_⟩
   · simpa only [Subalgebra.coe_algebraMap] using congrArg Subtype.val h
   · rw [mem_nonZeroDivisors_iff_right]
     intro a ha
@@ -214,6 +258,36 @@ theorem isBlowup_spec_subalgebra [IsNoetherianRing R] {K : Type u} [CommRing K] 
     refine ⟨r, Subtype.ext ?_⟩
     rw [Subalgebra.coe_algebraMap, Subalgebra.coe_mul, Subalgebra.coe_algebraMap, hr,
       Algebra.smul_def]
+
+/-- **Proposition 6.2.11(1) of Volume 10, in the form of the book.** Let `K` be the total ring of
+fractions of a ring `R`, let `B` be an `R`-subalgebra of `K`, and let `g` be a nonzerodivisor of
+`R` with `g B ⊆ R`. Then `𝔞 = g B` is an ideal of `R` with `𝔞^n = g^n B` for `n ≥ 1`, and the
+blowup `Proj (⊕ 𝔞^n t^n)` of `Spec R` along `𝔞` is isomorphic to `Spec B` over `Spec R`. The book
+also asks that `B` is a finite `R`-module; this follows from `g B ⊆ R` when `R` is Noetherian, and
+is not needed. -/
+theorem exists_iso_blowupScheme_subalgebra {K : Type u} [CommRing K] [Algebra R K]
+    [IsLocalization (nonZeroDivisors R) K] (B : Subalgebra R K) {g : R}
+    (hg : g ∈ nonZeroDivisors R) (hgA : ∀ a ∈ B, IsLocalization.IsInteger R (g • a)) :
+    (∀ n ≠ 0, ((Ideal.span {algebraMap R B g}).comap (algebraMap R B)) ^ n =
+      (Ideal.span {algebraMap R B g ^ n}).comap (algebraMap R B)) ∧
+    ∃ e : Spec (CommRingCat.of B) ≅
+        Algebra.blowupScheme ((Ideal.span {algebraMap R B g}).comap (algebraMap R B)),
+      e.hom ≫ Algebra.blowupSchemeToSpec _ = Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
+  obtain ⟨hinj, hgB, hgA'⟩ := subalgebra_mul_mem_range B hg hgA
+  exact ⟨fun _ hn => comap_span_singleton_pow hinj hgA' hn,
+    exists_iso_blowupScheme_of_mul_mem_range hinj hgB hgA'⟩
+
+/-- **Proposition 6.2.11(1) of Volume 10, in the form of the book**, as a blowup in the sense of
+`Singularity.IsBlowup`. Let `K` be the total ring of fractions of a Noetherian ring `R`, let `B` be
+an `R`-subalgebra of `K`, and let `g` be a nonzerodivisor of `R` with `g B ⊆ R`. Then
+`Spec B ⟶ Spec R` is the blowup of `Spec R` along `𝔞 = g B`. -/
+theorem isBlowup_spec_subalgebra [IsNoetherianRing R] {K : Type u} [CommRing K] [Algebra R K]
+    [IsLocalization (nonZeroDivisors R) K] (B : Subalgebra R K) {g : R}
+    (hg : g ∈ nonZeroDivisors R) (hgA : ∀ a ∈ B, IsLocalization.IsInteger R (g • a)) :
+    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R B)))
+      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R B g}).comap (algebraMap R B))) := by
+  obtain ⟨hinj, hgB, hgA'⟩ := subalgebra_mul_mem_range B hg hgA
+  exact isBlowup_spec_of_mul_mem_range hinj hgB hgA'
 
 /-- Proposition 6.2.11(2) of Volume 10, the centre lies in the conductor. Let `B` be an
 `R`-subalgebra of `K` and `g ∈ R` with `g B ⊆ R`. Each `r ∈ R` whose image lies in `g B` satisfies
