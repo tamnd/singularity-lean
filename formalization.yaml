@@ -55602,6 +55602,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F and ζ = g₀ a^N of absolute value 1 with N > 0 dividing every n with |g a^n| = 1 for some g ∈ F, s(F(a)) = s(F) + 1.'
+    - name: Singularity.Monomialization.exists_mul_eq_order_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: an element x of the ℚ-span of the values of L has a positive multiple d x that is the order of a non-zero element of L.'
+    - name: Singularity.Monomialization.span_order_adjoinOne_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: for a Gauss element a over F, the values of F(a) lie in the ℚ-span of the values of F and ord(a).'
+    - name: Singularity.Monomialization.ratRank_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: for a Gauss element a over F such that no g a^n with g ∈ F and n ≠ 0 has absolute value 1, rr(F(a)) = rr(F) + 1.'
+    - name: Singularity.Monomialization.ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: for a Gauss element a over F with |g₀ a^N| = 1 for some g₀ ∈ F and N > 0, rr(F(a)) = rr(F).'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
