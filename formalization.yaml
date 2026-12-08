@@ -2070,7 +2070,23 @@ status:
     - name: Singularity.defect_frobenius
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b), the defect formula without the uniqueness of the extension: for k and the residue field F-finite, K essentially of finite type over k and the value group modulo p finite, the defect of K over K^p is p to the power of the Frobenius defect.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b), the defect formula: for k and the residue field F-finite, K essentially of finite type over k and the value group modulo p finite, the defect of K over K^p is p to the power of the Frobenius defect.'
+    - name: Singularity.hasUniqueExtension_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b), uniqueness: a valuation of K is the only extension to K of its restriction to K^p, since a lies in a valuation ring exactly when a^p does.'
+    - name: Singularity.defect_frobenius_of_isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b) under the hypotheses of the book: for k F-finite, K a function field over k and v trivial on k, the defect of K over K^p is p to the power of the Frobenius defect. The residue field is F-finite and the value group modulo p is finite by Abhyankar and part (a) (finite_modN_of_rank_lt_aleph0). The book takes v of rank one; the proof does not use it.'
+    - name: Singularity.frobeniusDefect_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the Frobenius defect is nonnegative, since the defect of K over K^p is at least 1 by the fundamental inequality.'
+    - name: Singularity.isDefectlessExtension_frobenius_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(c): K over K^p is defectless for v if and only if the corank of v is 0, that is, rr(v) + s(v) = trdeg_k K.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
@@ -66427,7 +66443,7 @@ status:
     - name: Singularity.frobeniusDefect_pos_iff
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Proposition 19.2.4(c) of Volume 10 (map node SG0V101906): for a function field K over an F-finite field k and a valuation ring V of K containing k, cork(v) <= delta(v) (sub_le_frobeniusDefect), and delta(v) > 0 if and only if rr(v) + s(v) < trdeg_k K. The book takes v of rank one; the proof does not use it. Part (b), the defect of K / K^p, is not formalized.'
+      note: 'Milestone M4, issue #1434. Proposition 19.2.4(c) of Volume 10 (map node SG0V101906): for a function field K over an F-finite field k and a valuation ring V of K containing k, cork(v) <= delta(v) (sub_le_frobeniusDefect), and delta(v) > 0 if and only if rr(v) + s(v) < trdeg_k K. The book takes v of rank one; the proof does not use it. Part (b), the defect of K / K^p, is defect_frobenius_of_isFunctionField.'
     - name: Singularity.ApproximateAdditiveFlowOver.shift
       kind: theorem
       status: proved
