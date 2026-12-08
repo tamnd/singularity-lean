@@ -16,17 +16,19 @@ Theorem 5.3.5 of Volume 10 of the handbook, for a field `K` with a valuation `v`
 ## Main definitions
 
 * `valuationClosure v S`: the closure of a set `S ⊆ K` for the absolute value.
+* `valuationClosureSubfield v F`: the closure of a subfield `F`, as a subfield.
 
 ## Main results
 
 * `rel_roots_of_gaussNorm_sub_le`: Theorem 5.3.5(a). Let `f, g` be monic of degree `n`, split over `K`, with coefficients in `D(0, 1)`, and `‖f - g‖ ≤ δ^n`. Then the roots of `f` and of `g`, repeated according to multiplicity, can be numbered `α_1, …, α_n` and `β_1, …, β_n` with `|α_i - β_i| ≤ δ`.
 * `exists_isRoot_mem_valuationClosure`: Theorem 5.3.5(b). If `K` is complete and `F` is an algebraically closed subfield, then every monic polynomial of positive degree with coefficients in the closure of `F` has a root in the closure of `F`.
+* `isAlgClosed_valuationClosureSubfield`: Theorem 5.3.5(b). If `K` is complete and `F` is an algebraically closed subfield, then the closure of `F` is an algebraically closed subfield.
 
 ## Choices
 
 The book takes `f` and `g` over `Ω̂` and states (a) with `ε = ‖f - g‖` and `δ = ε^{1/n}`. Here `f` and `g` are assumed to split over `K`, which holds for every polynomial when `K` is algebraically closed (`IsAlgClosed.splits`), and the bound is `‖f - g‖ ≤ δ^n`, which avoids the `n`-th root. A numbering of the roots is `Multiset.Rel`: the two multisets of roots are matched element by element.
 
-In (b) the completeness of `K` is the hypothesis that every Cauchy sequence has a limit, in the form of `Singularity.Charts.exists_limit_absVal`, which is Theorem 5.1.5(b) for `Ω̂`. The subfield that the book calls `C` is `F` here, since `C` denotes constant polynomials. That the closure of `F` is algebraically closed is stated, as at the end of the book's proof, as the existence of a root in the closure for every monic polynomial of positive degree over the closure.
+In (b) the completeness of `K` is the hypothesis that every Cauchy sequence has a limit, in the form of `Singularity.Charts.exists_limit_absVal`, which is Theorem 5.1.5(b) for `Ω̂`. The subfield that the book calls `C` is `F` here, since `C` denotes constant polynomials. The end of the book's proof, the existence of a root in the closure for every monic polynomial of positive degree over the closure, is `exists_isRoot_mem_valuationClosure`. The closure is a subfield, since sums, products and inverses of limits of elements of `F` are limits of elements of `F`, and this root property makes it algebraically closed.
 
 ## The proof
 
@@ -428,5 +430,72 @@ theorem exists_isRoot_mem_valuationClosure
   have heval := scaleRoots_eval_mul h (β * L⁻¹) L
   rw [hβL, hroot.eq_zero] at heval
   exact (mul_eq_zero.1 heval.symm).resolve_left (pow_ne_zero _ hL0)
+
+/-- The closure of a subfield `F` is stable under inversion: if `c ∈ F` is close to `x ≠ 0`, then `|x^{-1} - c^{-1}| = |x - c| / |x|^2`. -/
+private theorem inv_mem_valuationClosure {F : Subfield K} {x : K}
+    (hx : x ∈ valuationClosure v F) : x⁻¹ ∈ valuationClosure v F := by
+  intro ε hε
+  rcases eq_or_ne x 0 with rfl | hx0
+  · exact ⟨0, F.zero_mem, by simpa using hε⟩
+  have hvx : 0 < v x := zero_lt_iff.2 ((map_ne_zero v).2 hx0)
+  obtain ⟨c, hc, hxc⟩ := hx (min (v x) (ε * (v x * v x))) (lt_min hvx (by positivity))
+  have hcx : v c = v x := v.map_eq_of_sub_lt (by
+    rw [Valuation.map_sub_swap]
+    exact hxc.trans_le (min_le_left _ _))
+  have hc0 : c ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hcx
+    exact hvx.ne hcx
+  refine ⟨c⁻¹, F.inv_mem hc, ?_⟩
+  rw [inv_sub_inv hx0 hc0, map_div₀, map_mul, hcx, Valuation.map_sub_swap,
+    div_lt_iff₀ (mul_pos hvx hvx)]
+  exact hxc.trans_le (min_le_right _ _)
+
+variable (v) in
+/-- **Theorem 5.3.5(b)**, first part. The closure of a subfield `F` for the absolute value is a subfield. -/
+def valuationClosureSubfield (F : Subfield K) : Subfield K where
+  carrier := valuationClosure v F
+  zero_mem' ε hε := ⟨0, F.zero_mem, by simpa using hε⟩
+  one_mem' ε hε := ⟨1, F.one_mem, by simpa using hε⟩
+  add_mem' {x y} hx hy ε hε := by
+    obtain ⟨c, hc, hxc⟩ := hx ε hε
+    obtain ⟨d, hd, hyd⟩ := hy ε hε
+    refine ⟨c + d, F.add_mem hc hd, ?_⟩
+    rw [add_sub_add_comm]
+    exact (Valuation.map_add v _ _).trans_lt (max_lt hxc hyd)
+  neg_mem' {x} hx ε hε := by
+    obtain ⟨c, hc, hxc⟩ := hx ε hε
+    refine ⟨-c, F.neg_mem hc, ?_⟩
+    rwa [neg_sub_neg, Valuation.map_sub_swap]
+  mul_mem' {x y} hx hy ε hε := by
+    rcases eq_or_ne x 0 with rfl | hx0
+    · exact ⟨0, F.zero_mem, by simpa using hε⟩
+    have hvx : 0 < v x := zero_lt_iff.2 ((map_ne_zero v).2 hx0)
+    obtain ⟨d, hd, hyd⟩ := hy (ε / v x) (div_pos hε hvx)
+    obtain ⟨e, he, hxde⟩ := mul_mem_valuationClosure hx hd ε hε
+    refine ⟨e, he, ?_⟩
+    rw [← sub_add_sub_cancel (x * y) (x * d), ← mul_sub]
+    refine (Valuation.map_add v _ _).trans_lt (max_lt ?_ hxde)
+    rw [map_mul]
+    calc v x * v (y - d) < v x * (ε / v x) := mul_lt_mul_of_pos_left hyd hvx
+      _ = ε := mul_div_cancel₀ ε hvx.ne'
+  inv_mem' _ hx := inv_mem_valuationClosure hx
+
+/-- **Theorem 5.3.5(b)**. Let `K` be complete, that is, every Cauchy sequence has a limit, and let `F` be an algebraically closed subfield. Then the closure of `F` is an algebraically closed subfield. -/
+theorem isAlgClosed_valuationClosureSubfield
+    (hcomp : ∀ a : ℕ → K, (∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i j : ℕ, N ≤ i → N ≤ j →
+      v (a i - a j) < ε) → ∃ x : K, ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
+        v (a i - x) < ε)
+    (F : Subfield K) [IsAlgClosed F] : IsAlgClosed (valuationClosureSubfield v F) := by
+  set S := valuationClosureSubfield v F
+  refine IsAlgClosed.of_exists_root _ fun p hmon hirr => ?_
+  obtain ⟨β, hβ, hroot⟩ := exists_isRoot_mem_valuationClosure hcomp (hmon.map S.subtype)
+    (by rw [natDegree_map]; exact hirr.natDegree_pos) fun i => by
+      rw [coeff_map]
+      exact (p.coeff i).2
+  have h : S.subtype (p.eval ⟨β, hβ⟩) = 0 := by
+    rw [← eval₂_at_apply, ← eval_map]
+    exact hroot
+  exact ⟨⟨β, hβ⟩, S.subtype.injective (h.trans (map_zero _).symm)⟩
 
 end Singularity.Monomialization
