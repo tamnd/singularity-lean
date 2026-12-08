@@ -149,6 +149,7 @@ import Singularity.Flows.Known
 import Singularity.Charts.Large
 import Singularity.Charts.GaussTuple
 import Singularity.Charts.GaussExtension
+import Singularity.Charts.GaussTower
 import Singularity.Charts.Stable
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
