@@ -61496,6 +61496,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 3.2.2 of the handbook: the separability of K/k as linear disjointness of k and K^p over k^p agrees with Algebra.IsTranscendentalSeparable of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.preservesPIndep_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 3.2.10 of the handbook: if X is algebraically independent over k and K is separable algebraic over k(X), then K/k is separable in the sense of Definition 3.2.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 3.2.10 of the handbook: if X is algebraically independent over k and K is separable algebraic over k(X), then K/k is separable in the sense of Mathlib (Algebra.IsTranscendentalSeparable). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 3.2.10 of the handbook: a separably generated extension (Algebra.IsSeparablyGenerated) is separable (Algebra.IsTranscendentalSeparable). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.macLane_tfae
       kind: theorem
       status: proved
