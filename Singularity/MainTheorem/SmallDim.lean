@@ -24,6 +24,7 @@ This file proves Proposition 22.3.1 of Volume 10: Statements `M_1(k)` and `F_1(k
 * `rankOneMonomializationOver_one`: Statement `M_1(k)`.
 * `approximateAdditiveFlowOver_one`: Statement `F_1(k)`.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1.
+* `rankOneMonomializationFFiniteInDim_one`, `approximateAdditiveFlowFFiniteInDim_one`: the fields `monomialization` and `flows` of `PatchedKernelsInDim p 1`, Statements `M_1(k)` and `F_1(k)` over every F-finite field of characteristic `p`.
 
 ## The choices
 
@@ -282,5 +283,15 @@ theorem approximateAdditiveFlowOver_one (p : ℕ) [Fact p.Prime] (k : Type u) [F
 theorem statementM_one_and_statementF_one (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] :
     RankOneMonomializationOver k 1 ∧ ApproximateAdditiveFlowOver p k 1 :=
   ⟨rankOneMonomializationOver_one k, approximateAdditiveFlowOver_one p k⟩
+
+/-- The field `monomialization` of `PatchedKernelsInDim p 1`: Statement `M_1(k)` over every F-finite field of characteristic `p`, from Proposition 22.3.1. -/
+theorem rankOneMonomializationFFiniteInDim_one (p : ℕ) [Fact p.Prime] :
+    RankOneMonomializationFFiniteInDim.{u} p 1 :=
+  fun k _ _ _ => rankOneMonomializationOver_one k
+
+/-- The field `flows` of `PatchedKernelsInDim p 1`: Statement `F_1(k)` over every F-finite field of characteristic `p`, from Proposition 22.3.1. -/
+theorem approximateAdditiveFlowFFiniteInDim_one (p : ℕ) [Fact p.Prime] :
+    ApproximateAdditiveFlowFFiniteInDim.{u} p 1 :=
+  fun k _ _ _ => approximateAdditiveFlowOver_one p k
 
 end Singularity

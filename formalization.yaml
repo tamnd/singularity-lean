@@ -58522,6 +58522,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.1 (map node SG0V102206), dimension one: Statements M_1(k) and F_1(k) hold. The book assumes k F-finite of characteristic p; the proof uses neither, so the theorem is for every field k.'
+    - name: Singularity.rankOneMonomializationFFiniteInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Section 22.1 and Proposition 22.3.1: the field monomialization of PatchedKernelsInDim p 1, Statement M_1(k) over every F-finite field of characteristic p.'
+    - name: Singularity.approximateAdditiveFlowFFiniteInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Section 22.1 and Proposition 22.3.1: the field flows of PatchedKernelsInDim p 1, Statement F_1(k) over every F-finite field of characteristic p.'
     - name: Singularity.LipmanSurfaceResolution
       kind: statement
       status: known
