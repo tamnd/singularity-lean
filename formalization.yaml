@@ -61883,7 +61883,35 @@ status:
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollary 4.5.5 uses: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollaries 4.5.4 and 4.5.5 use: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.IsTame
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: a Galois extension is tame if its ramification group is trivial.'
+    - name: Singularity.Monomialization.ramificationField_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: over a tame extension the ramification field is L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsTame.ramificationIndex_mul_inertiaDegree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook, a step: over a tame extension L has ramification index and inertia degree 1 over the ramification field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsTame.isDefectlessExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: a tame finite Galois extension of a henselian field is defectless, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsTame.finrank_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, [L : K] = ef, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsTame.coprime_ramificationIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, e is prime to the residue characteristic exponent, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsTame.isSeparable_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, the residue field extension is separable, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_defect_eq_pow
       kind: theorem
       status: proved
@@ -62004,6 +62032,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.6.3 of the handbook: an algebraically maximal valued field, with no proper immediate algebraic extension.'
+    - name: Singularity.Monomialization.HenselizationProperties
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook, the properties of the henselization that Proposition 4.6.7(a) uses, as a named input: every valued field has an algebraic extension that is immediate and henselian. The book cites them [EP, Section 5.2]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.IsExtension.eq_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: if K to L is onto, the valuation of K has at most one extension to L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsHenselian.of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: if K to L is onto and a henselian valuation of L extends that of K, then K is henselian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsAlgebraicallyMaximal.isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.6.7(a) of the handbook: every algebraically maximal field is henselian, given the named input HenselizationProperties. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDefectless.isAlgebraicallyMaximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.6.7(b) of the handbook: every defectless field is algebraically maximal. The book assumes the field henselian, which the proof does not use. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAlgebraicallyMaximal_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, The remark after Proposition 4.6.7 of the handbook: a henselian field with residue field of characteristic 0 is algebraically maximal, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved

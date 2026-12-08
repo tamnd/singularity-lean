@@ -27,7 +27,7 @@ Definition 4.5.2 and Theorem 4.5.3 of Volume 10 of the handbook. Let `L / K` be 
 
 ## Named inputs
 
-* `Singularity.Monomialization.RamificationTheory`: the parts of Theorem 4.5.3, the main theorem of ramification theory, that Corollary 4.5.5 uses. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3].
+* `Singularity.Monomialization.RamificationTheory`: the parts of Theorem 4.5.3, the main theorem of ramification theory, that Corollaries 4.5.4 and 4.5.5 use. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3].
 
 ## Choices
 
@@ -145,10 +145,11 @@ theorem inertiaField_le_ramificationField (W : ValuationSubring L) :
 
 end Group
 
-/-- **Theorem 4.5.3, the main theorem of ramification theory**, in the form that Corollary 4.5.5 uses. Let `(K, v)` be a henselian valued field with residue characteristic exponent `p`, let `L / K` be a finite Galois extension, and let `w` be the extension of `v` to `L`. Let `K^V` be the ramification field of `w`. Then:
+/-- **Theorem 4.5.3, the main theorem of ramification theory**, in the form that Corollaries 4.5.4 and 4.5.5 use. Let `(K, v)` be a henselian valued field with residue characteristic exponent `p`, let `L / K` be a finite Galois extension, and let `w` be the extension of `v` to `L`. Let `K^V` be the ramification field of `w`. Then:
 
 * `K^V / K` is defectless. This is parts (c) and (d), `d(K^T / K) = 1` and `d(K^V / K^T) = 1`, combined by Proposition 4.4.5.
 * `[L : K^V]` is a power of `p`, `Γ_w / Γ_{K^V}` is a `p`-group, and `κ_w` is purely inseparable over the residue field of `K^V`. This is part (e).
+* `Γ_{K^V} / Γ_v` has order prime to `p`, and the residue field of `K^V` is separable over `κ_v`. This is parts (c) and (d): `Γ_{K^V} / Γ_v` is the prime to `p` part of `Γ_w / Γ_v`, and the residue field of `K^V` is the separable closure of `κ_v` in `κ_w`. The value groups and residue fields are taken inside `Γ_w` and `κ_w`, as `valueGroupImage` and `residueImage`.
 
 The book cites the theorem as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. Mathlib does not have the ramification theory of a henselian field. This is a definition of a proposition. -/
 def RamificationTheory : Prop :=
@@ -158,6 +159,8 @@ def RamificationTheory : Prop :=
       IsDefectlessExtension K (W.comap (algebraMap (ramificationField K W) L)) ∧
       (∃ a : ℕ, Module.finrank (ramificationField K W) L = p ^ a) ∧
       IsPGroup p (W.ValueGroupˣ ⧸ valueGroupImage (ramificationField K W) W) ∧
-      IsPurelyInseparable (residueImage (ramificationField K W) W) (ResidueField W)
+      IsPurelyInseparable (residueImage (ramificationField K W) W) (ResidueField W) ∧
+      Nat.Coprime ((valueGroupImage K W).relIndex (valueGroupImage (ramificationField K W) W)) p ∧
+      ∀ x ∈ residueImage (ramificationField K W) W, IsSeparable (residueImage K W) x
 
 end Singularity.Monomialization

@@ -176,7 +176,7 @@ theorem exists_defect_eq_pow_of_isGalois (hR : RamificationTheory.{u}) [FiniteDi
     [IsGalois K L] (V : ValuationSubring K) (hV : IsHenselian V) (p : ℕ)
     [ExpChar (ResidueField V) p] (W : ValuationSubring L) (hW : IsExtension V W) :
     ∃ ν : ℕ, defect K W = (p : ℚ) ^ ν := by
-  obtain ⟨hd, ⟨a, ha⟩, hΓ, hκ⟩ := hR K L V hV p W hW
+  obtain ⟨hd, ⟨a, ha⟩, hΓ, hκ, -, -⟩ := hR K L V hV p W hW
   have : ExpChar (ResidueField W) p := hW.expChar_residueField p
   obtain ⟨ν, hν⟩ := exists_defect_eq_pow_of_isPGroup W p ha hΓ hκ
   have hd' : defect K (W.comap (algebraMap (ramificationField K W) L)) = 1 := hd
