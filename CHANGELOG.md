@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.23 - 2026-12-08
+
+Theorem 12.3.1(3) holds on every component, and the patching system of a link frame is now pinned to Definition 11.3.1 at every level. Section 5.4 is complete with Theorems 5.4.4 and 5.4.5, Lemma 13.3.3(b) and (c) are proved, and Corollary 17.5.2(a) gives local uniformization of rank one valuations over perfect fields.
+
+### Added
+
+- Chapter 5: Theorem 5.3.3(b), (c), Newton polygons and the zero count (#1932); Theorems 5.4.4 and 5.4.5, additive polynomials and series on discs, with the convexity and continuity of the radius function (#1929).
+- Chapter 7: Theorem 7.3.5(1), the restriction map is a homeomorphism off V(π) (#1925); Proposition 7.3.6(1) to (3), one point per orbit and the retraction onto the link (#1934).
+- Chapter 8: Proposition 8.1.10 with Steps 1 to 3 (#1928).
+- Chapter 12: Theorem 12.3.1(3) on every component (#1920).
+- Chapter 13: Lemma 13.3.3(b), a chart is unramified over the local ring of its coordinates (#1921); Lemma 13.3.3(c), the standard étale presentation of a regular local chart (#1931).
+- Chapter 16: Section 16.2, the level-zero reduction (#1922).
+- Chapter 17: Corollary 17.2.4, corank zero gives bounded derivations (#1924); Corollary 17.5.2(a), local uniformization of rank one valuations over perfect fields (#1933).
+- Chapter 20: Example 20.1.10(1), the monomial chart at the corank one point (#1926).
+- Chapter 21: Lemma 21.1.7(d), a criterion for stability on generators (#1927).
+
+### Changed
+
+- `LinkFrame.FrameSystem` pins every level to Definition 11.3.1: cube frames, stable ideals as models, visible sets through control and the stable chart relation as radius relation, so Statement P is about the patching system of the frame up to isomorphism (#1930).
+- The dead modules of `Singularity/Algebra` move to `Archive` (#1923).
+
 ## 0.11.22 - 2026-12-08
 
 Fpqc descent of separated and proper morphisms (Appendix A.6.2) is proved, and the hypothesis is gone from the field reduction chain. Section 7.1 is complete. Theorem 12.3.1 takes the hypothesis in the form of the book, global property (R) of the trivial frames of the given pair, and Proposition 17.2.2 removes the last named input of Theorem 17.2.3.
