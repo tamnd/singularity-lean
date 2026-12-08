@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5 and Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Theorem 15.4.5 and Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
 -/
 
 open NNReal
