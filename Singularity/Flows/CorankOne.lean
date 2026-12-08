@@ -3,20 +3,23 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.LaurentSeries
-import Singularity.Charts.HahnField
+import Singularity.Charts.HahnComplete
 import Singularity.Charts.RadiusPos
 import Singularity.Flows.Translation
+import Singularity.Valuation.HahnAlgClosed.Basic
 
 /-!
 # The corank one point of Example 18.3.9
 
-This file proves Step 1 of Example 18.3.9 of Volume 10, the distance from the point `y` to the algebraic closure of `k(x)`.
+This file proves Steps 1 and 4 of Example 18.3.9 of Volume 10 for the Hahn series point `y`: the distance from `y` to the algebraic closure of `k(x)`, and the translation along `y` as an approximate flow of radius `|x|`.
 
 Let `κ` be a field, `k` a subfield, and `Ω = κ((x^ℝ))` the Hahn field with `|f| = exp(-ord f)`. Then `k(x)` embeds in `Ω` through its Laurent series (`Singularity.CorankOne.embed`). Let `ℓ_0 < ℓ_1 < ⋯` be primes and `q_m = 1 - 1/ℓ_m` (`Singularity.CorankOne.expo`). The point of the example is
 `y = ∑_m x^{q_m}`,
 the series `Singularity.CorankOne.tail κ hq 0`, where `tail κ hq N = ∑_{m ≥ N} x^{q_m}`. With the partial sums `c_N = ∑_{m < N} x^{q_m}` we have `y - c_N = tail κ hq N`, of order `q_N`, so `|y - c_N| = e^{-q_N}` decreases to `|x| = e^{-1}`.
 
 Step 1 says that every root `α ∈ Ω` of a nonzero polynomial `P ∈ k(x)[Y]` has `|y - α| > |x|`. The book applies the fundamental inequality. Here the proof is direct. Take `N` with `deg P < ℓ_N` and suppose `|y - α| < |y - c_N|`. Then `w = α - c_N` has order `q_N`. The coefficients `b_j` of `P(c_N + Y)` have exponents in `(1/L)ℤ`, where `L = ℓ_0 ⋯ ℓ_{N-1}` (`Singularity.CorankOne.lattice`). The orders `ord(b_j) + j q_N` of the nonzero terms of `0 = P(α) = ∑_j b_j w^j` are pairwise distinct, since `ℓ_N` divides neither `L`, nor `ℓ_N - 1`, nor any `j - i` with `0 < |j - i| < ℓ_N`. So the sum is not zero, a contradiction. In particular `y` is transcendental over `k(x)`, and the translation along `y` has (F1) and (F4) at `|x|` by `Singularity.RatFuncTranslation.translation_lt` and `Singularity.RatFuncTranslation.translation_tendsto`.
+
+Step 4 needs `κ` algebraically closed and `ℓ_m ≠ 0` in `k`. The partial sum `c_N` lies in `k(x)(u)` for `u = x^{1/L}`, a root of the separable polynomial `T^L - x`, so `c_N` is a simple root of its minimal polynomial `P` over `k(x)`. Every other root of `P` in `Ω` is `σ(c_N)` for an embedding `σ` of `k(x)(u)`, and `σ(u) = ζ u` with `ζ^L = 1`, so `ζ` is a constant (`Singularity.CorankOne.exists_eq_C_of_pow_eq_one`). Hence `c_N - σ(c_N)` has its exponents among `q_0, ..., q_{N-1}`, and `|y - σ(c_N)| = |c_N - σ(c_N)| > |y - c_N|` (`Singularity.CorankOne.exists_sharp_witness`). Since `|y - c_N|` tends to `|x|`, this is (F3) at `|x|` (`Singularity.CorankOne.exists_sharp`), and the translation is an approximate flow of radius `|x|` (`Singularity.CorankOne.translation_isApproximateFlow`, `Singularity.CorankOne.translation_radius`).
 
 ## Main definitions
 
@@ -32,6 +35,9 @@ Step 1 says that every root `α ∈ Ω` of a nonzero polynomial `P ∈ k(x)[Y]` 
 * `Singularity.CorankOne.absVal_tail_le`: a root `α` of `P` with `deg P < ℓ_N` has `|y - α| ≥ |y - c_N|`.
 * `Singularity.CorankOne.absVal_x_lt`: Example 18.3.9(1), every root `α` of every nonzero `P` has `|y - α| > |x|`.
 * `Singularity.CorankOne.eval₂_ne_zero`: `y` is transcendental over `k(x)`.
+* `Singularity.CorankOne.exists_sharp_witness`: the roots of the minimal polynomial of `c_N` other than `c_N` are farther from `y` than `c_N`.
+* `Singularity.CorankOne.translation_isApproximateFlow`: Example 18.3.9(4), the translation along `y` is an approximate flow of radius `|x|`.
+* `Singularity.CorankOne.translation_radius`: its radius is `|x|`.
 -/
 
 open Polynomial HahnSeries Filter Topology NNReal
@@ -200,7 +206,8 @@ variable (κ : Type*) [Field κ] {k : Type*} [Field k] [Algebra k κ]
 open scoped RatFunc in
 /-- The embedding of `k(x)` in `Ω = κ((x^ℝ))`: a rational function goes to its Laurent series, with exponents read in `ℝ`. -/
 noncomputable def embed : RatFunc k →+* HahnSeries ℝ κ :=
-  (embDomainRingHom (Int.castAddHom ℝ) Int.cast_injective fun _ _ => by simp).comp
+  (embDomainRingHom (Int.castAddHom ℝ) (by simpa using Int.cast_injective)
+    fun _ _ => by simp).comp
     ((algebraMap (RatFunc κ) (LaurentSeries κ)).comp
       (RatFunc.mapRingHom (Polynomial.mapRingHom (algebraMap k κ)) fun _ hp =>
         mem_nonZeroDivisors_of_ne_zero (Polynomial.map_ne_zero (nonZeroDivisors.ne_zero hp))))
@@ -213,6 +220,29 @@ theorem embed_mem_lattice (a : RatFunc k) (L : ℕ) : embed κ a ∈ lattice κ 
   simp only [embed, RingHom.comp_apply] at hr
   obtain ⟨n, -, rfl⟩ := support_embDomain_subset hr
   exact ⟨n * L, by simp⟩
+
+open scoped RatFunc in
+/-- The image of `x ∈ k(x)` is the series `x`. -/
+theorem embed_X : embed κ (RatFunc.X : RatFunc k) = single 1 1 := by
+  have h : ∀ hφ, RatFunc.mapRingHom (Polynomial.mapRingHom (algebraMap k κ)) hφ
+      (RatFunc.X : RatFunc k) = RatFunc.X := fun hφ => by
+    rw [RatFunc.coe_mapRingHom_eq_coe_map, RatFunc.map_apply, RatFunc.num_X, RatFunc.denom_X]
+    simp
+  simp only [embed, RingHom.comp_apply]
+  erw [h]
+  simp [embDomain_single]
+
+/-- A finite sum of monomials `x^{q_m}` has its exponents among the `q_m`. -/
+theorem support_sum_single_subset (s : Finset ℕ) (q : ℕ → ℝ) (b : ℕ → κ) :
+    (∑ m ∈ s, single (q m) (b m)).support ⊆ q '' s := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    refine (HahnSeries.support_add_subset _ _).trans (Set.union_subset
+      (HahnSeries.support_single_subset.trans ?_) (ih.trans (Set.image_mono (by simp))))
+    simp
 
 variable (ℓ : ℕ → ℕ)
 
@@ -319,6 +349,147 @@ theorem eval₂_ne_zero {P : (RatFunc k)[X]} (hP : P ≠ 0) :
   exact not_lt_zero this
 
 end Point
+
+section Sharp
+
+variable {κ : Type*} [Field κ] [IsAlgClosed κ]
+
+open scoped IntermediateField
+
+/-- In `Ω`, every root of unity is a constant. -/
+theorem exists_eq_C_of_pow_eq_one {ζ : HahnSeries ℝ κ} {n : ℕ} (hn : n ≠ 0) (h : ζ ^ n = 1) :
+    ∃ z : κ, ζ = HahnSeries.C z := by
+  have hne : (X ^ n - Polynomial.C 1 : κ[X]) ≠ 0 := X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hn) 1
+  have hroot : ζ ∈ ((X ^ n - Polynomial.C 1 : κ[X]).map HahnSeries.C).roots := by
+    rw [mem_roots (Polynomial.map_ne_zero hne), IsRoot, eval_map, eval₂_sub, eval₂_X_pow,
+      eval₂_C, map_one, h, sub_self]
+  rw [(IsAlgClosed.splits _).roots_map_of_injective HahnSeries.C_injective] at hroot
+  obtain ⟨z, -, rfl⟩ := Multiset.mem_map.1 hroot
+  exact ⟨z, rfl⟩
+
+variable {k : Type*} [Field k] [Algebra k κ] {ℓ : ℕ → ℕ} (hℓ : StrictMono ℓ)
+  (hprime : ∀ m, (ℓ m).Prime) (hchar : ∀ m, (ℓ m : k) ≠ 0)
+include hchar
+
+/-- Example 18.3.9, Step 4: `c_N` is a simple root of its minimal polynomial over `k(x)`, and the other roots are farther from `y` than `c_N`. Each root is `σ(c_N)` for an embedding `σ` of `k(x)(u)`, `u = x^{1/L}`, and `σ(u) = ζ u` with `ζ` a constant root of unity. So `c_N - σ(c_N) = ∑_{m < N} (1 - ζ^{L q_m}) x^{q_m}` has order less than `q_N`. -/
+theorem exists_sharp_witness [DecidableEq (HahnSeries ℝ κ)] (N : ℕ) : ∃ P : (RatFunc k)[X], P ≠ 0 ∧
+    partialSum κ (expo ℓ) N ∈ (P.map (embed κ)).roots ∧
+    ∀ α ∈ (P.map (embed κ)).roots.erase (partialSum κ (expo ℓ) N),
+      absVal (tail κ (expo_strictMono hℓ hprime) N) <
+        absVal (tail κ (expo_strictMono hℓ hprime) 0 - α) := by
+  let _ : Algebra (RatFunc k) (HahnSeries ℝ κ) := (embed κ).toAlgebra
+  set hq := expo_strictMono hℓ hprime
+  set L := ∏ m ∈ Finset.range N, ℓ m with hLdef
+  set c := partialSum κ (expo ℓ) N
+  set u : HahnSeries ℝ κ := single ((L : ℝ)⁻¹) 1
+  have hL0 : L ≠ 0 := Finset.prod_ne_zero_iff.2 fun m _ => (hprime m).ne_zero
+  have hLR : (L : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hL0
+  have hu0 : u ≠ 0 := single_ne_zero (one_ne_zero : (1 : κ) ≠ 0)
+  have huL : u ^ L = algebraMap (RatFunc k) (HahnSeries ℝ κ) RatFunc.X := by
+    rw [single_pow, nsmul_eq_mul, mul_inv_cancel₀ hLR, one_pow]
+    exact embed_X.symm
+  have hpow : ∀ m ∈ Finset.range N,
+      single (expo ℓ m) (1 : κ) = u ^ ((ℓ m - 1) * (L / ℓ m)) := fun m hm => by
+    obtain ⟨K, hK⟩ := Finset.dvd_prod_of_mem ℓ hm
+    have h0 : (ℓ m : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (hprime m).ne_zero
+    have hK0 : (K : ℝ) ≠ 0 := by
+      rintro h
+      rw [Nat.cast_eq_zero.1 h, mul_zero] at hK
+      exact hL0 hK
+    have hK' : L = ℓ m * K := hK
+    rw [single_pow, one_pow, nsmul_eq_mul, hK', Nat.mul_div_cancel_left _ (hprime m).pos,
+      Nat.cast_mul, Nat.cast_sub (hprime m).one_le, Nat.cast_mul, expo]
+    congr 1
+    push_cast
+    field_simp
+  have hLk : ((L : ℕ) : RatFunc k) ≠ 0 := by
+    rw [hLdef, Nat.cast_prod]
+    exact Finset.prod_ne_zero_iff.2 fun m _ => by
+      rw [← map_natCast (algebraMap k (RatFunc k))]
+      exact (_root_.map_ne_zero _).2 (hchar m)
+  have hu_root : aeval u (X ^ L - Polynomial.C (RatFunc.X : RatFunc k)) = 0 := by
+    rw [map_sub, map_pow, aeval_X, aeval_C, huL, sub_self]
+  have hu_int : IsIntegral (RatFunc k) u :=
+    ⟨_, monic_X_pow_sub_C _ hL0, by rw [← aeval_def, hu_root]⟩
+  have hu_sep : IsSeparable (RatFunc k) u :=
+    (separable_X_pow_sub_C _ hLk RatFunc.X_ne_zero).of_dvd (minpoly.dvd _ _ hu_root)
+  have hc : c ∈ (RatFunc k)⟮u⟯ := IntermediateField.sum_mem _ fun m hm =>
+    hpow m hm ▸ pow_mem (IntermediateField.mem_adjoin_simple_self _ _) _
+  have hc_sep : IsSeparable (RatFunc k) c := by
+    have := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable _ _).2 hu_sep
+    have h := Algebra.IsSeparable.isSeparable (RatFunc k) (⟨c, hc⟩ : (RatFunc k)⟮u⟯)
+    rwa [IsSeparable, IntermediateField.minpoly_eq] at h
+  have hc_int := hc_sep.isIntegral
+  have hG0 := minpoly.ne_zero hc_int
+  refine ⟨minpoly (RatFunc k) c, hG0, mem_aroots.2 ⟨hG0, minpoly.aeval _ _⟩, fun α hα => ?_⟩
+  obtain ⟨hne, hαr⟩ := (Multiset.Nodup.mem_erase_iff (nodup_roots (Polynomial.Separable.map hc_sep))).1 hα
+  have hαa : aeval α (minpoly (RatFunc k) c) = 0 := by
+    rw [aeval_def, ← eval_map]
+    exact isRoot_of_mem_roots hαr
+  obtain ⟨σ, hσ⟩ := IntermediateField.exists_algHom_adjoin_of_splits_of_aeval
+    (K := HahnSeries ℝ κ) (fun s hs => ⟨(Set.mem_singleton_iff.1 hs) ▸ hu_int,
+      IsAlgClosed.splits _⟩) hc hαa
+  set u' : (RatFunc k)⟮u⟯ := ⟨u, IntermediateField.mem_adjoin_simple_self _ _⟩
+  have hσu : (σ u' / u) ^ L = 1 := by
+    rw [div_pow, ← map_pow, show u' ^ L = algebraMap (RatFunc k) _ RatFunc.X from
+      Subtype.ext (by simpa using huL), AlgHom.commutes, ← huL, div_self (pow_ne_zero _ hu0)]
+  obtain ⟨z, hz⟩ := exists_eq_C_of_pow_eq_one hL0 hσu
+  have hσu' : σ u' = HahnSeries.C z * u := by rw [← hz, div_mul_cancel₀ _ hu0]
+  have hα : α = ∑ m ∈ Finset.range N, single (expo ℓ m) (z ^ ((ℓ m - 1) * (L / ℓ m))) := by
+    rw [← hσ, show (⟨c, hc⟩ : (RatFunc k)⟮u⟯) =
+      ∑ m ∈ Finset.range N, u' ^ ((ℓ m - 1) * (L / ℓ m)) from
+        Subtype.ext (by push_cast; exact Finset.sum_congr rfl hpow), map_sum]
+    refine Finset.sum_congr rfl fun m hm => ?_
+    rw [map_pow, hσu', mul_pow, ← hpow m hm, ← map_pow, HahnSeries.C_apply, single_mul_single,
+      zero_add, mul_one]
+  have hd : c - α ≠ 0 := sub_ne_zero.2 (Ne.symm hne)
+  have hsupp : (c - α).support ⊆ expo ℓ '' (Finset.range N) := by
+    rw [sub_eq_add_neg]
+    refine (HahnSeries.support_add_subset _ _).trans (Set.union_subset
+      (support_sum_single_subset _ _ _) ?_)
+    rw [HahnSeries.support_neg, hα]
+    exact support_sum_single_subset _ _ _
+  obtain ⟨m, hm, hme⟩ := hsupp (fun h => hd (coeff_order_eq_zero.1 h))
+  have hlt : absVal (tail κ hq N) < absVal (c - α) := by
+    rw [← not_le, absVal_le_iff, not_le, ← order_eq_orderTop_of_ne_zero hd,
+      ← order_eq_orderTop_of_ne_zero (tail_ne_zero hq N), order_tail, WithTop.coe_lt_coe, ← hme]
+    exact hq (Finset.mem_range.1 hm)
+  rw [show tail κ hq 0 - α = (tail κ hq 0 - c) + (c - α) by ring,
+    Valuation.map_add_eq_of_lt_right _ (by rwa [tail_zero_sub_partialSum])]
+  exact hlt
+
+/-- Example 18.3.9, Step 4, condition (F3): for each `Λ₁ > |x|` some nonzero `P ∈ k(x)[Y]` has a root `α₀` with `|y - α₀| ≤ Λ₁` strictly nearer to `y` than its other roots. -/
+theorem exists_sharp [DecidableEq (HahnSeries ℝ κ)] {Λ₁ : ℝ≥0} (hΛ : absVal (single (1 : ℝ) (1 : κ)) < Λ₁) :
+    ∃ P : (RatFunc k)[X], P ≠ 0 ∧ ∃ α₀ ∈ (P.map (embed κ)).roots,
+      absVal (tail κ (expo_strictMono hℓ hprime) 0 - α₀) ≤ Λ₁ ∧
+      ∀ α ∈ (P.map (embed κ)).roots.erase α₀,
+        absVal (tail κ (expo_strictMono hℓ hprime) 0 - α₀) <
+          absVal (tail κ (expo_strictMono hℓ hprime) 0 - α) := by
+  obtain ⟨N, hN⟩ := ((tendsto_absVal_tail hℓ hprime).eventually (gt_mem_nhds hΛ)).exists
+  obtain ⟨P, hP, hc, hfar⟩ := exists_sharp_witness (κ := κ) hℓ hprime hchar N
+  refine ⟨P, hP, _, hc, ?_, fun α hα => ?_⟩ <;> rw [tail_zero_sub_partialSum]
+  · exact hN.le
+  · exact hfar α hα
+
+/-- Example 18.3.9(4): the translation along `y` is an approximate flow of radius `|x| = e^{-1}` on `k(x)(y)`. -/
+theorem translation_isApproximateFlow :
+    IsApproximateFlow (absVal.comap (RatFuncTranslation.ev (embed (k := k) κ)
+      (tail κ (expo_strictMono hℓ hprime) 0) fun _ hP => eval₂_ne_zero hℓ hprime hP))
+      RatFuncTranslation.translate (absVal (single (1 : ℝ) (1 : κ))) := by
+  classical
+  exact RatFuncTranslation.translation_isApproximateFlow _ (absVal_single_pos 1)
+    (fun _ hP _ hα => absVal_x_lt hℓ hprime hP hα) fun _ hΛ => exists_sharp hℓ hprime hchar hΛ
+
+/-- Example 18.3.9: the radius of the translation along `y` is `|x| = e^{-1}`. -/
+theorem translation_radius :
+    RatFuncTranslation.translation.radius (absVal.comap (RatFuncTranslation.ev (embed (k := k) κ)
+      (tail κ (expo_strictMono hℓ hprime) 0) fun _ hP => eval₂_ne_zero hℓ hprime hP)) =
+      absVal (single (1 : ℝ) (1 : κ)) := by
+  classical
+  exact RatFuncTranslation.translation_radius _ (absVal_single_pos 1)
+    (fun _ hP _ hα => absVal_x_lt hℓ hprime hP hα) fun _ hΛ => exists_sharp hℓ hprime hchar hΛ
+
+end Sharp
 
 end CorankOne
 

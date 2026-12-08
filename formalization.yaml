@@ -1423,6 +1423,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(1): y is transcendental over k(x).'
+    - name: Singularity.CorankOne.embed_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the embedding of k(x) sends x to the monomial x.'
+    - name: Singularity.CorankOne.support_sum_single_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: a finite sum of monomials x^(q_m) has its exponents among the q_m.'
+    - name: Singularity.CorankOne.exists_eq_C_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: in the Hahn field over an algebraically closed field every root of unity is a constant.'
+    - name: Singularity.CorankOne.exists_sharp_witness
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: c_N is a root of a nonzero polynomial over k(x) whose other roots are farther from y than c_N, through the conjugates of x^(1/L).'
+    - name: Singularity.CorankOne.exists_sharp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: condition (F3) at the absolute value of x, a root nearest to y at distance at most each Lambda_1 larger than the absolute value of x.'
+    - name: Singularity.CorankOne.translation_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(4): the translation along the Hahn series point y is an approximate flow of radius the absolute value of x, e^(-1).'
+    - name: Singularity.CorankOne.translation_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation along the Hahn series point y is the absolute value of x.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
