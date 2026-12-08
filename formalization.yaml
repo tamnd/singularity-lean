@@ -7503,6 +7503,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1) and (2), proved: the proof of ToricLink.'
+    - name: Singularity.Toric.faceHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the map k[sigma dual meet M] to k[tau dual meet M] for tau inside sigma; on spectra it is U_tau to U_sigma.'
+    - name: Singularity.Toric.IsLatticeFace
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): tau is the face sigma meet m-perp of sigma for a lattice point m of sigma dual meet M.'
+    - name: Singularity.Toric.IsRegular.isLatticeFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): every face of a regular cone is cut out by a lattice point, the sum of the dual basis vectors b_i^* over the generators b_i on which the cutting form is positive.'
+    - name: Singularity.Toric.isLocalization_faceHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): for sigma rational polyhedral and tau = sigma meet m-perp with m in sigma dual meet M, k[tau dual meet M] is the localization of k[sigma dual meet M] at chi^m.'
+    - name: Singularity.Toric.isOpenImmersion_faceHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): for a face tau of a rational polyhedral cone sigma cut out by a lattice point, U_tau to U_sigma is an open immersion (the basic open set D(chi^m)).'
+    - name: Singularity.Toric.exists_comap_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): a point of U_sigma in the images of U_tau1 and U_tau2 comes from U_(tau1 meet tau2), since D(chi^m1) meet D(chi^m2) = D(chi^(m1 + m2)); this makes the diagram of a fan locally directed.'
+    - name: Singularity.RegularFan
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): a fan all of whose cones are regular (Definitions 6.4.1(4) and 6.4.2).'
+    - name: Singularity.RegularFan.diagram
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the diagram of the affine toric varieties U_sigma, sigma in the fan, with the open immersions U_tau to U_sigma for tau inside sigma; it is locally directed.'
+    - name: Singularity.RegularFan.toricVariety
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the toric variety X_Sigma of a regular fan, the colimit of its diagram, glued from the U_sigma along open subsets by the Mathlib gluing of locally directed diagrams of open immersions.'
     - name: Singularity.Toric.fg_monoid
       kind: theorem
       status: proved

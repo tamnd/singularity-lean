@@ -114,6 +114,7 @@ import Singularity.Link.Skeleton
 import Singularity.Link.SncLink
 import Singularity.Link.ToricCone
 import Singularity.Link.ToricLink
+import Singularity.Link.ToricVariety
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
