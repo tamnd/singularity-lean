@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.42 - 2026-12-09
+
+Step 2 of Theorem 9.1.4 is proved, so the named hypothesis LogPBasisAt is gone. Proposition 3.2.5, Lemma 8.4.4 and Example 19.2.8 are proved in full, and Lemma 11.1.2 has parts (2) and (5).
+
+### Added
+
+- Chapter 3: Proposition 3.2.5, p-bases over a perfect field are separating transcendence bases, and pdeg equals the transcendence degree (#2109).
+- Chapter 4: Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) in general rank, with no named input (#2108).
+- Chapter 8: Lemma 8.4.4(4), so Lemma 8.4.4 is complete (#2117).
+- Chapter 11: Lemma 11.1.2(2) and (5), the weight spaces are lines over K^T (#2111).
+- Chapter 18: a p-basis of any cardinality has bijective relative Frobenius, the first step of Theorem 18.2.4 for an infinite p-basis (#2113).
+- Chapter 19: Example 19.2.8, the degree and defect of K over K^p, with the defect formula of Proposition 19.2.4(b) (#2112).
+
+### Changed
+
+- Theorem 9.1.4, Step 2 is proved at the stalks, and the named hypothesis `LogPBasisAt` is deleted (#2115).
+- `scripts/layout.py` checks that `Singularity/Patching` imports only Mathlib and other Patching modules (#2116).
+
 ## 0.11.41 - 2026-12-09
 
 Appendix A.1.16 is proved: a Noetherian local domain that is not a field is dominated by a discrete valuation ring. Proposition 8.2.2(2) is proved under the cited Appendix A.2.3. Definition 8.3.4 holds over any field with a rank one absolute value, and the second sentence of Corollary 14.4.3 is proved.
