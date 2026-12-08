@@ -56718,6 +56718,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.2 of the handbook for a subfield of Omega: L has bounded derivations if and only if the partial derivatives for a separating transcendence basis are bounded. Used by Theorem 17.1.6.'
+    - name: Singularity.Monomialization.le_of_forall_pos_le_max
+      kind: theorem
+      status: proved
+      note: 'An element of NNReal that is at most max gamma b for every gamma > 0 is at most b. Helper for Step 2 of the proof of Theorem 17.1.6.'
+    - name: Singularity.Monomialization.IsBoundedValue
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: z is the value at e of the continuous extension of a derivation D of F with |D f| <= B |f|, that is |z - D f| <= B |e - f| for every f in F.'
+    - name: Singularity.Monomialization.derivation_mul_eq
+      kind: theorem
+      status: proved
+      note: 'The Leibniz rule of a derivation of a subfield F of Omega with values in Omega, written with products in Omega. Helper for Step 2 of the proof of Theorem 17.1.6.'
+    - name: Singularity.Monomialization.exists_approx_mul_lt
+      kind: theorem
+      status: proved
+      note: 'For e approximated by F, there is f in F with |e - f| <= eta and B |e - f| < gamma. Helper for Step 2 of the proof of Theorem 17.1.6.'
+    - name: Singularity.Monomialization.isBoundedValue_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: at an element of F the value of the extension is the value of D.'
+    - name: Singularity.Monomialization.IsBoundedValue.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: the value of the extension at an element approximated by F is unique.'
+    - name: Singularity.Monomialization.exists_isBoundedValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: the value of the extension at an element approximated by F exists, by the completeness of Omega (Theorem 5.1.5(b)).'
+    - name: Singularity.Monomialization.IsBoundedValue.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: the values of the extension add.'
+    - name: Singularity.Monomialization.absVal_add_le_of_le
+      kind: theorem
+      status: proved
+      note: 'The ultrametric inequality for the absolute value of Omega in the form |x + y| <= c if |x| <= c and |y| <= c. Helper for Step 2 of the proof of Theorem 17.1.6.'
+    - name: Singularity.Monomialization.IsBoundedValue.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: the values of the extension satisfy the Leibniz rule.'
+    - name: Singularity.Monomialization.IsBoundedValue.smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: the values of the extension commute with scalars from k.'
+    - name: Singularity.Monomialization.exists_derivation_extension_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: a k-derivation D of F with |D f| <= B |f| extends to a k-derivation of every subfield E of Omega whose elements are limits of elements of F, with the same bound.'
     - name: Singularity.Monomialization.transcendental_of_distance_pos
       kind: lemma
       status: proved
