@@ -66708,6 +66708,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, property (b) of Proposition 17.2.13 in dimension n: on a regular integral variety of dimension n, a reduced divisor becomes an snc divisor after a proper birational morphism from a regular scheme.'
+    - name: Singularity.Monomialization.exists_monomial_of_resolves
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 2 and 3 of the proof of Proposition 17.2.13, for a valuation ring V of any rank of a function field K/k of transcendence degree n: from properties (a) and (b) in dimension n, every affine model A in V lies in an affine model B in V whose local ring at the centre of V is regular, with a regular system of parameters in which each element of a finite set Psi of nonzero elements of K is a unit times a Laurent monomial. Property (a) alone suffices when Psi is empty. Step 3 is exists_monomial_of_isIso_over, shared with Proposition 22.3.2.'
     - name: Singularity.Monomialization.MonomialChartsFromResolution
       kind: definition
       status: proved
