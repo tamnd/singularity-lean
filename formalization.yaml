@@ -56061,7 +56061,11 @@ status:
     - name: Singularity.isOwnHull_sepHull
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), without countability: for a finite set S, the hull C_K(S) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), first claim: for a finite set S, the hull C_K(S) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.countable_sepHull_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), second claim: for a finite set S, the hull C_K(S) is countable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.resolution_of_sepHull
       kind: theorem
       status: proved
@@ -58582,6 +58586,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.7(a) and Definition 23.1.6 of the handbook: the separable hull C_K(S) is the smallest subfield of K that contains S and is separably placed in K.'
+    - name: Singularity.countable_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.7(b) of the handbook (map node SG0V102306): the hull C_K(S) of a countable set S is countable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.specOfSubfield
       kind: definition
       status: proved

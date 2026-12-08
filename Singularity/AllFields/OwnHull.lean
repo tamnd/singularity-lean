@@ -18,7 +18,7 @@ Definition 23.3.1, Proposition 23.3.2 and Theorem 23.3.7 of Volume 10 of the han
 ## Main results
 
 * `sepHull_sepHull`: Proposition 23.1.7(c), `C_{C_K(S)}(S) = C_K(S)`.
-* `isOwnHull_sepHull`: Proposition 23.3.2(a) without countability, the hull of a finite set is an own-hull field.
+* `isOwnHull_sepHull`, `countable_sepHull_finset`: Proposition 23.3.2(a), the hull of a finite set is a countable own-hull field.
 * `resolution_of_sepHull`: Proposition 23.3.2(b). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds.
 * `isFU_iff_isFFiniteField_of_isOwnHull`: Proposition 23.3.2(c). An own-hull field is in class (FU) if and only if it is F-finite.
 * `resolution_of_ownHull`: Proposition 23.3.2(d). `Res_n` for every own-hull field of characteristic `p` gives `Res_n` for every field of characteristic `p`.
@@ -30,7 +30,7 @@ Proposition 23.1.7(c) follows the book: a subfield `D` of `C = C_K(S)` that cont
 
 ## What is not here
 
-The countability of `C_K(S)` in Proposition 23.3.2(a), which is Proposition 23.1.7(b), and the last sentence of Theorem 23.3.7, that `C_K({s, a₀})` of Theorem 23.3.3 is an own-hull field of infinite `p`-degree.
+The last sentence of Theorem 23.3.7, that `C_K({s, a₀})` of Theorem 23.3.3 is an own-hull field of infinite `p`-degree.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits Singularity.Algebra.MacLaneCriterion
@@ -59,12 +59,17 @@ theorem sepHull_sepHull (S : Set K) :
     (fun y hy => Subfield.mem_map.2 ⟨⟨y, subset_sepHull S hy⟩, hD.1 hy, rfl⟩) hDK x.2
   exact (Subtype.ext hzx : z = x) ▸ hz
 
-/-- **Hulls are own-hull fields** (Proposition 23.3.2(a), without countability). For a finite `S ⊆ K`, the hull `C_K(S)` is an own-hull field. -/
+/-- **Hulls are own-hull fields** (Proposition 23.3.2(a)). For a finite `S ⊆ K`, the hull `C_K(S)` is an own-hull field. -/
 theorem isOwnHull_sepHull (S : Finset K) : IsOwnHull p (sepHull p (S : Set K)) := by
   classical
   exact ⟨S.preimage Subtype.val Subtype.val_injective.injOn, by
     rw [Finset.coe_preimage]
     exact sepHull_sepHull _⟩
+
+omit [Fact p.Prime] [CharP K p] in
+/-- **Hulls are countable** (Proposition 23.3.2(a)). For a finite `S ⊆ K`, the hull `C_K(S)` is countable, by Proposition 23.1.7(b) (`countable_sepHull`). -/
+theorem countable_sepHull_finset (S : Finset K) : Countable (sepHull p (S : Set K)) :=
+  (countable_sepHull S.finite_toSet.countable).to_subtype
 
 /-- **Resolution from the hulls** (Proposition 23.3.2(b)). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds. Appendices A.6.1, A.6.2 and A.6.4, used for Proposition 23.1.3, are the hypotheses `hmod`, `hsep` and `hdim`, and Appendices A.6.3 and A.6.5, used for Theorem 23.1.4, are the hypotheses `hreg` and `hbl`. -/
 theorem resolution_of_sepHull (hmod : SchemeOverFilteredUnion.{u})
