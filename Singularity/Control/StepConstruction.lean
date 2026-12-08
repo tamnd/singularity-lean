@@ -29,7 +29,7 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`).
 
 * `BethPoint.LiesOver.comp`: lying over is compatible with composition.
 * `PreservesGenericPoints.isNowhereDense_preimage`: the inverse image of a closed nowhere dense set under a morphism to an irreducible scheme that preserves generic points is nowhere dense.
-* `stalkIdeal_map_eq_taylorCoeffIdeal`: the Taylor ideal sheaf on one normalized blowup gives the Taylor coefficient ideals on an isomorphic one.
+* `stalkIdeal_map_eq_taylorCoeffIdeal`: the Taylor ideal sheaf on one normalized blowup gives the Taylor coefficient ideals on an isomorphic one, and on an open subscheme of it.
 * `isStepAt_of_pullbackIdealAt_eq`: Proposition 9.3.5(2), a normalized blowup along `s t` has the property `IsStepAt` at every point of the link.
 * `exists_step_of_isNormalizedBlowup`: Proposition 9.3.5(1) and (2) over a given normalized blowup along `s` and a given Taylor ideal on it.
 * `exists_isStepAt`: Proposition 9.3.5(1) and (2), the step exists and has the property `IsStepAt` at every point of the link.
@@ -130,9 +130,9 @@ theorem pullbackIdealAt_mul (f : Y ⟶ X) (I K : X.IdealSheafData) (y : Y) :
     pullbackIdealAt f (I * K) y = pullbackIdealAt f I y * pullbackIdealAt f K y := by
   simp only [pullbackIdealAt, stalkIdeal_mul, Ideal.map_mul]
 
-/-- Let `k : Z ⟶ Z₀` be an isomorphism with `k ≫ g₀ = g`, and let `𝔗₀` be an ideal sheaf on `Z₀` whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}`. Then the stalk of `𝔗₀ 𝒪_Z` at a log regular point `z` of `Z` is the Taylor coefficient ideal of `J 𝒪_Z`, computed with any data at `z`. The data at `z` are transported to `k z` along the isomorphism of local rings. -/
+/-- Let `k : Z ⟶ Z₀` be an open immersion, for example an isomorphism, with `k ≫ g₀ = g`, and let `𝔗₀` be an ideal sheaf on `Z₀` whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}`. Then the stalk of `𝔗₀ 𝒪_Z` at a log regular point `z` of `Z` is the Taylor coefficient ideal of `J 𝒪_Z`, computed with any data at `z`. The data at `z` are transported to `k z` along the isomorphism of local rings. -/
 theorem stalkIdeal_map_eq_taylorCoeffIdeal {Z₀ : Scheme.{u}} {p : ℕ} {π J : X.IdealSheafData}
-    {g : Z ⟶ X} {g₀ : Z₀ ⟶ X} (k : Z ⟶ Z₀) [IsIso k] (hk : k ≫ g₀ = g)
+    {g : Z ⟶ X} {g₀ : Z₀ ⟶ X} (k : Z ⟶ Z₀) [IsOpenImmersion k] (hk : k ≫ g₀ = g)
     {T : Z₀.IdealSheafData}
     (hT : ∀ (z : Z₀) (C : LogChart (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z)) (n : ℕ)
       (b : Fin n → Z₀.presheaf.stalk z),
