@@ -144,6 +144,7 @@ import Singularity.Charts.Ascent
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.BaseChange
+import Singularity.AllFields.ClosureIntersection
 import Singularity.AllFields.FU
 import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
