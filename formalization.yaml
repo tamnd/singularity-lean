@@ -55085,7 +55085,11 @@ status:
     - name: Singularity.Monomialization.IsBigFieldConstants.isAlgClosed
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 14.1.1(a) of the handbook, the algebraic part: for a field of constants satisfying the hypotheses of Proposition 14.1.1, the big field HahnSeries R κ is algebraically closed, by Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries. The completeness part is not proved here. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 14.1.1(a) of the handbook, the algebraic part: for a field of constants satisfying the hypotheses of Proposition 14.1.1, the big field HahnSeries R κ is algebraically closed, by Singularity.T5HahnAlgClosed.isAlgClosed_hahnSeries. The completeness part is Singularity.Monomialization.IsBigFieldConstants.exists_limit_absVal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsBigFieldConstants.exists_limit_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(a) of the handbook, the completeness: every Cauchy sequence in the big field HahnSeries R κ has a limit, by Theorem 5.1.5(b) (Singularity.Charts.exists_limit_absVal).'
     - name: Singularity.Monomialization.HasIsometricEmbeddings
       kind: definition
       status: proved
