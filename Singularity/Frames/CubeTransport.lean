@@ -3,7 +3,9 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.CubeLink
-import Singularity.Frames.CubeRestrict
+import Singularity.Frames.FrameCoords
+import Singularity.Scheme.BlowupProduct
+import Singularity.Scheme.FiniteBirationalBlowup
 
 /-!
 # Transport along an isomorphism of cube frames
@@ -104,13 +106,18 @@ theorem pullbackIdealAt_comp_eq {q : X' ⟶ X} {J : X.IdealSheafData} {J' : X'.I
   rw [pullbackIdealAt_comp, ← hJ]
   rfl
 
+/-- The inverse image of `J` along the identity is `J`. -/
+theorem pullbackIdealAt_id (J : X.IdealSheafData) (z : X) :
+    pullbackIdealAt (𝟙 X) J z = stalkIdeal J z := by
+  change (stalkIdeal J z).map ((𝟙 X).stalkMap z).hom = _
+  rw [Scheme.Hom.stalkMap_id]
+  exact Ideal.map_id _
+
 /-- If `J'` has the stalks of `J 𝒪_{X'}` for an isomorphism `e : X' ≅ X`, then `J` has the stalks of `J' 𝒪_X` along the inverse. -/
 theorem stalkIdeal_eq_pullbackIdealAt_inv (e : X' ≅ X) {J : X.IdealSheafData}
     {J' : X'.IdealSheafData} (hJ : ∀ z, stalkIdeal J' z = pullbackIdealAt e.hom J z) (z : X) :
     stalkIdeal J z = pullbackIdealAt e.inv J' z := by
-  rw [← pullbackIdealAt_comp_eq hJ, e.inv_hom_id, pullbackIdealAt]
-  erw [Scheme.stalkMap_id]
-  exact (Ideal.map_id _).symm
+  rw [← pullbackIdealAt_comp_eq hJ, e.inv_hom_id, pullbackIdealAt_id]
 
 /-- Control along an isomorphism `q : X' ⟶ X`: if `I'`, `J'` and `π'` have the stalks of `I 𝒪_{X'}`, `J 𝒪_{X'}` and `π 𝒪_{X'}`, then `I' ▷_w J'` for `π'` gives `I ▷_{q(w)} J` for `π`. The normalized blowup `f` of `I'` gives the normalized blowup `f ≫ q` of `I`, with the same point over `w`. -/
 theorem ControlsAt.comap (q : X' ⟶ X) [IsIso q] [IsLocallyNoetherian X] {p : ℕ}
@@ -131,7 +138,7 @@ theorem ControlsAt.comap (q : X' ⟶ X) [IsIso q] [IsLocallyNoetherian X] {p : �
   have hbq : IsBlowup (b ≫ q) I := by
     have := hq.comp (q := b) (J := I) (by rwa [← hI'])
     rwa [hTI] at this
-  refine ⟨Y, (ν ≫ b) ≫ q, ⟨B, b ≫ q, ν, hbq, hν, Category.assoc _ _ _⟩, w', ?_, ?_⟩
+  refine ⟨Y, (ν ≫ b) ≫ q, ⟨B, b ≫ q, ν, hbq, hν, (Category.assoc _ _ _).symm⟩, w', ?_, ?_⟩
   · rw [hw'.eq_comap, ← BethPoint.comap_comp]
     exact BethPoint.liesOver_comap _ w'
   · rwa [pullbackIdealAt_comp_eq hπ, pullbackIdealAt_comp_eq hJ]
@@ -185,7 +192,7 @@ theorem Restricts.flow_inv (hq : C₁.Restricts C₂ q) (hq' : C₂.Restricts C�
 /-- The boundary `π_S = π ∏ t_v` of `C₁` is the pullback of the boundary `π_S` of `C₂`, for a map of cube frames for the same `S`: `q` pulls back `π` to `π` and each `t_v` to `t_v`. -/
 theorem Restricts.stalkIdeal_cubeBoundary (hq : C₁.Restricts C₂ q) (z : C₁.frame.X) :
     stalkIdeal C₁.cubeBoundary z = pullbackIdealAt q C₂.cubeBoundary z := by
-  obtain ⟨-, -, hc, -⟩ := id hq
+  obtain ⟨_, -, hc, -⟩ := id hq
   have hprod : (∏ v, C₁.coord v) = q.appTop (∏ v, C₂.coord v) := by
     rw [map_prod]
     exact Finset.prod_congr rfl fun v _ => (hc v).symm
@@ -241,9 +248,10 @@ theorem StableChartRel.transfer {p : ℕ} {C₁ : A.CubeFrame S} {C₂ : A.CubeF
       e.apply_symm_apply]
   · have hW' : (stalkIdeal W₂ z₂.centre).map e = stalkIdeal W₁ z₁.centre := Ideal.ext fun r => by
       rw [← e.apply_symm_apply r, Ideal.apply_mem_of_equiv_iff, hW]
+    have hmax : (maximalIdeal _).map e = maximalIdeal _ :=
+      IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e (I := maximalIdeal _))
     have h := congrArg (Ideal.map e) (hideal N)
-    rw [Ideal.map_sup, Ideal.map_sup, Ideal.map_pow,
-      IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e), hW', Ideal.map_span] at h
+    rw [Ideal.map_sup, Ideal.map_sup, Ideal.map_pow, hmax, hW', Ideal.map_span] at h
     rw [h]
     congr 2
     ext r
@@ -316,22 +324,24 @@ theorem stableChartRel_cubeIso_iff {Ξ W : C₂.frame.X.IdealSheafData}
     (hW : ∀ z, stalkIdeal W' z = pullbackIdealAt (cubeIso C₁ C₂).hom W z) (u : C₁.frame.Link) :
     C₂.StableChartRel p Ξ W (restrictLink (restricts_cubeIso C₁ C₂) u) ↔
       C₁.StableChartRel p Ξ' W' u := by
-  set q := (cubeIso C₁ C₂).hom
   have hq := restricts_cubeIso C₁ C₂
   have hq' := restricts_cubeIso C₂ C₁
   obtain ⟨-, -, -, κ, hκ⟩ := id hq
   obtain ⟨-, -, -, κ', hκ'⟩ := id hq'
   have h₁ := hq.comp_eq_id hq' hκ hκ'
-  let e := (asIso (q.stalkMap u.centre)).commRingCatIsoToRingEquiv
-  have he (r) : e r = (q.stalkMap u.centre).hom r := rfl
+  let e := (asIso ((cubeIso C₁ C₂).hom.stalkMap u.centre)).commRingCatIsoToRingEquiv
   have hmem {K : C₂.frame.X.IdealSheafData} {K' : C₁.frame.X.IdealSheafData}
-      (hK : ∀ z, stalkIdeal K' z = pullbackIdealAt q K z) (r) :
-      e r ∈ stalkIdeal K' u.centre ↔ r ∈ stalkIdeal K (q u.centre) := by
+      (hK : ∀ z, stalkIdeal K' z = pullbackIdealAt (cubeIso C₁ C₂).hom K z)
+      (r : C₂.frame.X.presheaf.stalk ((cubeIso C₁ C₂).hom u.centre)) :
+      e r ∈ stalkIdeal K' u.centre ↔ r ∈ stalkIdeal K ((cubeIso C₁ C₂).hom u.centre) := by
     rw [hK]
     exact Ideal.apply_mem_of_equiv_iff
-  have hκe (r) : κ (algebraMap _ _ r) = algebraMap _ _ (e r) :=
+  have hκe (r : C₂.frame.X.presheaf.stalk ((cubeIso C₁ C₂).hom u.centre)) :
+      κ (algebraMap _ C₂.frame.X.functionField r) = algebraMap _ C₁.frame.X.functionField (e r) :=
     DFunLike.congr_fun (hκ u.centre) r
-  have hκe' (r) : κ' (algebraMap _ _ r) = algebraMap _ _ (e.symm r) := κ.injective (by
+  have hκe' (r : C₁.frame.X.presheaf.stalk u.centre) :
+      κ' (algebraMap _ C₁.frame.X.functionField r) =
+        algebraMap _ C₂.frame.X.functionField (e.symm r) := κ.injective (by
     rw [hκe, e.apply_symm_apply, ← RingHom.comp_apply, h₁, RingHom.id_apply])
   constructor
   · exact StableChartRel.transfer e (fun r => rfl) κ hκe (hq.flow_inv hq' hκ hκ') (hmem hΞ)
