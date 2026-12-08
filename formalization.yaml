@@ -1595,6 +1595,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. Given the Kaplansky Theorem 5.2.4 and Krulls bound, the named inputs KaplanskyUniqueness and KrullBound, there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.nonempty_algHom_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): a field F whose transcendence degree over k is at most that of an algebraically closed field κ ⊇ k has a k-embedding into κ. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.nonempty_algHom_of_finTrdeg
       kind: theorem
       status: proved
@@ -1619,6 +1623,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): applying an embedding to the coefficients keeps the absolute value: |ι(f)| = |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_algHom_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4 and Krulls bound on immediate extensions, the named inputs KaplanskyUniqueness and KrullBound, every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings
       kind: theorem
       status: proved
