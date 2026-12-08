@@ -2,7 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.Algebra.Order.Star.Rat
+import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.FieldSimp.Lemmas
+import Mathlib.Tactic.LinearCombination.Lemmas
 
 /-!
 # A cusp family: the finite algebra of handbook Section 12.52

@@ -2,7 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Int
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # Algebraic residue fields and a dense key polynomial: the finite algebra of handbook Section 12.55
