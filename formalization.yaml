@@ -5195,6 +5195,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10, the claim of the definition: on the normalized blowup of a locally Noetherian scheme along I with nowhere dense support, the local ring at a Rees point is a discrete valuation ring, by Krull principal ideal theorem and the TFAE characterisation.'
+    - name: Singularity.isPrincipal_maximalIdeal_of_forall_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Local step of [Mat, Theorem 11.5], cited in the proof of Theorem 6.2.8 of Volume 10: in a Noetherian local integrally closed domain, if the maximal ideal is the colon of B S by C with B nonzero, then the maximal ideal is principal.'
+    - name: Singularity.exists_height_one_of_notMem_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The form of [Mat, Theorem 11.5] used in Theorem 6.2.8 of Volume 10: in a Noetherian integrally closed domain, if b is nonzero and a is not in b R, there is a height one prime p minimal over b with s a not in b R for all s outside p. Proved here, not a named input.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
