@@ -164,13 +164,13 @@ structure FrameSystem (p : ℕ) (A : LinkFrame.{u} k) where
   /-- The cube frame `A_S`. -/
   cube : ∀ S, A.CubeFrame S
   /-- The map `X_T ⟶ X_S` for `S ⊆ T`. -/
-  cubeMap : ∀ {S T : Finset Patching.Var}, S ⊆ T → (cube T).frame.X ⟶ (cube S).frame.X
+  cubeMap : ∀ {S T : Finset Patching.Var}, S ⊆ T → ((cube T).frame.X ⟶ (cube S).frame.X)
   restricts_cubeMap : ∀ {S T : Finset Patching.Var} (h : S ⊆ T),
     (cube T).Restricts (cube S) (cubeMap h)
   /-- The identification of `L_S` with the cube of `A_S`. -/
   cubeLink : ∀ S, sys.L S ≃ₜ (cube S).cubeLink
   cubeLink_proj : ∀ {S T : Finset Patching.Var} (h : S ⊆ T) (z : sys.L T),
-    (cubeLink S (sys.proj h z)).1.toBethPoint = (cubeLink T z).1.toBethPoint.comap (cubeMap h)
+    (cubeLink T z).1.toBethPoint.LiesOver (cubeMap h) (cubeLink S (sys.proj h z)).1.toBethPoint
   coord_eq : ∀ {S : Finset Patching.Var} {v : Patching.Var} (hv : v ∈ S) (z : sys.L S),
     sys.coord S v z = (cube S).logCoord ⟨v, hv⟩ (cubeLink S z).1
   /-- The stable ideal of `A_S` of a model of `M_S`. -/
