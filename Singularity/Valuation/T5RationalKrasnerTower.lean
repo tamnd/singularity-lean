@@ -208,7 +208,7 @@ theorem solves_of_span_eq_maximalIdeal {W : ValuationSubring Ω} {T : Subalgebra
       rw [ValuationSubring.mem_comap] at h ⊢
       rwa [coe_interHom, ← IsScalarTower.algebraMap_apply F G Ω] at h
     · have h := hdom (interHom T a) fun hu => ha (isUnit_interHom_iff.mp hu)
-      rw [T5ValueAscent.valuation_comap_lt_one_iff] at h ⊢
+      rw [valuation_comap_lt_one_iff] at h ⊢
       rwa [coe_interHom, ← IsScalarTower.algebraMap_apply F G Ω] at h
   have hSH : ∀ x ∈ interRing T, algebraMap F Ω x ∈ T.map (IsScalarTower.toAlgHom k G Ω) :=
     fun x hx => Subalgebra.mem_map.mpr

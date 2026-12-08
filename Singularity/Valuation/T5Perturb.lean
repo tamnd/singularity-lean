@@ -658,14 +658,6 @@ section Transport
 variable {k K K' : Type*} [Field k] [Field K] [Field K'] [Algebra k K] [Algebra k K']
   (e : K ≃ₐ[k] K')
 
-/-- The value of a valuation subring is less than 1 at `x` if and only if `x = 0` or `x⁻¹ ∉ V`. -/
-theorem valuation_lt_one_iff_inv_notMem (V : ValuationSubring K) (x : K) :
-    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V := by
-  by_cases hx : x = 0
-  · simp [hx]
-  · rw [V.valuation.val_lt_one_iff hx, ← not_le, V.valuation_le_one_iff]
-    simp [hx]
-
 /-- The image of a finite subset `D` of `A` in `e(A)`. -/
 noncomputable def mapFinset (A : Subalgebra k K) (D : Finset A) :
     Finset (A.map (e : K →ₐ[k] K')) :=
@@ -701,8 +693,8 @@ variable {V : ValuationSubring K} {V' : ValuationSubring K'}
 /-- The condition on the valuation subrings gives the same condition for the values less than 1. -/
 theorem valuation_lt_one_iff_of_algEquiv (hV : ∀ x, e x ∈ V' ↔ x ∈ V) (x : K) :
     V'.valuation (e x) < 1 ↔ V.valuation x < 1 := by
-  rw [valuation_lt_one_iff_inv_notMem, valuation_lt_one_iff_inv_notMem, ← map_inv₀, hV,
-    map_eq_zero_iff e e.injective]
+  rw [valuation_lt_one_iff_eq_zero_or_inv_notMem, valuation_lt_one_iff_eq_zero_or_inv_notMem,
+    ← map_inv₀, hV, map_eq_zero_iff e e.injective]
 
 /-- **States are mapped to states** (Lemma P5 of the handbook). -/
 theorem IsState.map (hV : ∀ x, e x ∈ V' ↔ x ∈ V) {A : Subalgebra k K} {D : Finset A}
