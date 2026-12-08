@@ -22,6 +22,7 @@ The book applies Proposition 13.2.2(a) at once to the exponents of `(a, x)` and 
 
 * `isAffineModelIn_gaussChart`: the model `B[x, a]` is an affine model of `F(a)`.
 * `isMonomialChart_gaussChart`: in Case 1, `(R'; x, a; y; W)` is a monomial chart of `F(a)`.
+* `hasMonomialDenominators_gaussChart`: if `S` has monomial denominators over an affine model `A_F` of `F`, then `(R'; x, a; y; W)` has monomial denominators over `A_F[a]`.
 -/
 
 universe u
@@ -177,5 +178,84 @@ theorem isMonomialChart_gaussChart {F : IntermediateField k (HahnSeries ℝ κ)}
       exists_residue_eq_refine (C := snocChart S a) hS.model.2.2.2 hz'1 hS.absVal_y_lt_one hf
     rw [hr]
     exact hS.residue_isSeparable f₀ hf₀
+
+/-- Every element `t` of `R_S[a]` has a monomial `d ∈ A_F` of `S` with `t d ∈ A_F[a]`, when `S` has monomial denominators over `A_F`: the coefficients of `t` are cleared one by one. -/
+theorem exists_mul_mem_adjoin_insert {A : Subalgebra k (HahnSeries ℝ κ)} (hz : ∀ i, S.z i ≠ 0)
+    (hA : HasMonomialDenominators S A) {t : HahnSeries ℝ κ}
+    (ht : t ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ)))) :
+    ∃ d ∈ A, IsMonomial S d ∧ t * d ∈ Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ))) := by
+  have hAa : ∀ x ∈ A, x ∈ Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ))) :=
+    fun x hx => Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx)
+  induction ht using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with rfl | hx
+    · exact ⟨1, A.one_mem, isMonomial_one, by
+        rw [mul_one]
+        exact Algebra.subset_adjoin (Set.mem_insert _ _)⟩
+    · obtain ⟨d, hd, hdm, hxd⟩ := hA.2 x hx
+      exact ⟨d, hd, hdm, hAa _ hxd⟩
+  | algebraMap c =>
+    exact ⟨1, A.one_mem, isMonomial_one, by
+      rw [mul_one]
+      exact Subalgebra.algebraMap_mem _ c⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨d₁, hd₁, hm₁, h₁⟩ := hx
+    obtain ⟨d₂, hd₂, hm₂, h₂⟩ := hy
+    refine ⟨d₁ * d₂, A.mul_mem hd₁ hd₂, isMonomial_mul hz hm₁ hm₂, ?_⟩
+    rw [show (x + y) * (d₁ * d₂) = x * d₁ * d₂ + y * d₂ * d₁ by ring]
+    exact add_mem (mul_mem h₁ (hAa _ hd₂)) (mul_mem h₂ (hAa _ hd₁))
+  | mul x y _ _ hx hy =>
+    obtain ⟨d₁, hd₁, hm₁, h₁⟩ := hx
+    obtain ⟨d₂, hd₂, hm₂, h₂⟩ := hy
+    refine ⟨d₁ * d₂, A.mul_mem hd₁ hd₂, isMonomial_mul hz hm₁ hm₂, ?_⟩
+    rw [show x * y * (d₁ * d₂) = x * d₁ * (y * d₂) by ring]
+    exact mul_mem h₁ h₂
+
+/-- Proposition 13.2.4 of Volume 10, Step 8 in Case 1: if the monomial chart `S` of `F` has monomial denominators over `A_F` and `|a| ≤ 1`, then `(R'; x, a; y; W)` has monomial denominators over `A_F[a]`. An element of `R'` is `t / u` with `t, u ∈ B[x, a] ⊆ R_S[a]` and `|u| = 1`; with monomials `d, d' ∈ A_F` of `S` such that `t d` and `u d'` lie in `A_F[a]`, the monomial `u d d'` lies in `A_F[a]` and so does `(t / u) u d d'`. -/
+theorem hasMonomialDenominators_gaussChart {F : IntermediateField k (HahnSeries ℝ κ)}
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hS : IsMonomialChart F S)
+    (hA : HasMonomialDenominators S A) (ha : a ≠ 0) (ha1 : absVal a ≤ 1) :
+    HasMonomialDenominators (gaussChart S a)
+      (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) := by
+  have hzF : ∀ i, S.z i ∈ F := fun i => hS.model.localRing_subset (hS.z_mem i)
+  have hB := (isAffineModelIn_gaussChart hS.model hzF (fun i => (hS.absVal_z_lt_one i).le)
+    ha1).2.2.2
+  have hz : ∀ j, (gaussChart S a).z j ≠ 0 := by
+    intro j
+    refine Fin.lastCases ?_ (fun i => ?_) j
+    · exact (snocChart_z_last (S := S) (a := a)).symm ▸ ha
+    · exact (snocChart_z_castSucc (S := S) (a := a) i).symm ▸ hS.z_ne_zero i
+  have haR : a ∈ (gaussChart S a).ring := by
+    have h := z_mem_refine_model (C := snocChart S a) (z' := (snocChart S a).z) (w' := S.w)
+      (Fin.last S.r)
+    rw [snocChart_z_last] at h
+    exact mem_localRing_of_mem h
+  have hmon : ∀ d, IsMonomial S d → IsMonomial (gaussChart S a) d :=
+    fun d hd => isMonomial_of_subchart hS.model.2.2.2 hB hz ring_le_gaussChart (fun i => by
+      have h := isMonomial_z (C := gaussChart S a) i.castSucc
+      rwa [show (gaussChart S a).z i.castSucc = S.z i from snocChart_z_castSucc i] at h) hd
+  have hBR : ∀ t ∈ (gaussChart S a).model,
+      t ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) := by
+    intro t ht
+    refine (Algebra.adjoin_le (Set.union_subset (fun x hx => ?_) (Set.range_subset_iff.2 fun j => ?_))) ht
+    · exact Algebra.subset_adjoin (Set.mem_insert_of_mem _ (mem_localRing_of_mem hx))
+    · refine Fin.lastCases ?_ (fun i => ?_) j
+      · rw [snocChart_z_last]
+        exact Algebra.subset_adjoin (Set.mem_insert _ _)
+      · rw [snocChart_z_castSucc]
+        exact Algebra.subset_adjoin (Set.mem_insert_of_mem _ (hS.z_mem i))
+  refine ⟨fun x hx => (Algebra.adjoin_le (Set.insert_subset_iff.2 ⟨haR,
+    fun y hy => ring_le_gaussChart (hA.1 hy)⟩)) hx, fun f hf => ?_⟩
+  obtain ⟨t, ht, u, hu, hu1, rfl⟩ := hf
+  obtain ⟨d, hd, hdm, htd⟩ := exists_mul_mem_adjoin_insert hS.z_ne_zero hA (hBR t ht)
+  obtain ⟨d', hd', hdm', hud'⟩ := exists_mul_mem_adjoin_insert hS.z_ne_zero hA (hBR u hu)
+  have hu0 : u ≠ 0 := fun h => by simp [h] at hu1
+  have hAa : ∀ x ∈ A, x ∈ Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ))) :=
+    fun x hx => Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx)
+  refine ⟨u * d' * d, mul_mem hud' (hAa _ hd), isMonomial_mul hz (isMonomial_mul hz
+    (isMonomial_of_isUnitIn ((isUnitIn_localRing_iff hB).2 ⟨mem_localRing_of_mem hu, hu1⟩))
+    (hmon _ hdm')) (hmon _ hdm), ?_⟩
+  rw [show t / u * (u * d' * d) = t * d * d' by field_simp]
+  exact mul_mem htd (hAa _ hd')
 
 end Singularity.Monomialization

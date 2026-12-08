@@ -56674,6 +56674,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: (R''; x, a; y; W) is a monomial chart of F(a).'
+    - name: Singularity.Monomialization.exists_mul_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8: an element of R_S[a] times a monomial of S in A_F lies in A_F[a].'
+    - name: Singularity.Monomialization.hasMonomialDenominators_gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8 in Case 1: (R''; x, a; y; W) has monomial denominators over A_F[a].'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
