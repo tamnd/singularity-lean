@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Surface.Blowup.ChartCover
 import Singularity.Surface.Blowup.Exceptional
 import Singularity.Surface.Blowup.Chart
 import Singularity.Statements.Basic
@@ -21,7 +22,6 @@ Part 2 says that the exceptional divisor `E` is the projective line over `κ`. T
 ## Main results
 
 * `Singularity.isRegularScheme_spec_of_isRegularRing`: the spectrum of a regular ring is a regular scheme.
-* `Singularity.Algebra.exists_mem_blowupSchemeChartOpen`: if `I = (x_i)`, each point of the blowup lies in one of the open sets `D₊(x_i t)`.
 * `Singularity.Algebra.isRegularScheme_blowupScheme_of_span`: if `I = (x_i)` and each chart `A[I/x_i]` is a regular ring, then the blowup is a regular scheme.
 * `Singularity.Algebra.span_maximalIdeal_diff_sq`: in a Noetherian local ring, the elements of `𝔪 \ 𝔪²` generate `𝔪`.
 * `Singularity.Algebra.isRegularScheme_blowupScheme_maximalIdeal`: the blowup of a regular local ring at its maximal ideal is a regular scheme (part 1, in each dimension).
@@ -68,15 +68,6 @@ namespace Singularity.Algebra
 section Cover
 
 variable {A : Type u} [CommRing A]
-
-/-- Let `I = (x_i)`. Each point of the blowup of `Spec A` along `I` lies in one of the open sets `D₊(x_i t)`. -/
-theorem exists_mem_blowupSchemeChartOpen {ι : Type*} {I : Ideal A} (x : ι → A)
-    (hI : Ideal.span (Set.range x) = I) (p : blowupScheme I) :
-    ∃ i, ∃ hx : x i ∈ I, p ∈ blowupSchemeChartOpen hx := by
-  subst hI
-  obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_blowupSchemeChartOpen_eq_top x).ge (Set.mem_univ p))
-  exact ⟨i, _, hi⟩
 
 /-- Let `I = (x_i)`, and assume that each chart `A[I/x_i]` is a regular ring. Then the blowup of `Spec A` along `I` is a regular scheme. -/
 theorem isRegularScheme_blowupScheme_of_span {ι : Type*} {I : Ideal A} (x : ι → A)

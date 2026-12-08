@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Alteration.NodeBlowup.Cover
 import Singularity.Surface.Blowup.Proj
 
 /-!
@@ -9,10 +10,11 @@ import Singularity.Surface.Blowup.Proj
 
 This file proves the scheme part of Volume 8, Section 2.4, Proposition 2.4.3 of the handbook that does not use the family: the blowup of the node along `I = (u, v, t₁, t₂)` is the scheme `Proj S` of the Rees algebra `S = ⊕ I^n t^n`, and its four charts `D₊(x t)` are the schemes `Spec P[I/x]`. Here `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)` is the ring `NodeBlowupRing c` of `Singularity/Alteration/NodeBlowup/FirstCharts.lean`.
 
-We specialize the file `Singularity/Surface/Blowup/Proj.lean` to the ideal `I = nodeBlowupCenter c`. For `x ∈ {u, v, t₁, t₂}`, Mathlib gives `D₊(x t) ≅ Spec S_(x t)`, and the ring isomorphism `nodeBlowupAwayEquiv` of `Singularity/Surface/Blowup/ReesAwayChart.lean` gives `S_(x t) ≃ P[I/x]`. The theorems `nodeBlowupChartU_eq_idealChart` and the three others of `Singularity/Alteration/NodeBlowup/Cover.lean` identify `P[I/x]` with the ring charts `nodeBlowupChartU c`, `nodeBlowupChartV c`, `nodeBlowupChartT c` and `nodeBlowupChartT₂ c` of the node files. The ring isomorphisms of these files then give `D₊(u t) ≅ Spec R[u, t₁', t₂']`, `D₊(v t) ≅ Spec R[v, t₁', t₂']`, and `D₊(t₁ t) ≅ Spec Q` and `D₊(t₂ t) ≅ Spec Q` with `Q = R[u', v', t, t'] / (u' v' - t' c)`. In the chart `t₁` the variable `t` of `Q` goes to `t₁`, and in the chart `t₂` it goes to `t₂`.
+We specialize the file `Singularity/Surface/Blowup/Proj.lean` to the ideal `I = nodeBlowupCenter c`. For `x ∈ {u, v, t₁, t₂}`, Mathlib gives `D₊(x t) ≅ Spec S_(x t)`, and the ring isomorphism `nodeBlowupAwayEquiv`, the isomorphism `reesAwayEquivIdealChart` of `Singularity/Surface/Blowup/ReesAwayChart.lean` for the node, gives `S_(x t) ≃ P[I/x]`. The theorems `nodeBlowupChartU_eq_idealChart` and the three others of `Singularity/Alteration/NodeBlowup/Cover.lean` identify `P[I/x]` with the ring charts `nodeBlowupChartU c`, `nodeBlowupChartV c`, `nodeBlowupChartT c` and `nodeBlowupChartT₂ c` of the node files. The ring isomorphisms of these files then give `D₊(u t) ≅ Spec R[u, t₁', t₂']`, `D₊(v t) ≅ Spec R[v, t₁', t₂']`, and `D₊(t₁ t) ≅ Spec Q` and `D₊(t₂ t) ≅ Spec Q` with `Q = R[u', v', t, t'] / (u' v' - t' c)`. In the chart `t₁` the variable `t` of `Q` goes to `t₁`, and in the chart `t₂` it goes to `t₂`.
 
 ## Main results
 
+* `Singularity.Algebra.nodeBlowupAwayEquiv`: for `x ∈ {u, v, t₁, t₂}`, the degree 0 part of `S_(x t)` is the chart `P[I/x]`.
 * `Singularity.Algebra.nodeBlowupScheme c`: the blowup `Proj S` of `Spec P` along `I = (u, v, t₁, t₂)`.
 * `Singularity.Algebra.nodeBlowupSchemeToSpec c`: the structure map `Proj S → Spec P`.
 * `Singularity.Algebra.nodeBlowupChart c i`: the ring chart of the node files for the variable `i`, as an `R`-subalgebra of `P_x`.
@@ -41,6 +43,22 @@ namespace Singularity.Algebra
 open AlgebraicGeometry CategoryTheory
 
 variable {R : Type u} [CommRing R] (c : R)
+
+/-! ### The charts of the Rees algebra of the node -/
+
+section Rees
+
+theorem nodeBlowupX_mem_center (i : NodeBlowupVar) : nodeBlowupX c i ∈ nodeBlowupCenter c :=
+  Ideal.subset_span ⟨i, rfl⟩
+
+/-- Volume 8, Proposition 2.4.3 of the handbook, the charts in algebraic form. Let `I = (u, v, t₁, t₂)` in `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)` and let `x` be one of `u, v, t₁, t₂`. The degree 0 part of the localization of the Rees algebra of `I` at `x t` is isomorphic to the chart `P[I/x]`. The theorems `nodeBlowupChartU_eq_idealChart` and the three others identify these charts with the four charts of the node files. -/
+noncomputable def nodeBlowupAwayEquiv (i : NodeBlowupVar) :
+    HomogeneousLocalization.Away (reesGrade (nodeBlowupCenter c))
+        (reesDegOne (nodeBlowupX_mem_center c i)) ≃+*
+      idealChart (nodeBlowupCenter c) (nodeBlowupX c i) :=
+  reesAwayEquivIdealChart (nodeBlowupX_mem_center c i)
+
+end Rees
 
 /-! ### The ring charts of the node as charts `P[I/x]` -/
 

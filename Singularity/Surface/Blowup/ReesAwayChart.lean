@@ -2,15 +2,16 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Alteration.NodeBlowup.Cover
+import Singularity.Surface.Blowup.IdealChart
+import Singularity.Surface.Blowup.ReesIrrelevant
 import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 
 /-!
 # The degree 0 part of `S_{x t}` is the chart `A[I/x]`
 
-Handbook: Volume 4, Section 1.1 (Blowups); Volume 8, Section 2.4 (The extension of the family and the end of the proof).
+Handbook: Volume 4, Section 1.1 (Blowups).
 
-This file proves the algebraic core of Volume 4, Lemma 1.1.3, part 2 of the handbook, and applies it to the blowup of the node in Volume 8, Proposition 2.4.3. Let `A` be a commutative ring, let `I` be an ideal of `A` and let `x ∈ I`. Let `S = ⊕ I^n t^n` be the Rees algebra of `I`. The open set `D₊(x t)` of the blowup `Proj S` is `Spec S_(x t)`, where `S_(x t)` is the degree 0 part of the localization of `S` at `x t`. We prove that `S_(x t)` is isomorphic to the chart `A[I/x]` of `Singularity.idealChart`. We do not need that `x` is a nonzerodivisor.
+This file proves the algebraic core of Volume 4, Lemma 1.1.3, part 2 of the handbook. The file `Singularity/Alteration/NodeBlowup/Scheme.lean` applies it to the blowup of the node in Volume 8, Proposition 2.4.3 (`Singularity.Algebra.nodeBlowupAwayEquiv`). Let `A` be a commutative ring, let `I` be an ideal of `A` and let `x ∈ I`. Let `S = ⊕ I^n t^n` be the Rees algebra of `I`. The open set `D₊(x t)` of the blowup `Proj S` is `Spec S_(x t)`, where `S_(x t)` is the degree 0 part of the localization of `S` at `x t`. We prove that `S_(x t)` is isomorphic to the chart `A[I/x]` of `Singularity.idealChart`. We do not need that `x` is a nonzerodivisor.
 
 We use the Rees algebra `reesAlgebra I` of Mathlib, a subalgebra of `A[t]`. Mathlib does not give it a grading, so we define the grading by the submodules `reesGrade I n` of monomials of degree `n`, and we prove that this is a graded ring. Then the degree 0 part of the localization is `HomogeneousLocalization.Away (reesGrade I) (x t)` of Mathlib.
 
@@ -25,7 +26,6 @@ We use the Rees algebra `reesAlgebra I` of Mathlib, a subalgebra of `A[t]`. Math
 * `Singularity.Algebra.reesAwayEquivIdealChart`: the ring isomorphism `S_(x t) ≃ A[I/x]`.
 * `Singularity.Algebra.reesAwayEquivIdealChart_mk_of_eq`: it sends `(b t^n)/(x t)^n` to `b/x^n`.
 * `Singularity.Algebra.reesAwayEquivIdealChart_fromZeroRingHom`: it is compatible with the maps from `A`, so it is an isomorphism of `A`-algebras.
-* `Singularity.Algebra.nodeBlowupAwayEquiv`: for the node and `I = (u, v, t₁, t₂)`, the degree 0 part of `S_(x t)` is the chart `P[I/x]` for each `x ∈ {u, v, t₁, t₂}`. The file `Singularity/Alteration/NodeBlowup/Cover.lean` identifies these charts with the four charts of the node files.
 
 ## The proof
 
@@ -33,7 +33,7 @@ Let `ε : S → A_x` be the map that sends `a t^n` to `a/x^n`. It sends `x t` to
 
 ## What is not proved
 
-We do not construct `Proj S` or the blowup as a scheme. So we do not prove that the open subscheme `D₊(x t)` is isomorphic to `Spec P[I/x]`, and we do not glue the four charts of the node. The isomorphism is a ring isomorphism. Its compatibility with `A` is the theorem `reesAwayEquivIdealChart_fromZeroRingHom`, because Mathlib gives `S_(x t)` an algebra structure only over the degree 0 part of `S`.
+We do not construct `Proj S` or the blowup as a scheme. So we do not prove that the open subscheme `D₊(x t)` is isomorphic to `Spec P[I/x]`, and we do not glue the charts. The isomorphism is a ring isomorphism. Its compatibility with `A` is the theorem `reesAwayEquivIdealChart_fromZeroRingHom`, because Mathlib gives `S_(x t)` an algebra structure only over the degree 0 part of `S`.
 
 ## References
 
@@ -309,23 +309,5 @@ theorem reesAwayEquivIdealChart_fromZeroRingHom (hx : x ∈ I) (a : A) :
     Polynomial.algebraMap_eq, eval₂_C]
 
 end Away
-
-/-! ### The node -/
-
-section Node
-
-variable {R : Type*} [CommRing R] (c : R)
-
-theorem nodeBlowupX_mem_center (i : NodeBlowupVar) : nodeBlowupX c i ∈ nodeBlowupCenter c :=
-  Ideal.subset_span ⟨i, rfl⟩
-
-/-- Volume 8, Proposition 2.4.3 of the handbook, the charts in algebraic form. Let `I = (u, v, t₁, t₂)` in `P = R[u, v, t₁, t₂] / (u v - t₁ t₂ c)` and let `x` be one of `u, v, t₁, t₂`. The degree 0 part of the localization of the Rees algebra of `I` at `x t` is isomorphic to the chart `P[I/x]`. The theorems `nodeBlowupChartU_eq_idealChart` and the three others identify these charts with the four charts of the node files. -/
-noncomputable def nodeBlowupAwayEquiv (i : NodeBlowupVar) :
-    HomogeneousLocalization.Away (reesGrade (nodeBlowupCenter c))
-        (reesDegOne (nodeBlowupX_mem_center c i)) ≃+*
-      idealChart (nodeBlowupCenter c) (nodeBlowupX c i) :=
-  reesAwayEquivIdealChart (nodeBlowupX_mem_center c i)
-
-end Node
 
 end Singularity.Algebra
