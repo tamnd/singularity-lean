@@ -57317,7 +57317,7 @@ status:
     - name: Singularity.Monomialization.AbhyankarLocalEquality
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, Appendix A.4.3 [Abh56, Theorem 1], as a named input: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, as a named input. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
     - name: Singularity.Monomialization.IsAbhyankarValuation.exists_basis_valueGroup
       kind: theorem
       status: proved
@@ -57394,10 +57394,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality for v discrete of rank one and L/K separable, given the named input FundamentalEquality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_unitGroup_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: a unit of L is a unit of the restriction of u to L if and only if its image is a unit of u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.comapRingHom
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the inclusion of the valuation ring of the restriction of u to L into the valuation ring of u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueMap
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the map of residue fields from the restriction of u to L to u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.image_residueMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the residues of the restriction of u map to the residues of u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.map_top_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the image of the residue field of the restriction of u to L in the residue field of u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.map_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: in a tower K, L, M the image of the residue field of K over L maps onto its image over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook: the inertia degree is multiplicative in a finite tower K, L, M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook: the ramification index is multiplicative in a tower K, L, M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.defect_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook: the defect is multiplicative in a finite tower K, L, M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsExtension.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: an extension of an extension is an extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsExtension.comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the restriction to L of an extension of v to M extends v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.HasUniqueExtension.tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, uniqueness: if v has a unique extension to M, then v has a unique extension to L and each extension of v to L has a unique extension to M. Existence of extensions is Chevalley, ValuationSubring.exists_comap_eq. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsExtension.expChar_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: an extension of v has the same residue characteristic exponent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsHenselian.of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: an algebraic extension of a henselian field is henselian, by Proposition 4.4.5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationGroup
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification group of w over K, the automorphisms with w(sigma a - a) > w(a) for all nonzero a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_ramificationGroup_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: membership in the ramification group, unfolded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationField
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification field, the fixed field of the ramification group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.RamificationTheory
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollary 4.5.5 uses: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
     - name: Singularity.Monomialization.exists_defect_eq_pow
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: if [L:K], e and f are powers of p, so is the defect. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.defect_eq_one_of_finrank_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: a trivial extension has defect 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isPGroup_quotient_valueGroup
       kind: theorem
       status: proved
@@ -57406,18 +57482,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 1, a step: for L/K purely inseparable the residue field extension is purely inseparable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow_of_isPGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: if [L:K] is a power of p, the quotient of value groups is a p-group and the residue extension is purely inseparable, then the defect is a power of p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_defect_eq_pow_of_isPurelyInseparable
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 1: for L/K finite and purely inseparable of characteristic exponent p, the defect is a power of p. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.OstrowskiLemma
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, Ostrowski lemma (Corollary 4.5.5), as a named input: over a henselian field with residue characteristic exponent p the defect of a finite extension is a power of p. The book deduces it from ramification theory, Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.exists_eq_pow_of_pow_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: if p^a = p^b d with d at least 1, then d is a power of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.eq_one_or_eq_of_expChar_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: the characteristic exponent of K is 1 or the residue characteristic exponent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow_of_isGalois
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 2: over a henselian field the defect of a finite Galois extension is a power of p, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 3: over a henselian field the defect of a finite separable extension is a power of p, given the named input RamificationTheory, by Step 2 for a Galois closure N over K and over L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_defect_eq_pow_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, Ostrowski lemma, by Corollary 4.5.5, Step 4: over a henselian field with residue characteristic exponent p the defect of a finite extension is a power of p, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isDefectless_of_charZero
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, given the named input OstrowskiLemma. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsExtension
       kind: definition
       status: proved

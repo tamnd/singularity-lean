@@ -21,7 +21,7 @@ Theorem 4.3.2 of Volume 10 of the handbook, for the valuations of `K` trivial on
 
 ## Named inputs
 
-* `Singularity.Monomialization.AbhyankarLocalEquality`: the case of equality of the local form, Appendix A.4.3: the value group is free of rank `rr(v)` and `κ_v` is finitely generated over `R/𝔪`.
+* `Singularity.Monomialization.AbhyankarLocalEquality`: the case of equality of the local form. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank `rr(v)` and `κ_v` is finitely generated over `R/𝔪`.
 
 ## What is not here
 
@@ -103,7 +103,7 @@ end FunctionField
 
 section Local
 
-/-- **Theorem 4.3.2, the case of equality of the local form**, Appendix A.4.3 [Abh56, Theorem 1]. Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. If `rr(v) = r`, `trdeg_{R/𝔪} κ_v = s` and `r + s = dim R`, then the value group `Γ_v` is free with a basis of `r` elements, and `κ_v` is finitely generated over `R/𝔪`. This is a definition of a proposition. -/
+/-- **Theorem 4.3.2, the case of equality of the local form.** This is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof. Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. If `rr(v) = r`, `trdeg_{R/𝔪} κ_v = s` and `r + s = dim R`, then the value group `Γ_v` is free with a basis of `r` elements, and `κ_v` is finitely generated over `R/𝔪`. This is a definition of a proposition. -/
 def AbhyankarLocalEquality : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R] (K : Type u)
     [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K) [Algebra R V]
