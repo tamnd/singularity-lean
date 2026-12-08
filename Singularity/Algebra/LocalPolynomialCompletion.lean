@@ -90,6 +90,22 @@ noncomputable def adicCompletionRingEquivOfQuotEquiv (I : Ideal S) (J : Ideal A)
 
 end General
 
+section AtPrime
+
+variable {A : Type*} [CommRing A]
+
+/-- Let `P` be a maximal ideal of `A` and `S` the localization of `A` at `P`. Then the completion of `S` at its maximal ideal is isomorphic to the `P`-adic completion of `A`: the quotients `S ⧸ m_S ^ n` and `A ⧸ P ^ n` are isomorphic, compatibly with the transition maps. -/
+noncomputable def adicCompletionAtPrimeEquiv (P : Ideal A) [P.IsMaximal] (S : Type*) [CommRing S]
+    [Algebra A S] [IsLocalization.AtPrime S P] [IsLocalRing S] :
+    AdicCompletion (maximalIdeal S) S ≃+* AdicCompletion P A :=
+  (adicCompletionRingEquivOfQuotEquiv P (maximalIdeal S)
+    (fun n ↦ (IsLocalization.AtPrime.equivQuotMaximalIdealPow P S n).toRingEquiv)
+    (fun hle x ↦ by
+      obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
+      rfl)).symm
+
+end AtPrime
+
 section Polynomial
 
 variable (σ k : Type*) [Field k]
