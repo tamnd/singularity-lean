@@ -19,6 +19,10 @@ The henselization `l^h` is `henselizationIn l` of `OneVariable/Measure.lean`, a 
 * `IsKrasnerPair p l U a j`: Definition 15.4.2, `(a, j)` is a Krasner pair for the state `(l, U)`.
 * `IsCaseT`, `IsCaseWOut` and `IsCaseWIn`: Definition 15.4.3, the three cases of a Krasner pair.
 
+## Main results
+
+* `IsKrasnerPair.absVal_sub_lt`: for a Krasner pair `(a, 0)`, `|U - a| < δ`.
+
 ## What is not proved
 
 The factorization `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` and the Hasse bounds `|f^[i](a)| ρ^(i - 1) ≤ |f'(a)|` that Definition 15.4.1 derives for an isolated simple root are not proved here.
@@ -51,6 +55,12 @@ structure IsKrasnerPair (p : ℕ) (l : IntermediateField k (HahnSeries ℝ κ)) 
   isMinimalPowerApproximation : IsMinimalPowerApproximation p (adjoinOne l a) U (distance l U) a j
   mem_adjoin : ∀ τ : HahnSeries ℝ κ, IsAlgebraic l τ → Charts.absVal (U - τ) < distance l U →
     a ∈ adjoinOne (henselizationIn l) τ
+
+/-- For a Krasner pair `(a, 0)` of `(l, U)`, condition (K3) reads `|U - a| < δ`. -/
+theorem IsKrasnerPair.absVal_sub_lt {p : ℕ} {l : IntermediateField k (HahnSeries ℝ κ)}
+    {U a : HahnSeries ℝ κ} (hK : IsKrasnerPair p l U a 0) :
+    Charts.absVal (U - a) < distance l U := by
+  simpa using hK.isMinimalPowerApproximation.2.1.2
 
 /-- Definition 15.4.3, a Krasner pair `(a, j)` is in case T if `j = 0`. -/
 def IsCaseT (j : ℕ) : Prop :=

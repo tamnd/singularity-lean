@@ -8,13 +8,15 @@ import Singularity.Monomialization.OneVariable.Cases
 import Singularity.Monomialization.OneVariable.Defect
 import Singularity.Monomialization.OneVariable.Disc
 import Singularity.Monomialization.OneVariable.Measure
+import Singularity.Monomialization.OneVariable.Progress
 import Singularity.Monomialization.OneVariable.QAdic
 import Singularity.Monomialization.OneVariable.Recentre
 import Singularity.Monomialization.OneVariable.ResolvingChart
+import Singularity.Monomialization.OneVariable.TameStep
 import Singularity.Monomialization.OneVariable.Witness
 
 /-!
 # The one variable step
 
-Chapters 15 and 16 of Volume 10 of the handbook: the disc of a state and Lemma 15.1.3 (`OneVariable/Disc.lean`), the potential, the root degree sum and the measure, with Lemma 15.1.4 (`OneVariable/Measure.lean`), base change by algebraic elements, Proposition 15.1.5 (`OneVariable/AdjoinAlgebraic.lean` for parts (a) to (c), `OneVariable/BaseChange.lean` for parts (d) and (e)), resolving charts and the property RC (`OneVariable/ResolvingChart.lean`), recentring, Lemma 15.2.4 (`OneVariable/Recentre.lean`), open disc witnesses and power approximants (`OneVariable/Witness.lean`), Krasner pairs with the three cases T, W-out and W-in (`OneVariable/Cases.lean`), dependent and independent Artin-Schreier defect, Definition 16.1.1 (`OneVariable/Defect.lean`), and the `q`-adic expansion and the MacLane degree, Definition 16.3.1 (`OneVariable/QAdic.lean`).
+Chapters 15 and 16 of Volume 10 of the handbook: the disc of a state and Lemma 15.1.3 (`OneVariable/Disc.lean`), the potential, the root degree sum and the measure, with Lemma 15.1.4 (`OneVariable/Measure.lean`), progress, Lemma 15.4.4(b) (`OneVariable/Progress.lean`), base change by algebraic elements, Proposition 15.1.5 (`OneVariable/AdjoinAlgebraic.lean` for parts (a) to (c), `OneVariable/BaseChange.lean` for parts (d) and (e)), resolving charts and the property RC (`OneVariable/ResolvingChart.lean`), recentring, Lemma 15.2.4 (`OneVariable/Recentre.lean`), open disc witnesses and power approximants (`OneVariable/Witness.lean`), Krasner pairs with the three cases T, W-out and W-in (`OneVariable/Cases.lean`), the tame step, Theorem 15.5.3 (`OneVariable/TameStep.lean`), dependent and independent Artin-Schreier defect, Definition 16.1.1 (`OneVariable/Defect.lean`), and the `q`-adic expansion and the MacLane degree, Definition 16.3.1 (`OneVariable/QAdic.lean`).
 -/
