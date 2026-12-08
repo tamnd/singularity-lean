@@ -28,6 +28,8 @@ scheme the inverse image of `I` is invertible exactly when the inverse image of 
 * `map_eq_span_singleton_of_isIntegralOverIdeal`: the local step, `I R = J R = h R`.
 * `isIntegralOverIdeal_stalkIdeal_of_hasSameValuations`: Corollary 6.2.7, first claim.
 * `IsNormalizedBlowup.exists_iso_of_isIntegralOverIdeal`: Corollary 6.2.7, second claim.
+* `isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`: Corollary 6.2.7, first claim, with
+  discrete valuation rings as in the book.
 * `IsNormalizedBlowup.exists_iso_of_hasSameValuations` and
   `IsNormalizedBlowup.exists_iso_of_dominatingDVR`: Corollary 6.2.7 in valuation form.
 * `hasSameValuations_of_pullbackIdealAt_eq` and
@@ -253,12 +255,46 @@ theorem IsNormalizedBlowup.exists_iso_of_pullbackIdealAt_eq [IsIntegral X]
     ∃ e : Y ≅ Y', e.hom ≫ q = p :=
   hp.exists_iso_of_hasSameValuations hI hJ (hasSameValuations_of_pullbackIdealAt_eq r hU h) hq
 
+/-- **Corollary 6.2.7** of Volume 10, first claim, as stated in the book with discrete valuation
+rings. Let `X` be an integral locally Noetherian scheme and `I`, `J` ideal sheaves with nonzero
+stalks. Suppose that `v(I_x) = v(J_x)` for every point `x` and every discrete valuation `v` of the
+function field that dominates `𝒪_{X,x}`: each element of `I_x` has value at least that of some
+element of `J_x`, and the other way around. Then `I` and `J` have the same integral closure: an
+element of `𝒪_{X,x}` is integral over `I_x` exactly when it is integral over `J_x`.
+
+This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
+discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
+theorem isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR (hD : DominatingDVR.{u})
+    [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
+    (hI0 : ∀ x, stalkIdeal I x ≠ ⊥) (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥)
+    (hv : ∀ (x : X) (v : Valuation X.functionField ℤᵐ⁰),
+      (∀ r, v (algebraMap (X.presheaf.stalk x) X.functionField r) ≤ 1) →
+      (∀ r ∈ maximalIdeal (X.presheaf.stalk x),
+        v (algebraMap (X.presheaf.stalk x) X.functionField r) < 1) →
+      (∀ f ∈ stalkIdeal I x, ∃ g ∈ stalkIdeal J x,
+        v (algebraMap _ X.functionField f) ≤ v (algebraMap _ X.functionField g)) ∧
+      (∀ g ∈ stalkIdeal J x, ∃ f ∈ stalkIdeal I x,
+        v (algebraMap _ X.functionField g) ≤ v (algebraMap _ X.functionField f)))
+    (x : X) (f : X.presheaf.stalk x) :
+    IsIntegralOverIdeal (stalkIdeal I x) f ↔ IsIntegralOverIdeal (stalkIdeal J x) f := by
+  rw [isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hI0 x),
+    isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hJ0 x)]
+  constructor
+  · intro H v h1 hm
+    obtain ⟨g, hg, hfg⟩ := H v h1 hm
+    obtain ⟨g', hg', hgg'⟩ := (hv x v h1 hm).1 g hg
+    exact ⟨g', hg', hfg.trans hgg'⟩
+  · intro H v h1 hm
+    obtain ⟨g, hg, hfg⟩ := H v h1 hm
+    obtain ⟨g', hg', hgg'⟩ := (hv x v h1 hm).2 g hg
+    exact ⟨g', hg', hfg.trans hgg'⟩
+
 /-- **Corollary 6.2.7** of Volume 10 as stated in the book, with discrete valuation rings. Let `X`
 be an integral locally Noetherian scheme and `I`, `J` ideal sheaves with nowhere dense supports and
 nonzero stalks. Suppose that `v(I_x) = v(J_x)` for every point `x` and every discrete valuation
-`v` of the function field that dominates `𝒪_{X,x}`: each element of `I_x` has value at least that
-of some element of `J_x`, and the other way around. Then `I` and `J` have the same integral closure,
-and the normalized blowups along `I` and along `J` are isomorphic over `X`.
+`v` of the function field that dominates `𝒪_{X,x}`, as in
+`isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`. Then the normalized blowups along `I` and
+along `J` are isomorphic over `X`.
 
 This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
 discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
@@ -277,10 +313,10 @@ theorem IsNormalizedBlowup.exists_iso_of_dominatingDVR (hD : DominatingDVR.{u}) 
     {p : Y ⟶ X} {q : Y' ⟶ X} (hp : IsNormalizedBlowup p I) (hq : IsNormalizedBlowup q J) :
     ∃ e : Y ≅ Y', e.hom ≫ q = p :=
   hp.exists_iso_of_isIntegralOverIdeal hI hJ
-    (fun x f hf => (isIntegralOverIdeal_iff_forall_valuation hD (hJ0 x) f).2
-      fun v h1 hm => (hv x v h1 hm).1 f hf)
-    (fun x g hg => (isIntegralOverIdeal_iff_forall_valuation hD (hI0 x) g).2
-      fun v h1 hm => (hv x v h1 hm).2 g hg) hq
+    (fun x f hf => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x f).1
+      (isIntegralOverIdeal_of_mem hf))
+    (fun x g hg => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x g).2
+      (isIntegralOverIdeal_of_mem hg)) hq
 
 /-- **Corollary 6.2.7** of Volume 10 over an integral Noetherian scheme locally of finite type over
 a field `k`, where normalized blowups exist by Theorem 6.2.4. If the stalks of `I` and `J` are each
