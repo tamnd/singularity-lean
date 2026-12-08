@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.12 - 2026-12-08
+
+One more named input is gone: `AbhyankarLocalInequality`, by the local form of Theorem 4.3.2. Theorem 23.3.3 is proved, and Theorem 23.3.7 now has its last sentence: fields of the kind it describes exist. Worked example 23.2.8(i) holds for every N.
+
+### Added
+
+- Chapter 4: Theorem 4.3.2, the local form, Abhyankar's inequality for a Noetherian local domain, by Step 3 (#1805).
+- Chapter 9: Theorem 9.1.4, Step 1, flatness over a graded monoid algebra (#1803).
+- Chapter 13: Proposition 13.2.4, the chart of a Gauss extension in Case 2 (#1801), and Proposition 13.3.2 (H2) and (H5), henselian subfields of the big field (#1802).
+- Chapter 14: Proposition 14.1.4 (H11), the residue field of the inertia field is the separable closure (#1804).
+- Chapter 23: Worked example 23.2.8(i) for every N (#1800), Theorem 23.3.3 and the last sentence of Theorem 23.3.7 (#1806).
+
+### Changed
+
+- The completion-map lemmas moved to `Algebra/CompletionMap`, so the main line does not import the T5 completion files (#1803).
+
+### Removed
+
+- The named input `AbhyankarLocalInequality` (#1805).
+
 ## 0.11.11 - 2026-12-08
 
 One more named input is gone: `BoundedOfPositiveDistances`, by Theorem 17.1.6, with the conjugate invariance of Lemma 17.1.5 taken from (H3). Proposition 6.2.10 is proved with part (4), and Proposition 6.2.11(2) shows that the normalization is the blowup along an ideal in the conductor. Statements M_1 and F_1 now hold over every F-finite field.
