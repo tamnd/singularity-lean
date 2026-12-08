@@ -67280,6 +67280,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 6.1.4(1) of the handbook, proof of part 1: the Rees algebra of a finitely generated ideal I = (g_1, ..., g_m) is generated over A by the elements g_i t of degree 1.'
+    - name: Singularity.isProjOver_blowupSchemeToSpec_of_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 6.1.4(1) of the handbook over an affine base, for an ideal of finite type: for a finitely generated ideal I of any ring A, Proj of the Rees algebra is Proj over A of an algebra generated in degree 1. The Lean blowup IsBlowup is Noetherian by definition, so the scheme statements keep X locally Noetherian; the module doc says why.'
     - name: Singularity.isProjOver_blowupSchemeToSpec
       kind: theorem
       status: proved
