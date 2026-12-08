@@ -14,6 +14,7 @@ import Singularity.Monomialization.Chart.HenselRoot
 import Singularity.Monomialization.Chart.HenselRootExists
 import Singularity.Monomialization.Chart.LocalMonomialization
 import Singularity.Monomialization.Chart.Monomial
+import Singularity.Monomialization.Chart.NewtonIterates
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Chart.Refinement
 import Singularity.Monomialization.Chart.Regular
