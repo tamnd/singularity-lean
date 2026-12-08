@@ -58520,6 +58520,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(3) of the handbook, the only if half: if s controls J at a point of the link, J is principal at the centre of the point on the step, given IsStepAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.controlsAt_of_isPrincipal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(3) of the handbook, the if half: if the local ring at the centre of w on the normalized blowup along s has a log chart and J is principal at the centre of a point over w on the normalized blowup along the Taylor ideal of J, then s controls J at w, given KatoBoundarySections, LogPBasisAt and KatoLogRefinement. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.varIdeal
       kind: definition
       status: proved

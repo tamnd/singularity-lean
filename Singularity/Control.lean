@@ -20,6 +20,7 @@ import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
+import Singularity.Control.StepPrincipal
 import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.ModelLifting
 import Singularity.Control.RefinementMap
@@ -65,6 +66,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `modelLogLifting_of_logPBasisAt`: for `X` of finite type over an F-finite field the lifting property at the local rings of the models (`ModelLogLifting`) follows from `LogPBasisAt`.
 * `taylorValueTransfer`, `controlsAt_trans_of_logPBasisAt`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself for an integral normal scheme of finite type over an F-finite field, from Proposition 6.2.5(1), (2) (`IsNormalizedBlowup.universalProperty`), Theorem 6.2.4 for normalized blowups (`exists_isNormalizedBlowup`), Kato's results `KatoBoundarySections` and `KatoLogRefinement` (Proposition 9.1.2(c)), `LogPBasisAt` and Appendix A.3.2 (`KatoChartNear`).
 * `isPrincipal_of_controlsAt`: the step makes a controlled ideal principal (Proposition 9.3.5(3), "only if"), given the property `IsStepAt` of the step.
+* `controlsAt_of_isPrincipal`: if the local ring at the centre is log regular and `J` is principal after the step, then `s ▷_w J` (Proposition 9.3.5(3), "if"), from Propositions 9.1.2(c) and 9.3.3 and Lemmas 9.1.6(3) and 9.3.1(i).
 * `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
 * `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.
 * `exists_isStepAt`: the step exists and has the property `IsStepAt` at every point of the link (Proposition 9.3.5(1), (2)), from Propositions 6.2.5(1) and (2) (`IsNormalizedBlowup.universalProperty`) and the named hypotheses `NormalizedBlowupComposition` and `TaylorIdealSheaf` for Propositions 6.2.10(1) and 9.3.5(1). The remark after Definition 6.2.2 is proved (`IsNormalizedBlowup.isIso_restrict_supportCompl`).
