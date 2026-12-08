@@ -61,7 +61,7 @@ theorem hasGlobalR_of_hasPropertyRAt_over {p n : ℕ} {k : Type u} [Field k]
   refine lex_induction (F := {A : LinkFrame.{u} k // A.n ≤ n}) (fun B => B.1.mu)
     (P := fun B => B.1.HasGlobalR p) (fun B ih => ?_) ⟨A, hA⟩
   obtain ⟨A, hA⟩ := B
-  obtain ⟨G, -, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP A hA
+  obtain ⟨-, G, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP A hA
   have hcl' : ∀ C ∈ A.closureClass, C.HasPropertyRAtValuative p ∧ C.HasGlobalR p :=
     fun C hC => ⟨hR C (hC.1.trans hA),
       ih ⟨C, hC.1.trans hA⟩ (LinkFrame.mu_lt_of_mem_closureClass hC)⟩

@@ -26,7 +26,7 @@ This file states the frame patching statement of Chapter 11, Theorem 11.2.4 (glo
 
 Statement P (map node SG0V10110G, Section 11.2, before Theorem 11.2.4) collects the inputs of the proof of Theorem 11.2.4 that no source proves: Questions 11.3.4 (P1), 11.3.5 (P2), 11.4.2, 11.4.6, 11.4.7 and 11.4.9. For a frame `A` with `n(A) ≤ n` it asks for the patching system `G(A)` of Definition 11.3.1 with seven properties:
 
-* (a) base change: (V5) of Definition 10.1.2;
+* (a) base change: (V5) of Definition 10.1.2 for `G(A)`, that is, control on a cube frame is preserved by the base change `X_T = X_S × 𝔸^(T ∖ S)` (the paragraph after Proposition 11.3.2);
 * (b) gluing: P1 (Question 11.3.4);
 * (c) slice gluing: P2 (Question 11.3.5);
 * (d) non-valuative fibres: if every `B` in `B_cl(A)` has (R) at its valuative points and global (R), then P4 and P8 hold at every non-valuative point of `L(A)` (Question 11.4.2);
@@ -36,7 +36,7 @@ Statement P (map node SG0V10110G, Section 11.2, before Theorem 11.2.4) collects 
 
 Here `B_rd(A)` is the class of frames `B` with `n(B) = n(A)` and `m(B) < m(A)`, and `B_cl(A)` is the class of frames `B` with `n(B) ≤ n(A)`, `n(B) + j(B) < n(A) + j(A)` and `m(B) ≤ m(A)`. Every member of either class has `μ(B) < μ(A)` (Proposition 11.2.3(3)). The other inputs are proved: P3 (Proposition 11.3.3), P4 and P8 at valuative points (Proposition 11.4.1), and global (R) from P1 to P8 (Proposition 11.3.6). So Theorem 11.2.4 follows from Statement P and the abstract patching theorem by lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1).
 
-Lean does not build `G(A)` yet. In `FramePatchingOver` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that agrees with Definition 11.3.1 on `L_∅` and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). Statement P asks for one such system with (a) to (g). Clause (a) holds for every patching system, since (V5) is the field `vis_res`; it is kept so that the statement lists the inputs of the book.
+Lean does not build `G(A)` yet. In `FramePatchingOver` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that agrees with Definition 11.3.1 on `L_∅` and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). Statement P asks for one such system with (b) to (g). Clause (a) is a statement about the cube frames of `A` and not about the system: every patching system has (V5) as its field `vis_res`, so the content of (a) is the base change of control that `G(A)` needs for this field (`LinkFrame.CubeControlBaseChange`).
 
 Theorem 8.5.1 concludes `OB_n(k)` together with the monomial form of the resolution. Both are `OneBlowupMonomialInDim n k`, the conclusion of Theorem 12.3.1.
 -/
@@ -87,10 +87,10 @@ end FrameSystem
 
 end LinkFrame
 
-/-- Statement `P_n(k)` (frame patching, map node SG0V10110G), over the field `k` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`) that satisfies (a) base change (V5), (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
+/-- Statement `P_n(k)` (frame patching, map node SG0V10110G), over the field `k` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` satisfies (a), the base change of control between its cube frames that gives (V5) for `G(A)` (`LinkFrame.CubeControlBaseChange`), and has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`) that satisfies (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
 def FramePatchingOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
-  ∀ A : LinkFrame.{u} k, A.n ≤ n → ∃ G : A.FrameSystem p,
-    G.sys.BaseChange ∧ G.sys.Gluing ∧ G.sys.SliceGluing ∧ G.NonValuative ∧ G.Round ∧
+  ∀ A : LinkFrame.{u} k, A.n ≤ n → A.CubeControlBaseChange p ∧ ∃ G : A.FrameSystem p,
+    G.sys.Gluing ∧ G.sys.SliceGluing ∧ G.NonValuative ∧ G.Round ∧
       G.CodimZero ∧ G.Closure
 
 /-- Statement P over F-finite fields of characteristic `p` in effective dimension at most `n`: Statement `P_n(k)` (`FramePatchingOver`) for every F-finite field `k` of characteristic `p`. -/
