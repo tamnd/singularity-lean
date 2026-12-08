@@ -18,7 +18,7 @@ The book proves this by citing Lemma 13.1.8(a) and (b), and so does this file: t
 * `Charts.IsMonomialChart.uniqueFactorizationMonoid`: `R` is factorial.
 * `Charts.IsMonomialChart.isUnit_iff`: `R^× = {f ∈ R : |f| = 1}`.
 
-Part (c) of Lemma 20.1.3 is not proved here.
+Part (c) of Lemma 20.1.3 is in `Singularity/Charts/ChartPBasis.lean`.
 -/
 
 universe u
