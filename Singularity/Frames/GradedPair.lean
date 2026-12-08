@@ -8,7 +8,7 @@ import Singularity.Frames.RationalRank
 /-!
 # The weight lattice of a graded pair
 
-This file proves parts 1, 3 and 4 of Lemma 11.1.2 of Volume 10 for the variety `X` of a link frame: the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup `M_X` of `ℤ^r`, nonzero elements `t_1, ..., t_j` of `K_ℓ` for a basis `ℓ_1, ..., ℓ_j` of `M_X` are algebraically independent over `K^T` and form a transcendence basis of `K` over `K^T`, and `trdeg_k K = n(X) + j(X)`.
+This file proves parts 1 to 4 of Lemma 11.1.2 of Volume 10 for the variety `X` of a link frame: each nonzero `K_ℓ` is a line over `K^T` (the sum of the `K_ℓ` is direct by the definition of a frame), the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup `M_X` of `ℤ^r`, nonzero elements `t_1, ..., t_j` of `K_ℓ` for a basis `ℓ_1, ..., ℓ_j` of `M_X` are algebraically independent over `K^T` and form a transcendence basis of `K` over `K^T`, and `trdeg_k K = n(X) + j(X)`. Part 5 is `LinkFrame.exists_mul_eq_of_mem_weight` in `Singularity.Frames.TorusReduction`, which builds the grading of the sections over a torus stable affine open set.
 
 ## The proof
 
@@ -83,6 +83,21 @@ theorem prod_pow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} {t : 
 theorem weight_ne_bot_iff {ℓ : Fin A.rank → ℤ} :
     A.weight ℓ ≠ ⊥ ↔ ∃ a ∈ A.weight ℓ, a ≠ 0 := by
   simp [Ne, AddSubgroup.eq_bot_iff_forall]
+
+/-- Lemma 11.1.2(2): each nonzero `K_ℓ` is a line over `K^T`. If `g ∈ K_ℓ` is nonzero, the elements
+of `K_ℓ` are the `c g` with `c ∈ K^T`, since `f / g` lies in `K_{ℓ-ℓ} = K^T`. The sum of the `K_ℓ`
+is direct by the frame (`LinkFrame.independent`). -/
+theorem mem_weight_iff_exists_mul {ℓ : Fin A.rank → ℤ} {g : A.X.functionField}
+    (hg : g ∈ A.weight ℓ) (hg0 : g ≠ 0) {f : A.X.functionField} :
+    f ∈ A.weight ℓ ↔ ∃ c ∈ A.invariantField, f = c * g := by
+  refine ⟨fun hf => ⟨f * g⁻¹, ?_, (inv_mul_cancel_right₀ hg0 f).symm⟩, ?_⟩
+  · have h := A.mul_mem_weight _ _ _ _ hf (A.inv_mem_weight _ _ hg)
+    rw [add_neg_cancel] at h
+    exact h
+  · rintro ⟨c, hc, rfl⟩
+    have h := A.mul_mem_weight 0 ℓ c g hc hg
+    rw [zero_add] at h
+    exact h
 
 /-- The weight lattice `M_X` (Lemma 11.1.2(3)): the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup of `ℤ^r`. -/
 def weightLattice : AddSubgroup (Fin A.rank → ℤ) where
