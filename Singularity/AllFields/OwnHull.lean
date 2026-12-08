@@ -28,9 +28,7 @@ Definition 23.3.1, Proposition 23.3.2 and Theorem 23.3.7 of Volume 10 of the han
 
 Proposition 23.1.7(c) follows the book: a subfield `D` of `C = C_K(S)` that contains `S` and over which `C` is separable is separably placed in `K` by Lemma 23.1.2(b) (`PreservesPIndep.trans`), so it contains `C`. Parts (b) and (d) of Proposition 23.3.2 run the proof of Theorem 23.2.2 with the hull `C_K(S)` in place of an F-finite subfield, so they take the same hypotheses from Appendix A.6.
 
-## What is not here
-
-The last sentence of Theorem 23.3.7, that `C_K({s, a₀})` of Theorem 23.3.3 is an own-hull field of infinite `p`-degree.
+The last sentence of Theorem 23.3.7, that `C_K({s, a₀})` of Theorem 23.3.3 is an own-hull field of infinite `p`-degree, is `exists_isOwnHull_not_isFFiniteField` in `Singularity/AllFields/OutsideFU.lean`, which imports this file.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits Singularity.Algebra.MacLaneCriterion

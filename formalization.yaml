@@ -56310,6 +56310,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook (map node SG0V10230D): for a regular map from an F-finite ring A to a field K, the kernel q is a minimal prime, the map factors through kappa(q), and its image is F-finite and separably placed in K. The book assumes A Noetherian, which the proof does not use. The last assertion, on schemes, is not stated.'
+    - name: Singularity.InfLaurent.a
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3 of the handbook (map node SG0V10230G): the series a_i, the sum over m >= 0 of t_{i+m+1}^{p^{m+1}} s^{(p^m - 1)/(p - 1)}, in K = L((s)).'
+    - name: Singularity.InfLaurent.coeff_a
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3 of the handbook (map node SG0V10230G): the coefficient of s^{(p^m - 1)/(p - 1)} in a_i is t_{i+m+1}^{p^{m+1}}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.coeff_a_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3 of the handbook (map node SG0V10230G): the coefficient of s^n in a_i is 0 if n is not of the form (p^m - 1)/(p - 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.a_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(a) of the handbook (map node SG0V10230G): a_i = t_{i+1}^p + s a_{i+1}^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.mem_of_isSeparablyPlaced
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(b), first part, of the handbook (map node SG0V10230G): a subfield E of K with K/E separable and s, a_0 in E contains every t_i and every a_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.not_isFFiniteField_of_isSeparablyPlaced
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(b), second part, of the handbook (map node SG0V10230G): a subfield E of K with K/E separable and s, a_0 in E has infinite p-degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.isOwnHull_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(c) of the handbook (map node SG0V10230G): the hull C_K({s, a_0}) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.not_isFFiniteField_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(c) of the handbook (map node SG0V10230G): the hull C_K({s, a_0}) has infinite p-degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.not_isFU_laurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.3(c) of the handbook (map node SG0V10230G): the field K = F_p(t_1, t_2, ...)((s)) is not in class (FU). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isOwnHull_not_isFFiniteField
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.7 of the handbook (map node SG0V10230J), its last sentence: there is an own-hull field of characteristic p of infinite p-degree, for instance C_K({s, a_0}) of Theorem 23.3.3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.QuestionOwnHull
       kind: statement
       status: open
