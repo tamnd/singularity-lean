@@ -54886,6 +54886,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(a) of the handbook: the coordinates z, y of a regular local chart are r + c distinct elements of its ring. Used by Theorem 13.1.11.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.prime_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(c) of the handbook: the monomial coordinates of a chart are prime elements of its ring.'
+    - name: Singularity.Monomialization.IsMonomialChart.not_associated_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(c) of the handbook: distinct monomial coordinates of a monomial chart are not associate in its ring.'
+    - name: Singularity.Monomialization.isUnitIn_of_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.5 of the handbook: a unit of a subalgebra of the big field is a unit in the sense of IsUnitIn.'
+    - name: Singularity.Monomialization.isMonomial_of_mul_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(d) of the handbook: in a monomial chart C, if f and g lie in R_C and f g is a monomial, then f is a monomial. Used by Theorem 17.4.1.'
     - name: Singularity.Monomialization.statementM_of_hasLM
       kind: theorem
       status: proved
@@ -55846,10 +55862,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field: if OV_d holds for 1 <= d <= n - 1 and every function field in the big field of positive corank and transcendence degree at most n has a terminal pair, then LM_m holds for 1 <= m <= n. The book proves it from Theorems 14.4.1 and 13.4.5, and lm_of_oneVariable_terminal proves it from Theorem 13.4.5. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.MonomialDivisors
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(d) of the handbook, with parts (a) and (c), in one big field: in a monomial chart C, if f and g lie in R_C and f g is a monomial, then f is a monomial. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin
       kind: lemma
       status: proved
@@ -55881,7 +55893,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Lemma 13.1.8, Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
