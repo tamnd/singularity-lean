@@ -3,11 +3,12 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Chart.GaussInvariants
+import Singularity.Monomialization.Chart.OneModel
 
 /-!
-# The chart of a Gauss extension in Case 1
+# Gauss extensions in Case 1
 
-Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions), the chart of `F(a)` in Case 1. Let `S = (R_S; x; y; W)` be a monomial chart of `F` and `a` a Gauss element over `F` of radius `|a|`, with `|a| < 1`, such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. Then `a` becomes a new monomial coordinate: the chart `(R'; x, a; y; W)`, where `R'` is the local ring at its centre of the model `B[x, a]` for the model `B` of `S`, is a monomial chart of `F(a)` (`isMonomialChart_gaussChart`).
+Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions), the chart of `F(a)` in Case 1. Let `S = (R_S; x; y; W)` be a monomial chart of `F` and `a` a Gauss element over `F` of radius `|a|`, with `|a| < 1`, such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. Then `a` becomes a new monomial coordinate: the chart `(R'; x, a; y; W)`, where `R'` is the local ring at its centre of the model `B[x, a]` for the model `B` of `S`, is a monomial chart of `F(a)` (`isMonomialChart_gaussChart`). If `S` has monomial denominators over an affine model `A_F` of `F`, this chart has monomial denominators over `A_F[a]` (Step 8), and a toric refinement of it makes finitely many given `P(a)` monomials (Step 7). With Lemma 13.2.5 this proves that `F(a)` has LM in Case 1 when `F` is finitely generated and has LM (`hasLM_adjoinOne_caseOne`).
 
 The proof is that of Proposition 13.2.2(b) (`isMonomialChart_refine_of`). (C1): an element of `B[x, a]` is congruent modulo `(x, a, y)` to an element of `B`, and the elements of `B` of absolute value less than `1` lie in `(x, y)` by (C1) for `S`. For the same reason the residue field of `R'` is that of `R_S`, which gives (C3). (C2): if `|x^m a^n| = 1` then `n = 0` by the hypothesis of Case 1, and then `m = 0` by (C2) for `S`. (C4): Step 3 of the book, `rr(F(a)) = rr(F) + 1` and `s(F(a)) = s(F)` (`Chart/GaussInvariants.lean`), and `trdeg_k F(a) = trdeg_k F + 1`.
 
@@ -22,6 +23,8 @@ The book applies Proposition 13.2.2(a) at once to the exponents of `(a, x)` and 
 
 * `isAffineModelIn_gaussChart`: the model `B[x, a]` is an affine model of `F(a)`.
 * `isMonomialChart_gaussChart`: in Case 1, `(R'; x, a; y; W)` is a monomial chart of `F(a)`.
+* `isMonomial_aeval_of_isGaussTuple`: Step 7, `P(a)` is a monomial once its terms are monomials and their quotients of absolute value at most `1` lie in the ring.
+* `exists_chart_isMonomial_aeval_caseOne` and `hasLM_adjoinOne_caseOne`: in Case 1, finitely many `P(a)` are monomials of one chart with monomial denominators over `A_F[a]`, so `F(a)` has LM.
 * `hasMonomialDenominators_gaussChart`: if `S` has monomial denominators over an affine model `A_F` of `F`, then `(R'; x, a; y; W)` has monomial denominators over `A_F[a]`.
 -/
 
@@ -29,7 +32,7 @@ universe u
 
 namespace Singularity.Monomialization
 
-open Charts
+open Charts Polynomial
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
@@ -179,6 +182,34 @@ theorem isMonomialChart_gaussChart {F : IntermediateField k (HahnSeries ℝ κ)}
     rw [hr]
     exact hS.residue_isSeparable f₀ hf₀
 
+/-- The monomial coordinates `x, a` of `gaussChart S a` are non-zero when `a` and the `x_i` are. -/
+theorem gaussChart_z_ne_zero (hz : ∀ i, S.z i ≠ 0) (ha : a ≠ 0) (j : Fin (gaussChart S a).r) :
+    (gaussChart S a).z j ≠ 0 := by
+  refine Fin.lastCases ?_ (fun i => ?_) j
+  · exact (snocChart_z_last (S := S) (a := a)).symm ▸ ha
+  · exact (snocChart_z_castSucc (S := S) (a := a) i).symm ▸ hz i
+
+/-- The model `B[x, a]` of `gaussChart S a` has absolute values at most `1` when `S` is a monomial chart and `|a| ≤ 1`. -/
+theorem absVal_le_one_gaussChart {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hS : IsMonomialChart F S) (ha1 : absVal a ≤ 1) :
+    ∀ b ∈ (gaussChart S a).model, absVal b ≤ 1 :=
+  (isAffineModelIn_gaussChart hS.model (fun i => hS.model.localRing_subset (hS.z_mem i))
+    (fun i => (hS.absVal_z_lt_one i).le) ha1).2.2.2
+
+/-- A monomial of `S` is a monomial of `gaussChart S a`: the units of `R_S` are units of `R'`, and the `x_i` are coordinates of `gaussChart S a`. -/
+theorem isMonomial_gaussChart {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hS : IsMonomialChart F S) (ha : a ≠ 0) (ha1 : absVal a ≤ 1) {d : HahnSeries ℝ κ}
+    (hd : IsMonomial S d) : IsMonomial (gaussChart S a) d :=
+  isMonomial_of_subchart hS.model.2.2.2 (absVal_le_one_gaussChart hS ha1)
+    (gaussChart_z_ne_zero hS.z_ne_zero ha) ring_le_gaussChart (fun i => by
+      have h := isMonomial_z (C := gaussChart S a) i.castSucc
+      rwa [show (gaussChart S a).z i.castSucc = S.z i from snocChart_z_castSucc i] at h) hd
+
+/-- The element `a` is a monomial of `gaussChart S a`, its last coordinate. -/
+theorem isMonomial_self_gaussChart : IsMonomial (gaussChart S a) a := by
+  have h := isMonomial_z (C := gaussChart S a) (Fin.last S.r)
+  rwa [show (gaussChart S a).z (Fin.last S.r) = a from snocChart_z_last] at h
+
 /-- Every element `t` of `R_S[a]` has a monomial `d ∈ A_F` of `S` with `t d ∈ A_F[a]`, when `S` has monomial denominators over `A_F`: the coefficients of `t` are cleared one by one. -/
 theorem exists_mul_mem_adjoin_insert {A : Subalgebra k (HahnSeries ℝ κ)} (hz : ∀ i, S.z i ≠ 0)
     (hA : HasMonomialDenominators S A) {t : HahnSeries ℝ κ}
@@ -217,23 +248,15 @@ theorem hasMonomialDenominators_gaussChart {F : IntermediateField k (HahnSeries 
     (hA : HasMonomialDenominators S A) (ha : a ≠ 0) (ha1 : absVal a ≤ 1) :
     HasMonomialDenominators (gaussChart S a)
       (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) := by
-  have hzF : ∀ i, S.z i ∈ F := fun i => hS.model.localRing_subset (hS.z_mem i)
-  have hB := (isAffineModelIn_gaussChart hS.model hzF (fun i => (hS.absVal_z_lt_one i).le)
-    ha1).2.2.2
-  have hz : ∀ j, (gaussChart S a).z j ≠ 0 := by
-    intro j
-    refine Fin.lastCases ?_ (fun i => ?_) j
-    · exact (snocChart_z_last (S := S) (a := a)).symm ▸ ha
-    · exact (snocChart_z_castSucc (S := S) (a := a) i).symm ▸ hS.z_ne_zero i
+  have hz := gaussChart_z_ne_zero hS.z_ne_zero ha
+  have hB := absVal_le_one_gaussChart hS ha1
   have haR : a ∈ (gaussChart S a).ring := by
     have h := z_mem_refine_model (C := snocChart S a) (z' := (snocChart S a).z) (w' := S.w)
       (Fin.last S.r)
     rw [snocChart_z_last] at h
     exact mem_localRing_of_mem h
   have hmon : ∀ d, IsMonomial S d → IsMonomial (gaussChart S a) d :=
-    fun d hd => isMonomial_of_subchart hS.model.2.2.2 hB hz ring_le_gaussChart (fun i => by
-      have h := isMonomial_z (C := gaussChart S a) i.castSucc
-      rwa [show (gaussChart S a).z i.castSucc = S.z i from snocChart_z_castSucc i] at h) hd
+    fun d hd => isMonomial_gaussChart hS ha ha1 hd
   have hBR : ∀ t ∈ (gaussChart S a).model,
       t ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) := by
     intro t ht
@@ -257,5 +280,107 @@ theorem hasMonomialDenominators_gaussChart {F : IntermediateField k (HahnSeries 
     (hmon _ hdm')) (hmon _ hdm), ?_⟩
   rw [show t / u * (u * d' * d) = t * d * d' by field_simp]
   exact mul_mem htd (hAa _ hd')
+
+/-- Proposition 13.2.4 of Volume 10, Step 7: let `a ≠ 0` be a Gauss element over `F` and `P ≠ 0` a polynomial over `F`. If, in a chart `C` whose model has absolute values at most `1`, every term `G_i a^i` of `P(a)` with `G_i ≠ 0` is a monomial and every quotient of two such terms of absolute value at most `1` lies in `R_C`, then `P(a)` is a monomial of `C`. With `G_{i_0} a^{i_0}` a term of largest absolute value, `P(a) = G_{i_0} a^{i_0} Σ` where `Σ ∈ R_C` and `|Σ| = 1` by the Gauss property, so `Σ` is a unit of `R_C`. -/
+theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
+    (hB : ∀ b ∈ C.model, absVal b ≤ 1) (hz : ∀ i, C.z i ≠ 0) {p : F[X]} (hp : p ≠ 0)
+    (hmon : ∀ i, p.coeff i ≠ 0 → IsMonomial C ((p.coeff i : HahnSeries ℝ κ) * a ^ i))
+    (hdiv : ∀ i j, p.coeff i ≠ 0 → p.coeff j ≠ 0 →
+      absVal ((p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j)) ≤ 1 →
+      (p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j) ∈ C.ring) :
+    IsMonomial C (aeval a p) := by
+  obtain ⟨i₀, hi₀, habs⟩ := exists_absVal_aeval_eq_of_isGaussTuple hG hp
+  set φ : HahnSeries ℝ κ := (p.coeff i₀ : HahnSeries ℝ κ) * a ^ i₀ with hφdef
+  have hφ0 : φ ≠ 0 := mul_ne_zero (by simpa using hi₀) (pow_ne_zero _ ha)
+  have hφ : absVal (aeval a p) = absVal φ := by rw [habs, hφdef, map_mul, map_pow]
+  have hsum : aeval a p = φ * ∑ i ∈ Finset.range (p.natDegree + 1),
+      (p.coeff i : HahnSeries ℝ κ) * a ^ i / φ := by
+    rw [Finset.mul_sum, aeval_eq_sum_range]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Algebra.smul_def, mul_div_assoc', mul_div_right_comm, div_self hφ0, one_mul]
+    rfl
+  have hsumR : ∑ i ∈ Finset.range (p.natDegree + 1), (p.coeff i : HahnSeries ℝ κ) * a ^ i / φ ∈
+      C.ring := by
+    refine sum_mem fun i _ => ?_
+    by_cases hi : p.coeff i = 0
+    · simp [hi, zero_mem]
+    · refine hdiv i i₀ hi hi₀ ?_
+      rw [map_div₀]
+      refine div_le_one_of_le₀ ?_ (by positivity)
+      rw [map_mul, map_pow, ← hφ]
+      exact absVal_coeff_mul_le_of_isGaussTuple hG p i
+  have hsum1 : absVal (∑ i ∈ Finset.range (p.natDegree + 1),
+      (p.coeff i : HahnSeries ℝ κ) * a ^ i / φ) = 1 := by
+    have h := congrArg absVal hsum
+    rw [map_mul, hφ] at h
+    exact (mul_eq_left₀ ((Valuation.ne_zero_iff _).2 hφ0)).1 h.symm
+  rw [hsum]
+  exact isMonomial_mul hz (hmon i₀ hi₀)
+    (isMonomial_of_isUnitIn ((isUnitIn_localRing_iff hB).2 ⟨hsumR, hsum1⟩))
+
+/-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 1: let `F` have LM, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ Ps`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x, a; y; W)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. -/
+theorem exists_chart_isMonomial_aeval {F : IntermediateField k (HahnSeries ℝ κ)}
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hF : HasLM F) (hA : IsAffineModelIn F A)
+    (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
+    (ha1 : absVal a < 1) (h1 : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → n = 0)
+    (Ps : Finset F[X]) (hPs : ∀ P ∈ Ps, P ≠ 0) :
+    ∃ C : Chart k κ, IsMonomialChart (adjoinOne F a) C ∧
+      HasMonomialDenominators C (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) ∧
+      ∀ P ∈ Ps, IsMonomial C (aeval a P) := by
+  classical
+  let Ψ₀ : Finset (HahnSeries ℝ κ) :=
+    Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ)
+  have hΨ₀ : ∀ ψ ∈ Ψ₀, ψ ∈ F ∧ ψ ≠ 0 := by
+    intro ψ hψ
+    obtain ⟨P, -, hψ⟩ := Finset.mem_biUnion.1 hψ
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hψ
+    exact ⟨(P.coeff i).2, by simpa using mem_support_iff.1 hi⟩
+  obtain ⟨S, hS, hSA, hSΨ⟩ := hF A hA Ψ₀ hΨ₀
+  let Ψ : Finset (HahnSeries ℝ κ) :=
+    Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ) * a ^ i
+  have hmemΨ : ∀ P ∈ Ps, ∀ i, P.coeff i ≠ 0 → (P.coeff i : HahnSeries ℝ κ) * a ^ i ∈ Ψ :=
+    fun P hP i hi => Finset.mem_biUnion.2 ⟨P, hP, Finset.mem_image.2 ⟨i, mem_support_iff.2 hi, rfl⟩⟩
+  have hz := gaussChart_z_ne_zero hS.z_ne_zero ha
+  have hΨ : ∀ ψ ∈ Ψ, IsMonomial (gaussChart S a) ψ := by
+    intro ψ hψ
+    obtain ⟨P, hP, hψ⟩ := Finset.mem_biUnion.1 hψ
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hψ
+    have hc : (P.coeff i : HahnSeries ℝ κ) ∈ Ψ₀ :=
+      Finset.mem_biUnion.2 ⟨P, hP, Finset.mem_image.2 ⟨i, hi, rfl⟩⟩
+    exact isMonomial_mul hz (isMonomial_gaussChart hS ha ha1.le (hSΨ _ hc).1)
+      (isMonomial_pow hz isMonomial_self_gaussChart i)
+  obtain ⟨b, hT, -, -, -, -, hmd, had, hdiv⟩ :=
+    exists_toricRefinement (isMonomialChart_gaussChart hS hG ha ha1 h1) Ψ hΨ
+  refine ⟨toricChart (gaussChart S a) b, hT,
+    hmd (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))).toSubring
+      (hasMonomialDenominators_gaussChart hS hSA ha ha1.le), fun P hP => ?_⟩
+  exact isMonomial_aeval_of_isGaussTuple hG ha hT.model.2.2.2 hT.z_ne_zero (hPs P hP)
+    (fun i hi => (had _ (hmemΨ P hP i hi)).1)
+    (fun i j hi hj h => (hdiv _ (hmemΨ P hP i hi) _ (hmemΨ P hP j hj) h).2.1 h)
+
+/-- Proposition 13.2.4 of Volume 10 in Case 1: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. Then `F(a)` has LM. By Lemma 13.2.5 (`hasLM_of_oneModel`) with the affine model `A_F[a]`, it is enough to make finitely many elements `P(a) / Q(a)` of `F(a)^×` monomials of one chart (`exists_chart_isMonomial_aeval`). -/
+theorem hasLM_adjoinOne_caseOne {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+    (ha : a ≠ 0) (ha1 : absVal a < 1)
+    (h1 : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → n = 0) : HasLM (adjoinOne F a) := by
+  classical
+  obtain ⟨A, hA⟩ := exists_isAffineModelIn hFG
+  refine hasLM_of_oneModel (isAffineModelIn_adjoin_insert hA ha1.le) fun Ψ hΨ => ?_
+  have hpq : ∀ ψ : Ψ, ∃ p q : F[X], (ψ : HahnSeries ℝ κ) = aeval a p / aeval a q :=
+    fun ψ => exists_eq_div_of_mem_adjoinOne (hΨ ψ ψ.2).1
+  choose p q hpq using hpq
+  have hp : ∀ ψ, p ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, zero_div])
+  have hq : ∀ ψ, q ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, div_zero])
+  obtain ⟨C, hC, hmd, hmon⟩ := exists_chart_isMonomial_aeval hF hA hG ha ha1 h1
+    (Finset.univ.image p ∪ Finset.univ.image q) (by
+      intro P hP
+      rcases Finset.mem_union.1 hP with hP | hP <;> obtain ⟨ψ, -, rfl⟩ := Finset.mem_image.1 hP
+      exacts [hp ψ, hq ψ])
+  refine ⟨C, hC, hmd, fun ψ hψ => ?_⟩
+  rw [show ψ = aeval a (p ⟨ψ, hψ⟩) / aeval a (q ⟨ψ, hψ⟩) from hpq ⟨ψ, hψ⟩, div_eq_mul_inv]
+  exact isMonomial_mul hC.z_ne_zero
+    (hmon _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))))
+    (isMonomial_inv (hmon _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _)))))
 
 end Singularity.Monomialization

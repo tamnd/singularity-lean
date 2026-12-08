@@ -57146,6 +57146,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8 in Case 1: (R''; x, a; y; W) has monomial denominators over A_F[a].'
+    - name: Singularity.Monomialization.isMonomial_aeval_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 7: P(a) is a monomial of a chart in which its terms are monomials and their quotients of absolute value at most 1 lie in the ring.'
+    - name: Singularity.Monomialization.exists_chart_isMonomial_aeval_caseOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Steps 4 to 8 in Case 1: a monomial chart of F(a) with monomial denominators over A_F[a] in which finitely many P(a) are monomials.'
+    - name: Singularity.Monomialization.hasLM_adjoinOne_caseOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: F(a) has LM when F is finitely generated with LM, |a| < 1 and no g a^n with n non-zero has absolute value 1.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
