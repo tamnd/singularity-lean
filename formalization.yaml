@@ -68820,3 +68820,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(b), (c) and (d) of the handbook: for K / k a function field, v a valuation of K trivial on k and q the smallest nonzero prime of O_v, the ring O_w = (O_v)_q has Krull dimension one, its maximal ideal meets O_v in q, it contains every valuation ring above O_v other than K, the image of O_v in the residue field of O_w is a valuation ring of Krull dimension one less than O_v with residue field that of O_v and preimage O_v, and trdeg_k of the residue field of w plus 1 is at most trdeg_k K.'
+    - name: Singularity.valueClass
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the class in Gamma_V / p Gamma_V of the value of a nonzero x, and 0 for x = 0, in the quotient ModN used for frobeniusValueNumber.'
+    - name: Singularity.valueClass_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the class of the value of 1 is 0.'
+    - name: Singularity.valueClass_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: for nonzero x and y the class of the value of x y is the sum of the classes.'
+    - name: Singularity.valueClass_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: for nonzero x the class of the value of x^n is n times the class of x.'
+    - name: Singularity.valueClass_pow_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the class of the value of a p-th power is 0.'
+    - name: Singularity.valueClass_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the class of the value of a monomial prod tau_i^(I_i) is sum I_i [v(tau_i)].'
+    - name: Singularity.valueClass_eq_of_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: elements with the same value for v have the same class for the valuation ring of v.'
+    - name: Singularity.IsInitialFormPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), the definition of Section 19.3: the tau_i are nonzero, the classes of their values form a basis of Gamma_v / p Gamma_v over F_p, and T is a p-basis of the residue field. The units of the book are lifts l(y) of the elements y of T.'
+    - name: Singularity.initialMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the monomial tau^I prod_y l(y)^(beta(y)) for exponents I and beta less than p.'
+    - name: Singularity.valuation_sum_initialMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (b): if the tau_i are nonzero with linearly independent value classes, T is p-independent and l lifts the residues, then |sum_j a_j^p m_j| = max_j |a_j^p m_j| over the monomials m_j.'
+    - name: Singularity.zero_notMem_of_isPIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), a step of part (b): a p-independent set does not contain 0.'
+    - name: Singularity.linearIndependent_initialMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (c), first claim: under the hypotheses of part (b), the monomials are linearly independent over K^p, so the elements of an initial-form p-basis are p-independent. The extension to a p-basis of K is not proved here.'
+    - name: Singularity.exists_isInitialFormPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (a): for k F-finite, K / k a function field and v trivial on k, an initial-form p-basis exists, with e prime (v) elements tau_i.'
