@@ -927,6 +927,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 3: condition (F4) for the translation at rho.'
+    - name: Singularity.RatFuncTranslation.isDominated_taylor_C_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The polynomial a times the product of Y - alpha over a multiset, at y + t, is dominated at c when c is at most each distance from y to alpha.'
+    - name: Singularity.RatFuncTranslation.valuation_eval_eq_mul_derivative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: if the root alpha_0 of P is strictly nearer to y than the other roots, then the value of P(y) is the distance from y to alpha_0 times the value of P prime at y.'
+    - name: Singularity.RatFuncTranslation.translation_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Steps 2 to 4: the translation is an approximate flow of radius rho, with (F3) from polynomials with a root strictly nearest to y at distance at most each Lambda_1 > rho.'
+    - name: Singularity.RatFuncTranslation.translation_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation is rho.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
