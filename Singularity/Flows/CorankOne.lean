@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.LaurentSeries
 import Singularity.Charts.HahnComplete
 import Singularity.Charts.RadiusPos
-import Singularity.Flows.Translation
+import Singularity.Flows.TranslationPBasis
 import Singularity.Valuation.HahnAlgClosed.Basic
 
 /-!
@@ -20,6 +20,8 @@ the series `Singularity.CorankOne.tail κ hq 0`, where `tail κ hq N = ∑_{m �
 Step 1 says that every root `α ∈ Ω` of a nonzero polynomial `P ∈ k(x)[Y]` has `|y - α| > |x|`. The book applies the fundamental inequality. Here the proof is direct. Take `N` with `deg P < ℓ_N` and suppose `|y - α| < |y - c_N|`. Then `w = α - c_N` has order `q_N`. The coefficients `b_j` of `P(c_N + Y)` have exponents in `(1/L)ℤ`, where `L = ℓ_0 ⋯ ℓ_{N-1}` (`Singularity.CorankOne.lattice`). The orders `ord(b_j) + j q_N` of the nonzero terms of `0 = P(α) = ∑_j b_j w^j` are pairwise distinct, since `ℓ_N` divides neither `L`, nor `ℓ_N - 1`, nor any `j - i` with `0 < |j - i| < ℓ_N`. So the sum is not zero, a contradiction. In particular `y` is transcendental over `k(x)`, and the translation along `y` has (F1) and (F4) at `|x|` by `Singularity.RatFuncTranslation.translation_lt` and `Singularity.RatFuncTranslation.translation_tendsto`.
 
 Step 4 needs `κ` algebraically closed and `ℓ_m ≠ 0` in `k`. The partial sum `c_N` lies in `k(x)(u)` for `u = x^{1/L}`, a root of the separable polynomial `T^L - x`, so `c_N` is a simple root of its minimal polynomial `P` over `k(x)`. Every other root of `P` in `Ω` is `σ(c_N)` for an embedding `σ` of `k(x)(u)`, and `σ(u) = ζ u` with `ζ^L = 1`, so `ζ` is a constant (`Singularity.CorankOne.exists_eq_C_of_pow_eq_one`). Hence `c_N - σ(c_N)` has its exponents among `q_0, ..., q_{N-1}`, and `|y - σ(c_N)| = |c_N - σ(c_N)| > |y - c_N|` (`Singularity.CorankOne.exists_sharp_witness`). Since `|y - c_N|` tends to `|x|`, this is (F3) at `|x|` (`Singularity.CorankOne.exists_sharp`), and the translation is an approximate flow of radius `|x|` (`Singularity.CorankOne.translation_isApproximateFlow`, `Singularity.CorankOne.translation_radius`).
+
+Step 5: if `k` is F-finite of characteristic `p`, the translation is polynomial on the `p`-basis `B_k ∪ {x, y}` (`Singularity.RatFuncTranslation.exists_isAbsolutePBasis_translate`), so it is an approximate additive flow of radius `|x|` (`Singularity.CorankOne.translation_isApproximateAdditiveFlow`).
 
 ## Main definitions
 
@@ -38,6 +40,7 @@ Step 4 needs `κ` algebraically closed and `ℓ_m ≠ 0` in `k`. The partial sum
 * `Singularity.CorankOne.exists_sharp_witness`: the roots of the minimal polynomial of `c_N` other than `c_N` are farther from `y` than `c_N`.
 * `Singularity.CorankOne.translation_isApproximateFlow`: Example 18.3.9(4), the translation along `y` is an approximate flow of radius `|x|`.
 * `Singularity.CorankOne.translation_radius`: its radius is `|x|`.
+* `Singularity.CorankOne.translation_isApproximateAdditiveFlow`: Example 18.3.9(5), the translation along `y` is an approximate additive flow of radius `|x|`.
 -/
 
 open Polynomial HahnSeries Filter Topology NNReal
@@ -487,6 +490,17 @@ theorem translation_radius :
       absVal (single (1 : ℝ) (1 : κ)) := by
   classical
   exact RatFuncTranslation.translation_radius _ (absVal_single_pos 1)
+    (fun _ hP _ hα => absVal_x_lt hℓ hprime hP hα) fun _ hΛ => exists_sharp hℓ hprime hchar hΛ
+
+/-- Example 18.3.9(5): if `k` is F-finite of characteristic `p`, the translation along `y` is an approximate additive flow of radius `|x| = e^{-1}` on `k(x)(y)`. It is polynomial on the `p`-basis `B_k ∪ {x, y}`. -/
+theorem translation_isApproximateAdditiveFlow {p : ℕ} [Fact p.Prime] [CharP k p]
+    (hk : IsFFiniteField k p) :
+    IsApproximateAdditiveFlow p (absVal.comap (RatFuncTranslation.ev (embed (k := k) κ)
+      (tail κ (expo_strictMono hℓ hprime) 0) fun _ hP => eval₂_ne_zero hℓ hprime hP))
+      RatFuncTranslation.translate (absVal (single (1 : ℝ) (1 : κ))) := by
+  classical
+  exact RatFuncTranslation.translation_isApproximateAdditiveFlow _
+    (RatFuncTranslation.isFFiniteField_ratFunc hk) (absVal_single_pos 1)
     (fun _ hP _ hα => absVal_x_lt hℓ hprime hP hα) fun _ hΛ => exists_sharp hℓ hprime hchar hΛ
 
 end Sharp
