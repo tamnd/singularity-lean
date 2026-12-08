@@ -18,5 +18,5 @@ import Singularity.Monomialization.PBasis.Perfect
 /-!
 # `p`-bases
 
-Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations, F-finite rings, Mac Lane's separability criterion and the `p`-degree under algebraic extensions, the count of the `p`-degree, `p`-bases over a perfect ground field, lifting along thickenings, the absolute Taylor map, the relative Frobenius of a `p`-basis of any cardinality and the absolute Jacobian matrix.
+Chapter 3 of Volume 10 of the handbook: the Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations, F-finite rings, Mac Lane's separability criterion and the `p`-degree under algebraic extensions, the count of the `p`-degree, `p`-bases over a perfect ground field, lifting along thickenings, the absolute Taylor map, the relative Frobenius of a `p`-basis of any cardinality with Theorem 18.2.4 for such a basis, and the absolute Jacobian matrix.
 -/
