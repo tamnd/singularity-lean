@@ -255,6 +255,7 @@ import Singularity.AllFields.FiniteType
 import Singularity.AllFields.GenusOne
 import Singularity.AllFields.NoDescent
 import Singularity.AllFields.WeierstrassProj
+import Singularity.AllFields.WeierstrassBaseChange
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions

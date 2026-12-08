@@ -67596,6 +67596,30 @@ status:
       kind: statement
       status: known
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(f) of the handbook (Silverman Example III.4.7): translations of an elliptic curve are automorphisms, in the form that some automorphism of W(E) over F carries a given rational point to the point at infinity. A cited result, used for Step 4 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.mem_of_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the inverse of a bijective graded ring map is graded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.irrelevant_le_map_of_rightInverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a graded ring map with a graded right inverse satisfies the condition on irrelevant ideals of Proj.map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.projIsoOfInverse
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the isomorphism Proj B = Proj A induced by mutually inverse graded ring maps A -> B and B -> A.'
+    - name: Singularity.map_projToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proj.map of a graded map of graded R-algebras commutes with the structure morphisms to Spec R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassBaseChange
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the map W(E_S) -> W(E) from the projective cubic of the base change of a Weierstrass equation E over F to an extension S.'
+    - name: Singularity.isPullback_weierstrassBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the projective Weierstrass cubic commutes with base change: W(E_S) is the pullback of W(E) along Spec S -> Spec F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
