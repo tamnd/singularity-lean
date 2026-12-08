@@ -15,7 +15,9 @@ This file proves Steps 4 to 6 of the proof of Proposition 22.3.2 of Volume 10. T
 
 * `rank_valueGroup_le_one`: if every non-zero value is an integer power of one value, then `rr(V) ≤ 1`.
 * `exists_pow_eq_pow_of_rank_le_one`: if `rr(V) ≤ 1` and `v(x)`, `v(y)` lie in `(0, 1)`, then `v(x)^b = v(y)^a` for some positive integers `a`, `b`.
-* `exists_monomial_of_valuation_pow_eq`: Steps 5 and 6, the Euclidean algorithm by monomial blowups.
+* `unitsMulZPowers`: the units of the local ring at the center times the integer powers of one element.
+* `HasDenominatorsIn`: the elements of a model have denominators in a smaller model from a given submonoid, the bookkeeping of Step 8 of the proof of Proposition 22.3.4.
+* `exists_monomial_of_valuation_pow_eq`: Steps 5 and 6, the Euclidean algorithm by monomial blowups, with denominators.
 * `RankOneMonomializationOver.ratRank`: Step 4. In transcendence degree at most two, the weak form of Statement M gives the form of the book.
 * `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the form of the book.
 * `rankOneMonomializationRatRankOver_one`: Proposition 22.3.1, Statement `M_1(k)` in the form of the book.
@@ -106,15 +108,6 @@ end RationalRank
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {V : ValuationSubring K}
 
-/-- The coercion to `K` of an integer power of a unit of the local ring at the center. -/
-theorem coe_zpow_units {B : Subalgebra k K} [IsFractionRing B K] {hBV : ∀ b : B, (b : K) ∈ V}
-    (w : (centerRing V hBV)ˣ) (n : ℤ) :
-    (((w ^ n : (centerRing V hBV)ˣ) : centerRing V hBV) : K) =
-      ((w : centerRing V hBV) : K) ^ n :=
-  (congrArg Units.val
-    (map_zpow (Units.map (algebraMap (centerRing V hBV) K).toMonoidHom) w n)).trans
-      (Units.val_zpow_eq_zpow_val _ _)
-
 /-- A unit of the local ring of `B` at the center of `V` is a unit of the local ring of a larger model `B'`. -/
 theorem exists_units_coe_eq_of_le {B B' : Subalgebra k K} [IsFractionRing B K]
     [IsFractionRing B' K] {hBV : ∀ b : B, (b : K) ∈ V} {hB'V : ∀ b : B', (b : K) ∈ V}
@@ -124,32 +117,126 @@ theorem exists_units_coe_eq_of_le {B B' : Subalgebra k K} [IsFractionRing B K]
     (isUnit_centerRing_iff _).2 ((isUnit_centerRing_iff (u : centerRing V hBV)).1 u.isUnit)
   exact ⟨hu.unit, rfl⟩
 
-/-- **Steps 5 and 6 of the proof of Proposition 22.3.2.** Let `trdeg_k K ≤ 2`, and let `B ⊆ V` be an affine model whose local ring `R` at the center of `V` has dimension `2` and maximal ideal `(z₁, z₂)`, with `z₁, z₂ ≠ 0` and `v(z₁)^b = v(z₂)^a` for positive integers `a`, `b` with `a + b ≤ N`. Let every `ψ ∈ Ψ` be a unit of `R` times a Laurent monomial in `z₁` and `z₂`. Then there is an affine model `B' ⊇ B` in `V` whose local ring `R'` at the center of `V` has a regular system of parameters `s` with a member `z` such that every `ψ ∈ Ψ` is a unit of `R'` times an integer power of `z`.
+section UnitsMulZPowers
 
-The proof is the Euclidean algorithm on `(a, b)`. Let `b ≤ a` and `w = z₁ / z₂`. If `b < a`, then `v(w) < 1`, and the local ring of `B[w]` has dimension `2` and maximal ideal `(w, z₂)`, with `v(w)^b = v(z₂)^(a - b)` (Step 5). If `a = b`, then `v(w) = 1`, and `z₂` is a member of a regular system of parameters of the local ring of `B[w]`, in which `w` is a unit (Step 6). -/
-theorem exists_monomial_of_valuation_pow_eq (htr : Algebra.trdeg k K ≤ 2) (Ψ : Finset K)
-    (N : ℕ) :
+variable {B : Subalgebra k K} [IsFractionRing B K] (hBV : ∀ b : B, (b : K) ∈ V) {z : K}
+  (hz : z ≠ 0)
+
+/-- The units of the local ring of `B` at the center of `V` times the integer powers of `z ≠ 0`, a submonoid of `K`: the monomials of a chart with one monomial coordinate `z`. -/
+def unitsMulZPowers : Submonoid K where
+  carrier := {x | ∃ (u : (centerRing V hBV)ˣ) (c : ℤ), x = ((u : centerRing V hBV) : K) * z ^ c}
+  mul_mem' := by
+    rintro _ _ ⟨u, c, rfl⟩ ⟨u', c', rfl⟩
+    refine ⟨u * u', c + c', ?_⟩
+    rw [zpow_add₀ hz, Units.val_mul, MulMemClass.coe_mul]
+    ring
+  one_mem' := ⟨1, 0, by simp⟩
+
+variable {hBV hz}
+
+variable (hBV hz) in
+theorem self_mem_unitsMulZPowers : z ∈ unitsMulZPowers hBV hz :=
+  ⟨1, 1, by simp⟩
+
+/-- An element of `B` of value `1` lies in `unitsMulZPowers`: it is a unit of the local ring. -/
+theorem mem_unitsMulZPowers_of_valuation_eq_one {x : K} (hx : x ∈ centerRing V hBV)
+    (hx1 : V.valuation x = 1) : x ∈ unitsMulZPowers hBV hz :=
+  ⟨((isUnit_centerRing_iff ⟨x, hx⟩).2 hx1).unit, 0, by simp⟩
+
+theorem inv_mem_unitsMulZPowers {x : K} (hx : x ∈ unitsMulZPowers hBV hz) :
+    x⁻¹ ∈ unitsMulZPowers hBV hz := by
+  obtain ⟨u, c, rfl⟩ := hx
+  refine ⟨u⁻¹, -c, ?_⟩
+  rw [mul_inv, zpow_neg]
+  congr 1
+  exact (map_units_inv (centerRing V hBV).val u).symm
+
+theorem zpow_mem_unitsMulZPowers {x : K} (hx : x ∈ unitsMulZPowers hBV hz) (n : ℤ) :
+    x ^ n ∈ unitsMulZPowers hBV hz := by
+  cases n with
+  | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem hx n
+  | negSucc n => rw [zpow_negSucc]; exact inv_mem_unitsMulZPowers (pow_mem hx _)
+
+/-- `unitsMulZPowers` grows with the model. -/
+theorem unitsMulZPowers_mono {B' : Subalgebra k K} [IsFractionRing B' K]
+    {hB'V : ∀ b : B', (b : K) ∈ V} (hBB' : B ≤ B') :
+    unitsMulZPowers hBV hz ≤ unitsMulZPowers hB'V hz := by
+  rintro _ ⟨u, c, rfl⟩
+  obtain ⟨u', hu'⟩ := exists_units_coe_eq_of_le (hB'V := hB'V) hBB' u
+  exact ⟨u', c, by rw [hu']⟩
+
+end UnitsMulZPowers
+
+section Denominators
+
+/-- The elements of `E'` have denominators in `E` from the submonoid `P`: each `c ∈ E'` has a multiplier `m ∈ E ∩ P` with `m c ∈ E`. This is the bookkeeping of Step 8 of the proof of Proposition 22.3.4, with `P` the monomials of the final chart. -/
+def HasDenominatorsIn (P : Submonoid K) (E E' : Subalgebra k K) : Prop :=
+  ∀ c ∈ E', ∃ m ∈ E, m ∈ P ∧ m * c ∈ E
+
+variable {P : Submonoid K} {E E' E'' : Subalgebra k K}
+
+/-- Denominators compose along a chain `E ⊆ E' ⊆ E''`, as in Lemma 13.2.1(a). -/
+theorem HasDenominatorsIn.trans (h : HasDenominatorsIn P E E') (h' : HasDenominatorsIn P E' E'') :
+    HasDenominatorsIn P E E'' := fun c hc => by
+  obtain ⟨m', hm'E', hm'P, hcE'⟩ := h' c hc
+  obtain ⟨m₁, hm₁E, hm₁P, hm₁⟩ := h _ hcE'
+  obtain ⟨m₂, hm₂E, hm₂P, hm₂⟩ := h m' hm'E'
+  refine ⟨m₁ * (m₂ * m'), mul_mem hm₁E hm₂, mul_mem hm₁P (mul_mem hm₂P hm'P), ?_⟩
+  rw [show m₁ * (m₂ * m') * c = m₂ * (m₁ * (m' * c)) by ring]
+  exact mul_mem hm₂E hm₁
+
+/-- If a power of `g ∈ E ∩ P` carries each element of `E'` into `E`, then the elements of `E'` have denominators in `E` from `P`. -/
+theorem hasDenominatorsIn_of_pow_mul_mem {g : K} (hgE : g ∈ E) (hgP : g ∈ P)
+    (h : ∀ c ∈ E', ∃ n : ℕ, g ^ n * c ∈ E) : HasDenominatorsIn P E E' := fun c hc => by
+  obtain ⟨n, hn⟩ := h c hc
+  exact ⟨g ^ n, pow_mem hgE n, pow_mem hgP n, hn⟩
+
+/-- If `x, y ∈ B` and `x = w y`, then each element of the chart `B[w]` times a power of `y` lies in `B`. -/
+theorem exists_pow_mul_mem_of_mem_chartModel {B : Subalgebra k K} {x y w : K} (hx : x ∈ B)
+    (hy : y ∈ B) (hw : x = w * y) {c : K} (hc : c ∈ chartModel B w) :
+    ∃ n : ℕ, y ^ n * c ∈ B := by
+  change c ∈ Algebra.adjoin B {w} at hc
+  induction hc using Algebra.adjoin_induction with
+  | mem c hc => exact ⟨1, by rwa [Set.mem_singleton_iff.1 hc, pow_one, mul_comm, ← hw]⟩
+  | algebraMap b => exact ⟨0, by rw [pow_zero, one_mul]; exact b.2⟩
+  | add a b _ _ ha hb =>
+    obtain ⟨m, hm⟩ := ha
+    obtain ⟨n, hn⟩ := hb
+    refine ⟨m + n, ?_⟩
+    rw [show y ^ (m + n) * (a + b) = y ^ n * (y ^ m * a) + y ^ m * (y ^ n * b) by ring]
+    exact add_mem (mul_mem (pow_mem hy n) hm) (mul_mem (pow_mem hy m) hn)
+  | mul a b _ _ ha hb =>
+    obtain ⟨m, hm⟩ := ha
+    obtain ⟨n, hn⟩ := hb
+    refine ⟨m + n, ?_⟩
+    rw [show y ^ (m + n) * (a * b) = (y ^ m * a) * (y ^ n * b) by ring]
+    exact mul_mem hm hn
+
+end Denominators
+
+/-- **Steps 5 and 6 of the proof of Proposition 22.3.2.** Let `trdeg_k K ≤ 2`, and let `B ⊆ V` be an affine model whose local ring `R` at the center of `V` has dimension `2` and maximal ideal `(z₁, z₂)`, with `z₁, z₂ ≠ 0` and `v(z₁)^b = v(z₂)^a` for positive integers `a`, `b` with `a + b ≤ N`. Then there is an affine model `B' ⊇ B` in `V` whose local ring `R'` at the center of `V` has a regular system of parameters `s` with a member `z` such that `z₁` and `z₂` are units of `R'` times integer powers of `z`. The elements of `B'` have denominators in `B` that are units of `R'` times powers of `z` (Step 8 of the proof of Proposition 22.3.4).
+
+The proof is the Euclidean algorithm on `(a, b)`. Let `b ≤ a` and `w = z₁ / z₂`. If `b < a`, then `v(w) < 1`, and the local ring of `B[w]` has dimension `2` and maximal ideal `(w, z₂)`, with `v(w)^b = v(z₂)^(a - b)` (Step 5). If `a = b`, then `v(w) = 1`, and `z₂` is a member of a regular system of parameters of the local ring of `B[w]`, in which `w` is a unit (Step 6). Write `z_i = a_i / s_i` with `a_i, s_i ∈ B` and `v(s_i) = 1`, and put `s = s_1 s_2`. Then `s z₁ = w (s z₂)` with `s z₁, s z₂ ∈ B`, so each element of `B[w]` times a power of `s z₂` lies in `B`, and `s z₂` is a unit times a power of `z`. -/
+theorem exists_monomial_of_valuation_pow_eq (htr : Algebra.trdeg k K ≤ 2) (N : ℕ) :
     ∀ (B : Subalgebra k K) [IsFractionRing B K] (hBV : ∀ b : B, (b : K) ∈ V), IsAffineModel B →
       ringKrullDim (centerRing V hBV) = 2 → ∀ (z₁ z₂ : centerRing V hBV) (a b : ℕ),
       maximalIdeal (centerRing V hBV) = Ideal.span {z₁, z₂} → (z₁ : K) ≠ 0 → (z₂ : K) ≠ 0 →
       0 < a → 0 < b → a + b ≤ N → V.valuation (z₁ : K) ^ b = V.valuation (z₂ : K) ^ a →
-      (∀ ψ ∈ Ψ, ∃ (u : (centerRing V hBV)ˣ) (c₁ c₂ : ℤ),
-        ψ = ((u : centerRing V hBV) : K) * (z₁ : K) ^ c₁ * (z₂ : K) ^ c₂) →
       ∃ (B' : Subalgebra k K) (_ : IsFractionRing B' K) (hB'V : ∀ b : B', (b : K) ∈ V),
-        B ≤ B' ∧ IsAffineModel B' ∧ ∃ (s : Finset (centerRing V hB'V)) (z : centerRing V hB'V),
-          IsRegularSystemOfParameters s ∧ z ∈ s ∧ ∀ ψ ∈ Ψ, ∃ (u : (centerRing V hB'V)ˣ) (c : ℤ),
-            ψ = ((u : centerRing V hB'V) : K) * (z : K) ^ c := by
+        B ≤ B' ∧ IsAffineModel B' ∧ ∃ (s : Finset (centerRing V hB'V)) (z : centerRing V hB'V)
+          (hz : (z : K) ≠ 0), IsRegularSystemOfParameters s ∧ z ∈ s ∧
+          (z₁ : K) ∈ unitsMulZPowers hB'V hz ∧ (z₂ : K) ∈ unitsMulZPowers hB'V hz ∧
+          HasDenominatorsIn (unitsMulZPowers hB'V hz) B B' := by
   induction N with
   | zero =>
     intro B _ hBV _ _ z₁ z₂ a b _ _ _ ha _ hN
     omega
   | succ N ih =>
-  intro B _ hBV hB hdim z₁ z₂ a b hm hz₁ hz₂ ha hb hN he hψ
+  intro B _ hBV hB hdim z₁ z₂ a b hm hz₁ hz₂ ha hb hN he
   wlog hab : b ≤ a generalizing z₁ z₂ a b
-  · refine this z₂ z₁ b a (by rw [hm, Set.pair_comm]) hz₂ hz₁ hb ha (by omega) he.symm
-      (fun ψ hψΨ => ?_) (by omega)
-    obtain ⟨u, c₁, c₂, rfl⟩ := hψ ψ hψΨ
-    exact ⟨u, c₂, c₁, mul_right_comm _ _ _⟩
+  · obtain ⟨B', _, hB'V, hBB', hB', s, z, hz, hs, hzs, h₂, h₁, hden⟩ :=
+      this z₂ z₁ b a (by rw [hm, Set.pair_comm]) hz₂ hz₁ hb ha (by omega) he.symm (by omega)
+    exact ⟨B', ‹_›, hB'V, hBB', hB', s, z, hz, hs, hzs, h₁, h₂, hden⟩
   have hv₂ : V.valuation (z₂ : K) < 1 := (mem_maximalIdeal_centerRing_iff z₂).1
     (hm ▸ Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   obtain ⟨w, hz⟩ : ∃ w : K, (z₁ : K) = w * z₂ := ⟨_, (div_mul_cancel₀ _ hz₂).symm⟩
@@ -163,13 +250,31 @@ theorem exists_monomial_of_valuation_pow_eq (htr : Algebra.trdeg k K ≤ 2) (Ψ 
   have hB' := isAffineModel_chartModel hB w
   have := hB'.2
   have hB'V : ∀ b : chartModel B w, (b : K) ∈ V := chartModel_le hBV hwV
-  have hψ' : ∀ ψ ∈ Ψ, ∃ (u : (centerRing V hB'V)ˣ) (c₁ c₂ : ℤ),
-      ψ = ((u : centerRing V hB'V) : K) * w ^ c₁ * (z₂ : K) ^ c₂ := fun ψ hψΨ => by
-    obtain ⟨u, c₁, c₂, rfl⟩ := hψ ψ hψΨ
-    obtain ⟨u', hu'⟩ := exists_units_coe_eq_of_le (hB'V := hB'V) (le_chartModel B w) u
-    refine ⟨u', c₁, c₁ + c₂, ?_⟩
-    rw [hu', hz, mul_zpow, zpow_add₀ hz₂]
-    simp only [mul_assoc]
+  -- The denominator `s z₂` of the chart `B[w]`, with `s ∈ B` of value `1` and `s z₁, s z₂ ∈ B`.
+  obtain ⟨a₁, s₁, hs₁, ha₁⟩ := mem_centerRing.1 z₁.2
+  obtain ⟨a₂, s₂, hs₂, ha₂⟩ := mem_centerRing.1 z₂.2
+  have hs₀ : ∀ s : B, V.valuation (s : K) = 1 → (s : K) ≠ 0 := fun s hs h0 => by
+    simp [h0] at hs
+  have hsz : ∀ (x : centerRing V hBV) (a s : B), (x : K) = a / s → V.valuation (s : K) = 1 →
+      ∀ t : B, ((s * t : B) : K) * x ∈ B := fun x a s hx hs t => by
+    rw [hx, MulMemClass.coe_mul, mul_right_comm, mul_div_cancel₀ _ (hs₀ s hs)]
+    exact mul_mem a.2 t.2
+  have hs : V.valuation ((s₂ * s₁ : B) : K) = 1 := by
+    rw [MulMemClass.coe_mul, map_mul, hs₁, hs₂, one_mul]
+  have hden : ∀ c ∈ chartModel B w, ∃ n : ℕ, (((s₂ * s₁ : B) : K) * z₂) ^ n * c ∈ B :=
+    fun c hc => exists_pow_mul_mem_of_mem_chartModel (hsz z₁ a₁ s₁ ha₁ hs₁ s₂)
+      (hsz z₂ a₂ s₂ ha₂ hs₂ s₁) (by rw [hz, mul_left_comm, mul_comm s₁]) hc
+  -- Bookkeeping for a final model `B'' ⊇ B[w]` in which `w` and `z₂` are monomials.
+  have finish : ∀ (B'' : Subalgebra k K) [IsFractionRing B'' K] (hB''V : ∀ b : B'', (b : K) ∈ V)
+      {z : K} (hz0 : z ≠ 0), chartModel B w ≤ B'' → w ∈ unitsMulZPowers hB''V hz0 →
+      (z₂ : K) ∈ unitsMulZPowers hB''V hz0 →
+      HasDenominatorsIn (unitsMulZPowers hB''V hz0) (chartModel B w) B'' →
+      (z₁ : K) ∈ unitsMulZPowers hB''V hz0 ∧
+        HasDenominatorsIn (unitsMulZPowers hB''V hz0) B B'' := fun B'' _ hB''V z hz0 hle hw h₂ h =>
+    ⟨hz ▸ mul_mem hw h₂, (hasDenominatorsIn_of_pow_mul_mem
+      (hsz z₂ a₂ s₂ ha₂ hs₂ s₁)
+      (mul_mem (mem_unitsMulZPowers_of_valuation_eq_one
+        (mem_centerRing_of_mem (hle (le_chartModel B w (s₂ * s₁).2))) hs) h₂) hden).trans h⟩
   rcases hab.lt_or_eq with hlt | heq
   · -- Step 5: `v(w) < 1`, and the algorithm continues with `(w, z₂)` and `(a - b, b)`.
     have hw1 : V.valuation w < 1 := ((V.valuation_le_one_iff w).2 hwV).lt_of_ne fun h => by
@@ -179,10 +284,11 @@ theorem exists_monomial_of_valuation_pow_eq (htr : Algebra.trdeg k K ≤ 2) (Ψ 
     have hw0 : w ≠ 0 := by
       rintro rfl
       exact hz₁ (by rw [hz, zero_mul])
-    obtain ⟨B'', _, hB''V, hle, hB'', s, z, hs, hzs, hψ''⟩ := ih (chartModel B w) hB'V hB' hdim'
-      ⟨w, mem_centerRing_chartModel⟩ ⟨z₂, mem_centerRing_of_le (le_chartModel B w) z₂.2⟩
-      (a - b) b hm' hw0 hz₂ (by omega) hb (by omega) hwb hψ'
-    exact ⟨B'', ‹_›, hB''V, (le_chartModel B w).trans hle, hB'', s, z, hs, hzs, hψ''⟩
+    obtain ⟨B'', _, hB''V, hle, hB'', s, z, hz0, hs, hzs, hw, h₂, h⟩ := ih (chartModel B w) hB'V
+      hB' hdim' ⟨w, mem_centerRing_chartModel⟩ ⟨z₂, mem_centerRing_of_le (le_chartModel B w) z₂.2⟩
+      (a - b) b hm' hw0 hz₂ (by omega) hb (by omega) hwb
+    obtain ⟨h₁, h'⟩ := finish B'' hB''V hz0 hle hw h₂ h
+    exact ⟨B'', ‹_›, hB''V, (le_chartModel B w).trans hle, hB'', s, z, hz0, hs, hzs, h₁, h₂, h'⟩
   · -- Step 6: `v(w) = 1`, so `w` is a unit, and `z₂` is a member of a regular system of
     -- parameters.
     rw [heq, Nat.sub_self, pow_zero] at hwb
@@ -190,12 +296,11 @@ theorem exists_monomial_of_valuation_pow_eq (htr : Algebra.trdeg k K ≤ 2) (Ψ 
       (pow_lt_one' h ha.ne').ne hwb
     obtain ⟨s, hs, hzs⟩ :=
       chart_exists_isRegularSystemOfParameters (hB'V := hB'V) hB htr hm hdim hz hz₂
-    obtain ⟨W, hW⟩ : ∃ W : (centerRing V hB'V)ˣ, ((W : centerRing V hB'V) : K) = w :=
-      ⟨((isUnit_centerRing_iff ⟨w, mem_centerRing_chartModel⟩).2 hw1).unit, rfl⟩
-    refine ⟨chartModel B w, ‹_›, hB'V, le_chartModel B w, hB', s, _, hs, hzs, fun ψ hψΨ => ?_⟩
-    obtain ⟨u, c₁, c₂, rfl⟩ := hψ' ψ hψΨ
-    refine ⟨u * W ^ c₁, c₂, ?_⟩
-    rw [Units.val_mul, MulMemClass.coe_mul, coe_zpow_units, hW, Subtype.coe_mk]
+    have h₂ : (z₂ : K) ∈ unitsMulZPowers hB'V hz₂ := self_mem_unitsMulZPowers hB'V hz₂
+    obtain ⟨h₁, h⟩ := finish (chartModel B w) hB'V hz₂ le_rfl
+      (mem_unitsMulZPowers_of_valuation_eq_one mem_centerRing_chartModel hw1) h₂
+      (hasDenominatorsIn_of_pow_mul_mem (one_mem _) (one_mem _) fun c hc => ⟨0, by simpa⟩)
+    exact ⟨chartModel B w, ‹_›, hB'V, le_chartModel B w, hB', s, _, hz₂, hs, hzs, h₁, h₂, h⟩
 
 /-- **Step 4 of the proof of Proposition 22.3.2.** In transcendence degree at most two, the weak form of Statement M, with monomials in a whole regular system of parameters, gives the form of the book, with monomials in `rr(V)` members of a regular system of parameters.
 
@@ -280,12 +385,9 @@ theorem RankOneMonomializationOver.ratRank {n : ℕ} (h : RankOneMonomialization
         rw [← hs'.2, h2, Nat.cast_ofNat]
       obtain ⟨a, b, ha, hb, he⟩ := exists_pow_eq_pow_of_rank_le_one (hr.trans Nat.cast_one).le
         (hne z₁ hz₁) (hmem z₁ hz₁).2 (hne z₂ hz₂) (hmem z₂ hz₂).2
-      obtain ⟨B', _, hB'V, hBB', hB', s', z, hs'', hzs, hψ'⟩ :=
-        exists_monomial_of_valuation_pow_eq htr2 Ψ (a + b) B hBV' hB hdim z₁ z₂ a b
+      obtain ⟨B', _, hB'V, hBB', hB', s', z, hz, hs'', hzs, h₁, h₂, -⟩ :=
+        exists_monomial_of_valuation_pow_eq htr2 (a + b) B hBV' hB hdim z₁ z₂ a b
           (by rw [← hs'.1, Finset.coe_pair]) (hmem z₁ hz₁).1 (hmem z₂ hz₂).1 ha hb le_rfl he
-          fun ψ hψΨ => by
-            obtain ⟨u, e, rfl⟩ := hψ ψ hψΨ
-            exact ⟨u, e z₁, e z₂, by rw [Finset.prod_pair hz12, mul_assoc]⟩
       have : Algebra.FiniteType k B' := (Subalgebra.fg_iff_finiteType B').1 hB'.1
       have : IsNoetherianRing B' := Algebra.FiniteType.isNoetherianRing k B'
       have hreg' : IsRegularLocalRing (centerRing V hB'V) :=
@@ -294,8 +396,14 @@ theorem RankOneMonomializationOver.ratRank {n : ℕ} (h : RankOneMonomialization
         coe_centerRing V hB'V, hreg', s', {z},
         hs'', Finset.singleton_subset_iff.2 hzs,
         by rw [Finset.card_singleton, hr, Nat.cast_one], fun ψ hψΨ => ?_⟩
-      obtain ⟨u, c, hu⟩ := hψ' ψ hψΨ
-      exact ⟨u, fun _ => c, by rw [Finset.prod_singleton]; exact hu⟩
+      obtain ⟨u, e, rfl⟩ := hψ ψ hψΨ
+      obtain ⟨u', c, hu⟩ : ((u : centerRing V hBV') : K) * ∏ x ∈ {z₁, z₂}, (x : K) ^ e x ∈
+          unitsMulZPowers hB'V hz := by
+        rw [Finset.prod_pair hz12]
+        exact mul_mem (unitsMulZPowers_mono hBB' (mem_unitsMulZPowers_of_valuation_eq_one
+          (u : centerRing V hBV').2 ((isUnit_centerRing_iff _).1 u.isUnit)))
+          (mul_mem (zpow_mem_unitsMulZPowers h₁ _) (zpow_mem_unitsMulZPowers h₂ _))
+      exact ⟨u', fun _ => c, by rw [Finset.prod_singleton]; exact hu⟩
     · -- `rr(V) = 2 = d`: the monomials are already in `rr(V)` parameters.
       exact ⟨B, _, hAB, hB, hBV, hR, hreg, {z₁, z₂}, {z₁, z₂}, hs, subset_rfl,
         by rw [h2, hr, Nat.cast_ofNat], hψ⟩
