@@ -69949,3 +69949,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 3.6.2 (c) of the handbook. K(theta) = K(theta prime) if and only if a prime = i a + c^p - c with c in K and i prime to p. The hypothesis that a and a prime are not in the image of the Artin-Schreier map is not needed.'
+    - name: Singularity.finrank_adjoin_pthRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.3 of the handbook. If alpha^p = a with a in K not a p-th power, then [K(alpha) : K] = p.'
+    - name: Singularity.adjoin_eq_top_of_purelyInseparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.3 (a) of the handbook. A purely inseparable extension of degree p is K(alpha) for each alpha outside K, and alpha^p is in K but not a p-th power in K.'
+    - name: Singularity.map_frobenius_adjoin_pthRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.3 (b) of the handbook. The Frobenius map carries K(alpha) onto the image of K^p(a).'
+    - name: Singularity.mem_adjoin_pthRoot_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.3 (b) of the handbook. alpha prime lies in K(alpha) if and only if a prime lies in K^p(a).'
+    - name: Singularity.adjoin_pthRoot_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.3 (b) of the handbook. K(alpha) = K(alpha prime) if and only if a prime lies in K^p(a).'
