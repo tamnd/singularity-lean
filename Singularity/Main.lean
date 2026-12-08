@@ -118,6 +118,7 @@ import Singularity.Link.ValuationRing
 import Singularity.Link.DominatingDVR
 import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
+import Singularity.Link.AnalytificationTopology
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Threefold.Moh.Bound
 import Singularity.Monomialization.PBasis

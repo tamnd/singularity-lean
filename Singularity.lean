@@ -92,6 +92,7 @@ import Singularity.Link.Models
 import Singularity.Link.ValuationRing
 import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
+import Singularity.Link.AnalytificationTopology
 import Singularity.Monomialization.PBasis
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
