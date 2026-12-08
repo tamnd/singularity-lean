@@ -146,6 +146,10 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
         rw [Iso.trans_hom, Scheme.Hom.appIso_hom', Scheme.Hom.appLE_comp_appLE_assoc]
         exact appLE_ΓSpecIso_hom_of_eq hU _ _ (hφp i) _
       exact congrArg (fun k => k.hom a) key
+  have hs' : Ideal.span (Set.range fun z : s => (z : Γ(X, U))) = (J.ideal U) := by
+    rw [show Set.range (fun z : s => (z : Γ(X, U))) = (s : Set Γ(X, U)) from
+      Subtype.range_coe]
+    exact hs
   refine ⟨{
     ι := s
     finite := inferInstance
@@ -154,6 +158,7 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
     cover := fun y hy => ?_
     g := fun i => i
     g_mem := hg
+    span_g := hs'
     map_eq_span := fun i => map_eq_span_of_ringEquiv _ _ (ψ i) (hψ i)
       (map_idealChart_eq_span (hg i))
     mem_nonZeroDivisors := fun i => ?_
@@ -164,10 +169,6 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
       rw [Scheme.Opens.range_ι]
       exact hy
     obtain ⟨y', rfl⟩ := hy'
-    have hs' : Ideal.span (Set.range fun z : s => (z : Γ(X, U))) = (J.ideal U) := by
-      rw [show Set.range (fun z : s => (z : Γ(X, U))) = (s : Set Γ(X, U)) from
-        Subtype.range_coe]
-      exact hs
     obtain ⟨i, hi, hmem⟩ := Algebra.exists_mem_blowupSchemeChartOpen _ hs' (e.hom y')
     obtain ⟨P, hP⟩ := Algebra.exists_blowupSchemeChartι_eq_of_mem hi hmem
     refine ⟨i, (hmemV i _).mpr ⟨P, ?_⟩⟩

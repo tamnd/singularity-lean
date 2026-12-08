@@ -7099,6 +7099,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7(1) of Volume 10: on a Noetherian scheme there is d0 with K_d O_{X_1} = J^d J1 for all d at least d0.'
+    - name: Singularity.idealSections
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. The ideal of sections of an ideal sheaf over an open set: the sections whose restriction to each affine open subset lies in the ideal sheaf.'
+    - name: Singularity.mem_idealSections_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Membership in the ideal of sections of an ideal sheaf over an open set.'
+    - name: Singularity.appLE_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The map p.appLE U V is p^# on U followed by the restriction from the preimage of U to V.'
+    - name: Singularity.ideal_map_eq_comap_idealSections
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The push forward of an ideal sheaf along a quasi-compact morphism, on an affine open set U, is the inverse image under p^# of the sections of the ideal sheaf over the preimage of U.'
+    - name: Singularity.map_compositeIdeal_ideal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause: if p^# is onto on an affine open set U, it maps K_d(U) onto the sections of J^d J1 over the preimage of U, that is K_d = p_*(J^d J1).'
+    - name: Singularity.BlowupChartData.exists_pow_mul_eq_app
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause, step 1: every section t over the preimage of U satisfies g_i^n t = a with a in J(U)^n, on all of the preimage.'
+    - name: Singularity.BlowupChartData.isIntegral_app
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause, step 2: p^# from Gamma(X, U) to the sections over the preimage of U is integral when the target is a domain and J(U) does not pull back to 0, by the determinant trick on J(U)^N.'
+    - name: Singularity.isNowhereDense_support_of_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A nonzero ideal sheaf on an integral scheme has nowhere dense support.'
+    - name: Singularity.IsBlowup.bijective_app
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, the case in brackets of the last clause: for X integral, locally Noetherian and normal and J nonzero, O_X to p_* O_{X_1} is an isomorphism on every nonempty affine open set.'
+    - name: Singularity.IsBlowup.map_compositeIdeal_ideal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause, for X integral, locally Noetherian and normal and J nonzero: K_d = p_*(J^d J1) on every affine open set.'
     - name: Singularity.support_pow_subset
       kind: theorem
       status: proved
