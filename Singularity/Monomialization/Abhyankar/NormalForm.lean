@@ -53,10 +53,10 @@ theorem exists_root_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)]
   set j : A →+* HahnSeries ℝ κ := (algebraMap (henselizationIn K) (HahnSeries ℝ κ)).comp A.subtype
   have hmax (a : A) : a ∈ IsLocalRing.maximalIdeal A ↔ absVal (j a) < 1 :=
     (ValuationSubring.valuation_lt_one_iff A a).trans
-      ((valuation_comap_lt_one_iff V _ _).trans hV.lt_one_iff_lt_one.symm)
+      ((Singularity.valuation_comap_lt_one_iff V _ _).trans hV.lt_one_iff_lt_one.symm)
   have hunit (a : A) : IsUnit a ↔ absVal (j a) = 1 :=
     (ValuationSubring.valuation_eq_one_iff A a).trans
-      ((valuation_comap_eq_one_iff V _ _).trans hV.eq_one_iff_eq_one.symm)
+      ((Singularity.valuation_comap_eq_one_iff V _ _).trans hV.eq_one_iff_eq_one.symm)
   have hmem {x : HahnSeries ℝ κ} (hx : x ∈ henselizationIn K) (hx1 : absVal x ≤ 1) :
       (⟨x, hx⟩ : henselizationIn K) ∈ A :=
     ValuationSubring.mem_comap.2 ((Valuation.mem_valuationSubring_iff _ _).2 hx1)
