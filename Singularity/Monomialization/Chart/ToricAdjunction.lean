@@ -22,7 +22,7 @@ Proposition 13.2.3(c) and (d) of Volume 10 of the handbook, Steps 5 and 6 of the
 * `exists_residueCoord_adjChart`: (C3) for `C'`, residue coordinates `W'` over a perfect field.
 * `exists_isMonomialChart_adjChart`: Proposition 13.2.3(c), `C'` is a monomial chart of `l(U)`.
 * `isMonomial_adjChart`, `isMonomial_adjMonomial_adjChart`, `hasMonomialDenominators_adjChart`: Proposition 13.2.3(d).
-* `exists_adjChart`: Proposition 13.2.3(a), (c) and (d) together, with a finite set `S` of exponents `a` with `|(U, x)^a| < 1` made positive in the new coordinates.
+* `exists_adjChart`: Proposition 13.2.3, with `r ≥ 1` and `h` the monic lift of the minimal polynomial of `ζ̄`, with a finite set `S` of exponents `a` with `|(U, x)^a| < 1` made positive in the new coordinates.
 -/
 
 open NNReal
@@ -123,7 +123,7 @@ theorem exists_residueCoord_adjChart [PerfectField k] :
 
 end Residue
 
-/-- Proposition 13.2.3(c) of Volume 10, Step 5 of the proof: let `C` be a monomial chart of `l`, let `U` be transcendental over `l` with `rr(l(U)) = rr(l)` and `s(l(U)) = s(l)`, let the kernel of `a ↦ |(U, x)^a|` be `ℤν`, and let `B` be a basis with `B none = ν`, `|x'_j| < 1`, the `x_i` with coordinates at least `1` and `U` with nonnegative coordinates along the `b_j`. If `k` is perfect, there are a monic `h` over `R_C` and residue coordinates `W'` such that `C' = (R_{C'}; x'; h(ζ), y; W')` is a monomial chart of `l(U)`. -/
+/-- Proposition 13.2.3(c) of Volume 10, Step 5 of the proof: let `C` be a monomial chart of `l`, let `U` be transcendental over `l` with `rr(l(U)) = rr(l)` and `s(l(U)) = s(l)`, let the kernel of `a ↦ |(U, x)^a|` be `ℤν`, and let `B` be a basis with `B none = ν`, `|x'_j| < 1`, the `x_i` with coordinates at least `1` and `U` with nonnegative coordinates along the `b_j`. If `k` is perfect, there are a monic lift `h` over `R_C` of the minimal polynomial of `ζ̄` over `κ(R_C)` and residue coordinates `W'` such that `C' = (R_{C'}; x'; h(ζ), y; W')` is a monomial chart of `l(U)`. -/
 theorem exists_isMonomialChart_adjChart [PerfectField k] (hC : IsMonomialChart l C) (hU : U ≠ 0)
     (hUt : Transcendental l U) (hrr : ratRank (adjoinOne l U) = ratRank l)
     (hs : residueTrdeg (adjoinOne l U) = residueTrdeg l) {ν : ℤ × (Fin C.r → ℤ)}
@@ -133,15 +133,17 @@ theorem exists_isMonomialChart_adjChart [PerfectField k] (hC : IsMonomialChart l
     (hx : ∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j))
     (hU1 : ∀ j, 0 ≤ B.repr (1, 0) (some j)) :
     ∃ (h : Polynomial C.ring) (w' : Fin C.s → HahnSeries ℝ κ), h.Monic ∧
+      h.map (residueHomIn hC.model.2.2.2) =
+        minpoly (residueFieldIn hC.model.2.2.2) (residue (adjMonomial C U (B none))) ∧
       IsMonomialChart (adjoinOne l U)
         (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w') := by
   have hz := hC.z_ne_zero
-  obtain ⟨h, hmonic, hθ, hmax⟩ := exists_adjChart_maximalIdeal hC hU hs hx' hζ hx
+  obtain ⟨h, hmonic, hmap, hθ, hmax⟩ := exists_adjChart_maximalIdeal hC hU hs hx' hζ hx
   set θ := Polynomial.aeval (adjMonomial C U (B none)) h
   obtain ⟨w', hw'mem, hw'ind, hw'sep⟩ := exists_residueCoord_adjChart (θ := θ) (w' := C.w) hC hU hs
     (fun j => (hx' j).le) hζ hU1
   -- The implicit arguments are given, so that no unification goes through `adjMonomial`.
-  refine ⟨h, w', hmonic, ⟨⟨isAffineModelIn_adjChart (θ := θ) (w' := w') hC hU
+  refine ⟨h, w', hmonic, hmap, ⟨⟨isAffineModelIn_adjChart (θ := θ) (w' := w') hC hU
     (fun j => (hx' j).le) hζ hU1, fun j => mem_localRing_of_mem
       (z_mem_adjChart_model (C := C) (U := U) (B := B) (θ := θ) (w' := w') j), ?_, hw'mem,
     fun j => adjMonomial_ne_zero (C := C) hU hz (B (some j)), hx', ?_, ?_, hw'ind, hw'sep,
@@ -192,14 +194,16 @@ theorem hasMonomialDenominators_adjChart {A : Subalgebra k (HahnSeries ℝ κ)}
 
 end Monomial
 
-/-- Proposition 13.2.3 of Volume 10 (toric adjunction), parts (a), (c) and (d): let `k` be perfect, `C` a monomial chart of `l`, `U` transcendental over `l` with `|U| < 1`, `rr(l(U)) = rr(l)` and `s(l(U)) = s(l)`, and `S` a finite set of exponents `a` with `|(U, x)^a| < 1`. Then the kernel of `a ↦ |(U, x)^a|` is `ℤν` with `ν_0 > 0`, and for a basis `ν, b_1, …, b_r` of `ℤ × ℤ^r`, a monic `h` over `R_C` and residue coordinates `W'` the chart `C' = (R_{C'}; x'; h(ζ), y; W')` with `x'_j = (U, x)^{b_j}` and `ζ = (U, x)^ν` is a monomial chart of `l(U)`. Here `|x'_j| < 1`, `|ζ| = 1`, and every `a ∈ S`, the exponent of `U` and those of the `x_i` have coordinates at least `1` along the `b_j`. Every `(U, x)^a` and every monomial of `C` is a monomial of `C'`, and if `C` has monomial denominators over `A`, then `C'` has monomial denominators over `A[U]`. -/
+/-- Proposition 13.2.3 of Volume 10 (toric adjunction): let `k` be perfect, `C` a monomial chart of `l`, `U` transcendental over `l` with `|U| < 1`, `rr(l(U)) = rr(l)` and `s(l(U)) = s(l)`, and `S` a finite set of exponents `a` with `|(U, x)^a| < 1`. Then `r ≥ 1`, the kernel of `a ↦ |(U, x)^a|` is `ℤν` with `ν_0 > 0`, and for a basis `ν, b_1, …, b_r` of `ℤ × ℤ^r`, the monic lift `h` over `R_C` of the minimal polynomial of `ζ̄` over `κ(R_C)` and residue coordinates `W'` the chart `C' = (R_{C'}; x'; h(ζ), y; W')` with `x'_j = (U, x)^{b_j}` and `ζ = (U, x)^ν` is a monomial chart of `l(U)`. Here `|x'_j| < 1`, `|ζ| = 1`, and every `a ∈ S`, the exponent of `U` and those of the `x_i` have coordinates at least `1` along the `b_j`. Every `(U, x)^a` and every monomial of `C` is a monomial of `C'`, and if `C` has monomial denominators over `A`, then `C'` has monomial denominators over `A[U]`. -/
 theorem exists_adjChart [PerfectField k] (hC : IsMonomialChart l C) (hUt : Transcendental l U)
     (hU1 : absVal U < 1) (hrr : ratRank (adjoinOne l U) = ratRank l)
     (hs : residueTrdeg (adjoinOne l U) = residueTrdeg l) (S : Finset (ℤ × (Fin C.r → ℤ)))
     (hS : ∀ a ∈ S, absVal (adjMonomial C U a) < 1) :
-    ∃ (ν : ℤ × (Fin C.r → ℤ)) (B : Module.Basis (Option (Fin C.r)) ℤ (ℤ × (Fin C.r → ℤ)))
+    1 ≤ C.r ∧ ∃ (ν : ℤ × (Fin C.r → ℤ)) (B : Module.Basis (Option (Fin C.r)) ℤ (ℤ × (Fin C.r → ℤ)))
       (h : Polynomial C.ring) (w' : Fin C.s → HahnSeries ℝ κ),
       0 < ν.1 ∧ B none = ν ∧ (∀ a, adjOrder C U a = 0 ↔ ∃ t : ℤ, a = t • ν) ∧ h.Monic ∧
+      h.map (residueHomIn hC.model.2.2.2) =
+        minpoly (residueFieldIn hC.model.2.2.2) (residue (adjMonomial C U (B none))) ∧
       IsMonomialChart (adjoinOne l U)
         (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w') ∧
       (∀ j, absVal (adjMonomial C U (B (some j))) < 1) ∧ absVal (adjMonomial C U (B none)) = 1 ∧
@@ -246,9 +250,9 @@ theorem exists_adjChart [PerfectField k] (hC : IsMonomialChart l C) (hUt : Trans
     hrep _ (Finset.mem_union_right _ (Finset.mem_insert_of_mem
       (Finset.mem_image_of_mem _ (Finset.mem_univ i))))
   have hU0 : ∀ j, 0 ≤ B.repr (1, 0) (some j) := fun j => zero_le_one.trans (hUB j)
-  obtain ⟨h, w', hmonic, hC'⟩ :=
+  obtain ⟨h, w', hmonic, hmap, hC'⟩ :=
     exists_isMonomialChart_adjChart hC hU hUt hrr hs hBν hker hx' hζ hx hU0
-  exact ⟨ν, B, h, w', hν, hBν, hker, hmonic, hC', hx', hζ,
+  exact ⟨one_le_r_of_ratRank_eq hC hU hU1 hrr, ν, B, h, w', hν, hBν, hker, hmonic, hmap, hC', hx', hζ,
     fun a ha => hrep a (Finset.mem_union_left _ ha), hUB, hx,
     isMonomial_adjMonomial_adjChart hC hU hx' hζ, fun d hd => isMonomial_adjChart hC hU hx' hζ hd,
     fun A hA => hasMonomialDenominators_adjChart hC hU hx' hζ hA hU0⟩
