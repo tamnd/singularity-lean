@@ -59238,6 +59238,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Section 22.1 and Proposition 22.3.1: the field flows of PatchedKernelsInDim p 1, Statement F_1(k) over every F-finite field of characteristic p.'
+    - name: Singularity.oneBlowupMonomialInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Exercise 22.5.6: for every field k, OneBlowupMonomialInDim 1 k. The normalization of a variety of dimension at most one is the blowup along an ideal sheaf with the support of the boundary, its source is regular, and every ideal sheaf supported on the boundary becomes invertible and monomial along an snc divisor.'
+    - name: Singularity.resolutionConclusionsOver_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Exercise 22.5.6: the conclusions of Theorem 22.1.1 for n = 1 over every field, with no hypothesis.'
+    - name: Singularity.isPrincipalIdealRing_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, hint to Exercise 22.5.6: a Noetherian local integrally closed domain of dimension at most 1 is a principal ideal ring.'
+    - name: Singularity.ringKrullDim_stalk_le_of_locallyQuasiFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Exercise 22.5.6: the local rings of the source of a locally quasi-finite morphism have dimension at most the dimension of the target.'
+    - name: Singularity.IsNormalization.preservesGenericPoints
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Exercise 22.5.6: a normalization of a locally Noetherian scheme preserves generic points.'
     - name: Singularity.LipmanSurfaceResolution
       kind: statement
       status: known
