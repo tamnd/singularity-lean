@@ -54690,6 +54690,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook, injectivity by the rank count: under the same hypotheses, if P has no R-torsion, then Phi is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.frobeniusMvPolynomialEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: for A = B[x_1, ..., x_n] over a ring B of characteristic p, the A-linear isomorphism from the sum of p^n copies of A ⊗_B F_*B to F_*A, (a_α ⊗ c_α) to the sum of x^α a_α^p c_α.'
+    - name: Singularity.Algebra.isTorsionFree_tensor_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: if B is a domain, R a flat B-algebra and M a torsion-free B-module, then R ⊗_B M is a torsion-free R-module. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isTorsionFree_tensor_frobeniusPushforward_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: if B is a domain of characteristic p, A = B[x_1, ..., x_n] and R an A-algebra that is flat over B, then R ⊗_A F_*A is a torsion-free R-module. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.eq_zero_of_includeRight_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 2, of the handbook: under the same hypotheses with R a domain, F_*A ⊗_A R has no R-torsion: if r is nonzero and (1 ⊗ r) x = 0, then x = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.degIdeal
       kind: definition
       status: proved

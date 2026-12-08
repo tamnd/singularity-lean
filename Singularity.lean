@@ -121,6 +121,7 @@ import Singularity.Algebra.FrobeniusPushforward
 import Singularity.Algebra.RegularPBasis
 import Singularity.Algebra.RelativeFrobenius
 import Singularity.Algebra.RelativeFrobeniusRank
+import Singularity.Algebra.FrobeniusPolynomial
 import Singularity.Algebra.GradedMonoidAlgebra
 import Singularity.Algebra.MonoidAlgebraDimension
 import Singularity.Algebra.PBasisSeparable
