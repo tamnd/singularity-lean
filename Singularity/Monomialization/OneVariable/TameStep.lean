@@ -15,7 +15,8 @@ Section 15.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: 
 ## Main results
 
 * `IsKrasnerPair.resolvingChartsExist`: Steps 5 and 6 of Theorem 15.5.3, from Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`), for a Krasner pair `(a, j)` of any level. The proof of Theorem 17.3.2 uses it in case W-out.
-* `IsKrasnerPair.resolvingChartsExist_of_tame`: Theorem 15.5.3, for `κ` algebraically closed, using (H1).
+* `IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame`: Theorem 15.5.3, for `κ` algebraically closed: resolving charts over `l(a)`, small for any `h`, with `U - a = β r` for a monomial `β` with `|β| < δ`.
+* `IsKrasnerPair.resolvingChartsExist_of_tame`: the conclusion `RC(l, U, ψ)` of Theorem 15.5.3, for `κ` algebraically closed, using (H1).
 
 Lemma 15.5.2 is proved from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
@@ -65,16 +66,23 @@ theorem IsKrasnerPair.resolvingChartsExist [IsAlgClosed (HahnSeries ℝ κ)] {p 
   rw [aeval_map_inclusion] at hCg
   exact ⟨C, β, hC', hCg, hβ⟩
 
-/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`. Assume `LM_d(Ω)`, and `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then `RC(l, U, ψ)` holds. -/
-theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
-    {p d : ℕ} [ExpChar k p] (hLM : LMInDim k κ d)
-    {a : HahnSeries ℝ κ}
+/-- Theorem 15.5.3, the tame step, the charts over `l(a)`, for `κ` algebraically closed: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`, with `δ = dist(U, l)`. Assume `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then for every `h ∈ l(a)[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there is a resolving chart for `(l(a), U, ψ; A', Ψ')`, small for `h`, with `U - a = β r` for a monomial `β` with `|β| < δ` and `r ∈ R`.
+
+Steps 1 to 3: `(l(a), U - a)` is a state of transcendence degree `d` and smaller measure (Lemma 17.3.1(c)), so the induction hypothesis gives resolving charts for it. Step 4: recentring (Lemma 15.2.4) at radius `δ` moves them to `U`. Step 5: Lemma 15.5.1(b) with `q = 1` makes them small for `h`. -/
+theorem IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame [IsAlgClosed κ]
+    {p d : ℕ} [ExpChar k p] {a : HahnSeries ℝ κ}
     (hK : IsKrasnerPair p l U a 0) (hd : Algebra.trdeg k l = d) {ψ : Polynomial l}
     (hψ : ψ ≠ 0) (hn : 0 < (ofLex (measure l U ψ)).1)
     (IH : ∀ (l' : IntermediateField k (HahnSeries ℝ κ)) (U' : HahnSeries ℝ κ), IsState l' U' →
       Algebra.trdeg k l' = d → ∀ ψ' : Polynomial l', ψ' ≠ 0 →
-        measure l' U' ψ' < measure l U ψ → ResolvingChartsExist l' U' ψ') :
-    ResolvingChartsExist l U ψ := by
+        measure l' U' ψ' < measure l U ψ → ResolvingChartsExist l' U' ψ')
+    {h : Polynomial (adjoinOne l a)} (hh : IsSmallIntegral (adjoinOne l a) U h)
+    (A' : Subalgebra k (HahnSeries ℝ κ)) (hA' : IsAffineModelIn (adjoinOne l a) A')
+    (Ψ' : Finset (HahnSeries ℝ κ)) (hΨ' : ∀ f ∈ Ψ', f ∈ adjoinOne l a ∧ f ≠ 0) :
+    ∃ (C : Chart k κ) (β : HahnSeries ℝ κ), IsResolvingChart (adjoinOne l a) U
+        (ψ.map (IntermediateField.inclusion (le_adjoinOne l a) : l →+* adjoinOne l a)) A' Ψ' C ∧
+      IsSmallFor C (aeval U h) ∧ IsMonomial C β ∧ absVal β < distance l U ∧
+      (U - a) / β ∈ C.ring := by
   have hs := hK.isState
   have ha : IsAlgebraic l a := hK.isSeparable.isIntegral.isAlgebraic
   have hUa := hK.absVal_sub_lt
@@ -88,15 +96,32 @@ theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
     (comp_X_add_C_ne_zero_iff.2 ((Polynomial.map_ne_zero_iff (RingHom.injective _)).2 hψ))
     (hK.measure_comp_X_add_C_lt hn)
   -- Step 4: recentring at radius `δ`.
-  refine hK.resolvingChartsExist (hLM l hs.isFunctionFieldIn hd) fun A' hA' Ψ' hΨ' => ?_
-  obtain ⟨C, hC, β, hβ, hβδ, hUβ⟩ := resolvingChart_recentre
+  have hrec := fun A hA Ψ hΨ => resolvingChart_recentre
     (transcendental_adjoinOne hs.transcendental ha) _ ⟨a, mem_adjoinOne_self⟩ hUa
     distance_le_absVal hU1
-    (fun A hA Ψ hΨ => (hRC 0 ⟨fun i => by simp, by simp⟩ A hA Ψ hΨ).imp fun _ h => h.1)
-    A' hA' Ψ' hΨ'
-  -- Steps 5 and 6.
-  refine ⟨C, β, hC, hβ, ?_, ?_⟩
-  · rwa [pow_zero, pow_one]
-  · rwa [pow_zero, pow_one]
+    (fun A hA Ψ hΨ => (hRC 0 ⟨fun i => by simp, by simp⟩ A hA Ψ hΨ).imp fun _ h => h.1) A hA Ψ hΨ
+  -- Step 5: Lemma 15.5.1(b) with `q = 1`, at radius `δ`.
+  obtain ⟨C, β, hC, hCh, hβ, hβδ, hUβ⟩ := resolvingChart_isSmallFor p hU1 _
+    hK.isMinimalPowerApproximation hs.distance_eq_one (fun A hA Ψ hΨ => by
+      obtain ⟨C, hC, β, hβ, hβδ, hUβ⟩ := hrec A hA Ψ hΨ
+      exact ⟨C, β, hC, hβ, by rwa [pow_zero, pow_one], by rwa [pow_zero, pow_one]⟩)
+    hh A' hA' Ψ' hΨ'
+  rw [pow_zero, pow_one] at hβδ hUβ
+  exact ⟨C, β, hC, hCh, hβ, hβδ, hUβ⟩
+
+/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed: under the hypotheses of `IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame` and `LM_d(Ω)`, `RC(l, U, ψ)` holds. This is Step 6, the descent from `l(a)` to `l` by Lemma 15.5.2, applied to the charts over `l(a)` for `h = 0`. -/
+theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
+    {p d : ℕ} [ExpChar k p] (hLM : LMInDim k κ d)
+    {a : HahnSeries ℝ κ}
+    (hK : IsKrasnerPair p l U a 0) (hd : Algebra.trdeg k l = d) {ψ : Polynomial l}
+    (hψ : ψ ≠ 0) (hn : 0 < (ofLex (measure l U ψ)).1)
+    (IH : ∀ (l' : IntermediateField k (HahnSeries ℝ κ)) (U' : HahnSeries ℝ κ), IsState l' U' →
+      Algebra.trdeg k l' = d → ∀ ψ' : Polynomial l', ψ' ≠ 0 →
+        measure l' U' ψ' < measure l U ψ → ResolvingChartsExist l' U' ψ') :
+    ResolvingChartsExist l U ψ := by
+  refine hK.resolvingChartsExist (hLM l hK.isState.isFunctionFieldIn hd) fun A' hA' Ψ' hΨ' => ?_
+  obtain ⟨C, β, hC, -, hβ, hβδ, hUβ⟩ := hK.exists_resolvingChart_isSmallFor_of_tame hd hψ hn IH
+    (h := 0) ⟨fun i => by simp, by simp⟩ A' hA' Ψ' hΨ'
+  exact ⟨C, β, hC, hβ, by rwa [pow_zero, pow_one], by rwa [pow_zero, pow_one]⟩
 
 end Singularity.Monomialization

@@ -63452,10 +63452,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) (resolvingChart_isSmallFor) and descend to RC(l, U, psi) by Lemma 15.5.2 (resolvingChartsExist_of_adjoin), with Proposition 13.3.4(c).'
+    - name: Singularity.Monomialization.IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step, the charts over l(a): for kappa algebraically closed, under RC for all states of smaller measure, a Krasner pair (a, 0) gives for every h in l(a)[Y] small integral at U, every affine model of l(a) and every finite set of non-zero elements a resolving chart over l(a), small for h, with U - a = beta r for a monomial beta with |beta| < delta and r in R, from Lemmas 15.2.4, 15.5.1(b) and 17.3.1(c).'
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist_of_tame
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, from Lemmas 15.2.4, 15.5.1(b), 15.5.2 and 17.3.1(c), with Proposition 13.3.4(c).'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step, the conclusion: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, by Lemma 15.5.2 with Proposition 13.3.4(c) from the charts over l(a) of IsKrasnerPair.exists_resolvingChart_isSmallFor_of_tame.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
