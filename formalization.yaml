@@ -54722,6 +54722,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook: for L/M algebraic and M F-finite, pdeg L is at most pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_ringKrullDim_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(d) of the handbook: for a local domain R of dimension d essentially of finite type over an F-finite field, with fraction field K and residue field kappa, pdeg K = d + pdeg kappa. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_fractionRing_eq_ringKrullDim_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(d) of the handbook, with K = FractionRing R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsPIndependentSet
       kind: definition
       status: proved
