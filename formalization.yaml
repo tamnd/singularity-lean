@@ -56490,6 +56490,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 5, (C2), the orders of the x''_j are linearly independent.'
+    - name: Singularity.Monomialization.aeval_mem_adjChart_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: psi(zeta) lies in R_{C''} for each polynomial psi over R_C.'
+    - name: Singularity.Monomialization.isInCoordIdeal_adjChart_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 3, each x_i lies in the ideal (x'') of R_{C''} when its coordinates along the b_j are at least 1.'
+    - name: Singularity.Monomialization.exists_isInCoordIdeal_adjChart_sub_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, each a in the model of C'' has some zeta^n a congruent to a polynomial psi(zeta) over R_C modulo (x'', theta, y).'
+    - name: Singularity.Monomialization.isInCoordIdeal_adjChart_of_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, (C1) for C'' with theta = h(zeta), one direction: each f in R_{C''} with |f| < 1 lies in (x'', theta, y).'
+    - name: Singularity.Monomialization.adjChart_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, (C1) for C'' with theta = h(zeta): the maximal ideal of R_{C''} is (x'', theta, y).'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved
