@@ -54470,6 +54470,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k[M] is a domain, M is finitely generated and deg vanishes only at 0, the completion of k[M] at S_1 is a domain, by parts of lowest degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isDomain_addMonoidAlgebra_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if M embeds in Z^n, then k[M] is a domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.trdeg_addMonoidAlgebra_pi_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the Laurent monomial algebra k[Z^n] has transcendence degree at most n over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.trdeg_addMonoidAlgebra_le_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if M embeds in Z^n, then k[M] has transcendence degree at most n over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.ringKrullDim_addMonoidAlgebra_le_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if M is finitely generated and embeds in Z^n, then dim k[M] is at most n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.ringKrullDim_localization_addMonoidAlgebra_le_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if M is finitely generated and embeds in Z^n, then the localization of k[M] at a prime has dimension at most n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.CoordRing
       kind: definition
       status: proved
