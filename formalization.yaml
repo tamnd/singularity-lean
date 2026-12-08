@@ -587,6 +587,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Lemma 18.3.7 for an approximate flow in characteristic p: for some c0 < 1 the p-fold composite is within c0 |g| of g in Gauss norm.'
+    - name: Singularity.HasseSchmidtMap.leadingIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1: the leading index m0, the least m >= 1 with theta_m nonzero, of a Hasse-Schmidt map other than the identity.'
+    - name: Singularity.HasseSchmidtMap.leadingIndex_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The leading index of a Hasse-Schmidt map is positive.'
+    - name: Singularity.HasseSchmidtMap.coeff_leadingIndex_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient theta_(m0) at the leading index is nonzero.'
+    - name: Singularity.HasseSchmidtMap.coeff_eq_zero_of_lt_leadingIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficients theta_i with 0 < i < m0 vanish.'
+    - name: Singularity.HasseSchmidtMap.leadingCoeff_isDerivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(a): the leading coefficient theta_(m0) satisfies the Leibniz rule.'
+    - name: Singularity.HasseSchmidtMap.leadingDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(a): the leading coefficient theta_(m0) as an additive derivation of K.'
+    - name: Singularity.HasseSchmidtMap.leadingDerivation_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The leading derivation is the coefficient theta_(m0).'
+    - name: Singularity.HasseSchmidtMap.leadingDerivation_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(a): the leading derivation is nonzero.'
+    - name: Singularity.HasseSchmidtMap.radius_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(b): a Hasse-Schmidt map other than the identity has finite radius.'
+    - name: Singularity.HasseSchmidtMap.leadingDerivation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(b): if the radius r is positive, then |theta_(m0) g| r^(m0) <= |g| for all g.'
+    - name: Singularity.HasseSchmidtMap.IsIterative.leadingIndex_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.1(c): in prime characteristic p the leading index of an iterative Hasse-Schmidt map is a power of p, by Lucas theorem.'
+    - name: Singularity.IsApproximateFlow.exists_coeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. An approximate flow is not the identity: by (F3) some theta_m with m >= 1 is nonzero.'
+    - name: Singularity.exists_boundedDerivation_of_approxFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.4.2: the leading coefficient D of an approximate flow of radius Lambda is a nonzero derivation with |D g| Lambda^(m0) < |g| for g nonzero, and m0 is a power of p if the flow is iterative.'
     - name: Singularity.IsThick
       kind: definition
       status: proved

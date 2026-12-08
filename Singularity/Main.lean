@@ -121,6 +121,7 @@ import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
 import Singularity.Flows.Twist
 import Singularity.Flows.GroupLaw
+import Singularity.Flows.Leading
 import Singularity.Flows.Thick
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
