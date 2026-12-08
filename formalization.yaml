@@ -66468,6 +66468,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the chart: for zeta = U^p / x and zeta_2 = (zeta - 1) / U^N, x = U^p (1 + U^N zeta_2)^(-1), U^p - x = U^(p + N) zeta_2 / (1 + U^N zeta_2) and zeta_2 = (U^p - x) / (x U^N).'
+    - name: Singularity.Monomialization.exists_order_eq_intCast_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: every non-zero element of l = k(x), x = t, has integer order.'
+    - name: Singularity.Monomialization.absVal_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: |U| = |x^(1/p)| for U = x^(1/p) (1 + f) with f of positive order.'
+    - name: Singularity.Monomialization.absVal_not_mem_valueSet_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: |U| is not in the value set of l = k(x).'
+    - name: Singularity.Monomialization.distance_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: the distance delta of U to l is |U|, attained at c = 0.'
+    - name: Singularity.Monomialization.distance_pow_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: delta^p = |x|.'
+    - name: Singularity.Monomialization.distance_eq_rpow_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: delta = |x|^(1/p).'
+    - name: Singularity.Monomialization.distance_not_mem_valueSet_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: delta is not in the value set of l.'
+    - name: Singularity.Monomialization.absVal_mem_valueSet_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: |x| = delta^p is in the value set of l.'
+    - name: Singularity.Monomialization.single_inv_pow_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: (x^(1/p))^p = x.'
+    - name: Singularity.Monomialization.map_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: over Omega, psi = Y^p - x is (Y - x^(1/p))^p.'
+    - name: Singularity.Monomialization.absVal_sub_single_inv_lt_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: |U - x^(1/p)| < delta.'
+    - name: Singularity.Monomialization.single_inv_mem_disc_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: the zero x^(1/p) of psi lies in the disc of U over l.'
+    - name: Singularity.Monomialization.isMinimalPowerApproximation_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: (x, 1) is a minimal power approximation of U over l.'
+    - name: Singularity.Monomialization.isPowerApproximant_two_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: the non-example: (x^p, 2) is a level 2 approximant.'
+    - name: Singularity.Monomialization.not_isMinimalPowerApproximation_two_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: the non-example: (x^p, 2) is not a minimal power approximation.'
+    - name: Singularity.Monomialization.isOpenDiscWitness_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: psi = Y^p - x is an open disc witness of degree p for U over l.'
+    - name: Singularity.Monomialization.pot_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: pot(l, U, psi) = p.'
     - name: Singularity.Monomialization.pow_eq_mul_one_add_pow
       kind: theorem
       status: proved
