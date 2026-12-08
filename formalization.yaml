@@ -3526,11 +3526,11 @@ status:
     - name: Singularity.LinkFrame.frameVis_res
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. (V5) of Definition 10.1.2 for G(A): if I sees f at p_ST(z), then I O_(X_T) sees p_ST^* f at z. It follows from part (a) of Statement P, CubeControlBaseChange, given the named input GaussPointOnLink.'
+      note: 'Milestone M2, issue #1432. (V5) of Definition 10.1.2 for G(A): if I sees f at p_ST(z), then I O_(X_T) sees p_ST^* f at z. It follows from CubeControlBaseChange, the base change of control between cube frames, given the named input GaussPointOnLink.'
     - name: Singularity.LinkFrame.framePatchingSystem
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame, given the named inputs GaussPointOnLink and TaylorValueTransfer for each cube and part (a) of Statement P, CubeControlBaseChange, which gives (V5).'
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame, given the named inputs GaussPointOnLink and TaylorValueTransfer for each cube and the base change of control between cube frames, CubeControlBaseChange, which gives (V5).'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
@@ -3770,11 +3770,11 @@ status:
     - name: Singularity.LinkFrame.CubeControlBaseChange
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Part (a) of Statement P, discussed after Proposition 11.3.2: control at a point w of the link of a cube frame (X_S, pi_S) passes to every point u of the cube link of (X_T, pi_T) over w, for the pulled back ideals. It gives (V5) of Definition 10.1.2 for G(A). This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. The base change of control behind part (a) of Statement P, discussed after Proposition 11.3.2: control at a point w of the link of a cube frame (X_S, pi_S) passes to every point u of the cube link of (X_T, pi_T) over w, for the pulled back ideals. It gives (V5) of Definition 10.1.2 for G(A) (frameVis_res); Statement P does not state it, since a FrameSystem has (V5) as its field vis_res. This is a definition of a proposition.'
     - name: Singularity.FramePatchingInDim
       kind: statement
       status: open
-      note: 'Milestone M2, issue #1432. Statement P (frame patching, map node SG0V10110G): every frame A with n(A) at most n satisfies (a) base change of control between its cube frames (CubeControlBaseChange, which gives V5 for G(A); discussed after Proposition 11.3.2) and has a patching system of the frame with (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) P4 and P8 at non-valuative points (Question 11.4.2), (e) P5 and P7 for round frames (Question 11.4.6), (f) P5 and P7 in codimension zero (Question 11.4.7) and (g) P6 from closure frames (Question 11.4.9). This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Statement P (frame patching, map node SG0V10110G): every frame A with n(A) at most n has a patching system of the frame, whose field vis_res is (a), (V5) for G(A), with (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) P4 and P8 at non-valuative points (Question 11.4.2), (e) P5 and P7 for round frames (Question 11.4.6), (f) P5 and P7 in codimension zero (Question 11.4.7) and (g) P6 from closure frames (Question 11.4.9). This is a definition of a proposition.'
     - name: Singularity.LinkFrame.HasPropertyRAtValuative
       kind: definition
       status: proved
@@ -59523,7 +59523,7 @@ status:
     - name: Singularity.FramePatchingOver
       kind: statement
       status: open
-      note: 'Milestone M6, issue #1436. Statement P_n(k) (frame patching, map node SG0V10110G) over one field k: every link frame over k with n(A) at most n satisfies clause (a), CubeControlBaseChange, and has a patching system of the frame with clauses (b) to (g). FramePatchingInDim is this statement for every F-finite field of characteristic p. This is a definition of a proposition.'
+      note: 'Milestone M6, issue #1436. Statement P_n(k) (frame patching, map node SG0V10110G) over one field k: every link frame over k with n(A) at most n has a patching system of the frame, which contains clause (a) as its field vis_res, with clauses (b) to (g). FramePatchingInDim is this statement for every F-finite field of characteristic p. This is a definition of a proposition.'
     - name: Singularity.hasGlobalR_of_hasPropertyRAt_over
       kind: theorem
       status: proved
