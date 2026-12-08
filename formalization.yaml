@@ -52626,27 +52626,27 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), (S4) of Section 9.87 of the handbook in full generality [Mat, Theorem 8.4]. Let A be J-adically precomplete and M J-adically separated. If finitely many elements of M generate M modulo J M, then they generate M. The hypotheses are weaker than in (S4), so (S4) is true as stated. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.pow_le_comap
+    - name: Singularity.Algebra.pow_le_comap
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). If m_S T = m_T, then m_S^n maps into m_T^n. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.completionMap
+    - name: Singularity.Algebra.completionMap
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The map Ŝ → T̂ of the completions of local rings S → T with m_S T = m_T.'
-    - name: Singularity.T5CompletionFlatness.algebraMap_completion_apply
+    - name: Singularity.Algebra.algebraMap_completion_apply
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The map S → T̂ is the composite of S → T and T → T̂. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.isScalarTower_completion
+    - name: Singularity.Algebra.isScalarTower_completion
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The scalar tower S → T → T̂. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.map_maximalIdeal_completionMap
+    - name: Singularity.Algebra.map_maximalIdeal_completionMap
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The map Ŝ → T̂ sends the maximal ideal of Ŝ onto the maximal ideal of T̂. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.completionMap_surjective
+    - name: Singularity.Algebra.completionMap_surjective
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), the use of (S4) in the proof of Theorem 9.87.5 of the handbook. If m_S T = m_T and the residue field of T is that of S, then Ŝ → T̂ is surjective. The axioms are propext, Classical.choice and Quot.sound.'
@@ -52654,19 +52654,19 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). Flatness descends along a faithfully flat map: if C is faithfully flat over B and flat over A, then B is flat over A. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.injective_of_ringKrullDim_le
+    - name: Singularity.Algebra.injective_of_ringKrullDim_le
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). A surjection from a domain of finite dimension onto a ring of the same or larger dimension is injective. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.flat_of_completionMap_bijective
+    - name: Singularity.Algebra.flat_of_completionMap_bijective
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). If Ŝ → T̂ is bijective, then T is flat over S. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.isRegularLocalRing_of_completionMap_bijective
+    - name: Singularity.Algebra.isRegularLocalRing_of_completionMap_bijective
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). If Ŝ → T̂ is bijective, T is regular and dim S = dim T, then S is regular. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5CompletionFlatness.completionMap_bijective
+    - name: Singularity.Algebra.completionMap_bijective
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). If Ŝ → T̂ is surjective, Ŝ is a domain and the completions keep the dimensions, then Ŝ → T̂ is bijective. The axioms are propext, Classical.choice and Quot.sound.'
@@ -55186,6 +55186,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k is flat over R, then k[M x N] is flat over R[M], as the base change of k[N] from R to R[M]; so the ring k[Q + N^c] is flat over F_p[Q]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_of_map_degIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: let K be a field, M a finitely generated monoid with a grading that vanishes only at 0 and an embedding in Z^n, and theta : K[M] -> T a map to a Noetherian local ring with theta(n) T = m_T, residue field the image of K[M] and dim T >= n. Then T is flat over K[M]. The completion of K[M] at n is a domain of dimension at most n, so its surjection onto the completion of T is bijective. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.CoordRing
       kind: definition
       status: proved
