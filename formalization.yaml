@@ -2051,6 +2051,90 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: every link frame A has a cube frame A_S for every finite set S of patching variables.'
+    - name: Singularity.exists_nat_div_eq_of_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3): two positive rationals have a common denominator, q = a/d and q'' = b/d with positive integers a, b, d.'
+    - name: Singularity.ratCast_div_mul_log
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3): (n/d) log x = (1/d) log (x^n).'
+    - name: Singularity.LinkFrame.frameCube
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the space L_S of the patching system G(A), the cube of the cube frame A_S.'
+    - name: Singularity.LinkFrame.frameProj
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the map p_ST : L_T -> L_S of G(A) for S ⊆ T.'
+    - name: Singularity.LinkFrame.frameLogFns
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the log functions Φ_S of G(A), the functions q log |J| on L_S with q > 0 rational and J a stable ideal of A_S.'
+    - name: Singularity.LinkFrame.FrameModel
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the models M_S of G(A), the stable ideals of A_S.'
+    - name: Singularity.LinkFrame.frameRes
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the restriction s|_T = s O_{X_T} of a model of G(A), stable by Proposition 11.3.2(2).'
+    - name: Singularity.LinkFrame.frameLogFn
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the log function λ_s = log |s| of a model of G(A).'
+    - name: Singularity.LinkFrame.continuous_frameProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D1): p_ST is continuous.'
+    - name: Singularity.LinkFrame.frameProj_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D1): p_SS is the identity.'
+    - name: Singularity.LinkFrame.frameProj_frameProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D1): p_RS p_ST = p_RT.'
+    - name: Singularity.LinkFrame.continuous_of_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): a log function of G(A) is continuous.'
+    - name: Singularity.LinkFrame.nonpos_of_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): a log function of G(A) is nonpositive.'
+    - name: Singularity.LinkFrame.zero_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): the constant 0 = log |O| is a log function of G(A).'
+    - name: Singularity.LinkFrame.neg_one_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): the constant -1 = log |π| is a log function of G(A).'
+    - name: Singularity.LinkFrame.add_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): q log |J| + q'' log |J''| = (1/d) log |J^a J''^b| for q = a/d and q'' = b/d.'
+    - name: Singularity.LinkFrame.max_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): max(q log |J|, q'' log |J''|) = (1/d) log |J^a + J''^b| for q = a/d and q'' = b/d.'
+    - name: Singularity.LinkFrame.smul_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): the log functions of G(A) are closed under positive rational multiples.'
+    - name: Singularity.LinkFrame.comp_mem_frameLogFns
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): the pullback of q log |J| along p_ST is q log |J O_{X_T}|, by Proposition 11.3.2(2).'
+    - name: Singularity.LinkFrame.frameLogFn_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D3): the log function λ_s of a model is a log function of G(A).'
+    - name: Singularity.LinkFrame.frameLogFn_frameRes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D3): λ_{s|_T} is the pullback of λ_s along p_ST.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
