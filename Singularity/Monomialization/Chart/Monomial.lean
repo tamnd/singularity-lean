@@ -54,6 +54,18 @@ theorem inv_mem_localRing {f : HahnSeries ℝ κ} (hf : f ∈ localRing A) (h1 :
   have ha1 : absVal a = 1 := by rwa [map_div₀, hs1, div_one] at h1
   exact ⟨s, hs, a, ha, ha1, inv_div a s⟩
 
+/-- If `A ⊆ R_T`, then `R_A ⊆ R_T`: the elements of `A` of absolute value `1` are units of `R_T` (Lemma 13.1.8(b)). -/
+theorem localRing_le_localRing {T : Subalgebra k (HahnSeries ℝ κ)} (h : A ≤ localRing T) :
+    localRing A ≤ localRing T := by
+  rintro _ ⟨a, ha, s, hs, hs1, rfl⟩
+  rw [div_eq_mul_inv]
+  exact mul_mem (h ha) (inv_mem_localRing (h hs) hs1)
+
+/-- The local ring at the centre is monotone: `A ⊆ T` gives `R_A ⊆ R_T` (Definition 13.1.3). -/
+theorem localRing_mono {T : Subalgebra k (HahnSeries ℝ κ)} (h : A ≤ T) :
+    localRing A ≤ localRing T :=
+  localRing_le_localRing fun _ ha => mem_localRing_of_mem (h ha)
+
 /-- Lemma 13.1.8(b), the units of `R_B` are its elements of absolute value `1`: `R_B^× = {f ∈ R_B : |f| = 1}`. -/
 theorem isUnitIn_localRing_iff (hA : ∀ a ∈ A, absVal a ≤ 1) {f : HahnSeries ℝ κ} :
     IsUnitIn (localRing A) f ↔ f ∈ localRing A ∧ absVal f = 1 := by

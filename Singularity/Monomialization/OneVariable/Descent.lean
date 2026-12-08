@@ -229,13 +229,6 @@ theorem IsSmallFor.of_ring_le {L : IntermediateField k (HahnSeries ℝ κ)} {C C
     rw [← div_mul_div_cancel₀ hz0]
     exact mul_mem (hR hf) (hz.2.2 hz1)
 
-/-- The local ring of a subalgebra `A ⊆ R_C` lies in `R_C`: the elements of `A` of absolute value `1` are units of `R_C`. -/
-theorem localRing_le_ring {C : Chart k κ} (hC : ∀ x ∈ C.model, absVal x ≤ 1)
-    {A : Subalgebra k (HahnSeries ℝ κ)} (hA : A ≤ C.ring) : localRing A ≤ C.ring := by
-  rintro _ ⟨x, hx, s, hs, hs1, rfl⟩
-  rw [div_eq_mul_inv]
-  exact mul_mem (hA hx) ((isUnitIn_localRing_iff hC).2 ⟨hA hs, hs1⟩).2.2
-
 /-- **Lemma 15.5.2**, descent from `l(a)`, in the big field `Ω = κ((t^ℝ))`, for `Ω` algebraically closed, with Proposition 13.3.4(c): let `(l, U)` be a state such that `l` has LM, and `ψ ∈ l[Y]`. Let `a ∈ Ω` be separable over `l`, with the same minimal polynomial `f` over `l` and over `l^h`. Let `ρ ≤ 1` be such that `a` is an isolated simple root of `f` at radius `ρ`, and let `q` be such that `|U^q - a| < ρ`. Assume that for every `h ∈ l[Y]` small integral at `U`, every affine model `A'` of `l(a)` and every finite `Ψ' ⊆ l(a)^×` there are a resolving chart `C'` for `(l(a), U, ψ; A', Ψ')`, small for `h`, and a monomial `β` of `C'` with `|β| < ρ` and `(U^q - a) / β ∈ R_{C'}`. Then `RC(l, U, ψ)` holds. -/
 theorem resolvingChartsExist_of_adjoin [IsAlgClosed (HahnSeries ℝ κ)]
     (h1334 : RescaledRootDescent k κ) (hs : IsState l U) (hLM : HasLM l) {ψ : l[X]}
@@ -421,7 +414,7 @@ theorem resolvingChartsExist_of_adjoin [IsAlgClosed (HahnSeries ℝ κ)]
   refine ⟨C, ⟨hCm, ?_, fun g hg => (htr g (hlU (hΨ g hg).1)).2.1.2 (hC''.isAdapted g (hΨΨ' g hg)),
     ?_, fun hU => ?_⟩, (htr _ (haevalK h)).2.2.2 hsmall⟩
   · -- Monomial denominators over `A[U]`, through `D`.
-    have hSC : S.ring ≤ C.ring := localRing_le_ring hCmod fun x hx => hCD.1 (hD₀D (hSD₀ hx))
+    have hSC : S.ring ≤ C.ring := localRing_le_localRing fun x hx => hCD.1 (hD₀D (hSD₀ hx))
     have hSz : ∀ i, IsMonomial C (S.z i) := fun i =>
       (htr _ (hlU (hS.model.localRing_subset (hS.z_mem i)))).1.2 (hC''.isAdapted _ (hSΨ' i)).1
     have hAU : Algebra.adjoin k (insert U (A : Set (HahnSeries ℝ κ))) ≤ D :=
