@@ -3459,6 +3459,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d): if R lies in the local ring of D and an isometric automorphism g fixes a and maps D into H(C, a), and so does its inverse, then g(H(C, a)) = H(C, a).'
+    - name: Singularity.Charts.isStableAt_of_model_eq_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d) for a chart with affine model k[S]: an isometric automorphism g that fixes k and a, maps each s in S to s e with e in H(C, a), |e| = 1 and g(e) = e, and has g(z_j) / z_j in H(C, a), is stable at C.'
     - name: Singularity.Charts.seriesCoeff_aeval_of_extension
       kind: theorem
       status: proved
@@ -3675,6 +3679,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 4: an isometric torus flow g for y over k(x) that fixes a, with g(y) = y (1 + a_l), has |1 + a_l| = 1 since it preserves |y|, maps w to w (1 + a_l)^2 and is stable at the chart (k[y, w]_(y); y; ; w), by Lemma 21.1.7(d) with D = k[y, w].'
+    - name: Singularity.Charts.AbhyankarPoint.isMonomialChart_monomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Steps 1 and 3, in general: for nonzero z_1, ..., z_r in Omega with |z_i| < 1 and Z-linearly independent orders, the chart (k[z]_(z); z; ;) is a monomial chart of k(z), with r = rr(k(z)) = trdeg_k k(z) and s = 0.'
+    - name: Singularity.Charts.AbhyankarPoint.isNormNonincreasingAt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 2, in general: a coordinate translation of k(z), for z with Z-linearly independent orders, with |coeff_e alpha(z_i)| <= |z_i| for all i and e is norm-nonincreasing at 1, since |P(z)| is the largest absolute value of a monomial of P.'
+    - name: Singularity.Charts.AbhyankarPoint.isTightAt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 2, in general: a translation along a monomial coordinate z_i of the chart (k[z]_(z); z; ;) of k(z) is tight at 1, with f = z_i and e = 1.'
+    - name: Singularity.Charts.AbhyankarPoint.isStableAt_monomialChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 6, in general: an isometric automorphism that fixes k and a and maps each z_i to z_i e_i, with e_i in H(C, a) fixed by g and |e_i| = 1, is stable at the chart (k[z]_(z); z; ;), by Singularity.Charts.isStableAt_of_model_eq_adjoin.'
+    - name: Singularity.Charts.AbhyankarPoint.isGaussTuple_xy
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 1: for x = t and y = t^(sqrt 2), (x, y) is a Gauss tuple over k of radii (e^(-1), e^(-sqrt 2)).'
+    - name: Singularity.Charts.AbhyankarPoint.isMonomialChart_sigma
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 1: the chart sigma = (k[x, y]_(x, y); x, y; ;) is a monomial chart, so a regular local chart, of K = k(x, y).'
+    - name: Singularity.Charts.AbhyankarPoint.isTightAt_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 2: a translation alpha_1 along a monomial coordinate of sigma, such as x, is tight at 1.'
+    - name: Singularity.Charts.AbhyankarPoint.radius_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 2: a translation alpha_1 along a monomial coordinate of sigma has radius r(alpha_1) = 1.'
+    - name: Singularity.Charts.AbhyankarPoint.isGaussTuple_xyu
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 3: for u of order sqrt 3, (x, y, u) is a Gauss tuple over k of radii (e^(-1), e^(-sqrt 2), e^(-sqrt 3)), since 1, sqrt 2 and sqrt 3 are linearly independent over Z.'
+    - name: Singularity.Charts.AbhyankarPoint.isMonomialChart_chart₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 3: the chart C_0 = (k[x, y, u]_(x, y, u); x, y, u; ;) is a monomial chart of K(u) = k(x, y, u).'
+    - name: Singularity.Charts.AbhyankarPoint.not_isAdapted_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 3: u is not an adapted monomial of C_0, since u / (x y u) = (x y)^(-1) has absolute value greater than 1.'
+    - name: Singularity.Charts.AbhyankarPoint.isToricRefinement_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 4: z = (y / x, y u / x^3, x^5 / (y^2 u)) gives a toric refinement C of C_0 with exponent matrix M = (1 1 1; 2 1 1; 1 3 2) and det M = 1.'
+    - name: Singularity.Charts.AbhyankarPoint.isMonomialChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 4: the toric refinement C = (k[z]_(z); z; ;) is a monomial chart of K(u).'
+    - name: Singularity.Charts.AbhyankarPoint.hasMonomialDenominators_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 5: C has monomial denominators over A[u] = k[x, y, u], by Lemma 20.3.3(a).'
+    - name: Singularity.Charts.AbhyankarPoint.isAdapted_x_add_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 5: x + y = z_1 z_2 z_3 (1 + z_1) is an adapted monomial of C.'
+    - name: Singularity.Charts.AbhyankarPoint.isAdapted_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 5: u = z_1 z_2^3 z_3^2 is an adapted monomial of C.'
+    - name: Singularity.Charts.AbhyankarPoint.isStableAt_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 6: an isometric automorphism that fixes k and a, with |1 + a_l| = 1, and multiplies each of x, y, u by 1 or by some 1 + a_l is stable at C. This covers the flows g''_1, g''_2 and theta_1.'
+    - name: Singularity.Charts.AbhyankarPoint.rescaled_mem_ring_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 7: the translation alpha'' of K(u) along x that fixes y and u, rescaled by v = u, maps R into R[[X]], and alpha''_u(z_j) / z_j lies in R[[X]] for every j: clause (3b) of Statement C at C.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
