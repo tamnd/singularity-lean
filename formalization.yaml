@@ -4195,6 +4195,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10, the dominating valuative criterion: for a Noetherian local domain and I nonzero, f is integral over I if and only if the inequality holds for every dominating discrete valuation. Uses DominatingDVR (A.1.16).'
+    - name: Singularity.isIntegralOverIdeal_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1: an element of I is integral over I.'
+    - name: Singularity.IsIntegralOverIdeal.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1(e): integral dependence on an ideal is kept by ring maps, through integralClosurePow.'
+    - name: Singularity.exists_valuation_le_of_mem_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For a valuation at most 1 on B, each element of I B has value at most that of the image of some element of I. Used for Corollary 6.2.7 of Volume 10.'
+    - name: Singularity.map_eq_span_singleton_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Local step of Corollary 6.2.7 of Volume 10: if I and J are each integral over the other and J B = a B in an integrally closed local domain B, then I B = a B. Uses Definition 6.2.1(g).'
+    - name: Singularity.HasSameValuations
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10: two ideal sheaves on an integral scheme generate the same ideal in every valuation ring of the function field that dominates a local ring.'
+    - name: Singularity.isIntegralOverIdeal_stalkIdeal_of_hasSameValuations
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, first claim: ideal sheaves with the same valuations have the same integral closure, by Theorem 6.2.6 for valuation rings.'
+    - name: Singularity.IsInvertibleInverseImage.of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10: on a scheme with integrally closed local domains, if I and J are each integral over the other and the inverse image of J is invertible, so is that of I.'
+    - name: Singularity.IsNormalizedBlowup.exists_iso_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, second claim: normalized blowups along ideal sheaves with the same integral closure are isomorphic over X.'
+    - name: Singularity.IsNormalizedBlowup.exists_iso_of_hasSameValuations
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 for valuation rings: normalized blowups along ideal sheaves with the same valuations are isomorphic over X.'
+    - name: Singularity.hasSameValuations_of_pullbackIdealAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Hypothesis of Corollary 6.2.7 of Volume 10 from equal inverse images along a universally closed map that is an isomorphism over a nonempty open set, as in Proposition 6.2.10(4).'
+    - name: Singularity.IsNormalizedBlowup.exists_iso_of_pullbackIdealAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 for ideal sheaves with equal inverse images along a modification, as in Proposition 6.2.10(4).'
+    - name: Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 as stated, with dominating discrete valuations: normalized blowups along I and J are isomorphic over X. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
+    - name: Singularity.IsNormalizedBlowup.of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 over a scheme of finite type over a field, where normalized blowups exist (Theorem 6.2.4): a normalized blowup along I is one along J when I and J have the same integral closure.'
     - name: Singularity.idealSheaf_comap_mul
       kind: theorem
       status: proved
