@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.56 - 2026-12-09
+
+This release proves Proposition 1.3.3 (1) to (3), Proposition 2.2.5 and Lemma 8.1.2(2). It also states Theorem 13.1.11 in the form of the book and adds level 1 of the worked example 20.4.6.
+
+### Added
+- Proposition 1.3.3 (1) to (3): the (d-1)-st z-derivative gives a hypersurface of maximal contact, regular at every closed point, in any characteristic (`notMem_pow_succ_of_iterate_pderiv_notMem`, `iterate_pred_pderiv_mem_of_mem_pow`, `isRegularLocalRing_maximalContact`, `Invariant/MaximalContactDerivative.lean`) (#2207).
+- Proposition 2.2.5: the affine normalized link is compact and Hausdorff (`isCompact_affineNormalizedLink`, `t2Space_affineNormalizedLink`, `Link/AffineLinkCompact.lean`) (#2204).
+- Lemma 8.1.2(2): monomial generators along an snc divisor, with unique exponents (`existsUnique_span_prod_pow_of_isSncAt`, `Reduction/SncMonomial.lean`) (#2203).
+- Theorem 13.1.11 in the form of the book: the parameters t have size rr(V), the rational rank of the value group (`statementM_of_hasLM`, `rankOneMonomializationRatRankOver_of_lmInDim`, `Monomialization/Chart/StatementM.lean`, `Monomialization/Main/Monomialization.lean`). The input HasLM of σ(K) is still a named hypothesis (#2206).
+- Worked example 20.4.6 at level 1: Steps 5 and 6 and the flow of Step 7 (`Charts/Examples/CorankOneLevelOne.lean`). Step 1 of the example is not in Lean yet (#2205).
+
 ## 0.11.55 - 2026-12-09
 
 This release proves Propositions 1.2.10, 2.2.1 and 6.1.5, Corollary 6.1.8, Lemma 10.1.5, Proposition 9.4.2(b) and the bound j(Z) ≤ j(A) for closure frames.
