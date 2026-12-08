@@ -6,12 +6,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## 0.11.57 - 2026-12-09
 
-This release completes Proposition 1.2.8 and proves Propositions 2.1.3 and 7.2.6. Every part of Theorem 13.1.11 is now in Lean, with HasLM of σ(K) as a named hypothesis. It also lists Steps 1 and 2 of Theorem 19.2.6, which were in the v0.11.56 tag but missing from its entry.
+This release completes Propositions 1.2.8 and 8.1.4 and proves Propositions 2.1.3, 6.3.4 and 7.2.6. Every part of Theorem 13.1.11 is now in Lean, with HasLM of σ(K) as a named hypothesis. It also lists Steps 1 and 2 of Theorem 19.2.6, which were in the v0.11.56 tag but missing from its entry.
 
 ### Added
 - Proposition 1.2.8: a strong resolution is a log resolution (`IsStrongResolution.support_eq_compl_regularLocus`, `IsStrongResolution.exists_isSncDivisor_preimage_singularLocus`, `Scheme/OneBlowup.lean`) (#2210).
 - Proposition 2.1.3: a resolution gives local uniformization (`IsResolution.exists_isCenter_of_isCenter`, `IsResolution.exists_isCenter_of_isProper`, `IsResolution.functionFieldIso`, `Valuation/ResolutionCenter.lean`) (#2212).
+- Proposition 6.3.4: snc pairs are log regular with a free monoid (`exists_logChart_free_of_span_eq_maximalIdeal`, `LogChart.isRegularLocalRing_of_free`, `exists_logChart_free_iff`, `Scheme/SncLogRegular.lean`) (#2216).
 - Proposition 7.2.6: one point fibres of monomial points (`eq_of_linearIndependent`, `weightPrime_eq_maximalIdeal_of_linearIndependent`, `Link/MonomialUnique.lean`) (#2211).
+- Proposition 8.1.4(4): a strong resolution of a pair is birational (`IsStrongResolutionOfPair.birationalOver`, `Reduction/StrongResolution.lean`), which completes 8.1.4 (#2214).
 - Theorem 13.1.11, the monomial chart: R is the ring R_C of a monomial chart whose model is the image of an affine model B ⊇ A, and every ψ is an adapted monomial (`Monomialization.exists_monomialChart_of_hasLM`, `Monomialization/Chart/StatementM.lean`) (#2215).
 - Theorem 19.2.6, Steps 1 and 2: the translation extends to the closure of F(y), is iterative and satisfies (19.2.2) and (F4) (`closureTranslation`, `closureTranslation_isIterative`, `valuation_coeff_closureTranslation_lt`, `closureTranslation_tendsto`, `Flows/Known/TameClosure.lean`). This was released in the v0.11.56 tag (#2208).
 
