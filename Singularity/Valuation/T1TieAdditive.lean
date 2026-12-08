@@ -50,13 +50,13 @@ open Polynomial
 
 namespace Singularity
 
-section Additive
+section CommRing
 
-variable {k : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
+variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime] [CharP R p]
 
-/-- **eval_add_of_coeff_ne_zero.** Let each nonzero coefficient of `A` have an index `p ^ i`. Then `A(x + y) = A(x) + A(y)`. -/
-theorem eval_add_of_coeff_ne_zero {A : k[X]} (hA : ∀ n, A.coeff n ≠ 0 → ∃ i, n = p ^ i)
-    (x y : k) : A.eval (x + y) = A.eval x + A.eval y := by
+/-- **eval_add_of_coeff_ne_zero.** Let `R` be a commutative ring of characteristic `p`, and let each nonzero coefficient of `A` have an index `p ^ i`. Then `A(x + y) = A(x) + A(y)`. -/
+theorem eval_add_of_coeff_ne_zero {A : R[X]} (hA : ∀ n, A.coeff n ≠ 0 → ∃ i, n = p ^ i)
+    (x y : R) : A.eval (x + y) = A.eval x + A.eval y := by
   simp only [eval_eq_sum_range]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun n _ => ?_
@@ -64,6 +64,12 @@ theorem eval_add_of_coeff_ne_zero {A : k[X]} (hA : ∀ n, A.coeff n ≠ 0 → �
   · rw [h, zero_mul, zero_mul, zero_mul, add_zero]
   · obtain ⟨i, rfl⟩ := hA n h
     rw [add_pow_char_pow, mul_add]
+
+end CommRing
+
+section Additive
+
+variable {k : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
 omit [Fact p.Prime] in
 /-- **derivative_eq_C_coeff_one.** Let each nonzero coefficient of `A` have an index `p ^ i`. Then the derivative of `A` is the constant `A.coeff 1`. -/

@@ -1,0 +1,175 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Mathlib.Algebra.CharP.Algebra
+import Singularity.Charts.HahnComplete
+
+/-!
+# Additive power series
+
+Definition 5.4.3 of Volume 10 of the handbook. Let `Ω̂ = κ((t^ℝ))` with the absolute value `|f| = exp(-ord f)` (`Singularity.Charts.absVal`). An additive power series over `Ω̂` is a formal series `S = ∑_{i ≥ 0} a_i T^{p^i}`, given here by its coefficients `a : ℕ → Ω̂`. It converges on the closed disc `D(0, r)` if `|a_i| r^{p^i} → 0`, and on the open disc `D^-(0, R)` if it converges on `D(0, r)` for every `r < R`. Its radius function is `ρ_S(r) = max_i |a_i| r^{p^i}`.
+
+The remarks after the definition are proved as well. If `S` converges on `D(0, r)`, the maximum defining `ρ_S(r)` exists, and for `|z| ≤ r` the series `S(z) = ∑_i a_i z^{p^i}` converges in `Ω̂`. If `κ` has characteristic `p`, then `S(z + w) = S(z) + S(w)` and `|S(z)| ≤ ρ_S(|z|)`. A `p`-polynomial converges on every disc.
+
+## Main definitions
+
+* `Singularity.AdditiveSeries.ConvergesOn p a r`: `S` converges on `D(0, r)`.
+* `Singularity.AdditiveSeries.ConvergesOnOpen p a R`: `S` converges on `D^-(0, R)`.
+* `Singularity.AdditiveSeries.radius p a r`: the radius function `ρ_S(r)`.
+* `Singularity.AdditiveSeries.HasValue p a z x`: the partial sums `∑_{i < n} a_i z^{p^i}` tend to `x`.
+* `Singularity.AdditiveSeries.eval p a z`: the value `S(z)`.
+
+## Main results
+
+* `Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq`: the maximum defining `ρ_S(r)` is attained.
+* `Singularity.AdditiveSeries.convergesOn_coeff_pow`: a `p`-polynomial converges on every disc.
+* `Singularity.AdditiveSeries.ConvergesOn.hasValue_eval`: for `|z| ≤ r` the series `S(z)` converges, by Theorem 5.1.5(b).
+* `Singularity.AdditiveSeries.ConvergesOn.eval_add`: `S(z + w) = S(z) + S(w)`.
+* `Singularity.AdditiveSeries.ConvergesOn.absVal_eval_le`: `|S(z)| ≤ ρ_S(|z|)`.
+
+## The proof
+
+For `|z| ≤ r` the terms satisfy `|a_i z^{p^i}| ≤ |a_i| r^{p^i} → 0`, so the partial sums form a Cauchy sequence by the ultrametric inequality, and they have a limit by Theorem 5.1.5(b) (`Singularity.Charts.exists_limit_absVal`). The partial sums are `p`-polynomials, additive since `(z + w)^{p^i} = z^{p^i} + w^{p^i}`, and the limit is unique. The terms tend to `0`, so only finitely many of them exceed a given positive term, and the largest of these is the maximum.
+-/
+
+open HahnSeries NNReal Filter Topology Singularity.Charts
+
+namespace Singularity.AdditiveSeries
+
+variable {κ : Type*} [Field κ] (p : ℕ)
+
+/-- **Definition 5.4.3.** The additive power series `S = ∑_i a_i T^{p^i}` converges on the closed disc `D(0, r)` if `|a_i| r^{p^i} → 0`. -/
+def ConvergesOn (a : ℕ → HahnSeries ℝ κ) (r : ℝ≥0) : Prop :=
+  Tendsto (fun i => absVal (a i) * r ^ p ^ i) atTop (𝓝 0)
+
+/-- **Definition 5.4.3.** The additive power series `S` converges on the open disc `D^-(0, R)` if it converges on `D(0, r)` for every `r < R`. -/
+def ConvergesOnOpen (a : ℕ → HahnSeries ℝ κ) (R : ℝ≥0) : Prop :=
+  ∀ r < R, ConvergesOn p a r
+
+/-- **Definition 5.4.3.** The radius function `ρ_S(r) = max_i |a_i| r^{p^i}`. It is defined as a supremum, which is a maximum when `S` converges on `D(0, r)` (`Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq`). -/
+noncomputable def radius (a : ℕ → HahnSeries ℝ κ) (r : ℝ≥0) : ℝ≥0 :=
+  ⨆ i, absVal (a i) * r ^ p ^ i
+
+/-- The partial sum `∑_{i < n} a_i z^{p^i}` of `S(z)`. -/
+noncomputable def partialSum (a : ℕ → HahnSeries ℝ κ) (z : HahnSeries ℝ κ) (n : ℕ) :
+    HahnSeries ℝ κ :=
+  ∑ i ∈ Finset.range n, a i * z ^ p ^ i
+
+/-- The series `S(z) = ∑_i a_i z^{p^i}` converges to `x`: its partial sums tend to `x`. -/
+def HasValue (a : ℕ → HahnSeries ℝ κ) (z x : HahnSeries ℝ κ) : Prop :=
+  ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ n, N ≤ n → absVal (partialSum p a z n - x) < ε
+
+open scoped Classical in
+/-- The value `S(z)` of the additive power series at `z`, the limit of the partial sums when it exists, and `0` otherwise. -/
+noncomputable def eval (a : ℕ → HahnSeries ℝ κ) (z : HahnSeries ℝ κ) : HahnSeries ℝ κ :=
+  if h : ∃ x, HasValue p a z x then h.choose else 0
+
+variable {p} {a : ℕ → HahnSeries ℝ κ} {r : ℝ≥0}
+
+/-- If `S` converges on `D(0, r)`, then it converges on `D(0, s)` for `s ≤ r`. -/
+theorem ConvergesOn.mono (h : ConvergesOn p a r) {s : ℝ≥0} (hs : s ≤ r) : ConvergesOn p a s :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le)
+    fun i => by dsimp only; gcongr
+
+/-- If `S` converges on `D(0, r)`, then one of the terms `|a_i| r^{p^i}` is the largest. -/
+theorem ConvergesOn.exists_forall_le (h : ConvergesOn p a r) :
+    ∃ i₀, ∀ i, absVal (a i) * r ^ p ^ i ≤ absVal (a i₀) * r ^ p ^ i₀ := by
+  set f : ℕ → ℝ≥0 := fun i => absVal (a i) * r ^ p ^ i
+  by_cases h0 : ∀ i, f i = 0
+  · exact ⟨0, fun i => (h0 i).le.trans zero_le⟩
+  obtain ⟨j, hj⟩ := not_forall.1 h0
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h.eventually (gt_mem_nhds (pos_iff_ne_zero.2 hj)))
+  obtain ⟨i₀, -, hi₀⟩ := (Finset.range (N + j + 1)).exists_max_image f
+    ⟨j, Finset.mem_range.2 (by omega)⟩
+  refine ⟨i₀, fun i => ?_⟩
+  by_cases hi : i < N + j + 1
+  · exact hi₀ i (Finset.mem_range.2 hi)
+  · exact (hN i (by omega)).le.trans (hi₀ j (Finset.mem_range.2 (by omega)))
+
+/-- **Definition 5.4.3.** If `S` converges on `D(0, r)`, then the maximum `ρ_S(r) = max_i |a_i| r^{p^i}` exists. -/
+theorem ConvergesOn.exists_radius_eq (h : ConvergesOn p a r) :
+    ∃ i, radius p a r = absVal (a i) * r ^ p ^ i := by
+  obtain ⟨i₀, hi₀⟩ := h.exists_forall_le
+  exact ⟨i₀, le_antisymm (ciSup_le hi₀) (le_ciSup ⟨_, Set.forall_mem_range.2 hi₀⟩ i₀)⟩
+
+/-- If `S` converges on `D(0, r)`, then `|a_i| r^{p^i} ≤ ρ_S(r)` for every `i`. -/
+theorem ConvergesOn.le_radius (h : ConvergesOn p a r) (i : ℕ) :
+    absVal (a i) * r ^ p ^ i ≤ radius p a r := by
+  obtain ⟨i₀, hi₀⟩ := h.exists_forall_le
+  exact le_ciSup ⟨_, Set.forall_mem_range.2 hi₀⟩ i
+
+/-- **Definition 5.4.3.** A `p`-polynomial `A = ∑_i a_i T^{p^i}` converges on every disc `D(0, r)`: its terms vanish for `p^i > deg A`. So `ρ_A(r)` is defined for all `r`. -/
+theorem convergesOn_coeff_pow [hp : Fact p.Prime] (A : Polynomial (HahnSeries ℝ κ)) (r : ℝ≥0) :
+    ConvergesOn p (fun i => A.coeff (p ^ i)) r := by
+  refine tendsto_const_nhds.congr' (eventually_atTop.2 ⟨A.natDegree, fun i hi => ?_⟩)
+  show (0 : ℝ≥0) = absVal (A.coeff (p ^ i)) * r ^ p ^ i
+  rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hi.trans_lt (Nat.lt_pow_self hp.out.one_lt)),
+    map_zero, zero_mul]
+
+/-- The limit of the partial sums is unique. -/
+theorem HasValue.unique {z x y : HahnSeries ℝ κ} (hx : HasValue p a z x) (hy : HasValue p a z y) :
+    x = y := by
+  by_contra hxy
+  have hpos : 0 < absVal (x - y) := (Valuation.pos_iff _).2 (sub_ne_zero.2 hxy)
+  obtain ⟨N, hN⟩ := hx _ hpos
+  obtain ⟨N', hN'⟩ := hy _ hpos
+  have key := Valuation.map_sub absVal (partialSum p a z (max N N') - y)
+    (partialSum p a z (max N N') - x)
+  rw [sub_sub_sub_cancel_left] at key
+  exact lt_irrefl _ (key.trans_lt (max_lt (hN' _ (le_max_right _ _)) (hN _ (le_max_left _ _))))
+
+/-- If `S` converges on `D(0, r)` and `|z| ≤ r`, then the series `S(z) = ∑_i a_i z^{p^i}` converges in `Ω̂`. Its partial sums form a Cauchy sequence, which has a limit by Theorem 5.1.5(b). -/
+theorem ConvergesOn.exists_hasValue (h : ConvergesOn p a r) {z : HahnSeries ℝ κ}
+    (hz : absVal z ≤ r) : ∃ x, HasValue p a z x := by
+  refine exists_limit_absVal _ fun ε hε => ?_
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (h.eventually (gt_mem_nhds hε))
+  refine ⟨N, fun i j hi hj => ?_⟩
+  wlog hji : j ≤ i generalizing i j
+  · rw [Valuation.map_sub_swap]
+    exact this j i hj hi (le_of_not_ge hji)
+  rw [partialSum, partialSum, ← Finset.sum_Ico_eq_sub _ hji]
+  refine Valuation.map_sum_lt _ hε.ne' fun k hk => ?_
+  rw [map_mul, map_pow]
+  calc absVal (a k) * absVal z ^ p ^ k ≤ absVal (a k) * r ^ p ^ k := by gcongr
+    _ < ε := hN k (hj.trans (Finset.mem_Ico.1 hk).1)
+
+/-- If `S` converges on `D(0, r)` and `|z| ≤ r`, then `S(z)` is the limit of the partial sums. -/
+theorem ConvergesOn.hasValue_eval (h : ConvergesOn p a r) {z : HahnSeries ℝ κ}
+    (hz : absVal z ≤ r) : HasValue p a z (eval p a z) := by
+  unfold eval
+  split_ifs with hex
+  · exact hex.choose_spec
+  · exact absurd (h.exists_hasValue hz) hex
+
+/-- **Definition 5.4.3, additivity.** If `κ` has characteristic `p` and `S` converges on `D(0, r)`, then `S(z + w) = S(z) + S(w)` for `z, w ∈ D(0, r)`. The partial sums are `p`-polynomials. -/
+theorem ConvergesOn.eval_add [Fact p.Prime] [CharP κ p] (h : ConvergesOn p a r)
+    {z w : HahnSeries ℝ κ} (hz : absVal z ≤ r) (hw : absVal w ≤ r) :
+    eval p a (z + w) = eval p a z + eval p a w := by
+  have : CharP (HahnSeries ℝ κ) p :=
+    charP_of_injective_algebraMap (algebraMap κ (HahnSeries ℝ κ)).injective p
+  refine (h.hasValue_eval ((Valuation.map_add _ _ _).trans (max_le hz hw))).unique
+    fun ε hε => ?_
+  obtain ⟨N, hN⟩ := h.hasValue_eval hz ε hε
+  obtain ⟨N', hN'⟩ := h.hasValue_eval hw ε hε
+  refine ⟨max N N', fun n hn => ?_⟩
+  have hs : partialSum p a (z + w) n = partialSum p a z n + partialSum p a w n := by
+    simp only [partialSum, add_pow_char_pow, mul_add, Finset.sum_add_distrib]
+  rw [hs, add_sub_add_comm]
+  exact (Valuation.map_add _ _ _).trans_lt
+    (max_lt (hN n (le_of_max_le_left hn)) (hN' n (le_of_max_le_right hn)))
+
+/-- **Definition 5.4.3, the bound by the radius function.** If `S` converges on `D(0, r)` and `|z| ≤ r`, then `|S(z)| ≤ ρ_S(|z|)`. -/
+theorem ConvergesOn.absVal_eval_le (h : ConvergesOn p a r) {z : HahnSeries ℝ κ}
+    (hz : absVal z ≤ r) : absVal (eval p a z) ≤ radius p a (absVal z) := by
+  have hs : ∀ n, absVal (partialSum p a z n) ≤ radius p a (absVal z) := fun n =>
+    Valuation.map_sum_le _ fun i _ => by
+      rw [map_mul, map_pow]
+      exact (h.mono hz).le_radius i
+  refine le_of_not_gt fun hlt => ?_
+  obtain ⟨N, hN⟩ := h.hasValue_eval hz _ (zero_le.trans_lt hlt)
+  have key := Valuation.map_sub absVal (partialSum p a z N) (partialSum p a z N - eval p a z)
+  rw [sub_sub_cancel] at key
+  exact lt_irrefl _ (key.trans_lt (max_lt ((hs N).trans_lt hlt) (hN N le_rfl)))
+
+end Singularity.AdditiveSeries
