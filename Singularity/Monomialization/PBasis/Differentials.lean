@@ -25,7 +25,7 @@ A finite `p`-basis of the field `K` is a `p`-basis of the ring `K` (`Singularity
 
 ## What is not here
 
-Infinite `p`-bases, infinite sets `S` in part (b), and part (c) of Theorem 3.3.4.
+Infinite `p`-bases and infinite sets `S` in part (b). Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`.
 -/
 
 open Module Singularity.Algebra
@@ -79,6 +79,7 @@ theorem IsPBasis.pDegree_eq_finrank_kaehlerDifferential (hB : IsPBasis (⊥ : Su
     pDegree K p = finrank K Ω[K⁄ℤ] := by
   rw [IsPBasis.pDegree_eq hB, IsPBasis.finrank_kaehlerDifferential hB]
 
+omit [DecidableEq K] in
 /-- If `x` lies in `K^p(T)`, then `dx` lies in the `K`-span of the `dt`, `t ∈ T` (Theorem 3.3.4(b) of Volume 10 of the handbook, proof). The elements whose differential lies in this span form a subfield of `K`, by the Leibniz rule and `d(x⁻¹) = -x⁻² dx`. It contains `K^p`, since `d(a^p) = 0`, and it contains `T`. -/
 theorem kaehlerD_mem_span_of_mem_adjoin {T : Set K} {x : K}
     (hx : x ∈ IntermediateField.adjoin (pSubring (K := K) (⊥ : Subfield K) p) T) :
@@ -87,18 +88,18 @@ theorem kaehlerD_mem_span_of_mem_adjoin {T : Set K} {x : K}
   let F : Subfield K :=
     { carrier := {x | KaehlerDifferential.D ℤ K x ∈ N}
       mul_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, Derivation.leibniz]
+        simp only [Set.mem_ofPred_eq, Derivation.leibniz]
         exact add_mem (N.smul_mem a hb) (N.smul_mem b ha)
       one_mem' := by simp
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add]
+        simp only [Set.mem_ofPred_eq, map_add]
         exact add_mem ha hb
       zero_mem' := by simp
       neg_mem' := fun {a} ha => by
-        simp only [Set.mem_setOf_eq, map_neg]
+        simp only [Set.mem_ofPred_eq, map_neg]
         exact neg_mem ha
       inv_mem' := fun a ha => by
-        simp only [Set.mem_setOf_eq, Derivation.leibniz_inv]
+        simp only [Set.mem_ofPred_eq, Derivation.leibniz_inv]
         exact N.smul_mem _ ha }
   have hle :
       (IntermediateField.adjoin (pSubring (K := K) (⊥ : Subfield K) p) T).toSubfield ≤ F := by
