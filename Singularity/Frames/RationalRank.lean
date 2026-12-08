@@ -23,7 +23,7 @@ Let `g_1, ..., g_N` be elements of `𝒪_{X,z}` with `v(g_i) > 0` whose logarith
 ## Main results
 
 * `Singularity.algebraicIndependent_of_linearIndependent_log`: elements whose log seminorms are independent over `ℚ` are algebraically independent.
-* `Singularity.LinkFrame.FrameSystem.rationalRank`: P3 for the patching system of a frame (Proposition 11.3.3).
+* `Singularity.LinkFrame.FrameSystem.rationalRank`: P3 for the patching system of a frame with the bound `trdeg_k K` (Proposition 11.3.3). The bound `max(1, n(A) + j(A))` of the book is `FrameSystem.rationalRank_le_max` in `Singularity.Frames.GradedPair`.
 -/
 
 open AlgebraicGeometry CategoryTheory Cardinal
@@ -214,7 +214,7 @@ theorem apply_mem_span {f : G.sys.L ∅ → ℝ} (hf : f ∈ G.sys.Φ ∅) (w : 
   rw [hg, ← Rat.smul_def]
   exact Submodule.smul_mem _ q (Submodule.subset_span ⟨g, hpos, rfl⟩)
 
-/-- Proposition 11.3.3: the patching system of a frame satisfies P3 on `L_∅` with the bound `D = trdeg_k K`. -/
+/-- Proposition 11.3.3 with the bound `D = trdeg_k K`: the patching system of a frame satisfies P3 on `L_∅`. Since `trdeg_k K = n(A) + j(A)`, this gives the bound `max(1, n(A) + j(A))` of the book (`FrameSystem.rationalRank_le_max`). -/
 theorem rationalRank : ∀ (w : G.sys.L ∅) (n : ℕ) (ψ : Fin n → G.sys.PLFun ∅),
     LinearIndependent ℚ (fun j => (ψ j).eval w) →
       n ≤ (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) := by

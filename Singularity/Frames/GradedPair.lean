@@ -17,6 +17,8 @@ Write `K_ℓ` for the weight subgroups and `K^T = K_0`. A product of nonzero ele
 Let `t_i ∈ K_{ℓ_i}` be nonzero for linearly independent weights `ℓ_i`. A monomial `t^e` lies in `K_{Σ e_i ℓ_i}`, and distinct exponents give distinct weights. So the terms of `P(t)` for a polynomial `P` over `K^T` lie in independent subgroups, and `P(t) = 0` forces every term to vanish (`iSupIndep.eq_zero_of_sum_eq_zero`). This is `LinkFrame.algebraicIndependent_of_mem_weight`.
 
 If the `ℓ_i` span `M_X`, every nonzero `f ∈ K_ℓ` is `c t^a / t^b` for `c ∈ K^T` and exponents `a`, `b` with `ℓ = Σ (a_i - b_i) ℓ_i`. A section of the ring `B` of a torus stable affine open set is a sum of such elements, and `K` is the fraction field of `B`. So every element of `K` is a quotient of two elements of `K^T[t]`, and `K` is algebraic over `K^T[t]` (`LinkFrame.isTranscendenceBasis_of_mem_weight`). The tower law for transcendence degrees finishes the proof.
+
+With `trdeg_k K = n(X) + j(X)`, the bound `trdeg_k K` of `LinkFrame.FrameSystem.rationalRank` becomes the bound `D = max(1, n(A) + j(A))` of Proposition 11.3.3 (`LinkFrame.FrameSystem.rationalRank_le_max`). It also gives the bound `m(A) ≤ n(A) + j(A)` of Definition 11.1.10 (`LinkFrame.m_le_n_add_j`).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -238,6 +240,28 @@ theorem trdeg_eq :
     (Cardinal.cast_toNat_of_lt_aleph0 ((self_le_add_right _ _).trans_lt
       (h.symm ▸ A.trdeg_lt_aleph0))).symm
   rw [← h, hn, hj]
+
+/-- Definition 11.1.10: the codimension of a frame satisfies `m(A) ≤ n(A) + j(A)`, since `codim_A(z) ≤ trdeg_k K = n(A) + j(A)` at every point `z`. -/
+theorem m_le_n_add_j : A.m ≤ A.n + A.j := by
+  refine csSup_le' ?_
+  rintro _ ⟨z, -, rfl⟩
+  have h : A.codim z ≤
+      (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) :=
+    Nat.sub_le _ _
+  rwa [A.trdeg_eq, ← Nat.cast_add, Cardinal.toNat_natCast] at h
+
+namespace FrameSystem
+
+variable {A} {p : ℕ} (G : A.FrameSystem p)
+
+/-- Proposition 11.3.3: the patching system of a frame satisfies P3 on `L_∅` with the bound `D = max(1, n(A) + j(A))`. The bound `trdeg_k K` of `FrameSystem.rationalRank` is `n(A) + j(A)` by Lemma 11.1.2(4). -/
+theorem rationalRank_le_max (w : G.sys.L ∅) (n : ℕ) (ψ : Fin n → G.sys.PLFun ∅)
+    (hψ : LinearIndependent ℚ (fun j => (ψ j).eval w)) : n ≤ max 1 (A.n + A.j) := by
+  have h := G.rationalRank w n ψ hψ
+  rw [A.trdeg_eq, ← Nat.cast_add, Cardinal.toNat_natCast] at h
+  exact le_max_of_le_right h
+
+end FrameSystem
 
 end LinkFrame
 

@@ -4667,6 +4667,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(4): trdeg_k K = n(X) + j(X), by the tower law for transcendence degrees.'
+    - name: Singularity.LinkFrame.m_le_n_add_j
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.10: the codimension of a frame satisfies m(A) <= n(A) + j(A), since codim_A(z) <= trdeg_k K = n(A) + j(A).'
+    - name: Singularity.LinkFrame.FrameSystem.rationalRank_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.3.3: the patching system of a frame satisfies P3 on its base level with the bound D = max(1, n(A) + j(A)), from rationalRank and trdeg_eq.'
     - name: Singularity.exists_hasseSchmidt_of_pBasis
       kind: theorem
       status: proved
