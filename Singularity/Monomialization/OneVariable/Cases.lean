@@ -23,9 +23,9 @@ The henselization `l^h` is `henselizationIn l` of `OneVariable/Measure.lean`, a 
 
 * `IsKrasnerPair.absVal_sub_lt`: for a Krasner pair `(a, 0)`, `|U - a| < δ`.
 
-## What is not proved
+## Choices
 
-The factorization `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` and the Hasse bounds `|f^[i](a)| ρ^(i - 1) ≤ |f'(a)|` that Definition 15.4.1 derives for an isolated simple root are not proved here.
+The factorization `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` and the Hasse bounds `|f^[i](a)| ρ^(i - 1) ≤ |f'(a)|` that Definition 15.4.1 derives for an isolated simple root are proved in `OneVariable/Descent.lean`, which uses them (`IsIsolatedSimpleRoot.taylor_eq`, `IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le`).
 -/
 
 open NNReal
