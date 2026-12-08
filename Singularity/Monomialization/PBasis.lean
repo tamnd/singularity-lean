@@ -12,6 +12,7 @@ import Singularity.Monomialization.PBasis.LocalDegree
 import Singularity.Monomialization.PBasis.RelativeFrobenius
 import Singularity.Monomialization.PBasis.Taylor
 import Singularity.Monomialization.PBasis.Jacobian
+import Singularity.Monomialization.PBasis.JacobianBaseChange
 import Singularity.Monomialization.PBasis.Kunz
 import Singularity.Monomialization.PBasis.Differentials
 import Singularity.Monomialization.PBasis.DifferentialsSeparable
