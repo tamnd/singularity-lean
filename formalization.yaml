@@ -61418,6 +61418,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.4.5 of the handbook in one big field, Krasner approximation: for Omega algebraically closed and p >= 2 the characteristic exponent of k, assuming Theorem 15.3.5 (FrobeniusBarycentre), a state (l, U) with distance delta > 0 and some tau algebraic over l with |U - tau| < delta has a Krasner pair. Used by Theorem 17.3.2.'
+    - name: Singularity.Monomialization.distance_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: dist(V^q, E) <= dist(V, E)^q for q = p^j, so lambda_0 <= lambda_j and lambda_j <= lambda_(j+1).'
+    - name: Singularity.Monomialization.exists_isPowerApproximant_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: a level j approximant at radius rho exists exactly when dist(U^q, E) < rho^q, that is, lambda_j > lambda_0.'
+    - name: Singularity.Monomialization.not_isPowerApproximant_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6 of the handbook, used in Corollary 16.2.3(b): there is no level 0 approximant at radius dist(U, E).'
+    - name: Singularity.Monomialization.isOpenDiscWitness_X_pow_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.2.1 of the handbook, (a) implies (b) at any level: a level j approximant b gives the open disc witness Y^q - b of degree q = p^j.'
+    - name: Singularity.Monomialization.IsPowerApproximant.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(a) of the handbook: a level j approximant b gives the level j + 1 approximant b^p.'
+    - name: Singularity.Monomialization.levelZeroDependence_tfae
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.2.1 of the handbook, level-zero dependence: a level 1 approximant, an open disc witness of degree p, and an open disc witness of degree p m with p not dividing m are equivalent. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+    - name: Singularity.Monomialization.exists_isPowerApproximant_iff_isOpenDiscWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(a) of the handbook: a level j approximant exists exactly when an open disc witness of degree p^j exists. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+    - name: Singularity.Monomialization.setOf_isPowerApproximant_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: the levels of the power approximants are the p-adic valuations of the degrees of the open disc witnesses, so the least ones agree. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+    - name: Singularity.Monomialization.exists_isOpenDiscWitness_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: an open disc witness exists exactly when a power approximant exists at some level. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+    - name: Singularity.Monomialization.not_exists_isOpenDiscWitness_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(c) of the handbook: there is no open disc witness exactly when dist(U^q, E) = dist(U, E)^q for every q = p^j, that is, lambda_j = lambda_0 for every j. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
     - name: Singularity.Monomialization.rescaledRoot
       kind: definition
       status: proved
