@@ -426,16 +426,6 @@ noncomputable def IsMonomialValuation.valueGroupBasis [DecidableEq ι] {x : ι �
     (hV : IsMonomialValuation k V x) : Module.Basis ι ℤ (Additive V.ValueGroupˣ) :=
   (Pi.basisFun ℤ ι).map hV.valueGroupEquiv.toIntLinearEquiv
 
-theorem IsMonomialValuation.valueGroupBasis_apply [DecidableEq ι] {x : ι → K}
-    (hV : IsMonomialValuation k V x) (i : ι) :
-    hV.valueGroupBasis i =
-      Additive.ofMul (Units.mk0 (V.valuation (x i)) ((Valuation.ne_zero_iff _).mpr (hV.ne_zero i))) := by
-  rw [valueGroupBasis, Module.Basis.map_apply, Pi.basisFun_apply]
-  apply Additive.toMul.injective
-  ext
-  change V.valuation (laurentMonomial x (Pi.single i 1)) = V.valuation (x i)
-  rw [laurentMonomial_single]
-
 /-- **The residue field of a monomial valuation** (Volume 5, Lemma 2.1.2 of the handbook, part 2). Let `V` be a monomial valuation of `K = k(x_1, ..., x_n)` in the elements `x_i`. Then the map from `k` to the residue field of `V` is bijective. So the residue field is `k`.
 
 Let `z ∈ V` with `v(z) = 1`. Then `z (1 + G) = c x^a (1 + F)` with `v(F), v(G) < 1`, and `v(x^a) = 1`, so `a = 0`. Thus the residue of `z` is the residue of `c`. -/

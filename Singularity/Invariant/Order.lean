@@ -172,10 +172,6 @@ theorem le_ord_mul (f g : MvPolynomial σ R) : ord f + ord g ≤ ord (f * g) := 
   rw [ord, ord, ord, MvPolynomial.coe_mul]
   exact MvPowerSeries.le_order_mul
 
-theorem le_ord_pow (f : MvPolynomial σ R) (n : ℕ) : n • ord f ≤ ord (f ^ n) := by
-  rw [ord, ord, MvPolynomial.coe_pow]
-  exact MvPowerSeries.le_order_pow n
-
 /-- The order of a polynomial is not changed by the multiplication with a unit of `R`. -/
 theorem le_ord_smul (a : R) (f : MvPolynomial σ R) : ord f ≤ ord (a • f) := by
   rw [smul_eq_C_mul]
@@ -281,14 +277,6 @@ theorem idealOrd_pow [NoZeroDivisors R] [Nontrivial R] (I : Ideal (MvPolynomial 
     rw [pow_zero, Ideal.one_eq_top, zero_smul]
     exact le_antisymm ((idealOrd_le_ord (Submodule.mem_top (x := 1))).trans_eq ord_one) bot_le
   | succ n ih => rw [pow_succ, idealOrd_mul, ih, succ_nsmul]
-
-/-- The ideal of the variables has order `1`. -/
-theorem idealOrd_idealOfVars [Nontrivial R] [Nonempty σ] : idealOrd (idealOfVars σ R) = 1 := by
-  refine le_antisymm ?_ ?_
-  · obtain ⟨i⟩ := ‹Nonempty σ›
-    have hi : (X i : MvPolynomial σ R) ∈ idealOfVars σ R := Ideal.subset_span (Set.mem_range_self i)
-    exact (idealOrd_le_ord hi).trans_eq (ord_X i)
-  · exact le_idealOrd_iff.mpr (by rw [pow_one])
 
 /-! ### Changes of coordinates -/
 

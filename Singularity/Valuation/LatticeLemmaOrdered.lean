@@ -217,12 +217,6 @@ theorem kerProj_of_mem (hf : ∀ x : H, f x = x) {x : Γ} (hx : x ∈ H) : kerPr
   ext
   simp [coe_kerProj, hf ⟨x, hx⟩]
 
-theorem kerProj_coe (hf : ∀ x : H, f x = x) (w : LinearMap.ker f) : kerProj hf w = w := by
-  have h := w.2
-  rw [LinearMap.mem_ker] at h
-  ext
-  simp [coe_kerProj, h]
-
 theorem eq_zero_of_coe_mem (hf : ∀ x : H, f x = x) (w : LinearMap.ker f) (hw : (w : Γ) ∈ H) :
     w = 0 := by
   have h := w.2

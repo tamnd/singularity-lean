@@ -174,10 +174,6 @@ theorem visPL_add (s : G.M S) (ψ φ : G.PLFun S) :
 @[simp] theorem visPL_negate (s : G.M S) (ψ : G.PLFun S) : G.VisPL s (negate ψ) = G.VisPL s ψ := by
   simp only [VisPL, negate, inter_comm]
 
-theorem visPL_sub (s : G.M S) (ψ φ : G.PLFun S) :
-    G.VisPL s (sub ψ φ) = G.VisPL s ψ ∩ G.VisPL s φ := by
-  rw [sub, visPL_add, visPL_negate]
-
 @[simp] theorem visPL_smul (s : G.M S) (q : ℚ) (hq : 0 < q) (ψ : G.PLFun S) :
     G.VisPL s (smul q hq ψ) = G.VisPL s ψ := by
   simp only [VisPL, smul, G.vis_smul s q hq ψ.pos_mem, G.vis_smul s q hq ψ.neg_mem]
@@ -194,28 +190,9 @@ theorem visPL_sup (s : G.M S) (ψ φ : G.PLFun S) :
     rw [G.vis_add s ψ.neg_mem φ.neg_mem]
     exact ⟨h2, h4⟩
 
-theorem visPL_inf (s : G.M S) (ψ φ : G.PLFun S) :
-    G.VisPL s ψ ∩ G.VisPL s φ ⊆ G.VisPL s (PLFun.inf ψ φ) := by
-  intro z hz
-  rw [PLFun.inf, visPL_negate]
-  apply visPL_sup
-  rwa [visPL_negate, visPL_negate]
-
 theorem val_subset_visPL_const (s : G.M S) (q : ℚ) : G.Val s ⊆ G.VisPL s (const q) :=
   fun _ hz => ⟨G.val_subset_const s _ (min_le_right _ _) hz,
     G.val_subset_const s _ (min_le_right _ _) hz⟩
-
-theorem val_subset_visPL_coord (s : G.M S) {v : Var} (hv : v ∈ S) :
-    G.Val s ⊆ G.VisPL s (PLFun.coord v hv) :=
-  fun _ hz => ⟨G.val_subset_coord s hv hz, hz⟩
-
-theorem visPL_subset_val (s : G.M S) (ψ : G.PLFun S) : G.VisPL s ψ ⊆ G.Val s :=
-  fun _ hz => G.vis_subset_val s ψ.pos_mem hz.1
-
-theorem visPL_ofLog (s : G.M S) (f : G.L S → ℝ) (hf : f ∈ G.Φ S) :
-    G.VisPL s (ofLog f hf) = G.Vis s f := by
-  ext z
-  exact ⟨fun h => h.1, fun h => ⟨h, G.vis_subset_val s hf h⟩⟩
 
 /-- The log function `λ' = λ + ψ⁺ + ψ⁻` of Section 10.4. -/
 def weight (lam : G.L S → ℝ) (ψ : G.PLFun S) : G.L S → ℝ :=
@@ -244,11 +221,6 @@ theorem interior_visPL (s : G.M S) (ψ : G.PLFun S) :
 theorem visPL_of_mt (s t : G.M S) (ψ : G.PLFun S) :
     G.Mt s t ∩ G.VisPL t ψ ⊆ G.VisPL s ψ :=
   fun _ hz => ⟨G.vis_of_mt s t ψ.pos_mem ⟨hz.1, hz.2.1⟩, G.vis_of_mt s t ψ.neg_mem ⟨hz.1, hz.2.2⟩⟩
-
-theorem interior_visPL_of_mt (s t : G.M S) (ψ : G.PLFun S) :
-    interior (G.Mt s t) ∩ interior (G.VisPL t ψ) ⊆ interior (G.VisPL s ψ) := by
-  rw [← interior_inter]
-  exact interior_mono (visPL_of_mt s t ψ)
 
 namespace PLFun
 

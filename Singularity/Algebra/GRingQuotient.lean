@@ -288,11 +288,6 @@ noncomputable def adicCompletionQuotientRingEquiv :
   (Ideal.quotEquivOfEq (ker_adicCompletionRingHom_quotient I J).symm).trans
     (RingHom.quotientKerEquivOfSurjective (adicCompletionRingHom_quotient_surjective I J))
 
-theorem adicCompletionQuotientRingEquiv_mk (x : AdicCompletion I R) :
-    adicCompletionQuotientRingEquiv I J (Ideal.Quotient.mk _ x) =
-      adicCompletionRingHom I (I.map (Ideal.Quotient.mk J)) (Ideal.Quotient.mk J) le_rfl x :=
-  rfl
-
 /-- The isomorphism `R̂ ⧸ J R̂ ≃ (R ⧸ J)^` commutes with the maps from `R`. -/
 theorem adicCompletionQuotientRingEquiv_algebraMap (r : R) :
     adicCompletionQuotientRingEquiv I J

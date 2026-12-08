@@ -68,18 +68,4 @@ theorem IsPseudoCauchy.valEventuallyConst_or_eventually_strictAnti (ha : IsPseud
   · exact Or.inl ⟨c, hev.mono fun n hn => by rw [hn, pow_zero, mul_one]⟩
   · exact Or.inr ⟨_, strictAnti_const_mul_pow ha.gap_strictAnti hc (by omega), hev⟩
 
-/-- A pseudo Cauchy sequence is of algebraic type if and only if some polynomial has an eventually strictly decreasing value along it. -/
-theorem IsPseudoCauchy.isAlgebraicType_iff (ha : IsPseudoCauchy v a) :
-    IsAlgebraicType v a ↔
-      ∃ f : K[X], ∃ δ : ι → Γ₀, StrictAnti δ ∧ ∀ᶠ n in atTop, v (f.eval (a n)) = δ n := by
-  constructor
-  · intro h
-    unfold IsAlgebraicType IsTranscendentalType at h
-    push Not at h
-    obtain ⟨f, hf⟩ := h
-    exact ⟨f, (ha.valEventuallyConst_or_eventually_strictAnti f).resolve_left hf⟩
-  · rintro ⟨f, δ, hδ, hev⟩ ht
-    obtain ⟨c, hc⟩ := ht f
-    exact not_eventually_eq_of_strictAnti hδ c ((hev.and hc).mono fun n hn => hn.1.symm.trans hn.2)
-
 end Singularity.Kaplansky

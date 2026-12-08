@@ -85,9 +85,6 @@ noncomputable def frobeniusToPowSubalgebra (e : ℕ) :
   (iterateFrobenius (MvPowerSeries σ K) p e).codRestrict (powSubalgebra σ K (p ^ e))
     fun f => by rw [iterateFrobenius_def]; exact pow_mem_powSubalgebra p e f
 
-theorem frobeniusToPowSubalgebra_apply (e : ℕ) (f : MvPowerSeries σ K) :
-    (frobeniusToPowSubalgebra σ K p e f : MvPowerSeries σ K) = f ^ p ^ e := rfl
-
 /-- When `K` is perfect, the `e`-th power of the Frobenius is an isomorphism from `K[[x_1, ..., x_n]]` onto `K[[x_1^q, ..., x_n^q]]`. -/
 theorem bijective_frobeniusToPowSubalgebra [PerfectRing K p] (e : ℕ) :
     Function.Bijective (frobeniusToPowSubalgebra σ K p e) := by

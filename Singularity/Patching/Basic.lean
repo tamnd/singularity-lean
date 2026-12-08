@@ -41,23 +41,7 @@ example (s : G.M ∅) : G.M (cubeVars 0) := s
 
 example (K : Set (G.L ∅)) : Set (G.L (cubeVars 0)) := K
 
-theorem vis_subset_val' (s : G.M S) {f : G.L S → ℝ} (hf : f ∈ G.Φ S) : G.Vis s f ⊆ G.Val s :=
-  G.vis_subset_val s hf
-
-theorem val_subset_logFn' (s : G.M S) : G.Val s ⊆ G.Vis s (G.logFn s) :=
-  G.val_subset_logFn s
-
-theorem val_subset_neg_one' (s : G.M S) : G.Val s ⊆ G.Vis s (fun _ => -1) :=
-  G.val_subset_neg_one s
-
-theorem val_subset_coord' (s : G.M S) {v : Var} (hv : v ∈ S) : G.Val s ⊆ G.Vis s (G.coord S v) :=
-  G.val_subset_coord s hv
-
 theorem zero_mem' : (fun _ => (0 : ℝ)) ∈ G.Φ S := G.zero_mem S
-
-theorem comp_mem' (h : S ⊆ T) {f : G.L S → ℝ} (hf : f ∈ G.Φ S) :
-    (fun z => f (G.proj h z)) ∈ G.Φ T :=
-  G.comp_mem h hf
 
 /-- `Mt(s, s) = Val(s)`. -/
 theorem mt_self (s : G.M S) : G.Mt s s = G.Val s := by
@@ -88,9 +72,6 @@ theorem vis_of_mt (s t : G.M S) {f : G.L S → ℝ} (hf : f ∈ G.Φ S) :
 theorem mem_mt_trans {r s t : G.M S} {z : G.L S} (h₁ : z ∈ G.Mt r s) (h₂ : z ∈ G.Mt s t) :
     z ∈ G.Mt r t :=
   G.mt_trans r s t ⟨h₁, h₂⟩
-
-theorem mem_mt_symm {s t : G.M S} {z : G.L S} (h : z ∈ G.Mt s t) : z ∈ G.Mt t s := by
-  rwa [mt_comm]
 
 theorem interior_mt_trans (r s t : G.M S) :
     interior (G.Mt r s) ∩ interior (G.Mt s t) ⊆ interior (G.Mt r t) := by
@@ -154,10 +135,6 @@ theorem preimage_mt_subset (h : S ⊆ T) (s t : G.M S) :
   · rw [logFn_res']
     exact G.vis_res h t (G.logFn_mem s) h2
 
-theorem preimage_interior_subset {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {p : X → Y} (hp : Continuous p) (A : Set Y) : p ⁻¹' interior A ⊆ interior (p ⁻¹' A) :=
-  preimage_interior_subset_interior_preimage hp
-
 /-- A nonpositive rational constant is a log function. -/
 theorem const_mem (c : ℚ) (hc : c ≤ 0) : (fun _ => (c : ℝ)) ∈ G.Φ S := by
   rcases hc.lt_or_eq with hc | hc
@@ -183,11 +160,6 @@ theorem val_subset_const (s : G.M S) (c : ℚ) (hc : c ≤ 0) :
     intro z hz
     simpa [Val] using hz
 
-theorem val_eq_vis_zero (s : G.M S) : G.Val s = G.Vis s (fun _ => 0) := rfl
-
-theorem continuous_logFn (s : G.M S) : Continuous (G.logFn s) :=
-  G.continuous_of_mem (G.logFn_mem s)
-
 theorem continuous_coord {v : Var} (hv : v ∈ S) : Continuous (G.coord S v) :=
   G.continuous_of_mem (G.coord_mem hv)
 
@@ -197,10 +169,6 @@ theorem continuous_base : Continuous (G.base : G.L S → G.L ∅) :=
 theorem base_proj (h : S ⊆ T) (z : G.L T) : G.base (G.proj h z) = G.base z := by
   unfold base
   rw [G.proj_proj]
-
-theorem proj_proj' {R : Finset Var} (h₁ : R ⊆ S) (h₂ : S ⊆ T) (h₃ : R ⊆ T) (z : G.L T) :
-    G.proj h₁ (G.proj h₂ z) = G.proj h₃ z :=
-  G.proj_proj h₁ h₂ z
 
 /-- The sum of two log functions is a log function, in the form with an explicit sum. -/
 theorem add_mem' {f g : G.L S → ℝ} (hf : f ∈ G.Φ S) (hg : g ∈ G.Φ S) :

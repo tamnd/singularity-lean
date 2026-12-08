@@ -68,11 +68,6 @@ noncomputable def coeffDerivation (D : Derivation ℤ k k) :
       | add g g' hg hg' => rw [mul_add, map_add, hg, hg', map_add]; ring
     | add f f' hf hf' => rw [add_mul, map_add, hf, hf', map_add]; ring
 
-/-- The coefficients of `coeffDerivation D f` are the values of `D` on the coefficients of `f`. -/
-theorem coeff_coeffDerivation (D : Derivation ℤ k k) (f : MvPolynomial σ k) (u : σ →₀ ℕ) :
-    (coeffDerivation D f).coeff u = D (f.coeff u) :=
-  rfl
-
 /-- `coeffDerivation D (c T^u) = D(c) T^u`. -/
 theorem coeffDerivation_monomial (D : Derivation ℤ k k) (u : σ →₀ ℕ) (a : k) :
     coeffDerivation D (monomial u a) = monomial u (D a) :=

@@ -27,9 +27,10 @@ namespace Singularity
 
 variable {W : Scheme.{u}}
 
-/-- The pullback of the zero ideal sheaf is zero. -/
+/-- The pullback of the zero ideal sheaf is zero. This is `Scheme.IdealSheafData.comap_bot` of
+Mathlib. -/
 theorem comap_bot_eq {X Y : Scheme.{u}} (f : X ⟶ Y) : (⊥ : Y.IdealSheafData).comap f = ⊥ :=
-  (map_gc f).l_bot
+  Scheme.IdealSheafData.comap_bot (f := f)
 
 /-- The pullback of an ideal sheaf to its own closed subscheme is zero. -/
 theorem comap_subschemeι {X : Scheme.{u}} (T : X.IdealSheafData) : T.comap T.subschemeι = ⊥ :=

@@ -39,10 +39,6 @@ open PLFun
 def sliceSet (h : S ⊆ T) (V : Finset Var) (g : Var → G.L S → ℝ) (w : G.L S) : Set (G.L T) :=
   {z | G.proj h z = w ∧ ∀ y ∈ V, G.coord T y z = g y w}
 
-theorem mem_sliceSet {h : S ⊆ T} {V : Finset Var} {g : Var → G.L S → ℝ} {w : G.L S}
-    {z : G.L T} : z ∈ G.sliceSet h V g w ↔ G.proj h z = w ∧ ∀ y ∈ V, G.coord T y z = g y w :=
-  Iff.rfl
-
 /-- Two models with the same log function match where both are valid. -/
 theorem mem_mt_of_logFn_eq {s t : G.M S} (e : G.logFn s = G.logFn t) {z : G.L S}
     (hs : z ∈ G.Val s) (ht : z ∈ G.Val t) : z ∈ G.Mt s t := by

@@ -307,17 +307,6 @@ theorem algebraMap_frobeniusAdjoinEquiv {s : F} {y : L} (hy : y ^ p = algebraMap
     algebraMap F L (frobeniusAdjoinEquiv hy hgen u) = u ^ p :=
   algebraMap_frobeniusToBase _ u
 
-/-- **A `p`-th root outside `F`.** If `y ^ p = s`, then `s` is not a `p`-th power in `F` if and only if `y` is not in `F`. -/
-theorem forall_pow_ne_iff {s : F} {y : L} (hy : y ^ p = algebraMap F L s) :
-    (∀ b : F, b ^ p ≠ s) ↔ y ∉ Set.range (algebraMap F L) := by
-  have : CharP L p := charP_of_algebra (F := F)
-  constructor
-  · rintro hs ⟨b, rfl⟩
-    exact hs b ((algebraMap F L).injective (by rw [map_pow, hy]))
-  · intro hy' b hb
-    refine hy' ⟨b, frobenius_inj L p ?_⟩
-    rw [frobenius_def, frobenius_def, ← map_pow, hb, hy]
-
 /-- **The values under the Frobenius map.** If the valuation `w` of `L` extends `v`, then `v (u ^ p) = w u ^ p`, where `u ^ p` is seen in `F`. -/
 theorem valuation_frobeniusToBase {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation F Γ₀} {w : Valuation L Γ₀} (hw : ∀ a, w (algebraMap F L a) = v a)

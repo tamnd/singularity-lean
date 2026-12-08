@@ -112,10 +112,6 @@ theorem mem_interior_mt_res (h : S ⊆ T) {s t : G.M S} {z : G.L T}
     (hz : G.proj h z ∈ interior (G.Mt s t)) : z ∈ interior (G.Mt (G.res h s) (G.res h t)) :=
   mem_interior_of_proj h (preimage_mt_subset h s t) hz
 
-theorem mem_interior_val_res (h : S ⊆ T) {s : G.M S} {z : G.L T}
-    (hz : G.proj h z ∈ interior (G.Val s)) : z ∈ interior (G.Val (G.res h s)) :=
-  mem_interior_of_proj h (fun _ hz' => val_res hz') hz
-
 /-- Proposition 10.4.2: P1, P2 and `Sph(i, k + 1)` imply `Hyp(i, k)`. -/
 theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
     (hS : G.SphereFilling i (k + 1)) : G.HypersurfaceJoin i k := by

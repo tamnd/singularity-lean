@@ -158,12 +158,6 @@ theorem boxBoundary_mono {i : ℕ} {K K' : Set (G.L ∅)} (h : K ⊆ K') (B : Bo
     G.boxBoundary i K B ⊆ G.boxBoundary i K' B :=
   fun _ hz => ⟨boxSet_mono h B hz.1, hz.2⟩
 
-theorem boxSet_inter (i : ℕ) (K K' : Set (G.L ∅)) (B : Box) :
-    G.boxSet i (K ∩ K') B = G.boxSet i K B ∩ G.base ⁻¹' K' := by
-  ext z
-  simp only [boxSet, mem_inter_iff, mem_ofPred_eq, mem_preimage]
-  tauto
-
 theorem isClosed_boxBoundary (i : ℕ) {K : Set (G.L ∅)} (hK : IsClosed K) (B : Box) :
     IsClosed (G.boxBoundary i K B) := by
   have e : G.boxBoundary i K B = G.boxSet i K B ∩

@@ -277,15 +277,8 @@ lemma crd_toReal (hs : LinearIndepOn ℝ toReal (s : Set (Fin r → ℤ))) (w : 
   rw [crd, coord, dif_pos hs]
   exact (exists_coord hs w).choose_spec w' hw'
 
-lemma crd_toReal_int (s : Finset (Fin r → ℤ)) (w y : Fin r → ℤ) :
-    crd s w (toReal y) = ((coord s w ⬝ᵥ toRat y : ℚ) : ℝ) :=
-  ratToReal_dotProduct_toReal _ _
-
 lemma crd_add (w : Fin r → ℤ) (p p' : Fin r → ℝ) : crd s w (p + p') = crd s w p + crd s w p' :=
   dotProduct_add _ _ _
-
-lemma crd_sub (w : Fin r → ℤ) (p p' : Fin r → ℝ) : crd s w (p - p') = crd s w p - crd s w p' :=
-  dotProduct_sub _ _ _
 
 lemma crd_smul (w : Fin r → ℤ) (a : ℝ) (p : Fin r → ℝ) : crd s w (a • p) = a * crd s w p := by
   rw [crd, crd, dotProduct_smul, smul_eq_mul]

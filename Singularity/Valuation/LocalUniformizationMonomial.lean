@@ -141,8 +141,6 @@ def subalgebra : Subalgebra k K :=
       rw [IsScalarTower.algebraMap_apply k V K]
       exact (algebraMap k V c).2 }
 
-theorem mem_subalgebra {z : K} : z ∈ subalgebra k V ↔ z ∈ V := Iff.rfl
-
 /-- **Leading terms.** Let `y_1, ..., y_n` be nonzero elements of `K` whose values are linearly independent over `ℤ`, and let `f` be a nonzero polynomial over `k`. Then `f(y) = c y^α (1 + F)`, where `c ≠ 0`, and `F` is a combination of Laurent monomials `y^a` with `a` in a finite set `D` and `v(y^a) < 1`. In particular `v(F) < 1`. -/
 theorem exists_leadingTerm {y : ι → K} (hy : ∀ i, y i ≠ 0)
     (hind : ∀ a : ι → ℤ, V.valuation (laurentMonomial y a) = 1 → a = 0)

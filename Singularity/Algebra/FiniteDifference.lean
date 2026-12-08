@@ -183,11 +183,6 @@ theorem isEventuallyPolynomial_of_eventually_zero {f : ℕ → ℤ} {d : ℕ}
   ⟨0, by rw [degree_zero]; exact WithBot.bot_lt_coe d,
     h.mono fun n h => by rw [h, eval_zero, Int.cast_zero]⟩
 
-/-- A constant function is eventually polynomial of degree less than `1`. -/
-theorem isEventuallyPolynomial_const (c : ℤ) : IsEventuallyPolynomial (fun _ => c) 1 :=
-  ⟨C (c : ℚ), lt_of_le_of_lt (degree_C_le) (by exact_mod_cast Nat.zero_lt_one),
-    Eventually.of_forall fun _ => by rw [eval_C]⟩
-
 /-- The sum of two eventually polynomial functions is eventually polynomial. -/
 theorem IsEventuallyPolynomial.add {f g : ℕ → ℤ} {d : ℕ} (hf : IsEventuallyPolynomial f d)
     (hg : IsEventuallyPolynomial g d) : IsEventuallyPolynomial (f + g) d := by
