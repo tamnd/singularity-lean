@@ -3186,6 +3186,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. If the integral closure of a domain A in its fraction field is a finite A-module, then A_g is integrally closed for some nonzero g. Used for Theorem 6.2.4.'
+    - name: Singularity.Algebra.isIntegral_of_pow_add_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. A root of a monic equation with coefficients in R is integral over R.'
+    - name: Singularity.Algebra.isIntegral_of_mem_reesAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. An element of the Rees algebra A[It] is integral over it.'
+    - name: Singularity.Algebra.integralClosurePow
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The integral closure of I^n: the elements a with a t^n integral over the Rees algebra A[It].'
+    - name: Singularity.Algebra.mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Membership in the integral closure of I^n.'
+    - name: Singularity.Algebra.pow_le_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. I^n lies in its integral closure.'
+    - name: Singularity.Algebra.le_integralClosurePow_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. I lies in its integral closure.'
+    - name: Singularity.Algebra.integralClosurePow_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The integral closure of I^0 is the unit ideal.'
+    - name: Singularity.Algebra.mul_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (d): products of elements integral over I^m and I^n are integral over I^(m+n).'
+    - name: Singularity.Algebra.integralClosurePow_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (d): the product of the closures of I^m and I^n lies in the closure of I^(m+n).'
+    - name: Singularity.Algebra.pow_le_integralClosurePow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. If L lies in the closure of I^d, then L^k lies in the closure of I^(dk).'
+    - name: Singularity.Algebra.exists_eq_zero_of_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. An element integral over I^n satisfies an equation a^N + c_(N-1) a^(N-1) + ... + c_0 = 0 with c_j in I^(n(N-j)).'
+    - name: Singularity.Algebra.mem_integralClosurePow_of_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (b): a root of an equation whose coefficients c_j are integral over I^(n(N-j)) is integral over I^n.'
+    - name: Singularity.Algebra.integralClosurePow_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (b): if L lies in the closure of I^d, then the closure of L^k lies in the closure of I^(dk).'
+    - name: Singularity.Algebra.integralClosurePow_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The closure of (I^d)^k is the closure of I^(dk).'
+    - name: Singularity.Algebra.integralClosurePow_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The integral closure of I^n is monotone in I.'
+    - name: Singularity.Algebra.map_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (e): a ring map carries elements integral over I^n to elements integral over the extended ideal to the power n.'
+    - name: Singularity.Algebra.map_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (e): the integral closure of I^n commutes with localization.'
+    - name: Singularity.Algebra.integralClosurePow_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (g): in an integrally closed domain the integral closure of (h)^n is (h^n) for nonzero h.'
+    - name: Singularity.Algebra.pow_eq_span_singleton_of_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (g): in a local domain, if I^d lies in (h) for a nonzero h integral over I^d, then I^d = (h).'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
