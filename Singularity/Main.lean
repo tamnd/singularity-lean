@@ -173,6 +173,7 @@ import Singularity.Charts.GaussExtension
 import Singularity.Charts.GaussTower
 import Singularity.Charts.Stable
 import Singularity.Charts.GaussFlow
+import Singularity.Charts.Rescaled
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
