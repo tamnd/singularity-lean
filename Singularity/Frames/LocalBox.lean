@@ -52,7 +52,7 @@ variable {S T : Finset Patching.Var}
 theorem Restricts.eq_restrictMap {C' : A.CubeFrame T} {C : A.CubeFrame S}
     {q : C'.frame.X ⟶ C.frame.X} (hq : C'.Restricts C q) (h : S ⊆ T) :
     q = restrictMap C' C h := by
-  obtain ⟨-, hp, hc, -⟩ := hq
+  obtain ⟨_, hp, hc, -⟩ := hq
   exact C.hom_ext (by rw [hp, restrictMap, lift_proj]) fun v => by
     rw [hc, restrictMap, lift_appTop_coord]
 
@@ -71,15 +71,18 @@ variable {p : ℕ} (G : A.FrameSystem p)
 theorem cubeLink_liesOver {S : Finset Patching.Var} (z : G.sys.L S) :
     (G.cubeLink S z).1.toBethPoint.LiesOver (G.cube S).proj
       (G.link (G.sys.base z)).toBethPoint := by
-  have h := (G.cubeLink_proj (Finset.empty_subset S) z).comp (G.link_proj _)
+  have h₁ := G.cubeLink_proj (Finset.empty_subset S) z
+  have h₂ : (G.cubeLink ∅ (G.sys.proj (Finset.empty_subset S) z)).1.toBethPoint.LiesOver
+      (G.cube ∅).proj (G.link (G.sys.base z)).toBethPoint :=
+    G.link_proj _
   obtain ⟨-, hp, -⟩ := G.restricts_cubeMap (Finset.empty_subset S)
-  rw [hp] at h
-  exact h
+  rw [h₂.eq_comap, h₁.eq_comap, ← BethPoint.comap_comp, hp]
+  exact BethPoint.liesOver_comap _ _
 
 /-- The value of `ℓ_v` at a point of `L_S` is the value of `log |t_v|` on the cube of `A_S`. -/
 theorem logCoordOf_cubeLink {S : Finset Patching.Var} (z : G.sys.L S) {v : Patching.Var}
     (hv : v ∈ S) : (G.cube S).logCoordOf v (G.cubeLink S z).1 = G.sys.coord S v z := by
-  rw [CubeFrame.logCoordOf, dif_pos hv, G.coord_eq hv]
+  rw [CubeFrame.logCoordOf, dite_eq_left hv, G.coord_eq hv]
 
 /-- A point of `L_S` whose point in the cube of `A_S` lies over the level fibre of the image of `z₀` in the link has its base point in the level fibre of `z₀`. -/
 theorem base_mem_levelFibre_of_liesOver {S : Finset Patching.Var} {z₀ : G.sys.L ∅}
@@ -90,7 +93,6 @@ theorem base_mem_levelFibre_of_liesOver {S : Finset Patching.Var} {z₀ : G.sys.
   refine fun f hf => ?_
   obtain ⟨q, J, -, hJ, rfl⟩ := (G.mem_Φ_iff f).mp hf
   have h₁ : (G.link (G.sys.base z)).idealNorm J = w.idealNorm J := by
-    change BethPoint.idealNorm _ J = BethPoint.idealNorm _ J
     rw [he]
   change (q : ℝ) * Real.log _ = (q : ℝ) * Real.log _
   rw [h₁, hw J hJ]
@@ -137,7 +139,7 @@ theorem interior_controlsAt {i : ℕ} {z₀ : G.sys.L ∅} (Ξ : G.sys.M (Patchi
     · have hpos := (Real.exp_pos _).trans_le (hz ⟨_, hv⟩)
       have h₁ := (hQ _ hzQ ⟨l, Patching.cube_mem_cubeVars.1 hv⟩).1
       change -1 < (G.cube (Patching.cubeVars i)).logCoordOf (Patching.Var.cube l) _ at h₁
-      rw [CubeFrame.logCoordOf, dif_pos hv, CubeFrame.logCoord] at h₁
+      rw [CubeFrame.logCoordOf, dite_eq_left hv, CubeFrame.logCoord] at h₁
       rw [← Real.exp_log hpos]
       exact Real.exp_lt_exp.2 (by simpa [Patching.Var.bound] using h₁)
     · simp [Patching.cubeVars] at hv
@@ -154,7 +156,7 @@ theorem interior_controlsAt {i : ℕ} {z₀ : G.sys.L ∅} (Ξ : G.sys.M (Patchi
       rw [← hOO']
       exact hz'.1
     have h₂ := hOsub (Set.mem_preimage.1 h₃)
-    rw [Set.mem_setOf_eq, Homeomorph.apply_symm_apply] at h₂
+    rw [Set.mem_ofPred_eq, Homeomorph.apply_symm_apply] at h₂
     exact ⟨hc, h₂⟩
   · have h₂ : G.cubeLink _ y ∈ Subtype.val ⁻¹' O' := by
       rw [hOO', Set.mem_preimage, Homeomorph.symm_apply_apply]
@@ -180,7 +182,7 @@ theorem localBoxAt {z₀ : G.sys.L ∅} (hR : A.ChartsOverBoxesAt p (G.link z₀
   have hlog : ∀ v (hv : v ∈ Patching.cubeVars i ∪ U),
       C'.logCoordOf v (CubeFrame.restrictLink hφ (G.cubeLink _ z).1) = G.sys.coord _ v z :=
     fun v hv => by
-      rw [CubeFrame.logCoordOf, dif_pos hv, CubeFrame.logCoord_restrictLink hφ]
+      rw [CubeFrame.logCoordOf, dite_eq_left hv, CubeFrame.logCoord_restrictLink hφ]
       exact (G.coord_eq hv z).symm
   have hover :
       C'.IsOver (A.levelFibre (G.link z₀)) (CubeFrame.restrictLink hφ (G.cubeLink _ z).1) := by
@@ -194,7 +196,7 @@ theorem localBoxAt {z₀ : G.sys.L ∅} (hR : A.ChartsOverBoxesAt p (G.link z₀
       rw [hlog _ (hsub (Patching.cube_mem_cubeVars.2 hl))]
       exact hzB l hl)
   refine ⟨?_, fun hzQ => ?_⟩
-  · rw [G.vis_base_eq sW r hr hJ, Set.mem_setOf_eq, hsW]
+  · rw [G.vis_base_eq sW r hr hJ, Set.mem_ofPred_eq, hsW]
     exact (CubeFrame.controlsAt_restrictLink_iff hφ (stalkIdeal_comap W _)
       (fun y => by rw [stalkIdeal_comap, ← hφp, pullbackIdealAt_comp_eq hJ']) _).1 hctl
   · have hmap : G.cubeMap hsub = (CubeFrame.cubeIso (G.cube _) C').hom ≫ q' := by
