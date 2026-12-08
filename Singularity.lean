@@ -202,6 +202,7 @@ import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupExists
 import Singularity.Scheme.NormalizedBlowupIso
 import Singularity.Scheme.NowhereDenseImage
+import Singularity.Scheme.ValuationPullback
 import Singularity.Scheme.Normalization
 import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupGeneric
