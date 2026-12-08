@@ -15,20 +15,20 @@ import Singularity.Surface.Blowup.UniversalGlue
 /-!
 # Steps 1 to 5 of the proof of Theorem 12.3.1 over the components
 
-This file proves Theorem 12.3.1 of Volume 10 (`OneBlowupMonomialInDim`) over a field `k` from global property (R) of the trivial frames, Kato's results `KatoChartNear` and `KatoBoundarySections`, Step 2 of the proof of Theorem 9.1.4 (`LogPBasisAt p`) and the two cited results `DominatingDVR` (Appendix A) and `ToricResolutionOfLogRegular` (A.3.4).
+This file proves Theorem 12.3.1 of Volume 10 (`OneBlowupMonomialInDim`) over a field `k` from global property (R) of the trivial frames, Kato's results `KatoChartNear`, `KatoBoundarySections` and `KatoLogRefinement`, Step 2 of the proof of Theorem 9.1.4 (`LogPBasisAt p`), Lemma 9.1.6(3) (`TaylorCoeffBoundaryGenerated p`) and the two cited results `DominatingDVR` (Appendix A) and `ToricResolutionOfLogRegular` (A.3.4).
 
-The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety of dimension at most `n`, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`GlobalRTrivialInDim.exists_oneNormalizedBlowup`), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof.
+The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety of dimension at most `n`, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`exists_regular_model` and `IsNormalizedBlowup.exists_oneNormalizedBlowup`), which factors as in Theorem 12.3.1(3), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof.
 
 ## Main definitions
 
-* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p` that the library does not prove: `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections` for Proposition 9.3.5(1), `DominatingDVR` and `ToricResolutionOfLogRegular`.
+* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p` that the library does not prove: `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections` for Proposition 9.3.5(1), `KatoLogRefinement` and `TaylorCoeffBoundaryGenerated` for Step 3, `DominatingDVR` and `ToricResolutionOfLogRegular`.
 
 ## Main results
 
 * `Singularity.exists_comap_eq_of_isOpenImmersion`: ideal sheaves on finitely many disjoint open and closed pieces glue.
 * `Singularity.isInvertibleInverseImage_of_cover`: invertibility of an inverse image is local on the source.
 * `Singularity.IsBlowup.isBlowupOver_comp`: the blowup of an open subscheme is the blowup over that open set.
-* `Singularity.GlobalRTrivialInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 5 of the proof of Theorem 12.3.1 on one component, with the scheme form of Lemma 12.2.2.
+* `Singularity.GlobalRTrivialInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 5 of the proof of Theorem 12.3.1 on one component, with the scheme form of Lemma 12.2.2 and the factorization of Theorem 12.3.1(3).
 * `Singularity.GlobalRTrivialInDim.exists_isBlowup_component`: the same on a component of the normalization of a variety.
 * `Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim`: Theorem 12.3.1 over `k`.
 * `Singularity.OneBlowup.OneBlowupInputs.oneBlowupMonomialInDim`: Theorem 12.3.1 over an F-finite field `k` from `OneBlowupInputs`.
@@ -109,12 +109,13 @@ theorem IsBlowup.isBlowupOver_comp {V W : Scheme.{u}} {D : T.IdealSheafData} (ι
 
 end Glue
 
-/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, with the scheme form of Lemma 12.2.2. Let `Y` be a normal integral variety over `k` of dimension at most `n` (a component of the normalization), `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`), and `𝒥` an ideal sheaf with support in that of `D`. Let `k` be F-finite of characteristic `p`, and assume that the trivial frames in dimension `n` have global property (R), Kato's results `KatoChartNear` and `KatoBoundarySections`, and Step 2 of the proof of Theorem 9.1.4 (`LogPBasisAt p`). Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse images of `D` and `𝒥` on `W` are invertible.
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, with the scheme form of Lemma 12.2.2 and the factorization of Theorem 12.3.1(3). Let `Y` be a normal integral variety over `k` of dimension at most `n` (a component of the normalization), `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`), and `𝒥` an ideal sheaf with support in that of `D`. Let `k` be F-finite of characteristic `p`, and assume that the trivial frames in dimension `n` have global property (R), and the inputs of `exists_regular_model`. Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse images of `D` and `𝒥` on `W` are invertible. Moreover `h = g' ≫ ρ ≫ g₀ ≫ p₁`, where `p₁ : X₁ ⟶ Y` is the normalized blowup along `D`, `g₀` the one along an admissible ideal `I` on `X₁` with `I ▷_w 𝒥 𝒪_{X₁}` at every point of the link, and `ρ` and `g'` normalized blowups along ideals generated by boundary sections.
 
-The normalized blowup `p₁ : X₁ ⟶ Y` along `D` is Step 1 (`exists_normalizedBlowup_model`). Global property (R) gives an ideal `I` that controls `𝒥 𝒪_{X₁}` along the link (Step 2), Step 3 (`OneBlowup.exists_step_isInvertibleInverseImage`) gives the step `I₁`, and Steps 4 and 5 (`GlobalRTrivialInDim.exists_oneNormalizedBlowup`) give `g : W ⟶ X₁` such that `g ≫ p₁` is the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), this is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
-theorem GlobalRTrivialInDim.exists_isBlowup_of_isIntegral {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
-    [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
+The normalized blowup `p₁` is Step 1 (`exists_normalizedBlowup_model`). Global property (R) gives `I` (Step 2), Steps 2 to 4 (`exists_regular_model`) give `g₀`, `ρ` and `g'`, and Step 5 (`IsNormalizedBlowup.exists_oneNormalizedBlowup`) makes `h` the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), this is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
+theorem GlobalRTrivialInDim.exists_isBlowup_of_isIntegral {p n : ℕ} [Fact p.Prime] {k : Type u}
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
     (hCN : KatoChartNear.{u} p) (hP : LogPBasisAt.{u} p) (hKS : KatoBoundarySections.{u})
+    (hKR : KatoLogRefinement.{u}) (hTc : TaylorCoeffBoundaryGenerated.{u} p)
     (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) (Y : Scheme.{u})
     (f : Y ⟶ Spec (.of k)) [IsVariety Y f] [IsIntegral Y]
     (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)) (hdim : topologicalKrullDim Y ≤ n)
@@ -124,33 +125,50 @@ theorem GlobalRTrivialInDim.exists_isBlowup_of_isIntegral {p n : ℕ} [Fact p.Pr
     ∃ (W : Scheme.{u}) (h : W ⟶ Y) (L : Y.IdealSheafData), IsBlowup h L ∧
       (L.support : Set Y) ⊆ D.support ∧ IsRegularScheme W ∧
       (∃ E : W.IdealSheafData, (E.support : Set W) = h.base ⁻¹' D.support ∧ IsSncDivisor E) ∧
-      IsInvertibleInverseImage h D ∧ IsInvertibleInverseImage h 𝒥 := by
+      IsInvertibleInverseImage h D ∧ IsInvertibleInverseImage h 𝒥 ∧
+      ∃ (X₁ Z₀ Y₁ : Scheme.{u}) (p₁ : X₁ ⟶ Y) (g₀ : Z₀ ⟶ X₁) (ρ : Y₁ ⟶ Z₀) (g' : W ⟶ Y₁)
+        (I : X₁.IdealSheafData) (T : Z₀.IdealSheafData) (I' : Y₁.IdealSheafData),
+        h = g' ≫ ρ ≫ g₀ ≫ p₁ ∧ IsNormalizedBlowup p₁ D ∧ IsNormalizedBlowup g₀ I ∧
+        IsAdmissible (D.comap p₁) I ∧
+        (∀ w : LinkPoint X₁ (D.comap p₁),
+          ControlsAt p (D.comap p₁) I (𝒥.comap p₁) w.toBethPoint) ∧
+        IsNormalizedBlowup ρ T ∧ IsGeneratedByBoundarySections ((D.comap p₁).comap g₀) T ∧
+        IsNormalizedBlowup g' I' ∧
+        IsGeneratedByBoundarySections ((D.comap p₁).comap (ρ ≫ g₀)) I' := by
   have : IsNoetherian Y := isNoetherian_of_isVariety f
   have := IsVariety.finiteType (f := f)
   obtain ⟨X₁, p₁, hp₁, hπ₁, _, _, hX₁, hdim₁, hreg₁⟩ :=
     exists_normalizedBlowup_model f hY hDn hreg
   have : IsNoetherian X₁ := isNoetherian_of_isVariety (p₁ ≫ f)
-  have := IsVariety.finiteType (f := p₁ ≫ f)
   have hJ : IsAdmissible (D.comap p₁) (𝒥.comap p₁) := fun y hy =>
     (mem_support_comap p₁ D y).2 (h𝒥 ((mem_support_comap p₁ 𝒥 y).1 hy))
   obtain ⟨I, hI, hcontrol⟩ :=
     hR.exists_controls X₁ (p₁ ≫ f) hX₁ (hdim₁.trans hdim) (D.comap p₁) hπ₁ hreg₁ hJ
-  obtain ⟨I₁, hI₁, hJ₁⟩ := OneBlowup.exists_step_isInvertibleInverseImage hD
-    (fun y => ⟨inferInstance, hX₁ y⟩) hπ₁ hI hJ hcontrol
-    (normalizedBlowupComposition (p₁ ≫ f) hX₁)
-    hCN hP hKS k hk (p₁ ≫ f)
-  obtain ⟨W, g, K, hK, hKD, hW, hE, hgD, hg𝒥⟩ := hR.exists_oneNormalizedBlowup hD hT Y f hY hDn
-    hp₁ hX₁ (hdim₁.trans hdim) hreg₁ hI₁ hJ hJ₁
+  obtain ⟨Z₀, Y₁, W, g₀, ρ, g', T, I', hg₀, hρ, hTgen, hTD, hg', hI'gen, hI'D, hW, ⟨E, hE, hsnc⟩,
+    hg𝒥⟩ := exists_regular_model hk hCN hP hKS hKR hTc hD hT X₁ (p₁ ≫ f) hX₁ hπ₁ hreg₁ hI hJ
+      hcontrol
+  obtain ⟨K, hK, hKD⟩ := hp₁.exists_oneNormalizedBlowup f hY hDn
+    (fun y hy => (mem_support_comap p₁ D y).1 (hI hy)) hg₀
+    (fun y hy => (mem_support_comap p₁ D (g₀ y)).1 (hTD hy)) hρ
+    (fun y hy => (mem_support_comap p₁ D (g₀ (ρ y))).1 (hI'D hy)) hg'
   obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
-  refine ⟨W, g ≫ p₁, integralClosurePowSheaf K e, (hbl e le_rfl).1, ?_, hW, hE, hgD,
-    isInvertibleInverseImage_comap_iff.1 hg𝒥⟩
-  rw [support_integralClosurePowSheaf K he.ne']
-  exact hKD
+  have := hp₁.isLocallyNoetherian
+  refine ⟨W, g' ≫ ρ ≫ g₀ ≫ p₁, integralClosurePowSheaf K e, (hbl e le_rfl).1, ?_, hW,
+    ⟨E, ?_, hsnc⟩, hK.preservesGenericPoints.isInvertibleInverseImage_of_comp
+      (fun w => (hg'.isNormal w).1) hDn (hp₁.isInvertibleInverseImage hDn) (g' ≫ ρ ≫ g₀) rfl,
+    by simpa only [Category.assoc] using isInvertibleInverseImage_comap_iff.1 hg𝒥,
+    X₁, Z₀, Y₁, p₁, g₀, ρ, g', I, T, I', rfl, hp₁, hg₀, hI, hcontrol, hρ, hTgen, hg', hI'gen⟩
+  · rw [support_integralClosurePowSheaf K he.ne']
+    exact hKD
+  · rw [hE]
+    ext w
+    exact mem_support_comap p₁ D (g₀ (ρ (g' w)))
 
 /-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component of the normalization. Let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and has empty interior, and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Let `ν : ∐ Y ⟶ X` restrict on `Y Z` to the normalization of the component `Z` of `X`, and be an isomorphism off `B`. Then over `Y Z` there is a blowup `W ⟶ Y Z` as in `GlobalRTrivialInDim.exists_isBlowup_of_isIntegral` for the inverse images of `B` and `𝒥`. The support of the inverse image of `B` on `Y Z` is nowhere dense, since a point of `Z` off the other components and off `B` lifts to `Y Z`. -/
 theorem GlobalRTrivialInDim.exists_isBlowup_component {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
     (hCN : KatoChartNear.{u} p) (hP : LogPBasisAt.{u} p) (hKS : KatoBoundarySections.{u})
+    (hKR : KatoLogRefinement.{u}) (hTc : TaylorCoeffBoundaryGenerated.{u} p)
     (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsNoetherian X] (hX : topologicalKrullDim X ≤ n)
     {B : X.IdealSheafData} (hB : (regularLocus X)ᶜ ⊆ B.support)
@@ -204,16 +222,18 @@ theorem GlobalRTrivialInDim.exists_isBlowup_component {p n : ℕ} [Fact p.Prime]
       regularLocus (Y Z) := fun y hy =>
     mem_regularLocus_of_isIso_stalkMap (Sigma.ι Y Z) y
       (hregX fun h => hy ((mem_support_comap _ _ y).2 h))
-  exact hR.exists_isBlowup_of_isIntegral hk hCN hP hKS hD hT (Y Z) ((Sigma.ι Y Z ≫ ν) ≫ f)
-    (hνc Z).isIntegrallyClosed hdimZ hDn hregZ
+  obtain ⟨W, h, L, hbl, hL, hW, hE, hB', h𝒥', -⟩ := hR.exists_isBlowup_of_isIntegral hk hCN hP hKS
+    hKR hTc hD hT (Y Z) ((Sigma.ι Y Z ≫ ν) ≫ f) (hνc Z).isIntegrallyClosed hdimZ hDn hregZ
     fun y hy => (hmem B y).2 (h𝒥B ((hmem 𝒥 y).1 hy))
+  exact ⟨W, h, L, hbl, hL, hW, hE, hB', h𝒥'⟩
 
-/-- **Theorem 12.3.1** of Volume 10 over the field `k`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), and assume Kato's results `KatoChartNear` and `KatoBoundarySections`, Step 2 of the proof of Theorem 9.1.4 (`LogPBasisAt p`), with `k` F-finite of characteristic `p`, and the cited results `DominatingDVR` and `ToricResolutionOfLogRegular`. Then for a variety `X` over `k` of dimension at most `n`, a boundary `B` that contains the singular locus and has empty interior, and an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it.
+/-- **Theorem 12.3.1** of Volume 10 over the field `k`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), and assume Kato's results `KatoChartNear`, `KatoBoundarySections` and `KatoLogRefinement`, Step 2 of the proof of Theorem 9.1.4 (`LogPBasisAt p`) and Lemma 9.1.6(3) (`TaylorCoeffBoundaryGenerated p`), with `k` F-finite of characteristic `p`, and the cited results `DominatingDVR` and `ToricResolutionOfLogRegular`. Then for a variety `X` over `k` of dimension at most `n`, a boundary `B` that contains the singular locus and has empty interior, and an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it.
 
 The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X`. On each `Y_Z`, `GlobalRTrivialInDim.exists_isBlowup_of_isIntegral` gives a blowup `W_Z ⟶ Y_Z` along an ideal `L_Z`. The `L_Z` glue to an ideal `J` on `X̃` (`exists_comap_eq_of_isOpenImmersion`), and over `Y_Z` the blowup `W ⟶ X̃` along `J` is isomorphic to `W_Z` (`IsBlowup.isBlowupOver_comp`). The properties of the `W_Z` and the snc divisors on them pass to `W`, and Proposition 12.2.6 with Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finishes the proof. -/
 theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
     (hCN : KatoChartNear.{u} p) (hP : LogPBasisAt.{u} p) (hKS : KatoBoundarySections.{u})
+    (hKR : KatoLogRefinement.{u}) (hTc : TaylorCoeffBoundaryGenerated.{u} p)
     (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) :
     OneBlowupMonomialInDim.{u} n k := by
   intro X f _ hX B hB hint 𝒥 h𝒥B
@@ -230,7 +250,7 @@ theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k
   have := OneBlowup.isIso_restrict_supportCompl_of_isNormalization hν hB
   obtain ⟨s, hs, hQe⟩ := OneBlowup.exists_pow_comap_le_comap_conductorSheaf hν hB
   -- Steps 1 to 5 on each component `Y Z` of the normalization.
-  have hcomp := hR.exists_isBlowup_component hk hCN hP hKS hD hT f hX hB hint h𝒥B νc hνc hι
+  have hcomp := hR.exists_isBlowup_component hk hCN hP hKS hKR hTc hD hT f hX hB hint h𝒥B νc hνc hι
   choose W h L hbl hLD hW hE hhπ hh𝒥 using hcomp
   choose E hEs hsnc using hE
   -- The ideals `L Z` glue to `J`, and the blowup `b` along `J` restricts to `h Z` over `Y Z`.
@@ -305,7 +325,7 @@ theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k
 
 namespace OneBlowup
 
-/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` that the library does not prove. The first three are the inputs of the proof of Proposition 9.3.5(1) (`exists_taylorIdeal_logRegularLocus`); the book proves Step 2 of Theorem 9.1.4 and cites the other results. -/
+/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` that the library does not prove. The first three are the inputs of the proof of Proposition 9.3.5(1) (`exists_taylorIdeal_logRegularLocus`), and the next two those of Step 3 (`exists_regular_model`); the book proves Step 2 of Theorem 9.1.4 and Lemma 9.1.6(3) and cites the other results. -/
 structure OneBlowupInputs (p : ℕ) [Fact p.Prime] : Prop where
   /-- Charts spread out, A.3.2 of Appendix A of Volume 10 (Kato, Nizioł), with the openness of A.3.1(b). The book cites it. -/
   katoChartNear : KatoChartNear.{u} p
@@ -313,6 +333,10 @@ structure OneBlowupInputs (p : ℕ) [Fact p.Prime] : Prop where
   logPBasisAt : LogPBasisAt.{u} p
   /-- Kato's theorem on the boundary sections of a log regular local ring ([Kat94, (11.6)], Lemma 9.1.8 of Volume 10). The book cites it. -/
   katoBoundarySections : KatoBoundarySections.{u}
+  /-- Proposition 9.1.2(c) of Volume 10 (Kato, [Kat94, (10.3)]; A.3.3 of Appendix A): a normalized blowup of a log regular scheme along an ideal generated by boundary sections is log regular, by a log refinement map. The book cites it. -/
+  katoLogRefinement : KatoLogRefinement.{u}
+  /-- Lemma 9.1.6(3) of Volume 10: the Taylor coefficient ideal is generated by the monomials it contains. The book proves it on the completion from Step 1 of the proof of Theorem 9.1.4, which the library lacks. -/
+  taylorCoeffBoundaryGenerated : TaylorCoeffBoundaryGenerated.{u} p
   /-- A.1.16 of Appendix A of Volume 10 (EGA II, 7.1.7): a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. The book cites it. -/
   dominatingDVR : DominatingDVR.{u}
   /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme. The book cites it. -/
@@ -323,7 +347,7 @@ theorem OneBlowupInputs.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] (h : O
     {k : Type u} [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k) :
     OneBlowupMonomialInDim.{u} n k :=
   hR.oneBlowupMonomialInDim hk h.katoChartNear h.logPBasisAt h.katoBoundarySections
-    h.dominatingDVR h.toricResolution
+    h.katoLogRefinement h.taylorCoeffBoundaryGenerated h.dominatingDVR h.toricResolution
 
 /-- Theorem 12.3.1 over F-finite fields of characteristic `p`, from its inputs (`OneBlowupInputs`). -/
 theorem strongResolutionOfGlobalR_of_inputs {p n : ℕ} [Fact p.Prime] (h : OneBlowupInputs.{u} p) :
