@@ -14,7 +14,7 @@ import Singularity.Scheme.NormalizedBlowupProduct
 
 This file proves Definition 9.4.1 and Proposition 9.4.2(a) of Volume 10 of the handbook. The valid locus `Val(I)` of an ideal sheaf `I` is the set of points `w` of the link `L(X, π)` with `I ▷_w 𝒪_X`, and the visible set `Vis_I(J)` is the set of points with `I ▷_w J`.
 
-Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense and `I` admissible for `π`, and let `g : X_I ⟶ X` be a normalized blowup along `I`. The log regular locus `U` of `X_I` for `π 𝒪_{X_I}` is open (Appendix A.3.1(b), through `KatoChartNear`), `Val(I)` is the set of points whose centre on `X_I` lies in `U` (Proposition 9.2.5(4)), and this set is closed because `g` is a model and the tube of an open set is closed (Proposition 7.3.8(2)).
+Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense and `I` admissible for `π`, and let `g : X_I ⟶ X` be a normalized blowup along `I`. The log regular locus `U` of `X_I` for `π 𝒪_{X_I}` is open (Proposition 9.1.2(a), which the book cites from Kato and Nizioł; here it rests on the cited input `KatoChartNear`, Appendix A.3.2 with the openness of A.3.1(b), which the book does not prove), `Val(I)` is the set of points whose centre on `X_I` lies in `U` (Proposition 9.2.5(4)), and this set is closed because `g` is a model and the tube of an open set is closed (Proposition 7.3.8(2)).
 
 ## Main definitions
 
@@ -70,7 +70,7 @@ theorem isLogRegular_pullbackIdealAt_of_iso {Y Z : Scheme.{u}} (e : Y ≅ Z) {f 
   rw [← hmap]
   exact Ideal.map_of_equiv ψ
 
-/-- Proposition 9.4.2(a) of Volume 10 of the handbook, the first claim: for a normalized blowup `g : X_I ⟶ X` along `I`, the log regular locus `U` of `X_I` for `π 𝒪_{X_I}` is open, for `X` locally Noetherian and of finite type over an F-finite field of characteristic `p` and `π` with nowhere dense support. The local rings of `X_I` are integrally closed domains, the support of `π 𝒪_{X_I}` is nowhere dense (Proposition 6.2.5(3)), so `π 𝒪_{X_I} ≠ 0`, and the log regular locus is open by Appendix A.3.1(b) (`isOpen_logRegularLocus`, through `KatoChartNear`). -/
+/-- Proposition 9.4.2(a) of Volume 10 of the handbook, the first claim: for a normalized blowup `g : X_I ⟶ X` along `I`, the log regular locus `U` of `X_I` for `π 𝒪_{X_I}` is open, for `X` locally Noetherian and of finite type over an F-finite field of characteristic `p` and `π` with nowhere dense support. The local rings of `X_I` are integrally closed domains, the support of `π 𝒪_{X_I}` is nowhere dense (Proposition 6.2.5(3)), so `π 𝒪_{X_I} ≠ 0`, and the log regular locus is open by Proposition 9.1.2(a) (`isOpen_logRegularLocus`). The book cites Proposition 9.1.2(a) from Kato and Nizioł and does not prove it; here it rests on the hypothesis `KatoChartNear`, the cited Kato chart result of Appendix A.3.2 with the openness of A.3.1(b). -/
 theorem isOpen_logRegularLocus_comap {p : ℕ} [Fact p.Prime] (hK : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] [QuasiCompact h] [IsLocallyNoetherian X] {π I : X.IdealSheafData}
