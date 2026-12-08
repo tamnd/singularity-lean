@@ -128,6 +128,7 @@ import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
 import Singularity.Link.BethAn
 import Singularity.Link.BethAnTopology
+import Singularity.Link.BethAnSeparated
 import Singularity.Link.WeakTopology
 import Singularity.Link.BasicOpen
 import Singularity.Link.AnalytificationTopology

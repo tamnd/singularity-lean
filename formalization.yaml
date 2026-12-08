@@ -6559,10 +6559,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.3.2 and Proposition 7.3.4: for a quasi-compact locally Noetherian scheme the map from X beth, with the topology of ideal norms, to X^an is continuous, so the topology of ideal norms is finer than the topology induced from X^an.'
-    - name: Singularity.BethTopologyEqInduced
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2) in the form used in Theorem 7.4.1: for a separated quasi-compact locally Noetherian scheme the topology of ideal norms on X beth is the topology induced from X^an. The book proves it; the proof needs the surjectivity of the map from the tensor product of the sections over two affine open sets to the sections over their intersection, which is not formalized yet. The package does not prove it. This is a definition of a proposition.'
+    - name: Singularity.map_appLE_fromSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the step of Proposition 7.3.4(2): for an affine open set U and a morphism p to Spec of the sections over U, restricting a section from U to a smaller open set and pulling it back along p followed by the open immersion is pulling it back along p.'
+    - name: Singularity.mem_closure_res_mul_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the step of Proposition 7.3.4(2): for affine open sets U and V of a separated scheme every section over the intersection is a sum of products of restrictions of sections over U and over V, that is, the map from the tensor product of the sections over U and V to the sections over the intersection is surjective, since the intersection is a closed subscheme of U times V.'
+    - name: Singularity.one_mem_closure_res_mul_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the step of Proposition 7.3.4(2): for a point x outside an affine open set U of a separated scheme and an affine open set V, 1 is a sum of products b c on the intersection with b a section over U and c a section over V that vanishes at x.'
+    - name: Singularity.AnPoint.isOpen_setOf_point_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.1.2: the set of points of X^an whose point of X lies in an open set U is open.'
+    - name: Singularity.AnPoint.continuousOn_value
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.1.2: for a section f over an open set U, the map u to the value of f at u is continuous on the open set of points of X^an over U.'
+    - name: Singularity.AnPoint.value_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.1.2: the value of a section at a point of X^an is nonnegative.'
+    - name: Singularity.BethPoint.toAnPoint_point_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.1.2(2): the point of X of the image in X^an of a point of X beth centred in an open set U lies in U.'
+    - name: Singularity.BethPoint.exists_isOpen_preimage_eq_setOf_centre_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2), the claim of the book: for an affine open set U of a separated locally Noetherian scheme the set of points of X beth centred in U is closed for the topology induced from X^an.'
+    - name: Singularity.BethPoint.exists_isOpen_preimage_eq_compl
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2): for a closed set C of X beth and an affine open set U of a separated quasi-compact locally Noetherian scheme, the complement of the set of points of C centred in U is the preimage of an open set of X^an.'
+    - name: Singularity.BethPoint.topology_eq_induced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2) in the form used in Theorem 7.4.1: for a separated quasi-compact locally Noetherian scheme the topology of ideal norms on X beth is the topology induced from X^an.'
     - name: Singularity.mem_interior_support_of_stalkIdeal_eq_bot
       kind: theorem
       status: proved

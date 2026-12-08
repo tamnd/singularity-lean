@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.BethAn
 import Singularity.Link.Separation
@@ -19,11 +18,8 @@ The proof follows Proposition 7.3.4(3) of the book read backwards. For an affine
 * `Singularity.BethPoint.isClosed_setOf_centre_mem`: the set `V^beth` of points centred in an open set `V` is closed.
 * `Singularity.BethPoint.toAnPoint_eq`: on `V^beth` the point of `X^an` of `w` comes from `Spec Γ(X, V)`.
 * `Singularity.BethPoint.continuous_toAnPoint`: the map `X^beth → X^an` is continuous.
-* `Singularity.BethTopologyEqInduced`: the converse for `X` separated, as a proposition.
 
-## What is not proved
-
-For `X` separated the two topologies agree (`Singularity.BethTopologyEqInduced`, stated, not proved). By `continuous_toAnPoint` and the compactness of `X^beth` (Theorem 7.4.1) it is enough that `X^beth` is Hausdorff for the topology from `X^an`, and the book gets this from Proposition 7.3.4(2): `U^beth` is closed in `X^beth` for the topology from `X^an`, for every affine open `U`. Its proof needs the uniqueness of centres (`Singularity.AnPoint.IsExtension.eq`) and the surjectivity of `Γ(X, U) ⊗ Γ(X, U') → Γ(X, U ∩ U')` for affine open sets `U`, `U'` of a separated scheme, which is not in Mathlib. For `X` not separated the two topologies differ: on the affine line with a doubled origin the two points centred at the origins have the same image in `X^an`.
+For `X` separated the two topologies agree, which is Proposition 7.3.4(2) (`Singularity.BethPoint.topology_eq_induced` in `Singularity.Link.BethAnSeparated`). For `X` not separated they differ: on the affine line with a doubled origin the two points centred at the origins have the same image in `X^an`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology
@@ -133,11 +129,5 @@ theorem continuous_toAnPoint [CompactSpace X] [IsLocallyNoetherian X] :
   exact Set.mem_iUnion.2 ⟨⟨V, hV⟩, hw⟩
 
 end BethPoint
-
-/-- Proposition 7.3.4(2) of Volume 10, in the form used in Theorem 7.4.1: for a separated, quasi-compact, locally Noetherian scheme `X`, the topology of `X^beth` given by the norms of ideal sheaves is the topology induced from `X^an` by `w ↦ (ξ_w, |·|_w)`, the topology of Definition 7.3.2 in the book. The book proves that `U^beth` is closed for the topology from `X^an` for every affine open `U`, which makes that topology Hausdorff, and with `BethPoint.continuous_toAnPoint` and compactness the two topologies agree. The proof needs the surjectivity of `Γ(X, U) ⊗ Γ(X, U') → Γ(X, U ∩ U')` for affine open sets of a separated scheme, which is not formalized yet, so this is stated and not proved. -/
-def BethTopologyEqInduced : Prop :=
-  ∀ (X : Scheme.{u}) [X.IsSeparated] [CompactSpace X] [IsLocallyNoetherian X],
-    (inferInstance : TopologicalSpace (BethPoint X)) =
-      TopologicalSpace.induced BethPoint.toAnPoint inferInstance
 
 end Singularity
