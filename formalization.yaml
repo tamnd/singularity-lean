@@ -68680,3 +68680,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook, Abhyankar valuations have LM: for k perfect and the big field algebraically closed, every function field in the big field of corank 0 has LM, given Theorem 13.4.3 (GeneralizedStability), with Theorem 13.3.7 (henselizationInvariance).'
+    - name: Singularity.Monomialization.exists_rank_of_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(a) of the handbook, the rank: for K / k a function field and v a valuation of K trivial on k with O_v not K, the rank r of v is a natural number with 1 <= r <= rr(v) <= trdeg_k K, and O_v has Krull dimension r.'
+    - name: Singularity.Monomialization.exists_smallest_prime_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(a) of the handbook, the prime q: for K / k a function field and v a valuation of K trivial on k with O_v not K, O_v has a smallest nonzero prime.'
+    - name: Singularity.Monomialization.le_ofPrime_of_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(b) of the handbook, the maximality: if the prime q of a valuation ring V lies in every nonzero prime, every valuation ring containing V other than K lies in the localization V_q.'
+    - name: Singularity.Monomialization.valuationResidueTrdeg_add_one_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(d) of the handbook: a valuation w of rank one of K trivial on k has trdeg_k of its residue field plus 1 at most trdeg_k K, from Proposition 4.1.4(c) and Theorem 4.3.2.'
+    - name: Singularity.Monomialization.valuation_composite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(b), (c) and (d) of the handbook: for K / k a function field, v a valuation of K trivial on k and q the smallest nonzero prime of O_v, the ring O_w = (O_v)_q has Krull dimension one, its maximal ideal meets O_v in q, it contains every valuation ring above O_v other than K, the image of O_v in the residue field of O_w is a valuation ring of Krull dimension one less than O_v with residue field that of O_v and preimage O_v, and trdeg_k of the residue field of w plus 1 is at most trdeg_k K.'
