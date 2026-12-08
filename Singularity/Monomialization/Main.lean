@@ -9,6 +9,7 @@ import Singularity.Monomialization.Main.DerivationExtension
 import Singularity.Monomialization.Main.Density
 import Singularity.Monomialization.Main.Dichotomy
 import Singularity.Monomialization.Main.FFinite
+import Singularity.Monomialization.Main.LocalUniformization
 import Singularity.Monomialization.Main.LogDerivative
 import Singularity.Monomialization.Main.MeasureInduction
 import Singularity.Monomialization.Main.Monomialization
