@@ -137,8 +137,9 @@ theorem IsNormalization.componentVariety {k : Type u} [Field k] (f : X ⟶ Spec 
     rw [range_irreducibleComponentι]
     exact irreducibleComponentOpen_subset X Z.1 hxO
   obtain ⟨y, rfl⟩ := hν.surjective x'
-  rw [(support _).isClosed.isNowhereDense_iff, interior_eq_empty_iff_dense_compl]
-  refine (support _).isClosed.isOpen_compl.dense ⟨y, fun hy => hxB ?_⟩
+  rw [(Scheme.IdealSheafData.support _).isClosed.isNowhereDense_iff,
+    interior_eq_empty_iff_dense_compl]
+  refine (Scheme.IdealSheafData.support _).isClosed.isOpen_compl.dense ⟨y, fun hy => hxB ?_⟩
   have := (mem_support_comap _ B y).1 hy
   rwa [Scheme.Hom.comp_apply] at this
 
