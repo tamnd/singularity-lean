@@ -54430,6 +54430,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook, the rank count: for k F-finite with pdeg k = s and K/k essentially of finite type with trdeg_k K = d, [K : K^p] = p^(d + s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_mem_pSubring_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook, proof: a field map K to L sends K^p into L^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPIndependent_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook, proof: a finite set whose image under a field map K to L is p-independent in L is p-independent in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.card_le_of_isPIndependent_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook, proof: for L/M algebraic and M F-finite, every finite p-independent subset of L has at most pdeg M elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_le_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(e) of the handbook: for L/M algebraic and M F-finite, pdeg L is at most pdeg M. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsPIndependentSet
       kind: definition
       status: proved

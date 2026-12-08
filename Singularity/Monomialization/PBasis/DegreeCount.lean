@@ -26,10 +26,12 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 * `Singularity.finrank_frobenius_fieldRange_eq_pow`: `[K : K^p] = p ^ pdeg K` for an F-finite field `K` (Theorem 3.2.3(c)).
 * `Singularity.pDegree_eq_of_isAbsolutePBasis`: a finite family that is an absolute `p`-basis has `pdeg K` members.
 * `Singularity.finrank_frobenius_fieldRange_eq_pow_trdeg_add`, `Singularity.finrank_frobenius_fieldRange_eq_pow_add`: the rank count of Theorem 3.2.4(c), `[K : K^p] = p ^ (d + s)` for `d = trdeg_k K` and `s = pdeg k`.
+* `Singularity.isPIndependent_of_map`: a finite set whose image under a field map is `p`-independent is `p`-independent.
+* `Singularity.card_le_of_isPIndependent_of_isAlgebraic`, `Singularity.pDegree_le_of_isAlgebraic`: Theorem 3.2.4(e), `pdeg L ≤ pdeg M` for `L / M` algebraic and `M` F-finite.
 
 ## What is not here
 
-Parts (d) and (e) of Theorem 3.2.4 are not in this file. Part (d) needs the dimension theory of schemes of finite type over a field.
+Part (d) of Theorem 3.2.4 is not in this file. It needs the dimension theory of schemes of finite type over a field.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
@@ -284,5 +286,89 @@ theorem finrank_frobenius_fieldRange_eq_pow_add [Fact p.Prime] [CharP k p] [Char
     ENat.toNat_natCast]
 
 end Count
+
+section Algebraic
+
+universe u
+
+/-- The image of `K^p` under a ring map `f : K → L` lies in `L^p`. -/
+theorem map_mem_pSubring_bot [Fact p.Prime] {K L : Type*} [Field K] [Field L] [CharP K p] [CharP L p]
+    (f : K →+* L) {x : K} (hx : x ∈ pSubring (⊥ : Subfield K) p) :
+    f x ∈ pSubring (⊥ : Subfield L) p := by
+  rw [pSubring_bot] at hx ⊢
+  obtain ⟨y, rfl⟩ := hx
+  exact ⟨f y, by simp [frobenius_def, map_pow]⟩
+
+/-- A finite set `S` of `K` whose image under a ring map `f : K → L` is `p`-independent in `L` is `p`-independent in `K`: a relation over `K^p` maps to a relation over `L^p` (Theorem 3.2.4(e), proof). -/
+theorem isPIndependent_of_map [hp : Fact p.Prime] {K L : Type*} [Field K] [Field L] [CharP K p]
+    [CharP L p] (f : K →+* L) {S : Finset K}
+    (h : IsPIndependent (⊥ : Subfield L) p (S.map ⟨f, f.injective⟩)) :
+    IsPIndependent (⊥ : Subfield K) p S := by
+  classical
+  set e : K ↪ L := ⟨f, f.injective⟩
+  let ψ : S ≃ S.map e := Equiv.ofBijective (fun a => ⟨e a, Finset.mem_map_of_mem e a.2⟩)
+    ⟨fun a b hab => Subtype.ext (e.injective (congrArg Subtype.val hab)), fun y => by
+      obtain ⟨a, ha, hay⟩ := Finset.mem_map.mp y.2
+      exact ⟨⟨a, ha⟩, Subtype.ext hay⟩⟩
+  have hcomp : (fun α : S → Fin p => f (pMonomial S α)) =
+      pMonomial (S.map e) ∘ fun α => α ∘ ψ.symm := by
+    funext α
+    simp only [pMonomial, map_prod, map_pow, Function.comp_apply]
+    exact Fintype.prod_equiv ψ (fun a => f a ^ (α a : ℕ)) (fun y => (y : L) ^ (α (ψ.symm y) : ℕ))
+      fun a => by simp [e, ψ]
+  have hinj : Function.Injective fun α : S → Fin p => α ∘ ψ.symm := fun α β hαβ => by
+    funext a
+    simpa using congrFun hαβ (ψ a)
+  have h' : LinearIndependent (pSubring (K := L) (⊥ : Subfield L) p)
+      (fun α : S → Fin p => f (pMonomial S α)) := by
+    rw [hcomp]
+    exact LinearIndependent.comp h _ hinj
+  rw [IsPIndependent, linearIndependent_iff']
+  rw [linearIndependent_iff'] at h'
+  intro s g hg i hi
+  have := h' s (fun j => ⟨f (g j), map_mem_pSubring_bot f (g j).2⟩) (by
+    have := congrArg f hg
+    simpa [map_sum, Subring.smul_def, map_mul] using this) i hi
+  exact Subtype.ext ((map_eq_zero f).mp (congrArg Subtype.val this))
+
+/-- Theorem 3.2.4(e) of Volume 10 of the handbook, the key step: if `L / M` is algebraic and `M` is F-finite, then every finite `p`-independent subset `S` of `L` has at most `pdeg M` elements. The field `M' = M(S)` is finite over `M`, so `pdeg M' = pdeg M` (part (b)), and `S` is `p`-independent in `M'`. -/
+theorem card_le_of_isPIndependent_of_isAlgebraic [hp : Fact p.Prime] {M L : Type u} [Field M]
+    [Field L] [Algebra M L] [Algebra.IsAlgebraic M L] [CharP M p] [CharP L p]
+    (hM : IsFFiniteField M p) {S : Finset L} (hS : IsPIndependent (⊥ : Subfield L) p S) :
+    S.card ≤ (pDegree M p).toNat := by
+  classical
+  set M' := IntermediateField.adjoin M (S : Set L)
+  have : FiniteDimensional M M' :=
+    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
+  have hM' : IsFFiniteField M' p := (isFFiniteField_iff_of_finite (M := M) (L := M')).mpr hM
+  let S' : Finset M' := S.subtype (· ∈ M')
+  have hmap : S'.map ⟨(M'.val : M' →+* L), (M'.val : M' →+* L).injective⟩ = S := by
+    convert Finset.subtype_map_of_mem (p := (· ∈ M')) (s := S)
+      (fun x hx => IntermediateField.subset_adjoin M _ hx)
+    rfl
+  have hS' : IsPIndependent (⊥ : Subfield M') p S' :=
+    isPIndependent_of_map (M'.val : M' →+* L) (hmap ▸ hS)
+  have hcard : S'.card = S.card := by rw [← hmap, Finset.card_map]
+  have hle := IsPIndependent.pow_card_le hM' hS'
+  rw [← finrank_frobenius_fieldRange_eq, finrank_frobenius_fieldRange_eq_pow hM',
+    pDegree_eq_of_finite (M := M), hcard] at hle
+  exact (Nat.pow_le_pow_iff_right hp.out.one_lt).mp hle
+
+/-- Theorem 3.2.4(e) of Volume 10 of the handbook: if `L / M` is algebraic and `M` is F-finite, then `pdeg L ≤ pdeg M`. -/
+theorem pDegree_le_of_isAlgebraic [hp : Fact p.Prime] {M L : Type u} [Field M] [Field L]
+    [Algebra M L] [Algebra.IsAlgebraic M L] [CharP M p] [CharP L p] (hM : IsFFiniteField M p) :
+    pDegree L p ≤ pDegree M p := by
+  classical
+  have hs : pDegree M p = ((pDegree M p).toNat : ℕ∞) :=
+    (ENat.natCast_toNat (pDegree_lt_top_iff.mpr hM).ne).symm
+  by_cases hL : IsFFiniteField L p
+  · obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hL
+    rw [IsPBasis.pDegree_eq hB, hs]
+    exact Nat.cast_le.mpr (card_le_of_isPIndependent_of_isAlgebraic hM hB.1)
+  · obtain ⟨S, hS, hcard⟩ := exists_isPIndependent_card hL ((pDegree M p).toNat + 1)
+    have := card_le_of_isPIndependent_of_isAlgebraic hM hS
+    omega
+
+end Algebraic
 
 end Singularity
