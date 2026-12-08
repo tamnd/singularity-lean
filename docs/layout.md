@@ -37,13 +37,13 @@ The files of the archive move to the folder `Archive/Singularity` and keep their
 
 1. `Singularity`, with the umbrella `Singularity.lean`. It covers all the modules `Singularity.*`, and the umbrella imports the main line and the archive. It is not a default target.
 2. `SingularityMain`, with the root `Singularity.Main`. This is the main line and the default target.
-3. `SingularityArchive`, with the source folder `Archive`, the root `Archive/SingularityArchive.lean` and one glob for each moved folder, for example `Singularity.Curves.+`. Its root imports the umbrella, so `lake build SingularityArchive` builds everything. It is not a default target.
+3. `SingularityArchive`, with the source folder `Archive`, the root `Archive/SingularityArchive.lean` and one glob for each moved folder, for example `Singularity.Curves.+`, or for each moved single module, for example `Singularity.Valuation.T8RankReduction`. Its root imports the umbrella, so `lake build SingularityArchive` builds everything. It is not a default target.
 
-Lake allows libraries whose module trees overlap. When two libraries can build a module, the library declared last in `lakefile.toml` builds it, and Lake looks for the file in the source folder of that library. So the globs of `SingularityArchive` send each module of a moved folder to `Archive`, and every other module `Singularity.*` stays with the library `Singularity` and its files in `Singularity`. A module of the main line can import a module of the archive as far as Lake is concerned. The check of the main line below forbids it.
+Lake allows libraries whose module trees overlap. When two libraries can build a module, the library declared last in `lakefile.toml` builds it, and Lake looks for the file in the source folder of that library. So the globs of `SingularityArchive` send each module of a moved folder, and each moved single module, to `Archive`, and every other module `Singularity.*` stays with the library `Singularity` and its files in `Singularity`. A module of the main line can import a module of the archive as far as Lake is concerned. The check of the main line below forbids it.
 
 The archive cannot be a library named `Archive` with modules `Archive.*`, which would be the usual name. Mathlib declares a library `Archive`, and Lake then looks for each module `Archive.*` in the Mathlib package. This is why the modules keep their names and the library is named `SingularityArchive`.
 
-Two mistakes are easy to make and fail in Lake with an unclear message. A new file at the old place of a moved folder, for example `Singularity/Curves/New.lean`, does not build, because Lake looks for it in `Archive/Singularity/Curves`. A module with a file in both trees builds from the copy in `Archive` and ignores the other. `scripts/layout.py` reports both.
+Two mistakes are easy to make and fail in Lake with an unclear message. A new file at the old place of a moved folder, for example `Singularity/Curves/New.lean`, does not build, because Lake looks for it in `Archive/Singularity/Curves`. In the same way a moved single module cannot get a new file at its old place. A module with a file in both trees builds from the copy in `Archive` and ignores the other. `scripts/layout.py` reports both.
 
 ### What moved and what stayed
 
@@ -73,6 +73,17 @@ These are 27 modules and 7,048 lines. The folders that are outside the main line
 
 `Singularity/Hypotheses` stays because its only file is in the main line. The default build does not compile these folders either: only the archive build and the umbrella do. They are part of the archive in all but their place on disk.
 
+### Single modules
+
+Since 2026-12-08 a single module may move too, when its folder still has live modules. A glob with the exact module name, for example `Singularity.Valuation.T8RankReduction`, claims it, and its file goes to the same place under `Archive`, for example `Archive/Singularity/Valuation/T8RankReduction.lean`. A module moves this way when it is dead:
+
+1. The main line does not use it, the handbook does not cite it (by a declaration, a namespace or the path of its file), and no module that the handbook cites imports it.
+2. In the last 7 days no merged pull request with a milestone M1 to M7 changed it, and no open pull request changes it. Sweeps over the whole library do not count.
+3. No open pull request or open issue names it, it is not in `Singularity/General`, and `manifests/` does not pin it.
+4. No module excluded by 2 or 3 imports it.
+
+A file inside a folder two levels below `Singularity`, for example `Singularity/Valuation/Temkin/Basic.lean`, moves only with its whole folder and root file, by rule 2 below.
+
 ### How to move a folder
 
 When the work in a folder ends, move it in a pull request of its own with the labels `area/lean` and `type/refactor`:
@@ -82,6 +93,12 @@ When the work in a folder ends, move it in a pull request of its own with the la
 3. Run `python3 scripts/layout.py`.
 
 No import, no declaration and no proof changes. Add `archive: true` to the entries of `formalization.yaml` that the folder declares.
+
+### How to move a single module
+
+1. `git mv Singularity/X/Y.lean Archive/Singularity/X/Y.lean`.
+2. Add the glob `"Singularity.X.Y"` to the library `SingularityArchive` in `lakefile.toml`.
+3. Change the path of the file in `README.md` and in the docstrings that name it, add `archive: true` to the entries of `formalization.yaml` that the module declares, and run `python3 scripts/layout.py`.
 
 A folder of the main line never moves to the archive. A module of the archive that the main line comes to need moves back to the folder of its part, in the same way in reverse.
 
@@ -95,7 +112,7 @@ An entry of `status.main_results` whose declaration is in a module of `Archive` 
 2. Each folder two levels below `Singularity`, in `Singularity` or in `Archive/Singularity`, for example `Singularity/Alteration/NodeBlowup`, has a root file with the same name, for example `Singularity/Alteration/NodeBlowup.lean`. The root file imports each file of the folder and lists the files in its docstring.
 3. `Singularity.lean` imports each file of the library, in both trees, directly or through a root file.
 4. The main line imports no module of the archive, and each of its modules lies in a folder of the main line or is listed in `MAIN_MODULES`. Each file of a folder of the main line other than `Scheme` belongs to the main line.
-5. Each file of `Archive/Singularity` lies in a folder that a glob of `SingularityArchive` claims, no file of `Singularity` lies in such a folder, and no module has a file in both trees.
+5. A glob of `SingularityArchive` claims each file of `Archive/Singularity`, for a moved folder or a moved single module. No glob claims a file of `Singularity`, and no module has a file in both trees.
 6. A move of files is a refactor PR with the labels `area/lean` and `type/refactor`. It moves files and changes imports and globs only. It does not change a declaration name or a proof.
 
 The script `scripts/layout.py` checks the rules 1 to 5. It reads the import lines and `lakefile.toml` and needs no Lean, so it takes less than a second.

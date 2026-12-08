@@ -34863,274 +34863,342 @@ status:
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.38.8, part 3 of the handbook, the first claim: if a polynomial f in y with coefficients in the perfect field k is in K^p(a), then the part f prime of f with exponents outside p N^(m+1) is in K^p(a) too.'
     - name: Singularity.T7NewtonHeight.leadingLine
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, part 2 of the handbook: the leading line of a finite set of exponents is the set of the exponents of smallest weight.'
     - name: Singularity.T7NewtonHeight.height
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook: the height of a set of exponents is the largest entry at the index o of the last parameter t.'
     - name: Singularity.T7NewtonHeight.chartB
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The exponent b(alpha) of x prime in a chart (beta, r_0): the coordinates of alpha at beta.'
     - name: Singularity.T7NewtonHeight.chartC
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The exponent c prime (alpha) of zeta in a chart (beta, r_0): the coordinate of alpha at r_0.'
     - name: Singularity.T7NewtonHeight.eq_add_of_chartB_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. If b(alpha) = b(beta), then alpha = beta + (c prime (alpha) - c prime (beta)) r_0.'
     - name: Singularity.T7NewtonHeight.chartB_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook, the setting: if w(r_0) = 0 and the values of x are independent, then each alpha with w(alpha) = 0 has b(alpha) = 0. So the kernel of w is Z r_0.'
     - name: Singularity.T7NewtonHeight.leadingLine_eq_filter
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.38.8 of the handbook: the leading line is the set of the exponents alpha of F with b(alpha) = b(alpha_0).'
     - name: Singularity.T7NewtonHeight.linePoly
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, part 2 of the handbook: the polynomial q of the leading line.'
     - name: Singularity.T7NewtonHeight.IsDegenerate
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.38.7, parts 3 and 4 of the handbook: the leading line is degenerate. In the first kind q(c) = 0, and in the second kind s q(c) + c q prime (c) = 0.'
     - name: Singularity.T7NewtonHeight.stepColumn
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.40.3, part 2 of the handbook: the column of the new element f_1 at the exponent e of x prime, as a polynomial in t prime.'
     - name: Singularity.T7NewtonHeight.IsStepPoint
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A point of f_1 prime: the coefficient of x prime ^ e t prime ^ j in f_1 is not 0, and (e, j) is not in p Z^(m+1).'
     - name: Singularity.T7NewtonHeight.stepWeight
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The new weight w(sum e_i beta_i) + j tau of the monomial x prime ^ e t prime ^ j.'
     - name: Singularity.T7NewtonHeight.IsLeadingStepPoint
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. A point of the leading line of f_1 prime: a point of f_1 prime of smallest new weight.'
     - name: Singularity.T7NewtonHeight.one_le_natDegree_linePoly
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 1 of the handbook: if the leading line is degenerate, then the degree K of q is at least 1.'
     - name: Singularity.T7NewtonHeight.stepColumn_eq_comp
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.40.3, part 2 of the handbook: the column of f_1 at b(alpha_0) is (X^(p N + s) q)(c + t prime).'
     - name: Singularity.T7NewtonHeight.exists_isStepPoint_of_not_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the first kind: (e_0, mu) is a point of f_1 prime, where mu is the order of q at c, and mu is at most K.'
     - name: Singularity.T7NewtonHeight.exists_isStepPoint_of_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the second kind: R = s q + X q prime is not 0, mu = 1 + ord_c R is not divisible by p, (e_0, mu) is a point of f_1 prime, and mu is at most K + 1.'
     - name: Singularity.T7NewtonHeight.le_of_isLeadingStepPoint
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 2 of the handbook, the last claim: each point of the leading line of f_1 prime has j at most mu. So h_1 is at most mu.'
     - name: Singularity.T7NewtonHeight.exists_add_mul_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.40 of the handbook, before Lemma 11.40.3: the leading line has a point with t-exponent at least l + a K.'
     - name: Singularity.T7NewtonHeight.le_height_of_isLeadingStepPoint
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.3, part 3 of the handbook: each point of the leading line of f_1 prime has j at most the height h of the leading line of f prime, and j < h if a(r_0) is at least 2. So h_1 is at most h, and h_1 < h if a(r_0) is at least 2.'
     - name: Singularity.T7NewtonHeight.card_filter_add_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook, the count: the number of steps j < n with a_j at least 2, plus h_n, is at most h_0.'
     - name: Singularity.T7NewtonHeight.card_filter_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook: at most h_0 steps have a(r_0) at least 2.'
     - name: Singularity.T7NewtonHeight.exists_forall_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook: in an infinite process a(r_0) = 1 from some step on.'
     - name: Singularity.T7NewtonHeight.exists_eq_single_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.40.4 of the handbook, the last claim: if w(r_0) = 0 and a(r_0) = 1, then r_0 = (-n, 1) up to sign, with w(n) = w(e_t).'
     - name: Singularity.T7NewtonHeight.chainBasis
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: the basis (e_1, ..., e_m, (-n, 1)) of the chain chart.'
     - name: Singularity.T7NewtonHeight.chainBasis_repr_some
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: in the chain chart b(alpha) = alpha_x + alpha_t n.'
     - name: Singularity.T7NewtonHeight.chainBasis_repr_none
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: in the chain chart c prime (alpha) = alpha_t.'
     - name: Singularity.T7NewtonHeight.prod_mul_pow_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook: if t = x^n zeta, then x^(alpha_x) t^(alpha_t) = x^(alpha_x + alpha_t n) zeta^(alpha_t).'
     - name: Singularity.T7NewtonHeight.chartB_le_of_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.2 of the handbook, the case m = 1: if the weight of beta_1 is positive and w(alpha_0) is at most w(alpha), then b(alpha_0) is at most b(alpha). So each chart is a monomial chart.'
     - name: Singularity.T7NewtonHeight.eq_sum_add_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.40.5, part 1 of the handbook: if t_j = x^(n_j) (c_j + t_(j+1)) for each j, then t_0 = sum over i < j of c_i x^(M_(i+1)) plus x^(M_j) t_j.'
     - name: Singularity.T7ToricStep.coordShear
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the shear (b, c) to (b, c + sum b_i s_i) of the coordinates of Z^(m+1).'
     - name: Singularity.T7ToricStep.toricBasis
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the basis (beta prime, r_0) with beta prime_i = beta_i - beta_(i,t) r_0.'
     - name: Singularity.T7ToricStep.toricBasis_some
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the vectors of the toric chart are beta_i - beta_(i,t) r_0, and its last vector is r_0.'
     - name: Singularity.T7ToricStep.chartB_toricBasis
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Proposition 11.42.2, part 1 of the handbook: the toric chart has the same map b as the given chart.'
     - name: Singularity.T7ToricStep.negBasis
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The chart basis with r_0 replaced by -r_0. It has the same map b.'
     - name: Singularity.T7ToricStep.exists_toricChart
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 1 of the handbook: if w(r_0) = 0 and a(r_0) = 1, then there is a toric chart with last vector plus or minus r_0, entry 1 at t, entries 0 at t for the beta prime_i, the same map b and the same weights w(beta_i).'
     - name: Singularity.T7ToricStep.toricMatrix
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.42.1, part 1 of the handbook: the matrix B with the rows B_i of a toric chart, where beta_i = (B_i, 0).'
     - name: Singularity.T7ToricStep.toricInv
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. The matrix with the rows b(e_i). It is the inverse of B.'
     - name: Singularity.T7ToricStep.chartC_eq_apply_none
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart c prime (alpha) = alpha_t.'
     - name: Singularity.T7ToricStep.chartB_chainBasis_eq_vecMul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart for n, alpha_x + alpha_t n = sum b_i(alpha) B_i. The left side is the map b of the chain chart for n.'
     - name: Singularity.T7ToricStep.isUnit_det_toricMatrix
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: in a toric chart the matrix B lies in GL_m(Z).'
     - name: Singularity.T7ToricStep.toricMatrix_mul_toricInv
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart B times the matrix of the rows b(e_i) is 1.'
     - name: Singularity.T7ToricStep.chartB_eq_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart b(alpha) = e if and only if alpha_x + alpha_t n = sum e_i B_i.'
     - name: Singularity.T7ToricStep.forall_dvd_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. In a toric chart e is in p Z^m if and only if sum e_i B_i is in p Z^m, because B is unimodular.'
     - name: Singularity.T7ToricStep.stepColumn_chainBasis
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: in the chain chart for n in Z^m, the column of f_1 at the Laurent exponent A of x is the sum of u_alpha (c + t prime)^(p N + alpha_t) over alpha_x + alpha_t n = A.'
     - name: Singularity.T7ToricStep.stepColumn_eq_chain
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: in a toric chart for n, the column of f_1 at the exponent e of x prime is the column of the chain step for n at the Laurent exponent sum e_i B_i of x.'
     - name: Singularity.T7ToricStep.stepColumn_eq_of_vecMul_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 4 of the handbook: two toric charts for the same n give the same column at the same Laurent exponent of x. So f_1 does not depend on B.'
     - name: Singularity.T7ToricStep.stepWeight_eq_chain
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 2 of the handbook: the new weight of a monomial of a toric step is the new weight of the monomial x^(sum e_i B_i) of the chain step.'
     - name: Singularity.T7ToricStep.isStepPoint_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42 of the handbook: the points of f_1 prime of a toric step are the points of f_1 prime of the chain step, read in the Laurent exponents of x.'
     - name: Singularity.T7ToricStep.isLeadingStepPoint_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Proposition 11.42.2 of the handbook: the points of the new leading line of a toric step are the points of the new leading line of the chain step for the same n. So the leading line and its height do not depend on B.'
     - name: Singularity.T7ToricStep.monomialChange
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: the map lambda(b, j) = (sum b_i C_i, j) of the exponents of a monomial change y_i = x^(C_i) with C in GL_m(Z).'
     - name: Singularity.T7ToricStep.map_vecMul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: the weight of y^b is w(sum b_i C_i) = sum b_i w(C_i).'
     - name: Singularity.T7ToricStep.forall_dvd_map_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: a linear bijection of Z^iota keeps the lattice p Z^iota.'
     - name: Singularity.T7ToricStep.map_leadingLine
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 3 of the handbook: a bijection lambda of the exponents maps the leading line for the weight W o lambda onto the leading line of the image for the weight W.'
     - name: Singularity.T7ToricStep.natAbs_eq_one_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 5 of the handbook: if w(r_0) = 0 and w is injective on the exponents with alpha_t = 0, then a(r_0) = 1 if and only if nu(t) is in w(Z^m).'
     - name: Singularity.T7ToricStep.image_add_valuation_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.2, part 5 of the handbook: if t = x^n (c + t prime) with x^n and c in a subfield L, then the values nu(t prime - r) + nu(x^n) for r in L are the values nu(t - r) for r in L. So the distance of t to k(x) drops by exactly w(n).'
     - name: Singularity.T7ToricStep.eq_sum_add_mul_zpow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.4, part 1 of the handbook: if t_j = x^(n_j) (c_j + t_(j+1)) with Laurent exponents n_j, then t_0 = sum over i < j of c_i x^(M_(i+1)) + x^(M_j) t_j.'
     - name: Singularity.T7ToricStep.add_nsmul_le_stepWeight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 2 of the handbook: if g bounds the weights of f prime from below, then each point (e, l) of f_1 prime has the new weight at least g + l tau. So g_(j+1) is at least g_j + h_(j+1) w(n_(j+1)).'
     - name: Singularity.T7ToricStep.add_sum_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 2 of the handbook: if g_(j+1) is at least g_j + a_(j+1) for each j, then g_J is at least g_0 + sum of a_j for j from 1 to J.'
     - name: Singularity.T7ToricStep.sum_le_sub_of_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 3 of the handbook: in case A, with g_j at most W, the sum of a_j for j from 1 to J is at most W - g_0.'
     - name: Singularity.T7ToricStep.sum_le_of_add_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.42.5, part 4 of the handbook: in case B, if D_(j+1) + a_(j+1) is at most D_j and D_j is at least 0, then the sum of a_j for j from 1 to J is at most D_0.'
     - name: Singularity.T7ToricStep.sum_le_of_caseA
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.42.7, case A of the handbook: the partial sums of w(n_j) are at most W - g_0. So the bound Lambda of the arc is finite.'
     - name: Singularity.T7ToricStep.sum_le_of_caseB
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.42.7, case B of the handbook: if h_j is at least 2, then the partial sums of w(n_j) are at most D_0. So the bound Lambda of the arc is finite.'
     - name: Singularity.T7ToricStep.abs_le_of_eq_zsmul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 5 of the handbook: if n = k v and w(n) > 0, then w(n) is at least |w(v)|.'
     - name: Singularity.T7ToricStep.nsmul_abs_le_sum
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 5 of the handbook: if all n_j lie on one line Z v and w(n_j) > 0, then the sum of w(n_j) for j < J is at least J |w(v)|. So the arc is not bounded.'
     - name: Singularity.T7ToricStep.le_of_pos_unique
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.13, the case m = 1 of the handbook: if w(e) > 0, then each n in Z with w(n) > 0 has w(n) at least w(e).'
     - name: Singularity.T7ToricStep.nsmul_le_sum_of_unique
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.42.13 and Exercise 3 of the handbook: for m = 1 the sum of w(n_j) for j < J is at least J w(e). So no arc is bounded.'
     - name: Singularity.T7ToricStep.eq_chainBasis_of_unique
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.42, Exercise 3 of the handbook: for m = 1 a toric chart for n with w(beta_1) > 0 is the chain chart for n. So each toric step is a chain step.'
@@ -35371,286 +35439,357 @@ status:
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.44 of the handbook: the bound of Example 11.44.9 is the sum of (sqrt 2 - 1)^(j+1), which is 1 / sqrt 2.'
     - name: Singularity.T7SplitFields.zInvP
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the ring Z[1/p] as a subring of the reals.'
     - name: Singularity.T7SplitFields.mem_zInvP
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: x is in Z[1/p] if and only if x p^n is an integer for some n.'
     - name: Singularity.T7SplitFields.div_mem_zInvP
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x is in Z[1/p], then x / p is in Z[1/p].'
     - name: Singularity.T7SplitFields.two_div_pow_mem_zInvP
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 1 of the handbook: the number 2 / p^j is in Z[1/p] and is not negative.'
     - name: Singularity.T7SplitFields.two_div_pow_div
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 1 of the handbook: a step of the second kind takes 2 / p^j to 2 / p^(j+1), and half of 2 / p^j is 1 / p^j.'
     - name: Singularity.T7SplitFields.exists_val_eq_coe
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: a nonzero element has a real value.'
     - name: Singularity.T7SplitFields.val_pow_coe
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if v x = a, then v (x^n) = n a.'
     - name: Singularity.T7SplitFields.ne_zero_of_val_eq_coe
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: an element with a real value is not zero.'
     - name: Singularity.T7SplitFields.val_inv_coe
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if v x = a, then v (x^-1) = -a.'
     - name: Singularity.T7SplitFields.coe_lt_add_coe
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x > 0, then r < x + r in the reals with top.'
     - name: Singularity.T7SplitFields.eq_coe_sub_of_add_coe_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: if x + a = b, then x = b - a in the reals with top.'
     - name: Singularity.T7SplitFields.val_eq_zero_of_pos_sub_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: if v (x - 1) > 0, then v x = 0.'
     - name: Singularity.T7SplitFields.val_root_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3 of the handbook: if w (theta^p) = beta, then w theta = beta / p.'
     - name: Singularity.T7SplitFields.IsDist
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance d_N(g) = dist(g, N^p) is d, as the supremum of v (g - h^p).'
     - name: Singularity.T7SplitFields.distSet
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the set D(N) of the distances of the elements that are not p-th powers.'
     - name: Singularity.T7SplitFields.IsDist.unique
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance is unique.'
     - name: Singularity.T7SplitFields.IsDist.val_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: the distance of g is at least v g.'
     - name: Singularity.T7SplitFields.apply_pow_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: a k-derivation is zero on p-th powers.'
     - name: Singularity.T7SplitFields.apply_pow_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: D (g^p x) = g^p D x.'
     - name: Singularity.T7SplitFields.apply_algebraMap_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: D (c x) = c D x for c in k.'
     - name: Singularity.T7SplitFields.ne_pow_of_apply_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41 of the handbook: an element with D g not zero is not a p-th power.'
     - name: Singularity.T7SplitFields.IsSplit
+      archive: true
       kind: structure
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 1 of the handbook: N is split by (z_1, z_2) with (r_1, r_2).'
     - name: Singularity.T7SplitFields.IsSplit.swap
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a split field does not matter.'
     - name: Singularity.T7SplitFields.isSplit_comm
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a split field does not matter.'
     - name: Singularity.T7SplitFields.IsSplit.ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3 of the handbook: the two elements of the p-basis are different.'
     - name: Singularity.T7SplitFields.IsSplit.right_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3 of the handbook: the second element of the p-basis is not zero.'
     - name: Singularity.T7SplitFields.IsSplit.exists_lt_val_sub_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: the choice of h with v (sigma - h^p) larger than a given bound.'
     - name: Singularity.T7SplitFields.IsSplit.isDist_of_val_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: if v (D_1 x) = 0 and r_1 is at most v (D_2 x) + r_2, then d_N(x) = r_1.'
     - name: Singularity.T7SplitFields.IsSplit.isDist_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: d_N(z_1) = r_1.'
     - name: Singularity.T7SplitFields.IsSplit.isDist_right
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: d_N(z_2) = r_2.'
     - name: Singularity.T7SplitFields.IsSplit.val_le_add_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v h is at most v (D_1 h) + r_1.'
     - name: Singularity.T7SplitFields.IsSplit.val_le_add_right
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v h is at most v (D_2 h) + r_2.'
     - name: Singularity.T7SplitFields.IsSplit.exists_apply_left_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: the bound is sharp, so the norm of D_1 is -r_1.'
     - name: Singularity.T7SplitFields.IsSplit.val_le_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.41 of the handbook: v z_1 is at most r_1.'
     - name: Singularity.T7SplitFields.IsSplit.isDist_pow_mul_right
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: the distance of e^p z_2 is v (e^p) + r_2.'
     - name: Singularity.T7SplitFields.coord_D_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: the coordinate of dg at b_0 is D g for the dual derivation D.'
     - name: Singularity.T7SplitFields.IsSplit.mem_pSubring_of_apply_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: if D_1 g = D_2 g = 0, then g is in k N^p.'
     - name: Singularity.T7SplitFields.IsSplit.exists_pow_of_apply_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.41, condition (K3) of the handbook: over a perfect field k, if D_1 g = D_2 g = 0, then g is a p-th power.'
     - name: Singularity.T7SplitFields.IsSplit.mulRight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 2 of the handbook: N is split by (z_1, c^p z_2) with (r_1, r_2 + v (c^p)).'
     - name: Singularity.T7SplitFields.IsWellSplit
+      archive: true
       kind: structure
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 2 of the handbook: N is well split, without the conditions on the Hahn field and on pi.'
     - name: Singularity.T7SplitFields.IsCorrector
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.41.3, part 3 of the handbook: q is a corrector, without the condition on pi.'
     - name: Singularity.T7SplitFields.IsWellSplit.swap
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a well split field does not matter.'
     - name: Singularity.T7SplitFields.isWellSplit_comm
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 1 of the handbook: the order of the p-basis of a well split field does not matter.'
     - name: Singularity.T7SplitFields.IsWellSplit.val_le_right
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 1 of the handbook: v z_2 is at most r_2.'
     - name: Singularity.T7SplitFields.IsWellSplit.exists_val_mul_sub_one_pos
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 1 of the handbook: for A not zero there is g not zero such that g^p A has value 0 and residue 1.'
     - name: Singularity.T7SplitFields.IsWellSplit.normalForm_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 1 of the handbook: the normal form z_1 + b'''' with v b'''' > r_1, and d_N(s'') = r_1.'
     - name: Singularity.T7SplitFields.IsWellSplit.normalForm_right
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 2 of the handbook: the normal form z_2 + b'''' with v b'''' > r_2, and d_N(s'') = r_2.'
     - name: Singularity.T7SplitFields.IsWellSplit.normalForm_tie
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6, part 3 of the handbook: the normal form z_1 + kappa q + b'''' with kappa not zero and v b'''' > r_1.'
     - name: Singularity.T7SplitFields.IsWellSplit.normalForm_tie_swap
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 3 of the handbook: the normal form with a tie for the order (z_2, z_1).'
     - name: Singularity.T7SplitFields.IsWellSplit.distSet_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 and Theorem 11.43.3, part 3 of the handbook: D(N) = Z[1/p] for a well split field with numbers in Z[1/p].'
     - name: Singularity.T7SplitFields.IsSplit.isCorrector_inv_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.43.1, part 2 and Exercise 6 of Section 11.41 of the handbook: z_2^-1 is a corrector if and only if r_1 - r_2 = -2 v z_2.'
     - name: Singularity.T7SplitFields.IsBalanced
+      archive: true
       kind: structure
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.43.2 of the handbook: N is balanced by (z_0, z_b) with (0, r).'
     - name: Singularity.T7SplitFields.IsBalanced.isCorrector_inv
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.43.2 of the handbook: z_b^-1 is a corrector of a balanced field.'
     - name: Singularity.T7SplitFields.val_add_of_le_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.43 of the handbook: if v z = beta, beta is at most r and v b > r, then v (z + b) = beta.'
     - name: Singularity.T7SplitFields.val_root_of_le_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.43 of the handbook: the p-th root of z_b + b'''' has value v z_b / p.'
     - name: Singularity.T7SplitFields.IsBalanced.of_isWellSplit_first
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 1 of the handbook: if N'' is well split by (theta'', z_b) with (0, r), then N'' is balanced.'
     - name: Singularity.T7SplitFields.IsBalanced.val_root_second
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: the new root has value (r / p) / 2, and r / p is in Z[1/p] and is not negative.'
     - name: Singularity.T7SplitFields.IsBalanced.of_isWellSplit_second
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: if N'' is well split by (z_0, theta'') with (0, r / p), then N'' is balanced.'
     - name: Singularity.T7SplitFields.IsBalanced.normalForm_first
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 1 of the handbook: the normal form z_0 + kappa z_b^-1 + b'''' with v b'''' > 0, and kappa = 0 if and only if there is no tie.'
     - name: Singularity.T7SplitFields.IsBalanced.normalForm_second
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 2 of the handbook: the normal form z_b + b'''' with v b'''' > r and v s'' = r / 2.'
     - name: Singularity.T7SplitFields.IsBalanced.distSet_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.43.3, part 3 of the handbook: D(N) = Z[1/p] for a balanced field.'
     - name: Singularity.T7SplitFields.adjoin_pSubring_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: k N^p(s'') = k N^p(s) for s'' = g^p s - h^p with g not zero.'
     - name: Singularity.T7SplitFields.root_pow_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: g theta - h is a p-th root of g^p s - h^p.'
     - name: Singularity.T7SplitFields.adjoin_root_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.41.6 of the handbook: N(theta) = N(g theta - h) for g not zero.'
     - name: Singularity.T7SplitFields.IsWellSplit.isBalanced_mulRight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Proposition 11.43.7, part 2 of the handbook: a balancing factor y = c^p gives the balanced pair (z_0, y z_b) with (0, 2r - 2 v z_b).'
     - name: Singularity.T7SplitFields.IsBalanced.isDist_pow_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: the distance of e^p z_b is r + p v e.'
     - name: Singularity.T7SplitFields.IsBalanced.isBalanced_pow_mul_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.43 of the handbook: (z_0, e^p z_b) is balanced with (0, r + p v e) if and only if v e = 0.'
     - name: Singularity.T7SplitFields.IsBaseChain
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.43 of the handbook: a chain of base steps M to M(alpha) with alpha not in M and alpha^p in M.'
     - name: Singularity.T7SplitFields.finrank_baseStep
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4 of the handbook: a base step has degree p.'
     - name: Singularity.T7SplitFields.IsBaseChain.exists_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4 of the handbook: a field that is not all of E has one more base step.'
     - name: Singularity.T7SplitFields.exists_isBaseChain
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.43.4, part 4 of the handbook: each finite purely inseparable extension is reached by a chain of base steps.'
@@ -44447,118 +44586,147 @@ status:
       status: proved
       note: 'Target T8, issue #686, kernel K1, Core R (Lemma 6.1 of the research note on Core R, the last claim). If v_c(D) < v_c(G) at each center, K does not meet the preimage of Supp G.'
     - name: Singularity.T8KernelOneAffineIndependence.IsSingularTorusZero
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Definition: x is a point of the torus where f and all its partial derivatives vanish.'
     - name: Singularity.T8KernelOneAffineIndependence.eval_monomial_eq_zero_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. On the torus, c x^s vanishes only if c = 0.'
     - name: Singularity.T8KernelOneAffineIndependence.X_mul_pderiv_monomial
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. The Euler identity X_j d_j(c x^s) = s_j c x^s.'
     - name: Singularity.T8KernelOneAffineIndependence.eval_X_mul_pderiv_monomial
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. The Euler identity at a point.'
     - name: Singularity.T8KernelOneAffineIndependence.eq_zero_of_isSingularTorusZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1, strong form. If the differences n_i - n_0, cast to K, are linearly independent, then at a singular torus zero of sum c_i x^(n_i) every c_i is zero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8KernelOneAffineIndependence.not_isSingularTorusZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1 as stated in the note: with all c_i nonzero, sum c_i x^(n_i) has no singular torus zero.'
     - name: Singularity.T8KernelOneAffineIndependence.not_isSingularTorusZero_of_exists_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 4.1 for faces: with some c_i nonzero, sum c_i x^(n_i) has no singular torus zero.'
     - name: Singularity.T8KernelOneAffineIndependence.linearIndependent_of_minor
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Three exponent vectors are affinely independent over K if a 2 x 2 minor of their differences is nonzero in K.'
     - name: Singularity.T8KernelOneAffineIndependence.thirty_ne_zero_of_prime
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. 30 is not zero in a field of prime characteristic p >= 7.'
     - name: Singularity.T8KernelOneAffineIndependence.six_ne_zero_of_prime
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. 6 is not zero in a field of prime characteristic p >= 5.'
     - name: Singularity.T8KernelOneAffineIndependence.caseS_faceFlat_not_isSingularTorusZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 5.2, part 1: in characteristic p >= 7, c_0 b^2 u^12 + c_1 u^(2p) t^p + c_2 u^15 with some c_i nonzero has no singular torus zero (the minor is -30). So F-flat of case (S) and its faces are non-degenerate.'
     - name: Singularity.T8KernelOneAffineIndependence.caseR_faceFlat_not_isSingularTorusZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Corollary 5.7: in characteristic p >= 7, c_0 b^2 u^12 + c_1 u^(2p) t^p + c_2 x u^15 with some c_i nonzero has no singular torus zero (the minor is -30). So F-flat of case (R) and its faces are non-degenerate.'
     - name: Singularity.T8KernelOneAffineIndependence.faceTwo_not_isSingularTorusZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Lemma 4.1 (affine independence) of the research note on re-toricization for K1. Lemma 5.3, part 1: if 6 is not zero in K, c_0 z''^p + c_1 w''^2 + c_2 y^3 with some c_i nonzero has no singular torus zero (the minor is -6).'
     - name: Singularity.T8KernelOneHiddenPthPowers.testF
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The test polynomial F = (w^2 - y^3)^p + y^(2p-3) w^2 z^p + x y^(3p) of (12.30.1), as a function of x, y, w, z in a commutative ring.'
     - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_four_terms
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. In characteristic p, F = w^(2p) - y^(3p) + y^(2p-3) w^2 z^p + x y^(3p), the four terms A, B, C, B_x.'
     - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_P₂
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 1 (Lemma 4.2 of the note). In characteristic p, F = q''^p + y^(2p-3) z^p q + x y^(3p) with q = w^2 - y^3 and q'' = q + y^2 z, so F = P_2(x, q, q''). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8KernelOneHiddenPthPowers.testF_eq_P'
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 2 (Lemma 4.2 of the note). In characteristic p, F = q''^p + y^(2p-3) z^p q'' - y^(2p-1) z^(p+1) + x y^(3p) = P''(x, q'').'
     - name: Singularity.T8KernelOneHiddenPthPowers.PT_sub_P₁
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, part 3. In characteristic p, P_T(x, s, s + y^2 z) - P_1(x, s) = y^(2p-3) z^p (s - q).'
     - name: Singularity.T8KernelOneHiddenPthPowers.hiddenFace_eq_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Example 12.30.5, part 2. In characteristic p, on w^2 = y^3 the face s^p + y^(2p-3) w^2 z^p is (s + y^2 z)^p, the hidden p-th power.'
     - name: Singularity.T8KernelOneHiddenPthPowers.betaChart_q
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 1 (Lemma 4.5 of the note). With y = u^2 b0, w = u^3 b0^2, z = t u^2 b0: q = y^3 (b0 - 1) and q'' = y^3 (b0 - 1 + t).'
     - name: Singularity.T8KernelOneHiddenPthPowers.testF_betaChart
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 2 (Lemma 4.5 of the note). In characteristic p, in the beta-chart F = u^(6p) b0^(3p) h_r with h_r = r^p + r t^p - t^(p+1) + x, r = beta + t, and h_r = beta^p + (1 + beta) t^p + x. This is the rewriting used in Theorems 12.30.27 (Theorem RC) and 12.30.28.'
     - name: Singularity.T8KernelOneHiddenPthPowers.artinSchreier_comp
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The substitution beta = r - c of (12.30.3), used in Theorem 12.30.33 and Lemma 12.30.36. In characteristic p, in R[X], (X^p + a_1 X + a_0) composed with X - c is X^p + a_1 X + (a_0 - c^p - a_1 c).'
     - name: Singularity.T8KernelOneHiddenPthPowers.artinSchreier_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Theorem 12.30.33, part 1 (the rounds). In characteristic p, c maps to c^p + a_1 c additively.'
     - name: Singularity.T8KernelOneHiddenPthPowers.testCleaning
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Example 12.30.34. The substitution beta = r - t turns beta^p + t^p beta + t^p + x into r^p + t^p r + (x - t^(p+1)).'
     - name: Singularity.T8KernelOneHiddenPthPowers.sum_monomial_pow_char
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.36, step 2. In characteristic p, (sum of C_g x^g)^p = sum of C_g^p x^(p g) in MvPolynomial.'
     - name: Singularity.T8KernelOneHiddenPthPowers.cycle_smul
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.37 (cycles). Along a chain p g_(j+1) = a_j + g_j, p^l g_l = g_0 + sum over j < l of p^j a_j.'
     - name: Singularity.T8KernelOneHiddenPthPowers.mvTestF_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.2, parts 1 and 2, in MvPolynomial (Fin 4) K over a field K of characteristic p, with x, y, w, z = X 0, X 1, X 2, X 3.'
     - name: Singularity.T8KernelOneHiddenPthPowers.betaChart
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. The beta-chart of Lemma 12.30.3 as an algebra map of K[x, u, t, b0] into itself: y to u^2 b0, w to u^3 b0^2, z to t u^2 b0.'
     - name: Singularity.T8KernelOneHiddenPthPowers.betaChart_testF
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, kernel K1, Section 12.30 of the handbook (hidden p-th powers), Sections 4 and 5 of the research note on LRE_p with several hidden coordinates. Lemma 12.30.3, part 2, in MvPolynomial (Fin 4) K: the beta-chart maps F to u^(6p) b0^(3p) h_r.'
@@ -44995,162 +45163,202 @@ status:
       status: proved
       note: 'Target T8, issue #686. The kernels K1 and K2 over each field of characteristic p give PatchFour p. The projective bridge and RegularLocalUFD are not hypotheses.'
     - name: Singularity.T8ReductionSpine.projStructureMapOver
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The structure morphism Proj A to Spec R of an N-graded R-algebra, as projStructureMap with a ring in place of the field.'
     - name: Singularity.T8ReductionSpine.IsQuasiProjectiveOverRing
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Quasi-projectivity over Spec R: an immersion into Proj of a graded R-algebra of finite type. Proper and quasi-projective over an affine base means projective [EGA2, 5.5].'
     - name: Singularity.T8ReductionSpine.RelPrincInput
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). An input of RelPrinc_{4, closed} (Definition 12.32.20): an integral regular quasi-projective 4-fold X, an ideal sheaf I, a closed point s of its non-invertible locus, and a projective f : Y to Spec O_{X,s} with Y integral, with (H1) and (H2).'
     - name: Singularity.T8ReductionSpine.RelPrincInput.IsRepair
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). A repair of an input (Definition 12.32.20): Y prime integral and regular, g projective, an isomorphism over Y*, and I O_{Y prime} invertible. The blowup form is not stated.'
     - name: Singularity.T8ReductionSpine.RelPrincInput.HasRepair
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The input has a repair.'
     - name: Singularity.T8ReductionSpine.RelPrincFourClosed
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrinc_{4, closed}(k) (Definition 12.32.20): every input over k has a repair. Open in characteristic p.'
     - name: Singularity.T8ReductionSpine.RelPrincFourClosedOn
+      archive: true
       kind: definition
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrinc_{4, closed}(k) for a class P of inputs. The local cases of Sections 12.34 and 12.37 to 12.40 have this form for classes that are not stated in Lean.'
     - name: Singularity.T8ReductionSpine.relPrincFourClosed_iff_on_true
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincFourClosed k is RelPrincFourClosedOn k for the class of all inputs. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.RelPrincFourClosedOn.mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincFourClosedOn is antitone in the class of inputs. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.RelPrincFourClosedOn.sup
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincFourClosedOn for P and for Q gives it for P or Q. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.relPrincFourClosed_of_cover
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Local cases that cover all inputs give RelPrincFourClosed k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.relPrincFourClosed_of_on_compl
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). A local case and its complement give RelPrincFourClosed k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.TargetEightOver
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). T8(k) (Definition 12.13.1) for the models of Zariski: PatchFour for one field k. Open.'
     - name: Singularity.T8ReductionSpine.FundFourOver
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Fund_4(k) (Definition 12.6.1): FundamentalPairProjective k K for each function field of dimension 4. Open.'
     - name: Singularity.T8ReductionSpine.KernelTwoOver
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The kernel K2 over k (Conjecture 12.8.19): KernelTwoProjective k K for each function field of dimension 4. Open.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_fundFourOver
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.13.16: Fund_4(k) gives T8(k), over every field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.fundFourOver_of_kernels
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorems 12.7.13 and 12.13.17: K1 and K2 over k give Fund_4(k), with the proved projective bridge. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_kernels
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). K1 and K2 over k give T8(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.kernelTwoOver_iff_fundFourOver
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Under K1, K2 over k is equivalent to Fund_4(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFour_iff_forall_targetEightOver
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). PatchFour p is T8(k) for every field of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFourAlgClosed_iff_forall_targetEightOver
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). PatchFourAlgClosed p is T8(k) for every algebraically closed field of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.kernelOne_of_relPrinc
+      archive: true
       kind: statement
       status: known
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.32.22 with Remark 12.36.19, part 1: over every field, RelPrinc_{4, closed}(k) gives K1 over k. Proved in the handbook, given Theorem 12.32.17. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc
+      archive: true
       kind: statement
       status: known
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.36.16 and Corollary 12.36.17: for k algebraically closed, RelPrinc_{4, closed}(k) gives K2 over k. Proved in the handbook as an implication. It follows from kernelTwo_of_relPrinc_anyField. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc_anyField
+      archive: true
       kind: statement
       status: known
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.36.17 and Theorem 12.42.2, part 2: over every field, RelPrinc_{4, closed}(k) gives K2 over k. Corollary 12.36.17 is stated for any field, with the audit of Proposition 12.42.1. Proved in the handbook as an implication. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.T8ReductionSpine.kernelTwo_of_relPrinc_of_anyField
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). kernelTwo_of_relPrinc_anyField gives kernelTwo_of_relPrinc, the case of an algebraically closed field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.KFiveOver
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The kernel K5 (Conjecture 12.13.2) for one field: T8 over the algebraic closure gives T8(k). Open. Theorem 12.13.14 reduces it to Galois descent and to separably closed fields, both open and not in Lean.'
     - name: Singularity.T8ReductionSpine.fundFourOver_of_relPrinc
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.36.18, first part: for k algebraically closed, the cited implications and RelPrinc_{4, closed}(k) give Fund_4(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_relPrinc
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.36.18: for k algebraically closed, the cited implications and RelPrinc_{4, closed}(k) give T8(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.fundFourOver_of_relPrinc_anyField
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.42.2, part 3: over every field, kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed}(k) give Fund_4(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_relPrinc_anyField
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Theorem 12.42.2, part 4, and Remark 12.36.19, part 3: over every field, kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed}(k) give T8(k). Not K5: the hypothesis is over k itself. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.targetEightOver_of_relPrinc_of_kFive
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Remark 12.36.19, part 2: the cited implications, RelPrinc_{4, closed} over the algebraic closure and K5 for k give T8(k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFourAlgClosed_of_relPrinc
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The cited implications and RelPrinc_{4, closed} over the algebraically closed fields of characteristic p give PatchFourAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFourOfAlgClosed_of_kFiveOver
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). KFiveOver for each field of characteristic p gives PatchFourOfAlgClosed p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFour_of_relPrinc_of_kFive
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The cited implications, RelPrinc_{4, closed} over the algebraically closed fields of characteristic p and K5 give PatchFour p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.RelPrincRoute
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The hypotheses of the route: kernelOne (Theorem 12.32.22, proved in the handbook), kernelTwo (Theorem 12.36.16, proved in the handbook), relPrinc (open) and kFive (Conjecture 12.13.2, open). This is a structure in Prop, not an axiom.'
     - name: Singularity.T8ReductionSpine.RelPrincRoute.patchFour
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincRoute p gives PatchFour p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.patchFour_of_relPrinc_anyField
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.42.3, part 1: kernelOne_of_relPrinc, kernelTwo_of_relPrinc_anyField and RelPrinc_{4, closed} over every field of characteristic p give PatchFour p, with no K5. Not a proof of K5 (Remark 12.42.4, part 1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField
+      archive: true
       kind: statement
       status: open
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). The hypotheses of the route over every field, with no K5: kernelOne (Theorem 12.32.22, proved in the handbook), kernelTwo (Corollary 12.36.17 over any field and Theorem 12.42.2, part 2, proved in the handbook) and relPrinc over every field of characteristic p (open). This is a structure in Prop, not an axiom.'
     - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField.patchFour
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). Corollary 12.42.3, part 1: RelPrincRouteAnyField p gives PatchFour p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8ReductionSpine.RelPrincRouteAnyField.toRelPrincRoute
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, the reduction spine to RelPrinc_{4, closed} (Volume 9). RelPrincRouteAnyField p gives RelPrincRoute p. Its K5 field holds only because PatchFour p holds; no descent is proved. The axioms are propext, Classical.choice and Quot.sound.'
@@ -46165,182 +46373,227 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.66.6 of the handbook, M on the pairs of kind (K1). Corollary 9.77.4, part 1, with no named hypothesis. GAP_m holds for each m if and only if (N1) in the form of Definition 9.8.1 (T5TauAlgebraic.ClassONOneCl) and (N2) hold and KindOneClassOG holds for each m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7BoundedArcs.piPart
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.45 of the handbook: the map pi that removes the terms with exponents in p Z^(m+1).'
     - name: Singularity.T7BoundedArcs.taylorPoly
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1 of the handbook: the Taylor polynomial Psi_j(T) = F_0(x, psi_(<j) + x^(M_j) T).'
     - name: Singularity.T7BoundedArcs.toricSeq
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Definition 11.42.1, part 3, of the handbook, as used in Section 11.45: the formal toric process F_(j+1) = (c_j + t_(j+1))^(p N_j) F_j prime (x, x^(n_j) (c_j + t_(j+1))).'
     - name: Singularity.T7BoundedArcs.unitSeq
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1 of the handbook: the unit factor U_j of the normal form.'
     - name: Singularity.T7BoundedArcs.piPart_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the first claim, of the handbook: pi(R P) = R pi(P) for R in k[x^(+-p), t^p].'
     - name: Singularity.T7BoundedArcs.suppIn_isLat_substT
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the second claim, of the handbook: the toric substitution maps k[x^(+-p), t^p] into k[x^(+-p), t prime^p].'
     - name: Singularity.T7BoundedArcs.piPart_substT_piPart
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 1, the third claim, of the handbook: pi(sigma(pi(P))) = pi(sigma(P)).'
     - name: Singularity.T7BoundedArcs.piPart_toricSeq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 1, of the handbook: the normal form F_j prime = U_j^p pi(Psi_j).'
     - name: Singularity.T7BoundedArcs.isUnitForm_unitSeq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 2, of the handbook: U_j has the constant term u_j = product of c_i^(N_i) for i < j, and its other terms have a positive value for the weight w_(1,j).'
     - name: Singularity.T7BoundedArcs.leadingLine_piPart_toricSeq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: F_j prime and pi(Psi_j) have the same leading line for the weight w_(1,j).'
     - name: Singularity.T7BoundedArcs.coeff_piPart_toricSeq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: on the leading line the coefficients of F_j prime are u_j^p times those of pi(Psi_j).'
     - name: Singularity.T7BoundedArcs.isDegenerate_toricSeq_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, of the handbook: the pair j is degenerate for a residue if and only if the leading line of pi(Psi_j) is degenerate for it.'
     - name: Singularity.T7BoundedArcs.toricSeq_indep
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 3, the last claim, of the handbook: the leading line, the kind, the height and the nondegeneracy of the pair j do not depend on the choices N_i.'
     - name: Singularity.T7BoundedArcs.height_toricSeq_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 4, the first claim, of the handbook: the height h_j is at most deg_t F_0.'
     - name: Singularity.T7BoundedArcs.suppIn_toricSeq_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.1, part 4, the second claim, of the handbook: F_j is in k[x^(+-p), t_j^p] if and only if pi(Psi_j) = 0.'
     - name: Singularity.T7BoundedArcs.coeff_taylorPoly_of_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.45.2 of the handbook: the terms x^B of the row 0 of Psi_j with w(B) < gamma_j do not change for larger j.'
     - name: Singularity.T7BoundedArcs.leadingLine_piPart_toricSeq_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.2 of the handbook, at the level of the coefficients: if the initial exponent E of pi(f hat) has w(E) < gamma_j, then the leading line of F_j prime is the one point (E, 0), for each choice of the N_i.'
     - name: Singularity.T7BoundedArcs.not_isDegenerate_toricSeq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.2 of the handbook, at the level of the coefficients: under the same hypotheses the pair j is nondegenerate, so it stops.'
     - name: Singularity.T7BoundedArcs.eq_pow_of_isLeadingStepPoint
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 1, of the handbook: if h_(j+1) = h_j = h on a line of the first kind, then l_0 = 0, deg q = ord_c q = h and q = u (zeta - c)^h.'
     - name: Singularity.T7BoundedArcs.eq_chartB_of_isLeadingStepPoint
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 2, of the handbook: the lowest point of the new line is (E_j, h), with the value w(alpha_0) + h tau.'
     - name: Singularity.T7BoundedArcs.chartB_toVec
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, part 2, of the handbook: E_(j+1) = E_j + h n_(j+1).'
     - name: Singularity.T7BoundedArcs.not_dvd_of_second_kind
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, the last claim, and Section 11.45, Exercise 2, in part, of the handbook: a line of the second kind has no point (A, l) with p dividing l.'
     - name: Singularity.T7BoundedArcs.second_kind_height_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.3, the last claim, of the handbook: a line of the second kind of height 1 is one point, and the pair stops.'
     - name: Singularity.T7BoundedArcs.hasseDeriv_derivative
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the first claim, of the handbook: (g^[1])^[l-1] = l g^[l].'
     - name: Singularity.T7BoundedArcs.hasseDeriv_eq_zero_of_derivative_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the second claim, of the handbook: if dg/dt = 0, then g^[l] = 0 for each l not divisible by p.'
     - name: Singularity.T7BoundedArcs.hasseDeriv_derivative_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the algebra of Lemma 11.45.6, part 3, of the handbook: if p does not divide l and g^[l] is not 0, then g^[1] is not 0. The value inequality of the lemma uses the claim of Lemma 11.42.11 and is not in Lean.'
     - name: Singularity.T7BoundedArcs.not_dvd_choose_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 3, the last claim, of the handbook: if p^e is the exact power of p that divides l, then p does not divide C(l, p^e). The proof uses the theorem of Lucas.'
     - name: Singularity.T7BoundedArcs.prime_dvd_choose_of_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Theorem 11.45.7 of the handbook: if p divides h and does not divide l, then p divides C(h, l).'
     - name: Singularity.T7BoundedArcs.X_sub_C_pow_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 2, the last claim, of the handbook: (zeta - c)^(p m) = (zeta^p - c^p)^m in characteristic p.'
     - name: Singularity.T7BoundedArcs.rootMultiplicity_le_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 3 of the proof of Theorem 11.45.7 of the handbook: a line with a point in the row 1 and no point in a row l at least 2 with p not dividing l has ord_c q at most 1.'
     - name: Singularity.T7BoundedArcs.rigid_line
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, parts 1 and 2, the algebra, of the handbook: if q = u (zeta - c)^h, ord_c q is at least 2 and q has no term zeta^l with l at least 2 and p not dividing l, then p divides h, p is at most h and q = u (zeta^p - c^p)^(h/p). The two conditions are hypotheses. In the handbook they come from Lemma 11.45.6 and Corollary 11.45.5, which use the claim of Lemma 11.42.11.'
     - name: Singularity.T7BoundedArcs.eventually_lt_add_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 1 of the proof of Theorem 11.45.7 of the handbook: if gamma_j tends to Lambda and beta_1 - beta_l < (l - 1) Lambda, then beta_1 + gamma_j < beta_l + l gamma_j for all large j. The inequality is Lemma 11.45.6, part 3, a claim through Lemma 11.42.11, and it is a hypothesis here.'
     - name: Singularity.T7BoundedArcs.exists_forall_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Step 3 of the proof of Theorem 11.45.7 of the handbook: a decreasing sequence of heights is constant from some J on.'
     - name: Singularity.T7BoundedArcs.eq_add_mul_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 3, of the handbook: g_j = g_J + h* (gamma_j - gamma_J) for j at least J.'
     - name: Singularity.T7BoundedArcs.tendsto_add_mul_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 3, of the handbook: g_j tends to g_infinity = g_J + h* (Lambda - gamma_J).'
     - name: Singularity.T7BoundedArcs.le_of_eventually_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.45.7, part 4, the limit, of the handbook: g_infinity is at most beta_1 + Lambda.'
     - name: Singularity.T7BoundedArcs.eq_two_of_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 4, the arithmetic, of the handbook: for p = 2 and deg_t F_0 at most 3 the rigid height is h* = 2.'
     - name: Singularity.T7BoundedArcs.finite_candidates
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.9, part 1, of the handbook: each node of the tree of degenerate paths has finitely many candidate exponents n.'
     - name: Singularity.T7BoundedArcs.exists_bound_of_finite
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.45.9, part 3, of the handbook: the lemma of Koenig. If each node has finitely many children and there is no infinite branch, then the paths have bounded length.'
     - name: Singularity.T7BoundedArcs.hasSum_pellVec
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.44.9, as used in Example 11.45.10, of the handbook: the Pell arc has Lambda = 1/sqrt(2).'
     - name: Singularity.T7BoundedArcs.pellM_list
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: M_1 = (-1, 1), M_2 = (2, -1), M_3 = (-5, 4), and so on up to M_7.'
     - name: Singularity.T7BoundedArcs.pellM_not_mem_three
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: none of M_1, ..., M_7 lies in 3 Z^2.'
     - name: Singularity.T7BoundedArcs.pellM_mod_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: the classes of M_1, ..., M_4 modulo 2 are the four classes.'
     - name: Singularity.T7BoundedArcs.example_D
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.45.10 of the handbook: for p = 3 and J = 3 the vector D = (5, 1) works.'
     - name: Singularity.T7BoundedArcs.exercise_five
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.45, Exercise 5, the last claim, of the handbook: 17 - 7 sqrt(2) > Lambda.'
@@ -47137,218 +47390,272 @@ status:
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.49.8 of the handbook: if tau x_2^p = s mu with mu in the maximal ideal of R'' and 2 a unit, then J_(D'')(a) = s^2 R''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.cls
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the vector in Z^m of a class rho in C_p = {0, ..., p - 1}^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exists_cls
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: each A in Z^m is cls rho + p B for some class rho. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.cls_inj
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class rho of A modulo p Z^m is unique. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.cls_eq_zero_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class of A is 0 if and only if A is in p Z^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.classXor
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the sum sigma (+) rho modulo 2 of two classes in C_2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.classDiff
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.47, of the handbook: the class sigma \ rho, with the entry 1 exactly where sigma has 1 and rho has 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.cls_add_cls_classXor
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the first identity, of the handbook: sigma + (sigma (+) rho) = rho + 2 (sigma \ rho). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.two_smul_cls_classDiff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the second identity, of the handbook: 2 (sigma \ rho) + rho - (sigma (+) rho) = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.sum_sq_add_mul_sum_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 2, of the handbook, the identity of the proof: in characteristic 2, sum_rho x^rho a_rho^2 + t sum_rho x^rho b_rho^2 = sum_rho x^rho (a_rho + sum_sigma x^(sigma \ rho) u_sigma b_(sigma (+) rho))^2 for t = sum_sigma x^sigma u_sigma^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise1_check
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 1, the check of Lemma 11.47.1, part 2, for m = 1 and F = x^3 t^3, of the handbook. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.mul_sum_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.6, part 2, of the handbook, the identity of the proof: in characteristic 2, (sum_sigma x^sigma e_sigma^2) (sum_rho x^rho b_rho^2) = sum_rho x^rho (sum_sigma x^(sigma \ rho) e_sigma b_(sigma (+) rho))^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.degree_two_sum_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 4 of the proof, of the handbook: in characteristic 2, a_0 + a_1 t + a_2 t^2 = sum_rho x^rho R_rho^2 with R_rho = a_(0,rho) + a_(2,rho) t + sum_sigma x^(sigma \ rho) a_(1, sigma (+) rho) u_sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.IsFrobSum
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: y is a sum sum_rho x^rho r_rho^p over the classes. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.isFrobSum_monomial
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, of the handbook, one monomial: x^A r^p with A = rho + p B is x^rho (x^B r)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.frobSum
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the sums sum_rho x^rho r_rho^p form a subsemiring in characteristic p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.evalHom
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the evaluation F |-> F(x, phi) of k[x^(+-1), t] in a commutative k-algebra. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.map_evalHom
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: an algebra map commutes with the evaluation, f(F(x, Phi)) = F(f(x), f(Phi)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.isFrobSum_eval
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, the existence, of the handbook: for k perfect of characteristic p, F(x, sum_sigma x^sigma u_sigma^p) = sum_rho x^rho r_rho^p in each commutative k-algebra of characteristic p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.URing
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the ring k[x^(+-1), u] with the variables u_sigma, sigma in C_p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.tEval
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1 of the handbook: the substitution t |-> sum_sigma x^sigma u_sigma^p from k[x^(+-1), t] to k[x^(+-1), u]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.eq_zero_of_sum_xc_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, the uniqueness, of the handbook: if sum_rho x^rho D_rho^p = 0 in k[x^(+-1)][N] and b |-> p b is injective on N, then each D_rho = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.existsUnique_components
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, of the handbook: for k perfect of characteristic p there are unique R_rho in k[x^(+-1), u] with F(x, sum_sigma x^sigma u_sigma^p) = sum_rho x^rho R_rho^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.eval_eq_sum_components
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 1, the value at phi, of the handbook: F(x, sum_sigma x^sigma phi_sigma^p) = sum_rho x^rho R_rho(x, (phi_sigma))^p in each commutative k-algebra. The projections e_rho of the Hahn field are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.components_eq_of_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 2, of the handbook: for p = 2 and F = sum_rho x^rho P_rho^2 + t sum_rho x^rho Q_rho^2, R_rho = P_rho(x, t) + sum_sigma x^(sigma \ rho) u_sigma Q_(sigma (+) rho)(x, t) with t = sum_sigma x^sigma u_sigma^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.existsUnique_frob_of_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 3, of the handbook: if each exponent of t in F is a multiple of p (that is, dF/dt = 0), then F = sum_rho x^rho R_rho^p with unique R_rho in k[x^(+-1), t]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.eval_eq_sum_frob
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.1, part 3, the value at phi, of the handbook: if F = sum_rho x^rho R_rho^p, then F(x, phi) = sum_rho x^rho R_rho(x, phi)^p. The projections e_rho of the Hahn field are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.hasseDeriv_succ_X_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, of the handbook, a step: (t G)^[l + 1] = t G^[l + 1] + G^[l] for the Hasse derivatives. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise2_derivative
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the first claim, of the handbook: for p = 2 and F = P + t Q with P, Q in k[t^2], dF/dt = Q. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise2_odd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the second claim, of the handbook: F^[2l + 1] = Q^[2l]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise2_even
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 2, the third claim, of the handbook: F^[2l] = P^[2l] + t Q^[2l]. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.mem_leadingLine_filter
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook, a step: a point of the leading line in a part of the support is a point of the leading line of this part. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.le_of_mem_leadingLine_rowZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook: if (E, 0) is a point of the leading line for w_(1,j), then no point (A, 0) of the row 0 has a smaller value, so E is the initial exponent of the row 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.lt_of_eq_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 1, of the handbook: if g_(j+1) = g_j + h w(n_(j+1)) for j >= J with h >= 1 and w(n_i) > 0, then g_j increases strictly. The relation is Lemma 11.45.3 and is a hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exists_eq_add_smul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 2, of the handbook, a step: if E_(j+1) = E_j + h n_(j+1) for j >= J and p | h, then E_j - E_J is in p Z^m. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exists_class_rowZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.47.2, part 2, of the handbook: if E_(j+1) = E_j + h n_(j+1) for j >= J (Lemma 11.45.3, part 2, a hypothesis), p | h and E_J is not in p Z^m, then the class rho* of E_j does not depend on j >= J and rho* is not 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.substT_twist_single
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Theorem 11.47.4 of the handbook, a step: the twist t |-> t^p on a monomial. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.taylorPoly_twist
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the remark after Theorem 11.47.4 of the handbook, the literal Frobenius twist: for F_0 = G(x, t^p), Psi_j(T) = Psi^G_j(T^p), where Psi^G_j is the Taylor polynomial of G along the arc psi^(p) = sum_i c_i^p x^(p M_(i+1)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.coeff_one_X_add_C_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 1 of the proof, of the handbook: in characteristic 2, (zeta + c)^2 has no term in zeta. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exponent_rowTwo
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: if E_j - 2 n_j = B* + 2 M_j, then E_j = B* + 2 M_(j+1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.eq_mul_sq_of_add_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: in characteristic 2, u + b c^2 = 0 gives u = b c^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.add_le_of_forall_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 2 of the proof, of the handbook: if beta* + gamma_j < v for each j and gamma_j tends to Lambda, then beta* + Lambda <= v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.taylor_degree_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 3 of the proof, of the handbook: in characteristic 2 the Taylor formula of degree 2 is exact, F_0(y + e) = F_0(y) + a_1 e + a_2 e^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.cancel_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 3 of the proof, of the handbook: the initial terms b c^2 cancel in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.step_five_bound
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 5 of the proof, of the handbook: from 2 w(a_(1, sigma (+) rho*)) + w(sigma (+) rho*) >= beta* + Lambda and 2 w(a_(2, rho*)) + w(rho*) = beta*, the element lambda_sigma has w(lambda_sigma) >= (Lambda + w(sigma)) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.step_six
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 6 of the proof, of the handbook: if A = L + (A'''' - sigma) / 2 and w(L) >= (Lambda + w(sigma)) / 2, then Lambda - w(A'''') >= 2 (Lambda - w(A)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.finite_of_contraction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Steps 6 and 7 of the proof, of the handbook, the contraction of supports: a set of exponents with values in [gamma_0, Lambda) in which each element is in a finite set T_0 or has the form L + (A'''' - sigma) / 2 of Step 6 with L in a finite set is finite. The facts of Steps 5 and 6 about the arc are the hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.not_injective_of_contraction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.47.8, Step 7 of the proof, of the handbook: the infinitely many distinct exponents of an arc cannot have the closure of the contraction of supports. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.example_exponents
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.47.10 of the handbook: for D = (11, 2) the exponents D + 2 M_1, ..., D + 2 M_4 of the Pell arc are (9, 4), (15, 0), (1, 10) and (35, -14), and rho* = (1, 0). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.example_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.47.10 of the handbook: 9 + 4 sqrt 2 < 15 < 1 + 10 sqrt 2 and 35 - 14 sqrt 2 > Lambda = 1 / sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise3_F₁
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 3, of the handbook: the substitution t = x^(n_0) (1 + t_1) maps F_0 to F_1 = x_1^9 x_2^4 t_1^2 + x_1^15 + x_1 x_2^10 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.exercise3_F₂
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 3, of the handbook: the substitution t_1 = x^(n_1) (1 + t_2) maps F_1 to F_2 = x_1^15 t_2^2 + x_1 x_2^10 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.pellM_mod_two_periodic
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: the classes of the M_i of the Pell arc modulo 2 have the period 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.pellM_class_frequently
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: each of the four classes of {0, 1}^2 contains M_(j+1) for infinitely many j, so Sigma(psi) = {0, 1}^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidShape.hasSum_two_pellVec
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.47, Exercise 6, of the handbook: the doubled Pell arc has the bound sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
@@ -47545,178 +47852,222 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), bounded derivations of a simple transcendental extension B(t) in an algebraically closed valued field (Theorem A of the referee report on the henselian good pairs). A bound v(D z) v(y₁) ≤ v(y₂) v(z) with y₁ ≠ 0 gives a bound w(D z) ≤ w(e) w(z) with a nonzero e in the field, if the field has a nonzero element of value less than 1 and the value group is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.classDiff_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: sigma \ 0 = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.classXor_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: sigma xor 0 = sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.xc_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: the monomial x^0 of the class 0 is 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_six_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the step of the third case: if 4 A = 4 L + A'' - sigma - 2 tau and w(L) >= (3 Lambda + w(sigma) + 2 w(tau)) / 4, then Lambda - w(A'') >= 4 (Lambda - w(A)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.lt_of_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1 of the handbook, the second case: if 2 A = 2 L + A'' - sigma, w(A) < Lambda and w(A'') > 0, then w(L) < Lambda + w(sigma) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.lt_of_step_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the third case: if 4 A = 4 L + A'' - sigma - 2 tau, w(A) < Lambda and w(A'') > 0, then w(L) < Lambda + (w(sigma) + 2 w(tau)) / 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exists_bound
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1 of the handbook, the constant C of the proof: a finite set of exponents has a common bound for the coordinates. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.finite_of_contraction_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook: a set of exponents with values in [gamma_0, Lambda) that is closed under the two steps of the contraction is finite. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.not_injective_of_contraction_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.50.1, part 2, of the handbook, the contradiction: the exponents of an arc do not satisfy the closure of the contraction. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.hasseDeriv_degree_four
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: in characteristic 2 the Hasse derivatives of a polynomial of degree 4 are a_1 + a_3 t^2, a_2 + a_3 t, a_3 and a_4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.hasseDeriv_degree_six
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 2 of Section 11.50 of the handbook: in characteristic 2 the Hasse derivatives of a polynomial of degree 6 are F^[1] = a_1 + a_3 t^2 + a_5 t^4, F^[3] = a_3 and F^[5] = a_5. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.taylor_degree_four
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.50 of the handbook: the two Taylor identities F^[1](s + e) = F^[1](s) + a_3 e^2 and F(s + e) = F(s) + y(s) e^2 + e F^[1](s + e) + a_4 e^4 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise1_tschirnhaus
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 1 of Section 11.50 of the handbook: a_3^2 F_0 = Y^3 + A_1 Y + A_0 and Y^2 + A_1 = a_3 F_0^[1] in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_one_cube
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.2, Step 1, of the handbook: u (z + c)^3 = u (z^3 + c z^2 + c^2 z + c^3) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.fourth_power_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.50.4 of the handbook: u (z + c)^4 = u (z^4 + c^4) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_four_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.2, Step 4, of the handbook: psi^2 + phi_0^2 = (psi + phi_0)^2 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise3_derivative
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 3 of Section 11.50 of the handbook: for Q = u_1 z + u_3 z^3 in characteristic 2, Q'' = u_1 + u_3 z^2, and the order of Q'' at c is 2 if u_1 = u_3 c^2 and 0 if not. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exponent_row
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.50.2 and 11.50.3, Step 2, and Corollary 11.50.4 of the handbook: if E_j - l n_j = B + l M_j, then E_j = B + l M_(j+1). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exponent_const
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 2, of the handbook: B_(j+1) = B_j, so the initial exponent B* of the row 2 is constant. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.y_components
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5 (i), of the handbook: Lemma 11.47.1, part 2, for y = a_2 + a_3 t gives the components Y_j of y_(<j). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.recenter
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the recentering R = D_j + Y_j e + sum lambda_(j, sigma) e_sigma + Z_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_six_identity
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 6, of the handbook: psi + alpha + sum mu_sigma psi_sigma = (R + Z_j) / Y_j in a field of characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise5
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 5 of Section 11.50 of the handbook: for a_3 = a_4 = 0, Y_j = a_(2, rho*) and alpha = a_(0, rho*) / a_(2, rho*). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_five_quadratic
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 5, of the handbook: the quadratic expression a_(4, rho*) psi^2 + Y_j psi + sum lambda_(j, sigma) psi_sigma + N_j = R + Z''_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.sum_classZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: the sum of the class 0 in the identity of Theorem 11.47.6, part 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.theta_class_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: Theta = psi^2 + A psi + sum nu_sigma psi_sigma + alpha is sum x^rho T_rho^2 in characteristic 2, and T_0 = theta, so e_0(Theta) = theta^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.lambda_bound
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.50.3 and 11.50.7, Step 5 (ii) and Step 4 (ii), of the handbook: the lower bound of w(lambda_(j, sigma)) - beta''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.quadratic_value
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5 (iii), of the handbook: the value of x^(sigma \ rho*) a_(3, sigma xor rho*) e e_sigma is beta'' + (3 gamma_j - delta) / 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exists_index_height_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the existence of j >= J with 2 gamma_j >= Lambda + delta, 3 gamma_j >= 2 Lambda + delta and 2 gamma_j >= Lambda + gamma_J. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_five_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.3, Step 5, of the handbook: the bounds of (ii) and (iii) at the chosen j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.delta_pos
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 1, of the handbook: if kappa > beta + gamma_j for each j and kappa /= beta + Lambda, then delta = kappa - beta - Lambda > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exists_index_height_four
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 4, of the handbook: the existence of j with gamma_j >= Lambda - delta / 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_four_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 4, of the handbook: the bounds (i), (ii) and (iii) at the chosen j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.step_six_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7, Step 6, of the handbook: w(x^sigma A_sigma) >= (Lambda + w(sigma)) / 2 and w(x^tau nu_(sigma, tau)) >= (3 Lambda + w(sigma) + 2 w(tau)) / 4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.ne_add_of_forall_ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7 of the handbook: if Lambda is not a value of w, then w(K) /= w(B) + Lambda, so the assumption of the theorem holds. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.pell_bound_ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.50.7 of the handbook: the bound 1 / sqrt 2 of the Pell arc is not a value a + b sqrt 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.example_part1_coeffs
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 1, of the handbook: x^D (t + s)^2 (t + 1) = x^D s^2 + x^D s^2 t + x^D t^2 + x^D t^3 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.example_part1_psi
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 1, of the handbook: the polynomial Psi_j = x^D (e''^2 + U^2) (1 + psi_(<j) + U) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.example_part2_psi
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6, part 2, of the handbook: the polynomial Psi_j = x^D (e''^3 + e''^2 U + e'' U^2 + U^3) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise6
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 6 of Section 11.50 of the handbook: a_1 = x^D psi_(<J)^2 for F_0 = x^D (t + psi_(<J))^3, and psi + psi_(<J) = psi - psi_(<J) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise4_G₃
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: the substitution t_2 = x_1^(-7) x_2^5 (1 + t_3) maps x_1^15 t_2^2 + x_1 x_2^10 to x_1 x_2^10 t_3^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise4_G
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: the three substitutions of the process map the factor G of F_0 = G (t + 1) to x_1 x_2^10 t_3^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.exercise4_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Exercise 4 of Section 11.50 of the handbook: g_0 < g_1 < g_2 < g_3, beta + 2 Lambda = 11 + 3 sqrt 2, 35 - 14 sqrt 2 < 11 + 3 sqrt 2, and the difference 17 sqrt 2 - 24 lies in (0, 1/20). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeFour.example_pellM_four
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.50.6 of the handbook: M_4 = (12, -8) for the Pell arc. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
@@ -50452,218 +50803,272 @@ status:
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.53.8 of the handbook: the derivative of m zeta^(a+1) t^n when n = 0 in K. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.finite_of_contraction_square
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 1, of the handbook: the contraction of supports for psi^2 + A psi + sum nu_sigma psi_sigma + alpha. A set of exponents with values in [gamma_0, Lambda) that is closed under the two steps A = (sigma + L) + (A'' - sigma)/2 and A = (tau + L) + (A'' - sigma - 2 tau)/4 is finite. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.not_injective_of_contraction_square
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 1, of the handbook: the exponents of an arc cannot satisfy the closure of finite_of_contraction_square. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.fourth_class_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 2, of the handbook: in characteristic 2, psi^4 + A psi^2 + alpha is the sum of x^rho T_rho^2 with T_rho = [rho = 0] psi^2 + A_rho psi + alpha_rho. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.fourth_class_zero_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.52.1, part 2, of the handbook: the bounds w(A_0) >= Lambda and w(psi^2 + A_0 psi + alpha_0) >= 2 Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.hasseDeriv_degree_eight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting and Exercise 1, of the handbook: the Hasse derivatives F^[1] to F^[8] of a polynomial of degree at most 8 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.add_pow_le_eight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the expansions of (s + e)^h in characteristic 2 for h = 3 to 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.taylor_degree_eight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 1, of the handbook: the seven Taylor identities of the setting in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.rho_formula
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: in characteristic 2 the last Taylor identity gives f = sum x^rho R_rho^2 with R_rho = D + Y eps + sum lambda_sigma eps_sigma + W eps^2 + Z'' + a_8 eps^4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.value_V
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: the bounds (V) on the values of the terms of Z''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.deep_bound
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the statement (M) and Exercise 5, of the handbook: for a deep index j, a gamma_j >= b Lambda + c gamma_J when a = b + c, c >= 1 and a <= 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exists_deep_index
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: deep indices j >= J with 3 (Lambda - gamma_j) <= delta exist. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.ge_sub_of_deep
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the setting, of the handbook: 3 (Lambda - gamma_j) <= delta gives gamma_j >= Lambda - delta/r for r = 1, 2, 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.deepTriples
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the twelve triples (a, b, c) of the instances of (M) in the proofs of Theorems 11.52.3, 11.52.4 and 11.52.5. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise5_triples
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 5, of the handbook: each triple of deepTriples has a = b + c, c >= 1 and a <= 7. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.deep_bound_of_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 5, of the handbook: each triple of deepTriples gives an instance of (M). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.add_mul_le_of_forall_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the passage to the limit, from beta + l gamma_j < v for each j >= J to beta + l Lambda <= v. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.shift_bound
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52 of the handbook: the transport of the bounds from the pair J, a gamma_j - c gamma_J >= (a - c) gamma_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.boundary_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.2 of the handbook: the bounds of the proof, with kappa = beta + Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.step_three_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Steps 3 and 5, of the handbook: the bounds for a deep index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.step_five_bounds_eight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 5 (iii) and (iv), of the handbook: the bounds of the terms of Z''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.height_two_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.4, Step 3, of the handbook: the bounds for a deep index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.row_seven_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5 of the handbook: the step of the row 7, kappa_7 + (7 - h) gamma_j > w(K). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.odd_heights_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5 of the handbook: the bounds for a deep index at the heights 3, 5 and 6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.height_eight_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, the height eight and Exercise 6, of the handbook: the bounds with kappa_7 = beta + Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.square_tie
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.2, 11.52.3 (Step 3) and 11.52.5 (height 3) of the handbook: in characteristic 2, G psi^2 + C_j = F^[1](psi) + F^[5](s) eps^4 + a_7 eps^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.quartic_tie
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 5, of the handbook: in characteristic 2, G psi^4 + H psi^2 + C_j = F^[1](psi) + a_7 eps^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.height_six_tie
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: in characteristic 2, G psi^2 + H psi + C = F^[4](psi) + a_7 eps^3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.height_six_theta
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: in characteristic 2, G psi^2 + H psi + C is the sum of x^rho theta_rho^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.step_six_eight
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 6, of the handbook: W psi^2 + Y psi + sum lambda_sigma psi_sigma + N = R + Z'' + a_8 eps^4. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.step_four_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.4, Step 4, of the handbook: the identity (s + eps) + N/Y + sum lambda_sigma/Y (s_sigma + eps_sigma) = (R + Z)/Y. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.div_two_terms
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.2, 11.52.3 and 11.52.5 of the handbook: the division (G u + H v + C)/G = u + (H/G) v + C/G. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.div_quadratic
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.3, Step 6, of the handbook: the division by W_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.pow_five_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 5, of the handbook: u (z + c)^5 = u (z^5 + c z^4 + c^4 z + c^5) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.pow_six_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 6, of the handbook: u (z + c)^6 = u (z^6 + c^2 z^4 + c^4 z^2 + c^6) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.pow_seven_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.52.5, the height 7, of the handbook: u (z + c)^7 has all eight terms in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.pow_eight_char_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Corollary 11.52.6, part 2, of the handbook: u (z + c)^8 = u (z^8 + c^8) in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exponent_const_smul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorems 11.52.3 and 11.52.4, Step 1, of the handbook: E_j = B_j + l M_{j+1} for two consecutive pairs gives B_{j+1} = B_j. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.coeff_even_poly
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: the coefficients of C u_0 + C u_2 X^2 + C u_4 X^4 + C u_6 X^6. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise2_five
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: for Q = u_1 z + u_3 z^3 + u_5 z^5 with u_5 /= 0 in characteristic 2, ord_c Q'' >= 4 if and only if u_1 = u_5 c^4 and u_3 = 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise2_seven
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: for Q of degree 7 with u_7 /= 0 in characteristic 2, ord_c Q'' >= 6 if and only if u_1 = u_7 c^6, u_3 = u_7 c^4 and u_5 = u_7 c^2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise2_parity
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 2, of the handbook: the parities of C(5, l), C(7, l) and of C(l, i) for l <= 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_eight_derivative_five
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the derivative of c^4 z + z^5 is (z + c)^4 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_eight_derivative_seven
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the derivative of c^6 z + c^4 z^3 + c^2 z^5 + z^7 is (z + c)^6 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_eight_hasse
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.8 of the handbook: the Hasse derivatives of x (t + s)^5, x (t + s)^7 and x (t + s)^6 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_boundary_coeffs
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the coefficients of x (t + s)^4 + y (t + s)^3 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_boundary_psi
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the polynomial Psi_j in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.example_boundary_hasse
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the first Hasse derivative of x (t + s)^4 + y (t + s)^3 is y (t + s)^2 in characteristic 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise3_exponents
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 3, of the handbook: the exponents M_1, M_2, M_3, E_0 and E_1 of the Pell arc for h = 5, and the kinds of the pairs 0 and 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise3_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 3, of the handbook: the values g_0 = -4 + 6 sqrt 2, g_1 = 11 - 4 sqrt 2 and the gap 20 - 14 sqrt 2 > 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.thetaVec
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the integer vectors of the powers of theta = sqrt 2 - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.thetaVec_val
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: p_i + q_i sqrt 2 = (sqrt 2 - 1)^i. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.boundaryM
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.52.9 of the handbook: the exponents M_i = (1 - p_i, -q_i) of the arc. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise4_vectors
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: theta^2, theta^3, theta^4, the exponents M_0 to M_4 and the steps n_0 to n_3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7RigidDegreeEight.exercise4_arc_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.52, Exercise 4, of the handbook: w(M_i) = 1 - theta^i, w(n_i) = theta^i (2 - sqrt 2) > 0 and w(M_i) tends to 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
@@ -51705,406 +52110,507 @@ status:
       status: proved
       note: 'Sub-target G2.3 of the general target tree (issue #1295), note 08, Section 4.2. Note 20, G2.3, (i) iff (ii) in the form with a regular center: with the theorem of Temkin, LocalUniformizationCellAlgClosed p r s is equivalent to PthRootAscentCell p r s. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a in base p, n / p^a mod p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit at the place 0 is n mod p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_succ
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a + 1 is the digit of n / p at the place a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: each digit is less than p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_zero_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: each digit of 0 is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_eq_zero_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the digit of n at the place a is 0 if n < p^a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_eq_zero_of_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for p >= 2 the digit of n at a place a > n is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.DigitLE
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order l <= l'' on the base p digits: each digit of l is at most the digit of l'' at the same place. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.DigitLT
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the strict order on the base p digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for p >= 2 the order on the digits checks all places. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_iff_mod_div
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the recursive form of the order on the digits, with the last digit and the quotient by p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_refl
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is reflexive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_zero_left
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: 0 is below each number in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.DigitLE.trans
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is transitive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.eq_of_forall_dig_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: two numbers with the same base p digits are equal. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.le_of_digitLE
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l <= l'' in the order on the digits gives l <= l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.DigitLE.antisymm
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the order on the digits is antisymmetric. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.lt_of_digitLT
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l < l'' in the order on the digits gives l < l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dig_add_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: adding p^b to l adds 1 to the digit at the place b if that digit is less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_add_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: l is below l + p^b in the order on the digits if the digit of l at b is less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_add_pow_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= z in the order on the digits and the digit of l at b is less than the digit of z, then l + p^b <= z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exists_digit_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l is strictly below l'' in the order on the digits, then there is a place b with l + p^b below l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.not_dvd_of_digitLE
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= l'' in the order on the digits and p does not divide l, then p does not divide l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.eq_or_eq_of_digitLE_add_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: if l <= l'' <= l + p^a in the order on the digits, then l'' = l or l'' = l + p^a. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.digitLE_one_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: 1 <= l in the order on the digits if and only if p does not divide l, for p >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.dvd_choose_of_lt_prime
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: for a prime p and a < p, p divides C(a, b) if and only if a < b. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.not_dvd_choose_iff_digitLE
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the theorem of Lucas as the setting uses it: C(l'', l) is not 0 mod p if and only if l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.choose_cast_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: C(l'', l) is not 0 in a ring of characteristic p if l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.choose_cast_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: C(l'', l) is 0 in a ring of characteristic p if l is not below l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.upSet
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the set U(l) of the z in Z with l strictly below z in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.mem_upSet
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the membership in U(l). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.CondOne
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the property (C1) of a level: each z in U(l) is l + p^a with a digit of l at a less than p - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.CondTwo
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: the property (C2) of a level: if p divides l, then some z in U(l) is l + p^a with a >= 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.IsLevel
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: a level: l < h with U(l) not empty and the properties (C1) and (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.oddCands
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the set O of the l < h with p not dividing l and U(l) not empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.evenCands
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the set E of the l < h with p dividing l and U(l) not empty. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.chosenLevel
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: the level that the proof chooses: the largest element of O if O is not empty, and the largest element of E otherwise. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.lt_pow_of_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the proof of Lemma 11.55.3 of the handbook: p^a <= z gives a < z for p >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.isLevel_chosenLevel
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: for h >= 2 and Z in {1, ..., h} with h in Z, chosenLevel is a level. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exists_level
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 of the handbook: for h >= 2 and Z in {1, ..., h} with h in Z there is a level l < h with (C1) and (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.not_isLevel_of_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.3 and Section 11.55, Exercise 6, of the handbook: for h = 1 there is no level. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.eval_add_eq_sum_hasseDeriv
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: Taylor''s formula F(phi + eta) = sum of F^[i](phi) eta^i with the Hasse derivatives. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.hasseDeriv_eval_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: Taylor''s formula for the Hasse derivative of order l, with the coefficients C(i + l, l). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.hasseDeriv_eval_add_filter
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: in characteristic p the sum of hasseDeriv_eval_add runs over the l'' with l <= l'' in the order on the digits. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.projL
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: the projection pi_l, equal to pi if p divides l and to the identity otherwise. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.row
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: the row H_l = pi_l(F^[l](phi)). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.row_eval_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.4 of the handbook: H_l(phi + eta) = sum over l'' >= l in the order on the digits of C(l'', l) pi_l(H_l''(phi) eta^(l'' - l)), for a projection pi that is linear over the p-th powers. The projection is abstract, since the Hahn field is not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordVec
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector u-bar = sum of p^(i-1) sigma_i of a word u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordVec_nil
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of the empty word is 0. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordVec_cons
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of sigma u is sigma + p u-bar. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordVec_append_singleton
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the vector of u sigma is u-bar + p^r sigma, with r the length of u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordVec_bounds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: each coordinate of u-bar is in [0, p^r). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.compSupp
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the exponents B with p B + sigma in S, the support of the component phi_sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordSupp
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the exponents B with p^r B + u-bar in S, the support of psi_u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordSupp_nil
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the support for the empty word is S. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.wordSupp_append_singleton
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 4, of the handbook: the support for u sigma is the support of the component sigma of the support for u. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_word
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the contraction q (Lambda - w(A)) <= Lambda - w(A'') for one step q A = q L + A'' - U. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.abs_le_of_word_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the bound on the coordinates of A from the bounds on L, A'' and U. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.finite_of_contraction_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: a set of exponents with values in [gamma_0, Lambda) that is closed under the steps q A = q L + A'' - U, q >= 2, is finite. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.finite_of_contraction_words
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the contraction of supports for words of any length and each p >= 2. The facts on the supports of Hahn series are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.not_injective_of_contraction_words
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.1 of the handbook: the exponents of an arc cannot satisfy the closure of finite_of_contraction_words. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.tauCls
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the class tau(sigma) = rho - sigma. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.kappaCls
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: the vector kappa(sigma) = (sigma + tau(sigma) - rho) / p, with coordinates 0 and 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.smul_kappaCls
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: sigma + tau(sigma) = rho + p kappa(sigma). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.weight_kappaCls
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: p w(kappa(sigma)) = w(sigma) + w(tau(sigma)) - w(rho). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.mul_sum_frob
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the identity (E) of Section 11.55 of the handbook: in characteristic p, (sum x^sigma e_sigma^p)(sum x^tau b_tau^p) = sum x^rho (sum x^kappa(sigma) e_sigma b_tau(sigma))^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.mul_frob_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, the setting of Section 11.55: (sum x^rho b_rho^p) c^p = sum x^rho (b_rho c)^p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.bound_A_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound on A_(i+1) at the level s + 1 gives the bound at the level s after division by p. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.bound_word_one_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound for a word of length 1 from the bound on A_0 and (E). The facts of the Hahn field are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.bound_word_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Lemma 11.55.2 of the handbook: the bound for the word u sigma at the level s from the bound for u at the level s + 1 and (E). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.eventually_const_of_antitone
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5 of the handbook: an antitone sequence of natural numbers is constant from some index on. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.heights_eventually_one_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5 of the handbook: the heights are 1 from some pair on if and only if they do not keep a constant value h >= 2. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 2, of the handbook: the term l'' of Taylor''s formula has a value larger than w(X_h). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_three
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 3, of the handbook: the bound on the term l'''' of Taylor''s formula for the row l''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_four_low
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 4, of the handbook: the bound on the terms of the rows up to h. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_four_high
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 4, of the handbook: the bound on the terms of the rows above h. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.deep_bound_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 5, of the handbook: the statement (M) for a general degree d: a gamma_j >= b Lambda + c gamma_J for a = b + c, c >= 1 and a <= d. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exists_deep_index_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 5, of the handbook: the existence of a deep index j >= J with d (Lambda - gamma_j) <= Lambda - gamma_J and d (Lambda - gamma_j) < delta. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_seven_high
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7, of the handbook: the bound on the terms above h, from (M). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_seven_low
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7, of the handbook: the bound on the terms of the rows that are not critical. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_seven_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7 (i), of the handbook: with (C1), l < l'' <= l'''' in the order on the digits and l'''' in Z give l'''' in U(l) and l'' = l''''. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_seven_not_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 7 (ii), of the handbook: with (C1) there is no chain l < z < l'''' in the order on the digits with l'''' in Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_six_inj
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 6, of the handbook: l + p^a = l + p^b if and only if a = b, and l + p^a <= l + p^b if and only if a <= b. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_nine_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 9, of the handbook: the values w(X_z) - w(X_L) = (p^a* - p^a) Lambda and beta + (h - l) Lambda - w(X_L) = p^a* Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_ten_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: p divides l + p^a if p divides l and a >= 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_ten_choose
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: C(l + 1, l) = 1 in characteristic p if p divides l. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_ten_values
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: the bound (L - z) Lambda / p on the values of the A. The facts of the Hahn field are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_ten_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: (L - z) Lambda / p = (p^s - p^t) Lambda and (L - l) Lambda / p = p^s Lambda. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.step_ten_word
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Theorem 11.55.5, Step 10, of the handbook: the bound for the word sigma in Lemma 11.55.2 with s = a* - 1. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_card
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: the 128 sets Z for h = 8 fall into groups of 64, 32, 16, 8 and 8 sets. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_group_seven
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 7 in Z the level is 5 with U = {7}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_group_five
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 7 not in Z and 5 in Z the level is 1 with 5 in U and U in {3, 5}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_group_three
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 3 in Z and 5, 7 not in Z the level is 1 with U = {3}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_group_six
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for 6 in Z and 3, 5, 7 not in Z the levels 4 and 2 work with U = {6}. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.example8_group_powers
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Example 11.55.8 of the handbook: for Z in {1, 2, 4, 8} the level is 0 with U = Z and a* = 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise1_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 1, of the handbook: for p = 3 the l'' <= 20 above 2 in the order on the digits are 2, 5, 8, 11, 14, 17, 20, and 3 divides none of them. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise1_three
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 1, of the handbook: for p = 3 the l'' <= 20 above 3 in the order on the digits are 3 to 8 and 12 to 17. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise2_levels
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 2, of the handbook: the levels for p = 2, h = 8 and four sets Z. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise2_six
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 2, of the handbook: for Z = {6, 7, 8} the number 6 satisfies (C1) but not (C2). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise3_levels
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 3, of the handbook: the levels for p = 2 and Z = {h} with h = 6, 7, 8. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ConstantHeight.exercise5_cube
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Section 11.55, Exercise 5, of the handbook: (zeta - c)^3 = zeta^3 - c^3 in characteristic 3. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'

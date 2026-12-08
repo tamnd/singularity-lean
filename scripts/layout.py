@@ -1,6 +1,6 @@
 """Check the layout of the Lean library and the separation of the main line from the archive.
 
-The library has two source trees. The folder `Singularity` holds the main line and the older folders that have not moved yet. The folder `Archive/Singularity` holds the folders that have moved to the archive. A moved file keeps its module name: `Archive/Singularity/Curves/Affine.lean` is the module `Singularity.Curves.Affine`. The globs of the library `SingularityArchive` in `lakefile.toml` say which folders have moved, and Lake looks for the modules of these folders in `Archive`.
+The library has two source trees. The folder `Singularity` holds the main line and the older folders that have not moved yet. The folder `Archive/Singularity` holds the folders that have moved to the archive. A moved file keeps its module name: `Archive/Singularity/Curves/Affine.lean` is the module `Singularity.Curves.Affine`. The globs of the library `SingularityArchive` in `lakefile.toml` say which folders and which single modules have moved, and Lake looks for the modules of these folders in `Archive`.
 
 The script checks these rules and prints each fault.
 
@@ -8,7 +8,7 @@ The script checks these rules and prints each fault.
 2. Each folder two levels below `Singularity`, in either tree (for example `Singularity/Alteration/NodeBlowup`), has a root file with the same name (`Singularity/Alteration/NodeBlowup.lean`), and the root file imports each Lean file of the folder.
 3. `Singularity.lean` imports each Lean file of both trees, directly or through other files, so that `lake build SingularityArchive` builds everything.
 4. The main line, the import closure of `Singularity/Main.lean`, imports nothing from the archive. Each module of the main line lies in a folder of the main line (`MAIN_FOLDERS`) or is one of the older modules in `MAIN_MODULES`. Each file of a folder in `MAIN_ONLY` belongs to the main line.
-5. Each file of `Archive/Singularity` lies in a folder that the archive claims, no file of `Singularity` lies in such a folder, and no module has a file in both trees.
+5. A glob of the archive claims each file of `Archive/Singularity`, for a moved folder or a moved single module. No glob claims a file of `Singularity`, and no module has a file in both trees.
 
 The folder `Singularity/WIP` is not checked. The script needs no Lean, and exits with code 1 when it finds a fault.
 """
