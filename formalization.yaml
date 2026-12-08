@@ -3691,6 +3691,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.5(1) and (2), the universal property of the normalized blowup, over a locally Noetherian scheme.'
+    - name: Singularity.IsNormalization.iso_hom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A normalization composed with an isomorphism on the source is a normalization. Used for Proposition 6.2.5(3).'
+    - name: Singularity.IsNormalizedBlowup.iso_hom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A normalized blowup composed with an isomorphism on the source is a normalized blowup. Used for Proposition 6.2.5(3).'
+    - name: Singularity.PreservesGenericPoints.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A composite of morphisms that preserve generic points preserves generic points.'
+    - name: Singularity.PreservesGenericPoints.isNowhereDense_preimage_of_isClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The inverse image of a closed nowhere dense set under a morphism that preserves generic points to a locally Noetherian scheme is nowhere dense. Used for Proposition 6.2.5(3).'
+    - name: Singularity.IsNormalizedBlowup.closure_mem_irreducibleComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(1), the precise form: a point of a normalized blowup over a generic point is a generic point.'
+    - name: Singularity.IsNormalizedBlowup.preservesGenericPoints_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If the composite of k with a normalized blowup preserves generic points, so does k. Used for Proposition 6.2.5(3).'
+    - name: Singularity.IsNormalizedBlowup.isDomain_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The local rings of a normalized blowup are integrally closed domains.'
+    - name: Singularity.isReduced_of_isDomain_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A scheme whose local rings are domains is reduced.'
+    - name: Singularity.isInvertibleInverseImage_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The inverse image of J O_{X_1} along k is invertible if and only if that of J along k composed with p is. Used for Proposition 6.2.5(3).'
+    - name: Singularity.isNowhereDense_support_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The support of a product of two ideal sheaves with nowhere dense supports is nowhere dense. Used for Proposition 6.2.5(3).'
+    - name: Singularity.IsNormalizedBlowup.isNowhereDense_support_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3), first claim: the support of J O_{X_1} on the normalized blowup along I is nowhere dense.'
+    - name: Singularity.IsNormalizedBlowup.exists_iso_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): the normalized blowup along I J is isomorphic over X to the normalized blowup along J O_{X_1} of the normalized blowup along I, over a locally Noetherian scheme.'
+    - name: Singularity.IsNormalizedBlowup.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3) over an integral Noetherian scheme locally of finite type over a field: the composite of the normalized blowups along I and J O_{X_1} is the normalized blowup along I J.'
+    - name: Singularity.isNowhereDense_support_of_isInvertibleInverseImage_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An invertible ideal sheaf on an integral scheme has nowhere dense support.'
+    - name: Singularity.isNormalizedBlowup_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): the identity of a normal locally Noetherian scheme is the normalized blowup along an invertible ideal sheaf.'
+    - name: Singularity.IsNormalizedBlowup.mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): on an integral normal locally Noetherian scheme, the normalized blowup along K is the normalized blowup along L K for invertible L.'
     - name: Singularity.idealSheaf_comap_mul
       kind: theorem
       status: proved
