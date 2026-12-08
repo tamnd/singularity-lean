@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.11 - 2026-12-08
+
+One more named input is gone: `BoundedOfPositiveDistances`, by Theorem 17.1.6, with the conjugate invariance of Lemma 17.1.5 taken from (H3). Proposition 6.2.10 is proved with part (4), and Proposition 6.2.11(2) shows that the normalization is the blowup along an ideal in the conductor. Statements M_1 and F_1 now hold over every F-finite field.
+
+### Added
+
+- Chapter 5: Theorem 5.4.2(a) of Ore, additive polynomials are the p-polynomials (#1797).
+- Chapter 6: Proposition 6.2.10, composing normalized blowups (#1792), and Proposition 6.2.11(2), the normalization is a blowup (#1798).
+- Chapter 17: Theorem 17.1.6, positive distances give bounded derivations (#1794).
+- Chapter 20: Lemma 20.1.3(b), the ring of a monomial chart is a regular local factorial ring (#1796), and the henselization of Definition 20.2.5 is `henselizationIn` when Omega is algebraically closed (#1795).
+- Chapter 22: Statements M_1 and F_1 over F-finite fields, the fields monomialization and flows of `PatchedKernelsInDim p 1` (#1793).
+
+### Fixed
+
+- The 0.11.10 entry: `NormalizedBlowupComposition` is proved for normal varieties, not removed (#1791).
+
+### Removed
+
+- The named input `BoundedOfPositiveDistances` (#1794).
+
 ## 0.11.10 - 2026-12-08
 
 The named input `NormalizedBlowupComposition` is now proved for normal varieties (Proposition 6.2.10(1)), the case the main line uses. Proposition 22.3.2 is now stated and proved in the book's form, Statement M_2(k) with the rr(V) parameters. Proposition 23.3.2 and Theorem 23.3.7 are proved, and the henselization of Definition 4.5.1 now has one canonical form across Part IV.
