@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Singularity.Monomialization.Chart.StatementM
-import Singularity.Monomialization.Induction.Main
+import Singularity.Monomialization.Main.OneVariableStep
 import Singularity.Statements.Monomialization
 
 /-!
@@ -136,7 +136,7 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
   have : ExpChar k p := ExpChar.prime Fact.out
   have hLM : HasLM σ.fieldRange :=
     lm_of_statements (Fact.out : p.Prime).two_le
-      (lm_of_oneVariable_terminal (h.lmOfCorankZero κ hκ) n)
+      (h.lmOfCorankZero κ hκ)
       (h.henselizationInvariance κ hκ)
       (h.measureInductionInputs κ hκ) (h.terminalPairOfZeroDistance κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
