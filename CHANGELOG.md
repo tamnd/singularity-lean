@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.31 - 2026-12-08
+
+Theorem 13.4.5, local monomialization in the Abhyankar case, is proved and the named input `LMOfCorankZero` is removed. Section 9.4 is in Lean apart from 9.4.2(b), Proposition 9.2.2 is complete, and Definition 9.3.2 now has the book's form. Propositions 15.4.6 and 15.4.7 are proved, and Proposition 22.3.4 gains Steps 2 to 6.
+
+### Added
+
+- Chapter 5: Step 4 of Theorem 5.2.5(b), under the cited Kaplansky theorem 5.2.4 (#2026).
+- Chapter 9: Proposition 9.2.2(2), the Gauss point does not depend on the choices (#2019); Lemmas 9.4.3 and 9.4.4 and Proposition 9.4.5, visible sets (#2020, #2021, #2022).
+- Chapter 13: Theorem 13.4.5, LM for corank zero, from the cited stability theorem 13.4.3 (#2018).
+- Chapter 15: Proposition 15.4.7, Krasner pairs and values (#2011); Proposition 15.4.6, the unit start (#2027).
+- Chapter 22: Proposition 22.3.4, the Euclidean algorithm with denominators (#2023), Step 4 (#2024) and Steps 2 to 6 (#2028).
+
+### Changed
+
+- Definition 9.3.2 asks for the ideal and its normalized blowup only over the log regular locus, as in the book, and Proposition 9.3.3 is proved in that form (#2025).
+
+### Removed
+
+- The named input `LMOfCorankZero`, now Theorem 13.4.5 (#2018).
+
 ## 0.11.30 - 2026-12-08
 
 Theorem 15.5.3, Lemma 20.1.8, Example 16.4.4 and Proposition 19.3.1(b) are complete in Lean. Proposition 17.2.12 is proved, and Section 9.4 begins.
