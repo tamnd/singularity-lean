@@ -22,7 +22,7 @@ This file states the patching system `G(A)` of a link frame `A` (Definition 11.3
 
 Definition 11.3.1 builds `G(A)` from the cube frames `A_S`: `L_S` is the link set of `A_S`, the log functions on `L_S` are the functions `q log |J|` with `q > 0` rational and `J` a stable ideal of `A_S`, the models are the stable ideals of `A_S`, `λ_I = log |I|`, `Vis_I(q log |J|)` is the set of points `w` with `I ▷_w J`, and the radius relation is the stable chart relation (Definition 11.1.8). On `L_S` control is measured against `π_S = π ∏_{v ∈ S} t_v` at the rescaled point (`LinkFrame.CubeFrame.ControlsAt`). The book defines `Vis` through the Gauss point; Proposition 11.3.2(1) shows that `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J`, and this file states `Vis` in that form.
 
-So `FrameSystem p A` is a patching system that is isomorphic to `G(A)` at every level. For each `S` it records a cube frame `A_S` with the maps `X_T ⟶ X_S`, a homeomorphism of `L_S` with the cube of `A_S` under which `p_{ST}` is the restriction of points and `ℓ_v` is `log |t_v|`, a stable ideal of `A_S` for each model of `M_S` with every stable ideal reached and `s|_T = s 𝒪_{X_T}`, the log functions `q log |J|`, the log function `log |I|` of a model, the visible sets `I ▷ J` and the stable chart relation. So no clause of Statement P can be met by a system that differs from `G(A)` off `L_∅`. The level `L_∅` is also identified with the link `L(A)` of `A` itself, with the same data, since Statement P and its consumers are written on `L(A)`; `A_∅` is isomorphic to `A`. Last, it records that P4 at a point is (R2) at that point read through Definition 11.3.1 (Proposition 11.4.1). The book reads the hypothesis of (R2), that `Ξ` controls `J` near `z`, as `z ∈ Vis°_Ξ(λ)` with `λ = log |J|`, the conclusion `W ▷_z J` as `z ∈ Vis_W(λ)`, and the radius relation as the stable chart relation; the field `localBoxAt` states the outcome of this reading.
+So `FrameSystem p A` is a patching system that is isomorphic to `G(A)` at every level. For each `S` it records a cube frame `A_S` with the maps `X_T ⟶ X_S`, a homeomorphism of `L_S` with the cube of `A_S` under which `p_{ST}` is the restriction of points and `ℓ_v` is `log |t_v|`, a stable ideal of `A_S` for each model of `M_S` with every stable ideal reached and `s|_T = s 𝒪_{X_T}`, the log functions `q log |J|`, the log function `log |I|` of a model, the visible sets `I ▷ J` and the stable chart relation. So no clause of Statement P can be met by a system that differs from `G(A)` off `L_∅`. The level `L_∅` is also identified with the link `L(A)` of `A` itself, with the same data, since Statement P and its consumers are written on `L(A)`; `A_∅` is isomorphic to `A`, and the point of the cube of `A_∅` at `z ∈ L_∅` lies over the point of `L(A)` at `z`. With these identifications P4 at a point follows from (R2) at that point (Proposition 11.4.1, `LinkFrame.FrameSystem.localBoxAt_of_hasPropertyRAt`).
 -/
 
 open Topology
@@ -140,9 +140,9 @@ def CubeControlBaseChange (p : ℕ) (A : LinkFrame.{u} k) : Prop :=
 * `mem_Φ_iff`: the log functions on `L_∅` are the functions `q log |J|` with `q > 0` rational and `J` stable.
 * `logFn_eq`: the log function of a model `I` is `log |I|`.
 * `vis_eq`: a model `I` sees `log |J|` at `w` if and only if `I ▷_w J`.
-* `localBoxAt`: (R2) at a point of the link gives P4 at that point.
 * `cube`, `cubeMap`: the cube frames `A_S` and the maps `X_T ⟶ X_S`.
 * `cubeLink`: `L_S` is the cube of `A_S`, `p_{ST}` restricts points along `X_T ⟶ X_S`, and `ℓ_v = log |t_v|`.
+* `link_proj`: the point of the cube of `A_∅` at `z ∈ L_∅` lies over the point `z` of the link of `A`.
 * `cubeIdeal`: each model of `M_S` is a stable ideal of `A_S`, every stable ideal is a model, and `s|_T = s 𝒪_{X_T}`.
 * `mem_Φ_iff_cube`, `logFn_eq_cube`, `vis_eq_cube`: the log functions, the log function of a model and the visible sets on `L_S`, as on `L_∅`.
 * `radius_iff`: the radius relation is the stable chart relation. -/
@@ -160,7 +160,6 @@ structure FrameSystem (p : ℕ) (A : LinkFrame.{u} k) where
   logFn_eq : ∀ s z, sys.logFn s z = Real.log ((link z).idealNorm (ideal s))
   vis_eq : ∀ s J, A.IsStable J → sys.Vis s (fun z => Real.log ((link z).idealNorm J)) =
     {z | ControlsAt p A.boundary (ideal s) J (link z).toBethPoint}
-  localBoxAt : ∀ w : A.Link, A.ChartsOverBoxesAt p w → sys.LocalBoxAt (link.symm w)
   /-- The cube frame `A_S`. -/
   cube : ∀ S, A.CubeFrame S
   /-- The map `X_T ⟶ X_S` for `S ⊆ T`. -/
@@ -171,6 +170,8 @@ structure FrameSystem (p : ℕ) (A : LinkFrame.{u} k) where
   cubeLink : ∀ S, sys.L S ≃ₜ (cube S).cubeLink
   cubeLink_proj : ∀ {S T : Finset Patching.Var} (h : S ⊆ T) (z : sys.L T),
     (cubeLink T z).1.toBethPoint.LiesOver (cubeMap h) (cubeLink S (sys.proj h z)).1.toBethPoint
+  link_proj : ∀ z : sys.L ∅,
+    (cubeLink ∅ z).1.toBethPoint.LiesOver (cube ∅).proj (link z).toBethPoint
   coord_eq : ∀ {S : Finset Patching.Var} {v : Patching.Var} (hv : v ∈ S) (z : sys.L S),
     sys.coord S v z = (cube S).logCoord ⟨v, hv⟩ (cubeLink S z).1
   /-- The stable ideal of `A_S` of a model of `M_S`. -/

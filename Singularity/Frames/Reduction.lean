@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Lex
 import Singularity.Frames.LinkPatching
+import Singularity.Frames.LocalBox
 import Singularity.Frames.RationalRank
 import Singularity.Statements.Reduction
 
