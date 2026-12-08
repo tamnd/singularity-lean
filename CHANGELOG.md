@@ -4,6 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.51 - 2026-12-09
+
+This release proves Theorem 4.2.3, completes Proposition 9.3.8 from its cited inputs, adds the round frame and closure frames of Section 11.4, proves Example 18.5.3, and shows that the model of Statement C is large for every admissible field.
+
+### Added
+- Definition 11.4.5, the round frame A(θ, r) (`LinkFrame.roundFrame`, `isStable_roundFrame_of_le_criticalRadius`, `Frames/RoundFrame.lean`); Question 11.4.6 stays a hypothesis (#2169).
+- Definition 11.4.8, closure frames (`LinkFrame.ClosureFrame`, `Frames/ClosureFrame.lean`), and n(Z) + j(Z) < n(A) + j(A) (`ClosureFrame.n_add_j_lt`, Proposition 11.2.3(2)); n(Z) ≤ n(A) and m(Z) ≤ m(A) are not proved (#2171).
+- Theorem 4.2.3, valuative criteria for centres on models (`subsingleton_isCenter_of_isSeparated`, `existsUnique_isCenter_of_isProper`, `Valuation/ValuativeCriterion.lean`) (#2172).
+- Example 18.5.3: the radius drops through an Artin-Schreier extension (`CorankOne.radius_artinSchreierExtend_asElement`, `Flows/ArtinSchreierDrop.lean`) (#2173).
+
+### Changed
+- Proposition 20.2.4: `isLarge_model` and `exists_isIsometric_of_isGaussTuple` take `[CharP k p]`, so they apply to every κ of Definition 20.2.1 (#2170).
+- Proposition 9.3.8(a): `exists_commonLogRefinement` now includes the factorization near the centres, so 9.3.8 is proved from its cited inputs (#2176).
+
+### Fixed
+- One `valuation_comap_lt_one_iff`, in `Valuation/DecompositionField.lean`; the copies in `CenterBlowup` and `InertiaField` are removed (#2175).
+
 ## 0.11.50 - 2026-12-09
 
 This release proves Propositions 19.2.2, 18.4.4, 9.3.8 and 4.2.4(a), proves Proposition 4.7.5 from the hypotheses of its datum, and proves Steps 2 to 4 of Proposition 23.3.5 for one component.
