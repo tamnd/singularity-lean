@@ -63988,6 +63988,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(d) of the handbook: over an algebraically closed Omega an exchange point exists when the numerator is not constant.'
+    - name: Singularity.Monomialization.aeval_exchangePoly_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: Phi_i evaluated at w is N with z_i replaced by w and T kept.'
+    - name: Singularity.Monomialization.exists_eq_aeval_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: an element of k(z) is A(z) / B(z) with A, B in k[z] and B(z) nonzero.'
+    - name: Singularity.Monomialization.transcendental_coord_insideExchangedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: first check, z_i is transcendental over l_i when z_1, ..., z_d, T are algebraically independent.'
+    - name: Singularity.Monomialization.natDegree_exchangeNumerator_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: second check, the numerator A - T^q B is not constant when z_1, ..., z_d, T are algebraically independent and A(z) / B(z) is not in k(z_j : j not i).'
+    - name: Singularity.Monomialization.algebraicIndependent_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: first check, z_1, ..., z_d, T are algebraically independent over k, from (C4) by Lemma 13.3.3(a) and the transcendence of U over F.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_eq_zero_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: the log derivative in direction i vanishes on k(z_j : j not i).'
+    - name: Singularity.Monomialization.IsExchangeDirection.notMem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: the approximant in an exchange direction i is not in k(z_j : j not i).'
+    - name: Singularity.Monomialization.exists_isExchangePoint_of_isExchangeDirection
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: (d), over an algebraically closed Omega an exchange point exists in every exchange direction.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
