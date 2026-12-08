@@ -4,6 +4,30 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.8 - 2026-12-08
+
+One more named input is gone: `SmallChartsOfPowerApproximation`, by Lemma 15.5.1. Theorem 6.2.6, the valuative criterion for integral closure of ideals, is proved, and so are Theorem 3.2.4(d) and Propositions 6.1.6, 6.1.7(2), 6.2.5(3) and 18.4.1. A new check, `scripts/duplicates.py`, makes CI fail when two files declare the same name, so the root `Singularity.lean` stays buildable.
+
+### Added
+
+- Chapter 3: Theorem 3.2.4(d), pdeg K = dim R + pdeg κ (#1727).
+- Chapter 6: Proposition 6.1.6, the blowup along a product (#1732), Proposition 6.1.7(2), a composite of blowups is a blowup (#1733), Definition 6.2.1, the integral closure of the powers of an ideal (#1737), Proposition 6.2.5(3) (#1735), Theorem 6.2.6 (#1756), Proposition 6.2.9, Steps 2 to 5 (#1753, #1754, #1755), and Proposition 6.2.10(3), (4) (#1734, #1744, #1748). The two forms of integral closure of ideals are tied by `isIntegralOverIdeal_iff_mem_integralClosurePow` (#1759).
+- Chapter 9: Theorem 9.1.4, Step 1, the dimension of a monoid algebra (#1750), and Step 2, the rank criterion for injectivity of the relative Frobenius (#1742).
+- Chapters 11 and 12: the cube frames of a link frame (#1743), the cubes, log functions and models of the patching system G(A) (#1752), and Step 4 of Theorem 12.3.1 (#1726).
+- Chapter 13: Proposition 13.2.3(c), Step 3, the adjunction basis (#1730), and the chart of toric adjunction with (C1) and (C2) (#1746, #1757); Proposition 13.2.4, Step 2 and the chart in Case 1 (#1723, #1758); Definition 13.3.1, Hensel roots (#1725); Proposition 13.3.2 (H3) and (H8) (#1731, #1736); and Proposition 13.4.2(a) with the Gauss tower of Theorem 13.4.5 (#1747).
+- Chapter 15: Lemma 15.5.1, small resolving charts of a minimal power approximation (#1745).
+- Chapter 17: Lemma 17.1.5 (#1740) and Theorem 17.1.6, Step 2 (#1724).
+- Chapter 18: Propositions 18.3.6 and 18.4.1, Lemma 18.3.7 and Corollary 18.4.2 (#1728, #1738, #1751).
+- Chapter 23: Worked example 23.2.8(ii) (#1739).
+
+### Changed
+
+- `scripts/duplicates.py` runs in CI, and six names declared in two files were renamed or removed (#1749, #1741, #1729).
+
+### Removed
+
+- The named input `SmallChartsOfPowerApproximation` (#1745).
+
 ## 0.11.7 - 2026-12-08
 
 Seven named inputs are gone: `StepFactorization`, `KaplanskyLimitExtension`, `ExistsModelOverSubfield`, the `TameStep` field, `HenselizationInClosure`, `NormalizedBlowupExists` and `StrongResolutionBaseChangeOfSeparable`. Theorem 6.2.4 is proved in the main line, Theorems 23.1.3 and 23.1.4 are proved from the cited results of Appendix A.6, Proposition 13.3.2 (H1) is proved in both directions, and Proposition 14.1.1(a) is proved in full. The root `Singularity.lean` builds again.
