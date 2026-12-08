@@ -7675,6 +7675,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7(2) of Volume 10: for large d the blowup along J1 of the blowup along J is the blowup along J K_d, and V(J K_d) lies in V(J) union p(V(J1)).'
+    - name: Singularity.idealChartPresentation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604): for J = (g_j) and an index i, the map of A-algebras psi from A[T_j : j != i] to the chart A[J/g_i] with T_j sent to g_j/g_i.'
+    - name: Singularity.idealChartRelations
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604): the ideal L = (g_i T_j - g_j : j != i) of A[T_j : j != i].'
+    - name: Singularity.idealChartPresentation_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604): the map psi from A[T_j : j != i] to A[J/g_i] is surjective.'
+    - name: Singularity.idealChartRelations_le_ker
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604), step: L lies in the kernel of psi, since psi(g_i T_j - g_j) = g_i (g_j/g_i) - g_j = 0.'
+    - name: Singularity.exists_pow_mul_sub_mem_idealChartRelations
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604), step: for each F there are d and a in A with g_i^d F = a modulo L and g_i^d psi(F) = a in A_{g_i}. This is the identification of (A[T]/L)_{g_i} with A_{g_i} in the proof.'
+    - name: Singularity.idealChartPresentation_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604): the kernel of psi is the saturation of L, that is psi(F) = 0 if and only if g_i^N F lies in L for some N. With map_idealChart_eq_span and algebraMap_mem_nonZeroDivisors_idealChart for the first claim, this is the whole proposition.'
     - name: Singularity.isNowhereDense_union_image
       kind: theorem
       status: proved
