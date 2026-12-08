@@ -227,14 +227,14 @@ theorem Restricts.map_coord (hq : C'.Restricts C q)
     _ = C'.frame.X.presheaf.germ ⊤ (genericPoint C'.frame.X) trivial (C'.coord ⟨v, hv⟩) :=
         congrArg _ (hc v)
 
-/-- Step 3 of the proof of Proposition 11.3.2(2): on the image of `K_S`, each flow of `A_T` is a flow of `A_S` with the same radius, or the identity. The flows of the chain of `A` and the translations `t_v ↦ t_v + T` for `v ∈ S` restrict to the same flows of `A_S`, and the translations for `v ∈ T \ S` fix `K_S`. Two maps of fields that agree on `K` and the `t_v` agree on `K_S = K(t_v : v ∈ S)`. -/
+/-- Step 3 of the proof of Proposition 11.3.2(2): on the image of `K_S`, each flow of `A_T` is a flow of `A_S` with the same radius, or the identity, and then `T` has a variable outside `S`. The flows of the chain of `A` and the translations `t_v ↦ t_v + T` for `v ∈ S` restrict to the same flows of `A_S`, and the translations for `v ∈ T \ S` fix `K_S`. Two maps of fields that agree on `K` and the `t_v` agree on `K_S = K(t_v : v ∈ S)`. -/
 theorem Restricts.flow_cases (hq : C'.Restricts C q)
     (hκ : ∀ z : C'.frame.X, κ.comp (algebraMap (C.frame.X.presheaf.stalk (q z)) C.frame.X.functionField) =
       (algebraMap (C'.frame.X.presheaf.stalk z) C'.frame.X.functionField).comp (q.stalkMap z).hom)
     (j : Fin C'.frame.chainLength) :
     (∃ j', C.frame.radius j' = C'.frame.radius j ∧
       ∀ x, C'.frame.flow j (κ x) = PowerSeries.map κ (C.frame.flow j' x)) ∨
-    ∀ x, C'.frame.flow j (κ x) = PowerSeries.C (κ x) := by
+    (∃ v : T, (v : Patching.Var) ∉ S) ∧ ∀ x, C'.frame.flow j (κ x) = PowerSeries.C (κ x) := by
   have hι := hq.comp_ι hκ
   have hιg (g : A.X.functionField) : κ (C.ι g) = C'.ι g := DFunLike.congr_fun hι g
   have hcoord := hq.map_coord hκ
@@ -266,9 +266,9 @@ theorem Restricts.flow_cases (hq : C'.Restricts C q)
         by_cases huv : (u : Patching.Var) = v
         · simp [Subtype.ext_iff, huv]
         · simp [Subtype.ext_iff, huv]
-    · refine .inr fun x => DFunLike.congr_fun
+    · refine .inr ⟨⟨v, hv⟩, fun x => DFunLike.congr_fun
         (RingHom.eq_of_eqOn_of_field_closure_eq_top C.closure_eq_top
-          (f := (C'.frame.flow _).comp κ) (g := PowerSeries.C.comp κ) ?_) x
+          (f := (C'.frame.flow _).comp κ) (g := PowerSeries.C.comp κ) ?_) x⟩
       rintro _ (⟨g, rfl⟩ | ⟨u, rfl⟩) <;> simp only [RingHom.comp_apply]
       · rw [hιg, C'.translation_map]
       · rw [hcoord u (h u.2), C'.translation_coord,
@@ -364,7 +364,7 @@ theorem Restricts.isStable (hq : C'.Restricts C q)
     have hg' : algebraMap _ C'.frame.X.functionField ((q.stalkMap u.centre).hom g) =
         κ (algebraMap _ _ g) := (DFunLike.congr_fun (hκ u.centre) g).symm
     rw [hg']
-    rcases hq.flow_cases hκ j with ⟨j', hr, hj'⟩ | hj
+    rcases hq.flow_cases hκ j with ⟨j', hr, hj'⟩ | ⟨-, hj⟩
     · rw [hj', PowerSeries.coeff_map, idealNorm_restrictLink hq u hJ', ← hr]
       exact BethPoint.NormLE.comap (hκ u.centre) (hJ.normLE_coeff j' (restrictLink hq u) hg m)
     · rw [hj, PowerSeries.coeff_C]

@@ -46,6 +46,7 @@ import Singularity.Frames.FrameVis
 import Singularity.Frames.CubeGraded
 import Singularity.Frames.CubeWeight
 import Singularity.Frames.CubeRestrict
+import Singularity.Frames.CubeTransport
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
