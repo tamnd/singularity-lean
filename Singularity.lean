@@ -222,6 +222,7 @@ import Singularity.Algebra.HilbertSamuel
 import Singularity.Algebra.FiniteDifference
 import Singularity.Algebra.HilbertSerre
 import Singularity.Algebra.CompletionCores
+import Singularity.Algebra.CoefficientFieldGround
 import Singularity.Algebra.CompletionMap
 import Singularity.Algebra.CohenWitt
 import Singularity.Algebra.CohenWittLift
