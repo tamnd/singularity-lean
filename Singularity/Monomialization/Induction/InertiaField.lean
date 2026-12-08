@@ -9,7 +9,7 @@ import Singularity.Valuation.InertiaField
 /-!
 # The inertia group of a henselian subfield of the big field
 
-Item (H11) of Proposition 14.1.4 of Volume 10 of the handbook, first part. Let `E ⊆ Ω` be henselian and let `N ⊆ Ω` be a finite Galois extension of `E` with group `G`. The inertia group is `I = {σ ∈ G : |σ(a) - a| < 1 for all a ∈ O_N}`. This file shows that `I` is a normal subgroup of `G`. It also shows that its fixed field `T` has `[T : E] = [κ_T : κ_E]`, with `κ_T` separable over `κ_E`.
+Item (H11) of Proposition 14.1.4 of Volume 10 of the handbook, apart from the value group. Let `E ⊆ Ω` be henselian and let `N ⊆ Ω` be a finite Galois extension of `E` with group `G`. The inertia group is `I = {σ ∈ G : |σ(a) - a| < 1 for all a ∈ O_N}`. This file shows that `I` is a normal subgroup of `G`. It also shows that its fixed field `T` has `[T : E] = [κ_T : κ_E]`, and that `κ_T` is the separable closure of `κ_E` in `κ_N`.
 
 ## Main results
 
@@ -17,12 +17,13 @@ Item (H11) of Proposition 14.1.4 of Volume 10 of the handbook, first part. Let `
 * `mem_inertiaGroup_iff_absVal`: the inertia group `Singularity.inertiaGroup E O_N` is the group `I` of the book.
 * `inertiaGroup_normal`: `I` is a normal subgroup of `G`.
 * `isSeparable_and_finrank_residueField_inertiaField_of_isHenselian`: the residue field `κ_T` of the inertia field `T = Singularity.inertiaField E O_N` is separable over `κ_E`, and `[κ_T : κ_E] = [T : E]`.
+* `fieldRange_residueField_inertiaField_eq_separableClosure_of_isHenselian`: the image of `κ_T` in `κ_N` is the separable closure of `κ_E` in `κ_N`.
 
 ## Choices
 
-`E` is a subfield of `Ω`, and `E` is henselian in the sense of `IsHenselian`, Definition 4.5.1, for the restriction of the valuation ring of `Ω`, as in `Singularity/Monomialization/OneVariable/Defect.lean`. The extension `N` is an `IntermediateField E Ω`. Its valuation ring `O_N` is the inverse image of the valuation ring of `Ω`. The inertia group and the inertia field are `Singularity.inertiaGroup` and `Singularity.inertiaField` of `Singularity/Valuation/InertiaField.lean`. Their definition asks that `σ` map `O_N` onto `O_N`. Over a henselian field every `σ` does, because `O_N` and its image under `σ` both extend the valuation ring of `E`. The residue fields are those of `Singularity.isSeparable_and_finrank_residueField_inertiaField`, the residue fields of the restrictions of the valuation of `O_N` to `E` and to `T`.
+`E` is a subfield of `Ω`, and `E` is henselian in the sense of `IsHenselian`, Definition 4.5.1, for the restriction of the valuation ring of `Ω`, as in `Singularity/Monomialization/OneVariable/Defect.lean`. The extension `N` is an `IntermediateField E Ω`. Its valuation ring `O_N` is the inverse image of the valuation ring of `Ω`. The inertia group and the inertia field are `Singularity.inertiaGroup` and `Singularity.inertiaField` of `Singularity/Valuation/InertiaField.lean`. The residue field `κ_N` is that of the valuation of `O_N`, and `κ_T` is identified with its image in `κ_N`. The definition of the inertia group asks that `σ` map `O_N` onto `O_N`. Over a henselian field every `σ` does, because `O_N` and its image under `σ` both extend the valuation ring of `E`. The residue fields are those of `Singularity.isSeparable_and_finrank_residueField_inertiaField`, the residue fields of the restrictions of the valuation of `O_N` to `E` and to `T`.
 
-The book cites (H11) from Section 4.5 and [EP, Theorems 5.2.7 and 5.2.9]. The remaining parts of (H11), the separable closure and the value group of `T`, are not proved here.
+The book cites (H11) from Section 4.5 and [EP, Theorems 5.2.7 and 5.2.9]. The remaining part of (H11), the value group `|T^×| = |E^×|`, is not proved here.
 -/
 
 universe u
@@ -108,6 +109,22 @@ theorem isSeparable_and_finrank_residueField_inertiaField_of_isHenselian
         (ResidueField (W.valuation.comap (algebraMap (inertiaField E W) N)).valuationSubring) =
         finrank E (inertiaField E W) :=
   isSeparable_and_finrank_residueField_inertiaField _ fun σ x hx => by
+    simp only [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff,
+      IntermediateField.algebraMap_apply] at hx ⊢
+    exact (absVal_algEquiv_le_one_iff E hE N σ x).2 hx
+
+/-- **Proposition 14.1.4 (H11)**, the residue field of the inertia field. Let `E ⊆ Ω` be henselian and let `N ⊆ Ω` be a finite Galois extension of `E`, with inertia field `T`. Then the image of the residue field `κ_T` in `κ_N` is the separable closure of `κ_E` in `κ_N`. This is `Singularity.fieldRange_residueField_inertiaField_eq_separableClosure`, whose hypothesis that every `E`-automorphism of `N` maps `O_N` into `O_N` holds by `absVal_algEquiv_le_one_iff`. -/
+theorem fieldRange_residueField_inertiaField_eq_separableClosure_of_isHenselian
+    (E : IntermediateField k (HahnSeries ℝ κ))
+    (hE : IsHenselian (absVal.valuationSubring.comap (algebraMap E (HahnSeries ℝ κ))))
+    (N : IntermediateField E (HahnSeries ℝ κ)) [FiniteDimensional E N] [IsGalois E N] :
+    letI W := absVal.valuationSubring.comap (algebraMap N (HahnSeries ℝ κ))
+    (algebraMap
+        (ResidueField (W.valuation.comap (algebraMap (inertiaField E W) N)).valuationSubring)
+        (ResidueField W.valuation.valuationSubring)).fieldRange =
+      (separableClosure (ResidueField (W.valuation.comap (algebraMap E N)).valuationSubring)
+        (ResidueField W.valuation.valuationSubring)).toSubfield :=
+  fieldRange_residueField_inertiaField_eq_separableClosure _ fun σ x hx => by
     simp only [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff,
       IntermediateField.algebraMap_apply] at hx ⊢
     exact (absVal_algEquiv_le_one_iff E hE N σ x).2 hx

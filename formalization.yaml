@@ -8679,6 +8679,26 @@ status:
       kind: theorem
       status: proved
       note: Let L/K be finite Galois and let W be a valuation subring of L that each K-automorphism maps into W. Then the residue extension of W ∩ K^T over W ∩ K is separable of degree [K^T to K], where K^T is the inertia field.
+    - name: Singularity.isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, in general form: for L/K finite Galois and W a valuation subring of L that each K-automorphism maps into W, the residue extension of W ∩ K^T over W ∩ K is separable of degree [K^T : K], and the residue field of W is purely inseparable over that of W ∩ K^T.'
+    - name: Singularity.isPurelyInseparable_residueField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, in general form: for L/K finite Galois and W a valuation subring of L that each K-automorphism maps into W, the residue field of W is purely inseparable over that of W ∩ K^T.'
+    - name: Singularity.fieldRange_residueField_inertiaField_eq_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, in general form: for L/K finite Galois and W a valuation subring of L that each K-automorphism maps into W, the image of the residue field of W ∩ K^T in that of W is the separable closure of the residue field of W ∩ K.'
+    - name: Singularity.finSepDegree_eq_one_of_forall_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, a step: a normal extension whose only automorphism is the identity has separable degree 1.'
+    - name: Singularity.isPurelyInseparable_of_forall_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, a step: a normal extension whose only automorphism is the identity is purely inseparable.'
     - name: Singularity.hasLocalUniformization_inertiaField
       kind: theorem
       status: proved
@@ -57710,6 +57730,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, the residue field of T is separable over that of E, and [kappa_T : kappa_E] = [T : E].'
+    - name: Singularity.Monomialization.fieldRange_residueField_inertiaField_eq_separableClosure_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, the image of the residue field of T in that of N is the separable closure of the residue field of E.'
     - name: Singularity.Monomialization.trdeg_le_of_le
       kind: lemma
       status: proved
