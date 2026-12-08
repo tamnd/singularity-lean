@@ -137,6 +137,7 @@ import Singularity.Link.SncLink
 import Singularity.Link.ToricLink
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
+import Singularity.Link.Subdivision
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
 import Singularity.Link.CentreCriterion

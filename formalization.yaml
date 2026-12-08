@@ -7083,6 +7083,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for normalized blowups of an integral scheme with integrally closed local rings: the normalized blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links.'
+    - name: Singularity.StratumBlowupSubdivides
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. This is a definition of a proposition, without the star subdivision of the cells. The package does not prove it.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
