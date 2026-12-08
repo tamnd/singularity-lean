@@ -58246,6 +58246,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H10) of the handbook, for a field K with a valuation to the nonnegative reals: if |u - tau_i| = max(|u|, |tau_i|) for all i, then |P(u)| is the Gauss norm of P at radius |u|.'
+    - name: Singularity.Monomialization.valuation_eval_le_gaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H9) of the handbook, for a field K with a valuation to the nonnegative reals: if g(alpha) = 0 and h - g has degree less than m, then |h(alpha)| is at most the Gauss norm of g - h times max(1, |alpha|)^m.'
+    - name: Singularity.Monomialization.exists_isRoot_valuation_sub_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H9) of the handbook, continuity of roots, for a field K with a valuation to the nonnegative reals: for g, h monic of degree m >= 1 with h split and g(alpha) = 0, h has a root beta with |beta - alpha|^m at most the Gauss norm of g - h times max(1, |alpha|)^m.'
+    - name: Singularity.Monomialization.mem_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H4) of the handbook, Krasner''s lemma over a henselian field: if alpha is separable over E, H is henselian with E <= H and beta in H, and |beta - alpha| < |alpha - alpha''| for every E-conjugate alpha'' of alpha other than alpha, then alpha is in H.'
+    - name: Singularity.Monomialization.mem_henselizationIn_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H4) of the handbook, Krasner''s lemma: if alpha is separable over E and |beta - alpha| < |alpha - alpha''| for every E-conjugate alpha'' of alpha other than alpha, then alpha is in the henselization E(beta)^h.'
+    - name: Singularity.Monomialization.mem_sup_adjoin_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H4) of the handbook, Krasner''s lemma for beta algebraic: if E is henselian, alpha is separable over E, beta is algebraic over E and |beta - alpha| < |alpha - alpha''| for every E-conjugate alpha'' of alpha other than alpha, then alpha is in E(beta).'
     - name: Singularity.Monomialization.valuation_comap_lt_one_iff
       kind: theorem
       status: proved
