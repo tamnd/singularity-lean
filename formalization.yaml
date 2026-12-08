@@ -63672,6 +63672,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.7(c) of the handbook, the consequence: a Krasner pair (a, j) with j at least 1 and l(a)(U)/l(a) immediate is in case W-in.'
+    - name: Singularity.Monomialization.IsState.residue_not_mem_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6 of the handbook, the residue: for a state (l, U) with |U| = 1, the residue of U is not in the residue field of l.'
+    - name: Singularity.Monomialization.IsState.isAlgebraic_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6 of the handbook, the residue: for a state (l, U) with |U| <= 1, the residue of U is algebraic over the residue field of l, since the residue fields of l and l(U) have the same finite transcendence degree over k.'
+    - name: Singularity.Monomialization.IsState.exists_isKrasnerPair_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6 of the handbook, existence of a pair: for Omega algebraically closed and p >= 2 the characteristic exponent of k, a state (l, U) with |U| = 1 has a Krasner pair, by Lemma 15.4.4(a) and Theorem 15.4.5.'
+    - name: Singularity.Monomialization.IsKrasnerPair.isCaseWIn_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 15.4.6 of the handbook: for a state (l, U) with |U| = 1, a Krasner pair (a, j) with j >= 1 is in case W-in.'
+    - name: Singularity.Monomialization.isSeparable_residue_of_isIsolatedSimpleRoot
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 15.4.6 of the handbook: the residue of an isolated simple root at radius 1, of absolute value at most 1, of a monic polynomial with coefficients in l of absolute value at most 1 is separable over the residue field of l.'
+    - name: Singularity.Monomialization.IsKrasnerPair.isSeparable_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 15.4.6 of the handbook: for Omega algebraically closed, a Krasner pair (a, 0) for a state (l, U) with |U| = 1 forces the residue of U to be separable over the residue field of l.'
+    - name: Singularity.Monomialization.IsKrasnerPair.isCaseT_of_isSeparable_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6(a) of the handbook: for a state (l, U) with |U| = 1 and the residue of U separable over the residue field of l, every Krasner pair is in case T. The lift P of part (a) is IsState.isKrasnerPair_of_lift.'
+    - name: Singularity.Monomialization.IsKrasnerPair.isCaseWIn_of_not_isSeparable_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6(b) of the handbook: for Omega algebraically closed and a state (l, U) with |U| = 1 and the residue of U inseparable over the residue field of l, every Krasner pair is in case W-in.'
+    - name: Singularity.Monomialization.absVal_le_one_of_aeval_eq_zero
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. A root in Omega of a monic polynomial over a subfield with coefficients of absolute value at most 1 has absolute value at most 1, being integral over the closed unit ball.'
+    - name: Singularity.Monomialization.exists_map_eq_prod_residue
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. For Omega algebraically closed and f monic over a subfield E whose roots in Omega have absolute value at most 1, the reduction of f is a polynomial over the residue field of E, equal to the product of the Y minus the residue of r over the roots r of f.'
+    - name: Singularity.Monomialization.IsState.isKrasnerPair_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6(a) of the handbook, the lift: for Omega algebraically closed, a state (l, U) with |U| = 1 and the residue of U separable over the residue field of l, a monic P over l with coefficients of absolute value at most 1 reducing to the minimal polynomial of the residue of U, and a root a of P with the residue of U, (a, 0) is a Krasner pair with minimal polynomial P.'
     - name: Singularity.Monomialization.pow_le_natDegree_of_eval_eq_zero
       kind: lemma
       status: proved

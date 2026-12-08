@@ -6,6 +6,7 @@ import Singularity.Monomialization.OneVariable.Approximant
 import Singularity.Monomialization.OneVariable.Krasner
 import Singularity.Monomialization.OneVariable.PotentialZero
 import Singularity.Monomialization.OneVariable.TameStep
+import Singularity.Monomialization.OneVariable.UnitStart
 import Singularity.Monomialization.Statements
 
 /-!
@@ -13,11 +14,10 @@ import Singularity.Monomialization.Statements
 
 Theorem 17.3.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: under `LM_d(Ω)` and Statements O and X in transcendence degree `d`, `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
-The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`) and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
+The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`) and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c) (`IsKrasnerPair.not_isCaseWOut` of `OneVariable/UnitStart.lean`), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
 
 ## Main results
 
-* `IsKrasnerPair.not_isCaseWOut`: Proposition 15.4.6(c), no Krasner pair of a state with `|U| = 1` is in case W-out.
 * `resolvingChartsExist_of_statements`: Theorem 17.3.2.
 
 ## What is not proved
@@ -57,27 +57,6 @@ theorem exists_isAlgebraic_le_distance {ψ : Polynomial l} (hπ : pot l U ψ ≠
   obtain ⟨τ, hτ⟩ := Multiset.card_pos_iff_exists_mem.1 (Nat.pos_of_ne_zero hπ)
   obtain ⟨hτr, hτd⟩ := Multiset.mem_filter.1 hτ
   exact ⟨τ, isAlgebraic_of_mem_roots hτr, le_distance_iff.2 fun c hc => (hτd c hc).le⟩
-
-/-- Proposition 15.4.6(c), unit start: no Krasner pair for a state `(l, U)` with `|U| = 1` is in case W-out. By (K3) no `c ∈ l(a)` has `|U - c| < 1`, so `|U - c|` is `1` or `|c|`, a value of `l(a)`. -/
-theorem IsKrasnerPair.not_isCaseWOut {p j : ℕ} {a : HahnSeries ℝ κ}
-    (hK : IsKrasnerPair p l U a j) (hU : absVal U = 1) : ¬ IsCaseWOut l U a j := by
-  rintro ⟨hj, c, hc, hcv⟩
-  have hδ := hK.isState.distance_eq_one hU
-  have h1 : 1 ≤ absVal (U - c) := not_lt.1 fun hlt =>
-    hK.isMinimalPowerApproximation.2.2 0 hj c
-      ⟨hc, by rw [pow_zero, pow_one, pow_one, hδ]; exact hlt⟩
-  apply hcv
-  rcases le_or_gt (absVal c) 1 with hc1 | hc1
-  · refine ⟨1, one_mem _, one_ne_zero, ?_⟩
-    rw [map_one]
-    exact (le_antisymm ((Valuation.map_sub _ _ _).trans (max_le hU.le hc1)) h1).symm
-  · have hc0 : c ≠ 0 := by
-      rintro rfl
-      simp at hc1
-    refine ⟨c, hc, hc0, ?_⟩
-    rw [Valuation.map_sub_swap]
-    exact (Valuation.map_eq_of_sub_lt _
-      (by rw [sub_sub_cancel_left, Valuation.map_neg, hU]; exact hc1)).symm
 
 /-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: fix `d ≥ 1` and let `p ≥ 2` be the characteristic exponent of `k`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
