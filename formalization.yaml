@@ -55686,6 +55686,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook: for an integral normal scheme of finite type over an F-finite field, an admissible I and a point w of the link, the value of Tc_R(J R) at a point over w on a normalized blowup along I does not depend on the normalized blowup, the point, the log chart, the lifts of a p-basis or the log Taylor map, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comapSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the multiplicative seminorm f to eta(phi f) on R for a multiplicative seminorm eta on S and a ring map phi from R to S.'
+    - name: Singularity.comapSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the value of comapSeminorm eta phi at f is eta(phi f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.ofStalk
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook with Proposition 7.1.5(4): the point of X^beth given by a multiplicative seminorm eta at most 1 on the local ring at x, through the sections over an affine open set around x.'
+    - name: Singularity.BethPoint.idealNorm_ofSeminorm_comapSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the value of an ideal sheaf J at the point ofSeminorm of f to eta(f_x) on an affine open set around x is the norm of the stalk J_x for eta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_ofStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: the value of an ideal sheaf J at ofStalk x eta is the norm of the stalk J_x for eta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 of the handbook: a choice of data for the Gauss point of I at w, a normalized blowup along I, a point over w, and at its centre a log chart, lifts of an absolute p-basis and a log Taylor map.'
+    - name: Singularity.GaussChoice.controlsAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.3 of the handbook: I controls J at w if and only if some choice of data for I at w has the value of Tc_R(J R) at most the value of J R at the point over w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.nonempty_of_controlsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 9.2 of the handbook: if I controls some J at w, for example if I is good at w, there is a choice of data for I at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.gaussSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 and Proposition 9.2.2(1) of the handbook: the Gauss point of a choice of data, the multiplicative seminorm f to the maximum of the values of the Taylor coefficients of f at the point over w.'
+    - name: Singularity.GaussChoice.gaussSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(1) of the handbook: the Gauss point of a choice of data is at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.gaussBeth
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 of the handbook: the Gauss point of a choice of data for I at w as a point of X^beth, the restriction to X of the point of the normalized blowup given by the Gauss seminorm at the centre of the point over w.'
+    - name: Singularity.GaussChoice.idealNorm_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.1 and Proposition 9.2.2(4) of the handbook: the value of an ideal sheaf J at the Gauss point is the value of Tc_R(J R) at the point over w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.idealNorm_le_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(4) of the handbook: the value of J at w is at most its value at the Gauss point, since J R is contained in Tc_R(J R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.idealNorm_gaussBeth_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: for J admissible for pi with principal stalks, for example the ideal sheaf of a boundary section, the value of J at the Gauss point is its value at w, given KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.controlsAt_of_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.4 of the handbook, one direction: if the value of J at the Gauss point of a choice of data equals its value at w, then I controls J at w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussChoice.gaussLink
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: if the stalks of pi are principal and w is a point of the link, the Gauss point of a choice of data is a point of the link L(X, pi), given KatoBoundarySections.'
+    - name: Singularity.GaussChoice.gaussLink_toBethPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(3) of the handbook: the underlying point of X^beth of gaussLink is gaussBeth. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.seminormIdeal_map_eq
       kind: theorem
       status: proved
