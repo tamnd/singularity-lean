@@ -3,7 +3,8 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Induction.BigField
-import Singularity.Monomialization.Main.OneVariableStep
+import Singularity.Monomialization.Induction.Relative
+import Singularity.Monomialization.Induction.TerminalPair
 
 /-!
 # The induction on transcendence degree
@@ -17,7 +18,7 @@ Section 14.4 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: 
 ## Main results
 
 * `lm_of_corankZero_oneVariable_terminal`: Theorem 14.4.1 in `Ω`. Fix `n ≥ 1`. If (i) every function field in `Ω` of corank `0` and transcendence degree at most `n` has LM, (ii) `OV_d` holds for `1 ≤ d ≤ n - 1`, and (iii) every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`.
-* `lm_of_oneVariable_terminal`: Corollary 14.4.2 in `Ω`, `LMOfOneVariableTerminal k κ n`, given Theorem 13.4.5.
+* `lm_of_oneVariable_terminal`: Corollary 14.4.2 in `Ω`, given Theorem 13.4.5. Fix `n ≥ 1`. If `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`.
 
 ## The proof
 
@@ -82,8 +83,12 @@ theorem lm_of_corankZero_oneVariable_terminal {n : ℕ}
   | succ m _ ih => exact fun hn => step (m + 1) hn fun _ => by simpa using ih (by omega)
 
 /-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`: given Theorem 13.4.5, if `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. -/
-theorem lm_of_oneVariable_terminal (h0 : LMOfCorankZero k κ) (n : ℕ) :
-    LMOfOneVariableTerminal k κ n :=
-  fun hOV hT => lm_of_corankZero_oneVariable_terminal (fun L hL _ hc => h0 L hL hc) hOV hT
+theorem lm_of_oneVariable_terminal (h0 : LMOfCorankZero k κ) {n : ℕ}
+    (hOV : ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariableProperty k κ d)
+    (hT : ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L →
+      Algebra.trdeg k L ≤ n → 0 < corank L →
+        ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T) :
+    ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
+  lm_of_corankZero_oneVariable_terminal (fun L hL _ hc => h0 L hL hc) hOV hT
 
 end Singularity.Monomialization
