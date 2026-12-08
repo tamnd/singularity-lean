@@ -35,7 +35,7 @@ Clause (R2) speaks of the cube frames `A_{[i]}` and `A_{[i] ∪ U}`. A cube fram
 
 The hypothesis of (R2) asks that each point of `L_{[i]}` over `Fib(w)` with `(ℓ_l(z))_{l < i} ∈ Q` has a neighbourhood in the link of `C` that lies in `L_{[i]}` and on which `Ξ` controls `J₀`. As in the book, the interior is taken in the link of `C`. It does not ask only that these points lie in the interior of the good locus of `Ξ`. With that weaker hypothesis (R2) fails for the trivial frame of `(𝔸², V(x))` with `J = (x, y)` and `Ξ = 𝒪`.
 
-Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The orbit field of the chain followed by `θ` must have larger transcendence degree than the orbit field of the chain, at the centre of `w`. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
+Clause (R3) asks for an approximate additive flow `θ` at a valuation `v` equivalent to `w`. The book asks that `θ` is compatible with `π` and normalized by the flows of the chain. The sources do not define normalization, and `LinkFrame` does not state it either, so it is left out. Compatibility with `π` and with the torus is `IsChainExtension`: `θ` maps `K_ℓ` into `K_{ℓ + m χ}` in degree `m` for a character `χ`, and `|θ_m(g)|_w Λ^m ≤ |π|_w` for the germs `g` of `π` at the centre of `w`. It is stated at `w` only, because `θ` is given at a valuation and not on `X`. The book asks that the orbit field of the centre of `w` for the longer chain has larger transcendence degree; Definition 11.1.10 makes this number precise as the orbit rank `ω_c`, so the orbit rank at the centre of `w` for the chain followed by `θ` must be larger than for the chain. The characteristic of `K` is `p` because `K` contains `k`, so `IsApproximateAdditiveFlow` is stated under the hypothesis `ExpChar K p`.
 
 Question 8.4.3 assumes Statements M, F and C for transcendence degree at most `n` over `k`, and asks one part for each clause: part (a) for (R1), part (b) for (R2) and part (c) for (R3). A positive answer to the question is a positive answer to all three parts. Each part is stated for one field `k`, with `LinkInputsOver p k n`, the three statements over `k`, as in the book. The forms over F-finite fields ask the part for each F-finite field of characteristic `p`.
 -/
@@ -108,14 +108,14 @@ def ChartsOverBoxesAtDepth (p : ℕ) (w : A.Link) (i : ℕ) : Prop :=
 def ChartsOverBoxesAt (p : ℕ) (w : A.Link) : Prop :=
   ∀ i, A.ChartsOverBoxesAtDepth p w i
 
-/-- Clause (R3) of property (R) at the point `w` (Definition 8.4.1): a new flow. If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and whose orbit field at the centre of `w` has larger transcendence degree than that of the chain. -/
+/-- Clause (R3) of property (R) at the point `w` (Definition 8.4.1): a new flow. If the codimension at `w` is positive, there is an approximate additive flow `θ` at a valuation equivalent to `w` that can extend the chain, and that raises the orbit rank at the centre of `w`. -/
 def NewFlowAt (p : ℕ) (w : A.Link) : Prop :=
   0 < A.codim w.centre →
     ∃ (v : Valuation A.X.functionField ℝ≥0)
       (θ : A.X.functionField →+* PowerSeries A.X.functionField) (Λ : ℝ≥0),
       w.IsEquivalentValuation v ∧ (∃ _ : ExpChar A.X.functionField p,
         IsApproximateAdditiveFlow p v θ Λ) ∧ A.IsChainExtension w θ Λ ∧
-      A.orbitTrdeg A.flow w.centre < A.orbitTrdeg (Fin.snoc (α := fun _ => _) A.flow θ) w.centre
+      A.orbitRank A.flow w.centre < A.orbitRank (Fin.snoc (α := fun _ => _) A.flow θ) w.centre
 
 /-- The frame `A` has property (R) at the point `w` of its link (Definition 8.4.1). The book asks it at valuative points.
 

@@ -4363,30 +4363,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. The map from k to the local ring of a link frame at a point.'
-    - name: Singularity.LinkFrame.Completion
+    - name: Singularity.LinkFrame.IsInvariantClosed
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. The completion of the local ring of a link frame at a point.'
-    - name: Singularity.LinkFrame.OrbitChoice
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. A closed subset Y of a link frame is invariant under the torus and given flows: its vanishing ideal sheaf is stable under the torus, and the coefficients theta_{i,m}(f), m >= 1, of every germ f of the ideal of Y at a point of Y are images of germs of that ideal.'
+    - name: Singularity.LinkFrame.invariantHull
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.10. The choices that present the orbit field at a point: a coefficient field of the completed local ring containing k, the map from the function field to the fraction ring of the completion, semi-invariant units whose weights are a basis of the weights of semi-invariant units, and the characters of the boundary. The book describes the orbit field in words, and these choices make it precise.'
-    - name: Singularity.LinkFrame.OrbitChoice.algebraFrac
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The set Y_z: the intersection of the invariant closed subsets that contain z.'
+    - name: Singularity.LinkFrame.orbitDim
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. The fraction ring of the completed local ring as an algebra over k.'
-    - name: Singularity.LinkFrame.OrbitChoice.generators
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The dimension o_c(z) of the local ring of Y_z at z: the Krull dimension of the local ring of X at z modulo the stalk of the vanishing ideal of Y_z.'
+    - name: Singularity.LinkFrame.boundaryUnits
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.10. The generators of the orbit field: the coefficient field, the orbit units, the characters of the boundary, and the coefficients of the flows applied to the elements of the local ring whose image lies in the coefficient field.'
-    - name: Singularity.LinkFrame.OrbitChoice.trdeg
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The rational functions that are units on Spec O_{X,z} minus V(pi): units of the localization of O_{X,z} at every prime not containing the stalk of pi.'
+    - name: Singularity.LinkFrame.boundaryRank
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.10. The transcendence degree over k of the orbit field for given choices and flows.'
-    - name: Singularity.LinkFrame.orbitTrdeg
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The rank b(z) over Z of the boundary character group B_z, the quotient of boundaryUnits by the units of O_{X,z}.'
+    - name: Singularity.LinkFrame.orbitRank
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.10. The transcendence degree of the orbit field, the largest over all choices, and 0 if there is none.'
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The orbit rank omega_c(z) = dim closure{z} + o_c(z) + b(z) for given flows.'
     - name: Singularity.LinkFrame.algebraFunctionField
       kind: definition
       status: proved
@@ -4394,7 +4394,7 @@ status:
     - name: Singularity.LinkFrame.codim
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.1.10. The codimension of a link frame at a point: the transcendence degree of the function field minus that of the orbit field of the chain.'
+      note: 'Milestone M2, issue #1432. Definition 11.1.10. The codimension cod_c(z) = max(0, trdeg_k K - omega_c(z)) of a link frame at a point, a truncated subtraction of natural numbers, where omega_c is the orbit rank for the chain of the frame.'
     - name: Singularity.LinkFrame.m
       kind: definition
       status: proved
@@ -4426,7 +4426,7 @@ status:
     - name: Singularity.LinkFrame.NewFlowAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R3) of property (R) at a point: when the codimension is positive, a new approximate additive flow that can extend the chain and raises the transcendence degree of the orbit field.'
+      note: 'Milestone M2, issue #1432. Definition 8.4.1, clause (R3) of property (R) at a point: when the codimension is positive, a new approximate additive flow that can extend the chain and raises the orbit rank of the centre (Definition 11.1.10).'
     - name: Singularity.LinkFrame.ChartsOverBoxesAt
       kind: definition
       status: proved
@@ -4434,7 +4434,7 @@ status:
     - name: Singularity.LinkFrame.HasPropertyRAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 8.4.1. Property (R) at a point of the link: (R1) a chart near the level fibre, (R2) charts over boxes on cube frames with the stable chart relation, (R3) a new approximate additive flow that raises the transcendence degree of the orbit field when the codimension is positive.'
+      note: 'Milestone M2, issue #1432. Definition 8.4.1. Property (R) at a point of the link: (R1) a chart near the level fibre, (R2) charts over boxes on cube frames with the stable chart relation, (R3) a new approximate additive flow that raises the orbit rank of the centre when the codimension is positive.'
     - name: Singularity.PropertyRAtInDim
       kind: definition
       status: proved
@@ -4930,7 +4930,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step (5a) after Question 8.4.3: clause (R2) for i = 0 holds at every point of the link of every frame, with no auxiliary variables and W the given ideal.'
-    - name: Singularity.LinkFrame.newFlowAt_of_codim_nonpos
+    - name: Singularity.LinkFrame.newFlowAt_of_codim_eq_zero
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step 3 after Question 8.4.3: clause (R3) holds at a point whose centre has codimension 0, where it asks for nothing.'
