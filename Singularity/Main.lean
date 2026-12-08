@@ -78,6 +78,7 @@ import Singularity.Frames.CubeRestrict
 import Singularity.Frames.CubeTransport
 import Singularity.Frames.SelfCube
 import Singularity.Frames.FrameSystemExists
+import Singularity.Frames.CriticalRadius
 import Singularity.Frames.LocalBox
 import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
