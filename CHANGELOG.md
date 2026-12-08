@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.30 - 2026-12-08
+
+Theorem 15.5.3, Lemma 20.1.8, Example 16.4.4 and Proposition 19.3.1(b) are complete in Lean. Proposition 17.2.12 is proved, and Section 9.4 begins.
+
+### Added
+
+- Chapter 5: Step 3 of Theorem 5.2.5(b), the value group, with the Gauss formula for orders independent modulo a Q-subspace (#2012).
+- Chapter 9: Definition 9.4.1 and Proposition 9.4.2(a), the valid locus is closed (#2013).
+- Chapter 15: Theorem 15.5.3 in full, resolving charts in the tame case (#2009).
+- Chapter 16: Example 16.4.4, the completion, [L^ : L^p] = p and the unbounded derivation (#2014).
+- Chapter 17: Proposition 17.2.12, a monomial chart gives a terminal pair (#2007).
+- Chapter 19: Proposition 19.3.1(b) in full, the lift of an approximate additive flow (#2006); Example 19.2.8, the value group of the corank one point is G (#2010).
+- Chapter 20: Lemma 20.1.3(c) and Lemma 20.1.8, the p-basis, dual derivations, coordinate translations and their group laws (#2008, #2015).
+- Chapter 21: Step 8 of Example 21.1.9 (#2005).
+
 ## 0.11.29 - 2026-12-08
 
 Section 9.2 is proved in full, and Lemmas 9.3.1 and 9.3.6, Proposition 9.3.3 and the first claim of 9.3.5(3) are now in Lean. Theorem 15.2.3 (potential zero) is proved, which removes the last named input of Theorem 17.3.2. Section 15.3 is complete. Proposition 17.3.4 and Corollary 17.3.5 give Statements O and X from LM one dimension up.
