@@ -35,11 +35,8 @@ Since `Ω_{R/k}` is free on `dz`, the coordinate functional of `dz_j` is a deriv
 * `IsRegularLocalChart.logDual_monomial`: `d_j(x^a) = a_j x^a`, and `0` for `j` not monomial.
 * `IsRegularLocalChart.exists_logDual_monomial_mul`: `d_j(x^a R) ⊆ x^a R`.
 * `IsRegularLocalChart.derivation_eq_sum_logDual`: `∂ = ∑_j ν_j⁻¹ ∂(z_j) d_j`.
-
-## What is not proved
-
-The formula `d_j(θ) = -ν_j (∂_{z_j} G)(θ) / G'(θ)` for the element `θ` of Lemma 13.3.3(c) is not
-here.
+* `IsRegularLocalChart.logDual_eq_neg_div`: `d_j(θ) = -ν_j (∂_{z_j} G)(θ) / G'(θ)` for the minimal
+  polynomial `G` of `θ` over `k(z)`.
 -/
 
 universe u
@@ -257,6 +254,49 @@ theorem exists_logDual_monomial_mul [DecidableEq C.Idx] (j : C.Idx) (a : Fin C.r
       exact zero_mem _
   · rw [Derivation.leibniz, logDual_monomial, smul_eq_mul, smul_eq_mul]
     ring
+
+omit hC in
+/-- A derivation `D` of `L` applied to the value `p(x)` of a polynomial over `L`:
+`D(p(x)) = (D p)(x) + p'(x) D(x)`, where `D p = ∑_n D(p_n) X^n` applies `D` to the coefficients. -/
+theorem derivation_eval (D : Derivation k L L) (p : Polynomial L) (x : L) :
+    D (p.eval x) = p.sum (fun n a => D a * x ^ n) + (Polynomial.derivative p).eval x * D x := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    rw [Polynomial.eval_add, map_add, hp, hq, Polynomial.sum_add_index _ _ _ (by simp)
+      (fun n a b => by rw [map_add, add_mul]), Polynomial.derivative_add, Polynomial.eval_add]
+    ring
+  | monomial n a =>
+    rw [Polynomial.eval_monomial, Derivation.leibniz, Derivation.leibniz_pow,
+      Polynomial.sum_monomial_index _ _ (by simp), Polynomial.derivative_monomial,
+      Polynomial.eval_monomial]
+    simp only [smul_eq_mul, nsmul_eq_mul]
+    ring
+
+/-- **Lemma 13.3.6**, the value of `d_j` at an element `θ` of `L`. Let `G` be the minimal
+polynomial of `θ` over `k(z)` and `∂_{z_j} G` the polynomial obtained by applying `∂/∂z_j` to its
+coefficients. Then `d_j(θ) = -ν_j (∂_{z_j} G)(θ) / G'(θ)`. Applying `∂/∂z_j` to `G(θ) = 0` gives
+`(∂_{z_j} G)(θ) + G'(θ) ∂_j(θ) = 0`, and `G'(θ) ≠ 0` since `L` is separable over `k(z)`. For the
+`θ` of Lemma 13.3.3(c) (`IsRegularLocalChart.exists_minpoly_root`), `G` has its coefficients in
+`k[z]`, where `∂/∂z_j` is the partial derivative of polynomials. -/
+theorem logDual_eq_neg_div [DecidableEq C.Idx] (j : C.Idx) (θ : L) :
+    logDual hC j θ = -(normalizerIn hC j *
+      ((minpoly (IntermediateField.adjoin k (Set.range (coordIn hC))) θ).map
+        (algebraMap (IntermediateField.adjoin k (Set.range (coordIn hC))) L)).sum
+          (fun n a => partialCoord hC j a * θ ^ n)) /
+      Polynomial.aeval θ (Polynomial.derivative
+        (minpoly (IntermediateField.adjoin k (Set.range (coordIn hC))) θ)) := by
+  set F := IntermediateField.adjoin k (Set.range (coordIn hC))
+  have := isSeparable_adjoin_coordIn hC
+  set G := (minpoly F θ).map (algebraMap F L)
+  have hG : Polynomial.aeval θ (Polynomial.derivative (minpoly F θ)) =
+      (Polynomial.derivative G).eval θ := by
+    rw [Polynomial.derivative_map, Polynomial.eval_map_algebraMap]
+  have h0 : Polynomial.aeval θ (Polynomial.derivative (minpoly F θ)) ≠ 0 :=
+    (Algebra.IsSeparable.isSeparable F θ).aeval_derivative_ne_zero (minpoly.aeval F θ)
+  have h := derivation_eval (partialCoord hC j) G θ
+  rw [Polynomial.eval_map_algebraMap, minpoly.aeval, map_zero, ← hG] at h
+  rw [logDual_apply, eq_div_iff h0]
+  linear_combination -(normalizerIn hC j) * h
 
 end IsRegularLocalChart
 

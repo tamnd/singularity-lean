@@ -60424,6 +60424,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j(x^a R) is contained in x^a R.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.derivation_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: a derivation D of L applied to p(x) is the sum of D(a_n) x^n over the coefficients a_n of p plus p prime(x) D(x).'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_eq_neg_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook, the value at theta: d_j(theta) = -nu_j (partial along z_j of G)(theta) / G prime(theta), for G the minimal polynomial of theta over k(z), separable by (C3).'
     - name: Singularity.Monomialization.IsRegularLocalChart.span_maximalIdeal_localRing_adjoin_coord
       kind: theorem
       status: proved
