@@ -1379,6 +1379,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation is rho.'
+    - name: Singularity.RatFuncTranslation.isPBasis_image_union_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 3.2.4(a) for F(Y): a finite p-basis B of F together with Y is a p-basis of F(Y).'
+    - name: Singularity.RatFuncTranslation.isFFiniteField_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 3.2.4(a): F(Y) is F-finite if F is.'
+    - name: Singularity.RatFuncTranslation.exists_isAbsolutePBasis_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, condition (F5): for F F-finite, the translation is polynomial on the p-basis B together with Y of F(Y).'
+    - name: Singularity.RatFuncTranslation.translation_isApproximateAdditiveFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(5) in abstract form: for F F-finite, the translation is an approximate additive flow of radius rho.'
     - name: Singularity.CorankOne.tail
       kind: definition
       status: proved
@@ -1451,6 +1467,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation along the Hahn series point y is the absolute value of x.'
+    - name: Singularity.CorankOne.translation_isApproximateAdditiveFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(5): for k F-finite, the translation along the Hahn series point y is an approximate additive flow of radius the absolute value of x, polynomial on the p-basis B_k together with x and y.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
