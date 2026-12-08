@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.58 - 2026-12-09
+
+This release proves Theorem 3.3.4(b) and Proposition 20.4.7(a), and Corollary 13.5.3 from LM and the cited Theorem 13.5.2(b). It also adds the algebraic steps of Proposition 2.5.2 and the first step of Example 9.4.6.
+
+### Added
+- Proposition 2.5.2, the algebraic steps of one blowup for z^2 + x^3 + y^3: V(𝔪J) = V(𝔪), the singular points of the charts, J𝒪 = (𝔪𝒪)^3 I_Q on chart 1 and the local form at q_j (`Surface/Examples/DFourOneIdeal.lean`). The statements about the blowup scheme are not in Lean yet (#2220).
+- Theorem 3.3.4(b): p-independence and p-bases through differentials (`isPIndependent_iff_linearIndependent_kaehlerD`, `isPBasis_iff_kaehlerD`, `Monomialization/PBasis/Differentials.lean`) (#2222).
+- Example 9.4.6, first step: the two crossing lines x y = 0 are log regular at every point of the plane (`logRegularLocus_crossing`, `validLocus_top_crossing`, `Control/CrossingLines.lean`) (#2213).
+- Theorem 13.5.2(b) as a cited named input, `Monomialization.ReductionToRankOne` (A.4.18), and Corollary 13.5.3: local uniformization in every rank from LM (`Monomialization.localUniformization_of_lm`, `Monomialization/Abhyankar/LocalUniformization.lean`) (#2218).
+- Proposition 20.4.7(a): the logarithmic Jacobian of a dominating chart lies in R' and has absolute value at most 1 (`logJacobian_mem`, `absVal_det_le_one`, `Charts/LogJacobian.lean`). Part (b) is not in Lean (#2221).
+
 ## 0.11.57 - 2026-12-09
 
 This release completes Propositions 1.2.8 and 8.1.4 and proves Propositions 2.1.3, 6.3.4 and 7.2.6. Every part of Theorem 13.1.11 is now in Lean, with HasLM of σ(K) as a named hypothesis. It also lists Steps 1 and 2 of Theorem 19.2.6, which were in the v0.11.56 tag but missing from its entry.
