@@ -11,7 +11,7 @@ import Singularity.Monomialization.OneVariable.Witness
 /-!
 # The Frobenius barycentre
 
-Proposition 15.3.4, Theorem 15.3.5 and Corollary 15.3.6 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed and `p` the characteristic exponent of `k`. Let `g ∈ E[Y]` be monic of degree `m = q m'` with `q = p^j` and `p ∤ m'`, with roots `τ_i`. For `c ∈ E` farther from `U` than every root, the Frobenius barycentre `b = binom(m, q)⁻¹ e_q(τ - c) + c^q` lies in `E` and approximates `U^q`.
+Proposition 15.3.4, Theorem 15.3.5, Corollary 15.3.6 and Proposition 15.3.7 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed and `p` the characteristic exponent of `k`. Let `g ∈ E[Y]` be monic of degree `m = q m'` with `q = p^j` and `p ∤ m'`, with roots `τ_i`. For `c ∈ E` farther from `U` than every root, the Frobenius barycentre `b = binom(m, q)⁻¹ e_q(τ - c) + c^q` lies in `E` and approximates `U^q`.
 
 ## Main results
 
@@ -22,6 +22,7 @@ Proposition 15.3.4, Theorem 15.3.5 and Corollary 15.3.6 of Volume 10 of the hand
 * `exists_frobeniusBarycentre`: Theorem 15.3.5, an open disc witness of degree `p^j m'` with `p ∤ m'` gives a level `j` approximant.
 * `not_isOpenDiscWitness`: Corollary 15.3.6(a), there is no open disc witness of degree prime to `p`.
 * `distance_le_absVal_sub_of_pow_mem`: Corollary 15.3.6(b), an element `z` with `z^p ∈ E` is no closer to an element of degree less than `p` over `E` than to `E`.
+* `IsMinimalPowerApproximation.distance_le_absVal_sub`, `IsMinimalPowerApproximation.toHenselizationIn`: Proposition 15.3.7, parts (1) and (3), for a minimal power approximation `(a, j)` at radius `dist(U, E)`. Part (2) is `IsMinimalPowerApproximation.le_absVal_sub_pow` of `OneVariable/Inside.lean`.
 
 ## The proof
 
@@ -261,5 +262,100 @@ theorem distance_le_absVal_sub_of_pow_mem (p : ℕ) [ExpChar k p]
   exact not_isOpenDiscWitness p (E := henselizationIn E) (g := minpoly (henselizationIn E) τ)
     (Nat.not_dvd_of_pos_of_lt hn0 hn) ⟨zero_le.trans_lt hlt, minpoly.monic hτF,
       Nat.succ_le_of_lt hn0, fun τ' hτ' => (hconj τ' hτ').trans_lt hlt⟩
+
+/-- **Proposition 15.3.7(3)**, minimal power approximations over the henselization: let `Ω` be algebraically closed and let `(a, j)` be a minimal power approximation of `U` over `E` at radius `ρ = dist(U, E)`. Then `dist(U, E^h) = ρ`, and `(a, j)` is a minimal power approximation of `U` over `E^h`. By (H1) every `c ∈ E^h` is within `ρ^(p^i)` of some `c' ∈ E`, so a level `i` approximant in `E^h` gives one in `E`. -/
+theorem IsMinimalPowerApproximation.toHenselizationIn {p : ℕ}
+    {E : IntermediateField k (HahnSeries ℝ κ)} {U a : HahnSeries ℝ κ} {j : ℕ}
+    (h : IsMinimalPowerApproximation p E U (distance E U) a j) :
+    distance (henselizationIn E) U = distance E U ∧
+      IsMinimalPowerApproximation p (henselizationIn E) U (distance (henselizationIn E) U) a j := by
+  obtain ⟨hρ, ⟨ha, haU⟩, hmin⟩ := h
+  refine ⟨distance_henselizationIn, ?_⟩
+  rw [distance_henselizationIn]
+  refine ⟨hρ, ⟨le_henselizationIn E ha, haU⟩, fun i hi c ⟨hc, hcU⟩ => ?_⟩
+  obtain ⟨c', hc', hcc'⟩ := exists_absVal_sub_lt_of_mem_henselizationIn hc (pow_pos hρ (p ^ i))
+  refine hmin i hi c' ⟨hc', ?_⟩
+  rw [← sub_add_sub_cancel _ c c']
+  exact Valuation.map_add_lt _ hcU hcc'
+
+/-- **Proposition 15.3.7(1)**, minimal power approximations keep elements of small degree away: let `Ω` be algebraically closed, `p` the characteristic exponent of `k`, and `(a, j)` a minimal power approximation of `U` over `E` at radius `ρ = dist(U, E)`. Every `τ` algebraic over `E` with `[E^h(τ) : E^h] < p^j` has `|U - τ| ≥ ρ`.
+
+If `|U - τ| < ρ`, then `|τ^q - a| < ρ^q` for `q = p^j`. The minimal polynomial `g` of `τ` over `E^h` is `g_0(Y^(p^e))` with `g_0` separable, and `p^e ≤ deg g < q`. The roots of `g` are the `x` with `x^(p^e)` a conjugate of `τ^(p^e)` over `E^h`, so by (H3), applied to `Y^(q/p^e) - a`, `|x^q - a| = |τ^q - a| < ρ^q`, hence `|U - x| < ρ`. So `g` is an open disc witness for `U` over `E^h` of degree `p^i m` with `p ∤ m` and `i < j`, and Theorem 15.3.5 gives a level `i` approximant in `E^h`, against (3). The book uses the automorphisms of the algebraic closure of `E^h`; here (H3) is applied to the separable element `τ^(p^e)`. -/
+theorem IsMinimalPowerApproximation.distance_le_absVal_sub (p : ℕ) [ExpChar k p]
+    {E : IntermediateField k (HahnSeries ℝ κ)} {U a τ : HahnSeries ℝ κ} {j : ℕ}
+    (h : IsMinimalPowerApproximation p E U (distance E U) a j) (hτ : IsIntegral E τ)
+    (hdeg : Module.finrank (henselizationIn E) (IntermediateField.adjoin (henselizationIn E) {τ}) <
+      p ^ j) :
+    distance E U ≤ absVal (U - τ) := by
+  have : ExpChar (HahnSeries ℝ κ) p :=
+    expChar_of_injective_algebraMap (algebraMap k (HahnSeries ℝ κ)).injective p
+  have hρ := h.1
+  have haU := h.2.1.2
+  obtain ⟨hdist, -, ⟨haF, -⟩, hmin⟩ := h.toHenselizationIn
+  have hEF : E ≤ henselizationIn E := le_henselizationIn E
+  have hτF : IsIntegral (henselizationIn E) τ :=
+    ⟨_, (minpoly.monic hτ).map (IntermediateField.inclusion hEF : E →+* henselizationIn E), by
+      rw [← aeval_def, aeval_map_inclusion]
+      exact minpoly.aeval E τ⟩
+  have hn0 : 0 < (minpoly (henselizationIn E) τ).natDegree := minpoly.natDegree_pos hτF
+  have hn : (minpoly (henselizationIn E) τ).natDegree < p ^ j := by
+    rwa [← IntermediateField.adjoin.finrank hτF]
+  refine le_of_not_gt fun hlt => ?_
+  rcases expChar_is_prime_or_one k p with hp | rfl
+  swap
+  · rw [one_pow] at hn
+    omega
+  have : ExpChar (henselizationIn E) p :=
+    expChar_of_injective_algebraMap (algebraMap k (henselizationIn E)).injective p
+  -- The separable contraction `g_0` of the minimal polynomial `g`, with `g = g_0(Y^(p^e))`.
+  obtain ⟨g₀, hg₀, e, hexp⟩ := (minpoly.irreducible hτF).hasSeparableContraction p
+  have hg₀irr : Irreducible g₀ :=
+    of_irreducible_expand (pow_ne_zero e hp.ne_zero) (by rw [hexp]; exact minpoly.irreducible hτF)
+  have hej : e < j := by
+    refine (Nat.pow_lt_pow_iff_right hp.one_lt).1 (lt_of_le_of_lt ?_ hn)
+    rw [← hexp, natDegree_expand]
+    exact Nat.le_mul_of_pos_left _ hg₀irr.natDegree_pos
+  have hroot : ∀ x : HahnSeries ℝ κ,
+      aeval x (minpoly (henselizationIn E) τ) = 0 → aeval (x ^ p ^ e) g₀ = 0 :=
+    fun x hx => by rw [← expand_aeval, hexp]; exact hx
+  have hsep : IsSeparable (henselizationIn E) (τ ^ p ^ e) :=
+    hg₀.of_dvd (minpoly.dvd _ _ (hroot τ (minpoly.aeval _ τ)))
+  -- `|τ^q - a| < ρ^q`.
+  have hτa : absVal (τ ^ p ^ j - a) < distance E U ^ p ^ j := by
+    have hUτ : absVal (U ^ p ^ j - τ ^ p ^ j) < distance E U ^ p ^ j := by
+      rw [← sub_pow_expChar_pow, map_pow]
+      exact pow_lt_pow_left₀ hlt zero_le (pow_ne_zero _ hp.ne_zero)
+    rw [← sub_add_sub_cancel _ (U ^ p ^ j) a]
+    exact Valuation.map_add_lt _ (by rw [Valuation.map_sub_swap]; exact hUτ) haU
+  -- Every root `x` of `g` has `|U - x| < ρ`.
+  have hq : p ^ j = p ^ e * p ^ (j - e) := by rw [← pow_add, Nat.add_sub_cancel' hej.le]
+  have hfar : ∀ x : HahnSeries ℝ κ,
+      aeval x (minpoly (henselizationIn E) τ) = 0 → absVal (U - x) < distance E U :=
+    fun x hx => by
+      have hc : IsConjRoot (henselizationIn E) (τ ^ p ^ e) (x ^ p ^ e) :=
+        (minpoly.eq_of_irreducible hg₀irr (hroot τ (minpoly.aeval _ τ))).symm.trans
+          (minpoly.eq_of_irreducible hg₀irr (hroot x hx))
+      have hP := absVal_aeval_eq_of_isConjRoot_henselizationIn E hsep hc
+        (X ^ p ^ (j - e) - C ⟨a, haF⟩)
+      simp only [map_sub, map_pow, aeval_X, aeval_C, IntermediateField.algebraMap_apply] at hP
+      rw [← pow_mul, ← pow_mul, ← hq] at hP
+      have h1 : absVal (U ^ p ^ j - x ^ p ^ j) < distance E U ^ p ^ j := by
+        rw [← sub_add_sub_cancel _ a]
+        exact Valuation.map_add_lt _ haU (by rw [Valuation.map_sub_swap, hP]; exact hτa)
+      rw [← sub_pow_expChar_pow, map_pow] at h1
+      exact (pow_lt_pow_iff_left₀ zero_le zero_le (pow_ne_zero _ hp.ne_zero)).1 h1
+  have hw : IsOpenDiscWitness (henselizationIn E) U (minpoly (henselizationIn E) τ) := by
+    refine ⟨by rw [hdist]; exact hρ, minpoly.monic hτF, hn0, fun x hx => ?_⟩
+    rw [hdist]
+    refine hfar x ?_
+    rw [aeval_def, ← eval_map]
+    exact (mem_roots ((minpoly.monic hτF).map _).ne_zero).1 hx
+  obtain ⟨i, m, hm, hgm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn0.ne' p hp.ne_one
+  have hij : i < j := by
+    refine (Nat.pow_lt_pow_iff_right hp.one_lt).1 (lt_of_le_of_lt ?_ hn)
+    rw [hgm]
+    exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun h0 => hm (h0 ▸ dvd_zero p))
+  obtain ⟨b, hb⟩ := exists_frobeniusBarycentre p hw hgm hm
+  exact hmin i hij b hb
 
 end Singularity.Monomialization
