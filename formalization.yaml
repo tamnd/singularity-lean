@@ -3899,6 +3899,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: the translation alpha of K(u) along y that fixes x and u, rescaled by v = u, maps R into R[[X]], alpha_u(z_j) / z_j lies in R[[X]] for each j, and the coefficient u coeff_1 alpha(w) of X at w is 1: clauses (3b) and (3c) of Statement C at C.'
+    - name: Singularity.Charts.CorankOneLevelOne.isUnitIn_ε
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: epsilon = y^l / x^(l - 1) = 1 + l v w, of absolute value 1, is a unit of the ring of C_1.'
+    - name: Singularity.Charts.CorankOneLevelOne.isMonomialChart_chart₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: for x = t, y with rational exponents and coefficients in k, transcendental over k[x], of order (l - 1) / l, and u a Gauss element over K = k(x, y) of irrational order with ord u - ord y < ord(epsilon - 1), the chart C_1 = (k[z, v, w]_(z, v, w); z, v; w; ) with z = x / y, v = u / z^(l - 1) and w = (epsilon - 1) / (l v) is a monomial chart of K(u), when l is nonzero in k.'
+    - name: Singularity.Charts.CorankOneLevelOne.hasMonomialDenominators_chart₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: C_1 has monomial denominators over A[u] = k[x, y, u], with multiplier (x y u)^(l - 1).'
+    - name: Singularity.Charts.CorankOneLevelOne.isStableAt_chart₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: a torus flow of u over K, isometric, fixing k and a, with |1 + a_l| = 1, is stable at C_1 by Lemma 21.1.7(d), since it fixes z and epsilon and multiplies v by 1 + a_l and w by (1 + a_l)^(-1).'
+    - name: Singularity.Charts.CorankOneLevelOne.rescaled_mem_ring_chart₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: Step 6: the translation alpha of K(u) along y that fixes x and u, rescaled by u, maps the ring R of C_1 into R[[X]], alpha_u(z_j) / z_j lies in R[[X]] for each j, and the coefficient of X at w is (1 + v w) / epsilon, of absolute value 1: clauses (3b) and (3c) of Statement C at C_1.'
+    - name: Singularity.Charts.CorankOneLevelOne.isToricRefinement_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: for m with m ord v < ord z < (m + 1) ord v, z'' = (v^(m + 1) / z, z / v^m) gives a toric refinement C of C_1 with exponent matrix (m, m + 1; 1, 1).'
+    - name: Singularity.Charts.CorankOneLevelOne.isMonomialChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: the toric refinement C of C_1 is a monomial chart of K(u).'
+    - name: Singularity.Charts.CorankOneLevelOne.hasMonomialDenominators_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: C has monomial denominators over A[u] = k[x, y, u], by Lemma 20.3.3(a).'
+    - name: Singularity.Charts.CorankOneLevelOne.isStableAt_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: the torus flow theta_1 of u over K is stable at C, since C is a toric refinement of C_1.'
+    - name: Singularity.Charts.CorankOneLevelOne.rescaled_mem_ring_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: Step 6 on C: the translation along y rescaled by u maps the ring of C into its power series ring, alpha_u(z''_j) / z''_j lies there for each j, and the coefficient of X at w is (1 + v w) / epsilon, of absolute value 1: clauses (3b) and (3c) of Statement C at C.'
+    - name: Singularity.Charts.CorankOneLevelOne.isAdapted_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: for m >= 1, x = epsilon z''_1^(m l) z''_2^((m + 1) l) is an adapted monomial of C.'
+    - name: Singularity.Charts.CorankOneLevelOne.isAdapted_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 1: u = z''_1^(1 + m (l - 1)) z''_2^(1 + (m + 1)(l - 1)) is an adapted monomial of C.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
