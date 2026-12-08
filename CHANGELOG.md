@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.41 - 2026-12-09
+
+Appendix A.1.16 is proved: a Noetherian local domain that is not a field is dominated by a discrete valuation ring. Proposition 8.2.2(2) is proved under the cited Appendix A.2.3. Definition 8.3.4 holds over any field with a rank one absolute value, and the second sentence of Corollary 14.4.3 is proved.
+
+### Added
+
+- Appendix A: A.1.16, through valuation rings over Noetherian domains of dimension at most one (#2104, #2105).
+- Chapter 8: Proposition 8.2.2(2), rho is projective, under the named hypothesis `FiniteCompProjOver` for the cited Appendix A.2.3 [EGA2, (6.1.11) and 5.5.5(ii)] (#2101); the vocabulary of Definition 8.3.4 for any field over k with a rank one absolute value trivial on k (#2106).
+- Chapter 14: the second sentence of Corollary 14.4.3 and the last sentence of Theorem 14.4.1 (#2087).
+
+### Fixed
+
+- `IsFull` now uses the log-Jacobian matrix in Kähler differentials as in Definition 8.3.4. It used the inverse matrix before, and `isFull_iff_logDual` relates it to the dual derivation form of 20.1.6(b) (#2106).
+
 ## 0.11.40 - 2026-12-09
 
 Proposition 17.2.12 is proved for every theta and G satisfying Lemma 13.3.3(c), and Corollary 17.2.14 is stated in the book's form. Proposition 6.1.4(1) is proved: blowups are projective. Example 21.2.2 no longer needs the hypothesis |1 + a_l| = 1.
