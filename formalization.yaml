@@ -2007,6 +2007,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), from Step 2 to Step 4: the residue field of an algebraically closed subfield of the model is algebraically closed in kappa.'
+    - name: Singularity.Charts.isAlgClosed_toSubfield
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. An algebraically closed intermediate field is algebraically closed as a subfield.'
+    - name: Singularity.Charts.exists_isIsometric_of_cardinalMk_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b) for subfields F with #F at most #k + aleph_0, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, an isometric embedding of F, which need not fix k, extends to an isometric automorphism of the model. Assembled from Steps 1 to 4.'
+    - name: Singularity.Charts.exists_isIsometric_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
