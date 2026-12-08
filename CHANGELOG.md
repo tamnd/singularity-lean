@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.55 - 2026-12-09
+
+This release proves Propositions 1.2.10, 2.2.1 and 6.1.5, Corollary 6.1.8, Lemma 10.1.5, Proposition 9.4.2(b) and the bound j(Z) ≤ j(A) for closure frames.
+
+### Added
+- Proposition 1.2.10: an invertible ideal with snc support is a unit times a monomial with every exponent at least 1 (`OneBlowup.exists_eq_unit_mul_prod_pow_of_radical_eq`, `Frames/OneBlowupMain.lean`) (#2197).
+- Proposition 2.2.1: the Zariski-Riemann space is not Hausdorff (`ZariskiRiemann.not_t2Space_of_lt`, `Valuation/NotHausdorff.lean`) (#2200).
+- Proposition 6.1.5: the presentation of a chart of a blowup (`idealChartPresentation_surjective`, `idealChartPresentation_eq_zero_iff`, `Scheme/BlowupChartPresentation.lean`) (#2199).
+- Corollary 6.1.8: a sequence of blowups is one blowup (`IsBlowupSequenceIn.exists_isBlowup`, `Scheme/BlowupSequenceComposite.lean`) (#2201).
+- Proposition 9.4.2(b): the valid locus of three lines is the set of points not centred at the origin, contains w₀ and is not open (`validLocus_top_threeLines`, `not_isOpen_validLocus_top_threeLines`, `Control/ThreeLinesValid.lean`) (#2195).
+- Lemma 10.1.5: the PL functions form a rational vector lattice (`PatchingSystem.plSubmodule`, `Patching/PL.lean`) (#2198).
+- Proposition 11.2.3(2): j(Z) ≤ j(A) for closure frames (`ClosureFrame.j_le`, `Frames/ClosureFrame.lean`) (#2196).
+
 ## 0.11.54 - 2026-12-09
 
 This release proves Theorem 3.3.4(a), Lemma 13.1.8(e) and Proposition 11.2.3(1), Theorem 19.2.6 for K = M(y), and the distance and power approximation of Example 15.3.8.
