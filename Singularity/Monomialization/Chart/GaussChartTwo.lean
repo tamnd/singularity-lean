@@ -33,6 +33,7 @@ Steps 5 and 6 of the book: this is a monomial chart of `F(a)` (`isMonomialChart_
 * `exists_basis_gaussChartTwo`: Step 4 in Case 2, an adapted basis of `ℤ × ℤ^r` for `gaussChartTwo`.
 * `exists_chart_isMonomial_aeval_caseTwo`, `hasLM_adjoinOne_caseTwo`: Step 7 in Case 2, `F(a)` has LM in Case 2.
 * `hasLM_adjoinOne_of_isGaussTuple`: Proposition 13.2.4, `F(a)` has LM for a Gauss element `a ≠ 0` over `F`.
+* `hasLMWith_adjoinOne_caseTwo`, `hasLMWith_adjoinOne_of_isGaussTuple`: the same, keeping a property of the charts that toric refinements keep and that the charts built on charts of `F` have (`HasLMWith`).
 -/
 
 open NNReal Polynomial
@@ -427,16 +428,21 @@ theorem exists_basis_gaussChartTwo {F : IntermediateField k (HahnSeries ℝ κ)}
       rw [ht, map_zsmul, ← hBν, B.repr_self]
       simp
 
-/-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 2: let `F` have LM, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ 𝒫`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x'; y; W, ζ)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. -/
+/-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 2: let `F` have LM with charts satisfying `Φ`, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ 𝒫`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x'; y; W, ζ)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. If toric refinements keep a property `Φ'` of charts, and the chart `(R'; x'; y; W, ζ)` built on a chart of `F` with property `Φ` has `Φ'`, then the chart has `Φ'`. -/
 theorem exists_chart_isMonomial_aeval_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
-    {A : Subalgebra k (HahnSeries ℝ κ)} (hF : HasLM F) (hA : IsAffineModelIn F A)
+    {A : Subalgebra k (HahnSeries ℝ κ)} {Φ Φ' : Chart k κ → Prop} (hF : HasLMWith F Φ)
+    (hΦ : ∀ (S : Chart k κ) (B : Module.Basis (Option (Fin S.r)) ℤ (ℤ × (Fin S.r → ℤ))),
+      Φ S → Φ' (gaussChartTwo S a B))
+    (hΦt : ∀ (C : Chart k κ) (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)), Φ' C →
+      Φ' (toricChart C b))
+    (hA : IsAffineModelIn F A)
     (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
     (ha1 : absVal a ≤ 1) (hrr : ratRank (adjoinOne F a) = ratRank F)
     (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1)
     (Ps : Finset F[X]) (hPs : ∀ P ∈ Ps, P ≠ 0) :
     ∃ C : Chart k κ, IsMonomialChart (adjoinOne F a) C ∧
       HasMonomialDenominators C (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) ∧
-      ∀ P ∈ Ps, IsMonomial C (aeval a P) := by
+      (∀ P ∈ Ps, IsMonomial C (aeval a P)) ∧ Φ' C := by
   classical
   let Ψ₀ : Finset (HahnSeries ℝ κ) :=
     Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ)
@@ -445,7 +451,7 @@ theorem exists_chart_isMonomial_aeval_caseTwo {F : IntermediateField k (HahnSeri
     obtain ⟨P, -, hψ⟩ := Finset.mem_biUnion.1 hψ
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hψ
     exact ⟨(P.coeff i).2, by simpa using mem_support_iff.1 hi⟩
-  obtain ⟨S, hS, hSA, hSΨ⟩ := hF A hA Ψ₀ hΨ₀
+  obtain ⟨S, hS, hSA, hSΨ, hΦS⟩ := hF A hA Ψ₀ hΨ₀
   obtain ⟨ν, B, hν, hBν, hker, hx', hζ, hx, ha'⟩ := exists_basis_gaussChartTwo hS ha ha1 hrr
   let Ψ : Finset (HahnSeries ℝ κ) :=
     Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ) * a ^ i
@@ -464,53 +470,83 @@ theorem exists_chart_isMonomial_aeval_caseTwo {F : IntermediateField k (HahnSeri
     (isMonomialChart_gaussChartTwo hS ha hx' hζ hG hrr hs hν hBν hker hx ha') Ψ hΨ
   refine ⟨toricChart (gaussChartTwo S a B) b, hT,
     hmd (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))).toSubring
-      (hasMonomialDenominators_gaussChartTwo hS ha hx' hζ hSA ha'), fun P hP => ?_⟩
+      (hasMonomialDenominators_gaussChartTwo hS ha hx' hζ hSA ha'), fun P hP => ?_,
+    hΦt _ b (hΦ S B hΦS)⟩
   exact isMonomial_aeval_of_isGaussTuple hG ha hT.model.2.2.2 hT.z_ne_zero (hPs P hP)
     (fun i hi => (had _ (hmemΨ P hP i hi)).1)
     (fun i j hi hj h => (hdiv _ (hmemΨ P hP i hi) _ (hmemΨ P hP j hj) h).2.1 h)
 
-/-- Proposition 13.2.4 of Volume 10 in Case 2: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. Then `F(a)` has LM, by Lemma 13.2.5 (`hasLM_of_oneModel`) with the affine model `A_F[a]` and `exists_chart_isMonomial_aeval_caseTwo`. -/
-theorem hasLM_adjoinOne_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
-    (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+/-- Proposition 13.2.4 of Volume 10 in Case 2: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. Then `F(a)` has LM, with charts satisfying any property `Φ'` that toric refinements keep and that the charts `(R'; x'; y; W, ζ)` built on charts of `F` with property `Φ` have, when `F` has LM with charts satisfying `Φ`. The proof is Lemma 13.2.5 (`hasLMWith_of_oneModel`) with the affine model `A_F[a]` and `exists_chart_isMonomial_aeval_caseTwo`. -/
+theorem hasLMWith_adjoinOne_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
+    {Φ Φ' : Chart k κ → Prop} (hF : HasLMWith F Φ)
+    (hΦ : ∀ (S : Chart k κ) (B : Module.Basis (Option (Fin S.r)) ℤ (ℤ × (Fin S.r → ℤ))),
+      Φ S → Φ' (gaussChartTwo S a B))
+    (hΦt : ∀ (C : Chart k κ) (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)), Φ' C →
+      Φ' (toricChart C b))
+    (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
     (ha : a ≠ 0) (ha1 : absVal a ≤ 1) (hrr : ratRank (adjoinOne F a) = ratRank F)
-    (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1) : HasLM (adjoinOne F a) := by
+    (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1) : HasLMWith (adjoinOne F a) Φ' := by
   classical
   obtain ⟨A, hA⟩ := exists_isAffineModelIn hFG
-  refine hasLM_of_oneModel (isAffineModelIn_adjoin_insert hA ha1) fun Ψ hΨ => ?_
+  refine hasLMWith_of_oneModel (isAffineModelIn_adjoin_insert hA ha1) hΦt fun Ψ hΨ => ?_
   have hpq : ∀ ψ : Ψ, ∃ p q : F[X], (ψ : HahnSeries ℝ κ) = aeval a p / aeval a q :=
     fun ψ => exists_eq_div_of_mem_adjoinOne (hΨ ψ ψ.2).1
   choose p q hpq using hpq
   have hp : ∀ ψ, p ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, zero_div])
   have hq : ∀ ψ, q ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, div_zero])
-  obtain ⟨C, hC, hmd, hmon⟩ := exists_chart_isMonomial_aeval_caseTwo hF hA hG ha ha1 hrr hs
+  obtain ⟨C, hC, hmd, hmon, hΦC⟩ :=
+    exists_chart_isMonomial_aeval_caseTwo hF hΦ hΦt hA hG ha ha1 hrr hs
     (Finset.univ.image p ∪ Finset.univ.image q) (by
       intro P hP
       rcases Finset.mem_union.1 hP with hP | hP <;> obtain ⟨ψ, -, rfl⟩ := Finset.mem_image.1 hP
       exacts [hp ψ, hq ψ])
-  refine ⟨C, hC, hmd, fun ψ hψ => ?_⟩
+  refine ⟨C, hC, hmd, fun ψ hψ => ?_, hΦC⟩
   rw [show ψ = aeval a (p ⟨ψ, hψ⟩) / aeval a (q ⟨ψ, hψ⟩) from hpq ⟨ψ, hψ⟩, div_eq_mul_inv]
   exact isMonomial_mul hC.z_ne_zero
     (hmon _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))))
     (isMonomial_inv (hmon _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _)))))
 
-/-- Proposition 13.2.4 of Volume 10: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F`. Then `F(a)` has LM. Replacing `a` by `a^{-1}`, which is a Gauss element generating the same field (`isGaussTuple_inv`, `adjoinOne_inv`), we may assume `|a| ≤ 1`. In Case 1 no `g a^n` with `n ≠ 0` has absolute value `1`, so `|a| < 1` and `hasLM_adjoinOne_caseOne` applies. In Case 2 some `g₀ a^N` with `N > 0` has absolute value `1` and `N` divides every such `n`; then `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1` (Steps 1 and 3), and `hasLM_adjoinOne_caseTwo` applies. -/
-theorem hasLM_adjoinOne_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+/-- Proposition 13.2.4 of Volume 10 in Case 2: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. Then `F(a)` has LM. This is `hasLMWith_adjoinOne_caseTwo` with the true property. -/
+theorem hasLM_adjoinOne_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
     (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
-    (ha : a ≠ 0) : HasLM (adjoinOne F a) := by
-  have key : ∀ b : HahnSeries ℝ κ, IsGaussTuple F (fun _ : Unit => b) (fun _ => absVal b) →
-      b ≠ 0 → absVal b ≤ 1 → HasLM (adjoinOne F b) := by
-    intro b hGb hb hb1
+    (ha : a ≠ 0) (ha1 : absVal a ≤ 1) (hrr : ratRank (adjoinOne F a) = ratRank F)
+    (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1) : HasLM (adjoinOne F a) :=
+  (hasLMWith_adjoinOne_caseTwo (Φ' := fun _ => True) (hasLM_iff_hasLMWith.1 hF)
+    (fun _ _ _ => trivial) (fun _ _ _ => trivial) hFG hG ha ha1 hrr hs).hasLM
+
+/-- Proposition 13.2.4 of Volume 10, keeping a property of the charts: let `F` be finitely generated over `k` with LM with charts satisfying `Φ`, and `a ≠ 0` a Gauss element over `F`. Let `Φ'` be a property of charts kept by toric refinements and held by the charts built on a chart of `F` with property `Φ` from `a` and from `a^{-1}`, in both cases. Then `F(a)` has LM with charts satisfying `Φ'`. Replacing `a` by `a^{-1}`, which is a Gauss element generating the same field (`isGaussTuple_inv`, `adjoinOne_inv`), we may assume `|a| ≤ 1`. In Case 1 no `g a^n` with `n ≠ 0` has absolute value `1`, so `|a| < 1` and `hasLMWith_adjoinOne_caseOne` applies. In Case 2 some `g₀ a^N` with `N > 0` has absolute value `1` and `N` divides every such `n`; then `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1` (Steps 1 and 3), and `hasLMWith_adjoinOne_caseTwo` applies. -/
+theorem hasLMWith_adjoinOne_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+    {Φ Φ' : Chart k κ → Prop} (hF : HasLMWith F Φ)
+    (hΦ : ∀ c, (c = a ∨ c = a⁻¹) → ∀ S : Chart k κ, Φ S →
+      Φ' (gaussChart S c) ∧
+        ∀ B : Module.Basis (Option (Fin S.r)) ℤ (ℤ × (Fin S.r → ℤ)), Φ' (gaussChartTwo S c B))
+    (hΦt : ∀ (C : Chart k κ) (b : Module.Basis (Fin C.r) ℤ (Fin C.r → ℤ)), Φ' C →
+      Φ' (toricChart C b))
+    (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+    (ha : a ≠ 0) : HasLMWith (adjoinOne F a) Φ' := by
+  have key : ∀ b : HahnSeries ℝ κ, (b = a ∨ b = a⁻¹) →
+      IsGaussTuple F (fun _ : Unit => b) (fun _ => absVal b) →
+      b ≠ 0 → absVal b ≤ 1 → HasLMWith (adjoinOne F b) Φ' := by
+    intro b hab hGb hb hb1
     rcases case_one_or_case_two (F := F) hb with h1 | ⟨g₀, hg₀, N, hN, hζ, hdvd⟩
-    · refine hasLM_adjoinOne_caseOne hF hFG hGb hb (lt_of_le_of_ne hb1 fun h => ?_) h1
+    · refine hasLMWith_adjoinOne_caseOne hF (fun S hS => (hΦ b hab S hS).1) hΦt hFG hGb hb
+        (lt_of_le_of_ne hb1 fun h => ?_) h1
       exact one_ne_zero (h1 1 (one_mem F) 1 (by rw [zpow_one, one_mul, h]))
-    · exact hasLM_adjoinOne_caseTwo hF hFG hGb hb hb1
+    · exact hasLMWith_adjoinOne_caseTwo hF (fun S B hS => (hΦ b hab S hS).2 B) hΦt hFG hGb hb hb1
         (ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one hGb hb hg₀ hN hζ)
         (residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd hGb hb hg₀ hN hζ hdvd)
   by_cases ha1 : absVal a ≤ 1
-  · exact key a hG ha ha1
+  · exact key a (Or.inl rfl) hG ha ha1
   · rw [← adjoinOne_inv]
-    refine key a⁻¹ (isGaussTuple_inv hG ha) (inv_ne_zero ha) ?_
+    refine key a⁻¹ (Or.inr rfl) (isGaussTuple_inv hG ha) (inv_ne_zero ha) ?_
     rw [map_inv₀]
     exact inv_le_one_of_one_le₀ (not_le.1 ha1).le
+
+/-- Proposition 13.2.4 of Volume 10: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F`. Then `F(a)` has LM. This is `hasLMWith_adjoinOne_of_isGaussTuple` with the true property. -/
+theorem hasLM_adjoinOne_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+    (ha : a ≠ 0) : HasLM (adjoinOne F a) :=
+  (hasLMWith_adjoinOne_of_isGaussTuple (Φ' := fun _ => True) (hasLM_iff_hasLMWith.1 hF)
+    (fun _ _ _ _ => ⟨trivial, fun _ => trivial⟩) (fun _ _ _ => trivial) hFG hG ha).hasLM
 
 end Singularity.Monomialization
