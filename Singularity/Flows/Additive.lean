@@ -50,11 +50,16 @@ def IsAdditivePoly (A : K[X]) : Prop :=
 def IsPPolynomial (p : ℕ) (A : K[X]) : Prop :=
   ∀ m, A.coeff m ≠ 0 → ∃ i, m = p ^ i
 
+/-- The coefficient of `Y^n` in `A(X + Y)` is the Hasse derivative `D_n A`. -/
+theorem coeff_taylor_X_map_C (A : K[X]) (n : ℕ) :
+    (taylor X (A.map C)).coeff n = hasseDeriv n A := by
+  rw [taylor_coeff, hasseDeriv_map, eval_map, eval₂_C_X]
+
 /-- By the Taylor expansion `A(X + Y) = ∑_n (D_n A)(X) Y^n`, a polynomial `A` is additive exactly when `A(0) = 0` and its Hasse derivative `D_n A` is the constant `a_n` for every `n ≥ 1`. -/
 theorem isAdditivePoly_iff_hasseDeriv {A : K[X]} :
     IsAdditivePoly A ↔ A.coeff 0 = 0 ∧ ∀ n, 0 < n → hasseDeriv n A = C (A.coeff n) := by
   have hl : ∀ n, ((A.map C : K[X][X]).comp (X + C X)).coeff n = hasseDeriv n A := fun n => by
-    rw [← taylor_apply, taylor_coeff, hasseDeriv_map, eval_map, eval₂_C_X]
+    rw [← taylor_apply, coeff_taylor_X_map_C]
   have hr : ∀ n, (A.map C + C A : K[X][X]).coeff n = C (A.coeff n) + if n = 0 then A else 0 :=
     fun n => by rw [coeff_add, coeff_map, coeff_C]
   rw [IsAdditivePoly, Polynomial.ext_iff]
