@@ -101,6 +101,7 @@ import Singularity.Link.Analytification
 import Singularity.Link.BethAn
 import Singularity.Link.BethAnTopology
 import Singularity.Link.WeakTopology
+import Singularity.Link.BasicOpen
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
 import Singularity.Link.CentreCriterion

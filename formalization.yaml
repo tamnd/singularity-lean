@@ -6499,6 +6499,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(2): the norms of the ideal sheaves J with V(J) contained in V(pi) separate the points of the normalized link (Theorem 7.3.7).'
+    - name: Singularity.LinkPoint.normSet
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.4.4: the set of points w of the normalized link with the norm of J at w in a given set I J for every J in a finite set of ideal sheaves with V(J) contained in V(pi).'
+    - name: Singularity.LinkPoint.normSet_eq_biInter
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.4.4: the set normSet s I is the intersection of the preimages of the sets I J under the norms of the ideal sheaves J in s.'
+    - name: Singularity.LinkPoint.isOpen_normSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.4.4: the set normSet s I is open if every I J is open.'
+    - name: Singularity.LinkPoint.IsBasicOpen
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.4.4: a basic open set of the normalized link, given by open intervals for the norms of finitely many ideal sheaves J with V(J) contained in V(pi).'
+    - name: Singularity.LinkPoint.IsBasicOpen.isOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.4.4: a basic open set is open.'
+    - name: Singularity.LinkPoint.isTopologicalBasis_isBasicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Definition 7.4.4: on a quasi-compact locally Noetherian scheme the basic open sets form a basis of the topology of the normalized link.'
+    - name: Singularity.LinkPoint.isClosed_normSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.5: the set normSet s I is closed if every I J is closed.'
+    - name: Singularity.LinkPoint.normSet_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.5: the set normSet s I is monotone in I.'
+    - name: Singularity.LinkPoint.IsBasicClosed
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.5: a set of the normalized link given by closed intervals [a, b] with a less than b for the norms of finitely many ideal sheaves J with V(J) contained in V(pi).'
+    - name: Singularity.LinkPoint.exists_finite_cover
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.5: on a quasi-compact locally Noetherian scheme every open cover of the normalized link has a finite refinement by compact sets of the form of IsBasicClosed whose interiors cover the link.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
