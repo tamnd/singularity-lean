@@ -66492,6 +66492,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |zeta - 1| = |U|^(p^2 m).'
+    - name: Singularity.Monomialization.pow_eq_pow_sub_one_mul_of_prime
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: x^p = x^(p-1) x for a prime p.'
+    - name: Singularity.Monomialization.eval_root_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: if tau^p - tau = x^(-1) and c^p = c, then x (tau + c) is a zero of psi = Y^p - x^(p-1) Y - x^(p-1).'
+    - name: Singularity.Monomialization.sub_mul_add_eq_mul_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: U - x (tau + c) = x (f - c) for U = x tau + x f.'
+    - name: Singularity.Monomialization.pow_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: U^p = x^(p-1) + x^p tau + x^p f^p.'
+    - name: Singularity.Monomialization.div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 5: the unit monomial zeta = U^p / x^(p-1) is 1 + x tau + x f^p.'
+    - name: Singularity.Monomialization.eval_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 8: psi(U) = x^p (f^p - f).'
+    - name: Singularity.Monomialization.pow_mul_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6: for x prime = x / U and zeta = U^p / x^(p-1), x = x prime^p zeta.'
+    - name: Singularity.Monomialization.pow_sub_one_mul_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6: for x prime = x / U and zeta = U^p / x^(p-1), U = x prime^(p-1) zeta.'
+    - name: Singularity.Monomialization.eval_eq_exchanged
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: if x = x prime^p zeta and U = x prime^(p-1) zeta, then psi(U) = x prime^(p(p-1)) zeta^(p-1) (zeta (1 - x prime^(p-1)) - 1).'
+    - name: Singularity.Monomialization.eval_eq_mul_sub_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: with Z_0 = (1 - x prime^(p-1))^(-1), psi(U) = x prime^(p(p-1)) zeta^(p-1) (1 - x prime^(p-1)) (zeta - Z_0).'
+    - name: Singularity.Monomialization.inv_sub_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: Z_0 - 1 = x prime^(p-1) Z_0.'
+    - name: Singularity.Monomialization.eval_eq_mul_secondCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: for zeta_2 = (zeta - Z_0) / x prime^N, psi(U) = x prime^(p(p-1) + N) zeta^(p-1) (1 - x prime^(p-1)) zeta_2.'
+    - name: Singularity.Monomialization.sub_one_eq_mul_secondCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: for N >= p - 1, zeta - 1 = x prime^(p-1) (Z_0 + x prime^(N - (p-1)) zeta_2).'
+    - name: Singularity.Monomialization.pow_sub_eq_mul_div_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: U^p - x^(p-1) = x^(p-1) (zeta - 1).'
+    - name: Singularity.Monomialization.absVal_pow_sub_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: |f^p - f| = |f| when |f| < 1.'
+    - name: Singularity.Monomialization.absVal_eval_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 8: |psi(U)| = |x|^p |f| when |f| < 1.'
+    - name: Singularity.Monomialization.absVal_sub_inv_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 8: |zeta - Z_0| = |x| |f| when |x| < 1, |x tau| < 1 and |f| < 1.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved
