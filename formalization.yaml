@@ -57887,7 +57887,23 @@ status:
     - name: Singularity.InfLaurent.not_isAlgebraic_s_a
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, the end of the proof (map node SG0V10230H): no F-finite subfield k_0 of K = F_p(t_1, t_2, ...)((s)) with K/k_0 separable has s and a_0 both algebraic over it. Proposition 23.3.5 itself is open: Steps 1 to 4 need projective Weierstrass schemes, the genus as dim H^1 and fpqc descent of smooth and proper, none of which Mathlib has. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, the end of the proof (map node SG0V10230H): no F-finite subfield k_0 of K = F_p(t_1, t_2, ...)((s)) with K/k_0 separable has s and a_0 both algebraic over it. Proposition 23.3.5 itself is open: Steps 1 to 3 need projective Weierstrass schemes and the genus as dim H^1, which Mathlib does not have. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isElliptic_of_variableChange_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 4 (map node SG0V10230H): a Weierstrass equation over F whose base change to Omega is, after a change of Weierstrass coordinates, elliptic, is elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.j_eq_of_variableChange_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 4 (map node SG0V10230H): if a change of Weierstrass coordinates carries the base change of E from F to Omega to W, then j(W) is the image of j(E), the invariance of Appendix A.6.9(b) for a change of coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isAlgebraic_of_variableChange_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 4 (map node SG0V10230H): if W(j) over Omega is a change of Weierstrass coordinates of the base change of an equation over a field algebraic over k_0, then j is algebraic over k_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.not_weierstrassModels
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Steps 4 and 5 (map node SG0V10230H): over an F-finite subfield k_0 of K with K/k_0 separable, W(s) and W(a_0) are not both, over Omega, changes of Weierstrass coordinates of equations over a field algebraic over k_0. Steps 1 to 3, which produce these equations from a model over k_0, are not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isOwnHull_not_isFFiniteField
       kind: theorem
       status: proved

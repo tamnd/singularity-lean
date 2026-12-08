@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Singularity.AllFields.OutsideFU
 import Singularity.Monomialization.PBasis.Degree
 
@@ -20,11 +20,19 @@ Proposition 23.3.5 of Volume 10 of the handbook, in part. For an element `j ≠ 
 * `weierstrassJ_Δ`, `isElliptic_weierstrassJ`, `weierstrassJ_j`: Appendix A.6.9(a), the discriminant of `W(j)` is `j² / (j - 1728)³` and its `j`-invariant is `j`. They are proved here, not cited.
 * `InfLaurent.s_ne_zero`, `InfLaurent.s_ne_1728`, `InfLaurent.a_zero_ne_zero`, `InfLaurent.a_zero_ne_1728`: the curve `X` is well defined, `s, a₀ ≠ 0, 1728`.
 * `IsSeparablyPlaced.of_finiteDimensional`, `IsSeparablyPlaced.exists_of_isAlgebraic`: Step 5 of the proof, a finite extension `k₁ ⊆ K` of an F-finite subfield `k₀` with `K / k₀` separable is F-finite with `K / k₁` separable.
+* `isElliptic_of_variableChange_map`, `j_eq_of_variableChange_map`,
+  `isAlgebraic_of_variableChange_map`: Step 4 of the proof in coordinates. If a change of
+  Weierstrass coordinates over `Ω` carries the base change of a Weierstrass equation over a field
+  `F` algebraic over `k₀` to `W(j)`, then `j` is the image of the `j`-invariant of the equation
+  over `F`, so `j` is algebraic over `k₀` (Appendix A.6.9(b)).
+* `InfLaurent.not_weierstrassModels`: Steps 4 and 5. Over an F-finite subfield `k₀` with `K / k₀`
+  separable, `W(s)` and `W(a₀)` are not both, over `Ω`, changes of Weierstrass coordinates of
+  Weierstrass equations over a field algebraic over `k₀`.
 * `InfLaurent.not_isAlgebraic_s_a`: the conclusion of the proof. No F-finite subfield `k₀ ⊆ K` with `K / k₀` separable has `s` and `a₀` both algebraic over it, by Step 5 and Theorem 23.3.3(b).
 
 ## What is not here
 
-Proposition 23.3.5 itself is not proved. Steps 1 to 4 of its proof show that a model `X₀` of `X` over `k₀` makes `s` and `a₀` algebraic over `k₀`. They need projective Weierstrass schemes, the genus as `dim H¹(D, 𝒪_D)` of Appendix A.6.8, and fpqc descent of smooth and proper morphisms of Appendix A.6.2. Mathlib has none of these: it has neither projective space nor `Proj` of a graded quotient, so `W(j)` is not yet a scheme, and it has no coherent cohomology as a vector space over the base field. Only the separated case of Appendix A.6.2 is stated, as `FpqcDescentSeparated`.
+Proposition 23.3.5 itself is not proved. Steps 1 to 3 of its proof, and the first half of Step 4, turn a model `X₀` of `X` over `k₀` into the Weierstrass equations over `k̄₀` that `InfLaurent.not_weierstrassModels` excludes. They need projective Weierstrass schemes, the genus as `dim H¹(D, 𝒪_D)` of Appendix A.6.8, and fpqc descent of smooth and proper morphisms of Appendix A.6.2. Mathlib has none of these: it has neither projective space nor `Proj` of a graded quotient, so `W(j)` is not yet a scheme, and it has no coherent cohomology as a vector space over the base field. Only the separated case of Appendix A.6.2 is stated, as `FpqcDescentSeparated`.
 -/
 
 open Singularity.Algebra Singularity.Algebra.MacLaneCriterion
@@ -65,6 +73,52 @@ theorem weierstrassJ_j (h1728 : j ≠ 1728) [(weierstrassJ j).IsElliptic] :
   ring
 
 end Weierstrass
+
+section StepFour
+
+variable {F Ω : Type*} [Field F] [Field Ω] (ι : F →+* Ω) {E : WeierstrassCurve F}
+  {W : WeierstrassCurve Ω} [W.IsElliptic] {C : WeierstrassCurve.VariableChange Ω}
+
+/-- A Weierstrass equation over `F` whose base change to `Ω` is, after a change of Weierstrass
+coordinates, an elliptic curve, is itself elliptic: the discriminant changes by `ι` and a unit. -/
+theorem isElliptic_of_variableChange_map (h : C • E.map ι = W) : E.IsElliptic := by
+  have hW : IsUnit W.Δ := by rwa [← WeierstrassCurve.isElliptic_iff]
+  rw [WeierstrassCurve.isElliptic_iff, isUnit_iff_ne_zero]
+  intro h0
+  rw [← h, WeierstrassCurve.variableChange_Δ, WeierstrassCurve.map_Δ, h0, map_zero,
+    mul_zero] at hW
+  exact not_isUnit_zero hW
+
+/-- **Step 4 of the proof of Proposition 23.3.5**, the comparison of `j`-invariants, in
+coordinates. If a change of Weierstrass coordinates carries the base change of `E` from `F` to
+`Ω` to `W`, then `j(W)` is the image of `j(E)`. This is the invariance of the `j`-invariant of
+Appendix A.6.9(b), for an isomorphism that is a change of Weierstrass coordinates as in
+Appendix A.6.9(c). -/
+theorem j_eq_of_variableChange_map [E.IsElliptic] (h : C • E.map ι = W) : W.j = ι E.j := by
+  subst h
+  rw [WeierstrassCurve.variableChange_j, WeierstrassCurve.map_j]
+
+variable {k₀ K : Type*} [Field k₀] [Field K] [Algebra k₀ K] [Algebra k₀ F] [Algebra K Ω]
+
+/-- **Step 4 of the proof of Proposition 23.3.5**, the conclusion. Let `K` and `F` be extensions
+of `k₀`, with `F` algebraic over `k₀`, and let `K → Ω` and `ι : F → Ω` agree on `k₀`, as for the
+algebraic closure `k̄₀` of `k₀` in an extension `Ω` of `K`. Let `j ∈ K` with `j ≠ 0, 1728`. If a
+change of Weierstrass coordinates over `Ω` carries the base change of a Weierstrass equation `E`
+over `F` to `W(j)`, then `j = j(E)` in `Ω`, so `j` is algebraic over `k₀`. -/
+theorem isAlgebraic_of_variableChange_map [Algebra.IsAlgebraic k₀ F]
+    (hι : ι.comp (algebraMap k₀ F) = (algebraMap K Ω).comp (algebraMap k₀ K)) {j : K}
+    (h0 : j ≠ 0) (h1728 : j ≠ 1728) (h : C • E.map ι = (weierstrassJ j).map (algebraMap K Ω)) :
+    IsAlgebraic k₀ j := by
+  have := isElliptic_weierstrassJ h0 h1728
+  have := isElliptic_of_variableChange_map ι h
+  have hj := j_eq_of_variableChange_map ι h
+  rw [WeierstrassCurve.map_j, weierstrassJ_j h1728] at hj
+  obtain ⟨P, hP, hPj⟩ := Algebra.IsAlgebraic.isAlgebraic (R := k₀) E.j
+  refine ⟨P, hP, (algebraMap K Ω).injective ?_⟩
+  rw [map_zero, Polynomial.aeval_def, Polynomial.hom_eval₂, ← hι, hj, ← Polynomial.hom_eval₂,
+    ← Polynomial.aeval_def, hPj, map_zero]
+
+end StepFour
 
 section StepFive
 
@@ -161,5 +215,25 @@ theorem InfLaurent.not_isAlgebraic_s_a {k₀ : Subfield (InfLaurent p)}
     (S := {InfLaurent.s p, InfLaurent.a p 0}) (by simp [hs, ha])
   exact InfLaurent.not_isFFiniteField_of_isSeparablyPlaced hsep₁ (hk₁ (by simp))
     (hk₁ (by simp)) hF₁
+
+/-- **Steps 4 and 5 of the proof of Proposition 23.3.5.** Let `k₀ ⊆ K` be F-finite with `K / k₀`
+separable, let `Ω` be an extension of `K`, and let `F` be an extension of `k₀` that is algebraic
+over `k₀`, with an embedding `ι : F → Ω` over `k₀`, as the algebraic closure `k̄₀` of `k₀` in
+`Ω`. Then `W(s)` and `W(a₀)`
+over `Ω` are not both changes of Weierstrass coordinates of base changes of Weierstrass equations
+`E₁`, `E₂` over `F`. Otherwise `s` and `a₀` would be algebraic over `k₀` (Step 4), which
+`InfLaurent.not_isAlgebraic_s_a` forbids (Step 5). Steps 1 to 3 produce `E₁` and `E₂` from a
+model of `X = W(s) ⊔ W(a₀)` over `k₀`, and are not in Lean. -/
+theorem InfLaurent.not_weierstrassModels {k₀ : Subfield (InfLaurent p)}
+    (hsep : IsSeparablyPlaced p k₀) (hF : IsFFiniteField k₀ p) {F Ω : Type*} [Field F] [Field Ω]
+    [Algebra k₀ F] [Algebra.IsAlgebraic k₀ F] [Algebra (InfLaurent p) Ω] (ι : F →+* Ω)
+    (hι : ι.comp (algebraMap k₀ F) = (algebraMap (InfLaurent p) Ω).comp (algebraMap k₀ _))
+    (E₁ E₂ : WeierstrassCurve F) (C₁ C₂ : WeierstrassCurve.VariableChange Ω) :
+    ¬ (C₁ • E₁.map ι = (weierstrassJ (InfLaurent.s p)).map (algebraMap _ Ω) ∧
+      C₂ • E₂.map ι = (weierstrassJ (InfLaurent.a p 0)).map (algebraMap _ Ω)) :=
+  fun ⟨h₁, h₂⟩ => InfLaurent.not_isAlgebraic_s_a hsep hF
+    ⟨isAlgebraic_of_variableChange_map ι hι InfLaurent.s_ne_zero InfLaurent.s_ne_1728 h₁,
+      isAlgebraic_of_variableChange_map ι hι InfLaurent.a_zero_ne_zero
+        InfLaurent.a_zero_ne_1728 h₂⟩
 
 end Singularity
