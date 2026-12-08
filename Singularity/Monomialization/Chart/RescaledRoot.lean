@@ -414,7 +414,7 @@ theorem exists_isMonomialChart_rescaledRoot {K : IntermediateField k (HahnSeries
     refine ⟨fun _ hy => hR hy, fun x hx => ?_⟩
     obtain ⟨b, hb, hbm, hxb⟩ := hD'.2 x hx
     exact ⟨b, hle hb, hbm, hle hxb⟩
-  obtain ⟨C, hC, hCA1, hR'C, hiff⟩ := exists_isMonomialChart_descent hA1fg hA1K hA1abs hH1
+  obtain ⟨C, hC, hCA1, hR'C, -, -, hiff⟩ := exists_isMonomialChart_descent hA1fg hA1K hA1abs hH1
     (by rw [natDegree_taylor, hHdeg, hdeg, hKZ1]) (by rw [hKZ1]; exact hC') hD'1
     (by rw [hμdef]; exact hH0μ)
   -- Monomial denominators over `D`: `f'(τ)` is a monomial multiplier for `λ` and the `ξ_i`.

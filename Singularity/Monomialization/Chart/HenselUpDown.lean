@@ -183,7 +183,7 @@ theorem hasLM_of_hasLM_adjoinOne (hK : K.FG) (hA : IsHenselBase K A)
     · refine (hΨC' _ ?_).2.2 hH.1.2.1
       rw [hΨ', ite_eq_right h0]
       exact Finset.mem_insert_self _ _
-  obtain ⟨C, hC, hD, -, hCC'⟩ := exists_isMonomialChart_descent hA₀.1 hA₀.2.1 hA₀.2.2.2
+  obtain ⟨C, hC, hD, -, -, -, hCC'⟩ := exists_isMonomialChart_descent hA₀.1 hA₀.2.1 hA₀.2.2.2
     (hH.mono hA₁A₀) hdeg' hC' hD' hH0
   exact ⟨C, hC, hD, fun ψ hψ => ((hCC' ψ (hΨ ψ hψ).1).1).2 (hΨC' ψ (hΨΨ' hψ)).1⟩
 
