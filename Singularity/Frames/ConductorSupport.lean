@@ -16,6 +16,7 @@ Off the support of `B` the local rings of `X` are regular, so they are integrall
 
 ## Main results
 
+* `Singularity.OneBlowup.isIso_restrict_supportCompl_of_isNormalization`: the normalization is an isomorphism off the support of `B`.
 * `Singularity.OneBlowup.support_conductorSheaf_subset`: the support of the conductor lies in the support of `B`.
 * `Singularity.OneBlowup.exists_pow_le_conductorSheaf`: `B ^ N ⊆ 𝔢` for some `N`.
 * `Singularity.OneBlowup.exists_pow_comap_le_comap_conductorSheaf`: `(B 𝒪_X̃) ^ s ⊆ 𝔢 𝒪_X̃` for some `s ≥ 1`, the form used in Proposition 12.2.6.
@@ -29,23 +30,25 @@ namespace Singularity.OneBlowup
 
 variable {X X' : Scheme.{u}}
 
-/-- Lemma 12.2.1, the support of the conductor. Let `X` be locally Noetherian, `ν : X̃ ⟶ X` its normalization and `B` an ideal sheaf on `X` whose support contains the singular locus. Then the support of the conductor ideal sheaf of `ν` lies in the support of `B`. Off the support of `B` the local rings of `X` are regular, hence integrally closed domains, so `ν` is an isomorphism there and the conductor is the unit ideal. -/
-theorem support_conductorSheaf_subset [IsLocallyNoetherian X] {ν : X' ⟶ X}
+/-- The source of a normalization is reduced, since its local rings are domains. -/
+theorem _root_.Singularity.IsNormalization.isReduced {ν : X' ⟶ X} (hν : IsNormalization ν) :
+    IsReduced X' := by
+  have : ∀ y : X', _root_.IsReduced (X'.presheaf.stalk y) := fun y => by
+    have := hν.isDomain y
+    infer_instance
+  exact isReduced_of_isReduced_stalk X'
+
+/-- Let `X` be locally Noetherian, `ν : X̃ ⟶ X` its normalization and `B` an ideal sheaf on `X` whose support contains the singular locus. Then `ν` is an isomorphism over the complement of the support of `B`: the local rings of `X` there are regular, hence integrally closed domains (`isIso_morphismRestrict_of_isDomain`). -/
+theorem isIso_restrict_supportCompl_of_isNormalization [IsLocallyNoetherian X] {ν : X' ⟶ X}
     (hν : IsNormalization ν) {B : X.IdealSheafData} (hB : (regularLocus X)ᶜ ⊆ B.support) :
-    ((conductorSheaf ν).support : Set X) ⊆ B.support := by
-  have := hν.isFinite
+    IsIso (ν ∣_ supportCompl B) := by
   have := hν.isIntegralHom
-  have : IsReduced X' := by
-    have : ∀ y : X', _root_.IsReduced (X'.presheaf.stalk y) := fun y => by
-      have := hν.isDomain y
-      infer_instance
-    exact isReduced_of_isReduced_stalk X'
+  have := hν.isReduced
   obtain ⟨U₀, hU₀, hd, _⟩ := hν.birational
-  let W : X.Opens := ⟨(B.support : Set X)ᶜ, B.support.isClosed.isOpen_compl⟩
-  have hreg : ∀ x ∈ W, IsRegularLocalRing (X.presheaf.stalk x) := fun x hx => by
+  have hreg : ∀ x ∈ supportCompl B, IsRegularLocalRing (X.presheaf.stalk x) := fun x hx => by
     by_contra h
     exact hx (hB h)
-  have : IsIso (ν ∣_ W) := isIso_morphismRestrict_of_isDomain ν W
+  exact isIso_morphismRestrict_of_isDomain ν _
     (fun x hx => by
       have := hreg x hx
       exact Algebra.isDomain_of_isRegularLocalRing _)
@@ -54,9 +57,16 @@ theorem support_conductorSheaf_subset [IsLocallyNoetherian X] {ν : X' ⟶ X}
       have := Algebra.isDomain_of_isRegularLocalRing (X.presheaf.stalk x)
       have := Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing (X.presheaf.stalk x)
       infer_instance) U₀ hU₀ hd
+
+/-- Lemma 12.2.1, the support of the conductor. Let `X` be locally Noetherian, `ν : X̃ ⟶ X` its normalization and `B` an ideal sheaf on `X` whose support contains the singular locus. Then the support of the conductor ideal sheaf of `ν` lies in the support of `B`. Off the support of `B` the local rings of `X` are regular, hence integrally closed domains, so `ν` is an isomorphism there and the conductor is the unit ideal. -/
+theorem support_conductorSheaf_subset [IsLocallyNoetherian X] {ν : X' ⟶ X}
+    (hν : IsNormalization ν) {B : X.IdealSheafData} (hB : (regularLocus X)ᶜ ⊆ B.support) :
+    ((conductorSheaf ν).support : Set X) ⊆ B.support := by
+  have := hν.isFinite
+  have := isIso_restrict_supportCompl_of_isNormalization hν hB
   intro x hx
   by_contra hxB
-  obtain ⟨U, hU, hxU, hUW⟩ := exists_isAffineOpen_mem_and_subset (U := W) hxB
+  obtain ⟨U, hU, hxU, hUW⟩ := exists_isAffineOpen_mem_and_subset (U := supportCompl B) hxB
   have : IsIso (ν ∣_ U) := Reduction.isIso_restrict_of_le ν hUW
   have : IsIso (ν.app U) := (isIso_morphismRestrict_iff_isIso_app ν hU).1 this
   have htop : (conductorSheaf ν).ideal ⟨U, hU⟩ = ⊤ := (ideal_conductorSheaf ν ⟨U, hU⟩).trans

@@ -76,6 +76,29 @@ lemma isIso_stalkMap_of_isIso_restrict (f : X ⟶ Y) (U : Y.Opens) [IsIso (f ∣
     (morphismRestrictStalkMap f U ⟨x, hx⟩)).mp
     (show IsIso ((f ∣_ U).stalkMap ⟨x, hx⟩) from inferInstance)
 
+/-- If the stalk map of `φ` at `y` is an isomorphism and `φ y` is a regular point, then `y` is a regular point. -/
+lemma mem_regularLocus_of_isIso_stalkMap (φ : Y ⟶ X) (y : Y) [IsIso (φ.stalkMap y)]
+    (h : φ y ∈ regularLocus X) : y ∈ regularLocus Y := by
+  have : IsRegularLocalRing (X.presheaf.stalk (φ y)) := h
+  exact IsRegularLocalRing.of_ringEquiv (asIso (φ.stalkMap y)).commRingCatIsoToRingEquiv
+
+/-- If the stalk map of `φ` at `y` is an isomorphism and `y` is a regular point, then `φ y` is a regular point. -/
+lemma mem_regularLocus_of_isIso_stalkMap' (φ : Y ⟶ X) (y : Y) [IsIso (φ.stalkMap y)]
+    (h : y ∈ regularLocus Y) : φ y ∈ regularLocus X := by
+  have : IsRegularLocalRing (Y.presheaf.stalk y) := h
+  exact IsRegularLocalRing.of_ringEquiv (asIso (φ.stalkMap y)).commRingCatIsoToRingEquiv.symm
+
+/-- If `φ` is an isomorphism over `U`, then the preimage of `U ∩ Reg X` is in the regular locus of `Y`. -/
+lemma mem_regularLocus_of_isIso_restrict (φ : Y ⟶ X) (U : X.Opens) [IsIso (φ ∣_ U)] (y : Y)
+    (hy : φ y ∈ U) (h : φ y ∈ regularLocus X) : y ∈ regularLocus Y := by
+  have := isIso_stalkMap_of_isIso_restrict φ U y hy
+  exact mem_regularLocus_of_isIso_stalkMap φ y h
+
+/-- A point of an open subscheme `U` is regular if and only if its image in `X` is regular. -/
+lemma mem_regularLocus_opens_iff (U : X.Opens) (x : (U : Scheme.{u})) :
+    x ∈ regularLocus U ↔ U.ι x ∈ regularLocus X :=
+  ⟨mem_regularLocus_of_isIso_stalkMap' U.ι x, mem_regularLocus_of_isIso_stalkMap U.ι x⟩
+
 end Restrict
 
 section Sigma
@@ -227,6 +250,14 @@ lemma isNoetherian_of_isVariety {k : Type u} [Field k] {X : Scheme.{u}} (f : X �
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   exact {}
+
+/-- An integral scheme `Z` with a proper morphism `π : Z ⟶ X` to a variety `X` over `k` is a variety over `k`. -/
+lemma isVariety_comp {k : Type u} [Field k] {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [IsVariety X f] [IsIntegral Z] (π : Z ⟶ X) [IsProper π] : IsVariety Z (π ≫ f) := by
+  have := IsVariety.finiteType (f := f)
+  have := IsVariety.quasiCompact (f := f)
+  have := IsVariety.separated (f := f)
+  exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
 variable {X : Scheme.{u}} [IsNoetherian X]
 
