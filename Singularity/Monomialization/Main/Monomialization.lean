@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) (`MeasureInductionInputs`: Theorem 15.2.3 and Proposition 13.3.4(c), `RescaledRootDescent`, which gives Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) (`MeasureInductionInputs`: Theorem 15.2.3), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
 -/
 
 open NNReal

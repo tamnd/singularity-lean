@@ -17,7 +17,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 ## Main definitions
 
 * `ResolvingChartOfPotentialZero k κ`: Theorem 15.2.3.
-* `MeasureInductionInputs k κ`: Theorem 15.2.3 and Proposition 13.3.4(c) (`RescaledRootDescent`) of `Chart/RescaledRoot.lean`, which gives Lemma 15.5.2.
+* `MeasureInductionInputs k κ`: Theorem 15.2.3.
 
 ## Main results
 
@@ -26,7 +26,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 
 ## What is not proved
 
-The two results in `MeasureInductionInputs` are named inputs, and the book proves both. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 from Proposition 13.3.4(c) (`resolvingChartsExist_of_adjoin`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+The result in `MeasureInductionInputs` is a named input, and the book proves it. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`) from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal
@@ -47,12 +47,10 @@ def ResolvingChartOfPotentialZero : Prop :=
         ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
           ∃ C : Chart k κ, IsResolvingChart l U ψ A Ψ C
 
-/-- The results that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
+/-- The result that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3. -/
 structure MeasureInductionInputs : Prop where
   /-- Theorem 15.2.3. -/
   resolvingChartOfPotentialZero : ResolvingChartOfPotentialZero k κ
-  /-- Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
-  rescaledRootDescent : RescaledRootDescent k κ
 
 variable {k κ}
 
@@ -157,7 +155,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
   obtain ⟨a, j, hK⟩ := exists_krasnerPair hp hs hδ hτ' hτ'U
   -- Step 3: case T.
   rcases Nat.eq_zero_or_pos j with rfl | hj
-  · exact hK.resolvingChartsExist_of_tame h.rescaledRootDescent hLM hd hψ hn0 IH
+  · exact hK.resolvingChartsExist_of_tame hLM hd hψ hn0 IH
   by_cases hW : ∃ c ∈ adjoinOne l a, absVal (U - c) ∉ valueSet (adjoinOne l a)
   · -- Step 4: case W-out.
     have ha : IsAlgebraic l a := hK.isSeparable.isIntegral.isAlgebraic
@@ -183,7 +181,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
         IH l'' U'' hs'' hd'' ψ'' hψ'' (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt hp hUlt hπ
           (hpot.trans (pot_map_inclusion_le hle ψ))))
     rw [hdist] at hOa
-    exact hK.resolvingChartsExist h.rescaledRootDescent hLMl hOa
+    exact hK.resolvingChartsExist hLMl hOa
   · -- Step 5: case W-in.
     have hWin : IsCaseWIn l U a j := ⟨hj, fun c hc => not_not.1 fun h' => hW ⟨c, hc, h'⟩⟩
     obtain ⟨l', U', ψ', hs', hd', hU'1, hψ', hpot, htr⟩ := hX l U hs hd ψ hψ a j hK hWin hLM

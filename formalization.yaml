@@ -62196,10 +62196,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(c) of the handbook: the rescaled root Z = f prime(tau) (tau - a) / f(tau), and Z = 1 when a = tau.'
-    - name: Singularity.Monomialization.RescaledRootDescent
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(c) of the handbook in one big field, descent along a rescaled root: a monomial chart of K(a) with monomial denominators over D[a], in which f prime(a) is a monomial and the Hasse ratios of f at a and tau are multiples of the full monomial, comes down to a monomial chart of K with monomial denominators over D through the rescaled root Z, with the same monomials, adapted monomials and multiples of the full monomial in K. The book proves it, by local flatness, faithful flatness and the descent of regularity. This is a definition of a proposition, and Lemma 15.5.2 takes it as a hypothesis.'
+    - name: Singularity.Monomialization.eval_hasseDeriv_add_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 8 of the proof of Proposition 13.3.4 of the handbook, the Hasse identity: if deg f < N, then f^[i](a + delta) is the sum over n < N of binom(n + i, n) f^[n + i](a) delta^n.'
+    - name: Singularity.Monomialization.exists_isMonomialChart_rescaledRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(c) of the handbook in one big field, descent along a rescaled root: a monomial chart of K(a) with monomial denominators over D[a], in which f prime(a) is a monomial and the Hasse ratios of f at a and tau are multiples of the full monomial, comes down to a monomial chart of K with monomial denominators over D through the rescaled root Z, with the same monomials, adapted monomials and multiples of the full monomial in K. Step 8 of the book reduces it to Proposition 13.3.4(b) (exists_isMonomialChart_descent), through the unit Hensel datum H(1 + X) with H(X) = f(tau - lambda X)/f(tau). Lemma 13.1.8(e) is not needed.'
     - name: Singularity.Monomialization.absVal_coeff_mul_X_sub_C_le
       kind: lemma
       status: proved
@@ -62235,7 +62239,7 @@ status:
     - name: Singularity.Monomialization.resolvingChartsExist_of_adjoin
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a): for Omega algebraically closed, with Proposition 13.3.4(c) (RescaledRootDescent), small resolving charts over l(a) with U^q - a = beta r, beta a monomial with |beta| < rho, give RC(l, U, psi) when a is an isolated simple root at radius rho of its minimal polynomial f over l and over l^h.'
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a): for Omega algebraically closed, from Proposition 13.3.4(c) (exists_isMonomialChart_rescaledRoot), small resolving charts over l(a) with U^q - a = beta r, beta a monomial with |beta| < rho, give RC(l, U, psi) when a is an isolated simple root at radius rho of its minimal polynomial f over l and over l^h.'
     - name: Singularity.Monomialization.rootDegreeSum_lt
       kind: theorem
       status: proved
@@ -62255,7 +62259,7 @@ status:
     - name: Singularity.Monomialization.MeasureInductionInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
