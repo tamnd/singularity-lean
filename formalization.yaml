@@ -55766,6 +55766,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (b), the residue of zeta = (U, x)^nu is algebraic over the residue field of R_C.'
+    - name: Singularity.Monomialization.adjMonomial_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^0 = 1.'
+    - name: Singularity.Monomialization.adjMonomial_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^(a + a'') = (U, x)^a (U, x)^a''.'
+    - name: Singularity.Monomialization.adjMonomial_zsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^(n a) = ((U, x)^a)^n.'
+    - name: Singularity.Monomialization.adjMonomial_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x) to a finite sum is the product of the monomials.'
+    - name: Singularity.Monomialization.adjMonomial_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^a factors as a product of the basis monomials to the powers given by the coordinates of a.'
+    - name: Singularity.Monomialization.exists_basis_option_one_le_repr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 3 on a lattice: a basis nu, b_1, ..., b_m with omega(b_j) > 0 and coordinates at least 1 along the b_j on a finite set of positive elements.'
+    - name: Singularity.Monomialization.exists_adjBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 3: a basis nu, b_1, ..., b_r of Z x Z^r with |(U, x)^(b_j)| < 1 and coordinates at least 1 along the b_j on a finite set of positive exponents.'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved
