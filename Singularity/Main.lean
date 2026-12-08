@@ -116,6 +116,7 @@ import Singularity.Link.AffineLink
 import Singularity.Link.Tubes
 import Singularity.Link.Restrict
 import Singularity.Link.Models
+import Singularity.Link.ModelIndependence
 import Singularity.Link.ValuationRing
 import Singularity.Link.DominatingDVR
 import Singularity.Link.SeminormKernel

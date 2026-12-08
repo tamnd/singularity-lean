@@ -5923,6 +5923,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The homeomorphism of Theorem 7.3.5 for a model is the restriction map.'
+    - name: Singularity.BethPoint.continuous_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map from Y^beth to X^beth is continuous.'
+    - name: Singularity.BethPoint.exists_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10, surjectivity: every point of X^beth with nonzero norm of pi is the restriction of a point of Y^beth.'
+    - name: Singularity.BethPoint.comap_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10, injectivity: the restriction map is injective on the points of Y^beth with nonzero norm of pi O_Y.'
+    - name: Singularity.BethPoint.exists_isOpen_subset_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map is open at the points of Y^beth with nonzero norm of pi O_Y, by compactness of Y^beth.'
+    - name: Singularity.BethPoint.comapRestrict
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map from the points of Y^beth off V(pi O_Y) to the points of X^beth off V(pi).'
+    - name: Singularity.BethPoint.coe_comapRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map off V(pi) is the restriction of points.'
+    - name: Singularity.BethPoint.continuous_comapRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map off V(pi) is continuous.'
+    - name: Singularity.BethPoint.comapRestrict_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map off V(pi) is a bijection.'
+    - name: Singularity.BethPoint.isOpenMap_comapRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map off V(pi) is open.'
+    - name: Singularity.BethPoint.comapHomeomorph
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map is a homeomorphism from Y^beth minus V(pi O_Y)^an onto X^beth minus V(pi)^an.'
+    - name: Singularity.BethPoint.coe_comapHomeomorph_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the homeomorphism is the restriction map.'
+    - name: Singularity.IsModel.bethHomeomorph
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10 for a model of a pair: Y^beth minus V(pi O_Y)^an is homeomorphic to X^beth minus V(pi)^an.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
