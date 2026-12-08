@@ -3,23 +3,22 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.CategoryTheory.MorphismProperty.Descent
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.FieldTheory.TranscendentalSeparable
 import Singularity.Statements.Blowup
 
 /-!
 # Base change along a field extension
 
-Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield `E` by base change along `Spec K ⟶ Spec E`. This file defines this morphism and states the results of Appendix A.6 of the handbook on limits, descent, field extensions and blowups that the proofs of Proposition 23.1.3 and Theorem 23.1.4 cite.
+Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield `E` by base change along `Spec K ⟶ Spec E`. This file defines this morphism, proves Appendix A.6.2 of the handbook on fpqc descent for separated, quasi-compact and proper morphisms, and states the other results of Appendix A.6 on limits, field extensions and blowups that the proofs of Proposition 23.1.3 and Theorem 23.1.4 cite.
 
 ## Main definitions
 
 * `specOfSubfield E`: the morphism `Spec K ⟶ Spec E` of the inclusion of a subfield `E` of `K`.
 * `SchemeOverFilteredUnion`: Appendix A.6.1 for fields, a scheme of finite type over `K` is defined over a subfield finitely generated over a given subfield `k`.
-* `FpqcDescentSeparated`: Appendix A.6.2 for separated morphisms, separatedness descends along faithfully flat quasi-compact morphisms.
+* `FpqcDescentSeparated`: Appendix A.6.2 for separated morphisms, separatedness descends along faithfully flat quasi-compact morphisms. It holds, `fpqcDescentSeparated_holds`.
 * `SeparableGeometricallyRegular`: the consequence for schemes in Appendix A.6.3, a base change along a separable field extension preserves the singular locus and the snc condition.
 * `ReducedBaseChangeSeparable`: the first claim of Appendix A.6.4, `A ⊗_E K` is reduced for a reduced `E`-algebra `A` and a separable extension `K / E`.
 * `KrullDimBaseChangeField`: the second claim of Appendix A.6.4, `dim (A ⊗_E K) = dim A` for a finitely generated algebra `A` over a field `E ⊆ K`.
@@ -27,11 +26,14 @@ Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield 
 
 ## Main results
 
-* `specOfSubfield_faithfullyFlat`: `Spec K ⟶ Spec E` is surjective, flat and quasi-compact.
+* `spec_algebraMap_faithfullyFlat`, `specOfSubfield_faithfullyFlat`: `Spec K ⟶ Spec E` is surjective, flat and quasi-compact for a field extension `K / E`.
+* `isSeparated_descendsAlong`, `quasiCompact_descendsAlong`, `isProper_descendsAlong`: Appendix A.6.2, separated, quasi-compact and proper morphisms descend along faithfully flat quasi-compact morphisms. Mathlib gives finite type and smooth morphisms.
+* `fpqcDescentSeparated_holds`: `FpqcDescentSeparated` holds.
+* `smooth_isProper_of_isPullback`: Step 1 of the proof of Proposition 23.3.5, a scheme `Y` over a field `k` whose base change to an extension `Ω` is a base change of a smooth proper scheme over another field `K` is smooth and proper over `k`.
 
 ## Why these are cited
 
-Mathlib descends finite type and smoothness along faithfully flat quasi-compact morphisms, but not separatedness. It has neither the limit theorem for schemes of finite presentation, nor the dimension or the reducedness of a base change along a field extension, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions.
+Mathlib descends universally closed, finite type and smooth morphisms along faithfully flat quasi-compact morphisms, and descends the diagonal of a property that descends. A morphism is separated if and only if its diagonal is universally closed, which gives Appendix A.6.2 for separated and proper morphisms. Mathlib has neither the limit theorem for schemes of finite presentation, nor the dimension or the reducedness of a base change along a field extension, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions.
 
 A field extension `K / K₀` is separable in the sense of Appendix A.6.3 and [Stacks, Tag 030O] if it is `Algebra.IsTranscendentalSeparable K₀ K`: every finitely generated subextension is separably generated. A blowup is `IsBlowup`, the universal property of [Stacks, Tag 0806] among locally Noetherian schemes, so Appendix A.6.5 is stated for locally Noetherian schemes, where every quasi-coherent ideal is of finite type.
 -/
@@ -47,12 +49,18 @@ noncomputable def specOfSubfield {K : Type u} [Field K] (E : Subfield K) :
     Spec (.of K) ⟶ Spec (.of E) :=
   Spec.map (CommRingCat.ofHom (algebraMap E K))
 
-/-- The morphism `Spec K ⟶ Spec E` is surjective, flat and quasi-compact: `K` is a faithfully flat `E`-module. -/
-theorem specOfSubfield_faithfullyFlat {K : Type u} [Field K] (E : Subfield K) :
-    (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) (specOfSubfield E) := by
+/-- The morphism `Spec K ⟶ Spec E` of a field extension `K / E` is surjective, flat and quasi-compact: `K` is a faithfully flat `E`-module. -/
+theorem spec_algebraMap_faithfullyFlat (E K : Type u) [Field E] [Field K] [Algebra E K] :
+    (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u})
+      (Spec.map (CommRingCat.ofHom (algebraMap E K))) := by
   have h := (flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap E K))).2
     (RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance)
   exact ⟨⟨h.2, h.1⟩, inferInstanceAs (QuasiCompact (Spec.map _))⟩
+
+/-- The morphism `Spec K ⟶ Spec E` is surjective, flat and quasi-compact: `K` is a faithfully flat `E`-module. -/
+theorem specOfSubfield_faithfullyFlat {K : Type u} [Field K] (E : Subfield K) :
+    (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) (specOfSubfield E) :=
+  spec_algebraMap_faithfullyFlat E K
 
 /-- **Schemes over a filtered union of rings** (Appendix A.6.1, [Stacks, Tag 01ZM], [EGA4, 8.8.2 and 8.10.5]), for fields, a cited result. Let `k ⊆ K` be fields. A scheme `X` of finite type over `K` is defined over a subfield of `K` that is finitely generated over `k`: there are a finite set `S ⊆ K` and a scheme `X₁` of finite type over the subfield `k(S)` of `K` generated by `k` and `S`, with `X₁ ×_{k(S)} K ≅ X` over `K`. This is a definition of a proposition. -/
 def SchemeOverFilteredUnion : Prop :=
@@ -62,10 +70,89 @@ def SchemeOverFilteredUnion : Prop :=
         (f₁ : X₁ ⟶ Spec (.of (Subfield.closure ((k : Set K) ∪ S)))) (q : X ⟶ X₁),
         LocallyOfFiniteType f₁ ∧ QuasiCompact f₁ ∧ IsPullback q f f₁ (specOfSubfield _)
 
-/-- **Properties local for the fpqc topology** (Appendix A.6.2, [Stacks, Tag 02KU]), for separated morphisms, a cited result. Let `S' ⟶ S` be faithfully flat and quasi-compact and `X ⟶ S` a morphism. If `X ×_S S' ⟶ S'` is separated, then so is `X ⟶ S`. Appendix A.6.2 also states this for finite type, smooth and proper morphisms; Section 23.1 uses it for separated morphisms. This is a definition of a proposition. -/
+/-- **Properties local for the fpqc topology** (Appendix A.6.2, [Stacks, Tag 02KU]), for separated morphisms. Let `S' ⟶ S` be faithfully flat and quasi-compact and `X ⟶ S` a morphism. If `X ×_S S' ⟶ S'` is separated, then so is `X ⟶ S`. Appendix A.6.2 also states this for finite type, smooth and proper morphisms; Section 23.1 uses it for separated morphisms. This is a definition of a proposition, proved in `fpqcDescentSeparated_holds`. -/
 def FpqcDescentSeparated : Prop :=
   MorphismProperty.DescendsAlong (@IsSeparated : MorphismProperty Scheme.{u})
     (@Surjective ⊓ @Flat ⊓ @QuasiCompact)
+
+/-- A morphism is separated if and only if its diagonal is universally closed: the diagonal is an immersion, and an immersion with closed image is a closed immersion. -/
+theorem isSeparated_eq_diagonal_universallyClosed :
+    @IsSeparated = MorphismProperty.diagonal @UniversallyClosed := by
+  rw [IsSeparated.isSeparated_eq_diagonal_isClosedImmersion]
+  ext X Y f
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have : IsClosedImmersion (pullback.diagonal f) := h
+    exact inferInstanceAs (UniversallyClosed (pullback.diagonal f))
+  · have : UniversallyClosed (pullback.diagonal f) := h
+    exact IsClosedImmersion.of_isPreimmersion _ (pullback.diagonal f).isClosedMap.isClosed_range
+
+/-- If `f ≫ g` is quasi-compact and `f` is surjective, then `g` is quasi-compact: the preimage under `g` of an open set is the image under `f` of its preimage under `f ≫ g`. -/
+theorem quasiCompact_of_comp_surjective {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [Surjective f] [QuasiCompact (f ≫ g)] : QuasiCompact g where
+  isCompact_preimage U hU hc := by
+    have h := (QuasiCompact.isCompact_preimage (f := f ≫ g) U hU hc).image f.continuous
+    convert h using 1
+    rw [← Set.image_preimage_eq (g ⁻¹' U) f.surjective]
+    rfl
+
+/-- Quasi-compactness descends along faithfully flat quasi-compact morphisms (Appendix A.6.2). -/
+instance quasiCompact_descendsAlong :
+    MorphismProperty.DescendsAlong (@QuasiCompact : MorphismProperty Scheme.{u})
+      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) where
+  of_isPullback {_ _ _ _ fst snd f g} h hf hfst := by
+    have : Surjective snd := MorphismProperty.of_isPullback (P := @Surjective) h hf.1.1
+    have : QuasiCompact f := hf.2
+    have : QuasiCompact fst := hfst
+    have : QuasiCompact (snd ≫ g) := by rw [← h.w]; infer_instance
+    exact quasiCompact_of_comp_surjective snd g
+
+/-- Separatedness descends along faithfully flat quasi-compact morphisms (Appendix A.6.2, [Stacks, Tag 02KU]): the diagonal is universally closed after base change, and universal closedness descends. -/
+instance isSeparated_descendsAlong :
+    MorphismProperty.DescendsAlong (@IsSeparated : MorphismProperty Scheme.{u})
+      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+  have := universallyClosed_respectsIso
+  have : MorphismProperty.IsStableUnderBaseChange
+      (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+    ⟨fun sq hg => ⟨⟨MorphismProperty.of_isPullback sq hg.1.1,
+      MorphismProperty.of_isPullback sq hg.1.2⟩, MorphismProperty.of_isPullback sq hg.2⟩⟩
+  rw [isSeparated_eq_diagonal_universallyClosed]
+  exact MorphismProperty.instDescendsAlongDiagonalOfRespectsIsoOfIsStableUnderBaseChange _ _
+
+/-- Appendix A.6.2 for separated morphisms holds. -/
+theorem fpqcDescentSeparated_holds : FpqcDescentSeparated.{u} :=
+  isSeparated_descendsAlong
+
+/-- Properness descends along faithfully flat quasi-compact morphisms (Appendix A.6.2, [Stacks, Tag 02L1]): proper is separated, universally closed and locally of finite type, and each of the three descends. -/
+instance isProper_descendsAlong :
+    MorphismProperty.DescendsAlong (@IsProper : MorphismProperty Scheme.{u})
+      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) where
+  of_isPullback h hf hfst := by
+    have : IsProper _ := hfst
+    have : IsSeparated _ := MorphismProperty.of_isPullback_of_descendsAlong h hf
+      (inferInstanceAs (IsSeparated _))
+    have : UniversallyClosed _ := MorphismProperty.of_isPullback_of_descendsAlong h hf
+      (inferInstanceAs (UniversallyClosed _))
+    have : LocallyOfFiniteType _ := MorphismProperty.of_isPullback_of_descendsAlong h hf
+      (inferInstanceAs (LocallyOfFiniteType _))
+    exact ⟨⟩
+
+/-- Two schemes with a common base change. Let `Z` be the base change of `f : X ⟶ S` along `c : S' ⟶ S` and of `g : Y ⟶ T` along `d : S' ⟶ T`. If `P` is stable under base change and descends along `d`, then `P f` implies `P g`. -/
+theorem of_commonBaseChange {P Q : MorphismProperty Scheme.{u}}
+    [P.IsStableUnderBaseChange] [P.DescendsAlong Q] {X Y Z S S' T : Scheme.{u}}
+    {f : X ⟶ S} {g : Y ⟶ T} {c : S' ⟶ S} {d : S' ⟶ T} {fZ : Z ⟶ S'} {qX : Z ⟶ X}
+    {qY : Z ⟶ Y} (hX : IsPullback fZ qX c f) (hY : IsPullback fZ qY d g) (hd : Q d)
+    (hf : P f) : P g :=
+  P.of_isPullback_of_descendsAlong hY hd (P.of_isPullback hX.flip hf)
+
+/-- **Step 1 of the proof of Proposition 23.3.5**, the model over `k̄₀`. Let `k → Ω` and `K → Ω` be field extensions, `X` a scheme over `K` and `Y` a scheme over `k` with `Y ×_k Ω ≅ X ×_K Ω` over `Ω`: both are the scheme `Z` over `Ω`. If `X` is smooth and proper over `K`, then `Y` is smooth and proper over `k`, hence of finite type. The morphism `Spec Ω ⟶ Spec k` is faithfully flat and quasi-compact, and smoothness and properness are fpqc local on the base (Appendix A.6.2). -/
+theorem smooth_isProper_of_isPullback {k K Ω : Type u} [Field k] [Field K] [Field Ω]
+    [Algebra k Ω] [Algebra K Ω] {X Y Z : Scheme.{u}} {f : X ⟶ Spec (.of K)}
+    {g : Y ⟶ Spec (.of k)} {fZ : Z ⟶ Spec (.of Ω)} {qX : Z ⟶ X} {qY : Z ⟶ Y}
+    (hX : IsPullback fZ qX (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) f)
+    (hY : IsPullback fZ qY (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) g)
+    [Smooth f] [IsProper f] : Smooth g ∧ IsProper g :=
+  ⟨of_commonBaseChange hX hY (spec_algebraMap_faithfullyFlat k Ω) ‹_›,
+    of_commonBaseChange hX hY (spec_algebraMap_faithfullyFlat k Ω) ‹_›⟩
 
 /-- **Dimension under field extension** (Appendix A.6.4, second claim, [Stacks, Tag 00P3]), a cited result. Let `E ⊆ K` be fields. If `A` is a finitely generated `E`-algebra, then `dim (A ⊗_E K) = dim A`. This is a definition of a proposition. -/
 def KrullDimBaseChangeField : Prop :=

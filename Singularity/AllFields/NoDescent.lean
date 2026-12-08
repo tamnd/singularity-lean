@@ -32,7 +32,7 @@ Proposition 23.3.5 of Volume 10 of the handbook, in part. For an element `j ≠ 
 
 ## What is not here
 
-Proposition 23.3.5 itself is not proved. Steps 1 to 3 of its proof, and the first half of Step 4, turn a model `X₀` of `X` over `k₀` into the Weierstrass equations over `k̄₀` that `InfLaurent.not_weierstrassModels` excludes. They need projective Weierstrass schemes, the genus as `dim H¹(D, 𝒪_D)` of Appendix A.6.8, and fpqc descent of smooth and proper morphisms of Appendix A.6.2. Mathlib has none of these: it has neither projective space nor `Proj` of a graded quotient, so `W(j)` is not yet a scheme, and it has no coherent cohomology as a vector space over the base field. Only the separated case of Appendix A.6.2 is stated, as `FpqcDescentSeparated`.
+Proposition 23.3.5 itself is not proved. Steps 1 to 3 of its proof, and the first half of Step 4, turn a model `X₀` of `X` over `k₀` into the Weierstrass equations over `k̄₀` that `InfLaurent.not_weierstrassModels` excludes. Step 1, the descent of smooth and proper morphisms along `Spec Ω ⟶ Spec k̄₀`, is `smooth_isProper_of_isPullback` in `Singularity.AllFields.BaseChange`. Steps 2 and 3 need projective Weierstrass schemes and the genus as `dim H¹(D, 𝒪_D)` of Appendix A.6.8. Mathlib has neither: it has neither projective space nor `Proj` of a graded quotient, so `W(j)` is not yet a scheme, and it has no coherent cohomology as a vector space over the base field.
 -/
 
 open Singularity.Algebra Singularity.Algebra.MacLaneCriterion
