@@ -59386,10 +59386,62 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Section 17.1: a function field in Omega over a perfect field has a separating transcendence basis, from Mathlib. Used by Theorem 17.2.3.'
+    - name: Singularity.Monomialization.mem_of_mem_adjoin_simple
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Lemma 17.2.1: for F inside H and gamma integral over F whose minimal polynomial over F has degree at most that over H, an element of H that lies in F(gamma) lies in F, by comparing coordinates in the power basis.'
+    - name: Singularity.Monomialization.natDegree_minpoly_le_of_coeff_mem
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Lemma 17.2.1: if the coefficients of the minimal polynomial of gamma over H lie in F, the minimal polynomial over F has degree at most that over H.'
+    - name: Singularity.Monomialization.isSeparable_of_minpoly_coeff_mem
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Lemma 17.2.1: if b is separable over E and the coefficients of its minimal polynomial over E lie in E2, then b is separable over E2.'
+    - name: Singularity.Monomialization.exists_finset_forall_of_mono
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Lemma 17.2.1: for a property of finite sets that is monotone, finitely many finite sets inside E have a common finite upper bound inside E.'
+    - name: Singularity.Monomialization.adjoinOne_le_adjoinOne_of_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.2: if L is contained in L2, then L(T) is contained in L2(T).'
+    - name: Singularity.Monomialization.adjoinOne_adjoin_mono
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.2: if S is contained in S2, then k(S)(T) is contained in k(S2)(T).'
+    - name: Singularity.Monomialization.exists_finset_mem_adjoinOne
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Lemma 17.2.1: an element of E(T) lies in k(S)(T) for a finite subset S of E.'
+    - name: Singularity.Monomialization.exists_pos_le_absVal_sub_of_isRoot
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Lemma 17.2.1: for a nonzero polynomial over Omega and a in Omega, the roots other than a stay at distance at least some rho > 0 from a.'
+    - name: Singularity.Monomialization.le_separableClosure_restrictScalars
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.2: M is contained in its separable closure in Omega.'
+    - name: Singularity.Monomialization.coeff_minpoly_mem_separableClosure
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Lemma 17.2.1: for Omega algebraically closed, M inside H and gamma separable over M, the coefficients of the minimal polynomial of gamma over H lie in the separable closure of M in Omega.'
+    - name: Singularity.Monomialization.exists_finset_mem_henselizationIn
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Lemma 17.2.1: for Omega algebraically closed, an element of (E(T))^h lies in (k(S)(T))^h for a finite subset S of E, by (H1) and Krasner lemma (H4).'
+    - name: Singularity.Monomialization.henselizationIn_adjoinOne_inf_eq
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 1 to 4 of the proof of Lemma 17.2.1: for Omega algebraically closed, if M is inside K^h, T is in K^h and K is inside (M^s(T))^h, then ((M^s meet K^h)(T))^h = K^h, by (H2).'
+    - name: Singularity.Monomialization.exists_separableDescent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.2.1 of the handbook in one big field, separable descent of henselizations: for Omega algebraically closed, K and M finitely generated over k, M inside K^h, T in K^h and K inside (M^s(T))^h, there is l finitely generated over k with M inside l inside M^s meet K^h and (l(T))^h = K^h. Used by Proposition 17.2.2.'
     - name: Singularity.Monomialization.TerminalPairOfZeroDistance
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L. The book proves it from Lemma 17.2.1. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L. The book proves it from Lemma 17.2.1, which is proved (exists_separableDescent). This is a definition of a proposition.'
     - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
       kind: theorem
       status: proved
