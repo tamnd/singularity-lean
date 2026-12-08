@@ -427,6 +427,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Corollary 18.2.6(b): for a finite p-basis, the translation along a member with step lambda is iterative when it fixes lambda.'
+    - name: Singularity.frobeniusTwist
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): the Frobenius twist theta^[p](g)(t) = theta(g)(t^p) of a ring map theta : K -> K[[t]].'
+    - name: Singularity.frobeniusTwist_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The Frobenius twist of theta at g is the expansion t -> t^p of theta(g).'
+    - name: Singularity.coeff_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): the coefficient theta^[p]_n is theta_(n/p) if p divides n, and 0 otherwise.'
+    - name: Singularity.coeff_mul_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): theta^[p]_(pm) = theta_m.'
+    - name: Singularity.coeff_frobeniusTwist_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): theta^[p]_n = 0 if p does not divide n.'
+    - name: Singularity.coeff_one_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): theta^[p]_1 = 0 for p different from 1.'
+    - name: Singularity.frobeniusTwist_eq_coe_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. If theta(g) is the polynomial P(t), then theta^[p](g) is the polynomial P(t^p).'
+    - name: Singularity.lt_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): condition (F1) for theta at Lambda gives (F1) for theta^[p] at Lambda^(1/p).'
+    - name: Singularity.sharp_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): condition (F3) for theta at Lambda gives (F3) for theta^[p] at Lambda^(1/p).'
+    - name: Singularity.tendsto_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): condition (F4) for theta at Lambda gives (F4) for theta^[p] at Lambda^(1/p).'
+    - name: Singularity.choose_mul_add_mul_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lucas: in characteristic p, binom(pm + pl, pl) = binom(m + l, l).'
+    - name: Singularity.choose_cast_eq_zero_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lucas: in characteristic p, binom(n, c) = 0 if p divides n but not c.'
+    - name: Singularity.almostAdditive_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): condition (F2) for theta at Lambda with constant c0 gives (F2) for theta^[p] at Lambda^(1/p) with the same constant.'
+    - name: Singularity.IsApproximateFlow.frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): the Frobenius twist of an approximate flow of radius Lambda is an approximate flow of radius Lambda^(1/p).'
+    - name: Singularity.IsApproximateAdditiveFlow.frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(a): the Frobenius twist of an approximate additive flow of radius Lambda is an approximate additive flow of radius Lambda^(1/p).'
+    - name: Singularity.valuation_add_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The ultrametric inequality for v(x + y) scaled by a constant L.'
+    - name: Singularity.valuation_sub_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The ultrametric inequality for v(x - y) scaled by a constant L.'
+    - name: Singularity.approximateFlow_of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(b): a perturbation psi with |psi_m g - theta_m g| Lambda^m <= eps |g|, eps < 1, of a map with (F1) and (F2) at Lambda satisfies (F1) and (F2) with constant max(c0, eps).'
+    - name: Singularity.IsApproximateFlow.of_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.8(b): such a perturbation of an approximate flow of radius Lambda, with psi_0 the identity, is an approximate flow of radius Lambda once it satisfies (F3).'
     - name: Singularity.IsThick
       kind: definition
       status: proved

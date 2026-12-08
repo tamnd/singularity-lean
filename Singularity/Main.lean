@@ -116,6 +116,7 @@ import Singularity.Monomialization.Main
 import Singularity.Flows.GaussNorm
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
+import Singularity.Flows.Twist
 import Singularity.Flows.Thick
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
