@@ -65431,7 +65431,7 @@ status:
     - name: Singularity.Monomialization.KaplanskyUniqueness
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields, and every immediate extension embeds into every maximal immediate extension. The book cites it. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields. The book cites it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.KrullBound
       kind: statement
       status: known
@@ -65448,6 +65448,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the named input KrullBound (Appendix A.4.14) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KaplanskyUniqueness.exists_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.4 of the handbook, second statement, under the cited inputs KaplanskyUniqueness (the first statement, Appendix A.4.15) and KrullBound (Appendix A.4.14, for Corollary 4.6.5(c)): under hypothesis A, every immediate extension of E embeds over E, as a valued field, into every maximal immediate extension of E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.absVal_aeval_eq_sup
       kind: theorem
       status: proved
