@@ -13,7 +13,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Tactic.LinearCombination.Lemmas
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Product valuations: the finite algebra of handbook Sections 12.47 to 12.51

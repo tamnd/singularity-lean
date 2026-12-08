@@ -8,8 +8,8 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Rat
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Tactic.FieldSimp.Lemmas
-import Mathlib.Tactic.LinearCombination.Lemmas
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # A cusp family: the finite algebra of handbook Section 12.52
