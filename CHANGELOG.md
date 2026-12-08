@@ -11,6 +11,7 @@ Theorem 15.5.3, Lemma 20.1.8, Example 16.4.4 and Proposition 19.3.1(b) are compl
 ### Added
 
 - Chapter 5: Step 3 of Theorem 5.2.5(b), the value group, with the Gauss formula for orders independent modulo a Q-subspace (#2012).
+- Chapter 7: Proposition 7.1.5(4) for points of X^an (#2016).
 - Chapter 9: Definition 9.4.1 and Proposition 9.4.2(a), the valid locus is closed (#2013).
 - Chapter 15: Theorem 15.5.3 in full, resolving charts in the tame case (#2009).
 - Chapter 16: Example 16.4.4, the completion, [L^ : L^p] = p and the unbounded derivation (#2014).
