@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Translation
 import Singularity.Monomialization.Chart.Adjunction
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.StandardEtale
@@ -559,7 +560,7 @@ theorem algebraicIndependent_of_adjoin_eq {ι : Type*} [Finite ι] {x y : ι →
     exact h
   have htop : IntermediateField.adjoin k (Set.range y') = ⊤ := by
     refine eq_top_iff.2 fun z _ => ?_
-    obtain ⟨w, hw, hwz⟩ := IntermediateField.mem_map.1 (hmap.symm ▸ z.2 :
+    obtain ⟨w, hw, hwz⟩ := (IntermediateField.mem_map _).1 (hmap.symm ▸ z.2 :
       (z : HahnSeries ℝ κ) ∈ (IntermediateField.adjoin k (Set.range y')).map M.val)
     rwa [Subtype.ext hwz] at hw
   have : Algebra.IsAlgebraic (Algebra.adjoin k (Set.range y')) M := by
