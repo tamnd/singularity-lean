@@ -24,6 +24,8 @@ Let `X` be a variety over `k`, and let `X_1, ..., X_r` be the irreducible compon
 * `isProper_sigmaDesc`: a finite disjoint union of proper maps to one scheme is proper, if the source is quasi-separated.
 * `isIso_restrict_iSup`: isomorphisms over open sets glue.
 * `isIso_sigmaDesc_restrict_iSup`: isomorphisms over the disjoint open sets `V i` glue to an isomorphism of a disjoint union.
+* `resolution_of_componentResolution`: a reduced Noetherian scheme has a resolution if each of
+  its irreducible components has one. No separatedness is needed.
 * `resolution_of_integralResolution`: the reduction over one field `k`.
 * `reductionToIntegral`: the proof of `ReductionToIntegral`.
 -/
@@ -311,28 +313,19 @@ lemma isIso_comp_irreducibleComponentι_restrict [IsReduced X] {Z : Set X}
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₂ h₁
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **The reduction to integral varieties.** Let `X` be a variety over `k`. Resolve each irreducible component of `X`, and let `Y` be the disjoint union of the resolutions. Then the map `Y ⟶ X` is a resolution of `X`. -/
-theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
-    (hint : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsIntegral X],
-      topologicalKrullDim X ≤ n → ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
+/-- **The reduction to irreducible components.** Let `X` be a reduced Noetherian scheme, and let
+each irreducible component of `X`, with the reduced structure, have a resolution. Let `Y` be the
+disjoint union of these resolutions. Then the map `Y ⟶ X` is a resolution of `X`. The scheme `X`
+need not be separated: the disjoint union is quasi-separated because it is locally Noetherian. -/
+theorem resolution_of_componentResolution [IsReduced X]
+    (hres : ∀ (Z : Set X) (hZ : Z ∈ irreducibleComponents X),
+      ∃ (Y : Scheme.{u}) (π : Y ⟶ X.irreducibleComponent Z hZ), IsResolution π) :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
-  have := IsVariety.reduced (f := f)
-  have := IsVariety.finiteType (f := f)
-  have := IsVariety.quasiCompact (f := f)
-  have := IsVariety.separated (f := f)
-  have : IsNoetherian X := isNoetherian_of_isVariety f
   let σ := (irreducibleComponents X : Set (Set X))
   have : Finite σ := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
   let Xc : σ → Scheme.{u} := fun Z => X.irreducibleComponent Z.1 Z.2
   let j : ∀ Z : σ, Xc Z ⟶ X := fun Z => X.irreducibleComponentι Z.1 Z.2
-  have hvar : ∀ Z : σ, IsVariety (Xc Z) (j Z ≫ f) := fun Z =>
-    ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
-  have hdim : ∀ Z : σ, topologicalKrullDim (Xc Z) ≤ n := fun Z =>
-    ((j Z).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX
-  have hres : ∀ Z : σ, ∃ (Y : Scheme.{u}) (π : Y ⟶ Xc Z), IsResolution π := fun Z =>
-    @hint (Xc Z) (j Z ≫ f) (hvar Z) inferInstance (hdim Z)
-  choose Yc πc hπ using hres
+  choose Yc πc hπ using fun Z : σ => hres Z.1 Z.2
   have : ∀ Z, IsProper (πc Z) := fun Z => (hπ Z).proper
   let π : (∐ Yc : Scheme.{u}) ⟶ X := Sigma.desc fun Z => πc Z ≫ j Z
   have hπapp : ∀ Z (y : Yc Z), π (Sigma.ι Yc Z y) = j Z (πc Z y) := fun Z y => by
@@ -393,10 +386,9 @@ theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
     let e := (asIso ((Sigma.ι Yc Z).stalkMap y')).commRingCatIsoToRingEquiv
     exact IsRegularLocalRing.of_ringEquiv e.symm
   · -- `π` is proper.
-    have : LocallyOfFiniteType (Sigma.desc fun Z => πc Z ≫ j Z ≫ f) :=
+    have : LocallyOfFiniteType π :=
       IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) fun Z => inferInstance
-    have : IsLocallyNoetherian (∐ Yc : Scheme.{u}) :=
-      LocallyOfFiniteType.isLocallyNoetherian (Sigma.desc fun Z => πc Z ≫ j Z ≫ f)
+    have : IsLocallyNoetherian (∐ Yc : Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian π
     exact isProper_sigmaDesc _
   · -- `π` is an isomorphism over the regular locus.
     refine ⟨⨆ Z, V Z, ?_, isIso_sigmaDesc_restrict_iSup _ V (fun Z => ?_)
@@ -431,6 +423,25 @@ theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
     show π (Sigma.ι Yc Z u.1) ∈ regularLocus X
     rw [hπapp, hR]
     exact ⟨Z, (hmemU Z _).mp hU', hxW⟩
+
+/-- **The reduction to integral varieties.** Let `X` be a variety over `k`. Resolve each
+irreducible component of `X`, and let `Y` be the disjoint union of the resolutions. Then the map
+`Y ⟶ X` is a resolution of `X`. This is `resolution_of_componentResolution` for varieties. -/
+theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
+    (hint : ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsIntegral X],
+      topologicalKrullDim X ≤ n → ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π)
+    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
+  have := IsVariety.reduced (f := f)
+  have := IsVariety.finiteType (f := f)
+  have := IsVariety.quasiCompact (f := f)
+  have := IsVariety.separated (f := f)
+  have : IsNoetherian X := isNoetherian_of_isVariety f
+  refine resolution_of_componentResolution fun Z hZ => ?_
+  have hvar : IsVariety (X.irreducibleComponent Z hZ) (X.irreducibleComponentι Z hZ ≫ f) :=
+    ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
+  exact @hint _ _ hvar inferInstance
+    (((X.irreducibleComponentι Z hZ).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX)
 
 /-- The proof of `ReductionToIntegral`, from `resolution_of_integralResolution`. -/
 theorem reductionToIntegral : ReductionToIntegral.{u} :=

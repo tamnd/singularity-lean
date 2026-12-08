@@ -32,6 +32,8 @@ The proof has five steps.
 * `integralResolutionInDim_one`: `IntegralResolutionInDim p 1` for each `p`.
 * `resolutionInDim_one_of_reductionToIntegral`: `ResolutionInDim p 1` for each `p`, under the hypothesis `ReductionToIntegral`.
 * `resolutionInDim_one`: `ResolutionInDim p 1` for each `p`. The reduction to integral varieties is `Singularity.Reduction.reductionToIntegral`, so this theorem takes no hypothesis.
+* `exists_resolution_of_dim_le_one`: a reduced Noetherian scheme of finite type over a field, of
+  dimension at most 1, has a resolution. It need not be separated, so it need not be a variety.
 -/
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -340,6 +342,24 @@ theorem isResolution_normalizationHom [LocallyOfFiniteType f] (hX : topologicalK
     exact isRegularLocalRing_of_isField (Field.toIsField X.functionField)
 
 end Resolution
+
+section NonSeparated
+
+variable {k : Type u} [Field k] {X : Scheme.{u}}
+
+/-- **Resolution of curves, without separatedness.** The last sentence of Theorem 1.1.6 of the
+handbook (node SG0V100102). Let `X` be a reduced Noetherian scheme, locally of finite type over a
+field `k` (so of finite type over `k`), of dimension at most 1. Then `X` has a resolution. The
+scheme `X` need not be separated or irreducible: the disjoint union of the normalizations of the
+irreducible components is a resolution. -/
+theorem exists_resolution_of_dim_le_one [IsReduced X] [IsNoetherian X] (f : X ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
+  refine Reduction.resolution_of_componentResolution fun Z hZ => ?_
+  exact ⟨_, normalizationHom _, isResolution_normalizationHom (X.irreducibleComponentι Z hZ ≫ f)
+    (((X.irreducibleComponentι Z hZ).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX)⟩
+
+end NonSeparated
 
 /-- Resolution of singularities for integral curves over a field of each characteristic. -/
 theorem integralResolutionInDim_one (p : ℕ) : IntegralResolutionInDim.{u} p 1 := by
