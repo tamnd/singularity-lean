@@ -1,0 +1,11 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Flows.Known.Shift
+
+/-!
+# The known cases of the flow theorem
+
+Section 19.2 of Volume 10 of the handbook: the dimension shift of Statement F, Theorem 19.2.5 (`Known/Shift.lean`).
+-/
