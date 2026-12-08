@@ -9,7 +9,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 /-!
 # Separable extensions and the criterion of Mac Lane
 
-This file proves Theorem 3.2.7 of Volume 10 of the handbook, the criterion of Mac Lane, for fields with a finite `p`-basis. Let `K / k` be an extension of fields of characteristic `p`.
+This file proves Theorem 3.2.7 of Volume 10 of the handbook, the criterion of Mac Lane, for fields with a finite `p`-basis, and Corollary 3.2.10, that a separably generated extension is separable. Let `K / k` be an extension of fields of characteristic `p`.
 
 Definition 3.2.2 calls `K / k` separable if `k` and `K^p` are linearly disjoint over `k^p`: every finite subset of `k` that is linearly independent over `k^p` stays linearly independent over `K^p`. This is `Singularity.Algebra.MacLaneCriterion.PreservesPIndep p k K`. It is the same as the notion of Mathlib, `Algebra.IsTranscendentalSeparable k K`: each finitely generated subextension has a separating transcendence basis (`preservesPIndep_iff_isTranscendentalSeparable`). For an algebraic extension this is `Algebra.IsSeparable k K`.
 
@@ -22,6 +22,7 @@ A subset `B` of `k` is `p`-independent in `K` when its image `B.image (algebraMa
 * `Singularity.IsPIndependent.of_image`: a finite subset of `k` whose image is `p`-independent in `K` is `p`-independent in `k`.
 * `Singularity.preservesPIndep_of_isPBasis`: if one finite `p`-basis of `k` is `p`-independent in `K`, then `K / k` is separable.
 * `Singularity.preservesPIndep_iff_isTranscendentalSeparable`: Definition 3.2.2 agrees with `Algebra.IsTranscendentalSeparable`, by the criterion of Mac Lane in `Singularity/Algebra/MacLaneCriterion.lean` and in Mathlib (Stacks, Tag 030W).
+* `Singularity.preservesPIndep_of_algebraicIndependent`, `Singularity.isTranscendentalSeparable_of_algebraicIndependent` and `Singularity.isTranscendentalSeparable_of_isSeparablyGenerated`: Corollary 3.2.10, a separably generated extension is separable.
 * `Singularity.macLane_tfae`: Theorem 3.2.7, conditions (i), (iii) and (iv), for a field `k` with a finite `p`-basis.
 * `Singularity.exists_isPBasis_superset_image`: Theorem 3.2.7, last claim: if `K / k` is separable and `K` is F-finite, a `p`-basis of `k` extends to a `p`-basis of `K`.
 
@@ -176,6 +177,33 @@ theorem preservesPIndep_iff_isTranscendentalSeparable [CharP k p] :
     exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType
       p hp.out fun s hs => linearIndependent_pow_of_preservesPIndep hL hs
   exact ⟨⟨s, hs, hsep⟩⟩
+
+/-- **Separably generated extensions are separable** (Corollary 3.2.10 of Volume 10 of the handbook). Let `X ⊆ K` be algebraically independent over `k`, and let `K` be separable algebraic over `k(X)`. Then `K / k` is separable in the sense of Definition 3.2.2. The extension `k(X) / k` keeps `p`-independence because it is purely transcendental, `K / k(X)` keeps it because it is separable algebraic, and the property goes up the tower. -/
+theorem preservesPIndep_of_algebraicIndependent [CharP k p] {X : Set K}
+    (hX : AlgebraicIndependent k ((↑) : X → K))
+    [Algebra.IsSeparable (IntermediateField.adjoin k X) K] : PreservesPIndep p k K := by
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (IntermediateField.adjoin k X) p :=
+    charP_of_injective_algebraMap (algebraMap k (IntermediateField.adjoin k X)).injective p
+  have hkE : PreservesPIndep p k (IntermediateField.adjoin k X) := preservesPIndep_adjoin hX
+  have hEK : PreservesPIndep p (IntermediateField.adjoin k X) K :=
+    preservesPIndep_of_linearIndependent_pow fun s hs => by
+      simpa only [pow_one] using hs.map_pow_expChar_pow_of_isSeparable p 1
+  exact hkE.trans hEK
+
+/-- **Separably generated extensions are separable** (Corollary 3.2.10 of Volume 10 of the handbook), in the language of Mathlib. Let `X ⊆ K` be algebraically independent over `k`, and let `K` be separable algebraic over `k(X)`. Then every finitely generated subextension of `K / k` has a separating transcendence basis. -/
+theorem isTranscendentalSeparable_of_algebraicIndependent [CharP k p] {X : Set K}
+    (hX : AlgebraicIndependent k ((↑) : X → K))
+    [Algebra.IsSeparable (IntermediateField.adjoin k X) K] :
+    Algebra.IsTranscendentalSeparable k K :=
+  preservesPIndep_iff_isTranscendentalSeparable.mp
+    (preservesPIndep_of_algebraicIndependent (p := p) hX)
+
+/-- **Separably generated extensions are separable** (Corollary 3.2.10 of Volume 10 of the handbook): an extension with a separating transcendence basis is separable. -/
+theorem isTranscendentalSeparable_of_isSeparablyGenerated [CharP k p]
+    [Algebra.IsSeparablyGenerated k K] : Algebra.IsTranscendentalSeparable k K := by
+  obtain ⟨X, hX, _⟩ := ‹Algebra.IsSeparablyGenerated k K›.isSeparable
+  exact isTranscendentalSeparable_of_algebraicIndependent (p := p) hX.1
 
 /-- **The criterion of Mac Lane** (Theorem 3.2.7, conditions (i), (iii) and (iv)). Let `k` have a finite `p`-basis. The following are equivalent: `K / k` is separable; some `p`-basis of `k` is `p`-independent in `K`; every `p`-basis of `k` is `p`-independent in `K`. -/
 theorem macLane_tfae [CharP k p] [DecidableEq K] (hk : HasPBasis k p) :
