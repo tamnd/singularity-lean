@@ -23,6 +23,7 @@ Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) of Volume 10 of the handbook. L
 
 * `Singularity.Monomialization.hullVal_sub_mem_distanceCut` and `Singularity.Monomialization.distanceCut_le`: `w(a - c) < dist(a, K)` for every `c ∈ K`, and `dist(a, K)` is the least cut with this property.
 * `Singularity.Monomialization.distanceCut_sub_algebraMap` and `Singularity.Monomialization.distanceCut_algebraMap_mul`: the two rules after Definition 4.7.1, `dist(a - c, K) = dist(a, K)` and `dist(b a, K) = dist(a, K) + v(b)`.
+* `Singularity.Monomialization.exists_hullVal_sub_lt_of_isImmediate`: Theorem 4.6.4(a) with the values `hullVal`. If `F / K` is immediate, then `w(x - K)` has no largest element for `x ∈ F` outside `K`.
 * `Singularity.Monomialization.IsArtinSchreierDefectExtension.hullVal_sub_neg`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_hullVal_sub_lt` and `Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_le_Iio`: Theorem 4.7.3(a).
 
 ## The proof
@@ -280,6 +281,24 @@ theorem valuation_comap_le_iff {A : Type*} [Field A] (W : ValuationSubring L) (f
     ← ValuationSubring.valuation_le_one_iff, map_div₀, map_div₀,
     div_le_one₀ ((Valuation.pos_iff _).mpr hb')]
 
+/-- Theorem 4.6.4(a) with the values `hullVal`: if the restriction of `W` to an intermediate field `F` is immediate over `K`, then for `x ∈ F` outside `K` the set `w(x - K)` has no largest element. -/
+theorem exists_hullVal_sub_lt_of_isImmediate {W : ValuationSubring L} {F : IntermediateField K L}
+    (hF : IsImmediate K (W.comap (algebraMap F L))) {x : L} (hx : x ∈ F)
+    (hxK : x ∉ Set.range (algebraMap K L)) (c : K) :
+    ∃ c' : K, hullVal W (x - algebraMap K L c) < hullVal W (x - algebraMap K L c') := by
+  have hgL : ∀ c : K, algebraMap F L (⟨x, hx⟩ - algebraMap K F c) = x - algebraMap K L c :=
+    fun c => by
+      rw [map_sub, ← IsScalarTower.algebraMap_apply]
+      rfl
+  have hg : (⟨x, hx⟩ : F) ∉ Set.range (algebraMap K F) := fun ⟨d, hd⟩ => hxK ⟨d, by
+    rw [IsScalarTower.algebraMap_apply K F L, hd]
+    rfl⟩
+  obtain ⟨c', hc'⟩ := exists_valuation_sub_lt hF hg c
+  refine ⟨c', ?_⟩
+  rw [← not_le, valuation_comap_le_iff, hgL, hgL, not_le] at hc'
+  exact (hullVal_lt_hullVal_iff (sub_algebraMap_ne_zero hxK c)
+    (sub_algebraMap_ne_zero hxK c')).mpr hc'
+
 namespace IsArtinSchreierDefectExtension
 
 variable {W : ValuationSubring L} {p : ℕ} [hp : Fact p.Prime] {ϑ : L}
@@ -377,18 +396,9 @@ theorem hullVal_sub_neg (h : IsArtinSchreierDefectExtension K W p ϑ) (c : K) :
 omit [CharP K p] in
 /-- **Theorem 4.7.3(a).** If `K(ϑ) / K` is an Artin-Schreier defect extension, then `w(ϑ - K)` has no largest element. -/
 theorem exists_hullVal_sub_lt (h : IsArtinSchreierDefectExtension K W p ϑ) (c : K) :
-    ∃ c' : K, hullVal W (ϑ - algebraMap K L c) < hullVal W (ϑ - algebraMap K L c') := by
-  set F := IntermediateField.adjoin K {ϑ}
-  set g := IntermediateField.AdjoinSimple.gen K ϑ
-  have hgL : ∀ c : K, algebraMap F L (g - algebraMap K F c) = ϑ - algebraMap K L c := fun c => by
-    rw [map_sub, IntermediateField.AdjoinSimple.algebraMap_gen, ← IsScalarTower.algebraMap_apply]
-  have hg : g ∉ Set.range (algebraMap K F) := fun ⟨d, hd⟩ => h.not_mem_range ⟨d, by
-    rw [IsScalarTower.algebraMap_apply K F L, hd, IntermediateField.AdjoinSimple.algebraMap_gen]⟩
-  obtain ⟨c', hc'⟩ := exists_valuation_sub_lt h.isImmediate hg c
-  refine ⟨c', ?_⟩
-  rw [← not_le, valuation_comap_le_iff, hgL, hgL, not_le] at hc'
-  exact (hullVal_lt_hullVal_iff (sub_algebraMap_ne_zero h.not_mem_range c)
-    (sub_algebraMap_ne_zero h.not_mem_range c')).mpr hc'
+    ∃ c' : K, hullVal W (ϑ - algebraMap K L c) < hullVal W (ϑ - algebraMap K L c') :=
+  exists_hullVal_sub_lt_of_isImmediate h.isImmediate
+    (IntermediateField.mem_adjoin_simple_self K ϑ) h.not_mem_range c
 
 /-- **Theorem 4.7.3(a).** If `K(ϑ) / K` is an Artin-Schreier defect extension, then `dist(ϑ, K) ≤ 0^-`. -/
 theorem distanceCut_le_Iio (h : IsArtinSchreierDefectExtension K W p ϑ) :
