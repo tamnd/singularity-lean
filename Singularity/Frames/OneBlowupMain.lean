@@ -9,16 +9,11 @@ import Singularity.Frames.RegularParameters
 /-!
 # The one blowup theorem
 
-This file proves Theorem 12.3.1 of Volume 10 for a general ideal `𝒥` with `V(𝒥) ⊆ B`, and with it the statement `StrongResolutionOfGlobalRFFiniteInDim`, from named inputs for the steps that the library cannot reach yet.
+This file proves Theorem 12.3.1 of Volume 10 for a general ideal `𝒥` with `V(𝒥) ⊆ B` from the output of Steps 1 to 5 of its proof.
 
-The proof in the book has seven steps. Steps 1 to 5 build a morphism `g : W ⟶ X̃` to the normalization of `X`: global property (R) gives a stable ideal `I` that controls the pullback `J` of `𝒥` at every point of the link, the step of Chapter 9 makes `J` principal (Lemma 12.3.2), the toric step makes the model regular, and Proposition 12.1.4 makes `g` a blowup of `X̃` along an ideal whose support lies in the support of `π`. These steps need log blowups, the step of Chapter 9, toric geometry, normalization and Proj, so their output enters as the hypothesis `OneBlowupInputsFFiniteInDim`, which also carries the scheme-level form of Lemma 12.2.2 used by Proposition 12.2.6. Lemma 12.2.4 is proved, since `X` is reduced and the normalization is surjective.
+The proof in the book has seven steps. Steps 1 to 5 build a morphism `g : W ⟶ X̃` to the normalization of `X`: global property (R) gives a stable ideal `I` that controls the pullback `J` of `𝒥` at every point of the link, the step of Chapter 9 makes `J` principal (Lemma 12.3.2), the toric step makes the model regular, and Proposition 12.1.4 makes `g` a blowup of `X̃` along an ideal whose support lies in the support of `π`. These steps, with the scheme-level form of Lemma 12.2.2, are in `Singularity/Frames/OneBlowupGlue.lean`, which assembles the theorem. Lemma 12.2.4 is proved, since `X` is reduced and the normalization is surjective.
 
 Step 6 is Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Step 7 is Lemma 12.3.3, the monomial generator: in a factorial local ring, an element whose zero set lies in the zero set of a product of primes is a unit times a monomial in them. The proof uses that a regular local ring is factorial, the theorem of Auslander and Buchsbaum (`Singularity.Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing`), and that the members of a regular system of parameters are prime, which is proved here from `Singularity/Frames/RegularParameters.lean`.
-
-## Main definitions
-
-* `Singularity.OneBlowup.OneBlowupInputsOver`: Steps 1 to 5 of the proof of Theorem 12.3.1 over one field, with the scheme-level form of Lemma 12.2.2.
-* `Singularity.OneBlowup.OneBlowupInputsFFiniteInDim`: the same over every F-finite field of characteristic `p`.
 
 ## Main results
 
@@ -27,8 +22,6 @@ Step 6 is Proposition 12.2.6 (`strongResolution_of_resolution_X1`). Step 7 is Le
 * `Singularity.OneBlowup.isMonomialIn_of_le_radical`: Lemma 12.3.3 at a point of a regular scheme.
 * `Singularity.OneBlowup.stalkIdeal_le_radical_of_support_subset`: if `V(𝒥) ⊆ V(I)`, then `I ⊆ √𝒥` at every stalk.
 * `Singularity.OneBlowup.strongResolution_of_hasGlobalR`: Theorem 12.3.1 from the output of Steps 1 to 5.
-* `Singularity.OneBlowup.oneBlowupMonomialInDim_of_inputsOver`: Theorem 12.3.1 over one field from `OneBlowupInputsOver`.
-* `Singularity.OneBlowup.strongResolutionOfGlobalR_of_inputs`: `StrongResolutionOfGlobalRFFiniteInDim` from `OneBlowupInputsFFiniteInDim`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -146,51 +139,6 @@ theorem strongResolution_of_hasGlobalR {X X' W : Scheme.{u}} {ν : X' ⟶ X} {g 
   have := hW y
   exact isMonomialIn_of_le_radical (hsnc y) (h𝒥 y) ((hEB y).trans
     (radical_pullbackIdealAt_le _ (stalkIdeal_le_radical_of_support_subset h𝒥B) y))
-
-/-- Steps 1 to 5 of the proof of Theorem 12.3.1, with the scheme-level form of Lemma 12.2.2, over the field `k` in dimension at most `n`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Then there are a proper, affine and surjective `ν : X̃ ⟶ X` (the normalization), an ideal sheaf `π` on `X̃` with support `ν⁻¹(B)`, and a proper `g : W ⟶ X̃` with `W` regular such that:
-
-* `g` is the blowup along an ideal `J` whose support lies in the support of `π` (Proposition 12.1.4 and Lemma 12.2.2);
-* the inverse images of `π` and `𝒥` on `W` are invertible (Steps 3 and 4);
-* the preimage of the support of `π` is the support of an snc divisor `E` that lies in the radical of `B 𝒪_W` (Step 4);
-* for `Q = π ^ s` with `s ≥ 1` and `𝔟 = Q J`, `Q` lies in `𝔢 𝒪_X̃` for the conductor ideal sheaf `𝔢` of `ν` (Lemma 12.2.1). The lifts of Lemma 12.2.4 need no input: `X` is reduced and `ν` is surjective (`exists_lift_of_le_comap_conductorSheaf`). -/
-def OneBlowupInputsOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
-  GlobalRTrivialInDim p n k →
-    ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
-      ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
-        interior (B.support : Set X) = ∅ →
-        ∀ 𝒥 : X.IdealSheafData, (𝒥.support : Set X) ⊆ B.support →
-          ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (g : W ⟶ X') (_ : IsProper ν) (_ : IsAffineHom ν)
-            (_ : IsProper g)
-            (π Q J 𝔟 : X'.IdealSheafData) (s : ℕ) (E : W.IdealSheafData),
-            Function.Surjective ν.base ∧ (π.support : Set X') = ν.base ⁻¹' B.support ∧
-            1 ≤ s ∧ (∀ x, stalkIdeal Q x = stalkIdeal π x ^ s) ∧
-            (∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x) ∧
-            Q ≤ (conductorSheaf ν).comap ν ∧ (J.support : Set X') ⊆ π.support ∧
-            IsBlowup g J ∧ IsInvertibleInverseImage g π ∧
-            IsRegularScheme W ∧ (E.support : Set W) = g.base ⁻¹' π.support ∧
-            IsSncDivisor E ∧ (∀ y, stalkIdeal E y ≤ (pullbackIdealAt (g ≫ ν) B y).radical) ∧
-            IsInvertibleInverseImage (g ≫ ν) 𝒥
-
-/-- Steps 1 to 5 of the proof of Theorem 12.3.1 over every F-finite field of characteristic `p` (`OneBlowupInputsOver`). -/
-def OneBlowupInputsFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → OneBlowupInputsOver p n k
-
-/-- Theorem 12.3.1 over the field `k`, from Steps 1 to 5 of its proof (`OneBlowupInputsOver`). -/
-theorem oneBlowupMonomialInDim_of_inputsOver {p n : ℕ} {k : Type u} [Field k]
-    (h : OneBlowupInputsOver p n k) (hR : GlobalRTrivialInDim p n k) :
-    OneBlowupMonomialInDim.{u} n k := by
-  intro X f hXv hX B hB hint 𝒥 h𝒥B
-  have := hXv.reduced
-  obtain ⟨X', W, ν, g, _, _, _, π, Q, J, 𝔟, s, E, hν, hπ, hs, hQ, h𝔟, hQe, hJ, hg, hgπ, hW,
-    hE, hsnc, hEB, h𝒥⟩ := h hR X f hX B hB hint 𝒥 h𝒥B
-  exact ⟨W, g ≫ ν, strongResolution_of_hasGlobalR hν hπ hs hQ h𝔟 hQe hJ hg hgπ hW hE
-    hsnc hEB h𝒥B h𝒥⟩
-
-/-- Theorem 12.3.1 over F-finite fields, from Steps 1 to 5 of its proof (`OneBlowupInputsFFiniteInDim`). -/
-theorem strongResolutionOfGlobalR_of_inputs {p n : ℕ} [Fact p.Prime]
-    (h : OneBlowupInputsFFiniteInDim.{u} p n) :
-    StrongResolutionOfGlobalRFFiniteInDim.{u} p n :=
-  fun k _ _ hk hR => oneBlowupMonomialInDim_of_inputsOver (h k hk) hR
 
 end OneBlowup
 

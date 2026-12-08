@@ -19,6 +19,10 @@ This file proves Theorem 12.3.1 of Volume 10 (`OneBlowupMonomialInDim`) over a f
 
 The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety of dimension at most `n`, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`GlobalRTrivialInDim.exists_oneNormalizedBlowup`), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof.
 
+## Main definitions
+
+* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p` that the library does not prove: `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections` for Proposition 9.3.5(1), `DominatingDVR` and `ToricResolutionOfLogRegular`.
+
 ## Main results
 
 * `Singularity.exists_comap_eq_of_isOpenImmersion`: ideal sheaves on finitely many disjoint open and closed pieces glue.
@@ -27,6 +31,8 @@ The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `
 * `Singularity.GlobalRTrivialInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 5 of the proof of Theorem 12.3.1 on one component, with the scheme form of Lemma 12.2.2.
 * `Singularity.GlobalRTrivialInDim.exists_isBlowup_component`: the same on a component of the normalization of a variety.
 * `Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim`: Theorem 12.3.1 over `k`.
+* `Singularity.OneBlowup.OneBlowupInputs.oneBlowupMonomialInDim`: Theorem 12.3.1 over an F-finite field `k` from `OneBlowupInputs`.
+* `Singularity.OneBlowup.strongResolutionOfGlobalR_of_inputs`: `StrongResolutionOfGlobalRFFiniteInDim` from `OneBlowupInputs`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
@@ -296,5 +302,34 @@ theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k
   · exact isInvertibleInverseImage_of_cover φ hcover fun Z => by
       rw [← Category.assoc, hφb Z]
       exact isInvertibleInverseImage_comap_iff.1 (isInvertibleInverseImage_comap_iff.1 (hh𝒥 Z))
+
+namespace OneBlowup
+
+/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` that the library does not prove. The first three are the inputs of the proof of Proposition 9.3.5(1) (`exists_taylorIdeal_logRegularLocus`); the book proves Step 2 of Theorem 9.1.4 and cites the other results. -/
+structure OneBlowupInputs (p : ℕ) [Fact p.Prime] : Prop where
+  /-- Charts spread out, A.3.2 of Appendix A of Volume 10 (Kato, Nizioł), with the openness of A.3.1(b). The book cites it. -/
+  katoChartNear : KatoChartNear.{u} p
+  /-- Theorem 9.1.4, Step 2, of Volume 10: the log `p`-basis of a local ring of a normal scheme of finite type over an F-finite field. The book proves it from the structure of the completion and Kunz's formula, which the library lacks. -/
+  logPBasisAt : LogPBasisAt.{u} p
+  /-- Kato's theorem on the boundary sections of a log regular local ring ([Kat94, (11.6)], Lemma 9.1.8 of Volume 10). The book cites it. -/
+  katoBoundarySections : KatoBoundarySections.{u}
+  /-- A.1.16 of Appendix A of Volume 10 (EGA II, 7.1.7): a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. The book cites it. -/
+  dominatingDVR : DominatingDVR.{u}
+  /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme. The book cites it. -/
+  toricResolution : ToricResolutionOfLogRegular.{u}
+
+/-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p` from its inputs (`OneBlowupInputs`): global property (R) of the trivial link frames over `k` in dimension at most `n` gives `OneBlowupMonomialInDim n k`. -/
+theorem OneBlowupInputs.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] (h : OneBlowupInputs.{u} p)
+    {k : Type u} [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k) :
+    OneBlowupMonomialInDim.{u} n k :=
+  hR.oneBlowupMonomialInDim hk h.katoChartNear h.logPBasisAt h.katoBoundarySections
+    h.dominatingDVR h.toricResolution
+
+/-- Theorem 12.3.1 over F-finite fields of characteristic `p`, from its inputs (`OneBlowupInputs`). -/
+theorem strongResolutionOfGlobalR_of_inputs {p n : ℕ} [Fact p.Prime] (h : OneBlowupInputs.{u} p) :
+    StrongResolutionOfGlobalRFFiniteInDim.{u} p n :=
+  fun _ _ _ hk hR => h.oneBlowupMonomialInDim hk hR
+
+end OneBlowup
 
 end Singularity
