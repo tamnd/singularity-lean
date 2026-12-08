@@ -8151,6 +8151,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the Gauss norm is at most 1 when v is bounded and every radius is at most 1.'
+    - name: Singularity.length_quotient_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward A.1.16 of Volume 10: for a nonzero z in a domain A and an ideal I, the length of A/zI is the length of A/I plus the length of A/zA.'
+    - name: Singularity.length_quotient_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward A.1.16 of Volume 10: in a Noetherian domain of dimension at most 1 the quotient by a nonzero ideal has finite length.'
+    - name: Singularity.natCast_le_ord_of_chain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward A.1.16 of Volume 10: in a valuation ring containing a Noetherian domain A of dimension at most 1, a chain of k proper divisors below a nonzero z of A has k at most the length of A/zA.'
+    - name: Singularity.isDiscreteValuationRing_of_krullDimLE_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward A.1.16 of Volume 10, the part of the theorem of Krull and Akizuki it needs: a valuation ring of the fraction field of a Noetherian domain of dimension at most 1 that contains the domain and is not the field is a discrete valuation ring.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
