@@ -61548,6 +61548,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 3.2.1 and the condition before Theorem 9.1.4 of the handbook, the first step of Theorem 18.2.4: for a p-basis B of any cardinality the relative Frobenius of F_p[X_b : b in B] over K is bijective.'
+    - name: Singularity.ringHom_ext_mvPolynomial_zmod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, proof of Theorem 18.2.4 of the handbook: a ring map out of F_p[X_b : b in B] is determined by its values on the variables X_b.'
+    - name: Singularity.IsPBasisSet.existsUnique_ringHom_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 18.2.4 of the handbook for a p-basis B of any cardinality: for power series P_b in K[[X_1, ..., X_r]] with constant term b there is exactly one ring map K to K[[X_1, ..., X_r]] that is the identity modulo (X_1, ..., X_r) and sends each b to P_b.'
     - name: Singularity.MainInputsOver
       kind: definition
       status: proved

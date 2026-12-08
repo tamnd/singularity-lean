@@ -5,12 +5,13 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Singularity.Algebra.RelativeFrobenius
+import Singularity.Control.PowerSeriesAdic
 import Singularity.Monomialization.PBasis.Infinite
 
 /-!
-# The relative Frobenius of a `p`-basis of any cardinality
+# The relative Frobenius of a `p`-basis of any cardinality, and Theorem 18.2.4
 
-Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. It is the first step of the proof of Theorem 18.2.4 for a `p`-basis that need not be finite: the lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies.
+Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. The lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies, and it gives Theorem 18.2.4 for a `p`-basis that need not be finite.
 
 ## Main definitions
 
@@ -25,10 +26,13 @@ Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, fi
 * `Singularity.IsPIndependentSet.injective_relativeFrobenius`: if `B` is `p`-independent, then `Φ` is injective.
 * `Singularity.IsPBasisSet.surjective_relativeFrobenius`: if `K = K^p(B)`, then `Φ` is surjective.
 * `Singularity.IsPBasisSet.bijective_relativeFrobenius`: if `B` is a `p`-basis, then `Φ` is bijective.
+* `Singularity.IsPBasisSet.existsUnique_ringHom_mvPowerSeries`: Theorem 18.2.4 for a `p`-basis `B` of any cardinality. For power series `P_b ∈ K[[X_1, …, X_r]]` with constant term `b`, there is exactly one ring map `K → K[[X_1, …, X_r]]` that reduces to the identity modulo `(X_1, …, X_r)` and sends each `b` to `P_b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries`.
 
 ## The proof
 
 Write an exponent `e` as `p q + r` with `r` reduced. As `c^p = c` in `𝔽_p`, `c X^e = (c X^q)^p X^r`, so `c X^e ⊗ g = X^r ⊗ (c b^q) g` in `F_*A ⊗_A K`. Hence each element of `F_*A ⊗_A K` is `∑_r X^r ⊗ g_r` with `r` reduced, and its image is `∑_r b^r g_r^p`. The monomials `b^r` that occur involve finitely many elements of `B`, and they are linearly independent over `K^p` by the `p`-independence of this finite set. So the image vanishes only if every `g_r` does. The image of `Φ` is a subring of `K` that contains `K^p` and `B`, so it is `K^p[B] = K^p(B)`.
+
+For Theorem 18.2.4, make `K[[X]]` an `A`-algebra by `X_b ↦ P_b`. As `P_b ≡ b` modulo `(X)`, the map `K → K[[X]]/(X)`, `g ↦ g`, is an `A`-algebra map, and `K[[X]]` is complete and separated for the `(X)`-adic topology. The lifting theorem gives exactly one `A`-algebra map `K → K[[X]]` over it, and an `A`-algebra map is a ring map that sends `b = X_b · 1` to `P_b`.
 -/
 
 open TensorProduct MvPolynomial Singularity.Algebra
@@ -202,5 +206,61 @@ theorem IsPBasisSet.bijective_relativeFrobenius (hB : IsPBasisSet (⊥ : Subfiel
   ⟨hB.1.injective_relativeFrobenius, hB.surjective_relativeFrobenius⟩
 
 end Frobenius
+
+section Lift
+
+attribute [local instance] pBasisAlgebra
+
+variable {σ : Type*} [Finite σ] {B : Set K}
+
+/-- A ring map out of `𝔽_p[X_b : b ∈ β]` is determined by its values on the `X_b`. -/
+theorem ringHom_ext_mvPolynomial_zmod {β T : Type*} [CommRing T]
+    {f g : MvPolynomial β (ZMod p) →+* T}
+    (h : ∀ b, f (X b) = g (X b)) : f = g :=
+  MvPolynomial.ringHom_ext (fun r => congr($(RingHom.ext_zmod (f.comp C) (g.comp C)) r)) h
+
+/-- **Theorem 18.2.4 of Volume 10 of the handbook (Hasse-Schmidt maps along a `p`-basis).** Let `B` be a `p`-basis of `K`, of any cardinality, and for each `b ∈ B` let `P_b ∈ K[[X_1, …, X_r]]` have constant term `b`. There is exactly one ring map `φ : K → K[[X_1, …, X_r]]` with `φ(g) ≡ g` modulo `(X_1, …, X_r)` for all `g ∈ K` and `φ(b) = P_b` for all `b ∈ B`. By `IsPBasisSet.bijective_relativeFrobenius` the lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` applies to `K → K[[X]] / (X)`, `g ↦ g`, over `A = 𝔽_p[X_b : b ∈ B]` acting on `K[[X]]` by `X_b ↦ P_b`. -/
+theorem IsPBasisSet.existsUnique_ringHom_mvPowerSeries (hB : IsPBasisSet (⊥ : Subfield K) p B)
+    (P : B → MvPowerSeries σ K) (hP : ∀ b, MvPowerSeries.constantCoeff (P b) = b) :
+    ∃! θ : K →+* MvPowerSeries σ K,
+      (∀ g, MvPowerSeries.constantCoeff (θ g) = g) ∧ ∀ b : B, θ b = P b := by
+  let ψ : MvPolynomial B (ZMod p) →+* MvPowerSeries σ K :=
+    eval₂Hom (MvPowerSeries.C.comp (ZMod.castHom dvd_rfl K)) P
+  let _ : Algebra (MvPolynomial B (ZMod p)) (MvPowerSeries σ K) := ψ.toAlgebra
+  have := isAdicComplete_varIdeal (σ := σ) (R := K)
+  let 𝔫 := varIdeal σ K
+  have hmk : ∀ x y : MvPowerSeries σ K, Ideal.Quotient.mk 𝔫 x = Ideal.Quotient.mk 𝔫 y ↔
+      MvPowerSeries.constantCoeff x = MvPowerSeries.constantCoeff y := fun x y => by
+    rw [Ideal.Quotient.eq, sub_mem_varIdeal_iff]
+  -- a ring map `K → K[[X]]` with constant term the identity is an `A`-algebra map exactly when it
+  -- sends `b` to `P_b`
+  have hA : ∀ w : K →+* MvPowerSeries σ K, (∀ b : B, w b = P b) → w.comp (pBasisEval p B) = ψ :=
+    fun w hw => ringHom_ext_mvPolynomial_zmod fun b => by
+      rw [RingHom.comp_apply, pBasisEval_X, hw]
+      exact (eval₂Hom_X' _ _ b).symm
+  have hcomp : ((Ideal.Quotient.mk 𝔫).comp MvPowerSeries.C).comp (pBasisEval p B) =
+      (Ideal.Quotient.mk 𝔫).comp ψ := ringHom_ext_mvPolynomial_zmod fun b => by
+    simp only [RingHom.comp_apply]
+    rw [pBasisEval_X, hmk, MvPowerSeries.constantCoeff_C]
+    exact ((congrArg MvPowerSeries.constantCoeff (eval₂Hom_X' _ P b)).trans (hP b)).symm
+  let u : K →ₐ[MvPolynomial B (ZMod p)] MvPowerSeries σ K ⧸ 𝔫 :=
+    { (Ideal.Quotient.mk 𝔫).comp MvPowerSeries.C with
+      commutes' := fun a => RingHom.congr_fun hcomp a }
+  obtain ⟨v, hv, hvu⟩ := Algebra.existsUnique_lift_of_bijective_relativeFrobenius
+    hB.bijective_relativeFrobenius 𝔫 u
+  refine ⟨v.toRingHom, ⟨fun g => ?_, fun b => ?_⟩, fun w ⟨hw₁, hw₂⟩ => ?_⟩
+  · have h := (hmk (v g) (MvPowerSeries.C g)).mp congr($hv g)
+    rwa [MvPowerSeries.constantCoeff_C] at h
+  · have h := v.commutes (X b)
+    change v (pBasisEval p B (X b)) = ψ (X b) at h
+    rw [pBasisEval_X] at h
+    exact h.trans (eval₂Hom_X' _ P b)
+  · let w' : K →ₐ[MvPolynomial B (ZMod p)] MvPowerSeries σ K :=
+      { w with commutes' := fun a => congr($(hA w hw₂) a) }
+    refine congrArg AlgHom.toRingHom (hvu w' (AlgHom.ext fun g => ?_))
+    change Ideal.Quotient.mk 𝔫 (w g) = Ideal.Quotient.mk 𝔫 (MvPowerSeries.C g)
+    rw [hmk, hw₁, MvPowerSeries.constantCoeff_C]
+
+end Lift
 
 end Singularity
