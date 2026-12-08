@@ -33,7 +33,7 @@ The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, 
 
 In Proposition 17.6.2(a), form (iii) is the linear independence of the `p`-monomials over `K̂^p`. It is the injectivity of `K ⊗_{K^p} K̂^p → K̂`, since the `p`-monomials are a basis of `K` over `K^p`. Form (iv) is `PreservesPIndep p K K̂`, the separability of Definition 3.2.2 in the form of Mac Lane's criterion. Form (ii) uses `Module.finrank`, which is `0` for an infinite degree. That case does not arise, since the `p`-monomials span `K̂` over `K̂^p`.
 
-Proposition 17.6.2(b) is not formalized here.
+Proposition 17.6.2(b), absolute thickness of a valuation of a function field of transcendence degree `1` over an F-finite field, is `Curve.isAbsolutelyThick_of_trdeg_eq_one` in `Singularity/Monomialization/Main/FFiniteCurve.lean`.
 -/
 
 universe u
