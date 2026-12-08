@@ -43,7 +43,7 @@ Definition 3.3.1: an absolute derivation of `A` into `M` is an additive derivati
 
 ## What is not here
 
-Infinite `p`-bases are not in Lean: all `p`-bases here are finite, which is the case of the F-finite fields of the book. Parts (b), (c) and (e) of Proposition 3.4.2 are not proved here.
+All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Parts (b), (c) and (e) of Proposition 3.4.2 are not proved here.
 -/
 
 open Module Singularity.Algebra

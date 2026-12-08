@@ -7,6 +7,7 @@ import Singularity.Monomialization.PBasis.CoefficientField
 import Singularity.Monomialization.PBasis.MacLane
 import Singularity.Monomialization.PBasis.Degree
 import Singularity.Monomialization.PBasis.DegreeCount
+import Singularity.Monomialization.PBasis.Infinite
 import Singularity.Monomialization.PBasis.Taylor
 import Singularity.Monomialization.PBasis.Jacobian
 import Singularity.Monomialization.PBasis.Kunz

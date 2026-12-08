@@ -54358,6 +54358,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook, the rank count: for k F-finite with pdeg k = s and K/k essentially of finite type with trdeg_k K = d, [K : K^p] = p^(d + s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependentSet
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.2.1 of the handbook for an arbitrary subset B of K: B is p-independent over k if each finite subset is, that is, if the p-monomials in B are linearly independent over k K^p.'
+    - name: Singularity.IsPBasisSet
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.2.1 of the handbook for an arbitrary subset B of K: B is a p-basis over k if it is p-independent and K = (k K^p)(B).'
+    - name: Singularity.isPIndependentSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3 of the handbook, proof, Step 2: a subset B of K is p-independent if and only if b is not in (k K^p)(B minus b) for each b in B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pIndepMatroid
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3 of the handbook, proof, Steps 2 to 4: the p-independent subsets of K are the independent sets of a finitary matroid on K.'
+    - name: Singularity.pIndepMatroid_isBase_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3 of the handbook, proof, Step 4: the bases of the matroid pIndepMatroid are the p-bases, so a maximal p-independent set is a p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependentSet.exists_isPBasisSet_superset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(a) of the handbook: every p-independent subset of K, finite or not, is contained in a p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isPBasisSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(a) of the handbook, last claim: every field of characteristic p has a p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.cardinalMk_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(b) of the handbook: any two p-bases of K, finite or not, have the same cardinality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasisSet_coe_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 3.2.1 of the handbook: a finite set is a p-basis in the sense of IsPBasisSet if and only if it is one in the sense of Singularity.Algebra.IsPBasis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.pDegree_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(b) of the handbook with Definition 3.2.1: pdeg K is the cardinality of any absolute p-basis of K, read in ENat, and it is infinite exactly when the p-basis is. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.MainInputsOver
       kind: definition
       status: proved
