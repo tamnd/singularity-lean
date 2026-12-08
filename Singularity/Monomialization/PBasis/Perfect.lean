@@ -71,7 +71,7 @@ theorem isPBasis_of_algebraicIndependent_of_isSeparable [Fact p.Prime] [PerfectF
     rintro S T rfl h
     exact h
   have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ((↑) : B → L))) L :=
-    key _ _ (by ext x; simp) inferInstance
+    key (B : Set L) _ (by ext x; simp) inferInstance
   have h := isPBasis_of_algebraicIndependent (p := p) hB
   rw [Finset.univ_eq_attach, Finset.attach_image_val] at h
   exact (isPBasis_bot_iff_of_perfectField B).mpr h
