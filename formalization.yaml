@@ -4679,6 +4679,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.11(1) of Volume 10: if R is Noetherian, R to A is injective and g in R is a nonzerodivisor of A with gA in R, then Spec A to Spec R is the blowup along gA. The chart R[a/g] of the blowup is A and covers the blowup.'
+    - name: Singularity.exists_mem_nonZeroDivisors_isInteger_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(2) of Volume 10: an R-subalgebra of the total ring of fractions of R that is a finite R-module has a nonzerodivisor of R in its conductor.'
+    - name: Singularity.isBlowup_spec_subalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(1) of Volume 10 in the form of the book: for R Noetherian, B an R-subalgebra of Q(R) and g a nonzerodivisor of R with gB in R, Spec B to Spec R is the blowup along gB.'
+    - name: Singularity.isInteger_smul_of_mem_comap_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(2) of Volume 10: if gB lies in R then the ideal gB of R lies in the conductor of R in B, so V(gB) contains V(c).'
+    - name: Singularity.isBlowup_spec_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10: if the integral closure R1 of a Noetherian ring R in Q(R) is a finite R-module, the conductor contains a nonzerodivisor g, and for each such g the normalization Spec R1 to Spec R is the blowup along gR1. The claim that V(c) is the non-normal locus is not formalized.'
     - name: Singularity.IsNormalizedBlowup.of_comap_eq
       kind: theorem
       status: proved

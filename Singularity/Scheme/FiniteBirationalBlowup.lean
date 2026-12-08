@@ -7,7 +7,7 @@ import Singularity.Surface.Blowup.UniversalChart
 import Singularity.Surface.Blowup.UniversalLocal
 
 /-!
-# Proposition 6.2.11(1): a finite birational extension is a blowup
+# Proposition 6.2.11(1) and (2): finite birational extensions and normalization are blowups
 
 Proposition 6.2.11(1) of Volume 10 says: let `R ⊆ A ⊆ Q(R)` with `A` a finite `R`-module, and let
 `g ∈ R` be a nonzerodivisor with `g A ⊆ R`. Then `𝔞 = g A` is an ideal of `R` and
@@ -33,11 +33,24 @@ So `Spec A ⟶ Bl` is the chart `Spec R[𝔞/g] ⟶ Bl`, an open immersion that 
 isomorphism over `Spec R`. A morphism isomorphic over `X` to a blowup is a blowup
 (`Singularity.IsBlowup.iso_hom_comp`).
 
+Proposition 6.2.11(2) says: let `R` be a reduced Noetherian ring whose normalization `R'`, the
+integral closure of `R` in `Q(R)`, is a finite `R`-module, and let `𝔠` be the conductor. Then `𝔠`
+contains a nonzerodivisor of `R`, and for each nonzerodivisor `g ∈ 𝔠` the normalization
+`Spec R' ⟶ Spec R` is the blowup along `g R'`, with `V(g R') ⊇ V(𝔠)`. We write `g ∈ 𝔠` as
+`g b ∈ R` for all `b ∈ R'`. The nonzerodivisor is a common denominator of finitely many
+generators of `R'`, and part 1 applies to `A = R'`. We do not need `R` reduced. The last claim of
+part 2, that `V(𝔠)` is the non-normal locus, is not proved here.
+
 ## Main results
 
 * `Singularity.IsBlowup.iso_hom_comp`: a blowup composed with an isomorphism is a blowup.
 * `Singularity.map_comap_span_singleton_eq`: `𝔞 A = g A`.
 * `Singularity.isBlowup_spec_of_mul_mem_range`: Proposition 6.2.11(1).
+* `Singularity.isBlowup_spec_subalgebra`: Proposition 6.2.11(1) for a subalgebra of `Q(R)`.
+* `Singularity.exists_mem_nonZeroDivisors_isInteger_smul`: a subalgebra of `Q(R)` that is a finite
+  `R`-module has a nonzerodivisor of `R` in its conductor.
+* `Singularity.isInteger_smul_of_mem_comap_span`: the ideal `g A` lies in the conductor.
+* `Singularity.isBlowup_spec_integralClosure`: Proposition 6.2.11(2).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -146,5 +159,85 @@ theorem isBlowup_spec_of_mul_mem_range [IsNoetherianRing R]
   rw [← Algebra.blowupSchemeLift_toSpec hgI hIA hg]
   exact (Algebra.isBlowup_blowupSchemeToSpec I).iso_hom_comp
     (asIso (Algebra.blowupSchemeLift hgI hIA hg))
+
+variable (R) in
+/-- Proposition 6.2.11(2) of Volume 10, the conductor. Let `K` be the total ring of fractions of
+`R` and `B` an `R`-subalgebra of `K` that is a finite `R`-module. Then some nonzerodivisor `g` of
+`R` lies in the conductor of `R` in `B`: `g b ∈ R` for every `b ∈ B`. Clear the denominators of a
+finite set of generators. -/
+theorem exists_mem_nonZeroDivisors_isInteger_smul {K : Type u} [CommRing K] [Algebra R K]
+    [IsLocalization (nonZeroDivisors R) K] (B : Subalgebra R K) [Module.Finite R B] :
+    ∃ g ∈ nonZeroDivisors R, ∀ a ∈ B, IsLocalization.IsInteger R (g • a) := by
+  classical
+  obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := B)
+  obtain ⟨⟨g, hg⟩, hb⟩ :=
+    IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors R) (s.image Subtype.val)
+  have key : ∀ x : B, x ∈ Submodule.span R (s : Set B) →
+      IsLocalization.IsInteger R (g • (x : K)) := fun x hx => by
+    induction hx using Submodule.span_induction with
+    | mem x hx => exact hb _ (Finset.mem_image_of_mem _ hx)
+    | zero =>
+      rw [ZeroMemClass.coe_zero, smul_zero]
+      exact IsLocalization.isInteger_zero
+    | add x y _ _ hx hy =>
+      rw [AddMemClass.coe_add, smul_add]
+      exact IsLocalization.isInteger_add hx hy
+    | smul r x _ hx =>
+      rw [SetLike.val_smul, smul_comm]
+      exact IsLocalization.isInteger_smul hx
+  exact ⟨g, hg, fun a ha => key ⟨a, ha⟩ (hs ▸ Submodule.mem_top)⟩
+
+/-- **Proposition 6.2.11(1) of Volume 10, in the form of the book.** Let `K` be the total ring of
+fractions of a Noetherian ring `R`, let `B` be an `R`-subalgebra of `K`, and let `g` be a
+nonzerodivisor of `R` with `g B ⊆ R`. Then `Spec B ⟶ Spec R` is the blowup of `Spec R` along
+`𝔞 = g B`. -/
+theorem isBlowup_spec_subalgebra [IsNoetherianRing R] {K : Type u} [CommRing K] [Algebra R K]
+    [IsLocalization (nonZeroDivisors R) K] (B : Subalgebra R K) {g : R}
+    (hg : g ∈ nonZeroDivisors R) (hgA : ∀ a ∈ B, IsLocalization.IsInteger R (g • a)) :
+    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R B)))
+      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R B g}).comap (algebraMap R B))) := by
+  have hK : Function.Injective (algebraMap R K) := IsLocalization.injective K le_rfl
+  have hu : IsUnit (algebraMap R K g) := IsLocalization.map_units K ⟨g, hg⟩
+  refine isBlowup_spec_of_mul_mem_range (fun x y h => hK ?_) ?_ fun a => ?_
+  · simpa only [Subalgebra.coe_algebraMap] using congrArg Subtype.val h
+  · rw [mem_nonZeroDivisors_iff_right]
+    intro a ha
+    apply Subtype.ext
+    have h := congrArg Subtype.val ha
+    rw [Subalgebra.coe_mul, Subalgebra.coe_algebraMap, ZeroMemClass.coe_zero] at h
+    rw [ZeroMemClass.coe_zero]
+    exact (hu.mul_left_eq_zero).1 h
+  · obtain ⟨r, hr⟩ := hgA a a.2
+    refine ⟨r, Subtype.ext ?_⟩
+    rw [Subalgebra.coe_algebraMap, Subalgebra.coe_mul, Subalgebra.coe_algebraMap, hr,
+      Algebra.smul_def]
+
+/-- Proposition 6.2.11(2) of Volume 10, the centre lies in the conductor. Let `B` be an
+`R`-subalgebra of `K` and `g ∈ R` with `g B ⊆ R`. Each `r ∈ R` whose image lies in `g B` satisfies
+`r B ⊆ R`. So the ideal `𝔞 = g B` lies in the conductor `𝔠`, and `V(g B) ⊇ V(𝔠)`. -/
+theorem isInteger_smul_of_mem_comap_span {K : Type u} [CommRing K] [Algebra R K]
+    (B : Subalgebra R K) {g : R} (hgB : ∀ b ∈ B, IsLocalization.IsInteger R (g • b)) {r : R}
+    (hr : r ∈ (Ideal.span {algebraMap R B g}).comap (algebraMap R B)) {b : K} (hb : b ∈ B) :
+    IsLocalization.IsInteger R (r • b) := by
+  obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (Ideal.mem_comap.1 hr)
+  have h := congrArg Subtype.val ha
+  rw [Subalgebra.coe_mul, Subalgebra.coe_algebraMap, Subalgebra.coe_algebraMap] at h
+  rw [Algebra.smul_def, ← h, mul_comm (a : K), mul_assoc, ← Algebra.smul_def]
+  exact hgB _ (B.mul_mem a.2 hb)
+
+/-- **Proposition 6.2.11(2) of Volume 10.** Let `R` be a Noetherian ring with total ring of
+fractions `K` whose normalization `R'`, the integral closure of `R` in `K`, is a finite
+`R`-module. Then the conductor of `R` in `R'` contains a nonzerodivisor of `R`, and for each
+nonzerodivisor `g` of `R` in the conductor, the normalization `Spec R' ⟶ Spec R` is the blowup of
+`Spec R` along `g R'`. -/
+theorem isBlowup_spec_integralClosure [IsNoetherianRing R] {K : Type u} [CommRing K]
+    [Algebra R K] [IsLocalization (nonZeroDivisors R) K] [Module.Finite R (integralClosure R K)] :
+    (∃ g ∈ nonZeroDivisors R, ∀ a ∈ integralClosure R K, IsLocalization.IsInteger R (g • a)) ∧
+      ∀ g ∈ nonZeroDivisors R, (∀ a ∈ integralClosure R K, IsLocalization.IsInteger R (g • a)) →
+        IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R (integralClosure R K))))
+          (Algebra.specIdealSheaf ((Ideal.span {algebraMap R (integralClosure R K) g}).comap
+            (algebraMap R (integralClosure R K)))) :=
+  ⟨exists_mem_nonZeroDivisors_isInteger_smul R _, fun _ hg hgA =>
+    isBlowup_spec_subalgebra _ hg hgA⟩
 
 end Singularity
