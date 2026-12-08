@@ -34,6 +34,7 @@ import Singularity.Control.Transfer
 import Singularity.Control.TransferModel
 import Singularity.Control.Transitivity
 import Singularity.Control.GaussLink
+import Singularity.Control.GaussUnique
 import Singularity.Control.BoundaryControl
 import Singularity.Control.LogRefinement
 import Singularity.Control.ValueTransfer
@@ -70,6 +71,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `GaussChoice.gaussBeth_centre_specializes`, `GaussPointOnLink.centre_point_specializes`: Proposition 9.2.2(3), the centre of the Gauss point `η_I(w)` is a generization of the centre of `w`.
 * `taylorCoeffIdeal_span_singleton`, `controlsAt_self_of_isGoodAt`: the computation `Tc_R(g R) = g R` for a boundary section `g` in the proof of Proposition 9.2.2(3), and Proposition 9.2.5(5) with `a = 𝒪_X`, given `KatoBoundarySections`.
 * `norm_taylorCoeffIdeal_eq_of_liesOver`: Proposition 9.2.2(2), `|Tc_R(J R)|_w'` does not depend on the normalized blowup, the point over `w` or the choices at its centre, given `KatoBoundarySections` and `LogPBasisAt`.
+* `gaussValue_eq_of_isLogTaylorMap`, `GaussChoice.gaussBeth_eq`: Proposition 9.2.2(2), the Gauss point `η_I(w)` does not depend on the log chart, the lifts of a `p`-basis, the log Taylor map, the normalized blowup or the point over `w`, given `KatoBoundarySections` and `LogPBasisAt`.
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 * `taylorCoeffIdeal_map_eq_of_isLogRefinementMap`: Proposition 9.3.3 along the log refinement map `R → R'` of Proposition 9.1.2(c).
 * `modelLogLifting_of_logPBasisAt`: for `X` of finite type over an F-finite field the lifting property at the local rings of the models (`ModelLogLifting`) follows from `LogPBasisAt`.
