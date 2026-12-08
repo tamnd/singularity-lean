@@ -104,7 +104,7 @@ theorem absVal_mapCoeff (ι : F →+* κ) (f : HahnSeries ℝ F) :
 
 end MapCoeff
 
-/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4 and Krull's bound on immediate extensions, the named inputs `KaplanskyUniqueness` and `KrullBound`, every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. -/
+/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4 and Krull's bound on immediate extensions, the named inputs `KaplanskyUniqueness` and `KrullBound`, every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. Every `κ` over which Statement C, `Charts.StableChartWith`, is quantified has `ℵ₀ < trdeg_k κ`, so the hypothesis `hκ` holds there. -/
 theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
     (hK : Monomialization.KaplanskyUniqueness.{u}) (hKr : Monomialization.KrullBound.{u})
     (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed κ] (hκ : ℵ₀ ≤ Algebra.trdeg k κ)

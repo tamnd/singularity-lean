@@ -2362,7 +2362,7 @@ status:
     - name: Singularity.Charts.isLarge_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, the model is large over k.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
     - name: Singularity.Charts.IsLarge.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
@@ -2370,7 +2370,7 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8), for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8), for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
