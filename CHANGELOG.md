@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.15 - 2026-12-08
+
+One more named input is gone: `KunzFreeness`, by Theorem 3.4.4. Resolution of singularities is proved in dimension at most 1 over every field, with no hypothesis (Exercise 22.5.6). Krasner's lemma and the continuity of roots, items (H4) and (H9) of Proposition 14.1.4, are proved.
+
+### Added
+
+- Chapter 3: Theorem 3.4.4, the freeness theorem of Kunz: a regular system of parameters with lifts of a p-basis of the residue field is a p-basis of an F-finite regular local ring (#1823). The claims that follow from it, on the degree of the fraction field and on the module of differentials, are still to come.
+- Chapter 6: Definition 6.2.3, the Rees points of a normalized blowup, and the fact that their local rings are discrete valuation rings (#1826).
+- Chapter 14: Proposition 14.1.4, (H4) Krasner's lemma and (H9) continuity of roots (#1828).
+- Chapter 18: Example 18.3.9, Steps 2 and 3: the translation flow on F(Y) is iterative and satisfies (F1) and (F4) under a root distance hypothesis (#1829).
+- Chapter 22: Exercise 22.5.6, the three conclusions of Theorem 22.1.1 for n at most 1 over every field (#1825).
+
+### Removed
+
+- The named input `KunzFreeness` (#1823).
+
 ## 0.11.14 - 2026-12-08
 
 Chapter 20 moves forward: Proposition 20.2.2(a) and (b), Lemma 20.2.6(d) and (e), Lemma 20.2.9(b), (G1) and (G3) of Gauss tuples, and the tight case of Lemma 20.1.9(a) are proved. The Gauss point on the link and on a cube frame is proved from one new named input, `GaussPointOnLink`, whose fields are results of Section 9.2. The parts of Proposition 23.3.5 that Mathlib supports are proved.
