@@ -1443,6 +1443,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(b), shift invariance: if |e_i| <= c_i for all i, then the Gauss norms at radii c of P(Y + e) and P agree.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a Gauss element of radius c over L is a Gauss element of radius |b|.'
+    - name: Singularity.Charts.IsGaussTuple.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a Gauss element of positive radius is not 0.'
+    - name: Singularity.Charts.IsGaussTuple.trdeg_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a): for a Gauss element b of radius c > 0 over L, trdeg_k L(b) = trdeg_k L + 1.'
+    - name: Singularity.Charts.IsGaussTuple.ratRank_residueTrdeg_adjoinOne_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a), first case: if no positive power of c is an absolute value of L, then rr(L(b)) = rr(L) + 1 and s(L(b)) = s(L).'
+    - name: Singularity.Charts.IsGaussTuple.ratRank_residueTrdeg_adjoinOne_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a), second case: if some positive power of c is an absolute value of L, then rr(L(b)) = rr(L) and s(L(b)) = s(L) + 1.'
+    - name: Singularity.Charts.IsGaussTuple.corank_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a): for L finitely generated over k, cork(L(b)) = cork(L).'
+    - name: Singularity.Charts.finSuccEquiv_rename_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, finSuccEquiv sends a polynomial in the last n of n + 1 variables to a constant polynomial (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.aeval_eq_sum_finSuccEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, P(T) is the sum over m of F_m(T_1, ..., T_n) T_0^m, for the coefficients F_m of P in Y_0 (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.aeval_mem_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, if K0 is contained in K and every T_i lies in K, then F(T) lies in K for every polynomial F over K0.'
+    - name: Singularity.Charts.aeval_eq_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a ring automorphism of Omega fixing K0 and every T_i fixes F(T) for every polynomial F over K0.'
+    - name: Singularity.Charts.absVal_le_absVal_sum_mul_one_add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, for alpha Gauss of radius 1 over K and beta_i in K, |beta_m| <= |sum_i beta_i (1 + alpha)^i|, by Lemma 20.2.9(b) (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.le_absVal_aeval_of_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the induction of the proof of Lemma 20.2.9(c): every term of P has |P_d| |T|^d <= |P(T)|.'
+    - name: Singularity.Charts.isGaussTuple_of_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(c) for isometric torus flows and any subfield K containing K0 and T over which a is Gauss of radius 1: T is a Gauss tuple of radii |T_i| over K0.'
+    - name: Singularity.Charts.isGaussTuple_of_isGenericFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(c): if for every i some generic flow over (K0(T), a), for a class of isometric automorphisms, is a torus flow for T_i over K0, then T is a Gauss tuple of radii |T_i| over K0.'
     - name: Singularity.Charts.Chart.refine
       kind: definition
       status: proved
