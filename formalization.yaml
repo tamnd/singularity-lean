@@ -1035,6 +1035,174 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: |S(z)| is at most the radius function at |z|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.radius_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: rho_S is monotone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.radius_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: if a_0 is nonzero, then rho_S is strictly increasing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.radius_rpow_mul_rpow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: log rho_S is a convex function of log r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: away from 0, rho_S is a maximum of finitely many terms, so log rho_S is piecewise linear in log r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.continuousOn_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: if a_0 is nonzero, then rho_S is continuous on (0, r]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_lt_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook, the radius function: a value below rho_S(r) is below rho_S(s) for some s smaller than r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the constant term of a p-polynomial is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.separable_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: a p-polynomial is separable exactly when a_0 is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_eval_le_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(d) of the handbook: if |z| is at most r, then |P(z)| is at most the Gauss norm of P at r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorems 5.4.4 and 5.4.5 of the handbook: the image of a closed disc from the two inclusions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.image_openDisc_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorems 5.4.4 and 5.4.5 of the handbook: the image of an open disc from the closed ones, since rho_S is continuous and strictly increasing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.setOf_eq_image_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorems 5.4.4 and 5.4.5 of the handbook: the fibres of a map additive on a disc are cosets of its zeros in the disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.gaussNorm_eq_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4 of the handbook: for a p-polynomial the radius function is the Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.exists_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(a) of the handbook: a nonzero p-polynomial takes every value c with |c| at most its Gauss norm at r on D(0, r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.image_closedDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(a) of the handbook: a separable p-polynomial maps D(0, r) onto D(0, rho_A(r)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.image_openDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(a) of the handbook: a separable p-polynomial maps the open disc of radius r onto the open disc of radius rho_A(r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.ncard_zeros
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(b) of the handbook: a separable p-polynomial has p^N zeros in D(0, r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.exists_eq_image_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(b) of the handbook: the solutions of A(z) = c in D(0, r) are a coset of the zeros. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mul_pow_lt_mul_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(c) of the handbook: if x r^n is less than y r, n is nonzero and 0 < u is at most r, then x u^n is less than y u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.absVal_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(c) of the handbook: if the linear term dominates on D(0, r), then |A(z)| = |a_0| |z| there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.absVal_eval_sub_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(c) of the handbook: if the linear term dominates on D(0, r), then A is a dilation by |a_0| there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.bijOn_closedDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(c) of the handbook: if the linear term dominates on D(0, r), then A is a bijection from D(0, r) onto D(0, |a_0| r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.truncation
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the truncation A_M of an additive power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.coeff_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the coefficients of the truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.isPPolynomial_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the truncation is a p-polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.coeff_truncation_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the coefficient of T^(p^i) in A_M is a_i for i at most M, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.coeff_truncation_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the linear coefficient of A_M is a_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.eval_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the value of A_M is a partial sum of S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.radius_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: a long truncation has the radius function of S at r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.truncation_dom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 1: if the linear term of S dominates on D(0, s), so does that of each truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.absVal_eval_sub_partialSum_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the tail bound for S(z) minus a partial sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.eval_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook: a convergent additive power series vanishes at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.eval_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook: a convergent additive power series commutes with subtraction on D(0, r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_dom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 1: some small disc D(0, s) on which the linear term of S dominates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.absVal_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 1: if the linear term dominates on D(0, s), then |S(u)| = |a_0| |u| there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_eval_eq_of_dom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 1: if the linear term dominates on D(0, s), then S maps D(0, s) onto D(0, |a_0| s), by a limit of solutions for the truncations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(a) of the handbook: S takes every value c with |c| at most rho_S(r) on D(0, r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(a) of the handbook: S maps D(0, r) onto D(0, rho_S(r)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.image_openDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(a) of the handbook: S maps the open disc of radius r onto the open disc of radius rho_S(r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_addSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(b) of the handbook: the zeros of S in D(0, r) form an additive group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_eq_image_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(b) of the handbook: the solutions of S(z) = c in D(0, r) are a coset of the zeros. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.ncard_zeros
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5(b) of the handbook: S has p^N zeros in D(0, r). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.RatFuncTranslation.translate
       kind: definition
       status: proved

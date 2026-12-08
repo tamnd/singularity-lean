@@ -18,6 +18,7 @@ Item (H10) of Proposition 14.1.4 of Volume 10 of the handbook, for a field `K` w
 
 ## Main results
 
+* `valuation_eval_le_gaussNorm`: if `|z| ≤ r`, then `|P(z)| ≤ ‖P‖_r`.
 * `gaussNorm_mul`, `gaussIndex_mul`: `‖PQ‖_r = ‖P‖_r ‖Q‖_r` and `ι_r(PQ) = ι_r(P) + ι_r(Q)` for non-zero `P` and `Q`.
 * `gaussNorm_C_mul_prod`, `gaussIndex_C_mul_prod`: if `P = c ∏_i (Y - τ_i)` with `c ≠ 0`, then `‖P‖_r = |c| ∏_i max(r, |τ_i|)` and `ι_r(P)` is the number of the `τ_i` in the disc `D(0, r)`, counted with multiplicity.
 * `valuation_eval_eq_gaussNorm`: if moreover `u ≠ 0` and `|u - τ_i| = max(|u|, |τ_i|)` for all `i`, then `|P(u)| = ‖P‖_{|u|}`.
@@ -48,6 +49,14 @@ theorem le_gaussNorm (P : K[X]) (j : ℕ) : v (P.coeff j) * r ^ j ≤ gaussNorm 
   · exact Finset.le_sup (f := fun j => v (P.coeff j) * r ^ j) hj
   · rw [Polynomial.notMem_support_iff.1 hj, map_zero, zero_mul]
     exact zero_le
+
+/-- The ultrametric inequality for a polynomial: if `|z| ≤ r`, then `|P(z)| ≤ ‖P‖_r`. -/
+theorem valuation_eval_le_gaussNorm (P : K[X]) {z : K} (hz : v z ≤ r) :
+    v (P.eval z) ≤ gaussNorm v r P := by
+  rw [eval_eq_sum, Polynomial.sum_def]
+  refine Valuation.map_sum_le _ fun j _ => ?_
+  rw [map_mul, map_pow]
+  exact (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le hz j)).trans (le_gaussNorm P j)
 
 /-- The Gauss norm is the least common bound of the terms that one of them reaches. -/
 theorem gaussNorm_eq_of {P : K[X]} {m : ℝ≥0} {a : ℕ} (hle : ∀ j, v (P.coeff j) * r ^ j ≤ m)

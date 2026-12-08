@@ -34,6 +34,7 @@ For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` sat
 * `Singularity.isAdditivePoly_iff_hasseDeriv`: `A` is additive exactly when `A(0) = 0` and `D_n A = a_n` for `n ≥ 1`.
 * `Singularity.isAdditivePoly_iff_isPPolynomial`: Theorem 5.4.2(a), over a field of characteristic `p` a polynomial is additive exactly when it is a `p`-polynomial.
 * `Singularity.isAdditivePoly_iff_eval_add`: Theorem 5.4.2(a), over an infinite field of characteristic `p` a polynomial is additive exactly when it is additive as a function.
+* `Singularity.IsPPolynomial.separable_iff`: a `p`-polynomial is separable exactly when `a_0 ≠ 0`.
 * `Singularity.IsPPolynomial.eq_C_mul_prod_roots`: Theorem 5.4.2(b), a split `p`-polynomial with `a_1 ≠ 0` has `deg A` distinct roots and `A = a_n ∏_w (T - w)`; its roots are closed under addition (`Singularity.IsPPolynomial.add_mem_roots`).
 * `Singularity.isAdditivePoly_prod_X_sub_C`, `Singularity.separable_prod_X_sub_C` and `Singularity.isPPolynomial_prod_X_sub_C`: Theorem 5.4.2(c), `P_W` is a separable additive polynomial, a `p`-polynomial in characteristic `p`, and `|W|` is a power of `p`.
 * `Singularity.prod_X_sub_C_mem_lifts`: Theorem 5.4.2(c), the Galois descent: if `L / K` is Galois and `W ⊆ L` is stable under `Gal(L / K)`, then `P_W ∈ K[T]`.
@@ -345,6 +346,23 @@ theorem IsPPolynomial.add_mem_roots {A : F[X]} (hA : IsPPolynomial p A) (hA0 : A
     (hx : x ∈ A.roots) (hy : y ∈ A.roots) : x + y ∈ A.roots := by
   rw [mem_roots hA0, IsRoot] at hx hy ⊢
   rw [eval_add_of_coeff_ne_zero hA, hx, hy, add_zero]
+
+omit hF in
+/-- The constant term of a `p`-polynomial is zero, since `0` is not a power of `p`. -/
+theorem IsPPolynomial.coeff_zero {A : F[X]} (hA : IsPPolynomial p A) : A.coeff 0 = 0 := by
+  by_contra h
+  obtain ⟨i, hi⟩ := hA 0 h
+  exact pow_ne_zero i hp.out.ne_zero hi.symm
+
+/-- A `p`-polynomial `A = ∑_i a_i T^{p^i}` is separable if and only if `a_0 ≠ 0`, where `a_0` is the coefficient of `T`: the derivative of `A` is the constant `a_0`. -/
+theorem IsPPolynomial.separable_iff {A : F[X]} (hA : IsPPolynomial p A) :
+    A.Separable ↔ A.coeff 1 ≠ 0 := by
+  rw [separable_def, derivative_eq_C_coeff_one hA]
+  refine ⟨fun h h1 => ?_, fun h1 =>
+    isCoprime_one_right.of_isCoprime_of_dvd_right (isUnit_C.2 h1.isUnit).dvd⟩
+  rw [h1, C_0, isCoprime_zero_right, Polynomial.isUnit_iff] at h
+  obtain ⟨c, hc, hcA⟩ := h
+  exact hc.ne_zero (by rw [← hA.coeff_zero p, ← hcA, coeff_C_zero])
 
 omit hp in
 /-- Theorem 5.4.2(b) of Ore: a `p`-polynomial `A` with `a_1 ≠ 0` that splits in `F` has `deg A` distinct roots, and `A = a_n ∏_{w} (T - w)` over its roots. The derivative of `A` is the constant `a_1 ≠ 0`, so `A` is separable. -/
