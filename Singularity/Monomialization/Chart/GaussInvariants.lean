@@ -9,12 +9,13 @@ import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 /-!
 # The invariants of a Gauss extension
 
-Step 3 of the proof of Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions): the transcendence degree and the residue transcendence degree of `F(a)` for a Gauss element `a ≠ 0` over a subfield `F ⊆ Ω` of radius `|a|`.
+Steps 1 and 3 of the proof of Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions): the transcendence degree, the rational rank and the residue transcendence degree of `F(a)` for a Gauss element `a ≠ 0` over a subfield `F ⊆ Ω` of radius `|a|`.
 
 * The transcendence degree goes up by one: `trdeg_k F(a) = trdeg_k F + 1` (`trdeg_adjoinOne_of_transcendental`), since `a` is transcendental over `F`. The general fact behind it is `trdeg_eq_add_one_of_transcendental`.
 * The residues of the elements of `F` of absolute value at most `1` already form the residue field `κ_F` (`mem_residueSet_of_mem_adjoin`).
 * If no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1` (Case 1 of the book), then `κ_{F(a)} = κ_F` and `s(F(a)) = s(F)` (`residueTrdeg_adjoinOne_of_isGaussTuple`).
 * If `ζ = g₀ a^N` has absolute value `1` for some `g₀ ∈ F` and `N > 0`, and `N` divides every `n` with `|g a^n| = 1` for some `g ∈ F` (Case 2 of the book), then the residue `ζ̄` is transcendental over `κ_F` (`transcendental_residue_of_isGaussTuple`), `κ_{F(a)} = κ_F(ζ̄)`, and `s(F(a)) = s(F) + 1` (`residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd`).
+* The values of `F(a)` lie in the `ℚ`-span of those of `F` and `ord(a)` (`span_order_adjoinOne_le`). In Case 1, `ord(a)` is not in the `ℚ`-span of the values of `F`, so `rr(F(a)) = rr(F) + 1` (`ratRank_adjoinOne_of_isGaussTuple`); in Case 2, `N ord(a) = -ord(g₀)`, so `rr(F(a)) = rr(F)` (`ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one`).
 -/
 
 open NNReal Polynomial
@@ -219,5 +220,129 @@ theorem residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd
 end Dvd
 
 end Residue
+
+section RatRank
+
+/-- `ord(a^n) = n ord(a)` for `a ≠ 0` and `n ∈ ℤ`. -/
+theorem order_zpow (ha : a ≠ 0) (n : ℤ) : (a ^ n).order = n * a.order := by
+  rcases n with m | m
+  · simp [HahnSeries.order_pow, nsmul_eq_mul]
+  · have h1 : a ^ Int.negSucc m * a ^ (m + 1) = 1 := by
+      rw [zpow_negSucc, inv_mul_cancel₀ (pow_ne_zero _ ha)]
+    have h2 := congrArg HahnSeries.order h1
+    rw [HahnSeries.order_mul (zpow_ne_zero _ ha) (pow_ne_zero _ ha), HahnSeries.order_pow,
+      HahnSeries.order_one, nsmul_eq_mul] at h2
+    rw [Int.cast_negSucc]
+    push_cast at h2 ⊢
+    linarith
+
+/-- An element `x` of the `ℚ`-span of the values of `L` has a positive multiple `d x` that is the order of a non-zero element of `L`. -/
+theorem exists_mul_eq_order_of_mem_span {L : IntermediateField k (HahnSeries ℝ κ)} {x : ℝ}
+    (hx : x ∈ Submodule.span ℚ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x}) :
+    ∃ d : ℕ, 0 < d ∧ ∃ f ∈ L, f ≠ 0 ∧ (d : ℝ) * x = f.order := by
+  induction hx using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨f, hf, hf0, rfl⟩ := hx
+    exact ⟨1, one_pos, f, hf, hf0, by simp⟩
+  | zero => exact ⟨1, one_pos, 1, one_mem L, one_ne_zero, by simp⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨d, hd, f, hf, hf0, hx⟩ := hx
+    obtain ⟨e, he, g, hg, hg0, hy⟩ := hy
+    refine ⟨d * e, Nat.mul_pos hd he, f ^ e * g ^ d, mul_mem (pow_mem hf e) (pow_mem hg d),
+      mul_ne_zero (pow_ne_zero _ hf0) (pow_ne_zero _ hg0), ?_⟩
+    rw [HahnSeries.order_mul (pow_ne_zero _ hf0) (pow_ne_zero _ hg0), HahnSeries.order_pow,
+      HahnSeries.order_pow, nsmul_eq_mul, nsmul_eq_mul, ← hx, ← hy]
+    push_cast
+    ring
+  | smul q x _ hx =>
+    obtain ⟨d, hd, f, hf, hf0, hx⟩ := hx
+    refine ⟨q.den * d, Nat.mul_pos q.den_pos hd, f ^ q.num, zpow_mem hf _, zpow_ne_zero _ hf0, ?_⟩
+    have hq : (q.den : ℝ) * q = q.num := by exact_mod_cast Rat.den_mul_eq_num q
+    rw [order_zpow hf0, ← hx, Rat.smul_def]
+    push_cast
+    linear_combination ((d : ℝ) * x) * hq
+
+variable (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
+include hG ha
+
+/-- Proposition 13.2.4 of Volume 10, Step 1: the values of `F(a)` lie in the `ℚ`-span of the values of `F` and `ord(a)`. -/
+theorem span_order_adjoinOne_le :
+    Submodule.span ℚ {x : ℝ | ∃ f ∈ adjoinOne F a, f ≠ 0 ∧ f.order = x} ≤
+      Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} ⊔ ℚ ∙ a.order := by
+  refine Submodule.span_le.2 ?_
+  rintro _ ⟨f, hf, hf0, rfl⟩
+  obtain ⟨g, hg, hg0, n, hfg⟩ := exists_absVal_eq_of_mem_adjoinOne hG ha hf hf0
+  rw [order_eq_of_absVal_eq hf0 (mul_ne_zero hg0 (zpow_ne_zero _ ha)) hfg,
+    HahnSeries.order_mul hg0 (zpow_ne_zero _ ha), order_zpow ha]
+  refine Submodule.add_mem_sup (Submodule.subset_span ⟨g, hg, hg0, rfl⟩) ?_
+  rw [show (n : ℝ) * a.order = (n : ℚ) • a.order by rw [Rat.smul_def]; push_cast; rfl]
+  exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+
+/-- Proposition 13.2.4 of Volume 10, Step 1, Case 1: if no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`, then `rr(F(a)) = rr(F) + 1`. -/
+theorem ratRank_adjoinOne_of_isGaussTuple
+    (h1 : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → n = 0) :
+    ratRank (adjoinOne F a) = ratRank F + 1 := by
+  set V := Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x}
+  have hW : Submodule.span ℚ {x : ℝ | ∃ f ∈ adjoinOne F a, f ≠ 0 ∧ f.order = x} =
+      V ⊔ ℚ ∙ a.order := by
+    refine le_antisymm (span_order_adjoinOne_le hG ha) (sup_le (Submodule.span_mono ?_) ?_)
+    · rintro _ ⟨f, hf, hf0, rfl⟩
+      exact ⟨f, le_adjoinOne F a hf, hf0, rfl⟩
+    · exact (Submodule.span_singleton_le_iff_mem _ _).2
+        (Submodule.subset_span ⟨a, mem_adjoinOne_self, ha, rfl⟩)
+  have hnot : a.order ∉ V := by
+    intro hmem
+    obtain ⟨d, hd, f, hf, hf0, hdf⟩ := exists_mul_eq_order_of_mem_span hmem
+    have hu : absVal (f⁻¹ * a ^ (d : ℤ)) = 1 := by
+      have h0 : f⁻¹ * a ^ (d : ℤ) ≠ 0 := mul_ne_zero (inv_ne_zero hf0) (zpow_ne_zero _ ha)
+      rw [absVal_of_ne_zero h0, HahnSeries.order_mul (inv_ne_zero hf0) (zpow_ne_zero _ ha),
+        order_zpow ha]
+      have hinv : f⁻¹.order = -f.order := by
+        have := HahnSeries.order_mul (inv_ne_zero hf0) hf0
+        rw [inv_mul_cancel₀ hf0, HahnSeries.order_one] at this
+        linarith
+      rw [hinv, Int.cast_natCast, hdf]
+      simp
+    exact hd.ne' (by exact_mod_cast h1 _ (inv_mem hf) _ hu)
+  have hinf : V ⊓ ℚ ∙ a.order = ⊥ := by
+    refine eq_bot_iff.2 fun x hx => ?_
+    obtain ⟨q, rfl⟩ := Submodule.mem_span_singleton.1 (Submodule.mem_inf.1 hx).2
+    rcases eq_or_ne q 0 with rfl | hq
+    · simp
+    · exact (hnot (by simpa [smul_smul, hq] using V.smul_mem q⁻¹ (Submodule.mem_inf.1 hx).1)).elim
+  have ha0 : a.order ≠ 0 := fun h => hnot (h ▸ V.zero_mem)
+  have hr : Module.rank ℚ (ℚ ∙ a.order) = 1 := by
+    rw [← Module.finrank_eq_rank, finrank_span_singleton ha0, Nat.cast_one]
+  have h := Submodule.rank_sup_add_rank_inf_eq V (ℚ ∙ a.order)
+  rw [hinf, rank_bot, add_zero, hr] at h
+  rw [ratRank, hW, h]
+  rfl
+
+/-- Proposition 13.2.4 of Volume 10, Step 1, Case 2: if `g₀ a^N` has absolute value `1` with `g₀ ∈ F` and `N > 0`, then `rr(F(a)) = rr(F)`. -/
+theorem ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one {g₀ : HahnSeries ℝ κ} (hg₀ : g₀ ∈ F)
+    {N : ℕ} (hN : 0 < N) (hζ : absVal (g₀ * a ^ N) = 1) :
+    ratRank (adjoinOne F a) = ratRank F := by
+  set V := Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x}
+  have hg₀0 : g₀ ≠ 0 := fun h => by simp [h] at hζ
+  have hN' : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+  have hmem : a.order ∈ V := by
+    have h0 := order_eq_zero_of_absVal_eq_one hζ
+    rw [HahnSeries.order_mul hg₀0 (pow_ne_zero _ ha), HahnSeries.order_pow, nsmul_eq_mul] at h0
+    have : a.order = (-(N : ℚ)⁻¹) • g₀.order := by
+      rw [Rat.smul_def]
+      push_cast
+      field_simp
+      linarith
+    rw [this]
+    exact V.smul_mem _ (Submodule.subset_span ⟨g₀, hg₀, hg₀0, rfl⟩)
+  have hW : Submodule.span ℚ {x : ℝ | ∃ f ∈ adjoinOne F a, f ≠ 0 ∧ f.order = x} = V := by
+    refine le_antisymm ((span_order_adjoinOne_le hG ha).trans
+      (sup_le le_rfl ((Submodule.span_singleton_le_iff_mem _ _).2 hmem))) (Submodule.span_mono ?_)
+    rintro _ ⟨f, hf, hf0, rfl⟩
+    exact ⟨f, le_adjoinOne F a hf, hf0, rfl⟩
+  rw [ratRank, hW]
+  rfl
+
+end RatRank
 
 end Singularity.Monomialization
