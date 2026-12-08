@@ -106,6 +106,7 @@ import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
 import Singularity.Reduction.LinkCentre
 import Singularity.Link.Gauss
+import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
 import Singularity.Scheme.LocallyPrincipal
 import Singularity.Scheme.LiftGlue
