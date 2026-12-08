@@ -4,6 +4,31 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.21 - 2026-12-08
+
+Statement P(a) now says what the book means: control on a cube frame survives base change to a larger cube frame, and (V5) of Proposition 11.3.2 follows from it. Definition 4.5.2, Propositions 7.1.3(4) and 7.1.4 are complete, and Theorem 12.3.1 takes one inputs structure.
+
+### Added
+
+- Chapter 4: Definition 4.5.2 in full, the decomposition and inertia groups and their fields (#1895).
+- Chapter 5: the value group and residue field of a Hahn field, 5.1.4, and 5.1.6(a) (#1886).
+- Chapter 7: Proposition 7.1.3(4), the topology of the analytification is pointwise convergence (#1887), and Proposition 7.1.4, points of the analytification are valuations of rank at most one (#1891).
+- Chapter 13: Lemma 13.3.3(a), the dz generate the differentials and z is a separating transcendence basis (#1889); Proposition 13.3.4, the consequences of deg H = [K(Z):K] (#1888); Corollary 13.4.4, with Theorem 13.4.3 as the cited input `GeneralizedStability` (#1883).
+- Chapter 19: Definition 19.2.3 and Proposition 19.2.4(a), (c), the Frobenius defect (#1880).
+- Chapter 20: property (P) of Theorem 20.4.1 with Step 2 of its proof (#1881) and through the charts of 13.2.2(b) and 13.2.4 (#1894); Proposition 20.4.4(a), (b) from Lemma 13.3.3(b), (c) (#1884).
+- Chapter 21: (G2) and Lemma 21.1.7(a), towers of Gauss tuples (#1893).
+- Chapter 23: Step 4 of Proposition 23.3.5 in coordinates (#1882).
+
+### Changed
+
+- Statement P(a) is `LinkFrame.CubeControlBaseChange`, the base change of control between cube frames, and (V5) of Proposition 11.3.2 is derived from it (#1890).
+- Theorem 12.3.1 takes the single structure `OneBlowup.OneBlowupInputs`, and Theorem 22.1.1 takes an F-finite field (#1885).
+- 42 more unused modules of `Singularity/Valuation` move to `Archive` (#1892).
+
+### Removed
+
+- The named hypothesis `FrameBaseChange` and the vacuous `PatchingSystem.BaseChange` (#1890).
+
 ## 0.11.20 - 2026-12-08
 
 Two more named inputs are gone from the main chain: `SncComponentsRegular`, by Lemma 8.1.2(1), and `FlowShift`, by Theorem 19.2.5. The allFields field is proved over fields of class (FU), Theorem 5.4.2 of Ore is proved as stated, and Moh's bound holds at every closed point over the origin after base change.
