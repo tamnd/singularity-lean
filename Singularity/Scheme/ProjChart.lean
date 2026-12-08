@@ -20,19 +20,19 @@ cubics `W(j)`. Mathlib has neither the dehomogenization nor this isomorphism.
 
 ## Main definitions
 
-* `dehomogenize i`: the `R`-algebra map `R[X_j : j ∈ σ] → R[X_j : j ≠ i]` setting `X_i = 1`.
-* `dehomogenizeEquiv i I`: the ring isomorphism from the part of degree `0` of the localization
+* `projDehomogenize i`: the `R`-algebra map `R[X_j : j ∈ σ] → R[X_j : j ≠ i]` setting `X_i = 1`.
+* `projDehomogenizeEquiv i I`: the ring isomorphism from the part of degree `0` of the localization
   of `R[X_j] ⧸ I` away from `X_i` onto `R[X_j : j ≠ i] ⧸ I'`, with `I'` the image of `I`.
 
 ## Main results
 
 * `eval₂_mul_of_isHomogeneous`: a homogeneous polynomial of degree `n` takes the value
   `u ^ n * φ(x)` at `u * x`.
-* `eval₂_dehomogenize`, `pderiv_dehomogenize`: evaluating and differentiating a
+* `eval₂_projDehomogenize`, `pderiv_projDehomogenize`: evaluating and differentiating a
   dehomogenization.
-* `dehomogenizeEquiv_mk`: the isomorphism sends the fraction `a / X_i ^ n`, for `a` homogeneous
+* `projDehomogenizeEquiv_mk`: the isomorphism sends the fraction `a / X_i ^ n`, for `a` homogeneous
   of degree `n`, to the class of the dehomogenization of `a`.
-* `dehomogenizeEquiv_algebraMap`: the isomorphism is compatible with the maps from `R`.
+* `projDehomogenizeEquiv_algebraMap`: the isomorphism is compatible with the maps from `R`.
 -/
 
 namespace Singularity
@@ -56,44 +56,45 @@ theorem eval₂_mul_of_isHomogeneous {S : Type*} [CommSemiring S] {φ : MvPolyno
 variable [DecidableEq σ] (i : σ)
 
 /-- The dehomogenization at `X i`: it sets `X i = 1` and keeps the other variables. -/
-noncomputable def dehomogenize : MvPolynomial σ R →ₐ[R] MvPolynomial {j // j ≠ i} R :=
+noncomputable def projDehomogenize : MvPolynomial σ R →ₐ[R] MvPolynomial {j // j ≠ i} R :=
   aeval fun j ↦ if h : j = i then 1 else X ⟨j, h⟩
 
 @[simp]
-theorem dehomogenize_X_self : dehomogenize i (X i : MvPolynomial σ R) = 1 := by
-  simp [dehomogenize]
+theorem projDehomogenize_X_self : projDehomogenize i (X i : MvPolynomial σ R) = 1 := by
+  simp [projDehomogenize]
 
 @[simp]
-theorem dehomogenize_C (r : R) : dehomogenize i (C r : MvPolynomial σ R) = C r :=
-  (dehomogenize i).commutes r
+theorem projDehomogenize_C (r : R) : projDehomogenize i (C r : MvPolynomial σ R) = C r :=
+  (projDehomogenize i).commutes r
 
-theorem dehomogenize_X {j : σ} (h : j ≠ i) :
-    dehomogenize i (X j : MvPolynomial σ R) = X ⟨j, h⟩ := by
-  simp [dehomogenize, h]
+theorem projDehomogenize_X {j : σ} (h : j ≠ i) :
+    projDehomogenize i (X j : MvPolynomial σ R) = X ⟨j, h⟩ := by
+  simp [projDehomogenize, h]
 
 /-- A ring map applied to a dehomogenization is the evaluation at the point with `i`-th
 coordinate `1`. -/
-theorem eval₂_dehomogenize {S : Type*} [CommSemiring S] (g : MvPolynomial {j // j ≠ i} R →+* S)
-    (q : MvPolynomial σ R) :
-    g (dehomogenize i q) = eval₂ (g.comp C) (fun k ↦ if h : k = i then 1 else g (X ⟨k, h⟩)) q := by
-  rw [dehomogenize, aeval_def, MvPolynomial.algebraMap_eq, eval₂_comp_left]
+theorem eval₂_projDehomogenize {S : Type*} [CommSemiring S]
+    (g : MvPolynomial {j // j ≠ i} R →+* S) (q : MvPolynomial σ R) :
+    g (projDehomogenize i q) =
+      eval₂ (g.comp C) (fun k ↦ if h : k = i then 1 else g (X ⟨k, h⟩)) q := by
+  rw [projDehomogenize, aeval_def, MvPolynomial.algebraMap_eq, eval₂_comp_left]
   congr 1
   funext k
   by_cases h : k = i <;> simp [h]
 
 /-- The dehomogenization commutes with the partial derivatives in the remaining variables. -/
-theorem pderiv_dehomogenize (j : {j // j ≠ i}) (q : MvPolynomial σ R) :
-    pderiv j (dehomogenize i q) = dehomogenize i (pderiv j.1 q) := by
+theorem pderiv_projDehomogenize (j : {j // j ≠ i}) (q : MvPolynomial σ R) :
+    pderiv j (projDehomogenize i q) = projDehomogenize i (pderiv j.1 q) := by
   induction q using MvPolynomial.induction_on with
   | C r => simp
   | add p q hp hq => simp [hp, hq]
   | mul_X p k hp =>
-    have hX : pderiv j (dehomogenize i (X k : MvPolynomial σ R)) =
-        dehomogenize i (pderiv j.1 (X k)) := by
+    have hX : pderiv j (projDehomogenize i (X k : MvPolynomial σ R)) =
+        projDehomogenize i (pderiv j.1 (X k)) := by
       by_cases h : k = i
       · subst h
         simp [pderiv_X, j.2.symm]
-      · rw [dehomogenize_X i h, pderiv_X, pderiv_X]
+      · rw [projDehomogenize_X i h, pderiv_X, pderiv_X]
         by_cases hk : k = j.1
         · subst hk
           simp
@@ -125,26 +126,26 @@ private noncomputable def chartInv :
 
 /-- The value of `chartInv` at the dehomogenization of `a`, homogeneous of degree `n`, is the
 fraction `a / X_i ^ n`. -/
-private theorem chartInv_dehomogenize {n : ℕ} {a : MvPolynomial σ R}
+private theorem chartInv_projDehomogenize {n : ℕ} {a : MvPolynomial σ R}
     (ha : a ∈ homogeneousSubmodule σ R (n • 1)) :
-    chartInv i I (dehomogenize i a) =
+    chartInv i I (projDehomogenize i a) =
       Away.mk _ (mk_X_mem I i) n _ (quotientGrading.mk_mem I ha) := by
   set x := Ideal.Quotient.mk I.toIdeal (X i : MvPolynomial σ R)
   set τ : MvPolynomial σ R →+* Localization.Away x :=
-    (algebraMap _ _).comp ((chartInv i I).comp (dehomogenize i).toRingHom)
+    (algebraMap _ _).comp ((chartInv i I).comp (projDehomogenize i).toRingHom)
   set ρ : MvPolynomial σ R →+* Localization.Away x :=
     (algebraMap _ _).comp (Ideal.Quotient.mk I.toIdeal)
   have hC : τ.comp C = ρ.comp C := by
     ext r
     simp only [τ, ρ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-      dehomogenize_C, chartInv, eval₂Hom_C]
+      projDehomogenize_C, chartInv, eval₂Hom_C]
     exact Localization.mk_one_eq_algebraMap _
   have hX (j : σ) : algebraMap _ (Localization.Away x) x * τ (X j) = ρ (X j) := by
     by_cases h : j = i
     · subst h
       simp [τ, ρ, x]
     · simp only [τ, ρ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        dehomogenize_X i h, chartInv, eval₂Hom_X']
+        projDehomogenize_X i h, chartInv, eval₂Hom_X']
       change _ * (Away.mk _ (mk_X_mem I i) 1 _ (mk_X_mem I j)).val = _
       rw [Away.val_mk, Localization.mk_eq_mk', ← pow_one (algebraMap _ (Localization.Away x) x),
         ← map_pow]
@@ -162,7 +163,7 @@ private theorem chartInv_dehomogenize {n : ℕ} {a : MvPolynomial σ R}
 
 /-- The map `chartInv` vanishes on the image of `I`. -/
 private theorem map_le_ker_chartInv :
-    I.toIdeal.map (dehomogenize i) ≤ RingHom.ker (chartInv i I) := by
+    I.toIdeal.map (projDehomogenize i) ≤ RingHom.ker (chartInv i I) := by
   classical
   rw [Ideal.map_le_iff_le_comap]
   intro a ha
@@ -172,21 +173,22 @@ private theorem map_le_ker_chartInv :
   have hn : (DirectSum.decompose (homogeneousSubmodule σ R) a n : MvPolynomial σ R) ∈
       homogeneousSubmodule σ R (n • 1) := by
     simp
-  rw [chartInv_dehomogenize i I hn]
+  rw [chartInv_projDehomogenize i I hn]
   apply val_injective
   rw [Away.val_mk, Ideal.Quotient.eq_zero_iff_mem.mpr (I.is_homogeneous' n ha),
     Localization.mk_zero, val_zero]
 
 /-- The map `R[X_j : j ≠ i] ⧸ I' → (R[X_j] ⧸ I)_(X_i)` induced by `chartInv`. -/
 private noncomputable def chartInvQuot :
-    MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (dehomogenize i) →+*
+    MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (projDehomogenize i) →+*
       Away (quotientGrading (homogeneousSubmodule σ R) I) (Ideal.Quotient.mk I.toIdeal (X i)) :=
   Ideal.Quotient.lift _ (chartInv i I) fun _ h ↦ RingHom.mem_ker.mp (map_le_ker_chartInv i I h)
 
 /-- The map `R[X_j] ⧸ I → R[X_j : j ≠ i] ⧸ I'` induced by the dehomogenization. -/
 private noncomputable def quotientDehomogenize :
-    MvPolynomial σ R ⧸ I.toIdeal →+* MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (dehomogenize i) :=
-  Ideal.Quotient.lift _ ((Ideal.Quotient.mk _).comp (dehomogenize i).toRingHom) fun _ ha ↦
+    MvPolynomial σ R ⧸ I.toIdeal →+*
+      MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (projDehomogenize i) :=
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk _).comp (projDehomogenize i).toRingHom) fun _ ha ↦
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ ha)
 
 private theorem quotientDehomogenize_mk_X :
@@ -196,58 +198,58 @@ private theorem quotientDehomogenize_mk_X :
 /-- The map `(R[X_j] ⧸ I)_(X_i) → R[X_j : j ≠ i] ⧸ I'` induced by the dehomogenization. -/
 private noncomputable def chart :
     Away (quotientGrading (homogeneousSubmodule σ R) I) (Ideal.Quotient.mk I.toIdeal (X i)) →+*
-      MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (dehomogenize i) :=
+      MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (projDehomogenize i) :=
   (Localization.awayLift (quotientDehomogenize i I) _
     (isUnit_iff_exists_inv.mpr ⟨1, quotientDehomogenize_mk_X i I⟩)).comp (algebraMap _ _)
 
 private theorem chart_mk {n : ℕ} {a : MvPolynomial σ R}
     (ha : a ∈ homogeneousSubmodule σ R (n • 1)) :
     chart i I (Away.mk _ (mk_X_mem I i) n _ (quotientGrading.mk_mem I ha)) =
-      Ideal.Quotient.mk _ (dehomogenize i a) := by
+      Ideal.Quotient.mk _ (projDehomogenize i a) := by
   rw [chart, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
     Localization.awayLift_mk _ _ _ _ (quotientDehomogenize_mk_X i I)]
   simp [quotientDehomogenize]
 
 /-- The part of degree `0` of the localization of `R[X_j] ⧸ I` away from `X_i` is
 `R[X_j : j ≠ i] ⧸ I'`, where `I'` is the image of `I` under the dehomogenization at `X_i`. -/
-noncomputable def dehomogenizeEquiv :
+noncomputable def projDehomogenizeEquiv :
     Away (quotientGrading (homogeneousSubmodule σ R) I) (Ideal.Quotient.mk I.toIdeal (X i)) ≃+*
-      MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (dehomogenize i) where
+      MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (projDehomogenize i) where
   toFun := chart i I
   invFun := chartInvQuot i I
   left_inv z := by
     obtain ⟨n, b, ⟨a, ha, rfl⟩, rfl⟩ := Away.mk_surjective _ (mk_X_mem I i) z
     exact (congrArg (chartInvQuot i I) (chart_mk i I ha)).trans
-      (chartInv_dehomogenize i I ha)
+      (chartInv_projDehomogenize i I ha)
   right_inv := by
     suffices h : (chart i I).comp (chartInvQuot i I) = RingHom.id _ from fun z ↦ congr($h z)
     refine Ideal.Quotient.ringHom_ext (MvPolynomial.ringHom_ext (fun r ↦ ?_) fun j ↦ ?_)
     · have hr : (C r : MvPolynomial σ R) ∈ homogeneousSubmodule σ R (0 • 1) :=
         (mem_homogeneousSubmodule _ _).mpr (isHomogeneous_C σ r)
-      have e : dehomogenize i (C r : MvPolynomial σ R) = C r := dehomogenize_C i r
+      have e : projDehomogenize i (C r : MvPolynomial σ R) = C r := projDehomogenize_C i r
       show chart i I (chartInv i I (C r)) = Ideal.Quotient.mk _ (C r)
       rw [← e]
-      exact (congrArg (chart i I) (chartInv_dehomogenize i I hr)).trans (chart_mk i I hr)
-    · have e : dehomogenize i (X j.1 : MvPolynomial σ R) = X j := dehomogenize_X i j.2
+      exact (congrArg (chart i I) (chartInv_projDehomogenize i I hr)).trans (chart_mk i I hr)
+    · have e : projDehomogenize i (X j.1 : MvPolynomial σ R) = X j := projDehomogenize_X i j.2
       show chart i I (chartInv i I (X j)) = Ideal.Quotient.mk _ (X j)
       rw [← e]
-      exact (congrArg (chart i I) (chartInv_dehomogenize i I (X_mem j.1))).trans
+      exact (congrArg (chart i I) (chartInv_projDehomogenize i I (X_mem j.1))).trans
         (chart_mk i I (X_mem j.1))
   map_mul' := map_mul _
   map_add' := map_add _
 
-/-- The isomorphism `dehomogenizeEquiv` sends the fraction `a / X_i ^ n`, for `a` homogeneous of
+/-- The isomorphism `projDehomogenizeEquiv` sends the fraction `a / X_i ^ n`, for `a` homogeneous of
 degree `n`, to the class of the dehomogenization of `a`. -/
-theorem dehomogenizeEquiv_mk {n : ℕ} {a : MvPolynomial σ R}
+theorem projDehomogenizeEquiv_mk {n : ℕ} {a : MvPolynomial σ R}
     (ha : a ∈ homogeneousSubmodule σ R (n • 1)) :
-    dehomogenizeEquiv i I (Away.mk _ (mk_X_mem I i) n _ (quotientGrading.mk_mem I ha)) =
-      Ideal.Quotient.mk _ (dehomogenize i a) :=
+    projDehomogenizeEquiv i I (Away.mk _ (mk_X_mem I i) n _ (quotientGrading.mk_mem I ha)) =
+      Ideal.Quotient.mk _ (projDehomogenize i a) :=
   chart_mk i I ha
 
-/-- The isomorphism `dehomogenizeEquiv` is compatible with the maps from `R`. -/
-theorem dehomogenizeEquiv_algebraMap (r : R) :
-    dehomogenizeEquiv i I (fromZeroRingHom _ _ (algebraMap R _ r)) = algebraMap R _ r := by
-  have h : (dehomogenizeEquiv i I).symm (algebraMap R _ r) =
+/-- The isomorphism `projDehomogenizeEquiv` is compatible with the maps from `R`. -/
+theorem projDehomogenizeEquiv_algebraMap (r : R) :
+    projDehomogenizeEquiv i I (fromZeroRingHom _ _ (algebraMap R _ r)) = algebraMap R _ r := by
+  have h : (projDehomogenizeEquiv i I).symm (algebraMap R _ r) =
       fromZeroRingHom _ _ (algebraMap R _ r) := by
     rw [← Ideal.Quotient.mk_algebraMap, MvPolynomial.algebraMap_eq]
     exact eval₂Hom_C _ _ r

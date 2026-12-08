@@ -90,7 +90,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- `Proj (R[X_j] ⧸ I) → Spec R` is smooth if every standard chart `R[X_j : j ≠ i] ⧸ I'` is
 smooth over `R`. -/
 theorem smooth_projToSpec [DecidableEq σ]
-    (h : ∀ i, Algebra.Smooth R (MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (dehomogenize i))) :
+    (h : ∀ i, Algebra.Smooth R (MvPolynomial {j // j ≠ i} R ⧸ I.toIdeal.map (projDehomogenize i))) :
     Smooth (projToSpec (quotientGrading (homogeneousSubmodule σ R) I)) := by
   rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @Smooth) _
     (Proj.iSup_basicOpen_eq_top' _ (fun i ↦ Ideal.Quotient.mk I.toIdeal (X i))
@@ -100,13 +100,13 @@ theorem smooth_projToSpec [DecidableEq σ]
     (Proj.basicOpenIsoSpec _ _ (mk_X_mem_one I i) one_pos).inv, ← Category.assoc,
     ← Proj.awayι, awayι_projToSpec, HasRingHomProperty.Spec_iff (P := @Smooth)]
   have key := (RingHom.smooth_algebraMap.mpr (h i)).comp
-    (RingHom.Smooth.of_bijective (f := (dehomogenizeEquiv i I).symm.toRingHom)
-      (dehomogenizeEquiv i I).symm.bijective)
-  have e : (dehomogenizeEquiv i I).symm.toRingHom.comp (algebraMap R _) =
+    (RingHom.Smooth.of_bijective (f := (projDehomogenizeEquiv i I).symm.toRingHom)
+      (projDehomogenizeEquiv i I).symm.bijective)
+  have e : (projDehomogenizeEquiv i I).symm.toRingHom.comp (algebraMap R _) =
       (fromZeroRingHom _ _).comp (algebraMap R _) :=
-    RingHom.ext fun r ↦ (congrArg (dehomogenizeEquiv i I).symm
-      (dehomogenizeEquiv_algebraMap i I r).symm).trans
-      ((dehomogenizeEquiv i I).symm_apply_apply _)
+    RingHom.ext fun r ↦ (congrArg (projDehomogenizeEquiv i I).symm
+      (projDehomogenizeEquiv_algebraMap i I r).symm).trans
+      ((projDehomogenizeEquiv i I).symm_apply_apply _)
   rw [e] at key
   exact key
 

@@ -99,18 +99,18 @@ private theorem nonsingular_of_equation {L : Type*} [Field L] (W : WeierstrassCu
 dehomogenized cubic in the coordinates of the chart is nonzero. -/
 private theorem exists_pderiv_ne_zero [E.IsElliptic] (i : Fin 3) {L : Type u} [Field L]
     (π : MvPolynomial {j // j ≠ i} F →+* L)
-    (hG : π (dehomogenize i E.toProjective.polynomial) = 0) :
-    ∃ k : {j // j ≠ i}, π (pderiv k (dehomogenize i E.toProjective.polynomial)) ≠ 0 := by
+    (hG : π (projDehomogenize i E.toProjective.polynomial) = 0) :
+    ∃ k : {j // j ≠ i}, π (pderiv k (projDehomogenize i E.toProjective.polynomial)) ≠ 0 := by
   by_contra! hD
   set f := π.comp C
   set P : Fin 3 → L := fun k ↦ if h : k = i then 1 else π (X ⟨k, h⟩)
-  have hev (q : MvPolynomial (Fin 3) F) : eval P (q.map f) = π (dehomogenize i q) := by
-    rw [eval_map, eval₂_dehomogenize]
+  have hev (q : MvPolynomial (Fin 3) F) : eval P (q.map f) = π (projDehomogenize i q) := by
+    rw [eval_map, eval₂_projDehomogenize]
   have hPi : P i = 1 := by simp [P]
   have hEq : eval P (E.toProjective.map f).polynomial = 0 := by
     rw [map_polynomial, hev, hG]
   have hDk (k : Fin 3) (hk : k ≠ i) : eval P (pderiv k (E.toProjective.map f).polynomial) = 0 := by
-    rw [map_polynomial, pderiv_map, hev, ← pderiv_dehomogenize i ⟨k, hk⟩]
+    rw [map_polynomial, pderiv_map, hev, ← pderiv_projDehomogenize i ⟨k, hk⟩]
     exact hD ⟨k, hk⟩
   have hDi : eval P (pderiv i (E.toProjective.map f).polynomial) = 0 := by
     have e : ∑ k, P k * eval P (pderiv k (E.toProjective.map f).polynomial) = 0 := by
@@ -133,8 +133,8 @@ private theorem exists_pderiv_ne_zero [E.IsElliptic] (i : Fin 3) {L : Type u} [F
 dehomogenized cubic generate the unit ideal of the chart. -/
 private theorem span_pderiv_eq_top [E.IsElliptic] (i : Fin 3) :
     Ideal.span (Set.range fun k : {j // j ≠ i} ↦
-      Ideal.Quotient.mk (Ideal.span {dehomogenize i E.toProjective.polynomial})
-        (pderiv k (dehomogenize i E.toProjective.polynomial))) = ⊤ := by
+      Ideal.Quotient.mk (Ideal.span {projDehomogenize i E.toProjective.polynomial})
+        (pderiv k (projDehomogenize i E.toProjective.polynomial))) = ⊤ := by
   by_contra hne
   obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne
   let _ := Ideal.Quotient.field m
