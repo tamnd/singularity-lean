@@ -58564,6 +58564,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.3 of the handbook: an ideal that controls some ideal at a point is good there, since the Taylor coefficient ideal of the unit ideal has value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isGoodAt_iff_isLogRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(4) of the handbook: I is good at w if and only if the centre of w on the normalized blowup along I is log regular, for X of finite type over an F-finite field of characteristic p, given LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.GaussPointOnLink
       kind: structure
       status: known

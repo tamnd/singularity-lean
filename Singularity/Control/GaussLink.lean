@@ -22,13 +22,14 @@ The structure is constructed (`GaussPointOnLink.ofLogPBasisAt`) for an integral 
 ## Main results
 
 * `ControlsAt.isGoodAt`: an ideal that controls some ideal at a point is good there.
+* `isGoodAt_iff_isLogRegular`: Proposition 9.2.5(4), `I` is good at `w` if and only if the centre of `w` on `X_I` is log regular.
 * `GaussPointOnLink.idealNorm_le`: Proposition 9.2.2(4), `|J|_w ≤ |J|_η`.
 * `GaussPointOnLink.controlsAt_iff_of_isGoodAt`, `GaussPointOnLink.controlsAt_iff_exists`: Proposition 9.2.4, `I ▷_w J` if and only if `I` is good at `w` and `|J|_η = |J|_w`.
 * `GaussPointOnLink.idealNorm_eq_of_isGoodAt`: `|I|_η = |I|_w` for a good admissible `I`.
 * `GaussPointOnLink.idealNorm_eq_of_isPrincipal`: Proposition 9.2.2(3), `|J|_η = |J|_w` when `J` is admissible with principal pullback.
 * `GaussPointOnLink.controlsAt_mul_iff`, `GaussPointOnLink.controlsAt_sup`, `GaussPointOnLink.controlsAt_pow_iff`, `GaussPointOnLink.controlsAt_of_controlsAt`: Proposition 9.2.5, parts (1), (2), (3) and (5).
 
-Part (4) of Proposition 9.2.5 and the statement of Proposition 9.2.2(3) that `η` is a generization of `w` are not formalized here.
+The statement of Proposition 9.2.2(3) that the centre of `η` on `X_I` is a generization of the centre of `w` is not formalized here.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -46,6 +47,26 @@ theorem ControlsAt.isGoodAt {p : ℕ} {π I J : X.IdealSheafData} {w : BethPoint
   refine ⟨Y, f, hf, w', hw', C, s, b, hb, τ, hτ, (w'.norm_le_one _).trans (w'.one_le_norm ?_)⟩
   rw [pullbackIdealAt, stalkIdeal_top, Ideal.map_top]
   trivial
+
+/-- Proposition 9.2.5(4) of Volume 10 of the handbook: `I ▷_w 𝒪_X` if and only if the centre of `w` on the normalized blowup `X_I` is log regular, for `X` of finite type over an F-finite field of characteristic `p`. At a log regular centre a log Taylor map exists (Theorem 9.1.4, through `LogPBasisAt`), and the Taylor coefficient ideal of the unit ideal has value at most `1`. -/
+theorem isGoodAt_iff_isLogRegular {p : ℕ} [Fact p.Prime] (hP : LogPBasisAt.{u} p) (k : Type u)
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
+    [LocallyOfFiniteType h] [QuasiCompact h] {π I : X.IdealSheafData} {w : BethPoint X} :
+    IsGoodAt p π I w ↔ ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsNormalizedBlowup f I)
+      (w' : BethPoint Y), w'.LiesOver f w ∧
+        IsLogRegular (Y.presheaf.stalk w'.centre) (pullbackIdealAt f π w'.centre) := by
+  constructor
+  · rintro ⟨Y, f, hf, w', hw', C, -⟩
+    exact ⟨Y, f, hf, w', hw', ⟨C⟩⟩
+  · rintro ⟨Y, f, hf, w', hw', ⟨C⟩⟩
+    have := hf.isLocallyNoetherian
+    have := hf.isProper
+    obtain ⟨n, b, hb⟩ := exists_isAbsolutePBasis_lift k hk (f ≫ h) w'.centre
+    have hL := hasLogLifting_of_logPBasisAt_comap hP k hk (f ≫ h) hf.isNormal f π _ C b hb
+    obtain ⟨τ, hτ, -⟩ := C.existsUnique_isLogTaylorMap hL (natCast_eq_zero_stalk k (f ≫ h) _)
+    refine ⟨Y, f, hf, w', hw', C, n, b, hb, τ, hτ, (w'.norm_le_one _).trans (w'.one_le_norm ?_)⟩
+    rw [pullbackIdealAt, stalkIdeal_top, Ideal.map_top]
+    trivial
 
 /-- The Gauss point of Section 9.2 of Volume 10 of the handbook for the pair `(X, π)`: for an admissible ideal sheaf `I` that is good at a point `w` of the link `L(X, π)`, a point `η_I(w)` of `L(X, π)` with the properties of Propositions 9.2.2(3) for boundary sections, 9.2.2(4) and 9.2.5(5) for `I`. The field for Proposition 9.2.2(4) holds for every choice of data, so the point does not depend on any choices, which is Proposition 9.2.2(2). Proposition 9.2.4 and the rest of Proposition 9.2.5 are theorems below. The book proves these from Lemma 9.1.6(1), Lemma 9.1.8 and the computation of Taylor coefficients of boundary sections, and `GaussPointOnLink.ofLogPBasisAt` constructs the structure in the same way. -/
 structure GaussPointOnLink (p : ℕ) (π : X.IdealSheafData) where
