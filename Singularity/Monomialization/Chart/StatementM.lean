@@ -10,17 +10,19 @@ import Singularity.Statements.FunctionField
 /-!
 # LM gives Statement M
 
-Theorem 13.1.11 of Volume 10 of the handbook: let `K/k` be a function field, `V` a valuation ring of `K` and `|·|_V` a real absolute value on `K` with valuation ring `V`, such that `(K, |·|_V)` has LM. Then for every affine model `A ⊆ V` of `K` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R = B_{m_V ∩ B}` is regular, with a regular system of parameters `x_1, ..., x_r, y_1, ..., y_c` with `r = rr(V)`, in which every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in `x_1, ..., x_r`: the conclusion of Statement M for `(K, V)`.
+Theorem 13.1.11 of Volume 10 of the handbook: let `K/k` be a function field, `V` a valuation ring of `K` and `|·|_V` a real absolute value on `K` with valuation ring `V`, such that `(K, |·|_V)` has LM. Then for every affine model `A ⊆ V` of `K` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` such that `R = B_{m_V ∩ B}` is the ring `R_C` of a monomial chart `C = (R; x; y; W)` of `(K, |·|_V)`. In particular `R` is regular, with a regular system of parameters `x_1, ..., x_r, y_1, ..., y_c` with `r = rr(V)`, in which every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in `x_1, ..., x_r`: the conclusion of Statement M for `(K, V)`.
 
 Local monomialization in Lean is defined for subfields of `Ω` (`Singularity.Charts.HasLM`), so `(K, |·|_V)` having LM is read through an isometric `k`-embedding `σ : K → Ω` whose image has LM, which is Proposition 13.1.10(b).
 
-The proof follows the book. The image `σ(A)` is an affine model of `σ(K)`, and LM gives a monomial chart `C` with `σ(A) ⊆ R_C` in which every `σ(ψ)` is a monomial `e z^m`. With `B_0` the model of `C`, put `B = σ⁻¹(B_0)[A]` (Step 4). Then `σ(B) ⊆ R_C`, and the local ring of `B` at the centre of `V` is `σ⁻¹(R_C)` (Step 5): an element `g / h` of `R_C` with `g, h ∈ B_0` and `|h| = 1` comes from `B`, and an element `h` of `B` with `|h| = 1` has `σ(h)` a unit of `R_C`. By Lemma 13.1.8(a), `R_C` is regular with regular system of parameters `z, y`, and `σ` carries all of this back to `K` (Step 6). The number `r` of the `z_i` is the rational rank of `σ(K)` by (C2), which is the rational rank of `V`, since `σ` is isometric (`rank_valueGroup_eq_rank_span`).
+The proof follows the book. The image `σ(A)` is an affine model of `σ(K)`, and LM gives a monomial chart `C` with `σ(A) ⊆ R_C` in which every `σ(ψ)` is a monomial `e z^m`. With `B_0` the model of `C`, put `B = σ⁻¹(B_0)[A]` (Step 4). Then `σ(B) ⊆ R_C`, and the local ring of `B` at the centre of `V` is `σ⁻¹(R_C)` (Step 5): an element `g / h` of `R_C` with `g, h ∈ B_0` and `|h| = 1` comes from `B`, and an element `h` of `B` with `|h| = 1` has `σ(h)` a unit of `R_C`. Since `B_0 ⊆ σ(B) ⊆ R_C`, the chart with model `σ(B)` in place of `B_0` has the same ring, so it is a monomial chart with model `σ(B)` (`exists_monomialChart_of_hasLM`). By Lemma 13.1.8(a), `R_C` is regular with regular system of parameters `z, y`, and `σ` carries all of this back to `K` (Step 6). The number `r` of the `z_i` is the rational rank of `σ(K)` by (C2), which is the rational rank of `V`, since `σ` is isometric (`rank_valueGroup_eq_rank_span`).
 
 ## Main results
 
 * `rank_int_eq_rank_span_rat`: a subgroup of `ℝ` has the same rank over `ℤ` as its `ℚ`-span over `ℚ`.
 * `rank_valueGroup_eq_rank_span`: the rational rank of a valuation ring, read through a real logarithm of its values.
-* `statementM_of_hasLM`: Theorem 13.1.11.
+* `isAffineModelIn_map_of_isAffineModel`: an isometric embedding maps affine models to affine models (Proposition 13.1.10(b) for affine models).
+* `exists_monomialChart_of_hasLM`: Theorem 13.1.11, the monomial chart: `R = B_{m_V ∩ B}` is the ring `R_C` of a monomial chart `C` of `σ(K)`, read through `σ`, in which every `σ(ψ)` is an adapted monomial.
+* `statementM_of_hasLM`: Theorem 13.1.11, the regular local ring and its parameters: `R` is regular, with a regular system of parameters containing `rr(V)` members in which every `ψ` is a unit times a Laurent monomial.
 -/
 
 open NNReal TensorProduct
@@ -133,31 +135,38 @@ theorem rank_valueGroup_eq_rank_span {K : Type u} [Field K] (V : ValuationSubrin
     ← rank_int_eq_rank_span_rat, ← Cardinal.lift_uzero.{u} (Module.rank ℤ (Additive V.ValueGroupˣ))]
   exact (AddMonoidHom.ofInjective hinj).toIntLinearEquiv.lift_rank_eq
 
-/-- **Theorem 13.1.11.** Let `K/k` be a function field, `V` a valuation ring of `K` and `v` a real absolute value on `K` with valuation ring `V`, and let `σ : K → Ω` be a `k`-embedding with `|σ a| = v a` whose image has LM, so that `(K, v)` has LM by Proposition 13.1.10(b). Then for every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s`, and a subset `t` of `s` with `rr(V)` members, the coordinates `z_1, ..., z_r` of a monomial chart, such that every `ψ ∈ Ψ` is a unit times a Laurent monomial in the members of `t`: the conclusion of Statement M for `(K, V)`, in the form of the book. -/
-theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationSubring K)
-    (v : Valuation K ℝ≥0) (hvV : ∀ a, v a ≤ 1 ↔ a ∈ V) (σ : K →ₐ[k] HahnSeries ℝ κ)
-    (hσ : ∀ a, absVal (σ a) = v a) (hLM : HasLM σ.fieldRange) (A : Subalgebra k K)
-    (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
-    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
-      (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
-      ∃ (_ : IsRegularLocalRing R) (s t : Finset R), IsRegularSystemOfParameters s ∧
-        t ⊆ s ∧ (t.card : Cardinal) = Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ∧
-        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ t, (x : K) ^ e x := by
+/-- An affine model `A ⊆ V` of `K/k` maps under an isometric `k`-embedding `σ : K → Ω` to an affine model `σ(A)` of `σ(K)` (Proposition 13.1.10(b) for affine models). -/
+theorem isAffineModelIn_map_of_isAffineModel {K : Type u} [Field K] [Algebra k K]
+    (v : Valuation K ℝ≥0) (σ : K →ₐ[k] HahnSeries ℝ κ) (hσ : ∀ a, absVal (σ a) = v a)
+    {A : Subalgebra k K} (hA : IsAffineModel A) (hAv : ∀ a ∈ A, v a ≤ 1) :
+    IsAffineModelIn σ.fieldRange (A.map σ) := by
+  refine ⟨hA.1.map σ, ?_, ?_, ?_⟩
+  · rintro _ ⟨a, -, rfl⟩
+    exact AlgHom.mem_fieldRange.2 ⟨a, rfl⟩
+  · intro z hz
+    obtain ⟨z, rfl⟩ := AlgHom.mem_fieldRange.1 hz
+    have := hA.2
+    obtain ⟨a, s, hs, rfl⟩ := IsFractionRing.div_surjective (A := A) z
+    have hs0 : (s : K) ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hs
+    exact ⟨σ a, ⟨a, a.2, rfl⟩, σ s, ⟨s, s.2, rfl⟩, (map_ne_zero σ).2 hs0, map_div₀ σ _ _⟩
+  · rintro _ ⟨a, ha, rfl⟩
+    exact (hσ a).trans_le (hAv a ha)
+
+/-- **Theorem 13.1.11**, the monomial chart. Let `K/k` be a function field, `V` a valuation ring of `K` and `v` a real absolute value on `K` with valuation ring `V`, and let `σ : K → Ω` be a `k`-embedding with `|σ a| = v a` whose image has LM, so that `(K, v)` has LM by Proposition 13.1.10(b). Then for every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` such that `R = B_{m_V ∩ B}` is the ring `R_C` of a monomial chart `C` of `σ(K)`, read through `σ`: the model of `C` is `σ(B)`, and `R = σ⁻¹(R_C)`. Every `σ(ψ)`, `ψ ∈ Ψ`, is an adapted monomial of `C`. -/
+theorem exists_monomialChart_of_hasLM {K : Type u} [Field K] [Algebra k K]
+    (V : ValuationSubring K) (v : Valuation K ℝ≥0) (hvV : ∀ a, v a ≤ 1 ↔ a ∈ V)
+    (σ : K →ₐ[k] HahnSeries ℝ κ) (hσ : ∀ a, absVal (σ a) = v a) (hLM : HasLM σ.fieldRange)
+    (A : Subalgebra k K) (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K)
+    (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
+    ∃ (B : Subalgebra k K) (C : Chart k κ), A ≤ B ∧ IsAffineModel B ∧ (∀ b ∈ B, b ∈ V) ∧
+      C.model = B.map σ ∧ IsMonomialChart σ.fieldRange C ∧
+      centerLocalRing V B = σ ⁻¹' (C.ring : Set (HahnSeries ℝ κ)) ∧
+      ∀ ψ ∈ Ψ, IsAdapted C (σ ψ) := by
   classical
   have hσinj : Function.Injective σ := σ.toRingHom.injective
   -- Step 2: `σ(A)` is an affine model of `σ(K)`.
-  have hA' : IsAffineModelIn σ.fieldRange (A.map σ) := by
-    refine ⟨hA.1.map σ, ?_, ?_, ?_⟩
-    · rintro _ ⟨a, -, rfl⟩
-      exact AlgHom.mem_fieldRange.2 ⟨a, rfl⟩
-    · intro z hz
-      obtain ⟨z, rfl⟩ := AlgHom.mem_fieldRange.1 hz
-      have := hA.2
-      obtain ⟨a, s, hs, rfl⟩ := IsFractionRing.div_surjective (A := A) z
-      have hs0 : (s : K) ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hs
-      exact ⟨σ a, ⟨a, a.2, rfl⟩, σ s, ⟨s, s.2, rfl⟩, (map_ne_zero σ).2 hs0, map_div₀ σ _ _⟩
-    · rintro _ ⟨a, ha, rfl⟩
-      exact (hσ a).trans_le ((hvV a).2 (hAV a ha))
+  have hA' : IsAffineModelIn σ.fieldRange (A.map σ) :=
+    isAffineModelIn_map_of_isAffineModel v σ hσ hA fun a ha => (hvV a).2 (hAV a ha)
   have hΨ' : ∀ ψ ∈ Ψ.image σ, ψ ∈ σ.fieldRange ∧ ψ ≠ 0 := by
     simp only [Finset.mem_image]
     rintro _ ⟨ψ, hψ, rfl⟩
@@ -198,19 +207,9 @@ theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationS
     obtain ⟨a, s, -, rfl⟩ := IsFractionRing.div_surjective (A := A) z
     exact ⟨⟨a, (le_sup_right : A ≤ B) a.2⟩, ⟨s, (le_sup_right : A ≤ B) s.2⟩, rfl⟩
   -- Step 5: the local ring of `B` at the centre of `V` is `σ⁻¹(R_C)`.
-  let R : Subring K := ((C.ring).comap σ).toSubring
-  have hRmem : ∀ x, x ∈ R ↔ σ x ∈ C.ring := fun x => Iff.rfl
-  have hRcenter : (R : Set K) = centerLocalRing V B := by
+  have hRcenter : centerLocalRing V B = σ ⁻¹' (C.ring : Set (HahnSeries ℝ κ)) := by
     ext x
-    refine ⟨fun hx => ?_, ?_⟩
-    · obtain ⟨g, hg, h, hh, hh1, hx⟩ := (hRmem x).1 hx
-      obtain ⟨g', rfl⟩ := hRL g (mem_localRing_of_mem hg)
-      obtain ⟨h', rfl⟩ := hRL h (mem_localRing_of_mem hh)
-      have hh0 : h' ≠ 0 := fun h0 => by simp [h0] at hh1
-      refine ⟨g', hmodel_mem g' hg, h', hmodel_mem h' hh, hh0, (hvV _).1 ?_, ?_⟩
-      · rw [map_inv₀, ← hσ, hh1, inv_one]
-      · apply hσinj
-        rw [hx, map_div₀]
+    refine ⟨?_, fun hx => ?_⟩
     · rintro ⟨g, hg, h, hh, hh0, hhV, rfl⟩
       have hv1 : absVal (σ h) = 1 := by
         rw [hσ]
@@ -221,6 +220,56 @@ theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationS
       show σ (g / h) ∈ C.ring
       rw [map_div₀, div_eq_mul_inv]
       exact mul_mem (hBR g hg) (inv_mem_localRing (hBR h hh) hv1)
+    · obtain ⟨g, hg, h, hh, hh1, hx⟩ := hx
+      obtain ⟨g', rfl⟩ := hRL g (mem_localRing_of_mem hg)
+      obtain ⟨h', rfl⟩ := hRL h (mem_localRing_of_mem hh)
+      have hh0 : h' ≠ 0 := fun h0 => by simp [h0] at hh1
+      refine ⟨g', hmodel_mem g' hg, h', hmodel_mem h' hh, hh0, (hvV _).1 ?_, ?_⟩
+      · rw [map_inv₀, ← hσ, hh1, inv_one]
+      · apply hσinj
+        rw [hx, map_div₀]
+  -- The chart with model `σ(B)` has the same ring as `C`.
+  have hBmap : IsAffineModelIn σ.fieldRange (B.map σ) :=
+    isAffineModelIn_map_of_isAffineModel v σ hσ hB hBv
+  let C' : Chart k κ := { C with model := B.map σ }
+  have hring : C'.ring = C.ring := by
+    refine le_antisymm (localRing_le_localRing ?_) (localRing_mono ?_)
+    · rintro _ ⟨b, hb, rfl⟩
+      exact hBR b hb
+    · intro f hf
+      obtain ⟨a, rfl⟩ := hRL f (mem_localRing_of_mem hf)
+      exact ⟨a, hmodel_mem a hf, rfl⟩
+  obtain ⟨⟨-, hz, hy, hw, hz0, hzl, hyl, hmax, hres, hsep, hcard⟩, hlin, hr, hs⟩ := hC
+  have hC'' : IsMonomialChart σ.fieldRange C' := by
+    refine ⟨⟨hBmap, ?_, ?_, ?_, hz0, hzl, hyl, ?_, hres, ?_, hcard⟩, hlin, hr, hs⟩ <;>
+      rw [hring] <;> assumption
+  refine ⟨B, C', le_sup_right, hB, fun b hb => (hvV b).1 (hBv b hb), rfl, hC'', ?_, ?_⟩
+  · rw [hRcenter, hring]
+  · intro ψ hψ
+    have h := hadapt (σ ψ) (Finset.mem_image_of_mem σ hψ)
+    unfold IsAdapted IsMonomial at h ⊢
+    rw [hring]
+    exact h
+
+/-- **Theorem 13.1.11.** Let `K/k` be a function field, `V` a valuation ring of `K` and `v` a real absolute value on `K` with valuation ring `V`, and let `σ : K → Ω` be a `k`-embedding with `|σ a| = v a` whose image has LM, so that `(K, v)` has LM by Proposition 13.1.10(b). Then for every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s`, and a subset `t` of `s` with `rr(V)` members, the coordinates `z_1, ..., z_r` of a monomial chart, such that every `ψ ∈ Ψ` is a unit times a Laurent monomial in the members of `t`: the conclusion of Statement M for `(K, V)`, in the form of the book. -/
+theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationSubring K)
+    (v : Valuation K ℝ≥0) (hvV : ∀ a, v a ≤ 1 ↔ a ∈ V) (σ : K →ₐ[k] HahnSeries ℝ κ)
+    (hσ : ∀ a, absVal (σ a) = v a) (hLM : HasLM σ.fieldRange) (A : Subalgebra k K)
+    (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
+    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
+      (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
+      ∃ (_ : IsRegularLocalRing R) (s t : Finset R), IsRegularSystemOfParameters s ∧
+        t ⊆ s ∧ (t.card : Cardinal) = Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ∧
+        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ t, (x : K) ^ e x := by
+  classical
+  have hσinj : Function.Injective σ := σ.toRingHom.injective
+  obtain ⟨B, C, hAB, hB, hBV, -, hC, hcenter, hadapt⟩ :=
+    exists_monomialChart_of_hasLM V v hvV σ hσ hLM A hA hAV Ψ hΨ
+  have hC' := hC.toIsRegularLocalChart
+  have hRL : ∀ f ∈ C.ring, ∃ x, σ x = f := fun f hf =>
+    AlgHom.mem_fieldRange.1 (hC'.model.localRing_subset hf)
+  let R : Subring K := ((C.ring).comap σ).toSubring
+  have hRcenter : (R : Set K) = centerLocalRing V B := hcenter.symm
   -- Step 6: `σ` is an isomorphism of `R` onto `R_C`.
   let f : R →+* C.ring :=
     { toFun := fun x => ⟨σ (x : K), x.2⟩
@@ -267,7 +316,7 @@ theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationS
     have h := congrArg Cardinal.lift.{u} hC.r_eq
     rw [Cardinal.lift_natCast] at h
     exact h.symm
-  refine ⟨B, R, le_sup_right, hB, fun b hb => (hvV b).1 (hBv b hb), hRcenter, hreg,
+  refine ⟨B, R, hAB, hB, hBV, hRcenter, hreg,
     Finset.univ.image g, Finset.univ.image fun i => g (Sum.inl i), ?_, ?_, ?_, ?_⟩
   · -- The image of the regular system of parameters `z, y` of `R_C`.
     have := IsRegularLocalChart.isLocalRing hC'
@@ -290,7 +339,7 @@ theorem statementM_of_hasLM {K : Type u} [Field K] [Algebra k K] (V : ValuationS
       fun a b h => Sum.inl_injective (hg h), Finset.card_univ, Fintype.card_fin, hrank]
   · -- Each `ψ ∈ Ψ` is a unit times a Laurent monomial in the `z_i`.
     intro ψ hψ
-    obtain ⟨u, hu, m, hum⟩ := (hadapt (σ ψ) (Finset.mem_image_of_mem σ hψ)).1
+    obtain ⟨u, hu, m, hum⟩ := (hadapt ψ hψ).1
     have huu : IsUnit (⟨u, hu.1⟩ : C.ring) :=
       isUnit_iff_exists_inv.2 ⟨⟨u⁻¹, hu.2.2⟩, Subtype.ext (mul_inv_cancel₀ hu.2.1)⟩
     let E : R → ℤ := fun x => if h : ∃ i, g (Sum.inl i) = x then m h.choose else 0
