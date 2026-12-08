@@ -455,6 +455,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: it is maximally complete in the sense of Definition 4.6.3.'
+    - name: Singularity.Charts.absVal_single_pos
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. The absolute value of t^delta in the field of Definition 5.2.2 is positive.'
+    - name: Singularity.Charts.coeff_eq_of_absVal_sub_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Theorem 5.1.5(b), the key step: two series f, g of the field of Definition 5.2.2 with |f - g| < |t^delta| have the same coefficient at every gamma <= delta.'
+    - name: Singularity.Charts.absVal_sub_le_of_coeff_eq
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Theorem 5.1.5(b), the converse step: two series with the same coefficients up to delta have |f - g| <= |t^delta|.'
+    - name: Singularity.Charts.exists_absVal_single_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. The absolute values |t^delta| = exp(-delta) become arbitrarily small.'
+    - name: Singularity.Charts.exists_limit_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Theorem 5.1.5(b) for the field of Definition 5.2.2 with its absolute value: every Cauchy sequence has a limit. Used by Theorem 17.1.6.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
