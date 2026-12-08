@@ -6327,6 +6327,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Definition 7.1.2(2) of Volume 10: the value of a section f over an open set that contains the centre of w at the point of X^an of w is the seminorm of the germ of f at the centre.'
+    - name: Singularity.AnPoint.value_map_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the paragraph after Proposition 7.1.5: the map of analytifications of a composite of morphisms agrees with the composite of the maps on the values of sections.'
+    - name: Singularity.AnPoint.toSeminorm_map_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.1.3(2) and the paragraph after Proposition 7.1.5: for a ring map from R to S, the seminorm on R of the image of a point of the analytification of Spec S is its seminorm composed with the ring map.'
+    - name: Singularity.BethPoint.isClosed_setOf_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(3): the set of points of X beth centred in an open set V is closed for the topology of ideal norms, since its complement is the set where the norm of the vanishing ideal of the complement of V is less than 1.'
+    - name: Singularity.BethPoint.affinePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(3): the point of the analytification of Spec of the sections over an affine open set V of a point of X beth centred in V, whose seminorm is f to the value of f at w.'
+    - name: Singularity.BethPoint.toSeminorm_affinePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(3): the seminorm of the point of the analytification of the affine open set V of w is the seminorm of w at the germs of sections over V.'
+    - name: Singularity.BethPoint.continuous_affinePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Propositions 7.1.3(4) and 7.3.4(3): the map from the points of X beth centred in an affine open set V to the analytification of Spec of the sections over V is continuous.'
+    - name: Singularity.BethPoint.toAnPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.1.2(2): for w centred in an affine open set V, the point of X^an of w is the image of its point of the analytification of V.'
+    - name: Singularity.BethPoint.continuous_toAnPoint_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(3): the map from X beth to X^an is continuous on the set of points centred in an affine open set.'
+    - name: Singularity.BethPoint.continuous_toAnPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.3.2 and Proposition 7.3.4: for a quasi-compact locally Noetherian scheme the map from X beth, with the topology of ideal norms, to X^an is continuous, so the topology of ideal norms is finer than the topology induced from X^an.'
+    - name: Singularity.BethTopologyEqInduced
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.3.4(2) in the form used in Theorem 7.4.1: for a separated quasi-compact locally Noetherian scheme the topology of ideal norms on X beth is the topology induced from X^an. The book proves it; the proof needs the surjectivity of the map from the tensor product of the sections over two affine open sets to the sections over their intersection, which is not formalized yet. The package does not prove it. This is a definition of a proposition.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
