@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.TaylorSheaf
+import Singularity.Control.ValueTransfer
 import Singularity.Reduction.Snc
 import Singularity.Scheme.BlowupProduct
 import Singularity.Surface.Blowup.UniversalGlue
@@ -102,7 +103,7 @@ theorem exists_isBlowup_sigma {σ : Type u} [Finite σ] {Y : σ → Scheme.{u}}
     (hsnc : ∀ i, IsSncDivisor (E i))
     (hπ : ∀ i, IsInvertibleInverseImage (h i) (π.comap (Sigma.ι Y i))) :
     ∃ (W' : Scheme.{u}) (b : W' ⟶ ∐ Y) (J : (∐ Y).IdealSheafData) (φ : ∀ i, W i ⟶ W'),
-      IsBlowup b J ∧ (J.support : Set (∐ Y)) ⊆ π.support ∧ IsRegularScheme W' ∧
+      IsBlowup b J ∧ (J.support : Set ↥(∐ Y)) ⊆ π.support ∧ IsRegularScheme W' ∧
       (∃ E' : W'.IdealSheafData, (E'.support : Set W') = b.base ⁻¹' π.support ∧
         IsSncDivisor E') ∧
       IsInvertibleInverseImage b π ∧ (∀ w : W', ∃ i v, φ i v = w) ∧
