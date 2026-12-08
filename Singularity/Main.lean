@@ -162,6 +162,7 @@ import Singularity.Flows.AdditiveSeriesDiscs
 import Singularity.Flows.Translation
 import Singularity.Flows.TranslationPBasis
 import Singularity.Flows.CorankOne
+import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.Questions
 import Singularity.Flows.Known
 import Singularity.Charts.Large
