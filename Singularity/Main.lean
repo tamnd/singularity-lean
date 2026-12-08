@@ -194,6 +194,7 @@ import Singularity.Flows.Divisorial
 import Singularity.Flows.ThickCompletion
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.ArtinSchreierRadius
+import Singularity.Flows.PBasis
 import Singularity.Flows.Additive
 import Singularity.Flows.AdditiveSeries
 import Singularity.Flows.AdditiveDiscs
