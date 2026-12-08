@@ -7,16 +7,19 @@ import Singularity.Flows.CorankOne
 /-!
 # The invariants of the corank one point
 
-This file proves the first half of Example 19.2.8 of Volume 10, the inclusions `Γ_v ⊆ G` and `κ_v ⊆ k` for the corank one point of `Singularity.Flows.CorankOne`.
+This file proves the part of Example 19.2.8 of Volume 10 on the value group and the residue field of the corank one point of `Singularity.Flows.CorankOne`: `Γ_v = G` and `κ_v ⊆ k`.
 
 Let `κ` be a field, `k` a subfield, `Ω = κ((x^ℝ))`, `ℓ_0 < ℓ_1 < ⋯` primes, `q_m = 1 - 1/ℓ_m` and `y = ∑_m x^{q_m}`. The field `K = k(x)(y)` embeds in `Ω`, and `v` is the valuation `-log|·|` restricted to `K`. Let
 `G = ∑_m (1/ℓ_m)ℤ ⊆ ℝ`
 (`Singularity.CorankOne.valueGroup`). The book argues that `K` lies in the Hahn field `k((x^G))`, whose value group is `G` and whose residue field is `k`. Here the series of `Ω` with exponents in `G` and coefficients in `k` form a subring `T` (`Singularity.CorankOne.hahnSubring`). It contains `k`, `x` and `y`, so its fraction field contains the image of `K`. A quotient `a/b` of nonzero elements of `T` has order `ord a - ord b ∈ G` and leading coefficient `lc a / lc b ∈ k`.
 
+For `G ⊆ Γ_v`, with `κ` algebraically closed and `ℓ_m ≠ 0` in `k`, we show `q_N ∈ Γ_v` by induction on `N`; then `1/ℓ_N = v(x) - q_N ∈ Γ_v`. Let `P` be the minimal polynomial of the partial sum `c_N` over `k(x)`. In `Ω` it splits, and `P(y) = lc(P) (y - c_N) ∏_α (y - α)` over its other roots `α`. Here `v(y - c_N) = q_N`, and each `v(y - α)` is some `q_m` with `m < N` (`Singularity.CorankOne.exists_sharp_witness`), in `Γ_v` by induction. Since `v(P(y))` and `v(lc(P))` lie in `Γ_v`, so does `q_N`.
+
 ## Main definitions
 
 * `Singularity.CorankOne.valueGroup`: the group `G = ∑_m (1/ℓ_m)ℤ`.
 * `Singularity.CorankOne.hahnSubring`: the subring of series with exponents in a subgroup `G` and coefficients in `k`.
+* `Singularity.CorankOne.values`: the value group `Γ_v`, as the group of orders of the nonzero elements of `K`.
 
 ## Main results
 
@@ -24,6 +27,9 @@ Let `κ` be a field, `k` a subfield, `Ω = κ((x^ℝ))`, `ℓ_0 < ℓ_1 < ⋯` p
 * `Singularity.CorankOne.order_mem_of_mem_closure`: an element of the fraction field of `T` has order in `G` and leading coefficient in `k`.
 * `Singularity.CorankOne.order_ev_mem`: Example 19.2.8, `Γ_v ⊆ G`.
 * `Singularity.CorankOne.leadingCoeff_ev_mem`: Example 19.2.8, the leading coefficient of every nonzero element of `K` lies in `k`, so `κ_v ⊆ k`.
+* `Singularity.CorankOne.prod_ne_zero_and_order_mem`: a finite product of nonzero series with orders in a subgroup `H` has order in `H`.
+* `Singularity.CorankOne.expo_mem_values`: Example 19.2.8, `q_N ∈ Γ_v`.
+* `Singularity.CorankOne.values_eq`: Example 19.2.8, `Γ_v = G`.
 -/
 
 open Polynomial HahnSeries
@@ -166,7 +172,7 @@ theorem ev_mem_closure (g : RatFunc (RatFunc k)) :
       (fun _ hP => eval₂_ne_zero hℓ hprime hP) g ∈
       Subfield.closure (hahnSubring κ k (valueGroup ℓ) : Set (HahnSeries ℝ κ)) := by
   refine map_mem_of_ratFunc _ (fun a => ?_) ?_ g
-  · rw [RatFunc.algebraMap_eq_C, ← RatFunc.algebraMap_C, RatFuncTranslation.ev_algebraMap, eval₂_C]
+  · rw [RatFuncTranslation.ev_algebraMap_self]
     refine map_mem_of_ratFunc _ (fun b => Subfield.subset_closure ?_) ?_ a
     · rw [embed_algebraMap]
       exact single_mem_hahnSubring (valueGroup ℓ).zero_mem b
@@ -189,6 +195,109 @@ theorem leadingCoeff_ev_mem {g : RatFunc (RatFunc k)} (hg : g ≠ 0) :
   (order_mem_of_mem_closure (ev_mem_closure hℓ hprime g) ((_root_.map_ne_zero _).2 hg)).2
 
 end Point
+
+section Values
+
+variable {κ : Type*} [Field κ]
+
+theorem order_mul_eq_add {a b : HahnSeries ℝ κ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    (a * b).order = a.order + b.order :=
+  order_mul_of_ne_zero (mul_ne_zero (leadingCoeff_ne_zero.2 ha) (leadingCoeff_ne_zero.2 hb))
+
+/-- A finite product of nonzero series with orders in a subgroup `H` is nonzero, with order in `H`. -/
+theorem prod_ne_zero_and_order_mem {H : AddSubgroup ℝ} {s : Multiset (HahnSeries ℝ κ)}
+    (hs : ∀ z ∈ s, z ≠ 0 ∧ z.order ∈ H) : s.prod ≠ 0 ∧ s.prod.order ∈ H := by
+  induction s using Multiset.induction_on with
+  | empty =>
+    rw [Multiset.prod_zero, order_one]
+    exact ⟨one_ne_zero, H.zero_mem⟩
+  | cons a s ih =>
+    obtain ⟨ha0, ha⟩ := hs a (Multiset.mem_cons_self a s)
+    obtain ⟨hs0, hs'⟩ := ih fun z hz => hs z (Multiset.mem_cons_of_mem hz)
+    rw [Multiset.prod_cons, order_mul_eq_add ha0 hs0]
+    exact ⟨mul_ne_zero ha0 hs0, H.add_mem ha hs'⟩
+
+variable {k : Type*} [Field k] [Algebra k κ] {ℓ : ℕ → ℕ} (hℓ : StrictMono ℓ)
+  (hprime : ∀ m, (ℓ m).Prime)
+
+variable (κ k) in
+/-- The value group `Γ_v` of the corank one point, as the group of orders `v(g)` of the nonzero `g ∈ K = k(x)(y)`. -/
+def values : AddSubgroup ℝ where
+  carrier := {r | ∃ g ≠ 0, (RatFuncTranslation.ev (embed (k := k) κ)
+    (tail κ (expo_strictMono hℓ hprime) 0) (fun _ hP => eval₂_ne_zero hℓ hprime hP) g).order = r}
+  zero_mem' := ⟨1, one_ne_zero, by rw [map_one, order_one]⟩
+  add_mem' := by
+    rintro _ _ ⟨g, hg, rfl⟩ ⟨h, hh, rfl⟩
+    exact ⟨g * h, mul_ne_zero hg hh, by
+      rw [map_mul, order_mul_eq_add ((_root_.map_ne_zero _).2 hg) ((_root_.map_ne_zero _).2 hh)]⟩
+  neg_mem' := by
+    rintro _ ⟨g, hg, rfl⟩
+    refine ⟨g⁻¹, inv_ne_zero hg, ?_⟩
+    have h0 := (_root_.map_ne_zero (RatFuncTranslation.ev (embed (k := k) κ)
+      (tail κ (expo_strictMono hℓ hprime) 0) fun _ hP => eval₂_ne_zero hℓ hprime hP)).2 hg
+    have h := order_mul_eq_add (inv_ne_zero h0) h0
+    rw [inv_mul_cancel₀ h0, order_one] at h
+    rw [map_inv₀]
+    linarith
+
+variable [IsAlgClosed κ] (hchar : ∀ m, (ℓ m : k) ≠ 0)
+include hchar
+
+/-- Example 19.2.8, the induction step of `G ⊆ Γ_v`: `q_N ∈ Γ_v`. Let `P` be the minimal polynomial of `c_N` over `k(x)`. Then `P(y) = lc(P) (y - c_N) ∏_α (y - α)` over the other roots `α`, with `v(y - c_N) = q_N` and each `v(y - α)` some `q_m` with `m < N`, which lies in `Γ_v` by induction. -/
+theorem expo_mem_values (N : ℕ) : expo ℓ N ∈ values κ k hℓ hprime := by
+  classical
+  refine Nat.strong_induction_on N fun N ih => ?_
+  set hq := expo_strictMono hℓ hprime
+  set e := RatFuncTranslation.ev (embed (k := k) κ) (tail κ hq 0) fun _ hP =>
+    eval₂_ne_zero hℓ hprime hP
+  obtain ⟨P, hP, hc, hfar⟩ := exists_sharp_witness (κ := κ) hℓ hprime hchar N
+  have hroots : (P.map (embed κ)).roots =
+      partialSum κ (expo ℓ) N ::ₘ (P.map (embed κ)).roots.erase (partialSum κ (expo ℓ) N) :=
+    (Multiset.cons_erase hc).symm
+  have hPy : e (algebraMap (RatFunc k)[X] _ P) = embed κ P.leadingCoeff * (tail κ hq N *
+      (Multiset.map (fun α => tail κ hq 0 - α)
+        ((P.map (embed κ)).roots.erase (partialSum κ (expo ℓ) N))).prod) := by
+    rw [RatFuncTranslation.ev_algebraMap, ← eval_map]
+    conv_lhs => rw [(IsAlgClosed.splits (P.map (embed κ))).eq_prod_roots, hroots]
+    simp only [eval_mul, eval_C, eval_multiset_prod, Multiset.map_cons, Multiset.prod_cons,
+      Multiset.map_map, Function.comp_def, eval_sub, eval_X,
+      Polynomial.leadingCoeff_map, tail_zero_sub_partialSum]
+  have hA0 : embed κ P.leadingCoeff ≠ 0 :=
+    (_root_.map_ne_zero _).2 (leadingCoeff_ne_zero.2 hP)
+  have hA : (embed κ P.leadingCoeff).order ∈ values κ k hℓ hprime :=
+    ⟨algebraMap (RatFunc k) _ P.leadingCoeff,
+      (_root_.map_ne_zero _).2 (leadingCoeff_ne_zero.2 hP),
+      by rw [RatFuncTranslation.ev_algebraMap_self]⟩
+  obtain ⟨hC0, hC⟩ := prod_ne_zero_and_order_mem (H := values κ k hℓ hprime)
+    (s := ((P.map (embed κ)).roots.erase (partialSum κ (expo ℓ) N)).map
+      fun α => tail κ hq 0 - α) fun z hz => by
+    obtain ⟨α, hα, rfl⟩ := Multiset.mem_map.1 hz
+    obtain ⟨m, hm, hme⟩ := hfar α hα
+    have hz0 : tail κ hq 0 - α ≠ 0 := fun h => by
+      rw [h, orderTop_zero] at hme
+      exact WithTop.top_ne_coe hme
+    rw [← order_eq_orderTop_of_ne_zero hz0, WithTop.coe_inj] at hme
+    exact ⟨hz0, hme ▸ ih m hm⟩
+  have hB0 := tail_ne_zero (κ := κ) hq N
+  have hPv : (e (algebraMap (RatFunc k)[X] _ P)).order ∈ values κ k hℓ hprime :=
+    ⟨_, RatFunc.algebraMap_ne_zero hP, rfl⟩
+  rw [hPy, order_mul_eq_add hA0 (mul_ne_zero hB0 hC0), order_mul_eq_add hB0 hC0, order_tail] at hPv
+  have := (values κ k hℓ hprime).sub_mem ((values κ k hℓ hprime).sub_mem hPv hA) hC
+  rwa [add_sub_cancel_left, add_sub_cancel_right] at this
+
+/-- Example 19.2.8, `Γ_v = G`: the value group of the corank one point is `G = ∑_m (1/ℓ_m)ℤ`. The inclusion `G ⊆ Γ_v` follows from `v(x) = 1` and `q_m ∈ Γ_v`, since `1/ℓ_m = 1 - q_m`. -/
+theorem values_eq : values κ k hℓ hprime = valueGroup ℓ := by
+  refine le_antisymm ?_ ((AddSubgroup.closure_le _).2 ?_)
+  · rintro _ ⟨g, hg, rfl⟩
+    exact order_ev_mem hℓ hprime hg
+  · rintro _ ⟨m, rfl⟩
+    have h1 : (1 : ℝ) ∈ values κ k hℓ hprime := ⟨algebraMap (RatFunc k) _ RatFunc.X,
+      (_root_.map_ne_zero _).2 RatFunc.X_ne_zero, by
+        rw [RatFuncTranslation.ev_algebraMap_self, embed_X, order_single one_ne_zero]⟩
+    have h := (values κ k hℓ hprime).sub_mem h1 (expo_mem_values hℓ hprime hchar m)
+    rwa [expo, sub_sub_cancel] at h
+
+end Values
 
 end CorankOne
 

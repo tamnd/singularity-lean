@@ -1642,7 +1642,7 @@ status:
     - name: Singularity.CorankOne.exists_sharp_witness
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: c_N is a root of a nonzero polynomial over k(x) whose other roots are farther from y than c_N, through the conjugates of x^(1/L).'
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 4: c_N is a root of a nonzero polynomial over k(x) whose other roots alpha have y - alpha of order q_m for some m < N, so they are farther from y than c_N, through the conjugates of x^(1/L).'
     - name: Singularity.CorankOne.exists_sharp
       kind: theorem
       status: proved
@@ -1707,6 +1707,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: every nonzero element of K = k(x)(y) has leading coefficient in k, so the residue field of the corank one point lies in k.'
+    - name: Singularity.CorankOne.order_mul_eq_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: in the Hahn field the order of a product of nonzero series is the sum of the orders.'
+    - name: Singularity.CorankOne.prod_ne_zero_and_order_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a finite product of nonzero series with orders in a subgroup H is nonzero with order in H.'
+    - name: Singularity.CorankOne.values
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the value group of the corank one point, the group of orders of the nonzero elements of K = k(x)(y).'
+    - name: Singularity.CorankOne.expo_mem_values
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: each q_m lies in the value group of the corank one point, by induction through the minimal polynomials of the partial sums c_N.'
+    - name: Singularity.CorankOne.values_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the value group of the corank one point is G, the sum of the groups (1/l_m)Z.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
