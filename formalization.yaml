@@ -64443,7 +64443,15 @@ status:
     - name: Singularity.exists_monomial_of_valuation_pow_eq
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 5 and 6 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2 and v(z1)^b = v(z2)^a, the Euclidean algorithm by monomial blowups gives a model B'' containing B whose local ring is regular with a regular system of parameters containing one element z such that each element of the set is a unit times a power of z. The algorithm runs until a = b, without assuming a and b coprime.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 5 and 6 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2 and v(z1)^b = v(z2)^a, the Euclidean algorithm by monomial blowups gives a model B'' containing B whose local ring is regular with a regular system of parameters containing one element z such that z1 and z2 are units times integer powers of z. The algorithm runs until a = b, without assuming a and b coprime. The elements of B'' have denominators in B that are units times powers of z, the bookkeeping of Step 8 of the proof of Proposition 22.3.4 (map node SG0V102208).'
+    - name: Singularity.unitsMulZPowers
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): the units of the local ring of B at the center of V times the integer powers of one element z, the monomials of a chart with one monomial coordinate. It is closed under inverses and grows with the model.'
+    - name: Singularity.HasDenominatorsIn
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 8 of its proof (map node SG0V102208): each element of a model E'' has a multiplier m in E and in a submonoid P with m c in E. Denominators compose along chains of models, as in Lemma 13.2.1(a).'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
