@@ -54,6 +54,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `lmInDim_two`: Proposition 22.3.4, `LM_2(Ω)` over perfect fields, from [Lip78], [CJS20, Theorem 0.3] and Theorem 13.4.5, given Theorem 13.4.3.
 * `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14, Statements `T_2` and `T_3` from Propositions 17.2.12 and 17.2.13 and the cited resolution theorems.
 * `resolvingChartsExist_of_trdeg_eq_one`, `statementO_one`, `statementX_one`: Corollary 22.3.5, `RC(l, U, ψ)` for states of transcendence degree one and Statements O and X in transcendence degree one over perfect fields.
+* `exists_hasLM_of_lmInDim`, `exists_hasLM_of_trdeg_le_one`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` from `LM_m(Ω)` through an isometric embedding into `Ω`, and Corollary 14.4.3 for fields outside `Ω` of transcendence degree at most one.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of the proof of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding into `Ω`.
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only.

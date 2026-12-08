@@ -65768,6 +65768,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 14.4.3 in Omega (map node SG0V10140G): LM_1(Omega) over a perfect field k. A function field in Omega of transcendence degree one has rational rank at least one, hence corank zero, and Theorem 13.4.5 (lm_of_corank_eq_zero) applies, given Theorem 13.4.3 (GeneralizedStability).'
+    - name: Singularity.Monomialization.exists_hasLM_of_lmInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Theorem 14.4.1, its last sentence (map node SG0V10140E): given Proposition 14.1.1(b) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, a function field K over a perfect field k with trdeg_k K <= n and a real absolute value trivial on k has LM, read through an isometric k-embedding into Omega whose image has LM (Proposition 13.1.10(b)). The image has LM by Proposition 13.1.9 (hasLM_of_trivial) if its absolute value is trivial, and otherwise it is a function field in Omega of transcendence degree between 1 and n.'
+    - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 14.4.3, its second sentence (map node SG0V10140G): over a perfect field k, a function field of transcendence degree at most one with a real absolute value trivial on k has LM, through an isometric embedding into Omega. This is the last sentence of Theorem 14.4.1 for n = 1 with LM_1(Omega) from lmInDim_one, given Proposition 14.1.1(b) (HasIsometricEmbeddings) and Theorem 13.4.3, and without A.7.1 or A.7.2.'
+    - name: Singularity.Monomialization.lmInDim_le_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, the remark after Corollary 22.3.5 (map node SG0V102209): LM_m(Omega) for m = 1 and m = 2 over a perfect field, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two).'
     - name: Singularity.Monomialization.hasLMAtAllEmbeddings_of_trdeg_le_two
       kind: theorem
       status: proved
@@ -65775,7 +65787,7 @@ status:
     - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 9 of its proof (map node SG0V102208): over a perfect field k, a function field K of transcendence degree at most two with a real absolute value trivial on k has LM, read through an isometric k-embedding into Omega whose image has LM (Proposition 13.1.10). The embedding is the named input HasIsometricEmbeddings (Proposition 13.1.10(a)); the image has LM by Proposition 20.4.5 for n = 2 (hasLMAtAllEmbeddings_of_trdeg_le_two), so by Proposition 20.4.2 if its absolute value is trivial and by Corollary 14.4.3 or Proposition 22.3.4 otherwise.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 9 of its proof (map node SG0V102208): over a perfect field k, a function field K of transcendence degree at most two with a real absolute value trivial on k has LM, read through an isometric k-embedding into Omega whose image has LM (Proposition 13.1.10). The embedding is the named input HasIsometricEmbeddings (Proposition 13.1.10(a)); this is the last sentence of Theorem 14.4.1 for n = 2 (exists_hasLM_of_lmInDim), with LM_1(Omega) and LM_2(Omega) from Corollary 14.4.3 and Proposition 22.3.4 (lmInDim_le_two).'
     - name: Singularity.Monomialization.lmInDim_le_three_of_statementOIn_two
       kind: theorem
       status: proved
