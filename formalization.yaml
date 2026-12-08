@@ -60104,6 +60104,34 @@ status:
       kind: statement
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 10.2.1 of the handbook, the abstract patching theorem. This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.abstractPatchingTheorem.'
+    - name: Singularity.Patching.PatchingSystem.plSubmodule
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: the functions on L_S defined by PL functions, as a Q-subspace of the real functions on L_S. The sum, the positive rational multiples, the negative and the zero come from the presentations of the lemma.'
+    - name: Singularity.Patching.PatchingSystem.max_mem_plSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: the maximum of two PL functions is a PL function, with the presentation max(alpha + beta'', alpha'' + beta) - (beta + beta'').'
+    - name: Singularity.Patching.PatchingSystem.min_mem_plSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: the minimum of two PL functions is a PL function, with the presentation -max(-psi, -psi'').'
+    - name: Singularity.Patching.PatchingSystem.const_mem_plSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: the rational constants are PL functions.'
+    - name: Singularity.Patching.PatchingSystem.continuous_of_mem_plSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: every PL function is continuous.'
+    - name: Singularity.Patching.PatchingSystem.visPL_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: a model sees the presentation of psi - psi'' exactly where it sees psi and psi''. With visPL_add, visPL_negate, visPL_smul and visPL_sup this is the visibility part of the lemma.'
+    - name: Singularity.Patching.PatchingSystem.visPL_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.1.5 of the handbook (node SG0V101005), the PL lattice: a model that sees psi and psi'' at a point sees the presentation of min(psi, psi'') there.'
     - name: Singularity.Patching.PatchingSystem.eq_empty_of_indepLevels_ge
       kind: theorem
       status: proved
