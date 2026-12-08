@@ -20,7 +20,8 @@ Theorem 15.4.5 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`
 * `exists_isSeparable_pow`: some `p`-power of an algebraic element is separable.
 * `absVal_pow_sub_pow`: `|x^q - y^q| = |x - y|^q` for `q` a power of the characteristic exponent.
 * `exists_decompositionField`: Steps 1 and 2 of the book's proof, the fixed field `E'` of the subgroup `H`.
-* `exists_isSeparable_near`: Step 3 of the book's proof, an element separable over `l` near an element separable over `l^h`, from `exists_monic_gaussNorm_sub_le` and `isSeparable_of_mem_adjoinOne`.
+* `exists_isRoot_near`: continuity of roots over a dense subfield, a root of a monic polynomial over `G` is near a root of a monic polynomial over `F` when `F` is dense in `G`.
+* `exists_isSeparable_near`: Step 3 of the book's proof, an element separable over `l` near an element separable over `l^h`, from `exists_isRoot_near` and `isSeparable_of_mem_adjoinOne`.
 * `exists_krasnerPair`: Theorem 15.4.5.
 
 ## The proof
@@ -150,6 +151,39 @@ theorem isSeparable_of_mem_adjoinOne {l : IntermediateField k (HahnSeries ℝ κ
   · rw [adjoinOne_eq_adjoin_restrictScalars]
     exact (IntermediateField.mem_restrictScalars k).2 hmemK
 
+/-- **Step 3 of the proof of Theorem 15.4.5**, the coefficients: let `F` and `G` be subfields of `Ω` such that every element of `G` is a limit of elements of `F`. Then a monic `f₀ ∈ G[Y]` is approximated within `ε > 0` in the Gauss norm by a monic `f ∈ F[Y]` of the same degree. The book uses it for `G = l^h` and `F = l`, by (H1). -/
+theorem exists_monic_gaussNorm_sub_le {F G : IntermediateField k (HahnSeries ℝ κ)}
+    (hG : ∀ z ∈ G, ∀ ε : ℝ≥0, 0 < ε → ∃ c ∈ F, absVal (z - c) < ε)
+    {f₀ : G[X]} (hf₀ : f₀.Monic) {ε : ℝ≥0} (hε : 0 < ε) :
+    ∃ f : F[X], f.Monic ∧ f.natDegree = f₀.natDegree ∧
+      gaussNorm absVal 1 (f₀.map (algebraMap G (HahnSeries ℝ κ)) -
+        f.map (algebraMap F (HahnSeries ℝ κ))) ≤ ε := by
+  classical
+  set n := f₀.natDegree
+  have hc : ∀ i, ∃ c ∈ F, absVal ((f₀.coeff i : HahnSeries ℝ κ) - c) < ε := fun i =>
+    hG _ (f₀.coeff i).2 ε hε
+  choose c hcl hc using hc
+  set g : F[X] := ∑ i ∈ Finset.range n, C (⟨c i, hcl i⟩ : F) * X ^ i
+  have hsum : ∀ j, g.coeff j = if j < n then ⟨c j, hcl j⟩ else 0 := fun j => by
+    simp only [g, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range]
+  have hdeg : g.degree < (n : WithBot ℕ) :=
+    (degree_lt_iff_coeff_zero _ _).2 fun m hm => by simp [hsum, not_lt.2 hm]
+  have hfm : (X ^ n + g).Monic := monic_X_pow_add hdeg
+  have hfn : (X ^ n + g).natDegree = n := by
+    rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
+  have hcoeff : ∀ j, (X ^ n + g).coeff j =
+      if j < n then ⟨c j, hcl j⟩ else if j = n then 1 else 0 := fun j => by
+    rw [coeff_add, coeff_X_pow, hsum]
+    split_ifs <;> first | omega | simp
+  refine ⟨X ^ n + g, hfm, hfn, Finset.sup_le fun j _ => ?_⟩
+  rw [one_pow, mul_one, coeff_sub, coeff_map, coeff_map, hcoeff j]
+  split_ifs with h1 h2
+  · exact (hc j).le
+  · rw [h2, hf₀.coeff_natDegree, map_one, map_one, sub_self, map_zero]
+    exact zero_le
+  · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero, map_zero, sub_self, map_zero]
+    exact zero_le
+
 variable [IsAlgClosed (HahnSeries ℝ κ)]
 
 /-- **Steps 1 and 2 of the proof of Theorem 15.4.5**, the fixed field `E'`: let `t ∈ Ω` be separable over `l^h` and `ρ > 0`. Let `M` be the splitting field in `Ω` of the minimal polynomial of `t` over `l^h`, and `E'` the fixed field of the subgroup of the `σ ∈ Gal(M/l^h)` with `|σ t - t| < ρ`. Then `l^h ⊆ E'`, every element of `E'` is separable over `l^h`, every conjugate `x` of `t` over `E'` has `|x - t| < ρ`, and for `a ∈ E'` and a conjugate `a' ≠ a` over `l^h` there is a conjugate `t'` of `t` with `|t' - t| ≥ ρ` and `|t'^m - a'^n| = |t^m - a^n|` for all `m, n`. -/
@@ -263,37 +297,29 @@ theorem exists_decompositionField (l : IntermediateField k (HahnSeries ℝ κ))
       rw [← hσ]
       exact this
 
-/-- **Step 3 of the proof of Theorem 15.4.5**, the coefficients: by (H1), a monic `f₀ ∈ l^h[Y]` is approximated within `ε > 0` in the Gauss norm by a monic `f ∈ l[Y]` of the same degree. -/
-theorem exists_monic_gaussNorm_sub_le (l : IntermediateField k (HahnSeries ℝ κ))
-    {f₀ : (henselizationIn l)[X]} (hf₀ : f₀.Monic) {ε : ℝ≥0} (hε : 0 < ε) :
-    ∃ f : l[X], f.Monic ∧ f.natDegree = f₀.natDegree ∧
-      gaussNorm absVal 1 (f₀.map (algebraMap (henselizationIn l) (HahnSeries ℝ κ)) -
-        f.map (algebraMap l (HahnSeries ℝ κ))) ≤ ε := by
-  classical
+/-- **Continuity of roots over a dense subfield**: let `F` and `G` be subfields of `Ω` such that every element of `G` is a limit of elements of `F`, let `f₀ ∈ G[Y]` be monic of positive degree with a root `α`, and let `γ > 0`. Then there are a monic `f ∈ F[Y]` of the same degree and a root `a` of `f` with `|a - α| < γ`. The coefficients of `f` are close to those of `f₀` (`exists_monic_gaussNorm_sub_le`), and (H9) moves `α` to a root of `f`. -/
+theorem exists_isRoot_near {F G : IntermediateField k (HahnSeries ℝ κ)}
+    (hG : ∀ z ∈ G, ∀ ε : ℝ≥0, 0 < ε → ∃ c ∈ F, absVal (z - c) < ε)
+    {f₀ : G[X]} (hf₀ : f₀.Monic) (hn : 0 < f₀.natDegree) {α : HahnSeries ℝ κ}
+    (hα : aeval α f₀ = 0) {γ : ℝ≥0} (hγ : 0 < γ) :
+    ∃ f : F[X], f.Monic ∧ f.natDegree = f₀.natDegree ∧
+      ∃ a : HahnSeries ℝ κ, aeval a f = 0 ∧ absVal (a - α) < γ := by
   set n := f₀.natDegree
-  have hc : ∀ i, ∃ c ∈ l, absVal ((f₀.coeff i : HahnSeries ℝ κ) - c) < ε := fun i =>
-    exists_absVal_sub_lt_of_mem_henselizationIn (f₀.coeff i).2 hε
-  choose c hcl hc using hc
-  set g : l[X] := ∑ i ∈ Finset.range n, C (⟨c i, hcl i⟩ : l) * X ^ i
-  have hsum : ∀ j, g.coeff j = if j < n then ⟨c j, hcl j⟩ else 0 := fun j => by
-    simp only [g, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range]
-  have hdeg : g.degree < (n : WithBot ℕ) :=
-    (degree_lt_iff_coeff_zero _ _).2 fun m hm => by simp [hsum, not_lt.2 hm]
-  have hfm : (X ^ n + g).Monic := monic_X_pow_add hdeg
-  have hfn : (X ^ n + g).natDegree = n := by
-    rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
-  have hcoeff : ∀ j, (X ^ n + g).coeff j =
-      if j < n then ⟨c j, hcl j⟩ else if j = n then 1 else 0 := fun j => by
-    rw [coeff_add, coeff_X_pow, hsum]
-    split_ifs <;> first | omega | simp
-  refine ⟨X ^ n + g, hfm, hfn, Finset.sup_le fun j _ => ?_⟩
-  rw [one_pow, mul_one, coeff_sub, coeff_map, coeff_map, hcoeff j]
-  split_ifs with h1 h2
-  · exact (hc j).le
-  · rw [h2, hf₀.coeff_natDegree, map_one, map_one, sub_self, map_zero]
-    exact zero_le
-  · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero, map_zero, sub_self, map_zero]
-    exact zero_le
+  obtain ⟨B, hB⟩ : ∃ B : ℝ≥0, B = max 1 (absVal α) ^ n := ⟨_, rfl⟩
+  have hB1 : 0 < B + 1 := add_pos_of_nonneg_of_pos zero_le one_pos
+  obtain ⟨f, hfm, hfn, hgauss⟩ :=
+    exists_monic_gaussNorm_sub_le hG hf₀ (div_pos (pow_pos hγ n) hB1 : 0 < γ ^ n / (B + 1))
+  obtain ⟨a, ha, hle⟩ := exists_isRoot_valuation_sub_pow_le
+    (absVal : Valuation (HahnSeries ℝ κ) ℝ≥0) (hf₀.map (algebraMap G (HahnSeries ℝ κ)))
+    (hfm.map (algebraMap F (HahnSeries ℝ κ)))
+    (by rw [natDegree_map, natDegree_map, hfn]) (by rw [natDegree_map, hfn]; exact hn.ne')
+    (IsAlgClosed.splits _) (by rwa [IsRoot, eval_map_algebraMap])
+  rw [natDegree_map, hfn, ← hB] at hle
+  refine ⟨f, hfm, hfn, a, by rwa [IsRoot, eval_map_algebraMap] at ha,
+    lt_of_pow_lt_pow_left₀ n zero_le (hle.trans_lt ?_)⟩
+  calc _ ≤ γ ^ n / (B + 1) * B := mul_le_mul_left hgauss B
+    _ = γ ^ n * B / (B + 1) := div_mul_eq_mul_div _ _ _
+    _ < γ ^ n := (div_lt_iff₀ hB1).2 (mul_lt_mul_of_pos_left (lt_add_one B) (pow_pos hγ n))
 
 /-- **Step 3 of the proof of Theorem 15.4.5**, the move to `l`: let `a₀ ∈ Ω` be separable over `l^h` and `γ > 0`. Then there is `a` separable over `l` with `|a - a₀| < γ`, with `l^h(a) = l^h(a₀)`, and with minimal polynomials of the same degree over `l` and over `l^h`. The element `a` is a root of a monic `f ∈ l[Y]` whose coefficients are close to those of the minimal polynomial of `a₀` over `l^h` (by (H1) and continuity of roots), and Krasner's lemma (H4) gives `a₀ ∈ l^h(a)`. -/
 theorem exists_isSeparable_near (l : IntermediateField k (HahnSeries ℝ κ)) {a₀ : HahnSeries ℝ κ}
@@ -321,24 +347,10 @@ theorem exists_isSeparable_near (l : IntermediateField k (HahnSeries ℝ κ)) {a
     · exact hγ
     · obtain ⟨b, hb, rfl⟩ := Finset.mem_image.1 hx
       exact (Valuation.pos_iff _).2 (sub_ne_zero.2 (Finset.ne_of_mem_erase hb).symm)
-  -- The coefficients of `f₀` are approximated by those of `f ∈ l[Y]`, within `ε`.
-  obtain ⟨B, hB⟩ : ∃ B : ℝ≥0, B = max 1 (absVal a₀) ^ n := ⟨_, rfl⟩
-  have hB1 : 0 < B + 1 := add_pos_of_nonneg_of_pos zero_le one_pos
-  obtain ⟨f, hfm, hfn, hgauss⟩ :=
-    exists_monic_gaussNorm_sub_le l hf₀ (div_pos (pow_pos hγ' n) hB1 : 0 < γ' ^ n / (B + 1))
-  -- Continuity of roots gives a root `a` of `f` close to `a₀`.
-  obtain ⟨a, ha, hle⟩ := exists_isRoot_valuation_sub_pow_le
-    (absVal : Valuation (HahnSeries ℝ κ) ℝ≥0) (hf₀.map (algebraMap K (HahnSeries ℝ κ)))
-    (hfm.map (algebraMap l (HahnSeries ℝ κ)))
-    (by rw [natDegree_map, natDegree_map, hfn]) (by rw [natDegree_map, hfn]; exact hn.ne')
-    (IsAlgClosed.splits _) (by rw [IsRoot, eval_map_algebraMap, minpoly.aeval])
-  rw [natDegree_map, hfn, ← hB] at hle
-  have hlt : absVal (a - a₀) < γ' := by
-    refine lt_of_pow_lt_pow_left₀ n zero_le (hle.trans_lt ?_)
-    calc _ ≤ γ' ^ n / (B + 1) * B := mul_le_mul_left hgauss B
-      _ = γ' ^ n * B / (B + 1) := div_mul_eq_mul_div _ _ _
-      _ < γ' ^ n := (div_lt_iff₀ hB1).2 (mul_lt_mul_of_pos_left (lt_add_one B) (pow_pos hγ' n))
-  have haf : aeval a f = 0 := by rwa [IsRoot, eval_map_algebraMap] at ha
+  -- A root `a` of a monic `f ∈ l[Y]` is within `γ'` of `a₀`, by (H1) and continuity of roots.
+  obtain ⟨f, hfm, hfn, a, haf, hlt⟩ := exists_isRoot_near
+    (fun z hz ε hε => exists_absVal_sub_lt_of_mem_henselizationIn hz hε) hf₀ hn
+    (minpoly.aeval K a₀) hγ'
   -- Krasner's lemma over `l^h(a)` gives `a₀ ∈ l^h(a)`.
   have hH : IsHenselianIn absVal (adjoinOne K a) := by
     rw [← henselizationIn_adjoinOne (⟨f, hfm.ne_zero, haf⟩ : IsAlgebraic l a)]
