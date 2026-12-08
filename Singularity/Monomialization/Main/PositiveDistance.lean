@@ -15,15 +15,17 @@ Theorem 17.1.6 of Volume 10 of the handbook, with Lemma 17.1.2, in one big field
 
 ## Main results
 
+* `absVal_partialDerivative_le`: Theorem 17.1.6 for one coordinate, with the book's constant `B_i`.
+* `exists_bound_partialDerivative`: Theorem 17.1.6 for one coordinate, for some constant.
 * `hasBoundedDerivations_of_coordinateDistance_pos`: Theorem 17.1.6 with Lemma 17.1.2.
 
 ## The proof
 
-The proof is the book's. Fix `x` in the separating transcendence basis `s` with `ϱ = dist(x, C) > 0`, where `C` is the algebraic closure of `M = k(s ∖ {x})` in `Ω`, and let `F = M(x) = k(s)`. By Lemma 17.1.2 it is enough to bound `∂_x`.
+The proof is the book's. Fix `x` in the separating transcendence basis `s` with `ϱ = dist(x, C) > 0`, where `C` is the algebraic closure of `M = k(s ∖ {x})` in `Ω`, let `F = k(s)`, which lies in `M(x)`, and write `L = F(g)` with `g ∈ L`. By Lemma 17.1.2 it is enough to bound `∂_x`.
 
-1. On `F` the derivation `∂_x` vanishes on `M` and maps `x` to `1`, so `|∂_x f| ≤ ϱ⁻¹ |f|` by Lemma 17.1.4.
+1. On `M(x)` the derivation `∂_x` vanishes on `M` and maps `x` to `1`, so `|∂_x f| ≤ ϱ⁻¹ |f|` by Lemma 17.1.4, in particular for `f ∈ F`.
 2. The henselization `F^h` lies in the closure of `F` by (H1), so `∂_x` extends to `F^h` with the same bound (Step 2, `exists_derivation_extension_of_approx`).
-3. `L` is finite and separable over `F`, so `L ⊆ F(g)` for a primitive element `g`, and `g` is separable over `F^h`. By (D1) the derivation extends to `F^h(g)`, and Lemma 17.1.5, with the conjugate invariance (H3) over `F^h`, bounds it there.
+3. `g` is separable over `F`, so over `F^h`. By (D1) the derivation extends to `F^h(g)`, and Lemma 17.1.5, with the conjugate invariance (H3) over `F^h`, bounds it there by the book's `B_i = K max(ϱ⁻¹ max_{j < d} |g|^j, max_{1 ≤ j < d} |g|^{j-1} |∂_x g|)`.
 4. A derivation of `L` is determined by its values on `F`, since `L` is separable over `F`, so the derivation of Step 3 restricts to `∂_x` on `L`.
 -/
 
@@ -126,10 +128,10 @@ theorem derivation_eq_of_isSeparable {F L : IntermediateField k (HahnSeries ℝ 
     rw [← hev, h0]
     rfl
 
-/-- The primitive element in Step 3 of Theorem 17.1.6: a finitely generated field `L` in `Ω` whose elements are separable over a subfield `F` lies in `F(g)` for some `g` separable over `F`. -/
-theorem exists_isSeparable_le_adjoin {F L : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG)
-    (hsep : ∀ z ∈ L, IsSeparable F z) : ∃ g : HahnSeries ℝ κ,
-      IsSeparable F g ∧ L ≤ (IntermediateField.adjoin F {g}).restrictScalars k := by
+/-- The primitive element of Theorem 17.1.6: a finitely generated field `L` in `Ω` containing a subfield `F`, with every element of `L` separable over `F`, is `F(g)` for some `g ∈ L`. -/
+theorem exists_le_adjoin_simple {F L : IntermediateField k (HahnSeries ℝ κ)} (hFL : F ≤ L)
+    (hL : L.FG) (hsep : ∀ z ∈ L, IsSeparable F z) :
+    ∃ g : L, L ≤ (IntermediateField.adjoin F {(g : HahnSeries ℝ κ)}).restrictScalars k := by
   obtain ⟨t, ht⟩ := hL
   let L₁ := IntermediateField.adjoin F (t : Set (HahnSeries ℝ κ))
   have htL : ∀ z ∈ (t : Set (HahnSeries ℝ κ)), z ∈ L := fun z hz =>
@@ -140,16 +142,23 @@ theorem exists_isSeparable_le_adjoin {F L : IntermediateField k (HahnSeries ℝ 
     (IntermediateField.isSeparable_adjoin_iff_isSeparable F (HahnSeries ℝ κ)).2 fun z hz =>
       hsep z (htL z hz)
   obtain ⟨α, hα⟩ := Field.exists_primitive_element F L₁
-  refine ⟨α, isSeparable_of_comp (algebraMap L₁ (HahnSeries ℝ κ)) (RingHom.id F)
-    (RingHom.ext fun _ => rfl) (Algebra.IsSeparable.isSeparable F α), ?_⟩
-  rw [← ht]
-  refine IntermediateField.adjoin_le_iff.2 fun z hz => ?_
-  have h1 : (⟨z, IntermediateField.subset_adjoin F _ hz⟩ : L₁) ∈ IntermediateField.adjoin F {α} :=
-    hα ▸ IntermediateField.mem_top
-  have h2 : z ∈ IntermediateField.lift (IntermediateField.adjoin F {α}) :=
-    (IntermediateField.mem_map _).2 ⟨_, h1, rfl⟩
-  rw [IntermediateField.lift_adjoin_simple] at h2
-  exact h2
+  have hL₁ : L₁.restrictScalars k ≤ L := by
+    rw [IntermediateField.restrictScalars_adjoin]
+    exact IntermediateField.adjoin_le_iff.2 (Set.union_subset (fun c hc => hFL hc) htL)
+  have key : IntermediateField.adjoin k (t : Set (HahnSeries ℝ κ)) ≤
+      (IntermediateField.adjoin F {(α : HahnSeries ℝ κ)}).restrictScalars k := by
+    refine IntermediateField.adjoin_le_iff.2 fun z hz => ?_
+    have h1 : (⟨z, IntermediateField.subset_adjoin F _ hz⟩ : L₁) ∈
+        IntermediateField.adjoin F {α} :=
+      hα ▸ IntermediateField.mem_top
+    have h2 : z ∈ IntermediateField.lift (IntermediateField.adjoin F {α}) :=
+      (IntermediateField.mem_map _).2 ⟨_, h1, rfl⟩
+    rw [IntermediateField.lift_adjoin_simple] at h2
+    exact h2
+  refine ⟨⟨α, hL₁ (show (α : HahnSeries ℝ κ) ∈ L₁.restrictScalars k from α.2)⟩,
+    fun z hz => ?_⟩
+  rw [← ht] at hz
+  exact key hz
 
 /-- In `E₁(g)`, for `g` separable over a field `E₁` in `Ω`, every element is `P(g)` for a polynomial `P` over `E₁` of degree less than that of the minimal polynomial of `g`. -/
 theorem exists_aeval_eq_of_mem_adjoin_simple (E₁ : IntermediateField k (HahnSeries ℝ κ))
@@ -179,54 +188,6 @@ theorem exists_derivation_adjoin_simple (E₁ : IntermediateField k (HahnSeries 
            map_smul' := fun c a => D'.map_smul c ⟨a, a.2⟩
            map_one_eq_zero' := D'.map_one_eq_zero
            leibniz' := fun a b => D'.leibniz ⟨a, a.2⟩ ⟨b, b.2⟩ }, hD'⟩
-
-/-- Step 3 of Theorem 17.1.6, with Lemma 17.1.5: a bounded derivation of a field `E₁` in `Ω` extends to a bounded derivation of `E₁(g)`, for `g` separable over `E₁` whose conjugates over `E₁` all have the absolute values of `g` (the conjugate invariance (H3) when `E₁` is a henselization). -/
-theorem exists_bounded_derivation_adjoin_simple [IsAlgClosed (HahnSeries ℝ κ)]
-    (E₁ : IntermediateField k (HahnSeries ℝ κ)) {g : HahnSeries ℝ κ} (hg : IsSeparable E₁ g)
-    (hconj : ∀ g' : HahnSeries ℝ κ, IsConjRoot E₁ g g' → ∀ P : E₁[X],
-      absVal (aeval g' P) = absVal (aeval g P))
-    (D : Derivation k E₁ (HahnSeries ℝ κ)) {B : ℝ≥0}
-    (hB : ∀ c : E₁, absVal (D c) ≤ B * absVal (c : HahnSeries ℝ κ)) :
-    ∃ D' : Derivation k ((IntermediateField.adjoin E₁ {g}).restrictScalars k) (HahnSeries ℝ κ),
-      (∀ c : E₁, D' ⟨c, IntermediateField.algebraMap_mem _ c⟩ = D c) ∧
-        ∃ B' : ℝ≥0, ∀ z, absVal (D' z) ≤ B' * absVal (z : HahnSeries ℝ κ) := by
-  obtain ⟨D', hD'⟩ := exists_derivation_adjoin_simple E₁ hg D
-  obtain ⟨K, -, hK⟩ := exists_coeff_bound hg hconj
-  have hFE : E₁ ≤ (IntermediateField.adjoin E₁ {g}).restrictScalars k := fun c hc =>
-    IntermediateField.algebraMap_mem _ (⟨c, hc⟩ : E₁)
-  have hB' : ∀ c : E₁, absVal (D' (IntermediateField.inclusion hFE c)) ≤
-      B * absVal (c : HahnSeries ℝ κ) := fun c => by
-    rw [show D' (IntermediateField.inclusion hFE c) = D c from hD' c]
-    exact hB c
-  exact ⟨D', hD', _, absVal_derivation_le_of_coeff_bound hFE
-    (IntermediateField.mem_adjoin_simple_self E₁ g) hK
-    (exists_aeval_eq_of_mem_adjoin_simple E₁ hg.isIntegral) D' hB'⟩
-
-/-- Steps 2 to 4 of Theorem 17.1.6: a derivation of a finitely generated field `L` in `Ω` is bounded as soon as it is bounded on a subfield `F` over which every element of `L` is separable. -/
-theorem exists_bound_of_bound_on_subfield [IsAlgClosed (HahnSeries ℝ κ)]
-    {F L : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG) (hFL : F ≤ L)
-    (hsep : ∀ z ∈ L, IsSeparable F z) (D : Derivation k L (HahnSeries ℝ κ)) {B : ℝ≥0}
-    (hB : ∀ f : F, absVal (D (IntermediateField.inclusion hFL f)) ≤
-      B * absVal (f : HahnSeries ℝ κ)) :
-    ∃ B' : ℝ≥0, ∀ z : L, absVal (D z) ≤ B' * absVal (z : HahnSeries ℝ κ) := by
-  obtain ⟨D₂, hD₂, hB₂⟩ := exists_derivation_extension_of_approx (D := restrictDerivation hFL D)
-    (le_henselizationIn F) (fun e he ε hε => by
-      obtain ⟨c, hc, h⟩ := exists_absVal_sub_lt_of_mem_henselizationIn he hε
-      exact ⟨⟨c, hc⟩, h⟩) hB
-  obtain ⟨g, hgF, hLg⟩ := exists_isSeparable_le_adjoin hL hsep
-  have hgsep : IsSeparable (henselizationIn F) g := isSeparable_of_comp (RingHom.id _)
-    (IntermediateField.inclusion (le_henselizationIn F)).toRingHom (RingHom.ext fun _ => rfl) hgF
-  obtain ⟨D₃, hD₃, B', hB'⟩ := exists_bounded_derivation_adjoin_simple _ hgsep
-    (fun _ h P => absVal_aeval_eq_of_isConjRoot_henselizationIn F hgsep h P) D₂ hB₂
-  have hLE : L ≤ (IntermediateField.adjoin (henselizationIn F) {g}).restrictScalars k := by
-    refine hLg.trans ?_
-    rw [IntermediateField.restrictScalars_adjoin, IntermediateField.restrictScalars_adjoin]
-    exact IntermediateField.adjoin.mono k _ _
-      (Set.union_subset_union_left _ (SetLike.coe_subset_coe.2 (le_henselizationIn F)))
-  have hD : ∀ z : L, restrictDerivation hLE D₃ z = D z :=
-    derivation_eq_of_isSeparable hFL hsep _ _ fun c =>
-      (hD₃ (IntermediateField.inclusion (le_henselizationIn F) c)).trans (hD₂ c)
-  exact ⟨B', fun z => hD z ▸ hB' _⟩
 
 /-- The algebraic closure in `Ω` of a field `M` in `Ω`, as a field over `k`, is algebraically closed. -/
 theorem isAlgClosed_algebraicClosure [IsAlgClosed (HahnSeries ℝ κ)]
@@ -279,49 +240,124 @@ theorem isSeparable_of_subset {L F : IntermediateField k (HahnSeries ℝ κ)} {s
   have h3 := isSeparable_of_comp L.val.toRingHom ψ h2 h1
   exact h3
 
-/-- Theorem 17.1.6 for one coordinate: if the coordinate distance `ϱ = dist(x, C)` of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is positive, then the derivation `∂_x` of `L` is bounded. -/
-theorem exists_bound_partialDerivative [IsAlgClosed (HahnSeries ℝ κ)]
-    {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L) {s : Finset L}
-    (hs : IsSeparatingBasisIn L s) (x : s) (hx : 0 < coordinateDistance s x) :
-    ∃ B : ℝ≥0, ∀ g : L,
-      absVal (partialDerivative hs x g : HahnSeries ℝ κ) ≤ B * absVal (g : HahnSeries ℝ κ) := by
+/-- **Theorem 17.1.6** for one coordinate, with the book's constant `B_i`. Let `s` be a separating transcendence basis of a field `L` in `Ω`, let `x ∈ s` have coordinate distance `ϱ > 0`, let `F = k(s)` and write `L = F(g)` with `g ∈ L`. Let `d` be the degree of `g` over `F^h` and `K` a constant with `|P_j| ≤ K |P(g)|` for every `P ∈ F^h[X]` of degree less than `d` (Lemma 17.1.5, `exists_coeff_bound`). Then `|∂_x z| ≤ B |z|` for `z ∈ L`, with `B = K max(ϱ⁻¹ max_{0 ≤ j < d} |g|^j, max_{1 ≤ j < d} |g|^{j-1} |∂_x g|)`. -/
+theorem absVal_partialDerivative_le [IsAlgClosed (HahnSeries ℝ κ)]
+    {L : IntermediateField k (HahnSeries ℝ κ)} {s : Finset L} (hs : IsSeparatingBasisIn L s)
+    (x : s) (hx : 0 < coordinateDistance s x) {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hF : F = IntermediateField.adjoin k (((↑) : L → HahnSeries ℝ κ) '' (s : Set L))) {g : L}
+    (hLg : L ≤ (IntermediateField.adjoin F {(g : HahnSeries ℝ κ)}).restrictScalars k) {d : ℕ}
+    (hd : d = (minpoly (henselizationIn F) (g : HahnSeries ℝ κ)).natDegree) {K : ℝ≥0}
+    (hK : ∀ P : (henselizationIn F)[X], P.natDegree < d → ∀ j : ℕ,
+      absVal ((P.coeff j : henselizationIn F) : HahnSeries ℝ κ) ≤
+        K * absVal (aeval (g : HahnSeries ℝ κ) P))
+    (z : L) : absVal (partialDerivative hs x z : HahnSeries ℝ κ) ≤
+      K * max ((coordinateDistance s x)⁻¹ *
+          (Finset.range d).sup fun j => absVal (g : HahnSeries ℝ κ) ^ j)
+        ((Finset.Ico 1 d).sup fun j => absVal (g : HahnSeries ℝ κ) ^ (j - 1) *
+          absVal (partialDerivative hs x g : HahnSeries ℝ κ)) *
+        absVal (z : HahnSeries ℝ κ) := by
   classical
-  -- The fields `M = k(s ∖ {x})` and `F = M(x) = k(s)`.
+  subst hd
+  -- The fields `M = k(s ∖ {x})` and `M(x)`, which contains `F = k(s)`.
   let T : HahnSeries ℝ κ := ((x : L) : HahnSeries ℝ κ)
   let S : Set L := (s : Set L) \ {(x : L)}
   let M : IntermediateField k (HahnSeries ℝ κ) :=
     IntermediateField.adjoin k (((↑) : L → HahnSeries ℝ κ) '' S)
   have hML : M ≤ L := IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨y, -, rfl⟩; exact y.2)
-  have hFL : adjoinOne M T ≤ L := adjoinOne_le hML (x : L).2
+  have hTL : adjoinOne M T ≤ L := adjoinOne_le hML (x : L).2
   have hM' : M ≤ (IntermediateField.adjoin k S).map L.val :=
     (IntermediateField.adjoin_map k S L.val).symm.le
-  have hsF : ∀ y ∈ (s : Set L), (y : HahnSeries ℝ κ) ∈ adjoinOne M T := fun y hy => by
+  have hsT : ∀ y ∈ (s : Set L), (y : HahnSeries ℝ κ) ∈ adjoinOne M T := fun y hy => by
     by_cases hyx : y = x
     · rw [hyx]
       exact mem_adjoinOne_self
     · exact le_adjoinOne M T (IntermediateField.subset_adjoin k _ ⟨y, ⟨hy, hyx⟩, rfl⟩)
-  -- Step 1: `∂_x` vanishes on `M` and maps `x` to `1`.
+  have hFT : F ≤ adjoinOne M T := by
+    rw [hF]
+    exact IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨y, hy, rfl⟩; exact hsT y hy)
+  have hFL : F ≤ L := hFT.trans hTL
+  have : Algebra.IsSeparable (IntermediateField.adjoin k (s : Set L)) L := hs.2
+  have hsep : ∀ z ∈ L, IsSeparable F z := isSeparable_of_subset (s := (s : Set L)) fun y hy => by
+    rw [hF]
+    exact IntermediateField.subset_adjoin k _ ⟨y, hy, rfl⟩
+  -- Step 1: `∂_x` vanishes on `M` and maps `x` to `1`, so it is bounded by `ϱ⁻¹` on `M(x)`.
   let D₀ : Derivation k L (HahnSeries ℝ κ) :=
     (Algebra.linearMap L (HahnSeries ℝ κ)).compDer (partialDerivative hs x)
-  have hD₀M : ∀ c : M, D₀ (IntermediateField.inclusion ((le_adjoinOne M T).trans hFL) c) = 0 := by
+  have hD₀M : ∀ c : M, D₀ (IntermediateField.inclusion ((le_adjoinOne M T).trans hTL) c) = 0 := by
     intro c
     obtain ⟨y, hy, hyc⟩ := (IntermediateField.mem_map _).1 (hM' c.2)
     have hy0 : partialDerivative hs x y = 0 := by
       refine derivation_eq_zero_of_mem_adjoin _ (fun z hz => ?_) hy
       have hne : (⟨z, hz.1⟩ : s) ≠ x := fun h' => hz.2 (congrArg Subtype.val h')
       simpa [hne] using partialDerivative_apply hs x ⟨z, hz.1⟩
-    have hyc' : IntermediateField.inclusion ((le_adjoinOne M T).trans hFL) c = y :=
+    have hyc' : IntermediateField.inclusion ((le_adjoinOne M T).trans hTL) c = y :=
       Subtype.ext hyc.symm
     show algebraMap L (HahnSeries ℝ κ) (partialDerivative hs x _) = 0
     rw [hyc', hy0, map_zero]
-  have hD₀T : D₀ ⟨T, hFL mem_adjoinOne_self⟩ = 1 := by
+  have hD₀T : D₀ ⟨T, hTL mem_adjoinOne_self⟩ = 1 := by
     show algebraMap L (HahnSeries ℝ κ) (partialDerivative hs x x) = 1
     rw [partialDerivative_apply]
     simp
-  -- Steps 2 to 4, with `L` separable over `k(s) ⊆ F`.
+  have hB₁ : ∀ f : F, absVal (restrictDerivation hFL D₀ f) ≤
+      (coordinateDistance s x)⁻¹ * absVal (f : HahnSeries ℝ κ) := fun f =>
+    absVal_derivation_le_of_distance_pos hTL hx D₀ hD₀M hD₀T (IntermediateField.inclusion hFT f)
+  -- Step 2: the extension to `F^h`, with the same bound.
+  obtain ⟨D₂, hD₂, hB₂⟩ := exists_derivation_extension_of_approx (le_henselizationIn F)
+    (fun e he ε hε => by
+      obtain ⟨c, hc, h⟩ := exists_absVal_sub_lt_of_mem_henselizationIn he hε
+      exact ⟨⟨c, hc⟩, h⟩) hB₁
+  -- Step 3: the extension to `F^h(g)`, bounded by Lemma 17.1.5.
+  have hgsep : IsSeparable (henselizationIn F) (g : HahnSeries ℝ κ) := isSeparable_of_comp
+    (RingHom.id _) (IntermediateField.inclusion (le_henselizationIn F)).toRingHom
+    (RingHom.ext fun _ => rfl) (hsep g g.2)
+  obtain ⟨D₃, hD₃⟩ := exists_derivation_adjoin_simple _ hgsep D₂
+  have hFE : henselizationIn F ≤
+      (IntermediateField.adjoin (henselizationIn F) {(g : HahnSeries ℝ κ)}).restrictScalars k :=
+    fun c hc => IntermediateField.algebraMap_mem _ (⟨c, hc⟩ : henselizationIn F)
+  have hB₃ : ∀ c : henselizationIn F, absVal (D₃ (IntermediateField.inclusion hFE c)) ≤
+      (coordinateDistance s x)⁻¹ * absVal (c : HahnSeries ℝ κ) := fun c => by
+    rw [show D₃ (IntermediateField.inclusion hFE c) = D₂ c from hD₃ c]
+    exact hB₂ c
+  have h3 := absVal_derivation_le_of_coeff_bound hFE
+    (IntermediateField.mem_adjoin_simple_self _ (g : HahnSeries ℝ κ)) hK
+    (exists_aeval_eq_of_mem_adjoin_simple _ hgsep.isIntegral) D₃ hB₃
+  -- Step 4: on `L` the derivation of Step 3 is `∂_x`.
+  have hLE : L ≤
+      (IntermediateField.adjoin (henselizationIn F) {(g : HahnSeries ℝ κ)}).restrictScalars k := by
+    refine hLg.trans ?_
+    rw [IntermediateField.restrictScalars_adjoin, IntermediateField.restrictScalars_adjoin]
+    exact IntermediateField.adjoin.mono k _ _
+      (Set.union_subset_union_left _ (SetLike.coe_subset_coe.2 (le_henselizationIn F)))
+  have hD : ∀ z : L, restrictDerivation hLE D₃ z = D₀ z :=
+    derivation_eq_of_isSeparable hFL hsep _ _ fun c =>
+      (hD₃ (IntermediateField.inclusion (le_henselizationIn F) c)).trans (hD₂ c)
+  have hz : D₃ (IntermediateField.inclusion hLE z) = (partialDerivative hs x z : HahnSeries ℝ κ) :=
+    hD z
+  have hg : D₃ ⟨g, IntermediateField.mem_adjoin_simple_self _ (g : HahnSeries ℝ κ)⟩ =
+      (partialDerivative hs x g : HahnSeries ℝ κ) :=
+    hD g
+  rw [← hz, ← hg]
+  exact h3 _
+
+/-- Theorem 17.1.6 for one coordinate: if the coordinate distance `ϱ = dist(x, C)` of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is positive, then the derivation `∂_x` of `L` is bounded. The bound is `absVal_partialDerivative_le`, with `g` a primitive element and `K` from Lemma 17.1.5 and (H3). -/
+theorem exists_bound_partialDerivative [IsAlgClosed (HahnSeries ℝ κ)]
+    {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L) {s : Finset L}
+    (hs : IsSeparatingBasisIn L s) (x : s) (hx : 0 < coordinateDistance s x) :
+    ∃ B : ℝ≥0, ∀ g : L,
+      absVal (partialDerivative hs x g : HahnSeries ℝ κ) ≤ B * absVal (g : HahnSeries ℝ κ) := by
+  set F : IntermediateField k (HahnSeries ℝ κ) :=
+    IntermediateField.adjoin k (((↑) : L → HahnSeries ℝ κ) '' (s : Set L))
+  have hFL : F ≤ L := IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨y, -, rfl⟩; exact y.2)
   have : Algebra.IsSeparable (IntermediateField.adjoin k (s : Set L)) L := hs.2
-  exact exists_bound_of_bound_on_subfield hL.1 hFL (isSeparable_of_subset hsF) D₀
-    (absVal_derivation_le_of_distance_pos hFL hx D₀ hD₀M hD₀T)
+  have hsep : ∀ z ∈ L, IsSeparable F z := isSeparable_of_subset (s := (s : Set L)) fun y hy =>
+    IntermediateField.subset_adjoin k _ ⟨y, hy, rfl⟩
+  obtain ⟨g, hLg⟩ := exists_le_adjoin_simple hFL hL.1 hsep
+  have hgsep : IsSeparable (henselizationIn F) (g : HahnSeries ℝ κ) := isSeparable_of_comp
+    (RingHom.id _) (IntermediateField.inclusion (le_henselizationIn F)).toRingHom
+    (RingHom.ext fun _ => rfl) (hsep g g.2)
+  obtain ⟨K, -, hK⟩ := exists_coeff_bound hgsep
+    (fun _ h P => absVal_aeval_eq_of_isConjRoot_henselizationIn F hgsep h P)
+  exact ⟨_, absVal_partialDerivative_le hs x hx rfl hLg rfl hK⟩
 
 /-- **Theorem 17.1.6** with Lemma 17.1.2, positive distances give bounded derivations, in the big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis whose coordinate distances are all positive, then `L` has bounded derivations. -/
 theorem hasBoundedDerivations_of_coordinateDistance_pos [IsAlgClosed (HahnSeries ℝ κ)]
