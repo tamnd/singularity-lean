@@ -1459,6 +1459,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(b), shift invariance: if |e_i| <= c_i for all i, then the Gauss norms at radii c of P(Y + e) and P agree.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a Gauss element of radius c over L is a Gauss element of radius |b|.'
+    - name: Singularity.Charts.IsGaussTuple.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a Gauss element of positive radius is not 0.'
+    - name: Singularity.Charts.IsGaussTuple.trdeg_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a): for a Gauss element b of radius c > 0 over L, trdeg_k L(b) = trdeg_k L + 1.'
+    - name: Singularity.Charts.IsGaussTuple.ratRank_residueTrdeg_adjoinOne_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a), first case: if no positive power of c is an absolute value of L, then rr(L(b)) = rr(L) + 1 and s(L(b)) = s(L).'
+    - name: Singularity.Charts.IsGaussTuple.ratRank_residueTrdeg_adjoinOne_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a), second case: if some positive power of c is an absolute value of L, then rr(L(b)) = rr(L) and s(L(b)) = s(L) + 1.'
+    - name: Singularity.Charts.IsGaussTuple.corank_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a): for L finitely generated over k, cork(L(b)) = cork(L).'
+    - name: Singularity.Charts.finSuccEquiv_rename_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, finSuccEquiv sends a polynomial in the last n of n + 1 variables to a constant polynomial (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.aeval_eq_sum_finSuccEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, P(T) is the sum over m of F_m(T_1, ..., T_n) T_0^m, for the coefficients F_m of P in Y_0 (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.aeval_mem_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, if K0 is contained in K and every T_i lies in K, then F(T) lies in K for every polynomial F over K0.'
+    - name: Singularity.Charts.aeval_eq_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, a ring automorphism of Omega fixing K0 and every T_i fixes F(T) for every polynomial F over K0.'
+    - name: Singularity.Charts.absVal_le_absVal_sum_mul_one_add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, for alpha Gauss of radius 1 over K and beta_i in K, |beta_m| <= |sum_i beta_i (1 + alpha)^i|, by Lemma 20.2.9(b) (proof of Lemma 20.2.9(c)).'
+    - name: Singularity.Charts.le_absVal_aeval_of_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the induction of the proof of Lemma 20.2.9(c): every term of P has |P_d| |T|^d <= |P(T)|.'
+    - name: Singularity.Charts.isGaussTuple_of_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(c) for isometric torus flows and any subfield K containing K0 and T over which a is Gauss of radius 1: T is a Gauss tuple of radii |T_i| over K0.'
+    - name: Singularity.Charts.isGaussTuple_of_isGenericFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(c): if for every i some generic flow over (K0(T), a), for a class of isometric automorphisms, is a torus flow for T_i over K0, then T is a Gauss tuple of radii |T_i| over K0.'
     - name: Singularity.Charts.Chart.refine
       kind: definition
       status: proved
@@ -56158,6 +56214,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 3, of the handbook at the local rings of the models: for X of finite type over an F-finite field, LogPBasisAt applied to a normalized blowup and the inverse image of the boundary gives ModelLogLifting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.taylorCoeffIdeal_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, Lemma 9.3.6 for Taylor data on the source: for a ring map phi from a ring with the lifting property for Taylor data D to a Noetherian local ring with a log chart, such that P lies in the radical of every phi(e^a), Tc(phi(J)) lies in phi(Tc_tau(J)) R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.map_taylorCoeffIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, the reverse inclusion of Lemma 9.3.6 along a localization B to R: if every monomial of a log chart of R is a unit times the image of a monomial of the Taylor data of B, then Tc_tau(J) R lies in Tc_R(J R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.radical_span_le_of_isInteriorElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: for a multiplicative map m on a monoid Q and an interior element a0 of Q, the radical of (m(a0)) lies in the radical of (m(a)) for every a in Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_affineOpen_germ_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: finitely many germs at a point of an open set are the germs of sections on one affine neighbourhood of the point inside the open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_open_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: on a locally Noetherian scheme, if the stalk of pi at z lies in the radical of the germ of a section s, the same holds at every point of a neighbourhood of z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.natCast_eq_zero_sections
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: p is zero in every ring of sections of a scheme over a field of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.charP_sections
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: the ring of sections on a nonempty open set of a scheme over a field of characteristic p has characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finite_frobeniusPushforward_sections
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook: the ring of sections on an affine open set of a scheme locally of finite type over an F-finite field is F-finite, by Proposition 3.4.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_affineOpen_taylorCoeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, the local form: near a log regular point of a normal scheme of finite type over an F-finite field there are an affine open set V and an ideal I of its sections whose germs at every point of V generate the Taylor coefficient ideal of J, for every log chart, every lift of an absolute p-basis and every log Taylor map. It uses KatoChartNear, LogPBasisAt and KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_taylorIdeal_of_forall_isLogRegularAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, for a Noetherian normal scheme of finite type over an F-finite field that is log regular everywhere: there is an ideal sheaf whose stalk at every point is the Taylor coefficient ideal of J. It uses KatoChartNear, LogPBasisAt and KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_taylorIdeal_logRegularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, Proposition 9.3.5(1) itself: on the log regular locus U of a Noetherian normal scheme of finite type over an F-finite field there is an ideal sheaf whose stalk at every point of U is the Taylor coefficient ideal of J, for every log chart, every lift of an absolute p-basis and every log Taylor map. It uses KatoChartNear, LogPBasisAt and KatoBoundarySections. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsAbsolutePBasis.comp_equiv
       kind: theorem
       status: proved
@@ -58370,6 +58470,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, the image of the residue field of T in that of N is the separable closure of the residue field of E.'
+    - name: Singularity.Monomialization.exists_valuation_eq_of_finrank_residueField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, in general form: for M/K finite and v a valuation of an extension of M, if the residue degree of v on M over K is [M : K], then every value of M is a value of K, by the fundamental inequality.'
+    - name: Singularity.Monomialization.range_absVal_inertiaField_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, |T^x| = |E^x|.'
+    - name: Singularity.Monomialization.inertiaField_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E, the inertia group is normal, and its fixed field T has |T^x| = |E^x|, residue field the separable closure of that of E, and [kappa_T : kappa_E] = [T : E].'
     - name: Singularity.Monomialization.trdeg_le_of_le
       kind: lemma
       status: proved
