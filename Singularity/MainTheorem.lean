@@ -39,4 +39,5 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
+* `smoothProperModel_of_statements`: Corollary 25.1.2(a), smooth proper models of function fields over perfect fields.
 -/
