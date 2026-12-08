@@ -56522,6 +56522,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, (C1) for C'' with theta = h(zeta): the maximal ideal of R_{C''} is (x'', theta, y).'
+    - name: Singularity.Monomialization.absVal_aeval_le_one_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: |psi(zeta)| <= 1 for psi over R_B and |zeta| <= 1.'
+    - name: Singularity.Monomialization.residue_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the residue of psi(zeta) is the reduction of psi evaluated at the residue of zeta.'
+    - name: Singularity.Monomialization.absVal_aeval_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: |psi(zeta)| < 1 if and only if the reduction of psi vanishes at the residue of zeta.'
+    - name: Singularity.Monomialization.absVal_eq_one_of_residueHom_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: an element of R_B with nonzero residue has absolute value 1.'
+    - name: Singularity.Monomialization.residueFieldIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the residue field of R_B as the image of the residue map in kappa.'
+    - name: Singularity.Monomialization.residueHomIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the residue map from R_B onto its residue field.'
+    - name: Singularity.Monomialization.residueHomIn_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the residue map from R_B onto its residue field is surjective.'
+    - name: Singularity.Monomialization.residueHomIn_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the kernel of the residue map of R_B is {f : |f| < 1}.'
+    - name: Singularity.Monomialization.exists_monic_isInCoordIdeal_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, the monic lift h of the minimal polynomial of the residue of zeta, with |h(zeta)| < 1 and every psi with |psi(zeta)| < 1 a multiple of h modulo the maximal ideal.'
+    - name: Singularity.Monomialization.exists_absVal_aeval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, a residue algebraic over the residues of W gives a polynomial over R_C with a unit coefficient and small value.'
+    - name: Singularity.Monomialization.exists_adjChart_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, (C1) for the chart of toric adjunction with theta = h(zeta).'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved
