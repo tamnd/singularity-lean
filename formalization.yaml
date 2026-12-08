@@ -739,26 +739,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: the field of p-th powers of the completion, as an intermediate field of the completion over K^p, for form (vi).'
-    - name: Singularity.linearIndependent_completion_of_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: (iii) implies (iv) for any finite family. If the nonzero b_i in K satisfy |c_i^p b_i| <= C |sum_j c_j^p b_j| for all families c in K, then they stay linearly independent over the p-th powers of the completion.'
-    - name: Singularity.exists_le_of_linearIndependent_completion
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: (iv) implies (iii) for any finite family. If the b_i stay linearly independent over the p-th powers of the completion, the coordinates over K^p are bounded.'
     - name: Singularity.linearDisjoint_completion_iff
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: form (vi) in the form of a basis. K and the p-th powers of the completion are linearly disjoint over K^p exactly when a basis of K over K^p stays linearly independent over them.'
-    - name: Singularity.span_pMonomial_completion_eq_top
+    - name: Singularity.isThick_tfae_completion
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4, proof: the monomials of a finite p-basis of K span the completion over its p-th powers, since K is dense and K-hat^p is closed under limits of bounded expansions.'
-    - name: Singularity.isAbsolutelyThick_tfae_completion
-      kind: theorem
-      status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: all seven forms. For a nontrivial rank one absolute value of K and a finite p-basis B of K over a perfect subfield k, thickness, bounded partial derivatives, the coefficient bound, the p-independence of B in the completion, the equality of the p-degrees of K and its completion, the linear disjointness of K and the p-th powers of the completion over K^p, and the separability of the completion over K are equivalent. Forms (v), (vi) and (vii) are the forms (ii), (iii) and (iv) of Proposition 17.6.2(a). The last assertion is Singularity.T3CompletionDegree.pBasis_completion.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.4: all seven forms. For a nontrivial rank one absolute value of K and a finite p-basis B of K over a perfect subfield k, thickness, bounded partial derivatives, the coefficient bound, the p-independence of B in the completion, the equality of the p-degrees of K and its completion, the linear disjointness of K and the p-th powers of the completion over K^p, and the separability of the completion over K are equivalent. Forms (iv) and (vi) are new here, the others are Proposition 17.6.2(a) (Singularity.Monomialization.isAbsolutelyThick_tfae_completion).'
     - name: Singularity.Monomialization.exists_pow_eq_of_mem_pSubring
       kind: theorem
       status: proved
