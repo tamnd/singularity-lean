@@ -4,20 +4,16 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Approximant
 import Singularity.Monomialization.OneVariable.Krasner
+import Singularity.Monomialization.OneVariable.PotentialZero
 import Singularity.Monomialization.OneVariable.TameStep
 import Singularity.Monomialization.Statements
 
 /-!
 # The measure induction
 
-Theorem 17.3.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: under `LM_d(Ω)` and Statements O and X in transcendence degree `d`, `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
+Theorem 17.3.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: under `LM_d(Ω)` and Statements O and X in transcendence degree `d`, `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
-The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
-
-## Main definitions
-
-* `ResolvingChartOfPotentialZero k κ`: Theorem 15.2.3.
-* `MeasureInductionInputs k κ`: Theorem 15.2.3.
+The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`) and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
 
 ## Main results
 
@@ -26,7 +22,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 
 ## What is not proved
 
-The result in `MeasureInductionInputs` is a named input, and the book proves it. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`) from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+The file has no named input. Theorem 15.2.3 is proved in `OneVariable/PotentialZero.lean` (`exists_resolvingChart_of_potential_eq_zero`), Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`) from Proposition 13.3.4(c) (`exists_isMonomialChart_rescaledRoot`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal
@@ -37,22 +33,7 @@ namespace Singularity.Monomialization
 
 open Charts
 
-variable (k : Type u) [Field k] (κ : Type u) [Field κ] [Algebra k κ]
-
-/-- Theorem 15.2.3, potential zero, in the big field `Ω = κ((t^ℝ))`: let `(l, U)` be a state with `|U| < 1` and `ψ ∈ l[Y]` non-zero with `pot(l, U, ψ) = 0`, and assume that `l` has LM. Then for every affine model `A` of `l` and every finite `Ψ ⊆ l^×` there is a resolving chart for `(l, U, ψ; A, Ψ)`. The book proves it, and the main line does not prove it yet. -/
-def ResolvingChartOfPotentialZero : Prop :=
-  ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
-    absVal U < 1 → ∀ ψ : Polynomial l, ψ ≠ 0 → pot l U ψ = 0 → HasLM l →
-      ∀ A : Subalgebra k (HahnSeries ℝ κ), IsAffineModelIn l A →
-        ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
-          ∃ C : Chart k κ, IsResolvingChart l U ψ A Ψ C
-
-/-- The result that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3. -/
-structure MeasureInductionInputs : Prop where
-  /-- Theorem 15.2.3. -/
-  resolvingChartOfPotentialZero : ResolvingChartOfPotentialZero k κ
-
-variable {k κ}
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 variable {l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ}
 
@@ -98,12 +79,12 @@ theorem IsKrasnerPair.not_isCaseWOut {p j : ℕ} {a : HahnSeries ℝ κ}
     exact (Valuation.map_eq_of_sub_lt _
       (by rw [sub_sub_cancel_left, Valuation.map_neg, hU]; exact hc1)).symm
 
-/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `d ≥ 1` and let `p ≥ 2` be the characteristic exponent of `k`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
+/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed and `k` perfect: fix `d ≥ 1` and let `p ≥ 2` be the characteristic exponent of `k`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
-The proof is the book's, by induction on `μ(l, U, ψ)`. The results of Chapter 15 that it uses and the main line does not prove yet are the hypothesis `h`. -/
-theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
+The proof is the book's, by induction on `μ(l, U, ψ)`. The perfectness of `k` enters through Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero`), which uses toric adjunction, Proposition 13.2.3. -/
+theorem resolvingChartsExist_of_statements [PerfectField k] [IsAlgClosed κ]
     {p d : ℕ} [ExpChar k p] (hp : 2 ≤ p)
-    (h : MeasureInductionInputs k κ) (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
+    (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) :
     ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
       Algebra.trdeg k l = d → ∀ ψ : Polynomial l, ψ ≠ 0 → ResolvingChartsExist l U ψ := by
@@ -138,7 +119,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
       rw [fst_measure_of_absVal_lt hUlt] at hn
       omega
     exact resolvingChartsExist_of_absVal_lt_one p hUlt
-      (h.resolvingChartOfPotentialZero l U hs hUlt ψ hψ hπ hLMl)
+      (exists_resolvingChart_of_potential_eq_zero hs hUlt hψ hπ hLMl)
   -- Step 2: a Krasner pair.
   have hn0 : 0 < (ofLex (measure l U ψ)).1 := Nat.pos_of_ne_zero hn
   have hδ : 0 < distance l U := by

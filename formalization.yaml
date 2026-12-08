@@ -61820,6 +61820,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8 in Case 1: (R''; x, a; y; W) has monomial denominators over A_F[a].'
+    - name: Singularity.Monomialization.isMonomial_aeval_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 7, general form: if a term p_i0 a^i0 of p(a) has the absolute value of p(a) and bounds every term, the terms are monomials of a chart and their quotients by p_i0 a^i0 of absolute value at most 1 lie in its ring, then p(a) is a monomial. Also Step 6 of the proof of Theorem 15.2.3.'
     - name: Singularity.Monomialization.isMonomial_aeval_of_isGaussTuple
       kind: theorem
       status: proved
@@ -62640,6 +62644,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.2.4 of the handbook, recentring: resolving charts for (l, U - a, psi(Y + a)) give a resolving chart for (l, U, psi) and a monomial beta with |beta| < rho and (U - a)/beta in the ring, when |U - a| < rho <= |U| <= 1.'
+    - name: Singularity.Monomialization.absVal_sub_eq_max_of_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Theorem 15.2.3 of the handbook: if |u| <= |u - sigma|, then |u - sigma| = max(|u|, |sigma|).'
+    - name: Singularity.Monomialization.exists_absVal_aeval_eq_of_le_absVal_sub
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Theorem 15.2.3 of the handbook, from Proposition 14.1.4 (H10): for Omega algebraically closed, u non-zero and phi non-zero over l with |u| <= |u - sigma| for every zero sigma of phi, |phi(u)| is the largest |phi_i| |u|^i, attained at some i0 with phi_i0 non-zero.'
+    - name: Singularity.Monomialization.exists_resolvingChart_of_le_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 4 to 6 and 8 of the proof of Theorem 15.2.3 of the handbook for c = 0: for k perfect, Omega algebraically closed, l with LM, u transcendental over l with |u| < 1, l(u) with the same rational rank and residue transcendence degree as l, and phi non-zero with |u| <= |u - sigma| for every zero sigma of phi, every (l, u, phi; A, Psi) has a resolving chart, by toric adjunction (Proposition 13.2.3), one toric refinement and Step 7 of Proposition 13.2.4.'
+    - name: Singularity.Monomialization.exists_resolvingChart_of_potential_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.2.3 of the handbook in one big field, potential zero: for k perfect and Omega algebraically closed, a state (l, U) with |U| < 1, a non-zero psi with pot(l, U, psi) = 0 and l with LM, every (l, U, psi; A, Psi) has a resolving chart. The case c not 0 follows from the case c = 0 by Lemma 15.2.4 (resolvingChart_recentre). Used by Theorem 17.3.2.'
     - name: Singularity.Monomialization.IsOpenDiscWitness
       kind: definition
       status: proved
@@ -62868,10 +62888,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.3.1(b) of the handbook, bookkeeping for case W-in: for 2 <= p, a positive first measure entry of (l, U, psi), |U2| < 1 and p pot(l2, U2, psi2) <= pot(l, U, psi), the first measure entry of (l2, U2, psi2) is less than that of (l, U, psi). Used by Theorem 17.3.2.'
-    - name: Singularity.Monomialization.ResolvingChartOfPotentialZero
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.2.3 of the handbook in one big field, potential zero: for a state (l, U) with |U| < 1, a non-zero psi with pot(l, U, psi) = 0 and l with LM, every (l, U, psi; A, Psi) has a resolving chart. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.isAlgebraic_of_trdeg_eq
       kind: lemma
       status: proved
@@ -63236,10 +63252,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, from Lemmas 15.2.4, 15.5.1(b), 15.5.2 and 17.3.1(c), with Proposition 13.3.4(c).'
-    - name: Singularity.Monomialization.MeasureInductionInputs
-      kind: definition
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
@@ -63295,7 +63307,7 @@ status:
     - name: Singularity.Monomialization.resolvingChartsExist_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for p >= 2 the characteristic exponent of k, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, for kappa algebraically closed, from Theorem 15.2.3, Lemma 15.4.4(a) (proved), Theorem 15.4.5, Lemma 15.5.1 (proved), Lemma 15.5.2, Theorem 15.5.3 (IsKrasnerPair.resolvingChartsExist_of_tame) with (H1) of Proposition 13.3.2, and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for p >= 2 the characteristic exponent of k, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, for kappa algebraically closed and k perfect, from Theorem 15.2.3 (exists_resolvingChart_of_potential_eq_zero), Lemma 15.4.4(a) (proved), Theorem 15.4.5, Lemma 15.5.1 (proved), Lemma 15.5.2, Theorem 15.5.3 (IsKrasnerPair.resolvingChartsExist_of_tame) with (H1) of Proposition 13.3.2, and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
     - name: Singularity.Monomialization.isSmallIntegral_zero
       kind: theorem
       status: proved
@@ -63679,7 +63691,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2 and the inputs of Theorem 17.3.2, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b) and Corollary 14.4.2, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -63747,7 +63759,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 (Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2), Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorem 17.3.2 is proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Theorem 13.3.7 (which gives Proposition 14.3.5(b)) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved
