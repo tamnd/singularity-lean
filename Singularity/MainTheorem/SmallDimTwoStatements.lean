@@ -105,14 +105,16 @@ theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
     (hH : HenselizationInvariance k κ) {K : Type u} [Field K] [Algebra k K]
     (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ 2) (v : Valuation K ℝ≥0)
     (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
-    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange := by
+    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange := by
   obtain ⟨σ, hσ⟩ := hE K hK v hv
   have hfg : σ.fieldRange.FG := by
     obtain ⟨t, ht⟩ := hK
     rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
-  have h := hasLMAtAllEmbeddings_of_trdeg_le_two hL hC hS hH hfg
-    (by rwa [← (AlgEquiv.ofInjectiveField σ).trdeg_eq]) σ.fieldRange.val
+  have htr : Algebra.trdeg k σ.fieldRange = Algebra.trdeg k K :=
+    (AlgEquiv.ofInjectiveField σ).trdeg_eq.symm
+  have h := hasLMAtAllEmbeddings_of_trdeg_le_two hL hC hS hH hfg (htr.trans_le hn)
+    σ.fieldRange.val
   rw [IntermediateField.fieldRange_val] at h
   exact ⟨σ, hσ, h⟩
 
