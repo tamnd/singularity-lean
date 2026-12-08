@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Algebra.DerivationIdealPow
+import Singularity.Surface.Regular.RationalPoint
+
+/-!
+# Maximal contact from a derivative
+
+This file proves parts (1) to (3) of Proposition 1.3.3 of Volume 10 of the handbook. Let
+`f ∈ k[x_1, ..., x_{n-1}, z]` have order `d ≥ 1` at the origin, let `h = ∂^d f / ∂z^d` and
+`g = ∂^(d-1) f / ∂z^(d-1)`, let `U = {h ≠ 0}` and `H = V(g) ∩ U`. Then
+
+1. the order of `f` at every point of `U` is at most `d`;
+2. `H` is a regular hypersurface through the origin;
+3. every point of `U` at which `f` has order `d` lies in `H`.
+
+Here the polynomial ring is `MvPolynomial σ R` with a variable `z : σ`, and a point is an ideal
+`p` (a prime ideal for a point of `Spec`). The order of `f` at `p` is at least `e` when `f ∈ p^e`,
+and `p ∈ U` when `h ∉ p`. The proof is the one of the book: a derivation maps `p^(e+1)` into `p^e`
+(`Singularity.derivation_mem_pow_succ`, Volume 6, Lemma 1.2.4), so `∂^j/∂z^j` maps `p^(e+j)` into
+`p^e` (`Singularity.iterate_derivation_mem_pow`).
+
+For (2) the book uses the Jacobian criterion: `∂g/∂z = h` does not vanish on `H`. Here the
+regularity is proved directly at every closed point of `H`, over a field and with finitely many
+variables. If `M` is a maximal ideal with `g ∈ M` and `h ∉ M`, then `g ∉ M^2`, since otherwise
+`h = ∂g/∂z ∈ M`. So the local ring of `V(g)` at `M` is regular
+(`Singularity.Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff_of_finite`). The
+local rings at the other points of `H` are localizations of these, and their regularity (Serre's
+theorem) is not formalized here.
+
+Parts (1) to (3) hold over every commutative ring, in every characteristic: characteristic zero is
+used only to arrange the hypothesis `h(0) ≠ 0`. Part (4), that `H` has maximal contact, is not
+proved in the book (it cites [Kol07, Chapter 3] and [Wlo05]) and is not formalized here.
+
+## Main results
+
+* `Singularity.iterate_derivation_mem_pow`: a derivation applied `j` times maps `I^(e+j)` into
+  `I^e`.
+* `Singularity.notMem_pow_succ_of_iterate_pderiv_notMem`: Proposition 1.3.3(1). If `h ∉ p`, then
+  `f ∉ p^(d+1)`.
+* `Singularity.iterate_pred_pderiv_mem_of_mem_pow`: Proposition 1.3.3(3). If `f ∈ p^d`, then
+  `g ∈ p`.
+* `Singularity.eval_iterate_pred_pderiv_eq_zero`: Proposition 1.3.3(2), `H` passes through every
+  rational point at which `f` has order at least `d`, in particular the origin.
+* `Singularity.pderiv_iterate_pred` and `Singularity.iterate_pred_pderiv_ne_C`: `∂g/∂z = h`, so
+  `g` is not a constant.
+* `Singularity.isRegularLocalRing_maximalContact`: Proposition 1.3.3(2), `V(g)` is regular at
+  every closed point of `H`.
+-/
+
+open MvPolynomial
+
+namespace Singularity
+
+section Iterate
+
+variable {R B : Type*} [CommSemiring R] [CommRing B] [Algebra R B]
+
+/-- A derivation applied `j` times maps `I^(e+j)` into `I^e`. -/
+theorem iterate_derivation_mem_pow (D : Derivation R B B) (I : Ideal B) (e : ℕ) :
+    ∀ j : ℕ, ∀ x ∈ I ^ (e + j), (⇑D)^[j] x ∈ I ^ e
+  | 0 => fun x hx => by simpa using hx
+  | j + 1 => fun x hx => by
+    rw [Function.iterate_succ_apply]
+    exact iterate_derivation_mem_pow D I e j (D x)
+      (derivation_mem_pow_succ D I (e + j) x (by rwa [← add_assoc] at hx))
+
+end Iterate
+
+section MaximalContact
+
+variable {σ R : Type*} [CommRing R] (z : σ) (d : ℕ) (f : MvPolynomial σ R)
+
+/-- **The order is at most `d` on `U`** (Proposition 1.3.3(1) of Volume 10). If
+`h = ∂^d f / ∂z^d` is not in the ideal `p`, then `f ∉ p^(d+1)`: the order of `f` at every point of
+`U = {h ≠ 0}` is at most `d`. -/
+theorem notMem_pow_succ_of_iterate_pderiv_notMem {p : Ideal (MvPolynomial σ R)}
+    (hh : (⇑(pderiv z))^[d] f ∉ p) : f ∉ p ^ (d + 1) := fun hf =>
+  hh (by simpa using iterate_derivation_mem_pow (pderiv z) p 1 d f (by rwa [add_comm]))
+
+/-- **The points of order `d` lie on `V(g)`** (Proposition 1.3.3(3) of Volume 10). If `d ≥ 1`
+and `f ∈ p^d`, then `g = ∂^(d-1) f / ∂z^(d-1)` is in `p`. -/
+theorem iterate_pred_pderiv_mem_of_mem_pow {p : Ideal (MvPolynomial σ R)} (hd : 1 ≤ d)
+    (hf : f ∈ p ^ d) : (⇑(pderiv z))^[d - 1] f ∈ p := by
+  simpa using iterate_derivation_mem_pow (pderiv z) p 1 (d - 1) f
+    (by rwa [Nat.add_sub_cancel' hd])
+
+/-- **`H` passes through the origin** (Proposition 1.3.3(2) of Volume 10). If `d ≥ 1` and `f` has
+order at least `d` at the rational point `a`, then `g(a) = 0`. For `a = 0` this is the origin. -/
+theorem eval_iterate_pred_pderiv_eq_zero (hd : 1 ≤ d) (a : σ → R)
+    (hf : f ∈ pointIdeal a ^ d) : eval a ((⇑(pderiv z))^[d - 1] f) = 0 :=
+  eval_eq_zero_of_mem_pointIdeal (iterate_pred_pderiv_mem_of_mem_pow z d f hd hf)
+
+/-- `∂g/∂z = h` for `d ≥ 1`. -/
+theorem pderiv_iterate_pred (hd : 1 ≤ d) :
+    pderiv z ((⇑(pderiv z))^[d - 1] f) = (⇑(pderiv z))^[d] f := by
+  obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
+  rw [Nat.add_sub_cancel, Function.iterate_succ_apply']
+
+/-- If `h ≠ 0`, then `g` is not a constant, since `∂g/∂z = h`. So `V(g)` is a hypersurface. -/
+theorem iterate_pred_pderiv_ne_C (hd : 1 ≤ d) (hh : (⇑(pderiv z))^[d] f ≠ 0) (c : R) :
+    (⇑(pderiv z))^[d - 1] f ≠ C c := fun h =>
+  hh (by rw [← pderiv_iterate_pred z d f hd, h, pderiv_C])
+
+end MaximalContact
+
+/-- **`H` is regular** (Proposition 1.3.3(2) of Volume 10). Let `k` be a field, `σ` finite,
+`d ≥ 1`, and let `M` be a maximal ideal of `k[X_i : i ∈ σ]`, a closed point of `H`: `g ∈ M` and
+`h ∉ M`. Then the local ring of `V(g)` at `M` is regular. Indeed `g ∉ M^2`, since otherwise
+`h = ∂g/∂z ∈ M`. -/
+theorem isRegularLocalRing_maximalContact {σ k : Type*} [Field k] [Finite σ] (z : σ) {d : ℕ}
+    {f : MvPolynomial σ k} (hd : 1 ≤ d) (M : Ideal (MvPolynomial σ k)) [M.IsMaximal]
+    (hg : (⇑(pderiv z))^[d - 1] f ∈ M) (hh : (⇑(pderiv z))^[d] f ∉ M) :
+    IsRegularLocalRing (Localization.AtPrime M ⧸ Ideal.span
+      {algebraMap (MvPolynomial σ k) (Localization.AtPrime M) ((⇑(pderiv z))^[d - 1] f)}) := by
+  refine (Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff_of_finite M hg
+    fun h0 => hh ?_).2 fun h2 => hh ?_
+  · rw [← pderiv_iterate_pred z d f hd, h0, map_zero]
+    exact M.zero_mem
+  · rw [← pderiv_iterate_pred z d f hd]
+    simpa using derivation_mem_pow_succ (pderiv z) M 1 _ (show _ ∈ M ^ (1 + 1) from h2)
+
+end Singularity

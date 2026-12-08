@@ -15105,6 +15105,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Proposition 1.2.5 of the handbook, at the points with coordinates in the base ring.'
+    - name: Singularity.iterate_derivation_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, used for Proposition 1.3.3 of the handbook: a derivation applied j times maps I^(e+j) into I^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.notMem_pow_succ_of_iterate_pderiv_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(1) of the handbook (map node SG0V10010C): if h, the d-th z-derivative of f, is not in the ideal p, then f is not in p^(d+1), so the order of f on U is at most d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.iterate_pred_pderiv_mem_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(3) of the handbook (map node SG0V10010C): if f is in p^d, then g, the (d-1)-st z-derivative of f, is in p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eval_iterate_pred_pderiv_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C), first part: H passes through every rational point where f has order at least d, in particular the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pderiv_iterate_pred
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, used for Proposition 1.3.3(2) of the handbook: the z-derivative of g is h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.iterate_pred_pderiv_ne_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C): if h is nonzero, g is not a constant, so V(g) is a hypersurface. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularLocalRing_maximalContact
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C): over a field with finitely many variables, the local ring of V(g) at a closed point where g vanishes and h does not is regular, since g is not in M^2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
