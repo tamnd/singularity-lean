@@ -2503,6 +2503,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M0, issue #1438. A strong resolution of a locally Noetherian scheme is a resolution: the blowup is an isomorphism over the complement of the support of the center, this complement is the regular locus, and its preimage is dense. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsStrongResolution.support_eq_compl_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 1.2.8(3) of the handbook (map node SG0V100107): the support of the center of a strong resolution is the singular locus. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsStrongResolution.exists_isSncDivisor_preimage_singularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 1.2.8(4) of the handbook (map node SG0V100107), the log part: the preimage of the singular locus under a strong resolution is the support of an snc divisor, so a strong resolution is a log resolution. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.StrongResolutionInDim.resolutionInDim
       kind: theorem
       status: proved
