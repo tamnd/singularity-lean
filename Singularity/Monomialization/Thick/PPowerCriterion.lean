@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Monomialization.Thick.Basic
+import Singularity.Flows.Bridge
 
 /-!
 # The p-th power criterion
@@ -19,13 +19,17 @@ where `dist(a, l^p) = inf_{b ∈ l} |a - b^p|`.
 * `PPowerCriterionIn k κ p`: Theorem 16.4.6 in the big field `Ω = κ((t^ℝ))`.
 * `PPowerCriterion k p`: Theorem 16.4.6 over `k`, in every big field `Ω = κ((t^ℝ))` of Proposition 14.1.1.
 
+## Main results
+
+* `pPowerCriterion`: Theorem 16.4.6, `PPowerCriterion k p` for a perfect field `k` of characteristic `p`.
+
 ## Choices
 
 The `p`-basis is a finite set `B ⊆ l`, as in `IsThickValuation`, and the derivations dual to it are a family `D b = ∂_b ∈ Der_k(l)`, `b ∈ B`, with `∂_b(b') = 1` if `b = b'` and `0` otherwise. They are unique, so the statement asks the inequalities for every such family. The maximum over `b ∈ B` is a supremum in `ℝ≥0`. As for `StatementO`, `p` is a parameter, and a theorem that uses `PPowerCriterion k p` assumes `CharP k p` and that `k` is perfect separately.
 
-## What is not proved
+## Proof
 
-The book proves Theorem 16.4.6. Its proof is not formalized yet: this file states it and proves nothing.
+Write `a = ∑_α c_α^p x^α`. The Euler identity gives `x_b ∂_b(a) = ∑_α (α_b c_α)^p x^α`, so thickness bounds each term `c_α^p x^α` with `α_b ≠ 0` by `C_0⁻¹ |x_b ∂_b(a)|`, and `a - c_0^p` is the sum of the terms with `α ≠ 0`. For the second inequality, `∂_b(a) = ∂_b(a - e^p)` for every `e ∈ l`, and the last claim of Theorem 16.4.2 bounds `|x_b ∂_b(a - e^p)|` by `C_0⁻¹ |a - e^p|`.
 -/
 
 universe u
@@ -58,5 +62,74 @@ def PPowerCriterionIn (κ : Type u) [Field κ] [Algebra k κ] (p : ℕ) : Prop :
 /-- Theorem 16.4.6, the `p`-th power criterion in the thick case over the field `k`: `PPowerCriterionIn k κ p` for every algebraically closed `κ ⊇ k` of infinite transcendence degree over `k`, the fields of Proposition 14.1.1. -/
 def PPowerCriterion (p : ℕ) : Prop :=
   ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → PPowerCriterionIn k κ p
+
+variable {k}
+
+open Classical in
+/-- Theorem 16.4.6, the `p`-th power criterion in the thick case, over a perfect field `k` of characteristic `p`. -/
+theorem pPowerCriterion {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectField k] :
+    PPowerCriterion k p := by
+  intro κ _ _ _ l _ B C₀ hB hC D hD a
+  have : CharP l p := charP_of_injective_algebraMap (algebraMap k l).injective p
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  set v := absVal.comap (algebraMap l (HahnSeries ℝ κ))
+  set M := Finset.univ.sup (fun b : B => absVal ((b * D b a : l) : HahnSeries ℝ κ))
+  have hcast : ∀ n : ℕ, (n : l) ^ p = n := fun n => by rw [← frobenius_def, map_natCast]
+  refine ⟨?_, ?_⟩
+  · choose d hd using fun β => exists_pow_eq_of_mem_pSubring (k := k)
+      ((Module.Basis.mk hB.1 hB.2).repr a β).2
+    have hterm : ∀ α : B → Fin p, α ≠ 0 →
+        v (((Module.Basis.mk hB.1 hB.2).repr a α : l) * pMonomial B α) ≤ C₀⁻¹ * M := by
+      intro α hα
+      obtain ⟨b, hb⟩ := Function.ne_iff.1 hα
+      have hsum : ∑ β, (((β b : ℕ) : l) * d β) ^ p * pMonomial B β = b * D b a := by
+        rw [mul_derivation_eq_sum_pBasis_repr hB hD]
+        refine Finset.sum_congr rfl fun β _ => ?_
+        rw [mul_pow, hcast, hd, mul_assoc]
+      have h1 := hC.2 fun β => ((β b : ℕ) : l) * d β
+      beta_reduce at h1
+      rw [hsum] at h1
+      have hne : ((α b : ℕ) : l) ≠ 0 := by
+        rw [Ne, CharP.cast_eq_zero_iff l p]
+        exact Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero fun h => hb (Fin.ext (by simp [h])))
+          (α b).2
+      have hone : 1 ≤ v ((α b : ℕ) : l) := by
+        by_contra hlt
+        have hpow : v ((α b : ℕ) : l) ^ (p - 1) = 1 := by
+          rw [← map_pow, ← v.map_one]
+          congr 1
+          refine mul_left_cancel₀ hne ?_
+          rw [← pow_succ', Nat.sub_add_cancel (Fact.out : p.Prime).one_le, hcast, mul_one]
+        exact (pow_lt_one₀ zero_le (not_le.1 hlt)
+          (Nat.sub_ne_zero_of_lt (Fact.out : p.Prime).one_lt)).ne hpow
+      rw [le_inv_mul_iff₀ hC.1]
+      refine le_trans ?_ (h1.trans (Finset.le_sup (f := fun b : B =>
+        absVal ((b * D b a : l) : HahnSeries ℝ κ)) (Finset.mem_univ b)))
+      gcongr
+      refine le_trans ?_ (Finset.le_sup (f := fun β => absVal (((((β b : ℕ) : l) * d β) ^ p *
+        pMonomial B β : l) : HahnSeries ℝ κ)) (Finset.mem_univ α))
+      show v _ ≤ v ((((α b : ℕ) : l) * d α) ^ p * pMonomial B α)
+      rw [mul_pow, hcast, hd, mul_assoc]
+      exact (le_mul_of_one_le_left zero_le hone).trans_eq (v.map_mul _ _).symm
+    have hzero : pMonomial B (0 : B → Fin p) = 1 := by simp [pMonomial]
+    have hsub : a - d 0 ^ p = ∑ α ∈ Finset.univ.erase 0,
+        ((Module.Basis.mk hB.1 hB.2).repr a α : l) * pMonomial B α := by
+      have ha : ∑ α, ((Module.Basis.mk hB.1 hB.2).repr a α : l) * pMonomial B α = a := by
+        convert sum_pBasis_repr hB a
+      conv_lhs => rw [← ha, ← Finset.sum_erase_add _ _ (Finset.mem_univ 0)]
+      rw [hzero, mul_one, hd, add_sub_cancel_right]
+    rw [pPowerDistance]
+    refine (ciInf_le (OrderBot.bddBelow _) (d 0)).trans ?_
+    show v (a - d 0 ^ p) ≤ _
+    rw [hsub]
+    exact v.map_sum_le fun α hα => hterm α (Finset.ne_of_mem_erase hα)
+  · rw [le_inv_mul_iff₀ hC.1, pPowerDistance]
+    refine le_ciInf fun e => ?_
+    rw [← le_inv_mul_iff₀ hC.1]
+    refine Finset.sup_le fun b _ => ?_
+    have he : D b a = D b (a - e ^ p) := by
+      rw [map_sub, Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul, sub_zero]
+    rw [he]
+    exact hC.absVal_mul_derivation_le hB hD b (a - e ^ p)
 
 end Singularity.Monomialization
