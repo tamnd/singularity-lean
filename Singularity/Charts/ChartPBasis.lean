@@ -2,6 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Translation
+import Singularity.Flows.Taylor
 import Singularity.Frames.PBasis
 import Singularity.Monomialization.Chart.LogDual
 import Singularity.Monomialization.PBasis.DegreeCount
@@ -9,13 +11,14 @@ import Singularity.Monomialization.PBasis.DegreeCount
 /-!
 # The coordinates of a regular local chart
 
-Lemma 20.1.3(c) and Lemma 20.1.8(a) and (b) of Volume 10 of the handbook, over an F-finite field `k` of characteristic `p`. Let `C` be a regular local chart of `L`, with coordinates `ξ`, and let `B_k` be a `p`-basis of `k`.
+Lemma 20.1.3(c) and Lemma 20.1.8 of Volume 10 of the handbook, over an F-finite field `k` of characteristic `p`. Let `C` be a regular local chart of `L`, with coordinates `ξ`, and let `B_k` be a `p`-basis of `k`.
 
 * `B_k` together with `ξ` is a `p`-basis of `L`, and the two parts are disjoint.
 * There are unique `k`-derivations `∂_1, ..., ∂_n` of `L` dual to `ξ`. This part holds over every `k`.
 * Along each coordinate `ξ_l` there is exactly one coordinate translation: a `k`-algebra map `α : L → L[[X]]` with constant term the identity, `α(ξ_l) = ξ_l + n_l X` and `α(ξ_m) = ξ_m` for `m ≠ l`.
+* The coordinate translation along a non-monomial or residue coordinate is iterative, `α^{(t)} ∘ α^{(s)} = α^{(s + t)}`, and along a monomial coordinate it has the multiplicative law `α^{(t)} ∘ α^{(s)} = α^{(s + t + st)}`.
 
-The proofs reuse what Chapter 13 proves for regular local charts. There `ξ` is a separating transcendence basis of `L / k` (Lemma 13.3.3(a), `Monomialization.IsRegularLocalChart.isTranscendenceBasis_coord` and `Monomialization.IsRegularLocalChart.isSeparable_adjoin_coord`), and the dual derivations are `Monomialization.IsRegularLocalChart.partialCoord` (Lemma 13.3.6). The book derives the separating transcendence basis from the `p`-basis instead; the two routes give the same statements. The `p`-basis is then Theorem 3.2.4(a), `Singularity.isPBasis_union_of_algebraicIndependent`. The coordinate translation is Theorem 18.2.4 for this `p`-basis, `Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries`, and it fixes `k` because it fixes `B_k`, by `Singularity.map_algebraMap_eq_C_of_isPBasis`.
+The proofs reuse what Chapter 13 proves for regular local charts. There `ξ` is a separating transcendence basis of `L / k` (Lemma 13.3.3(a), `Monomialization.IsRegularLocalChart.isTranscendenceBasis_coord` and `Monomialization.IsRegularLocalChart.isSeparable_adjoin_coord`), and the dual derivations are `Monomialization.IsRegularLocalChart.partialCoord` (Lemma 13.3.6). The book derives the separating transcendence basis from the `p`-basis instead; the two routes give the same statements. The `p`-basis is then Theorem 3.2.4(a), `Singularity.isPBasis_union_of_algebraicIndependent`. The coordinate translation is Theorem 18.2.4 for this `p`-basis, `Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries`, and it fixes `k` because it fixes `B_k`, by `Singularity.map_algebraMap_eq_C_of_isPBasis`. The group laws follow from the uniqueness in Theorem 18.2.4 with two variables, as in Corollary 18.2.6(b) (`Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`).
 
 ## Main results
 
@@ -23,8 +26,8 @@ The proofs reuse what Chapter 13 proves for regular local charts. There `ξ` is 
 * `Singularity.derivation_algebraMap_eq_zero_of_isPBasis`: a derivation that vanishes on `B_k` vanishes on `k`.
 * `Charts.IsRegularLocalChart.existsUnique_derivation_dual`: the `k`-derivations of `L` dual to `ξ` exist and are unique (Lemma 20.1.3(c)).
 * `Charts.IsRegularLocalChart.existsUnique_isCoordinateTranslation`: the coordinate translation along `ξ_l` exists and is unique (Lemma 20.1.8(b)).
-
-The group laws of Lemma 20.1.8(c) are not proved here.
+* `Singularity.HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis`: the multiplicative law of the translation `x_{i₀} ↦ x_{i₀}(1 + t)` along a member of a finite `p`-basis.
+* `Charts.IsCoordinateTranslation.isIterative`, `Charts.IsCoordinateTranslation.extendCoeffwise_eq_subst`: the group laws of Lemma 20.1.8(c).
 -/
 
 open Singularity.Algebra
@@ -57,6 +60,57 @@ theorem derivation_algebraMap_eq_zero_of_isPBasis {p : ℕ} [Fact p.Prime] {K k 
   refine S.mul_mem (Derivation.map_pow_char D p _) ?_
   rw [taylorMonomial]
   exact S.prod_mem fun i _ => S.pow_mem (h _ i.2) _
+
+section GroupLaw
+
+variable {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι]
+  [DecidableEq ι] {x : ι → K}
+
+open MvPowerSeries in
+/-- **The multiplicative law** of a translation along a member of a finite `p`-basis (the monomial case of Lemma 20.1.8(c)). Let `x` be a finite `p`-basis of `K` and `θ` a Hasse-Schmidt map with `θ(x_{i₀}) = x_{i₀}(1 + t)` and `θ(x_j) = x_j` for `j ≠ i₀`. Then `θ^{(t)} ∘ θ^{(s)} = θ^{(s + t + st)}`, with `s = X (inl ())` and `t = X (inr ())`. Both sides are ring maps `K → K[[s, t]]` with constant term the identity that send `x_{i₀}` to `x_{i₀}(1 + s)(1 + t)` and fix the other `x_j`, so they agree by the uniqueness in Theorem 3.3.5(c) with two variables. -/
+theorem HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis (hx : IsRingPBasis p x)
+    (θ : HasseSchmidtMap K) (i₀ : ι)
+    (h₀ : θ.toRingHom (x i₀) = PowerSeries.C (x i₀) + PowerSeries.C (x i₀) * PowerSeries.X)
+    (h₁ : ∀ j, j ≠ i₀ → θ.toRingHom (x j) = PowerSeries.C (x j)) (g : K) :
+    extendCoeffwise θ.toRingHom (θ.toRingHom g) =
+      subst (fun _ : Unit => (X (Sum.inl ()) + X (Sum.inr ()) + X (Sum.inl ()) * X (Sum.inr ()) :
+        MvPowerSeries (Unit ⊕ Unit) K)) (θ.toRingHom g) := by
+  have ha : HasSubst (fun _ : Unit => (X (Sum.inl ()) + X (Sum.inr ()) +
+      X (Sum.inl ()) * X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) K)) :=
+    hasSubst_of_constantCoeff_zero fun _ => by simp
+  have hc (f : K) : MvPowerSeries.constantCoeff (σ := Unit) (θ.toRingHom f) = f :=
+    θ.constantCoeff_apply' f
+  obtain ⟨φ, -, hφ⟩ := hx.existsUnique_ringHom_mvPowerSeries (σ := Unit ⊕ Unit)
+    (fun i => if i = i₀ then C (x i₀) + C (x i₀) * (X (Sum.inl ()) + X (Sum.inr ()) +
+        X (Sum.inl ()) * X (Sum.inr ()))
+      else (C (x i) : MvPowerSeries (Unit ⊕ Unit) K)) fun i => by
+    split_ifs with h
+    · simp [h]
+    · simp
+  have h1 : (extendCoeffwise θ.toRingHom).comp θ.toRingHom = φ := hφ _ ⟨fun f => by
+      rw [RingHom.comp_apply, constantCoeff_extendCoeffwise, hc, hc], fun i => by
+      rw [RingHom.comp_apply]
+      split_ifs with h
+      · subst h
+        simp only [h₀, PowerSeries.C_apply, PowerSeries.X_apply, extendCoeffwise,
+          RingHom.comp_apply, map_add, map_mul, map_C, map_X, sumFlatten_C_C, sumFlatten_C_X,
+          sumFlatten_X]
+        ring
+      · simp only [h₁ i h, PowerSeries.C_apply, extendCoeffwise, RingHom.comp_apply, map_C,
+          sumFlatten_C_C]⟩
+  have h2 : (substAlgHom ha).toRingHom.comp θ.toRingHom = φ := hφ _ ⟨fun f => by
+      rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom,
+        constantCoeff_subst_of_constantCoeff_zero ha (fun _ => by simp), hc], fun i => by
+      rw [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+      split_ifs with h
+      · subst h
+        rw [h₀, PowerSeries.C_apply, PowerSeries.X_apply, map_add, map_mul,
+          coe_substAlgHom, subst_C, subst_X ha]
+      · rw [h₁ i h, PowerSeries.C_apply, coe_substAlgHom, subst_C]⟩
+  have h := congrArg (fun ψ : K →+* MvPowerSeries (Unit ⊕ Unit) K => ψ g) (h1.trans h2.symm)
+  simpa using h
+
+end GroupLaw
 
 end Singularity
 
@@ -150,5 +204,66 @@ theorem IsRegularLocalChart.existsUnique_isCoordinateTranslation {p : ℕ} [Fact
       rw [ofAmbient_coord hC] at h
       rw [h]
       simp [P, hml]
+
+open Monomialization.IsRegularLocalChart in
+/-- A coordinate translation along `ξ_l` fixes every member of the `p`-basis `B_k ∪ ξ` of `L` other than `ξ_l`: it fixes `k` and the other coordinates. -/
+theorem IsCoordinateTranslation.map_of_mem_pBasis [DecidableEq L] {l : C.Idx}
+    {α : L →ₐ[k] PowerSeries L} (hC : IsRegularLocalChart L C)
+    (h : IsCoordinateTranslation L C l α) {B : Finset k} {b : L}
+    (hb : b ∈ B.image (algebraMap k L) ∪ Finset.univ.image (coordIn hC))
+    (hbl : b ≠ coordIn hC l) : α b = PowerSeries.C b := by
+  rcases Finset.mem_union.1 hb with hb | hb
+  · obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hb
+    rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply]
+    rfl
+  · obtain ⟨m, -, rfl⟩ := Finset.mem_image.1 hb
+    have hm : m ≠ l := fun hml => hbl (hml ▸ rfl)
+    rw [← ofAmbient_coord hC]
+    exact h.map_other m hm
+
+open Monomialization.IsRegularLocalChart in
+/-- **Lemma 20.1.8(c)**, non-monomial and residue coordinates. Over an F-finite `k`, the coordinate translation along a non-monomial or residue coordinate `ξ_l` of a regular local chart, for which `n_l = 1`, is iterative (Definition 18.2.2): `α^{(t)} ∘ α^{(s)} = α^{(s + t)}`, by `Singularity.HasseSchmidtMap.isIterative_iff`. This is Corollary 18.2.6(b) for the `p`-basis `B_k ∪ ξ`, with step `1`. -/
+theorem IsCoordinateTranslation.isIterative {p : ℕ} [Fact p.Prime] [CharP k p]
+    (hk : IsFFiniteField k p) (hC : IsRegularLocalChart L C) {m : Fin C.c ⊕ Fin C.s}
+    {α : L →ₐ[k] PowerSeries L} (h : IsCoordinateTranslation L C (Sum.inr m) α) :
+    h.toHasseSchmidtMap.IsIterative := by
+  classical
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hk
+  obtain ⟨hU, -⟩ := hC.isPBasis_union_coord hB
+  have hmem : coordIn hC (Sum.inr m) ∈
+      B.image (algebraMap k L) ∪ Finset.univ.image (coordIn hC) :=
+    Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))
+  have hn : normalizerIn hC (Sum.inr m) = 1 := Subtype.ext rfl
+  refine HasseSchmidtMap.isIterative_of_isRingPBasis (IsPBasis.isRingPBasis hU) _ ⟨_, hmem⟩ 1
+    ?_ (fun j hj => h.map_of_mem_pBasis hC j.2 fun e => hj (Subtype.ext e))
+    ((map_one _).trans (map_one _).symm)
+  have h1 := h.map_self
+  rw [ofAmbient_coord hC, ofAmbient_normalizer hC, hn] at h1
+  exact h1
+
+open Monomialization.IsRegularLocalChart in
+/-- **Lemma 20.1.8(c)**, monomial coordinates. Over an F-finite `k`, the coordinate translation along a monomial coordinate `ξ_l = z_l` of a regular local chart, for which `n_l = ξ_l`, has the multiplicative law `α^{(t)} ∘ α^{(s)} = α^{(s + t + st)}`: applying `α` coefficientwise in `t` to `α(g)` in `s` gives `α(g)` with `s + t + st` substituted for `s`. -/
+theorem IsCoordinateTranslation.extendCoeffwise_eq_subst {p : ℕ} [Fact p.Prime] [CharP k p]
+    (hk : IsFFiniteField k p) (hC : IsRegularLocalChart L C) {i : Fin C.r}
+    {α : L →ₐ[k] PowerSeries L} (h : IsCoordinateTranslation L C (Sum.inl i) α) (g : L) :
+    extendCoeffwise α.toRingHom (α g) =
+      MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X (Sum.inl ()) +
+        MvPowerSeries.X (Sum.inr ()) + MvPowerSeries.X (Sum.inl ()) * MvPowerSeries.X (Sum.inr ()) :
+          MvPowerSeries (Unit ⊕ Unit) L)) (α g) := by
+  classical
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hk
+  obtain ⟨hU, -⟩ := hC.isPBasis_union_coord hB
+  have hmem : coordIn hC (Sum.inl i) ∈
+      B.image (algebraMap k L) ∪ Finset.univ.image (coordIn hC) :=
+    Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))
+  have hn : normalizerIn hC (Sum.inl i) = coordIn hC (Sum.inl i) := Subtype.ext rfl
+  refine HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis (IsPBasis.isRingPBasis hU)
+    h.toHasseSchmidtMap ⟨_, hmem⟩ ?_ (fun j hj => h.map_of_mem_pBasis hC j.2
+      fun e => hj (Subtype.ext e)) g
+  have h1 := h.map_self
+  rw [ofAmbient_coord hC, ofAmbient_normalizer hC, hn] at h1
+  exact h1
 
 end Singularity.Charts

@@ -2531,6 +2531,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(b): over an F-finite k, the coordinate translation along each coordinate of a regular local chart exists and is unique, by Theorem 18.2.4 for the p-basis B_k together with the coordinates.'
+    - name: Singularity.HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(c), the monomial case: a Hasse-Schmidt map that sends a member x of a finite p-basis to x(1 + t) and fixes the others has the multiplicative law theta^(t) after theta^(s) equal to theta^(s + t + st).'
+    - name: Singularity.Charts.IsCoordinateTranslation.map_of_mem_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(b), (c): a coordinate translation along xi_l fixes every member of the p-basis B_k together with the coordinates other than xi_l.'
+    - name: Singularity.Charts.IsCoordinateTranslation.isIterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(c): over an F-finite k, the coordinate translation along a non-monomial or residue coordinate of a regular local chart is iterative.'
+    - name: Singularity.Charts.IsCoordinateTranslation.extendCoeffwise_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(c): over an F-finite k, the coordinate translation along a monomial coordinate of a regular local chart has the multiplicative law alpha^(t) after alpha^(s) equal to alpha^(s + t + st).'
     - name: Singularity.Charts.IsCoordinateTranslation.toHasseSchmidtMap
       kind: definition
       status: proved
