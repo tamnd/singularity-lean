@@ -1487,6 +1487,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: it is maximally complete in the sense of Definition 4.6.3.'
+    - name: Singularity.Charts.ConjugationTheorem
+      kind: statement
+      status: known
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8 of the handbook, the conjugation theorem [EP, Theorem 3.2.15]: two valuation rings of a normal algebraic extension L/K with the same restriction to K differ by an automorphism of L over K. The book cites it. This is a definition of a proposition, a named input for Step 1 of Theorem 5.2.5(b).'
+    - name: Singularity.Charts.eq_of_isEquiv_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1: two real valuations of an algebraic extension L/K with the same valuation ring that agree on K are equal, which turns the conjugation theorem into an equality of absolute values.'
+    - name: Singularity.Charts.exists_ringHom_valuation_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, extension and correction for an abstract normal extension L/K: a ring map from K to an algebraically closed valued field M that keeps a real valuation extends to L with the same property, under the conjugation theorem.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_algebraicClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a): for kappa algebraically closed, an isometric embedding of a subfield F of the model, which need not fix k, extends to an isometric embedding of the algebraic closure of F in the model, under the conjugation theorem.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
