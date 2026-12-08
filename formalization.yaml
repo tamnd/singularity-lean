@@ -67936,6 +67936,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.1.5 of the handbook, Step 3 of the proof: a local subring that dominates a valuation ring is equal to it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_lt_one_iff_inv_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4 of the handbook: v(a) > 0 if and only if a = 0 or 1/a is not in the valuation ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_comap_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4 of the handbook: v(a) > 0 for the restriction of a valuation ring along a map of fields if and only if the image of a has positive value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.functionFieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4 of the handbook: the map K(X) to K(Y) of function fields of a dominant morphism of integral schemes, the identification of the book for a birational morphism.'
+    - name: Singularity.Monomialization.stalkToFunctionFieldAlong_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4(a) of the handbook: the map from the local ring of X at x to K(Y) along f factors through K(X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isCenterAlong_iff_isCenter_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4(a) of the handbook: x is a centre along f of a valuation ring V of K(Y) if and only if x is a centre of the valuation ring V restricted to K(X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.existsUnique_isCenter_of_isCenter_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4(a) of the handbook: for f proper and dominant with X separated, a centre x on X gives exactly one centre y on Y with f(y) = x, by the valuative criterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isSeparated_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4(a) of the handbook: if f : Y to X is proper and X is separated, then Y is separated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.existsUnique_isCenter_and_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(a) of the handbook: for f : Y to X proper and dominant with X separated, a valuation with centre x on X has exactly one centre y on Y, and f(y) = x. The book asks f birational; only proper and dominant are needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the chart A[g_1/g_i, ..., g_m/g_i] of the blowup of (g_1, ..., g_m), as a subalgebra of K.'
+    - name: Singularity.Monomialization.le_blowupChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: A is contained in the chart A[J/g_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.div_mem_blowupChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: g_j/g_i lies in the chart A[J/g_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupChart_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring and g_i not zero, the chart A[J/g_i] lies in the valuation ring if and only if v(g_i) = min_j v(g_j). The identification of the blowup scheme with these charts in K is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_blowupChart_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for a finite family g not all zero, some chart A[J/g_i] with g_i not zero lies in the valuation ring, at an index where v(g_i) is least. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_valuationCenter_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring, an element b of A lies in the centre m_v meet A if and only if v(b) is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.notMem_valuationCenter_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring, an element b of A lies outside the centre m_v meet A if and only if b is not zero and its inverse lies in the valuation ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_centerLocalRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for B in the valuation ring, such as a chart A[J/g_i] that contains the centre, the local ring at the centre is the set of the fractions a/s with a and s in B and s outside m_v meet B, the localization of B at the centre. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
       kind: theorem
       status: proved
