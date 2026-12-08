@@ -20,7 +20,7 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 
 * `Singularity.isPBasis_of_isPIndependent_of_adjoin_eq_top`: a finite `p`-independent set that generates `K` over `k K^p` is a `p`-basis.
 * `Singularity.isPBasis_union`: a finite `p`-basis of `k` that stays `p`-independent in `K`, together with a finite `p`-basis of `K` over `k`, is a `p`-basis of `K`.
-* `Singularity.isPBasis_union_of_algebraicIndependent`, `Singularity.pDegree_eq_card_add`: Theorem 3.2.4(a).
+* `Singularity.isPBasis_union_of_algebraicIndependent`, `Singularity.pDegree_eq_card_add`, `Singularity.pDegree_adjoin_eq_card_add`: Theorem 3.2.4(a).
 * `Singularity.pDegree_eq_card_add_of_isTranscendenceBasis`: Theorem 3.2.4(c), with a transcendence basis indexed by a finite type.
 * `Singularity.pDegree_eq_trdeg_add`: Theorem 3.2.4(c), `pdeg L = trdeg_k L + pdeg k` for `L / k` essentially of finite type.
 * `Singularity.isFFiniteField_of_essFiniteType`: Theorem 3.2.4(c), a finitely generated extension of an F-finite field is F-finite.
@@ -29,6 +29,7 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 * `Singularity.finrank_frobenius_fieldRange_eq_pow_trdeg_add`, `Singularity.finrank_frobenius_fieldRange_eq_pow_add`: the rank count of Theorem 3.2.4(c), `[K : K^p] = p ^ (d + s)` for `d = trdeg_k K` and `s = pdeg k`.
 * `Singularity.isPIndependent_of_map`: a finite set whose image under a field map is `p`-independent is `p`-independent.
 * `Singularity.card_le_of_isPIndependent_of_isAlgebraic`, `Singularity.pDegree_le_of_isAlgebraic`: Theorem 3.2.4(e), `pdeg L ≤ pdeg M` for `L / M` algebraic and `M` F-finite.
+* `Singularity.pDegree_le_trdeg_add`: `pdeg L ≤ trdeg_k L + pdeg k` when `trdeg_k L` is finite, without finite generation.
 
 ## What is not here
 
@@ -189,6 +190,20 @@ private theorem adjoin_range_restrict_eq_top {ι : Type*} (t : ι → L) :
     ← Set.range_comp]
   rfl
 
+/-- Theorem 3.2.4(a) for the field `k(t)` inside `L`: if `t_1, ..., t_d` are algebraically independent over the F-finite field `k`, then `pdeg k(t) = d + pdeg k`. -/
+theorem pDegree_adjoin_eq_card_add [Fact p.Prime] [CharP k p] [CharP L p]
+    (hk : IsFFiniteField k p) {ι : Type*} [Fintype ι] {t : ι → L} (ht : AlgebraicIndependent k t) :
+    pDegree (IntermediateField.adjoin k (Set.range t)) p = Fintype.card ι + pDegree k p := by
+  set E := IntermediateField.adjoin k (Set.range t)
+  have : CharP E p := (Algebra.charP_iff E L p).mpr inferInstance
+  set t' : ι → E := fun i => ⟨t i, IntermediateField.subset_adjoin k _ ⟨i, rfl⟩⟩
+  have ht' : AlgebraicIndependent k t' := AlgebraicIndependent.of_comp E.val ht
+  have htop : IntermediateField.adjoin k (Set.range t') = ⊤ := adjoin_range_restrict_eq_top t
+  have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range t')) E := ⟨fun x => by
+    have hx : x ∈ IntermediateField.adjoin k (Set.range t') := htop ▸ IntermediateField.mem_top
+    exact isSeparable_algebraMap (⟨x, hx⟩ : IntermediateField.adjoin k (Set.range t'))⟩
+  exact pDegree_eq_card_add hk ht'
+
 /-- Theorem 3.2.4(c): let `k` be F-finite and let `L / k` be finitely generated. For a transcendence basis `t` of `L / k` indexed by a finite type, `pdeg L = |t| + pdeg k`. So `pdeg L = trdeg_k L + pdeg k`. -/
 theorem pDegree_eq_card_add_of_isTranscendenceBasis [Fact p.Prime] [CharP k p] [CharP L p]
     [Algebra.EssFiniteType k L] (hk : IsFFiniteField k p) {ι : Type*} [Fintype ι] {t : ι → L}
@@ -200,13 +215,7 @@ theorem pDegree_eq_card_add_of_isTranscendenceBasis [Fact p.Prime] [CharP k p] [
   have : Algebra.EssFiniteType E L := .of_comp k E L
   have : Module.Finite E L := Algebra.finite_of_essFiniteType_of_isAlgebraic
   rw [pDegree_eq_of_finite (M := E)]
-  set t' : ι → E := fun i => ⟨t i, IntermediateField.subset_adjoin k _ ⟨i, rfl⟩⟩
-  have ht' : AlgebraicIndependent k t' := AlgebraicIndependent.of_comp E.val ht.1
-  have htop : IntermediateField.adjoin k (Set.range t') = ⊤ := adjoin_range_restrict_eq_top t
-  have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range t')) E := ⟨fun x => by
-    have hx : x ∈ IntermediateField.adjoin k (Set.range t') := htop ▸ IntermediateField.mem_top
-    exact isSeparable_algebraMap (⟨x, hx⟩ : IntermediateField.adjoin k (Set.range t'))⟩
-  exact pDegree_eq_card_add hk ht'
+  exact pDegree_adjoin_eq_card_add hk ht.1
 
 /-- A finitely generated extension `L` of an F-finite field `k` is F-finite (Theorem 3.2.4(c)): `pdeg L = |t| + pdeg k` is finite for a finite transcendence basis `t`. -/
 theorem isFFiniteField_of_essFiniteType [Fact p.Prime] [CharP k p] [CharP L p]
@@ -376,6 +385,21 @@ theorem pDegree_le_of_isAlgebraic [hp : Fact p.Prime] {M L : Type u} [Field M] [
   · obtain ⟨S, hS, hcard⟩ := exists_isPIndependent_card hL ((pDegree M p).toNat + 1)
     have := card_le_of_isPIndependent_of_isAlgebraic hM hS
     omega
+
+/-- Theorem 3.2.4(c) and (e) without finite generation: if `k` is F-finite and `trdeg_k L` is finite, then `pdeg L ≤ trdeg_k L + pdeg k`. The field `L` is algebraic over `k(t)` for a finite transcendence basis `t`, and `pdeg k(t) = |t| + pdeg k`. -/
+theorem pDegree_le_trdeg_add [Fact p.Prime] {k L : Type u} [Field k] [Field L] [Algebra k L]
+    [CharP k p] [CharP L p] (hk : IsFFiniteField k p) (hL : Algebra.trdeg k L < Cardinal.aleph0) :
+    pDegree L p ≤ (Algebra.trdeg k L).toNat + pDegree k p := by
+  have : FinTrdeg k L := finTrdeg_iff_trdeg.2 hL
+  obtain ⟨s, hs⟩ := exists_finset_isTranscendenceBasis k L
+  set E := IntermediateField.adjoin k (Set.range ((↑) : s → L))
+  have : CharP E p := (Algebra.charP_iff E L p).mpr inferInstance
+  have : Algebra.IsAlgebraic E L := hs.isAlgebraic_field
+  have hE := pDegree_adjoin_eq_card_add hk hs.1
+  have hEf : IsFFiniteField E p := pDegree_lt_top_iff.mp (hE ▸
+    ENat.add_lt_top.mpr ⟨ENat.natCast_lt_top _, pDegree_lt_top_iff.mpr hk⟩)
+  rw [← hs.cardinalMk_eq_trdeg, Cardinal.mk_fintype, Cardinal.toNat_natCast, ← hE]
+  exact pDegree_le_of_isAlgebraic hEf
 
 end Algebraic
 
