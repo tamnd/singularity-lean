@@ -24,7 +24,7 @@ This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the 
 
 ## The proof of Theorem 11.2.4
 
-The induction runs over the frames `A` with `n(A) ≤ n`. Statement P gives a patching system `G` of `A` with clauses (a) to (g). P1 and P2 are clauses (b) and (c), and P3 is Proposition 11.3.3. At a valuative point of `L(A)`, property (R) gives P4 and P8 (Proposition 11.4.1); at the other points clause (d) gives them, since the frames of `B_cl(A)` have smaller `μ` and effective dimension at most `n`. Clause (f) gives P5 and P7 when `m(A) = 0`, and clause (e) when `m(A) ≥ 1`. Clause (g) gives P6. Then Proposition 11.3.6, which uses the abstract patching theorem (Theorem 10.2.1), gives global property (R) for `A`.
+The induction runs over the frames `A` with `n(A) ≤ n`. Statement P gives a patching system `G` of `A` with clauses (b) to (g); clause (a) is its field `vis_res`. P1 and P2 are clauses (b) and (c), and P3 is Proposition 11.3.3. At a valuative point of `L(A)`, property (R) gives P4 and P8 (Proposition 11.4.1); at the other points clause (d) gives them, since the frames of `B_cl(A)` have smaller `μ` and effective dimension at most `n`. Clause (f) gives P5 and P7 when `m(A) = 0`, and clause (e) when `m(A) ≥ 1`. Clause (g) gives P6. Then Proposition 11.3.6, which uses the abstract patching theorem (Theorem 10.2.1), gives global property (R) for `A`.
 -/
 
 universe u
@@ -54,14 +54,14 @@ theorem mu_lt_of_mem_closureClass (hB : B ∈ A.closureClass) : B.mu < A.mu := b
 
 end LinkFrame
 
-/-- Theorem 11.2.4 over the field `k`, from Statement `P_n(k)` and the abstract patching theorem (Theorem 10.2.1). The induction is lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`. For each frame, Statement P gives a patching system with clauses (a) to (g). With Propositions 11.3.3 (P3) and 11.4.1 (P4 and P8 at valuative points) it satisfies P1 to P8, and Proposition 11.3.6 gives global property (R). -/
+/-- Theorem 11.2.4 over the field `k`, from Statement `P_n(k)` and the abstract patching theorem (Theorem 10.2.1). The induction is lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1), over the frames of effective dimension at most `n`. For each frame, Statement P gives a patching system with clauses (b) to (g), and clause (a) is its field `vis_res`. With Propositions 11.3.3 (P3) and 11.4.1 (P4 and P8 at valuative points) it satisfies P1 to P8, and Proposition 11.3.6 gives global property (R). -/
 theorem hasGlobalR_of_hasPropertyRAt_over {p n : ℕ} {k : Type u} [Field k]
     (hP : FramePatchingOver p n k) (hR : PropertyRAtInDim p n k) (A : LinkFrame.{u} k)
     (hA : A.n ≤ n) : A.HasGlobalR p := by
   refine lex_induction (F := {A : LinkFrame.{u} k // A.n ≤ n}) (fun B => B.1.mu)
     (P := fun B => B.1.HasGlobalR p) (fun B ih => ?_) ⟨A, hA⟩
   obtain ⟨A, hA⟩ := B
-  obtain ⟨-, G, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP A hA
+  obtain ⟨G, hglue, hslice, hnv, hrd, hcz, hcl⟩ := hP A hA
   have hcl' : ∀ C ∈ A.closureClass, C.HasPropertyRAtValuative p ∧ C.HasGlobalR p :=
     fun C hC => ⟨hR C (hC.1.trans hA),
       ih ⟨C, hC.1.trans hA⟩ (LinkFrame.mu_lt_of_mem_closureClass hC)⟩

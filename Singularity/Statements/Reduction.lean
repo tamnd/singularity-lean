@@ -36,7 +36,7 @@ Statement P (map node SG0V10110G, Section 11.2, before Theorem 11.2.4) collects 
 
 Here `B_rd(A)` is the class of frames `B` with `n(B) = n(A)` and `m(B) < m(A)`, and `B_cl(A)` is the class of frames `B` with `n(B) ≤ n(A)`, `n(B) + j(B) < n(A) + j(A)` and `m(B) ≤ m(A)`. Every member of either class has `μ(B) < μ(A)` (Proposition 11.2.3(3)). The other inputs are proved: P3 (Proposition 11.3.3), P4 and P8 at valuative points (Proposition 11.4.1), and global (R) from P1 to P8 (Proposition 11.3.6). So Theorem 11.2.4 follows from Statement P and the abstract patching theorem by lexicographic induction on `μ(A) = (n(A), m(A), j(A))` (Lemma 11.2.1).
 
-In `FramePatchingOver` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that is isomorphic to `G(A)` of Definition 11.3.1 at every level, with the stable chart relation as radius relation, and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). So Statement P is about `G(A)` up to isomorphism: no clause can be met by a system that agrees with `G(A)` only on `L_∅`. Statement P asks for one such system with (b) to (g). Clause (a) is a statement about the cube frames of `A` and not about the system: every patching system has (V5) as its field `vis_res`, so the content of (a) is the base change of control that `G(A)` needs for this field (`LinkFrame.CubeControlBaseChange`).
+In `FramePatchingOver` the patching system is a `LinkFrame.FrameSystem p A`: a patching system that is isomorphic to `G(A)` of Definition 11.3.1 at every level, with the stable chart relation as radius relation, and reads (R2) as P4 (see `Singularity/Statements/FramePatching.lean`). So Statement P is about `G(A)` up to isomorphism: no clause can be met by a system that agrees with `G(A)` only on `L_∅`. Statement P asks for one such system with (b) to (g). Clause (a), (V5) for `G(A)`, is the field `vis_res` of such a system, so the existence of the system contains it and `FramePatchingOver` does not state it again. The base change of control between cube frames from which the library builds `G(A)` with (V5) is the named statement `LinkFrame.CubeControlBaseChange`.
 
 Theorem 8.5.1 concludes `OB_n(k)` together with the monomial form of the resolution. Both are `OneBlowupMonomialInDim n k`, the conclusion of Theorem 12.3.1.
 -/
@@ -87,9 +87,9 @@ end FrameSystem
 
 end LinkFrame
 
-/-- Statement `P_n(k)` (frame patching, map node SG0V10110G), over the field `k` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` satisfies (a), the base change of control between its cube frames that gives (V5) for `G(A)` (`LinkFrame.CubeControlBaseChange`), and has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`) that satisfies (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
+/-- Statement `P_n(k)` (frame patching, map node SG0V10110G), over the field `k` in effective dimension at most `n`. Every link frame `A` over `k` with `n(A) ≤ n` has a patching system `G` of the frame (Definition 11.3.1, read as `LinkFrame.FrameSystem`), whose field `vis_res` is (a), (V5) for `G(A)`, and that satisfies (b) gluing P1 (Question 11.3.4), (c) slice gluing P2 (Question 11.3.5), (d) the non-valuative fibres clause (Question 11.4.2), (e) the round frames clause (Question 11.4.6), (f) the codimension zero clause (Question 11.4.7) and (g) the closure frames clause (Question 11.4.9). -/
 def FramePatchingOver (p n : ℕ) (k : Type u) [Field k] : Prop :=
-  ∀ A : LinkFrame.{u} k, A.n ≤ n → A.CubeControlBaseChange p ∧ ∃ G : A.FrameSystem p,
+  ∀ A : LinkFrame.{u} k, A.n ≤ n → ∃ G : A.FrameSystem p,
     G.sys.Gluing ∧ G.sys.SliceGluing ∧ G.NonValuative ∧ G.Round ∧
       G.CodimZero ∧ G.Closure
 

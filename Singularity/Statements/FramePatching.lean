@@ -8,14 +8,14 @@ import Singularity.Statements.PropertyR
 /-!
 # The patching system of a link frame
 
-This file states the patching system `G(A)` of a link frame `A` (Definition 11.3.1) up to isomorphism: its levels `L_S`, the log functions, models, visible sets and radius relation on them, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`, P1, P2, P5, P6 and P7 as named propositions, and the base change of control between cube frames, so that Statement P can name each input.
+This file states the patching system `G(A)` of a link frame `A` (Definition 11.3.1) up to isomorphism: its levels `L_S`, the log functions, models, visible sets and radius relation on them, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`, P1, P2, P5, P6 and P7 as named propositions, so that Statement P can name each input, and the base change of control between cube frames from which `G(A)` has (V5).
 
 ## Main definitions
 
 * `Patching.PatchingSystem.Gluing G`, `SliceGluing G`, `Extension G`, `Thickening G`, `FamilyPrincipalization G`: P1, P2, P5, P6 and P7 of Definition 10.1.9, as named propositions.
 * `Patching.PatchingSystem.LocalBoxAt G w`: P4 of Definition 10.1.9 at the point `w` of `L_∅`.
 * `Patching.PatchingSystem.ChartsNearFibreAt G w`: P8 of Definition 10.1.9 at the point `w` of `L_∅`.
-* `LinkFrame.CubeControlBaseChange p A`: control on a cube frame is preserved by base change to a larger cube frame, part (a) of Statement P.
+* `LinkFrame.CubeControlBaseChange p A`: control on a cube frame is preserved by base change to a larger cube frame, from which `G(A)` has (V5).
 * `LinkFrame.FrameSystem p A`: a patching system that is the patching system of `A`, level by level.
 
 ## The choices
@@ -123,7 +123,7 @@ namespace LinkFrame
 
 variable {k : Type u} [Field k]
 
-/-- Part (a) of Statement P (Section 11.2 of Volume 10 of the handbook), (V5) of Definition 10.1.2 for the patching system `G(A)`, as discussed in the paragraph after Proposition 11.3.2: control is preserved by the base change `X_T = X_S × 𝔸^(T ∖ S)`. Let `C` and `C'` be cube frames of `A` for `S ⊆ T`, with `q : X_T ⟶ X_S` a map of cube frames, `I` and `J` stable ideals of `A_S`, and `I'` and `J'` ideal sheaves on `X_T` with the stalks of `I 𝒪_{X_T}` and `J 𝒪_{X_T}`. If `u ∈ L_T` lies over the point `w` of the link of `A_S` and `I ▷_w J` on the cube `A_S`, then `I' ▷_u J'` on the cube `A_T`. -/
+/-- The base change of control between cube frames, from which the patching system `G(A)` has (V5) of Definition 10.1.2, part (a) of Statement P (Section 11.2 of Volume 10 of the handbook), as discussed in the paragraph after Proposition 11.3.2. A `FrameSystem` has (V5) as its field `vis_res`, so Statement P does not state this. Control is preserved by the base change `X_T = X_S × 𝔸^(T ∖ S)`. Let `C` and `C'` be cube frames of `A` for `S ⊆ T`, with `q : X_T ⟶ X_S` a map of cube frames, `I` and `J` stable ideals of `A_S`, and `I'` and `J'` ideal sheaves on `X_T` with the stalks of `I 𝒪_{X_T}` and `J 𝒪_{X_T}`. If `u ∈ L_T` lies over the point `w` of the link of `A_S` and `I ▷_w J` on the cube `A_S`, then `I' ▷_u J'` on the cube `A_T`. -/
 def CubeControlBaseChange (p : ℕ) (A : LinkFrame.{u} k) : Prop :=
   ∀ {S T : Finset Patching.Var} (C : A.CubeFrame S) (C' : A.CubeFrame T)
     (q : C'.frame.X ⟶ C.frame.X), C'.Restricts C q →
