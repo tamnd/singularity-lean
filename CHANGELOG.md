@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.13 - 2026-12-08
+
+Proposition 13.2.4 is proved in full: F(a) has LM for a Gauss element a over a finitely generated field F with LM. Theorem 5.4.2 of Ore is proved in full, Theorem 16.4.6 is proved, and Proposition 6.2.11(2) now includes the claim that the conductor cuts out the non-normal locus.
+
+### Added
+
+- Chapter 5: Theorem 5.4.2(b) and (c) of Ore, roots of additive polynomials (#1814).
+- Chapter 6: Proposition 6.2.11(2), the conductor cuts out the non-normal locus (#1809).
+- Chapter 13: Proposition 13.2.4, Step 8 in Case 2 (#1810) and the full proposition (#1813); Proposition 13.3.4, Step 4, Newton iterates over a subalgebra with a unit Hensel datum (#1811).
+- Chapter 14: Corollary 14.4.2 stated directly (#1812).
+- Chapter 16: Theorem 16.4.6, the p-th power criterion in the thick case, and the last claim of Theorem 16.4.2 (#1808).
+
+### Removed
+
+- The Prop wrapper `LMOfOneVariableTerminal` for Corollary 14.4.2 (#1812).
+
 ## 0.11.12 - 2026-12-08
 
 One more named input is gone: `AbhyankarLocalInequality`, by the local form of Theorem 4.3.2. Theorem 23.3.3 is proved, and Theorem 23.3.7 now has its last sentence: fields of the kind it describes exist. Worked example 23.2.8(i) holds for every N.
