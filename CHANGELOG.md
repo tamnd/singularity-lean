@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.19 - 2026-12-08
+
+Ostrowski's lemma 4.4.4 is proved from the main theorem of ramification theory, and the named input `OstrowskiLemma` is gone. Theorem 6.2.8(1) and Lemma 17.2.1 are proved in full, and Theorem 9.1.4, Step 2 now has the degree [K : K^p] = p^(r+c+s).
+
+### Added
+
+- Chapter 4: Proposition 4.4.5, multiplicativity of the ramification index, inertia degree and defect in towers, Definition 4.5.2, and Ostrowski's lemma 4.4.4 by Steps 1 to 4 of Corollary 4.5.5 (#1855).
+- Chapter 6: Theorem 6.2.8(1), the Rees valuations of a normalized blowup detect integral closure (#1850).
+- Chapter 9: Theorem 9.1.4, Step 2, [K : K^p] = p^(r+c+s), and the local rings of a scheme of finite type are essentially of finite type (#1852); Taylor coefficients of boundary sections and Proposition 9.2.5(5) with a = O_X (#1856).
+- Chapter 13: Proposition 13.3.4, Step 2, the monomial criterion (#1853).
+- Chapter 17: Lemma 17.2.1, separable descent of henselizations (#1854).
+- Chapter 18: Example 18.3.9, Step 1, the distance from y to the algebraic closure of k(x) (#1857).
+
+### Changed
+
+- Theorem 4.5.3 is the cited named input `RamificationTheory`, and `AbhyankarLocalEquality` is worded as the cited result A.4.3 (#1855).
+
+### Removed
+
+- The named input `OstrowskiLemma` (#1855).
+
 ## 0.11.18 - 2026-12-08
 
 Three named inputs are gone: `DescentFromAdjoin`, by Lemma 15.5.2, and `TaylorIdealOnLocus` and `TaylorIdealOnLocusOver`, by Proposition 9.3.5(1). Lemma 15.5.2 rests on the narrower input `RescaledRootDescent` (Proposition 13.3.4(c)). The patching system of a link frame is defined, with (V1) to (V4) proved.
