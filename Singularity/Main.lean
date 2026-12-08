@@ -152,6 +152,7 @@ import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
 import Singularity.Charts.HahnModel
+import Singularity.Charts.HahnResidue
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.MonomialChart
 import Singularity.Charts.Regularity
