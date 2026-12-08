@@ -2971,6 +2971,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1 of the handbook with property (P): if L is finitely generated over k with LM and b is a finite Gauss tuple over L with positive radii, then L(b) has LM with charts whose ring is the local ring at the centre of R_0[xi] for the ring R_0 of a monomial chart of L and finitely many xi of the form lambda b^beta, and whose monomial coordinates have this form.'
+    - name: Singularity.Charts.IsLaurentIn.map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Proposition 21.2.1: an automorphism of Ω that fixes L, multiplies b_i by w and fixes the other b_j maps an element λ b^β with λ in L to λ b^β w^(β_i).'
+    - name: Singularity.Charts.solution_of_torusFlows
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 21.2.1: with no translation, if every flow is a generic flow that is a torus flow for some T_i and every T_i has one, then the datum has a solution with d = 0 and the given flows. The hypotheses are those the proof uses: K0 finitely generated with LM, T algebraically independent over K0, a a Gauss tuple of radius 1 over K, A an affine model of K and Psi a finite subset of K^x.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
