@@ -62,13 +62,6 @@ noncomputable def primeSpectrumOrderIsoConvexSubgroup :
     (fun _ _ hPQ _ ⟨x, hx, h₁, h₂⟩ => ⟨x, fun hxP => hx (hPQ hxP), h₁, h₂⟩)
     fun _ _ h _ hx γ hγ => hx γ (h hγ)
 
-/-- The prime ideal `𝔭_Δ` of a convex subgroup `Δ` under the bijection of Proposition 4.1.4(b). -/
-theorem primeSpectrumOrderIsoConvexSubgroup_symm_apply
-    (H : {H : Subgroup V.ValueGroupˣ // IsConvexSubgroup H}ᵒᵈ) :
-    ((primeSpectrumOrderIsoConvexSubgroup V).symm H).asIdeal =
-      idealOfSubgroup V (OrderDual.ofDual H).1 :=
-  rfl
-
 /-- The rank of a valuation plus one is the number of all convex subgroups of its value group, the group itself included. -/
 theorem valuationRank_add_one :
     valuationRank V + 1 = {H : Subgroup V.ValueGroupˣ | IsConvexSubgroup H}.encard :=

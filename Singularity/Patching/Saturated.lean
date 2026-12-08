@@ -34,9 +34,6 @@ variable {G : PatchingSystem.{u, v}} {S : Finset Var}
 
 theorem mem_levelFibre_self (z : G.L S) : z ∈ G.levelFibre z := fun _ _ => rfl
 
-theorem mem_levelFibre_symm {z z' : G.L S} (h : z' ∈ G.levelFibre z) : z ∈ G.levelFibre z' :=
-  fun f hf => (h f hf).symm
-
 theorem mem_levelFibre_trans {z z' z'' : G.L S} (h₁ : z' ∈ G.levelFibre z)
     (h₂ : z'' ∈ G.levelFibre z') : z'' ∈ G.levelFibre z :=
   fun f hf => (h₂ f hf).trans (h₁ f hf)
@@ -71,9 +68,6 @@ theorem IsSaturated.union {K K' : Set (G.L S)} (hK : G.IsSaturated K) (hK' : G.I
   ⟨hK.1.union hK'.1, fun z hz => hz.elim (fun h => (hK.2 z h).trans subset_union_left)
     (fun h => (hK'.2 z h).trans subset_union_right)⟩
 
-theorem isSaturated_empty : G.IsSaturated (∅ : Set (G.L S)) :=
-  ⟨isCompact_empty, fun _ h => h.elim⟩
-
 theorem isSaturated_univ : G.IsSaturated (univ : Set (G.L S)) :=
   ⟨isCompact_univ, fun _ _ => subset_univ _⟩
 
@@ -101,10 +95,6 @@ theorem IsSaturated.inter_ge {K : Set (G.L S)} (hK : G.IsSaturated K) (ψ : G.PL
 theorem IsSaturated.inter_eq {K : Set (G.L S)} (hK : G.IsSaturated K) (ψ : G.PLFun S) (a : ℝ) :
     G.IsSaturated (K ∩ {z | ψ.eval z = a}) :=
   hK.inter_preimage ψ (isClosed_singleton (x := a))
-
-theorem IsSaturated.inter_Icc {K : Set (G.L S)} (hK : G.IsSaturated K) (ψ : G.PLFun S)
-    (a b : ℝ) : G.IsSaturated (K ∩ {z | a ≤ ψ.eval z ∧ ψ.eval z ≤ b}) :=
-  hK.inter_preimage ψ (isClosed_Icc (a := a) (b := b))
 
 theorem HasIndepLevels.mono {K K' : Set (G.L ∅)} {k : ℕ} (hK : G.HasIndepLevels K k)
     (h : K' ⊆ K) : G.HasIndepLevels K' k := by

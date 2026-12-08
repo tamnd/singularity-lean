@@ -68,19 +68,6 @@ theorem IsEventuallyPolynomial.eventually_fwdDiff_iter_eq_eventualValue {f : ℕ
   rw [eventualValue_eq hev]
   exact hev
 
-/-- If `f` agrees eventually with a polynomial `P` with `natDegree P ≤ d`, then the eventual
-value of `Δ^d f` is `d! * P.coeff d`. -/
-theorem eventualValue_fwdDiff_iter_eq_coeff {f : ℕ → ℤ} {d : ℕ} {P : ℚ[X]}
-    (hd : P.natDegree ≤ d) (hP : ∀ᶠ n in atTop, (f n : ℚ) = P.eval (n : ℚ)) :
-    (eventualValue (Δ_[1]^[d] f) : ℚ) = d.factorial * P.coeff d := by
-  have hdeg : P.degree < (d + 1 : ℕ) :=
-    degree_lt_succ_iff.mpr (Polynomial.degree_le_of_natDegree_le hd)
-  have h1 := IsEventuallyPolynomial.eventually_fwdDiff_iter_eq hdeg hP
-  have h2 :=
-    (isEventuallyPolynomial_succ_iff.mpr ⟨P, hd, hP⟩).eventually_fwdDiff_iter_eq_eventualValue
-  obtain ⟨n, hn1, hn2⟩ := (h1.and h2).exists
-  rw [← hn2, hn1]
-
 end General
 
 section Multiplicity

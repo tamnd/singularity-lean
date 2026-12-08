@@ -83,10 +83,6 @@ theorem of_linearEquiv {n : ℕ} (h : HasFiniteFreeResolution R n M) (e : M ≃�
     obtain ⟨k, N, hN, ⟨f⟩⟩ := succ_iff.mp h
     exact succ_iff.mpr ⟨k, N, hN, ⟨e.symm.trans f⟩⟩
 
-theorem iff_of_linearEquiv {n : ℕ} (e : M ≃ₗ[R] P) :
-    HasFiniteFreeResolution R n M ↔ HasFiniteFreeResolution R n P :=
-  ⟨fun h => h.of_linearEquiv e, fun h => h.of_linearEquiv e.symm⟩
-
 /-- A finite free module has a finite free resolution of length `0`. -/
 theorem zero_of_free [Module.Free R M] [Module.Finite R M] : HasFiniteFreeResolution R 0 M := by
   rcases subsingleton_or_nontrivial R with hR | hR

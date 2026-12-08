@@ -115,11 +115,6 @@ def purelyInseparableExtension [IsPurelyInseparable K L] (V : ValuationSubring K
     · exact Or.inl ⟨n, y, h, hy⟩
     · exact Or.inr ⟨n, y⁻¹, h, by rw [map_inv₀, hy, inv_pow]⟩
 
-/-- The definition of `purelyInseparableExtension p V`. -/
-theorem mem_purelyInseparableExtension [IsPurelyInseparable K L] (V : ValuationSubring K) (b : L) :
-    b ∈ purelyInseparableExtension p V ↔ ∃ n : ℕ, ∃ y ∈ V, algebraMap K L y = b ^ p ^ n :=
-  Iff.rfl
-
 /-- Let `W` be a valuation subring of `L` over `V`. If `algebraMap y = b ^ p ^ n`, then `b ∈ W` if and only if `y ∈ V`. -/
 theorem mem_valuationSubring_iff_of_comap_eq (V : ValuationSubring K) (W : ValuationSubring L)
     (hW : W.comap (algebraMap K L) = V) {b : L} {n : ℕ} {y : K} (hy : algebraMap K L y = b ^ p ^ n) :

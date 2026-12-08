@@ -148,9 +148,6 @@ noncomputable def taylorGaussSeminorm (hv : ∀ f, v f ≤ 1) (hτ : ∀ f, cons
 
 variable (hv : ∀ f, v f ≤ 1) (hτ : ∀ f, constantCoeff (τ f) = f)
 
-theorem taylorGaussSeminorm_apply (f : R) :
-    taylorGaussSeminorm v τ hv hτ f = gaussValue v τ f := rfl
-
 /-- Proposition 9.2.2(1): `η ≤ 1`. -/
 theorem taylorGaussSeminorm_le_one (f : R) : taylorGaussSeminorm v τ hv hτ f ≤ 1 :=
   gaussValue_le_one hv f

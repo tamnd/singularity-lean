@@ -488,11 +488,6 @@ def powSmul {a : R} (ha : a ∈ I) (n : ℕ) :
     (I ^ n • ⊤ : Submodule R M) →ₗ[R] (I ^ (n + 1) • ⊤ : Submodule R M) :=
   (LinearMap.lsmul R M a).restrict fun _ hy => smul_mem_pow_smul ha hy
 
-/-- The value of `powSmul`. -/
-theorem coe_powSmul {a : R} (ha : a ∈ I) (n : ℕ) (y : (I ^ n • ⊤ : Submodule R M)) :
-    (powSmul ha n y : M) = a • (y : M) :=
-  rfl
-
 /-- The multiplication by `a ∈ I` as a map `gr_n → gr_(n+1)` of the associated graded module. -/
 def grMul {a : R} (ha : a ∈ I) (n : ℕ) : grPiece I M n →ₗ[R] grPiece I M (n + 1) :=
   Submodule.mapQ _ _ (powSmul ha n) fun y hy => by

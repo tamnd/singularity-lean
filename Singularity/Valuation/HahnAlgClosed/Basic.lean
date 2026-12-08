@@ -57,9 +57,6 @@ theorem support_subset_of_extends {a b : HahnSeries ℝ K} (h : Extends a b) :
   rw [HahnSeries.mem_support, coeff_eq_of_extends h he le_rfl]
   exact he
 
-theorem extends_refl (a : HahnSeries ℝ K) : Extends a a := fun e _ => by
-  simp
-
 theorem extends_trans {a b c : HahnSeries ℝ K} (hab : Extends a b) (hbc : Extends b c) :
     Extends a c := fun e he => by
   have hc : c - a = (c - b) + (b - a) := by abel
@@ -90,9 +87,6 @@ theorem exists_real_between {e : ℝ} {δ : WithTop ℝ} (h : (e : WithTop ℝ) 
 /-- **A good series.** The tropical polynomial `F_a` of `P` at `a` increases strictly after each point of the support of `a`. -/
 def IsGood (P : (HahnSeries ℝ K)[X]) (a : HahnSeries ℝ K) : Prop :=
   ∀ e ∈ a.support, ∀ e' : ℝ, e < e' → tropVal P a e < tropVal P a e'
-
-theorem isGood_zero (P : (HahnSeries ℝ K)[X]) : IsGood P 0 := fun e he => by
-  simp at he
 
 /-- If `b` extends the good series `a` and `e` lies in the support of `a`, then `F_b(e) < F_b(e')` for each `e' > e`. -/
 theorem tropVal_lt_of_extends {P : (HahnSeries ℝ K)[X]} {a b : HahnSeries ℝ K} (ha : IsGood P a)
