@@ -7,6 +7,7 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Data.Nat.Choose.Lucas
 import Mathlib.Data.Nat.Multiplicity
+import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.LinearCombination
 import Singularity.Valuation.T1TieAdditive
@@ -14,11 +15,11 @@ import Singularity.Valuation.T1TieAdditive
 /-!
 # Additive polynomials
 
-This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a), (b) and the first part of (c) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`.
+This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a), (b) and (c) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`.
 
 The proof goes through the Hasse derivatives `D_n`. The Taylor expansion `A(X + Y) = ∑_n (D_n A)(X) Y^n` shows that `A` is additive exactly when `A(0) = 0` and `D_n A` is the constant `a_n` for every `n ≥ 1` (`Singularity.isAdditivePoly_iff_hasseDeriv`). The coefficient of `T^j` in `D_n A` is `C(j + n, n) a_{j + n}`. If `m` is a power of `p`, then `p` divides `C(m, n)` for `0 < n < m`. If `m ≥ 1` is not a power of `p`, then some `C(m, n)` with `0 < n < m` is prime to `p`, by Lucas (`Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat`).
 
-For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` satisfies `P_W(T + s) = P_W(T)` for `s ∈ W`. So `P_W(X + Y) - P_W(X) - P_W(Y)`, a polynomial in `Y` of degree less than `|W|`, vanishes at the `|W|` points of `W` and is zero. The Galois descent in (c), that `P_W` has coefficients in `K` when `W` is Galois stable, is not formalized.
+For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` satisfies `P_W(T + s) = P_W(T)` for `s ∈ W`. So `P_W(X + Y) - P_W(X) - P_W(Y)`, a polynomial in `Y` of degree less than `|W|`, vanishes at the `|W|` points of `W` and is zero. For the Galois descent in (c), each `σ ∈ Gal(L / K)` permutes a stable `W`, so it fixes the coefficients of `P_W`, and these lie in `K` by infinite Galois theory (`InfiniteGalois.mem_range_algebraMap_iff_fixed`). A separable closure `K^sep` of `K` is Galois over `K` (`IsSepClosure.isGalois`), so this covers the case of the book.
 
 ## Main definitions
 
@@ -32,6 +33,7 @@ For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` sat
 * `Singularity.isAdditivePoly_iff_eval_add`: Theorem 5.4.2(a), over an infinite field of characteristic `p` a polynomial is additive exactly when it is additive as a function.
 * `Singularity.IsPPolynomial.eq_C_mul_prod_roots`: Theorem 5.4.2(b), a split `p`-polynomial with `a_1 ≠ 0` has `deg A` distinct roots and `A = a_n ∏_w (T - w)`; its roots are closed under addition (`Singularity.IsPPolynomial.add_mem_roots`).
 * `Singularity.isAdditivePoly_prod_X_sub_C`, `Singularity.separable_prod_X_sub_C` and `Singularity.isPPolynomial_prod_X_sub_C`: Theorem 5.4.2(c), `P_W` is a separable additive polynomial, a `p`-polynomial in characteristic `p`, and `|W|` is a power of `p`.
+* `Singularity.prod_X_sub_C_mem_lifts`: Theorem 5.4.2(c), the Galois descent: if `L / K` is Galois and `W ⊆ L` is stable under `Gal(L / K)`, then `P_W ∈ K[T]`.
 -/
 
 open Polynomial
@@ -191,6 +193,21 @@ theorem isAdditivePoly_prod_X_sub_C (W : AddSubgroup F) [Fintype W] :
 theorem separable_prod_X_sub_C (W : AddSubgroup F) [Fintype W] :
     (∏ w : W, (X - C (w : F))).Separable :=
   separable_prod_X_sub_C_iff.2 Subtype.val_injective
+
+/-- **Theorem 5.4.2(c) of Ore, the Galois descent.** Let `L / K` be a Galois extension, for example a separable closure `K^sep` of `K` (`IsSepClosure.isGalois`), and let `W` be a finite additive subgroup of `L` stable under `Gal(L / K)`. Then `P_W = ∏_{w ∈ W} (T - w)` has coefficients in `K`. Each `σ ∈ Gal(L / K)` permutes `W`, so it permutes the factors of `P_W` and fixes its coefficients, and an element of `L` fixed by `Gal(L / K)` lies in `K`. -/
+theorem prod_X_sub_C_mem_lifts {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
+    (W : AddSubgroup L) [Fintype W] (hW : ∀ σ : L ≃ₐ[K] L, ∀ w ∈ W, σ w ∈ W) :
+    (∏ w : W, (X - C (w : L))) ∈ lifts (algebraMap K L) := by
+  refine (lifts_iff_coeff_lifts _).2 fun n => (InfiniteGalois.mem_range_algebraMap_iff_fixed _).2 fun σ => ?_
+  have he : Function.Bijective fun w : W => (⟨σ w, hW σ w w.2⟩ : W) :=
+    Finite.injective_iff_bijective.mp fun a b h => Subtype.ext (σ.injective (congrArg Subtype.val h))
+  have hmap : (∏ w : W, (X - C (w : L))).map (σ : L →+* L) = ∏ w : W, (X - C (w : L)) := by
+    rw [Polynomial.map_prod]
+    simp only [Polynomial.map_sub, map_X, map_C]
+    exact Fintype.prod_bijective _ he _ _ fun w => rfl
+  have h := congrArg (fun P : L[X] => P.coeff n) hmap
+  rw [coeff_map] at h
+  exact h
 
 variable (p : ℕ) [hp : Fact p.Prime] [hF : CharP F p]
 
