@@ -210,6 +210,11 @@ import Singularity.Charts.HahnComplete
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Correction
 import Singularity.Charts.GaussEmbedding
+import Singularity.Charts.RealExtension
+import Singularity.Charts.Representatives
+import Singularity.Charts.ValueSection
+import Singularity.Charts.KaplanskyEmbedding
+import Singularity.Charts.IsometricEmbedding
 import Singularity.Charts.LargeModel
 import Singularity.Charts.LargeKaplansky
 import Singularity.Charts.LargeClosure
