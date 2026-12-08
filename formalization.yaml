@@ -4011,6 +4011,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. After Definition 11.4.3 (node SG0V10110S): if (theta, Lambda) satisfies (C2) at every point of the link and 0 < rho <= Lambda, then a stable ideal J of A is stable for the chain with (theta, rho) appended if and only if rho <= rho_J(z) for every z.'
+    - name: Singularity.LinkFrame.roundFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the flow phi of the round frame on X x A^n for the coordinate t: phi(t_v) = t_v and phi_m(g) = t^m theta_m(g) for g in K.'
+    - name: Singularity.LinkFrame.roundFlow_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): condition (C1) for phi: if theta has the character chi, then phi has the character (chi, e_t).'
+    - name: Singularity.LinkFrame.roundFlow_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the bound for phi with radius r, given (C2) for (theta, Lambda) with r <= Lambda: if N_{J,z0}(r) = |J|_(z0) at every point z0 of the link of A, then |phi_m(f)|_z r^m <= |J O|_z for every germ f of J O at the centre of a point z of the link of X x A^n.'
+    - name: Singularity.LinkFrame.roundFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the round frame A(theta, r) on X x A^{v}, given (C1) and (C3) for (theta, Lambda) and 0 < r <= Lambda: the graded pair of the cube frame A_{v}, its flows and radii, followed by phi with radius r. Question 11.4.6 stays the hypothesis LinkFrame.FrameSystem.Round of Statement P.'
+    - name: Singularity.LinkFrame.isStable_roundFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the remark after the definition: if J is a stable ideal of A with N_{J,z0}(r) = |J|_(z0) at every point z0 of the link, then J O_{X''} is a stable ideal of A(theta, r).'
+    - name: Singularity.LinkFrame.isStable_roundFrame_of_le_criticalRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the remark after the definition through the critical radius (Definition 11.4.3): if J is a stable ideal of A and r <= rho_J(z0) at every point z0 of the link, then J O_{X''} is a stable ideal of A(theta, r).'
     - name: Singularity.LinkFrame.IsStable.sup
       kind: theorem
       status: proved
