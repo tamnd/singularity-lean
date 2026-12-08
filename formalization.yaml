@@ -68264,6 +68264,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, the basis vectors of the basis of the differentials in Theorem 3.4.4 of the handbook are the dx_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.kaehlerBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a finite p-basis B of a field K of characteristic p, the differentials db are a basis of the absolute differentials of K, so Omega_K is the direct sum of the lines K db. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.kaehlerBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: the basis vectors of IsPBasis.kaehlerBasis are the differentials db. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.derivationEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a finite p-basis B of K and a K-vector space M, D to (D b)_b is an isomorphism Der(K, M) to M^B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.derivationEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: the isomorphism Der(K, M) to M^B sends D to (D b)_b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.existsUnique_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a finite p-basis B of K, a K-vector space M and a family (c_b) in M, there is a unique derivation D of K into M with D b = c_b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.finrank_kaehlerDifferential
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a finite p-basis B of K, dim_K Omega_K = |B|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.pDegree_eq_finrank_kaehlerDifferential
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a field K with a finite p-basis, dim_K Omega_K = pdeg K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.flat_frobeniusPushforward_of_isFFinite
       kind: theorem
       status: proved
