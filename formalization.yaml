@@ -3386,6 +3386,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (g): in a local domain, if I^d lies in (h) for a nonzero h integral over I^d, then I^d = (h).'
+    - name: Singularity.Algebra.integralClosurePowSubmodule
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. The submodule of the integral closure of the Rees algebra A[It] in A[t] of the polynomials whose coefficient of degree k is integral over I^k.'
+    - name: Singularity.Algebra.mem_integralClosurePowSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. Membership in the submodule of polynomials whose coefficient of degree k is integral over I^k.'
+    - name: Singularity.Algebra.integralClosurePow_one_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. I times the integral closure of I^n lies in the integral closure of I^(n+1).'
+    - name: Singularity.Algebra.exists_integralClosurePow_succ_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. If the integral closure of A[It] in A[t] is finite over A[It], there is e with the closure of I^(n+1) equal to I times the closure of I^n for all n at least e.'
+    - name: Singularity.Algebra.integralClosurePow_add_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. Iterated bounded generation: the closure of I^(n+l) is I^l times the closure of I^n for n at least e.'
+    - name: Singularity.Algebra.integralClosurePow_integralClosurePow_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For d at least e, the integral closure of L^k is L^k, where L is the integral closure of I^d.'
+    - name: Singularity.Algebra.mul_C_pow_mem_reesAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For g in I and p of degree at most m, the product p g^m lies in the Rees algebra A[It].'
+    - name: Singularity.Algebra.isFractionRing_reesAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For a domain A and a nonzero ideal I, the fraction field of A[t] is a fraction field of A[It].'
+    - name: Singularity.Algebra.finite_integralClosure_reesAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For a domain A of finite type over a field and a nonzero ideal I, the integral closure of A[It] in A[t] is a finite A[It]-module.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
