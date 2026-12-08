@@ -17,6 +17,9 @@ Theorem 4.6.4(b), (c) and (d) and Corollary 4.6.5(a) and (b) of Volume 10 of the
 * `Singularity.Monomialization.IsPseudoCauchy.isTranscendentalType_iff_not_isAlgebraicType`: a pseudo-Cauchy sequence is of exactly one of the two types of Definition 4.6.2.
 * `Singularity.Monomialization.exists_ratFunc_isPseudoLimit`: Theorem 4.6.4(c). For a sequence of transcendental type, `K(T)` has a valuation extending `v` for which the extension is immediate, `T` is a limit, and `w(q)` is the eventual value of `v(q(a_ρ))`.
 * `Singularity.Monomialization.transcendental_of_isPseudoLimit`: Theorem 4.6.4(c). A limit of a sequence of transcendental type in any extension is transcendental over `K`.
+* `Singularity.Monomialization.exists_valuation_aeval_eq_of_isPseudoLimit`: Theorem 4.6.4(c). For such a limit `x` and `q ∈ K[T]`, `w(q(x)) = w(q(a_ρ))` for `ρ` large.
+* `Singularity.Monomialization.exists_algHom_ratFunc_isPseudoLimit`: Theorem 4.6.4(c). For such a limit `x`, `T ↦ x` is an isomorphism of valued fields from `K(T)` onto `K(x)`.
+* `Singularity.Monomialization.eq_of_isPseudoLimit_X`: Theorem 4.6.4(c). The valuation ring of `K(T)` that extends `O_v` and has `T` as a limit is unique.
 * `Singularity.Monomialization.exists_isPseudoLimit_root`: Theorem 4.6.4(d). For a sequence of algebraic type without a limit in `K`, a polynomial `q` of least degree with `v(q(a_ρ))` eventually strictly increasing is irreducible, and `K(a)` for a root `a` of `q` has a valuation extending `v` for which the extension is immediate and `a` is a limit.
 * `Singularity.Monomialization.isMaximallyComplete_iff`: Corollary 4.6.5(a).
 * `Singularity.Monomialization.isAlgebraicallyMaximal_iff`: Corollary 4.6.5(b).
@@ -25,9 +28,9 @@ Theorem 4.6.4(b), (c) and (d) and Corollary 4.6.5(a) and (b) of Volume 10 of the
 
 In Volume 3 (`Singularity.Kaplansky`), a limit `x` satisfies `v(x - a_ρ) = v(a_σ - a_ρ)` for all `ρ < σ`. Definition 4.6.1 asks `w(x - a_ρ) = v(a_{ρ+1} - a_ρ)` only for `ρ ≥ ρ_0`. For a pseudo-Cauchy sequence the two agree (`isPseudoLimit_of_kaplansky`, `IsPseudoLimit.kaplansky`). In Volume 3 an extension `(L, u)` of `(K, v)` has the same value group, with `u(c) = v(c)` for `c ∈ K`. Here an extension is a valuation ring `W` of `L` with `W ∩ K = O_v`. The proof of `transcendental_of_isPseudoLimit` passes to the restriction of `W.valuation` to `K`, which is equivalent to `v`.
 
-## What is not proved
+## The isomorphism and the uniqueness
 
-The isomorphism of valued fields `(K(T), w) → (K(b), u)` of Theorem 4.6.4(c), and the uniqueness of `w`, are not stated here. Volume 3 proves the embedding for an extension with the same value group (`Singularity.Kaplansky.exists_algHom_ratFunc`).
+The value `w(q(x))` at a limit `x` is `w(q(a_ρ))` for `ρ` large (Volume 3, `Singularity.Kaplansky.valuation_aeval_eq_evalVal_of_isTranscendentalType`, for the restriction of `W.valuation` to `K`). So two limits, in two extensions, order the values of polynomials in the same way (`valuation_aeval_le_iff_of_isPseudoLimit`). Writing an element of `K(T)` as `f / g` with `f, g ∈ K[T]`, a `K`-algebra map `K(T) → L` with `T ↦ x` pulls the valuation ring of `L` back to that of `K(T)` (`comap_eq_of_isPseudoLimit`). For `L = K(T)` and `x = T` this is the uniqueness.
 
 ## References
 
@@ -181,6 +184,102 @@ theorem transcendental_of_isPseudoLimit {W : ValuationSubring L}
   exact Kaplansky.transcendental_of_isPseudoLimit hu ha'
     (isTranscendentalType_iff_kaplansky.1 ((isTranscendentalType_iff_of_isEquiv he a).2 ht))
     (hx.kaplansky (ha'.map hu))
+
+/-- **Theorem 4.6.4(c), the values at a limit.** Let `(a_ρ)` be pseudo-Cauchy of transcendental type in `(K, v)`, `W` a valuation ring of an extension `L` of `K` that extends `O_v`, and `x` a limit of `(a_ρ)` in `(L, w)`. For `q ∈ K[T]`, `w(q(x)) = w(q(a_ρ))` for `ρ` large. -/
+theorem exists_valuation_aeval_eq_of_isPseudoLimit {W : ValuationSubring L}
+    (hext : IsExtension v.valuationSubring W) (ha : IsPseudoCauchy v a)
+    (ht : IsTranscendentalType v a) {x : L} (hx : IsPseudoLimit W.valuation a x) (q : K[X]) :
+    ∃ ρ₀, ∀ ρ, ρ₀ ≤ ρ →
+      W.valuation (aeval x q) = W.valuation (algebraMap K L (q.eval (a ρ))) := by
+  have he := isEquiv_comap_of_isExtension hext
+  have hu : Kaplansky.Extends (W.valuation.comap (algebraMap K L)) W.valuation := fun _ => rfl
+  have ha' := isPseudoCauchy_iff_kaplansky.1 ((isPseudoCauchy_iff_of_isEquiv he a).2 ha)
+  have ht' :=
+    isTranscendentalType_iff_kaplansky.1 ((isTranscendentalType_iff_of_isEquiv he a).2 ht)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (ht' q).eventually_eq
+  refine ⟨N, fun ρ hρ => ?_⟩
+  rw [Kaplansky.valuation_aeval_eq_evalVal_of_isTranscendentalType hu ha' ht'
+    (hx.kaplansky (ha'.map hu)) q, ← hN ρ hρ]
+  rfl
+
+/-- Two limits of a pseudo-Cauchy sequence of transcendental type, in two extensions of `(K, v)`, order the values of polynomials in the same way. -/
+theorem valuation_aeval_le_iff_of_isPseudoLimit {L' : Type*} [Field L'] [Algebra K L']
+    {W : ValuationSubring L} {W' : ValuationSubring L'}
+    (hext : IsExtension v.valuationSubring W) (hext' : IsExtension v.valuationSubring W')
+    (ha : IsPseudoCauchy v a) (ht : IsTranscendentalType v a) {x : L} {x' : L'}
+    (hx : IsPseudoLimit W.valuation a x) (hx' : IsPseudoLimit W'.valuation a x') (f g : K[X]) :
+    W.valuation (aeval x f) ≤ W.valuation (aeval x g) ↔
+      W'.valuation (aeval x' f) ≤ W'.valuation (aeval x' g) := by
+  obtain ⟨ρ₁, h₁⟩ := exists_valuation_aeval_eq_of_isPseudoLimit hext ha ht hx f
+  obtain ⟨ρ₂, h₂⟩ := exists_valuation_aeval_eq_of_isPseudoLimit hext ha ht hx g
+  obtain ⟨ρ₃, h₃⟩ := exists_valuation_aeval_eq_of_isPseudoLimit hext' ha ht hx' f
+  obtain ⟨ρ₄, h₄⟩ := exists_valuation_aeval_eq_of_isPseudoLimit hext' ha ht hx' g
+  obtain ⟨ρ, hρ₁, hρ₂, hρ₃, hρ₄⟩ : ∃ ρ, ρ₁ ≤ ρ ∧ ρ₂ ≤ ρ ∧ ρ₃ ≤ ρ ∧ ρ₄ ≤ ρ :=
+    ⟨max (max ρ₁ ρ₂) (max ρ₃ ρ₄), by simp, by simp, by simp, by simp⟩
+  rw [h₁ ρ hρ₁, h₂ ρ hρ₂, h₃ ρ hρ₃, h₄ ρ hρ₄]
+  exact (isEquiv_comap_of_isExtension hext).le_iff_le.trans
+    (isEquiv_comap_of_isExtension hext').le_iff_le.symm
+
+/-- **Theorem 4.6.4(c), the valued embedding.** Let `(a_ρ)` be pseudo-Cauchy of transcendental type in `(K, v)`, `W` a valuation ring of an extension `L` of `K` that extends `O_v`, and `x` a limit of `(a_ρ)` in `(L, w)`. Let `W'` be a valuation ring of `K(T)` that extends `O_v`, with `T` a limit of `(a_ρ)`. Then each `K`-algebra map `φ : K(T) → L` with `φ(T) = x` pulls `W` back to `W'`. -/
+theorem comap_eq_of_isPseudoLimit {W : ValuationSubring L} {W' : ValuationSubring (RatFunc K)}
+    (hext : IsExtension v.valuationSubring W) (hext' : IsExtension v.valuationSubring W')
+    (ha : IsPseudoCauchy v a) (ht : IsTranscendentalType v a) {x : L}
+    (hx : IsPseudoLimit W.valuation a x) (hX : IsPseudoLimit W'.valuation a RatFunc.X)
+    (φ : RatFunc K →ₐ[K] L) (hφ : φ RatFunc.X = x) :
+    W.comap (φ : RatFunc K →+* L) = W' := by
+  have hT : ∀ q : K[X], algebraMap K[X] (RatFunc K) q = aeval RatFunc.X q := fun q => by
+    rw [← RatFunc.algebraMap_X, aeval_algebraMap_apply, aeval_X_left_apply]
+  have hpol : ∀ q : K[X], φ (algebraMap K[X] (RatFunc K) q) = aeval x q := fun q => by
+    rw [hT, ← aeval_algHom_apply, hφ]
+  ext y
+  obtain ⟨f, g, hg, rfl⟩ := IsFractionRing.div_surjective K[X] y
+  have hg0 : algebraMap K[X] (RatFunc K) g ≠ 0 :=
+    (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).2 (nonZeroDivisors.ne_zero hg)
+  have hx0 : aeval x g ≠ 0 := by
+    rw [← hpol]
+    exact (_root_.map_ne_zero φ).2 hg0
+  rw [ValuationSubring.mem_comap]
+  change φ _ ∈ W ↔ _
+  rw [← ValuationSubring.valuation_le_one_iff, ← ValuationSubring.valuation_le_one_iff,
+    map_div₀ φ, map_div₀ W.valuation, map_div₀ W'.valuation, hpol, hpol,
+    div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hx0)),
+    div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hg0)), hT f, hT g]
+  exact valuation_aeval_le_iff_of_isPseudoLimit hext hext' ha ht hx hX f g
+
+/-- **Theorem 4.6.4(c), the isomorphism of valued fields.** Let `(a_ρ)` be pseudo-Cauchy of transcendental type in `(K, v)`, `W` a valuation ring of an extension `L` of `K` that extends `O_v`, and `x` a limit of `(a_ρ)` in `(L, w)`. Let `W'` be a valuation ring of `K(T)` that extends `O_v`, with `T` a limit of `(a_ρ)`, for instance that of `exists_ratFunc_isPseudoLimit`. Then `T ↦ x` is a `K`-algebra map `φ : K(T) → L` with image `K(x)` that pulls `W` back to `W'`: an isomorphism of valued fields from `(K(T), W')` onto `K(x)` with the valuation ring `W ∩ K(x)`. -/
+theorem exists_algHom_ratFunc_isPseudoLimit {W : ValuationSubring L}
+    {W' : ValuationSubring (RatFunc K)}
+    (hext : IsExtension v.valuationSubring W) (hext' : IsExtension v.valuationSubring W')
+    (ha : IsPseudoCauchy v a) (ht : IsTranscendentalType v a) {x : L}
+    (hx : IsPseudoLimit W.valuation a x) (hX : IsPseudoLimit W'.valuation a RatFunc.X) :
+    ∃ φ : RatFunc K →ₐ[K] L, φ RatFunc.X = x ∧ φ.fieldRange = IntermediateField.adjoin K {x} ∧
+      W.comap (φ : RatFunc K →+* L) = W' := by
+  have htr := transcendental_of_isPseudoLimit hext ha ht hx
+  have hφ : nonZeroDivisors K[X] ≤ (nonZeroDivisors L).comap (aeval x : K[X] →ₐ[K] L) :=
+    fun f hf => mem_nonZeroDivisors_of_ne_zero fun h0 => htr ⟨f, nonZeroDivisors.ne_zero hf, h0⟩
+  have hφX : RatFunc.liftAlgHom (aeval x) hφ RatFunc.X = x := by
+    have : RatFunc.X = algebraMap K[X] (RatFunc K) X / algebraMap K[X] (RatFunc K) 1 := by
+      rw [map_one, div_one, RatFunc.algebraMap_X]
+    rw [this, RatFunc.liftAlgHom_apply_div, aeval_X, map_one, div_one]
+  have hmem : ∀ q : K[X], aeval x q ∈ IntermediateField.adjoin K {x} := fun q =>
+    IntermediateField.algebra_adjoin_le_adjoin K {x} (aeval_mem_adjoin_singleton K x)
+  refine ⟨RatFunc.liftAlgHom (aeval x) hφ, hφX, le_antisymm (fun z hz => ?_)
+    (IntermediateField.adjoin_simple_le_iff.2 ⟨RatFunc.X, hφX⟩),
+    comap_eq_of_isPseudoLimit hext hext' ha ht hx hX _ hφX⟩
+  obtain ⟨y, rfl⟩ := AlgHom.mem_fieldRange.1 hz
+  obtain ⟨f, g, -, rfl⟩ := IsFractionRing.div_surjective K[X] y
+  rw [RatFunc.liftAlgHom_apply_div]
+  exact div_mem (hmem f) (hmem g)
+
+/-- **Theorem 4.6.4(c), the uniqueness.** Let `(a_ρ)` be pseudo-Cauchy of transcendental type in `(K, v)`. There is at most one valuation ring of `K(T)` that extends `O_v` and has `T` as a limit of `(a_ρ)`: it is the valuation ring of `exists_ratFunc_isPseudoLimit`. -/
+theorem eq_of_isPseudoLimit_X {W₁ W₂ : ValuationSubring (RatFunc K)}
+    (h₁ : IsExtension v.valuationSubring W₁) (h₂ : IsExtension v.valuationSubring W₂)
+    (ha : IsPseudoCauchy v a) (ht : IsTranscendentalType v a)
+    (hX₁ : IsPseudoLimit W₁.valuation a RatFunc.X) (hX₂ : IsPseudoLimit W₂.valuation a RatFunc.X) :
+    W₁ = W₂ := by
+  rw [← comap_eq_of_isPseudoLimit h₁ h₂ ha ht hX₁ hX₂ (AlgHom.id K _) rfl]
+  ext
+  rfl
 
 /-- **Theorem 4.6.4(d) (Kaplansky [Kap42, Theorem 3]).** Let `(a_ρ)` be pseudo-Cauchy of algebraic type without a limit in `K`. There is an irreducible `q ∈ K[T]` of least degree among the polynomials with `v(q(a_ρ))` eventually strictly increasing, in additive notation: for `f` of smaller degree, `v(f(a_ρ))` is eventually constant. For a root `x` of `q`, `K(x)` is a finite extension with a valuation `w` extending `v`, with the values of `v`, for which `(K(x), w) / (K, v)` is immediate and `x` is a limit of `(a_ρ)`. The book cites this part; it is proved in Volume 3 with `K(x) = K[T] / (q)`. -/
 theorem exists_isPseudoLimit_root (ha : IsPseudoCauchy v a) (hal : IsAlgebraicType v a)
