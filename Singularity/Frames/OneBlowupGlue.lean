@@ -184,6 +184,7 @@ theorem GlobalRTrivialInDim.hasGlobalRTrivialFrames {p n : ℕ} {k : Type u} [Fi
   intro Y ν hν Z X₁ p₁ hp₁ _ _ hX₁ hπ hreg
   set g := (ν Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f
   obtain ⟨_, hdim, hDn⟩ := (hν Z).componentVariety f hint
+  have := IsVariety.reduced (f := f)
   have := (hν Z).isIntegral
   have : IsNoetherian (Y Z) := isNoetherian_of_isVariety g
   have := hp₁.isIso_restrict_supportCompl (hν Z).isIntegrallyClosed
@@ -218,6 +219,7 @@ theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prim
       IsInvertibleInverseImage h ((𝒥.comap ν).comap (Sigma.ι Y Z)) := by
   have hregX := compl_support_comap_subset_regularLocus_of_isIso (f := ν) (I := B) subset_rfl
     (Set.compl_subset_comm.1 hB)
+  have := IsVariety.reduced (f := f)
   have := (hνc Z).isIntegral
   obtain ⟨_, -, hDn⟩ := (hνc Z).componentVariety f hint
   simp only [← Scheme.IdealSheafData.comap_comp, hι Z]
