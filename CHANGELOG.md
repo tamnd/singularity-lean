@@ -4,6 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.32 - 2026-12-08
+
+Proposition 22.3.4, LM_2 over perfect fields, is complete modulo Theorem 13.3.7 and the cited inputs, and Corollary 22.3.5 gives Statements O and X in transcendence degree one. Corollary 17.2.14 proves Statement T in transcendence degree at most three, so Corollary 17.4.2 and Theorem 17.5.1 at n = 3 need only Statements O and X in transcendence degree two. Section 13.4 is complete apart from the cited 13.4.3 and Theorem 13.3.7.
+
+### Added
+
+- Chapter 9: Proposition 9.4.2(b) at the origin, the origin of the plane is not log regular for three lines (#2035).
+- Chapter 13: Proposition 13.4.2, the normal form and part (d), and Corollary 13.4.4 for the field K_0 of the book (#2037).
+- Chapter 14: Corollary 14.4.3 in Omega (#2034).
+- Chapter 15: Definition 15.4.1 is complete with the product formula (#2032).
+- Chapter 17: Corollary 17.2.14, Statement T in transcendence degree at most three (#2031); Corollary 17.4.2 and Theorem 17.5.1 at n = 3 from Statements O and X in transcendence degree two (#2036).
+- Chapter 20: Proposition 20.4.5 for n = 2 (#2034).
+- Chapter 22: Proposition 22.3.4, LM_2(Omega) over perfect fields (#2030), and Step 9 for fields outside Omega (#2034); Corollary 22.3.5, Statements O and X in transcendence degree one (#2033).
+
+### Changed
+
+- Theorem 13.4.5 goes through the normal form of Proposition 13.4.2, and `exists_henselizationIn_gaussTower_eq` is removed (#2037).
+- The origin ideal of `Control/PrimeBranches.lean` is renamed `planeOriginIdeal`, so no name is declared twice (#2038).
+
 ## 0.11.31 - 2026-12-08
 
 Theorem 13.4.5, local monomialization in the Abhyankar case, is proved and the named input `LMOfCorankZero` is removed. Section 9.4 is in Lean apart from 9.4.2(b), Proposition 9.2.2 is complete, and Definition 9.3.2 now has the book's form. Propositions 15.4.6 and 15.4.7 are proved, and Proposition 22.3.4 gains Steps 2 to 6.
