@@ -58162,18 +58162,10 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Section 17.1: a function field in Omega over a perfect field has a separating transcendence basis, from Mathlib. Used by Theorem 17.2.3.'
-    - name: Singularity.Monomialization.BoundedOfPositiveDistances
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 with Lemma 17.1.2 of the handbook in one big field: a function field with a separating transcendence basis whose coordinate distances are all positive has bounded derivations. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.TerminalPairOfZeroDistance
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L. The book proves it from Lemma 17.2.1. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.exists_isTerminalPair_of_not_hasBoundedDerivations
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 with Lemma 17.1.2 and Proposition 17.2.2. Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
       kind: theorem
       status: proved
@@ -58326,6 +58318,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook: for C algebraically closed, M a subfield of C and D a k-derivation of M(T) to Omega that vanishes on M and maps T to 1, dist(T, C) |D g| <= |g| for every g in M(T). Used by Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_mem_adjoin
+      kind: lemma
+      status: proved
+      note: 'A derivation of a field that vanishes on a set S vanishes on the field k(S). Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eval_eq
+      kind: lemma
+      status: proved
+      note: 'A derivation D that vanishes on the coefficients of a polynomial p satisfies D(p(z)) = p prime(z) D(z). Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_eval_eq_zero
+      kind: lemma
+      status: proved
+      note: 'A derivation vanishes at a simple root of a polynomial whose coefficients it kills. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.isSeparable_of_comp
+      kind: lemma
+      status: proved
+      note: 'Separability of an element passes along ring maps that commute with the algebra maps. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.restrictDerivation
+      kind: definition
+      status: proved
+      note: 'The restriction of a derivation of a subfield L of Omega to a subfield F of L. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Step 4 of Theorem 17.1.6: two derivations of a field L in Omega that agree on a subfield F, over which L is separable, are equal.'
+    - name: Singularity.Monomialization.exists_isSeparable_le_adjoin
+      kind: theorem
+      status: proved
+      note: 'The primitive element in Step 3 of Theorem 17.1.6: a finitely generated field L in Omega, separable over a subfield F, lies in F(g) for some g separable over F.'
+    - name: Singularity.Monomialization.exists_aeval_eq_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Every element of E(g), for g integral over a field E in Omega, is P(g) with P over E of degree less than that of the minimal polynomial of g. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.exists_derivation_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'The extension in Step 3 of Theorem 17.1.6, by (D1): a derivation of a field E in Omega extends to E(g) for g separable over E.'
+    - name: Singularity.Monomialization.exists_bounded_derivation_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Step 3 of Theorem 17.1.6 with Lemma 17.1.5: a bounded derivation of E extends to a bounded derivation of E(g) when the conjugates of g over E do not change absolute values.'
+    - name: Singularity.Monomialization.exists_bound_of_bound_on_subfield
+      kind: theorem
+      status: proved
+      note: 'Steps 2 to 4 of Theorem 17.1.6: a derivation of a finitely generated field L in Omega is bounded once it is bounded on a subfield F over which L is separable. Uses Step 2, (H1), (D1), Lemma 17.1.5 and (H3).'
+    - name: Singularity.Monomialization.isAlgClosed_algebraicClosure
+      kind: theorem
+      status: proved
+      note: 'The algebraic closure in Omega of a field M in Omega, seen over k, is algebraically closed. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.absVal_derivation_le_of_distance_pos
+      kind: theorem
+      status: proved
+      note: 'Step 1 of Theorem 17.1.6 from Lemma 17.1.4: a derivation vanishing on M and sending T to 1 is bounded by the inverse distance from T to the algebraic closure of M.'
+    - name: Singularity.Monomialization.isSeparable_of_subset
+      kind: theorem
+      status: proved
+      note: 'A field L in Omega separable over k(s) for a set s in L is separable over every field containing s. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.exists_bound_partialDerivative
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 of the handbook for one coordinate: if the coordinate distance of x in a separating transcendence basis of a function field L is positive, the derivation d/dx of L is bounded. From Step 1 and Steps 2 to 4.'
+    - name: Singularity.Monomialization.hasBoundedDerivations_of_coordinateDistance_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 with Lemma 17.1.2 of the handbook in one big field with Omega algebraically closed: a function field with a separating transcendence basis whose coordinate distances are all positive has bounded derivations. Used by Theorem 17.2.3.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_not_hasBoundedDerivations
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 (hasBoundedDerivations_of_coordinateDistance_pos) and Proposition 17.2.2. Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.LMOfOneVariableTerminal
       kind: statement
       status: known
