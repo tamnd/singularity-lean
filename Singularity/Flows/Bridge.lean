@@ -14,6 +14,9 @@ The proof is the equivalence of the forms (i) and (iii) of Proposition 18.4.4 (`
 ## Main results
 
 * `Singularity.Monomialization.isThick_iff_isThickValuation`: Theorem 16.4.2, (i) is equivalent to (vi), for a finite `p`-basis.
+* `Singularity.Monomialization.IsThicknessConstant.absVal_repr_mul_pMonomial_le`: for a thickness constant `C`, the terms of the expansion `g = ∑_α c_α^p x^α` satisfy `|c_α^p x^α| ≤ C⁻¹ |g|`.
+* `Singularity.Monomialization.mul_derivation_eq_sum_pBasis_repr`: the Euler identity `x_i ∂_i(∑_α c_α x^α) = ∑_α α_i c_α x^α` for the derivations dual to the `p`-basis.
+* `Singularity.Monomialization.IsThicknessConstant.absVal_mul_derivation_le`: the last claim of Theorem 16.4.2, `|x_i ∂_i g| ≤ C⁻¹ |g|` for a thickness constant `C`.
 -/
 
 universe u
@@ -51,6 +54,65 @@ theorem pBasis_repr_sum_pow {L : Type*} [Field L] [Algebra k L] {B : Finset L} [
   rw [hsum, ← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply]
 
 open Classical in
+/-- Theorem 16.4.2 of Volume 10, with a thickness constant `C` for the `p`-basis `B` of `L` over a perfect field `k`: the terms of the expansion `g = ∑_α c_α^p x^α` satisfy `|c_α^p x^α| ≤ C⁻¹ |g|`. -/
+theorem IsThicknessConstant.absVal_repr_mul_pMonomial_le [Fact p.Prime] [CharP k p]
+    [PerfectField k] {L : IntermediateField k (HahnSeries ℝ κ)} {B : Finset L} {C : ℝ≥0}
+    (hB : IsPBasis k p B) (hC : IsThicknessConstant L p B C) (g : L) (α : B → Fin p) :
+    absVal ((((Module.Basis.mk hB.1 hB.2).repr g α : L) * pMonomial B α : L) :
+        HahnSeries ℝ κ) ≤ C⁻¹ * absVal (g : HahnSeries ℝ κ) := by
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  choose d hd using fun β => exists_pow_eq_of_mem_pSubring (k := k)
+    ((Module.Basis.mk hB.1 hB.2).repr g β).2
+  have hg : ∑ β, d β ^ p * pMonomial B β = g := by
+    simp only [hd]
+    convert sum_pBasis_repr hB g
+  have h1 := hC.2 d
+  rw [hg] at h1
+  rw [le_inv_mul_iff₀ hC.1, ← hd]
+  refine le_trans ?_ h1
+  gcongr
+  exact Finset.le_sup (f := fun β => absVal ((d β ^ p * pMonomial B β : L) : HahnSeries ℝ κ))
+    (Finset.mem_univ α)
+
+/-- The Euler identity for the derivations dual to a finite `p`-basis `B` of `L`: if `D b b' = 1` for `b = b'` and `D b b' = 0` otherwise, then `b D_b(g) = ∑_α α_b c_α x^α`, where `g = ∑_α c_α x^α` with `c_α ∈ k L^p`. -/
+theorem mul_derivation_eq_sum_pBasis_repr [hp : Fact p.Prime] {L : Type*} [Field L] [Algebra k L]
+    [CharP L p] {B : Finset L} [DecidableEq B] (hB : IsPBasis k p B) {D : B → Derivation k L L}
+    (hD : ∀ b b' : B, D b b' = if b = b' then 1 else 0) (b : B) (g : L) :
+    (b : L) * D b g = ∑ α, ((α b : ℕ) : L) *
+      (((Module.Basis.mk hB.1 hB.2).repr g α : L) * pMonomial B α) := by
+  have : NeZero p := ⟨hp.out.ne_zero⟩
+  have hDb : D b = pBasisPartial hB b := by
+    refine derivation_ext_pBasis hB fun c hc => ?_
+    show D b ((⟨c, hc⟩ : B) : L) = pBasisPartial hB b ((⟨c, hc⟩ : B) : L)
+    by_cases h : b = ⟨c, hc⟩
+    · rw [hD, ite_eq_left h, ← h, pBasisPartial_apply_self]
+    · rw [hD, ite_eq_right h, pBasisPartial_apply_of_ne hB (Ne.symm h)]
+  rw [hDb]
+  conv_lhs => rw [← sum_pBasis_repr hB g]
+  rw [map_sum, Finset.mul_sum]
+  simp only [mul_pBasisPartial_mul_pMonomial]
+  convert rfl
+
+open Classical in
+/-- Theorem 16.4.2 of Volume 10, the last claim: if `C` is a thickness constant for the `p`-basis `B` of `L` over a perfect field `k`, and `D b`, `b ∈ B`, are the derivations dual to `B`, then `|b D_b(g)| ≤ C⁻¹ |g|` for all `b ∈ B` and `g ∈ L`. -/
+theorem IsThicknessConstant.absVal_mul_derivation_le [Fact p.Prime] [CharP k p] [PerfectField k]
+    {L : IntermediateField k (HahnSeries ℝ κ)} {B : Finset L} {C : ℝ≥0} (hB : IsPBasis k p B)
+    (hC : IsThicknessConstant L p B C) {D : B → Derivation k L L}
+    (hD : ∀ b b' : B, D b b' = if b = b' then 1 else 0) (b : B) (g : L) :
+    absVal ((b * D b g : L) : HahnSeries ℝ κ) ≤ C⁻¹ * absVal (g : HahnSeries ℝ κ) := by
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  set v := absVal.comap (algebraMap L (HahnSeries ℝ κ))
+  have hn : ∀ n : ℕ, v (n : L) ≤ 1 := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Nat.cast_succ]; exact v.map_add_le ih v.map_one.le
+  show v (b * D b g) ≤ C⁻¹ * v g
+  rw [mul_derivation_eq_sum_pBasis_repr hB hD]
+  refine v.map_sum_le fun α _ => ?_
+  rw [v.map_mul]
+  exact (mul_le_of_le_one_left zero_le (hn _)).trans (hC.absVal_repr_mul_pMonomial_le hB g α)
+
+open Classical in
 /-- Theorem 16.4.2 of Volume 10, (i) is equivalent to (vi), for a finite `p`-basis `B` of `L` over a perfect field `k`: `L` has bounded derivations exactly when the valuation of `L` is thick for `B` in the sense of Definition 16.4.1. -/
 theorem isThick_iff_isThickValuation [hp : Fact p.Prime] [CharP k p] [PerfectField k]
     {L : IntermediateField k (HahnSeries ℝ κ)} {B : Finset L} (hB : IsPBasis k p B) :
@@ -72,19 +134,7 @@ theorem isThick_iff_isThickValuation [hp : Fact p.Prime] [CharP k p] [PerfectFie
     have := hC (∑ β, c β ^ p * pMonomial B β) α
     rw [pBasis_repr_sum_pow hB, hv, hv] at this
     exact this.trans (mul_le_mul_of_nonneg_right le_self_add zero_le)
-  · rintro ⟨-, C, hC0, hC⟩
-    refine ⟨C⁻¹, fun g α => ?_⟩
-    choose d hd using fun β => exists_pow_eq_of_mem_pSubring (k := k)
-      ((Module.Basis.mk hB.1 hB.2).repr g β).2
-    have hg : ∑ β, d β ^ p * pMonomial B β = g := by
-      simp only [hd]
-      convert sum_pBasis_repr hB g
-    have h1 := hC d
-    rw [hg] at h1
-    rw [le_inv_mul_iff₀ hC0, hv, hv, ← hd]
-    refine le_trans ?_ h1
-    gcongr
-    exact Finset.le_sup (f := fun β => absVal ((d β ^ p * pMonomial B β : L) : HahnSeries ℝ κ))
-      (Finset.mem_univ α)
+  · rintro ⟨-, C, hC⟩
+    exact ⟨C⁻¹, fun g α => hC.absVal_repr_mul_pMonomial_le hB g α⟩
 
 end Singularity.Monomialization
