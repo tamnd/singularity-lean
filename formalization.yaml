@@ -62840,6 +62840,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(d) of the handbook: (E, U) has a Krasner pair, in case T. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.absVal_sub_eq_distance_of_not_mem_valueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 16.5.1 of the handbook: if c_0 in F and |U - c_0| is not in |F^x|, then |U - c_0| = dist(U, F).'
+    - name: Singularity.Monomialization.distance_not_mem_valueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 16.5.1 of the handbook: if c_0 in F and |U - c_0| is not in |F^x|, then delta = dist(U, F) is not in |F^x|.'
+    - name: Singularity.Monomialization.pow_sub_eq_and_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 16.5.1 of the handbook: for a minimal power approximation (a, j) at radius delta, q = p^j, u = U - c_0 and a_0 = a - c_0^q, U^q - a = u^q - a_0 and |a_0| = delta^q.'
+    - name: Singularity.Monomialization.zMonomial_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Lemma 16.5.2 of the handbook: x^(-b) = (x^b)^(-1) for the Laurent monomials of a chart.'
+    - name: Singularity.Monomialization.absVal_zpow_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Lemma 16.5.2 of the handbook: |u^n| = |x^b| exactly when (n, -b) lies in the kernel of adjOrder.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Lemma 16.5.2 of the handbook: a monomial e x^b of a monomial chart has |e x^b| = |x^b|.'
+    - name: Singularity.Charts.IsMonomialChart.zMonomial_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Lemma 16.5.2 of the handbook: the Laurent monomials in the coordinates of a monomial chart of F lie in F.'
+    - name: Singularity.Monomialization.exists_unitMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 16.5.2 of the handbook, the unit monomial: with rr(F(U)) = rr(F) and a_0 a monomial of a monomial chart of F, the pairs (n, alpha) with |u^n x^alpha| = 1 are the multiples of (p^i, -g) with 1 <= i <= j, and some g_m is prime to p.'
+    - name: Singularity.Monomialization.newCoord
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(a) of the handbook: the new monomial coordinate x prime = u^A x_m^B with A g_m + B e = 1.'
+    - name: Singularity.Monomialization.gcdA_mul_add_gcdB_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(a) of the handbook: if p does not divide g_m, the exchange exponents satisfy A g_m + B p^i = 1.'
+    - name: Singularity.Monomialization.dominantIndices
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: the dominant indices N_0, where |phi_n u^n| is largest.'
+    - name: Singularity.Monomialization.leastDominant
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: the least dominant index n_0.'
+    - name: Singularity.Monomialization.residualCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(c) of the handbook: the coefficient c_m = phi_(n_0 + e m) x^(g m) / phi_(n_0) of the residual polynomial, and 0 off the dominant indices.'
+    - name: Singularity.Monomialization.residualPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(c) of the handbook: the residual polynomial, the sum of the residues of c_m times Z^m.'
+    - name: Singularity.Monomialization.absVal_eq_of_mem_dominantIndices
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: all dominant terms |phi_n u^n| have the same absolute value.'
+    - name: Singularity.Monomialization.coeff_ne_zero_of_mem_dominantIndices
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: the coefficient at a dominant index is non-zero.'
+    - name: Singularity.Monomialization.leastDominant_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(b) of the handbook: for phi non-zero, n_0 is a dominant index.'
+    - name: Singularity.Monomialization.dvd_sub_of_mem_dominantIndices
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the second check after Definition 16.5.3 of the handbook: if the coefficients are monomials of the chart, e divides n - n prime for dominant indices n, n prime.'
+    - name: Singularity.Monomialization.absVal_residualCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the second check after Definition 16.5.3 of the handbook: |c_m| = 1 when n_0 + e m is a dominant index.'
+    - name: Singularity.Monomialization.residue_residualCoeff_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the second check after Definition 16.5.3 of the handbook: the residue of c_m is non-zero when n_0 + e m is a dominant index.'
+    - name: Singularity.Monomialization.residualPoly_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(c) of the handbook: the residual polynomial of a non-zero phi has constant term 1.'
+    - name: Singularity.Monomialization.zMonomial_eq_mul_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in the third check after Definition 16.5.3 of the handbook: x^g = x_m^(g_m) times the product of the x_i^(g_i) for i different from m.'
+    - name: Singularity.Monomialization.adjMonomial_mul_zMonomial_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in the third check after Definition 16.5.3 of the handbook: zeta times the product of the x_i^(g_i), i different from m, is u^e x_m^(-g_m).'
+    - name: Singularity.Monomialization.z_eq_newCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the third check after Definition 16.5.3 of the handbook: x_m = x prime^e zeta^(-A) times the product of the x_i^(-A g_i) for i different from m.'
+    - name: Singularity.Monomialization.eq_newCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the third check after Definition 16.5.3 of the handbook: u = x prime^(g_m) zeta^B times the product of the x_i^(B g_i) for i different from m.'
     - name: Singularity.Monomialization.rescaledRoot
       kind: definition
       status: proved
