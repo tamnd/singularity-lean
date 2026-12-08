@@ -190,6 +190,7 @@ import Singularity.Charts.HahnModel
 import Singularity.Charts.Correction
 import Singularity.Charts.GaussEmbedding
 import Singularity.Charts.LargeModel
+import Singularity.Charts.LargeKaplansky
 import Singularity.Charts.HahnResidue
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.MonomialChart
