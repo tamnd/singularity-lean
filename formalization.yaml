@@ -243,6 +243,38 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. An approximate flow is a Hasse-Schmidt map.'
+    - name: Singularity.PowerSeries.hasGaussNorm_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For 0 <= rho <= Lambda, a power series of finite Gauss norm at Lambda has finite Gauss norm at rho.'
+    - name: Singularity.PowerSeries.gaussNorm_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For 0 <= rho <= Lambda, the Gauss norm at rho is at most the Gauss norm at Lambda.'
+    - name: Singularity.PowerSeries.le_gaussNorm_mul_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Each term |(fg)_n| Lambda^n of a product is at most the product of the Gauss norms of f and g.'
+    - name: Singularity.PowerSeries.hasGaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 18.3.1(i): the power series of finite Gauss norm are closed under products.'
+    - name: Singularity.PowerSeries.gaussNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 18.3.1(i): the Gauss norm is submultiplicative.'
+    - name: Singularity.PowerSeries.exists_achieves
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For 0 < rho < Lambda, the Gauss norm at rho of a nonzero series of finite norm at Lambda is reached, at a least index.'
+    - name: Singularity.PowerSeries.gaussNorm_mul_le_gaussNorm_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For 0 < rho < Lambda and nonzero f, g of finite norm at Lambda, the product of the Gauss norms at rho is at most the Gauss norm of fg at rho.'
+    - name: Singularity.PowerSeries.gaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 18.3.1(ii): the Gauss norm of power series of finite norm is multiplicative.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
