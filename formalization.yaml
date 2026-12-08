@@ -3823,6 +3823,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7(2) of Volume 10: for large d the blowup along J1 of the blowup along J is the blowup along J K_d, and V(J K_d) lies in V(J) union p(V(J1)).'
+    - name: Singularity.isNowhereDense_union_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For a continuous closed map f, injective over the complement of a closed nowhere dense C and with image containing it, C union f(S) is nowhere dense for S closed and nowhere dense.'
+    - name: Singularity.isNowhereDense_support_union_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For a closed morphism g that is an isomorphism over the complement of V(J), with V(J) nowhere dense, V(J) union g(S) is nowhere dense for S closed and nowhere dense.'
+    - name: Singularity.IsNormalizedBlowup.isNowhereDense_support_union_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10: for the normalized blowup g along J of an integral normal scheme, V(J) union g(S) is nowhere dense for S closed and nowhere dense.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
