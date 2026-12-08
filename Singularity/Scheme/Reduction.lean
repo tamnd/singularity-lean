@@ -23,6 +23,7 @@ Let `X` be a variety over `k`, and let `X_1, ..., X_r` be the irreducible compon
 
 * `isProper_sigmaDesc`: a finite disjoint union of proper maps to one scheme is proper, if the source is quasi-separated.
 * `isIso_restrict_iSup`: isomorphisms over open sets glue.
+* `isIso_sigmaDesc_restrict_iSup`: isomorphisms over the disjoint open sets `V i` glue to an isomorphism of a disjoint union.
 * `resolution_of_integralResolution`: the reduction over one field `k`.
 * `reductionToIntegral`: the proof of `ReductionToIntegral`.
 -/
@@ -236,6 +237,28 @@ theorem isProper_sigmaDesc [Finite σ] [∀ i, IsProper (g i)]
   rw [IsProper.eq_valuativeCriterion] at h
   exact h.1.1.1
 
+set_option backward.isDefEq.respectTransparency false in
+/-- Let `g i : Y i ⟶ X` be an isomorphism over `V i`, and let no `g j` with `j ≠ i` meet `V i`. Then `Sigma.desc g` is an isomorphism over the union of the `V i`. Over `V i`, the inclusion of `Y i` into `∐ Y` is a surjective open immersion. -/
+lemma isIso_sigmaDesc_restrict_iSup (V : σ → X.Opens) (hV : ∀ i, IsIso (g i ∣_ V i))
+    (hdisj : ∀ i j (y : Y j), g j y ∈ V i → j = i) : IsIso (Sigma.desc g ∣_ ⨆ i, V i) := by
+  refine isIso_restrict_iSup _ V fun i => ?_
+  have hsurj : Surjective (Sigma.ι Y i ∣_ Sigma.desc g ⁻¹ᵁ V i) := by
+    refine ⟨fun v => ?_⟩
+    obtain ⟨j, y, hy⟩ := exists_sigmaι_eq v.1
+    have hv : Sigma.desc g (Sigma.ι Y j y) ∈ V i := by rw [hy]; exact v.2
+    rw [sigmaDesc_apply] at hv
+    obtain rfl := hdisj i j y hv
+    refine ⟨⟨y, show _ ∈ V j by rw [hy]; exact v.2⟩, ?_⟩
+    apply Subtype.ext
+    exact (morphismRestrict_base_coe _ _ _).trans hy
+  have : IsIso (Sigma.ι Y i ∣_ Sigma.desc g ⁻¹ᵁ V i) :=
+    (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, hsurj⟩
+  have hg : IsIso ((Sigma.ι Y i ≫ Sigma.desc g) ∣_ V i) := by
+    rw [Sigma.ι_comp_desc]
+    exact hV i
+  rw [morphismRestrict_comp] at hg
+  exact IsIso.of_isIso_comp_left (Sigma.ι Y i ∣_ Sigma.desc g ⁻¹ᵁ V i) (Sigma.desc g ∣_ V i)
+
 end Proper
 
 section Main
@@ -272,6 +295,20 @@ lemma nonempty_irreducibleComponentOpen {Z : Set X} (hZ : Z ∈ irreducibleCompo
     rw [← hη.def]
     exact closure_minimal (Set.singleton_subset_iff.mpr hx) (isClosed_of_mem_irreducibleComponents Z' hZ')
   exact (hZ.eq_of_subset hZ'.1 this).symm
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Let `Z` be an irreducible component of a reduced Noetherian scheme `X`, let `π : T ⟶ Z` be an isomorphism over an open set `U` of `Z`, and let `O` be an open set of `X` whose trace on `Z` lies in `U`. Then `π` followed by the inclusion of `Z` is an isomorphism over the part of `O` off the other components. -/
+lemma isIso_comp_irreducibleComponentι_restrict [IsReduced X] {Z : Set X}
+    (hZ : Z ∈ irreducibleComponents X) {T : Scheme.{u}} (π : T ⟶ X.irreducibleComponent Z hZ)
+    {U : (X.irreducibleComponent Z hZ).Opens} [IsIso (π ∣_ U)] (O : X.Opens)
+    (hO : X.irreducibleComponentι Z hZ ⁻¹ᵁ O ≤ U) :
+    IsIso ((π ≫ X.irreducibleComponentι Z hZ) ∣_ (O ⊓ X.irreducibleComponentOpen Z)) := by
+  have h₁ : IsIso (X.irreducibleComponentι Z hZ ∣_ (O ⊓ X.irreducibleComponentOpen Z)) :=
+    isIso_irreducibleComponentι_restrict X Z hZ _ inf_le_right
+  have h₂ : IsIso (π ∣_ X.irreducibleComponentι Z hZ ⁻¹ᵁ (O ⊓ X.irreducibleComponentOpen Z)) :=
+    isIso_restrict_of_le π fun x hx => hO hx.1
+  rw [morphismRestrict_comp]
+  exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₂ h₁
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **The reduction to integral varieties.** Let `X` be a variety over `k`. Resolve each irreducible component of `X`, and let `Y` be the disjoint union of the resolutions. Then the map `Y ⟶ X` is a resolution of `X`. -/
@@ -362,34 +399,13 @@ theorem resolution_of_integralResolution {k : Type u} [Field k] {n : ℕ}
       LocallyOfFiniteType.isLocallyNoetherian (Sigma.desc fun Z => πc Z ≫ j Z ≫ f)
     exact isProper_sigmaDesc _
   · -- `π` is an isomorphism over the regular locus.
-    refine ⟨⨆ Z, V Z, ?_, isIso_restrict_iSup π V fun Z => ?_⟩
+    refine ⟨⨆ Z, V Z, ?_, isIso_sigmaDesc_restrict_iSup _ V (fun Z => ?_)
+      fun Z Z' y hy => hother Z Z' (πc Z' y) hy.2⟩
     · ext x
       simp only [Opens.coe_iSup, Set.mem_iUnion, SetLike.mem_coe]
       exact (hR x).symm
     have := hisoZ Z
-    have : IsIso (j Z ∣_ V Z) :=
-      isIso_irreducibleComponentι_restrict X Z.1 Z.2 (V Z) inf_le_right
-    have hA : j Z ⁻¹ᵁ V Z ≤ UZ Z := fun x' hx' => (hmemU Z x').mpr hx'.1
-    have : IsIso (πc Z ∣_ j Z ⁻¹ᵁ V Z) := isIso_restrict_of_le (πc Z) hA
-    have hg : IsIso ((πc Z ≫ j Z) ∣_ V Z) := by
-      rw [morphismRestrict_comp]; infer_instance
-    have hsurj : Surjective (Sigma.ι Yc Z ∣_ π ⁻¹ᵁ V Z) := by
-      refine ⟨fun v => ?_⟩
-      obtain ⟨Z', y', hy'⟩ := exists_sigmaι_eq v.1
-      have hv : π (Sigma.ι Yc Z' y') ∈ V Z := by rw [hy']; exact v.2
-      rw [hπapp] at hv
-      have hZ := (hother Z Z' (πc Z' y') hv.2).symm
-      subst hZ
-      refine ⟨⟨y', show _ ∈ V Z by rw [hy']; exact v.2⟩, ?_⟩
-      apply Subtype.ext
-      exact (morphismRestrict_base_coe _ _ _).trans hy'
-    have : IsIso (Sigma.ι Yc Z ∣_ π ⁻¹ᵁ V Z) :=
-      (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, hsurj⟩
-    have hg' : IsIso ((Sigma.ι Yc Z ≫ π) ∣_ V Z) := by
-      rw [show Sigma.ι Yc Z ≫ π = πc Z ≫ j Z from Sigma.ι_comp_desc _ _]
-      exact hg
-    rw [morphismRestrict_comp] at hg'
-    exact IsIso.of_isIso_comp_left (Sigma.ι Yc Z ∣_ π ⁻¹ᵁ V Z) (π ∣_ V Z)
+    exact isIso_comp_irreducibleComponentι_restrict Z.2 (πc Z) _ fun x' hx' => (hmemU Z x').mpr hx'
   · -- The preimage of the regular locus is dense.
     refine dense_iff_inter_open.mpr fun G hG ⟨y, hy⟩ => ?_
     obtain ⟨Z, y₀, rfl⟩ := exists_sigmaι_eq y
