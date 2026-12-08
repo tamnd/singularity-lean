@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.AllFields.FUExamples
 import Singularity.Control.ModelLifting
-import Singularity.Control.TaylorSheaf
+import Singularity.Control.TaylorLocus
 import Singularity.Scheme.NormalizedBlowupExists
 import Singularity.Scheme.NormalizedBlowupLift
 
@@ -31,8 +31,6 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`),
 
 ## Main results
 
-* `IsAbsolutePBasis.comp_equiv`: a `p`-basis can be reindexed.
-* `exists_isAbsolutePBasis_lift`: the local rings of a scheme of finite type over an F-finite field have lifts of an absolute `p`-basis of the residue field.
 * `IsAdmissible.stalkIdeal_le_radical`: `π ⊆ √J` at every stalk for an admissible `J`.
 * `PreservesGenericPoints.comp`: preserving generic points is stable under composition.
 * `IsNormalizedBlowup.isIntegral`: a normalized blowup of an integral normal scheme along an ideal whose support is nowhere dense is integral.
@@ -45,63 +43,6 @@ open AlgebraicGeometry CategoryTheory IsLocalRing
 universe u
 
 namespace Singularity
-
-section PBasis
-
-/-- A `p`-basis stays a `p`-basis when the index set is changed along a bijection. -/
-theorem IsAbsolutePBasis.comp_equiv {K : Type*} [Field K] {p : ℕ} [ExpChar K p] {ι ι' : Type*}
-    [Fintype ι] [Fintype ι'] {τ : ι → K} (h : IsAbsolutePBasis p τ) (e : ι' ≃ ι) :
-    IsAbsolutePBasis p (τ ∘ e) := by
-  have hfun : (fun α : ι' → Fin p => ∏ i, (τ ∘ e) i ^ (α i : ℕ)) =
-      (fun α : ι → Fin p => ∏ i, τ i ^ (α i : ℕ)) ∘ e.arrowCongr (Equiv.refl (Fin p)) := by
-    funext α
-    simp only [Function.comp_apply, Equiv.arrowCongr_apply, Equiv.coe_refl]
-    exact Fintype.prod_equiv e _ _ fun i => by simp
-  refine ⟨?_, ?_⟩
-  · rw [hfun]
-    exact (linearIndependent_equiv _).2 h.1
-  · rw [hfun, EquivLike.range_comp]
-    exact h.2
-
-/-- Let `W` be a scheme locally of finite type over an F-finite field `k` of characteristic `p`. The residue field of every local ring of `W` is finitely generated over `k`, so it is F-finite (Theorem 3.2.4(c)) and has a finite absolute `p`-basis, which lifts to the local ring. -/
-theorem exists_isAbsolutePBasis_lift {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
-    (hk : IsFFiniteField k p) {W : Scheme.{u}} (h : W ⟶ Spec (.of k)) [LocallyOfFiniteType h]
-    (x : W) : ∃ (n : ℕ) (b : Fin n → W.presheaf.stalk x),
-      ∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
-        IsAbsolutePBasis p (fun m => residue _ (b m)) := by
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
-    W.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have hgerm : (W.presheaf.germ V x hxV).hom.EssFiniteType := by
-    let := W.presheaf.algebra_section_stalk ⟨x, hxV⟩
-    have := hV.isLocalization_stalk ⟨x, hxV⟩
-    exact RingHom.EssFiniteType.holdsForLocalization _
-      (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-  have hΓ : (Scheme.ΓSpecIso (.of k)).inv.hom.EssFiniteType :=
-    (RingHom.FiniteType.of_surjective _ fun y =>
-      ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩).essFiniteType
-  let φ : k →+* ResidueField (W.presheaf.stalk x) := (residue _).comp
-    ((W.presheaf.germ V x hxV).hom.comp
-      ((h.appLE ⊤ V (by simp)).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))
-  have hφ : φ.EssFiniteType :=
-    ((hΓ.comp (h.finiteType_appLE (isAffineOpen_top _) hV _).essFiniteType).comp hgerm).comp
-      (RingHom.FiniteType.of_surjective _ residue_surjective).essFiniteType
-  let := φ.toAlgebra
-  have : Algebra.EssFiniteType k (ResidueField (W.presheaf.stalk x)) := by
-    rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact hφ
-  have : CharP (ResidueField (W.presheaf.stalk x)) p :=
-    charP_of_injective_algebraMap (algebraMap k _).injective p
-  have hK : IsFFiniteField (ResidueField (W.presheaf.stalk x)) p :=
-    isFFiniteField_of_essFiniteType hk
-  obtain ⟨B, hB⟩ := isFFiniteField_iff_hasPBasis.mp hK
-  have hB' := ((isAbsolutePBasis_iff_isPBasis p B).mpr hB).comp_equiv B.equivFin.symm
-  refine ⟨B.card, fun m => (residue_surjective ((B.equivFin.symm m : B) :
-    ResidueField (W.presheaf.stalk x))).choose, inferInstance, ?_⟩
-  convert hB' using 1
-  funext m
-  exact (residue_surjective _).choose_spec
-
-end PBasis
 
 variable {X : Scheme.{u}} {p : ℕ}
 
