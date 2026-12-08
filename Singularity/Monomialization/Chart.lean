@@ -20,6 +20,7 @@ import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Chart.Refinement
 import Singularity.Monomialization.Chart.Regular
 import Singularity.Monomialization.Chart.RescaledRoot
+import Singularity.Monomialization.Chart.RootDegree
 import Singularity.Monomialization.Chart.RootFlat
 import Singularity.Monomialization.Chart.StandardEtale
 import Singularity.Monomialization.Chart.StatementM

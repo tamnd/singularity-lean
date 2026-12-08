@@ -61524,3 +61524,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for k perfect, the big field algebraically closed and K a function field of corank 0, K_0 = κ₀(x_1, ..., x_r) of Proposition 13.4.2 has K_0^h = K^h.'
+    - name: Singularity.Monomialization.le_of_natDegree_le_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Proposition 13.3.4 of the handbook: if F ⊆ K, a nonzero H over F has root Z with deg H ≤ [K(Z) : K], and K(Z) ⊆ F(Z), then F = K. In the book F is the fraction field of B.'
+    - name: Singularity.Monomialization.exists_C_mul_eq_mul_of_natDegree_eq_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: if deg H = [K(Z) : K], then H is a scalar times the minimal polynomial of Z over K, so a polynomial p over R with p(Z) = 0 satisfies c p = H q with c ∈ R nonzero and q over R. This is the hypothesis of faithfullyFlat_localRing_adjoin_insert, and it replaces the embedding of S into K[X]/(H) in the book.'
