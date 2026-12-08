@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.LocalUniformization
 import Singularity.MainTheorem.SmallDim
+import Singularity.Scheme.BlowupSequence
 
 /-!
 # Statement M in dimension two
@@ -48,12 +49,16 @@ def LipmanSurfaceResolution : Prop :=
 
 /-- **Embedded resolution of curves on regular surfaces** [CJS20, Theorem 0.3 and Corollary 0.4], Appendix A.7.2(a) of Volume 10: let `X` be a regular excellent scheme of dimension two and `D ⊆ X` a closed subset of dimension at most one. There is a proper birational morphism `X' → X`, a composite of blowups of closed points, with `X'` regular and the preimage of `D`, with its reduced structure, an snc divisor.
 
-The statement here differs from the book as follows. The scheme `X` is an integral variety over a field (`IsVariety`, `IsIntegral`), which is excellent: Mathlib has no excellent schemes. For such `X` of dimension two, a closed subset has dimension at most one exactly when it is not all of `X`, and this is the hypothesis here. Birational means an isomorphism over a nonempty open set whose preimage is dense. The preimage of `D` with its reduced structure is the ideal sheaf of the functions that vanish on it (`Scheme.IdealSheafData.vanishingIdeal`), and an snc divisor is `IsSncDivisor`. The conclusion does not say that `X' → X` is a composite of blowups of closed points, which Proposition 22.3.2 does not use. -/
+The statement here differs from the book as follows. The scheme `X` is an integral variety over a field (`IsVariety`, `IsIntegral`), which is excellent: Mathlib has no excellent schemes. For such `X` of dimension two, a closed subset has dimension at most one exactly when it is not all of `X`, and this is the hypothesis here. A composite of blowups of closed points is `IsBlowupSequence` whose centers are the reduced closed points: each center is the ideal sheaf of the functions that vanish at a closed point. The sequence starts from the reduced structure on `D`, whose strict transforms the statement does not use. Birational means an isomorphism over a nonempty open set whose preimage is dense. The preimage of `D` with its reduced structure is the ideal sheaf of the functions that vanish on it (`Scheme.IdealSheafData.vanishingIdeal`), and an snc divisor is `IsSncDivisor`. Proposition 22.3.2 uses neither the blowups nor their centers; Proposition 22.3.4 follows the center of a valuation through the blowups. -/
 def EmbeddedResolutionOfCurves : Prop :=
   ∀ (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f]
     [IsIntegral X], IsRegularScheme X → topologicalKrullDim X = 2 →
     ∀ D : TopologicalSpace.Closeds X, (D : Set X) ≠ Set.univ →
-      ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsRegularScheme X' ∧ IsProper π ∧
+      ∃ (X' : Scheme.{u}) (π : X' ⟶ X) (D' B' : X'.IdealSheafData),
+        IsBlowupSequence (Scheme.IdealSheafData.vanishingIdeal D)
+          (fun W _ E => ∃ (Q : W) (hQ : IsClosed {Q}),
+            E = Scheme.IdealSheafData.vanishingIdeal ⟨{Q}, hQ⟩) π D' B' ∧
+        IsRegularScheme X' ∧ IsProper π ∧
         (∃ U : X.Opens, (U : Set X).Nonempty ∧ IsIso (π ∣_ U) ∧ Dense (π.base ⁻¹' U)) ∧
         IsSncDivisor (Scheme.IdealSheafData.vanishingIdeal (D.preimage π.continuous))
 
@@ -151,7 +156,7 @@ theorem rankOneMonomializationOver_two (hL : LipmanSurfaceResolution.{u})
       Scheme.zeroLocus_singleton, ← morphismRestrict_base_coe] at hyD
     exact hyD (congrArg Subtype.val hy ▸ hxg)
   -- Embedded resolution: `π₂ : X₂ ⟶ X₁` with `X₂` regular and the preimage of `V(h)` snc.
-  obtain ⟨X₂, π₂, hreg₂, _, ⟨U₂, hU₂, _, hd₂⟩, hsnc⟩ :=
+  obtain ⟨X₂, π₂, -, -, -, hreg₂, _, ⟨U₂, hU₂, _, hd₂⟩, hsnc⟩ :=
     hC k X₁ (π₁ ≫ f) h₁.regular hX₁ _ hD
   have : IsIntegral X₂ := isIntegral_of_isIso_over π₂ U₂ hU₂ hd₂ hreg₂
   obtain ⟨y, hy₂, hy₁⟩ := hd₁.inter_open_nonempty U₂ U₂.isOpen hU₂
