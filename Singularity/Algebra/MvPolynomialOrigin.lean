@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Polynomial.Basic
 
 Let `k` be a field and let `σ` be a finite type. Let `𝔪₀` be the ideal of the origin of `k[x_i : i ∈ σ]`, that is the kernel of the constant term. Let `L` be the localization at `𝔪₀`. This file shows that `L` is a regular local ring of dimension `#σ`, and that the images `x_i` of the variables are a regular system of parameters. It also shows that a polynomial `G` with `G(0) = 0` and `∂_j G(0) ≠ 0` can replace the parameter `x_j`.
 
-For `σ = Fin m`, the ring `L` is the ring `Singularity.Algebra.AffineOriginRing k m` of `Singularity/Algebra/SamuelExamples.lean`, because `𝔪₀` is the ideal `MvPolynomial.idealOfVars` of the variables (`originIdeal_eq_idealOfVars`). That file gets regularity from Mathlib and has only the index type `Fin m`. This file is for a general finite index type, and it gives the lemmas on regular systems of parameters that the end case of the log-Jacobian order uses.
+For `σ = Fin m`, the ring `L` is the ring `Singularity.Algebra.AffineOriginRing k m` of `Archive/Singularity/Algebra/SamuelExamples.lean`, because `𝔪₀` is the ideal `MvPolynomial.idealOfVars` of the variables (`originIdeal_eq_idealOfVars`). That file gets regularity from Mathlib and has only the index type `Fin m`. This file is for a general finite index type, and it gives the lemmas on regular systems of parameters that the end case of the log-Jacobian order uses.
 
 ## Main definitions
 
@@ -88,7 +88,7 @@ theorem originIdeal_eq_span : originIdeal σ k = Ideal.span (Set.range X) := by
     rintro _ ⟨i, rfl⟩
     simp [mem_originIdeal]
 
-/-- The ideal of the origin is the ideal `MvPolynomial.idealOfVars` of the variables. For `σ = Fin m` this is the ideal of `AffineOriginRing k m` in `Singularity/Algebra/SamuelExamples.lean`. -/
+/-- The ideal of the origin is the ideal `MvPolynomial.idealOfVars` of the variables. For `σ = Fin m` this is the ideal of `AffineOriginRing k m` in `Archive/Singularity/Algebra/SamuelExamples.lean`. -/
 theorem originIdeal_eq_idealOfVars : originIdeal σ k = idealOfVars σ k :=
   originIdeal_eq_span σ k
 

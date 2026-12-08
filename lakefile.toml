@@ -30,6 +30,11 @@ srcDir = "Archive"
 roots = ["SingularityArchive"]
 globs = [
   "SingularityArchive",
+  "Singularity.Algebra.PthPowerTruncation",
+  "Singularity.Algebra.RegularPrimePowers",
+  "Singularity.Algebra.SamuelExamples",
+  "Singularity.Algebra.SmallDegreeDerivative",
+  "Singularity.Algebra.SmoothHypersurface",
   "Singularity.Bridge.+",
   "Singularity.Curves.+",
   "Singularity.Example.+",
