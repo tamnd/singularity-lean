@@ -29,7 +29,8 @@ namespace BethPoint
 
 variable {X Y : Scheme.{u}}
 
-/-- The value of `J` at the restriction of `w` along `f` is the value of `J 𝒪_Y` at `w`. -/
+/-- The value of `J` at the restriction of `w` along `f` is the value of `J 𝒪_Y` at `w`. This is
+Theorem 7.3.5(2) of Volume 10, for any morphism `f`: `|J|_{p(v)} = |J 𝒪_Y|_v`. -/
 theorem idealNorm_comap (f : Y ⟶ X) (w : BethPoint Y) (J : X.IdealSheafData) :
     (w.comap f).idealNorm J = w.idealNorm (J.comap f) := by
   rw [← (liesOver_comap f w).norm_pullbackIdealAt J, ← stalkIdeal_comap]
