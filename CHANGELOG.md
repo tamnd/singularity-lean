@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.49 - 2026-12-09
+
+This release proves Propositions 9.3.5(1) and (2) and Proposition 4.7.4, Steps 1 to 7 of Example 21.1.9, the criterion m(A) = 0 of Section 11.4, and the base change of the projective Weierstrass cubic used in Proposition 23.3.5.
+
+### Added
+- Section 11.4: m(A) = 0 if and only if trdeg_k K is at most the orbit rank on V(π) (`m_eq_zero_iff`); Question 11.4.7 stays a hypothesis (#2155).
+- Example 21.1.9, Steps 1 to 7 (`Charts/Examples/AbhyankarPoint.lean`), with general monomial chart results and `Charts.isStableAt_of_model_eq_adjoin` (Lemma 21.1.7(d) checked on generators); the construction of the datum is not formalized; no named inputs (#2156).
+- Propositions 9.3.5(1) and (2) in book form: the step is an admissible log refinement (`Control/StepRefinement.lean`) (#2157).
+- Proposition 4.7.4: a perfect field has only independent defect, and in rank one the distance is 0⁻ (`isIndependentDefectExtension_of_perfectRing`, `distanceCut_eq_Iio_of_perfectRing`) (#2158).
+- Section 23.3: the projective Weierstrass cubic commutes with base change (`isPullback_weierstrassBaseChange`, `AllFields/WeierstrassBaseChange.lean`), for Steps 2 to 4 of Proposition 23.3.5; no named inputs (#2159).
+
 ## 0.11.48 - 2026-12-09
 
 This release proves Theorem 4.1.5, Proposition 20.2.2(c), Proposition 6.2.11(1) for any ring, the transcendence degree of the exchanged field, that the patching system of a frame is a frame system, and adds the critical radius and the cited genus one inputs of Section 23.3.
