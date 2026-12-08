@@ -60640,6 +60640,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+    - name: Singularity.frobeniusDefect
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Definition 19.2.3 of Volume 10 (map node SG0V101905): the Frobenius numbers e''(v) = dim_{F_p} Gamma_v / p Gamma_v (frobeniusValueNumber) and the Frobenius defect delta(v) = n + pdeg k - e''(v) - pdeg kappa_v of a valuation ring V of K containing k. The book takes v of rank one; the definition does not need it.'
+    - name: Singularity.frobeniusValueNumber_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 19.2.4(a) of Volume 10 (map node SG0V101906), the value group: e''(v) <= rr(v), from linearIndependent_int_of_modN. The residue field part is pDegree_le_trdeg_add: pdeg kappa <= trdeg_k kappa + pdeg k for F-finite k.'
+    - name: Singularity.frobeniusDefect_pos_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 19.2.4(c) of Volume 10 (map node SG0V101906): for a function field K over an F-finite field k and a valuation ring V of K containing k, cork(v) <= delta(v) (sub_le_frobeniusDefect), and delta(v) > 0 if and only if rr(v) + s(v) < trdeg_k K. The book takes v of rank one; the proof does not use it. Part (b), the defect of K / K^p, is not formalized.'
     - name: Singularity.ApproximateAdditiveFlowOver.shift
       kind: theorem
       status: proved
