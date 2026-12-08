@@ -31,7 +31,7 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 
 ## What is not here
 
-Part (d) of Theorem 3.2.4 is not in this file. It needs the dimension theory of schemes of finite type over a field.
+Part (d) of Theorem 3.2.4 is in `Singularity.Monomialization.PBasis.LocalDegree`, since it uses the dimension formula of `Singularity.Algebra.T6DimensionFormula`.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
