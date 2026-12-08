@@ -915,6 +915,126 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. The coefficient of Y^n in A(X + Y) is the Hasse derivative D_n A.'
+    - name: Singularity.IsPPolynomial.comp_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: a p-polynomial over a commutative ring of characteristic p is additive under composition, A(U + V) = A(U) + A(V). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.comp_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: a p-polynomial has no constant term, A(0) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPPolynomial_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the polynomial T is a p-polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the additive group of the p-polynomials, the underlying group of the ring K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_pPolynomials
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: membership in K{tau} is being a p-polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the p-polynomials are closed under composition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.instRingPPolynomials
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the p-polynomials form a ring K{tau} under addition and composition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.coe_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: multiplication in K{tau} is composition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.coe_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the unit of K{tau} is T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.tau
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the element tau = T^p of K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.coe_tau
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: tau is T^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.const
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the constants a T of K{tau}, a ring homomorphism from K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.coe_tau_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: tau^i is T^(p^i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pPolynomials.tau_mul_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the rule tau a = a^p tau in K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: an additive power series converges on the closed disc D(0, r) if its terms |a_i| r^(p^i) tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOnOpen
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: convergence on the open disc D^-(0, R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.radius
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the radius function, the supremum of the terms |a_i| r^(p^i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.partialSum
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the partial sums of S(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.HasValue
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the partial sums of S(z) tend to a given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.eval
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the value S(z), the limit of the partial sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: convergence on D(0, r) gives convergence on smaller discs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: for a convergent series one term is the largest. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_radius_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the maximum defining the radius function exists. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: each term is at most the radius function. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.convergesOn_coeff_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: a p-polynomial converges on every disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.HasValue.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the value of the series is unique. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.exists_hasValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: for |z| at most r the series S(z) converges, by Theorem 5.1.5(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.hasValue_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: S(z) is the limit of the partial sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.eval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: in characteristic p, S(z + w) = S(z) + S(w). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.AdditiveSeries.ConvergesOn.absVal_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: |S(z)| is at most the radius function at |z|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.RatFuncTranslation.translate
       kind: definition
       status: proved
@@ -7588,7 +7708,7 @@ status:
     - name: Singularity.eval_add_of_coeff_ne_zero
       kind: theorem
       status: proved
-      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i is additive.'
+      note: 'Part of the proof of Target T1, Volume IX, Lemma 4.4.1 of the handbook. A polynomial with nonzero coefficients only at the indices p ^ i is additive. Stated over any commutative ring of characteristic p since issue #1434.'
     - name: Singularity.derivative_eq_C_coeff_one
       kind: theorem
       status: proved

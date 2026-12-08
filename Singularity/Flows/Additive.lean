@@ -15,7 +15,7 @@ import Singularity.Valuation.T1TieAdditive
 /-!
 # Additive polynomials
 
-This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a), (b) and (c) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`.
+This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a), (b) and (c) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`. The `p`-polynomials form the ring `K{τ}` of Definition 5.4.1 under addition and composition: a `p`-polynomial `A` satisfies `A(U + V) = A(U) + A(V)` for polynomials `U` and `V`, so composition distributes over addition, and a composite of additive polynomials is additive.
 
 The proof goes through the Hasse derivatives `D_n`. The Taylor expansion `A(X + Y) = ∑_n (D_n A)(X) Y^n` shows that `A` is additive exactly when `A(0) = 0` and `D_n A` is the constant `a_n` for every `n ≥ 1` (`Singularity.isAdditivePoly_iff_hasseDeriv`). The coefficient of `T^j` in `D_n A` is `C(j + n, n) a_{j + n}`. If `m` is a power of `p`, then `p` divides `C(m, n)` for `0 < n < m`. If `m ≥ 1` is not a power of `p`, then some `C(m, n)` with `0 < n < m` is prime to `p`, by Lucas (`Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat`).
 
@@ -25,9 +25,12 @@ For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` sat
 
 * `Singularity.IsAdditivePoly A`: Definition 5.4.1, `A(X + Y) = A(X) + A(Y)` in `K[X][Y]`.
 * `Singularity.IsPPolynomial p A`: Definition 5.4.1, every exponent of `A` is a power of `p`.
+* `Singularity.pPolynomials K p`: Definition 5.4.1, the ring `K{τ}` of the `p`-polynomials under addition and composition (`Singularity.instRingPPolynomials`), with `τ = T^p` (`Singularity.pPolynomials.tau`) and the constants `a ↦ a T` (`Singularity.pPolynomials.const`).
 
 ## Main results
 
+* `Singularity.IsPPolynomial.comp_add` and `Singularity.IsPPolynomial.comp`: a `p`-polynomial is additive under composition, and the `p`-polynomials are closed under composition.
+* `Singularity.pPolynomials.tau_mul_const`: the rule `τ ∘ a = a^p τ` of `K{τ}`, and `Singularity.pPolynomials.coe_tau_pow`: `τ^i = T^{p^i}`.
 * `Singularity.isAdditivePoly_iff_hasseDeriv`: `A` is additive exactly when `A(0) = 0` and `D_n A = a_n` for `n ≥ 1`.
 * `Singularity.isAdditivePoly_iff_isPPolynomial`: Theorem 5.4.2(a), over a field of characteristic `p` a polynomial is additive exactly when it is a `p`-polynomial.
 * `Singularity.isAdditivePoly_iff_eval_add`: Theorem 5.4.2(a), over an infinite field of characteristic `p` a polynomial is additive exactly when it is additive as a function.
@@ -139,6 +142,120 @@ theorem isAdditivePoly_iff_eval_add [Infinite K] {A : K[X]} :
     fun h => (isAdditivePoly_iff_isPPolynomial p).2 (isPPolynomial_of_eval_add p h)⟩
 
 end Field
+
+section PRing
+
+variable {R : Type*} [CommRing R]
+
+/-- A `p`-polynomial `A` over a commutative ring of characteristic `p` is additive under composition: `A(U + V) = A(U) + A(V)` for all polynomials `U` and `V`. -/
+theorem IsPPolynomial.comp_add {p : ℕ} [Fact p.Prime] [CharP R p]
+    {A : R[X]} (hA : IsPPolynomial p A) (U V : R[X]) :
+    A.comp (U + V) = A.comp U + A.comp V := by
+  simp only [Polynomial.comp, eval₂_eq_eval_map]
+  refine eval_add_of_coeff_ne_zero (fun n hn => hA n fun h => hn ?_) U V
+  rw [coeff_map, h, map_zero]
+
+/-- A `p`-polynomial has no constant term, so `A(0) = 0`. -/
+theorem IsPPolynomial.comp_zero {p : ℕ} [hp : Fact p.Prime]
+    {A : R[X]} (hA : IsPPolynomial p A) : A.comp 0 = 0 := by
+  rw [Polynomial.comp_zero, ← coeff_zero_eq_eval_zero, C_eq_zero]
+  by_contra h
+  obtain ⟨i, hi⟩ := hA 0 h
+  exact (pow_pos hp.out.pos i).ne hi
+
+/-- The polynomial `T = T^{p^0}` is a `p`-polynomial. -/
+theorem isPPolynomial_X (p : ℕ) : IsPPolynomial p (X : R[X]) :=
+  fun m hm => ⟨0, by rw [pow_zero]; by_contra h; exact hm (coeff_X_of_ne_one h)⟩
+
+variable (R) in
+/-- **Definition 5.4.1, the ring `K{τ}`**, as a set: the additive group of the `p`-polynomials `∑_i a_i T^{p^i}` in `R[T]`. Its multiplication is composition, see the `Ring` instance. -/
+def pPolynomials (p : ℕ) : AddSubgroup R[X] where
+  carrier := {A | IsPPolynomial p A}
+  add_mem' {A B} hA hB m hm := by
+    rw [coeff_add] at hm
+    by_cases h : A.coeff m = 0
+    · rw [h, zero_add] at hm
+      exact hB m hm
+    · exact hA m h
+  zero_mem' m hm := (hm (coeff_zero m)).elim
+  neg_mem' {A} hA m hm := hA m (by rwa [coeff_neg, neg_ne_zero] at hm)
+
+/-- A polynomial lies in `K{τ}` if and only if it is a `p`-polynomial. -/
+theorem mem_pPolynomials {p : ℕ} {A : R[X]} : A ∈ pPolynomials R p ↔ IsPPolynomial p A :=
+  Iff.rfl
+
+variable {K : Type*} [Field K] (p : ℕ) [hp : Fact p.Prime] [hK : CharP K p]
+
+/-- The `p`-polynomials are closed under composition: if `A` and `B` are additive, then so is `A ∘ B`. -/
+theorem IsPPolynomial.comp {A B : K[X]} (hA : IsPPolynomial p A) (hB : IsPPolynomial p B) :
+    IsPPolynomial p (A.comp B) := by
+  have hA' : IsPPolynomial p (A.map (C : K →+* K[X])) := fun n hn =>
+    hA n fun h => hn (by rw [coeff_map, h, map_zero])
+  rw [← isAdditivePoly_iff_isPPolynomial p] at hB ⊢
+  unfold IsAdditivePoly at hB ⊢
+  rw [Polynomial.map_comp, comp_assoc, hB, hA'.comp_add, comp_C, eval_map]
+  rfl
+
+/-- **Definition 5.4.1.** The `p`-polynomials form a ring `K{τ}` under addition and composition, with unit `T`. Composition distributes over addition on the left because the `p`-polynomials are additive. -/
+noncomputable instance instRingPPolynomials : Ring (pPolynomials K p) where
+  __ := (pPolynomials K p).toAddCommGroup
+  mul A B := ⟨(A : K[X]).comp B, IsPPolynomial.comp p A.2 B.2⟩
+  one := ⟨X, isPPolynomial_X p⟩
+  mul_assoc A B C := Subtype.ext (comp_assoc (A : K[X]) B C)
+  one_mul _ := Subtype.ext X_comp
+  mul_one _ := Subtype.ext comp_X
+  left_distrib A B C := Subtype.ext (IsPPolynomial.comp_add A.2 B C)
+  right_distrib _ _ _ := Subtype.ext add_comp
+  zero_mul _ := Subtype.ext zero_comp
+  mul_zero A := Subtype.ext (IsPPolynomial.comp_zero A.2)
+
+namespace pPolynomials
+
+/-- Multiplication in `K{τ}` is composition. -/
+theorem coe_mul (A B : pPolynomials K p) : ((A * B : pPolynomials K p) : K[X]) = (A : K[X]).comp B :=
+  rfl
+
+/-- The unit of `K{τ}` is `T`. -/
+theorem coe_one : ((1 : pPolynomials K p) : K[X]) = X :=
+  rfl
+
+variable (K) in
+/-- The element `τ = T^p` of `K{τ}`. -/
+noncomputable def tau : pPolynomials K p :=
+  ⟨X ^ p, fun m hm => ⟨1, by rw [pow_one]; by_contra h; exact hm (by simp [coeff_X_pow, h])⟩⟩
+
+omit hp hK in
+/-- `τ = T^p`. -/
+theorem coe_tau : ((tau K p : pPolynomials K p) : K[X]) = X ^ p :=
+  rfl
+
+variable (K) in
+/-- The constants of `K{τ}`: the constant `a` stands for `a T`. This is a ring homomorphism `K → K{τ}`. -/
+noncomputable def const : K →+* pPolynomials K p where
+  toFun a := ⟨C a * X, fun m hm => ⟨0, by
+    rw [pow_zero]; by_contra h; exact hm (by rw [coeff_C_mul, coeff_X_of_ne_one h, mul_zero])⟩⟩
+  map_one' := Subtype.ext (show C 1 * X = X by rw [C_1, one_mul])
+  map_mul' a b := Subtype.ext (by
+    change C (a * b) * X = (C a * X).comp (C b * X)
+    rw [mul_comp, C_comp, X_comp, C_mul, mul_assoc])
+  map_zero' := Subtype.ext (show C 0 * X = 0 by rw [C_0, zero_mul])
+  map_add' a b := Subtype.ext (show C (a + b) * X = C a * X + C b * X by rw [C_add, add_mul])
+
+/-- `τ^i = T^{p^i}`. -/
+theorem coe_tau_pow (i : ℕ) : ((tau K p ^ i : pPolynomials K p) : K[X]) = X ^ p ^ i := by
+  induction i with
+  | zero => rw [pow_zero, pow_zero, pow_one, coe_one]
+  | succ i ih => rw [pow_succ (tau K p) i, coe_mul, ih, coe_tau, X_pow_comp, ← pow_mul, ← pow_succ']
+
+/-- **Definition 5.4.1, the rule `τ ∘ a = a^p τ`** in `K{τ}`: `(a T)^p = a^p T^p`. -/
+theorem tau_mul_const (a : K) : tau K p * const K p a = const K p (a ^ p) * tau K p :=
+  Subtype.ext (by
+    change (X ^ p).comp (C a * X) = (C (a ^ p) * X).comp (X ^ p)
+    rw [X_pow_comp, mul_comp, C_comp, X_comp, mul_pow, C_pow])
+
+end pPolynomials
+
+end PRing
 
 section Roots
 
