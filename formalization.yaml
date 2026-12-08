@@ -947,6 +947,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Theorem 5.1.5(b) for the field of Definition 5.2.2 with its absolute value: every Cauchy sequence has a limit. Used by Theorem 17.1.6.'
+    - name: Singularity.Charts.isAlgClosed_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(a): if kappa is algebraically closed, then the model HahnSeries R kappa is algebraically closed, by Theorem 5.1.6(a), hence perfect.'
+    - name: Singularity.Charts.exists_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b), the value group: every positive real number is the absolute value of an element of the model.'
+    - name: Singularity.Charts.residue_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b): an element f of the model with |f| <= 1 has residue 0 exactly when |f| < 1.'
+    - name: Singularity.Charts.residueRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b): the residue map from the valuation ring of the model to kappa, the constant coefficient.'
+    - name: Singularity.Charts.residueRingHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b): the residue map is the constant coefficient.'
+    - name: Singularity.Charts.residueRingHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b), the residue field: the residue map of the model is onto kappa.'
+    - name: Singularity.Charts.residueRingHom_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(b), the residue field: the kernel of the residue map of the model is the set of elements of absolute value less than 1.'
     - name: Singularity.ApproximateAdditiveFlowFFiniteInDim.perfect
       kind: theorem
       status: proved
