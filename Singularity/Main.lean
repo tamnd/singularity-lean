@@ -131,6 +131,7 @@ import Singularity.Flows.Leading
 import Singularity.Flows.Thick
 import Singularity.Flows.Bridge
 import Singularity.Flows.ArtinSchreier
+import Singularity.Flows.Additive
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
 import Singularity.Charts.Stable
