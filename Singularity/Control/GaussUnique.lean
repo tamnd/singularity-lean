@@ -66,13 +66,13 @@ variable {X : Scheme.{u}}
 /-- Proposition 9.2.2(2) of Volume 10 of the handbook: the Gauss point `η_I(w)` does not depend on the choices. Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, `I` admissible for `π` and `w` a point of `L(X, π)`. Any two choices of a normalized blowup along `I`, a point over `w`, a log chart, lifts of an absolute `p`-basis and a log Taylor map give the same point of `X^beth`. The values `|J|_η` of the two points agree for every ideal sheaf `J` (`norm_taylorCoeffIdeal_eq_of_liesOver`), and ideal sheaves separate the points of `X^beth` (`BethPoint.eq_of_idealNorm_eq`). -/
 theorem gaussBeth_eq [Fact p.Prime] [IsIntegral X] [IsLocallyNoetherian X]
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) (hK : KatoBoundarySections.{u})
-    (hP : LogPBasisAt.{u} p) (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
+    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h] {π I : X.IdealSheafData}
     (hπ : IsNowhereDense (π.support : Set X)) (hI : IsAdmissible π I) {w : LinkPoint X π}
     (c₁ c₂ : GaussChoice p π I w.toBethPoint) : c₁.gaussBeth = c₂.gaussBeth :=
   BethPoint.eq_of_idealNorm_eq fun J => by
     rw [c₁.idealNorm_gaussBeth, c₂.idealNorm_gaussBeth]
-    exact norm_taylorCoeffIdeal_eq_of_liesOver hX hK hP k hk h hπ hI c₁.isNormalizedBlowup
+    exact norm_taylorCoeffIdeal_eq_of_liesOver hX hK k hk h hπ hI c₁.isNormalizedBlowup
       c₂.isNormalizedBlowup c₁.liesOver c₂.liesOver c₁.chart c₁.isAbsolutePBasis
       c₁.isLogTaylorMap c₂.chart c₂.isAbsolutePBasis c₂.isLogTaylorMap J
 

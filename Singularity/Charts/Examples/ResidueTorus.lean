@@ -338,7 +338,7 @@ theorem exists_pow_mul_mem {a : HahnSeries ℝ κ} (ha : a ∈ Algebra.adjoin k 
     refine ⟨N + N', fun M hM => ?_⟩
     obtain ⟨M', rfl⟩ : ∃ M', M = N + M' := ⟨M - N, by omega⟩
     have h : x ^ (N + M') * (a * b) = (x ^ N * a) * (x ^ M' * b) := by
-      rw [pow_add]
+      rw [_root_.pow_add]
       ring
     rw [h]
     exact Subalgebra.mul_mem _ (hN N le_rfl) (hN' M' (by omega))

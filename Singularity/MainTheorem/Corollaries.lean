@@ -27,7 +27,7 @@ This file proves Corollaries 22.2.1, 22.2.2 and 22.2.3 of Volume 10, log resolut
 
 A closed nowhere dense subset `E` of `X` is a closed set `E : TopologicalSpace.Closeds X` with `interior E = ∅`. In a Noetherian scheme this says that `E` contains no generic point of an irreducible component, the definition of the book.
 
-The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and the inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`): Step 2 of Theorem 9.1.4, which the book proves, and the results A.1.16, A.3.2, A.3.4 and [Kat94, (11.6)] that the book cites. As there, `k` is F-finite of characteristic `p`.
+The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and the inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`): the results A.1.16, A.3.2, A.3.4 and [Kat94, (11.6)] that the book cites. As there, `k` is F-finite of characteristic `p`.
 
 Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components is Lemma 8.1.2(1) (`isRegularScheme_subscheme_of_isSncDivisor`).
 -/

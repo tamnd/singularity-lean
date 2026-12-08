@@ -11,7 +11,7 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 Theorem 9.1.4 of Volume 10 of the handbook says that a log regular local ring `R` of a normal integral scheme of finite type over an F-finite field has exactly one log Taylor map for given data. Step 3 of its proof is the lifting property: a ring map from `R` to a complete separated `𝔽_p`-algebra `S` is determined by its values on the `e^a`, the `y_l` and the `b_m` and by its reduction modulo the defining ideal of `S`, and any compatible choice of these values is realized. Step 4 applies it to `S = R[[N]]`.
 
-The lifting property rests on Step 2 of the proof, that the `e^a`, `y_l` and `b_m` form a log `p`-basis. Step 3 itself, the lifting property from a log `p`-basis, is `LogChart.hasLogLifting_of_isLogPBasis` in `Singularity.Control.LogPBasis`, and Step 2 is the named hypothesis `LogPBasisAt p` there. This file proves Step 4 from the lifting property.
+The lifting property rests on Step 2 of the proof, that the `e^a`, `y_l` and `b_m` form a log `p`-basis. Step 3 itself, the lifting property from a log `p`-basis, is `LogChart.hasLogLifting_of_isLogPBasis` in `Singularity.Control.LogPBasis`, and Step 2 is `LogChart.isLogPBasis_of_essFiniteType` in `Singularity.Control.LogPBasisStalk`. This file proves Step 4 from the lifting property.
 
 The hypothesis `LogChart.HasLogLifting p C b` is the lifting property of the ring `R` for the data `C` and `b`. A ring map `A = 𝔽_p[Q][Y, B] → S` is the same as a map `e : Q → S` with `e 0 = 1` and `e (a + a') = e a e a'` together with elements `y_l` and `z_m` of `S`, so the property is stated with these values. Completeness and separatedness of `S` for the ideal `𝔫` is `IsAdicComplete 𝔫 S`, and `S` is an `𝔽_p`-algebra when `p = 0` in `S`.
 
