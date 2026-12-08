@@ -3991,6 +3991,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(a) (SG0V10200V): |logJac(C, C'')| ≤ 1 for every logarithmic Jacobian matrix (IsLogJacobianMatrix) of C with respect to a dominating chart C''.'
+    - name: Singularity.Charts.prod_pow_add_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): z_i z^ν = z^(ν + e_i), a step of the m-adic expansion of Step 1.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_expansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a regular local chart with c = 0, every f ∈ R is ∑_{|μ| < N} a_μ z^μ + ∑_{|ν| = N} d_ν z^ν with each a_μ zero or a unit of R and each d_ν ∈ R. The book uses the henselization of κ_0(z) instead.'
+    - name: Singularity.Charts.IsMonomialChart.absVal_prod_pow_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. By (C2), distinct exponents μ ∈ ℕ^r give distinct values |z^μ|.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_sum_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. A nonzero sum ∑ a_μ z^μ with coefficients zero or units has a unique largest term.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_sub_lt_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart with c = 0, every nonzero f ∈ R has |f - u z^μ| < |f| for a unit u of R and μ ∈ ℕ^r.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart of L with c = 0, every nonzero f ∈ L has |f - u z^m| < |f| for a unit u of R and m ∈ ℤ^r.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_eq_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart of L with c = 0, every nonzero f ∈ L has |f| = |z^m| for some m ∈ ℤ^r, so the |z_i| generate |L^×|.'
+    - name: Singularity.Charts.IsMonomialChart.exists_absVal_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart of L with c = 0, every f ∈ L with |f| ≤ 1 has |f - g| < 1 for some g ∈ R, so κ(R) = κ_L.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved

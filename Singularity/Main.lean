@@ -242,6 +242,7 @@ import Singularity.Charts.MonomialChart
 import Singularity.Charts.Regularity
 import Singularity.Charts.ChartPBasis
 import Singularity.Charts.LogJacobian
+import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
