@@ -40,6 +40,21 @@ With (a) and (b) the universal properties of `p` and `q` combine to the universa
 * `Singularity.isInvertibleInverseImage_pow`: powers of an invertible inverse image are invertible.
 * `Singularity.IsBlowup.comp`: Proposition 6.1.6.
 * `Singularity.IsBlowup.pow`: the blowup along `J` is the blowup along `J^(n+1)`.
+
+## Why the schemes are locally Noetherian
+
+The book states Proposition 6.1.6 for any scheme `X` and ideals `I` and `J` of finite type.
+`IsBlowup.comp` has no hypothesis on `X`, but `IsBlowup` itself is Noetherian: the blowups `Y` and
+`Z` are locally Noetherian (the field `IsBlowup.locallyNoetherian`), and the universal property is
+tested on locally Noetherian schemes only. Fact (a) uses this, since its proof works at the points
+of the locally Noetherian scheme `Y` (`IsBlowup.isInvertibleInverseImage_comp`). So for `X` not
+locally Noetherian the statement is not about `Bl_I X` and `Bl_{IJ} X`, which need not be locally
+Noetherian. Fact (b) (`OneBlowup.isInvertibleInverseImage_mul_iff`) needs no Noetherian hypothesis.
+
+The definition is Noetherian because Mathlib has no inverse image of an ideal sheaf and no effective
+Cartier divisor; the section "Why `X` is locally Noetherian" of `Singularity/Scheme/Projective.lean`
+explains this. A version for every scheme needs a definition of the blowup for all schemes, which
+Mathlib does not have, and `IsBlowup` lives in a statement file, so this file does not change it.
 -/
 
 open AlgebraicGeometry CategoryTheory
