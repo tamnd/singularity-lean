@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Singularity.Charts.HahnField
+import Singularity.Monomialization.Basic.Setting
 
 /-!
 # The Hahn field over the reals is complete
@@ -17,6 +18,7 @@ The proof builds the limit coefficient by coefficient, as for Theorem 5.1.5(a) i
 * `Singularity.Charts.coeff_eq_of_absVal_sub_lt` and `Singularity.Charts.absVal_sub_le_of_coeff_eq`: `|f - g| < |t^δ|` gives equal coefficients up to `δ`, and equal coefficients up to `δ` give `|f - g| ≤ |t^δ|`.
 * `Singularity.Charts.exists_absVal_single_lt`: the values `|t^δ|` become arbitrarily small.
 * `Singularity.Charts.exists_limit_absVal`: Theorem 5.1.5(b), every Cauchy sequence in `Ω` has a limit.
+* `Singularity.Monomialization.IsBigFieldConstants.exists_limit_absVal`: the completeness in Proposition 14.1.1(a), the same statement for the big field of Proposition 14.1.1.
 -/
 
 open HahnSeries NNReal
@@ -96,3 +98,18 @@ theorem exists_limit_absVal (a : ℕ → HahnSeries ℝ κ)
   exact ⟨N δ, fun i hi => (absVal_sub_le_of_coeff_eq fun γ hγ => key δ γ hγ i hi).trans_lt hδ⟩
 
 end Singularity.Charts
+
+namespace Singularity.Monomialization
+
+open Charts
+
+variable {k : Type*} [Field k] {κ : Type*} [Field κ] [Algebra k κ]
+
+/-- Proposition 14.1.1(a), the completeness: if `κ` satisfies the hypotheses of Proposition 14.1.1, then every Cauchy sequence in the big field `Ω = κ((t^ℝ))` for `|·|` has a limit. This is Theorem 5.1.5(b), which needs no hypothesis on `κ`. -/
+theorem IsBigFieldConstants.exists_limit_absVal (_ : IsBigFieldConstants k κ)
+    (a : ℕ → HahnSeries ℝ κ)
+    (ha : ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i j : ℕ, N ≤ i → N ≤ j → absVal (a i - a j) < ε) :
+    ∃ x : HahnSeries ℝ κ, ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i : ℕ, N ≤ i → absVal (a i - x) < ε :=
+  Charts.exists_limit_absVal a ha
+
+end Singularity.Monomialization

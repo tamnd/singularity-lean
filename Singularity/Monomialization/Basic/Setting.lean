@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Charts.HahnComplete
 import Singularity.Statements.StableChart
 import Singularity.Valuation.HahnAlgClosed.Basic
 
@@ -26,13 +25,12 @@ The field `Ω` is `HahnSeries ℝ κ` of Mathlib with the absolute value `Singul
 ## Main results
 
 * `IsBigFieldConstants.isAlgClosed`: Proposition 14.1.1(a), the algebraic closedness of `Ω`.
-* `IsBigFieldConstants.exists_limit_absVal`: Proposition 14.1.1(a), the completeness of `Ω`.
 
 ## Choices
 
 The corank is a natural number, the difference computed with truncated subtraction of the three cardinals read as natural numbers. For a function field in `Ω` the three numbers are finite and `rr(L) + s(L) ≤ trdeg_k L` by Abhyankar's inequality (Section 4.3), so this is the corank of the book. In particular `0 < corank L` says `rr(L) + s(L) < trdeg_k L`.
 
-Proposition 14.1.1(a), that `Ω` is algebraically closed and complete, is `IsAlgClosed (HahnSeries ℝ κ)` and the completeness of `|·|`; Part IV uses only (a) and (b). The algebraic closedness is the instance `Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`, proved in `Singularity/Valuation/HahnAlgClosed/Basic.lean` (Lemma 9.9.1, part 1, of Volume 9) for each algebraically closed `κ`, so `IsSepClosed (HahnSeries ℝ κ)` is an instance as well. The completeness is Theorem 5.1.5(b), `Singularity.Charts.exists_limit_absVal` in `Singularity/Charts/HahnComplete.lean`, which holds for every field `κ`.
+Proposition 14.1.1(a), that `Ω` is algebraically closed and complete, is `IsAlgClosed (HahnSeries ℝ κ)` and the completeness of `|·|`; Part IV uses only (a) and (b). The algebraic closedness is the instance `Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`, proved in `Singularity/Valuation/HahnAlgClosed/Basic.lean` (Lemma 9.9.1, part 1, of Volume 9) for each algebraically closed `κ`, so `IsSepClosed (HahnSeries ℝ κ)` is an instance as well. The completeness is Theorem 5.1.5(b), `Singularity.Charts.exists_limit_absVal`, which holds for every field `κ`; its form in this setting is `IsBigFieldConstants.exists_limit_absVal`. Both are in `Singularity/Charts/HahnComplete.lean`, which imports this file: importing that file here would bring `Singularity.Monomialization.henselization` into scope next to `Singularity.Charts.henselization`.
 
 ## What is not proved
 
@@ -59,14 +57,6 @@ theorem IsBigFieldConstants.isAlgClosed (h : IsBigFieldConstants k κ) :
     IsAlgClosed (HahnSeries ℝ κ) :=
   haveI := h.1
   inferInstance
-
-variable {k κ} in
-/-- Proposition 14.1.1(a), the completeness: if `κ` satisfies the hypotheses of Proposition 14.1.1, then every Cauchy sequence in the big field `Ω = κ((t^ℝ))` for `|·|` has a limit. This is Theorem 5.1.5(b), which needs no hypothesis on `κ`. -/
-theorem IsBigFieldConstants.exists_limit_absVal (_ : IsBigFieldConstants k κ)
-    (a : ℕ → HahnSeries ℝ κ)
-    (ha : ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i j : ℕ, N ≤ i → N ≤ j → absVal (a i - a j) < ε) :
-    ∃ x : HahnSeries ℝ κ, ∀ ε : ℝ≥0, 0 < ε → ∃ N : ℕ, ∀ i : ℕ, N ≤ i → absVal (a i - x) < ε :=
-  Charts.exists_limit_absVal a ha
 
 /-- Proposition 14.1.1(b) for the big field `Ω = κ((t^ℝ))` with `|a| = e^(-ord a)`: for every field `K` finitely generated over `k` and every real absolute value `v` on `K` trivial on `k`, there is a `k`-embedding `σ : K → Ω` with `|σ a| = v a` for all `a ∈ K`. -/
 def HasIsometricEmbeddings : Prop :=
