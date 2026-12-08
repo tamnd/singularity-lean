@@ -3,16 +3,17 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Valuation.Extension
+import Singularity.Valuation.T1Henselization
 
 /-!
 # The henselization inside a big field
 
-Facts of Proposition 13.3.2 of Volume 10 of the handbook on the henselization `F^h` of a subfield `F` of a fixed field `Ω` (Definition 4.5.1, `henselization`): the fixed field of the decomposition group in the separable closure `F^s` of `F` in `Ω`.
+Facts of Proposition 13.3.2 of Volume 10 of the handbook on the henselization `F^h` of a subfield `F` of a fixed field `Ω` (Definition 4.5.1, `Singularity.henselizationOver`): the fixed field of the decomposition group in the separable closure `F^s` of `F` in `Ω`.
 
 ## Main results
 
-* `mem_henselization_iff`: `x ∈ F^h` if and only if `x` is separable over `F` and fixed by the decomposition group.
-* `henselization_mono`: for subfields `F ⊆ F'` of `Ω`, `F^h ⊆ F'^h`. For `a ∈ F'` this gives the inclusion `F^h(a) ⊆ F(a)^h` of Proposition 13.3.2 (H5).
+* `mem_henselizationOver_iff_forall_fixed`: `x ∈ F^h` if and only if `x` is separable over `F` and fixed by the decomposition group.
+* `henselizationOver_mono`: for subfields `F ⊆ F'` of `Ω`, `F^h ⊆ F'^h`. For `a ∈ F'` this gives the inclusion `F^h(a) ⊆ F(a)^h` of Proposition 13.3.2 (H5).
 
 ## What is not proved
 
@@ -61,11 +62,11 @@ theorem mem_separableClosure_of_le (h : F ≤ F') {x : Ω} (hx : x ∈ separable
 end Subfield
 
 /-- Membership in the henselization `K^h`: an element of `Ω` lies in `K^h` if and only if it is separable over `K` and fixed by the decomposition group. -/
-theorem mem_henselization_iff (W : ValuationSubring Ω) (K : Type u) [Field K] [Algebra K Ω]
-    {x : Ω} : x ∈ henselization K W ↔ ∃ hx : x ∈ separableClosure K Ω,
+theorem mem_henselizationOver_iff_forall_fixed (W : ValuationSubring Ω) (K : Type u) [Field K]
+    [Algebra K Ω] {x : Ω} : x ∈ henselizationOver (F := K) W ↔ ∃ hx : x ∈ separableClosure K Ω,
       ∀ σ ∈ (W.comap (algebraMap (separableClosure K Ω) Ω)).decompositionSubgroup K,
         σ ⟨x, hx⟩ = ⟨x, hx⟩ := by
-  unfold henselization
+  unfold henselizationOver sepDecompositionSubgroup
   rw [IntermediateField.mem_map]
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -126,11 +127,12 @@ noncomputable def restrictSeparableClosure (h : F ≤ F')
   AlgEquiv.ofBijective (restrictSeparableClosureHom h σ) (Algebra.IsAlgebraic.algHom_bijective _)
 
 /-- Proposition 13.3.2, for subfields `F ⊆ F'` of `Ω`: the henselization `F^h` lies in `F'^h`. For `a ∈ F'` this gives the inclusion `F^h(a) ⊆ F(a)^h` of (H5). -/
-theorem henselization_mono (W : ValuationSubring Ω) (h : F ≤ F') :
-    (henselization F W).restrictScalars k ≤ (henselization F' W).restrictScalars k := by
+theorem henselizationOver_mono (W : ValuationSubring Ω) (h : F ≤ F') :
+    (henselizationOver (F := F) W).restrictScalars k ≤
+      (henselizationOver (F := F') W).restrictScalars k := by
   intro x hx
-  obtain ⟨hxs, hfix⟩ := (mem_henselization_iff W F).1 hx
-  refine (mem_henselization_iff W F').2 ⟨mem_separableClosure_of_le h hxs, fun σ hσ => ?_⟩
+  obtain ⟨hxs, hfix⟩ := (mem_henselizationOver_iff_forall_fixed W F).1 hx
+  refine (mem_henselizationOver_iff_forall_fixed W F').2 ⟨mem_separableClosure_of_le h hxs, fun σ hσ => ?_⟩
   have hσ' := (smul_valuationSubring_eq_iff σ _).1 (MulAction.mem_stabilizer_iff.1 hσ)
   have hτ : restrictSeparableClosure h σ ∈
       (W.comap (algebraMap (separableClosure F Ω) Ω)).decompositionSubgroup F :=

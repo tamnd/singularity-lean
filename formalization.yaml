@@ -56242,10 +56242,6 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the valuation has exactly one extension to every algebraic extension.'
-    - name: Singularity.Monomialization.henselization
-      kind: definition
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the henselization of K inside a fixed field Ω, the fixed field of the decomposition group of the restriction of a valuation ring of Ω to the separable closure of K in Ω.'
     - name: Singularity.Monomialization.IsPseudoCauchy
       kind: definition
       status: proved
@@ -57534,10 +57530,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: l lies in its henselization l^h.'
-    - name: Singularity.Monomialization.henselization_mono
+    - name: Singularity.Monomialization.henselizationOver_mono
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, in part: for subfields F in F2 of a field Omega, the henselization F^h lies in F2^h. For a in F2 this gives the inclusion F^h(a) in F(a)^h of (H5).'
+    - name: Singularity.Monomialization.henselizationIn_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the henselization l^h of l in the big field is Singularity.henselization for the absolute value of Omega.'
     - name: Singularity.Monomialization.henselizationIn_mono
       kind: theorem
       status: proved

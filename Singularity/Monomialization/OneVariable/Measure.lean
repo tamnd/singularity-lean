@@ -13,7 +13,7 @@ import Singularity.Valuation.HenselizationClosure
 
 Definition 15.1.2 of Volume 10 of the handbook. For a state `(l, U)` and a non-zero `ψ ∈ l[Y]`, the potential `pot(l, U, ψ)` counts the zeros of `ψ` in the disc `B_l(U)` with multiplicity, the root degree sum `rds(l, ψ)` adds the degrees `[l^h(τ) : l^h]` over all zeros `τ` of `ψ` in `Ω` with multiplicity, and the measure is `μ(l, U, ψ) = (2 pot(l, U, ψ) + [|U| = 1], rds(l, ψ))`, ordered lexicographically.
 
-The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` of the image of `ψ` in `Ω[Y]`. The henselization `l^h` is `henselizationIn l`, the field `Singularity.Monomialization.henselization` of `Valuation/Extension.lean` (Definition 4.5.1) for the valuation ring of the absolute value of `Ω`, read as a subfield over `k`, and `[l^h(τ) : l^h]` is the degree of the minimal polynomial of `τ` over `l^h`, the full degree with its inseparable part.
+The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` of the image of `ψ` in `Ω[Y]`. The henselization `l^h` is `henselizationIn l`, the field `Singularity.henselization` of `Singularity/Valuation/T1Henselization.lean` (Definition 4.5.1) for the absolute value of `Ω`, a subfield over `k`, and `[l^h(τ) : l^h]` is the degree of the minimal polynomial of `τ` over `l^h`, the full degree with its inseparable part.
 
 ## Main definitions
 
@@ -50,17 +50,23 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 /-- The henselization `l^h` of the subfield `l` inside `Ω` (Definition 4.5.1), for the valuation ring of the absolute value of `Ω`, as a subfield of `Ω` over `k`. -/
 noncomputable def henselizationIn (l : IntermediateField k (HahnSeries ℝ κ)) :
     IntermediateField k (HahnSeries ℝ κ) :=
-  (henselization l Charts.absVal.valuationSubring).restrictScalars k
+  Singularity.henselization Charts.absVal l
+
+/-- `l^h` is the henselization `Singularity.henselization` of `l` for the absolute value of `Ω`. -/
+theorem henselizationIn_eq (l : IntermediateField k (HahnSeries ℝ κ)) :
+    henselizationIn l = Singularity.henselization Charts.absVal l :=
+  rfl
 
 /-- The subfield `l` lies in its henselization `l^h`. -/
 theorem le_henselizationIn (l : IntermediateField k (HahnSeries ℝ κ)) : l ≤ henselizationIn l :=
-  fun x hx => IntermediateField.algebraMap_mem (henselization l Charts.absVal.valuationSubring)
+  fun x hx => IntermediateField.algebraMap_mem
+    (henselizationOver (F := l) Charts.absVal.valuationSubring)
     (⟨x, hx⟩ : l)
 
 /-- Proposition 13.3.2, for subfields `F ⊆ F'` of `Ω`: `F^h ⊆ F'^h`. -/
 theorem henselizationIn_mono {F F' : IntermediateField k (HahnSeries ℝ κ)} (h : F ≤ F') :
     henselizationIn F ≤ henselizationIn F' :=
-  henselization_mono _ h
+  henselizationOver_mono _ h
 
 /-- An element of `Ω` transcendental over `l` does not lie in `l^h`, which is separable algebraic over `l`. -/
 theorem not_mem_henselizationIn {l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ}
