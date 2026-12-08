@@ -59310,6 +59310,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(b) of the handbook: an element of the local ring of absolute value 1 has its inverse in the ring.'
+    - name: Singularity.Monomialization.localRing_le_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(b) of the handbook: if A lies in R_T, then R_A lies in R_T.'
+    - name: Singularity.Monomialization.localRing_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.1.3 of the handbook: the local ring at the centre is monotone in the model.'
     - name: Singularity.Monomialization.isUnitIn_localRing_iff
       kind: theorem
       status: proved
@@ -61254,10 +61262,6 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook: smallness passes to a monomial chart of the same field whose ring contains R_C and in which the full monomial of C is adapted.'
-    - name: Singularity.Monomialization.localRing_le_ring
-      kind: lemma
-      status: proved
-      note: 'Milestone M3, issue #1433. The local ring of a subalgebra A of R_C lies in R_C.'
     - name: Singularity.Monomialization.resolvingChartsExist_of_adjoin
       kind: theorem
       status: proved
@@ -62550,3 +62554,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: if deg H = [K(Z) : K], then H is a scalar times the minimal polynomial of Z over K, so a polynomial p over R with p(Z) = 0 satisfies c p = H q with c ∈ R nonzero and q over R. This is the hypothesis of faithfullyFlat_localRing_adjoin_insert, and it replaces the embedding of S into K[X]/(H) in the book.'
+    - name: Singularity.Monomialization.IsUnitHenselDatumRoot.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.3.1(b) of the handbook: a unit Hensel datum over A with root Z is one over every ring containing A.'
+    - name: Singularity.Monomialization.IsUnitHenselDatumRoot.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.3.1(b) of the handbook: a unit Hensel datum is a nonzero polynomial, since |H''(0)| = 1.'
+    - name: Singularity.Monomialization.localRing_adjoin_insert_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: the local ring at the centre of R_B[Z] is the local ring at the centre of B[Z].'
+    - name: Singularity.Monomialization.awayIn_le_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Proposition 13.3.4 of the handbook: A[1/e] lies in R_T when A does and |e| = 1.'
+    - name: Singularity.Monomialization.absVal_derivative_eval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Proposition 13.3.4 of the handbook: for a unit Hensel datum H over R with |R| <= 1, H''(w) is a unit for every w in R with |w| < 1.'
+    - name: Singularity.Monomialization.exists_eval_sub_eval_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 4 and 5 of the proof of Proposition 13.3.4 of the handbook, the identity (*) at a Newton iterate: if H(Z_n) lies in mu^N R_T, then so does Q(Z) - Q(Z_n) for every Q over A.'
+    - name: Singularity.Monomialization.eq_zero_of_eval_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.3.1(b) of the handbook: the root of a unit Hensel datum with H(0) = 0 is 0.'
+    - name: Singularity.Monomialization.isAlgebraic_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: a root of a nonzero polynomial with coefficients in K is algebraic over K.'
+    - name: Singularity.Monomialization.exists_C_mul_eq_mul_of_isAffineModelIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: for an affine model B of K and deg H = [K(Z) : K], every p over R_B with p(Z) = 0 has c p = H q with c in R_B nonzero and q over R_B.'
+    - name: Singularity.Monomialization.faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: for an affine model B of K, a unit Hensel datum H over R_B with root Z and deg H = [K(Z) : K], the local ring at the centre of R_B[Z] is faithfully flat over R_B.'
+    - name: Singularity.Monomialization.mem_localRing_of_mem_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook: under the same hypotheses, R'' ∩ K = R_B for R'' the local ring at the centre of R_B[Z].'
+    - name: Singularity.Monomialization.isMonomial_iff_of_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 2 and 6 of the proof of Proposition 13.3.4 of the handbook: if R_{C''} is the local ring at the centre of R_C[Z] and x_i = u_i x''_i with units u_i, then C and C'' have the same monomials, adapted monomials and multiples of the full monomial in K.'
+    - name: Singularity.Monomialization.isMonomialChart_of_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook, the descended chart: if R_{C''} is the local ring at the centre of R_C[Z], x_i = u_i x''_i with units u_i, y_j - y''_j lies in (x'')R_{C''} and |W_l - W''_l| < 1, then C is a monomial chart of K. Nakayama''s lemma and [Mat, Theorems 23.7 and 15.1] are not needed.'
