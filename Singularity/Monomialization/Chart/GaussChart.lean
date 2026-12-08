@@ -320,7 +320,7 @@ theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries �
     (isMonomial_of_isUnitIn ((isUnitIn_localRing_iff hB).2 ⟨hsumR, hsum1⟩))
 
 /-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 1: let `F` have LM, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ Ps`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x, a; y; W)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. -/
-theorem exists_chart_isMonomial_aeval {F : IntermediateField k (HahnSeries ℝ κ)}
+theorem exists_chart_isMonomial_aeval_caseOne {F : IntermediateField k (HahnSeries ℝ κ)}
     {A : Subalgebra k (HahnSeries ℝ κ)} (hF : HasLM F) (hA : IsAffineModelIn F A)
     (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
     (ha1 : absVal a < 1) (h1 : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → n = 0)
@@ -359,7 +359,7 @@ theorem exists_chart_isMonomial_aeval {F : IntermediateField k (HahnSeries ℝ �
     (fun i hi => (had _ (hmemΨ P hP i hi)).1)
     (fun i j hi hj h => (hdiv _ (hmemΨ P hP i hi) _ (hmemΨ P hP j hj) h).2.1 h)
 
-/-- Proposition 13.2.4 of Volume 10 in Case 1: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. Then `F(a)` has LM. By Lemma 13.2.5 (`hasLM_of_oneModel`) with the affine model `A_F[a]`, it is enough to make finitely many elements `P(a) / Q(a)` of `F(a)^×` monomials of one chart (`exists_chart_isMonomial_aeval`). -/
+/-- Proposition 13.2.4 of Volume 10 in Case 1: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. Then `F(a)` has LM. By Lemma 13.2.5 (`hasLM_of_oneModel`) with the affine model `A_F[a]`, it is enough to make finitely many elements `P(a) / Q(a)` of `F(a)^×` monomials of one chart (`exists_chart_isMonomial_aeval_caseOne`). -/
 theorem hasLM_adjoinOne_caseOne {F : IntermediateField k (HahnSeries ℝ κ)}
     (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
     (ha : a ≠ 0) (ha1 : absVal a < 1)
@@ -372,7 +372,7 @@ theorem hasLM_adjoinOne_caseOne {F : IntermediateField k (HahnSeries ℝ κ)}
   choose p q hpq using hpq
   have hp : ∀ ψ, p ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, zero_div])
   have hq : ∀ ψ, q ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, div_zero])
-  obtain ⟨C, hC, hmd, hmon⟩ := exists_chart_isMonomial_aeval hF hA hG ha ha1 h1
+  obtain ⟨C, hC, hmd, hmon⟩ := exists_chart_isMonomial_aeval_caseOne hF hA hG ha ha1 h1
     (Finset.univ.image p ∪ Finset.univ.image q) (by
       intro P hP
       rcases Finset.mem_union.1 hP with hP | hP <;> obtain ⟨ψ, -, rfl⟩ := Finset.mem_image.1 hP
