@@ -10,7 +10,9 @@ import Singularity.Charts.LargeExtension
 /-!
 # The model is large
 
-Proposition 20.2.4 of Volume 10 of the handbook. Let `κ` be algebraically closed of characteristic `p`, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Then the model `Ω = κ((t^ℝ))` is large over `k` (Definition 20.2.3(b)), and an isometric automorphism of `Ω` can be prescribed on a small subfield `F` and on a finite Gauss tuple over it.
+Proposition 20.2.4 of Volume 10 of the handbook. Let `k` have characteristic `p` and `κ ⊇ k` be algebraically closed, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Then the model `Ω = κ((t^ℝ))` is large over `k` (Definition 20.2.3(b)), and an isometric automorphism of `Ω` can be prescribed on a small subfield `F` and on a finite Gauss tuple over it.
+
+These are the fields `κ` over which Statement C, `Charts.StableChartWith`, is quantified. So for `k` of characteristic `p` the model is large for every `κ` in its range, and `isLarge_model` discharges the hypothesis `IsLarge k κ` of Lemma 21.1.7 (`Charts.IsGenericFlow.exists_extend` and the other results of `Singularity/Charts/GaussFlow.lean`) there.
 
 ## Main results
 
@@ -40,10 +42,11 @@ namespace Singularity.Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- **Proposition 20.2.4(a) and (b)** (Volume 10), under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15) and the conjugation theorem (`Charts.ConjugationTheorem`, Appendix A.4.8). Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Then the model `Ω = κ((t^ℝ))` is large over `k`: over every subfield `F` with `trdeg_k F ≤ ℵ₀`, every isometric embedding of `F`, which need not fix `k`, extends to an isometric automorphism of `Ω`, and there are Gauss tuples of all radii. -/
+/-- **Proposition 20.2.4(a) and (b)** (Volume 10), under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15) and the conjugation theorem (`Charts.ConjugationTheorem`, Appendix A.4.8). Let `k` have characteristic `p`, the standing convention, and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Then the model `Ω = κ((t^ℝ))` is large over `k`: over every subfield `F` with `trdeg_k F ≤ ℵ₀`, every isometric embedding of `F`, which need not fix `k`, extends to an isometric automorphism of `Ω`, and there are Gauss tuples of all radii. -/
 theorem isLarge_model (hK : Monomialization.KaplanskyUniqueness.{u})
-    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ) : IsLarge k κ := by
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
   intro F hF
   refine ⟨fun σ hσ => exists_isIsometric_of_trdeg_le hK hC h0 h1 hF hσ, fun N _ c hc => ?_⟩
   obtain ⟨ω, hω⟩ := exists_isGaussTuple h0 h1 hF c hc
@@ -61,9 +64,9 @@ theorem IsLarge.exists_isIsometric_of_isGaussTuple (hk : IsLarge k κ)
   obtain ⟨j, hj, hjτ⟩ := (hk _ (trdeg_adjoinTuple_le_aleph0 hF a)).1 τ hτ
   exact ⟨j, hj, fun f => (hjτ _).trans (hτF f), fun i => (hjτ _).trans (hτa i)⟩
 
-/-- **Proposition 20.2.4(c)** (Volume 10), under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15) and the conjugation theorem (`Charts.ConjugationTheorem`, Appendix A.4.8). Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `trdeg_k F ≤ ℵ₀`, `σ : F → Ω` an embedding, which need not fix `k`, `a` a finite Gauss tuple of positive radii `c` over `F`, and `a'` a Gauss tuple of radii `c` over `σ(F)`. Then there is an isometric automorphism `j` of `Ω` with `j = σ` on `F` and `j(a) = a'`. -/
+/-- **Proposition 20.2.4(c)** (Volume 10), under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15) and the conjugation theorem (`Charts.ConjugationTheorem`, Appendix A.4.8). Let `k` have characteristic `p`, the standing convention, and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `trdeg_k F ≤ ℵ₀`, `σ : F → Ω` an embedding, which need not fix `k`, `a` a finite Gauss tuple of positive radii `c` over `F`, and `a'` a Gauss tuple of radii `c` over `σ(F)`. Then there is an isometric automorphism `j` of `Ω` with `j = σ` on `F` and `j(a) = a'`. -/
 theorem exists_isIsometric_of_isGaussTuple (hK : Monomialization.KaplanskyUniqueness.{u})
-    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
     {F : IntermediateField k (HahnSeries ℝ κ)} (hF : Algebra.trdeg k F ≤ ℵ₀)
     {ι : Type*} [Finite ι] {σ : F →+* HahnSeries ℝ κ} {a a' : ι → HahnSeries ℝ κ}
