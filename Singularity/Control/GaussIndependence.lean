@@ -81,8 +81,10 @@ theorem norm_taylorCoeffIdeal_eq_of_liesOver {p : ℕ} [Fact p.Prime] [IsIntegra
   calc w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre))
       = w₁.norm (taylorCoeffIdeal (taylorMapEquiv ψ τ₂) (pullbackIdealAt f₁ J w₁.centre)) := by
         rw [taylorCoeffIdeal_eq_of_isLogTaylorMap hK hL₁ hL₂ hp hτ₁ (hτ₂.mapEquiv ψ (hmap π))]
+        rfl
     _ = w₁.norm ((taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J (e.hom w₁.centre))).map ψ) := by
-        rw [← hmap J, taylorCoeffIdeal_mapEquiv]
+        rw [← hmap J]
+        exact congrArg w₁.norm (taylorCoeffIdeal_mapEquiv ψ τ₂ _)
     _ = w₁.norm ((taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J (e.hom w₁.centre))).map
           (e.hom.stalkMap w₁.centre).hom) := rfl
     _ = (w₁.comap e.hom).norm (taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J (e.hom w₁.centre))) :=
