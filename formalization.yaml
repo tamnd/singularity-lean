@@ -55634,6 +55634,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(ii) of the handbook: for B_0 = {s, t_1, ..., t_N}, K^{p^e}(B_0) = L_e((s)) with L_e = L^{p^e}(t_1, ..., t_N). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfRatFun.iInf_closure_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(iii) of the handbook: the intersection over e >= 1 of L^{p^e}(t_1, ..., t_N) is F_p(t_1, ..., t_N) for L = F_p(t_1, t_2, ...). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.pClosure_closureBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(iii) of the handbook: for B_0 = {s, t_1, ..., t_N}, the closure K_{B_0} is F_p(t_1, ..., t_N)((s)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.InfLaurent.ofPowerSeries
       kind: definition
       status: proved
