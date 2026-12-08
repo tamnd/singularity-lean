@@ -2307,6 +2307,10 @@ status:
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434. Question 25.2.2, open: over a perfect field, Statement F_n(k) implies Statement T_n.'
+    - name: Singularity.HahnField.isPWO_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup of the reals: the preimage of a partially well ordered subset of a linear order under a strictly monotone map is partially well ordered. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HahnField.orderTop_sub_eq
       kind: theorem
       status: proved
@@ -2563,6 +2567,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Theorem 5.1.5(b) for the field of Definition 5.2.2 with its absolute value: every Cauchy sequence has a limit. Used by Theorem 17.1.6.'
+    - name: Singularity.Charts.ofSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup Γ of the reals: the inclusion of κ((t^Γ)) into κ((t^ℝ)).'
+    - name: Singularity.Charts.absValSubgroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup Γ of the reals: the absolute value |a| = exp(-v(a)) of κ((t^Γ)), the restriction of that of κ((t^ℝ)).'
+    - name: Singularity.Charts.absValSubgroup_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup Γ of the reals: the absolute value of κ((t^Γ)) is that of the image in κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_ofSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup Γ of the reals: the inclusion of κ((t^Γ)) into κ((t^ℝ)) keeps the coefficients at the exponents in Γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_ofSubgroup_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook, for a subgroup Γ of the reals: the image of κ((t^Γ)) in κ((t^ℝ)) has no coefficient outside Γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_limit_absValSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook for a subgroup Γ of the reals: every Cauchy sequence in κ((t^Γ)) for the absolute value |a| = exp(-v(a)) has a limit. The limit in κ((t^ℝ)) has no coefficient outside Γ. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isAlgClosed_model
       kind: theorem
       status: proved
