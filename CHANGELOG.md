@@ -4,6 +4,31 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.10 - 2026-12-08
+
+One more named input is gone: `NormalizedBlowupComposition`, by Proposition 6.2.10(1) for normal varieties. Proposition 22.3.2 is now stated and proved in the book's form, Statement M_2(k) with the rr(V) parameters. Proposition 23.3.2 and Theorem 23.3.7 are proved, and the henselization of Definition 4.5.1 now has one canonical form across Part IV.
+
+### Added
+
+- Chapter 6: Proposition 6.2.10(1) for normal varieties, from Proposition 6.2.9(3) (#1784), and Proposition 6.2.11(1), a finite birational extension is a blowup (#1787).
+- Chapter 9: the spread of a p-basis of Taylor data to a basic open set, in the proof of Proposition 9.3.5(1) (#1783).
+- Chapter 11: Proposition 11.3.2 (D2), the coordinates of the patching system G(A) of a frame are log functions (#1777).
+- Chapter 12: Step 2 of Proposition 12.1.4 and Step 5 of Theorem 12.3.1 on one component (#1785).
+- Chapter 13: Proposition 13.2.4 in Case 1, F(a) has LM (#1782), and Proposition 13.3.4, Step 1, the étale algebra of a pair that need not be monic (#1779).
+- Chapter 14: Proposition 14.1.4 (H11), first part, the inertia group of a henselian subfield of the big field (#1773).
+- Chapter 16: Theorem 16.4.2, (i) is equivalent to (vi), bounded derivations and thickness constants (#1776).
+- Chapter 18: Proposition 18.5.4, Hasse-Schmidt maps extend uniquely through Artin-Schreier extensions (#1781).
+- Chapter 22: Proposition 22.3.2 in the book's form, Statement M_2(k) with rr(V) parameters (#1789).
+- Chapter 23: Proposition 23.1.7(b), the hull of a countable set is countable (#1788), Proposition 23.3.2, the reduction to own-hull fields, and Theorem 23.3.7, the exact gap (#1780).
+
+### Changed
+
+- Part IV uses `henselizationOver` as the henselization of Definition 4.5.1 (#1786).
+
+### Removed
+
+- The named input `NormalizedBlowupComposition` (#1784).
+
 ## 0.11.9 - 2026-12-08
 
 One more named input is gone: `CloserAlgebraicExists`, by Lemmas 14.1.3 and 15.4.4(a). Proposition 6.2.9(3) is proved for schemes: a normalized blowup is the blowup along the integral closure of a power. Corollary 6.2.7 is proved, and Step 2 of Theorem 9.1.4 now has its injectivity half.
