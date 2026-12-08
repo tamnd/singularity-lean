@@ -60382,3 +60382,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: R'' meets the fraction field of R in R.'
+    - name: Singularity.Monomialization.isMonomial_iff_of_isUnitIn_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: if R ⊆ R'', R'' ∩ K ⊆ R, the coordinates x_i of C lie in K and x_i = u_i x''_{σ i} with units u_i of R'', then an element of K is a monomial of C exactly when it is a monomial of C''.'
+    - name: Singularity.Monomialization.div_prod_mem_iff_of_isUnitIn_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: under the same hypotheses, an element of K is a multiple of the full monomial in R exactly when it is one in R''.'
+    - name: Singularity.Monomialization.isAdapted_iff_of_isUnitIn_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: under the same hypotheses, an element of K is an adapted monomial of C exactly when it is one of C''. Lemma 13.1.8(e) is not needed, since both conditions of an adapted monomial transfer directly.'
