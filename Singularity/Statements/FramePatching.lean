@@ -8,14 +8,14 @@ import Singularity.Statements.PropertyR
 /-!
 # The patching system of a link frame
 
-This file states what Lean knows of the patching system `G(A)` of a link frame `A` (Definition 11.3.1): its base level `L_∅`, the log functions and models on it, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`, and (V5), P1, P2, P5, P6 and P7 as named propositions, so that Statement P can name each input.
+This file states what Lean knows of the patching system `G(A)` of a link frame `A` (Definition 11.3.1): its base level `L_∅`, the log functions and models on it, and the reading of (R2) as P4. It also states P4 and P8 at one point of `L_∅`, P1, P2, P5, P6 and P7 as named propositions, and the base change of control between cube frames, so that Statement P can name each input.
 
 ## Main definitions
 
-* `Patching.PatchingSystem.BaseChange G`: (V5) of Definition 10.1.2.
 * `Patching.PatchingSystem.Gluing G`, `SliceGluing G`, `Extension G`, `Thickening G`, `FamilyPrincipalization G`: P1, P2, P5, P6 and P7 of Definition 10.1.9, as named propositions.
 * `Patching.PatchingSystem.LocalBoxAt G w`: P4 of Definition 10.1.9 at the point `w` of `L_∅`.
 * `Patching.PatchingSystem.ChartsNearFibreAt G w`: P8 of Definition 10.1.9 at the point `w` of `L_∅`.
+* `LinkFrame.CubeControlBaseChange p A`: control on a cube frame is preserved by base change to a larger cube frame, part (a) of Statement P.
 * `LinkFrame.FrameSystem p A`: a patching system that is the patching system of `A` on `L_∅`.
 
 ## The choices
@@ -36,11 +36,6 @@ namespace Patching
 namespace PatchingSystem
 
 variable (G : PatchingSystem.{u, v})
-
-/-- (V5) of Definition 10.1.2 (base change): visibility is inherited by restrictions. Every patching system satisfies it, since it is the field `vis_res`. -/
-def BaseChange : Prop :=
-  ∀ {S T : Finset Var} (h : S ⊆ T) (s : G.M S) {f : G.L S → ℝ}, f ∈ G.Φ S →
-    G.proj h ⁻¹' G.Vis s f ⊆ G.Vis (G.res h s) (fun z => f (G.proj h z))
 
 /-- P1 (gluing) of Definition 10.1.9: two models that match on a band of a PL function glue to one model. It is the hypothesis `gluing` of `Hypotheses`. -/
 def Gluing : Prop :=
@@ -127,6 +122,16 @@ end Patching
 namespace LinkFrame
 
 variable {k : Type u} [Field k]
+
+/-- Part (a) of Statement P (Section 11.2 of Volume 10 of the handbook), (V5) of Definition 10.1.2 for the patching system `G(A)`, as discussed in the paragraph after Proposition 11.3.2: control is preserved by the base change `X_T = X_S × 𝔸^(T ∖ S)`. Let `C` and `C'` be cube frames of `A` for `S ⊆ T`, with `q : X_T ⟶ X_S` a map of cube frames, `I` and `J` stable ideals of `A_S`, and `I'` and `J'` ideal sheaves on `X_T` with the stalks of `I 𝒪_{X_T}` and `J 𝒪_{X_T}`. If `u ∈ L_T` lies over the point `w` of the link of `A_S` and `I ▷_w J` on the cube `A_S`, then `I' ▷_u J'` on the cube `A_T`. -/
+def CubeControlBaseChange (p : ℕ) (A : LinkFrame.{u} k) : Prop :=
+  ∀ {S T : Finset Patching.Var} (C : A.CubeFrame S) (C' : A.CubeFrame T)
+    (q : C'.frame.X ⟶ C.frame.X), C'.Restricts C q →
+    ∀ (I J : C.frame.X.IdealSheafData), C.frame.IsStable I → C.frame.IsStable J →
+    ∀ (I' J' : C'.frame.X.IdealSheafData), (∀ z, stalkIdeal I' z = pullbackIdealAt q I z) →
+      (∀ z, stalkIdeal J' z = pullbackIdealAt q J z) →
+    ∀ (u : C'.frame.Link) (w : C.frame.Link), u ∈ C'.cubeLink →
+      u.toBethPoint.LiesOver q w.toBethPoint → C.ControlsAt p I J w → C'.ControlsAt p I' J' u
 
 /-- A patching system that is the patching system of the link frame `A` on `L_∅` (Definition 11.3.1), for the characteristic `p` of control.
 
