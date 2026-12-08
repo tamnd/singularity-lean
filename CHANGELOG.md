@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.57 - 2026-12-09
+
+This release completes Proposition 1.2.8 and proves Propositions 2.1.3 and 7.2.6. Every part of Theorem 13.1.11 is now in Lean, with HasLM of σ(K) as a named hypothesis. It also lists Steps 1 and 2 of Theorem 19.2.6, which were in the v0.11.56 tag but missing from its entry.
+
+### Added
+- Proposition 1.2.8: a strong resolution is a log resolution (`IsStrongResolution.support_eq_compl_regularLocus`, `IsStrongResolution.exists_isSncDivisor_preimage_singularLocus`, `Scheme/OneBlowup.lean`) (#2210).
+- Proposition 2.1.3: a resolution gives local uniformization (`IsResolution.exists_isCenter_of_isCenter`, `IsResolution.exists_isCenter_of_isProper`, `IsResolution.functionFieldIso`, `Valuation/ResolutionCenter.lean`) (#2212).
+- Proposition 7.2.6: one point fibres of monomial points (`eq_of_linearIndependent`, `weightPrime_eq_maximalIdeal_of_linearIndependent`, `Link/MonomialUnique.lean`) (#2211).
+- Theorem 13.1.11, the monomial chart: R is the ring R_C of a monomial chart whose model is the image of an affine model B ⊇ A, and every ψ is an adapted monomial (`Monomialization.exists_monomialChart_of_hasLM`, `Monomialization/Chart/StatementM.lean`) (#2215).
+- Theorem 19.2.6, Steps 1 and 2: the translation extends to the closure of F(y), is iterative and satisfies (19.2.2) and (F4) (`closureTranslation`, `closureTranslation_isIterative`, `valuation_coeff_closureTranslation_lt`, `closureTranslation_tendsto`, `Flows/Known/TameClosure.lean`). This was released in the v0.11.56 tag (#2208).
+
 ## 0.11.56 - 2026-12-09
 
 This release proves Proposition 1.3.3 (1) to (3), Proposition 2.2.5 and Lemma 8.1.2(2). It also states Theorem 13.1.11 in the form of the book and adds level 1 of the worked example 20.4.6.
