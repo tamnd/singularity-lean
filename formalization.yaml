@@ -854,7 +854,11 @@ status:
     - name: Singularity.isPPolynomial_prod_X_sub_C
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore: in characteristic p, P_W is a p-polynomial and the order of W is a power of p. The Galois descent of (c) is not formalized.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore: in characteristic p, P_W is a p-polynomial and the order of W is a power of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.prod_X_sub_C_mem_lifts
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(c) of Ore, the Galois descent: if L/K is Galois, for example a separable closure of K, and the finite additive subgroup W of L is stable under Gal(L/K), then P_W has coefficients in K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsPPolynomial.add_mem_roots
       kind: theorem
       status: proved
