@@ -226,6 +226,7 @@ import Singularity.Scheme.IdealIntegralClosure
 import Singularity.Scheme.NormalizedBlowupProduct
 import Singularity.Scheme.NormalizedBlowupValuations
 import Singularity.Scheme.NormalizedBlowupComposite
+import Singularity.Scheme.FiniteBirationalBlowup
 import Singularity.Scheme.BlowupComposite
 import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.BlowupCompositeCharts

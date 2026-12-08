@@ -4611,6 +4611,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. For Proposition 6.2.10(4) of Volume 10: ideal sheaves with the same inverse image along a modification p of an integral scheme generate the same ideal in every valuation ring that dominates a point, by the valuative criterion.'
+    - name: Singularity.IsBlowup.iso_hom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A blowup composed with an isomorphism is a blowup along the same ideal sheaf.'
+    - name: Singularity.map_comap_span_singleton_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(1) of Volume 10: the ideal a of r in R with image in gA satisfies aA = gA.'
+    - name: Singularity.isBlowup_spec_of_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(1) of Volume 10: if R is Noetherian, R to A is injective and g in R is a nonzerodivisor of A with gA in R, then Spec A to Spec R is the blowup along gA. The chart R[a/g] of the blowup is A and covers the blowup.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
