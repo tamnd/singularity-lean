@@ -39,7 +39,8 @@ contains a nonzerodivisor of `R`, and for each nonzerodivisor `g ∈ 𝔠` the n
 `Spec R' ⟶ Spec R` is the blowup along `g R'`, with `V(g R') ⊇ V(𝔠)`. We write `g ∈ 𝔠` as
 `g b ∈ R` for all `b ∈ R'`. The nonzerodivisor is a common denominator of finitely many
 generators of `R'`, and part 1 applies to `A = R'`. We do not need `R` reduced. The last claim of
-part 2, that `V(𝔠)` is the non-normal locus, is not proved here.
+part 2, that `V(𝔠)` is the non-normal locus, is proved for a domain `R`: `R_𝔭` is integrally closed
+if and only if `𝔭 ⊉ 𝔠`.
 
 ## Main results
 
@@ -51,6 +52,8 @@ part 2, that `V(𝔠)` is the non-normal locus, is not proved here.
   `R`-module has a nonzerodivisor of `R` in its conductor.
 * `Singularity.isInteger_smul_of_mem_comap_span`: the ideal `g A` lies in the conductor.
 * `Singularity.isBlowup_spec_integralClosure`: Proposition 6.2.11(2).
+* `Singularity.isIntegrallyClosed_localization_iff`: Proposition 6.2.11(2), `V(𝔠)` is the
+  non-normal locus, for a domain.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -239,5 +242,65 @@ theorem isBlowup_spec_integralClosure [IsNoetherianRing R] {K : Type u} [CommRin
             (algebraMap R (integralClosure R K)))) :=
   ⟨exists_mem_nonZeroDivisors_isInteger_smul R _, fun _ hg hgA =>
     isBlowup_spec_subalgebra _ hg hgA⟩
+
+/-- Proposition 6.2.11(2) of Volume 10, the non-normal locus. Let `R` be a domain whose
+normalization `R'`, the integral closure of `R` in its fraction field, is a finite `R`-module, and
+let `𝔭` be a prime of `R`. Then `R_𝔭` is integrally closed if and only if `𝔭` does not contain the
+conductor `𝔠`, that is, some `s ∉ 𝔭` has `s R' ⊆ R`. So `V(𝔠)` is the non-normal locus of
+`Spec R`. If `s ∉ 𝔭` lies in `𝔠` and `x` is integral over `R_𝔭`, then `m x ∈ R'` for some `m ∉ 𝔭`,
+so `x = (s m x) / (s m) ∈ R_𝔭`. Conversely, if `R_𝔭` is integrally closed, each of finitely many
+generators `b` of `R'` lies in `R_𝔭`, so `t b ∈ R` for some `t ∉ 𝔭`, and the product of these `t`
+lies in `𝔠`. -/
+theorem isIntegrallyClosed_localization_iff [IsDomain R]
+    [Module.Finite R (integralClosure R (FractionRing R))] (p : Ideal R) [p.IsPrime] :
+    IsIntegrallyClosed (Localization.AtPrime p) ↔ ∃ s ∉ p,
+      ∀ b ∈ integralClosure R (FractionRing R), IsLocalization.IsInteger R (s • b) := by
+  classical
+  set K := FractionRing R
+  set Rp := Localization.AtPrime p
+  constructor
+  · intro hRp
+    obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := R) (M := integralClosure R K)
+    have h1 : ∀ b : integralClosure R K, ∃ t ∉ p, IsLocalization.IsInteger R (t • (b : K)) :=
+      fun b => by
+        have hb : IsIntegral Rp (b : K) := (b.2 : IsIntegral R (b : K)).tower_top
+        obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff K).1 hRp hb
+        obtain ⟨⟨r, t⟩, hrt⟩ := IsLocalization.mk'_surjective p.primeCompl y
+        replace hrt : IsLocalization.mk' Rp r t = y := hrt
+        refine ⟨t, t.2, r, ?_⟩
+        rw [Algebra.smul_def, ← hy, ← hrt, IsScalarTower.algebraMap_apply R Rp K,
+          IsScalarTower.algebraMap_apply R Rp K (t : R), ← map_mul, IsLocalization.mk'_spec']
+    choose t ht hti using h1
+    have key : ∀ x : integralClosure R K, x ∈ Submodule.span R (T : Set (integralClosure R K)) →
+        IsLocalization.IsInteger R ((∏ b ∈ T, t b) • (x : K)) := fun x hx => by
+      induction hx using Submodule.span_induction with
+      | mem x hx =>
+        obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem t hx
+        rw [hc, mul_comm, mul_smul]
+        exact IsLocalization.isInteger_smul (hti x)
+      | zero =>
+        rw [ZeroMemClass.coe_zero, smul_zero]
+        exact IsLocalization.isInteger_zero
+      | add x y _ _ hx hy =>
+        rw [AddMemClass.coe_add, smul_add]
+        exact IsLocalization.isInteger_add hx hy
+      | smul r x _ hx =>
+        rw [SetLike.val_smul, smul_comm]
+        exact IsLocalization.isInteger_smul hx
+    refine ⟨∏ b ∈ T, t b, ?_, fun b hb => key ⟨b, hb⟩ (hT ▸ Submodule.mem_top)⟩
+    show _ ∈ p.primeCompl
+    exact Submonoid.prod_mem _ fun b _ => ht b
+  · rintro ⟨s, hs, hsc⟩
+    refine (isIntegrallyClosed_iff K).2 fun {x} hx => ?_
+    obtain ⟨⟨m, hm⟩, hmx⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl x hx
+    rw [Submonoid.smul_def] at hmx
+    obtain ⟨r, hr⟩ := hsc _ hmx
+    let u : p.primeCompl := ⟨s * m, p.primeCompl.mul_mem hs hm⟩
+    have hu : algebraMap R K (u : R) ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
+      (mem_nonZeroDivisors_of_ne_zero fun h => u.2 (h ▸ p.zero_mem))
+    refine ⟨IsLocalization.mk' Rp r u, mul_left_cancel₀ hu ?_⟩
+    rw [IsScalarTower.algebraMap_apply R Rp K (u : R), ← map_mul, IsLocalization.mk'_spec',
+      ← IsScalarTower.algebraMap_apply, hr, smul_smul, Algebra.smul_def]
+    exact congrArg (· * x) (IsScalarTower.algebraMap_apply R Rp K (u : R))
 
 end Singularity

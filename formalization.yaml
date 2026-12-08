@@ -4706,7 +4706,11 @@ status:
     - name: Singularity.isBlowup_spec_integralClosure
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10: if the integral closure R1 of a Noetherian ring R in Q(R) is a finite R-module, the conductor contains a nonzerodivisor g, and for each such g the normalization Spec R1 to Spec R is the blowup along gR1. The claim that V(c) is the non-normal locus is not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10: if the integral closure R1 of a Noetherian ring R in Q(R) is a finite R-module, the conductor contains a nonzerodivisor g, and for each such g the normalization Spec R1 to Spec R is the blowup along gR1. The claim that V(c) is the non-normal locus is isIntegrallyClosed_localization_iff, for a domain.'
+    - name: Singularity.isIntegrallyClosed_localization_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10, last claim, for a domain R with finite normalization R1: the localization of R at a prime p is integrally closed if and only if some s outside p has sR1 in R, so V(c) is the non-normal locus.'
     - name: Singularity.IsNormalizedBlowup.of_comap_eq
       kind: theorem
       status: proved
