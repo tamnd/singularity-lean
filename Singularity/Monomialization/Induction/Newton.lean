@@ -4,7 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Singularity.Charts.RadiusPos
+import Singularity.Charts.HahnComplete
 
 /-!
 # Newton's lemma in several variables
@@ -19,14 +19,13 @@ Item (H6) of Proposition 14.1.4 of Volume 10 of the handbook, in the big field `
 
 ## Main results
 
-* `exists_limit_of_absVal_sub_le`: `Ω` is complete. A sequence with `|x_{n+1} - x_n| ≤ ε_n`, where `ε_n` decreases to `0`, has a limit `θ` with `|θ - x_n| ≤ ε_n`.
 * `absVal_taylor_le`: Taylor's formula with a quadratic remainder, `|G(b + h) - G(b) - DG(b) h| ≤ |h|^2` for `|b|, |h| ≤ 1`.
 * `exists_newton`: Proposition 14.1.4 (H6), existence and the bound `|θ - a| ≤ ε / |J(a)|`.
 * `newton_unique`: Proposition 14.1.4 (H6), uniqueness.
 
 ## The proof
 
-The proof is the book's. The Newton iterates `a_{n+1} = a_n - DG(a_n)^{-1} G(a_n)`, with `DG(a_n)^{-1} = J(a_n)^{-1} adj DG(a_n)`, keep `|J(a_n)| = |J(a)|` and have `|G(a_n)| ≤ |J(a)|^2 q^{2^n}` with `q = ε / |J(a)|^2 < 1`. They converge because `Ω` is complete, and the limit is a common zero. Two zeros `θ`, `θ'` near `a` have `|J(θ)| |θ' - θ| ≤ |θ' - θ|^2` by Taylor's formula, which forces `θ' = θ`.
+The proof is the book's. The Newton iterates `a_{n+1} = a_n - DG(a_n)^{-1} G(a_n)`, with `DG(a_n)^{-1} = J(a_n)^{-1} adj DG(a_n)`, keep `|J(a_n)| = |J(a)|` and have `|G(a_n)| ≤ |J(a)|^2 q^{2^n}` with `q = ε / |J(a)|^2 < 1`. They converge because `Ω` is complete (`Charts.exists_limit_absVal`), and the limit is a common zero. Two zeros `θ`, `θ'` near `a` have `|J(θ)| |θ' - θ| ≤ |θ' - θ|^2` by Taylor's formula, which forces `θ' = θ`.
 
 ## What is not proved
 
@@ -40,61 +39,6 @@ namespace Singularity.Monomialization
 open Charts
 
 variable {κ : Type*} [Field κ]
-
-section Complete
-
-/-- A series with `|f| < e^{-g}` has coefficient `0` at `g`. -/
-theorem coeff_eq_zero_of_absVal_lt {f : HahnSeries ℝ κ} {g : ℝ}
-    (h : absVal f < (Real.exp (-g)).toNNReal) : f.coeff g = 0 := by
-  by_cases hf : f = 0
-  · simp [hf]
-  rw [absVal_of_ne_zero hf, Real.toNNReal_lt_toNNReal_iff (Real.exp_pos _), Real.exp_lt_exp] at h
-  exact HahnSeries.coeff_eq_zero_of_lt_order (by linarith)
-
-/-- A series whose coefficients vanish at every `g` with `e^{-g} > ε` has `|f| ≤ ε`. -/
-theorem absVal_le_of_coeff_eq_zero {f : HahnSeries ℝ κ} {ε : ℝ≥0}
-    (h : ∀ g : ℝ, ε < (Real.exp (-g)).toNNReal → f.coeff g = 0) : absVal f ≤ ε := by
-  by_cases hf : f = 0
-  · simp [hf]
-  rw [absVal_of_ne_zero hf]
-  by_contra hlt
-  exact hf (HahnSeries.coeff_order_eq_zero.1 (h _ (not_le.1 hlt)))
-
-/-- `Ω` is complete: if `|x_{n+1} - x_n| ≤ ε_n` with `ε` decreasing and with infimum `0`, then there is `θ` with `|θ - x_n| ≤ ε_n` for all `n`. -/
-theorem exists_limit_of_absVal_sub_le {x : ℕ → HahnSeries ℝ κ} {ε : ℕ → ℝ≥0} (hε : Antitone ε)
-    (hε0 : ∀ c : ℝ≥0, 0 < c → ∃ n, ε n < c) (hx : ∀ n, absVal (x (n + 1) - x n) ≤ ε n) :
-    ∃ θ : HahnSeries ℝ κ, ∀ n, absVal (θ - x n) ≤ ε n := by
-  have hpos : ∀ g : ℝ, 0 < (Real.exp (-g)).toNNReal := fun g =>
-    Real.toNNReal_pos.2 (Real.exp_pos _)
-  have hstab : ∀ g n m, ε n < (Real.exp (-g)).toNNReal → n ≤ m → (x m).coeff g = (x n).coeff g := by
-    intro g n m hn hnm
-    induction m, hnm using Nat.le_induction with
-    | base => rfl
-    | succ m hnm ih =>
-      have h0 := coeff_eq_zero_of_absVal_lt ((hx m).trans_lt ((hε hnm).trans_lt hn))
-      rw [HahnSeries.coeff_sub, sub_eq_zero] at h0
-      rw [h0, ih]
-  choose N hN using fun g : ℝ => hε0 _ (hpos g)
-  have hkey : ∀ g n, ε n < (Real.exp (-g)).toNNReal → (x (N g)).coeff g = (x n).coeff g :=
-    fun g n hn => by
-      rw [← hstab g (N g) (max (N g) n) (hN g) (le_max_left _ _),
-        hstab g n (max (N g) n) hn (le_max_right _ _)]
-  have hsub : ∀ B g, g ≤ B → (x (N g)).coeff g ≠ 0 → g ∈ (x (N B)).support := by
-    intro B g hgB hg
-    have hlt : ε (N B) < (Real.exp (-g)).toNNReal :=
-      (hN B).trans_le (Real.toNNReal_le_toNNReal (Real.exp_le_exp.2 (by linarith)))
-    rwa [HahnSeries.mem_support, ← hkey g (N B) hlt]
-  have hwf : (Function.support fun g => (x (N g)).coeff g).IsWF := by
-    rw [Set.isWF_iff_no_descending_seq]
-    intro f hf hmem
-    have h := (x (N (f 0))).isWF_support
-    rw [Set.isWF_iff_no_descending_seq] at h
-    exact h f hf fun n => hsub (f 0) (f n) (hf.antitone (Nat.zero_le n)) (hmem n)
-  refine ⟨⟨fun g => (x (N g)).coeff g, hwf.isPWO⟩, fun n => absVal_le_of_coeff_eq_zero fun g hg => ?_⟩
-  rw [HahnSeries.coeff_sub, sub_eq_zero]
-  exact hkey g n hg
-
-end Complete
 
 section Vector
 
@@ -420,12 +364,33 @@ theorem exists_newton {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
     obtain ⟨h1, -⟩ := newtonStep_spec (hinv n).1 (hinv n).2.1 hδ (hinv n).2.2 (hη n)
     rw [hxs, div_mul_eq_mul_div, le_div_iff₀ hδ, mul_comm]
     exact h1
-  have hanti : Antitone fun n => ε / δ * q ^ n := fun i j hij =>
-    mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one zero_le hq.le hij) zero_le
-  choose θ hθ using fun j : Fin m => exists_limit_of_absVal_sub_le (x := fun n => x n j) hanti
-    (fun c hc => exists_mul_pow_lt _ hq hc)
-    (fun n => (absVal_le_vecAbs (x (n + 1) - x n) j).trans (hstep n))
-  have hθn : ∀ n, vecAbs (θ - x n) ≤ ε / δ * q ^ n := fun n => vecAbs_le_iff.2 fun j => hθ j n
+  have hfar : ∀ n k, vecAbs (x (n + k) - x n) ≤ ε / δ * q ^ n := by
+    intro n k
+    induction k with
+    | zero => exact vecAbs_le_iff.2 fun j => by simp
+    | succ k ih =>
+      refine (vecAbs_sub_le (v := x (n + k))).trans (max_le ((hstep (n + k)).trans ?_) ih)
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one zero_le hq.le (by omega)) zero_le
+  choose θ hθ using fun j : Fin m => exists_limit_absVal (fun n => x n j) fun c hc => by
+    obtain ⟨N, hN⟩ := exists_mul_pow_lt (ε / δ) hq hc
+    refine ⟨N, fun i i' hi hi' => (absVal_le_vecAbs (x i - x i') j).trans_lt ?_⟩
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hi
+    obtain ⟨k', rfl⟩ := Nat.exists_eq_add_of_le hi'
+    refine (vecAbs_sub_le (v := x N)).trans_lt (max_lt ((hfar N k).trans_lt hN) ?_)
+    rw [← neg_sub, vecAbs_neg]
+    exact (hfar N k').trans_lt hN
+  have hθn : ∀ n, vecAbs (θ - x n) ≤ ε / δ * q ^ n := fun n => vecAbs_le_iff.2 fun j => by
+    change absVal (θ j - x n j) ≤ _
+    by_contra hc
+    obtain ⟨N, hN⟩ := hθ j _ ((zero_le).trans_lt (not_le.1 hc))
+    have h1 := hN (n + N) (by omega)
+    rw [Valuation.map_sub_swap] at h1
+    have h2 := (absVal_le_vecAbs (x (n + N) - x n) j).trans (hfar n N)
+    refine lt_irrefl (absVal (θ j - x n j)) ?_
+    calc absVal (θ j - x n j) = absVal ((θ j - x (n + N) j) + (x (n + N) j - x n j)) := by
+          rw [sub_add_sub_cancel]
+      _ ≤ max (absVal (θ j - x (n + N) j)) (absVal (x (n + N) j - x n j)) := absVal.map_add _ _
+      _ < absVal (θ j - x n j) := max_lt h1 (h2.trans_lt (not_le.1 hc))
   have hbound : δ * vecAbs (θ - a) ≤ ε := by
     have h0 := hθn 0
     rw [pow_zero, mul_one, le_div_iff₀ hδ, mul_comm] at h0

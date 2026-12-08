@@ -55466,18 +55466,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field (LMOfOneVariableTerminal), from Theorem 14.4.1 and Theorem 13.4.5 (LMOfCorankZero).'
-    - name: Singularity.Monomialization.coeff_eq_zero_of_absVal_lt
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a series f with |f| < exp(-g) has coefficient 0 at g.'
-    - name: Singularity.Monomialization.absVal_le_of_coeff_eq_zero
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a series whose coefficients vanish at every g with exp(-g) > c has |f| <= c.'
-    - name: Singularity.Monomialization.exists_limit_of_absVal_sub_le
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): Omega is complete: a sequence with |x_(n+1) - x_n| <= e_n, where e_n decreases with infimum 0, has a limit theta with |theta - x_n| <= e_n.'
     - name: Singularity.Monomialization.vecAbs
       kind: definition
       status: proved
