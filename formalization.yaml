@@ -63640,6 +63640,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: for Omega algebraically closed, the henselization F^h of F in Omega is henselian.'
+    - name: Singularity.Monomialization.exists_isSeparable_pow_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.2 (H3) of the handbook: if x is integral over a field E and x prime is a conjugate of x, then some power x^m with m > 0 is separable over E and x prime^m is a conjugate of x^m, from the separable contraction of the minimal polynomial.'
+    - name: Singularity.Monomialization.absVal_eq_of_isConjRoot_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook, first half: for Omega algebraically closed and E a henselian subfield, all conjugates over E of an element of Omega algebraic over E have the same absolute value.'
+    - name: Singularity.Monomialization.absVal_algHom_apply_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook: for Omega algebraically closed and E a henselian subfield, every E-embedding into Omega of an algebraic extension of E in Omega is an isometry.'
+    - name: Singularity.Monomialization.isHenselianIn_of_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook, converse half: for Omega algebraically closed, a subfield E over which all conjugates of an algebraic element have the same absolute value is henselian. The book cites [EP, Theorem 3.2.15]; here the approximation argument of Step 2 of the book shows E^h = E, using (H1).'
+    - name: Singularity.Monomialization.isHenselianIn_iff_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook: for Omega algebraically closed, a subfield E of Omega is henselian if and only if, for every x in Omega algebraic over E, all conjugates of x over E have the absolute value of x.'
     - name: Singularity.Monomialization.isHenselianIn_of_isAlgebraic
       kind: theorem
       status: proved
