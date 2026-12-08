@@ -24,6 +24,7 @@ import Singularity.Surface.Blowup.UniversalLocal
 import Singularity.Surface.Blowup.UniversalOpen
 import Singularity.Surface.Blowup.UniversalGlue
 import Singularity.Surface.Blowup.ProductIso
+import Singularity.Surface.Blowup.InvertibleDivide
 
 /-!
 # The blowup of an ideal
@@ -54,6 +55,7 @@ This module collects the files on the blowup of an ideal of Volume 4, Section 1.
 * `Singularity.Surface.Blowup.UniversalOpen`: Volume 4, Theorem 1.1.2, on an open set. `Singularity.IsBlowupOver f D U` is the blowup of the open set `U` of `X` along `D`, with the universal property for the morphisms with image in `U`. The restriction of a blowup to the preimage of an open set is the blowup over the open set, and two blowups over `U` are isomorphic over `X`. For a locally Noetherian scheme `X` and an affine open set `U`, the blowup of `Spec Γ(X, U)` along the ideal `D(U)` is the blowup over `U`.
 * `Singularity.Surface.Blowup.UniversalGlue`: Volume 4, Theorem 1.1.2, for a locally Noetherian scheme `X` and an ideal sheaf `D` on `X`. The blowups over the affine open sets of `X` glue to the blowup of `X` along `D` (`Singularity.isBlowup_schemeBlowupTo`, `Singularity.exists_isBlowup`). The gluing is a relative gluing datum over the cover of `X` by all its affine open sets, and the uniqueness gives the maps between the pieces and the universal property.
 * `Singularity.Surface.Blowup.ProductIso`: the blowup along a product [Stacks, Tag 080A] as an isomorphism, `Bl_{IJ} X ≅ Bl_{I 𝒪} (Bl_J X)` over `X` (Volume 10, Proposition 6.1.6), and `Bl_{JK} X ≅ Bl_{J'} X₁` when `K 𝒪_{X₁} = (J 𝒪_{X₁})^d J'` (Volume 10, Example 2.5.1).
+* `Singularity.Surface.Blowup.InvertibleDivide`: dividing an ideal sheaf `K` by a power of an invertible ideal sheaf `L`. If `K = L^d I` on the affine charts of a Noetherian scheme, then `K = L^d K'` for an ideal sheaf `K'`, whose stalks are the colon ideals `(K_y : L_y^d)`.
 
 Part 2 of Theorem 1.1.2, the blowup of a quasi-projective variety as a quasi-projective variety, part 3 of Theorem 1.1.7 and the isomorphism of schemes `E ≅ ℙ¹_κ` are not in this module yet. The statements of Theorem 3.1.8 on `E` are on points of the blowup, not on subschemes.
 -/

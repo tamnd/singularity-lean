@@ -20623,7 +20623,43 @@ status:
     - name: Singularity.DFourOneIdeal.boundary_crossing
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are in DFourOneIdealBlowup.lean, where W = Bl_{I_Q} X_1 is proved and the rest is open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.map_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the image of m = (x, y, z) under a ring map phi is (phi x, phi y, phi z), and the same for J (map_idealJ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8 on chart 1 for a non-zero-divisor t with (t z_1)^2 + t^3 + (t y_1)^3 = 0: m = (t) and J = (t)^3 (t, z_1, 1 + y_1^3). Charts 2 and 3 are chartY and chartZ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chartZ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8 on chart 3: m = (t) and J is the unit ideal, which is (t)^3 times the unit ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.mem_chartOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): each point of X_1 = Bl_m Spec A lies on the chart of x, of y or of z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.comap_idealJ_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8 on the scheme X_1 = Bl_m Spec A, for a Noetherian ring A with z^2 + x^3 + y^3 = 0: the ideal sheaf I_Q (idealQ) satisfies J O_{X_1} = (m O_{X_1})^3 I_Q. It is glued from the three charts with exists_eq_pow_mul_of_charts. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealQ
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal sheaf I_Q on X_1 = Bl_m Spec A with J O_{X_1} = (m O_{X_1})^3 I_Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.comap_idealQ_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): on the chart of x, I_Q is the ideal sheaf of (x, z_1, 1 + y_1^3); on the chart of y it is (y, z_2, 1 + x_2^3) (comap_idealQ_chartY) and on the chart of z the unit ideal (comap_idealQ_chartZ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_iso_blowup_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): first claim of the proof of Proposition 2.5.2 on schemes, Bl_{m J} X = Bl_{I_Q} X_1: for w the blowup of X = Spec A along m J and q the blowup of X_1 along I_Q, there is an isomorphism e with e.hom q p = w. Regularity of W, the snc divisor with dual graph D_4 and m O_W are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_isBlowup_idealQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the blowup q of X_1 along I_Q exists, and q p is the blowup of X along m J. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
@@ -50123,6 +50159,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 of the handbook and [Stacks, Tag 080A]: if K O_{X_1} = (J O_{X_1})^d J'', then the blowup of X along J K is isomorphic over X to the blowup of X_1 along J'' (Example 2.5.1: Bl_{mJ} X = Bl_{I_Q} X_1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_eq_pow_mul_of_charts
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 and Example 2.5.1 of the handbook: on a Noetherian scheme, if the stalks of L are generated by non-zero-divisors and K = L^d I on affine charts, then K = L^d K'' for an ideal sheaf K'', with stalks the colon ideals (K_y : L_y^d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comap_eq_specIdealSheaf_of_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 and Example 2.5.1 of the handbook: if K = L^d K'' and on a chart Spec B we have L = (t) with t a non-zero-divisor and K = (t)^d I, then K'' = I on the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.specIdealSheaf_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 and Example 2.5.1 of the handbook: the ideal sheaf on Spec B of a product of ideals is the product of the ideal sheaves (specIdealSheaf_pow for powers). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.colon_span_singleton_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 and Example 2.5.1 of the handbook: (a I : a) = I for a non-zero-divisor a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.RegularUFD.under_lt_maximalIdeal
       kind: theorem
       status: proved
