@@ -201,6 +201,7 @@ import Singularity.Charts.ToricRefinement
 import Singularity.Charts.Ascent
 import Singularity.Charts.CorankZero
 import Singularity.Charts.GaussShape
+import Singularity.Charts.Known
 import Singularity.Charts.Examples
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
