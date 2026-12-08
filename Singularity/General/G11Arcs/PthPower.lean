@@ -30,7 +30,7 @@ The proof is by coefficients. In characteristic `p` the series `(∑ hᵢ tⁱ) 
 The general form of G11.3(a), for a finite purely inseparable cover `X → Y` of degree `p` of a regular variety `Y` and the arcs of `Y` that are tangent to the `p`-closed foliation of the cover, is not stated. Parts (b) and (c) of G11.3 are not stated. The theorem `mem_range_frobenius_iff_derivative_eq_zero` holds for each power series `g`, so it also gives the lift criterion for `g = f(x(t))` with `f` a power series and `x(0) = 0`.
 
 * Target: G11.3(a).
-* Handbook: Volume 10, Chapter 11.
+* Handbook: Volume 10, Chapter 11, and Proposition 24.4.2 of Volume 10 (map node SG0V102403), which is `arc_lift_iff`.
 * Source: note 11, Section 3.6, and note 20, Section 12; tracking issue #1242.
 -/
 
@@ -126,7 +126,7 @@ theorem derivative_aeval {σ : Type*} [Fintype σ] (x : σ → k⟦X⟧) (f : Mv
     · simp [apply_ite]
     · exact Finset.sum_congr rfl fun i _ => by ring
 
-/-- G11.3(a) for `z ^ p = f`. Let `k` be a perfect field of characteristic `p`, let `f` be a polynomial in the variables `xᵢ`, and let `x(t)` be an arc in `k⟦t⟧`. There is a power series `z(t)` with `z(t) ^ p = f(x(t))` if and only if `d/dt f(x(t)) = 0`, and then `z(t)` is unique. -/
+/-- G11.3(a) for `z ^ p = f`. Let `k` be a perfect field of characteristic `p`, let `f` be a polynomial in the variables `xᵢ`, and let `x(t)` be an arc in `k⟦t⟧`. There is a power series `z(t)` with `z(t) ^ p = f(x(t))` if and only if `d/dt f(x(t)) = 0`, and then `z(t)` is unique. This is Proposition 24.4.2 of Volume 10 of the handbook. -/
 theorem arc_lift_iff [PerfectField k] {σ : Type*} (f : MvPolynomial σ k) (x : σ → k⟦X⟧) :
     (∃! z : k⟦X⟧, z ^ p = MvPolynomial.aeval x f) ↔ d⁄dX (MvPolynomial.aeval x f) = 0 :=
   existsUnique_pow_eq_iff_derivative_eq_zero p _
