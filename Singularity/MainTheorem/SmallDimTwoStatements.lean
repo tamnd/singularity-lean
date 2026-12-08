@@ -13,6 +13,8 @@ Corollary 22.3.5 of Volume 10 of the handbook. Over a perfect field `k`, Proposi
 
 The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now holds with no open hypothesis: `LM_1(Ω)` (Corollary 14.4.3) and `LM_2(Ω)` (Proposition 22.3.4) replace Corollary 17.4.2 and its Statements O, X and T.
 
+The same two results give Step 9 of the proof of Proposition 22.3.4, for function fields `K/k` outside `Ω` of transcendence degree at most two with a real absolute value trivial on `k`. Local monomialization in Lean is defined for subfields of `Ω`, so `K` having LM is read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10), with the embedding from the named input `HasIsometricEmbeddings` (Proposition 13.1.10(a)).
+
 ## Main results
 
 * `resolvingChartsExist_of_trdeg_eq_one`: `RC(l, U, ψ)` for every state `(l, U)` with `trdeg_k l = 1` and every non-zero `ψ ∈ l[Y]`.
@@ -20,9 +22,12 @@ The remark after Corollary 22.3.5 notes that Proposition 20.4.5 for `n = 2` now 
 * `statementO_one`, `statementX_one`: Statements O and X in transcendence degree one over `k`, for every big field of constants `κ`.
 * `lmInDim_one`: Corollary 14.4.3 in `Ω`, `LM_1(Ω)`, from Theorem 13.4.5.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
+* `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10).
 -/
 
 universe u
+
+open NNReal
 
 namespace Singularity.Monomialization
 
@@ -71,7 +76,6 @@ theorem statementX_one (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResoluti
   haveI := hκ.isAlgClosed
   statementXIn_one hL hC (hS κ hκ) (hH κ hκ) p
 
-
 /-- **Corollary 14.4.3, in `Ω`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree one has LM. Its rational rank is at least `1`, since its absolute value is not trivial, so its corank `1 - rr(L) - s(L)` is zero, and Theorem 13.4.5 applies. -/
 theorem lmInDim_one [IsAlgClosed (HahnSeries ℝ κ)] (hS : GeneralizedStability k κ)
     (hH : HenselizationInvariance k κ) : LMInDim k κ 1 := by
@@ -88,10 +92,28 @@ theorem hasLMAtAllEmbeddings_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
     (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
     (hS : GeneralizedStability k κ) (hH : HenselizationInvariance k κ)
     {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG) (hn : Algebra.trdeg k K₀ ≤ 2) :
-    HasLMAtAllEmbeddings K₀ :=
+    Charts.HasLMAtAllEmbeddings K₀ :=
   Charts.hasLMAtAllEmbeddings_of_lmInDim (n := 2) (fun m hm1 hm2 => by
     obtain rfl | rfl : m = 1 ∨ m = 2 := by omega
     · exact lmInDim_one hS hH
     · exact lmInDim_two hL hC hS hH) hK (by exact_mod_cast hn)
+
+/-- **Proposition 22.3.4, Step 9**, fields outside `Ω`. Let `k` be perfect, `K/k` a function field with `trdeg_k K ≤ 2` and `v` a real absolute value on `K` trivial on `k`, and assume Proposition 13.1.10(a) (the named input `hE`). Then `(K, v)` has LM: some isometric `k`-embedding `σ : K → Ω` has an image with LM, which is how Proposition 13.1.10(b) reads LM of `(K, v)` (`statementM_of_hasLM`). The image `σ(K)` is finitely generated over `k` with the transcendence degree of `K`, so it has LM by Proposition 20.4.5 for `n = 2` at its inclusion into `Ω`: by Proposition 20.4.2 if its absolute value is trivial, and otherwise by Corollary 14.4.3 or Steps 1 to 8, since its transcendence degree is not `0`. -/
+theorem exists_hasLM_of_trdeg_le_two [IsAlgClosed (HahnSeries ℝ κ)]
+    (hE : HasIsometricEmbeddings k κ) (hL : LipmanSurfaceResolution.{u})
+    (hC : EmbeddedResolutionOfCurves.{u}) (hS : GeneralizedStability k κ)
+    (hH : HenselizationInvariance k κ) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ 2) (v : Valuation K ℝ≥0)
+    (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
+    ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, absVal (σ a) = v a) ∧ Charts.HasLM σ.fieldRange := by
+  obtain ⟨σ, hσ⟩ := hE K hK v hv
+  have hfg : σ.fieldRange.FG := by
+    obtain ⟨t, ht⟩ := hK
+    rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
+    exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
+  have h := hasLMAtAllEmbeddings_of_trdeg_le_two hL hC hS hH hfg
+    (by rwa [← (AlgEquiv.ofInjectiveField σ).trdeg_eq]) σ.fieldRange.val
+  rw [IntermediateField.fieldRange_val] at h
+  exact ⟨σ, hσ, h⟩
 
 end Singularity.Monomialization
