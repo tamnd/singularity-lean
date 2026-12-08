@@ -2,19 +2,19 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Charts.Ascent
 import Singularity.Charts.GaussExtension
+import Singularity.Charts.GaussShape
 import Singularity.Monomialization.Chart.StandardEtale
 import Singularity.Monomialization.Main.OneVariableStep
 
 /-!
 # Corank zero and local monomialization at all embeddings
 
-Section 20.4 of Volume 10 of the handbook. For now this file has Proposition 20.4.5 and Proposition 20.4.4 without property (P).
+Section 20.4 of Volume 10 of the handbook. This file has Proposition 20.4.5 and Proposition 20.4.4.
 
 Proposition 20.4.5: let `k` be perfect and `n ≥ 1`. Under the hypotheses of Corollary 17.4.2 (`Monomialization.lm_of_statements`), Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings (`Charts.hasLMAtAllEmbeddings_of_statements`). Let `Q` be a `k`-embedding of `K₀` and `L = Q(K₀)`; it is finitely generated over `k` with the same transcendence degree (Proposition 20.4.3). If the absolute value of `L` is trivial, `L` has LM by Proposition 20.4.2 (`Charts.hasLM_of_trivial`). Otherwise `L` is a function field in `Ω`, of transcendence degree at least `1` by Lemma 14.1.2(b), and Corollary 17.4.2 gives LM for `L`.
 
-The hypotheses are those of `Monomialization.lm_of_statements`, including the results of the book that the main line takes as named inputs there. Proposition 20.4.4, the model step at corank `0`, without its property (P) and its parts (a) and (b): let `k` be perfect, `K` a subfield finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)` (`Charts.isAffineModelIn_adjoinTuple`), `cork(K(b)) = 0` (`Charts.corank_adjoinTuple`, from Lemma 20.2.9(a)), and there is a monomial chart of `K(b)` with monomial denominators over `A[b]`, without non-monomial coordinates, in which every element of `Ψ` and every `b_i` is an adapted monomial (`Charts.corankZero_model`). The field `K` has LM by Proposition 20.4.2 if its absolute value is trivial and by Theorem 13.4.5 otherwise; Theorem 13.4.5 is the named input `Monomialization.LMOfCorankZero`. Theorem 20.4.1 (`Charts.hasLM_gaussExtension`) gives the chart, and Lemma 20.1.3(a) (`Charts.IsMonomialChart.card_y_eq_cork`) shows that it has no non-monomial coordinates. Parts (a) and (b) (`Charts.corankZero_model_etale`) are Lemma 13.3.3(b) and (c) for this chart, which are the named input `Monomialization.StandardEtalePresentation`. Property (P) is not formalized here.
+The hypotheses are those of `Monomialization.lm_of_statements`, including the results of the book that the main line takes as named inputs there. Proposition 20.4.4, the model step at corank `0`, without its parts (a) and (b): let `k` be perfect, `K` a subfield finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)` (`Charts.isAffineModelIn_adjoinTuple`), `cork(K(b)) = 0` (`Charts.corank_adjoinTuple`, from Lemma 20.2.9(a)), and there is a monomial chart of `K(b)` with monomial denominators over `A[b]`, without non-monomial coordinates, in which every element of `Ψ` and every `b_i` is an adapted monomial, with property (P) of Theorem 20.4.1 for `L = K` (`Charts.corankZero_model`). The field `K` has LM by Proposition 20.4.2 if its absolute value is trivial and by Theorem 13.4.5 otherwise; Theorem 13.4.5 is the named input `Monomialization.LMOfCorankZero`. Theorem 20.4.1 with property (P) (`Charts.hasLMWith_gaussExtension`) gives the chart, and Lemma 20.1.3(a) (`Charts.IsMonomialChart.card_y_eq_cork`) shows that it has no non-monomial coordinates. Parts (a) and (b) (`Charts.corankZero_model_etale`) are Lemma 13.3.3(b) and (c) for this chart, which are the named input `Monomialization.StandardEtalePresentation`.
 -/
 
 universe u
@@ -97,7 +97,7 @@ theorem corank_adjoinTuple {L : IntermediateField k (HahnSeries ℝ κ)} (hLfg :
     rw [adjoinTuple_option, (isGaussTuple_adjoinTuple_some hG).corank_adjoinOne hb
       (fg_adjoinTuple hLfg _), ih hLfg (hG.comp (Option.some_injective ι)) fun i => hc (some i)]
 
-/-- Proposition 20.4.4 of Volume 10, the model step at corank `0`, without property (P) and parts (a) and (b): let `k` be perfect, `K` finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)`, `cork(K(b)) = 0`, and there is a monomial chart `(R; z; ; w)` of `K(b)` with monomial denominators over `A[b]` in which every element of `Ψ` and every `b_i` is an adapted monomial. Theorem 13.4.5, LM at corank `0`, is the hypothesis `h1345`. -/
+/-- Proposition 20.4.4 of Volume 10, the model step at corank `0`, without parts (a) and (b): let `k` be perfect, `K` finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)`, `cork(K(b)) = 0`, and there is a monomial chart `(R; z; ; w)` of `K(b)` with monomial denominators over `A[b]` in which every element of `Ψ` and every `b_i` is an adapted monomial, and which has property (P) of Theorem 20.4.1 with `L = K`: for some monomial chart `C₀` of `K`, `HasGaussShape K C₀.ring b C`. Theorem 13.4.5, LM at corank `0`, is the hypothesis `h1345`. -/
 theorem corankZero_model [PerfectField k] (h1345 : LMOfCorankZero k κ)
     {K : IntermediateField k (HahnSeries ℝ κ)} (hK : K.FG) (hK0 : corank K = 0) {ι : Type*}
     [Fintype ι] {b : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hG : IsGaussTuple K b c)
@@ -110,7 +110,8 @@ theorem corankZero_model [PerfectField k] (h1345 : LMOfCorankZero k κ)
       ∃ C : Chart k κ, IsMonomialChart (adjoinTuple K b) C ∧
         HasMonomialDenominators C
           (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ Set.range b)) ∧
-        (∀ ψ ∈ Ψ, IsAdapted C ψ) ∧ (∀ i, IsAdapted C (b i)) ∧ C.c = 0 := by
+        (∀ ψ ∈ Ψ, IsAdapted C ψ) ∧ (∀ i, IsAdapted C (b i)) ∧ C.c = 0 ∧
+        ∃ C₀ : Chart k κ, IsMonomialChart K C₀ ∧ HasGaussShape K C₀.ring b C := by
   classical
   have hb : ∀ i, absVal (b i) ≤ 1 := fun i => (hG.absVal_eq i).trans_le (hc1 i)
   have hb0 : ∀ i, b i ≠ 0 := fun i h => (hc i).ne' (by rw [← hG.absVal_eq i, h, map_zero])
@@ -122,7 +123,7 @@ theorem corankZero_model [PerfectField k] (h1345 : LMOfCorankZero k κ)
     push Not at htriv
     obtain ⟨f, hf, hf0, hf1⟩ := htriv
     exact h1345 K ⟨hK, f, hf, (Valuation.ne_zero_iff _).2 hf0, hf1⟩ hK0
-  obtain ⟨C, hC, hCA, hCΨ⟩ := hasLM_gaussExtension hLM hK hG hc _ hAb
+  obtain ⟨C, hC, hCA, hCΨ, hP⟩ := hasLMWith_gaussExtension hLM hK hG hc _ hAb
     (Ψ ∪ Finset.univ.image b) (by
       intro ψ hψ
       rcases Finset.mem_union.1 hψ with hψ | hψ
@@ -130,10 +131,11 @@ theorem corankZero_model [PerfectField k] (h1345 : LMOfCorankZero k κ)
       · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hψ
         exact ⟨mem_adjoinTuple K b i, hb0 i⟩)
   refine ⟨hAb, hcork, C, hC, hCA, fun ψ hψ => hCΨ ψ (Finset.mem_union_left _ hψ),
-    fun i => hCΨ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem b (Finset.mem_univ i))), ?_⟩
+    fun i => hCΨ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem b (Finset.mem_univ i))), ?_,
+    hP⟩
   rw [hC.card_y_eq_cork, hcork]
 
-/-- Proposition 20.4.4 of Volume 10, parts (a) and (b), without property (P): under the hypotheses of `corankZero_model`, there is a monomial chart `C = (R; z; ; w)` of `K(b)` as there such that (a) `R` contains the local ring `k[z, w]_{(z)}` of `k[z, w]` at its centre and is essentially étale over it, and (b) there is `θ ∈ R` whose minimal polynomial `G` over `k(z, w)` is monic with coefficients in `k[z, w]`, with `|G'(θ)| = 1`, such that `R` is the local ring of `k[z, w, θ]` at its centre. Here `k[z, w]` is generated by the coordinates of `C`, which has no non-monomial coordinates. Both parts are Lemma 13.3.3(b) and (c) for the chart of `corankZero_model`, the named input `hSE`. -/
+/-- Proposition 20.4.4 of Volume 10 with parts (a) and (b): under the hypotheses of `corankZero_model`, there is a monomial chart `C = (R; z; ; w)` of `K(b)` as there such that (a) `R` contains the local ring `k[z, w]_{(z)}` of `k[z, w]` at its centre and is essentially étale over it, and (b) there is `θ ∈ R` whose minimal polynomial `G` over `k(z, w)` is monic with coefficients in `k[z, w]`, with `|G'(θ)| = 1`, such that `R` is the local ring of `k[z, w, θ]` at its centre. Here `k[z, w]` is generated by the coordinates of `C`, which has no non-monomial coordinates. Both parts are Lemma 13.3.3(b) and (c) for the chart of `corankZero_model`, the named input `hSE`. -/
 theorem corankZero_model_etale [PerfectField k] (h1345 : LMOfCorankZero k κ)
     (hSE : Monomialization.StandardEtalePresentation k κ)
     {K : IntermediateField k (HahnSeries ℝ κ)} (hK : K.FG) (hK0 : corank K = 0) {ι : Type*}
@@ -144,6 +146,7 @@ theorem corankZero_model_etale [PerfectField k] (h1345 : LMOfCorankZero k κ)
     ∃ C : Chart k κ, IsMonomialChart (adjoinTuple K b) C ∧
       HasMonomialDenominators C (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ Set.range b)) ∧
       (∀ ψ ∈ Ψ, IsAdapted C ψ) ∧ (∀ i, IsAdapted C (b i)) ∧ C.c = 0 ∧
+      (∃ C₀ : Chart k κ, IsMonomialChart K C₀ ∧ HasGaussShape K C₀.ring b C) ∧
       (∃ h : localRing (Algebra.adjoin k (Set.range C.coord)) ≤ C.ring,
         letI : Algebra (localRing (Algebra.adjoin k (Set.range C.coord))) C.ring :=
           (Subalgebra.inclusion h).toRingHom.toAlgebra
@@ -155,11 +158,11 @@ theorem corankZero_model_etale [PerfectField k] (h1345 : LMOfCorankZero k κ)
         absVal (Polynomial.aeval θ (Polynomial.derivative
           (minpoly (IntermediateField.adjoin k (Set.range C.coord)) θ))) = 1 ∧
         C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) := by
-  obtain ⟨-, -, C, hC, hCA, hCΨ, hCb, hC0⟩ := corankZero_model h1345 hK hK0 hG hc hc1 hA Ψ hΨ
+  obtain ⟨-, -, C, hC, hCA, hCΨ, hCb, hC0, hP⟩ := corankZero_model h1345 hK hK0 hG hc hc1 hA Ψ hΨ
   obtain ⟨⟨h, -, -, -, -, het, hft⟩, θ, hθ, hcoeff, hder, hR⟩ := hSE _ C hC
   have hmin : minpoly (IntermediateField.adjoin k (Set.range C.coord)) θ ≠ 0 := fun h0 => by
     simp [h0] at hder
-  exact ⟨C, hC, hCA, hCΨ, hCb, hC0, ⟨h, het, hft⟩, θ, hθ,
+  exact ⟨C, hC, hCA, hCΨ, hCb, hC0, hP, ⟨h, het, hft⟩, θ, hθ,
     minpoly.monic (minpoly.ne_zero_iff.1 hmin), hcoeff, hder, hR⟩
 
 end CorankZero
