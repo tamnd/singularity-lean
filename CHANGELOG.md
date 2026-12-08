@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.36 - 2026-12-09
+
+Theorem 13.3.7, henselization invariance, is proved, and the named input henselizationInvariance is gone from the hypotheses of local monomialization. Proposition 13.3.4 and Proposition 13.4.2(a), (b) now have the book's form. Proposition 17.6.2(a) is complete, and Lemma 8.4.4 parts 1 to 3 are proved.
+
+### Added
+
+- Chapter 7: Proposition 7.5.4(1) and (2), links of toric pairs, with Gordan's lemma and the compact slice of a cone (#2069).
+- Chapter 8: Lemma 8.4.4 parts 1 to 3, the torus reduction (#2074).
+- Chapter 13: Theorem 13.3.7, henselization invariance (#2065).
+- Chapter 16: Definition 16.6.2, algebraic independence of the exchange point (#2070).
+- Chapter 17: Proposition 17.6.2(a) forms (ii) to (iv), about the completion (#2072).
+
+### Changed
+
+- Proposition 13.3.4(b) also states that R_C -> R_{C'} is faithfully flat and that the monomial coordinates of C are those of C' times units (#2073).
+- Proposition 13.4.2(a) and (b) use the book's kappa_0 = k(W, theta) (#2071).
+
+### Removed
+
+- The named input `henselizationInvariance` of `MonomializationInputs`, now Theorem 13.3.7 (#2065).
+
 ## 0.11.35 - 2026-12-08
 
 Example 19.2.8 is complete: the Frobenius defect of the corank one point is 1. Definition 11.1.10 now has the book's form, with the orbit rank and the codimension. Proposition 7.3.6(1) holds on all of X^an, and Theorem 7.2.4 holds for restricted power series. The projective Weierstrass scheme of an elliptic curve is proper and smooth.
