@@ -56438,10 +56438,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.3.1 of the handbook: an Abhyankar valuation in the sense of Volume 10 is one in the sense of Singularity.IsAbhyankarValuation of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.AbhyankarLocalInequality
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form [Abh56, Theorem 1], as a named input: for a Noetherian local domain R dominated by v, rr(v) + trdeg of the residue field of v over R/m <= dim R. The book proves it with the Hilbert-Samuel polynomial [AM69, Theorem 11.14], which Mathlib does not have. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.card_le_length_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: a chain of elements of R, ordered by their values under v, gives a lower bound on the length of R/I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.natCast_le_ringKrullDim_of_pow_le_length
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: if the length of R/m^(cn) is at least (n + 1)^k for all n >= 1, then k <= dim R, by the degree of the Hilbert-Samuel polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.natCast_add_le_ringKrullDim_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case B, for r values independent over Z and s residues algebraically independent over R/m, r + s <= dim R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rank_add_trdeg_le_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case B with cardinals, the rank of the value group over Z plus trdeg of the residue field over R/m is at most n when dim R <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rank_add_trdeg_le_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A, the valuation splits along a coarsening into a valuation that dominates the localization at a prime q and a valuation that dominates R/q, and the inequality in lower dimension gives the inequality for R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rank_add_trdeg_le_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: the induction on the dimension, the rank of the value group over Z plus trdeg of the residue field over R/m is at most n when dim R <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_valuationRationalRank_add_trdeg_le_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: the local form, for a Noetherian local domain R dominated by v, rr(v) and trdeg of the residue field of v over R/m are finite and their sum is at most dim R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.AbhyankarLocalEquality
       kind: statement
       status: known
