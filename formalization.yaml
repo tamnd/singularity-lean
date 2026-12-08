@@ -55466,6 +55466,154 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field (LMOfOneVariableTerminal), from Theorem 14.4.1 and Theorem 13.4.5 (LMOfCorankZero).'
+    - name: Singularity.Monomialization.coeff_eq_zero_of_absVal_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a series f with |f| < exp(-g) has coefficient 0 at g.'
+    - name: Singularity.Monomialization.absVal_le_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a series whose coefficients vanish at every g with exp(-g) > c has |f| <= c.'
+    - name: Singularity.Monomialization.exists_limit_of_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): Omega is complete: a sequence with |x_(n+1) - x_n| <= e_n, where e_n decreases with infimum 0, has a limit theta with |theta - x_n| <= e_n.'
+    - name: Singularity.Monomialization.vecAbs
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the norm max_j |v_j| of a vector in Omega^m.'
+    - name: Singularity.Monomialization.absVal_le_vecAbs
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): each |v_j| is at most the norm of v.'
+    - name: Singularity.Monomialization.vecAbs_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the norm of v is at most c if and only if every |v_j| is.'
+    - name: Singularity.Monomialization.vecAbs_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the norm of v is 0 if and only if v = 0.'
+    - name: Singularity.Monomialization.vecAbs_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the norm is ultrametric.'
+    - name: Singularity.Monomialization.vecAbs_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the norm of -v is the norm of v.'
+    - name: Singularity.Monomialization.vecAbs_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |c v| = |c| |v|.'
+    - name: Singularity.Monomialization.vecAbs_le_max_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |x| <= max(|x - b|, |b|).'
+    - name: Singularity.Monomialization.vecAbs_sub_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |u - v| <= max(|u|, |v|).'
+    - name: Singularity.Monomialization.vecAbs_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |u - w| <= max(|u - v|, |v - w|).'
+    - name: Singularity.Monomialization.vecAbs_mulVec_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a matrix with entries of absolute value at most 1 has |M v| <= |v|.'
+    - name: Singularity.Monomialization.exists_map_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a matrix with entries of absolute value at most 1 is the image of a matrix over the ring of |a| <= 1.'
+    - name: Singularity.Monomialization.absVal_det_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a matrix with entries of absolute value at most 1 has |det M| <= 1.'
+    - name: Singularity.Monomialization.absVal_det_mul_vecAbs_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |det M| |v| <= |M v| for a matrix with entries of absolute value at most 1, from the adjugate.'
+    - name: Singularity.Monomialization.evalInt
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): evaluation at a point of Omega^m of polynomials with coefficients in the ring of |a| <= 1.'
+    - name: Singularity.Monomialization.absVal_evalInt_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a polynomial over the ring of |a| <= 1 takes values of absolute value at most 1 on |x| <= 1.'
+    - name: Singularity.Monomialization.absVal_linear_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the linear term sum_j dP/dX_j(b) h_j has absolute value at most |h| for |b| <= 1.'
+    - name: Singularity.Monomialization.absVal_taylor_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): Taylor''s formula with a quadratic remainder, |P(b + h) - P(b) - DP(b) h| <= |h|^2 for |b|, |h| <= 1.'
+    - name: Singularity.Monomialization.absVal_evalInt_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a polynomial over the ring of |a| <= 1 is 1-Lipschitz on |x| <= 1.'
+    - name: Singularity.Monomialization.exists_mul_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): c q^n with q < 1 eventually drops below any positive number.'
+    - name: Singularity.Monomialization.eq_zero_of_le_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): a number bounded by c q^n for every n, with q < 1, is 0.'
+    - name: Singularity.Monomialization.evalVec
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the values G(x) of a system of polynomials.'
+    - name: Singularity.Monomialization.jacobian
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the Jacobian matrix of a system of polynomials.'
+    - name: Singularity.Monomialization.jacAt
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the Jacobian matrix DG(x) at a point.'
+    - name: Singularity.Monomialization.absVal_jacAt_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the entries of DG(x) have absolute value at most 1 for |x| <= 1.'
+    - name: Singularity.Monomialization.det_jacAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): J(x) = det DG(x) is the value at x of the polynomial det of the Jacobian matrix.'
+    - name: Singularity.Monomialization.vecAbs_taylor_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): Taylor''s formula for the system, |G(b + h) - G(b) - DG(b) h| <= |h|^2.'
+    - name: Singularity.Monomialization.absVal_det_jacAt_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): |J(b + h) - J(b)| <= |h| for |b|, |h| <= 1.'
+    - name: Singularity.Monomialization.newtonStep
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): one Newton step b - J(b)^(-1) adj DG(b) G(b).'
+    - name: Singularity.Monomialization.jacAt_mulVec_newtonStep_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the Newton step h solves DG(b) h = -G(b) when J(b) is not 0.'
+    - name: Singularity.Monomialization.newtonStep_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): one Newton step from |G(b)| <= eta < |J(b)|^2 moves by h with |J(b)| |h| <= eta, keeps |J| and lands at a point with |G| <= |h|^2.'
+    - name: Singularity.Monomialization.exists_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): existence: if |a| <= 1 and |G(a)| < |J(a)|^2 there is a common zero theta with |J(a)| |theta - a| <= |G(a)|. The second half of (H6), theta in the henselization, is not proved.'
+    - name: Singularity.Monomialization.newton_unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): uniqueness: two common zeros within |J(a)| of a are equal.'
+    - name: Singularity.Monomialization.existsUnique_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): there is exactly one common zero theta with |theta - a| < |J(a)|.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
