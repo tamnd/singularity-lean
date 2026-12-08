@@ -150,6 +150,7 @@ import Singularity.Algebra.Normalization
 import Singularity.Algebra.NormalizationCharP
 import Singularity.Algebra.GenericNormality
 import Singularity.Algebra.IntegralClosurePow
+import Singularity.Algebra.IntegralClosureValuation
 import Singularity.Algebra.IntegralClosureRees
 import Singularity.Algebra.IntegralClosureChart
 import Singularity.Algebra.IntegralClosureInvertible

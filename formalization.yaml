@@ -3470,6 +3470,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. Property (g): in a local domain, if I^d lies in (h) for a nonzero h integral over I^d, then I^d = (h).'
+    - name: Singularity.Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The equation form IsIntegralOverIdeal I f and the Rees algebra form f in integralClosurePow I 1 agree.'
+    - name: Singularity.Algebra.mem_integralClosurePow_one_iff_forall_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10 stated for integralClosurePow I 1, through isIntegralOverIdeal_iff_mem_integralClosurePow. Uses DominatingDVR (A.1.16).'
     - name: Singularity.Algebra.integralClosurePowSubmodule
       kind: def
       status: proved
