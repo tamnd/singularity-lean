@@ -140,6 +140,7 @@ import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.MonomialChart
+import Singularity.Charts.Regularity
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.GenericFlow
