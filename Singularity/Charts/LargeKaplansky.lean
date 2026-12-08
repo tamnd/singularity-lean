@@ -27,7 +27,7 @@ Characteristic `p` is the standing convention: Kaplansky's theorem is stated for
 
 ## Named inputs
 
-* `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as Theorem 5.2.4.
+* `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4.
 -/
 
 open NNReal Polynomial IsLocalRing
@@ -177,7 +177,7 @@ theorem exists_isIsometric_of_kaplanskyUniqueness (hK : KaplanskyUniqueness.{u})
     rw [← hV]
     exact isMaximalImmediateExtension_absVal (R := E)
       (fun x hx => (hval x hx).imp fun a ha => (hσ a).trans ha) hres'
-  have key := (hK E p _ (satisfiesHypothesisA_comap (R := E) hval hres)).1
+  have key := hK E p _ (satisfiesHypothesisA_comap (R := E) hval hres)
   obtain ⟨g, hg⟩ := @key (HahnSeries ℝ κ) (HahnSeries ℝ κ) _ _ _ σ.toAlgebra _ _ h₁ h₂
   have hW : ∀ y, absVal (g y) ≤ 1 ↔ absVal y ≤ 1 := fun y => by
     have h := SetLike.ext_iff.1 hg y

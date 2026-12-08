@@ -323,18 +323,14 @@ def IsMaximalImmediateExtension {L : Type u} [Field L] [Algebra K L] (V : Valuat
     (W : ValuationSubring L) : Prop :=
   IsExtension V W ∧ IsImmediate K W ∧ IsMaximallyComplete W
 
-/-- **Kaplansky's uniqueness theorem**, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as Theorem 5.2.4. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A (Definition 5.2.1, `SatisfiesHypothesisA`). Then any two maximal immediate extensions of `E` are isomorphic over `E` as valued fields, and every immediate extension of `E` embeds over `E`, as a valued field, into every maximal immediate extension of `E`. A valued isomorphism `σ` or embedding `φ` is one along which the valuation ring of the target pulls back to the valuation ring of the source. The book cites the first statement and derives the second from it and Corollary 4.6.5(c). Neither is in Mathlib. This is a definition of a proposition. -/
+/-- **Kaplansky's uniqueness theorem**, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A (Definition 5.2.1, `SatisfiesHypothesisA`). Then any two maximal immediate extensions of `E` are isomorphic over `E` as valued fields: there is an isomorphism `σ` over `E` along which the valuation ring of the target pulls back to the valuation ring of the source. The book cites it, and Mathlib does not have it. The second statement of Theorem 5.2.4, the embedding of immediate extensions, is derived from it in `Singularity/Monomialization/Valuation/MaximalImmediate.lean` (`KaplanskyUniqueness.exists_algHom`). This is a definition of a proposition. -/
 def KaplanskyUniqueness : Prop :=
   ∀ (E : Type u) [Field E] (p : ℕ) [Fact p.Prime] [CharP E p] (V : ValuationSubring E),
     SatisfiesHypothesisA V p →
-      (∀ (M₁ M₂ : Type u) [Field M₁] [Algebra E M₁] [Field M₂] [Algebra E M₂]
+      ∀ (M₁ M₂ : Type u) [Field M₁] [Algebra E M₁] [Field M₂] [Algebra E M₂]
         (W₁ : ValuationSubring M₁) (W₂ : ValuationSubring M₂),
         IsMaximalImmediateExtension V W₁ → IsMaximalImmediateExtension V W₂ →
-          ∃ σ : M₁ ≃ₐ[E] M₂, W₂.comap (σ : M₁ →+* M₂) = W₁) ∧
-      ∀ (L M : Type u) [Field L] [Algebra E L] [Field M] [Algebra E M]
-        (W : ValuationSubring L) (W' : ValuationSubring M),
-        IsExtension V W → IsImmediate E W → IsMaximalImmediateExtension V W' →
-          ∃ φ : L →ₐ[E] M, W'.comap (φ : L →+* M) = W
+          ∃ σ : M₁ ≃ₐ[E] M₂, W₂.comap (σ : M₁ →+* M₂) = W₁
 
 end Uniqueness
 
