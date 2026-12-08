@@ -64480,6 +64480,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.ThreefoldResolution
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.7.3, [CP08, CP09], cited: every reduced separated scheme of finite type and of dimension at most three over a field of characteristic p > 0 has a resolution. Stated for varieties over a field. Used by Corollary 17.2.14(b). This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.EmbeddedResolutionOfDivisors
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.7.2(b), [CJS20, Corollary 0.4], cited: on a regular threefold, a reduced divisor becomes an snc divisor after a proper birational morphism from a regular scheme. Stated for integral varieties over a field, which are excellent. Used by Corollary 17.2.14(b). This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.Monomialization.ResolvesIntegralAffine
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, property (a) of Proposition 17.2.13 in dimension n: every integral affine scheme of finite type over k of dimension n admits a proper birational morphism from a regular integral scheme.'
+    - name: Singularity.Monomialization.ResolvesDivisors
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, property (b) of Proposition 17.2.13 in dimension n: on a regular integral variety of dimension n, a reduced divisor becomes an snc divisor after a proper birational morphism from a regular scheme.'
+    - name: Singularity.Monomialization.MonomialChartsFromResolution
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.13 (monomial charts from resolution) of the handbook, as a named hypothesis: over a perfect field, property (a) in dimension n gives a monomial chart of every function field in Omega of transcendence degree n, if property (b) in dimension n holds or rr(K) = 1. The proposition is not proved here: the passage from schemes to a chart in Omega is not formalized.'
+    - name: Singularity.Monomialization.resolvesIntegralAffine_of_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the first paragraph of the proof of Corollary 17.2.14: if every variety of dimension at most n has a resolution, then property (a) of Proposition 17.2.13 holds in dimension n.'
+    - name: Singularity.Monomialization.resolvesIntegralAffine_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, property (a) of Proposition 17.2.13 in dimension 2, from [Lip78] (LipmanSurfaceResolution).'
+    - name: Singularity.Monomialization.resolvesIntegralAffine_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, property (a) of Proposition 17.2.13 in dimension 3 over a field of characteristic p > 0, from [CP08, CP09] (ThreefoldResolution).'
+    - name: Singularity.Monomialization.resolvesDivisors_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, property (b) of Proposition 17.2.13 in dimension 3, from [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors).'
+    - name: Singularity.Monomialization.ratRank_pos_of_isFunctionFieldIn
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. A function field in Omega has positive rational rank.'
+    - name: Singularity.Monomialization.exists_trdeg_eq_ratRank_eq_of_corank_pos
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. A function field in Omega of positive corank has finite transcendence degree t and rational rank r with 1 <= r < t.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_monomialChartsFromResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Propositions 17.2.12 and 17.2.13 together: a function field in Omega of transcendence degree n and positive corank has a terminal pair, if property (a) holds in dimension n and property (b) holds or rr(K) = 1.'
+    - name: Singularity.Monomialization.trdeg_eq_two_of_corank_pos
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, from the proof of Corollary 17.2.14(a): a function field in Omega of transcendence degree at most 2 and positive corank has transcendence degree 2 and rational rank 1.'
+    - name: Singularity.Monomialization.statementT_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(a): Statement T_2 over every perfect field, from [Lip78] (LipmanSurfaceResolution) and Proposition 17.2.13 (MonomialChartsFromResolution). It uses neither Statement F nor bounded derivations.'
+    - name: Singularity.Monomialization.statementT_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.14(b): Statement T_3 over every perfect field of characteristic p > 0, from [Lip78] (LipmanSurfaceResolution), [CP08, CP09] (ThreefoldResolution), [CJS20, Corollary 0.4] (EmbeddedResolutionOfDivisors) and Proposition 17.2.13 (MonomialChartsFromResolution).'
     - name: Singularity.rankOneMonomializationRatRankOver_one
       kind: theorem
       status: proved

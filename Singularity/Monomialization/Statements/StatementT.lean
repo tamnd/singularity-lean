@@ -21,7 +21,7 @@ The book fixes one big field `Ω`, the Hahn field over some algebraically closed
 
 ## What is not proved
 
-Statement T is open. This file states it and proves nothing.
+Statement T is open for `n ≥ 4`. This file states it and proves nothing. Corollary 17.2.14 proves `T_2` and, in characteristic `p > 0`, `T_3` from cited resolution theorems and Proposition 17.2.13 (`Singularity.Monomialization.statementT_two` and `statementT_three` in `Singularity/MainTheorem/TerminalPairLowDim.lean`).
 -/
 
 universe u
