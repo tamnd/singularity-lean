@@ -4,17 +4,26 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Mathlib.GroupTheory.PGroup
+import Mathlib.RingTheory.Valuation.RamificationGroup
 import Singularity.Monomialization.Valuation.Fundamental
 
 /-!
-# The ramification group and the main theorem of ramification theory
+# Decomposition, inertia and ramification groups, and the main theorem of ramification theory
 
-Definition 4.5.2 and Theorem 4.5.3 of Volume 10 of the handbook. Let `L / K` be an extension and `w` a valuation of `L`. The ramification group `G^V` is the group of the `K`-automorphisms `σ` of `L` with `w(σ a - a) > w(a)` for all `a ∈ L^×`, and the ramification field `K^V` is its fixed field. Over a henselian field, Theorem 4.5.3 cuts a finite Galois extension `L / K` at `K^V`: the extension `K^V / K` is defectless, and `L / K^V` has `p`-power degree, `p`-power index of value groups and a purely inseparable residue extension.
+Definition 4.5.2 and Theorem 4.5.3 of Volume 10 of the handbook. Let `L / K` be an extension and `w` a valuation of `L`. The decomposition group `G^Z` is the group of the `K`-automorphisms `σ` of `L` with `σ O_w = O_w`, and the inertia group `G^T` is the group of the `σ ∈ G^Z` with `w(σ a - a) > 0` for all `a ∈ O_w`. The ramification group `G^V` is the group of the `K`-automorphisms `σ` of `L` with `w(σ a - a) > w(a)` for all `a ∈ L^×`, and `G^V ⊆ G^T ⊆ G^Z`. The fixed fields are the decomposition field `K^Z`, the inertia field `K^T` and the ramification field `K^V`, with `K^Z ⊆ K^T ⊆ K^V`. Over a henselian field, Theorem 4.5.3 cuts a finite Galois extension `L / K` at `K^V`: the extension `K^V / K` is defectless, and `L / K^V` has `p`-power degree, `p`-power index of value groups and a purely inseparable residue extension.
 
 ## Main definitions
 
-* `Singularity.Monomialization.ramificationGroup K W`: the ramification group `G^V` of Definition 4.5.2.
-* `Singularity.Monomialization.ramificationField K W`: the ramification field `K^V`, the fixed field of `G^V`.
+* `ValuationSubring.decompositionSubgroup K W` (Mathlib): the decomposition group `G^Z` of Definition 4.5.2.
+* `Singularity.Monomialization.inertiaGroup K W`: the inertia group `G^T`, Mathlib's `ValuationSubring.inertiaSubgroup` as a subgroup of the `K`-automorphisms of `L`.
+* `Singularity.Monomialization.ramificationGroup K W`: the ramification group `G^V`.
+* `Singularity.Monomialization.decompositionField K W`, `Singularity.Monomialization.inertiaField K W` and `Singularity.Monomialization.ramificationField K W`: the fixed fields `K^Z`, `K^T` and `K^V`.
+
+## Main results
+
+* `Singularity.Monomialization.mem_inertiaGroup_iff`: `σ ∈ G^T` if and only if `σ ∈ G^Z` and `w(σ a - a) > 0` for all `a ∈ O_w`.
+* `Singularity.Monomialization.ramificationGroup_le_inertiaGroup` and `Singularity.Monomialization.inertiaGroup_le_decompositionSubgroup`: `G^V ⊆ G^T ⊆ G^Z`.
+* `Singularity.Monomialization.decompositionField_le_inertiaField` and `Singularity.Monomialization.inertiaField_le_ramificationField`: `K^Z ⊆ K^T ⊆ K^V`.
 
 ## Named inputs
 
@@ -22,10 +31,12 @@ Definition 4.5.2 and Theorem 4.5.3 of Volume 10 of the handbook. Let `L / K` be 
 
 ## Choices
 
-Valuations are multiplicative here, so `w(σ a - a) > w(a)` reads `W.valuation (σ a - a) < W.valuation a`. The book asks for `σ ∈ G^Z` in Definition 4.5.2. This follows from the condition: `w(σ a - a) > w(a)` gives `w(σ a) = w(a)`, so `σ` maps `O_w` onto `O_w`. The decomposition group `G^Z` and the inertia group `G^T` are Mathlib's `ValuationSubring.decompositionSubgroup` and `ValuationSubring.inertiaSubgroup`.
+Valuations are multiplicative here, so `w(σ a - a) > w(a)` reads `W.valuation (σ a - a) < W.valuation a`. The book asks for `σ ∈ G^Z` in Definition 4.5.2. This follows from the condition: `w(σ a - a) > w(a)` gives `w(σ a) = w(a)`, so `σ` maps `O_w` onto `O_w`. The decomposition group `G^Z` is Mathlib's `ValuationSubring.decompositionSubgroup`, the stabilizer of `O_w`. Mathlib's `ValuationSubring.inertiaSubgroup` is the kernel of the action of `G^Z` on the residue field, a subgroup of `G^Z`. Its image in the `K`-automorphisms of `L` is `G^T`: `σ` fixes the residue of `a ∈ O_w` exactly when `σ a - a` lies in the maximal ideal, that is `w(σ a - a) > 0`.
 -/
 
 open IsLocalRing
+
+open scoped Pointwise
 
 universe u v
 
@@ -65,6 +76,72 @@ theorem mem_ramificationGroup_iff {W : ValuationSubring L} {σ : L ≃ₐ[K] L} 
 /-- **Definition 4.5.2, the ramification field** `K^V`: the fixed field of the ramification group `G^V`. -/
 def ramificationField (W : ValuationSubring L) : IntermediateField K L :=
   IntermediateField.fixedField (ramificationGroup K W)
+
+
+/-- **Definition 4.5.2, the inertia group** `G^T`: the `σ ∈ G^Z` with `w(σ a - a) > 0` for all `a ∈ O_w`, that is, the `σ` of the decomposition group `G^Z` that act trivially on the residue field. It is Mathlib's `ValuationSubring.inertiaSubgroup`, a subgroup of `G^Z`, viewed as a subgroup of the group of `K`-automorphisms of `L`. -/
+noncomputable def inertiaGroup (W : ValuationSubring L) : Subgroup (L ≃ₐ[K] L) :=
+  (W.inertiaSubgroup K).map (W.decompositionSubgroup K).subtype
+
+/-- The inertia group `G^T` lies in the decomposition group `G^Z`. -/
+theorem inertiaGroup_le_decompositionSubgroup (W : ValuationSubring L) :
+    inertiaGroup K W ≤ W.decompositionSubgroup K :=
+  Subgroup.map_subtype_le _
+
+/-- Membership in the inertia group `G^T`, as in Definition 4.5.2: `σ ∈ G^Z` and `w(σ a - a) > 0` for all `a ∈ O_w`. In multiplicative notation, `W.valuation (σ a - a) < 1`. -/
+theorem mem_inertiaGroup_iff {W : ValuationSubring L} {σ : L ≃ₐ[K] L} :
+    σ ∈ inertiaGroup K W ↔
+      σ ∈ W.decompositionSubgroup K ∧ ∀ a ∈ W, W.valuation (σ a - a) < 1 := by
+  have key : ∀ (τ : W.decompositionSubgroup K) (a : W),
+      τ • residue W a = residue W a ↔ W.valuation ((τ : L ≃ₐ[K] L) a - a) < 1 := fun τ a => by
+    rw [← ResidueField.residue_smul, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff,
+      ValuationSubring.valuation_lt_one_iff]
+    rfl
+  constructor
+  · rintro ⟨τ, hτ, rfl⟩
+    refine ⟨τ.2, fun a ha => (key τ ⟨a, ha⟩).1 ?_⟩
+    exact congrArg (fun f : ResidueField W ≃+* ResidueField W => f (residue W ⟨a, ha⟩))
+      (MonoidHom.mem_ker.1 hτ)
+  · rintro ⟨hσ, h⟩
+    refine ⟨⟨σ, hσ⟩, MonoidHom.mem_ker.2 (RingEquiv.ext fun r => ?_), rfl⟩
+    obtain ⟨a, rfl⟩ := residue_surjective r
+    exact (key ⟨σ, hσ⟩ a).2 (h a a.2)
+
+/-- `G^V ⊆ G^T`: an element of the ramification group maps `O_w` onto `O_w`, and for `a ∈ O_w` it has `w(σ a - a) > w(a) ≥ 0`. -/
+theorem ramificationGroup_le_inertiaGroup (W : ValuationSubring L) :
+    ramificationGroup K W ≤ inertiaGroup K W := by
+  intro σ hσ
+  have hval : ∀ τ ∈ ramificationGroup K W, ∀ a : L, W.valuation (τ a) = W.valuation a :=
+    fun τ hτ a => by
+      by_cases ha : a = 0
+      · rw [ha, map_zero]
+      · exact Valuation.map_eq_of_sub_lt _ (hτ a ha)
+  refine (mem_inertiaGroup_iff K).2 ⟨?_, fun a ha => ?_⟩
+  · refine MulAction.mem_stabilizer_iff.2 (SetLike.ext fun x => ?_)
+    rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← W.valuation_le_one_iff,
+      ← W.valuation_le_one_iff]
+    exact iff_of_eq (congrArg (· ≤ 1) (hval _ (inv_mem hσ) x))
+  · by_cases ha0 : a = 0
+    · rw [ha0, map_zero, sub_zero, map_zero]
+      exact zero_lt_one
+    · exact (hσ a ha0).trans_le ((W.valuation_le_one_iff _).2 ha)
+
+/-- **Definition 4.5.2, the decomposition field** `K^Z`: the fixed field of the decomposition group `G^Z`, Mathlib's `ValuationSubring.decompositionSubgroup`. -/
+def decompositionField (W : ValuationSubring L) : IntermediateField K L :=
+  IntermediateField.fixedField (W.decompositionSubgroup K)
+
+/-- **Definition 4.5.2, the inertia field** `K^T`: the fixed field of the inertia group `G^T`. -/
+noncomputable def inertiaField (W : ValuationSubring L) : IntermediateField K L :=
+  IntermediateField.fixedField (inertiaGroup K W)
+
+/-- `K^Z ⊆ K^T`, since `G^T ⊆ G^Z`. -/
+theorem decompositionField_le_inertiaField (W : ValuationSubring L) :
+    decompositionField K W ≤ inertiaField K W :=
+  IntermediateField.fixedField_antitone (inertiaGroup_le_decompositionSubgroup K W)
+
+/-- `K^T ⊆ K^V`, since `G^V ⊆ G^T`. -/
+theorem inertiaField_le_ramificationField (W : ValuationSubring L) :
+    inertiaField K W ≤ ramificationField K W :=
+  IntermediateField.fixedField_antitone (ramificationGroup_le_inertiaGroup K W)
 
 end Group
 

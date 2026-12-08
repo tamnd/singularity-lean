@@ -58316,6 +58316,38 @@ status:
       kind: def
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification field, the fixed field of the ramification group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaGroup
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia group, the elements of the decomposition group acting trivially on the residue field, as automorphisms of the extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaGroup_le_decompositionSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia group lies in the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_inertiaGroup_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: an automorphism is in the inertia group if and only if it lies in the decomposition group and moves every element of the valuation ring by an element of positive value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationGroup_le_inertiaGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification group lies in the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.decompositionField
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the decomposition field, the fixed field of the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaField
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia field, the fixed field of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.decompositionField_le_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the decomposition field lies in the inertia field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaField_le_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia field lies in the ramification field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
