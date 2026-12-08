@@ -1191,6 +1191,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the extension of the translation along y to L has radius at most |x|^{p + 1}, less than |x|, the radius of the translation. The exact radius is not computed.'
+    - name: Singularity.HasseSchmidtMap.orthogonal_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(c), second criterion: if |h| <= 1 and the reduction Z^p - Z - h has no root in the residue field of v, the powers of z are orthogonal and |z| = 1.'
+    - name: Singularity.HasseSchmidtMap.not_orthogonal_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(c), last statement: if e(w/v) = f(w/v) = 1, the powers of z are not orthogonal.'
     - name: Singularity.IsAdditivePoly
       kind: definition
       status: proved
