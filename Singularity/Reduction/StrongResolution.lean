@@ -14,6 +14,8 @@ A pair is a scheme `X` with an ideal sheaf `B` whose support contains the singul
 ## Main definitions
 
 * `Singularity.IsStrongResolutionOfPair`: Definition 8.1.3, a strong resolution of a pair.
+* `Singularity.OneBlowupInDim`: the assertion `OB_n(k)` of Definition 8.1.3.
+* `Singularity.NormalOneBlowupInDim`: the hypothesis of Proposition 8.1.10, `OB_n(k)` for normal integral pairs.
 
 ## Main results
 
@@ -120,5 +122,20 @@ theorem isResolution (h : IsStrongResolutionOfPair π J B)
   (h.isStrongResolution hB).isResolution
 
 end IsStrongResolutionOfPair
+
+/-- The assertion `OB_n(k)` of Definition 8.1.3: every pair `(X, B)` over `k` with `dim X ≤ n` has a strong resolution. Here `X` is a variety over `k` and the pair condition says that the support of `B` contains the singular locus and has empty interior. -/
+def OneBlowupInDim (n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f], topologicalKrullDim X ≤ n →
+    ∀ B : X.IdealSheafData, (regularLocus X)ᶜ ⊆ (B.support : Set X) →
+      interior (B.support : Set X) = ∅ →
+        ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolutionOfPair π J B
+
+/-- The hypothesis of Proposition 8.1.10: every pair `(Y, C)` over `k` with `Y` normal and integral and `dim Y ≤ n` has a strong resolution. Here `Y` is an integral variety over `k` whose local rings are integrally closed. -/
+def NormalOneBlowupInDim (n : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of k)) [IsVariety Y f] [IsIntegral Y],
+    (∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)) → topologicalKrullDim Y ≤ n →
+      ∀ C : Y.IdealSheafData, (regularLocus Y)ᶜ ⊆ (C.support : Set Y) →
+        interior (C.support : Set Y) = ∅ →
+          ∃ (W : Scheme.{u}) (π : W ⟶ Y) (J : Y.IdealSheafData), IsStrongResolutionOfPair π J C
 
 end Singularity

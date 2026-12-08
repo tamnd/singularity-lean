@@ -2,15 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.ComponentGlue
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.NormalModel
 import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.Principalization
 import Singularity.Frames.TrivialFrames
-import Singularity.Reduction.Snc
-import Singularity.Scheme.BlowupProduct
-import Singularity.Surface.Blowup.UniversalGlue
 
 /-!
 # Steps 1 to 5 of the proof of Theorem 12.3.1 over the components
@@ -27,9 +25,6 @@ The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `
 
 ## Main results
 
-* `Singularity.exists_comap_eq_of_isOpenImmersion`: ideal sheaves on finitely many disjoint open and closed pieces glue.
-* `Singularity.isInvertibleInverseImage_of_cover`: invertibility of an inverse image is local on the source.
-* `Singularity.IsBlowup.isBlowupOver_comp`: the blowup of an open subscheme is the blowup over that open set.
 * `Singularity.TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral`: Steps 1 to 5 of the proof of Theorem 12.3.1 on one component, with the scheme form of Lemma 12.2.2 and the factorization of Theorem 12.3.1(3).
 * `Singularity.HasGlobalRTrivialFrames.exists_isBlowup_component`: the same on a component of the normalization of a variety.
 * `Singularity.GlobalRTrivialInDim.hasGlobalRTrivialFrames`: global property (R) of the trivial frames in dimension at most `n` gives the hypothesis of Theorem 12.3.1 for every pair of dimension at most `n`.
@@ -46,72 +41,6 @@ open Singularity.Components Singularity.Reduction
 universe u
 
 namespace Singularity
-
-section Glue
-
-variable {T : Scheme.{u}} {σ : Type*} {U : σ → Scheme.{u}}
-
-/-- The inverse image along an open immersion of a finite infimum of ideal sheaves is the infimum of the inverse images. -/
-theorem comap_iInf_of_isOpenImmersion [Finite σ] {V : Scheme.{u}} (φ : V ⟶ T)
-    [IsOpenImmersion φ] (K : σ → T.IdealSheafData) :
-    (⨅ i, K i).comap φ = ⨅ i, (K i).comap φ := by
-  ext W : 2
-  simp only [ideal_comap_of_isOpenImmersion, ideal_iInf, iInf_apply, Ideal.comap_iInf]
-
-/-- Ideal sheaves on finitely many disjoint open and closed pieces glue. Let `φ i : U i ⟶ T` be open immersions with closed and pairwise disjoint images, and `L i` an ideal sheaf on `U i` for every `i`. Then there is an ideal sheaf `J` on `T` whose inverse image on `U i` is `L i` for every `i`: the infimum of the push-forwards of the `L i`. -/
-theorem exists_comap_eq_of_isOpenImmersion [Finite σ] (φ : ∀ i, U i ⟶ T)
-    [∀ i, IsOpenImmersion (φ i)] (hc : ∀ i, IsClosed (Set.range (φ i)))
-    (hd : ∀ i j (x : U i) (y : U j), φ i x = φ j y → i = j) (L : ∀ i, (U i).IdealSheafData) :
-    ∃ J : T.IdealSheafData, ∀ i, J.comap (φ i) = L i := by
-  have : ∀ i, QuasiCompact (φ i) := fun i =>
-    ⟨fun _ _ hK => (φ i).isOpenEmbedding.isInducing.isCompact_preimage (hc i) hK⟩
-  refine ⟨⨅ j, (L j).map (φ j), fun i => ?_⟩
-  rw [comap_iInf_of_isOpenImmersion]
-  refine le_antisymm ((iInf_le _ i).trans (comap_map_of_isOpenImmersion (φ i) (L i)).le)
-    (le_iInf fun j => ?_)
-  by_cases hij : j = i
-  · subst hij
-    exact (comap_map_of_isOpenImmersion (φ j) (L j)).ge
-  · have htop : ((L j).map (φ j)).comap (φ i) = ⊤ := by
-      rw [← support_eq_bot_iff, eq_bot_iff]
-      intro x hx
-      rw [mem_support_comap, support_map, ← SetLike.mem_coe, Closeds.coe_closure] at hx
-      obtain ⟨y, hy⟩ := closure_minimal (Set.image_subset_range _ _) (hc j) hx
-      exact (hij (hd i j x y hy.symm).symm).elim
-    rw [htop]
-    exact le_top
-
-/-- Invertibility of an inverse image is local on the source. Let `φ i : U i ⟶ T` be open immersions that cover `T`. If the inverse image of `D` along every `φ i ≫ g` is invertible, then so is the inverse image along `g`. -/
-theorem isInvertibleInverseImage_of_cover {X : Scheme.{u}} (φ : ∀ i, U i ⟶ T)
-    [∀ i, IsOpenImmersion (φ i)] (hcover : ∀ t, ∃ i v, φ i v = t) {g : T ⟶ X}
-    {D : X.IdealSheafData} (h : ∀ i, IsInvertibleInverseImage (φ i ≫ g) D) :
-    IsInvertibleInverseImage g D := fun t => by
-  obtain ⟨i, v, rfl⟩ := hcover t
-  exact (isInvertibleInverseImageAt_comp_iff (φ i) g D v).1 (h i v)
-
-/-- Let `ι : V ⟶ T` be an open immersion and `h` the blowup of `V` along the inverse image of `D`. Then `h ≫ ι` is the blowup of the open set `ι(V)` of `T` along `D`: a morphism to `T` with image in `ι(V)` factors through `ι`. -/
-theorem IsBlowup.isBlowupOver_comp {V W : Scheme.{u}} {D : T.IdealSheafData} (ι : V ⟶ T)
-    [IsOpenImmersion ι] {h : W ⟶ V} (hh : IsBlowup h (D.comap ι)) :
-    IsBlowupOver (h ≫ ι) D ι.opensRange where
-  locallyNoetherian := hh.locallyNoetherian
-  range_subset := by
-    rw [Scheme.Hom.coe_opensRange]
-    exact range_comp_subset_range _ _
-  invertible := isInvertibleInverseImage_comap_iff.1 hh.invertible
-  universal T' _ g hr hg := by
-    have hr' : Set.range g ⊆ Set.range ι := by rwa [Scheme.Hom.coe_opensRange] at hr
-    have hgi : IsInvertibleInverseImage (IsOpenImmersion.lift ι g hr') (D.comap ι) := by
-      rw [isInvertibleInverseImage_comap_iff, IsOpenImmersion.lift_fac]
-      exact hg
-    obtain ⟨k, hk, hu⟩ := hh.universal T' _ hgi
-    beta_reduce at hk hu
-    refine ⟨k, ?_, fun k' hk' => hu k' ?_⟩
-    · beta_reduce
-      rw [← Category.assoc, hk, IsOpenImmersion.lift_fac]
-    · beta_reduce at hk'
-      rw [← cancel_mono ι, Category.assoc, hk', IsOpenImmersion.lift_fac]
-
-end Glue
 
 /-- Part (3) of **Theorem 12.3.1** of Volume 10 on one component. Let `Y` be a scheme (a component of the normalization `X̃`), `D` an ideal sheaf on `Y` (the ideal `π`), `𝒥` an ideal sheaf on `Y` and `h : W ⟶ Y` a morphism. Then `h` factors as `g' ≫ ρ ≫ g₀ ≫ p₁`, the chain `W ⟶ X_{1,I_1} ⟶ X_{1,I} ⟶ X₁ ⟶ Y` of Step 8 of the proof, where `p₁ : X₁ ⟶ Y` is the normalized blowup along `D`, `g₀` the normalized blowup along a stable ideal `I` of the trivial frame on `X₁` with `I ▷_w 𝒥 𝒪_{X₁}` at every point `w` of the link (for the trivial frame, stable means admissible), and `ρ` and `g'` are normalized blowups along ideals generated near every point by boundary sections for `D`. -/
 def IsStableFactorization (p : ℕ) {Y W : Scheme.{u}} (D 𝒥 : Y.IdealSheafData) (h : W ⟶ Y) :
@@ -275,70 +204,18 @@ theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : 
   have hcomp := hR.exists_isBlowup_component hk hCN hP hKS hKR hTc hD hT hB hint h𝒥B νc hνc hι
   choose W h L hbl hLD hW hE hhπ hh𝒥 hfac using hcomp
   choose E hEs hsnc using hE
-  -- The ideals `L Z` glue to `J`, and the blowup `b` along `J` restricts to `h Z` over `Y Z`.
-  obtain ⟨J, hJL⟩ := exists_comap_eq_of_isOpenImmersion (fun Z => Sigma.ι Y Z)
-    isClosed_range_sigmaι (fun _ _ x y hxy => eq_of_sigmaι_eq x y hxy) L
-  obtain ⟨W', b, hb⟩ := exists_isBlowup J
-  have := hb.isProper
-  have hφ : ∀ Z, ∃ φ : W Z ⟶ W', IsOpenImmersion φ ∧ φ ≫ b = h Z ≫ Sigma.ι Y Z ∧
-      Set.range φ = b.base ⁻¹' Set.range (Sigma.ι Y Z) := fun Z => by
-    obtain ⟨e, he⟩ := (IsBlowup.isBlowupOver_comp (Sigma.ι Y Z)
-      (by rw [hJL Z]; exact hbl Z)).exists_iso (hb.restrict (Sigma.ι Y Z).opensRange)
-    refine ⟨e.hom ≫ (b ⁻¹ᵁ (Sigma.ι Y Z).opensRange).ι, inferInstance,
-      by rw [Category.assoc, he], ?_⟩
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, e.hom.surjective.range_eq,
-      Set.image_univ, Scheme.Opens.range_ι]
-    rfl
-  choose φ hφo hφb hφr using hφ
+  -- The blowups `h Z` glue to the blowup `b` of `∐ Y` along an ideal `J`.
+  obtain ⟨W', b, J, φ, hb, hJπ, hW', ⟨E', hEs', hsnc'⟩, hbπ, hcover, hφ⟩ :=
+    exists_isBlowup_sigma hbl hLD hW hEs hsnc hhπ
+  choose hφo hφb hφr using hφ
   have : ∀ Z, IsOpenImmersion (φ Z) := hφo
-  have hφpt : ∀ Z v, b (φ Z v) = Sigma.ι Y Z (h Z v) := fun Z v => by
-    rw [← Scheme.Hom.comp_apply, hφb Z, Scheme.Hom.comp_apply]
-  have hcover : ∀ w : W', ∃ Z v, φ Z v = w := fun w => by
-    obtain ⟨Z, x, hx⟩ := exists_sigmaι_eq (b w)
-    obtain ⟨v, hv⟩ : w ∈ Set.range (φ Z) := by
-      rw [hφr Z]
-      exact ⟨x, hx⟩
-    exact ⟨Z, v, hv⟩
-  obtain ⟨E', hE'⟩ := exists_comap_eq_of_isOpenImmersion φ
-    (fun Z => by
-      rw [hφr Z]
-      exact (isClosed_range_sigmaι Z).preimage b.continuous)
-    (fun Z Z' v v' hv => eq_of_sigmaι_eq (h Z v) (h Z' v') (by rw [← hφpt, ← hφpt, hv])) E
-  have hJπ : (J.support : Set ↥(∐ Y)) ⊆ (B.comap ν).support := fun x hx => by
-    obtain ⟨Z, y, rfl⟩ := exists_sigmaι_eq x
-    have hy : y ∈ (L Z).support := by
-      rw [← hJL Z]
-      exact (mem_support_comap _ _ y).2 hx
-    exact (mem_support_comap _ _ y).1 (hLD Z hy)
-  have hEs' : (E'.support : Set W') = b.base ⁻¹' (B.comap ν).support := by
-    ext w
-    obtain ⟨Z, v, rfl⟩ := hcover w
-    rw [SetLike.mem_coe, Set.mem_preimage, SetLike.mem_coe, ← mem_support_comap (φ Z) E' v,
-      hE' Z, ← SetLike.mem_coe, hEs Z, Set.mem_preimage, SetLike.mem_coe, mem_support_comap,
-      hφpt]
-  have hsnc' : IsSncDivisor E' := fun w => by
-    obtain ⟨Z, v, rfl⟩ := hcover w
-    have hv := hsnc Z v
-    rw [← hE' Z, stalkIdeal_comap, pullbackIdealAt] at hv
-    let e := (asIso ((φ Z).stalkMap v)).commRingCatIsoToRingEquiv
-    have hv' : IsSncAt ((stalkIdeal E' (φ Z v)).map e) := hv
-    have he : ((stalkIdeal E' (φ Z v)).map e).map e.symm = stalkIdeal E' (φ Z v) :=
-      Ideal.map_of_equiv e
-    rw [← he]
-    exact hv'.map_ringEquiv e.symm
+  have := hb.isProper
   have hEB : ∀ y, stalkIdeal E' y ≤ (pullbackIdealAt (b ≫ ν) B y).radical := fun y => by
     rw [← stalkIdeal_comap]
     refine OneBlowup.stalkIdeal_le_radical_of_support_subset (fun w hw => ?_) y
     rw [SetLike.mem_coe, mem_support_comap, Scheme.Hom.comp_apply] at hw
     rw [hEs', Set.mem_preimage, SetLike.mem_coe, mem_support_comap]
     exact hw
-  have hbπ : IsInvertibleInverseImage b (B.comap ν) :=
-    isInvertibleInverseImage_of_cover φ hcover fun Z => by
-      rw [hφb Z]
-      exact isInvertibleInverseImage_comap_iff.1 (hhπ Z)
-  have hW' : IsRegularScheme W' := fun w => by
-    obtain ⟨Z, v, rfl⟩ := hcover w
-    exact mem_regularLocus_of_isIso_stalkMap' (φ Z) v (hW Z v)
   have hb𝒥 : IsInvertibleInverseImage (b ≫ ν) 𝒥 :=
     isInvertibleInverseImage_of_cover φ hcover fun Z => by
       rw [← Category.assoc, hφb Z]

@@ -2,75 +2,135 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.Regular
+import Singularity.Frames.ComponentGlue
+import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.Descent
+import Singularity.Frames.OneNormalizedBlowup
+import Singularity.Reduction.StrongResolution
+import Singularity.Scheme.NormalizedBlowupIntegralClosure
 
 /-!
-# Descent from the normalization
+# Reduction to normal integral pairs
 
-This file proves Proposition 8.1.10 of Volume 10 in the form of its proof in Section 12.2: a strong resolution of the normalized blowup `X₁` of the normalization `X̃` along `π` descends to a strong resolution of `(X, B)` by one blowup.
+This file proves Proposition 8.1.10 of Volume 10 in the form of its proof in Section 12.2: if every pair `(Y, C)` over `k` with `Y` normal and integral of dimension at most `n` has a strong resolution, then so does every pair `(X, B)` of dimension at most `n` (`OB_n(k)`).
 
-Let `ν : X̃ ⟶ X` be the normalization, `π` the pullback of the ideal of `B`, `p : X₁ ⟶ X̃` the normalized blowup along `π`, so that the inverse image of `π` on `X₁` is invertible, and `h : W ⟶ X₁` a strong resolution of `X₁` with boundary the preimage of the support of `π`. The proof in the book has four steps.
+Let `ν : X̃ ⟶ X` be the normalization, the disjoint union of the normalizations `Y_Z` of the irreducible components of `X`, and `π` the inverse image of `B` on `X̃`. The proof in the book has four steps.
 
-1. The connected components of `X₁` are normal integral pairs.
-2. The hypothesis resolves each of them by one blowup, and the blowup is a normalized blowup because `W` is regular.
-3. The composition lemma for normalized blowups (Proposition 6.2.10) and Lemma 12.2.2 make `h ≫ p` the blowup of `X̃` along an ideal `J` whose support lies in the support of `π`.
-4. Proposition 12.2.6 descends `h ≫ p` to `X`.
+1. The normalized blowup `X₁` of `X̃` along `π` has normal integral components, and the inverse image of `π` on `X₁` is invertible and contains the singular locus.
+2. The hypothesis resolves each component of `X₁` by one blowup, and the blowup is a normalized blowup because its source is regular.
+3. The composition lemma for normalized blowups (Proposition 6.2.10) and Lemma 12.2.2 make the composite `W ⟶ X̃` the blowup along an ideal `J` whose support lies in the support of `π`.
+4. Proposition 12.2.6 descends `W ⟶ X̃` to `X`.
 
-Lean has no normalization of a scheme, no Proj and no connected components of `X₁` as pairs, so Steps 1 to 3 enter as hypotheses: `h ≫ p` is the blowup along `J`. Step 4 is `strongResolution_of_resolution_X1`. Its hypothesis that the inverse image of `π` on `W` is invertible is proved here from the same property on `X₁`: the local rings of `W` are regular, hence domains, and `h` is injective on stalks, as a blowup of an integral scheme along a nowhere dense centre is dominant.
+Steps 1 to 3 run on each `Y_Z` (`NormalOneBlowupInDim.exists_isBlowup_of_isIntegral`), the blowups glue over `X̃` (`exists_isBlowup_sigma`), and Step 4 is `OneBlowup.strongResolution_of_resolution_X1`.
 
 ## Main results
 
-* `Singularity.OneBlowup.isInvertibleInverseImage_comp`: an invertible inverse image stays invertible along a morphism that is injective on stalks into a scheme whose local rings are domains.
-* `Singularity.OneBlowup.oneBlowup_of_integral`: Proposition 8.1.10.
+* `Singularity.IsBlowup.isNormalizedBlowup`: a blowup with regular source is a normalized blowup.
+* `Singularity.NormalOneBlowupInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 3 on a normal integral piece.
+* `Singularity.NormalOneBlowupInDim.oneBlowupInDim`: Proposition 8.1.10.
 -/
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open Scheme.IdealSheafData
+open Singularity.Components Singularity.Reduction
 
 universe u
 
-namespace Singularity.OneBlowup
+namespace Singularity
 
-/-- Let the inverse image of `π` under `p` be invertible, let the local rings of `W` be domains and let `h : W ⟶ X₁` be injective on stalks. Then the inverse image of `π` under `h ≫ p` is invertible. -/
-theorem isInvertibleInverseImage_comp {W X₁ X' : Scheme.{u}} {h : W ⟶ X₁} {p : X₁ ⟶ X'}
-    {π : X'.IdealSheafData} (hp : IsInvertibleInverseImage p π)
-    (hW : ∀ w, IsDomain (W.presheaf.stalk w)) (hinj : ∀ w, Function.Injective (h.stalkMap w).hom) :
-    IsInvertibleInverseImage (h ≫ p) π := fun w => by
-  obtain ⟨a, ha, heq⟩ := hp (h w)
-  have hne : (h.stalkMap w).hom a ≠ 0 := fun h0 =>
-    zero_notMem_nonZeroDivisors ((hinj w (h0.trans (map_zero _).symm)) ▸ ha)
-  refine ⟨(h.stalkMap w).hom a, mem_nonZeroDivisors_of_ne_zero hne, ?_⟩
-  have e : ((h ≫ p).stalkMap w).hom = (h.stalkMap w).hom.comp (p.stalkMap (h w)).hom :=
-    RingHom.ext fun x => congrArg (fun φ => φ.hom x) (Scheme.Hom.stalkMap_comp h p w)
-  calc Ideal.map ((h ≫ p).stalkMap w).hom (stalkIdeal π ((h ≫ p) w))
-      = Ideal.map (h.stalkMap w).hom
-          (Ideal.map (p.stalkMap (h w)).hom (stalkIdeal π (p (h w)))) := by
-        rw [Ideal.map_map]
-        exact congrArg (fun φ => Ideal.map φ (stalkIdeal π ((h ≫ p) w))) e
-    _ = _ := by rw [heq, Ideal.map_span, Set.image_singleton]
-
-/-- Proposition 8.1.10, descent from the normalization. Let `X` be reduced, let `ν : X̃ ⟶ X` be proper and surjective and `π` an ideal sheaf on `X̃` with support `ν⁻¹(B)`, and let `p : X₁ ⟶ X̃` be proper with the inverse image of `π` invertible on `X₁`. Let `h : W ⟶ X₁` be a strong resolution of `X₁` with boundary the preimage of the support of `π`: `h` is proper and injective on stalks, `W` is regular, and `E` is an snc divisor on `W` whose support is the preimage of the support of `π`. Assume that `h ≫ p` is the blowup of `X̃` along an ideal `J` whose support lies in that of `π` (Steps 1 to 3 of the proof), and let `Q`, `𝔟` and `hQe` be as in Proposition 12.2.6. Then `h ≫ p ≫ ν` is a strong resolution of `(X, B)` by one blowup: the blowup of `X` along an ideal sheaf with the support of `B`, proper with a regular source, with the preimage of the support of `B` the support of an snc divisor. -/
-theorem oneBlowup_of_integral {X X' X₁ W : Scheme.{u}} {ν : X' ⟶ X} {p : X₁ ⟶ X'}
-    {h : W ⟶ X₁} [IsReduced X] [IsProper ν] [IsAffineHom ν] [IsProper p] [IsProper h]
-    (hν : Function.Surjective ν.base)
-    {B : X.IdealSheafData} {π Q J 𝔟 : X'.IdealSheafData}
-    (hπ : (π.support : Set X') = ν.base ⁻¹' B.support) {s : ℕ} (hs : 1 ≤ s)
-    (hQ : ∀ x, stalkIdeal Q x = stalkIdeal π x ^ s)
-    (h𝔟 : ∀ x, stalkIdeal 𝔟 x = stalkIdeal Q x * stalkIdeal J x)
-    (hQe : Q ≤ (conductorSheaf ν).comap ν)
-    (hpπ : IsInvertibleInverseImage p π) (hW : IsRegularScheme W)
-    (hinj : ∀ w, Function.Injective (h.stalkMap w).hom) {E : W.IdealSheafData}
-    (hE : (E.support : Set W) = h.base ⁻¹' (p.base ⁻¹' π.support)) (hsnc : IsSncDivisor E)
-    (hJ : (J.support : Set X') ⊆ π.support) (hg : IsBlowup (h ≫ p) J) :
-    ∃ 𝔞 : X.IdealSheafData, (𝔞.support : Set X) = B.support ∧ IsBlowup ((h ≫ p) ≫ ν) 𝔞 ∧
-      IsRegularScheme W ∧ IsProper ((h ≫ p) ≫ ν) ∧
-        ∃ E : W.IdealSheafData, (E.support : Set W) = ((h ≫ p) ≫ ν).base ⁻¹' B.support ∧
-          IsSncDivisor E := by
-  have hdom : ∀ w, IsDomain (W.presheaf.stalk w) := fun w => by
-    have := hW w
+/-- A blowup `b : W ⟶ X` along `I` with regular source is the normalized blowup along `I`: the local rings of `W` are regular, hence factorial domains (`Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing`) and so integrally closed, so the identity of `W` is the normalization of `W`. -/
+theorem IsBlowup.isNormalizedBlowup {X W : Scheme.{u}} {b : W ⟶ X} {I : X.IdealSheafData}
+    (hb : IsBlowup b I) (hW : IsRegularScheme W) : IsNormalizedBlowup b I := by
+  refine ⟨W, b, 𝟙 W, hb, ⟨fun w => ?_, fun w => ?_, inferInstance, ⊤, by simp, by simp,
+    inferInstance⟩, Category.id_comp b⟩
+  · have := hW w
     exact Algebra.isDomain_of_isRegularLocalRing _
-  obtain ⟨𝔞, h𝔞, hbl, hpre⟩ := strongResolution_of_resolution_X1 hν hπ hs hQ h𝔟 hQe hJ hg
-    (isInvertibleInverseImage_comp hpπ hdom hinj)
-  exact ⟨𝔞, h𝔞, hbl, hW, inferInstance, E, by rw [hpre, hE]; rfl, hsnc⟩
+  · have := hW w
+    have := Algebra.isDomain_of_isRegularLocalRing (W.presheaf.stalk w)
+    have := Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing (W.presheaf.stalk w)
+    infer_instance
 
-end Singularity.OneBlowup
+/-- Steps 1 to 3 of the proof of Proposition 8.1.10 of Volume 10 on one normal integral piece. Let `Y` be a normal integral variety over `k` of dimension at most `n` (a component of the normalization) and `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`). If every normal integral pair over `k` of dimension at most `n` has a strong resolution, then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse image of `D` on `W` is invertible.
+
+Step 1 is the normalized blowup `p₁ : Y₁ ⟶ Y` along `D` (`exists_normalizedBlowup_model`). Step 2 resolves the pair `(Y₁, D 𝒪_{Y₁})` by a blowup `W ⟶ Y₁`, which is a normalized blowup since `W` is regular (`IsBlowup.isNormalizedBlowup`). Step 3 makes the composite the normalized blowup along an ideal `K` over the support of `D` (`IsNormalizedBlowup.exists_comp_of_support_subset`, Proposition 6.2.10), hence the blowup along the integral closure of a power of `K` (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`, Lemma 12.2.2). -/
+theorem NormalOneBlowupInDim.exists_isBlowup_of_isIntegral {n : ℕ} {k : Type u} [Field k]
+    (hN : NormalOneBlowupInDim.{u} n k) {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsVariety Y f]
+    [IsIntegral Y] (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    (hn : topologicalKrullDim Y ≤ n) {D : Y.IdealSheafData}
+    (hDn : IsNowhereDense (D.support : Set Y)) (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) :
+    ∃ (W : Scheme.{u}) (h : W ⟶ Y) (L : Y.IdealSheafData), IsBlowup h L ∧
+      (L.support : Set Y) ⊆ D.support ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData, (E.support : Set W) = h.base ⁻¹' D.support ∧ IsSncDivisor E) ∧
+      IsInvertibleInverseImage h D := by
+  have : IsNoetherian Y := isNoetherian_of_isVariety f
+  have := IsVariety.finiteType (f := f)
+  obtain ⟨Y₁, p₁, hp₁, -, _, _, hY₁, hdim, hreg₁⟩ := exists_normalizedBlowup_model f hY hDn hreg
+  have := hp₁.isLocallyNoetherian
+  have hC := hp₁.isNowhereDense_support_comap hDn
+  obtain ⟨W, h, J, hres⟩ := hN Y₁ (p₁ ≫ f) hY₁ (hdim.trans hn) (D.comap p₁)
+    (Set.compl_subset_comm.1 hreg₁) ((D.comap p₁).support.isClosed.isNowhereDense_iff.1 hC)
+  obtain ⟨K, hK, hKD⟩ := hp₁.exists_comp_of_support_subset f hY D.support.isClosed hDn subset_rfl
+    (fun y hy => (mem_support_comap p₁ D y).1 (hres.support_subset hy))
+    (hres.isBlowup.isNormalizedBlowup hres.regular)
+  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
+  obtain ⟨E, hE, hsnc⟩ := hres.snc
+  have hdom : ∀ w, IsDomain (W.presheaf.stalk w) := fun w => by
+    have := hres.regular w
+    exact Algebra.isDomain_of_isRegularLocalRing _
+  refine ⟨W, h ≫ p₁, integralClosurePowSheaf K e, (hbl e le_rfl).1, ?_, hres.regular,
+    ⟨E, ?_, hsnc⟩, hK.preservesGenericPoints.isInvertibleInverseImage_of_comp hdom hDn
+      (hp₁.isInvertibleInverseImage hDn) h rfl⟩
+  · rw [support_integralClosurePowSheaf K he.ne']
+    exact hKD
+  · rw [hE]
+    ext w
+    exact mem_support_comap p₁ D (h w)
+
+/-- **Proposition 8.1.10** of Volume 10. If every pair `(Y, C)` over `k` with `Y` normal and integral of dimension at most `n` has a strong resolution (`NormalOneBlowupInDim n k`), then every pair `(X, B)` over `k` of dimension at most `n` has one (`OneBlowupInDim n k`).
+
+The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety of dimension at most `n`, and the inverse image of `B` on it has nowhere dense support off which `Y_Z` is regular (`IsNormalization.componentVariety`). Steps 1 to 3 (`NormalOneBlowupInDim.exists_isBlowup_of_isIntegral`) give blowups `W_Z ⟶ Y_Z`, which glue to a blowup `W ⟶ X̃` along an ideal `J` over the support of `π = B 𝒪_X̃` (`exists_isBlowup_sigma`). Step 4 is Proposition 12.2.6 (`OneBlowup.strongResolution_of_resolution_X1`) with a power of `π` inside the conductor (`OneBlowup.exists_pow_comap_le_comap_conductorSheaf`). -/
+theorem NormalOneBlowupInDim.oneBlowupInDim {n : ℕ} {k : Type u} [Field k]
+    (hN : NormalOneBlowupInDim.{u} n k) : OneBlowupInDim.{u} n k := by
+  intro X f _ hX B hB hint
+  have : IsNoetherian X := isNoetherian_of_isVariety f
+  have := IsVariety.reduced (f := f)
+  have : Finite (irreducibleComponents X) :=
+    NoetherianSpace.finite_irreducibleComponents.to_subtype
+  obtain ⟨Y, νc, hνc, hν⟩ := exists_isNormalization_sigmaDesc f
+  have hι : ∀ Z, Sigma.ι Y Z ≫ (Sigma.desc fun Z => νc Z ≫ X.irreducibleComponentι Z.1 Z.2) =
+      νc Z ≫ X.irreducibleComponentι Z.1 Z.2 := fun Z => Sigma.ι_comp_desc _ Z
+  generalize (Sigma.desc fun Z => νc Z ≫ X.irreducibleComponentι Z.1 Z.2) = ν at hν hι
+  have := hν.isFinite
+  have := hν.isLocallyNoetherian
+  have := OneBlowup.isIso_restrict_supportCompl_of_isNormalization hν hB
+  obtain ⟨s, hs, hQe⟩ := OneBlowup.exists_pow_comap_le_comap_conductorSheaf hν hB
+  have hregX := compl_support_comap_subset_regularLocus_of_isIso (f := ν) (I := B) subset_rfl
+    (Set.compl_subset_comm.1 hB)
+  -- Steps 1 to 3 on each component `Y Z` of the normalization.
+  have hcomp (Z : irreducibleComponents X) :
+      ∃ (W : Scheme.{u}) (h : W ⟶ Y Z) (L : (Y Z).IdealSheafData), IsBlowup h L ∧
+        (L.support : Set (Y Z)) ⊆ ((B.comap ν).comap (Sigma.ι Y Z)).support ∧
+        IsRegularScheme W ∧ (∃ E : W.IdealSheafData,
+          (E.support : Set W) = h.base ⁻¹' ((B.comap ν).comap (Sigma.ι Y Z)).support ∧
+          IsSncDivisor E) ∧
+        IsInvertibleInverseImage h ((B.comap ν).comap (Sigma.ι Y Z)) := by
+    have := (hνc Z).isIntegral
+    obtain ⟨_, hdim, hDn⟩ := (hνc Z).componentVariety f hint
+    simp only [← Scheme.IdealSheafData.comap_comp, hι Z]
+    exact hN.exists_isBlowup_of_isIntegral ((νc Z ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)
+      (hνc Z).isIntegrallyClosed (hdim.trans hX) hDn fun y hy =>
+        mem_regularLocus_of_isIso_stalkMap (Sigma.ι Y Z) y (hregX fun h => hy (by
+          rw [← hι Z, Scheme.IdealSheafData.comap_comp]
+          exact (mem_support_comap _ _ y).2 h))
+  choose W h L hbl hLD hW hE hhπ using hcomp
+  choose E hEs hsnc using hE
+  -- The blowups `h Z` glue to the blowup `b` of `∐ Y` along an ideal `J`.
+  obtain ⟨W', b, J, -, hb, hJπ, hW', ⟨E', hEs', hsnc'⟩, hbπ, -⟩ :=
+    exists_isBlowup_sigma hbl hLD hW hEs hsnc hhπ
+  have := hb.isProper
+  obtain ⟨𝔞, h𝔞, hbl𝔞, hpre⟩ := OneBlowup.strongResolution_of_resolution_X1 hν.surjective
+    (Set.ext fun x => mem_support_comap ν B x) hs (fun x => stalkIdeal_pow _ _ x)
+    (fun x => stalkIdeal_mul _ _ x) hQe hJπ hb hbπ
+  exact ⟨W', b ≫ ν, 𝔞, hbl𝔞, h𝔞.le, hW', inferInstance, E', by rw [hpre, hEs'], hsnc'⟩
+
+end Singularity
