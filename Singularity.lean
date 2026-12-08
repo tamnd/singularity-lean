@@ -461,6 +461,7 @@ import Singularity.Valuation.ZariskiRiemann
 import Singularity.Valuation.SchemeCenter
 import Singularity.Valuation.CenterAlong
 import Singularity.Valuation.CenterExists
+import Singularity.Valuation.ResolutionCenter
 import Singularity.Valuation.CenterMap
 import Singularity.Valuation.ZariskiRiemannCover
 import Singularity.Valuation.DefectlessDistance

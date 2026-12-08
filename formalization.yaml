@@ -14877,6 +14877,38 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Proposition 1.4.4 of the handbook. A valuation ring over k has exactly one center on a proper integral scheme over k.'
+    - name: Singularity.isIso_stalkSpecializes_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): a specialization between two equal points gives an isomorphism of stalks. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.apply_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): a resolution of an integral scheme maps the generic point to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.functionFieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): the map K(X) to K(Y) of a resolution, the map of stalks at the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.isIso_functionFieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): the function field of Y is K: the map K(X) to K(Y) is an isomorphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.functionFieldIso
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): the isomorphism K(X) to K(Y) of a resolution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.bijective_comap_functionFieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): the valuation rings of K(Y) are the valuation rings of K(X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.exists_isCenter_of_isCenter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): a valuation ring with a centre on X has a centre on Y, which is a regular point, by the valuative criterion of properness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsResolution.exists_isCenter_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 2.1.3 of the handbook (map node SG0000004E): if X is proper over k, every valuation ring of K containing k has a centre on Y, which is a regular point: every valuation of K/k is uniformized on Y. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ZariskiRiemann.continuous_and_surjective_centerMap
       kind: theorem
       status: proved
