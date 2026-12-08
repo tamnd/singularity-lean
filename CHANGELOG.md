@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.50 - 2026-12-09
+
+This release proves Propositions 19.2.2, 18.4.4, 9.3.8 and 4.2.4(a), proves Proposition 4.7.5 from the hypotheses of its datum, and proves Steps 2 to 4 of Proposition 23.3.5 for one component.
+
+### Added
+- Proposition 19.2.2: a thick valuation with discrete value group is Abhyankar (`rank_add_trdeg_eq_of_isAbsolutelyThick_of_discrete`, `Flows/Known/Discrete.lean`) (#2162).
+- Proposition 18.4.4: the seven forms of absolute thickness for the completion (`isThick_tfae_completion`, `Flows/ThickCompletion.lean`) (#2163).
+- Proposition 9.3.8: common log refinements (`exists_commonLogRefinement`, `Control/CommonRefinement.lean`) (#2164).
+- Proposition 4.7.5, parts (a) to (d), from the hypotheses of `IsE3Datum` (`Valuation/PerfectHullDefect.lean`); the construction of the perfect hull, its henselization and the completion is not formalized, and parts (c) and (d) use `RamificationTheory` (A.4.12) (#2165).
+- Proposition 4.2.4: centres under blowups (`Monomialization/Valuation/CenterBlowup.lean`); part (a) in full, part (b) for the charts as subrings of the function field (#2166).
+- Proposition 23.3.5, Steps 2 to 4 for one component (`exists_isPullback_of_isClosed_range`, `exists_variableChange_of_isPullback`, `AllFields/NoDescentSteps.lean`), with no new named inputs (#2167).
+
 ## 0.11.49 - 2026-12-09
 
 This release proves Propositions 9.3.5(1) and (2) and Proposition 4.7.4, Steps 1 to 7 of Example 21.1.9, the criterion m(A) = 0 of Section 11.4, and the base change of the projective Weierstrass cubic used in Proposition 23.3.5.
@@ -14,6 +26,9 @@ This release proves Propositions 9.3.5(1) and (2) and Proposition 4.7.4, Steps 1
 - Propositions 9.3.5(1) and (2) in book form: the step is an admissible log refinement (`Control/StepRefinement.lean`) (#2157).
 - Proposition 4.7.4: a perfect field has only independent defect, and in rank one the distance is 0⁻ (`isIndependentDefectExtension_of_perfectRing`, `distanceCut_eq_Iio_of_perfectRing`) (#2158).
 - Section 23.3: the projective Weierstrass cubic commutes with base change (`isPullback_weierstrassBaseChange`, `AllFields/WeierstrassBaseChange.lean`), for Steps 2 to 4 of Proposition 23.3.5; no named inputs (#2159).
+
+### Fixed
+- formalization.yaml records the critical radius results of Definition 11.4.3, the codimension zero reading `m_eq_zero_iff` with Question 11.4.7 as its hypothesis, and `frameSystemOf` (#2160).
 
 ## 0.11.48 - 2026-12-09
 
