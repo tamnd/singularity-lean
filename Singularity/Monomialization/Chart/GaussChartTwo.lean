@@ -28,6 +28,8 @@ Steps 5 and 6 of the book: this is a monomial chart of `F(a)` (`isMonomialChart_
 * `isInCoordIdeal_gaussChartTwo_of_absVal_lt_one`: (C1) for `gaussChartTwo S a B`.
 * `isSeparable_residue_gaussChartTwo`: (C3) for `gaussChartTwo S a B`, separability of the residue field.
 * `isMonomialChart_gaussChartTwo`: in Case 2, `(R'; x'; y; W, ζ)` is a monomial chart of `F(a)`.
+* `isMonomial_gaussChartTwo`, `isMonomial_self_gaussChartTwo`: monomials of `S` and `a` are monomials of `gaussChartTwo S a B`.
+* `hasMonomialDenominators_gaussChartTwo`: Step 8 in Case 2, `gaussChartTwo S a B` has monomial denominators over `A_F[a]`.
 -/
 
 open NNReal Polynomial
@@ -250,6 +252,132 @@ theorem isMonomialChart_gaussChartTwo
       s_eq := by
         show ((S.s + 1 : ℕ) : Cardinal) = _
         rw [hs, ← hS.s_eq, Nat.cast_add, Nat.cast_one] }
+
+/-- Every Laurent monomial `(a, x)^e` is a monomial of `gaussChartTwo S a B`: in the basis `B` it is `ζ^β x'^α`, and `ζ` is a unit of `R'`. -/
+theorem isMonomial_adjMonomial_gaussChartTwo (e : ℤ × (Fin S.r → ℤ)) :
+    IsMonomial (gaussChartTwo S a B) (adjMonomial S a e) := by
+  have hz : ∀ j, (gaussChartTwo S a B).z j ≠ 0 := fun j => adjMonomial_ne_zero ha hS.z_ne_zero _
+  have hA' : ∀ b ∈ (gaussChartTwo S a B).model, absVal b ≤ 1 := fun b hb =>
+    absVal_le_one_gaussChartTwo hS hx' hζ hb
+  rw [adjMonomial_basis ha hS.z_ne_zero B e, Fintype.prod_option]
+  exact isMonomial_mul hz (isMonomial_zpow hz (isMonomial_of_isUnitIn
+    ((isUnitIn_localRing_iff hA').2 ⟨mem_localRing_of_mem
+      (zeta_mem_adjChart_model (θ := 0) (w' := S.w)), hζ⟩)) _)
+    (isMonomial_prod hz _ fun j _ =>
+      isMonomial_zpow hz (isMonomial_z (C := gaussChartTwo S a B) j) _)
+
+omit hx' hζ in
+/-- Every Laurent monomial `(a, x)^e` times `(a x_1 ⋯ x_r)^N` lies in `R_S[a]` for all large `N`. -/
+theorem exists_adjMonomial_mul_pow_mem (e : ℤ × (Fin S.r → ℤ)) :
+    ∃ M : ℕ, ∀ N, M ≤ N → adjMonomial S a e * (a * ∏ i, S.z i) ^ N ∈
+      Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) := by
+  have hz := hS.z_ne_zero
+  refine ⟨e.1.natAbs + ∑ i, (e.2 i).natAbs, fun N hN => ?_⟩
+  have h : adjMonomial S a e * (a * ∏ i, S.z i) ^ N =
+      a ^ (e.1 + N) * ∏ i, S.z i ^ (e.2 i + N) := by
+    simp only [adjMonomial, zMonomial, mul_pow, ← Finset.prod_pow, zpow_add₀ ha,
+      zpow_add₀ (hz _), zpow_natCast, Finset.prod_mul_distrib]
+    ring
+  have hpow : ∀ x ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))), ∀ n : ℤ,
+      0 ≤ n → x ^ n ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) :=
+    fun x hx n hn => by
+      rw [← Int.toNat_of_nonneg hn, zpow_natCast]
+      exact pow_mem hx _
+  rw [h]
+  refine mul_mem (hpow _ (Algebra.subset_adjoin (Set.mem_insert _ _)) _ (by omega))
+    (prod_mem fun i _ => hpow _ (Algebra.subset_adjoin (Set.mem_insert_of_mem _ (hS.z_mem i)))
+      _ ?_)
+  have hi : (e.2 i).natAbs ≤ ∑ i, (e.2 i).natAbs :=
+    Finset.single_le_sum (f := fun i => (e.2 i).natAbs) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ i)
+  omega
+
+/-- A monomial of `S` is a monomial of `gaussChartTwo S a B`, since `R_S ⊆ R'` and each `x_i = (a, x)^{e_i}` is a monomial. -/
+theorem isMonomial_gaussChartTwo {d : HahnSeries ℝ κ} (hd : IsMonomial S d) :
+    IsMonomial (gaussChartTwo S a B) d :=
+  isMonomial_of_subchart hS.model.2.2.2 (fun b hb => absVal_le_one_gaussChartTwo hS hx' hζ hb)
+    (fun j => adjMonomial_ne_zero ha hS.z_ne_zero _) (ring_le_adjChart (θ := 0) (w' := S.w))
+    (fun i => by
+      have h := isMonomial_adjMonomial_gaussChartTwo hS ha hx' hζ (B := B) (0, Pi.single i 1)
+      rwa [show adjMonomial S a (0, Pi.single i 1) = S.z i by
+        simp [adjMonomial, zMonomial_single]] at h) hd
+
+/-- The element `a = (a, x)^{(1, 0)}` is a monomial of `gaussChartTwo S a B`. -/
+theorem isMonomial_self_gaussChartTwo : IsMonomial (gaussChartTwo S a B) a := by
+  have h := isMonomial_adjMonomial_gaussChartTwo hS ha hx' hζ (B := B) (1, 0)
+  rwa [show adjMonomial S a (1, 0) = a by simp [adjMonomial, zMonomial_zero]] at h
+
+/-- Proposition 13.2.4 of Volume 10, Step 8 in Case 2: if `S` has monomial denominators over an affine model `A_F` of `F`, and `a` and the `x_i` have nonnegative coordinates along the `b_j`, then `gaussChartTwo S a B` has monomial denominators over `A_F[a]`. An element of `R'` is `t / u` with `t, u ∈ B[x', ζ, ζ^{-1}]` and `|u| = 1`. For `m = a x_1 ⋯ x_r` and `M` large, `t m^M` and `u m^M` lie in `R_S[a]`, so `t m^M d` and `u m^M d'` lie in `A_F[a]` for monomials `d, d'` of `S` in `A_F`; then `b = u m^M d' d` is a monomial of `gaussChartTwo S a B` in `A_F[a]` with `(t / u) b ∈ A_F[a]`. -/
+theorem hasMonomialDenominators_gaussChartTwo {A : Subalgebra k (HahnSeries ℝ κ)}
+    (hA : HasMonomialDenominators S A) (ha' : ∀ j, 0 ≤ B.repr (1, 0) (some j)) :
+    HasMonomialDenominators (gaussChartTwo S a B)
+      (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) := by
+  have hz := hS.z_ne_zero
+  have hz' : ∀ j, (gaussChartTwo S a B).z j ≠ 0 := fun j => adjMonomial_ne_zero ha hz _
+  have hA' : ∀ b ∈ (gaussChartTwo S a B).model, absVal b ≤ 1 := fun b hb =>
+    absVal_le_one_gaussChartTwo hS hx' hζ hb
+  have ha1 : adjMonomial S a (1, 0) = a := by simp [adjMonomial, zMonomial_zero]
+  have haR : a ∈ (gaussChartTwo S a B).ring := by
+    have h := adjMonomial_mem_adjChart_model (θ := 0) (w' := S.w) ha hz ha'
+    rw [ha1] at h
+    exact mem_localRing_of_mem h
+  have hm : IsMonomial (gaussChartTwo S a B) (a * ∏ i, S.z i) :=
+    isMonomial_mul hz' (isMonomial_self_gaussChartTwo hS ha hx' hζ)
+      (isMonomial_gaussChartTwo hS ha hx' hζ (isMonomial_prod hz _ fun i _ => isMonomial_z i))
+  have hRa : ∀ x ∈ S.ring, x ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) :=
+    fun x hx => Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx)
+  have hP : ∀ N, (a * ∏ i, S.z i) ^ N ∈
+      Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) := fun N =>
+    pow_mem (mul_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
+      (prod_mem fun i _ => hRa _ (hS.z_mem i))) N
+  have key : ∀ t ∈ (gaussChartTwo S a B).model, ∃ M : ℕ, ∀ N, M ≤ N →
+      t * (a * ∏ i, S.z i) ^ N ∈ Algebra.adjoin k (insert a (S.ring : Set (HahnSeries ℝ κ))) := by
+    intro t ht
+    have ht' : t ∈ Algebra.adjoin k (insert (adjMonomial S a (B none))
+        (insert (adjMonomial S a (B none))⁻¹ ((S.model : Set (HahnSeries ℝ κ)) ∪
+          Set.range fun j => adjMonomial S a (B (some j))))) := ht
+    clear ht
+    induction ht' using Algebra.adjoin_induction with
+    | mem x hx =>
+      rcases hx with rfl | rfl | hx | ⟨j, rfl⟩
+      · exact exists_adjMonomial_mul_pow_mem hS ha _
+      · rw [← zpow_neg_one, ← adjMonomial_zsmul]
+        exact exists_adjMonomial_mul_pow_mem hS ha _
+      · exact ⟨0, fun N _ => mul_mem (hRa _ (mem_localRing_of_mem hx)) (hP N)⟩
+      · exact exists_adjMonomial_mul_pow_mem hS ha _
+    | algebraMap c => exact ⟨0, fun N _ => mul_mem (Subalgebra.algebraMap_mem _ c) (hP N)⟩
+    | add x y _ _ hx hy =>
+      obtain ⟨M, hM⟩ := hx
+      obtain ⟨M', hM'⟩ := hy
+      refine ⟨max M M', fun N hN => ?_⟩
+      rw [add_mul]
+      exact add_mem (hM N (le_of_max_le_left hN)) (hM' N (le_of_max_le_right hN))
+    | mul x y _ _ hx hy =>
+      obtain ⟨M, hM⟩ := hx
+      obtain ⟨M', hM'⟩ := hy
+      refine ⟨M + M', fun N hN => ?_⟩
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hN
+      rw [show x * y * (a * ∏ i, S.z i) ^ (M + M' + d) =
+        (x * (a * ∏ i, S.z i) ^ (M + d)) * (y * (a * ∏ i, S.z i) ^ M') by ring]
+      exact mul_mem (hM _ (by omega)) (hM' _ le_rfl)
+  have hAa : ∀ x ∈ A, x ∈ Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ))) :=
+    fun x hx => Algebra.subset_adjoin (Set.mem_insert_of_mem _ hx)
+  refine ⟨fun x hx => (Algebra.adjoin_le (Set.insert_subset_iff.2 ⟨haR,
+    fun y hy => ring_le_adjChart (θ := 0) (w' := S.w) (hA.1 hy)⟩)) hx, fun f hf => ?_⟩
+  obtain ⟨t, ht, u, hu, hu1, rfl⟩ := hf
+  obtain ⟨M, hM⟩ := key t ht
+  obtain ⟨M', hM'⟩ := key u hu
+  obtain ⟨d, hd, hdm, htd⟩ := exists_mul_mem_adjoin_insert hz hA (hM _ (le_max_left M M'))
+  obtain ⟨d', hd', hdm', hud'⟩ := exists_mul_mem_adjoin_insert hz hA (hM' _ (le_max_right M M'))
+  have hu0 : u ≠ 0 := fun h => by simp [h] at hu1
+  refine ⟨u * (a * ∏ i, S.z i) ^ max M M' * d' * d, mul_mem hud' (hAa _ hd),
+    isMonomial_mul hz' (isMonomial_mul hz' (isMonomial_mul hz' (isMonomial_of_isUnitIn
+      ((isUnitIn_localRing_iff hA').2 ⟨mem_localRing_of_mem hu, hu1⟩))
+      (isMonomial_pow hz' hm _)) (isMonomial_gaussChartTwo hS ha hx' hζ hdm'))
+    (isMonomial_gaussChartTwo hS ha hx' hζ hdm), ?_⟩
+  rw [show t / u * (u * (a * ∏ i, S.z i) ^ max M M' * d' * d) =
+    t * (a * ∏ i, S.z i) ^ max M M' * d * d' by field_simp]
+  exact mul_mem htd (hAa _ hd')
 
 end Chart
 
