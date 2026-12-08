@@ -2059,6 +2059,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without property (P) and parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted. Theorem 13.4.5 is the hypothesis LMOfCorankZero.'
+    - name: Singularity.Charts.localRing_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 2 of the proof of property (P): for subalgebras D <= T <= R_D, the local rings at the centre R_T and R_D agree.'
+    - name: Singularity.Charts.localRing_adjoin_localRing_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 2 of the proof of property (P): adjoining a set to R_D and localizing at the centre is the same as adjoining it to D and localizing.'
+    - name: Singularity.Charts.HasGaussShape
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, property (P): the ring of the chart is the local ring at the centre of R_0[xi] for finitely many xi of the form lambda b^beta with lambda in L nonzero, and the monomial coordinates have this form.'
+    - name: Singularity.Charts.hasGaussShape_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 1 of the proof of property (P): a regular local chart of L has property (P) with R_0 its ring and no xi.'
+    - name: Singularity.Charts.HasGaussShape.of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 2 of the proof of property (P), for charts: property (P) passes to a chart whose ring is the local ring of the old model with finitely many elements lambda b^beta adjoined.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
