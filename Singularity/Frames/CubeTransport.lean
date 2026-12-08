@@ -32,9 +32,9 @@ For the stable chart relation, the isomorphism of local rings `e` at the centres
 * `LinkFrame.CubeFrame.Restricts.flow_inv`: the flows of two cube frames for `S` correspond on the image of `κ`.
 * `LinkFrame.CubeFrame.Restricts.stalkIdeal_cubeBoundary`, `LinkFrame.CubeFrame.rescale_restrictLink`: the boundary `π_S` and the rescaled points correspond.
 * `LinkFrame.CubeFrame.logCoord_restrictLink`: the functions `ℓ_v` correspond.
-* `LinkFrame.CubeFrame.controlsAt_cubeIso_iff`, `LinkFrame.CubeFrame.isGoodAt_cubeIso_iff`: control on the cube is invariant.
+* `LinkFrame.CubeFrame.controlsAt_restrictLink_iff`, `LinkFrame.CubeFrame.isGoodAt_restrictLink_iff`: control on the cube is invariant under an isomorphism of cube frames.
 * `LinkFrame.CubeFrame.StableChartRel.transfer`: the stable chart relation is invariant under reindexing the chain along an isomorphism of local rings.
-* `LinkFrame.CubeFrame.stableChartRel_cubeIso_iff`: the stable chart relation is invariant.
+* `LinkFrame.CubeFrame.stableChartRel_restrictLink_iff`: the stable chart relation is invariant under an isomorphism of cube frames.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -109,9 +109,8 @@ theorem pullbackIdealAt_comp_eq {q : X' ⟶ X} {J : X.IdealSheafData} {J' : X'.I
 /-- The inverse image of `J` along the identity is `J`. -/
 theorem pullbackIdealAt_id (J : X.IdealSheafData) (z : X) :
     pullbackIdealAt (𝟙 X) J z = stalkIdeal J z := by
-  change (stalkIdeal J z).map ((𝟙 X).stalkMap z).hom = _
-  rw [Scheme.Hom.stalkMap_id]
-  exact Ideal.map_id _
+  rw [pullbackIdealAt, Scheme.Hom.stalkMap_id]
+  erw [CommRingCat.hom_id, Ideal.map_id]
 
 /-- If `J'` has the stalks of `J 𝒪_{X'}` for an isomorphism `e : X' ≅ X`, then `J` has the stalks of `J' 𝒪_X` along the inverse. -/
 theorem stalkIdeal_eq_pullbackIdealAt_inv (e : X' ≅ X) {J : X.IdealSheafData}
@@ -249,7 +248,7 @@ theorem StableChartRel.transfer {p : ℕ} {C₁ : A.CubeFrame S} {C₂ : A.CubeF
   · have hW' : (stalkIdeal W₂ z₂.centre).map e = stalkIdeal W₁ z₁.centre := Ideal.ext fun r => by
       rw [← e.apply_symm_apply r, Ideal.apply_mem_of_equiv_iff, hW]
     have hmax : (maximalIdeal _).map e = maximalIdeal _ :=
-      IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e (I := maximalIdeal _))
+      IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e (p := maximalIdeal _))
     have h := congrArg (Ideal.map e) (hideal N)
     rw [Ideal.map_sup, Ideal.map_sup, Ideal.map_pow, hmax, hW', Ideal.map_span] at h
     rw [h]
@@ -262,6 +261,67 @@ theorem StableChartRel.transfer {p : ℕ} {C₁ : A.CubeFrame S} {C₂ : A.CubeF
       refine ⟨e.symm r, ⟨e.symm g, (hΞ _).1 (by rwa [e.apply_symm_apply]),
         (isSubstApprox_map_iff κ e hκ hθ b _ _ N).1 ?_⟩, e.apply_symm_apply r⟩
       rwa [e.apply_symm_apply, e.apply_symm_apply]
+
+section IsIso
+
+variable {C₁ C₂ : A.CubeFrame S} {q : C₁.frame.X ⟶ C₂.frame.X} [IsIso q] {p : ℕ}
+  {I J : C₂.frame.X.IdealSheafData} {I' J' : C₁.frame.X.IdealSheafData}
+
+/-- Control on the cube is invariant under an isomorphism `q : X₁ ⟶ X₂` of cube frames for `S` (Section 11.3): for ideal sheaves `I'` and `J'` on `X₁` with the stalks of `I 𝒪_{X₁}` and `J 𝒪_{X₁}`, `I ▷_{q(u)} J` on `C₂` if and only if `I' ▷_u J'` on `C₁`. -/
+theorem controlsAt_restrictLink_iff (hq : C₁.Restricts C₂ q)
+    (hI : ∀ z, stalkIdeal I' z = pullbackIdealAt q I z)
+    (hJ : ∀ z, stalkIdeal J' z = pullbackIdealAt q J z) (u : C₁.frame.Link) :
+    C₂.ControlsAt p I J (restrictLink hq u) ↔ C₁.ControlsAt p I' J' u := by
+  have hπ := hq.stalkIdeal_cubeBoundary
+  unfold ControlsAt
+  rw [rescale_restrictLink]
+  refine ⟨fun h => ?_, ControlsAt.comap q hπ hI hJ⟩
+  have h' := h.comap (inv q) (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hπ)
+    (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hI)
+    (stalkIdeal_eq_pullbackIdealAt_inv (asIso q) hJ)
+  rwa [← BethPoint.comap_comp, IsIso.hom_inv_id, BethPoint.comap_id] at h'
+
+/-- Goodness on the cube is invariant under an isomorphism of cube frames for `S`. -/
+theorem isGoodAt_restrictLink_iff (hq : C₁.Restricts C₂ q)
+    (hI : ∀ z, stalkIdeal I' z = pullbackIdealAt q I z) (u : C₁.frame.Link) :
+    C₂.IsGoodAt p I (restrictLink hq u) ↔ C₁.IsGoodAt p I' u :=
+  controlsAt_restrictLink_iff hq hI
+    (fun z => by rw [pullbackIdealAt, stalkIdeal_top, stalkIdeal_top, Ideal.map_top]) u
+
+/-- The stable chart relation is invariant under an isomorphism `q : X₁ ⟶ X₂` of cube frames for `S` with a map of cube frames `q'` back (Definition 11.1.8): for ideal sheaves `Ξ'` and `W'` on `X₁` with the stalks of `Ξ 𝒪_{X₁}` and `W 𝒪_{X₁}`, `ρ(Ξ, W; q(u))` on `C₂` if and only if `ρ(Ξ', W'; u)` on `C₁`. Both directions are `LinkFrame.CubeFrame.StableChartRel.transfer`, with the isomorphism of local rings along `q` or its inverse. -/
+theorem stableChartRel_restrictLink_iff {q' : C₂.frame.X ⟶ C₁.frame.X} (hq : C₁.Restricts C₂ q)
+    (hq' : C₂.Restricts C₁ q') {Ξ W : C₂.frame.X.IdealSheafData}
+    {Ξ' W' : C₁.frame.X.IdealSheafData} (hΞ : ∀ z, stalkIdeal Ξ' z = pullbackIdealAt q Ξ z)
+    (hW : ∀ z, stalkIdeal W' z = pullbackIdealAt q W z) (u : C₁.frame.Link) :
+    C₂.StableChartRel p Ξ W (restrictLink hq u) ↔ C₁.StableChartRel p Ξ' W' u := by
+  obtain ⟨-, -, -, κ, hκ⟩ := id hq
+  obtain ⟨-, -, -, κ', hκ'⟩ := id hq'
+  have h₁ := hq.comp_eq_id hq' hκ hκ'
+  let e := (asIso (q.stalkMap u.centre)).commRingCatIsoToRingEquiv
+  have he (r : C₂.frame.X.presheaf.stalk (q u.centre)) : e r = (q.stalkMap u.centre).hom r := rfl
+  have hbij : Function.Bijective (q.stalkMap u.centre).hom := e.bijective
+  have hmem {K : C₂.frame.X.IdealSheafData} {K' : C₁.frame.X.IdealSheafData}
+      (hK : ∀ z, stalkIdeal K' z = pullbackIdealAt q K z)
+      (r : C₂.frame.X.presheaf.stalk (q u.centre)) :
+      e r ∈ stalkIdeal K' u.centre ↔ r ∈ stalkIdeal K (q u.centre) := by
+    rw [he, hK, pullbackIdealAt, ← Ideal.mem_comap, Ideal.comap_map_of_bijective _ hbij]
+  have hκe (r : C₂.frame.X.presheaf.stalk (q u.centre)) :
+      κ (algebraMap _ C₂.frame.X.functionField r) = algebraMap _ C₁.frame.X.functionField (e r) :=
+    DFunLike.congr_fun (hκ u.centre) r
+  have hκe' (r : C₁.frame.X.presheaf.stalk u.centre) :
+      κ' (algebraMap _ C₁.frame.X.functionField r) =
+        algebraMap _ C₂.frame.X.functionField (e.symm r) := κ.injective (by
+    rw [hκe, e.apply_symm_apply, ← RingHom.comp_apply, h₁, RingHom.id_apply])
+  have hgood := isGoodAt_restrictLink_iff (p := p) hq hΞ u
+  constructor
+  · exact StableChartRel.transfer e (fun r => rfl) κ hκe (hq.flow_inv hq' hκ hκ') (hmem hΞ)
+      (hmem hW) hgood.1
+  · refine StableChartRel.transfer e.symm (fun r => by rw [← e.apply_symm_apply r]; rfl) κ' hκe'
+      (hq'.flow_inv hq hκ' hκ) (fun r => ?_) (fun r => ?_) hgood.2
+    · rw [← hmem hΞ, e.apply_symm_apply]
+    · rw [← hmem hW, e.apply_symm_apply]
+
+end IsIso
 
 section Iso
 
@@ -295,61 +355,6 @@ noncomputable def cubeLinkHomeomorph : C₁.cubeLink ≃ₜ C₂.cubeLink where
   right_inv u := Subtype.ext (restrictLink_cubeIso_symm C₂ C₁ u)
   continuous_toFun := continuous_cubeRestrict _
   continuous_invFun := continuous_cubeRestrict _
-
-variable {C₁ C₂} {p : ℕ} {I J : C₂.frame.X.IdealSheafData} {I' J' : C₁.frame.X.IdealSheafData}
-
-/-- Control on the cube is invariant under `X₁ ≅ X₂` (Section 11.3): for ideal sheaves `I'` and `J'` on `X₁` with the stalks of `I 𝒪_{X₁}` and `J 𝒪_{X₁}`, `I ▷_{q(u)} J` on `C₂` if and only if `I' ▷_u J'` on `C₁`. -/
-theorem controlsAt_cubeIso_iff (hI : ∀ z, stalkIdeal I' z = pullbackIdealAt (cubeIso C₁ C₂).hom I z)
-    (hJ : ∀ z, stalkIdeal J' z = pullbackIdealAt (cubeIso C₁ C₂).hom J z) (u : C₁.frame.Link) :
-    C₂.ControlsAt p I J (restrictLink (restricts_cubeIso C₁ C₂) u) ↔ C₁.ControlsAt p I' J' u := by
-  have hπ := (restricts_cubeIso C₁ C₂).stalkIdeal_cubeBoundary
-  unfold ControlsAt
-  rw [rescale_restrictLink]
-  refine ⟨fun h => ?_, ControlsAt.comap _ hπ hI hJ⟩
-  have h' := h.comap (cubeIso C₁ C₂).inv (stalkIdeal_eq_pullbackIdealAt_inv _ hπ)
-    (stalkIdeal_eq_pullbackIdealAt_inv _ hI) (stalkIdeal_eq_pullbackIdealAt_inv _ hJ)
-  rwa [← BethPoint.comap_comp, Iso.hom_inv_id, BethPoint.comap_id] at h'
-
-/-- Goodness on the cube is invariant under `X₁ ≅ X₂`. -/
-theorem isGoodAt_cubeIso_iff (hI : ∀ z, stalkIdeal I' z = pullbackIdealAt (cubeIso C₁ C₂).hom I z)
-    (u : C₁.frame.Link) :
-    C₂.IsGoodAt p I (restrictLink (restricts_cubeIso C₁ C₂) u) ↔ C₁.IsGoodAt p I' u :=
-  controlsAt_cubeIso_iff hI (fun z => by rw [pullbackIdealAt, stalkIdeal_top, stalkIdeal_top,
-    Ideal.map_top]) u
-
-/-- The stable chart relation is invariant under `X₁ ≅ X₂` (Definition 11.1.8): for ideal sheaves `Ξ'` and `W'` on `X₁` with the stalks of `Ξ 𝒪_{X₁}` and `W 𝒪_{X₁}`, `ρ(Ξ, W; q(u))` on `C₂` if and only if `ρ(Ξ', W'; u)` on `C₁`. Both directions are `LinkFrame.CubeFrame.StableChartRel.transfer`, with the isomorphism of local rings along `q` or its inverse. -/
-theorem stableChartRel_cubeIso_iff {Ξ W : C₂.frame.X.IdealSheafData}
-    {Ξ' W' : C₁.frame.X.IdealSheafData}
-    (hΞ : ∀ z, stalkIdeal Ξ' z = pullbackIdealAt (cubeIso C₁ C₂).hom Ξ z)
-    (hW : ∀ z, stalkIdeal W' z = pullbackIdealAt (cubeIso C₁ C₂).hom W z) (u : C₁.frame.Link) :
-    C₂.StableChartRel p Ξ W (restrictLink (restricts_cubeIso C₁ C₂) u) ↔
-      C₁.StableChartRel p Ξ' W' u := by
-  have hq := restricts_cubeIso C₁ C₂
-  have hq' := restricts_cubeIso C₂ C₁
-  obtain ⟨-, -, -, κ, hκ⟩ := id hq
-  obtain ⟨-, -, -, κ', hκ'⟩ := id hq'
-  have h₁ := hq.comp_eq_id hq' hκ hκ'
-  let e := (asIso ((cubeIso C₁ C₂).hom.stalkMap u.centre)).commRingCatIsoToRingEquiv
-  have hmem {K : C₂.frame.X.IdealSheafData} {K' : C₁.frame.X.IdealSheafData}
-      (hK : ∀ z, stalkIdeal K' z = pullbackIdealAt (cubeIso C₁ C₂).hom K z)
-      (r : C₂.frame.X.presheaf.stalk ((cubeIso C₁ C₂).hom u.centre)) :
-      e r ∈ stalkIdeal K' u.centre ↔ r ∈ stalkIdeal K ((cubeIso C₁ C₂).hom u.centre) := by
-    rw [hK]
-    exact Ideal.apply_mem_of_equiv_iff
-  have hκe (r : C₂.frame.X.presheaf.stalk ((cubeIso C₁ C₂).hom u.centre)) :
-      κ (algebraMap _ C₂.frame.X.functionField r) = algebraMap _ C₁.frame.X.functionField (e r) :=
-    DFunLike.congr_fun (hκ u.centre) r
-  have hκe' (r : C₁.frame.X.presheaf.stalk u.centre) :
-      κ' (algebraMap _ C₁.frame.X.functionField r) =
-        algebraMap _ C₂.frame.X.functionField (e.symm r) := κ.injective (by
-    rw [hκe, e.apply_symm_apply, ← RingHom.comp_apply, h₁, RingHom.id_apply])
-  constructor
-  · exact StableChartRel.transfer e (fun r => rfl) κ hκe (hq.flow_inv hq' hκ hκ') (hmem hΞ)
-      (hmem hW) (isGoodAt_cubeIso_iff hΞ u).1
-  · refine StableChartRel.transfer e.symm (fun r => by rw [← e.apply_symm_apply r]; rfl) κ' hκe'
-      (hq'.flow_inv hq hκ' hκ) (fun r => ?_) (fun r => ?_) (isGoodAt_cubeIso_iff hΞ u).2
-    · rw [← hmem hΞ, e.apply_symm_apply]
-    · rw [← hmem hW, e.apply_symm_apply]
 
 end Iso
 
