@@ -49966,6 +49966,18 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step A5 of the blowup plan, part 2. The blowup of a locally Noetherian scheme along an ideal sheaf exists: there is a morphism f : Y -> X with IsBlowup f D. An ideal sheaf of Mathlib (IdealSheafData) is given by its ideals on the affine open sets, so it is quasi-coherent. Projectivity of the blowup of a quasi-projective variety is not in this step.'
+    - name: Singularity.IsBlowup.exists_iso_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 of the handbook and [Stacks, Tag 080A]: if w is the blowup along I J, p the blowup along J and q the blowup of X_1 along I O_{X_1}, there is an isomorphism e with e.hom q p = w, so Bl_{IJ} X is Bl_{I O}(Bl_J X) over X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isBlowup_comp_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 of the handbook and [Stacks, Tag 080A]: for X locally Noetherian and p the blowup along J, the blowup q of X_1 along I O_{X_1} exists and q p is the blowup along I J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsBlowup.exists_iso_comp_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.1.6 of the handbook and [Stacks, Tag 080A]: if K O_{X_1} = (J O_{X_1})^d J'', then the blowup of X along J K is isomorphic over X to the blowup of X_1 along J'' (Example 2.5.1: Bl_{mJ} X = Bl_{I_Q} X_1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.RegularUFD.under_lt_maximalIdeal
       kind: theorem
       status: proved
