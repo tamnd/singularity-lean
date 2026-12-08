@@ -8,7 +8,9 @@ import Singularity.Frames.RationalRank
 /-!
 # The weight lattice of a graded pair
 
-This file proves parts 1 to 4 of Lemma 11.1.2 of Volume 10 for the variety `X` of a link frame: each nonzero `K_ℓ` is a line over `K^T` (the sum of the `K_ℓ` is direct by the definition of a frame), the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup `M_X` of `ℤ^r`, nonzero elements `t_1, ..., t_j` of `K_ℓ` for a basis `ℓ_1, ..., ℓ_j` of `M_X` are algebraically independent over `K^T` and form a transcendence basis of `K` over `K^T`, and `trdeg_k K = n(X) + j(X)`. Part 5 is `LinkFrame.exists_mul_eq_of_mem_weight` in `Singularity.Frames.TorusReduction`, which builds the grading of the sections over a torus stable affine open set.
+This file proves parts 2 to 5 of Lemma 11.1.2 of Volume 10 for the variety `X` of a link frame: each nonzero `K_ℓ` is a line over `K^T`, the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup `M_X` of `ℤ^r`, for nonzero elements `t_1, ..., t_j` of `K_ℓ` for a basis `ℓ_1, ..., ℓ_j` of `M_X` the sum of the `K_ℓ` is the Laurent polynomial ring `K^T[t_1^{±1}, ..., t_j^{±1}]` and the `t_i` form a transcendence basis of `K` over `K^T`, `trdeg_k K = n(X) + j(X)`, and every element of `K_ℓ` is a quotient of homogeneous sections over a torus stable affine open set.
+
+Part 1 and the directness of the sum in part 2 are the fields `LinkFrame.mul_mem_weight`, `LinkFrame.inv_mem_weight`, `LinkFrame.base_mem_weight` and `LinkFrame.independent` of a link frame (see `Singularity.Statements.Frame`).
 
 ## The proof
 
@@ -16,7 +18,11 @@ Write `K_ℓ` for the weight subgroups and `K^T = K_0`. A product of nonzero ele
 
 Let `t_i ∈ K_{ℓ_i}` be nonzero for linearly independent weights `ℓ_i`. A monomial `t^e` lies in `K_{Σ e_i ℓ_i}`, and distinct exponents give distinct weights. So the terms of `P(t)` for a polynomial `P` over `K^T` lie in independent subgroups, and `P(t) = 0` forces every term to vanish (`iSupIndep.eq_zero_of_sum_eq_zero`). This is `LinkFrame.algebraicIndependent_of_mem_weight`.
 
+The same argument with Laurent monomials shows that the map from the Laurent polynomial ring `K^T[ℤ^m]` to `K` that sends the monomial of `e` to `t^e` is injective (`LinkFrame.laurentMap_injective`). If the `ℓ_i` span `M_X`, a nonzero `f ∈ K_ℓ` has `ℓ = Σ e_i ℓ_i` and is `c t^e` with `c ∈ K^T`, so the image is the sum of the `K_ℓ` (`LinkFrame.range_laurentMap`).
+
 If the `ℓ_i` span `M_X`, every nonzero `f ∈ K_ℓ` is `c t^a / t^b` for `c ∈ K^T` and exponents `a`, `b` with `ℓ = Σ (a_i - b_i) ℓ_i`. A section of the ring `B` of a torus stable affine open set is a sum of such elements, and `K` is the fraction field of `B`. So every element of `K` is a quotient of two elements of `K^T[t]`, and `K` is algebraic over `K^T[t]` (`LinkFrame.isTranscendenceBasis_of_mem_weight`). The tower law for transcendence degrees finishes the proof.
+
+For part 5, an affine open set is torus stable if its ring of sections `B`, as a subring of `K`, is the sum of its intersections with the `K_ℓ` (`LinkFrame.IsTorusStable`). Write `f ∈ K_ℓ` as `a / b` with `a, b ∈ B`, and write `a` and `b` as sums of homogeneous elements of `B`. Since the sum of the `K_ℓ` is direct, `f b_ν = a_{ℓ+ν}` for every `ν` (`LinkFrame.exists_mul_eq_of_isGradedBy`).
 
 With `trdeg_k K = n(X) + j(X)`, the bound `trdeg_k K` of `LinkFrame.FrameSystem.rationalRank` becomes the bound `D = max(1, n(A) + j(A))` of Proposition 11.3.3 (`LinkFrame.FrameSystem.rationalRank_le_max`). It also gives the bound `m(A) ≤ n(A) + j(A)` of Definition 11.1.10 (`LinkFrame.m_le_n_add_j`).
 -/
@@ -166,6 +172,72 @@ theorem algebraicIndependent_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank
     · exact absurd h (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (ht0 i))
   · simpa [MvPolynomial.notMem_support_iff] using he
 
+/-- The map `K^T[t_1^{±1}, ..., t_m^{±1}] → K` from the Laurent polynomial ring `K^T[ℤ^m]`, which sends the monomial of `e` to `t^e = ∏ t_i^{e_i}`. -/
+noncomputable def laurentMap {m : ℕ} (t : Fin m → A.X.functionField) (ht0 : ∀ i, t i ≠ 0) :
+    AddMonoidAlgebra A.invariantField (Fin m → ℤ) →ₐ[A.invariantField] A.X.functionField :=
+  AddMonoidAlgebra.lift _ _ _
+    { toFun e := ∏ i, t i ^ e.toAdd i
+      map_one' := by simp
+      map_mul' e e' := by
+        simp only [toAdd_mul, Pi.add_apply, ← Finset.prod_mul_distrib]
+        exact Finset.prod_congr rfl fun i _ => zpow_add₀ (ht0 i) _ _ }
+
+/-- Lemma 11.1.2(3): Laurent monomials in nonzero `t_i ∈ K_{ℓ_i}` with linearly independent `ℓ_i` are linearly independent over `K^T`, so the map from the Laurent polynomial ring `K^T[t^{±1}]` to `K` is injective. The term of `t^e` lies in `K_{Σ e_i ℓ_i}`, distinct exponents give distinct weights, and the `K_ℓ` are independent. -/
+theorem laurentMap_injective {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} (hℓ : LinearIndependent ℤ ℓ)
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (ht0 : ∀ i, t i ≠ 0) :
+    Function.Injective (A.laurentMap t ht0) := by
+  classical
+  refine (injective_iff_map_eq_zero _).2 fun p hp => ?_
+  rw [laurentMap, AddMonoidAlgebra.lift_apply', Finsupp.sum] at hp
+  have hinj : Set.InjOn (fun e : Fin m → ℤ => ∑ i, e i • ℓ i) p.coeff.support := by
+    intro e _ e' _ h
+    have h0 := Fintype.linearIndependent_iff.1 hℓ (e - e') (by
+      simp only [Pi.sub_apply, sub_smul, Finset.sum_sub_distrib]
+      exact sub_eq_zero.2 h)
+    funext i
+    exact sub_eq_zero.1 (h0 i)
+  rw [← AddMonoidAlgebra.coeff_eq_zero]
+  ext e
+  by_cases he : e ∈ p.coeff.support
+  · have h := iSupIndep.eq_zero_of_sum_eq_zero A.independent hinj (fun e _ => by
+      have h := A.mul_mem_weight _ _ _ _ (p.coeff e).2 (A.prod_zpow_mem_weight ht e)
+      rwa [zero_add] at h) hp he
+    rcases mul_eq_zero.1 h with h | h
+    · simpa using h
+    · exact absurd h (show ∏ i, t i ^ e i ≠ 0 from
+        Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i))
+  · simpa using he
+
+/-- Lemma 11.1.2(3): for nonzero `t_i ∈ K_{ℓ_i}`, where the `ℓ_i` span the weight lattice `M_X`, the image of the Laurent polynomial ring `K^T[t^{±1}]` in `K` is the sum of the `K_ℓ`. A nonzero `f ∈ K_ℓ` has `ℓ = Σ e_i ℓ_i`, and `f = c t^e` with `c ∈ K^T` because `K_ℓ` is a line over `K^T`. With `LinkFrame.laurentMap_injective` and a basis of `M_X`, the sum of the `K_ℓ`, which is direct by `LinkFrame.independent`, is the Laurent polynomial ring `K^T[t_1^{±1}, ..., t_j^{±1}]`. -/
+theorem range_laurentMap {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
+    (hspan : ∀ ℓ', A.weight ℓ' ≠ ⊥ → ℓ' ∈ Submodule.span ℤ (Set.range ℓ))
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (ht0 : ∀ i, t i ≠ 0) :
+    Set.range (A.laurentMap t ht0) = ((⨆ ℓ', A.weight ℓ' : AddSubgroup A.X.functionField) : Set _) := by
+  classical
+  ext y
+  constructor
+  · rintro ⟨p, rfl⟩
+    rw [laurentMap, AddMonoidAlgebra.lift_apply', Finsupp.sum]
+    refine sum_mem fun e _ => AddSubgroup.mem_iSup_of_mem (∑ i, e i • ℓ i) ?_
+    have h := A.mul_mem_weight _ _ _ _ (p.coeff e).2 (A.prod_zpow_mem_weight ht e)
+    rwa [zero_add] at h
+  · intro hy
+    refine AddSubgroup.iSup_induction (C := fun y => y ∈ Set.range (A.laurentMap t ht0)) _ hy
+      (fun ℓ' f hf => ?_) ⟨0, map_zero _⟩ ?_
+    · by_cases hf0 : f = 0
+      · exact ⟨0, by rw [map_zero, hf0]⟩
+      obtain ⟨e, he⟩ := (Submodule.mem_span_range_iff_exists_fun ℤ).1
+        (hspan ℓ' (A.weight_ne_bot_iff.2 ⟨f, hf, hf0⟩))
+      have hte := A.prod_zpow_mem_weight ht e
+      rw [he] at hte
+      obtain ⟨c, hc, rfl⟩ := (A.mem_weight_iff_exists_mul hte
+        (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i))).1 hf
+      refine ⟨AddMonoidAlgebra.single e ⟨c, hc⟩, ?_⟩
+      rw [laurentMap, AddMonoidAlgebra.lift_single, Algebra.smul_def]
+      rfl
+    · rintro _ _ ⟨p, rfl⟩ ⟨q, rfl⟩
+      exact ⟨p + q, map_add _ _ _⟩
+
 /-- Lemma 11.1.2(4): nonzero elements `t_i ∈ K_{ℓ_i}`, for a basis `ℓ_1, ..., ℓ_j` of the weight lattice `M_X`, form a transcendence basis of `K` over `K^T`. A nonzero `f ∈ K_ℓ` is `c t^a / t^b` with `c ∈ K^T`; a section of a torus stable affine open set is a sum of such elements; and `K` is the fraction field of this ring of sections. So every element of `K` is a quotient of two elements of `K^T[t]`. -/
 theorem isTranscendenceBasis_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
     (hℓ : LinearIndependent ℤ ℓ)
@@ -276,6 +348,83 @@ theorem trdeg_eq :
     (Cardinal.cast_toNat_of_lt_aleph0 ((self_le_add_right _ _).trans_lt
       (h.symm ▸ A.trdeg_lt_aleph0))).symm
   rw [← h, hn, hj]
+
+/-- Let `B` be an additive subgroup of `K` that is the sum of its intersections with the `K_ℓ`, and let `f ∈ K_ℓ` with `f b = a` for `a, b ∈ B` and `b ≠ 0`. Then `f b' = a'` for some `a' ∈ B ∩ K_{ℓ+ν}` and nonzero `b' ∈ B ∩ K_ν`. Write `a = Σ_μ a_μ` and `b = Σ_ν b_ν` with homogeneous terms in `B`. The terms `f b_{μ-ℓ} - a_μ` lie in the independent subgroups `K_μ` and sum to `f b - a = 0`, so `f b_ν = a_{ℓ+ν}` for every `ν`. Take `ν` with `b_ν ≠ 0`. -/
+theorem exists_mul_eq_of_isGradedBy {B : AddSubgroup A.X.functionField}
+    (hB : IsGradedBy A.weight B) {ℓ : Fin A.rank → ℤ} {f a b : A.X.functionField}
+    (hf : f ∈ A.weight ℓ) (ha : a ∈ B) (hb : b ∈ B) (hb0 : b ≠ 0) (hab : f * b = a) :
+    ∃ ν, ∃ a' ∈ B ⊓ A.weight (ℓ + ν), ∃ b' ∈ B ⊓ A.weight ν, b' ≠ 0 ∧ f * b' = a' := by
+  classical
+  have hdec : ∀ y ∈ B, ∃ β : (Fin A.rank → ℤ) →₀ A.X.functionField,
+      (∀ ν, β ν ∈ (B ⊓ A.weight ν).toIntSubmodule) ∧ (β.sum fun _ z => z) = y := by
+    intro y hy
+    rw [hB] at hy
+    refine (Submodule.mem_iSup_iff_exists_finsupp _ y).1 ?_
+    rw [← AddSubgroup.toIntSubmodule.map_iSup]
+    exact hy
+  obtain ⟨α, hα, rfl⟩ := hdec a ha
+  obtain ⟨β, hβ, rfl⟩ := hdec b hb
+  obtain ⟨ν, hν⟩ : β.support.Nonempty := by
+    rw [Finsupp.support_nonempty_iff]
+    rintro rfl
+    exact hb0 (Finsupp.sum_zero_index)
+  set s := α.support ∪ β.support.image (ℓ + ·)
+  have hα_sum : ∑ μ ∈ s, α μ = α.sum fun _ z => z :=
+    (Finsupp.sum_of_support_subset α Finset.subset_union_left (fun _ z => z) fun _ _ => rfl).symm
+  have hβ_sum : ∑ μ ∈ s, β (μ - ℓ) = β.sum fun _ z => z := by
+    have hsub := Finset.sum_subset (f := fun μ => β (μ - ℓ))
+      (Finset.subset_union_right (s₁ := α.support) (s₂ := β.support.image (ℓ + ·)))
+        fun μ _ hμ => Finsupp.notMem_support_iff.1 fun h =>
+          hμ (Finset.mem_image.2 ⟨μ - ℓ, h, add_sub_cancel ℓ μ⟩)
+    rw [← hsub, Finset.sum_image fun _ _ _ _ h => add_left_cancel h]
+    simp only [add_sub_cancel_left]
+    rfl
+  have hsum : ∑ μ ∈ s, (f * β (μ - ℓ) - α μ) = 0 := by
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hβ_sum, hα_sum, hab, sub_self]
+  have h0 := iSupIndep.eq_zero_of_sum_eq_zero A.independent (Set.injOn_id _)
+    (v := fun μ => f * β (μ - ℓ) - α μ) (fun μ _ => sub_mem (by
+      have h := A.mul_mem_weight _ _ _ _ hf (AddSubgroup.mem_inf.1 (hβ (μ - ℓ))).2
+      rwa [add_sub_cancel] at h) (AddSubgroup.mem_inf.1 (hα μ)).2) hsum
+    (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hν))
+  simp only [add_sub_cancel_left, sub_eq_zero] at h0
+  exact ⟨ν, α (ℓ + ν), hα _, β ν, hβ ν, Finsupp.mem_support_iff.1 hν, h0⟩
+
+/-- An affine open set `U` of `X` is torus stable if its ring of sections, as a subring of `K`, is the sum of its intersections with the `K_ℓ`. The open sets `U_x` of the frame are torus stable (`LinkFrame.isTorusStable_stableOpen`). -/
+def IsTorusStable (U : A.X.affineOpens) : Prop :=
+  ∀ x (hx : x ∈ (U : A.X.Opens)),
+    IsGradedBy A.weight (sectionsToFunctionField (U : A.X.Opens) x hx).range.toAddSubgroup
+
+/-- The open set `U_x` of the frame is torus stable. The map from its sections to `K` does not depend on the point. -/
+theorem isTorusStable_stableOpen (x : A.X) : A.IsTorusStable (A.stableOpen x) := by
+  intro y hy
+  have : Nonempty (A.stableOpen x : A.X.Opens) := ⟨⟨y, hy⟩⟩
+  have h : sectionsToFunctionField (A.stableOpen x : A.X.Opens) y hy =
+      sectionsToFunctionField _ x (A.mem_stableOpen x) :=
+    RingHom.ext fun r => by rw [sectionsToFunctionField_apply, sectionsToFunctionField_apply]
+  rw [h]
+  exact A.graded x
+
+/-- Lemma 11.1.2(5): let `U = Spec B` be a torus stable affine open set and `f ∈ K_ℓ`. Then `f = a / b` with `a ∈ B_{ℓ+ν}` and nonzero `b ∈ B_ν` for some weight `ν`. Write `f = a / b` with `a, b ∈ B`, as `K` is the fraction field of `B`, and compare components (`LinkFrame.exists_mul_eq_of_isGradedBy`). -/
+theorem exists_mul_eq_of_mem_weight_of_isTorusStable {U : A.X.affineOpens}
+    (hU : A.IsTorusStable U) {x : A.X} (hx : x ∈ (U : A.X.Opens)) {ℓ : Fin A.rank → ℤ}
+    {f : A.X.functionField} (hf : f ∈ A.weight ℓ) :
+    ∃ ν, ∃ a b : Γ(A.X, U), sectionsToFunctionField (U : A.X.Opens) x hx a ∈ A.weight (ℓ + ν) ∧
+      sectionsToFunctionField (U : A.X.Opens) x hx b ∈ A.weight ν ∧ b ≠ 0 ∧
+        f * sectionsToFunctionField (U : A.X.Opens) x hx b =
+          sectionsToFunctionField (U : A.X.Opens) x hx a := by
+  have : Nonempty (U : A.X.Opens) := ⟨⟨x, hx⟩⟩
+  have : IsFractionRing Γ(A.X, U) A.X.functionField :=
+    functionField_isFractionRing_of_isAffineOpen A.X _ U.2
+  have hφ := sectionsToFunctionField_apply (U : A.X.Opens) x hx
+  obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective Γ(A.X, U) f
+  have hb0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (K := A.X.functionField) hb
+  obtain ⟨ν, _, ha', _, hb', hb'0, h⟩ := A.exists_mul_eq_of_isGradedBy (hU x hx) hf ⟨a, rfl⟩
+    ⟨b, rfl⟩ (by rwa [hφ]) (by rw [hφ, hφ, ← hab, div_mul_cancel₀ _ hb0])
+  obtain ⟨ha', ha'ν⟩ := AddSubgroup.mem_inf.1 ha'
+  obtain ⟨hb', hb'ν⟩ := AddSubgroup.mem_inf.1 hb'
+  obtain ⟨a', rfl⟩ := RingHom.mem_range.1 ha'
+  obtain ⟨b', rfl⟩ := RingHom.mem_range.1 hb'
+  exact ⟨ν, a', b', ha'ν, hb'ν, fun h0 => hb'0 (by rw [h0, map_zero]), h⟩
 
 /-- Definition 11.1.10: the codimension of a frame satisfies `m(A) ≤ n(A) + j(A)`, since `codim_A(z) ≤ trdeg_k K = n(A) + j(A)` at every point `z`. -/
 theorem m_le_n_add_j : A.m ≤ A.n + A.j := by

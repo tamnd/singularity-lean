@@ -3762,7 +3762,7 @@ status:
     - name: Singularity.LinkFrame
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii satisfying (C1) to (C3): equivariant for a character, bounded by the radii on the local rings, and bounded on the boundary. The condition that a flow normalizes the later flows is left out.'
+      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii satisfying (C1) to (C3): equivariant for a character, bounded by the radii on the local rings, and bounded on the boundary. The condition that a flow normalizes the later flows is left out. Lemma 11.1.2(1) and the directness of the sum of the K_l (Lemma 11.1.2(2)) are the fields mul_mem_weight, inv_mem_weight, base_mem_weight and independent, since the structure has no torus coaction to derive them from; LinkFrame.trivialFrame and LinkFrame.cubeLinkFrame prove them when they build a frame.'
     - name: Singularity.LinkFrame.IsStable
       kind: definition
       status: proved
@@ -5070,7 +5070,7 @@ status:
     - name: Singularity.LinkFrame.mem_weight_iff_exists_mul
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1432. Lemma 11.1.2(2) (node SG0V101102): each nonzero K_l is a line over K^T, the elements of K_l being the c g with c in K^T for one nonzero g in K_l. The sum of the K_l is direct by the field LinkFrame.independent.'
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(2) (node SG0V101102): each nonzero K_l is a line over K^T, the elements of K_l being the c g with c in K^T for one nonzero g in K_l. The sum of the K_l is direct by the field LinkFrame.independent, which each constructor of a frame proves.'
     - name: Singularity.LinkFrame.weightLattice
       kind: definition
       status: proved
@@ -5083,6 +5083,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(3): nonzero elements t_i of K_{l_i} for linearly independent weights l_i are algebraically independent over K^T.'
+    - name: Singularity.LinkFrame.laurentMap
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(3): the K^T-algebra map from the Laurent polynomial ring K^T[Z^m] to K that sends the monomial of e to t^e.'
+    - name: Singularity.LinkFrame.laurentMap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(3) (node SG0V101102): for nonzero t_i in K_{l_i} with linearly independent l_i, the map from the Laurent polynomial ring K^T[t^(+-1)] to K is injective.'
+    - name: Singularity.LinkFrame.range_laurentMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(3) (node SG0V101102): for nonzero t_i in K_{l_i} with the l_i spanning M_X, the image of K^T[t^(+-1)] in K is the sum of the K_l. With a basis of M_X, the direct sum of the K_l is the Laurent polynomial ring K^T[t_1^(+-1), ..., t_j^(+-1)].'
     - name: Singularity.sectionsToFunctionField_apply
       kind: theorem
       status: proved
@@ -5095,6 +5107,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(4): trdeg_k K = n(X) + j(X), by the tower law for transcendence degrees.'
+    - name: Singularity.LinkFrame.exists_mul_eq_of_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(5), the algebra: if an additive subgroup B of K is the sum of its intersections with the K_l, f is in K_l and f b = a with a, b in B and b nonzero, then f d = c with c in B and K_(l+v) and nonzero d in B and K_v.'
+    - name: Singularity.LinkFrame.IsTorusStable
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. A torus stable affine open set of a link frame: its ring of sections, as a subring of K, is the sum of its intersections with the K_l.'
+    - name: Singularity.LinkFrame.isTorusStable_stableOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. The open sets U_x of a link frame are torus stable.'
+    - name: Singularity.LinkFrame.exists_mul_eq_of_mem_weight_of_isTorusStable
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(5) (node SG0V101102): for a torus stable affine open set Spec B, every f in K_l is a quotient a / b with a in B_(l+v) and nonzero b in B_v.'
     - name: Singularity.LinkFrame.m_le_n_add_j
       kind: theorem
       status: proved
@@ -5509,7 +5537,7 @@ status:
     - name: Singularity.LinkFrame.exists_mul_eq_of_mem_weight
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1432. Lemma 11.1.2(5) (node SG0V101102): every f in K_l is a quotient a / b of sections a in B_(l+v) and b in B_v, b nonzero, of the ring B of the torus stable affine open set U_x. The proof compares the components of f b and a, using that the sum of the K_l is direct.'
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(5) (node SG0V101102) for the torus stable affine open set U_x: every f in K_l is a quotient a / b of sections a in B_(l+v) and b in B_v, b nonzero. A special case of LinkFrame.exists_mul_eq_of_mem_weight_of_isTorusStable.'
     - name: Singularity.LinkFrame.weightLex
       kind: definition
       status: proved
