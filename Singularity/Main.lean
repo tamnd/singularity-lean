@@ -140,6 +140,7 @@ import Singularity.Link.Monomial
 import Singularity.Link.MonomialMax
 import Singularity.Link.Skeleton
 import Singularity.Link.SncLink
+import Singularity.Link.ToricCone
 import Singularity.Link.ToricLink
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
