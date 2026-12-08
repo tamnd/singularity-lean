@@ -1775,6 +1775,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the Frobenius number e prime of the corank one point is 1.'
+    - name: Singularity.CorankOne.ev_const
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a constant a of k is sent to the constant series a of the Hahn field.'
+    - name: Singularity.CorankOne.constHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the constants k into the valuation ring of the corank one point.'
+    - name: Singularity.CorankOne.residue_ev_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: an element of k(x)(y) of valuation at most 1 has residue in k.'
+    - name: Singularity.CorankOne.bijective_residue_constHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the constants map k onto the residue field of the corank one point, so the residue field is k.'
+    - name: Singularity.CorankOne.pDegree_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the residue field of the corank one point has the p-degree of k.'
+    - name: Singularity.CorankOne.trdeg_ratFunc_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the transcendence degree of k(x)(y) over k is 2.'
+    - name: Singularity.CorankOne.frobeniusDefect_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the Frobenius defect of the corank one point is 1.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
