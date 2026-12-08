@@ -715,6 +715,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 16.4.2, (i) is equivalent to (vi), for a finite p-basis over a perfect field: a subfield of the big field has bounded derivations exactly when its valuation is thick for the p-basis, from Proposition 18.4.4.'
+    - name: Singularity.artinSchreierCorrection
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the series Lambda equal to minus the sum of the delta^(p^j), defined coefficientwise.'
+    - name: Singularity.coeff_pow_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. If t divides delta, then the coefficient of t^n in delta^(p^j) vanishes for n below p^j.'
+    - name: Singularity.X_pow_dvd_artinSchreierCorrection_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: Lambda is the t-adic limit of the partial sums, so Lambda plus the sum of the delta^(p^j) for j below N is divisible by t^N.'
+    - name: Singularity.X_dvd_artinSchreierCorrection
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. If t divides delta, then t divides the series Lambda of Proposition 18.5.4.'
+    - name: Singularity.artinSchreierCorrection_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the series Lambda satisfies Lambda^p - Lambda = delta in characteristic p.'
+    - name: Singularity.eq_zero_of_pow_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. An element mu of t R[[t]] with mu^p = mu is zero.'
+    - name: Singularity.eq_of_pow_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. In characteristic p the equation Lambda^p - Lambda = delta has at most one solution in t R[[t]].'
+    - name: Singularity.root_pow_sub_root_artinSchreierPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. In K[Z]/(Z^p - Z - h) the class z of Z satisfies z^p - z - h = 0.'
+    - name: Singularity.HasseSchmidtMap.X_dvd_map_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A Hasse-Schmidt map moves every h by a multiple of t, also after mapping the coefficients.'
+    - name: Singularity.charP_adjoinRoot_artinSchreierPoly
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. The ring K[Z]/(Z^p - Z - h) has characteristic p.'
+    - name: Singularity.HasseSchmidtMap.artinSchreier_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: (z + mu)^p - (z + mu) - theta(h) equals mu^p - mu - delta, since z^p - z = h.'
+    - name: Singularity.HasseSchmidtMap.eval₂_artinSchreierPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: z + Lambda is a root of Z^p - Z - theta(h) in L[[t]].'
+    - name: Singularity.HasseSchmidtMap.artinSchreierLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the ring map from K[Z]/(Z^p - Z - h) that is theta on K and sends z to z + Lambda.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4, existence: the extension of a Hasse-Schmidt map theta to K[Z]/(Z^p - Z - h).'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The extension of Proposition 18.5.4 agrees with theta on K.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The extension of Proposition 18.5.4 sends z to z + Lambda.'
+    - name: Singularity.HasseSchmidtMap.toRingHom_eq_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4, uniqueness: a Hasse-Schmidt map of K[Z]/(Z^p - Z - h) that agrees with theta on K is the extension.'
+    - name: Singularity.HasseSchmidtMap.hasseSchmidt_extend_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: a Hasse-Schmidt map of K has exactly one extension to a Hasse-Schmidt map of K[Z]/(Z^p - Z - h). Irreducibility is not needed.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_root_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the extension sends z to z + lambda t exactly when theta(h) = h - lambda t + lambda^p t^p.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
