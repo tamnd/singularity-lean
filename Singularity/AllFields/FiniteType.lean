@@ -2,9 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.PowerSeries.Expand
+import Singularity.AllFields.LaurentClosure
 import Singularity.AllFields.PClosure
-import Singularity.AllFields.Witness
 import Singularity.Monomialization.PBasis.DegreeCount
 
 /-!
@@ -69,26 +68,6 @@ theorem InfLaurent.isPIndependent_s :
   rw [isPIndependent_iff_finrank, ← insert_empty_eq, finrank_adjoin_insert hb, Finset.coe_empty,
     IntermediateField.adjoin_empty, IntermediateField.finrank_bot]
   simp
-
-/-- Every power series is `f = ∑_{j < q} X^j f_j(X^q)`. -/
-private theorem eq_sum_X_pow_mul_expand {R : Type*} [CommRing R] (q : ℕ) (hq : q ≠ 0)
-    (f : PowerSeries R) : f = ∑ j ∈ Finset.range q,
-      PowerSeries.X ^ j * PowerSeries.expand q hq (PowerSeries.mk fun m => f.coeff (q * m + j)) := by
-  ext n
-  rw [map_sum, Finset.sum_eq_single (n % q)]
-  · simp only [PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_expand, Nat.mod_le n q,
-      Nat.dvd_sub_mod n, ↓reduceIte, PowerSeries.coeff_mk]
-    rw [Nat.mul_div_cancel' (Nat.dvd_sub_mod n), Nat.sub_add_cancel (Nat.mod_le n q)]
-  · intro j hj hjn
-    rw [PowerSeries.coeff_X_pow_mul']
-    split_ifs with hjle
-    · rw [PowerSeries.coeff_expand, ite_eq_right_iff]
-      rintro ⟨m, hm⟩
-      refine absurd ?_ hjn
-      rw [show n = j + q * m by omega, Nat.add_mul_mod_self_left,
-        Nat.mod_eq_of_lt (Finset.mem_range.1 hj)]
-    · rfl
-  · exact fun h => absurd (Finset.mem_range.2 (Nat.mod_lt n (Nat.pos_of_ne_zero hq))) h
 
 /-- Over `𝔽_p`, the expansion `f(X^{p^n})` is `f^{p^n}`. -/
 private theorem expand_eq_pow (n : ℕ) (f : PowerSeries (ZMod p)) :
