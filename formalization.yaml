@@ -54742,6 +54742,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(b) of the handbook (map node SG0V10230A): if some subfield E containing S with K/E separable is F-finite, then C_K(S) is F-finite.'
+    - name: Singularity.pDegree_sepHull_le_pDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(c) of the handbook (map node SG0V10230A): pdeg C_K(S) <= pdeg K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isFFiniteField_sepHull_of_isFFiniteField
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(c) of the handbook (map node SG0V10230A): if K is F-finite, then C_K(S) is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isFU_iff_sepHull_fFinite
       kind: theorem
       status: proved
