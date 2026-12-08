@@ -715,6 +715,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Proposition 18.4.4, forms (i), (ii) and (iii), relative to k: thickness over k, bounded partial derivatives of a finite p-basis, and a norm bound on the components of the p-basis expansion are equivalent.'
+    - name: Singularity.Monomialization.ratRank_eq_one_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. The rank: rr(L) = 1 and the corank of L is 0, by Abhyankar inequality.'
+    - name: Singularity.Monomialization.exists_absVal_zpow_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Discreteness: the absolute value of L is discrete of rank one, from the basis of the value group of a subfield of corank 0.'
+    - name: Singularity.Monomialization.isThickValuation_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Thickness: the valuation of L is thick for every finite p-basis, from discreteness and Proposition 16.4.3 (isThickValuation_iff_residueTrdeg_add_one_eq).'
+    - name: Singularity.Monomialization.hasBoundedDerivations_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Thickness in the form of bounded derivations, from Theorem 16.4.2 (isThick_iff_isThickValuation) and a separating transcendence basis.'
     - name: Singularity.Monomialization.exists_pow_eq_of_mem_pSubring
       kind: theorem
       status: proved

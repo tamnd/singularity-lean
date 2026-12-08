@@ -183,6 +183,7 @@ import Singularity.Flows.GroupLaw
 import Singularity.Flows.Leading
 import Singularity.Flows.Thick
 import Singularity.Flows.Bridge
+import Singularity.Flows.Divisorial
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.ArtinSchreierRadius
 import Singularity.Flows.Additive
