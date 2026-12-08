@@ -19,6 +19,7 @@ Proposition 20.2.2(a) and (b) of Volume 10, for the model `Ω = κ((t^ℝ))` wit
 ## Main results
 
 * `Charts.isAlgClosed_model`: Proposition 20.2.2(a).
+* `Charts.absVal_single_neg_log`: Theorem 5.2.5(c), `|t^{-log c}| = c` for every real `c > 0`.
 * `Charts.exists_absVal_eq`: every positive real number is the absolute value of an element of `Ω`.
 * `Charts.residueRingHom`, `Charts.residueRingHom_surjective`, `Charts.residueRingHom_eq_zero_iff`: the residue map from the valuation ring of `Ω` onto `κ`, with kernel the elements of absolute value less than `1`.
 -/
@@ -36,11 +37,15 @@ theorem isAlgClosed_model [IsAlgClosed κ] :
     IsAlgClosed (HahnSeries ℝ κ) ∧ PerfectField (HahnSeries ℝ κ) :=
   ⟨inferInstance, inferInstance⟩
 
-/-- Proposition 20.2.2(b), the value group: every positive real number `x` is the absolute value of an element of `Ω`, namely of `t^{-log x}`. -/
-theorem exists_absVal_eq {x : ℝ≥0} (hx : 0 < x) : ∃ f : HahnSeries ℝ κ, absVal f = x := by
-  refine ⟨HahnSeries.single (-Real.log x) 1, ?_⟩
+/-- **Theorem 5.2.5(c)**, (I2): for every real number `c > 0` the element `t^{-log c}` of `Ω` has absolute value `c`, since `|t^{-log c}| = e^{log c} = c`. -/
+theorem absVal_single_neg_log {c : ℝ≥0} (hc : 0 < c) :
+    absVal (HahnSeries.single (-Real.log c) (1 : κ)) = c := by
   rw [absVal_of_ne_zero (HahnSeries.single_ne_zero one_ne_zero), HahnSeries.order_single one_ne_zero,
-    neg_neg, Real.exp_log (NNReal.coe_pos.2 hx), Real.toNNReal_coe]
+    neg_neg, Real.exp_log (NNReal.coe_pos.2 hc), Real.toNNReal_coe]
+
+/-- Proposition 20.2.2(b), the value group: every positive real number `x` is the absolute value of an element of `Ω`, namely of `t^{-log x}` (Theorem 5.2.5(c), `Charts.absVal_single_neg_log`). -/
+theorem exists_absVal_eq {x : ℝ≥0} (hx : 0 < x) : ∃ f : HahnSeries ℝ κ, absVal f = x :=
+  ⟨_, absVal_single_neg_log hx⟩
 
 /-- An element `f` with `|f| ≤ 1` has residue `0` exactly when `|f| < 1`. -/
 theorem residue_eq_zero_iff {f : HahnSeries ℝ κ} (hf : absVal f ≤ 1) : residue f = 0 ↔ absVal f < 1 :=
