@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Basic.Setting
 import Singularity.Monomialization.Valuation.Extension
 import Singularity.Monomialization.Valuation.Fundamental
-import Singularity.Valuation.InertiaField
+import Singularity.Valuation.DecompositionField
 
 /-!
 # The inertia group of a henselian subfield of the big field
@@ -92,17 +92,6 @@ open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
-/-- Let `O` be the inverse image of the valuation ring of `Ω` under a field map `f : N → Ω`. Then an element `y` of `N` has value less than `1` for the valuation of `O` if and only if `|f(y)| < 1`. -/
-theorem valuation_comap_lt_one_iff {N : Type*} [Field N] (f : N →+* HahnSeries ℝ κ) (y : N) :
-    (absVal.valuationSubring.comap f).valuation y < 1 ↔ absVal (f y) < 1 := by
-  rcases eq_or_ne y 0 with rfl | hy
-  · simp
-  have hfy : f y ≠ 0 := (map_ne_zero f).2 hy
-  rw [← one_lt_inv₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hy)), ← map_inv₀, ← not_le,
-    ValuationSubring.valuation_le_one_iff, ValuationSubring.mem_comap,
-    Valuation.mem_valuationSubring_iff, map_inv₀, map_inv₀, not_le,
-    one_lt_inv₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hfy))]
-
 /-- **Proposition 14.1.4 (H11)**, the step that every automorphism is an isometry on `O_N`. Let `E ⊆ Ω` be henselian and let `N ⊆ Ω` be an algebraic extension of `E`. Then every `E`-automorphism `σ` of `N` maps `O_N` onto `O_N`: `|σ(x)| ≤ 1` if and only if `|x| ≤ 1`. The valuation rings `O_N` and `σ⁻¹(O_N)` of `N` both extend the valuation ring of `E`, and `E` is henselian, so they are equal. -/
 theorem absVal_algEquiv_le_one_iff (E : IntermediateField k (HahnSeries ℝ κ))
     (hE : IsHenselian (absVal.valuationSubring.comap (algebraMap E (HahnSeries ℝ κ))))
@@ -130,7 +119,8 @@ theorem mem_inertiaGroup_iff_absVal (E : IntermediateField k (HahnSeries ℝ κ)
     σ ∈ inertiaGroup E (absVal.valuationSubring.comap (algebraMap N (HahnSeries ℝ κ))) ↔
       ∀ a : N, absVal (a : HahnSeries ℝ κ) ≤ 1 →
         absVal ((σ a : HahnSeries ℝ κ) - (a : HahnSeries ℝ κ)) < 1 := by
-  simp only [mem_inertiaGroup_iff, valuation_comap_lt_one_iff, ValuationSubring.mem_comap,
+  simp only [mem_inertiaGroup_iff, Singularity.valuation_comap_lt_one_iff,
+    ← (Valuation.isEquiv_valuation_valuationSubring absVal).lt_one_iff_lt_one, ValuationSubring.mem_comap,
     Valuation.mem_valuationSubring_iff, map_sub, IntermediateField.algebraMap_apply]
   exact ⟨fun h => h.2, fun h => ⟨absVal_algEquiv_le_one_iff E hE N σ, h⟩⟩
 

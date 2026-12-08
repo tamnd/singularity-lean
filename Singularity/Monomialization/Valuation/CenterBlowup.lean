@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.CenterAlong
+import Singularity.Valuation.DecompositionField
 
 /-!
 # Centres under blowups
@@ -43,29 +44,6 @@ universe u
 
 namespace Singularity.Monomialization
 
-/-! ### Valuation rings under a map of fields -/
-
-section Comap
-
-variable {K L : Type*} [Field K] [Field L]
-
-/-- An element `a` has value `< 1` for a valuation ring `W` if and only if `a = 0` or `a⁻¹ ∉ W`. -/
-theorem valuation_lt_one_iff_inv_notMem (W : ValuationSubring K) (a : K) :
-    W.valuation a < 1 ↔ (a ≠ 0 → a⁻¹ ∉ W) := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp
-  · rw [← W.valuation_le_one_iff, map_inv₀, not_le,
-      one_lt_inv₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ha))]
-    exact ⟨fun h _ => h, fun h => h ha⟩
-
-/-- The value of `a` for the valuation ring `W ∩ K` is `< 1` if and only if the value of `φ a` for `W` is `< 1`. -/
-theorem valuation_comap_lt_one_iff (W : ValuationSubring L) (φ : K →+* L) (a : K) :
-    (W.comap φ).valuation a < 1 ↔ W.valuation (φ a) < 1 := by
-  rw [valuation_lt_one_iff_inv_notMem, valuation_lt_one_iff_inv_notMem, ValuationSubring.mem_comap,
-    map_inv₀, map_ne_zero]
-
-end Comap
-
 /-! ### Part (a) -/
 
 section Scheme
@@ -98,7 +76,7 @@ theorem isCenterAlong_iff_isCenter_comap {V : ValuationSubring Y.functionField} 
     refine ⟨fun s => ?_, fun s hs => ?_⟩
     · rw [ValuationSubring.mem_comap, ← stalkToFunctionFieldAlong_eq f hx]
       exact h1 s
-    · rw [valuation_comap_lt_one_iff, ← stalkToFunctionFieldAlong_eq f hx]
+    · rw [Singularity.valuation_comap_lt_one_iff, ← stalkToFunctionFieldAlong_eq f hx]
       exact h2 s hs
   · rintro ⟨h1, h2⟩
     have hx : f (genericPoint Y) ⤳ x := by
@@ -107,7 +85,7 @@ theorem isCenterAlong_iff_isCenter_comap {V : ValuationSubring Y.functionField} 
     refine ⟨hx, fun s => ?_, fun s hs => ?_⟩
     · rw [stalkToFunctionFieldAlong_eq f hx]
       exact h1 s
-    · rw [stalkToFunctionFieldAlong_eq f hx, ← valuation_comap_lt_one_iff]
+    · rw [stalkToFunctionFieldAlong_eq f hx, ← Singularity.valuation_comap_lt_one_iff]
       exact h2 s hs
 
 /-- Let `f : Y ⟶ X` be a proper dominant morphism of integral schemes, with `X` separated, and let `V` be a valuation ring of the function field of `Y`. If `x` is a centre on `X` of the valuation ring `V ∩ K(X)`, then `V` has exactly one centre `y` on `Y` with `f y = x`. -/
@@ -193,7 +171,7 @@ theorem mem_valuationCenter_iff {V : ValuationSubring K} {A : Subalgebra k K}
 theorem notMem_valuationCenter_iff {V : ValuationSubring K} {A : Subalgebra k K}
     {h : ∀ a : A, (a : K) ∈ V} {b : A} :
     b ∉ valuationCenter V A h ↔ (b : K) ≠ 0 ∧ (b : K)⁻¹ ∈ V := by
-  rw [mem_valuationCenter_iff, valuation_lt_one_iff_inv_notMem, not_imp, not_not]
+  rw [mem_valuationCenter_iff, Singularity.valuation_lt_one_iff_eq_zero_or_inv_notMem, not_or, not_not]
 
 /-- **The local ring at the centre.** If `B ⊆ V`, for instance a chart `A[g_1/g_i, ..., g_m/g_i]` that contains the centre, then the local ring `Singularity.centerLocalRing V B` is the set of the fractions `a / s` with `a, s ∈ B` and `s` outside the centre `m_V ∩ B`: it is the localization of `B` at the centre. -/
 theorem mem_centerLocalRing_iff (V : ValuationSubring K) (B : Subalgebra k K)

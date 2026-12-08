@@ -63,8 +63,9 @@ theorem IsIndependentDefect.one_lt_absVal_sub (h : IsIndependentDefect p F ϑ)
   set b : L := ⟨ϑ, hϑL⟩ - algebraMap F L ⟨c, hc⟩
   have hb0 : b ≠ 0 := fun h0 => one_ne_zero (h1.trans (by
     rw [show ϑ - c = (b : HahnSeries ℝ κ) from rfl, h0, ZeroMemClass.coe_zero, map_zero]))
-  have hlt := (valuation_comap_lt_one_iff L.val.toRingHom
-    ((⟨ϑ, hϑL⟩ - algebraMap F L c') / b)).1 (by
+  have hlt := ((Singularity.valuation_comap_lt_one_iff absVal.valuationSubring L.val.toRingHom
+    ((⟨ϑ, hϑL⟩ - algebraMap F L c') / b)).trans
+      (Valuation.isEquiv_valuation_valuationSubring absVal).lt_one_iff_lt_one.symm).1 (by
       rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hb0))]
       exact hc')
   rw [show L.val.toRingHom ((⟨ϑ, hϑL⟩ - algebraMap F L c') / b) = (ϑ - c') / (ϑ - c) from rfl,

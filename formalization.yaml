@@ -65108,10 +65108,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H4) of the handbook, Krasner''s lemma for beta algebraic: if E is henselian, alpha is separable over E, beta is algebraic over E and |beta - alpha| < |alpha - alpha''| for every E-conjugate alpha'' of alpha other than alpha, then alpha is in E(beta).'
-    - name: Singularity.Monomialization.valuation_comap_lt_one_iff
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for the inverse image O of the valuation ring of Omega under a field map f : N -> Omega, an element y has value less than 1 for O if and only if |f(y)| < 1.'
     - name: Singularity.Monomialization.absVal_algEquiv_le_one_iff
       kind: theorem
       status: proved
@@ -68084,14 +68080,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.2.3(b) of the handbook over Spec k: on a model proper over Spec k, a valuation ring that contains k has exactly one centre. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.valuation_lt_one_iff_inv_notMem
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4 of the handbook: v(a) > 0 if and only if a = 0 or 1/a is not in the valuation ring. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.valuation_comap_lt_one_iff
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.2.4 of the handbook: v(a) > 0 for the restriction of a valuation ring along a map of fields if and only if the image of a has positive value. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.functionFieldMap
       kind: definition
       status: proved
