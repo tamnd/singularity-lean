@@ -61524,10 +61524,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 3.2.10 of the handbook: a separably generated extension (Algebra.IsSeparablyGenerated) is separable (Algebra.IsTranscendentalSeparable). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sum_tmul_pow_eq_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the computation in the proof of (i) if and only if (ii): if a_i = y_i^p in L, then (sum y_i tensor x_i)^p = 1 tensor sum a_i x_i^p in L tensor_k K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.preservesPIndep_iff_isReduced_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the criterion of Mac Lane, (i) if and only if (ii): K / k is separable (Definition 3.2.2) if and only if K tensor_k k^(1/p) is reduced, for any field L over k with L^p in k and k in L^p in the role of k^(1/p). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_iff_isReduced_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, (i) if and only if (ii), with Algebra.IsTranscendentalSeparable for condition (i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_field_algebraMap_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook: the field k^(1/p) exists, as k with the Frobenius algebra structure. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.macLane_tfae
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the criterion of Mac Lane, conditions (i), (iii) and (iv), for a field k with a finite p-basis. Condition (ii) is not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the criterion of Mac Lane, conditions (i), (iii) and (iv), for a field k with a finite p-basis. Condition (ii) is preservesPIndep_iff_isReduced_tensorProduct. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsPIndependent.of_image
       kind: theorem
       status: proved
