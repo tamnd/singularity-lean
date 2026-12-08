@@ -296,6 +296,7 @@ import Singularity.Scheme.BlowupCompositeBlowup
 import Singularity.Scheme.BlowupChartPresentation
 import Singularity.Scheme.BlowupSequenceComposite
 import Singularity.Scheme.SncLogRegular
+import Singularity.Scheme.BlowupStratumChart
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
