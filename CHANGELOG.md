@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.18 - 2026-12-08
+
+Three named inputs are gone: `DescentFromAdjoin`, by Lemma 15.5.2, and `TaylorIdealOnLocus` and `TaylorIdealOnLocusOver`, by Proposition 9.3.5(1). Lemma 15.5.2 rests on the narrower input `RescaledRootDescent` (Proposition 13.3.4(c)). The patching system of a link frame is defined, with (V1) to (V4) proved.
+
+### Added
+
+- Chapter 9: the Taylor ideal sheaf of the step comes straight from Proposition 9.3.5(1) (#1847).
+- Chapter 11: Definition 11.3.1 and Proposition 11.3.2, the patching system G(A) of a link frame, with (V1) to (V4); (V5), part (a) of Statement P, is the named hypothesis `FrameBaseChange`, not proved (#1848).
+- Chapter 15: Lemma 15.5.2, descent from l(a), from Proposition 13.3.4(c), which is the named input `RescaledRootDescent`, not proved yet (#1816).
+- Chapter 20: Theorem 20.4.1, local monomialization ascends along finite Gauss extensions, with facts (G1) and (G2) on Gauss tuples (#1845).
+- Chapter 24: `arc_lift_iff` cites Proposition 24.4.2 (#1846).
+
+### Removed
+
+- The named inputs `DescentFromAdjoin` (#1816), `TaylorIdealOnLocus` and `TaylorIdealOnLocusOver` (#1847).
+
 ## 0.11.17 - 2026-12-08
 
 One more named input is gone: `KrasnerPairExists`, by Theorem 15.4.5, which now rests on the narrower input `FrobeniusBarycentre` (Theorem 15.3.5). Theorem 3.4.4 is proved in full, Step 1 of Theorem 9.1.4 is proved for log charts, and Moh's bound is on the main line.
