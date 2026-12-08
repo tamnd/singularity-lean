@@ -107,11 +107,6 @@ theorem extMono_apply (x : Multiplicative C.ExtMonoid) :
     C.extMono x = C.mono x.toAdd.1 * ∏ l, C.param l ^ x.toAdd.2 l :=
   rfl
 
-/-- The parameters `y_l` lie in the maximal ideal. -/
-theorem param_mem_maximalIdeal (l : Fin C.dim) : C.param l ∈ maximalIdeal R := by
-  rw [C.maximalIdeal_eq]
-  exact Ideal.mem_sup_right (Ideal.subset_span ⟨l, rfl⟩)
-
 /-- The monomial `e^a y^t` lies in the maximal ideal for `(a, t) ≠ 0`. -/
 theorem extMono_mem_maximalIdeal (m : C.ExtMonoid) (hm : m ≠ 0) :
     C.extMono (Multiplicative.ofAdd m) ∈ maximalIdeal R := by

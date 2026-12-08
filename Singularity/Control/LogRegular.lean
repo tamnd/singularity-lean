@@ -27,6 +27,7 @@ Appendix A.3.2 (charts spread out, [Kat94, (7.1), (11.6)]), together with the op
 * `LogChart.mono_dvd`: `e^a ∣ e^b` when `b - a ∈ Q`.
 * `LogChart.radical_eq_of_isInteriorElement`: condition 3 holds for every interior element.
 * `LogChart.le_radical_span_mono`: `P ⊆ √(e^a R)` for every `a ∈ Q`.
+* `LogChart.mono_mem_maximalIdeal`, `LogChart.param_mem_maximalIdeal`: the `e^a`, `a ≠ 0`, and the `y_l` lie in the maximal ideal.
 * `isOpen_logRegularLocus`: the log regular locus is open, given `KatoChartNear`.
 -/
 
@@ -90,6 +91,16 @@ theorem le_radical_span_mono (b : C.monoid) : P ≤ (Ideal.span {C.mono b}).radi
     _ = _ := he
     _ ≤ _ := C.radical_span_le h₀ b
 
+/-- The monomials `e^a`, `a ≠ 0`, lie in the maximal ideal. -/
+theorem mono_mem_maximalIdeal {a : C.monoid} (ha : a ≠ 0) : C.mono a ∈ maximalIdeal R := by
+  rw [C.maximalIdeal_eq]
+  exact Ideal.mem_sup_left (Ideal.subset_span ⟨⟨a, ha⟩, rfl⟩)
+
+/-- The parameters `y_l` lie in the maximal ideal. -/
+theorem param_mem_maximalIdeal (l : Fin C.dim) : C.param l ∈ maximalIdeal R := by
+  rw [C.maximalIdeal_eq]
+  exact Ideal.mem_sup_right (Ideal.subset_span ⟨l, rfl⟩)
+
 end LogChart
 
 variable {W : Scheme.{u}}
@@ -102,7 +113,7 @@ def IsLogRegularAt (π : W.IdealSheafData) (x : W) : Prop :=
 def logRegularLocus (π : W.IdealSheafData) : Set W :=
   {x | IsLogRegularAt π x}
 
-/-- Charts spread out, Appendix A.3.2 of Volume 10 of the handbook ([Kat94, (7.1), (11.6)]; [Niz06, Proposition 2.6]), with the openness of A.3.1(b), as a named hypothesis. Let `W` be a scheme of finite type over an F-finite field of characteristic `p` whose local rings are integrally closed domains, `π ≠ 0` an ideal sheaf on `W`, and `C = (Q, e)` a log chart of the local ring of `W` at `x` for `π`. Then there is an open neighbourhood `V₀` of `x` on which every `e^a`, `a ∈ Q`, is a regular function, with `e^0 = 1` and `e^(a + b) = e^a e^b`. A.3.2 takes the log structure `N` on `V₀` associated with `a ↦ e^a`, and says: if `(V₀, N)` is log regular at `z ∈ V₀`, then the local ring at `z` is log regular for `π` and every boundary section of it has the form `u e^a` with `u` a unit and `a ∈ Q`. The set of such `z` contains `x`, and by the openness of the log regular locus of `N` (A.3.1(b)) it contains an open neighbourhood `V` of `x`. This is the statement here: every `z ∈ V` is log regular for `π`, and every nonzero `g` in the local ring at `z` with `π_z ⊆ √(g)` is `u e^a`. It is not proved here. -/
+/-- Charts spread out, Appendix A.3.2 of Volume 10 of the handbook ([Kat94, (7.1), (11.6)]; [Niz06, Proposition 2.6]), with the openness of A.3.1(b), as a named hypothesis. Let `W` be a scheme of finite type over an F-finite field of characteristic `p` whose local rings are integrally closed domains, `π ≠ 0` an ideal sheaf on `W`, and `C = (Q, e)` a log chart of the local ring of `W` at `x` for `π`. Then there is an open neighbourhood `V₀` of `x` on which every `e^a`, `a ∈ Q`, is a regular function, with `e^0 = 1` and `e^(a + b) = e^a e^b`. A.3.2 takes the log structure `N` on `V₀` associated with `a ↦ e^a`, and says: if `(V₀, N)` is log regular at `z ∈ V₀`, then the local ring at `z` is log regular for `π` and every boundary section of it has the form `u e^a` with `u` a unit and `a ∈ Q`. The set of such `z` contains `x`, and by the openness of the log regular locus of `N` (A.3.1(b)) it contains an open neighbourhood `V` of `x`. This is the statement here: every `z ∈ V` is log regular for `π`, and every nonzero `g` in the local ring at `z` with `π_z ⊆ √(g)` is `u e^a`. The book cites it (Appendix A.3.2, [Kat94, (7.1), (11.6)], [Niz06, Proposition 2.6]) and does not prove it, so it is not proved here. -/
 def KatoChartNear (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
   ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
