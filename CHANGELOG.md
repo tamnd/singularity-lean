@@ -4,6 +4,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.22 - 2026-12-08
+
+Fpqc descent of separated and proper morphisms (Appendix A.6.2) is proved, and the hypothesis is gone from the field reduction chain. Section 7.1 is complete. Theorem 12.3.1 takes the hypothesis in the form of the book, global property (R) of the trivial frames of the given pair, and Proposition 17.2.2 removes the last named input of Theorem 17.2.3.
+
+### Added
+
+- Chapter 1: Moh's bound for power series, Proposition 1.4.6 (#1912).
+- Chapter 5: the ring K{τ} of Definition 5.4.1 and the additive power series of Definition 5.4.3 (#1903).
+- Chapter 7: Proposition 7.1.5(2), (3), (5), the centre criterion (#1897); Proposition 7.1.6(3) for ideal sheaves (#1905); Proposition 7.1.4(2) with the point trivial on k (#1915); Proposition 7.1.3(3) in full and Proposition 7.3.4(1) (#1916); Definition 7.3.1, pairs and models, with Theorem 7.3.5(3) for a model (#1917).
+- Chapter 12: Theorem 12.3.1(3) and Steps 2 to 4 through Proposition 9.1.2(c) (#1902).
+- Chapter 13: monomialization with charts satisfying a property through Lemma 13.2.5 and Proposition 13.2.4 (#1899); Lemma 13.3.3(a), the differentials are free on the dz (#1900); Lemma 13.3.6, log-dual derivations (#1910); Steps 1, 4, 5 and 6 of Proposition 13.3.4(b) (#1911).
+- Chapter 14: Lemma 14.2.2, terminal pairs have positive corank (#1914).
+- Chapter 17: Proposition 17.2.2, a zero distance gives a terminal pair (#1898); Theorem 17.1.6 with the explicit constant B_i of the book and Lemma 17.1.5 in the form of the book (#1908).
+- Chapter 20: Theorem 20.4.1 with property (P) (#1904) and property (P) in Proposition 20.4.4 (#1906).
+- Appendix A: A.6.2, fpqc descent of separated and proper morphisms, and Step 1 of Proposition 23.3.5 (#1901).
+
+### Changed
+
+- Theorem 12.3.1 takes the hypothesis of the book, `HasGlobalRTrivialFrames`, and the form over all trivial frames of bounded dimension is derived from it (#1913).
+- The field reduction chain of Chapter 23 uses the proved A.6.2 (#1907).
+- 16 more unused modules of `Singularity/Invariant` move to `Archive` (#1909).
+
+### Removed
+
+- The named inputs `TerminalPairOfZeroDistance` (#1898) and `FpqcDescentSeparated` (#1901, #1907).
+
 ## 0.11.21 - 2026-12-08
 
 Statement P(a) now says what the book means: control on a cube frame survives base change to a larger cube frame, and (V5) of Proposition 11.3.2 follows from it. Definition 4.5.2, Propositions 7.1.3(4) and 7.1.4 are complete, and Theorem 12.3.1 takes one inputs structure.
