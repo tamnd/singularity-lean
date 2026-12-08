@@ -19,7 +19,7 @@ This file states and proves Proposition 7.5.4(1) and (2) of Volume 10. Let `σ �
 * The lattice is `N = ℤ^r` with dual `M = ℤ^r`, as in `Singularity.Statements.Toric`. The book allows any lattice of rank `r`; it is isomorphic to `ℤ^r`.
 * The value `|f|_w` of a point `w` of `X^beth` at `f ∈ A` is the value of its seminorm at the germ of `f` at its centre (`Singularity.BethPoint.sectionValue`), through `Γ(U_σ, ⊤) = A`.
 * The retraction `r_σ` of (2) is `j ∘ n`, so the statement asserts the continuous map `w ↦ n(w)` to `P_σ` and its properties.
-* Proposition 7.5.4(3) is not stated: it is about the toric variety `X_Σ` of a fan `Σ` and the toric morphism `X_Σ ⟶ U_σ`, which are not defined in the package.
+* Proposition 7.5.4(3), about the toric morphism `X_Σ ⟶ U_σ` of a regular fan `Σ` with support `σ`, is stated in `Singularity/Link/ToricResolution.lean` (`Singularity.ToricResolution`).
 
 ## Main definitions
 
@@ -173,7 +173,7 @@ theorem toricNorm_zero (n : Fin r → ℝ) : toricNorm n (0 : toricRing k σ) = 
 theorem toricNorm_single (n : Fin r → ℝ) (m : monoid σ) {c : k} (hc : c ≠ 0) :
     toricNorm n (AddMonoidAlgebra.single m c : toricRing k σ) = Real.exp (-weight n m) := by
   have hs : (AddMonoidAlgebra.single m c : toricRing k σ).coeff.support = {m} := by
-    rw [AddMonoidAlgebra.coeff_single, Finsupp.support_single_ne_zero _ hc]
+    rw [AddMonoidAlgebra.coeff_single, Finsupp.support_single _ hc]
   refine toricNorm_eq_of_min n (by rw [hs]; exact Finset.mem_singleton_self m) fun m' hm' => ?_
   rw [hs, Finset.mem_singleton] at hm'
   rw [hm']
