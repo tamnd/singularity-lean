@@ -1751,6 +1751,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the value group of the corank one point is G, the sum of the groups (1/l_m)Z.'
+    - name: Singularity.CorankOne.exists_int_add_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: for p prime to every l_m, every element of G is an integer plus an element of pG.'
+    - name: Singularity.CorankOne.natCast_mul_ne_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: for p prime to every l_m, 1 is not in pG.'
+    - name: Singularity.CorankOne.finrank_modN_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a group embedded in the reals with image G has G/pG of dimension 1 over F_p.'
+    - name: Singularity.CorankOne.pointValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the valuation of the corank one point, the absolute value of the Hahn field restricted to k(x)(y).'
+    - name: Singularity.CorankOne.neg_log_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: minus the logarithm of the valuation of a nonzero element is its order.'
+    - name: Singularity.CorankOne.frobeniusValueNumber_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the Frobenius number e prime of the corank one point is 1.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
