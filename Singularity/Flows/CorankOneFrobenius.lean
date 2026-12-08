@@ -2,20 +2,25 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.HahnModel
 import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.Known.FrobeniusDefect
 import Singularity.Monomialization.Valuation.AbhyankarLocal
+import Singularity.Scheme.Dimension
 
 /-!
-# The Frobenius number of the corank one point
+# The Frobenius number and defect of the corank one point
 
-This file proves `e'(v) = 1` of Example 19.2.8 of Volume 10 for the corank one point of `Singularity.Flows.CorankOne`.
+This file proves `e'(v) = 1` and `δ(v) = 1` of Example 19.2.8 of Volume 10 for the corank one point of `Singularity.Flows.CorankOne`.
 
 Let `k` have characteristic `p`, let `ℓ_0 < ℓ_1 < ⋯` be primes different from `p`, and let `G = ∑_m (1/ℓ_m)ℤ`. The value group of the corank one point `v` of `K = k(x)(y)` is `G` (`Singularity.CorankOne.values_eq`). The number `e'(v)` is the dimension of `G/pG` over `𝔽_p`. Write `1 = a ℓ_m + b p`. Then `1/ℓ_m = a + p (b/ℓ_m)`, so every element of `G` is an integer modulo `pG`, and `G/pG` is spanned by the class of `1`. Every element of `G` is `n/d` with `d` prime to `p`, so `1 ∉ pG`, and the class of `1` is not zero. Hence `e'(v) = 1`.
+
+An element of `K` of valuation at most `1` has residue in `k`, since its leading coefficient lies in `k` (`Singularity.CorankOne.leadingCoeff_ev_mem`). So the residue field `κ_v` is `k`, and `pdeg κ_v = pdeg k`. Since `trdeg_k K = 2`, the Frobenius defect is `δ(v) = 2 + pdeg k - 1 - pdeg k = 1`.
 
 ## Main definitions
 
 * `Singularity.CorankOne.pointValuation`: the valuation `|·|` of `Ω` restricted to `K`.
+* `Singularity.CorankOne.constHom`: the constants `k` in the valuation ring `V` of `v`.
 
 ## Main results
 
@@ -23,6 +28,10 @@ Let `k` have characteristic `p`, let `ℓ_0 < ℓ_1 < ⋯` be primes different f
 * `Singularity.CorankOne.natCast_mul_ne_one`: `1 ∉ pG`.
 * `Singularity.CorankOne.finrank_modN_eq_one`: a group embedded in `ℝ` with image `G` has `dim_{𝔽_p} Γ/pΓ = 1`.
 * `Singularity.CorankOne.frobeniusValueNumber_eq_one`: Example 19.2.8, `e'(v) = 1`.
+* `Singularity.CorankOne.bijective_residue_constHom`: the residue field of `v` is `k`.
+* `Singularity.CorankOne.pDegree_residueField`: `pdeg κ_v = pdeg k`.
+* `Singularity.CorankOne.trdeg_ratFunc_ratFunc`: `trdeg_k k(x)(y) = 2`.
+* `Singularity.CorankOne.frobeniusDefect_eq_one`: Example 19.2.8, `δ(v) = 1`.
 -/
 
 open Polynomial HahnSeries
@@ -184,6 +193,108 @@ theorem frobeniusValueNumber_eq_one :
       exact ⟨g, hg, by rw [← neg_log_valuation hℓ hprime hg]; exact congrArg (fun z : ℝ≥0 => -Real.log z) hgu⟩
 
 end Valuation
+
+section Defect
+
+variable {κ : Type*} [Field κ] {k : Type*} [Field k] [Algebra k κ] {ℓ : ℕ → ℕ}
+  (hℓ : StrictMono ℓ) (hprime : ∀ m, (ℓ m).Prime)
+
+/-- A constant `a ∈ k` of `K` is the constant series `a` of `Ω`. -/
+theorem ev_const (a : k) :
+    RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
+      (fun _ hP => eval₂_ne_zero hℓ hprime hP)
+      (algebraMap (RatFunc k) _ (algebraMap k (RatFunc k) a)) = HahnSeries.C (algebraMap k κ a) := by
+  rw [RatFuncTranslation.ev_algebraMap_self, embed_algebraMap, HahnSeries.C_apply]
+
+variable (κ k) in
+/-- The constants `k → V` of the valuation ring `V` of `v`. -/
+noncomputable def constHom : k →+* (pointValuation κ k hℓ hprime).valuationSubring :=
+  ((algebraMap (RatFunc k) (RatFunc (RatFunc k))).comp (algebraMap k (RatFunc k))).codRestrict
+    _ fun a => (congrArg absVal (ev_const hℓ hprime a)).trans_le (absVal_C_le_one _)
+
+/-- Example 19.2.8, `κ_v ⊆ k`: an element `g` of `K` with `v(g) ≤ 1` has residue in `k`. -/
+theorem residue_ev_mem {g : RatFunc (RatFunc k)} (hg : pointValuation κ k hℓ hprime g ≤ 1) :
+    residue (RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
+      (fun _ hP => eval₂_ne_zero hℓ hprime hP) g) ∈ (algebraMap k κ).fieldRange := by
+  set f := RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
+    (fun _ hP => eval₂_ne_zero hℓ hprime hP) g
+  rcases hg.lt_or_eq with h | h
+  · rw [(residue_eq_zero_iff (f := f) hg).2 h]
+    exact Subfield.zero_mem _
+  have hg0 : g ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at h
+    exact zero_ne_one h
+  have hf0 : f ≠ 0 := (_root_.map_ne_zero _).2 hg0
+  have hord : f.order = 0 := by
+    have h1 : absVal f = absVal (1 : HahnSeries ℝ κ) := by rw [map_one]; exact h
+    rw [absVal_eq_iff, ← order_eq_orderTop_of_ne_zero hf0, orderTop_one] at h1
+    exact_mod_cast h1
+  have h2 : f.leadingCoeff ∈ (algebraMap k κ).fieldRange := leadingCoeff_ev_mem (κ := κ) hℓ hprime hg0
+  rw [leadingCoeff_eq, hord] at h2
+  exact h2
+
+/-- Example 19.2.8, `κ_v = k`: the constants map `k` onto the residue field of `v`. -/
+theorem bijective_residue_constHom :
+    Function.Bijective ((IsLocalRing.residue _).comp (constHom κ k hℓ hprime)) := by
+  refine ⟨RingHom.injective _, fun r => ?_⟩
+  obtain ⟨g, rfl⟩ := IsLocalRing.residue_surjective r
+  obtain ⟨a, ha⟩ := residue_ev_mem hℓ hprime g.2
+  refine ⟨a, ?_⟩
+  rw [RingHom.comp_apply, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
+    ValuationSubring.valuation_lt_one_iff,
+    ← (Valuation.isEquiv_valuation_valuationSubring _).lt_one_iff_lt_one]
+  change absVal (RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
+      (fun _ hP => eval₂_ne_zero hℓ hprime hP)
+      (algebraMap (RatFunc k) _ (algebraMap k (RatFunc k) a) - (g : RatFunc (RatFunc k)))) < 1
+  rw [map_sub, ev_const hℓ hprime]
+  have hle : absVal (HahnSeries.C (algebraMap k κ a) - RatFuncTranslation.ev (embed (k := k) κ)
+      (tail κ (expo_strictMono hℓ hprime) 0) (fun _ hP => eval₂_ne_zero hℓ hprime hP) g) ≤ 1 :=
+    (Valuation.map_sub _ _ _).trans (max_le (absVal_C_le_one _) g.2)
+  refine (residue_eq_zero_iff hle).1 ?_
+  show (HahnSeries.C (algebraMap k κ a) - _).coeff 0 = 0
+  rw [HahnSeries.coeff_sub, HahnSeries.C_apply, HahnSeries.coeff_single_same, ha]
+  exact sub_self _
+
+variable {p : ℕ} [Fact p.Prime] [CharP k p]
+
+/-- Example 19.2.8: `pdeg κ_v = pdeg k`, since the residue field of `v` is `k`. -/
+theorem pDegree_residueField :
+    pDegree (IsLocalRing.ResidueField (pointValuation κ k hℓ hprime).valuationSubring) p =
+      pDegree k p := by
+  let := ((IsLocalRing.residue _).comp (constHom κ k hℓ hprime)).toAlgebra
+  have hb := bijective_residue_constHom (κ := κ) (k := k) hℓ hprime
+  have : CharP (IsLocalRing.ResidueField (pointValuation κ k hℓ hprime).valuationSubring) p :=
+    charP_of_injective_algebraMap hb.1 p
+  have : FiniteDimensional k
+      (IsLocalRing.ResidueField (pointValuation κ k hℓ hprime).valuationSubring) :=
+    Module.Finite.equiv (LinearEquiv.ofBijective (Algebra.linearMap k _) hb)
+  exact pDegree_eq_of_finite
+
+variable (k) in
+/-- `trdeg_k k(x)(y) = 2`. -/
+theorem trdeg_ratFunc_ratFunc : Algebra.trdeg k (RatFunc (RatFunc k)) = 2 := by
+  have : FaithfulSMul k (RatFunc k) :=
+    (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap k _).injective
+  have : FaithfulSMul (RatFunc k) (RatFunc (RatFunc k)) :=
+    (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap (RatFunc k) (RatFunc (RatFunc k))).injective
+  rw [← trdeg_add_eq k (RatFunc k) (A := RatFunc (RatFunc k)),
+    trdeg_eq_of_isFractionRing k k[X] (RatFunc k),
+    trdeg_eq_of_isFractionRing (RatFunc k) (RatFunc k)[X] (RatFunc (RatFunc k)),
+    Polynomial.trdeg_of_isDomain, Polynomial.trdeg_of_isDomain, one_add_one_eq_two]
+
+variable [IsAlgClosed κ] (hchar : ∀ m, (ℓ m : k) ≠ 0)
+include hchar
+
+/-- Example 19.2.8, `δ(v) = 1`: `δ(v) = trdeg_k K + pdeg k - e'(v) - pdeg κ_v = 2 + pdeg k - 1 - pdeg k`. -/
+theorem frobeniusDefect_eq_one :
+    frobeniusDefect p k (pointValuation κ k hℓ hprime).valuationSubring = 1 := by
+  rw [frobeniusDefect, frobeniusValueNumber_eq_one (κ := κ) hℓ hprime hchar,
+    trdeg_ratFunc_ratFunc, pDegree_residueField (κ := κ) (k := k) hℓ hprime, Cardinal.toNat_ofNat]
+  push_cast
+  ring
+
+end Defect
 
 end CorankOne
 
