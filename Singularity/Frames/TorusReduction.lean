@@ -207,7 +207,10 @@ noncomputable def gradedSeminorm (hv : ∀ f, v f ≤ 1) {Λ : Type*} [AddCommMo
     rw [decompose_add, DirectSum.add_apply, AddMemClass.coe_add]
     exact (map_add_le_add v _ _).trans (add_le_add (le_gradedValue hv f i) (le_gradedValue hv g i))
   neg' f := by
-    simp only [gradedValue, decompose_neg, DFinsupp.neg_apply, NegMemClass.coe_neg, map_neg_eq_map]
+    simp only [gradedValue, decompose_neg]
+    congr 1
+    funext i
+    exact map_neg_eq_map v (decompose 𝒜 f i : R)
   map_one' := by rw [gradedValue_of_mem hv SetLike.GradedOne.one_mem, map_one]
   map_mul' := gradedValue_mul hv o ho
 
@@ -223,7 +226,7 @@ theorem seminormIdeal_gradedSeminorm (hv : ∀ f, v f ≤ 1) {Λ : Type*} [AddCo
     rw [← hi]
     exact le_seminormIdeal hv (hI f hf i)
   · exact (le_gradedValue_self (𝒜 := 𝒜) hv f).trans
-      (le_seminormIdeal (gradedValue_le_one (𝒜 := 𝒜) hv) hf)
+      (le_seminormIdeal (v := gradedSeminorm hv o ho) (gradedValue_le_one (𝒜 := 𝒜) hv) hf)
 
 end GradedValue
 
@@ -239,9 +242,9 @@ theorem isValuative_ofSeminorm (h : ∀ f, v f = 0 → f = 0) : (ofSeminorm hU v
   have : IsLocalization.AtPrime (X.presheaf.stalk (hU.fromSpec (centrePoint v hv)))
       (centreIdeal v hv) :=
     hU.isLocalization_stalk' _ (fromSpec_centrePoint_mem hU v hv)
+  show ∀ y : X.presheaf.stalk (hU.fromSpec (centrePoint v hv)), extendAtCentre v hv _ y = 0 → y = 0
   intro y hy
-  obtain ⟨a, s, rfl⟩ := IsLocalization.mk'_surjective (centreIdeal v hv).primeCompl
-    (S := X.presheaf.stalk (hU.fromSpec (centrePoint v hv))) y
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (centreIdeal v hv).primeCompl y
   have ha : v a = 0 :=
     (extendAtCentre_eq v hv _ (IsLocalization.mk'_spec _ a s)).symm.trans hy
   rw [h a ha, IsLocalization.mk'_zero]
@@ -341,29 +344,39 @@ theorem decompose_mem_of_isGradedBy {S : AddSubgroup Γ(A.X, A.stableOpen x)}
 
 end Grading
 
+/-- The lexicographic order on the weights `ℤ^r`, through `Lex (Fin r →₀ ℤ)`. -/
+noncomputable def weightLex (r : ℕ) : (Fin r → ℤ) ≃+ Lex (Fin r →₀ ℤ) :=
+  (Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin r)).symm.toAddEquiv.trans (toLexAddEquiv _)
+
+/-- The seminorm `f ↦ |f|_w` on the sections over `U_x`, for the centre `x` of `w`. -/
+noncomputable def sectionSeminorm (w : BethPoint A.X) :
+    MulRingSeminorm Γ(A.X, A.stableOpen w.centre) :=
+  comapSeminorm w.seminorm (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre)).hom
+
+variable {A} in
+theorem sectionSeminorm_le_one (w : BethPoint A.X) (f : Γ(A.X, A.stableOpen w.centre)) :
+    A.sectionSeminorm w f ≤ 1 :=
+  w.le_one _
+
 /-- The seminorm `|f|_{w^T} = max_ℓ |f_ℓ|_w` of Lemma 8.4.4 on the sections over `U_x`, for the
 centre `x` of `w`. The weights `ℤ^r` are ordered lexicographically. -/
 noncomputable def torusSeminorm (w : BethPoint A.X) :
     MulRingSeminorm Γ(A.X, A.stableOpen w.centre) :=
-  let e := (Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin A.rank)).symm.toAddEquiv.trans
-    (toLexAddEquiv _)
-  gradedSeminorm (𝒜 := A.sectionWeight w.centre)
-    (v := comapSeminorm w.seminorm (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre)).hom)
-    (fun _ => w.le_one _) e.toAddMonoidHom e.injective
+  gradedSeminorm (𝒜 := A.sectionWeight w.centre) (sectionSeminorm_le_one w)
+    (weightLex A.rank).toAddMonoidHom (weightLex A.rank).injective
 
 variable {A}
 
 /-- `|f|_{w^T} = max_ℓ |f_ℓ|_w`. -/
 theorem torusSeminorm_apply (w : BethPoint A.X) (f : Γ(A.X, A.stableOpen w.centre)) :
-    A.torusSeminorm w f = gradedValue (A.sectionWeight w.centre)
-      (comapSeminorm w.seminorm (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre)).hom) f :=
+    A.torusSeminorm w f = gradedValue (A.sectionWeight w.centre) (A.sectionSeminorm w) f :=
   rfl
 
 /-- Lemma 8.4.4(1): `w^T` is bounded by `1`. -/
 theorem torusSeminorm_le_one (w : BethPoint A.X) (f : Γ(A.X, A.stableOpen w.centre)) :
     A.torusSeminorm w f ≤ 1 := by
   rw [torusSeminorm_apply]
-  exact gradedValue_le_one (fun _ => w.le_one _) f
+  exact gradedValue_le_one (sectionSeminorm_le_one w) f
 
 /-- `w^T` agrees with `w` on homogeneous sections. -/
 theorem torusSeminorm_of_mem (w : BethPoint A.X) {f : Γ(A.X, A.stableOpen w.centre)}
@@ -371,14 +384,14 @@ theorem torusSeminorm_of_mem (w : BethPoint A.X) {f : Γ(A.X, A.stableOpen w.cen
     A.torusSeminorm w f =
       w.seminorm (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre) f) := by
   rw [torusSeminorm_apply]
-  exact gradedValue_of_mem (fun _ => w.le_one _) hf
+  exact gradedValue_of_mem (sectionSeminorm_le_one w) hf
 
 /-- Lemma 8.4.4(1): `w^T` is a norm when `w` is valuative. -/
 theorem eq_zero_of_torusSeminorm_eq_zero {w : BethPoint A.X} (hw : w.IsValuative)
     {f : Γ(A.X, A.stableOpen w.centre)} (hf : A.torusSeminorm w f = 0) : f = 0 := by
   rw [torusSeminorm_apply] at hf
   have h : w.seminorm (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre) f) = 0 :=
-    le_antisymm ((le_gradedValue_self (fun _ => w.le_one _) f).trans hf.le) (apply_nonneg _ _)
+    le_antisymm ((le_gradedValue_self (sectionSeminorm_le_one w) f).trans hf.le) (apply_nonneg _ _)
   exact germ_injective_of_isIntegral A.X w.centre (A.mem_stableOpen w.centre)
     ((hw _ h).trans (map_zero _).symm)
 
@@ -397,10 +410,9 @@ theorem idealNorm_torusPoint (w : BethPoint A.X) {J : A.X.IdealSheafData} (hJ : 
     stalkIdeal_eq_map_germ J (A.stableOpen w.centre) (A.mem_stableOpen w.centre)]
   refine (seminormIdeal_map_eq (torusPoint w).le_one
     (BethPoint.ofSeminorm_germ (A.stableOpen w.centre).2 (A.torusSeminorm w) _ hc) _).trans
-    (Eq.trans ?_ (seminormIdeal_map_eq (v := comapSeminorm w.seminorm
-      (A.X.presheaf.germ _ w.centre (A.mem_stableOpen w.centre)).hom) w.le_one (fun _ => rfl) _).symm)
-  exact seminormIdeal_gradedSeminorm (𝒜 := A.sectionWeight w.centre) _ _ _
-    fun f hf ℓ => A.decompose_mem_of_isGradedBy w.centre (hJ w.centre) hf ℓ
+    (Eq.trans ?_ (seminormIdeal_map_eq (v := A.sectionSeminorm w) w.le_one (fun _ => rfl) _).symm)
+  exact seminormIdeal_gradedSeminorm (𝒜 := A.sectionWeight w.centre) (sectionSeminorm_le_one w)
+    (weightLex A.rank).toAddMonoidHom (weightLex A.rank).injective fun f hf ℓ => A.decompose_mem_of_isGradedBy w.centre (hJ w.centre) hf ℓ
 
 /-- Lemma 8.4.4(3): the point `w^T` of the link. Its boundary norm is `|π|_{w^T} = |π|_w = e⁻¹`,
 since `π` is invariant. -/
