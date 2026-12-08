@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.53 - 2026-12-09
+
+This release proves Proposition 23.3.5 from the genus one facts cited in Appendix A, adds the computations of Example 16.5.5 and the bound n(Z) ≤ n(A) for closure frames, and removes the bare `import Mathlib` from every file but one.
+
+### Added
+- Example 16.5.5, the ramified Artin-Schreier example of the outside case, computations of steps 2 and 5 to 9 (`eval_eq_mul_sub_inv`, `absVal_sub_inv_artinSchreierExample`, `OneVariable/OutsideArtinSchreier.lean`) (#2184).
+- Proposition 23.3.5: W(s) ⊔ W(a₀) has no model over an F-finite separably placed subfield (`InfLaurent.not_descends_ellipticPair`, `exists_weierstrassModels_of_isPullback`, `AllFields/NoDescentSteps.lean`), from the cited A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f) (#2185).
+- Proposition 11.2.3(2) for closure frames, n(Z) ≤ n(A) (`LinkFrame.ClosureFrame.n_le`, `Frames/ClosureFrame.lean`); m(Z) ≤ m(A) stays open (#2186).
+
+### Changed
+- Every file except `Algebra/CompletionCores.lean` imports the Mathlib modules it uses instead of `import Mathlib` (#2174).
+
+### Fixed
+- `Link/Divisorial.lean` names `IsLocalRing.maximalIdeal` in full, so it builds when its imports reach all of Mathlib (#2187).
+
 ## 0.11.52 - 2026-12-09
 
 This release proves Proposition 13.5.1, the first claims of Proposition 19.3.2, the computations of Example 16.5.4, and the level 0 part of Worked example 20.4.6.
