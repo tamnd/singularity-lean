@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.33 - 2026-12-08
+
+Theorem 22.1.1 in dimension two and Theorem 22.1.3 in dimensions two and three are stated in Lean, each with exactly the statements still open in its dimension as hypotheses. Theorem 16.3.2 and Corollary 16.3.3 are proved, so Proposition 16.6.3 no longer needs the count as a hypothesis, and Definitions 16.5.3(d) and 16.6.2(b) to (d) are in Lean. Forty-four unused declarations are removed.
+
+### Added
+
+- Chapter 13: Lemma 13.3.5(b), Hensel down (#2042).
+- Chapter 16: Theorem 16.3.2 and Corollary 16.3.3, the q-adic count (#2043); Definition 16.6.2(b) to (d), the exchanged field, the exchange polynomial and the exchange point (#2046); Definition 16.5.3(d) and the residual count after it (#2047).
+- Chapter 19: Example 19.2.8, the Frobenius number of the corank one point is 1 (#2041).
+- Chapter 22: Theorem 22.1.1 in dimension two and Theorem 22.1.3 in dimensions two and three, from the statements still open there (#2040).
+
+### Changed
+
+- Proposition 16.6.3 is proved without the count hypothesis (#2043).
+- Proposition 17.2.12 records that theta_0 is the Hensel root of G_0 near theta and is separable over k(W) (#2044).
+
+### Removed
+
+- Forty-four unused declarations in the main line; the two theorems that repeat Mathlib lemmas are now proved by them (#2045).
+
 ## 0.11.32 - 2026-12-08
 
 Proposition 22.3.4, LM_2 over perfect fields, is complete modulo Theorem 13.3.7 and the cited inputs, and Corollary 22.3.5 gives Statements O and X in transcendence degree one. Corollary 17.2.14 proves Statement T in transcendence degree at most three, so Corollary 17.4.2 and Theorem 17.5.1 at n = 3 need only Statements O and X in transcendence degree two. Section 13.4 is complete apart from the cited 13.4.3 and Theorem 13.3.7.
