@@ -64500,6 +64500,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance). The second sentence of the Proposition, for abstract fields (Step 9), is not formalized here.'
+    - name: Singularity.Monomialization.resolvingChartsExist_of_trdeg_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): RC(l, U, psi) for every state (l, U) with trdeg_k l = 1 and every nonzero psi in l[Y], from Proposition 22.3.4 (lmInDim_two) and Proposition 17.3.4.'
+    - name: Singularity.Monomialization.statementOIn_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement O in transcendence degree one in Omega, from Proposition 22.3.4 and Corollary 17.3.5(a) with d = 1.'
+    - name: Singularity.Monomialization.statementXIn_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement X in transcendence degree one in Omega, from Proposition 22.3.4 and Corollary 17.3.5(b) with d = 1.'
+    - name: Singularity.Monomialization.statementO_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement O in transcendence degree one over a perfect field k, for every big field of constants, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance) for each of them.'
+    - name: Singularity.Monomialization.statementX_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement X in transcendence degree one over a perfect field k, for every big field of constants, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance) for each of them.'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
