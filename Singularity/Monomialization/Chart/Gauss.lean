@@ -194,13 +194,16 @@ theorem adjoinOne_inv (F : IntermediateField k (HahnSeries ℝ κ)) (a : HahnSer
         inv_mem (IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩))))
   exact le_antisymm (h a) (by simpa using h a⁻¹)
 
+/-- The field `F(a)` over `k` is the field `F(a)` over `F`, read over `k`. -/
+theorem adjoinOne_eq_restrictScalars (F : IntermediateField k (HahnSeries ℝ κ))
+    (a : HahnSeries ℝ κ) : adjoinOne F a = (IntermediateField.adjoin F {a}).restrictScalars k := by
+  rw [IntermediateField.restrictScalars_adjoin]
+  simp [adjoinOne, adjoinTuple, Set.range_const]
+
 /-- Every element of `F(a)` is a quotient `P(a) / Q(a)` of polynomials over `F`. -/
 theorem exists_eq_div_of_mem_adjoinOne {f : HahnSeries ℝ κ} (hf : f ∈ adjoinOne F a) :
     ∃ p q : F[X], f = aeval a p / aeval a q := by
-  have h : adjoinOne F a = (IntermediateField.adjoin F {a}).restrictScalars k := by
-    rw [IntermediateField.restrictScalars_adjoin]
-    simp [adjoinOne, adjoinTuple, Set.range_const]
-  rw [h] at hf
+  rw [adjoinOne_eq_restrictScalars] at hf
   exact (IntermediateField.mem_adjoin_simple_iff F f).1 hf
 
 /-- `(g a^i) / (h a^j) = (g / h) a^{i - j}` for `g, h ∈ F` and `a ≠ 0`. -/
