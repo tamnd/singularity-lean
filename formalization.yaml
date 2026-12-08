@@ -1811,6 +1811,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Steps 2 and 3, and Proposition 20.2.4(c): an embedding sigma of a subfield F of the model, which need not fix k, with |P^sigma(a prime)| equal to the Gauss norm of P for every polynomial P over F, extends to an isometric embedding of F(a) sending a to a prime, for a Gauss tuple a of positive radii over F.'
+    - name: Singularity.Charts.cardinalMk_eq_of_isTranscendenceBasis
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 2: a transcendence basis of kappa over a field of smaller cardinality has the cardinality of kappa, when kappa is uncountable.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_residueBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 2, the residue field: when trdeg_k kappa exceeds aleph_0 and #k, an isometric embedding sigma of a subfield F with #F at most #k + aleph_0, which need not fix k, extends isometrically to F(omega), for a transcendence basis omega of kappa over the residues of F, sending omega to a transcendence basis of kappa over the residues of sigma(F).'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
