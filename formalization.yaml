@@ -65236,6 +65236,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook: for k perfect, the big field algebraically closed and K a finitely generated subfield of corank 0, there is a finitely generated trivially valued subfield κ₀ = k(W, θ) of K^h with the residue field of K.'
+    - name: Singularity.Monomialization.IsNormalForm
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2 of the handbook, the normal form of a subfield K of corank 0: (a) x_1, ..., x_r in K with orders a basis of the value group of K, and (b) a finitely generated trivially valued κ₀ in K^h with the residue field of K.'
+    - name: Singularity.Monomialization.exists_isNormalForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) and (b) of the handbook: for k perfect and the big field algebraically closed, a finitely generated subfield of corank 0 has a normal form.'
     - name: Singularity.Monomialization.mem_adjoin_insert_iff
       kind: theorem
       status: proved
@@ -65324,10 +65332,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, from Proposition 13.3.2 (H1) of the handbook: for the big field algebraically closed, the henselization of K has the value group of K.'
-    - name: Singularity.Monomialization.exists_henselizationIn_gaussTower_eq
+    - name: Singularity.Monomialization.IsNormalForm.gaussTower_le_henselizationIn
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for k perfect, the big field algebraically closed and K a function field of corank 0, K_0 = κ₀(x_1, ..., x_r) of Proposition 13.4.2 has K_0^h = K^h.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(d) of the handbook: for a normal form κ₀, x_1, ..., x_r of K, the field K_0 = κ₀(x_1, ..., x_r) lies in K^h.'
+    - name: Singularity.Monomialization.IsNormalForm.valueGroup_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(d) of the handbook: for the big field algebraically closed and a normal form of K, K_0 has the value group of K.'
+    - name: Singularity.Monomialization.IsNormalForm.residueField_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(d) of the handbook: for the big field algebraically closed and a normal form of K, K_0 has the residue field of K.'
+    - name: Singularity.Monomialization.IsNormalForm.isAlgebraic_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Corollary 13.4.4 of the handbook: for a normal form of a finitely generated K of corank 0, every element of K^h is algebraic over each field between K_0 and K^h, since K_0 has r + s(K) elements algebraically independent over k.'
+    - name: Singularity.Monomialization.IsNormalForm.henselizationIn_gaussTower_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for the big field algebraically closed and K finitely generated of corank 0, in Proposition 13.4.2 K^h = K_0^h.'
     - name: Singularity.Monomialization.le_of_natDegree_le_relfinrank
       kind: theorem
       status: proved

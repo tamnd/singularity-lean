@@ -9,7 +9,7 @@ import Singularity.Monomialization.Induction.Relative
 /-!
 # The henselization of the normal form
 
-Corollary 13.4.4 of Volume 10 of the handbook. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`, and let `κ₀ ⊆ K^h` and `x₁, …, x_r ∈ K` be as in Proposition 13.4.2: `κ₀` is trivially valued with the residue field of `K`, and the orders of the `x_i` form a basis of the value group of `K`. Then `K_0 = κ₀(x₁, …, x_r)` has `K_0^h = K^h`.
+Proposition 13.4.2(d) and Corollary 13.4.4 of Volume 10 of the handbook. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`, and let `κ₀ ⊆ K^h` and `x₁, …, x_r ∈ K` be a normal form as in Proposition 13.4.2 (`IsNormalForm`): `κ₀` is trivially valued with the residue field of `K`, and the orders of the `x_i` form a basis of the value group of `K`. Then `K_0 = κ₀(x₁, …, x_r)` lies in `K^h` and has the value group and the residue field of `K` (13.4.2(d)), and `K_0^h = K^h` (13.4.4).
 
 By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` and `K^h` agree, so for `a ∈ K^h` the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`. The field `K_0` is defectless by Theorem 13.4.3 (`isDefectlessIn_gaussTower`), so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. The element `a` is algebraic over `K_0`, since `K_0` contains `x` and elements `W` with algebraically independent residues, `r + s(K)` elements algebraically independent over `k`, and `trdeg_k K^h = trdeg_k K = r + s(K)`.
 
@@ -17,7 +17,9 @@ By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` 
 
 * `henselizationIn_le`: (H2) of Proposition 13.3.2, `F ⊆ K^h` implies `F^h ⊆ K^h`.
 * `valueGroup_henselizationIn`: by (H1), `K^h` has the value group of `K`.
-* `exists_henselizationIn_gaussTower_eq`: Corollary 13.4.4.
+* `IsNormalForm.gaussTower_le_henselizationIn`, `IsNormalForm.valueGroup_gaussTower` and
+  `IsNormalForm.residueField_gaussTower`: Proposition 13.4.2(d).
+* `IsNormalForm.henselizationIn_gaussTower_eq`: Corollary 13.4.4.
 -/
 
 open Cardinal Submodule
@@ -51,55 +53,77 @@ theorem valueGroup_henselizationIn (K : IntermediateField k (HahnSeries ℝ κ))
     exact hz0 h
   exact ⟨c, hc, hc0, order_eq_of_absVal_eq hc0 hz0 h⟩
 
-/-- **Corollary 13.4.4**. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`. There are a trivially valued subfield `κ₀`, finitely generated over `k`, and `x₁, …, x_r` with orders independent over `ℤ`, such that `K_0 = κ₀(x₁, …, x_r)` has `K_0^h = K^h`. -/
-theorem exists_henselizationIn_gaussTower_eq [PerfectField k] (hS : GeneralizedStability k κ)
-    (hK : K.FG) (h0 : corank K = 0) :
-    ∃ (κ₀ : IntermediateField k (HahnSeries ℝ κ)) (x : ℕ → HahnSeries ℝ κ), κ₀.FG ∧
-      (∀ c ∈ κ₀, c ≠ 0 → absVal c = 1) ∧
-      (LinearIndependent ℤ fun i : Fin (ratRank K).toNat => (x i).order) ∧
-      henselizationIn (gaussTower κ₀ x (ratRank K).toNat) = henselizationIn K := by
-  set r := (ratRank K).toNat
-  obtain ⟨κ₀, hfg, hκK, hκ, hres⟩ := exists_trivial_residueField_eq hK h0
-  obtain ⟨y, hy, hyi, hyspan⟩ := exists_basis_valueGroup hK h0
-  set x : ℕ → HahnSeries ℝ κ := Function.extend Fin.val y 0
-  have hxy (i : Fin r) : x i = y i := Fin.val_injective.extend_apply y 0 i
-  have hxi : LinearIndependent ℤ fun i : Fin r => (x i).order := by simpa only [hxy] using hyi
-  set K₀ := gaussTower κ₀ x r
-  have hyK₀ (i : Fin r) : y i ∈ K₀ := by
-    rw [← hxy]
-    exact mem_gaussTower i.2
+namespace IsNormalForm
+
+variable {κ₀ : IntermediateField k (HahnSeries ℝ κ)} {x : ℕ → HahnSeries ℝ κ}
+  (h : IsNormalForm K κ₀ x)
+include h
+
+omit [IsAlgClosed (HahnSeries ℝ κ)] in
+/-- **Proposition 13.4.2(d)**: `K_0 = κ₀(x₁, …, x_r) ⊆ K^h`. -/
+theorem gaussTower_le_henselizationIn :
+    gaussTower κ₀ x (ratRank K).toNat ≤ henselizationIn K :=
+  gaussTower_le h.le_henselization fun i hi => le_henselizationIn K (h.mem i hi)
+
+/-- **Proposition 13.4.2(d)**: `K_0` has the value group of `K`. It lies in `K^h`, which has the value group of `K`, and it contains the `x_i`, whose orders span the value group of `K`. -/
+theorem valueGroup_gaussTower : valueGroup (gaussTower κ₀ x (ratRank K).toNat) = valueGroup K := by
+  refine le_antisymm ?_ ?_
+  · rw [← valueGroup_henselizationIn K]
+    exact valueGroup_mono h.gaussTower_le_henselizationIn
+  · rintro _ ⟨f, hf, hf0, rfl⟩
+    refine (span_le (p := (valueGroup (gaussTower κ₀ x (ratRank K).toNat)).toIntSubmodule)).2 ?_
+      (h.order_mem_span f hf hf0)
+    rintro _ ⟨i, rfl⟩
+    exact mem_valueGroup.2 ⟨x i, mem_gaussTower i.2,
+      ne_zero_of_linearIndependent_order h.linearIndependent i.2, rfl⟩
+
+/-- **Proposition 13.4.2(d)**: `K_0` has the residue field `κ_K` of `K`. It contains `κ₀`, which has residue field `κ_K`, and it lies in `K^h`, which has residue field `κ_K`. -/
+theorem residueField_gaussTower :
+    residueField (gaussTower κ₀ x (ratRank K).toNat) = residueField K := by
+  refine le_antisymm ?_ ?_
+  · rw [← residueField_henselizationIn K]
+    exact residueField_mono h.gaussTower_le_henselizationIn
+  · rw [← h.residueField_eq]
+    exact residueField_mono (le_gaussTower _)
+
+omit [IsAlgClosed (HahnSeries ℝ κ)] in
+/-- Every `a ∈ K^h` is algebraic over each field `E` between `K_0` and `K^h`: `K_0` contains `x` and elements `W` with algebraically independent residues, `r + s(K)` elements algebraically independent over `k`, and `trdeg_k K^h = trdeg_k K = r + s(K)`. -/
+theorem isAlgebraic_of_le (hK : K.FG) (h0 : corank K = 0)
+    {E : IntermediateField k (HahnSeries ℝ κ)} (hE : gaussTower κ₀ x (ratRank K).toNat ≤ E)
+    (hEK : E ≤ henselizationIn K) {a : HahnSeries ℝ κ} (ha : a ∈ henselizationIn K) :
+    IsAlgebraic E a := by
+  obtain ⟨W, hW, hWres⟩ := exists_algebraicIndependent_residue h.fg
+  have hs : residueTrdeg κ₀ = residueTrdeg K := by
+    have hset : residueSet κ₀ = residueSet K :=
+      congrArg (fun E : IntermediateField k κ => (E : Set κ)) h.residueField_eq
+    rw [residueTrdeg, residueTrdeg, hset]
+  refine isAlgebraic_of_algebraicIndependent hEK
+    (v := Sum.elim (fun i : Fin (ratRank K).toNat => x i) W) ?_
+    (algebraicIndependent_sumElim (fun l => (hW l).2) hWres
+      (fun i => ne_zero_of_linearIndependent_order h.linearIndependent i.2) h.linearIndependent)
+    ?_ ha
+  · rintro (i | l)
+    exacts [hE (mem_gaussTower i.2), hE (le_gaussTower _ (hW l).1)]
+  · refine (trdeg_le_of_isAlgebraic (F := K) fun _ hf =>
+      isAlgebraic_of_mem_henselizationIn hf).trans ?_
+    rw [trdeg_eq_of_corank_eq_zero hK h0, Nat.card_sum, Nat.card_fin, Nat.card_fin, hs]
+
+/-- **Corollary 13.4.4**: in Proposition 13.4.2, `K^h = K_0^h`. By (H2), `K_0^h ⊆ K^h`. For `a ∈ K^h`, the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`, since `K_0`, `K_0^h` and `K^h` have the same value group and residue field. The field `K_0` is defectless by Theorem 13.4.3, so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. -/
+theorem henselizationIn_gaussTower_eq (hS : GeneralizedStability k κ) (hK : K.FG)
+    (h0 : corank K = 0) :
+    henselizationIn (gaussTower κ₀ x (ratRank K).toNat) = henselizationIn K := by
+  set K₀ := gaussTower κ₀ x (ratRank K).toNat
   set H := henselizationIn K₀
-  -- `K_0 ⊆ K^h`, so `K_0^h ⊆ K^h` by (H2).
-  have hHK : H ≤ henselizationIn K := henselizationIn_le (gaussTower_le hκK fun i hi => by
-    rw [show x i = y ⟨i, hi⟩ from hxy ⟨i, hi⟩]
-    exact le_henselizationIn K (hy _).1)
-  refine ⟨κ₀, x, hfg, hκ, hxi, le_antisymm hHK fun a ha => ?_⟩
+  have hHK : H ≤ henselizationIn K := henselizationIn_le h.gaussTower_le_henselizationIn
+  refine le_antisymm hHK fun a ha => ?_
   -- The value group and the residue field of `K^h` are those of `K_0^h`.
   have hval : valueGroup (henselizationIn K) ≤ valueGroup H := by
-    rw [valueGroup_henselizationIn]
-    rintro _ ⟨f, hf, hf0, rfl⟩
-    refine valueGroup_mono (le_henselizationIn K₀)
-      ((span_le (p := (valueGroup K₀).toIntSubmodule)).2 ?_ (hyspan f hf hf0))
-    rintro _ ⟨i, rfl⟩
-    exact show _ ∈ valueGroup K₀ from mem_valueGroup.2 ⟨y i, hyK₀ i, (hy i).2, rfl⟩
+    rw [valueGroup_henselizationIn, ← h.valueGroup_gaussTower]
+    exact valueGroup_mono (le_henselizationIn K₀)
   have hresle : residueField (henselizationIn K) ≤ residueField H := by
-    rw [residueField_henselizationIn, ← hres]
-    exact residueField_mono ((le_gaussTower r).trans (le_henselizationIn K₀))
-  -- `a` is algebraic over `K_0^h`.
-  obtain ⟨W, hW, hWres⟩ := exists_algebraicIndependent_residue hfg
-  have hs : residueTrdeg κ₀ = residueTrdeg K := by
-    have h : residueSet κ₀ = residueSet K := congrArg (fun E : IntermediateField k κ => (E : Set κ)) hres
-    rw [residueTrdeg, residueTrdeg, h]
-  have halg : IsAlgebraic H a := isAlgebraic_of_algebraicIndependent hHK (v := Sum.elim y W)
-    (by
-      rintro (i | l)
-      exacts [le_henselizationIn K₀ (hyK₀ i), le_henselizationIn K₀ (le_gaussTower r (hW l).1)])
-    (algebraicIndependent_sumElim (fun l => (hW l).2) hWres (fun i => (hy i).2) hyi)
-    (by
-      refine (trdeg_le_of_isAlgebraic (F := K) fun _ hf =>
-        isAlgebraic_of_mem_henselizationIn hf).trans ?_
-      rw [trdeg_eq_of_corank_eq_zero hK h0, Nat.card_sum, Nat.card_fin, Nat.card_fin, hs])
-    ha
+    rw [residueField_henselizationIn, ← h.residueField_gaussTower]
+    exact residueField_mono (le_henselizationIn K₀)
+  have halg : IsAlgebraic H a := h.isAlgebraic_of_le hK h0 (le_henselizationIn K₀) hHK ha
   -- `L = K_0^h(a)` is a finite extension of `K_0^h` with `e = f = 1`, so `L = K_0^h`.
   set L := (IntermediateField.adjoin H {a}).restrictScalars k
   have hHL : H ≤ L := fun c hc => (IntermediateField.mem_restrictScalars k).2
@@ -115,11 +139,13 @@ theorem exists_henselizationIn_gaussTower_eq [PerfectField k] (hS : GeneralizedS
     exact Module.finrank_pos.ne'
   have hdef : H.relfinrank L = (valueGroup H).relIndex (valueGroup L) *
       (residueField H).relfinrank (residueField L) :=
-    isDefectlessIn_gaussTower hS hκ hxi L hHL hfin
+    isDefectlessIn_gaussTower hS h.absVal_eq_one h.linearIndependent L hHL hfin
   rw [AddSubgroup.relIndex_eq_one.2 ((valueGroup_mono hLK).trans hval),
     IntermediateField.relfinrank_eq_one_iff.2 ((residueField_mono hLK).trans hresle), one_mul,
     IntermediateField.relfinrank_eq_one_iff] at hdef
   exact hdef ((IntermediateField.mem_restrictScalars k).2
     (IntermediateField.mem_adjoin_simple_self H a))
+
+end IsNormalForm
 
 end Singularity.Monomialization

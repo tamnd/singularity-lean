@@ -8,7 +8,7 @@ import Singularity.Monomialization.Chart.Trivial
 import Singularity.Valuation.DecompositionField
 
 /-!
-# The trivially valued part of the normal form of corank `0`
+# The normal form of corank `0`
 
 Proposition 13.4.2(b) of Volume 10 of the handbook. Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`. There is a finitely generated subfield `κ₀ = k(W, θ)` of the henselization `K^h`, with `W` in `K`, on which the absolute value is trivial and whose residue field is the residue field `κ_K` of `K`.
 
@@ -17,6 +17,7 @@ Proposition 13.4.2(b) of Volume 10 of the handbook. Let `k` be perfect, let `Ω`
 * `exists_root_henselizationIn`: Hensel's lemma in `K^h` (Definition 4.5.1), a simple root of the reduction of a monic polynomial over `K^h` lifts to a root in `K^h`.
 * `absVal_eval_map_le_one_and_residue`: over a trivially valued field `F`, `|p(u)| ≤ 1` and the residue of `p(u)` is `p̄(ū)` when `|u| ≤ 1`.
 * `exists_trivial_residueField_eq`: Proposition 13.4.2(b).
+* `IsNormalForm` and `exists_isNormalForm`: the normal form `κ₀`, `x₁, …, x_r` of Proposition 13.4.2, with (a) and (b).
 
 ## The proof
 
@@ -233,5 +234,30 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
       exact mem_residueField (IntermediateField.subset_adjoin k _ (Or.inl ⟨i, rfl⟩)) (hW1 i)
     · rw [← hθr]
       exact mem_residueField hθκ hθ1
+
+variable (K) in
+/-- The normal form of **Proposition 13.4.2** for a subfield `K` of `Ω`, with `r = rr(K)`: (a) `x_1, …, x_r` lie in `K` and their orders form a basis of the value group of `K`, and (b) `κ₀ ⊆ K^h` is finitely generated over `k`, the absolute value is trivial on `κ₀`, and the residue field of `κ₀` is the residue field `κ_K` of `K`. The book takes `κ₀ = k(W, θ)` with `W` in `K` and `θ ∈ K^h`; the results below use only these properties of `κ₀`. The tuple `x` is indexed by `ℕ` from `0`, as in `gaussTower`, and only `x_0, …, x_{r-1}` matter. -/
+structure IsNormalForm (κ₀ : IntermediateField k (HahnSeries ℝ κ)) (x : ℕ → HahnSeries ℝ κ) :
+    Prop where
+  mem : ∀ i < (ratRank K).toNat, x i ∈ K
+  linearIndependent : LinearIndependent ℤ fun i : Fin (ratRank K).toNat => (x i).order
+  order_mem_span : ∀ f ∈ K, f ≠ 0 →
+    f.order ∈ Submodule.span ℤ (Set.range fun i : Fin (ratRank K).toNat => (x i).order)
+  fg : κ₀.FG
+  le_henselization : κ₀ ≤ henselizationIn K
+  absVal_eq_one : ∀ c ∈ κ₀, c ≠ 0 → absVal c = 1
+  residueField_eq : residueField κ₀ = residueField K
+
+/-- **Proposition 13.4.2(a) and (b)**: for `k` perfect and `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` has a normal form, from `exists_basis_valueGroup` and `exists_trivial_residueField_eq`. -/
+theorem exists_isNormalForm [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] (hK : K.FG)
+    (h0 : corank K = 0) : ∃ κ₀ x, IsNormalForm K κ₀ x := by
+  obtain ⟨κ₀, hfg, hκK, hκ, hres⟩ := exists_trivial_residueField_eq hK h0
+  obtain ⟨y, hy, hyi, hyspan⟩ := exists_basis_valueGroup hK h0
+  have hxy (i : Fin (ratRank K).toNat) : Function.extend Fin.val y 0 i = y i :=
+    Fin.val_injective.extend_apply y 0 i
+  refine ⟨κ₀, Function.extend Fin.val y 0, fun i hi => ?_, by simpa only [hxy] using hyi,
+    by simpa only [hxy] using hyspan, hfg, hκK, hκ, hres⟩
+  rw [show Function.extend Fin.val y 0 i = y ⟨i, hi⟩ from hxy ⟨i, hi⟩]
+  exact (hy _).1
 
 end Singularity.Monomialization
