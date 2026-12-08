@@ -56970,10 +56970,6 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.4.5 of the handbook in one big field, Krasner approximation: a state (l, U) with distance delta > 0 and some tau algebraic over l with |U - tau| < delta has a Krasner pair. The book proves it. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.SmallChartsOfPowerApproximation
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.1(b) of the handbook in one big field, smallness: resolving charts with U^q - a = beta r, beta a monomial with |beta| < rho^q, can be taken small for every small integral h. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.DescentFromAdjoin
       kind: statement
       status: known
@@ -56989,7 +56985,7 @@ status:
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) and descend to RC(l, U, psi) by Lemma 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) (resolvingChart_isSmallFor) and descend to RC(l, U, psi) by Lemma 15.5.2.'
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist_of_tame
       kind: theorem
       status: proved
@@ -56997,7 +56993,7 @@ status:
     - name: Singularity.Monomialization.MeasureInductionInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5 and Lemmas 15.5.1(b) and 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5 and Lemma 15.5.2.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
@@ -57022,14 +57018,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6(c) of the handbook: no Krasner pair for a state (l, U) with |U| = 1 is in case W-out. Used by Theorem 17.3.2.'
-    - name: Singularity.Monomialization.resolvingChartsExist_of_absVal_lt
+    - name: Singularity.Monomialization.pow_le_natDegree_of_eval_eq_zero
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. For F a field of characteristic exponent p inside K, if x^(p^j) lies in F and no smaller x^(p^i) does, every non-zero polynomial over F vanishing at x has degree at least p^j.'
+    - name: Singularity.Monomialization.residueField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the residue field of a subfield L of Omega, the residues of the elements of L of absolute value at most 1, as a subfield of kappa containing k.'
+    - name: Singularity.Monomialization.IsSmallIntegral.exists_eq_mul_add
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the division step of the proof of Lemma 15.5.1(b): for p the characteristic exponent of k, |U| <= 1, h small integral at U and b in l with |U^(p^m) - b| < 1 and m minimal, h(U) = (U^(p^m) - b) h3(U) + r(U) with the coefficients of h3 of absolute value at most 1 and those of r of absolute value less than 1.'
+    - name: Singularity.Monomialization.IsResolvingChart.exists_refine
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Lemma 15.5.1: a toric refinement of a resolving chart (Proposition 13.2.2) is a resolving chart with a larger ring in which finitely many given monomials are adapted.'
+    - name: Singularity.Monomialization.IsResolvingChart.exists_isSmallFor
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, last step of the proof of Lemma 15.5.1(b): a refinement of a resolving chart is small for w h3(U) + r(U) when w = beta s with beta a monomial, |beta| < 1, and the coefficients of h3 and r are bounded by 1 and less than 1.'
+    - name: Singularity.Monomialization.resolvingChart_isSmallFor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.1(b) of the handbook in one big field, smallness: for p the characteristic exponent of k and a minimal power approximation (a, j) of U at radius rho, resolving charts with U^q - a = beta r, beta a monomial with |beta| < rho^q, can be taken small for every small integral h.'
+    - name: Singularity.Monomialization.resolvingChartsExist_of_absVal_lt_one
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.1(a) of the handbook, from Lemma 15.5.1(b) with (a, j) = (0, 0) and rho = 1: for |U| < 1, resolving charts for all A and Psi give RC(l, U, psi).'
     - name: Singularity.Monomialization.resolvingChartsExist_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for 2 <= p, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, for kappa algebraically closed, from Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemmas 15.5.1(b) and 15.5.2, Theorem 15.5.3 (IsKrasnerPair.resolvingChartsExist_of_tame) with (H1) of Proposition 13.3.2, and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.3.2 of the handbook in one big field, the measure induction: for p >= 2 the characteristic exponent of k, LM_d and Statements O and X in transcendence degree d give RC(l, U, psi) for every state (l, U) with trdeg_k l = d and every non-zero psi, for kappa algebraically closed, from Theorem 15.2.3, Lemma 15.4.4(a), Theorem 15.4.5, Lemma 15.5.1 (proved), Lemma 15.5.2, Theorem 15.5.3 (IsKrasnerPair.resolvingChartsExist_of_tame) with (H1) of Proposition 13.3.2, and Lemma 17.3.1(a) and (b). Used by Theorem 17.4.1.'
     - name: Singularity.Monomialization.IsSeparatingBasisIn
       kind: definition
       status: proved
@@ -57277,7 +57297,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.4.5 and Lemmas 15.4.4(a), 15.5.1(b) and 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.4.5 and Lemmas 15.4.4(a) and 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and Steps 1 to 5 of the proof of Theorem 12.3.1 over k, which the book proves, are named hypotheses.'
     - name: Singularity.FlowShift
       kind: statement
       status: known
