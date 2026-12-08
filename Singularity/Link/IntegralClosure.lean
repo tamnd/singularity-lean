@@ -13,7 +13,7 @@ This file proves Proposition 7.6.6 of Volume 10. Let `(X, π)` be a pair with `X
 
 The converse holds at every point of `X^beth`: an element integral over `J` has value at most `|J|_w` (Proposition 7.1.6(3)), so `|I|_w ≤ |J|_w` when `I` is integral over `J` at the centre of `w`.
 
-For the direct implication the book turns each discrete valuation `v` of the function field that dominates a local ring `𝒪_{X,x}` with `x ∈ V(π)` into a point of the link (Proposition 7.1.4), and then applies Corollary 6.2.7. Here the point is `w_v = (|·|_v)^t`, where `|g|_v = 2^(log v(g))` on `𝒪_{X,x}` (`BethPoint.ofValuation`) and `t` normalizes `|π|` to `e⁻¹` (Proposition 7.3.6(3)). From `|I|_{w_v} = |J|_{w_v}` and the fact that `|J|` is the value of an element of `J_x` (Proposition 7.1.6), every element of `I_x` has value at most that of some element of `J_x`. At a point `x ∉ V(π)` both stalks are the unit ideal. So the hypothesis of Corollary 6.2.7 (`Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR`) holds. Corollary 6.2.7 and Theorem 6.2.6 use the existence of a dominating discrete valuation ring, the cited result A.1.16 (`Singularity.DominatingDVR`), so the direct implication carries it as a hypothesis.
+For the direct implication the book turns each discrete valuation `v` of the function field that dominates a local ring `𝒪_{X,x}` with `x ∈ V(π)` into a point of the link (Proposition 7.1.4), and then applies Corollary 6.2.7. Here the point is `w_v = (|·|_v)^t`, where `|g|_v = 2^(log v(g))` on `𝒪_{X,x}` (`BethPoint.ofValuation`) and `t` normalizes `|π|` to `e⁻¹` (Proposition 7.3.6(3)). From `|I|_{w_v} = |J|_{w_v}` and the fact that `|J|` is the value of an element of `J_x` (Proposition 7.1.6), every element of `I_x` has value at most that of some element of `J_x`. At a point `x ∉ V(π)` both stalks are the unit ideal. So the hypothesis of Corollary 6.2.7 (`Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR`) holds. Corollary 6.2.7 and Theorem 6.2.6 use the existence of a dominating discrete valuation ring, result A.1.16, which is proved (`Singularity.exists_dominating_isDiscreteValuationRing`).
 
 ## Main results
 
@@ -168,23 +168,23 @@ theorem interior_support_eq_empty (hp : IsPair s π) (hJ : J.support ≤ π.supp
     interior (J.support : Set X) = ∅ :=
   Set.eq_empty_of_subset_empty (hp.interior_support ▸ interior_mono (SetLike.coe_subset_coe.2 hJ))
 
-/-- **Proposition 7.6.6** of Volume 10, from the cited result A.1.16: for a pair `(X, π)` with `X`
+/-- **Proposition 7.6.6** of Volume 10, from A.1.16: for a pair `(X, π)` with `X`
 integral and ideal sheaves `I`, `J` with `V(I), V(J) ⊆ V(π)`, if `|I|_w = |J|_w` on the link, then
 every element of `I_x` is integral over `J_x`. -/
-theorem isIntegralOverIdeal_of_idealNorm_eq (hD : DominatingDVR.{u}) (hp : IsPair s π)
+theorem isIntegralOverIdeal_of_idealNorm_eq (hp : IsPair s π)
     (hJ : J.support ≤ π.support) (h : ∀ w : LinkPoint X π, w.idealNorm I = w.idealNorm J) (x : X)
     {f : X.presheaf.stalk x} (hf : f ∈ stalkIdeal I x) :
     IsIntegralOverIdeal (stalkIdeal J x) f := by
   have := hp.locallyOfFiniteType
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian s
-  exact (isIntegralOverIdeal_iff_forall_valuation hD
+  exact (isIntegralOverIdeal_iff_forall_valuation
     (stalkIdeal_ne_bot_of_interior_eq_empty (hp.interior_support_eq_empty hJ) x) f).2
     fun v h1 hm => hp.exists_valuation_le_of_idealNorm_eq hJ h x v h1 hm hf
 
-/-- **Proposition 7.6.6** of Volume 10, from the cited result A.1.16: for a pair `(X, π)` with `X`
+/-- **Proposition 7.6.6** of Volume 10, from A.1.16: for a pair `(X, π)` with `X`
 integral and ideal sheaves `I`, `J` with `V(I), V(J) ⊆ V(π)`, if `|I|_w = |J|_w` on the link, then
 the normalized blowups of `X` along `I` and along `J` are isomorphic over `X`. -/
-theorem exists_iso_of_idealNorm_eq (hD : DominatingDVR.{u}) (hp : IsPair s π)
+theorem exists_iso_of_idealNorm_eq (hp : IsPair s π)
     (hI : I.support ≤ π.support) (hJ : J.support ≤ π.support)
     (h : ∀ w : LinkPoint X π, w.idealNorm I = w.idealNorm J) {Y Y' : Scheme.{u}} {p : Y ⟶ X}
     {q : Y' ⟶ X} (hpI : IsNormalizedBlowup p I) (hqJ : IsNormalizedBlowup q J) :
@@ -193,7 +193,7 @@ theorem exists_iso_of_idealNorm_eq (hD : DominatingDVR.{u}) (hp : IsPair s π)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian s
   have hI' := hp.interior_support_eq_empty hI
   have hJ' := hp.interior_support_eq_empty hJ
-  exact hpI.exists_iso_of_dominatingDVR hD (I.support.isClosed.isNowhereDense_iff.2 hI')
+  exact hpI.exists_iso_of_dominatingDVR (I.support.isClosed.isNowhereDense_iff.2 hI')
     (J.support.isClosed.isNowhereDense_iff.2 hJ') (stalkIdeal_ne_bot_of_interior_eq_empty hI')
     (stalkIdeal_ne_bot_of_interior_eq_empty hJ')
     (fun x v h1 hm => ⟨fun f hf => hp.exists_valuation_le_of_idealNorm_eq hJ h x v h1 hm hf,

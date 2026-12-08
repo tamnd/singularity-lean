@@ -7,7 +7,6 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.LocalRing.LocalSubring
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.Valuation.LocalSubring
-import Singularity.Link.DominatingDVR
 import Singularity.Link.ValuationDimOne
 
 /-!
@@ -25,7 +24,6 @@ The proof blows up `m` and avoids the normalization.
 ## Main results
 
 * `Singularity.exists_dominating_isDiscreteValuationRing`: result A.1.16.
-* `Singularity.dominatingDVR_holds`: the named input `DominatingDVR` holds.
 
 ## References
 
@@ -33,8 +31,6 @@ The proof blows up `m` and avoids the normalization.
 -/
 
 open IsLocalRing
-
-universe u
 
 namespace Singularity
 
@@ -253,9 +249,5 @@ theorem exists_dominating_isDiscreteValuationRing [IsNoetherianRing R] (hR : ¬I
     fun r => ⟨hle (hRB r), fun hr => ?_⟩⟩
   obtain ⟨h, hmem⟩ := hdom r hr
   exact (V.valuation_lt_one_iff ⟨ψ r, h⟩).1 hmem
-
-/-- **A.1.16 holds.** The named input `DominatingDVR` of the library is `exists_dominating_isDiscreteValuationRing`. -/
-theorem dominatingDVR_holds : DominatingDVR.{u} :=
-  fun _ _ _ _ _ hR => exists_dominating_isDiscreteValuationRing hR
 
 end Singularity

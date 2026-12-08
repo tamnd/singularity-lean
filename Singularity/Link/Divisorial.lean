@@ -9,7 +9,7 @@ import Singularity.Link.BoundaryCentres
 /-!
 # Divisorial points and tube partitions
 
-This file formalizes Definitions 7.6.1 and 7.6.2 of Volume 10, proves that the divisorial point `w_E` of Definition 7.6.1 exists and is unique, and proves Theorem 7.6.3(2), (3) and Proposition 7.6.4. For Proposition 7.6.4(1), the inclusion `p⁻¹(V(π)) ⊆ red_W(L(X, π))` uses Proposition 7.3.6(4) for `W`, which is proved from the cited result A.1.16 (`Singularity.DominatingDVR`), so it carries that hypothesis.
+This file formalizes Definitions 7.6.1 and 7.6.2 of Volume 10, proves that the divisorial point `w_E` of Definition 7.6.1 exists and is unique, and proves Theorem 7.6.3(2), (3) and Proposition 7.6.4. For Proposition 7.6.4(1), the inclusion `p⁻¹(V(π)) ⊆ red_W(L(X, π))` uses Proposition 7.3.6(4) for `W`, which is proved from A.1.16 (`Singularity.exists_dominating_isDiscreteValuationRing`).
 
 A point `v` of the link of a model `W` is the divisorial point `w_E = exp(-ord_E / ord_E(π))` of the prime divisor `E` with generic point the centre of `v`, if the local ring `𝒪_{W,η_E}` is a discrete valuation ring and `v` is `exp(-ord_E / c)` on it with `c = ord_E(π)`. A point of `L(X, π)` is divisorial if it is the restriction of such a point for some model.
 
@@ -408,11 +408,11 @@ theorem reduction_eq_apply_reduction {W' : Scheme.{u}} {p' : W' ⟶ X} (hp' : Is
   refine h1.symm.trans (Eq.trans ?_ h2)
   rfl
 
-/-- Proposition 7.6.4(1), from the cited result A.1.16: the image of the reduction map of a model
+/-- Proposition 7.6.4(1), from A.1.16: the image of the reduction map of a model
 `p : W ⟶ X` is `p⁻¹(V(π))`. A point of the link has `|π 𝒪_W| = e⁻¹ < 1` at its centre on `W`.
 Conversely Proposition 7.3.6(4) for `W` applies, since `W` is reduced and `p⁻¹(V(π))` has empty
 interior, its complement being dense. -/
-theorem range_reduction (hD : DominatingDVR.{u}) [IsLocallyNoetherian X] :
+theorem range_reduction [IsLocallyNoetherian X] :
     Set.range (reduction hp) = p.base ⁻¹' (π.support : Set X) := by
   have := hp.isReduced
   have := hp.isProper
@@ -433,7 +433,7 @@ theorem range_reduction (hD : DominatingDVR.{u}) [IsLocallyNoetherian X] :
       rw [interior_eq_empty_iff_dense_compl]
       simpa [Scheme.IdealSheafData.support_comap, supportCompl,
         TopologicalSpace.Closeds.coe_preimage] using hp.dense_preimage
-    obtain ⟨v, hv⟩ := BethPoint.exists_linkPoint_centre_of_isReduced hD
+    obtain ⟨v, hv⟩ := BethPoint.exists_linkPoint_centre_of_isReduced
       (by rw [Scheme.IdealSheafData.support_comap]; exact hy)
       (stalkIdeal_ne_bot_of_interior_eq_empty hint y)
     exact ⟨comap p v, by rw [reduction_comap, hv]⟩

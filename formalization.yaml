@@ -3011,26 +3011,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 8.2.4(2) of Volume 10: a blowup along an ideal supported in the boundary is regular if and only if it is regular over the boundary.'
-    - name: Singularity.DominatingDVR
-      kind: statement
-      status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Appendix A.1.16 [EGA2, (7.1.7)], as a named input: a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. This is a definition of a proposition. It is proved as dominatingDVR_holds.'
-    - name: Singularity.DominatingDVR.exists_valuation
+    - name: Singularity.exists_dominating_valuation
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. From A.1.16, a valuation of the fraction field with values in Z^m0 that is at most 1 on R and smaller than 1 on the maximal ideal.'
-    - name: Singularity.DominatingDVR.exists_seminorm
+      note: 'Milestone M2, issue #1432. From A.1.16 (exists_dominating_isDiscreteValuationRing), a valuation of the fraction field with values in Z^m0 that is at most 1 on R and smaller than 1 on the maximal ideal.'
+    - name: Singularity.exists_dominating_seminorm
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The seminorm of Lemma 8.2.4(3) of Volume 10, from A.1.16: for a nonzero t in the maximal ideal, a multiplicative seminorm at most 1, smaller than 1 on the maximal ideal, with |t| = e^-1.'
     - name: Singularity.exists_linkPoint_centre
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 for a morphism with invertible inverse image (map node SG0V10080B), the form used by Proposition 12.1.2 and Lemma 12.3.2: if the local rings of W are domains and the inverse image of pi on W is invertible, every point of W over the support of pi is the centre of a point of W^beth over a point of the link L(Y, pi). A.1.16 is proved (dominatingDVR_holds), so there is no named hypothesis.'
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 for a morphism with invertible inverse image (map node SG0V10080B), the form used by Proposition 12.1.2 and Lemma 12.3.2: if the local rings of W are domains and the inverse image of pi on W is invertible, every point of W over the support of pi is the centre of a point of W^beth over a point of the link L(Y, pi). A.1.16 is proved (exists_dominating_isDiscreteValuationRing), so there is no named hypothesis.'
     - name: Singularity.IsBoundaryPair.exists_linkPoint_centre
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 in the form of the book (map node SG0V10080B): for a boundary pair (Y, pi) and the blowup W of Y along an ideal J with V(J) inside V(pi), every point of V(pi O_W) is the centre of a point of W^beth over a point of the link L(Y, pi). W is integral and V(pi O_W) is nowhere dense, so pi O_{W,y} is not zero; the seminorm from A.1.16 (dominatingDVR_holds) is normalized by the retraction of Proposition 7.3.6(3). No named hypothesis.'
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 in the form of the book (map node SG0V10080B): for a boundary pair (Y, pi) and the blowup W of Y along an ideal J with V(J) inside V(pi), every point of V(pi O_W) is the centre of a point of W^beth over a point of the link L(Y, pi). W is integral and V(pi O_W) is nowhere dense, so pi O_{W,y} is not zero; the seminorm from A.1.16 (exists_dominating_seminorm) is normalized by the retraction of Proposition 7.3.6(3). No named hypothesis.'
     - name: Singularity.IntegralStrongResolutionFFiniteInDim.resolutionFFiniteInDim
       kind: theorem
       status: proved
@@ -6849,11 +6845,16 @@ status:
     - name: Singularity.IsNormalizedBlowup.isLogRegular_of_isGoodAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Step 2 of the proof of Theorem 12.3.1: a normalized blowup of a locally Noetherian integral scheme along an ideal that is good at every point of the link is log regular for pi over V(pi) and regular elsewhere, from Proposition 6.2.5 and Appendix A.1.16 (dominatingDVR_holds).'
+      note: 'Milestone M2, issue #1432. Step 2 of the proof of Theorem 12.3.1: a normalized blowup of a locally Noetherian integral scheme along an ideal that is good at every point of the link is log regular for pi over V(pi) and regular elsewhere, from Proposition 6.2.5 and Appendix A.1.16 (exists_dominating_isDiscreteValuationRing).'
     - name: Singularity.LinkFrame.exists_logRegular_model_of_trivialFrame
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model, in the form of the book: if the trivial frame on (Y, pi) has global property (R), then from Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (dominatingDVR_holds) there is a stable ideal I, supported in V(pi), such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
+      note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model, in the form of the book: if the trivial frame on (Y, pi) has global property (R), then from Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (exists_dominating_isDiscreteValuationRing) there is a stable ideal I, supported in V(pi), such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
+      note: 'Milestone M2, issue #1432. Step 2 of the proof of Theorem 12.3.1: a normalized blowup of a locally Noetherian integral scheme along an ideal that is good at every point of the link is log regular for pi over V(pi) and regular elsewhere, from Proposition 6.2.5 and Appendix A.1.16 (exists_dominating_isDiscreteValuationRing).'
+    - name: Singularity.LinkFrame.exists_logRegular_model_of_trivialFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 12.1.2 of Volume 10, the log regular model, in the form of the book: if the trivial frame on (Y, pi) has global property (R), then from Proposition 6.2.5 (IsNormalizedBlowup.universalProperty) and Appendix A.1.16 (exists_dominating_isDiscreteValuationRing) there is a stable ideal I, supported in V(pi), such that every normalized blowup along I is log regular for pi over V(pi) and regular elsewhere.'
     - name: Singularity.LinkFrame.exists_toric_model_of_trivialFrame
       kind: theorem
       status: proved
@@ -7525,7 +7526,7 @@ status:
     - name: Singularity.Algebra.mem_integralClosurePow_one_iff_forall_valuation
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10 stated for integralClosurePow I 1, through isIntegralOverIdeal_iff_mem_integralClosurePow. Uses DominatingDVR (A.1.16).'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10 stated for integralClosurePow I 1, through isIntegralOverIdeal_iff_mem_integralClosurePow. Uses A.1.16 (exists_dominating_isDiscreteValuationRing).'
     - name: Singularity.Algebra.integralClosurePowSubmodule
       kind: def
       status: proved
@@ -8302,7 +8303,7 @@ status:
     - name: Singularity.isIntegralOverIdeal_iff_forall_valuation
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10, the dominating valuative criterion: for a Noetherian local domain and I nonzero, f is integral over I if and only if the inequality holds for every dominating discrete valuation. Uses DominatingDVR (A.1.16).'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10, the dominating valuative criterion: for a Noetherian local domain and I nonzero, f is integral over I if and only if the inequality holds for every dominating discrete valuation. Uses A.1.16 (exists_dominating_isDiscreteValuationRing).'
     - name: Singularity.isIntegralOverIdeal_of_mem
       kind: theorem
       status: proved
@@ -8350,7 +8351,7 @@ status:
     - name: Singularity.isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, first claim, as stated with dominating discrete valuations: I and J have the same integral closure. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, first claim, as stated with dominating discrete valuations: I and J have the same integral closure. Uses A.1.16 (exists_dominating_isDiscreteValuationRing) through Theorem 6.2.6.'
     - name: Singularity.exists_valuation_pow_le_of_mem_pow
       kind: theorem
       status: proved
@@ -8362,11 +8363,11 @@ status:
     - name: Singularity.isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, the last clause: if a v(I) = b v(J) for every dominating discrete valuation, then I^a and J^b have the same integral closure. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, the last clause: if a v(I) = b v(J) for every dominating discrete valuation, then I^a and J^b have the same integral closure. Uses A.1.16 (exists_dominating_isDiscreteValuationRing) through Theorem 6.2.6.'
     - name: Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 as stated, with dominating discrete valuations: normalized blowups along I and J are isomorphic over X. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 as stated, with dominating discrete valuations: normalized blowups along I and J are isomorphic over X. Uses A.1.16 (exists_dominating_isDiscreteValuationRing) through Theorem 6.2.6.'
     - name: Singularity.IsNormalizedBlowup.of_isIntegralOverIdeal
       kind: theorem
       status: proved
@@ -10614,7 +10615,7 @@ status:
     - name: Singularity.LinkPoint.range_reduction
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.4(1), from the cited result A.1.16: the image of the reduction map of a model p of (X, pi) with X locally Noetherian is the preimage of V(pi). The book applies Proposition 7.3.6(4) to the pair (W, pi O_W); the proof needs only that W is reduced and that the preimage of V(pi) has empty interior.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.4(1), from A.1.16: the image of the reduction map of a model p of (X, pi) with X locally Noetherian is the preimage of V(pi). The book applies Proposition 7.3.6(4) to the pair (W, pi O_W); the proof needs only that W is reduced and that the preimage of V(pi) has empty interior.'
     - name: Singularity.isHomeomorph_comap_of_isIso_restrict_supportCompl
       kind: theorem
       status: proved
@@ -10702,11 +10703,11 @@ status:
     - name: Singularity.IsPair.isIntegralOverIdeal_of_idealNorm_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then I and J have the same integral closure. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then I and J have the same integral closure. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
     - name: Singularity.IsPair.exists_iso_of_idealNorm_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then the normalized blowups along I and J are isomorphic over X. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then the normalized blowups along I and J are isomorphic over X. The book uses the point exp(-v/c) of the link with c = v(pi_x); here the point 2^(log v) lies in the band 0 < |pi| < 1 and is moved onto the link by Proposition 7.3.6(3), which keeps |I| = |J|.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
@@ -11075,10 +11076,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.16 [EGA2, (7.1.7)], proved: a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. The proof blows up m, localizes at a minimal prime over x, and uses isDiscreteValuationRing_of_krullDimLE_one in place of the theorem of Krull and Akizuki.'
-    - name: Singularity.dominatingDVR_holds
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Appendix A.1.16: the named input DominatingDVR holds, by exists_dominating_isDiscreteValuationRing.'
     - name: Singularity.apply_le_monomialNorm_algebraMap
       kind: theorem
       status: proved
