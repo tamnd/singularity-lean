@@ -252,7 +252,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
     obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus hCN hK k hk (g ≫ h)
       (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (π.comap g)
     refine ⟨Y, q ≫ g, q, hf, rfl, U, hU, (P.comap e.hom).comap U.ι, hq.morphismRestrict U,
-      fun z => ?_⟩
+      fun (z : U.toScheme) => ?_⟩
     have hcU : CompactSpace U.toScheme :=
       isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (U : Set Z))
     have : IsNoetherian U.toScheme :=
