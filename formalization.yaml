@@ -2974,6 +2974,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step 4 of Theorem 12.3.1 on one component: from an ideal I1 that makes J invertible (Step 3), normalized blowups W, Y2, Y1 over the support of pi with W regular, the preimage of pi an snc divisor and J invertible on W. Global property (R) is applied a second time, to Y1, through exists_toric_model, in place of Proposition 9.1.2(c).'
+    - name: Singularity.exists_isNormalization_sigmaDesc
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The normalization of a possibly reducible variety X, the map nu of Theorem 12.3.1: the disjoint union of normalizations of the irreducible components of X, each by the theorem of E. Noether, is a normalization of X.'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
