@@ -56458,6 +56458,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook: for Omega algebraically closed, l^h is the set of the elements of Omega separable over l that lie in the closure of l.'
+    - name: Singularity.Monomialization.absVal_aeval_eq_of_isConjRoot_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H3) of the handbook: for Omega algebraically closed, conjugates over the henselization l^h have the same absolute value: |p(y)| = |p(x)| for a conjugate y of x and p in l^h[X]. Used by Lemma 17.1.5.'
     - name: Singularity.Monomialization.distance_henselizationIn
       kind: theorem
       status: proved
