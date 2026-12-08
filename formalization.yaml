@@ -7551,6 +7551,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the toric variety X_Sigma of a regular fan, the colimit of its diagram, glued from the U_sigma along open subsets by the Mathlib gluing of locally directed diagrams of open immersions.'
+    - name: Singularity.RegularFan.toricMorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): the toric morphism p from X_Sigma to U_sigma for a regular fan whose cones lie in sigma, glued from the maps U_tau to U_sigma given by sigma dual meet M inside tau dual meet M.'
+    - name: Singularity.RegularFan.ι_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): on the chart U_tau of X_Sigma the toric morphism is the map U_tau to U_sigma.'
     - name: Singularity.Toric.fg_monoid
       kind: theorem
       status: proved
