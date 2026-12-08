@@ -3651,6 +3651,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7(1) of Volume 10: on a Noetherian scheme there is d0 with K_d O_{X_1} = J^d J1 for all d at least d0.'
+    - name: Singularity.support_pow_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The support of a power of an ideal sheaf lies in the support of the ideal sheaf.'
+    - name: Singularity.support_compositeIdeal_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(1) of Volume 10, the support: V(K_d) lies in V(J) union p(V(J1)) for a closed quasi-compact p.'
+    - name: Singularity.IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(1) of Volume 10 for a blowup p along L with L O_Y = (J O_Y)^e: K_d O_Y = (J O_Y)^d J1 for all large d.'
+    - name: Singularity.pullbackIdealAt_eq_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The pointwise form of an equality J2 O_Y = (J O_Y)^d J1 of ideal sheaves.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
