@@ -18,6 +18,7 @@ Let `X` be a variety over a field `k`, possibly reducible, with irreducible comp
 ## Main results
 
 * `Singularity.exists_isNormalization_sigmaDesc`: a variety has a normalization, the disjoint union of normalizations of its irreducible components.
+* `Singularity.IsNormalization.componentVariety`: a normalization of an irreducible component is a variety of no larger dimension, on which a boundary with empty interior has nowhere dense inverse image.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
@@ -108,5 +109,36 @@ theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec 
     refine hy.2 ⟨Z'.1, ⟨Z'.2, fun h => hne (Subtype.ext h)⟩, ?_⟩
     have : j Z' (ν Z' y) ∈ Set.range (j Z') := ⟨_, rfl⟩
     rwa [range_irreducibleComponentι] at this
+
+/-- A component of the normalization of a variety. Let `X` be a variety over `k`, `ν : Y ⟶ X_Z` a normalization of an irreducible component `X_Z` of `X`, and `B` an ideal sheaf on `X` whose support has empty interior. Then `Y` is a variety over `k` of dimension at most that of `X`, and the inverse image of `B` on `Y` has nowhere dense support, since a point of `X_Z` off the other components and off `B` lifts to `Y`. -/
+theorem IsNormalization.componentVariety {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+    [IsVariety X f] {Z : irreducibleComponents X} {Y : Scheme.{u}}
+    {ν : Y ⟶ X.irreducibleComponent Z.1 Z.2} (hν : IsNormalization ν) {B : X.IdealSheafData}
+    (hint : interior (B.support : Set X) = ∅) :
+    IsVariety Y ((ν ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f) ∧
+      topologicalKrullDim Y ≤ topologicalKrullDim X ∧
+      IsNowhereDense ((B.comap (ν ≫ X.irreducibleComponentι Z.1 Z.2)).support : Set Y) := by
+  have := IsVariety.reduced (f := f)
+  have := hν.isIntegral
+  have := hν.isFinite
+  have := isVariety_comp f (ν ≫ X.irreducibleComponentι Z.1 Z.2)
+  have := IsVariety.finiteType (f := (ν ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)
+  obtain ⟨U, hU, -, _⟩ := hν.birational
+  refine ⟨inferInstance, (topologicalKrullDim_le_of_isIso_restrict _ ν U hU.nonempty).trans
+    (X.irreducibleComponentι Z.1 Z.2).isClosedEmbedding.isInducing.topologicalKrullDim_le, ?_⟩
+  -- A point of `Z` off the other components and off `B`.
+  obtain ⟨x, hxO, hxB⟩ : ∃ x ∈ (X.irreducibleComponentOpen Z.1 : Set X), x ∉ B.support := by
+    by_contra! hsub
+    obtain ⟨x, -, hxO⟩ := nonempty_irreducibleComponentOpen Z.2
+    have := interior_maximal (fun x hx => hsub x hx) (X.irreducibleComponentOpen Z.1).isOpen hxO
+    rwa [hint] at this
+  obtain ⟨x', rfl⟩ : x ∈ Set.range (X.irreducibleComponentι Z.1 Z.2) := by
+    rw [range_irreducibleComponentι]
+    exact irreducibleComponentOpen_subset X Z.1 hxO
+  obtain ⟨y, rfl⟩ := hν.surjective x'
+  rw [(support _).isClosed.isNowhereDense_iff, interior_eq_empty_iff_dense_compl]
+  refine (support _).isClosed.isOpen_compl.dense ⟨y, fun hy => hxB ?_⟩
+  have := (mem_support_comap _ B y).1 hy
+  rwa [Scheme.Hom.comp_apply] at this
 
 end Singularity

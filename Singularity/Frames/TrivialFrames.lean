@@ -22,12 +22,14 @@ The stable ideals of a trivial frame are the ideal sheaves whose support lies in
 ## Main definitions
 
 * `Singularity.LinkFrame.trivialFrame`: the trivial frame on `(Y, π)` (Definition 12.1.1).
+* `Singularity.TrivialFramesHaveGlobalR`: the trivial frames over a normal integral variety with a boundary ideal have global property (R).
 
 ## Main results
 
 * `Singularity.LinkFrame.isTrivial_trivialFrame`: the trivial frame has the trivial torus and the trivial chain.
 * `Singularity.LinkFrame.n_le_of_topologicalKrullDim_le`: `n(A) ≤ dim X` for every link frame.
-* `Singularity.GlobalRTrivialInDim.exists_controls`: global property (R) of the trivial frames gives an ideal sheaf that controls `J` at every point of the link.
+* `Singularity.LinkFrame.exists_controls_of_trivialFrame`: global property (R) of the trivial frame on `(Y, π)` gives an ideal sheaf that controls `J` at every point of the link.
+* `Singularity.GlobalRTrivialInDim.exists_controls`: the same from global property (R) of all trivial frames of bounded dimension.
 -/
 
 open AlgebraicGeometry
@@ -95,7 +97,32 @@ theorem n_le_of_topologicalKrullDim_le (A : LinkFrame.{u} k) {d : ℕ}
   have h' : A.n + A.j ≤ d := by exact_mod_cast h
   omega
 
+/-- The absolute form of global property (R) (the Remark after Definition 11.1.9) for the trivial frame on `(Y, π)`. If the trivial frame has global property (R), then for every ideal sheaf `J` whose support lies in the support of `π` there is an ideal sheaf `I` whose support lies in the support of `π` and which controls `J` at every point of the link `L(Y, π)`. The stable ideals of a trivial frame are the ideal sheaves with support in that of `π` (`isStable_iff_of_isTrivial`). -/
+theorem exists_controls_of_trivialFrame {p : ℕ} {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)}
+    [IsVariety Y f] [IsIntegral Y] {hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)}
+    {π : Y.IdealSheafData}
+    {hπ : ∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a}}
+    {hreg : (π.support : Set Y)ᶜ ⊆ regularLocus Y}
+    (hA : (trivialFrame Y f hY π hπ hreg).HasGlobalR p) {J : Y.IdealSheafData}
+    (hJ : (J.support : Set Y) ⊆ π.support) :
+    ∃ I : Y.IdealSheafData, (I.support : Set Y) ⊆ π.support ∧
+      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint := by
+  have hT := isTrivial_trivialFrame Y f hY π hπ hreg
+  obtain ⟨I, hI, hIJ⟩ := hA.exists_controls_univ ((isStable_iff_of_isTrivial _ hT J).2 hJ)
+  exact ⟨I, (isStable_iff_of_isTrivial _ hT I).1 hI, hIJ⟩
+
 end LinkFrame
+
+/-- Global property (R) of the trivial frames over a normal integral variety `Y` with a boundary ideal sheaf `D` (Definition 12.1.1 of Volume 10). For every normalized blowup `p₁ : X₁ ⟶ Y` along `D` the trivial frame on `(X₁, D 𝒪_{X₁})` has global property (R) for the characteristic `p`. In the book `Y` is a component of the normalization of a pair `(X, B)`, `D` the inverse image of the ideal of `B`, and `X₁` a component of the model `X₁` of Proposition 8.2.2. Two normalized blowups along `D` are isomorphic over `Y` (`IsNormalizedBlowup.exists_iso`), so this is a condition on one frame. The properties of `X₁` and `D 𝒪_{X₁}` that `LinkFrame.trivialFrame` needs are arguments; they hold when `Y` is regular off the support of `D` and that support is nowhere dense (`exists_normalizedBlowup_model`). -/
+def TrivialFramesHaveGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
+    (f : Y ⟶ Spec (.of k)) (D : Y.IdealSheafData) : Prop :=
+  ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ Y), IsNormalizedBlowup p₁ D →
+    ∀ [IsVariety X₁ (p₁ ≫ f)] [IsIntegral X₁]
+      (hX₁ : ∀ y : X₁, IsIntegrallyClosed (X₁.presheaf.stalk y))
+      (hπ : ∀ y : X₁, ∃ a ∈ nonZeroDivisors (X₁.presheaf.stalk y),
+        stalkIdeal (D.comap p₁) y = Ideal.span {a})
+      (hreg : ((D.comap p₁).support : Set X₁)ᶜ ⊆ regularLocus X₁),
+      (LinkFrame.trivialFrame X₁ (p₁ ≫ f) hX₁ (D.comap p₁) hπ hreg).HasGlobalR p
 
 /-- Global property (R) of the trivial frames, in its absolute form (the Remark after Definition 11.1.9), for a normal integral variety `Y` of dimension at most `n` with an invertible ideal sheaf `π` such that `Y` is regular off the support of `π`. For every ideal sheaf `J` whose support lies in the support of `π` there is an ideal sheaf `I` whose support lies in the support of `π` and which controls `J` at every point of the link `L(Y, π)`. -/
 theorem GlobalRTrivialInDim.exists_controls {p n : ℕ} {k : Type u} [Field k]
@@ -106,11 +133,9 @@ theorem GlobalRTrivialInDim.exists_controls {p n : ℕ} {k : Type u} [Field k]
     (hreg : (π.support : Set Y)ᶜ ⊆ regularLocus Y) {J : Y.IdealSheafData}
     (hJ : (J.support : Set Y) ⊆ π.support) :
     ∃ I : Y.IdealSheafData, (I.support : Set Y) ⊆ π.support ∧
-      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint := by
-  let A := LinkFrame.trivialFrame Y f hY π hπ hreg
-  have hA : A.IsTrivial := LinkFrame.isTrivial_trivialFrame Y f hY π hπ hreg
-  obtain ⟨I, hI, hIJ⟩ := (hR A hA (A.n_le_of_topologicalKrullDim_le hdim)).exists_controls_univ
-    ((A.isStable_iff_of_isTrivial hA J).2 hJ)
-  exact ⟨I, (A.isStable_iff_of_isTrivial hA I).1 hI, hIJ⟩
+      ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint :=
+  LinkFrame.exists_controls_of_trivialFrame
+    (hR _ (LinkFrame.isTrivial_trivialFrame Y f hY π hπ hreg)
+      ((LinkFrame.trivialFrame Y f hY π hπ hreg).n_le_of_topologicalKrullDim_le hdim)) hJ
 
 end Singularity
