@@ -58354,6 +58354,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, the image of the residue field of T in that of N is the separable closure of the residue field of E.'
+    - name: Singularity.Monomialization.exists_valuation_eq_of_finrank_residueField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, in general form: for M/K finite and v a valuation of an extension of M, if the residue degree of v on M over K is [M : K], then every value of M is a value of K, by the fundamental inequality.'
+    - name: Singularity.Monomialization.range_absVal_inertiaField_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E with inertia field T, |T^x| = |E^x|.'
+    - name: Singularity.Monomialization.inertiaField_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H11) of the handbook, for E in Omega henselian and N an extension of E in Omega: for N finite Galois over E, the inertia group is normal, and its fixed field T has |T^x| = |E^x|, residue field the separable closure of that of E, and [kappa_T : kappa_E] = [T : E].'
     - name: Singularity.Monomialization.trdeg_le_of_le
       kind: lemma
       status: proved
