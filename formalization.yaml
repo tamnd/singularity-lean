@@ -37359,7 +37359,7 @@ status:
     - name: Singularity.T7RamifiedStep.IsUnitMonomial
       kind: definition
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), Level 7. The element y is a unit of A times a Laurent monomial in x. The chart exists_isGoodRing_of_pow_eq now says that z and each x_i have this form for the new parameters.'
+      note: 'Part of the work on Target T7 (issue #685), Level 7. Volume 10, Definition 8.3.1 of the handbook (SG0V10080C): the element y of L is a unit of R times a Laurent monomial in x, for any commutative ring R with a map to L. In the book R is a regular local ring with fraction field L and x is a regular system of parameters; the definition needs neither, and a k-subalgebra A of L is the case R = A. The chart exists_isGoodRing_of_pow_eq says that z and each x_i have this form for the new parameters.'
     - name: Singularity.T7RamifiedStep.IsUnitMonomial.isMonomial
       kind: theorem
       status: proved
