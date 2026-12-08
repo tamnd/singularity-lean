@@ -9,12 +9,13 @@ import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 /-!
 # The invariants of a Gauss extension
 
-Steps 1 and 3 of the proof of Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions): the transcendence degree, the rational rank and the residue transcendence degree of `F(a)` for a Gauss element `a ≠ 0` over a subfield `F ⊆ Ω` of radius `|a|`.
+Steps 1, 2 and 3 of the proof of Proposition 13.2.4 of Volume 10 of the handbook (Gauss extensions): the transcendence degree, the rational rank and the residue transcendence degree of `F(a)` for a Gauss element `a ≠ 0` over a subfield `F ⊆ Ω` of radius `|a|`.
 
 * The transcendence degree goes up by one: `trdeg_k F(a) = trdeg_k F + 1` (`trdeg_adjoinOne_of_transcendental`), since `a` is transcendental over `F`. The general fact behind it is `trdeg_eq_add_one_of_transcendental`.
 * The residues of the elements of `F` of absolute value at most `1` already form the residue field `κ_F` (`mem_residueSet_of_mem_adjoin`).
 * If no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1` (Case 1 of the book), then `κ_{F(a)} = κ_F` and `s(F(a)) = s(F)` (`residueTrdeg_adjoinOne_of_isGaussTuple`).
 * If `ζ = g₀ a^N` has absolute value `1` for some `g₀ ∈ F` and `N > 0`, and `N` divides every `n` with `|g a^n| = 1` for some `g ∈ F` (Case 2 of the book), then the residue `ζ̄` is transcendental over `κ_F` (`transcendental_residue_of_isGaussTuple`), `κ_{F(a)} = κ_F(ζ̄)`, and `s(F(a)) = s(F) + 1` (`residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd`).
+* For `a ≠ 0` one of the two cases holds (`case_one_or_case_two`), Step 2 of the book: the integers `n` with `|a|^n ∈ |F^×|` form a subgroup of `ℤ`, and Case 2 takes its positive generator `N`.
 * The values of `F(a)` lie in the `ℚ`-span of those of `F` and `ord(a)` (`span_order_adjoinOne_le`). In Case 1, `ord(a)` is not in the `ℚ`-span of the values of `F`, so `rr(F(a)) = rr(F) + 1` (`ratRank_adjoinOne_of_isGaussTuple`); in Case 2, `N ord(a) = -ord(g₀)`, so `rr(F(a)) = rr(F)` (`ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one`).
 -/
 
@@ -344,5 +345,46 @@ theorem ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one {g₀ : HahnSeries �
   rfl
 
 end RatRank
+
+section Cases
+
+/-- Proposition 13.2.4 of Volume 10, Step 2, the two cases: for `a ≠ 0`, either (Case 1) no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`, or (Case 2) there are `g₀ ∈ F` and `N > 0` with `|g₀ a^N| = 1` such that `N` divides every `n` with `|g a^n| = 1` for some `g ∈ F`. The integers `n` with `|a|^n ∈ |F^×|` form a subgroup of `ℤ`, and `N` is its positive generator. -/
+theorem case_one_or_case_two (ha : a ≠ 0) :
+    (∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → n = 0) ∨
+      ∃ g₀ ∈ F, ∃ N : ℕ, 0 < N ∧ absVal (g₀ * a ^ N) = 1 ∧
+        ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → (N : ℤ) ∣ n := by
+  let H : AddSubgroup ℤ :=
+    { carrier := {n | ∃ g ∈ F, absVal (g * a ^ n) = 1}
+      zero_mem' := ⟨1, one_mem F, by simp⟩
+      add_mem' := by
+        rintro m n ⟨g, hg, hgm⟩ ⟨h, hh, hhn⟩
+        refine ⟨g * h, mul_mem hg hh, ?_⟩
+        rw [zpow_add₀ ha, show g * h * (a ^ m * a ^ n) = (g * a ^ m) * (h * a ^ n) by ring,
+          map_mul, hgm, hhn, one_mul]
+      neg_mem' := by
+        rintro n ⟨g, hg, hgn⟩
+        refine ⟨g⁻¹, inv_mem hg, ?_⟩
+        rw [zpow_neg, ← mul_inv, map_inv₀, hgn, inv_one] }
+  have hH : ∀ n, n ∈ H ↔ ∃ g ∈ F, absVal (g * a ^ n) = 1 := fun n => Iff.rfl
+  obtain ⟨⟨m, hmH⟩, hgen⟩ := (Int.subgroup_cyclic H).exists_generator
+  have hdvd : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → m ∣ n := by
+    intro g hg n hn
+    obtain ⟨j, hj⟩ := AddSubgroup.mem_zmultiples_iff.1 (hgen ⟨n, (hH n).2 ⟨g, hg, hn⟩⟩)
+    have h := congrArg Subtype.val hj
+    simp only [AddSubgroup.coe_zsmul, smul_eq_mul] at h
+    exact ⟨j, by rw [mul_comm]; exact h.symm⟩
+  rcases eq_or_ne m 0 with rfl | hm0
+  · exact Or.inl fun g hg n hn => zero_dvd_iff.1 (hdvd g hg n hn)
+  · have hN : (m.natAbs : ℤ) ∈ H := by
+      rw [Int.natCast_natAbs]
+      rcases abs_choice m with h | h <;> rw [h]
+      · exact hmH
+      · exact neg_mem hmH
+    obtain ⟨g₀, hg₀, hζ⟩ := (hH _).1 hN
+    rw [zpow_natCast] at hζ
+    exact Or.inr ⟨g₀, hg₀, m.natAbs, Int.natAbs_pos.2 hm0, hζ,
+      fun g hg n hn => Int.natAbs_dvd.2 (hdvd g hg n hn)⟩
+
+end Cases
 
 end Singularity.Monomialization

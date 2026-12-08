@@ -55894,6 +55894,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 1: for a Gauss element a over F with |g₀ a^N| = 1 for some g₀ ∈ F and N > 0, rr(F(a)) = rr(F).'
+    - name: Singularity.Monomialization.case_one_or_case_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 2: for a ≠ 0, either no g a^n with g ∈ F and n ≠ 0 has absolute value 1, or some g₀ a^N with N > 0 does and N divides every such n.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
