@@ -5,7 +5,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
 import Mathlib.SetTheory.Cardinal.Subfield
 import Singularity.Charts.GaussEmbedding
+import Singularity.Charts.HahnComplete
 import Singularity.Charts.RadiusPos
+import Singularity.Monomialization.Abhyankar.Gauss
 
 /-!
 # The model is large: the steps of Theorem 5.2.5(b)
@@ -16,10 +18,14 @@ Steps of the proof of Theorem 5.2.5(b) of Volume 10 of the handbook, which Propo
 
 * `Charts.cardinalMk_eq_of_isTranscendenceBasis`: a transcendence basis of `κ` over a field smaller than `κ` has `#κ` elements, when `κ` is uncountable.
 * `Charts.exists_isIsometricEmbedding_residueBasis`: Step 2, the residue field. Transcendence bases of `κ` over the residues of `F` and over those of `σ(F)` have the same size, and `σ` extends isometrically to `F(ω)` along a bijection between them.
+* `Charts.absVal_eval₂_of_linearIndependent`: the Gauss formula for a tuple whose orders are linearly independent over `ℚ` modulo a `ℚ`-subspace `V` of `ℝ` that contains the orders of the coefficients.
+* `Charts.exists_isIsometricEmbedding_valueGroup`: Step 3, the value group. For a `ℚ`-basis `δ` of a complement of the `ℚ`-span of the orders of `F`, the orders of `F(t^δ)` span `ℝ` over `ℚ`, and `σ` extends isometrically to `F(t^δ)` with `t^{δ_j} ↦ t^{δ_j}`.
 
 ## The choices
 
 The image `σ(F)` need not contain `k`, so its residues generate a subfield of `κ`, not an extension of `k`. The second basis is therefore taken over `Subfield.closure` of these residues. The book bounds the transcendence degrees of the residue fields over the prime field; here the size of a basis is read off from `#κ = #K₀ ⊔ #ι ⊔ ℵ₀`, which needs only `#F ≤ #k ⊔ ℵ₀`.
+
+In Step 3 the book takes the value group `Γ₃` of an algebraically closed `F₃`, which is a `ℚ`-subspace of `ℝ`. Here `F` is any subfield and `Γ₃` is replaced by the `ℚ`-span of the orders of `F`; after the algebraic closure of Step 1 the value group is this span, and the result says that the orders of `F(t^δ)` span `ℝ`, so the value group of its algebraic closure is `ℝ`.
 -/
 
 open NNReal Cardinal
@@ -90,5 +96,104 @@ theorem exists_isIsometricEmbedding_residueBasis (h0 : ℵ₀ < Algebra.trdeg k 
   obtain ⟨τ, hτ, hτF, hτa⟩ := exists_isIsometricEmbedding_adjoinTuple
     (isGaussTuple_C F ω hω.1) (fun _ => one_pos) ha'
   exact ⟨ι, ω, ω₁ ∘ e, hω, hω', τ, hτ, hτF, hτa⟩
+
+/-- **The Gauss formula for independent orders** (Step 3 of the proof of Theorem 5.2.5(b) of Volume 10, fact (i) with `s = 0`). Let `σ : R → Ω` be a map of fields, `V` a `ℚ`-subspace of `ℝ` that contains the orders of all non-zero `σ(f)`, and `a` a tuple of non-zero series whose orders are linearly independent over `ℚ` modulo `V`. Then `|P^σ(a)| = max_d |σ(P_d)| |a|^d` for every polynomial `P` over `R`: the terms have pairwise distinct orders. -/
+theorem absVal_eval₂_of_linearIndependent {R : Type*} [Field R] (σ : R →+* HahnSeries ℝ κ)
+    (V : Submodule ℚ ℝ) (hV : ∀ f : R, f ≠ 0 → (σ f).order ∈ V) {J : Type*}
+    {a : J → HahnSeries ℝ κ} (ha0 : ∀ j, a j ≠ 0)
+    (ha : LinearIndependent ℚ fun j => V.mkQ (a j).order) (P : MvPolynomial J R) :
+    absVal (MvPolynomial.eval₂ σ a P) =
+      P.support.sup fun d => absVal (σ (P.coeff d)) * d.prod fun j e => absVal (a j) ^ e := by
+  classical
+  have hc0 : ∀ d ∈ P.support, σ (P.coeff d) ≠ 0 := fun d hd =>
+    (map_ne_zero σ).2 (MvPolynomial.mem_support_iff.1 hd)
+  have hterm0 : ∀ d ∈ P.support, σ (P.coeff d) * (d.prod fun j e => a j ^ e) ≠ 0 :=
+    fun d hd => mul_ne_zero (hc0 d hd) (Monomialization.finsuppProd_ne_zero ha0 d)
+  have hord : ∀ d ∈ P.support, (σ (P.coeff d) * (d.prod fun j e => a j ^ e)).order =
+      (σ (P.coeff d)).order + d.sum fun j n => n • (a j).order := fun d hd => by
+    rw [HahnSeries.order_mul (hc0 d hd) (Monomialization.finsuppProd_ne_zero ha0 d),
+      Monomialization.order_finsuppProd ha0]
+  have key : ∀ d : J →₀ ℕ, V.mkQ (d.sum fun j n => n • (a j).order) =
+      Finsupp.linearCombination ℚ (fun j => V.mkQ (a j).order)
+        (d.mapRange ((↑) : ℕ → ℚ) Nat.cast_zero) := fun d => by
+    rw [Finsupp.linearCombination_apply, Finsupp.sum_mapRange_index (by simp), map_finsuppSum]
+    simp only [map_nsmul, Nat.cast_smul_eq_nsmul]
+  rw [MvPolynomial.eval₂_eq]
+  change absVal (∑ d ∈ P.support, σ (P.coeff d) * d.prod fun j e => a j ^ e) = _
+  rw [Monomialization.absVal_sum_eq_sup]
+  · refine Finset.sup_congr rfl fun d _ => ?_
+    rw [map_mul, map_finsuppProd]
+    simp only [map_pow]
+  · intro d hd d' hd' h
+    have h1 := Monomialization.order_eq_of_absVal_eq (hterm0 d hd) (hterm0 d' hd') h
+    rw [hord d hd, hord d' hd'] at h1
+    have hmem : (σ (P.coeff d')).order - (σ (P.coeff d)).order ∈ V :=
+      V.sub_mem (hV _ (MvPolynomial.mem_support_iff.1 hd')) (hV _ (MvPolynomial.mem_support_iff.1 hd))
+    have h2 : V.mkQ (d.sum fun j n => n • (a j).order) =
+        V.mkQ (d'.sum fun j n => n • (a j).order) := by
+      rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      convert hmem using 1
+      linarith
+    rw [key, key] at h2
+    exact Finsupp.mapRange_injective _ Nat.cast_zero Nat.cast_injective (ha h2)
+
+/-- **Step 3 of the proof of Theorem 5.2.5(b)** (Volume 10, the value group). Let `F` be a subfield of `Ω` and `σ : F → Ω` an isometric embedding, which need not fix `k`. Let `V` be the `ℚ`-span of the orders of `F` and `δ` a `ℚ`-basis of a complement of `V` in `ℝ`. Then the orders of the non-zero elements of `F(t^δ)` span `ℝ` over `ℚ`, and there is an isometric embedding of `F(t^δ)` that extends `σ` and fixes every `t^{δ_j}`. The monomials `t^δ` are Gauss over `F` and over `σ(F)` by `Charts.absVal_eval₂_of_linearIndependent`, since `σ` preserves orders. -/
+theorem exists_isIsometricEmbedding_valueGroup {F : IntermediateField k (HahnSeries ℝ κ)}
+    {σ : F →+* HahnSeries ℝ κ} (hσ : IsIsometricEmbedding σ) :
+    ∃ (J : Type) (δ : J → ℝ),
+      Submodule.span ℚ ((fun f : HahnSeries ℝ κ => f.order) ''
+        {f | f ∈ adjoinTuple F (fun j => HahnSeries.single (δ j) (1 : κ)) ∧ f ≠ 0}) = ⊤ ∧
+      ∃ τ : adjoinTuple F (fun j => HahnSeries.single (δ j) (1 : κ)) →+* HahnSeries ℝ κ,
+        IsIsometricEmbedding τ ∧
+        (∀ f : F, τ ⟨f, IntermediateField.subset_adjoin k _ (Or.inl f.2)⟩ = σ f) ∧
+        ∀ j, τ ⟨HahnSeries.single (δ j) 1, IntermediateField.subset_adjoin k _
+          (Or.inr ⟨j, rfl⟩)⟩ = HahnSeries.single (δ j) 1 := by
+  classical
+  set V : Submodule ℚ ℝ :=
+    Submodule.span ℚ ((fun f : F => (f : HahnSeries ℝ κ).order) '' {f | f ≠ 0})
+  obtain ⟨D, hD⟩ := V.exists_isCompl
+  let b := Module.Basis.ofVectorSpace ℚ D
+  let δ : Module.Basis.ofVectorSpaceIndex ℚ D → ℝ := fun j => (b j : ℝ)
+  let a : Module.Basis.ofVectorSpaceIndex ℚ D → HahnSeries ℝ κ :=
+    fun j => HahnSeries.single (δ j) (1 : κ)
+  have ha0 : ∀ j, a j ≠ 0 := fun j => HahnSeries.single_ne_zero one_ne_zero
+  have hord : ∀ j, (a j).order = δ j := fun j => HahnSeries.order_single one_ne_zero
+  have hind : LinearIndependent ℚ fun j => V.mkQ (a j).order := by
+    have h : (fun j => V.mkQ (a j).order) = (Submodule.quotientEquivOfIsCompl V D hD).symm ∘ b := by
+      funext j
+      rw [hord]
+      rfl
+    rw [h]
+    exact b.linearIndependent.map' _ (LinearEquiv.ker _)
+  have hV : ∀ f : F, f ≠ 0 → (f : HahnSeries ℝ κ).order ∈ V := fun f hf =>
+    Submodule.subset_span ⟨f, hf, rfl⟩
+  have hVσ : ∀ f : F, f ≠ 0 → (σ f).order ∈ V := fun f hf => by
+    rw [Monomialization.order_eq_of_absVal_eq ((map_ne_zero σ).2 hf) (by exact_mod_cast hf)
+      (hσ f)]
+    exact hV f hf
+  have hc : ∀ j, 0 < absVal (a j) := fun j => absVal_single_pos _
+  have hgauss : IsGaussTuple F a fun j => absVal (a j) := fun P => by
+    rw [MvPolynomial.aeval_def]
+    exact absVal_eval₂_of_linearIndependent (algebraMap F _) V hV ha0 hind P
+  have ha' : ∀ P : MvPolynomial _ F,
+      absVal (MvPolynomial.eval₂ σ a P) = gaussNorm P fun j => absVal (a j) := fun P => by
+    rw [absVal_eval₂_of_linearIndependent σ V hVσ ha0 hind P]
+    unfold gaussNorm
+    exact Finset.sup_congr rfl fun d _ => by rw [hσ]
+  obtain ⟨τ, hτ, hτF, hτa⟩ := exists_isIsometricEmbedding_adjoinTuple hgauss hc ha'
+  refine ⟨_, δ, ?_, τ, hτ, hτF, hτa⟩
+  rw [eq_top_iff, ← hD.sup_eq_top, sup_le_iff]
+  constructor
+  · refine Submodule.span_mono ?_
+    rintro _ ⟨f, hf, rfl⟩
+    exact ⟨f, ⟨IntermediateField.subset_adjoin k _ (Or.inl f.2), by exact_mod_cast hf⟩, rfl⟩
+  · have hDspan : D ≤ Submodule.span ℚ (Set.range δ) := fun x hx => by
+      have hx' : (⟨x, hx⟩ : D) ∈ Submodule.span ℚ (Set.range b) := b.span_eq ▸ Submodule.mem_top
+      have h := Submodule.apply_mem_span_image_of_mem_span D.subtype hx'
+      rw [← Set.range_comp] at h
+      exact h
+    refine hDspan.trans (Submodule.span_mono ?_)
+    rintro _ ⟨j, rfl⟩
+    exact ⟨a j, ⟨IntermediateField.subset_adjoin k _ (Or.inr ⟨j, rfl⟩), ha0 j⟩, hord j⟩
 
 end Singularity.Charts
