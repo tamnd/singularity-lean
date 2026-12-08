@@ -24,7 +24,7 @@ The handbook assumes that the valuation is not trivial on `F`. The proof here do
 * `Singularity.henselianLocalRing_valuationClosure`: the closure of `F` in `Ω` is henselian if the value group is archimedean.
 * `Singularity.exists_valuation_sub_lt_of_mem_henselization`: each element of `F^h` is a limit of elements of `F` if the value group is archimedean.
 * `Singularity.mem_henselizationOver_of_isValuationLimit`: the converse, an element of `Ω` separable over `F` that is a limit of elements of `F` lies in `F^h`.
-* `Singularity.mem_henselizationOver_iff`: Proposition 13.3.2 (H1), `F^h` is the set of the elements of `Ω` separable over `F` that are limits of elements of `F`, if the value group is archimedean.
+* `Singularity.mem_henselizationOver_iff_isValuationLimit`: Proposition 13.3.2 (H1), `F^h` is the set of the elements of `Ω` separable over `F` that are limits of elements of `F`, if the value group is archimedean.
 
 ## References
 
@@ -374,7 +374,7 @@ theorem mem_henselizationOver_of_isValuationLimit (W : ValuationSubring Ω) {z :
   exact lt_irrefl _ (hc.trans_le hle)
 
 /-- **Proposition 13.3.2 (H1)** of Volume 10 of the handbook. Let `Ω` be algebraically closed, and let the value group of `W` be archimedean. Then the henselization `Singularity.henselizationOver W` of `F` is the set of the elements of `Ω` that are separable over `F` and are limits of elements of `F`. -/
-theorem mem_henselizationOver_iff (W : ValuationSubring Ω)
+theorem mem_henselizationOver_iff_isValuationLimit (W : ValuationSubring Ω)
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
     {z : Ω} : z ∈ henselizationOver (F := F) W ↔ IsSeparable F z ∧ IsValuationLimit F W z :=
   ⟨fun h => ⟨mem_separableClosure_iff.1 (henselizationOver_le_separableClosure W h),

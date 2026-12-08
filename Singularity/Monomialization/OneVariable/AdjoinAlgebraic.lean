@@ -90,7 +90,7 @@ theorem order_eq_of_absVal_eq {f g : HahnSeries ℝ κ} (hf : f ≠ 0) (hg : g �
   exact neg_inj.1 (Real.exp_eq_exp.1 h)
 
 /-- The residue map is multiplicative on the closed unit ball `|f| ≤ 1`. -/
-theorem residue_mul {x y : HahnSeries ℝ κ} (hx : absVal x ≤ 1) (hy : absVal y ≤ 1) :
+theorem residue_mul_of_absVal_le_one {x y : HahnSeries ℝ κ} (hx : absVal x ≤ 1) (hy : absVal y ≤ 1) :
     residue (x * y) = residue x * residue y := by
   rcases eq_or_ne x 0 with rfl | hx0
   · simp [residue]
@@ -115,7 +115,7 @@ theorem residue_pow {x : HahnSeries ℝ κ} (hx : absVal x ≤ 1) (n : ℕ) :
   induction n with
   | zero => simp [residue, HahnSeries.coeff_one]
   | succ n ih =>
-    rw [pow_succ, residue_mul ((map_pow absVal x n).trans_le (pow_le_one₀ (by positivity) hx)) hx, ih,
+    rw [pow_succ, residue_mul_of_absVal_le_one ((map_pow absVal x n).trans_le (pow_le_one₀ (by positivity) hx)) hx, ih,
       pow_succ]
 
 /-- The residue of an element `g` with `|g| ≤ 1` algebraic over a subfield `F` is algebraic over the residue field `κ_F`. -/
@@ -150,7 +150,7 @@ theorem isAlgebraic_residue_of_isAlgebraic {F : IntermediateField k (HahnSeries 
   · have hterm : ∀ i, residue (q.coeff i • g ^ i) = residue (q.coeff i : HahnSeries ℝ κ) * residue g ^ i :=
       fun i => by
         rw [Algebra.smul_def, IntermediateField.algebraMap_apply,
-          residue_mul (hq1 i) ((map_pow absVal g i).trans_le (pow_le_one₀ (by positivity) hg)),
+          residue_mul_of_absVal_le_one (hq1 i) ((map_pow absVal g i).trans_le (pow_le_one₀ (by positivity) hg)),
           residue_pow hg]
     rw [aeval_eq_sum_range] at hqg
     have := congrArg residue hqg

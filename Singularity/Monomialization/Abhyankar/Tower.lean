@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Abhyankar.Gauss
+import Singularity.Monomialization.Chart.Adjunction
 import Singularity.Monomialization.Chart.Gauss
 
 /-!
@@ -31,13 +32,6 @@ namespace Singularity.Monomialization
 open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
-
-/-- The order of an integer power. -/
-theorem order_zpow {f : HahnSeries ℝ κ} (hf : f ≠ 0) (n : ℤ) : (f ^ n).order = n • f.order := by
-  cases n with
-  | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast, HahnSeries.order_pow, natCast_zsmul]
-  | negSucc m =>
-    rw [zpow_negSucc, order_inv (pow_ne_zero _ hf), HahnSeries.order_pow, negSucc_zsmul]
 
 /-- If `|f| = |g a^n|` with `g, a ≠ 0`, then `ord f = ord g + n ord a`. -/
 theorem order_eq_add_zsmul_of_absVal_eq {f g a : HahnSeries ℝ κ} (hf : f ≠ 0) (hg : g ≠ 0)

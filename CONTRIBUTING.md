@@ -12,7 +12,7 @@ Thank you for your help. Read this file before you open a pull request.
 1. Use Mathlib style and Mathlib names.
 2. Give each definition and each theorem a docstring. In a statement file, the docstring has the informal statement and a reference.
 3. Do not put `sorry`, `admit` or `axiom` in the main tree. Put unfinished work in `Singularity/WIP/`.
-4. Run `lake build`, `sh scripts/scan.sh` and `python3 scripts/layout.py` before you push. `lake build` builds the main line only. If you change a folder outside the main line, run `lake build SingularityArchive` too. A new file of the main line goes to the folder of its part, and `Singularity/Main.lean` or another file of the main line imports it. `docs/layout.md` lists the folders.
+4. Run `lake build`, `sh scripts/scan.sh`, `python3 scripts/layout.py` and `python3 scripts/duplicates.py` before you push. `lake build` builds the main line only. If you change a folder outside the main line, run `lake build SingularityArchive` too. A new file of the main line goes to the folder of its part, and `Singularity/Main.lean` or another file of the main line imports it. `docs/layout.md` lists the folders.
 5. Write "Refers to tamnd/singularity#N" in the description, with the number of the milestone issue.
 6. Give the pull request one `area/*` label and one `type/*` label.
 

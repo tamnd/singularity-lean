@@ -3899,7 +3899,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. A normalized blowup composed with an isomorphism on the source is a normalized blowup. Used for Proposition 6.2.5(3).'
-    - name: Singularity.PreservesGenericPoints.comp
+    - name: Singularity.PreservesGenericPoints.comp'
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. A composite of morphisms that preserve generic points preserves generic points.'
@@ -54130,7 +54130,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: the monomial of n a is the n-th power of the monomial of a. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LogChart.eq_zero_of_neg_mem
+    - name: Singularity.LogChart.eq_zero_of_mem_of_neg_mem
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: the monoid of a log chart has no units, since a monomial is not a unit. The axioms are propext, Classical.choice and Quot.sound.'

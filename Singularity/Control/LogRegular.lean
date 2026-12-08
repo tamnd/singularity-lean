@@ -23,7 +23,7 @@ Appendix A.3.2 (charts spread out, [Kat94, (7.1), (11.6)]), together with the op
 ## Main results
 
 * `LogChart.mono_nsmul`: `e^(n a) = (e^a)^n`.
-* `LogChart.eq_zero_of_neg_mem`: `Q ∩ (-Q) = 0`.
+* `LogChart.eq_zero_of_mem_of_neg_mem`: `Q ∩ (-Q) = 0`.
 * `LogChart.mono_dvd`: `e^a ∣ e^b` when `b - a ∈ Q`.
 * `LogChart.radical_eq_of_isInteriorElement`: condition 3 holds for every interior element.
 * `LogChart.le_radical_span_mono`: `P ⊆ √(e^a R)` for every `a ∈ Q`.
@@ -47,7 +47,7 @@ theorem mono_nsmul (n : ℕ) (a : C.monoid) : C.mono (n • a) = C.mono a ^ n :=
   | succ n ih => rw [succ_nsmul, C.mono_add, ih, pow_succ]
 
 /-- The monoid of a chart has no units: if `a` and `-a` lie in `Q`, then `a = 0`, because `e^a e^(-a) = 1` would make `e^a` a unit. -/
-theorem eq_zero_of_neg_mem {a : Fin C.rank → ℤ} (ha : a ∈ C.monoid) (hna : -a ∈ C.monoid) :
+theorem eq_zero_of_mem_of_neg_mem {a : Fin C.rank → ℤ} (ha : a ∈ C.monoid) (hna : -a ∈ C.monoid) :
     a = 0 := by
   by_contra h
   have hsum : (⟨a, ha⟩ + ⟨-a, hna⟩ : C.monoid) = 0 := Subtype.ext (by simp)
