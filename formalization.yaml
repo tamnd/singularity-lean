@@ -64379,7 +64379,19 @@ status:
     - name: Singularity.Monomialization.statementM_of_hasLM
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook, with Proposition 13.1.10(b): if a function field K over k with a real absolute value whose valuation ring is V embeds isometrically in a big field onto a subfield with local monomialization, then the conclusion of Statement M holds for V. Used by Theorem 17.5.1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook, with Proposition 13.1.10(b): if a function field K over k with a real absolute value whose valuation ring is V embeds isometrically in a big field onto a subfield with local monomialization, then the conclusion of Statement M holds for V in the form of the book: every psi in Psi is a unit times a Laurent monomial in rr(V) members of a regular system of parameters. Used by Theorem 17.5.1.'
+    - name: Singularity.Monomialization.rank_int_eq_rank_span_rat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 13.1.11 of the handbook: a subgroup of the reals has the same rank over the integers as its rational span over the rationals.'
+    - name: Singularity.Monomialization.valuation_eq_iff_div_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 13.1.11 of the handbook: two non-zero elements have the same value exactly when both of their quotients have value at most 1.'
+    - name: Singularity.Monomialization.rank_valueGroup_eq_rank_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 13.1.11 of the handbook: the rational rank rr(V) of a valuation ring is the dimension of the rational span of the values of a real logarithm of its absolute value, such as the order of an isometric embedding into the big field.'
     - name: Singularity.Monomialization.IsIsometricEquiv
       kind: definition
       status: proved
@@ -67588,10 +67600,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, the existence part of Proposition 14.1.1: every field k has an algebraically closed extension of infinite transcendence degree, in the same universe.'
+    - name: Singularity.Monomialization.rankOneMonomializationRatRankOver_of_lmInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook for all function fields of transcendence degree at most n, as in the proof of Corollary 13.1.12: isometric embeddings into Omega (Proposition 13.1.10(a), the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n give Statement M_n(k) in the form of the book (RankOneMonomializationRatRankOver), through statementM_of_hasLM.'
     - name: Singularity.Monomialization.rankOneMonomializationOver_of_lmInDim
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook for all function fields of transcendence degree at most n, as in the proof of Corollary 13.1.12: isometric embeddings into Omega (Proposition 13.1.10(a), the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n give Statement M_n(k), through statementM_of_hasLM.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook for all function fields of transcendence degree at most n, in the weaker form RankOneMonomializationOver, from rankOneMonomializationRatRankOver_of_lmInDim.'
     - name: Singularity.Monomialization.exists_lmInDim_of_perfect
       kind: theorem
       status: proved

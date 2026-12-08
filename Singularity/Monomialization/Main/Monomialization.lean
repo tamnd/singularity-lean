@@ -22,7 +22,8 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 ## Main results
 
 * `exists_isBigFieldConstants`: a field `κ` as in Proposition 14.1.1 exists, the algebraic closure of `k(x_1, x_2, ...)`.
-* `rankOneMonomializationOver_of_lmInDim`: Theorem 13.1.11 for all function fields of transcendence degree at most `n`: isometric embeddings into `Ω` and LM in `Ω` give Statement `M_n(k)`.
+* `rankOneMonomializationRatRankOver_of_lmInDim`: Theorem 13.1.11 for all function fields of transcendence degree at most `n`: isometric embeddings into `Ω` and LM in `Ω` give Statement `M_n(k)` in the form of the book, with a monomial in `rr(V)` parameters.
+* `rankOneMonomializationOver_of_lmInDim`: the same, in the weaker form `RankOneMonomializationOver`.
 * `exists_lmInDim_of_perfect`: the big field of the proof of Theorem 17.5.1, with isometric embeddings and `LM_m(Ω)` for `1 ≤ m ≤ n`.
 * `monomialization_of_perfect`: Theorem 17.5.1 for one `n`.
 
@@ -69,12 +70,12 @@ theorem exists_isBigFieldConstants (k : Type u) [Field k] :
   have h := ((MvPolynomial.algebraicIndependent_X ℕ k).map' hf).lift_cardinalMk_le_trdeg
   simpa using h
 
-/-- **Theorem 13.1.11 for all function fields, from LM in `Ω`.** Assume that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 13.1.10(a), the named input `hE`), and that every function field in `Ω` of transcendence degree at most `n` has LM (`LM_m(Ω)` for `1 ≤ m ≤ n`; a function field in `Ω` has transcendence degree at least `1`). Then Statement `M_n(k)` holds.
+/-- **Theorem 13.1.11 for all function fields, from LM in `Ω`.** Assume that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 13.1.10(a), the named input `hE`), and that every function field in `Ω` of transcendence degree at most `n` has LM (`LM_m(Ω)` for `1 ≤ m ≤ n`; a function field in `Ω` has transcendence degree at least `1`). Then Statement `M_n(k)` holds in the form of the book: every `ψ ∈ Ψ` is a unit times a Laurent monomial in `rr(V)` members of a regular system of parameters.
 
 The proof is the book's, in Step 1 of the proof of Theorem 13.1.11 and the proof of Corollary 13.1.12. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial. An isometric embedding `σ` into `Ω` has as image a function field in `Ω` of the transcendence degree `m` of `K`, with `1 ≤ m ≤ n`, which has LM by hypothesis, and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
-theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type u} [Field κ]
-    [Algebra k κ] {n : ℕ} (hE : HasIsometricEmbeddings k κ)
-    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationOver k n := by
+theorem rankOneMonomializationRatRankOver_of_lmInDim {k : Type u} [Field k] {κ : Type u}
+    [Field κ] [Algebra k κ] {n : ℕ} (hE : HasIsometricEmbeddings k κ)
+    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationRatRankOver k n := by
   intro K _ _ hK hn V hV hkV A hA hAV Ψ hΨ
   obtain ⟨hR⟩ := hV
   -- The absolute value: the rank one valuation of `V` read in `ℝ≥0`.
@@ -117,6 +118,12 @@ theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type 
   exact statementM_of_hasLM V v hvV σ hσ
     (hLM _ (Nat.one_le_iff_ne_zero.2 hpos) (by exact_mod_cast hm ▸ hn) _ hfun (htr.trans hm))
     A hA hAV Ψ hΨ
+
+/-- Theorem 13.1.11 for all function fields, from LM in `Ω`, in the weaker form `RankOneMonomializationOver`, with a monomial in all members of the regular system of parameters. -/
+theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type u} [Field κ]
+    [Algebra k κ] {n : ℕ} (hE : HasIsometricEmbeddings k κ)
+    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationOver k n :=
+  (rankOneMonomializationRatRankOver_of_lmInDim hE hLM).rankOneMonomializationOver
 
 /-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs `h`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b)) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
 theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
