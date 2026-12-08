@@ -62211,7 +62211,7 @@ status:
     - name: Singularity.Monomialization.exists_isTerminalPair_of_coordinateDistance_eq_zero
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field with Omega algebraically closed: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L, from (H7), A.5.3 for single elements, (H1) and Lemma 17.2.1 (exists_separableDescent). Used by Theorem 17.2.3.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field with Omega algebraically closed: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate x is the second entry of a terminal pair (l, x) for L with k(s minus x) <= l <= k(s minus x)^s inf L^h, from (H7), A.5.3 for single elements, (H1) and Lemma 17.2.1 (exists_separableDescent). Used by Theorem 17.2.3.'
     - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
       kind: theorem
       status: proved

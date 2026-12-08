@@ -12,7 +12,7 @@ import Singularity.Monomialization.Main.SeparableDescent
 /-!
 # A zero distance gives a terminal pair
 
-Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair (Theorem 17.2.3), and with Lemma 14.2.2 a function field of corank `0` has bounded derivations (Corollary 17.2.4).
+Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l ⊆ k(s ∖ {x})^s ∩ L^h`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair (Theorem 17.2.3), and with Lemma 14.2.2 a function field of corank `0` has bounded derivations (Corollary 17.2.4).
 
 ## Main results
 
@@ -141,11 +141,16 @@ theorem exists_absVal_ne_one_of_distance_eq_zero {M : IntermediateField k (HahnS
 
 variable [IsAlgClosed (HahnSeries ℝ κ)]
 
-/-- **Proposition 17.2.2**, a zero distance gives a terminal pair, in the big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis `s` and the coordinate distance of `x ∈ s` is `0`, then `(l, x)` is a terminal pair for `L` for some subfield `l` of `Ω`. The field `l` is finitely generated over `k`, with `k(s ∖ {x}) ⊆ l ⊆ M^s ∩ L^h`, by Lemma 17.2.1. -/
+/-- **Proposition 17.2.2**, a zero distance gives a terminal pair, in the big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis `s` and the coordinate distance of `x ∈ s` is `0`, then `(l, x)` is a terminal pair for `L` for some subfield `l` of `Ω` with `M ⊆ l ⊆ M^s ∩ L^h`, where `M = k(s ∖ {x})`. The field `l` is finitely generated over `k`, by Lemma 17.2.1. -/
 theorem exists_isTerminalPair_of_coordinateDistance_eq_zero
     {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L) {s : Finset L}
     (hs : IsSeparatingBasisIn L s) {x : L} (hx : x ∈ s) (h0 : coordinateDistance s x = 0) :
-    ∃ l : IntermediateField k (HahnSeries ℝ κ), IsTerminalPair L l x := by
+    ∃ l : IntermediateField k (HahnSeries ℝ κ),
+      IntermediateField.adjoin k (((↑) : L → HahnSeries ℝ κ) '' ((s : Set L) \ {x})) ≤ l ∧
+      l ≤ (separableClosure (IntermediateField.adjoin k
+          (((↑) : L → HahnSeries ℝ κ) '' ((s : Set L) \ {x}))) (HahnSeries ℝ κ)).restrictScalars k ⊓
+        henselizationIn L ∧
+      IsTerminalPair L l x := by
   classical
   set T : HahnSeries ℝ κ := (x : HahnSeries ℝ κ)
   set S : Set L := (s : Set L) \ {x}
@@ -202,7 +207,7 @@ theorem exists_isTerminalPair_of_coordinateDistance_eq_zero
   have hlalg : ∀ y ∈ l, IsAlgebraic M y := fun _ hy =>
     (mem_separableClosure_iff.1 ((hlE hy).1)).isIntegral.isAlgebraic
   -- Step 4: the invariants.
-  refine ⟨l, ⟨hlfg, ?_⟩, ?_, ?_, ?_, ?_⟩
+  refine ⟨l, hMl, hlE, ⟨hlfg, ?_⟩, ?_, ?_, ?_, ?_⟩
   · obtain ⟨c, hc, h1, h2⟩ := hMnt
     exact ⟨c, hMl hc, h1, h2⟩
   · rw [trdeg_eq_of_isAlgebraic hMl hlalg, ← trdeg_adjoinOne_of_transcendental hxM]
@@ -226,7 +231,7 @@ theorem exists_isTerminalPair_of_not_hasBoundedDerivations [PerfectField k]
   · exact absurd (hasBoundedDerivations_of_coordinateDistance_pos hL hs h) hb
   · push Not at h
     obtain ⟨x, hx, h0⟩ := h
-    obtain ⟨l, hl⟩ := exists_isTerminalPair_of_coordinateDistance_eq_zero hL hs hx
+    obtain ⟨l, -, -, hl⟩ := exists_isTerminalPair_of_coordinateDistance_eq_zero hL hs hx
       (nonpos_iff_eq_zero.1 h0)
     exact ⟨l, x, hl⟩
 
