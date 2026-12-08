@@ -3795,6 +3795,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The pointwise form of an equality J2 O_Y = (J O_Y)^d J1 of ideal sheaves.'
+    - name: Singularity.isInvertibleInverseImage_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The inverse image of J O_Y along q is invertible if and only if the inverse image of J along q then p is.'
+    - name: Singularity.IsBlowup.isInvertibleInverseImage_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, fact (a): the inverse image of an invertible ideal under a blowup is invertible.'
+    - name: Singularity.isInvertibleInverseImage_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Powers of an invertible inverse image are invertible.'
+    - name: Singularity.IsBlowup.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10: the blowup along J O_{X1} of the blowup X1 of X along I is the blowup of X along I J.'
+    - name: Singularity.IsBlowup.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, powers: the blowup along J is the blowup along J^(n+1).'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
