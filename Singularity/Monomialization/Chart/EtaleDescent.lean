@@ -9,13 +9,13 @@ import Singularity.Monomialization.Chart.Toric
 /-!
 # Descent of a monomial chart along a Hensel root
 
-Proposition 13.3.4(b) of Volume 10 of the handbook. Let `A ⊆ K` be a finitely generated `k`-algebra with `|A| ≤ 1`, let `H` be a unit Hensel datum over `A` with root `Z` and `deg H = [K(Z) : K]`, and let `C'` be a monomial chart of `K(Z)` with monomial denominators over `A[Z]` in which `H(0)` is a multiple of the full monomial. Then there is a monomial chart `C` of `K` with monomial denominators over `A` whose ring `R` has `R_{C'}` as the local ring at the centre of `R[Z]`, and the monomials of `C` and `C'` in `K` agree.
+Proposition 13.3.4(b) of Volume 10 of the handbook. Let `A ⊆ K` be a finitely generated `k`-algebra with `|A| ≤ 1`, let `H` be a unit Hensel datum over `A` with root `Z` and `deg H = [K(Z) : K]`, and let `C'` be a monomial chart of `K(Z)` with monomial denominators over `A[Z]` in which `H(0)` is a multiple of the full monomial. Then there is a monomial chart `C` of `K` with monomial denominators over `A` whose ring `R` has `R_{C'}` as the local ring at the centre of `R[Z]`, such that `R → R_{C'}` is faithfully flat, the monomial coordinates of `C` are those of `C'` times units of `R_{C'}`, and the monomials of `C` and `C'` in `K` agree.
 
 The proof follows Steps 4 to 7 of the book.
 
 * Step 4: the Newton iterate `Z_n = a / e` approximates `Z`, so `Q(Z) - Q(Z_n) ∈ H(0)^{2^n} R_{C'}` for `Q` over `A`. Evaluating at `Z_n` the polynomials that clear the denominators of the generators of `R_{C'}` and of the coordinates of `C'` gives the coordinates `x, y, W` of `C` and the elements `p_v, q_v`.
 * Step 5: the ring `B = A[e^{-1}, x, h, p_v, q_v]` has `R_{C'}` as the local ring at the centre of `B[Z]`, and its fraction field is `K` by the degree condition (`isAffineModelIn_of_le_localRing_adjoin_insert`).
-* Step 6 is `isMonomialChart_of_localRing_adjoin_insert` of `Chart/RootDescent.lean`.
+* Step 6 is `isMonomialChart_of_localRing_adjoin_insert` of `Chart/RootDescent.lean`, with the faithful flatness of `R → R_{C'}` from `faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq`. The coordinates `x_j` are `x'_j` times units of `R_{C'}`.
 * Step 7: every generator of `B` has a monomial multiplier in `A` (`HasMonomialMultiple`), so `C` has monomial denominators over `A` by Lemma 13.2.1(a).
 
 The book also shows `r ≥ 1` from the nontriviality of `|·|` on `K`; here `r ≥ 1` is only needed when `H(0) ≠ 0`, and it comes from Proposition 13.2.3, Step 1 (`exists_eq_sum_mul_z_of_div_prod_mem`).
@@ -291,9 +291,9 @@ theorem hasMonomialDenominators_of_adjoin {S : Set (HahnSeries ℝ κ)}
 end MonomialMultiple
 
 set_option maxHeartbeats 1000000 in
-/-- Proposition 13.3.4(b) of Volume 10, descent of a monomial chart along a Hensel root. Let `A ⊆ K` be a finitely generated `k`-algebra with `|A| ≤ 1`, let `H` be a unit Hensel datum over `A` with root `Z` and `deg H = [K(Z) : K]`, and let `C'` be a monomial chart of `K(Z)` with monomial denominators over `A[Z]` and `H(0) / (x'_1 ⋯ x'_r) ∈ R_{C'}`. Then there is a monomial chart `C` of `K` with monomial denominators over `A` such that `R_{C'}` is the local ring at the centre of `R_C[Z]`, and an element of `K` is a monomial, an adapted monomial, or a multiple of the full monomial of `C` if and only if it is one of `C'`.
+/-- Proposition 13.3.4(b) of Volume 10, descent of a monomial chart along a Hensel root. Let `A ⊆ K` be a finitely generated `k`-algebra with `|A| ≤ 1`, let `H` be a unit Hensel datum over `A` with root `Z` and `deg H = [K(Z) : K]`, and let `C'` be a monomial chart of `K(Z)` with monomial denominators over `A[Z]` and `H(0) / (x'_1 ⋯ x'_r) ∈ R_{C'}`. Then there is a monomial chart `C` of `K` with monomial denominators over `A` such that `R_{C'}` is the local ring at the centre of `R_C[Z]`, `R_C → R_{C'}` is faithfully flat, the monomial coordinates of `C` are those of `C'` times units of `R_{C'}`, and an element of `K` is a monomial, an adapted monomial, or a multiple of the full monomial of `C` if and only if it is one of `C'`.
 
-The book obtains the regularity of `R_C` from [Mat, Theorem 23.7] and [Mat, Theorem 15.1], and the étaleness of `R_C → R_{C'}` from [Mat, Theorem 22.5]. Here a monomial chart asks only for (C1) to (C4), which descend directly (`isMonomialChart_of_localRing_adjoin_insert`), and faithful flatness comes from the étale pair of `Chart/RootFlat.lean`. -/
+The book obtains the regularity of `R_C` from [Mat, Theorem 23.7] and [Mat, Theorem 15.1], and the étaleness of `R_C → R_{C'}` from [Mat, Theorem 22.5]. Here a monomial chart asks only for (C1) to (C4), which descend directly (`isMonomialChart_of_localRing_adjoin_insert`), and faithful flatness comes from the étale pair of `Chart/RootFlat.lean` (`faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq`). -/
 theorem exists_isMonomialChart_descent {K : IntermediateField k (HahnSeries ℝ κ)}
     {A : Subalgebra k (HahnSeries ℝ κ)} (hAfg : A.FG) (hAK : (A : Set (HahnSeries ℝ κ)) ⊆ K)
     (hA1 : ∀ a ∈ A, absVal a ≤ 1) {H : (HahnSeries ℝ κ)[X]} {Z : HahnSeries ℝ κ}
@@ -303,6 +303,10 @@ theorem exists_isMonomialChart_descent {K : IntermediateField k (HahnSeries ℝ 
     (hH0 : H.eval 0 / ∏ j, C'.z j ∈ C'.ring) :
     ∃ C : Chart k κ, IsMonomialChart K C ∧ HasMonomialDenominators C A ∧
       C'.ring = localRing (Algebra.adjoin k (insert Z (C.ring : Set (HahnSeries ℝ κ)))) ∧
+      RingHom.FaithfullyFlat (Subalgebra.inclusion (le_localRing_adjoin_insert
+        (R := C.ring) (Z := Z)) : C.ring →+*
+          localRing (Algebra.adjoin k (insert Z (C.ring : Set (HahnSeries ℝ κ))))) ∧
+      (∃ σ : Fin C.r ≃ Fin C'.r, ∀ i, IsUnitIn C'.ring (C.z i / C'.z (σ i))) ∧
       ∀ g ∈ K, (IsMonomial C g ↔ IsMonomial C' g) ∧ (IsAdapted C g ↔ IsAdapted C' g) ∧
         (g / ∏ i, C.z i ∈ C.ring ↔ g / ∏ j, C'.z j ∈ C'.ring) := by
   classical
@@ -529,7 +533,8 @@ theorem exists_isMonomialChart_descent {K : IntermediateField k (HahnSeries ℝ 
     fun l => t (Sum.inr (Sum.inr (Sum.inr l)))⟩ with hCdef
   refine ⟨C, isMonomialChart_of_localRing_adjoin_insert (C := C) hC' hB hH1 hdeg hR' hxB
     (fun j => htB _) (fun l => htB _) (Equiv.refl _) hxu (Equiv.refl _) hyy (Equiv.refl _) hww,
-    ?_, hR', fun f hf =>
+    ?_, hR', faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq hB hH1 hdeg,
+    ⟨Equiv.refl _, hxu⟩, fun f hf =>
       isMonomial_iff_of_localRing_adjoin_insert (C := C) hB hH1 hdeg hR' hxK (Equiv.refl _) hxu hf⟩
   -- Step 7: every generator of `B` has a monomial multiplier in `A`.
   have hz0 : ∀ j, C.z j ≠ 0 := hx0
