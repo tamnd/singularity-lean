@@ -14606,6 +14606,10 @@ status:
       kind: theorem
       status: proved
       note: In the package base/. It applies resolutionInDim_zero to Singularity.Reduction.reductionToIntegral, so it takes no hypothesis.
+    - name: Singularity.Reduction.resolution_of_componentResolution
+      kind: theorem
+      status: proved
+      note: 'Theorem 1.1.6 of the handbook (node SG0V100102), the reduction for its last sentence. A reduced Noetherian scheme has a resolution if each irreducible component, with the reduced structure, has one: the disjoint union of the resolutions maps to X by a resolution. X need not be separated, since the disjoint union is locally Noetherian, hence quasi-separated. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Reduction.resolution_of_integralResolution
       kind: theorem
       status: proved
@@ -14617,6 +14621,11 @@ status:
       archive: true
       kind: theorem
       status: proved
+    - name: Singularity.Curves.exists_resolution_of_dim_le_one
+      archive: true
+      kind: theorem
+      status: proved
+      note: 'Theorem 1.1.6 of the handbook (node SG0V100102), its last sentence, without separatedness. A reduced Noetherian scheme, locally of finite type over a field (so of finite type), of dimension at most 1, has a resolution in every characteristic: the disjoint union of the normalizations of its irreducible components. The excellent Noetherian case is not covered (Mathlib has no excellent rings). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Base.fcResolutionInDim_of_resolutionInDim
       kind: theorem
       status: proved
