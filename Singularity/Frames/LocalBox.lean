@@ -148,16 +148,18 @@ theorem interior_controlsAt {i : ℕ} {z₀ : G.sys.L ∅} (Ξ : G.sys.M (Patchi
       isOpen_lt continuous_const ((G.cube _).continuous_coordNorm v)),
     ⟨?_, Set.mem_iInter.2 hlt⟩⟩
   · have hc : z' ∈ (G.cube (Patching.cubeVars i)).cubeLink := fun v =>
-      (Set.mem_iInter.1 hz'.2 v).le
-    have h₂ := hOsub (show ⟨z', hc⟩ ∈ (G.cubeLink _).symm ⁻¹' O by
+      le_of_lt (Set.mem_iInter.1 hz'.2 v)
+    have h₃ : (⟨z', hc⟩ : (G.cube (Patching.cubeVars i)).cubeLink) ∈
+        (G.cubeLink _).symm ⁻¹' O := by
       rw [← hOO']
-      exact hz'.1)
+      exact hz'.1
+    have h₂ := hOsub (Set.mem_preimage.1 h₃)
     rw [Set.mem_setOf_eq, Homeomorph.apply_symm_apply] at h₂
     exact ⟨hc, h₂⟩
   · have h₂ : G.cubeLink _ y ∈ Subtype.val ⁻¹' O' := by
       rw [hOO', Set.mem_preimage, Homeomorph.symm_apply_apply]
       exact hyO
-    exact h₂
+    exact Set.mem_preimage.1 h₂
 
 /-- Proposition 11.4.1, P4: (R2) at the image of `z₀` in the link gives P4 at `z₀`. Write the log function as `f = q log |J|`. On `L_{[i]}`, `f ∘ p_{∅[i]} = q log |J 𝒪_{X_{[i]}}|` and `Vis_Ξ` of it is the set where `Ξ ▷ J 𝒪_{X_{[i]}}`, so the hypothesis of P4 gives that of (R2) for the cube frame `A_{[i]}` (`interior_controlsAt`). (R2) gives a cube frame `C'` for `[i] ∪ U`, a map `q' : X' ⟶ X_{[i]}` of cube frames and a stable ideal `W` of `C'`. Pull `W` back along the isomorphism `φ : X_{[i] ∪ U} ⟶ X'` to a model of `M_{[i] ∪ U}`. At a point `z` of `L_{[i] ∪ U}`, the point of `C'` below it lies over the same point of the link of `A` and has the same coordinates, and control and the stable chart relation correspond along `φ`; the restriction `Ξ|` is the pullback of `Ξ` along `φ ≫ q'`, which is the map of `G(A)`. -/
 theorem localBoxAt {z₀ : G.sys.L ∅} (hR : A.ChartsOverBoxesAt p (G.link z₀)) :
