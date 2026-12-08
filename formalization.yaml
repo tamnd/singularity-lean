@@ -64279,7 +64279,7 @@ status:
     - name: Singularity.Monomialization.exists_isTerminalPair_of_isMonomialChart
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.12 of the handbook in one big field with Omega algebraically closed: for a monomial chart (R; x; y; W) of a function field K with c at least 1, the Hensel root theta_0 in K^h near theta of the polynomial G_0, obtained from G of Lemma 13.3.3(c) by setting x and y equal to 0, gives the terminal pair (k(x, y_1, ..., y_(c-1), W, theta_0), y_c) for K, with l inside K^h and corank c - 1. It uses neither Statement F nor bounded derivations.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.12 of the handbook in one big field with Omega algebraically closed: for a monomial chart (R; x; y; W) of a function field K with c at least 1, the Hensel root theta_0 in K^h near theta of the polynomial G_0, obtained from G of Lemma 13.3.3(c) by setting x and y equal to 0, gives the terminal pair (k(x, y_1, ..., y_(c-1), W, theta_0), y_c) for K, with l inside K^h and corank c - 1. The statement records theta and G of Lemma 13.3.3(c), that theta_0 is a Hensel root of G_0 near theta over k[z, theta] with |theta_0 - theta| < 1, and that theta_0 is separable algebraic over k(W), since G_0 prime does not vanish at theta_0. It uses neither Statement F nor bounded derivations.'
     - name: Singularity.Monomialization.exists_isTerminalPair_of_corank_pos_of_isMonomialChart
       kind: theorem
       status: proved
