@@ -60168,6 +60168,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, used for Proposition 9.3.3 of the handbook: the inverse image of an ideal sheaf at a point of an open subscheme U corresponds to the inverse image at the same point of the scheme under the isomorphism of local rings Scheme.Opens.stalkIso. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_liesOver_norm_taylorCoeffIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.3 of the handbook at a point over w: if I prime is a log refinement of I, both admissible, and the local ring R at the centre of a point over w on a normalized blowup along I has a log chart, lifts of an absolute p-basis and a log Taylor map, then a normalized blowup along I prime has a point over w whose local ring R prime has such data, with the value of the Taylor coefficient ideal of J R prime equal to the value of the Taylor coefficient ideal of J R and the value of J R prime equal to the value of J R, for every ideal sheaf J, for an integral scheme with integrally closed local rings of finite type over an F-finite field, given KatoBoundarySections and KatoLogRefinement. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.norm_taylorCoeffIdeal_eq_of_isLogRefinement
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.3 of the handbook, the values: if I prime is a log refinement of I, both admissible, then the value of Tc of J for I prime at w equals the value of Tc of J for I at w for every ideal sheaf J and every point w of the link at which the local ring of the centre on the normalized blowup along I is log regular, for any normalized blowups along I and I prime, any points over w and any log charts, lifts of an absolute p-basis and log Taylor maps at their centres, for an integral scheme with integrally closed local rings of finite type over an F-finite field and a boundary with nowhere dense support, given KatoBoundarySections and KatoLogRefinement. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.controlsAt_of_isLogRefinement
       kind: theorem
       status: proved
