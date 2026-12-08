@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## 0.11.10 - 2026-12-08
 
-One more named input is gone: `NormalizedBlowupComposition`, by Proposition 6.2.10(1) for normal varieties. Proposition 22.3.2 is now stated and proved in the book's form, Statement M_2(k) with the rr(V) parameters. Proposition 23.3.2 and Theorem 23.3.7 are proved, and the henselization of Definition 4.5.1 now has one canonical form across Part IV.
+The named input `NormalizedBlowupComposition` is now proved for normal varieties (Proposition 6.2.10(1)), the case the main line uses. Proposition 22.3.2 is now stated and proved in the book's form, Statement M_2(k) with the rr(V) parameters. Proposition 23.3.2 and Theorem 23.3.7 are proved, and the henselization of Definition 4.5.1 now has one canonical form across Part IV.
 
 ### Added
 
@@ -24,10 +24,6 @@ One more named input is gone: `NormalizedBlowupComposition`, by Proposition 6.2.
 ### Changed
 
 - Part IV uses `henselizationOver` as the henselization of Definition 4.5.1 (#1786).
-
-### Removed
-
-- The named input `NormalizedBlowupComposition` (#1784).
 
 ## 0.11.9 - 2026-12-08
 
