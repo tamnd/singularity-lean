@@ -25,6 +25,8 @@ The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` 
 ## Main results
 
 * `exists_absVal_sub_lt_of_mem_henselizationIn`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, `l^h` lies in the closure of `l` in `Ω`.
+* `mem_henselizationIn_of_forall_absVal_sub_lt`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, an element of the closure of `l` separable over `l` lies in `l^h`.
+* `mem_henselizationIn_iff`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, `l^h` is the set of the elements of the closure of `l` that are separable over `l`.
 * `henselizationIn_mono`: Proposition 13.3.2, `F ⊆ F'` gives `F^h ⊆ F'^h`.
 * `distance_henselizationIn`: Lemma 15.1.3(b), `dist(U, l^h) = dist(U, l)`.
 * `IsState.disc_henselizationIn`: Lemma 15.1.3(c), `B_l(U) = B_{l^h}(U)`.
@@ -32,7 +34,7 @@ The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` 
 
 ## The proof of (H1)
 
-The book proves (H1) with the completion of `l`, which is henselian since the valuation has rank one. Here the closure of `l` in `Ω` plays its part: the value group of `Ω` is a subgroup of `ℝ`, so it is archimedean, and then the closure of `l` in `Ω` is a henselian field (`Singularity.henselianLocalRing_valuationClosure`, Hensel's lemma by the Newton method), so it contains `l^h` by the minimality of the henselization (`Singularity.henselizationOver_le_valuationClosure`).
+The book proves (H1) with the completion of `l`, which is henselian since the valuation has rank one. Here the closure of `l` in `Ω` plays its part: the value group of `Ω` is a subgroup of `ℝ`, so it is archimedean, and then the closure of `l` in `Ω` is a henselian field (`Singularity.henselianLocalRing_valuationClosure`, Hensel's lemma by the Newton method), so it contains `l^h` by the minimality of the henselization (`Singularity.henselizationOver_le_valuationClosure`). The converse is the book's argument: if `z` in the closure is separable over `l` and not in `l^h`, it has a conjugate `z' ≠ z` over `l^h`, the conjugates are at the same distance from each element of `l` since `l^h` is henselian, and an element `c ∈ l` closer to `z` than `z'` gives a contradiction (`Singularity.mem_henselizationOver_of_isValuationLimit`).
 
 ## Choices
 
@@ -114,6 +116,29 @@ theorem exists_absVal_sub_lt_of_mem_henselizationIn [IsAlgClosed (HahnSeries ℝ
   refine ⟨c', c'.2, ?_⟩
   rw [← hW.lt_iff_lt, map_pow] at hc'
   exact hc'.trans hn
+
+open Charts in
+/-- **Proposition 13.3.2 (H1)**, the inclusion of the separable part of `\hat l` in `l^h`. Let `Ω` be algebraically closed. If `z ∈ Ω` is separable over `l` and is a limit of elements of `l`, that is, for every `ε > 0` there is `c ∈ l` with `|z - c| < ε`, then `z` lies in the henselization `l^h` of `l` in `Ω`. Over the henselian field `l^h` the conjugates of `z` are at the same distance from `l`, so `z` has no conjugate other than itself (`Singularity.mem_henselizationOver_of_isValuationLimit`). -/
+theorem mem_henselizationIn_of_forall_absVal_sub_lt [IsAlgClosed (HahnSeries ℝ κ)]
+    {z : HahnSeries ℝ κ} (hs : IsSeparable l z)
+    (hz : ∀ ε : NNReal, 0 < ε → ∃ c ∈ l, absVal (z - c) < ε) : z ∈ henselizationIn l := by
+  set W := (absVal : Valuation (HahnSeries ℝ κ) NNReal).valuationSubring
+  have hW := Valuation.isEquiv_valuation_valuationSubring
+    (absVal : Valuation (HahnSeries ℝ κ) NNReal)
+  refine (IntermediateField.mem_restrictScalars k).2
+    (mem_henselizationOver_of_isValuationLimit (F := l) W hs fun y hy => ?_)
+  obtain ⟨c, hc, hzc⟩ := hz (absVal y) (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hy))
+  exact ⟨⟨c, hc⟩, (hW.lt_iff_lt).1 hzc⟩
+
+/-- **Proposition 13.3.2 (H1)**, for `Ω` algebraically closed: `l^h` is the set of the elements of `Ω` that are separable over `l` and lie in the closure `\hat l` of `l`. -/
+theorem mem_henselizationIn_iff [IsAlgClosed (HahnSeries ℝ κ)] {z : HahnSeries ℝ κ} :
+    z ∈ henselizationIn l ↔
+      IsSeparable l z ∧ ∀ ε : NNReal, 0 < ε → ∃ c ∈ l, Charts.absVal (z - c) < ε := by
+  refine ⟨fun h => ⟨?_, fun _ hε => exists_absVal_sub_lt_of_mem_henselizationIn h hε⟩,
+    fun h => mem_henselizationIn_of_forall_absVal_sub_lt h.1 h.2⟩
+  obtain ⟨x, -, rfl⟩ := (IntermediateField.mem_map _).1
+    ((IntermediateField.mem_restrictScalars k).1 h)
+  exact mem_separableClosure_iff.1 x.2
 
 /-- Lemma 15.1.3(b), for `Ω` algebraically closed: `dist(U, l^h) = dist(U, l)`, so no `c ∈ l^h` has `|U - c| < δ`. It follows from (H1), `exists_absVal_sub_lt_of_mem_henselizationIn`. The book states it for a state `(l, U)`; it holds for every `U ∈ Ω`. -/
 theorem distance_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)] :

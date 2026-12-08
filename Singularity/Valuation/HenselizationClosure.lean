@@ -5,15 +5,16 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T1Henselization
 
 /-!
-# The henselization lies in the closure
+# The henselization and the closure
 
-Let `Ω` be an algebraically closed field with a valuation subring `W`, and let `F` be a field with a map to `Ω`. This file proves that, if the value group of `W` is archimedean, the henselization `F^h` of `F` in `Ω` lies in the closure of `F` in `Ω`. This is Lemma 4.5.1 of the handbook (Volume 9), with Section 3.45, fact (b), and Proposition 13.3.2 (H1) of Volume 10. The rank one setting of Target T1 is in `Singularity.Valuation.T1HenselizationDense`.
+Let `Ω` be an algebraically closed field with a valuation subring `W`, and let `F` be a field with a map to `Ω`. This file proves that, if the value group of `W` is archimedean, the henselization `F^h` of `F` in `Ω` lies in the closure of `F` in `Ω`. This is Lemma 4.5.1 of the handbook (Volume 9), with Section 3.45, fact (b), and Proposition 13.3.2 (H1) of Volume 10. It also proves the converse: an element of the closure that is separable over `F` lies in `F^h`. The rank one setting of Target T1 is in `Singularity.Valuation.T1HenselizationDense`.
 
 The handbook uses the completion of `F`, which is henselian because the valuation has rank 1, and in which `F^h` embeds. This file uses the closure of `F` in `Ω` instead.
 
 1. Let `C` be the set of the `z ∈ Ω` that are limits of elements of `F`: for each `y ≠ 0` there is `c ∈ F` with `w(z - c) < w(y)` (`Singularity.IsValuationLimit`). The set `C` is a field that contains `F` (`Singularity.valuationClosure`). This does not use the rank.
 2. Let the value group of `Ω` be archimedean: for `w(e) < 1` and `y ≠ 0` there is `n` with `w(e) ^ n < w(y)`. Then `C` is henselian (`Singularity.henselianLocalRing_valuationClosure`). Let `g` be a monic polynomial over the valuation ring of `C`, and let `a₀` be a simple root of `g` modulo the maximal ideal. In `Ω` there is a root `α` of `g` with `w(α - a₀) < 1`, and `w(g'(α)) = 1`. The Newton step `x ↦ x - g(x) / g'(x)` keeps `C`, and the Taylor expansion of `g` at `x` gives `w(x' - α) ≤ w(x - α) ^ 2`. So there are `x_n ∈ C` with `w(x_n - α) ≤ w(a₀ - α) ^ (n + 1)`. The group is archimedean, so `α` is a limit of elements of `C`, and so of elements of `F`. Thus `α ∈ C`.
 3. The henselization is in each henselian intermediate field (`Singularity.henselizationOver_le`). So `F^h ⊆ C`. This is the density.
+4. Conversely, let `z ∈ C` be separable over `F`. If `z ∉ F^h`, it has a conjugate `z' ≠ z` over `F^h`. Over the henselian field `F^h` conjugates have the same distance to each element of `F`, so an element `c ∈ F` with `w(z - c) < w(z - z')` gives `w(z - z') < w(z - z')`. So `z ∈ F^h` (`Singularity.mem_henselizationOver_of_isValuationLimit`). With step 3 this is (H1): `F^h` is the set of the elements of `C` separable over `F`.
 
 The handbook assumes that the valuation is not trivial on `F`. The proof here does not use this.
 
@@ -22,6 +23,8 @@ The handbook assumes that the valuation is not trivial on `F`. The proof here do
 * `Singularity.valuationClosure`: the closure of `F` in `Ω`, an intermediate field.
 * `Singularity.henselianLocalRing_valuationClosure`: the closure of `F` in `Ω` is henselian if the value group is archimedean.
 * `Singularity.exists_valuation_sub_lt_of_mem_henselization`: each element of `F^h` is a limit of elements of `F` if the value group is archimedean.
+* `Singularity.mem_henselizationOver_of_isValuationLimit`: the converse, an element of `Ω` separable over `F` that is a limit of elements of `F` lies in `F^h`.
+* `Singularity.mem_henselizationOver_iff`: Proposition 13.3.2 (H1), `F^h` is the set of the elements of `Ω` separable over `F` that are limits of elements of `F`, if the value group is archimedean.
 
 ## References
 
@@ -342,6 +345,41 @@ theorem exists_valuation_sub_lt_of_mem_henselization {k : Type*} [Field k] [Alge
       ValuationSubring.valuationSubring_valuation] at h
   obtain ⟨c, hc⟩ := henselizationOver_le_valuationClosure (F := F) W harch hz' y hy
   exact ⟨c, c.2, hc⟩
+
+/-- **The converse inclusion** (Proposition 13.3.2 (H1) of Volume 10 of the handbook). Let `Ω` be algebraically closed. If `z ∈ Ω` is separable over `F` and is a limit of elements of `F`, then `z` lies in the henselization `Singularity.henselizationOver W` of `F`. This does not use the rank.
+
+Suppose not. Then `z` has a conjugate `z' ≠ z` over `F^h`. Over the henselian field `F^h` conjugates have the same distance to each element of `F^h` (`Singularity.valuation_aeval_eq_of_isConjRoot`). Choose `c ∈ F` with `w(z - c) < w(z - z')`. Then `w(z' - c) = w(z - c)`, and `w(z - z') ≤ max (w(z - c), w(z' - c)) = w(z - c) < w(z - z')`. -/
+theorem mem_henselizationOver_of_isValuationLimit (W : ValuationSubring Ω) {z : Ω}
+    (hs : IsSeparable F z) (hz : IsValuationLimit F W z) : z ∈ henselizationOver (F := F) W := by
+  set H := henselizationOver (F := F) W
+  have : HenselianLocalRing (W.valuation.valuationSubring.comap (algebraMap H Ω)) := by
+    rw [ValuationSubring.valuationSubring_valuation]
+    exact henselianLocalRing_henselizationOver W
+  have hsH : IsSeparable H z := hs.tower_top H
+  by_contra hmem
+  have hbot : z ∉ (⊥ : Subalgebra H Ω) := fun h => by
+    obtain ⟨c, rfl⟩ := Algebra.mem_bot.1 h
+    exact hmem c.2
+  obtain ⟨z', hne, hconj⟩ :=
+    (notMem_iff_exists_ne_and_isConjRoot hsH (IsAlgClosed.splits _)).1 hbot
+  obtain ⟨c, hc⟩ := hz (z - z') (sub_ne_zero.2 hne)
+  have hc' : W.valuation (z' - algebraMap F Ω c) = W.valuation (z - algebraMap F Ω c) := by
+    have h := valuation_aeval_eq_of_isConjRoot W.valuation hsH (IsAlgClosed.splits _) hconj
+      (X - C (algebraMap F H c))
+    simpa [← IsScalarTower.algebraMap_apply F H Ω] using h
+  have hle : W.valuation (z - z') ≤ W.valuation (z - algebraMap F Ω c) := by
+    have e : z - z' = (z - algebraMap F Ω c) - (z' - algebraMap F Ω c) := by ring
+    rw [e]
+    exact (W.valuation.map_sub _ _).trans (by rw [hc', max_self])
+  exact lt_irrefl _ (hc.trans_le hle)
+
+/-- **Proposition 13.3.2 (H1)** of Volume 10 of the handbook. Let `Ω` be algebraically closed, and let the value group of `W` be archimedean. Then the henselization `Singularity.henselizationOver W` of `F` is the set of the elements of `Ω` that are separable over `F` and are limits of elements of `F`. -/
+theorem mem_henselizationOver_iff (W : ValuationSubring Ω)
+    (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
+    {z : Ω} : z ∈ henselizationOver (F := F) W ↔ IsSeparable F z ∧ IsValuationLimit F W z :=
+  ⟨fun h => ⟨mem_separableClosure_iff.1 (henselizationOver_le_separableClosure W h),
+      henselizationOver_le_valuationClosure W harch h⟩,
+    fun h => mem_henselizationOver_of_isValuationLimit W h.1 h.2⟩
 
 end Hensel
 
