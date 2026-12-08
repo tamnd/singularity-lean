@@ -30,7 +30,7 @@ These theorems carry, besides the cited inputs, the hypotheses that are open in 
 They also carry named inputs that the book proves or cites and the main line does not prove yet.
 
 * The inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`), as in `resolution_of_statements`.
-* For `n = 3`, Proposition 17.2.13 (`Monomialization.MonomialChartsFromResolution`) and the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). The latter contain Theorems 13.3.7 and 13.4.3 and Proposition 14.1.1(b).
+* For `n = 3`, Proposition 17.2.13 (`Monomialization.MonomialChartsFromResolution`) and the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). The latter contain Theorem 13.4.3 and Proposition 14.1.1(b).
 -/
 
 universe u

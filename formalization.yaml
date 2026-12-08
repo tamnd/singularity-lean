@@ -3162,7 +3162,7 @@ status:
     - name: Singularity.Charts.corankZero_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted, and with property (P) of Theorem 20.4.1 for L = K. Theorem 13.4.5 is Monomialization.lm_of_corank_eq_zero, from Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance), which are hypotheses.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted, and with property (P) of Theorem 20.4.1 for L = K. Theorem 13.4.5 is Monomialization.lm_of_corank_eq_zero, from Theorem 13.4.3 (GeneralizedStability), which is a hypothesis, and Theorem 13.3.7 (henselizationInvariance).'
     - name: Singularity.Charts.corankZero_model_etale
       kind: theorem
       status: proved
@@ -62979,7 +62979,7 @@ status:
     - name: Singularity.Monomialization.lm_of_oneVariable_terminal
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field: if OV_d holds for 1 <= d <= n - 1 and every function field in the big field of positive corank and transcendence degree at most n has a terminal pair, then LM_m holds for 1 <= m <= n, from Theorem 14.4.1 and Theorem 13.4.5 (lm_of_corank_eq_zero), given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance). Used by Corollary 17.4.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field: if OV_d holds for 1 <= d <= n - 1 and every function field in the big field of positive corank and transcendence degree at most n has a terminal pair, then LM_m holds for 1 <= m <= n, from Theorem 14.4.1 and Theorem 13.4.5 (lm_of_corank_eq_zero), given Theorem 13.4.3 (GeneralizedStability), with Theorem 13.3.7 (henselizationInvariance). Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.vecAbs
       kind: definition
       status: proved
@@ -63310,12 +63310,12 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Lemmas 14.2.4 and 14.3.4 of the handbook: a terminal pair (l, T) gives a state (l, U) with |U| < 1 and l(U) = l(T).'
     - name: Singularity.Monomialization.HenselizationInvariance
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook in one big field: if K and K prime are function fields with the same henselization and K has LM, then K prime has LM. The book proves it with etale charts. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook in one big field: if K and K prime are function fields with the same henselization and K has LM, then K prime has LM. This is a definition of a proposition, proved for Omega algebraically closed as henselizationInvariance.'
     - name: Singularity.Monomialization.oneVariableProperty_of_states
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction that is used, in one big field: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. From Lemma 14.3.4 and Theorem 13.3.7 (HenselizationInvariance).'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction that is used, in one big field: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. From Lemma 14.3.4 and Theorem 13.3.7 (HenselizationInvariance, proved as henselizationInvariance).'
     - name: Singularity.Monomialization.disc
       kind: definition
       status: proved
@@ -63452,6 +63452,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.5(a) of the handbook in one big field, Hensel up: if theta is a Hensel root over A in a function field K and K has LM, then K(theta) has LM.'
+    - name: Singularity.Monomialization.adjoin_le_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook, a step: a subfield generated over k by elements of E(x) lies in E(x).'
+    - name: Singularity.Monomialization.henselizationInvariance
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook, henselization invariance, for Omega algebraically closed: if K and K prime are function fields in Omega with K^h = K prime^h and K has LM, then K prime has LM, from (H8) of Proposition 13.3.2 (exists_isHenselRootNear_of_subset_henselizationIn) twice, Lemma 13.3.5(a) (hasLM_adjoinOne_of_hasLM) twice and Lemma 13.3.5(b) (hasLM_of_hasLM_adjoinOne).'
     - name: Singularity.Monomialization.le_henselizationIn
       kind: theorem
       status: proved
@@ -64983,7 +64991,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2), Theorem 13.3.7 (which gives Proposition 14.3.5(b)) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved
@@ -65255,7 +65263,7 @@ status:
     - name: Singularity.Monomialization.lmInDim_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance). The second sentence of the Proposition, for fields outside Omega (Step 9), is exists_hasLM_of_trdeg_le_two.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (GeneralizedStability) and Theorem 13.3.7 (henselizationInvariance). The second sentence of the Proposition, for fields outside Omega (Step 9), is exists_hasLM_of_trdeg_le_two.'
     - name: Singularity.Monomialization.resolvingChartsExist_of_trdeg_eq_one
       kind: theorem
       status: proved
@@ -65271,19 +65279,19 @@ status:
     - name: Singularity.Monomialization.statementO_one
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement O in transcendence degree one over a perfect field k, for every big field of constants, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance) for each of them.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement O in transcendence degree one over a perfect field k, for every big field of constants, given Theorem 13.4.3 (GeneralizedStability) for each of them.'
     - name: Singularity.Monomialization.statementX_one
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement X in transcendence degree one over a perfect field k, for every big field of constants, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance) for each of them.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement X in transcendence degree one over a perfect field k, for every big field of constants, given Theorem 13.4.3 (GeneralizedStability) for each of them.'
     - name: Singularity.Monomialization.lmInDim_one
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 14.4.3 in Omega (map node SG0V10140G): LM_1(Omega) over a perfect field k. A function field in Omega of transcendence degree one has rational rank at least one, hence corank zero, and Theorem 13.4.5 (lm_of_corank_eq_zero) applies, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance).'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 14.4.3 in Omega (map node SG0V10140G): LM_1(Omega) over a perfect field k. A function field in Omega of transcendence degree one has rational rank at least one, hence corank zero, and Theorem 13.4.5 (lm_of_corank_eq_zero) applies, given Theorem 13.4.3 (GeneralizedStability).'
     - name: Singularity.Monomialization.hasLMAtAllEmbeddings_of_trdeg_le_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 20.4.5 for n = 2 with no open hypothesis, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field k, every subfield of Omega finitely generated over k of transcendence degree at most two has LM at all embeddings, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two). It uses [Lip78], [CJS20, Theorem 0.3] and Theorems 13.4.3 and 13.3.7, and no Statement O, X or T.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 20.4.5 for n = 2 with no open hypothesis, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field k, every subfield of Omega finitely generated over k of transcendence degree at most two has LM at all embeddings, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two). It uses [Lip78], [CJS20, Theorem 0.3] and Theorem 13.4.3, and no Statement O, X or T.'
     - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_two
       kind: theorem
       status: proved
@@ -66243,4 +66251,4 @@ status:
     - name: Singularity.Monomialization.lm_of_corank_eq_zero
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook, Abhyankar valuations have LM: for k perfect and the big field algebraically closed, every function field in the big field of corank 0 has LM, given Theorem 13.4.3 (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance).'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook, Abhyankar valuations have LM: for k perfect and the big field algebraically closed, every function field in the big field of corank 0 has LM, given Theorem 13.4.3 (GeneralizedStability), with Theorem 13.3.7 (henselizationInvariance).'
