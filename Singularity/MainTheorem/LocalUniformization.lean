@@ -15,7 +15,7 @@ This file proves Corollary 22.2.5 of Volume 10, local uniformization for valuati
 ## Main results
 
 * `IsRegularSystemOfParameters.map_ringEquiv`: a ring isomorphism maps a regular system of parameters to one.
-* `IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow`: a nonzero divisor of a monomial in a regular system of parameters is a unit times a monomial.
+* `IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow`: a nonzero divisor of a monomial in part of a regular system of parameters is a unit times a monomial in that part.
 * `exists_monomial_of_isIso_over`: the conclusion of Statement M from a regular model on which a common multiple of the numerators and denominators divides a monomial at each point, Steps 4 and 5 of the proof of Corollary 22.2.5.
 * `pullbackIdealAt_ofIdealTop_span`: the inverse image at a point of the ideal sheaf on `Spec R` of one global section.
 * `ResolutionConclusionsOver.localUniformization`, `localUniformization_of_statements`: Corollary 22.2.5.
@@ -49,13 +49,14 @@ theorem dvd_prod_pow_of_span_eq {s t : Finset S} (hts : t ⊆ s) {c : S → ℕ}
   exact (Finset.prod_dvd_prod_of_dvd _ _ fun x hx => pow_dvd_pow x (Finset.le_sup hx)).trans
     (Finset.prod_dvd_prod_of_subset t s (fun x => x ^ t.sup c) hts)
 
-/-- **Divisors of a monomial.** In a regular local ring, every nonzero divisor `a` of a power of the product of a regular system of parameters `s` is a unit times a monomial `∏ x ^ f(x)` in `s`, because the ring is factorial and the members of `s` are prime. -/
+/-- **Divisors of a monomial.** In a regular local ring, every nonzero divisor `a` of a power of the product of a subset `t` of a regular system of parameters is a unit times a monomial `∏ x ^ f(x)` in `t`, because the ring is factorial and the members of `s` are prime. -/
 theorem IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow [IsRegularLocalRing S]
-    {s : Finset S} (hs : IsRegularSystemOfParameters s) {a : S} (ha : a ≠ 0) {N : ℕ}
-    (hdvd : a ∣ (∏ x ∈ s, x) ^ N) : ∃ (v : Sˣ) (f : S → ℕ), a = v * ∏ x ∈ s, x ^ f x := by
+    {s t : Finset S} (hs : IsRegularSystemOfParameters s) (hts : t ⊆ s) {a : S} (ha : a ≠ 0)
+    {N : ℕ} (hdvd : a ∣ (∏ x ∈ t, x) ^ N) : ∃ (v : Sˣ) (f : S → ℕ), a = v * ∏ x ∈ t, x ^ f x := by
   have := Algebra.isDomain_of_isRegularLocalRing S
   have := Algebra.uniqueFactorizationMonoid_of_isRegularLocalRing S
-  obtain ⟨f, v, hv⟩ := OneBlowup.associated_prod_pow_of_dvd (fun x hx => hs.prime hx) ha hdvd
+  obtain ⟨f, v, hv⟩ := OneBlowup.associated_prod_pow_of_dvd (fun x hx => hs.prime (hts hx)) ha
+    hdvd
   exact ⟨v⁻¹, f, by rw [← hv, mul_left_comm, Units.inv_mul, mul_one]⟩
 
 /-- **Quotients of monomials.** Let `e : S ≃+* R` identify `S` with a subring `R` of a field `K`, and let `s` be a finite set of nonzero elements of `S`. If `a` and `b` are units times monomials in `s`, then `e a / e b` is a unit of `R` times a Laurent monomial in `e(s)`. -/
@@ -122,7 +123,8 @@ theorem exists_monomial_of_isIso_over {k K : Type u} [Field k] [Field K] [Algebr
         ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x := by
   have := hA.2
   obtain ⟨l, hl⟩ := exists_valuationSubring_lift_spec σ hU V fun x => hAV x x.2
-  obtain ⟨B, R, e, hAB, hB, hBV, hR, he⟩ := exists_stalk_equiv_centerLocalRing hA hU hl
+  obtain ⟨⟨U', hU'⟩, hw⟩ := exists_affineOpens_mem (l (closedPoint V))
+  obtain ⟨B, R, e, hAB, hB, hBV, hR, -, he⟩ := exists_stalk_equiv_centerLocalRing hA hU hl hU' hw
   have := hreg (l (closedPoint V))
   obtain ⟨s, N, hs, hdvd⟩ := hmono (l (closedPoint V))
   let ι : A →+* W.presheaf.stalk (l (closedPoint V)) := (σ.stalkMap _).hom.comp
@@ -135,8 +137,8 @@ theorem exists_monomial_of_isIso_over {k K : Type u} [Field k] [Field K] [Algebr
   refine ⟨B, R, hAB, hB, hBV, hR, hRreg, s.map e.toEquiv.toEmbedding, hs.map_ringEquiv e,
     fun ψ hψ => ?_⟩
   obtain ⟨a, b, ha, hb, rfl⟩ := hΨ ψ hψ
-  obtain ⟨v, fa, hfa⟩ := hs.exists_eq_unit_mul_prod_pow (hι0 a ha) ((map_dvd ι ha).trans hdvd)
-  obtain ⟨v', fb, hfb⟩ := hs.exists_eq_unit_mul_prod_pow (hι0 b hb) ((map_dvd ι hb).trans hdvd)
+  obtain ⟨v, fa, hfa⟩ := hs.exists_eq_unit_mul_prod_pow subset_rfl (hι0 a ha) ((map_dvd ι ha).trans hdvd)
+  obtain ⟨v', fb, hfb⟩ := hs.exists_eq_unit_mul_prod_pow subset_rfl (hι0 b hb) ((map_dvd ι hb).trans hdvd)
   obtain ⟨w, E, hE⟩ := exists_div_eq_unit_mul_prod_zpow e (fun x hx => (hs.prime hx).ne_zero)
     hfa hfb
   refine ⟨w, E, ?_⟩
