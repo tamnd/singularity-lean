@@ -2,7 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.PBasisSeparable
 import Singularity.Flows.Bridge
+import Singularity.Monomialization.Chart.LogDual
 
 /-!
 # The p-th power criterion
@@ -22,6 +24,8 @@ where `dist(a, l^p) = inf_{b ∈ l} |a - b^p|`.
 ## Main results
 
 * `pPowerCriterion`: Theorem 16.4.6, `PPowerCriterion k p` for a perfect field `k` of characteristic `p`.
+* `IsRegularLocalChart.isPBasis_coordIn`: the last sentence of Theorem 16.4.6, the coordinates `z = (x, y, W)` of a regular local chart of `l`, in particular of a monomial chart, form a `p`-basis of `l`.
+* `IsRegularLocalChart.pPowerCriterion_coordIn`: Theorem 16.4.6 for these coordinates.
 
 ## Choices
 
@@ -30,6 +34,8 @@ The `p`-basis is a finite set `B ⊆ l`, as in `IsThickValuation`, and the deriv
 ## Proof
 
 Write `a = ∑_α c_α^p x^α`. The Euler identity gives `x_b ∂_b(a) = ∑_α (α_b c_α)^p x^α`, so thickness bounds each term `c_α^p x^α` with `α_b ≠ 0` by `C_0⁻¹ |x_b ∂_b(a)|`, and `a - c_0^p` is the sum of the terms with `α ≠ 0`. For the second inequality, `∂_b(a) = ∂_b(a - e^p)` for every `e ∈ l`, and the last claim of Theorem 16.4.2 bounds `|x_b ∂_b(a - e^p)|` by `C_0⁻¹ |a - e^p|`.
+
+For the last sentence, the coordinates of a regular local chart are a separating transcendence basis of `l` (Lemma 13.3.3(a), `isTranscendenceBasis_coord` and `isSeparable_adjoin_coord`, the input of Lemma 13.3.6), hence a `p`-basis (Proposition 6.2.5 of Volume 1, `isPBasis_of_algebraicIndependent`). A monomial chart is a regular local chart.
 -/
 
 universe u
@@ -131,5 +137,33 @@ theorem pPowerCriterion {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectField k] :
       rw [map_sub, Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul, sub_zero]
     rw [he]
     exact hC.absVal_mul_derivation_le hB hD b (a - e ^ p)
+
+namespace IsRegularLocalChart
+
+variable {κ : Type u} [Field κ] [Algebra k κ] {l : IntermediateField k (HahnSeries ℝ κ)}
+  {C : Chart k κ} {p : ℕ}
+
+/-- Theorem 16.4.6, last sentence: the coordinates `z = (x, y, W)` of a regular local chart of `l`, in particular of a monomial chart, form a `p`-basis of `l` over `k`, since they are a separating transcendence basis of `l` (Lemma 13.3.3(a)) and Proposition 6.2.5 of Volume 1 applies. -/
+theorem isPBasis_coordIn [Fact p.Prime] [CharP k p] [DecidableEq l]
+    (hC : IsRegularLocalChart l C) : IsPBasis k p (Finset.univ.image (coordIn hC)) := by
+  have : CharP l p := charP_of_injective_algebraMap (algebraMap k l).injective p
+  have := isSeparable_adjoin_coordIn hC
+  exact isPBasis_of_algebraicIndependent (isTranscendenceBasis_coord hC).1
+
+open scoped Classical in
+/-- Theorem 16.4.6 for the coordinates of a regular local chart of `l`, in particular of a monomial chart: if `C_0` is a thickness constant for them and `∂_b` are the dual derivations, then `dist(a, l^p) ≤ C_0⁻¹ max_b |b ∂_b(a)|` and `max_b |b ∂_b(a)| ≤ C_0⁻¹ dist(a, l^p)` for every `a ∈ l`. -/
+theorem pPowerCriterion_coordIn [Fact p.Prime] [CharP k p] [PerfectField k]
+    (hκ : IsBigFieldConstants k κ) (hl : IsFunctionFieldIn l) (hC : IsRegularLocalChart l C)
+    {C₀ : ℝ≥0} (hT : IsThicknessConstant l p (Finset.univ.image (coordIn hC)) C₀)
+    (D : Finset.univ.image (coordIn hC) → Derivation k l l)
+    (hD : ∀ b b' : Finset.univ.image (coordIn hC), D b b' = if b = b' then 1 else 0) (a : l) :
+    pPowerDistance l p a ≤ C₀⁻¹ * Finset.univ.sup
+        (fun b : Finset.univ.image (coordIn hC) => absVal ((b * D b a : l) : HahnSeries ℝ κ)) ∧
+      Finset.univ.sup
+          (fun b : Finset.univ.image (coordIn hC) => absVal ((b * D b a : l) : HahnSeries ℝ κ)) ≤
+        C₀⁻¹ * pPowerDistance l p a :=
+  pPowerCriterion κ hκ l hl _ C₀ (isPBasis_coordIn hC) hT D hD a
+
+end IsRegularLocalChart
 
 end Singularity.Monomialization

@@ -60856,6 +60856,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook, the p-th power criterion in the thick case: for a perfect field k of characteristic p, PPowerCriterion k p holds.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.isPBasis_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook, last sentence: the coordinates of a regular local chart of l, in particular of a monomial chart, form a p-basis of l, by Lemma 13.3.3(a) and Proposition 6.2.5 of Volume 1.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.pPowerCriterion_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.6 of the handbook for the coordinates of a regular local chart of l: both inequalities of the p-th power criterion hold for them, given a thickness constant.'
     - name: Singularity.Monomialization.HasBoundedDerivations
       kind: definition
       status: proved
