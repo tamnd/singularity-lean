@@ -56890,6 +56890,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(b) of the handbook (map node SG0V10010P): over a field of class (FU), the hypotheses of Theorem 22.1.1 for every F-finite separably placed subfield give a strong resolution by one blowup of every reduced separated scheme of finite type of dimension at most n. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 are a named hypothesis.'
+    - name: Singularity.FFiniteToAllFieldsInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P), as the field allFields of PatchedKernelsInDim over the fields of class (FU): strong resolution of integral varieties of dimension at most n over F-finite fields of characteristic p gives a resolution of each variety of dimension at most n over each field of characteristic p of class (FU).'
+    - name: Singularity.integralStrongResolution_of_FU
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook for integral varieties (map node SG0V10010P): strong resolution of integral varieties over F-finite fields gives strong resolution of integral varieties over each field of class (FU), from Appendices A.6.1 to A.6.5. The model over the F-finite subfield is integral, because the projection to it is surjective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.fFiniteToAllFieldsInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): FFiniteToAllFieldsInDim p n holds, from Appendices A.6.1 to A.6.5 and the reduction to integral varieties. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolution_of_FU_of_linkInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): the inputs at the link and the field linkPatching of PatchedKernelsInDim give a resolution of each variety of dimension at most n over each field of characteristic p of class (FU), from Appendices A.6.1 to A.6.5 and without the field allFields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isFFiniteField_top_iff
       kind: theorem
       status: proved
