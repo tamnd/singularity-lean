@@ -22,6 +22,8 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 ## Main results
 
 * `exists_isBigFieldConstants`: a field `κ` as in Proposition 14.1.1 exists, the algebraic closure of `k(x_1, x_2, ...)`.
+* `rankOneMonomializationOver_of_lmInDim`: Theorem 13.1.11 for all function fields of transcendence degree at most `n`: isometric embeddings into `Ω` and LM in `Ω` give Statement `M_n(k)`.
+* `exists_lmInDim_of_perfect`: the big field of the proof of Theorem 17.5.1, with isometric embeddings and `LM_m(Ω)` for `1 ≤ m ≤ n`.
 * `monomialization_of_perfect`: Theorem 17.5.1 for one `n`.
 
 ## Choices
@@ -73,15 +75,12 @@ theorem exists_isBigFieldConstants (k : Type u) [Field k] :
   have h := ((MvPolynomial.algebraicIndependent_X ℕ k).map' hf).lift_cardinalMk_le_trdeg
   simpa using h
 
-/-- Theorem 17.5.1, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds.
+/-- **Theorem 13.1.11 for all function fields, from LM in `Ω`.** Assume that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 13.1.10(a), the named input `hE`), and that every function field in `Ω` of transcendence degree at most `n` has LM (`LM_m(Ω)` for `1 ≤ m ≤ n`; a function field in `Ω` has transcendence degree at least `1`). Then Statement `M_n(k)` holds.
 
-The proof is the book's. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k` and `1 ≤ trdeg_k K ≤ n`. An isometric embedding into the big field (Proposition 14.1.1(b)) has an image of the same transcendence degree, which has LM by Corollary 17.4.2 (`lm_of_statements`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
-theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
-    [CharP k p]
-    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n := by
-  obtain ⟨κ, _, _, hκ⟩ := exists_isBigFieldConstants k
-  have := hκ.1
+The proof is the book's, in Step 1 of the proof of Theorem 13.1.11 and the proof of Corollary 13.1.12. A valuation ring `V` of rank one gives a real absolute value `v` with valuation ring `V`, trivial on `k` and nontrivial. An isometric embedding `σ` into `Ω` has as image a function field in `Ω` of the transcendence degree `m` of `K`, with `1 ≤ m ≤ n`, which has LM by hypothesis, and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
+theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type u} [Field κ]
+    [Algebra k κ] {n : ℕ} (hE : HasIsometricEmbeddings k κ)
+    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationOver k n := by
   intro K _ _ hK hn V hV hkV A hA hAV Ψ hΨ
   obtain ⟨hR⟩ := hV
   -- The absolute value: the rank one valuation of `V` read in `ℝ≥0`.
@@ -106,19 +105,8 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
   have hvr : v r ≠ 1 := fun hvr => hr1 <| le_antisymm
     (by simpa using (hle r 1).1 (by rw [hvr, map_one]))
     (by simpa using (hle 1 r).1 (by rw [hvr, map_one]))
-  -- `K` is not algebraic over `k`.
-  have hpos : Algebra.trdeg k K ≠ 0 := fun h0 => by
-    have : Algebra.IsAlgebraic k K := trdeg_eq_zero_iff.1 h0
-    have hmem : ∀ x : K, x ∈ V := fun x => by
-      obtain ⟨P, hP, hPx⟩ := Algebra.IsIntegral.isIntegral (R := k) x
-      let φ : k →+* V := (algebraMap k K).codRestrict V.toSubring hkV
-      have hxV : IsIntegral V x :=
-        ⟨P.map φ, hP.map φ, by rw [Polynomial.eval₂_map]; exact hPx⟩
-      obtain ⟨y, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hxV
-      exact y.2
-    exact hvr (hv1 r hr (hmem r) (hmem _))
-  -- The isometric embedding and its image.
-  obtain ⟨σ, hσ⟩ := h.hasIsometricEmbeddings κ hκ K hK v hvk
+  -- The isometric embedding and its image, a function field in `Ω`.
+  obtain ⟨σ, hσ⟩ := hE K hK v hvk
   have htr : Algebra.trdeg k σ.fieldRange = Algebra.trdeg k K :=
     (AlgEquiv.ofInjectiveField σ).trdeg_eq.symm
   have hfin : Algebra.trdeg k K < Cardinal.aleph0 := hn.trans_lt Cardinal.natCast_lt_aleph0
@@ -129,16 +117,38 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
     obtain ⟨t, ht⟩ := hK
     rw [AlgHom.fieldRange_eq_map, ← ht, IntermediateField.adjoin_map]
     exact IntermediateField.fg_adjoin_of_finite (t.finite_toSet.image σ)
+  -- Its transcendence degree is at least `1` (Lemma 14.1.2(b)).
+  have hpos : (Algebra.trdeg k K).toNat ≠ 0 := fun h0 =>
+    hfun.trdeg_ne_zero (by rw [htr, hm, h0, Nat.cast_zero])
+  exact statementM_of_hasLM V v hvV σ hσ
+    (hLM _ (Nat.one_le_iff_ne_zero.2 hpos) (by exact_mod_cast hm ▸ hn) _ hfun (htr.trans hm))
+    A hA hAV Ψ hΨ
+
+/-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs `h`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b)) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
+theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
+    (hT : StatementT k n) (h : MonomializationInputs p n k) :
+    ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ),
+      HasIsometricEmbeddings k κ ∧ ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m := by
+  obtain ⟨κ, _, _, hκ⟩ := exists_isBigFieldConstants k
+  have := hκ.1
   have : ExpChar k p := ExpChar.prime Fact.out
-  have hLM : HasLM σ.fieldRange :=
+  exact ⟨κ, inferInstance, inferInstance, h.hasIsometricEmbeddings κ hκ,
     lm_of_statements (Fact.out : p.Prime).two_le
       (h.lmOfCorankZero κ hκ)
       (h.henselizationInvariance κ hκ)
       (h.measureInductionInputs κ hκ)
-      (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
-      (Algebra.trdeg k K).toNat
-      (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
-      (by exact_mod_cast hm ▸ hn) _ hfun (htr.trans hm)
-  exact statementM_of_hasLM V v hvV σ hσ hLM A hA hAV Ψ hΨ
+      (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
+
+/-- Theorem 17.5.1, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds.
+
+The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationOver_of_lmInDim`) gives `M_n(k)`. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
+theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
+    [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
+    (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n := by
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+  exact rankOneMonomializationOver_of_lmInDim hE hLM
 
 end Singularity.Monomialization

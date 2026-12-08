@@ -63684,6 +63684,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, the existence part of Proposition 14.1.1: every field k has an algebraically closed extension of infinite transcendence degree, in the same universe.'
+    - name: Singularity.Monomialization.rankOneMonomializationOver_of_lmInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.1.11 of the handbook for all function fields of transcendence degree at most n, as in the proof of Corollary 13.1.12: isometric embeddings into Omega (Proposition 13.1.10(a), the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n give Statement M_n(k), through statementM_of_hasLM.'
+    - name: Singularity.Monomialization.exists_lmInDim_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the big field of the proof of Theorem 17.5.1: over a perfect field k of characteristic p, under the hypotheses of Theorem 17.5.1, there is kappa with isometric embeddings into Omega = kappa((t^R)) (Proposition 14.1.1(b)) and LM_m(Omega) for 1 <= m <= n (Corollary 17.4.2, lm_of_statements).'
     - name: Singularity.Monomialization.monomialization_of_perfect
       kind: theorem
       status: proved
@@ -63692,10 +63700,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.5.2(a) of the handbook for one n: over a perfect field k of characteristic p, under the hypotheses of Theorem 17.5.1 (monomialization_of_perfect), every rank one valuation ring of a function field K/k with trdeg_k K <= n that contains k has local uniformization. The inputs of Theorem 17.5.1 are the named input MonomializationInputs.'
-    - name: Singularity.RankOneMonomializationOver.hasLocalUniformization
+    - name: Singularity.Monomialization.hasLocalUniformization_of_lmInDim
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.1.12 of the handbook with Statement M_n(k) as its hypothesis: every rank one valuation ring of a function field over k of transcendence degree at most n that contains k has local uniformization, from Statement M with the affine model k[S, gamma] and Psi empty.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.1.12 of the handbook: if every function field in Omega of transcendence degree at most n has LM, then every rank one valuation ring of a function field over k of transcendence degree at most n that contains k has local uniformization, from Theorem 13.1.11 with the affine model k[S, gamma] and Psi empty. Proposition 13.1.10(a), the isometric embedding into Omega, is the named input HasIsometricEmbeddings.'
     - name: Singularity.exists_isAffineModel_subset_of_mem
       kind: lemma
       status: proved
