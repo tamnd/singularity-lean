@@ -2059,6 +2059,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without property (P) and parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted. Theorem 13.4.5 is the hypothesis LMOfCorankZero.'
+    - name: Singularity.Charts.corankZero_model_etale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4, parts (a) and (b), without property (P): the chart of corankZero_model can be taken with ring essentially etale over k[z, w]_(z), and equal to the local ring at the centre of k[z, w, theta] for theta with minimal polynomial G over k(z, w) monic with coefficients in k[z, w], whose derivative has absolute value 1 at theta. Lemma 13.3.3(b), (c) are the hypothesis StandardEtalePresentation.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
