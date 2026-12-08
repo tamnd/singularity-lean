@@ -61228,6 +61228,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 4, (C1) for the chart of toric adjunction with theta = h(zeta).'
+    - name: Singularity.Monomialization.fg_residueFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the residue field of the local ring of a finitely generated model is finitely generated over k.'
+    - name: Singularity.Monomialization.trdeg_residueFieldIn_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 5, the residue field of the ring of the chart of toric adjunction has transcendence degree s over k.'
+    - name: Singularity.Monomialization.exists_residueCoord_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 5, (C3) for the chart of toric adjunction: over a perfect field there are residue coordinates whose residues are a separating transcendence basis.'
+    - name: Singularity.Monomialization.exists_isMonomialChart_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (c), for a perfect field k there are a monic h and residue coordinates for which the chart of toric adjunction is a monomial chart of l(U).'
+    - name: Singularity.Monomialization.isMonomial_adjMonomial_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (d), every Laurent monomial (U, x)^a is a monomial of the chart of toric adjunction.'
+    - name: Singularity.Monomialization.isMonomial_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (d), a monomial of C is a monomial of the chart of toric adjunction.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (d), monomial denominators of C over A give monomial denominators of the chart of toric adjunction over A[U].'
+    - name: Singularity.Monomialization.exists_adjChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: parts (a), (c) and (d) together, toric adjunction with a finite set of exponents made positive in the new coordinates.'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved
