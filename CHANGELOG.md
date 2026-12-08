@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.43 - 2026-12-09
+
+Theorem 5.2.5(a) and Proposition 14.1.1(b) are proved: isometric embeddings into the Hahn field, under the cited Kaplansky uniqueness theorem and Krull's bound. Theorem 18.2.4 is proved for a p-basis of any cardinality, and Theorem 4.7.3 is complete in general rank. Proposition 7.5.4(3) is stated.
+
+### Added
+
+- Chapter 3: Corollary 3.2.10, separably generated extensions are separable (#2122).
+- Chapter 4: Theorem 4.7.3(b) and (c), the classification of Artin-Schreier defect extensions, with (c) under the cited ramification theory (#2119).
+- Chapter 5: Theorem 5.2.5(a), with Proposition 14.1.1(b) (#2114).
+- Chapter 7: the statement of Proposition 7.5.4(3), `ToricResolution`, not yet proved (#2125).
+- Chapter 16: Definition 16.5.3, the basis check and algebraic independence of the exchanged coordinates (#2121).
+- Chapter 18: Theorem 18.2.4 for a p-basis of any cardinality (#2120).
+
 ## 0.11.42 - 2026-12-09
 
 Step 2 of Theorem 9.1.4 is proved, so the named hypothesis LogPBasisAt is gone. Proposition 3.2.5, Lemma 8.4.4 and Example 19.2.8 are proved in full, and Lemma 11.1.2 has parts (2) and (5).
