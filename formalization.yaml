@@ -2714,6 +2714,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The normalized blowup X1 along the boundary, from Theorem 6.2.4 (exists_isNormalizedBlowup): the inverse image of the boundary on X1 is invertible, and X1 is an integral normal variety of no larger dimension, regular off it. These are the hypotheses of exists_toric_model.'
+    - name: Singularity.GlobalRTrivialInDim.exists_regular_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 4 of Theorem 12.3.1 on one component: from an ideal I1 that makes J invertible (Step 3), normalized blowups W, Y2, Y1 over the support of pi with W regular, the preimage of pi an snc divisor and J invertible on W. Global property (R) is applied a second time, to Y1, through exists_toric_model, in place of Proposition 9.1.2(c).'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
