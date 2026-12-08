@@ -63375,11 +63375,19 @@ status:
     - name: Singularity.Monomialization.pot_chain_of_pot_eq_mul
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, the chain p d <= q d <= q m <= pot(l, U, psi) for a new state with potential d <= m, with the count pot(F, U, psi) = q m of Corollary 16.3.3(b) as a hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, the chain p d <= q d <= q m <= pot(l, U, psi) for a new state with potential d <= m, given the count pot(F, U, psi) = q m of Corollary 16.3.3(b).'
     - name: Singularity.Monomialization.fst_measure_lt_of_pot_eq_mul
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: the first measure entry drops, with the count of Corollary 16.3.3(b) as a hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: the first measure entry drops, given the count of Corollary 16.3.3(b).'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_pot_chain
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook: when the distance is attained, pot(F, U, psi) = q m for r in the range of Corollary 16.3.3(b), and p d <= q d <= q m <= pot(l, U, psi) for every new state with potential d <= m. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_fst_measure_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: when the distance is attained, the first measure entry drops for every new state with potential at most m and |U| < 1. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
