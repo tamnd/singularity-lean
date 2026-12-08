@@ -20,6 +20,7 @@ Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((
 
 * `IsTerminalPair.corank_add_one`, `IsTerminalPair.corank_pos`: Lemma 14.2.2. For a terminal pair `(l, T)` for `K`, `cork(l) = cork(K) - 1`, so `cork(K) ≥ 1`.
 * `IsTerminalPair.transcendental`, `IsTerminalPair.ratRank_adjoinOne`, `IsTerminalPair.residueTrdeg_adjoinOne`: Lemma 14.2.3. For a terminal pair `(l, T)`, `T` is transcendental over `l`, and `l(T)` has the rational rank and the residue transcendence degree of `l`.
+* `IsTerminalPair.exists_absVal_lt_one`, `IsTerminalPair.exists_pow_mul_absVal_lt_one`, `IsTerminalPair.zpow_mul`: Lemma 14.2.4. The base `l` has an element `c` with `0 < |c| < 1`, `|c|^N |T| < 1` for all large `N`, and for every nonzero `c ∈ l` and integer `N` with `|c|^N |T| < 1`, `U = c^N T` has `|U| < 1`, `l(U) = l(T)`, and `(l, U)` is a terminal pair.
 * `IsTerminalPair.exists_isState`: Lemmas 14.2.4 and 14.3.4. A terminal pair `(l, T)` gives a state `(l, U)` with `|U| < 1` and `l(U) = l(T)`.
 
 ## The proof
@@ -170,6 +171,33 @@ theorem residueTrdeg_adjoinOne (hlT : IsTerminalPair K l T) :
       isAlgebraic_of_henselization_eq hlT.henselization_eq.symm hy).trans
         hlT.residueTrdeg_eq.ge)
     (residueTrdeg_mono (le_adjoinOne l T))
+
+/-- **Lemma 14.2.4**, first sentence: the base `l` of a terminal pair has an element `c` with `0 < |c| < 1`, because the absolute value is nontrivial on the function field `l`. -/
+theorem exists_absVal_lt_one (hlT : IsTerminalPair K l T) : ∃ c ∈ l, c ≠ 0 ∧ absVal c < 1 := by
+  obtain ⟨f, hf, h0, h1⟩ := hlT.isFunctionFieldIn.2
+  have hf0 : f ≠ 0 := fun h => h0 (by rw [h, map_zero])
+  rcases h1.lt_or_gt with h1 | h1
+  · exact ⟨f, hf, hf0, h1⟩
+  · exact ⟨f⁻¹, inv_mem hf, inv_ne_zero hf0, by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ h1⟩
+
+/-- **Lemma 14.2.4**, the choice of `N`: for a terminal pair `(l, T)` and `0 < |c| < 1`, `|c|^N |T| < 1` for all large `N`. -/
+theorem exists_pow_mul_absVal_lt_one (hlT : IsTerminalPair K l T) {c : HahnSeries ℝ κ}
+    (hc1 : absVal c < 1) : ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → absVal c ^ N * absVal T < 1 := by
+  have hT0 : T ≠ 0 := fun h => hlT.transcendental (h ▸ isAlgebraic_zero)
+  have hT : 0 < absVal T := pos_iff_ne_zero.2 ((map_ne_zero _).2 hT0)
+  obtain ⟨N₀, hN₀⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hT) hc1
+  refine ⟨N₀, fun N hN => ?_⟩
+  have h := (pow_le_pow_of_le_one (zero_le _) hc1.le hN).trans_lt hN₀
+  exact (mul_lt_mul_of_pos_right h hT).trans_eq (inv_mul_cancel₀ hT.ne')
+
+/-- **Lemma 14.2.4**: let `(l, T)` be a terminal pair for `K`, `c ∈ l` nonzero and `N` an integer with `|c|^N |T| < 1`. Then `U = c^N T` has `|U| < 1` and `l(U) = l(T)`, and `(l, U)` is a terminal pair for `K`. The book takes `0 < |c| < 1`; the proof uses only `c ≠ 0`. -/
+theorem zpow_mul (hlT : IsTerminalPair K l T) {c : HahnSeries ℝ κ} (hc : c ∈ l) (hc0 : c ≠ 0)
+    {N : ℤ} (hN : absVal c ^ N * absVal T < 1) :
+    absVal (c ^ N * T) < 1 ∧ adjoinOne l (c ^ N * T) = adjoinOne l T ∧
+      IsTerminalPair K l (c ^ N * T) := by
+  have heq := adjoinOne_mul_eq (U := T) (zpow_mem hc N) (zpow_ne_zero N hc0)
+  refine ⟨by rwa [map_mul, map_zpow₀], heq, ?_⟩
+  exact { hlT with henselization_eq := by rw [heq]; exact hlT.henselization_eq }
 
 /-- Lemmas 14.2.4 and 14.3.4: a terminal pair `(l, T)` gives a state `(l, U)` with `|U| < 1` and `l(U) = l(T)`, namely `U = c^N T` for `c ∈ l` with `0 < |c| < 1` and `N` large. -/
 theorem exists_isState (hlT : IsTerminalPair K l T) :

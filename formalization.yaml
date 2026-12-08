@@ -67137,6 +67137,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T), s(l(T)) = s(l).'
+    - name: Singularity.Monomialization.IsTerminalPair.exists_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.4 of the handbook, first sentence: the base l of a terminal pair has an element c with 0 < |c| < 1.'
+    - name: Singularity.Monomialization.IsTerminalPair.exists_pow_mul_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.4 of the handbook: for a terminal pair (l, T) and |c| < 1, |c|^N |T| < 1 for all large N.'
+    - name: Singularity.Monomialization.IsTerminalPair.zpow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.4 of the handbook: for a terminal pair (l, T) for K, a nonzero c in l and an integer N with |c|^N |T| < 1, U = c^N T has |U| < 1 and l(U) = l(T), and (l, U) is a terminal pair for K.'
     - name: Singularity.Monomialization.IsTerminalPair.exists_isState
       kind: theorem
       status: proved
