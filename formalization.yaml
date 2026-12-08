@@ -5178,6 +5178,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The normalized blowup X1 along the boundary, from Theorem 6.2.4 (exists_isNormalizedBlowup): the inverse image of the boundary on X1 is invertible, and X1 is an integral normal variety of no larger dimension, regular off it. These are the hypotheses of exists_isBlowup_toric.'
+    - name: Singularity.preimage_supportCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, a step of the proof: the inverse image under f of the complement of the support of I is the complement of the support of I O_Y, so V(pi) is the inverse image of B.'
+    - name: Singularity.IsNormalizedBlowup.isIso_restrict_supportCompl_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(2), the isomorphism claim, Step 3 of the proof: a normalized blowup of a locally Noetherian scheme along I is an isomorphism off the support of I where the local rings are integrally closed domains. The scheme need not be integral.'
+    - name: Singularity.isIso_restrict_comp_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(3): for a locally Noetherian X, an ideal sheaf B whose support contains the singular locus, a normalization nu and a normalized blowup rho along B O, the composite nu after rho is an isomorphism over the complement of B.'
+    - name: Singularity.trivialFrame_isIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, the isomorphism claims and part (3): nu is an isomorphism over X minus B, rho over the normalization minus V(pi), nu after rho over X minus B, the inverse images of X minus B are the complements of the supports of the inverse images of B, and X minus B is regular. The projectivity of rho is not formalized, since Mathlib has no projective morphisms; rho is proper (IsNormalizedBlowup.isProper).'
     - name: Singularity.IsGeneratedByBoundarySections
       kind: definition
       status: proved
