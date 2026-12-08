@@ -22,6 +22,7 @@ The proof is the book's. Step 1 bounds the coefficients of `f` by Proposition 13
 
 ## Main results
 
+* `IsIsolatedSimpleRoot.taylor_eq`: the product formula of Definition 15.4.1, `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` over the other roots `a'`.
 * `IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le`: `|f^[i](a)| ρ^(i-1) ≤ |f'(a)|` for an isolated simple root `a` at radius `ρ`.
 * `absVal_coeff_minpoly_le_one`: Step 1 of the proof of Lemma 15.5.2.
 * `mem_of_isAlgebraic_of_mem_adjoinOne`: `l` is algebraically closed in `l(U)` for `U` transcendental over `l`.
@@ -71,13 +72,19 @@ theorem absVal_coeff_C_mul_prod_le (c : HahnSeries ℝ κ) {ρ : ℝ≥0} (s : M
     exact absVal_coeff_mul_X_sub_C_le (ih fun y hy => hs y (Multiset.mem_cons_of_mem hy))
       (hs x (Multiset.mem_cons_self x s)) j
 
-/-- Definition 15.4.1, the Hasse bound: if `a` is an isolated simple root of `f` at radius `ρ` and `Ω` is algebraically closed, then `|f^[i](a)| ρ^(i-1) ≤ |f'(a)|` for `i ≥ 1`. The Taylor expansion of `f` at `a` is `c X ∏ (X - (a' - a))` over the other roots `a'`, and `|a' - a| ≥ ρ`. -/
-theorem IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le [IsAlgClosed (HahnSeries ℝ κ)]
-    {f : (HahnSeries ℝ κ)[X]} {a : HahnSeries ℝ κ} {ρ : ℝ≥0} (h : IsIsolatedSimpleRoot f a ρ)
-    {i : ℕ} (hi : 1 ≤ i) :
-    absVal ((hasseDeriv i f).eval a) * ρ ^ (i - 1) ≤ absVal (f.derivative.eval a) := by
-  obtain ⟨-, hf0, hfa, hf'a, hiso⟩ := h
+open Classical in
+/-- Definition 15.4.1, the Taylor expansion at an isolated simple root, for `Ω` algebraically closed: `f(a + X) = Q X` with `Q = c ∏ (X - (a' - a))` over the other roots `a'` of `f`, `c` the leading coefficient, `Q(0) = f'(a)`, and no other root equals `a`. -/
+theorem IsIsolatedSimpleRoot.taylor_eq_mul_X [IsAlgClosed (HahnSeries ℝ κ)]
+    {f : (HahnSeries ℝ κ)[X]} {a : HahnSeries ℝ κ} {ρ : ℝ≥0} (h : IsIsolatedSimpleRoot f a ρ) :
+    taylor a f = C f.leadingCoeff *
+        (((f.roots.erase a).map (· - a)).map fun x => X - C x).prod * X ∧
+      (C f.leadingCoeff * (((f.roots.erase a).map (· - a)).map fun x => X - C x).prod).coeff 0 =
+        f.derivative.eval a ∧
+      ∀ r ∈ f.roots.erase a, r ≠ a := by
+  obtain ⟨-, hf0, hfa, hf'a, -⟩ := h
   obtain ⟨s, hs⟩ := Multiset.exists_cons_of_mem ((mem_roots hf0).2 hfa)
+  have hse : f.roots.erase a = s := by rw [hs, Multiset.erase_cons_head]
+  rw [hse]
   set Q := C f.leadingCoeff * ((s.map (· - a)).map fun x => X - C x).prod
   have ht : taylor a f = Q * X := by
     conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C
@@ -90,17 +97,50 @@ theorem IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le [IsAlgClosed (HahnSeri
     ring
   have hQ0 : Q.coeff 0 = f.derivative.eval a := by
     rw [← taylor_coeff_one, ht, ← coeff_mul_X]
-  have hsa : ∀ r ∈ s, r ≠ a := by
-    rintro r hr rfl
-    apply hf'a
-    rw [← hQ0, ← X_dvd_iff]
-    refine dvd_mul_of_dvd_right (Multiset.dvd_prod (Multiset.mem_map.2 ⟨0, ?_, by simp⟩)) _
-    exact Multiset.mem_map.2 ⟨r, hr, sub_self r⟩
+  refine ⟨ht, hQ0, ?_⟩
+  rintro r hr rfl
+  apply hf'a
+  rw [← hQ0, ← X_dvd_iff]
+  refine dvd_mul_of_dvd_right (Multiset.dvd_prod (Multiset.mem_map.2 ⟨0, ?_, by simp⟩)) _
+  exact Multiset.mem_map.2 ⟨r, hr, sub_self r⟩
+
+open Classical in
+/-- Definition 15.4.1, the product formula: if `a` is an isolated simple root of `f` and `Ω` is algebraically closed, then `f(a + X) = f'(a) X ∏ (1 + X / (a - a'))` over the other roots `a'` of `f`, with multiplicity. -/
+theorem IsIsolatedSimpleRoot.taylor_eq [IsAlgClosed (HahnSeries ℝ κ)]
+    {f : (HahnSeries ℝ κ)[X]} {a : HahnSeries ℝ κ} {ρ : ℝ≥0} (h : IsIsolatedSimpleRoot f a ρ) :
+    taylor a f = C (f.derivative.eval a) * X *
+      ((f.roots.erase a).map fun r => 1 + C (a - r)⁻¹ * X).prod := by
+  obtain ⟨ht, hQ0, hsa⟩ := h.taylor_eq_mul_X
+  set P := ((f.roots.erase a).map fun r => 1 + C (a - r)⁻¹ * X).prod
+  have hP : (((f.roots.erase a).map (· - a)).map fun x => X - C x).prod =
+      C ((f.roots.erase a).map fun r => a - r).prod * P := by
+    rw [map_multiset_prod, Multiset.map_map, Multiset.map_map, ← Multiset.prod_map_mul]
+    refine congrArg _ (Multiset.map_congr rfl fun r hr => ?_)
+    have hne : a - r ≠ 0 := sub_ne_zero.2 (hsa r hr).symm
+    simp only [Function.comp_apply]
+    rw [mul_add, mul_one, ← mul_assoc, ← C_mul, mul_inv_cancel₀ hne, C_1, one_mul]
+    simp only [C_sub]
+    ring
+  have hP0 : P.coeff 0 = 1 := by
+    simp [P, coeff_zero_eq_eval_zero, eval_multiset_prod]
+  rw [hP, ← mul_assoc, ← C_mul] at ht hQ0
+  rw [mul_coeff_zero, coeff_C_zero, hP0, mul_one] at hQ0
+  rw [ht, hQ0]
+  ring
+
+/-- Definition 15.4.1, the Hasse bound: if `a` is an isolated simple root of `f` at radius `ρ` and `Ω` is algebraically closed, then `|f^[i](a)| ρ^(i-1) ≤ |f'(a)|` for `i ≥ 1`. The Taylor expansion of `f` at `a` is `c X ∏ (X - (a' - a))` over the other roots `a'`, and `|a' - a| ≥ ρ`. -/
+theorem IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le [IsAlgClosed (HahnSeries ℝ κ)]
+    {f : (HahnSeries ℝ κ)[X]} {a : HahnSeries ℝ κ} {ρ : ℝ≥0} (h : IsIsolatedSimpleRoot f a ρ)
+    {i : ℕ} (hi : 1 ≤ i) :
+    absVal ((hasseDeriv i f).eval a) * ρ ^ (i - 1) ≤ absVal (f.derivative.eval a) := by
+  classical
+  obtain ⟨ht, hQ0, hsa⟩ := h.taylor_eq_mul_X
+  obtain ⟨-, -, -, -, hiso⟩ := h
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hi
   rw [Nat.add_sub_cancel, ← taylor_coeff, ht, coeff_mul_X, ← hQ0]
   refine absVal_coeff_C_mul_prod_le _ _ (fun x hx => ?_) n
   obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.1 hx
-  exact hiso r (hs ▸ Multiset.mem_cons_of_mem hr) (hsa r hr)
+  exact hiso r (Multiset.mem_of_mem_erase hr) (hsa r hr)
 
 end Hasse
 
