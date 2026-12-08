@@ -3226,7 +3226,7 @@ status:
     - name: Singularity.Charts.ResidueTorus.isStableAt_chart
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 4: an isometric torus flow g for y over k(x) that fixes a, with g(y) = y (1 + a_l) and |1 + a_l| = 1, maps w to w (1 + a_l)^2 and is stable at the chart (k[y, w]_(y); y; ; w), by Lemma 21.1.7(d) with D = k[y, w].'
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 4: an isometric torus flow g for y over k(x) that fixes a, with g(y) = y (1 + a_l), has |1 + a_l| = 1 since it preserves |y|, maps w to w (1 + a_l)^2 and is stable at the chart (k[y, w]_(y); y; ; w), by Lemma 21.1.7(d) with D = k[y, w].'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
