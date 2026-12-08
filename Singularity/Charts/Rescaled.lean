@@ -19,6 +19,8 @@ Lemma 21.1.8(b): if the ring `R` of a chart is the local ring of `k[S]` and `β_
 
 Lemma 21.1.8(c): the two conditions of clause (3b) pass from a chart to each of its toric refinements (`Charts.IsToricRefinement.rescaled_mem_ring`).
 
+Example 21.1.9, Step 8: a translation that is norm-nonincreasing at `1` forces every solution to use its cap (`Charts.Datum.Solution.IsSolution.c_eq_cap`). By (a), the rescaled coefficients of positive index then have absolute value less than `1`, so clause (3c) fails unless the radius of the new variable is the cap.
+
 ## The proofs
 
 For (a), write an element of `L(u)` as `P(u) / Q(u)`. The coefficient of `X^e` in `β'(P(u))` is `∑_d coeff_e β(P_d) u^d` (`Charts.seriesCoeff_aeval_of_extension`), so the Gauss property bounds it by `|P(u)| / s^e`, and the bound passes to the quotient as in Lemma 20.1.9(b).
@@ -343,6 +345,52 @@ theorem IsToricRefinement.rescaled_mem_ring (hα0 : ∀ f, PowerSeries.constantC
       (Algebra.subset_adjoin (Or.inr ⟨j, rfl⟩)))
 
 end Rescaled
+
+section Cap
+
+/-- A Gauss tuple over a subfield `E` of `Ω` is a Gauss tuple with the same radii over every subfield `F ≤ E`. -/
+theorem IsGaussTuple.mono {F E : IntermediateField k (HahnSeries ℝ κ)} {ι : Type*}
+    {a : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hFE : F ≤ E) (h : IsGaussTuple E a c) :
+    IsGaussTuple F a c := by
+  intro P
+  have h' := h (MvPolynomial.map (IntermediateField.inclusion hFE).toRingHom P)
+  rw [MvPolynomial.support_map_of_injective _ (IntermediateField.inclusion hFE).toRingHom.injective,
+    MvPolynomial.aeval_def, MvPolynomial.eval₂_map] at h'
+  simpa only [MvPolynomial.coeff_map] using h'
+
+/-- **Example 21.1.9**, Step 8 (Volume 10): a translation `α_l` that is norm-nonincreasing at `1` forces every solution to use its cap, `c_{ℓ(l)} = cap(α_l)`. By Lemma 21.1.8(a) the extension `α'_l` is norm-nonincreasing at `1` on `K(u)`, so for `e ≥ 1` the elements `v^e coeff_e α'_l(f)` with `f ∈ R` and `v^e coeff_e α'_l(z_i) / z_i` have absolute value at most `c_{ℓ(l)} < 1`, and clause (3c) rules out `c_{ℓ(l)} < cap(α_l)`. Nothing about the chart is used. -/
+theorem Datum.Solution.IsSolution.c_eq_cap {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {D : Datum k κ} {S : D.Solution} (hS : S.IsSolution G) {l : Fin D.m}
+    (hα0 : ∀ f, PowerSeries.constantCoeff (D.α l f) = f)
+    (h : IsNormNonincreasingAt D.field (D.α l) 1) : S.c (S.ℓ l) = D.cap l := by
+  refine le_antisymm (hS.cap l) (not_lt.1 fun hlt => ?_)
+  have hN := h.adjoinTuple (hS.gauss.mono (le_adjoinTuple D.field D.a)) hα0 (hS.extension l)
+    (hS.extension_fix l)
+  have hv : absVal (S.u (S.ℓ l)) = S.c (S.ℓ l) := hS.gauss.absVal_eq _
+  have hc1 := hS.radius_lt_one (S.ℓ l)
+  have hbound : ∀ e, 1 ≤ e → ∀ f ∈ S.field,
+      absVal (S.u (S.ℓ l) ^ e * seriesCoeff S.field (S.α' l) e f) ≤ S.c (S.ℓ l) * absVal f := by
+    intro e he f hf
+    have hNf := hN ⟨f, hf⟩ e
+    rw [one_pow, mul_one] at hNf
+    rw [map_mul, map_pow, hv]
+    calc S.c (S.ℓ l) ^ e * absVal (seriesCoeff S.field (S.α' l) e f)
+        ≤ S.c (S.ℓ l) ^ e * absVal f := mul_le_mul_right hNf _
+      _ ≤ S.c (S.ℓ l) * absVal f :=
+        mul_le_mul_left (pow_le_of_le_one zero_le hc1.le (by omega)) _
+  have hmem : ∀ f ∈ S.C.ring, f ∈ S.field := fun f hf => hS.chart.model.localRing_subset hf
+  obtain ⟨e, he, ⟨f, hf, hf1⟩ | ⟨i, hi⟩⟩ := hS.visible l hlt
+  · have hle := (hbound e he f (hmem f hf)).trans
+      (mul_le_of_le_one_right zero_le (hS.chart.model.absVal_le_one hf))
+    rw [hf1] at hle
+    exact absurd hc1 (not_lt.2 hle)
+  · have hz0 : absVal (S.C.z i) ≠ 0 := (Valuation.ne_zero_iff _).2 (hS.chart.z_ne_zero i)
+    have hle := hbound e he _ (hmem _ (hS.chart.z_mem i))
+    rw [map_div₀, div_eq_one_iff_eq hz0] at hi
+    rw [hi] at hle
+    exact absurd hc1 (not_lt.2 ((le_mul_iff_one_le_left (pos_iff_ne_zero.2 hz0)).1 hle))
+
+end Cap
 
 end Charts
 
