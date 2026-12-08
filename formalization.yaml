@@ -7071,6 +7071,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.4(1), from the cited result A.1.16: the image of the reduction map of a model p of (X, pi) with X locally Noetherian is the preimage of V(pi). The book applies Proposition 7.3.6(4) to the pair (W, pi O_W); the proof needs only that W is reduced and that the preimage of V(pi) has empty interior.'
+    - name: Singularity.isHomeomorph_comap_of_isIso_restrict_supportCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1): a proper morphism that is an isomorphism over the complement of V(J), with V(J) contained in V(pi), restricts to a homeomorphism of normalized links.'
+    - name: Singularity.IsBlowup.isHomeomorph_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for blowups: the blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links.'
+    - name: Singularity.IsNormalizedBlowup.isHomeomorph_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for normalized blowups of an integral scheme with integrally closed local rings: the normalized blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
