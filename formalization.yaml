@@ -3654,6 +3654,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. On an integral Noetherian scheme locally of finite type over a field, with the support of J nowhere dense, one bound e gives the bounded generation of the integral closures of the powers of J on a cover by affine opens.'
+    - name: Singularity.isIntegrallyClosed_stalk_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. An open immersion from the spectrum of an integrally closed domain has integrally closed local rings at the points of its image.'
+    - name: Singularity.IsBlowup.isIntegrallyClosed_stalk_integralClosurePowSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook. On an integral locally Noetherian scheme with integrally closed local rings, the blowup along the integral closure of J^d has integrally closed local rings once the closures of the powers of J are generated in degrees up to d on a cover by affine opens.'
+    - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook. For an integral Noetherian normal scheme of finite type over a field and J with nowhere dense support, there is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d, and the inverse image of L is the d-th power of the inverse image of J.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
