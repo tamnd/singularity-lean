@@ -15,12 +15,14 @@ Item (H10) of Proposition 14.1.4 of Volume 10 of the handbook, for a field `K` w
 
 * `gaussNorm v r P`: the Gauss norm `‖P‖_r`.
 * `gaussIndex v r P`: the index `ι_r(P)`.
+* `gaussIndexMin v r P`: the index `i_r(P)`, the smallest `j` with `|P_j| r^j = ‖P‖_r` (Definition 5.3.1).
 
 ## Main results
 
 * `valuation_eval_le_gaussNorm`: if `|z| ≤ r`, then `|P(z)| ≤ ‖P‖_r`.
 * `gaussNorm_mul`, `gaussIndex_mul`: `‖PQ‖_r = ‖P‖_r ‖Q‖_r` and `ι_r(PQ) = ι_r(P) + ι_r(Q)` for non-zero `P` and `Q`.
 * `gaussNorm_C_mul_prod`, `gaussIndex_C_mul_prod`: if `P = c ∏_i (Y - τ_i)` with `c ≠ 0`, then `‖P‖_r = |c| ∏_i max(r, |τ_i|)` and `ι_r(P)` is the number of the `τ_i` in the disc `D(0, r)`, counted with multiplicity.
+* `gaussIndexMin_mul`, `gaussIndexMin_C_mul_prod`: Theorem 5.3.3(a) for the smallest index, `i_r(PQ) = i_r(P) + i_r(Q)`, and `i_r(c ∏_i (Y - τ_i))` is the number of the `τ_i` in the open disc `D^-(0, r)`.
 * `valuation_eval_eq_gaussNorm`: if moreover `u ≠ 0` and `|u - τ_i| = max(|u|, |τ_i|)` for all `i`, then `|P(u)| = ‖P‖_{|u|}`.
 
 ## The proof
@@ -265,5 +267,110 @@ theorem valuation_eval_eq_gaussNorm {c u : K} (hc : c ≠ 0) (hu : u ≠ 0) (s :
   congr 1
   rw [map_multiset_prod, Multiset.map_map]
   exact congrArg Multiset.prod (Multiset.map_congr rfl fun τ hτ => by simpa using hs τ hτ)
+
+/-! ### The smallest index `i_r` -/
+
+/-- Some term `|P_j| r^j` reaches the Gauss norm `‖P‖_r`; for `P = 0` every term does. -/
+theorem exists_eq_gaussNorm (P : K[X]) : ∃ j, v (P.coeff j) * r ^ j = gaussNorm v r P := by
+  by_cases hP : P = 0
+  · exact ⟨0, by simp [hP, gaussNorm]⟩
+  obtain ⟨j, -, hj⟩ := Finset.exists_mem_eq_sup P.support (Polynomial.nonempty_support_iff.2 hP)
+    fun j => v (P.coeff j) * r ^ j
+  exact ⟨j, hj.symm⟩
+
+variable (v r) in
+/-- The index `i_r(P)`, the smallest `j` with `|P_j| r^j = ‖P‖_r` (Definition 5.3.1). It is `0` for `P = 0`. -/
+noncomputable def gaussIndexMin (P : K[X]) : ℕ :=
+  open Classical in Nat.find (exists_eq_gaussNorm (v := v) (r := r) P)
+
+/-- The index `i_r(P)` is the index with `|P_a| r^a = ‖P‖_r` and `|P_j| r^j < ‖P‖_r` for `j < a`. -/
+theorem gaussIndexMin_spec (P : K[X]) :
+    v (P.coeff (gaussIndexMin v r P)) * r ^ gaussIndexMin v r P = gaussNorm v r P ∧
+      ∀ j, j < gaussIndexMin v r P → v (P.coeff j) * r ^ j < gaussNorm v r P := by
+  classical
+  refine ⟨Nat.find_spec (exists_eq_gaussNorm (v := v) (r := r) P), fun j hj =>
+    (le_gaussNorm P j).lt_of_ne (Nat.find_min (exists_eq_gaussNorm (v := v) (r := r) P) ?_)⟩
+  simpa [gaussIndexMin] using hj
+
+/-- The index `i_r(P)` is determined by the two properties of `gaussIndexMin_spec`. -/
+theorem gaussIndexMin_eq_of {P : K[X]} {a : ℕ} (ha : v (P.coeff a) * r ^ a = gaussNorm v r P)
+    (hlt : ∀ j, j < a → v (P.coeff j) * r ^ j < gaussNorm v r P) : gaussIndexMin v r P = a := by
+  obtain ⟨h1, h2⟩ := gaussIndexMin_spec (v := v) (r := r) P
+  rcases lt_trichotomy (gaussIndexMin v r P) a with h | h | h
+  · exact absurd h1 (hlt _ h).ne
+  · exact h
+  · exact absurd ha (h2 a h).ne
+
+/-- A product of two terms is below `‖P‖_r ‖Q‖_r` when one of the indices is below `i_r`. -/
+private theorem term_lt_min (hr : 0 < r) {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) {i j : ℕ}
+    (h : i < gaussIndexMin v r P ∨ j < gaussIndexMin v r Q) :
+    v (P.coeff i) * r ^ i * (v (Q.coeff j) * r ^ j) < gaussNorm v r P * gaussNorm v r Q := by
+  rcases h with h | h
+  · exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos ((gaussIndexMin_spec P).2 i h)
+      (le_gaussNorm Q j) zero_le (gaussNorm_pos hr hQ)
+  · exact mul_lt_mul_of_le_of_lt_of_nonneg_of_pos (le_gaussNorm P i)
+      ((gaussIndexMin_spec Q).2 j h) zero_le (gaussNorm_pos hr hP)
+
+/-- The value of the coefficient `(PQ)_{a+b}`, where `a = i_r(P)` and `b = i_r(Q)`. -/
+private theorem coeff_mul_gaussIndexMin (hr : 0 < r) {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) :
+    v ((P * Q).coeff (gaussIndexMin v r P + gaussIndexMin v r Q)) *
+        r ^ (gaussIndexMin v r P + gaussIndexMin v r Q) = gaussNorm v r P * gaussNorm v r Q := by
+  classical
+  set a := gaussIndexMin v r P
+  set b := gaussIndexMin v r Q
+  have hab : (a, b) ∈ Finset.antidiagonal (a + b) := Finset.mem_antidiagonal.2 rfl
+  have hval : v (P.coeff a * Q.coeff b) * r ^ (a + b) = gaussNorm v r P * gaussNorm v r Q := by
+    rw [term_le, (gaussIndexMin_spec P).1, (gaussIndexMin_spec Q).1]
+  rw [Polynomial.coeff_mul, v.map_sum_eq_of_lt hab fun x hx => ?_, hval]
+  obtain ⟨hx, hne⟩ := Finset.mem_sdiff.1 hx
+  have hx' := Finset.mem_antidiagonal.1 hx
+  have hor : x.1 < a ∨ x.2 < b := by
+    by_contra h
+    push Not at h
+    exact hne (Finset.mem_singleton.2 (Prod.ext (by omega) (by omega)))
+  have hre : 0 < r ^ (a + b) := pow_pos hr _
+  rw [← mul_lt_mul_iff_of_pos_right hre, hval]
+  conv_lhs => rw [← hx', term_le]
+  exact term_lt_min hr hP hQ hor
+
+/-- Theorem 5.3.3(a): the smallest index is additive, `i_r(PQ) = i_r(P) + i_r(Q)`. -/
+theorem gaussIndexMin_mul (hr : 0 < r) {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) :
+    gaussIndexMin v r (P * Q) = gaussIndexMin v r P + gaussIndexMin v r Q := by
+  refine gaussIndexMin_eq_of ?_ fun e he => ?_
+  · rw [gaussNorm_mul hr hP hQ]
+    exact coeff_mul_gaussIndexMin hr hP hQ
+  · rw [gaussNorm_mul hr hP hQ]
+    refine coeff_mul_lt hr (mul_pos (gaussNorm_pos hr hP) (gaussNorm_pos hr hQ)).ne' e
+      fun i j hij => term_lt_min hr hP hQ ?_
+    by_contra h
+    push Not at h
+    omega
+
+/-- `i_r(c) = 0` for a constant `c`. -/
+theorem gaussIndexMin_C (c : K) : gaussIndexMin v r (C c) = 0 :=
+  gaussIndexMin_eq_of (by simp [gaussNorm_C]) fun j hj => absurd hj (Nat.not_lt_zero j)
+
+/-- `i_r(Y - τ)` is `1` if `|τ| < r` and `0` otherwise (Step 1 of the proof of Theorem 5.3.3). -/
+theorem gaussIndexMin_X_sub_C (τ : K) :
+    gaussIndexMin v r (X - C τ) = if v τ < r then 1 else 0 := by
+  split_ifs with h
+  · refine gaussIndexMin_eq_of (by simp [gaussNorm_X_sub_C, max_eq_left h.le]) fun j hj => ?_
+    obtain rfl : j = 0 := by omega
+    simpa [gaussNorm_X_sub_C, max_eq_left h.le] using h
+  · push Not at h
+    exact gaussIndexMin_eq_of (by simp [gaussNorm_X_sub_C, max_eq_right h]) fun j hj =>
+      absurd hj (Nat.not_lt_zero j)
+
+/-- Step 4 of the proof of Theorem 5.3.3: `i_r(c ∏_i (Y - τ_i))` is the number of the `τ_i` in the open disc `D^-(0, r)`, counted with multiplicity. -/
+theorem gaussIndexMin_C_mul_prod (hr : 0 < r) {c : K} (hc : c ≠ 0) (s : Multiset K) :
+    gaussIndexMin v r (C c * (s.map fun τ => X - C τ).prod) =
+      Multiset.card (s.filter fun τ => v τ < r) := by
+  rw [gaussIndexMin_mul hr (C_ne_zero.2 hc) (prod_X_sub_C_ne_zero s), gaussIndexMin_C, zero_add]
+  induction s using Multiset.induction_on with
+  | empty => simpa using gaussIndexMin_C (v := v) (r := r) (1 : K)
+  | cons τ s ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, gaussIndexMin_mul hr (X_sub_C_ne_zero τ)
+      (prod_X_sub_C_ne_zero s), gaussIndexMin_X_sub_C, ih, Multiset.filter_cons]
+    split_ifs <;> simp [add_comm]
 
 end Singularity.Monomialization

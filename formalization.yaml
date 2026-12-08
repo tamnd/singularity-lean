@@ -1071,6 +1071,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(d) of the handbook: if |z| is at most r, then |P(z)| is at most the Gauss norm of P at r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_eq_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: some term |P_j| r^j reaches the Gauss norm of P at r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the index i_r(P), the smallest j with |P_j| r^j equal to the Gauss norm of P at r.'
+    - name: Singularity.Monomialization.gaussIndexMin_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the term of index i_r(P) reaches the Gauss norm, and the terms of smaller index are smaller. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin_eq_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: an index whose term reaches the Gauss norm, with smaller terms below it, is i_r(P). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(a) of the handbook: i_r(PQ) = i_r(P) + i_r(Q) for non-zero P and Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.3.3 of the handbook: i_r of a constant is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 1 of the proof of Theorem 5.3.3 of the handbook: i_r(Y - tau) is 1 if |tau| is less than r, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.gaussIndexMin_C_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3 of the handbook: i_r of c times the product of the Y - tau_i is the number of the tau_i in the open disc of radius r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.card_roots_filter_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(b) of the handbook: a non-zero split polynomial P has I_r(P) roots in the closed disc D(0, r), with multiplicity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.card_roots_filter_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(b) of the handbook: a non-zero split polynomial P has i_r(P) roots in the open disc of radius r, with multiplicity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.card_roots_filter_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Step 5 of the proof of Theorem 5.3.3 of the handbook: a non-zero split polynomial P has I_r(P) - i_r(P) roots of absolute value r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsNewtonEdge
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.1 of the handbook: the segment from i to j is an edge of slope s of the Newton polygon of P, given by its supporting line.'
+    - name: Singularity.Monomialization.isNewtonEdge_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the discussion after Definition 5.3.1 of the handbook: the Newton polygon has an edge of slope s from i to j exactly when i = i_r(P) is less than I_r(P) = j, for r = exp s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsNewtonEdge.card_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(c) of the handbook: an edge of slope s and length l gives exactly l roots of absolute value exp s, with multiplicity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isNewtonEdge
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.3(c) of the handbook: every non-zero root tau of a split polynomial lies on an edge, of slope log |tau|. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved
