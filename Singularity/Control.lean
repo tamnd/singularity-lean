@@ -53,6 +53,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `gaussIdealValue_eq`, `norm_le_gaussIdealValue`: `|J|_η = |Tc(J)|_w ≥ |J|_w` (Proposition 9.2.2(4)).
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 * `GaussChoice.gaussBeth`, `GaussChoice.gaussLink`: the Gauss point `η_I(w)` of one choice of data as a point of `X^beth` and of `L(X, π)`, with `|J|_η = |Tc_R(J R)|_{w'} ≥ |J|_w` (Definition 9.2.1, Proposition 9.2.2(3), (4)), given `KatoBoundarySections`.
+* `GaussPointOnLink.ofLogPBasisAt`: the Gauss point on the link with Propositions 9.2.2(3), 9.2.2(4), 9.2.4 and 9.2.5(5) (`GaussPointOnLink`) for an integral normal scheme of finite type over an F-finite field with `π` invertible, given `KatoBoundarySections` and `LogPBasisAt`.
 * `taylorCoeffIdeal_span_singleton`, `controlsAt_self_of_isGoodAt`: the computation `Tc_R(g R) = g R` for a boundary section `g` in the proof of Proposition 9.2.2(3), and Proposition 9.2.5(5) with `a = 𝒪_X`, given `KatoBoundarySections`.
 * `norm_taylorCoeffIdeal_eq_of_liesOver`: Proposition 9.2.2(2), `|Tc_R(J R)|_w'` does not depend on the normalized blowup, the point over `w` or the choices at its centre, given `KatoBoundarySections` and `LogPBasisAt`.
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
