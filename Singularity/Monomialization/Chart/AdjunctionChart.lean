@@ -9,7 +9,7 @@ import Singularity.Monomialization.Chart.Adjunction
 
 Proposition 13.2.3(c) of Volume 10 of the handbook, the construction of the chart. Let `C = (R_C; x; y; W)` be a monomial chart of `l`, let `U ≠ 0` with `|U| < 1`, let `ν` span the kernel of `a ↦ |(U, x)^a|` on `ℤ × ℤ^r`, and let `ν, b_1, …, b_r` be a basis of `ℤ × ℤ^r` as in Step 3 of the proof (`exists_adjBasis`). Put `ζ = (U, x)^ν` and `x'_j = (U, x)^{b_j}`. For an element `θ` of `Ω` and residue coordinates `W'`, the chart `adjChart C U B θ W'` is `C' = (R_{C'}; x'; θ, y; W')`, where `R_{C'}` is the local ring at the centre of the model `A[x', ζ, ζ^{-1}]`, with `A` the model of `C`. In the book `θ = h(ζ)` for a monic lift `h` of the minimal polynomial of the residue of `ζ`.
 
-This file proves the parts of Steps 3 to 5 of the proof that do not involve `θ`: the model of `C'` is an affine model of `l(U)` when `|x'_j| ≤ 1`, `|ζ| = 1` and `U = x'^α ζ^β` with `α ≥ 0`; each `(U, x)^a` whose coordinates along the `b_j` are all at least `1`, in particular each `x_i` when its coordinates are, lies in the ideal `(x', θ, y)` of `R_{C'}`; and the orders of the `x'_j` are linearly independent, which is (C2).
+This file proves Steps 3 to 5 of the proof, except the choice of `θ`, (C3) and (C4): the model of `C'` is an affine model of `l(U)` when `|x'_j| ≤ 1`, `|ζ| = 1` and `U = x'^α ζ^β` with `α ≥ 0`; each `(U, x)^a` whose coordinates along the `b_j` are all at least `1`, in particular each `x_i` when its coordinates are, lies in the ideal `(x', θ, y)` of `R_{C'}`; and the orders of the `x'_j` are linearly independent, which is (C2). For `θ = h(ζ)`, where `h` is a polynomial over `R_C` such that every `ψ` over `R_C` with `|ψ(ζ)| < 1` is a multiple of `h` modulo the maximal ideal of `R_C`, the maximal ideal of `R_{C'}` is `(x', θ, y)`, which is (C1).
 
 ## Main definitions
 
@@ -23,6 +23,8 @@ This file proves the parts of Steps 3 to 5 of the proof that do not involve `θ`
 * `isInCoordIdeal_adjChart_adjMonomial`: `(U, x)^a` lies in the ideal `(x', θ, y)` when `α ≥ 1`.
 * `isInCoordIdeal_adjChart_y`, `isInCoordIdeal_adjChart_θ`: so do `y_j` and `θ`.
 * `linearIndependent_order_adjChart`: the orders of the `x'_j` are linearly independent over `ℤ`.
+* `exists_isInCoordIdeal_adjChart_sub_aeval`: each `a` in the model has `ζ^n a ≡ ψ(ζ)` modulo `(x', θ, y)` for a polynomial `ψ` over `R_C`.
+* `adjChart_maximalIdeal`: (C1), the maximal ideal of `R_{C'}` is `(x', h(ζ), y)`.
 -/
 
 open NNReal
@@ -194,5 +196,143 @@ theorem linearIndependent_order_adjChart (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0
     show (-t) • B none + ∑ j, g j • B (some j) = 0
     rw [ht, neg_smul, neg_add_cancel]
   exact fun j => Fintype.linearIndependent_iff.1 B.linearIndependent _ hsum (some j)
+
+/-- `aeval ζ ψ` lies in `R_{C'}` for each polynomial `ψ` over `R_C`, where `ζ = (U, x)^ν`. -/
+theorem aeval_mem_adjChart_ring (ψ : Polynomial C.ring) :
+    Polynomial.aeval (adjMonomial C U (B none)) ψ ∈ (adjChart C U B θ w').ring := by
+  rw [Polynomial.aeval_eq_sum_range]
+  refine sum_mem fun i _ => ?_
+  rw [Algebra.smul_def]
+  exact mul_mem (ring_le_adjChart (ψ.coeff i).2)
+    (pow_mem (mem_localRing_of_mem zeta_mem_adjChart_model) i)
+
+/-- The coordinates `x_i` of `C` lie in the ideal `(x')` of `R_{C'}` when their coordinates along the `b_j` are all at least `1` (Step 3 of the proof of Proposition 13.2.3). -/
+theorem isInCoordIdeal_adjChart_z (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0)
+    (hx : ∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j)) (i : Fin C.r) :
+    IsInCoordIdeal (adjChart C U B θ w') (C.z i) := by
+  have hi : adjMonomial C U (0, Pi.single i 1) = C.z i := by
+    simp [adjMonomial, zMonomial_single]
+  have hmem := isInCoordIdeal_adjChart_adjMonomial (θ := θ) (w' := w') hU hz (hx i) i
+  rwa [hi] at hmem
+
+/-- Step 4 of the proof of Proposition 13.2.3: each element `a` of the model `A[x', ζ, ζ^{-1}]` of `C'` has some `ζ^n a` congruent to a polynomial `ψ(ζ)` over `R_C` modulo the ideal `(x', θ, y)` of `R_{C'}`. -/
+theorem exists_isInCoordIdeal_adjChart_sub_aeval (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0)
+    {a : HahnSeries ℝ κ} (ha : a ∈ (adjChart C U B θ w').model) :
+    ∃ (n : ℕ) (ψ : Polynomial C.ring), IsInCoordIdeal (adjChart C U B θ w')
+      (adjMonomial C U (B none) ^ n * a - Polynomial.aeval (adjMonomial C U (B none)) ψ) := by
+  have hpow : ∀ n : ℕ, adjMonomial C U (B none) ^ n ∈ (adjChart C U B θ w').ring := fun n =>
+    pow_mem (mem_localRing_of_mem zeta_mem_adjChart_model) n
+  induction ha using Algebra.adjoin_induction with
+  | mem x hx =>
+    rcases hx with rfl | rfl | hx | ⟨j, rfl⟩
+    · refine ⟨0, Polynomial.X, ?_⟩
+      rw [pow_zero, one_mul, Polynomial.aeval_X, sub_self]
+      exact isInCoordIdeal_zero
+    · refine ⟨1, 1, ?_⟩
+      rw [pow_one, mul_inv_cancel₀ (adjMonomial_ne_zero hU hz _), map_one, sub_self]
+      exact isInCoordIdeal_zero
+    · refine ⟨0, Polynomial.C ⟨x, mem_localRing_of_mem hx⟩, ?_⟩
+      rw [pow_zero, one_mul, Polynomial.aeval_C]
+      exact (sub_self x).symm ▸ isInCoordIdeal_zero
+    · refine ⟨0, 0, ?_⟩
+      rw [pow_zero, one_mul, map_zero, sub_zero]
+      exact isInCoordIdeal_z (C := adjChart C U B θ w') j
+  | algebraMap c =>
+    refine ⟨0, Polynomial.C (algebraMap k C.ring c), ?_⟩
+    rw [pow_zero, one_mul, Polynomial.aeval_C, IsScalarTower.algebraMap_apply k C.ring, sub_self]
+    exact isInCoordIdeal_zero
+  | add x y _ _ hx hy =>
+    obtain ⟨n₁, ψ₁, h₁⟩ := hx
+    obtain ⟨n₂, ψ₂, h₂⟩ := hy
+    refine ⟨n₁ + n₂, Polynomial.X ^ n₂ * ψ₁ + Polynomial.X ^ n₁ * ψ₂, ?_⟩
+    convert (h₁.mul_left (hpow n₂)).add (h₂.mul_left (hpow n₁)) using 1
+    simp only [map_add, map_mul, map_pow, Polynomial.aeval_X]
+    ring
+  | mul x y hx' hy' hx hy =>
+    obtain ⟨n₁, ψ₁, h₁⟩ := hx
+    obtain ⟨n₂, ψ₂, h₂⟩ := hy
+    refine ⟨n₁ + n₂, ψ₁ * ψ₂, ?_⟩
+    have hxm : adjMonomial C U (B none) ^ n₁ * x ∈ (adjChart C U B θ w').ring :=
+      mul_mem (hpow n₁) (mem_localRing_of_mem hx')
+    convert (h₂.mul_left hxm).add (h₁.mul_left (aeval_mem_adjChart_ring (θ := θ) (w' := w') ψ₂))
+      using 1
+    rw [map_mul]
+    ring
+
+/-- (C1) for `C'`, one direction (Step 4 of the proof of Proposition 13.2.3): let `θ = h(ζ)` for a polynomial `h` over `R_C` such that every `ψ` over `R_C` with `|ψ(ζ)| < 1` is congruent to a multiple of `h` modulo the maximal ideal of `R_C`, coefficient by coefficient. In the book `h` is a monic lift of the minimal polynomial of the residue of `ζ`. Then every `f ∈ R_{C'}` with `|f| < 1` lies in the ideal `(x', θ, y)`. -/
+theorem isInCoordIdeal_adjChart_of_absVal_lt_one (hC : IsRegularLocalChart l C) (hU : U ≠ 0)
+    (hx' : ∀ j, absVal (adjMonomial C U (B (some j))) < 1)
+    (hζ : absVal (adjMonomial C U (B none)) = 1)
+    (hx : ∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j)) {h : Polynomial C.ring}
+    (hθ : absVal (Polynomial.aeval (adjMonomial C U (B none)) h) < 1)
+    (hh : ∀ ψ : Polynomial C.ring, absVal (Polynomial.aeval (adjMonomial C U (B none)) ψ) < 1 →
+      ∃ q : Polynomial C.ring, ∀ i, absVal ((ψ - h * q).coeff i : HahnSeries ℝ κ) < 1)
+    {f : HahnSeries ℝ κ}
+    (hf : f ∈ (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w').ring)
+    (hf1 : absVal f < 1) :
+    IsInCoordIdeal (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w') f := by
+  have hz := hC.z_ne_zero
+  have hA := hC.model.2.2.2
+  set C' := adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w' with hC'
+  have hA' : ∀ a ∈ C'.model, absVal a ≤ 1 := fun a ha =>
+    absVal_le_one_adjChart hA (fun j => (hx' j).le) hζ ha
+  have hy' : ∀ j, absVal (C'.y j) < 1 := by
+    refine Fin.cases ?_ fun j => ?_
+    · exact hθ
+    · exact hC.absVal_y_lt_one j
+  obtain ⟨a, ha, s, hs, hs1, rfl⟩ := hf
+  have ha1 : absVal a < 1 := by rwa [map_div₀, hs1, div_one] at hf1
+  obtain ⟨n, ψ, hψ⟩ := exists_isInCoordIdeal_adjChart_sub_aeval hU hz ha
+  have hψ1 : absVal (Polynomial.aeval (adjMonomial C U (B none)) ψ) < 1 := by
+    have h1 := hψ.absVal_lt_one hA' hx' hy'
+    have h2 : absVal (adjMonomial C U (B none) ^ n * a) < 1 := by
+      rwa [map_mul, map_pow, hζ, one_pow, one_mul]
+    have h3 := absVal.map_sub_lt h2 h1
+    rwa [sub_sub_cancel] at h3
+  obtain ⟨q, hq⟩ := hh ψ hψ1
+  have hρ : IsInCoordIdeal C' (Polynomial.aeval (adjMonomial C U (B none)) (ψ - h * q)) := by
+    rw [Polynomial.aeval_eq_sum_range]
+    refine isInCoordIdeal_sum _ fun i _ => ?_
+    rw [Algebra.smul_def, mul_comm]
+    have hc : IsInCoordIdeal C ((ψ - h * q).coeff i : HahnSeries ℝ κ) :=
+      (hC.maximalIdeal _ ((ψ - h * q).coeff i).2).1 (hq i)
+    exact (hc.of_subset ring_le_adjChart (isInCoordIdeal_adjChart_z hU hz hx)
+      isInCoordIdeal_adjChart_y).mul_left
+      (pow_mem (mem_localRing_of_mem zeta_mem_adjChart_model) i)
+  have hψI : IsInCoordIdeal C' (Polynomial.aeval (adjMonomial C U (B none)) ψ) := by
+    have h1 := hρ.add ((isInCoordIdeal_adjChart_θ (C := C) (U := U) (B := B)
+      (w' := w')).mul_left (aeval_mem_adjChart_ring (θ := Polynomial.aeval
+        (adjMonomial C U (B none)) h) (w' := w') q))
+    convert h1 using 1
+    rw [Polynomial.aeval_sub, Polynomial.aeval_mul]
+    ring
+  have haI : IsInCoordIdeal C' a := by
+    have h1 := (hψ.add hψI).mul_left (pow_mem (mem_localRing_of_mem (zeta_inv_mem_adjChart_model
+      (C := C) (U := U) (B := B) (θ := Polynomial.aeval (adjMonomial C U (B none)) h)
+      (w' := w'))) n)
+    convert h1 using 1
+    rw [sub_add_cancel, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ (adjMonomial_ne_zero hU hz _),
+      one_pow, one_mul]
+  rw [div_eq_inv_mul]
+  exact haI.mul_left (inv_mem_localRing (mem_localRing_of_mem hs) hs1)
+
+/-- (C1) for `C'` (Step 4 of the proof of Proposition 13.2.3): under the hypotheses of `isInCoordIdeal_adjChart_of_absVal_lt_one`, the maximal ideal `{f : |f| < 1}` of `R_{C'}` is `(x', θ, y)`. -/
+theorem adjChart_maximalIdeal (hC : IsRegularLocalChart l C) (hU : U ≠ 0)
+    (hx' : ∀ j, absVal (adjMonomial C U (B (some j))) < 1)
+    (hζ : absVal (adjMonomial C U (B none)) = 1)
+    (hx : ∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j)) {h : Polynomial C.ring}
+    (hθ : absVal (Polynomial.aeval (adjMonomial C U (B none)) h) < 1)
+    (hh : ∀ ψ : Polynomial C.ring, absVal (Polynomial.aeval (adjMonomial C U (B none)) ψ) < 1 →
+      ∃ q : Polynomial C.ring, ∀ i, absVal ((ψ - h * q).coeff i : HahnSeries ℝ κ) < 1)
+    {f : HahnSeries ℝ κ}
+    (hf : f ∈ (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w').ring) :
+    absVal f < 1 ↔
+      IsInCoordIdeal (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w') f := by
+  refine ⟨isInCoordIdeal_adjChart_of_absVal_lt_one hC hU hx' hζ hx hθ hh hf, fun hI => ?_⟩
+  refine hI.absVal_lt_one (fun a ha => absVal_le_one_adjChart hC.model.2.2.2
+    (fun j => (hx' j).le) hζ ha) hx' ?_
+  refine Fin.cases ?_ fun j => ?_
+  · exact hθ
+  · exact hC.absVal_y_lt_one j
 
 end Singularity.Monomialization
