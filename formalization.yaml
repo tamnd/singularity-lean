@@ -4042,7 +4042,23 @@ status:
     - name: Singularity.LinkFrame.ClosureFrame.n_add_j_lt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 11.2.3(2) (node SG0V10110E), last part, for closure frames (Definition 11.4.8, node SG0V10110X): n(Z) + j(Z) < n(A) + j(A). The bounds n(Z) <= n(A) and m(Z) <= m(A) are not proved.'
+      note: 'Milestone M2, issue #1432. Proposition 11.2.3(2) (node SG0V10110E), last part, for closure frames (Definition 11.4.8, node SG0V10110X): n(Z) + j(Z) < n(A) + j(A). The bound n(Z) <= n(A) is LinkFrame.ClosureFrame.n_le; whether some closure frame has m(Z) <= m(A), so lies in B_cl(A), is open in the book.'
+    - name: Singularity.LinkFrame.ClosureFrame.n_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.2.3(2) (node SG0V10110E), first part, for closure frames (Definition 11.4.8, node SG0V10110X): n(Z) <= n(A). With eta the generic point of the normalization and xi its image in X, the function field K(Z) is the fraction field of the image of the elements of O_(X,xi) in K(X)^T(t_1, ..., t_s), for t_i of weights spanning the weights shared by X and Z, so n(Z) + j(Z) <= n(A) + s <= n(A) + j(Z). No hypotheses beyond the closure frame. Whether some closure frame has m(Z) <= m(A) is open in the book (text after Definition 11.4.8), and Question 11.4.9 stays the hypothesis LinkFrame.FrameSystem.Closure.'
+    - name: Singularity.LinkFrame.ClosureFrame.stalkMap_genericPoint_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.8 (node SG0V10110X), step of Proposition 11.2.3(2): for a closure frame, the map from the local ring of X at the image of the generic point eta of the normalization to K(Z) is onto, since the normalization is an isomorphism near eta and Y is a closed subscheme.'
+    - name: Singularity.LinkFrame.mem_adjoin_of_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102), step of Proposition 11.2.3(2) (node SG0V10110E): for nonzero t_i in K_(l_i), an element of K_l with l in the span of the l_i is c t^e with c in K^T, so lies in K^T(t_1, ..., t_m).'
+    - name: Singularity.LinkFrame.trdeg_adjoin_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step of Proposition 11.2.3(2) (node SG0V10110E): K^T(t_1, ..., t_m) has transcendence degree at most m over K^T, as the fraction field of a quotient of a polynomial ring in m variables.'
     - name: Singularity.LinkFrame.topologicalKrullDim_eq
       kind: theorem
       status: proved
