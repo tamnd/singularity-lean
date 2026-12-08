@@ -61416,3 +61416,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 13.3.4 of the handbook: under the same hypotheses, an element of K is an adapted monomial of C exactly when it is one of C''. Lemma 13.1.8(e) is not needed, since both conditions of an adapted monomial transfer directly.'
+    - name: Singularity.Monomialization.valueGroup_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: for subfields F ⊆ K of the big field, the value group of F lies in that of K; used in the proof of Corollary 13.4.4 of the handbook.'
+    - name: Singularity.Monomialization.residueField_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: for subfields F ⊆ K of the big field, the residue field of F lies in that of K; used in Theorem 13.4.3 and Corollary 13.4.4 of the handbook.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the elements of the henselization F^h (Definition 4.5.1) are algebraic over F.'
+    - name: Singularity.Monomialization.valueGroup_eq_bot_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: a trivially valued subfield of the big field has value group 0; used in the special case of Theorem 13.4.3 of the handbook.'
+    - name: Singularity.Monomialization.absVal_eq_one_of_isAlgebraic_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: over a trivially valued subfield F of the big field, a nonzero element algebraic over F has absolute value 1; used in the special case of Theorem 13.4.3 of the handbook.'
+    - name: Singularity.Monomialization.IsDefectlessIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.2 of the handbook for subfields of the big field: F is defectless when every finite extension L of its henselization F^h has [L : F^h] = e f.'
+    - name: Singularity.Monomialization.GeneralizedStability
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.3 of the handbook, Kuhlmann generalized stability theorem [Kuh10, Theorem 1.1], Appendix A.4.17, for subfields of the big field: a finitely generated extension of a defectless field without transcendence defect is defectless. The book cites it. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.isDefectlessIn_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook: a trivially valued subfield of the big field is defectless.'
+    - name: Singularity.Monomialization.isDefectlessIn_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook, from the generalized stability theorem: for F trivially valued and x_1, ..., x_r with orders independent over Z, F(x_1, ..., x_r) is defectless.'
+    - name: Singularity.Monomialization.henselizationIn_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H2) of the handbook: for the big field algebraically closed, F ⊆ K^h implies F^h ⊆ K^h.'
+    - name: Singularity.Monomialization.valueGroup_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, from Proposition 13.3.2 (H1) of the handbook: for the big field algebraically closed, the henselization of K has the value group of K.'
+    - name: Singularity.Monomialization.exists_henselizationIn_gaussTower_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for k perfect, the big field algebraically closed and K a function field of corank 0, K_0 = κ₀(x_1, ..., x_r) of Proposition 13.4.2 has K_0^h = K^h.'
