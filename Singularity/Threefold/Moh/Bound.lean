@@ -9,7 +9,7 @@ import Mathlib.Algebra.CharP.Lemmas
 /-!
 # Moh's bound for one point blowup
 
-Let `k` be a field of characteristic `p`, let `q = p^e`, and let `F` be a clean polynomial with `ord F ≥ q`. The `x_j`-chart of the point blowup with translations `t` sends `F` to `x_j^q F'`, and `z^q + F'` is the weak transform of `z^q + F` (`pointChartZ_purelyInseparable`). Let `d` be the residual order of `F` along the divisor `Δ`, and let `d'` be the residual order of `F'` along the transformed divisor `Δ'` (`blowupDivisor`). This file proves the bound of Moh [Moh87], [Hau08, §B], [HP19a, §3]: `d' ≤ d + p^(e-1)`. This is Volume 7, Theorem 1.4.1 of the handbook (node SG00000015). Volume 6 uses it with `q = p` in Section 3.2 (the comparison with Moh's bound) and in Section 4.2. If `q` does not divide `ord F`, then `d' ≤ d`. The residual orders are measured in the given coordinates, the field need not be algebraically closed, and the hypothesis `ord F' ≥ q` is not needed.
+Let `k` be a field of characteristic `p`, let `q = p^e`, and let `F` be a clean polynomial with `ord F ≥ q`. The `x_j`-chart of the point blowup with translations `t` sends `F` to `x_j^q F'`, and `z^q + F'` is the weak transform of `z^q + F` (`pointChartZ_purelyInseparable`). Let `d` be the residual order of `F` along the divisor `Δ`, and let `d'` be the residual order of `F'` along the transformed divisor `Δ'` (`blowupDivisor`). This file proves the bound of Moh [Moh87], [Hau08, §B], [HP19a, §3]: `d' ≤ d + p^(e-1)`. This is Volume 7, Theorem 1.4.1 of the handbook, and Volume 10, Theorem 24.2.2 (node SG00000015). Volume 6 uses it with `q = p` in Section 3.2 (the comparison with Moh's bound) and in Section 4.2. If `q` does not divide `ord F`, then `d' ≤ d`. The residual orders are measured in the given coordinates, the field need not be algebraically closed, and the hypothesis `ord F' ≥ q` is not needed.
 
 The proof uses differential operators that are diagonal in the monomial basis. Let `F = x^r G` with `r` the divisor exponent along `Δ` and `ord G = d`, and let `m = ord F = |r| + d`.
 
@@ -701,7 +701,7 @@ characteristic `p`, let `q = p^e`, and let `F` be clean with `ord F ≥ q`. Let 
 with translations `t` send `F` to `x_j^q F'`, so that `z^q + F'` is the weak transform of
 `z^q + F`. Then the residual order along the transformed divisor goes up by at most `p^(e-1)`.
 The residual orders are measured in the given coordinates, and the hypothesis `ord F' ≥ q` is not
-needed. -/
+needed. This is Theorem 24.2.2 of Volume 10 of the handbook. -/
 theorem residualOrderAlong_pointChart_le (Δ : Finset σ) (j : σ) (t : σ → k) {e : ℕ}
     {F F' : MvPolynomial σ k} (hF : IsClean (p ^ e) F) (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F)
     (hπ : pointChart j t F = X j ^ p ^ e * F') :
@@ -730,7 +730,8 @@ theorem residualOrderAlong_pointChart_le (Δ : Finset σ) (j : σ) (t : σ → k
     refine (residualOrderAlong_le_of_bound p (n := 0) hF hd hq hπ (by simpa using hC)).trans ?_
     simp
 
-/-- If `q` does not divide `ord F`, then the residual order does not go up under the chart. -/
+/-- If `q` does not divide `ord F`, then the residual order does not go up under the chart. This
+is the second part of Theorem 24.2.2 of Volume 10 of the handbook. -/
 theorem residualOrderAlong_pointChart_le_of_not_dvd (Δ : Finset σ) (j : σ) (t : σ → k) {e m : ℕ}
     {F F' : MvPolynomial σ k} (hF : IsClean (p ^ e) F) (hord : ((p ^ e : ℕ) : ℕ∞) ≤ ord F)
     (hm : ord F = m) (hdvd : ¬ p ^ e ∣ m) (hπ : pointChart j t F = X j ^ p ^ e * F') :

@@ -5940,14 +5940,18 @@ status:
       kind: theorem
       status: proved
       note: If ν(F) = ∞ for some F ≠ 0, then the key polynomials of the chain of MacLane have degree at most the degree of F.
+    - name: Singularity.residualOrderAlong
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 24.2.1 of the handbook (map node SG00000013): the residual order d_Delta(F) along Delta, the order of G in C_q(F) = x^r G, and infinity when C_q(F) = 0.'
     - name: Singularity.residualOrderAlong_pointChart_le
       kind: theorem
       status: proved
-      note: Moh's bound for one point blowup (Theorem 1.4.1 of Volume 7 of the handbook). The residual order along the transformed divisor goes up by at most p^(e-1), in the given coordinates, over any field of characteristic p, without the hypothesis ord F' ≥ q.
+      note: 'Milestone M7, issue #1437. Moh''s bound for one point blowup, Theorem 1.4.1 of Volume 7 and Theorem 24.2.2 of Volume 10 of the handbook (map node SG00000015). The residual order along the transformed divisor goes up by at most p^(e-1), in the given coordinates, over any field of characteristic p, without the hypothesis ord F'' >= q. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.residualOrderAlong_pointChart_le_of_not_dvd
       kind: theorem
       status: proved
-      note: If q = p^e does not divide ord F, the residual order along the divisor does not go up under a point blowup chart.
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.2.2 of the handbook, second part (map node SG00000015): if q = p^e does not divide ord F, the residual order along the divisor does not go up under a point blowup chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.moh_bound_holds
       kind: theorem
       status: proved

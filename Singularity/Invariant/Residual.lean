@@ -330,7 +330,9 @@ noncomputable def residualFactor (Δ : Finset σ) (F : MvPolynomial σ k) : MvPo
   divMonomial F (divisorExponent Δ F)
 
 /-- The residual order of `z^q + F` along the divisor `E = V(∏_{i ∈ Δ} x_i)` [HP19a, §2]: the
-order of the residual factor of the clean part of `F`. -/
+order of the residual factor of the clean part of `F`. This is Definition 24.2.1 of Volume 10 of
+the handbook (map node SG00000013): `C_q(F) = x^r G` with `r_i` the least exponent of `x_i` in
+`C_q(F)` for `i ∈ Δ`, and `d_Δ(F) = ord G`, which is `∞` when `C_q(F) = 0`. -/
 noncomputable def residualOrderAlong (Δ : Finset σ) (q : ℕ) (F : MvPolynomial σ k) : ℕ∞ :=
   ord (residualFactor Δ (cleanPart q F))
 
