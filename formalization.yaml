@@ -63020,6 +63020,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(a) of the handbook: the ring of a regular local chart is a regular local ring.'
+    - name: Singularity.Monomialization.exists_isMonomialChart_of_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 4 and 5 of the proof of Proposition 17.2.13: over a perfect field, if B is an affine model of a subfield L of Omega whose local ring R_B has a regular system of parameters u, the values of u span a Q-space of dimension at least rr(L), and R_B contains s(L) elements with algebraically independent residues, then L has a monomial chart with model B.'
     - name: Singularity.Monomialization.IsRegularLocalChart.isRegularSystemOfParameters
       kind: theorem
       status: proved
