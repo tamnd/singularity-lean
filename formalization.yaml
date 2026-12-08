@@ -62448,6 +62448,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(c) of the handbook: there is no open disc witness exactly when dist(U^q, E) = dist(U, E)^q for every q = p^j, that is, lambda_j = lambda_0 for every j. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.IsIndependentDefect.one_lt_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3 of the handbook, proof: if F(theta)/F is an independent Artin-Schreier defect extension, then |theta - c| > 1 for every c in F, since F(theta)/F is immediate.'
+    - name: Singularity.Monomialization.absVal_lt_absVal_sub_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3 of the handbook, proof: if |theta - c| > 1 for every c in F, g in F is nonzero and |V - g theta| < |g|, then |V - c| > |g| for every c in F.'
+    - name: Singularity.Monomialization.pow_pow_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(c) of the handbook, proof: if theta^p - theta is in F, then theta^(p^j) - theta is in F for every j.'
+    - name: Singularity.Monomialization.isAlgebraic_of_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(d) of the handbook, proof: theta with theta^p - theta = beta in E is algebraic over E.'
+    - name: Singularity.Monomialization.distance_eq_absVal_of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(a) of the handbook, the distance: dist(U, E) = |g|, and |U - c| > |g| for every c in E^h.'
+    - name: Singularity.Monomialization.isIndependentDefect_disc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(a) of the handbook: dist(U, E) = |g| is not attained, |U| < 1, and B_E(U) is the closed disc D(U, delta).'
+    - name: Singularity.Monomialization.isIndependentDefect_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(b) of the handbook: the roots of psi = Y^p - g^(p-1) Y - g^p beta are g(theta + n) for n < p, the roots other than g theta have |U - g(theta + n)| = delta, and pot(E, U, psi) = p.'
+    - name: Singularity.Monomialization.lt_absVal_pow_sub_of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(c) of the handbook: |U^q - b| > delta^q for every q = p^j and every b in E^h.'
+    - name: Singularity.Monomialization.not_isPowerApproximant_of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(c) of the handbook: neither E nor E^h has a power approximant of U at radius delta at any level.'
+    - name: Singularity.Monomialization.not_exists_isOpenDiscWitness_of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(c) of the handbook: E has no open disc witness for U. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.IsKrasnerPair.of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(d) of the handbook: every Krasner pair (a, j) of (E, U) is in case T, j = 0, and E^h(a) = E^h(theta).'
+    - name: Singularity.Monomialization.exists_isKrasnerPair_of_isIndependentDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.1.3(d) of the handbook: (E, U) has a Krasner pair, in case T. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.rescaledRoot
       kind: definition
       status: proved
