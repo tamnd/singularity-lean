@@ -133,6 +133,7 @@ import Singularity.Link.Seminorms
 import Singularity.Link.Compact
 import Singularity.Link.Separation
 import Singularity.Link.AffineLink
+import Singularity.Link.AffineLinkCompact
 import Singularity.Link.Tubes
 import Singularity.Link.Restrict
 import Singularity.Link.Models
