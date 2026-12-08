@@ -2546,7 +2546,11 @@ status:
     - name: Singularity.IsStrongResolutionOfPair.consequences
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 8.1.4 of Volume 10, without projectivity of the blowup, which the library does not prove.'
+      note: 'Milestone M2, issue #1432. Proposition 8.1.4 of Volume 10, parts 1 (the isomorphism over the complement of V(J)) to 4 (integrality). The projectivity of part 1 is IsBlowup.isLocallyProjective (Proposition 6.1.4(1)) and the birationality of part 4 is IsStrongResolutionOfPair.birationalOver.'
+    - name: Singularity.IsStrongResolutionOfPair.birationalOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 8.1.4(4) of Volume 10: a strong resolution of a pair (X, B) with B nowhere dense is birational over X (Scheme.BirationalOver pi (identity of X), a partial isomorphism between dense opens commuting with pi). No integrality is needed. No named hypotheses.'
     - name: Singularity.IsStrongResolutionOfPair.isResolution
       kind: theorem
       status: proved

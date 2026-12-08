@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.AlgebraicGeometry.Birational.Birational
 import Singularity.Scheme.OneBlowup
 
 /-!
@@ -22,13 +23,14 @@ A pair is a scheme `X` with an ideal sheaf `B` whose support contains the singul
 * `Singularity.IsStrongResolutionOfPair.compl_regularLocus_subset`: Proposition 8.1.4(3), the singular locus lies in the support of the center.
 * `Singularity.IsStrongResolutionOfPair.dense_preimage_compl`: Proposition 8.1.4(2), the preimage of the complement of the boundary is dense.
 * `Singularity.IsStrongResolutionOfPair.isIntegral`: Proposition 8.1.4(4), the blowup of an integral scheme is integral.
+* `Singularity.IsStrongResolutionOfPair.birationalOver`: Proposition 8.1.4(4), `π` is birational.
 * `Singularity.IsStrongResolutionOfPair.consequences`: Proposition 8.1.4.
 * `Singularity.IsStrongResolutionOfPair.isStrongResolution`: a strong resolution of the pair `(X, Sing X)` is a strong resolution of `X`.
 * `Singularity.IsStrongResolutionOfPair.isResolution`: Corollary 8.1.6, a strong resolution of the pair `(X, Sing X)` is a resolution.
 
 ## What is not proved
 
-Part 1 of Proposition 8.1.4 says that `π` is projective and an isomorphism over the complement of the support of `J`. The second half is `IsBlowup.isIso_restrict_supportCompl`. The library does not prove that a morphism with the universal property of `IsBlowup` is projective, so properness is part of the definition, as in `IsStrongResolution`. Part 4 says that `π` is birational when `X` is integral. Here this is the statement that `π` is an isomorphism over the complement of the support of `J`, which is dense, and whose preimage is dense.
+Part 1 of Proposition 8.1.4 says that `π` is projective over every affine open subset of `X`, hence proper, and an isomorphism over the complement of the support of `J`. The projectivity is Proposition 6.1.4(1), `IsBlowup.isLocallyProjective` in `Singularity/Scheme/Projective.lean`, and the isomorphism is `IsBlowup.isIso_restrict_supportCompl`. Properness is part of the definition, as in `IsStrongResolution`, since the library does not deduce it from local projectivity. Part 4 says that `π` is birational when `X` is integral. This is `birationalOver`, in the sense of Mathlib's `Scheme.BirationalOver`: a partial isomorphism between dense open subschemes of `W` and `X` that commutes with `π`. It holds as soon as the support of `B` has empty interior, with no integrality.
 -/
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
@@ -94,6 +96,17 @@ theorem isIntegral [IsIntegral X] (h : IsStrongResolutionOfPair π J B)
   have := h.isBlowup.isIso_restrict_supportCompl
   exact isIntegral_of_isIso_over π _ (h.nonempty_supportCompl hint)
     (h.isBlowup.dense_preimage_supportCompl h.regular) h.regular
+
+/-- Proposition 8.1.4(4). If the support of `B` has empty interior, then `π` is birational over `X`: it restricts to an isomorphism from the preimage of the complement `U` of the support of `J` onto `U`, the preimage is dense in `W` because `W` is regular, and `U` is dense in `X` because it contains the complement of the support of `B`. -/
+theorem birationalOver (h : IsStrongResolutionOfPair π J B)
+    (hint : interior (B.support : Set X) = ∅) : Scheme.BirationalOver π (𝟙 X) := by
+  have := h.isBlowup.isIso_restrict_supportCompl
+  have hU : Dense (supportCompl J : Set X) :=
+    (interior_eq_empty_iff_dense_compl.1 hint).mono (Set.compl_subset_compl.2 h.support_subset)
+  refine ⟨⟨π ⁻¹ᵁ supportCompl J, h.isBlowup.dense_preimage_supportCompl h.regular,
+    supportCompl J, hU, asIso (π ∣_ supportCompl J)⟩, ?_⟩
+  simp only [Scheme.PartialIso.IsOver, asIso_hom, Category.comp_id]
+  exact morphismRestrict_ι π _
 
 /-- Proposition 8.1.4, the first properties of a strong resolution of a pair `(X, B)` whose boundary has empty interior:
 
