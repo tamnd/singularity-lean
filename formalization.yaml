@@ -131,6 +131,14 @@ status:
       kind: statement
       status: open
       note: 'Milestone M0, issue #1438. Statement M of the proof over a field k: for a rank one valuation ring V of a function field of transcendence degree at most n over k, an affine model A in V and a finite set of non-zero elements, there is an affine model B with A in B in V whose local ring at the center of V is regular, with a regular system of parameters in which each element of the set is a unit times a Laurent monomial. This is a definition of a proposition.'
+    - name: Singularity.RankOneMonomializationRatRankOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Volume 10, Statement M of Section 8.3 (map node SG0V10010H) in the book''s form: as RankOneMonomializationOver, with each element of the set a unit times a Laurent monomial in a subset of the regular system of parameters with rr(V) members, rr(V) the rational rank of the value group. This is a definition of a proposition.'
+    - name: Singularity.RankOneMonomializationRatRankOver.rankOneMonomializationOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. The book''s form of Statement M gives the weak form RankOneMonomializationOver.'
     - name: Singularity.RankOneMonomializationFFiniteInDim
       kind: statement
       status: open
@@ -1287,6 +1295,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(a): the number c of non-monomial coordinates of a monomial chart of L is the corank cork(L), Monomialization.corank of Definition 13.1.1.'
+    - name: Singularity.Charts.IsMonomialChart.isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart is a regular local ring, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.ringKrullDim_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart has dimension r + c, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the coordinates z, y of a monomial chart form a regular system of parameters of R, by Lemma 13.1.8(a).'
+    - name: Singularity.Charts.IsMonomialChart.uniqueFactorizationMonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the ring R of a monomial chart is factorial, by the theorem of Auslander and Buchsbaum.'
+    - name: Singularity.Charts.IsMonomialChart.isUnit_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the units of the ring R of a monomial chart are its elements f with |f| = 1, by Lemma 13.1.8(b).'
     - name: Singularity.Charts.IsCoordinateTranslation.toHasseSchmidtMap
       kind: definition
       status: proved
@@ -3190,6 +3218,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The normalization of a possibly reducible variety X, the map nu of Theorem 12.3.1: the disjoint union of normalizations of the irreducible components of X, each by the theorem of E. Noether, is a normalization of X.'
+    - name: Singularity.IsNormalizedBlowup.exists_comp_of_support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 2 of Proposition 12.1.4, one application of Proposition 6.2.10: on an integral normal Noetherian scheme locally of finite type over a field, a normalized blowup along an ideal supported in a closed nowhere dense F followed by one along an ideal supported in the preimage of F is one normalized blowup along an ideal supported in F, from 6.2.10(1) (normalizedBlowupComposition) and 6.2.10(3) (comp_of_comap_eq).'
+    - name: Singularity.GlobalRTrivialInDim.exists_oneNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Steps 4 and 5 of Theorem 12.3.1 on one component: for the normalized blowup X1 of the normalization along pi and I1 from Step 3, one normalized blowup W of the normalization along an ideal supported in the support of pi, factoring through X1, with W regular, the preimage of pi an snc divisor, and pi and J invertible on W. Three applications of exists_comp_of_support_subset to the chain of Step 4; no named input for Proposition 6.2.10.'
     - name: Singularity.Toric.cone
       kind: definition
       status: proved
@@ -4631,6 +4667,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. For Proposition 6.2.10(4) of Volume 10: ideal sheaves with the same inverse image along a modification p of an integral scheme generate the same ideal in every valuation ring that dominates a point, by the valuative criterion.'
+    - name: Singularity.IsBlowup.iso_hom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A blowup composed with an isomorphism is a blowup along the same ideal sheaf.'
+    - name: Singularity.map_comap_span_singleton_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(1) of Volume 10: the ideal a of r in R with image in gA satisfies aA = gA.'
+    - name: Singularity.isBlowup_spec_of_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(1) of Volume 10: if R is Noetherian, R to A is injective and g in R is a nonzerodivisor of A with gA in R, then Spec A to Spec R is the blowup along gA. The chart R[a/g] of the blowup is A and covers the blowup.'
+    - name: Singularity.IsNormalizedBlowup.of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(4) of Volume 10, the comparison step: two ideal sheaves with nowhere dense supports and the same inverse image on the normalized blowup along J have the same normalized blowups, by Corollary 6.2.7.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and locally of finite type over a field: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
@@ -55226,6 +55282,114 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.5 of the handbook along a ring map g: if tau prime of g(f) is tau(f) with g applied to the coefficients, then Tc for tau prime of the extension of J is the extension of Tc_tau(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pow_mul_eq_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if c x = c y then c^n x = c^n y for every nonzero n. It depends on no axioms.'
+    - name: Singularity.Algebra.relativeFrobenius_one_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius sends 1 tensor g to g^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.relativeFrobenius_one_tmul_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius sends (1 tensor c) y to c^p times the image of y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.tensorMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map from F_*A tensor R to F_*A tensor R2 of an A-algebra map from R to R2.'
+    - name: Singularity.Algebra.tensorMap_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map of tensor products sends a tensor g to a tensor the image of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.relativeFrobenius_tensorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the relative Frobenius commutes with base change along a ring map from R to R2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isLocalization_tensorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: F_*A tensor a localization of R is the localization of F_*A tensor R at the elements 1 tensor s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.surjective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if for every r some s in S has s^p r in the image of the relative Frobenius of R, then the relative Frobenius is surjective on the localization of R at S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.injective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if every element of the kernel of the relative Frobenius of R is killed by some 1 tensor s with s in S, then the relative Frobenius is injective on the localization of R at S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.bijective_relativeFrobenius_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if the relative Frobenius is bijective on R, it is bijective on every localization of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_pow_mul_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if r is in the image of the relative Frobenius on the localization of R at S, then s^p r is in the image of the relative Frobenius of R for some s in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if the relative Frobenius is injective on the localization of R at S, every element of its kernel on R is killed by some 1 tensor s with s in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_relativeFrobenius_spread
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: if F_*R is a finite R-module, the kernel of the relative Frobenius of R is finitely generated and the relative Frobenius is bijective on the localization of R at S, then it is bijective on R_f for one f in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.CoordRing
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring F_p[Q][Y, B] of Taylor data.'
+    - name: Singularity.TaylorData.monoHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the monomials of Taylor data as a multiplicative map from the monoid Q.'
+    - name: Singularity.TaylorData.coordLift
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] with given values on the monomials, the Y_l and the B_m, for a ring T with p = 0.'
+    - name: Singularity.TaylorData.coordLift_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends e^a to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordLift_param
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends Y_l to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordLift_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map out of F_p[Q][Y, B] sends B_m to its given value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.ringHom_ext_coordRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: a ring map out of F_p[Q][Y, B] is determined by its values on the e^a, the Y_l and the B_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coordMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the ring map from F_p[Q][Y, B] to R of Taylor data on R.'
+    - name: Singularity.TaylorData.IsPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: Taylor data form a p-basis of R when the relative Frobenius of the map from F_p[Q][Y, B] to R is bijective.'
+    - name: Singularity.TaylorData.coordMap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the map from F_p[Q][Y, B] of the image of Taylor data under a ring map phi is phi after the map of the data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.hasLifting_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: Theorem 9.1.4, Step 3, for Taylor data: a p-basis has the lifting property. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.isPBasis_toTaylorData_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: the Taylor data of a log chart and lifts of a p-basis form a p-basis exactly when they form a log p-basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.isPBasis_map_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: a p-basis stays one in every localization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.exists_isPBasis_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, spreading out a p-basis: on a Noetherian ring with F_*R finite, Taylor data with finitely generated monoid that form a p-basis at a prime p0 form a p-basis on R_f for some f outside p0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.toTaylorData
       kind: definition
       status: proved
@@ -55373,7 +55537,11 @@ status:
     - name: Singularity.NormalizedBlowupComposition
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10(1) of the handbook, the composition of normalized blowups: for d at least some d0 the ideal p_*(J^d J2) pulls back to J^d J2 on the normalized blowup of J, with support inside V(J) and the image of V(J2). This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10(1) of the handbook, the composition of normalized blowups: for d at least some d0 the ideal p_*(J^d J2) pulls back to J^d J2 on the normalized blowup of J, with support inside V(J) and the image of V(J2). This is a definition of a proposition. It is proved for integral normal Noetherian schemes locally of finite type over a field by normalizedBlowupComposition.'
+    - name: Singularity.normalizedBlowupComposition
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1) (NormalizedBlowupComposition) for an integral Noetherian scheme with integrally closed local rings, locally of finite type over a field: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
     - name: Singularity.TaylorIdealSheaf
       kind: statement
       status: known
@@ -55957,7 +56125,11 @@ status:
     - name: Singularity.isOwnHull_sepHull
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), without countability: for a finite set S, the hull C_K(S) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), first claim: for a finite set S, the hull C_K(S) is an own-hull field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.countable_sepHull_finset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(a) of the handbook (map node SG0V10230F), second claim: for a finite set S, the hull C_K(S) is countable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.resolution_of_sepHull
       kind: theorem
       status: proved
@@ -56370,10 +56542,6 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the valuation has exactly one extension to every algebraic extension.'
-    - name: Singularity.Monomialization.henselization
-      kind: definition
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the henselization of K inside a fixed field Ω, the fixed field of the decomposition group of the restriction of a valuation ring of Ω to the separable closure of K in Ω.'
     - name: Singularity.Monomialization.IsPseudoCauchy
       kind: definition
       status: proved
@@ -57674,10 +57842,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: l lies in its henselization l^h.'
-    - name: Singularity.Monomialization.henselization_mono
+    - name: Singularity.Monomialization.henselizationOver_mono
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 of the handbook, in part: for subfields F in F2 of a field Omega, the henselization F^h lies in F2^h. For a in F2 this gives the inclusion F^h(a) in F(a)^h of (H5).'
+    - name: Singularity.Monomialization.henselizationIn_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.1 of the handbook: the henselization l^h of l in the big field is Singularity.henselization for the absolute value of Omega.'
     - name: Singularity.Monomialization.henselizationIn_mono
       kind: theorem
       status: proved
@@ -57698,6 +57870,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook: for Omega algebraically closed, l^h is the set of the elements of Omega separable over l that lie in the closure of l.'
+    - name: Singularity.Charts.henselization_eq_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 20.2.5 (a) and Definition 4.5.1 of the handbook agree: for Omega algebraically closed, the henselization Charts.henselization l, the elements separable over l that are limits of elements of l, is henselizationIn l. It is Proposition 13.3.2 (H1).'
     - name: Singularity.Monomialization.absVal_aeval_eq_of_isConjRoot_henselizationIn
       kind: theorem
       status: proved
@@ -58038,18 +58214,10 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Section 17.1: a function field in Omega over a perfect field has a separating transcendence basis, from Mathlib. Used by Theorem 17.2.3.'
-    - name: Singularity.Monomialization.BoundedOfPositiveDistances
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 with Lemma 17.1.2 of the handbook in one big field: a function field with a separating transcendence basis whose coordinate distances are all positive has bounded derivations. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.TerminalPairOfZeroDistance
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L. The book proves it from Lemma 17.2.1. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.exists_isTerminalPair_of_not_hasBoundedDerivations
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 with Lemma 17.1.2 and Proposition 17.2.2. Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
       kind: theorem
       status: proved
@@ -58202,6 +58370,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.4 of the handbook: for C algebraically closed, M a subfield of C and D a k-derivation of M(T) to Omega that vanishes on M and maps T to 1, dist(T, C) |D g| <= |g| for every g in M(T). Used by Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_mem_adjoin
+      kind: lemma
+      status: proved
+      note: 'A derivation of a field that vanishes on a set S vanishes on the field k(S). Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eval_eq
+      kind: lemma
+      status: proved
+      note: 'A derivation D that vanishes on the coefficients of a polynomial p satisfies D(p(z)) = p prime(z) D(z). Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_eval_eq_zero
+      kind: lemma
+      status: proved
+      note: 'A derivation vanishes at a simple root of a polynomial whose coefficients it kills. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.isSeparable_of_comp
+      kind: lemma
+      status: proved
+      note: 'Separability of an element passes along ring maps that commute with the algebra maps. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.restrictDerivation
+      kind: definition
+      status: proved
+      note: 'The restriction of a derivation of a subfield L of Omega to a subfield F of L. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.derivation_eq_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Step 4 of Theorem 17.1.6: two derivations of a field L in Omega that agree on a subfield F, over which L is separable, are equal.'
+    - name: Singularity.Monomialization.exists_isSeparable_le_adjoin
+      kind: theorem
+      status: proved
+      note: 'The primitive element in Step 3 of Theorem 17.1.6: a finitely generated field L in Omega, separable over a subfield F, lies in F(g) for some g separable over F.'
+    - name: Singularity.Monomialization.exists_aeval_eq_of_mem_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Every element of E(g), for g integral over a field E in Omega, is P(g) with P over E of degree less than that of the minimal polynomial of g. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.exists_derivation_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'The extension in Step 3 of Theorem 17.1.6, by (D1): a derivation of a field E in Omega extends to E(g) for g separable over E.'
+    - name: Singularity.Monomialization.exists_bounded_derivation_adjoin_simple
+      kind: theorem
+      status: proved
+      note: 'Step 3 of Theorem 17.1.6 with Lemma 17.1.5: a bounded derivation of E extends to a bounded derivation of E(g) when the conjugates of g over E do not change absolute values.'
+    - name: Singularity.Monomialization.exists_bound_of_bound_on_subfield
+      kind: theorem
+      status: proved
+      note: 'Steps 2 to 4 of Theorem 17.1.6: a derivation of a finitely generated field L in Omega is bounded once it is bounded on a subfield F over which L is separable. Uses Step 2, (H1), (D1), Lemma 17.1.5 and (H3).'
+    - name: Singularity.Monomialization.isAlgClosed_algebraicClosure
+      kind: theorem
+      status: proved
+      note: 'The algebraic closure in Omega of a field M in Omega, seen over k, is algebraically closed. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.absVal_derivation_le_of_distance_pos
+      kind: theorem
+      status: proved
+      note: 'Step 1 of Theorem 17.1.6 from Lemma 17.1.4: a derivation vanishing on M and sending T to 1 is bounded by the inverse distance from T to the algebraic closure of M.'
+    - name: Singularity.Monomialization.isSeparable_of_subset
+      kind: theorem
+      status: proved
+      note: 'A field L in Omega separable over k(s) for a set s in L is separable over every field containing s. Helper for Theorem 17.1.6.'
+    - name: Singularity.Monomialization.exists_bound_partialDerivative
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 of the handbook for one coordinate: if the coordinate distance of x in a separating transcendence basis of a function field L is positive, the derivation d/dx of L is bounded. From Step 1 and Steps 2 to 4.'
+    - name: Singularity.Monomialization.hasBoundedDerivations_of_coordinateDistance_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.1.6 with Lemma 17.1.2 of the handbook in one big field with Omega algebraically closed: a function field with a separating transcendence basis whose coordinate distances are all positive has bounded derivations. Used by Theorem 17.2.3.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_not_hasBoundedDerivations
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 (hasBoundedDerivations_of_coordinateDistance_pos) and Proposition 17.2.2. Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.LMOfOneVariableTerminal
       kind: statement
       status: known
@@ -58398,6 +58634,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.1 (map node SG0V102206), dimension one: Statements M_1(k) and F_1(k) hold. The book assumes k F-finite of characteristic p; the proof uses neither, so the theorem is for every field k.'
+    - name: Singularity.rankOneMonomializationFFiniteInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Section 22.1 and Proposition 22.3.1: the field monomialization of PatchedKernelsInDim p 1, Statement M_1(k) over every F-finite field of characteristic p.'
+    - name: Singularity.approximateAdditiveFlowFFiniteInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Section 22.1 and Proposition 22.3.1: the field flows of PatchedKernelsInDim p 1, Statement F_1(k) over every F-finite field of characteristic p.'
     - name: Singularity.LipmanSurfaceResolution
       kind: statement
       status: known
@@ -58417,7 +58661,35 @@ status:
     - name: Singularity.rankOneMonomializationOver_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system; Steps 4 to 6, which give it, are not formalized. The proof uses no assumption on k, so the theorem is for every field k.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system, which Steps 4 to 6 give: rankOneMonomializationRatRankOver_two. The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.centerRing
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. The local ring of an affine model B in V at the center of V, as a B-subalgebra of the function field: its elements are those of centerLocalRing, its units are the elements of value 1, and its maximal ideal is the set of elements of value less than 1.'
+    - name: Singularity.chart_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Step 5 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2, trdeg_k K is at most 2, and z1 = w z2 with v(w) < 1, then on the model B[w] the local ring at the center has maximal ideal (w, z2) and dimension two. The book cites Proposition 6.3.7; the proof here computes the maximal ideal from the minimal polynomial of w over the residue field.'
+    - name: Singularity.chart_exists_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Step 6 of its proof: under the same hypotheses with v(w) = 1, the local ring of B[w] at the center of V is regular with a regular system of parameters containing z2.'
+    - name: Singularity.exists_monomial_of_valuation_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 5 and 6 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2 and v(z1)^b = v(z2)^a, the Euclidean algorithm by monomial blowups gives a model B'' containing B whose local ring is regular with a regular system of parameters containing one element z such that each element of the set is a unit times a power of z. The algorithm runs until a = b, without assuming a and b coprime.'
+    - name: Singularity.RankOneMonomializationOver.ratRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 4 to 6 of its proof: for n at most 2, the weak form of Statement M_n(k) gives the book''s form with rr(V) parameters. In dimension one the local ring is a discrete valuation ring and rr(V) = 1; in dimension two Abhyankar''s inequality gives rr(V) at most 2, rr(V) = 2 needs nothing, and rr(V) = 1 is exists_monomial_of_valuation_pow_eq.'
+    - name: Singularity.rankOneMonomializationRatRankOver_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.rankOneMonomializationRatRankOver_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.1 (map node SG0V102206): Statement M_1(k) in the book''s form with rr(V) parameters, for every field k.'
     - name: Singularity.NagataCompactification
       kind: statement
       status: known
@@ -58478,6 +58750,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.7(a) and Definition 23.1.6 of the handbook: the separable hull C_K(S) is the smallest subfield of K that contains S and is separably placed in K.'
+    - name: Singularity.countable_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.7(b) of the handbook (map node SG0V102306): the hull C_K(S) of a countable set S is countable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.specOfSubfield
       kind: definition
       status: proved

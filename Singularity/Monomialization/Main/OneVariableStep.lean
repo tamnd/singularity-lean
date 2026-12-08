@@ -6,8 +6,8 @@ import Singularity.Monomialization.Chart.Divisors
 import Singularity.Monomialization.Chart.Monomial
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Induction.Relative
-import Singularity.Monomialization.Main.Dichotomy
 import Singularity.Monomialization.Main.MeasureInduction
+import Singularity.Monomialization.Main.PositiveDistance
 
 /-!
 # The one variable step
@@ -29,7 +29,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The result above that is a definition is a named input, and the book proves it. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/Dichotomy.lean`, from Theorem 17.1.6 and Proposition 17.2.2. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs` and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Theorem 13.3.7 belongs to Chapter 13, Corollary 14.4.2 to Chapter 14.
+The result above that is a definition is a named input, and the book proves it. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/PositiveDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`). Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results of Chapter 15 in `MeasureInductionInputs` and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is proved from Theorem 13.4.5 in `Induction/Main.lean` (`lm_of_oneVariable_terminal`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Theorem 13.3.7 belongs to Chapter 13, Corollary 14.4.2 to Chapter 14.
 -/
 
 open NNReal
@@ -115,17 +115,17 @@ theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} [ExpCha
   rw [hgq g hg, div_eq_mul_inv]
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the inputs of Theorem 17.2.3 are `h1716` and `h1722`, and the inputs of Theorem 17.4.1 are `h1337` and `h1732`. -/
+/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 is the hypothesis `h1442`, the input Proposition 17.2.2 of Theorem 17.2.3 is `h1722`, and the inputs of Theorem 17.4.1 are `h1337` and `h1732`. -/
 theorem lm_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ} [ExpChar k p] (hp : 2 ≤ p)
     (h1442 : LMOfOneVariableTerminal k κ n) (h1337 : HenselizationInvariance k κ)
     (h1732 : MeasureInductionInputs k κ p)
-    (h1716 : BoundedOfPositiveDistances k κ) (h1722 : TerminalPairOfZeroDistance k κ)
+    (h1722 : TerminalPairOfZeroDistance k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
   h1442 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1337
       h1732 (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L
     · exact hT L hL hn hc hb
-    · exact exists_isTerminalPair_of_not_hasBoundedDerivations h1716 h1722 hL hb
+    · exact exists_isTerminalPair_of_not_hasBoundedDerivations h1722 hL hb
 
 end Singularity.Monomialization

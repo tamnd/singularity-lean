@@ -1,0 +1,150 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Scheme.LocallyPrincipal
+import Singularity.Surface.Blowup.UniversalChart
+import Singularity.Surface.Blowup.UniversalLocal
+
+/-!
+# Proposition 6.2.11(1): a finite birational extension is a blowup
+
+Proposition 6.2.11(1) of Volume 10 says: let `R ⊆ A ⊆ Q(R)` with `A` a finite `R`-module, and let
+`g ∈ R` be a nonzerodivisor with `g A ⊆ R`. Then `𝔞 = g A` is an ideal of `R` and
+`Spec A ⟶ Spec R` is the blowup of `Spec R` along `𝔞`.
+
+We prove this for a Noetherian ring `R` and an `R`-algebra `A` with `R ⟶ A` injective, for an
+element `g` of `R` that is a nonzerodivisor of `A` with `g A ⊆ R`. The ideal `𝔞` is the set of
+`r ∈ R` whose image lies in `g A`, which is `g A` itself. We do not ask that `A` is finite over `R`
+or that `A` lies in `Q(R)`: multiplication by `g` maps `A` onto `𝔞`, so `A` is a finite `R`-module
+anyway, and in the setting of the book `g` is a nonzerodivisor of `A` since `A ⊆ Q(R)`.
+
+The proof is the one of the book, on the charts of the blowup `Bl = Proj (⊕ 𝔞^n t^n)`.
+
+* The chart `R[𝔞/g]` is `A`. The algebra map `R[𝔞/g] ⟶ A` of `Singularity.idealChartLift` (which
+  exists since `𝔞 A = g A`) sends `r/g` to the element `a` with `g a = r`. It is onto since
+  `g A ⊆ R`, and it is injective since `R ⟶ A` is.
+* The chart `D₊(g t)` is all of `Bl`. A point of `Bl` lies in a chart `Spec R[𝔞/x]` with `x ∈ 𝔞`.
+  Write `x = g a` with `a ∈ A`, and `r = g a^2`, which is in `𝔞` since `g A ⊆ R`. Then
+  `g r = x^2` in `R`, so `g/x` is a unit of `R[𝔞/x]` with inverse `r/x`, and the point lies in
+  `D₊(g t)`.
+
+So `Spec A ⟶ Bl` is the chart `Spec R[𝔞/g] ⟶ Bl`, an open immersion that is onto, hence an
+isomorphism over `Spec R`. A morphism isomorphic over `X` to a blowup is a blowup
+(`Singularity.IsBlowup.iso_hom_comp`).
+
+## Main results
+
+* `Singularity.IsBlowup.iso_hom_comp`: a blowup composed with an isomorphism is a blowup.
+* `Singularity.map_comap_span_singleton_eq`: `𝔞 A = g A`.
+* `Singularity.isBlowup_spec_of_mul_mem_range`: Proposition 6.2.11(1).
+-/
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+namespace Singularity
+
+/-- A blowup composed with an isomorphism is a blowup: if `f : Y ⟶ X` is the blowup of `X` along
+`D` and `e : Y' ≅ Y`, then `e.hom ≫ f` is the blowup of `X` along `D`. -/
+theorem IsBlowup.iso_hom_comp {X Y Y' : Scheme.{u}} (e : Y' ≅ Y) {f : Y ⟶ X}
+    {D : X.IdealSheafData} (hf : IsBlowup f D) : IsBlowup (e.hom ≫ f) D := by
+  have := hf.locallyNoetherian
+  refine ⟨isLocallyNoetherian_of_isOpenImmersion e.hom,
+    hf.invertible.comp_of_isOpenImmersion e.hom, fun T _ g hg => ?_,
+    (MorphismProperty.cancel_left_of_respectsIso @IsProper e.hom f).2 hf.isProper⟩
+  obtain ⟨h, hh, hu⟩ := hf.universal T g hg
+  refine ⟨h ≫ e.inv, ?_, fun k hk => ?_⟩
+  · show (h ≫ e.inv) ≫ e.hom ≫ f = g
+    rw [Category.assoc, e.inv_hom_id_assoc, hh]
+  have hk' : (k ≫ e.hom) ≫ f = g := by
+    rw [Category.assoc]
+    exact hk
+  rw [← hu (k ≫ e.hom) hk', Category.assoc, e.hom_inv_id, Category.comp_id]
+
+variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
+
+/-- Let `g ∈ R` and let `𝔞` be the set of `r ∈ R` whose image in `A` lies in `g A`. Then
+`𝔞 A = g A`. -/
+theorem map_comap_span_singleton_eq (g : R) :
+    ((Ideal.span {algebraMap R A g}).comap (algebraMap R A)).map (algebraMap R A) =
+      Ideal.span {algebraMap R A g} :=
+  le_antisymm Ideal.map_comap_le ((Ideal.span_singleton_le_iff_mem _).2
+    (Ideal.mem_map_of_mem _ (Ideal.mem_comap.2 (Ideal.mem_span_singleton_self _))))
+
+/-- **Proposition 6.2.11(1) of Volume 10.** Let `R` be a Noetherian ring and `A` an `R`-algebra
+with `R ⟶ A` injective. Let `g ∈ R` be a nonzerodivisor of `A` with `g A ⊆ R`, and let `𝔞` be
+the set of `r ∈ R` whose image lies in `g A`, that is, `𝔞 = g A`. Then `Spec A ⟶ Spec R` is the
+blowup of `Spec R` along `𝔞`. -/
+theorem isBlowup_spec_of_mul_mem_range [IsNoetherianRing R]
+    (hinj : Function.Injective (algebraMap R A)) {g : R}
+    (hg : algebraMap R A g ∈ nonZeroDivisors A)
+    (hgA : ∀ a : A, ∃ r : R, algebraMap R A r = algebraMap R A g * a) :
+    IsBlowup (Spec.map (CommRingCat.ofHom (algebraMap R A)))
+      (Algebra.specIdealSheaf ((Ideal.span {algebraMap R A g}).comap (algebraMap R A))) := by
+  set I := (Ideal.span {algebraMap R A g}).comap (algebraMap R A) with hI_def
+  have hmem : ∀ {r : R} (a : A), algebraMap R A r = algebraMap R A g * a → r ∈ I :=
+    fun a ha => Ideal.mem_comap.2 (Ideal.mem_span_singleton'.2 ⟨a, by rw [ha, mul_comm]⟩)
+  have hgI : g ∈ I := hmem 1 (mul_one _).symm
+  have hIA : I.map (algebraMap R A) ≤ Ideal.span {algebraMap R A g} := Ideal.map_comap_le
+  set ψ := idealChartLift hIA hg
+  -- The value of an algebra map `R[𝔞/g] ⟶ A` at `r/g`.
+  have hψdiv : ∀ {r : R} (hr : r ∈ I), algebraMap R A g * ψ (Algebra.idealChartDiv hr g) =
+      algebraMap R A r := fun hr => by
+    have h := congrArg ψ (Algebra.algebraMap_eq_mul_idealChartDiv hr (x := g))
+    rwa [map_mul, AlgHom.commutes, AlgHom.commutes, eq_comm] at h
+  have hsurj : Function.Surjective ψ := fun a => by
+    obtain ⟨r, hr⟩ := hgA a
+    refine ⟨Algebra.idealChartDiv (hmem a hr) g, ?_⟩
+    refine (mul_cancel_left_mem_nonZeroDivisors hg).1 ?_
+    rw [hψdiv, hr]
+  have hinj' : Function.Injective ψ := by
+    refine (injective_iff_map_eq_zero ψ).2 fun y hy => ?_
+    obtain ⟨⟨s, m⟩, hs⟩ :=
+      IsLocalization.mk'_surjective (Submonoid.powers g) (y : Localization.Away g)
+    replace hs : IsLocalization.mk' (Localization.Away g) s m = (y : Localization.Away g) := hs
+    have hys : algebraMap R (idealChart I g) (m : R) * y = algebraMap R (idealChart I g) s := by
+      apply Subtype.ext
+      rw [Subalgebra.coe_mul, Subalgebra.coe_algebraMap, Subalgebra.coe_algebraMap, ← hs,
+        mul_comm]
+      exact IsLocalization.mk'_spec (Localization.Away g) s m
+    have h0 := congrArg ψ hys
+    rw [map_mul, hy, mul_zero, AlgHom.commutes, eq_comm, ← map_zero (algebraMap R A)] at h0
+    have hs0 : s = 0 := hinj h0
+    apply Subtype.ext
+    rw [← hs, hs0, IsLocalization.mk'_zero]
+    rfl
+  -- The chart `Spec R[𝔞/g] ⟶ Bl` is onto.
+  have hcover : Function.Surjective (Algebra.blowupSchemeChartι hgI) := fun p => by
+    obtain ⟨x, hx, hp⟩ := Algebra.exists_mem_blowupSchemeChartOpen_of_ideal p
+    obtain ⟨P, rfl⟩ := Algebra.exists_blowupSchemeChartι_eq_of_mem hx hp
+    obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (Ideal.mem_comap.1 hx)
+    obtain ⟨r, hr⟩ := hgA (a ^ 2)
+    have hrI : r ∈ I := hmem _ hr
+    have hgr : g * r = x * x := hinj (by rw [map_mul, map_mul, hr, ← ha]; ring)
+    have hu : IsUnit (Algebra.idealChartDiv hgI x) := by
+      refine IsUnit.of_mul_eq_one (Algebra.idealChartDiv hrI x) (Subtype.ext ?_)
+      rw [Subalgebra.coe_mul, Algebra.coe_idealChartDiv, Algebra.coe_idealChartDiv,
+        Subalgebra.coe_one]
+      have hxinv := IsLocalization.Away.mul_invSelf (S := Localization.Away x) x
+      have hgr' := congrArg (algebraMap R (Localization.Away x)) hgr
+      rw [map_mul, map_mul] at hgr'
+      linear_combination (IsLocalization.Away.invSelf x) ^ 2 * hgr' +
+        (algebraMap R (Localization.Away x) x * IsLocalization.Away.invSelf x + 1) * hxinv
+    have hP : Algebra.blowupSchemeChartι hx P ∈ Algebra.blowupSchemeChartOpen hgI :=
+      (Algebra.blowupSchemeChartι_mem_chartOpen_iff hgI hx P).2 fun h =>
+        P.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h hu)
+    exact Algebra.exists_blowupSchemeChartι_eq_of_mem hgI hP
+  have : IsIso (Algebra.blowupSchemeChartι hgI) :=
+    (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, ⟨hcover⟩⟩
+  have : IsIso (Spec.map (CommRingCat.ofHom (ψ : idealChart I g →+* A))) :=
+    isIso_SpecMap_iff.2 ⟨hinj', hsurj⟩
+  have : IsIso (Algebra.blowupSchemeLift hgI hIA hg) := by
+    rw [Algebra.blowupSchemeLift]
+    infer_instance
+  rw [← Algebra.blowupSchemeLift_toSpec hgI hIA hg]
+  exact (Algebra.isBlowup_blowupSchemeToSpec I).iso_hom_comp
+    (asIso (Algebra.blowupSchemeLift hgI hIA hg))
+
+end Singularity

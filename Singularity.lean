@@ -70,6 +70,7 @@ import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
+import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Link.Gauss
@@ -225,6 +226,8 @@ import Singularity.Scheme.IdealIntegralClosure
 import Singularity.Scheme.NormalizedBlowupProduct
 import Singularity.Scheme.NormalizedBlowupValuations
 import Singularity.Scheme.NormalizedBlowupComposite
+import Singularity.Scheme.FiniteBirationalBlowup
+import Singularity.Scheme.NormalizedBlowupCompositeExists
 import Singularity.Scheme.BlowupComposite
 import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.BlowupCompositeCharts

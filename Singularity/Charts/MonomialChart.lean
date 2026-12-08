@@ -14,7 +14,7 @@ This file proves the first facts about the charts of Section 20.1 of Volume 10. 
 * `Charts.IsAffineModelIn.localRing_subset`, `Charts.IsAffineModelIn.absVal_le_one`: the ring `R_A` lies in `L`, and `|f| ≤ 1` on it.
 * `Charts.IsMonomialChart.card_y_eq_cork`: Lemma 20.1.3(a).
 
-Parts (b) and (c) of Lemma 20.1.3 are not proved here.
+Part (b) of Lemma 20.1.3 is in `Singularity/Charts/Regularity.lean`, which imports the Chapter 13 files that import this one. Part (c) is not proved.
 -/
 
 universe u

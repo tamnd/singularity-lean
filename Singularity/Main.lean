@@ -91,6 +91,7 @@ import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
+import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Reduction.StrongResolution
@@ -140,6 +141,7 @@ import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.MonomialChart
+import Singularity.Charts.Regularity
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.GenericFlow

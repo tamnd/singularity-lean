@@ -32,7 +32,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the inputs of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`), which are Theorem 17.1.6 (`BoundedOfPositiveDistances`) and Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Theorem 15.4.5 and Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
+The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), the input of Theorem 17.2.3 (`exists_isTerminalPair_of_not_hasBoundedDerivations`) other than Theorem 17.1.6, which is Proposition 17.2.2 (`TerminalPairOfZeroDistance`), and the inputs of Theorem 17.3.2 (`resolvingChartsExist_of_statements`) from Chapter 15 (`MeasureInductionInputs`: Theorem 15.2.3, Theorem 15.4.5 and Lemma 15.5.2), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`).
 -/
 
 open NNReal
@@ -43,7 +43,7 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.5, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.5, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
@@ -55,10 +55,6 @@ structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField
   /-- The inputs of Theorem 17.3.2 from Chapter 15 in every big field. -/
   measureInductionInputs :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → MeasureInductionInputs k κ p
-  /-- Theorem 17.1.6 with Lemma 17.1.2 in every big field. -/
-  boundedOfPositiveDistances :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
-      BoundedOfPositiveDistances k κ
   /-- Proposition 17.2.2 in every big field. -/
   terminalPairOfZeroDistance :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ →
@@ -142,8 +138,7 @@ theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Fiel
     lm_of_statements (Fact.out : p.Prime).two_le
       (lm_of_oneVariable_terminal (h.lmOfCorankZero κ hκ) n)
       (h.henselizationInvariance κ hκ)
-      (h.measureInductionInputs κ hκ) (h.boundedOfPositiveDistances κ hκ)
-      (h.terminalPairOfZeroDistance κ hκ)
+      (h.measureInductionInputs κ hκ) (h.terminalPairOfZeroDistance κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)
       (Algebra.trdeg k K).toNat
       (Nat.one_le_iff_ne_zero.2 fun h0 => hpos (by rw [hm, h0, Nat.cast_zero]))
