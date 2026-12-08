@@ -29,7 +29,7 @@ The book takes `k` algebraically closed, `l = k(x)` and `f ∈ x k[[x]]` transce
 
 ## What is not proved
 
-That `U` is transcendental over `l` and that `(l, U)` is a state, which the book takes from Example 15.1.6, are not proved. Nor are the degree `p` of `x^{1/p}` over `l^h`, the root degree sum `rds(l, ψ) = p^2` and the measure `μ(l, U, ψ) = (2p, p^2)`, nor the consequences drawn from Proposition 15.3.7 and Corollary 16.3.3 at the end of the example.
+That `U` is transcendental over `l` and that `(l, U)` is a state, which the book takes from Example 15.1.6, are in `OneVariable/RootExampleState.lean`, for `f` with rational exponents and coefficients in `k`. The degree `p` of `x^{1/p}` over `l^h`, the root degree sum `rds(l, ψ) = p^2` and the measure `μ(l, U, ψ) = (2p, p^2)` are not proved, nor are the consequences drawn from Proposition 15.3.7 and Corollary 16.3.3 at the end of the example.
 -/
 
 open NNReal Polynomial
