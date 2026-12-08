@@ -2783,6 +2783,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(c): the two integrality conditions of clause (3b), on the ring and on the ratios at the monomial coordinates, pass from a chart to each toric refinement.'
+    - name: Singularity.Charts.IsGaussTuple.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.3: a Gauss tuple over a subfield E is a Gauss tuple with the same radii over every subfield of E.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.c_eq_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 8: if the translation alpha_l is norm-nonincreasing at 1, every solution has c_l(l) = cap(alpha_l), since by Lemma 21.1.8(a) the rescaled coefficients of positive index have absolute value less than 1 and clause (3c) fails otherwise.'
     - name: Singularity.Charts.IsToricRefinement.ne_zero
       kind: theorem
       status: proved
