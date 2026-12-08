@@ -5010,6 +5010,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1432. Lemma 8.4.4(2) (node SG0V10080K): an additive subgroup of B whose image in K is graded contains the homogeneous components of its elements, so a T-stable ideal of B is a graded ideal.'
+    - name: Singularity.LinkFrame.weightLex
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4(1) (node SG0V10080K): the lexicographic order on the weights Z^r, an additive equivalence with Lex (Fin r ->0 Z), the total order compatible with addition of the proof of multiplicativity.'
+    - name: Singularity.LinkFrame.sectionSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 8.4.4 (node SG0V10080K): the seminorm f -> |f|_w on the sections over U_x, for the centre x of w.'
     - name: Singularity.LinkFrame.torusSeminorm
       kind: definition
       status: proved
