@@ -13,6 +13,7 @@ This file proves Volume 3, Proposition 1.4.3 of the handbook. Let `X` be an inte
 A point `x` of `X` is a center of the valuation ring `V ⊆ K` if `V` dominates the local ring `𝒪_{X,x} ⊆ K` (Volume 3, Definition 1.4.1 of the handbook). In Lean this is `Singularity.Scheme.IsCenter`: the image of `𝒪_{X,x}` in `K` is in `V`, and the image of the maximal ideal of `𝒪_{X,x}` has valuation less than `1`.
 
 * `Singularity.Scheme.IsCenter`: the center of a valuation ring.
+* `Singularity.Scheme.isCenter_of_fac`: a morphism `Spec V ⟶ X` that extends the generic point sends the closed point to a center.
 * `Singularity.Scheme.eq_of_isCenter`: Proposition 1.4.3 of the handbook.
 
 The handbook proof uses affine open sets and [Har, Chapter II, Exercise 4.3]. The proof here uses the uniqueness part of the valuative criterion of separatedness in Mathlib. A center `x` of `V` gives the morphism `Spec V → Spec 𝒪_{X,x} → X`. This morphism extends the morphism `Spec K → X` at the generic point, and it sends the closed point of `Spec V` to `x`. Since `X` is separated, there is at most one such extension.
@@ -80,6 +81,33 @@ theorem specToCenter_closedPoint {V : ValuationSubring X.functionField} {x : X}
       closedPoint (X.presheaf.stalk x) :=
     Spec_closedPoint
   rw [hc, Scheme.fromSpecStalk_closedPoint]
+
+/-- Conversely, let `g : Spec V ⟶ X` restrict to the inclusion `Spec K ⟶ X` of the generic point. Then the image of the closed point of `Spec V` under `g` is a center of `V`. -/
+theorem isCenter_of_fac {V : ValuationSubring X.functionField} (g : Spec (CommRingCat.of V) ⟶ X)
+    (hg : Spec.map (CommRingCat.ofHom (algebraMap V X.functionField)) ≫ g =
+      X.fromSpecStalk (genericPoint X)) :
+    IsCenter V (g (closedPoint (CommRingCat.of V))) := by
+  set y := g (closedPoint (CommRingCat.of V))
+  let φ : X.presheaf.stalk y ⟶ CommRingCat.of V :=
+    AlgebraicGeometry.Scheme.stalkClosedPointTo g
+  have hφ : IsLocalHom φ.hom := AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo g
+  have hspec : X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) =
+      CommRingCat.ofHom (algebraMap (X.presheaf.stalk y) X.functionField) := by
+    ext a
+    rfl
+  have key : φ ≫ CommRingCat.ofHom (algebraMap V X.functionField) =
+      CommRingCat.ofHom (algebraMap (X.presheaf.stalk y) X.functionField) := by
+    apply Spec.map_injective
+    rw [← cancel_mono (X.fromSpecStalk y), Spec.map_comp, Category.assoc,
+      AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk, hg, ← hspec,
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+  have heq : ∀ s : X.presheaf.stalk y,
+      algebraMap (X.presheaf.stalk y) X.functionField s = ((φ.hom s : V) : X.functionField) :=
+    fun s => (congrArg (fun ψ => ψ.hom s) key).symm
+  refine ⟨fun s => heq s ▸ (φ.hom s).2, fun s hs => ?_⟩
+  rw [heq s]
+  exact (ValuationSubring.valuation_lt_one_iff V (φ.hom s)).1
+    (map_nonunit φ.hom s ((mem_maximalIdeal s).mp hs))
 
 /-- The morphism `specToCenter` is a lift of the valuative square. -/
 noncomputable def liftOfIsCenter {V : ValuationSubring X.functionField} {x : X}
