@@ -17,11 +17,12 @@ import Singularity.MainTheorem.SmallDim
 import Singularity.MainTheorem.SmallDimTwo
 import Singularity.MainTheorem.SmallDimTwoLM
 import Singularity.MainTheorem.SmallDimTwoRatRank
+import Singularity.MainTheorem.TerminalPairLowDim
 
 /-!
 # The main theorem
 
-This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finite fields from Statements M, F, C and P and Question 8.4.3, and the questions on its reach.
+This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finite fields from Statements M, F, C and P and Question 8.4.3, and the questions on its reach. It also holds Corollary 17.2.14, which uses the resolution theorems that Chapter 22 cites.
 
 ## Main definitions
 
@@ -29,6 +30,8 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `ResolutionConclusionsOver`: the conclusions of Theorem 22.1.1 for one field.
 * `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7, a cited input.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
+* `ThreefoldResolution`, `EmbeddedResolutionOfDivisors`: [CP08, CP09] and [CJS20, Corollary 0.4], Appendix A.7.3 and A.7.2(b), cited inputs.
+* `Monomialization.MonomialChartsFromResolution`: Proposition 17.2.13, a named input.
 
 ## Main results
 
@@ -45,6 +48,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
 * `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the book's form with `rr(V)` parameters, for every field `k`, from the same cited theorems.
 * `exists_isRegularScheme_affineModel`, `exists_unitsMulZPowers_of_isRegularScheme`: Steps 2 to 6 of the proof of Proposition 22.3.4, a regular affine model in `V` and a model over it whose local ring at the center has a parameter `z` making a finite set units times powers of `z`, with denominators of the same form.
+* `Monomialization.statementT_two`, `Monomialization.statementT_three`: Corollary 17.2.14, Statements `T_2` and `T_3` from Propositions 17.2.12 and 17.2.13 and the cited resolution theorems.
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
 * `smoothProperModel_of_statements`: Corollary 25.1.2(a), smooth proper models of function fields over perfect fields.
