@@ -48,6 +48,8 @@ import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.ConductorResolution
+import Singularity.Scheme.GradedQuotient
+import Singularity.Scheme.ProjBaseChange
 import Singularity.Patching
 import Singularity.Control
 import Singularity.Frames.Lex
