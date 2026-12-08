@@ -3,16 +3,17 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Ascent
+import Singularity.Charts.GaussExtension
 import Singularity.Monomialization.Main.OneVariableStep
 
 /-!
-# Local monomialization at all embeddings
+# Corank zero and local monomialization at all embeddings
 
-Section 20.4 of Volume 10 of the handbook. For now this file has Proposition 20.4.5.
+Section 20.4 of Volume 10 of the handbook. For now this file has Proposition 20.4.5 and the first part of Proposition 20.4.4.
 
 Proposition 20.4.5: let `k` be perfect and `n ≥ 1`. Under the hypotheses of Corollary 17.4.2 (`Monomialization.lm_of_statements`), Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings (`Charts.hasLMAtAllEmbeddings_of_statements`). Let `Q` be a `k`-embedding of `K₀` and `L = Q(K₀)`; it is finitely generated over `k` with the same transcendence degree (Proposition 20.4.3). If the absolute value of `L` is trivial, `L` has LM by Proposition 20.4.2 (`Charts.hasLM_of_trivial`). Otherwise `L` is a function field in `Ω`, of transcendence degree at least `1` by Lemma 14.1.2(b), and Corollary 17.4.2 gives LM for `L`.
 
-The hypotheses are those of `Monomialization.lm_of_statements`, including the results of the book that the main line takes as named inputs there. Proposition 20.4.4, the model step at corank `0`, is not formalized here.
+The hypotheses are those of `Monomialization.lm_of_statements`, including the results of the book that the main line takes as named inputs there. Proposition 20.4.4, the model step at corank `0`, without its property (P) and its parts (a) and (b): let `k` be perfect, `K` a subfield finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)` (`Charts.isAffineModelIn_adjoinTuple`), `cork(K(b)) = 0` (`Charts.corank_adjoinTuple`, from Lemma 20.2.9(a)), and there is a monomial chart of `K(b)` with monomial denominators over `A[b]`, without non-monomial coordinates, in which every element of `Ψ` and every `b_i` is an adapted monomial (`Charts.corankZero_model`). The field `K` has LM by Proposition 20.4.2 if its absolute value is trivial and by Theorem 13.4.5 otherwise; Theorem 13.4.5 is the named input `Monomialization.LMOfCorankZero`. Theorem 20.4.1 (`Charts.hasLM_gaussExtension`) gives the chart, and Lemma 20.1.3(a) (`Charts.IsMonomialChart.card_y_eq_cork`) shows that it has no non-monomial coordinates. Parts (a) and (b) need Lemma 13.3.3(b) and (c), and property (P) is not formalized.
 -/
 
 universe u
@@ -35,7 +36,7 @@ theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p 
   intro Q
   by_cases htriv : ∀ f ∈ Q.fieldRange, f ≠ 0 → absVal f = 1
   · exact hasLM_of_trivial (fg_fieldRange hK Q) htriv
-  push_neg at htriv
+  push Not at htriv
   obtain ⟨f, hf, hf0, hf1⟩ := htriv
   have hL : IsFunctionFieldIn Q.fieldRange :=
     ⟨fg_fieldRange hK Q, f, hf, (Valuation.ne_zero_iff _).2 hf0, hf1⟩
@@ -49,6 +50,90 @@ theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p 
     exact_mod_cast hd
   exact lm_of_statements hp h1345 h1337 h1732 h1722 hOX hT m (Nat.one_le_iff_ne_zero.2 hm0) hmn
     _ hL hm
+
+section CorankZero
+
+open NNReal Monomialization
+
+/-- If `A` is an affine model of `K` and the entries of the finite tuple `b` have `|b_i| ≤ 1`, then `A[b]` is an affine model of `K(b)`. -/
+theorem isAffineModelIn_adjoinTuple {K : IntermediateField k (HahnSeries ℝ κ)}
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hA : IsAffineModelIn K A) {ι : Type*} [Finite ι]
+    {b : ι → HahnSeries ℝ κ} (hb : ∀ i, absVal (b i) ≤ 1) :
+    IsAffineModelIn (adjoinTuple K b)
+      (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ Set.range b)) := by
+  obtain ⟨hAfg, hAK, hdiv, habs⟩ := hA
+  refine ⟨?_, ?_, fun f hf => exists_div_of_mem_adjoin ?_,
+    fun a ha => absVal_le_one_of_mem_adjoin ?_ ha⟩
+  · rw [Algebra.adjoin_union, Algebra.adjoin_eq]
+    exact hAfg.sup (Subalgebra.fg_def.2 ⟨_, Set.finite_range b, rfl⟩)
+  · refine Algebra.adjoin_le (S := (adjoinTuple K b).toSubalgebra)
+      (Set.union_subset (fun x hx => le_adjoinTuple K b (hAK hx)) ?_)
+    rintro _ ⟨i, rfl⟩
+    exact mem_adjoinTuple K b i
+  · refine (IntermediateField.adjoin_le_iff.2 (Set.union_subset ?_ ?_)) hf
+    · intro x hx
+      obtain ⟨a, ha, d, hd, -, rfl⟩ := hdiv x hx
+      exact div_mem (IntermediateField.subset_adjoin k _ (Or.inl ha))
+        (IntermediateField.subset_adjoin k _ (Or.inl hd))
+    · rintro _ ⟨i, rfl⟩
+      exact IntermediateField.subset_adjoin k _ (Or.inr ⟨i, rfl⟩)
+  · rintro x (hx | ⟨i, rfl⟩)
+    · exact habs x hx
+    · exact hb i
+
+/-- Lemma 20.2.9(a) of Volume 10 for a finite Gauss tuple: if `L` is finitely generated over `k` and `b` is a finite Gauss tuple over `L` with positive radii, then `cork(L(b)) = cork(L)`. The entries are adjoined one at a time: `b none` is a Gauss element over `L(b ∘ some)` (`isGaussTuple_adjoinTuple_some`), so `IsGaussTuple.corank_adjoinOne` applies. -/
+theorem corank_adjoinTuple {L : IntermediateField k (HahnSeries ℝ κ)} (hLfg : L.FG) {ι : Type*}
+    [Finite ι] {b : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hG : IsGaussTuple L b c)
+    (hc : ∀ i, 0 < c i) : corank (adjoinTuple L b) = corank L := by
+  induction ι using Finite.induction_empty_option generalizing L with
+  | @of_equiv ι₁ ι₂ e ih =>
+    have h := ih hLfg (hG.comp e.injective) fun i => hc (e i)
+    simpa only [adjoinTuple, e.surjective.range_comp] using h
+  | h_empty => rw [adjoinTuple_of_isEmpty]
+  | @h_option ι _ ih =>
+    have hb : 0 < absVal (b none) := by
+      rw [hG.absVal_eq none]
+      exact hc none
+    rw [adjoinTuple_option, (isGaussTuple_adjoinTuple_some hG).corank_adjoinOne hb
+      (fg_adjoinTuple hLfg _), ih hLfg (hG.comp (Option.some_injective ι)) fun i => hc (some i)]
+
+/-- Proposition 20.4.4 of Volume 10, the model step at corank `0`, without property (P) and parts (a) and (b): let `k` be perfect, `K` finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)`, `cork(K(b)) = 0`, and there is a monomial chart `(R; z; ; w)` of `K(b)` with monomial denominators over `A[b]` in which every element of `Ψ` and every `b_i` is an adapted monomial. Theorem 13.4.5, LM at corank `0`, is the hypothesis `h1345`. -/
+theorem corankZero_model [PerfectField k] (h1345 : LMOfCorankZero k κ)
+    {K : IntermediateField k (HahnSeries ℝ κ)} (hK : K.FG) (hK0 : corank K = 0) {ι : Type*}
+    [Fintype ι] {b : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hG : IsGaussTuple K b c)
+    (hc : ∀ i, 0 < c i) (hc1 : ∀ i, c i ≤ 1) {A : Subalgebra k (HahnSeries ℝ κ)}
+    (hA : IsAffineModelIn K A) (Ψ : Finset (HahnSeries ℝ κ))
+    (hΨ : ∀ ψ ∈ Ψ, ψ ∈ adjoinTuple K b ∧ ψ ≠ 0) :
+    IsAffineModelIn (adjoinTuple K b)
+        (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ Set.range b)) ∧
+      corank (adjoinTuple K b) = 0 ∧
+      ∃ C : Chart k κ, IsMonomialChart (adjoinTuple K b) C ∧
+        HasMonomialDenominators C
+          (Algebra.adjoin k ((A : Set (HahnSeries ℝ κ)) ∪ Set.range b)) ∧
+        (∀ ψ ∈ Ψ, IsAdapted C ψ) ∧ (∀ i, IsAdapted C (b i)) ∧ C.c = 0 := by
+  classical
+  have hb : ∀ i, absVal (b i) ≤ 1 := fun i => (hG.absVal_eq i).trans_le (hc1 i)
+  have hb0 : ∀ i, b i ≠ 0 := fun i h => (hc i).ne' (by rw [← hG.absVal_eq i, h, map_zero])
+  have hAb := isAffineModelIn_adjoinTuple hA hb
+  have hcork : corank (adjoinTuple K b) = 0 := (corank_adjoinTuple hK hG hc).trans hK0
+  have hLM : HasLM K := by
+    by_cases htriv : ∀ f ∈ K, f ≠ 0 → absVal f = 1
+    · exact hasLM_of_trivial hK htriv
+    push Not at htriv
+    obtain ⟨f, hf, hf0, hf1⟩ := htriv
+    exact h1345 K ⟨hK, f, hf, (Valuation.ne_zero_iff _).2 hf0, hf1⟩ hK0
+  obtain ⟨C, hC, hCA, hCΨ⟩ := hasLM_gaussExtension hLM hK hG hc _ hAb
+    (Ψ ∪ Finset.univ.image b) (by
+      intro ψ hψ
+      rcases Finset.mem_union.1 hψ with hψ | hψ
+      · exact hΨ ψ hψ
+      · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hψ
+        exact ⟨mem_adjoinTuple K b i, hb0 i⟩)
+  refine ⟨hAb, hcork, C, hC, hCA, fun ψ hψ => hCΨ ψ (Finset.mem_union_left _ hψ),
+    fun i => hCΨ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem b (Finset.mem_univ i))), ?_⟩
+  rw [hC.card_y_eq_cork, hcork]
+
+end CorankZero
 
 end Charts
 

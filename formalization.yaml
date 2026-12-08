@@ -2047,6 +2047,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.5: over a perfect k, under the hypotheses of Corollary 17.4.2 (Statements O and X in transcendence degrees 1 to n - 1, Statement T in transcendence degree n, and the named inputs of lm_of_statements), every subfield finitely generated over k with transcendence degree at most n has LM at all embeddings.'
+    - name: Singularity.Charts.isAffineModelIn_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4: if A is an affine model of K and the entries of a finite tuple b have absolute value at most 1, then A[b] is an affine model of K(b).'
+    - name: Singularity.Charts.corank_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(a) for a finite Gauss tuple with positive radii over a subfield L finitely generated over k: cork(L(b)) = cork(L).'
+    - name: Singularity.Charts.corankZero_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without property (P) and parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted. Theorem 13.4.5 is the hypothesis LMOfCorankZero.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
