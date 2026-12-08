@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.17 - 2026-12-08
+
+One more named input is gone: `KrasnerPairExists`, by Theorem 15.4.5, which now rests on the narrower input `FrobeniusBarycentre` (Theorem 15.3.5). Theorem 3.4.4 is proved in full, Step 1 of Theorem 9.1.4 is proved for log charts, and Moh's bound is on the main line.
+
+### Added
+
+- Chapter 3: the consequences of Theorem 3.4.4: the Frobenius pushforward is flat, the degree of the fraction field over its p-th powers, and the basis of the module of differentials (#1840).
+- Chapter 9: Theorem 9.1.4, Step 1: a log regular local ring is flat over the monoid algebra (#1842).
+- Chapter 13: Proposition 13.3.4, Steps 1 and 2: faithful flatness at the root of a unit Hensel datum (#1841); Proposition 13.4.2, the residues, and part (b), the trivially valued part of the normal form (#1778).
+- Chapter 15: Theorem 15.4.5, Krasner approximation, from Theorem 15.3.5 (#1843).
+- Chapter 24: Definition 24.2.1 and Theorem 24.2.2, Moh's bound, on the main line (#1836).
+
+### Removed
+
+- The named input `KrasnerPairExists` (#1843).
+
 ## 0.11.16 - 2026-12-08
 
 Theorem 12.3.1, one blowup from global property (R), is proved over a field. Proposition 9.3.5(1), the Taylor ideal on the log regular locus, is proved. Lemma 20.2.9 and Proposition 16.4.5 are proved, and Proposition 14.1.4 has (H11).
