@@ -647,6 +647,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. An absolutely thick valuation is thick over every k.'
+    - name: Singularity.boundedEnd
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The bounded additive endomorphisms of K for a rank one valuation form a subring of End(K).'
+    - name: Singularity.mem_boundedEnd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Membership in the subring of bounded additive endomorphisms.'
+    - name: Singularity.list_prod_apply_of_forall_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A product of additive endomorphisms that each fix y fixes y.'
+    - name: Singularity.list_prod_apply_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A product of additive endomorphisms that each fix or kill y, one of which kills y, kills y.'
+    - name: Singularity.Algebra.IsPBasis.coe_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. An element of a finite p-basis is nonzero.'
+    - name: Singularity.sum_pBasis_repr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Each element of K is the sum of its coordinates in the basis of p-monomials times the p-monomials.'
+    - name: Singularity.pBasisPartial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The partial derivative for an element b of a finite p-basis, the derivation over k with value 1 at b and 0 at the other elements.'
+    - name: Singularity.pBasisPartial_apply_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The partial derivative for b sends b to 1.'
+    - name: Singularity.pBasisPartial_apply_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The partial derivative for b kills the other elements of the p-basis.'
+    - name: Singularity.mul_pBasisPartial_mul_pMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The Euler identity: b times the partial derivative for b of c times a p-monomial is the exponent of b times it, for c in k K^p.'
+    - name: Singularity.isThick_of_pBasisPartial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.4, (ii) implies (i), relative to k: if the partial derivatives of a finite p-basis are bounded, then the valuation is thick over k.'
+    - name: Singularity.pBasisPartial_bounded_of_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.4, (iii) implies (ii), relative to k: a norm bound on the components of the p-basis expansion bounds the partial derivatives.'
+    - name: Singularity.coeff_le_of_pBasisPartial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.4, (ii) implies (iii), relative to k: bounded partial derivatives give a norm bound on the components, through the Euler projectors and Fermat.'
+    - name: Singularity.isThick_tfae
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.4.4, forms (i), (ii) and (iii), relative to k: thickness over k, bounded partial derivatives of a finite p-basis, and a norm bound on the components of the p-basis expansion are equivalent.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
