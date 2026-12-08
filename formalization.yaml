@@ -70029,3 +70029,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.3 (b) of the handbook. K(alpha) = K(alpha prime) if and only if a prime lies in K^p(a).'
+    - name: Singularity.valuation_artinSchreier_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. If a has a pole of order m prime to p and theta^p - theta = a, then theta has a pole of order m/p.'
+    - name: Singularity.valuation_term_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. The value of c theta^j is v(c) times exp(j m / p).'
+    - name: Singularity.dvd_of_add_mul_div_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. If n + j m / p is an integer with 0 < j < p and m prime to p, then p divides j, which is impossible.'
+    - name: Singularity.eq_of_valuation_term_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. Two nonzero terms c theta^j and c prime theta^k with j, k < p and the same value have j = k.'
+    - name: Singularity.exists_valuation_sum_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. The value of a nonzero sum of c_j theta^j with j < p is the largest value of its terms.'
+    - name: Singularity.exists_sum_of_mem_adjoin_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. Every element of K(theta) is a sum of c_j theta^j with j < p.'
+    - name: Singularity.minpoly_artinSchreier_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. The minimal polynomial of theta is X^p - X - a.'
+    - name: Singularity.irreducible_artinSchreierPoly_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. If a has a pole of order prime to p, then X^p - X - a is irreducible.'
+    - name: Singularity.finrank_adjoin_artinSchreier_of_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. If a has a pole of order prime to p, then [K(theta) : K] = p.'
+    - name: Singularity.exists_valuation_eq_of_mem_adjoin_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. Every nonzero element of K(theta) has value exp(n/p) for an integer n.'
+    - name: Singularity.exists_valuation_eq_inv_of_adjoin_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. Some element of K(theta) has value exp(-1/p), so the value group of K(theta) is (1/p)Z and e = p.'
+    - name: Singularity.exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. Every element of K(theta) of value at most 1 is congruent modulo the maximal ideal to an element of K, so f = 1.'
+    - name: Singularity.exists_valuation_sub_artinSchreier_lt_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (b) of the handbook. If the residue field is perfect and v(a) = exp(p k) with k > 0, then subtracting c^p - c for a suitable c lowers the value of a.'
+    - name: Singularity.exists_artinSchreier_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (b) of the handbook. If the residue field is perfect, every a is congruent modulo the image of the Artin-Schreier map to an element of value at most 1 or with a pole of order prime to p.'
