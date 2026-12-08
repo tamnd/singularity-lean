@@ -69604,3 +69604,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: Theta is iterative, by continuity from the translation of F(y).'
+    - name: Singularity.exists_eq_unit_mul_prod_pow_of_eq_mul_prod_zpow
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.1.8(e) of the handbook for a regular local subring R of K: a nonzero element of R that is a unit times a Laurent monomial in a regular system of parameters of R is a unit times a monomial with exponents at least 0, since R is factorial and the parameters are prime.'
+    - name: Singularity.HasMonomialLocalUniformization
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 13.5 of the handbook, local uniformization with monomial data (weak embedded local uniformization of [NS14]): for every affine model A in V and finite Psi in A without 0 there are an affine model B containing A in V and a regular system of parameters of the local ring of B at the center of V in which every element of Psi is a unit times a monomial with exponents at least 0.'
+    - name: Singularity.HasMonomialLocalUniformization.hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 13.5 of the handbook: local uniformization with monomial data gives local uniformization (Definition 1.5.8), with the affine model k[S, gamma] of the proof of Corollary 13.1.12 and Psi empty.'
+    - name: Singularity.Monomialization.ReductionToRankOne
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.5.2(b) of the handbook and Appendix A.4.18, the reduction to rank one of Novacoski and Spivakovsky [NS14, Theorems 1.1 and 1.2]: for a field k and n, if every valuation ring of rank one over k of every function field over k of transcendence degree at most n has local uniformization with monomial data, then so does every valuation ring over k of every such field. The book cites it. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.hasMonomialLocalUniformization_of_lmInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Corollary 13.5.3 of the handbook: given Proposition 13.1.10(a) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, a valuation ring of rank one over k of a function field over k of transcendence degree at most n has local uniformization with monomial data, from Theorem 13.1.11 (rankOneMonomializationOver_of_lmInDim) and Lemma 13.1.8(e).'
+    - name: Singularity.Monomialization.localUniformization_of_lm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.5.3 of the handbook: given Theorem 13.5.2(b) (the named input ReductionToRankOne), Proposition 13.1.10(a) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, every valuation ring over k of a function field over k of transcendence degree at most n has local uniformization with monomial data, and so local uniformization.'
