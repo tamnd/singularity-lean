@@ -19,7 +19,7 @@ The file has these parts.
 
 (b) `Singularity.finiteDimensional_residueField_and_finrank_le`. Let `E'/E` be a finite extension, and let the valuation `v` of `E'` extend the valuation `v₀` of `E`. Then the residue extension is finite of degree at most `[E' : E]`.
 
-(c) `Singularity.isSeparable_and_finrank_residueField_inertiaField`. Assume that each `K`-automorphism of `L` maps `W` into `W`, that is, `K` contains the decomposition field. Then the residue extension of `W ∩ K^T` over `W ∩ K` is separable of degree `[K^T : K]`. The proof uses the invariant theory of Mathlib (`Algebra.IsInvariant`). The group `G` acts on the valuation ring `B` of `W`, and `B^G` is the valuation ring of `W ∩ K`. So the residue extension of `W` over `W ∩ K` is normal, and `G` maps onto its automorphism group (`Ideal.Quotient.stabilizerHom_surjective`). The kernel is in `I`. The same argument for `I` shows that the residue field of `W` has no automorphism over the residue field of `W ∩ K^T`. A count of separable degrees with (b) gives the result.
+(c) `Singularity.isSeparable_and_finrank_residueField_inertiaField` and `Singularity.isPurelyInseparable_residueField_inertiaField`, both parts of `Singularity.isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField`. Assume that each `K`-automorphism of `L` maps `W` into `W`, that is, `K` contains the decomposition field. Then the residue extension of `W ∩ K^T` over `W ∩ K` is separable of degree `[K^T : K]`, and the residue field of `W` is purely inseparable over that of `W ∩ K^T`. The proof uses the invariant theory of Mathlib (`Algebra.IsInvariant`). The group `G` acts on the valuation ring `B` of `W`, and `B^G` is the valuation ring of `W ∩ K`. So the residue extension of `W` over `W ∩ K` is normal, and `G` maps onto its automorphism group (`Ideal.Quotient.stabilizerHom_surjective`). The kernel is in `I`. The same argument for `I` shows that the residue extension of `W` over `W ∩ K^T` is normal and has no automorphism other than the identity, so it is purely inseparable (`Singularity.isPurelyInseparable_of_forall_eq_one`). A count of separable degrees with (b) gives the rest. By `Singularity.fieldRange_residueField_inertiaField_eq_separableClosure`, the image of the residue field of `W ∩ K^T` in that of `W` is the separable closure of the residue field of `W ∩ K`.
 
 (d) `Singularity.hasLocalUniformization_of_finrank_residueField_eq_of_algebra`: the lifting theorem `Singularity.hasLocalUniformization_of_finrank_residueField_eq` for an extension `E'/E` that is given as an algebra.
 
@@ -57,6 +57,17 @@ theorem finSepDegree_eq_card_algEquiv [Normal F E] :
     fun s _ => ⟨‹Normal F E›.isIntegral s, ‹Normal F E›.splits s⟩]
   exact Nat.card_congr (Algebra.IsAlgebraic.algEquivEquivAlgHom F E).toEquiv.symm
 
+/-- A normal extension `E/F` whose only `F`-automorphism is the identity has separable degree `1`. -/
+theorem finSepDegree_eq_one_of_forall_eq_one [Normal F E] (h : ∀ σ : E ≃ₐ[F] E, σ = 1) :
+    Field.finSepDegree F E = 1 := by
+  rw [finSepDegree_eq_card_algEquiv F E, Nat.card_eq_one_iff_unique]
+  exact ⟨⟨fun a b => (h a).trans (h b).symm⟩, inferInstance⟩
+
+/-- A normal extension `E/F` whose only `F`-automorphism is the identity is purely inseparable: its separable degree is `1`. -/
+theorem isPurelyInseparable_of_forall_eq_one [Normal F E] (h : ∀ σ : E ≃ₐ[F] E, σ = 1) :
+    IsPurelyInseparable F E :=
+  isPurelyInseparable_of_finSepDegree_eq_one (finSepDegree_eq_one_of_forall_eq_one F E h)
+
 variable {F E} {M : Type*} [Field M] [Algebra F M] [Algebra M E] [IsScalarTower F M E]
 
 /-- Let `F ⊆ M ⊆ E` be fields with `E/F` finite. Assume that `E/F` and `E/M` are normal, that the only `M`-automorphism of `E` is the identity, that `E/F` has at least `d` automorphisms, and that `[M : F] ≤ d`. Then `M/F` is separable of degree `d`. The separable degree of `E/F` is the number of its automorphisms, and the separable degree of `E/M` is `1`. So the separable degree of `M/F` is at least `d`. It is at most `[M : F] ≤ d`. -/
@@ -65,9 +76,7 @@ theorem isSeparable_and_finrank_eq_of_normal [FiniteDimensional F E] [Normal F E
     (hle : finrank F M ≤ d) : Algebra.IsSeparable F M ∧ finrank F M = d := by
   have : FiniteDimensional F M := FiniteDimensional.left F M E
   have : FiniteDimensional M E := FiniteDimensional.right F M E
-  have h1 : Field.finSepDegree M E = 1 := by
-    rw [finSepDegree_eq_card_algEquiv M E, Nat.card_eq_one_iff_unique]
-    exact ⟨⟨fun a b => (hM a).trans (hM b).symm⟩, inferInstance⟩
+  have h1 : Field.finSepDegree M E = 1 := finSepDegree_eq_one_of_forall_eq_one M E hM
   have h2 := Field.finSepDegree_mul_finSepDegree_of_isAlgebraic F M E
   rw [h1, mul_one, finSepDegree_eq_card_algEquiv F E] at h2
   have h3 := Field.finSepDegree_le_finrank F M
@@ -303,16 +312,19 @@ open scoped Pointwise
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
   (W : ValuationSubring L)
 
-/-- **The residue extension of the inertia field.** Let `L/K` be a finite Galois extension and let `W` be a valuation subring of `L`. Assume that each `K`-automorphism of `L` maps `W` into `W`, so that `K` contains the decomposition field of `W`. Let `T` be the inertia field of `W` over `K`. Then the residue extension of `W ∩ T` over `W ∩ K` is separable of degree `[T : K]`.
+/-- **The residue extensions of the inertia field.** Let `L/K` be a finite Galois extension and let `W` be a valuation subring of `L`. Assume that each `K`-automorphism of `L` maps `W` into `W`, so that `K` contains the decomposition field of `W`. Let `T` be the inertia field of `W` over `K`. Then the residue extension of `W ∩ T` over `W ∩ K` is separable of degree `[T : K]`, and the residue field of `W` is purely inseparable over that of `W ∩ T`.
 
-The group `G = Gal(L/K)` acts on the valuation ring `B` of `W`, and `B^G` is the valuation ring of `W ∩ K`. By the theory of invariants, the residue extension `κ_W/κ_K` is normal, and `G` maps onto its automorphism group. The kernel of this map is in the inertia group `I`. So `κ_W/κ_K` has at least `|G|/|I| = [T : K]` automorphisms. For the same reason `κ_W` has no automorphism over `κ_T`. A count of separable degrees gives the result, because `[κ_T : κ_K] ≤ [T : K]`. -/
-theorem isSeparable_and_finrank_residueField_inertiaField
+The group `G = Gal(L/K)` acts on the valuation ring `B` of `W`, and `B^G` is the valuation ring of `W ∩ K`. By the theory of invariants, the residue extension `κ_W/κ_K` is normal, and `G` maps onto its automorphism group. The kernel of this map is in the inertia group `I`. So `κ_W/κ_K` has at least `|G|/|I| = [T : K]` automorphisms. For the same reason `κ_W/κ_T` is normal and has no automorphism other than the identity, so it is purely inseparable. A count of separable degrees gives the rest, because `[κ_T : κ_K] ≤ [T : K]`. -/
+theorem isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField
     (hW : ∀ σ : L ≃ₐ[K] L, ∀ x ∈ W, σ x ∈ W) :
-    Algebra.IsSeparable (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
-        (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) ∧
-      finrank (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
-        (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) =
-        finrank K (inertiaField K W) := by
+    (Algebra.IsSeparable (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
+          (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) ∧
+        finrank (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
+          (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) =
+          finrank K (inertiaField K W)) ∧
+      IsPurelyInseparable
+        (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring)
+        (ResidueField W.valuation.valuationSubring) := by
   classical
   set T := inertiaField K W with hT
   set I := inertiaGroup K W with hI
@@ -422,7 +434,51 @@ theorem isSeparable_and_finrank_residueField_inertiaField
     IsScalarTower.of_algebraMap_eq fun x => by
       obtain ⟨a, rfl⟩ := residue_surjective x
       rfl
-  exact isSeparable_and_finrank_eq_of_normal hM hd hle
+  exact ⟨isSeparable_and_finrank_eq_of_normal hM hd hle,
+    isPurelyInseparable_of_forall_eq_one _ _ hM⟩
+
+/-- **The residue extension of the inertia field.** Let `L/K` be a finite Galois extension and let `W` be a valuation subring of `L`. Assume that each `K`-automorphism of `L` maps `W` into `W`, so that `K` contains the decomposition field of `W`. Let `T` be the inertia field of `W` over `K`. Then the residue extension of `W ∩ T` over `W ∩ K` is separable of degree `[T : K]`. This is part of `Singularity.isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField`. -/
+theorem isSeparable_and_finrank_residueField_inertiaField
+    (hW : ∀ σ : L ≃ₐ[K] L, ∀ x ∈ W, σ x ∈ W) :
+    Algebra.IsSeparable (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
+        (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) ∧
+      finrank (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
+        (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring) =
+        finrank K (inertiaField K W) :=
+  (isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField W hW).1
+
+/-- **The residue field of `W` over that of the inertia field.** Let `L/K` be a finite Galois extension and let `W` be a valuation subring of `L`. Assume that each `K`-automorphism of `L` maps `W` into `W`. Let `T` be the inertia field of `W` over `K`. Then the residue field of `W` is purely inseparable over the residue field of `W ∩ T`. This is part of `Singularity.isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField`. -/
+theorem isPurelyInseparable_residueField_inertiaField
+    (hW : ∀ σ : L ≃ₐ[K] L, ∀ x ∈ W, σ x ∈ W) :
+    IsPurelyInseparable
+      (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring)
+      (ResidueField W.valuation.valuationSubring) :=
+  (isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField W hW).2
+
+/-- **The residue field of the inertia field is the separable closure.** Let `L/K` be a finite Galois extension and let `W` be a valuation subring of `L`. Assume that each `K`-automorphism of `L` maps `W` into `W`. Let `T` be the inertia field of `W` over `K`. Then the image of the residue field of `W ∩ T` in the residue field of `W` is the separable closure of the residue field of `W ∩ K`. The first is separable over the second, and the third is purely inseparable over the first, by `Singularity.isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField`. -/
+theorem fieldRange_residueField_inertiaField_eq_separableClosure
+    (hW : ∀ σ : L ≃ₐ[K] L, ∀ x ∈ W, σ x ∈ W) :
+    (algebraMap (ResidueField (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring)
+        (ResidueField W.valuation.valuationSubring)).fieldRange =
+      (separableClosure (ResidueField (W.valuation.comap (algebraMap K L)).valuationSubring)
+        (ResidueField W.valuation.valuationSubring)).toSubfield := by
+  obtain ⟨⟨hsep, -⟩, hpi⟩ :=
+    isSeparable_and_finrank_and_isPurelyInseparable_residueField_inertiaField W hW
+  set B := W.valuation.valuationSubring
+  set A₀ := (W.valuation.comap (algebraMap K L)).valuationSubring
+  set A₁ := (W.valuation.comap (algebraMap (inertiaField K W) L)).valuationSubring
+  have : IsScalarTower (ResidueField A₀) (ResidueField A₁) (ResidueField B) :=
+    IsScalarTower.of_algebraMap_eq fun x => by
+      obtain ⟨a, rfl⟩ := residue_surjective x
+      rfl
+  ext x
+  rw [RingHom.mem_fieldRange, IntermediateField.mem_toSubfield, mem_separableClosure_iff]
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact (hsep.isSeparable' y).map (IsScalarTower.toAlgHom (ResidueField A₀) (ResidueField A₁)
+      (ResidueField B)) (algebraMap (ResidueField A₁) (ResidueField B)).injective
+  · intro hx
+    exact hpi.inseparable' x (hx.tower_top (ResidueField A₁))
 
 end Residue
 
