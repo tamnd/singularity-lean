@@ -18,6 +18,7 @@ Chapter 23 of Volume 10 of the handbook works with subfields `E` of a field `K` 
 * `isSeparablyPlaced_iff_isTranscendentalSeparable`: `E` is separably placed in `K` if and only if `K / E` is separable in the sense of Mathlib, by the criterion of Mac Lane.
 * `isSeparablyPlaced_top`: `K` is separably placed in itself.
 * `isSeparablyPlaced_iff`: the definition with all coefficients in `K`. A finite subset `B` of `E` that is linearly independent over `E^p` stays linearly independent over `K^p`, where a relation over `E^p` is a relation over `K^p` whose coefficients are `p`-th powers of elements of `E`.
+* `IsSeparablyPlaced.comap`: Lemma 23.1.2(a). If `k ⊆ E ⊆ K` and `K / k` is separable, then `E / k` is separable.
 -/
 
 open Singularity.Algebra.MacLaneCriterion
@@ -79,5 +80,31 @@ theorem isSeparablyPlaced_iff {E : Subfield K} : IsSeparablyPlaced p E ↔
     · rw [hsum] at hs
       push_cast
       exact (Finset.sum_congr rfl fun c hc => by rw [ha₀ c hc]).trans hs
+
+/-- **Separably placed subfields** (Lemma 23.1.2(a)). Let `k ⊆ E ⊆ K` be fields. If `K / k` is separable, then `E / k` is separable: `k`, as a subfield of `E`, is separably placed in `E`. A family in `k` that is linearly independent over `k^p` stays independent over `K^p`, hence over the subfield `E^p`. -/
+theorem IsSeparablyPlaced.comap {k E : Subfield K} (hk : IsSeparablyPlaced p k) (hkE : k ≤ E) :
+    IsSeparablyPlaced p (k.comap E.subtype) := by
+  classical
+  rw [isSeparablyPlaced_iff] at hk ⊢
+  intro B hBk hB y hy b hb
+  let ext (a : E → E) (x : K) : K := if h : x ∈ E then a ⟨x, h⟩ else 0
+  have hext (a : E → E) (c : E) : ext a c = a c := by simp [ext]
+  refine Subtype.ext ((hext y b).symm.trans (hk (B.map (Function.Embedding.subtype _))
+    (fun x hx => ?_) (fun a ha hsum x hx => ?_) (ext y) ?_ b (Finset.mem_map_of_mem _ hb)))
+  · obtain ⟨c, hc, rfl⟩ := Finset.mem_map.1 hx
+    exact Subfield.mem_comap.1 (hBk hc)
+  · obtain ⟨c, hc, rfl⟩ := Finset.mem_map.1 hx
+    have hval (c : E) (hc : c ∈ B) : a c ∈ E := hkE (ha _ (Finset.mem_map_of_mem _ hc))
+    let a' (c : E) : E := if h : a c ∈ E then ⟨a c, h⟩ else 0
+    have ha' (c : E) (hc : c ∈ B) : (a' c : K) = a c := by simp [a', hval c hc]
+    change a c = 0
+    rw [← ha' c hc, hB a' (fun c hc => Subfield.mem_comap.2 (by
+      simpa [ha' c hc] using ha _ (Finset.mem_map_of_mem _ hc))) (Subtype.val_injective ?_) c hc]
+    · rfl
+    · change E.subtype _ = E.subtype 0
+      rw [map_sum, map_zero, ← hsum, Finset.sum_map]
+      exact Finset.sum_congr rfl fun c hc => by simp [ha' c hc]
+  · rw [Finset.sum_map, ← map_zero E.subtype, ← hy, map_sum]
+    exact Finset.sum_congr rfl fun c _ => by simp [hext]
 
 end Singularity

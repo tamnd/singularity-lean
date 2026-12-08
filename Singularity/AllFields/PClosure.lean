@@ -24,6 +24,7 @@ Lemma 23.1.2(c), Definition 23.2.3, Proposition 23.2.4, Corollary 23.2.5 and Pro
 * `le_pClosure`: Proposition 23.2.4(3), every subfield with `p`-basis `B₀` lies in `K_{B₀}`.
 * `pClosure_spec`: Proposition 23.2.4, `K_{B₀}` is the largest separably placed subfield with `p`-basis `B₀`.
 * `exists_fFinite_iff_exists_pClosure`, `isFU_iff_exists_pClosure`: Corollary 23.2.5.
+* `isSeparablyPlaced_comap_sepHull`: Proposition 23.2.6(a), second claim, `E / C_K(S)` is separable for every separably placed `E ⊇ S`. The first claim is `sepHull_le`.
 * `pDegree_sepHull_le`, `isFFiniteField_sepHull`: Proposition 23.2.6(b), `pdeg C_K(S) ≤ pdeg E` for every separably placed `E ⊇ S`.
 * `isFU_iff_sepHull_fFinite`: Proposition 23.2.6(d), `K` is in class (FU) if and only if `C_K(S)` is F-finite for every finite `S`.
 * `sepHull_le_pClosure`, `sepHull_le_le_pClosure`: Proposition 23.2.6(e), `C_K(S) ⊆ E ⊆ K_{B₀}`.
@@ -42,7 +43,7 @@ For Proposition 23.2.6(b) the book extends a `p`-basis of `C_K(S)` to one of `E`
 
 ## What is not here
 
-The first claim of Proposition 23.2.6(a) is `sepHull_le`. Its second claim, that `E / C_K(S)` is separable, is not in Lean. Part (c) is the case `E = ⊤` of (b), up to the equality `pdeg ⊤ = pdeg K`, which is not in Lean.
+Part (c) is the case `E = ⊤` of (b), up to the equality `pdeg ⊤ = pdeg K`, which is not in Lean.
 -/
 
 open Singularity.Algebra
@@ -339,6 +340,11 @@ private theorem pDegree_le_of_le {H E : Subfield K} (hHE : H ≤ E) (hH : IsSepa
     exact_mod_cast key BH hBH.1
   · obtain ⟨T, hT, hcard⟩ := exists_isPIndependent_card hH' (BE.card + 1)
     exact absurd (key T hT) (by omega)
+
+/-- **The hull and the closure** (Proposition 23.2.6(a), second claim). If `E ⊇ S` is a subfield with `K / E` separable, then `E / C_K(S)` is separable: `C_K(S)`, as a subfield of `E`, is separably placed in `E`. The hull lies in `E` (`sepHull_le`) and `K / C_K(S)` is separable, so this is Lemma 23.1.2(a). -/
+theorem isSeparablyPlaced_comap_sepHull {S : Set K} {E : Subfield K} (hS : S ⊆ E)
+    (hE : IsSeparablyPlaced p E) : IsSeparablyPlaced p ((sepHull p S).comap E.subtype) :=
+  (sepHull_spec S).1.2.comap (sepHull_le hS hE)
 
 /-- **The hull and the closure** (Proposition 23.2.6(b)). If `E ⊇ S` is a subfield with `K / E` separable, then `pdeg C_K(S) ≤ pdeg E`. -/
 theorem pDegree_sepHull_le {S : Set K} {E : Subfield K} (hS : S ⊆ E) (hE : IsSeparablyPlaced p E) :

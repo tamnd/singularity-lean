@@ -54566,6 +54566,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.1 and Theorem 3.2.7 of the handbook: E is separably placed in K if and only if K/E is separable in the sense of Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeparablyPlaced.comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Lemma 23.1.2(a) of the handbook: for fields k <= E <= K with K/k separable, E/k is separable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isSeparablyPlaced_top
       kind: theorem
       status: proved
@@ -54662,6 +54666,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Corollary 23.2.5 of the handbook: K is in class (FU) if and only if every finite subset of K lies in K_{B_0} for some finite p-independent set B_0.'
+    - name: Singularity.isSeparablyPlaced_comap_sepHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.6(a), second claim, of the handbook (map node SG0V10230A): for every subfield E containing S with K/E separable, E/C_K(S) is separable. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pDegree_sepHull_le
       kind: theorem
       status: proved
