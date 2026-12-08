@@ -68432,7 +68432,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b) and Corollary 14.4.2, which give Corollary 17.4.2, and Proposition 14.1.1(b). Corollary 14.4.2 is now proved from Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1].'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1] and which gives Corollary 17.4.2, and the theorems of Kaplansky [Kap42, Theorem 5] and Krull [Kru32] (KaplanskyUniqueness and KrullBound), which give Proposition 14.1.1(b) (IsBigFieldConstants.hasIsometricEmbeddings).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -68448,7 +68448,7 @@ status:
     - name: Singularity.Monomialization.exists_lmInDim_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the big field of the proof of Theorem 17.5.1: over a perfect field k of characteristic p, under the hypotheses of Theorem 17.5.1, there is kappa with isometric embeddings into Omega = kappa((t^R)) (Proposition 14.1.1(b)) and LM_m(Omega) for 1 <= m <= n (Corollary 17.4.2, lm_of_statements).'
+      note: 'Milestone M3, issue #1433. Volume 10, the big field of the proof of Theorem 17.5.1: over a perfect field k of characteristic p, under the hypotheses of Theorem 17.5.1, there is kappa with isometric embeddings into Omega = kappa((t^R)) (Proposition 14.1.1(b), IsBigFieldConstants.hasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n (Corollary 17.4.2, lm_of_statements).'
     - name: Singularity.Monomialization.monomialization_of_perfect
       kind: theorem
       status: proved
@@ -68600,7 +68600,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2) and the theorems of Kaplansky and Krull that Proposition 14.1.1(b) uses (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.span_liftMonomial_completion
       kind: theorem
       status: proved
