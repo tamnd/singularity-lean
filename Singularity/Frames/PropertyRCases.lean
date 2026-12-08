@@ -23,7 +23,7 @@ Proposition 8.4.8 has two parts. In part 1, local monomialization at `w` (Defini
 * `isGoodAt_of_controlsAt`: an ideal that controls some ideal at a point is good there.
 * `LinkFrame.CubeFrame.stableChartRel_self`: `ρ(Ξ, Ξ; z)` when `Ξ` is good at `z`.
 * `LinkFrame.chartsOverBoxesAtDepth_zero`: clause (R2) for `i = 0`.
-* `LinkFrame.newFlowAt_of_codim_nonpos`: clause (R3) at a point of codimension `0`.
+* `LinkFrame.newFlowAt_of_codim_eq_zero`: clause (R3) at a point of codimension `0`.
 * `LinkFrame.newFlowAt_of_m_eq_zero`: clause (R3) at every point of the link when `m(A) = 0`.
 * `LinkFrame.tube`: the points of the link whose lift to a normalized blowup is centred at a given point.
 * `LinkFrame.HasChartsAt`, `LinkFrame.HasClosedChartsAt`: the outcome of part 1 of Proposition 8.4.8 (hypotheses).
@@ -115,8 +115,8 @@ theorem chartsOverBoxesAtDepth_zero (w : A.Link) : A.ChartsOverBoxesAtDepth p w 
   exact (Ideal.map_id _).symm
 
 /-- Clause (R3) at a point whose centre has codimension `0` (Step 3 after Question 8.4.3): (R3) asks for nothing there. -/
-theorem newFlowAt_of_codim_nonpos {w : A.Link} (h : A.codim w.centre ≤ 0) : A.NewFlowAt p w :=
-  fun hpos => absurd h (not_le.2 hpos)
+theorem newFlowAt_of_codim_eq_zero {w : A.Link} (h : A.codim w.centre = 0) : A.NewFlowAt p w :=
+  fun hpos => absurd h hpos.ne'
 
 /-- The centre of a point of the link lies in the support of the boundary: `|π|_w = e⁻¹ < 1`, while the unit ideal has norm `1`. -/
 theorem centre_mem_boundary_support (w : A.Link) : w.centre ∈ A.boundary.support := by
@@ -129,20 +129,13 @@ theorem centre_mem_boundary_support (w : A.Link) : w.centre ∈ A.boundary.suppo
 /-- The codimension at a point of the support of the boundary is at most `m(A)`. -/
 theorem codim_le_m {z : A.X} (hz : z ∈ A.boundary.support) : A.codim z ≤ A.m := by
   let := A.algebraFunctionField
-  have hbdd : BddAbove ((fun z => (A.codim z).toNat) '' (A.boundary.support : Set A.X)) := by
-    refine ⟨(Algebra.trdeg k A.X.functionField).toNat, ?_⟩
-    rintro _ ⟨z', -, rfl⟩
-    have : A.codim z' ≤ (Algebra.trdeg k A.X.functionField).toNat := by
-      simp only [codim]
-      omega
-    dsimp only
-    omega
-  have hle : (A.codim z).toNat ≤ A.m := le_csSup hbdd ⟨z, hz, rfl⟩
-  omega
+  refine le_csSup ⟨(Algebra.trdeg k A.X.functionField).toNat, ?_⟩ ⟨z, hz, rfl⟩
+  rintro _ ⟨z', -, rfl⟩
+  exact Nat.sub_le _ _
 
 /-- Clause (R3) at every point of the link of a frame with `m(A) = 0`: every centre lies in the support of the boundary, where the codimension is at most `m(A) = 0`. -/
 theorem newFlowAt_of_m_eq_zero (h : A.m = 0) (w : A.Link) : A.NewFlowAt p w :=
-  A.newFlowAt_of_codim_nonpos (by
+  A.newFlowAt_of_codim_eq_zero (by
     have := A.codim_le_m (A.centre_mem_boundary_support w)
     omega)
 
