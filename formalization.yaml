@@ -55590,6 +55590,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (a), the kernel of omega is Z nu with nu_0 > 0.'
+    - name: Singularity.Monomialization.adjMonomial_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^a lies in l(U).'
+    - name: Singularity.Monomialization.isAlgebraic_residue_adjMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (b), the residue of zeta = (U, x)^nu is algebraic over the residue field of R_C.'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved

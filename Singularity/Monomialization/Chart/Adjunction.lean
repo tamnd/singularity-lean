@@ -8,9 +8,9 @@ import Singularity.Monomialization.Chart.Refinement
 /-!
 # Toric adjunction
 
-Proposition 13.2.3 of Volume 10 of the handbook, toric adjunction, part (a). Let `C = (R_C; x; y; W)` be a monomial chart of `l` and `U ≠ 0` an element of `Ω` with `|U| < 1` and `rr(l(U)) = rr(l)`. Then `r ≥ 1`, and the kernel of `a ↦ |(U, x)^a|` on `ℤ × ℤ^r` is `ℤν` for a vector `ν` with `ν_0 > 0`. Since the kernel of a map to `ℝ` is saturated, `ν` is primitive. The element `ζ = (U, x)^ν` then has `|ζ| = 1`.
+Proposition 13.2.3 of Volume 10 of the handbook, toric adjunction, parts (a) and (b). Let `C = (R_C; x; y; W)` be a monomial chart of `l` and `U ≠ 0` an element of `Ω` with `|U| < 1` and `rr(l(U)) = rr(l)`. Then `r ≥ 1`, and the kernel of `a ↦ |(U, x)^a|` on `ℤ × ℤ^r` is `ℤν` for a vector `ν` with `ν_0 > 0`. Since the kernel of a map to `ℝ` is saturated, `ν` is primitive. The element `ζ = (U, x)^ν` then has `|ζ| = 1`, and if also `s(l(U)) = s(l)`, its residue is algebraic over the residue field of `R_C`.
 
-The proof follows Step 1 of the book. The orders of the `x_i` are linearly independent over `ℚ` by (C2), and there are `r = rr(l(U))` of them, so the order of `U` lies in their span over `ℚ`. Clearing denominators gives `N ord(U) = ∑_i γ_i ord(x_i)` with `N ≠ 0`. Two elements of the kernel with the same first coordinate are equal by (C2), and `ν` is the element of the kernel with the least positive first coordinate.
+The proof follows Step 1 of the book. The orders of the `x_i` are linearly independent over `ℚ` by (C2), and there are `r = rr(l(U))` of them, so the order of `U` lies in their span over `ℚ`. Clearing denominators gives `N ord(U) = ∑_i γ_i ord(x_i)` with `N ≠ 0`. Two elements of the kernel with the same first coordinate are equal by (C2), and `ν` is the element of the kernel with the least positive first coordinate. Step 2: the residues of the `W` are algebraically independent and there are `s(l(U))` of them, so `ζ̄`, a residue of `l(U)`, is algebraic over them.
 
 ## Main definitions
 
@@ -23,6 +23,7 @@ The proof follows Step 1 of the book. The orders of the `x_i` are linearly indep
 * `one_le_r_of_ratRank_eq`: `r ≥ 1`.
 * `exists_ker_adjOrder`: Proposition 13.2.3(a), the kernel of `adjOrder C U` is `ℤν` with `ν_0 > 0`.
 * `absVal_adjMonomial_eq_one_iff`: `|(U, x)^a| = 1` exactly when `a` lies in the kernel of `adjOrder C U`.
+* `isAlgebraic_residue_adjMonomial`: Proposition 13.2.3(b), the residue of `ζ = (U, x)^ν` is algebraic over `k(W̄) ⊆ κ(R_C)`.
 -/
 
 open NNReal Cardinal
@@ -173,5 +174,39 @@ theorem exists_ker_adjOrder (hC : IsMonomialChart l C) (hU : U ≠ 0)
     rfl
   · rintro ⟨t, rfl⟩
     rw [map_zsmul, hν, smul_zero]
+
+/-- The monomial `(U, x)^a` lies in `l(U)`. -/
+theorem adjMonomial_mem (hC : IsMonomialChart l C) (a : ℤ × (Fin C.r → ℤ)) :
+    adjMonomial C U a ∈ adjoinOne l U := by
+  have hl : ∀ f ∈ l, f ∈ adjoinOne l U := fun f hf => IntermediateField.subset_adjoin k _ (Or.inl hf)
+  have hU : U ∈ adjoinOne l U := IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩)
+  refine mul_mem (zpow_mem hU _) ?_
+  exact prod_mem fun i _ => zpow_mem (hl _ (hC.model.localRing_subset (hC.z_mem i))) _
+
+/-- Proposition 13.2.3(b): if `s(l(U)) = s(l)` and `|(U, x)^ν| = 1`, then the residue of `ζ = (U, x)^ν` is algebraic over `k(W̄)`, so over the residue field `κ(R_C)`. The residues `W̄` of the residue coordinates are algebraically independent, there are `s = s(l(U))` of them, and they lie in the residue field of `l(U)`, like `ζ̄`. -/
+theorem isAlgebraic_residue_adjMonomial (hC : IsMonomialChart l C)
+    (hs : residueTrdeg (adjoinOne l U) = residueTrdeg l) {ν : ℤ × (Fin C.r → ℤ)}
+    (hζ : absVal (adjMonomial C U ν) = 1) :
+    IsAlgebraic (Algebra.adjoin k (Set.range fun j => residue (C.w j)))
+      (residue (adjMonomial C U ν)) := by
+  set K := IntermediateField.adjoin k (residueSet (adjoinOne l U))
+  have hmem : ∀ f ∈ adjoinOne l U, absVal f ≤ 1 → residue f ∈ K := fun f hf h1 =>
+    IntermediateField.subset_adjoin k _ ⟨f, ⟨hf, h1⟩, rfl⟩
+  have hw : ∀ j, residue (C.w j) ∈ K := fun j =>
+    hmem _ (IntermediateField.subset_adjoin k _ (Or.inl (hC.model.localRing_subset (hC.w_mem j))))
+      (hC.model.absVal_le_one (hC.w_mem j))
+  have hz : residue (adjMonomial C U ν) ∈ K := hmem _ (adjMonomial_mem hC ν) hζ.le
+  by_contra h
+  have hind := (hC.residue_algebraicIndependent.option_iff_transcendental _).2 h
+  let x : Option (Fin C.s) → K := fun o => o.elim ⟨_, hz⟩ fun j => ⟨_, hw j⟩
+  have hx : AlgebraicIndependent k x := by
+    refine AlgebraicIndependent.of_comp K.val ?_
+    convert hind using 1
+    funext o
+    cases o <;> rfl
+  have hle := hx.lift_cardinalMk_le_trdeg
+  change _ ≤ lift (residueTrdeg (adjoinOne l U)) at hle
+  rw [hs, ← hC.s_eq, Cardinal.mk_option, Cardinal.mk_fin] at hle
+  simp at hle
 
 end Singularity.Monomialization
