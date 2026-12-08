@@ -68184,6 +68184,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 3 and 4: a scheme D over an algebraically closed k with D_Omega isomorphic to W(E'') has a Weierstrass equation E over k with C . E_Omega = E'' for a change of coordinates C, from the cited inputs A.6.4, A.6.8(b), (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_weierstrassModels_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 1 to 4: a model X0 over k0 of W(J1) + W(J2) gives Weierstrass equations E1, E2 over an algebraically closed k with Ci . Ei_Omega = Ji_Omega, from the cited inputs A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ellipticPair
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the scheme X = W(s) + W(a0) over K = F_p(t1, t2, ...)((s)).'
+    - name: Singularity.ellipticPairToSpec
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the structure morphism X -> Spec K of X = W(s) + W(a0).'
+    - name: Singularity.InfLaurent.not_descends_ellipticPair
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from the cited inputs A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
