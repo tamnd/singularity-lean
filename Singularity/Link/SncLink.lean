@@ -61,7 +61,7 @@ def SncLinkTheorem : Prop :=
 
 /-- Theorem 7.5.5 (Thuillier, [Thu07]). Let `k` be a perfect field and `(X, π)` an snc pair with `X` separated and of finite type over `k`. There is a continuous map `H : [0, 1] × L(X, π) → L(X, π)` with `H(0, w) = w`, `H(1, w)` the retraction of `w` (Definition 7.5.2), and `H(t, u) = u` for every `t` and every `u` in the skeleton. So the skeleton is a strong deformation retract of the link.
 
-The book cites this theorem and does not use it in any proof. -/
+This is a cited result. The book cites [Thu07] for it, gives no proof, and does not use it in any proof. So the package states it and does not prove it. -/
 def SncLinkDeformationRetract : Prop :=
   ∀ (k : Type u) [Field k] [PerfectField k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (π : X.IdealSheafData), IsSncPair π →
