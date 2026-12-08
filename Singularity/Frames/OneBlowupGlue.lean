@@ -1,0 +1,308 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Frames.ComponentNormalization
+import Singularity.Frames.NormalModel
+import Singularity.Frames.OneBlowupMain
+import Singularity.Frames.OneNormalizedBlowup
+import Singularity.Frames.Principalization
+import Singularity.Frames.TrivialFrames
+import Singularity.Reduction.Snc
+import Singularity.Scheme.BlowupProduct
+import Singularity.Surface.Blowup.UniversalGlue
+
+/-!
+# Steps 1 to 5 of the proof of Theorem 12.3.1 over the components
+
+This file proves Theorem 12.3.1 of Volume 10 (`OneBlowupMonomialInDim`) over a field `k` from global property (R) of the trivial frames, Proposition 9.3.5(1) over `k` (`TaylorIdealOnLocusOver`) and the two cited results `DominatingDVR` (Appendix A) and `ToricResolutionOfLogRegular` (A.3.4).
+
+The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety of dimension at most `n`, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`GlobalRTrivialInDim.exists_oneNormalizedBlowup`), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof.
+
+## Main definitions
+
+* `Singularity.TaylorIdealOnLocusOver`: Proposition 9.3.5(1) for the normal integral varieties over a field `k`.
+
+## Main results
+
+* `Singularity.exists_comap_eq_of_isOpenImmersion`: ideal sheaves on finitely many disjoint open and closed pieces glue.
+* `Singularity.isInvertibleInverseImage_of_cover`: invertibility of an inverse image is local on the source.
+* `Singularity.IsBlowup.isBlowupOver_comp`: the blowup of an open subscheme is the blowup over that open set.
+* `Singularity.GlobalRTrivialInDim.exists_isBlowup_of_isIntegral`: Steps 1 to 5 of the proof of Theorem 12.3.1 on one component, with the scheme form of Lemma 12.2.2.
+* `Singularity.GlobalRTrivialInDim.exists_isBlowup_component`: the same on a component of the normalization of a variety.
+* `Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim`: Theorem 12.3.1 over `k`.
+-/
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open Scheme.IdealSheafData
+open Singularity.Components Singularity.Reduction
+
+universe u
+
+namespace Singularity
+
+section Glue
+
+variable {T : Scheme.{u}} {σ : Type*} {U : σ → Scheme.{u}}
+
+/-- The inverse image along an open immersion of a finite infimum of ideal sheaves is the infimum of the inverse images. -/
+theorem comap_iInf_of_isOpenImmersion [Finite σ] {V : Scheme.{u}} (φ : V ⟶ T)
+    [IsOpenImmersion φ] (K : σ → T.IdealSheafData) :
+    (⨅ i, K i).comap φ = ⨅ i, (K i).comap φ := by
+  ext W : 2
+  simp only [ideal_comap_of_isOpenImmersion, ideal_iInf, iInf_apply, Ideal.comap_iInf]
+
+/-- Ideal sheaves on finitely many disjoint open and closed pieces glue. Let `φ i : U i ⟶ T` be open immersions with closed and pairwise disjoint images, and `L i` an ideal sheaf on `U i` for every `i`. Then there is an ideal sheaf `J` on `T` whose inverse image on `U i` is `L i` for every `i`: the infimum of the push-forwards of the `L i`. -/
+theorem exists_comap_eq_of_isOpenImmersion [Finite σ] (φ : ∀ i, U i ⟶ T)
+    [∀ i, IsOpenImmersion (φ i)] (hc : ∀ i, IsClosed (Set.range (φ i)))
+    (hd : ∀ i j (x : U i) (y : U j), φ i x = φ j y → i = j) (L : ∀ i, (U i).IdealSheafData) :
+    ∃ J : T.IdealSheafData, ∀ i, J.comap (φ i) = L i := by
+  have : ∀ i, QuasiCompact (φ i) := fun i =>
+    ⟨fun _ _ hK => (φ i).isOpenEmbedding.isInducing.isCompact_preimage (hc i) hK⟩
+  refine ⟨⨅ j, (L j).map (φ j), fun i => ?_⟩
+  rw [comap_iInf_of_isOpenImmersion]
+  refine le_antisymm ((iInf_le _ i).trans (comap_map_of_isOpenImmersion (φ i) (L i)).le)
+    (le_iInf fun j => ?_)
+  by_cases hij : j = i
+  · subst hij
+    exact (comap_map_of_isOpenImmersion (φ j) (L j)).ge
+  · have htop : ((L j).map (φ j)).comap (φ i) = ⊤ := by
+      rw [← support_eq_bot_iff, eq_bot_iff]
+      intro x hx
+      rw [mem_support_comap, support_map, ← SetLike.mem_coe, Closeds.coe_closure] at hx
+      obtain ⟨y, hy⟩ := closure_minimal (Set.image_subset_range _ _) (hc j) hx
+      exact (hij (hd i j x y hy.symm).symm).elim
+    rw [htop]
+    exact le_top
+
+/-- Invertibility of an inverse image is local on the source. Let `φ i : U i ⟶ T` be open immersions that cover `T`. If the inverse image of `D` along every `φ i ≫ g` is invertible, then so is the inverse image along `g`. -/
+theorem isInvertibleInverseImage_of_cover {X : Scheme.{u}} (φ : ∀ i, U i ⟶ T)
+    [∀ i, IsOpenImmersion (φ i)] (hcover : ∀ t, ∃ i v, φ i v = t) {g : T ⟶ X}
+    {D : X.IdealSheafData} (h : ∀ i, IsInvertibleInverseImage (φ i ≫ g) D) :
+    IsInvertibleInverseImage g D := fun t => by
+  obtain ⟨i, v, rfl⟩ := hcover t
+  exact (isInvertibleInverseImageAt_comp_iff (φ i) g D v).1 (h i v)
+
+/-- Let `ι : V ⟶ T` be an open immersion and `h` the blowup of `V` along the inverse image of `D`. Then `h ≫ ι` is the blowup of the open set `ι(V)` of `T` along `D`: a morphism to `T` with image in `ι(V)` factors through `ι`. -/
+theorem IsBlowup.isBlowupOver_comp {V W : Scheme.{u}} {D : T.IdealSheafData} (ι : V ⟶ T)
+    [IsOpenImmersion ι] {h : W ⟶ V} (hh : IsBlowup h (D.comap ι)) :
+    IsBlowupOver (h ≫ ι) D ι.opensRange where
+  locallyNoetherian := hh.locallyNoetherian
+  range_subset := by
+    rw [Scheme.Hom.coe_opensRange]
+    exact range_comp_subset_range _ _
+  invertible := isInvertibleInverseImage_comap_iff.1 hh.invertible
+  universal T' _ g hr hg := by
+    have hr' : Set.range g ⊆ Set.range ι := by rwa [Scheme.Hom.coe_opensRange] at hr
+    have hgi : IsInvertibleInverseImage (IsOpenImmersion.lift ι g hr') (D.comap ι) := by
+      rw [isInvertibleInverseImage_comap_iff, IsOpenImmersion.lift_fac]
+      exact hg
+    obtain ⟨k, hk, hu⟩ := hh.universal T' _ hgi
+    beta_reduce at hk hu
+    refine ⟨k, ?_, fun k' hk' => hu k' ?_⟩
+    · beta_reduce
+      rw [← Category.assoc, hk, IsOpenImmersion.lift_fac]
+    · beta_reduce at hk'
+      rw [← cancel_mono ι, Category.assoc, hk', IsOpenImmersion.lift_fac]
+
+end Glue
+
+/-- Proposition 9.3.5(1) of Volume 10 over the field `k`, as a named hypothesis: `TaylorIdealOnLocus` holds for every normal integral variety `Y` over `k`, every ideal sheaf `π` on `Y` whose stalks are generated by non-zero-divisors and all ideal sheaves `s` and `J` that are admissible for `π`. The book proves it when `k` is F-finite of characteristic `p`, by spreading the bijectivity of the map `Φ` of Theorem 9.1.4 from a point of the log regular locus to a neighbourhood and gluing the Taylor coefficient ideals (Lemmas 9.1.5 and 9.1.6). The library has the gluing (`exists_stalkIdeal_eq`) but not yet the spreading of Theorem 9.1.4, so the statement enters as a hypothesis. -/
+def TaylorIdealOnLocusOver (p : ℕ) (k : Type u) [Field k] : Prop :=
+  ∀ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of k)) [IsVariety Y f] [IsIntegral Y],
+    (∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)) → ∀ π s J : Y.IdealSheafData,
+      (∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a}) →
+        IsAdmissible π s → IsAdmissible π J → TaylorIdealOnLocus p π s J
+
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component, with the scheme form of Lemma 12.2.2. Let `Y` be a normal integral variety over `k` of dimension at most `n` (a component of the normalization), `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`), and `𝒥` an ideal sheaf with support in that of `D`. Assume that the trivial frames in dimension `n` have global property (R) and Proposition 9.3.5(1) over `k`. Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse images of `D` and `𝒥` on `W` are invertible.
+
+The normalized blowup `p₁ : X₁ ⟶ Y` along `D` is Step 1 (`exists_normalizedBlowup_model`). Global property (R) gives an ideal `I` that controls `𝒥 𝒪_{X₁}` along the link (Step 2), Step 3 (`OneBlowup.exists_step_isInvertibleInverseImage`) gives the step `I₁`, and Steps 4 and 5 (`GlobalRTrivialInDim.exists_oneNormalizedBlowup`) give `g : W ⟶ X₁` such that `g ≫ p₁` is the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), this is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
+theorem GlobalRTrivialInDim.exists_isBlowup_of_isIntegral {p n : ℕ} {k : Type u} [Field k]
+    (hR : GlobalRTrivialInDim p n k) (hTay : TaylorIdealOnLocusOver p k)
+    (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) (Y : Scheme.{u})
+    (f : Y ⟶ Spec (.of k)) [IsVariety Y f] [IsIntegral Y]
+    (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)) (hdim : topologicalKrullDim Y ≤ n)
+    {D : Y.IdealSheafData} (hDn : IsNowhereDense (D.support : Set Y))
+    (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) {𝒥 : Y.IdealSheafData}
+    (h𝒥 : (𝒥.support : Set Y) ⊆ D.support) :
+    ∃ (W : Scheme.{u}) (h : W ⟶ Y) (L : Y.IdealSheafData), IsBlowup h L ∧
+      (L.support : Set Y) ⊆ D.support ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData, (E.support : Set W) = h.base ⁻¹' D.support ∧ IsSncDivisor E) ∧
+      IsInvertibleInverseImage h D ∧ IsInvertibleInverseImage h 𝒥 := by
+  have : IsNoetherian Y := isNoetherian_of_isVariety f
+  have := IsVariety.finiteType (f := f)
+  obtain ⟨X₁, p₁, hp₁, hπ₁, _, _, hX₁, hdim₁, hreg₁⟩ :=
+    exists_normalizedBlowup_model f hY hDn hreg
+  have : IsNoetherian X₁ := isNoetherian_of_isVariety (p₁ ≫ f)
+  have := IsVariety.finiteType (f := p₁ ≫ f)
+  have hJ : IsAdmissible (D.comap p₁) (𝒥.comap p₁) := fun y hy =>
+    (mem_support_comap p₁ D y).2 (h𝒥 ((mem_support_comap p₁ 𝒥 y).1 hy))
+  obtain ⟨I, hI, hcontrol⟩ :=
+    hR.exists_controls X₁ (p₁ ≫ f) hX₁ (hdim₁.trans hdim) (D.comap p₁) hπ₁ hreg₁ hJ
+  obtain ⟨I₁, hI₁, hJ₁⟩ := OneBlowup.exists_step_isInvertibleInverseImage hD
+    (fun y => ⟨inferInstance, hX₁ y⟩) hπ₁ hI hJ hcontrol
+    (normalizedBlowupComposition (p₁ ≫ f) hX₁)
+    (hTay X₁ (p₁ ≫ f) hX₁ (D.comap p₁) I (𝒥.comap p₁) hπ₁ hI hJ)
+  obtain ⟨W, g, K, hK, hKD, hW, hE, hgD, hg𝒥⟩ := hR.exists_oneNormalizedBlowup hD hT Y f hY hDn
+    hp₁ hX₁ (hdim₁.trans hdim) hreg₁ hI₁ hJ hJ₁
+  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
+  refine ⟨W, g ≫ p₁, integralClosurePowSheaf K e, (hbl e le_rfl).1, ?_, hW, hE, hgD,
+    isInvertibleInverseImage_comap_iff.1 hg𝒥⟩
+  rw [support_integralClosurePowSheaf K he.ne']
+  exact hKD
+
+/-- Steps 1 to 5 of the proof of **Theorem 12.3.1** of Volume 10 on one component of the normalization. Let `X` be a variety over `k` of dimension at most `n`, `B` a boundary that contains the singular locus and has empty interior, and `𝒥` an ideal sheaf with `V(𝒥) ⊆ B`. Let `ν : ∐ Y ⟶ X` restrict on `Y Z` to the normalization of the component `Z` of `X`, and be an isomorphism off `B`. Then over `Y Z` there is a blowup `W ⟶ Y Z` as in `GlobalRTrivialInDim.exists_isBlowup_of_isIntegral` for the inverse images of `B` and `𝒥`. The support of the inverse image of `B` on `Y Z` is nowhere dense, since a point of `Z` off the other components and off `B` lifts to `Y Z`. -/
+theorem GlobalRTrivialInDim.exists_isBlowup_component {p n : ℕ} {k : Type u} [Field k]
+    (hR : GlobalRTrivialInDim p n k) (hTay : TaylorIdealOnLocusOver p k)
+    (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsNoetherian X] (hX : topologicalKrullDim X ≤ n)
+    {B : X.IdealSheafData} (hB : (regularLocus X)ᶜ ⊆ B.support)
+    (hint : interior (B.support : Set X) = ∅) {𝒥 : X.IdealSheafData}
+    (h𝒥B : (𝒥.support : Set X) ⊆ B.support) {Y : irreducibleComponents X → Scheme.{u}}
+    (νc : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2)
+    (hνc : ∀ Z, IsNormalization (νc Z)) {ν : ∐ Y ⟶ X} [IsIso (ν ∣_ supportCompl B)]
+    (hι : ∀ Z, Sigma.ι Y Z ≫ ν = νc Z ≫ X.irreducibleComponentι Z.1 Z.2)
+    (Z : irreducibleComponents X) :
+    ∃ (W : Scheme.{u}) (h : W ⟶ Y Z) (L : (Y Z).IdealSheafData), IsBlowup h L ∧
+      (L.support : Set (Y Z)) ⊆ ((B.comap ν).comap (Sigma.ι Y Z)).support ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData,
+        (E.support : Set W) = h.base ⁻¹' ((B.comap ν).comap (Sigma.ι Y Z)).support ∧
+        IsSncDivisor E) ∧
+      IsInvertibleInverseImage h ((B.comap ν).comap (Sigma.ι Y Z)) ∧
+      IsInvertibleInverseImage h ((𝒥.comap ν).comap (Sigma.ι Y Z)) := by
+  have hregX := compl_support_comap_subset_regularLocus_of_isIso (f := ν) (I := B) subset_rfl
+    (Set.compl_subset_comm.1 hB)
+  have := IsVariety.reduced (f := f)
+  have := (hνc Z).isIntegral
+  have := (hνc Z).isFinite
+  have : IsProper (Sigma.ι Y Z ≫ ν) := by
+    rw [hι Z]
+    infer_instance
+  have := isVariety_comp f (Sigma.ι Y Z ≫ ν)
+  have := IsVariety.finiteType (f := (Sigma.ι Y Z ≫ ν) ≫ f)
+  have hpt : ∀ y, ν (Sigma.ι Y Z y) = X.irreducibleComponentι Z.1 Z.2 (νc Z y) := fun y => by
+    rw [← Scheme.Hom.comp_apply, hι Z, Scheme.Hom.comp_apply]
+  have hmem : ∀ (I : X.IdealSheafData) (y : Y Z), y ∈ ((I.comap ν).comap (Sigma.ι Y Z)).support ↔
+      X.irreducibleComponentι Z.1 Z.2 (νc Z y) ∈ I.support := fun I y => by
+    rw [mem_support_comap, mem_support_comap, hpt]
+  obtain ⟨U, hU, -, _⟩ := (hνc Z).birational
+  have hdimZ : topologicalKrullDim (Y Z) ≤ n :=
+    ((topologicalKrullDim_le_of_isIso_restrict ((Sigma.ι Y Z ≫ ν) ≫ f) (νc Z) U
+      hU.nonempty).trans (IsInducing.topologicalKrullDim_le
+        (X.irreducibleComponentι Z.1 Z.2).isClosedEmbedding.isInducing)).trans hX
+  -- A point of `Z` off the other components and off `B`.
+  obtain ⟨x, hxO, hxB⟩ : ∃ x ∈ (X.irreducibleComponentOpen Z.1 : Set X), x ∉ B.support := by
+    by_contra! hsub
+    obtain ⟨x, -, hxO⟩ := nonempty_irreducibleComponentOpen Z.2
+    have := interior_maximal (fun x hx => hsub x hx) (X.irreducibleComponentOpen Z.1).isOpen hxO
+    rwa [hint] at this
+  obtain ⟨x', rfl⟩ : x ∈ Set.range (X.irreducibleComponentι Z.1 Z.2) := by
+    rw [range_irreducibleComponentι]
+    exact irreducibleComponentOpen_subset X Z.1 hxO
+  obtain ⟨y, rfl⟩ := (hνc Z).surjective x'
+  have hDn : IsNowhereDense (((B.comap ν).comap (Sigma.ι Y Z)).support : Set (Y Z)) := by
+    rw [(support _).isClosed.isNowhereDense_iff, interior_eq_empty_iff_dense_compl]
+    exact (support _).isClosed.isOpen_compl.dense ⟨y, fun hy => hxB ((hmem B y).1 hy)⟩
+  have hregZ : (((B.comap ν).comap (Sigma.ι Y Z)).support : Set (Y Z))ᶜ ⊆
+      regularLocus (Y Z) := fun y hy =>
+    mem_regularLocus_of_isIso_stalkMap (Sigma.ι Y Z) y
+      (hregX fun h => hy ((mem_support_comap _ _ y).2 h))
+  exact hR.exists_isBlowup_of_isIntegral hTay hD hT (Y Z) ((Sigma.ι Y Z ≫ ν) ≫ f)
+    (hνc Z).isIntegrallyClosed hdimZ hDn hregZ
+    fun y hy => (hmem B y).2 (h𝒥B ((hmem 𝒥 y).1 hy))
+
+/-- **Theorem 12.3.1** of Volume 10 over the field `k`. Let every trivial link frame over `k` of dimension at most `n` have global property (R), and assume Proposition 9.3.5(1) over `k` (`TaylorIdealOnLocusOver`) and the cited results `DominatingDVR` and `ToricResolutionOfLogRegular`. Then for a variety `X` over `k` of dimension at most `n`, a boundary `B` that contains the singular locus and has empty interior, and an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it.
+
+The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X`. On each `Y_Z`, `GlobalRTrivialInDim.exists_isBlowup_of_isIntegral` gives a blowup `W_Z ⟶ Y_Z` along an ideal `L_Z`. The `L_Z` glue to an ideal `J` on `X̃` (`exists_comap_eq_of_isOpenImmersion`), and over `Y_Z` the blowup `W ⟶ X̃` along `J` is isomorphic to `W_Z` (`IsBlowup.isBlowupOver_comp`). The properties of the `W_Z` and the snc divisors on them pass to `W`, and Proposition 12.2.6 with Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finishes the proof. -/
+theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} {k : Type u} [Field k]
+    (hR : GlobalRTrivialInDim p n k) (hTay : TaylorIdealOnLocusOver p k)
+    (hD : DominatingDVR.{u}) (hT : ToricResolutionOfLogRegular.{u}) :
+    OneBlowupMonomialInDim.{u} n k := by
+  intro X f _ hX B hB hint 𝒥 h𝒥B
+  have := IsVariety.reduced (f := f)
+  have : IsNoetherian X := isNoetherian_of_isVariety f
+  have : Finite (irreducibleComponents X) :=
+    NoetherianSpace.finite_irreducibleComponents.to_subtype
+  obtain ⟨Y, νc, hνc, hν⟩ := exists_isNormalization_sigmaDesc f
+  have hι : ∀ Z, Sigma.ι Y Z ≫ (Sigma.desc fun Z => νc Z ≫ X.irreducibleComponentι Z.1 Z.2) =
+      νc Z ≫ X.irreducibleComponentι Z.1 Z.2 := fun Z => Sigma.ι_comp_desc _ Z
+  generalize (Sigma.desc fun Z => νc Z ≫ X.irreducibleComponentι Z.1 Z.2) = ν at hν hι
+  have := hν.isFinite
+  have := hν.isLocallyNoetherian
+  have := OneBlowup.isIso_restrict_supportCompl_of_isNormalization hν hB
+  obtain ⟨s, hs, hQe⟩ := OneBlowup.exists_pow_comap_le_comap_conductorSheaf hν hB
+  -- Steps 1 to 5 on each component `Y Z` of the normalization.
+  have hcomp := hR.exists_isBlowup_component hTay hD hT f hX hB hint h𝒥B νc hνc hι
+  choose W h L hbl hLD hW hE hhπ hh𝒥 using hcomp
+  choose E hEs hsnc using hE
+  -- The ideals `L Z` glue to `J`, and the blowup `b` along `J` restricts to `h Z` over `Y Z`.
+  obtain ⟨J, hJL⟩ := exists_comap_eq_of_isOpenImmersion (fun Z => Sigma.ι Y Z)
+    isClosed_range_sigmaι (fun _ _ x y hxy => eq_of_sigmaι_eq x y hxy) L
+  obtain ⟨W', b, hb⟩ := exists_isBlowup J
+  have := hb.isProper
+  have hφ : ∀ Z, ∃ φ : W Z ⟶ W', IsOpenImmersion φ ∧ φ ≫ b = h Z ≫ Sigma.ι Y Z ∧
+      Set.range φ = b.base ⁻¹' Set.range (Sigma.ι Y Z) := fun Z => by
+    obtain ⟨e, he⟩ := (IsBlowup.isBlowupOver_comp (Sigma.ι Y Z)
+      (by rw [hJL Z]; exact hbl Z)).exists_iso (hb.restrict (Sigma.ι Y Z).opensRange)
+    refine ⟨e.hom ≫ (b ⁻¹ᵁ (Sigma.ι Y Z).opensRange).ι, inferInstance,
+      by rw [Category.assoc, he], ?_⟩
+    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, e.hom.surjective.range_eq,
+      Set.image_univ, Scheme.Opens.range_ι]
+    rfl
+  choose φ hφo hφb hφr using hφ
+  have : ∀ Z, IsOpenImmersion (φ Z) := hφo
+  have hφpt : ∀ Z v, b (φ Z v) = Sigma.ι Y Z (h Z v) := fun Z v => by
+    rw [← Scheme.Hom.comp_apply, hφb Z, Scheme.Hom.comp_apply]
+  have hcover : ∀ w : W', ∃ Z v, φ Z v = w := fun w => by
+    obtain ⟨Z, x, hx⟩ := exists_sigmaι_eq (b w)
+    obtain ⟨v, hv⟩ : w ∈ Set.range (φ Z) := by
+      rw [hφr Z]
+      exact ⟨x, hx⟩
+    exact ⟨Z, v, hv⟩
+  obtain ⟨E', hE'⟩ := exists_comap_eq_of_isOpenImmersion φ
+    (fun Z => by
+      rw [hφr Z]
+      exact (isClosed_range_sigmaι Z).preimage b.continuous)
+    (fun Z Z' v v' hv => eq_of_sigmaι_eq (h Z v) (h Z' v') (by rw [← hφpt, ← hφpt, hv])) E
+  have hJπ : (J.support : Set ↥(∐ Y)) ⊆ (B.comap ν).support := fun x hx => by
+    obtain ⟨Z, y, rfl⟩ := exists_sigmaι_eq x
+    have hy : y ∈ (L Z).support := by
+      rw [← hJL Z]
+      exact (mem_support_comap _ _ y).2 hx
+    exact (mem_support_comap _ _ y).1 (hLD Z hy)
+  have hEs' : (E'.support : Set W') = b.base ⁻¹' (B.comap ν).support := by
+    ext w
+    obtain ⟨Z, v, rfl⟩ := hcover w
+    rw [SetLike.mem_coe, Set.mem_preimage, SetLike.mem_coe, ← mem_support_comap (φ Z) E' v,
+      hE' Z, ← SetLike.mem_coe, hEs Z, Set.mem_preimage, SetLike.mem_coe, mem_support_comap,
+      hφpt]
+  have hsnc' : IsSncDivisor E' := fun w => by
+    obtain ⟨Z, v, rfl⟩ := hcover w
+    have hv := hsnc Z v
+    rw [← hE' Z, stalkIdeal_comap, pullbackIdealAt] at hv
+    let e := (asIso ((φ Z).stalkMap v)).commRingCatIsoToRingEquiv
+    have hv' : IsSncAt ((stalkIdeal E' (φ Z v)).map e) := hv
+    have he : ((stalkIdeal E' (φ Z v)).map e).map e.symm = stalkIdeal E' (φ Z v) :=
+      Ideal.map_of_equiv e
+    rw [← he]
+    exact hv'.map_ringEquiv e.symm
+  have hEB : ∀ y, stalkIdeal E' y ≤ (pullbackIdealAt (b ≫ ν) B y).radical := fun y => by
+    rw [← stalkIdeal_comap]
+    refine OneBlowup.stalkIdeal_le_radical_of_support_subset (fun w hw => ?_) y
+    rw [SetLike.mem_coe, mem_support_comap, Scheme.Hom.comp_apply] at hw
+    rw [hEs', Set.mem_preimage, SetLike.mem_coe, mem_support_comap]
+    exact hw
+  refine ⟨W', b ≫ ν, OneBlowup.strongResolution_of_hasGlobalR hν.surjective
+    (Set.ext fun x => mem_support_comap ν B x) hs (fun x => stalkIdeal_pow _ _ x)
+    (fun x => stalkIdeal_mul _ _ x) hQe hJπ hb ?_ ?_ hEs' hsnc' hEB h𝒥B ?_⟩
+  · exact isInvertibleInverseImage_of_cover φ hcover fun Z => by
+      rw [hφb Z]
+      exact isInvertibleInverseImage_comap_iff.1 (hhπ Z)
+  · exact fun w => by
+      obtain ⟨Z, v, rfl⟩ := hcover w
+      exact mem_regularLocus_of_isIso_stalkMap' (φ Z) v (hW Z v)
+  · exact isInvertibleInverseImage_of_cover φ hcover fun Z => by
+      rw [← Category.assoc, hφb Z]
+      exact isInvertibleInverseImage_comap_iff.1 (isInvertibleInverseImage_comap_iff.1 (hh𝒥 Z))
+
+end Singularity
