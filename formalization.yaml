@@ -67720,6 +67720,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Lemma 8.1.2(1) of Volume 10 (map node SG0V100801), the part that Corollary 22.2.3 uses: the irreducible components of an snc divisor on a locally Noetherian scheme, with their reduced structure, are regular. The proof is the one after Definition 8.1.1.'
+    - name: Singularity.existsUnique_span_prod_pow_of_isSncAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.1.2(2) of Volume 10 (map node SG0V100801): an ideal sheaf invertible at a point x where the snc divisor D is given by z_1 ... z_r, with V(g) inside D near x, has stalk (z_1^e_1 ... z_r^e_r) for unique exponents. Existence is Lemma 12.3.3 (OneBlowup.exists_span_eq_prod_pow); uniqueness compares multiplicities of the primes z_i. No named hypotheses.'
+    - name: Singularity.IsRegularSystemOfParameters.eq_of_span_prod_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.1.2(2) of Volume 10, uniqueness: for t inside a regular system of parameters of a regular local ring, the exponents of a generator prod x^e(x) of a principal ideal are unique on t.'
+    - name: Singularity.stalkIdeal_le_radical_of_support_inter_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.1.2(2) of Volume 10: if V(g) is inside V(D) on a neighbourhood of x, then the stalk of D at x lies in the radical of the stalk of g.'
     - name: Singularity.ker_stalkMap_subschemeι
       kind: theorem
       status: proved
