@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.47 - 2026-12-09
+
+This release completes Sections 4.3 to 4.7 with Theorem 4.6.4(c), proves Theorem 5.3.7 from the inputs of (I1), Proposition 19.2.9, part P4 of Proposition 11.4.1 and the value equality of Proposition 9.3.3.
+
+### Added
+- Proposition 9.3.3, the value equality |Tc_{I'}(J)|_w = |Tc_I(J)|_w (`norm_taylorCoeffIdeal_eq_of_isLogRefinement`) (#2142).
+- Proposition 6.1.4(1) over an affine base for an ideal of finite type, with no Noetherian hypothesis (`isProjOver_blowupSchemeToSpec_of_fg`), and documentation of why the blowup statements keep X locally Noetherian (#2124).
+- Proposition 11.4.1, P4 from (R2) for the patching system of a frame (`LinkFrame.FrameSystem.localBoxAt`, `Frames/LocalBox.lean`) (#2143).
+- Theorem 5.3.7, Ax, Sen and Tate in characteristic p (`Charts/AxSenTate.lean`), under the named inputs of (I1) (#2123).
+- Proposition 19.2.9, the shape of the hypotheses of Statement F in small dimension (`shape_of_rank_add_trdeg_lt`, `Flows/Known/Shape.lean`) (#2144).
+- Theorem 4.6.4(c): the isomorphism of valued fields K(T) onto K(b) and the uniqueness of the valuation of K(T) (`Valuation/KaplanskyExtension.lean`) (#2145).
+
+### Changed
+- `LinkFrame.FrameSystem` drops the field `localBoxAt`, now proved, and gains the pin `link_proj` (#2143).
+
 ## 0.11.46 - 2026-12-09
 
 This release completes Section 4.7, proves Lemma 11.1.2, Proposition 6.2.11(3) from cited inputs and the precise form of Proposition 19.2.1, and adds the discs of Section 5.3.
