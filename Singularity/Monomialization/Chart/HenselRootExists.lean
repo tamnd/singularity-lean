@@ -84,13 +84,13 @@ theorem exists_primitive_element_of_subset_henselizationIn [IsAlgClosed (HahnSer
   rw [adjoin_map, Set.image_singleton, ← AlgHom.fieldRange_eq_map, fieldRange_val] at h
   exact h
 
-/-- **Proposition 13.3.2 (H8)**, for `Ω` algebraically closed: every finite subset `S` of the henselization `F^h` of `F` lies in `F(θ)` for a Hensel root `θ` over a finitely generated `k`-subalgebra `A ⊆ F` with `|A| ≤ 1`, of a monic polynomial `G ∈ A[X]` with `deg G = [F(θ) : F]`. The proof is Step 4 of the book's proof of Proposition 13.3.2, with `θ₀ = 0`. -/
+/-- **Proposition 13.3.2 (H8)**, for `Ω` algebraically closed: every finite subset `S` of the henselization `F^h` of `F` lies in `F(θ)` for a Hensel root `θ` over a finitely generated `k`-subalgebra `A ⊆ F` with `|A| ≤ 1`, of a monic polynomial `G ∈ A[X]` with `deg G = [F(θ) : F]`. The root `θ` lies in `F^h`. The proof is Step 4 of the book's proof of Proposition 13.3.2, with `θ₀ = 0`. -/
 theorem exists_isHenselRootNear_of_subset_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)]
     (F : IntermediateField k (HahnSeries ℝ κ)) (S : Finset (HahnSeries ℝ κ))
     (hS : (S : Set (HahnSeries ℝ κ)) ⊆ henselizationIn F) :
     ∃ (A : Subalgebra k (HahnSeries ℝ κ)) (G : (HahnSeries ℝ κ)[X]) (θ₀ θ : HahnSeries ℝ κ),
       IsHenselBase F A ∧ IsHenselRootNear A G θ₀ θ ∧ G.natDegree = Module.finrank F F⟮θ⟯ ∧
-        (S : Set (HahnSeries ℝ κ)) ⊆ F⟮θ⟯ := by
+        (S : Set (HahnSeries ℝ κ)) ⊆ F⟮θ⟯ ∧ θ ∈ henselizationIn F := by
   classical
   -- The primitive element `θ₁` and its minimal polynomial `g`.
   obtain ⟨θ₁, hθ₁, hF⟩ := exists_primitive_element_of_subset_henselizationIn F S hS
@@ -252,7 +252,8 @@ theorem exists_isHenselRootNear_of_subset_henselizationIn [IsAlgClosed (HahnSeri
     · have e : θ₁ = θ * l + c := by rw [hθ, hβ, div_mul_cancel₀ _ hl0, sub_add_cancel]
       rw [e]
       exact add_mem (mul_mem (mem_adjoin_simple_self F θ) (hmemF _ hlF)) (hmemF _ hcF)
-  refine ⟨A, G, 0, θ, hbase, ⟨hcoefA, ?_, zero_mem A, ?_, ?_, ?_⟩, ?_, ?_⟩
+  refine ⟨A, G, 0, θ, hbase, ⟨hcoefA, ?_, zero_mem A, ?_, ?_, ?_⟩, ?_, ?_,
+    div_mem (sub_mem hθ₁ (le_henselizationIn F hcF)) (le_henselizationIn F hlF)⟩
   · exact monic_multiset_prod_of_monic _ _ fun _ _ => monic_X_sub_C _
   · rw [hG0, hG'0, pow_two]
     exact mul_lt_mul_of_pos_right hθabs hE0
