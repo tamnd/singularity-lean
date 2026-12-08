@@ -1571,6 +1571,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a): for kappa algebraically closed, an isometric embedding of a subfield F of the model, which need not fix k, extends to an isometric embedding of the algebraic closure of F in the model, under the conjugation theorem.'
+    - name: Singularity.Charts.gaussNorm_eq_zero_iff
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm with positive radii vanishes only at the zero polynomial.'
+    - name: Singularity.Charts.IsGaussTuple.algebraicIndependent
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.1: a Gauss tuple of positive radii over F is algebraically independent over F.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Steps 2 and 3, and Proposition 20.2.4(c): an embedding sigma of a subfield F of the model, which need not fix k, with |P^sigma(a prime)| equal to the Gauss norm of P for every polynomial P over F, extends to an isometric embedding of F(a) sending a to a prime, for a Gauss tuple a of positive radii over F.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
