@@ -863,6 +863,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(b) of Ore: a split p-polynomial with nonzero linear coefficient has deg A distinct roots and is its leading coefficient times the product of T - w over its roots.'
+    - name: Singularity.coeff_taylor_X_map_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of Y^n in A(X + Y) is the Hasse derivative D_n A.'
+    - name: Singularity.RatFuncTranslation.translate
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the translation g(Y) to g(Y + t) of the rational function field, as a ring map to power series.'
+    - name: Singularity.RatFuncTranslation.translation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the translation of F(Y) as a Hasse-Schmidt map.'
+    - name: Singularity.RatFuncTranslation.translation_coeff_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: on a polynomial P the coefficient theta_n P is the Hasse derivative D_n P.'
+    - name: Singularity.RatFuncTranslation.translate_algebraMap_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the translation is the identity on F.'
+    - name: Singularity.RatFuncTranslation.translate_algebraMap_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the translation sends Y to Y + t.'
+    - name: Singularity.RatFuncTranslation.translation_isIterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 2: the translation is iterative.'
+    - name: Singularity.RatFuncTranslation.IsDominated
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. A power series is dominated at c if each coefficient times c^m has value at most the value of the constant term.'
+    - name: Singularity.RatFuncTranslation.IsDominated.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Power series dominated at c are closed under products.'
+    - name: Singularity.RatFuncTranslation.IsDominated.of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. A quotient of power series dominated at c, with nonzero constant term in the divisor, is dominated at c.'
+    - name: Singularity.RatFuncTranslation.isDominated_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Over an algebraically closed field P(y + t) is dominated at c when c is at most the distance from y to every root of P.'
+    - name: Singularity.RatFuncTranslation.ev
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The embedding g to g(y) of F(Y) in a field, for y transcendental over F.'
+    - name: Singularity.RatFuncTranslation.isDominated_translate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 3: g(y + t) is dominated at c when c is at most the distance from y to the roots of the numerator and the denominator of g.'
+    - name: Singularity.RatFuncTranslation.exists_isDominated
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 3: if all roots of nonzero polynomials are at distance more than rho from y, each g has c > rho with the Gauss norm of theta(g) at c reached at the constant term.'
+    - name: Singularity.RatFuncTranslation.translation_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 3: condition (F1) for the translation at rho.'
+    - name: Singularity.RatFuncTranslation.translation_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 3: condition (F4) for the translation at rho.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
