@@ -96,7 +96,7 @@ theorem absVal_pow_eq_absVal (hx : x = single 1 1) (hU : U = single ((p : ℝ)�
     (hf : 0 < f.order) : absVal U ^ p = absVal x := by
   have hfp : absVal (f ^ p) < 1 := by
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+    exact pow_lt_one₀ zero_le (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   rw [← map_pow, pow_eq_mul_one_add_pow hx hU, map_mul, absVal_one_add_of_absVal_lt_one hfp,
     mul_one]
 
@@ -113,7 +113,7 @@ theorem residue_div_eq_one (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻�
     (hf : 0 < f.order) : residue (U ^ p / x) = 1 := by
   have hfp : absVal (f ^ p) < 1 := by
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+    exact pow_lt_one₀ zero_le (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   rw [div_eq_one_add_pow hx hU, residue_add, residue_eq_zero_of_absVal_lt_one hfp, add_zero]
   simp [residue, HahnSeries.coeff_one]
 
@@ -142,7 +142,7 @@ theorem secondCoord_eq (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻¹) 1
   have hg : (1 + f ^ p) ^ (p * m) ≠ 0 := by
     refine pow_ne_zero _ (ne_zero_of_absVal_eq_one (absVal_one_add_of_absVal_lt_one ?_))
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+    exact pow_lt_one₀ zero_le (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   have hs : single (((p * m : ℕ) : ℝ)) (1 : κ) * single (p • -(m : ℝ)) 1 = 1 := by
     rw [single_mul_single, mul_one, nsmul_eq_mul, Nat.cast_mul,
       show (p : ℝ) * m + p * -m = 0 by ring, single_zero_one]
@@ -166,7 +166,7 @@ theorem absVal_secondCoord (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻�
     simp at hf
   have hfp : absVal (f ^ p) < 1 := by
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+    exact pow_lt_one₀ zero_le (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   rw [secondCoord_eq hx hU hf, map_div₀, map_pow, map_pow, absVal_mul_single_neg m hf0 hm,
     absVal_one_add_of_absVal_lt_one hfp, one_pow, one_pow, div_one]
 
@@ -182,7 +182,7 @@ theorem residue_secondCoord (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻
     simp at hf
   have hfp : absVal (f ^ p) < 1 := by
     rw [map_pow]
-    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+    exact pow_lt_one₀ zero_le (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   have h1 := absVal_one_add_of_absVal_lt_one hfp
   have hh := absVal_mul_single_neg m hf0 hm
   have h1r : residue (1 : HahnSeries ℝ κ) = 1 := by simp [residue, HahnSeries.coeff_one]
