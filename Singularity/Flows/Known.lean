@@ -4,9 +4,10 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Known.FrobeniusDefect
 import Singularity.Flows.Known.Shift
+import Singularity.Flows.Known.TrdegOne
 
 /-!
 # The known cases of the flow theorem
 
-Section 19.2 of Volume 10 of the handbook: the Frobenius defect, Definition 19.2.3 and Proposition 19.2.4 (`Known/FrobeniusDefect.lean`), and the dimension shift of Statement F, Theorem 19.2.5 (`Known/Shift.lean`).
+Section 19.2 of Volume 10 of the handbook: transcendence degree one, Proposition 19.2.1 (`Known/TrdegOne.lean`), the Frobenius defect, Definition 19.2.3 and Proposition 19.2.4 (`Known/FrobeniusDefect.lean`), and the dimension shift of Statement F, Theorem 19.2.5 (`Known/Shift.lean`).
 -/
