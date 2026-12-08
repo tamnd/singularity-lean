@@ -68,10 +68,11 @@ variable {R : Type*} [CommRing R] {p : ℕ}
 theorem coeff_artinSchreierCorrection_C_mul_X (hp : 1 < p) (a : R) (j : ℕ) :
     PowerSeries.coeff (p ^ j) (artinSchreierCorrection p (C a * X)) = -a ^ p ^ j := by
   rw [artinSchreierCorrection, PowerSeries.coeff_mk, Finset.sum_eq_single j]
-  · rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_true _ _ (eq_true rfl)]
+  · rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow,
+      ite_eq_left_of_eq_true _ _ (eq_true rfl)]
   · intro i _ hij
-    rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_false _ _
-      (eq_false fun h => hij (Nat.pow_right_injective hp h).symm), neg_zero]
+    rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_eq_right_of_eq_false _ _
+      (eq_false fun h => hij (Nat.pow_right_injective hp h).symm)]
   · exact fun hj => absurd (Finset.mem_range.2 (Nat.lt_succ_of_lt (Nat.lt_pow_self (n := j) hp))) hj
 
 /-- For `δ = a t`, the coefficient of `t^m` in `Λ = -∑_i δ^{p^i}` is `0` when `m` is not a power of `p`. -/
@@ -79,7 +80,8 @@ theorem coeff_artinSchreierCorrection_C_mul_X_of_ne (a : R) {m : ℕ} (hm : ∀ 
     PowerSeries.coeff m (artinSchreierCorrection p (C a * X)) = 0 := by
   rw [artinSchreierCorrection, PowerSeries.coeff_mk, neg_eq_zero]
   refine Finset.sum_eq_zero fun i _ => ?_
-  rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_false _ _ (eq_false (hm i))]
+  rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow,
+    ite_eq_right_of_eq_false _ _ (eq_false (hm i))]
 
 end Correction
 
@@ -98,15 +100,15 @@ theorem coeff_artinSchreierExtend_root (hθh : θ.toRingHom h = C h + C c * X) (
     (θ.artinSchreierExtend p h).coeff (p ^ j) z = -ι c ^ p ^ j := by
   rw [coeff_apply, artinSchreierExtend_root, hθh, add_sub_cancel_left, map_mul, PowerSeries.map_C,
     PowerSeries.map_X, map_add, PowerSeries.coeff_C,
-    ite_cond_eq_false _ _ (eq_false (pow_ne_zero j hp.out.ne_zero)), zero_add,
+    ite_eq_right_of_eq_false _ _ (eq_false (pow_ne_zero j hp.out.ne_zero)), zero_add,
     coeff_artinSchreierCorrection_C_mul_X hp.out.one_lt]
 
 /-- If `θ(h) = h + c t`, then `Θ_m(z) = 0` when `m ≥ 1` is not a power of `p`. -/
 theorem coeff_artinSchreierExtend_root_of_ne (hθh : θ.toRingHom h = C h + C c * X) {m : ℕ}
     (hm0 : m ≠ 0) (hm : ∀ j, m ≠ p ^ j) : (θ.artinSchreierExtend p h).coeff m z = 0 := by
   rw [coeff_apply, artinSchreierExtend_root, hθh, add_sub_cancel_left, map_mul, PowerSeries.map_C,
-    PowerSeries.map_X, map_add, PowerSeries.coeff_C, ite_cond_eq_false _ _ (eq_false hm0), zero_add,
-    coeff_artinSchreierCorrection_C_mul_X_of_ne _ hm]
+    PowerSeries.map_X, map_add, PowerSeries.coeff_C, ite_eq_right_of_eq_false _ _ (eq_false hm0),
+    zero_add, coeff_artinSchreierCorrection_C_mul_X_of_ne _ hm]
 
 /-- If `θ(h) = h + c t` with `c ≠ 0` and `w` extends `v`, then the extension `Θ` of `θ` to `L` has radius `r(Θ) ≤ 1/|c|`: the condition `|Θ_{p^j}(z)| Λ^{p^j} ≤ |z|` fails for large `j` when `|c| Λ > 1`. -/
 theorem radius_artinSchreierExtend_le (hw : ∀ g, w (ι g) = v g)
