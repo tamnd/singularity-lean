@@ -33,7 +33,7 @@ The proofs are the book's. The value group of `K` lies in the group `G = ∑_m (
 * `Singularity.CorankOne.radius_artinSchreierExtend_asElement`: Example 18.5.3, `r(Θ) ≤ |x|^{p + 1} < |x| = r(θ)`.
 -/
 
-open PowerSeries NNReal ENNReal HahnSeries
+open PowerSeries NNReal ENNReal
 
 noncomputable section
 
@@ -66,19 +66,20 @@ variable {R : Type*} [CommRing R] {p : ℕ}
 
 /-- For `δ = a t`, the coefficient of `t^{p^j}` in `Λ = -∑_i δ^{p^i}` is `-a^{p^j}`. -/
 theorem coeff_artinSchreierCorrection_C_mul_X (hp : 1 < p) (a : R) (j : ℕ) :
-    coeff (p ^ j) (artinSchreierCorrection p (C a * X)) = -a ^ p ^ j := by
-  rw [artinSchreierCorrection, coeff_mk, Finset.sum_eq_single j]
-  · rw [mul_pow, ← map_pow, coeff_C_mul_X_pow, if_pos rfl]
+    PowerSeries.coeff (p ^ j) (artinSchreierCorrection p (C a * X)) = -a ^ p ^ j := by
+  rw [artinSchreierCorrection, PowerSeries.coeff_mk, Finset.sum_eq_single j]
+  · rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_true _ _ (eq_true rfl)]
   · intro i _ hij
-    rw [mul_pow, ← map_pow, coeff_C_mul_X_pow, if_neg fun h => hij (Nat.pow_right_injective hp h).symm]
+    rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_false _ _
+      (eq_false fun h => hij (Nat.pow_right_injective hp h).symm), neg_zero]
   · exact fun hj => absurd (Finset.mem_range.2 (Nat.lt_succ_of_lt (Nat.lt_pow_self (n := j) hp))) hj
 
 /-- For `δ = a t`, the coefficient of `t^m` in `Λ = -∑_i δ^{p^i}` is `0` when `m` is not a power of `p`. -/
 theorem coeff_artinSchreierCorrection_C_mul_X_of_ne (a : R) {m : ℕ} (hm : ∀ j, m ≠ p ^ j) :
-    coeff m (artinSchreierCorrection p (C a * X)) = 0 := by
-  rw [artinSchreierCorrection, coeff_mk, neg_eq_zero]
+    PowerSeries.coeff m (artinSchreierCorrection p (C a * X)) = 0 := by
+  rw [artinSchreierCorrection, PowerSeries.coeff_mk, neg_eq_zero]
   refine Finset.sum_eq_zero fun i _ => ?_
-  rw [mul_pow, ← map_pow, coeff_C_mul_X_pow, if_neg (hm i)]
+  rw [mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow, ite_cond_eq_false _ _ (eq_false (hm i))]
 
 end Correction
 
@@ -96,14 +97,15 @@ variable [Fact (Irreducible (artinSchreierPoly p h))] {v : Valuation K ℝ≥0}
 theorem coeff_artinSchreierExtend_root (hθh : θ.toRingHom h = C h + C c * X) (j : ℕ) :
     (θ.artinSchreierExtend p h).coeff (p ^ j) z = -ι c ^ p ^ j := by
   rw [coeff_apply, artinSchreierExtend_root, hθh, add_sub_cancel_left, map_mul, PowerSeries.map_C,
-    PowerSeries.map_X, map_add, coeff_C, if_neg (pow_ne_zero j hp.out.ne_zero), zero_add,
+    PowerSeries.map_X, map_add, PowerSeries.coeff_C,
+    ite_cond_eq_false _ _ (eq_false (pow_ne_zero j hp.out.ne_zero)), zero_add,
     coeff_artinSchreierCorrection_C_mul_X hp.out.one_lt]
 
 /-- If `θ(h) = h + c t`, then `Θ_m(z) = 0` when `m ≥ 1` is not a power of `p`. -/
 theorem coeff_artinSchreierExtend_root_of_ne (hθh : θ.toRingHom h = C h + C c * X) {m : ℕ}
     (hm0 : m ≠ 0) (hm : ∀ j, m ≠ p ^ j) : (θ.artinSchreierExtend p h).coeff m z = 0 := by
   rw [coeff_apply, artinSchreierExtend_root, hθh, add_sub_cancel_left, map_mul, PowerSeries.map_C,
-    PowerSeries.map_X, map_add, coeff_C, if_neg hm0, zero_add,
+    PowerSeries.map_X, map_add, PowerSeries.coeff_C, ite_cond_eq_false _ _ (eq_false hm0), zero_add,
     coeff_artinSchreierCorrection_C_mul_X_of_ne _ hm]
 
 /-- If `θ(h) = h + c t` with `c ≠ 0` and `w` extends `v`, then the extension `Θ` of `θ` to `L` has radius `r(Θ) ≤ 1/|c|`: the condition `|Θ_{p^j}(z)| Λ^{p^j} ≤ |z|` fails for large `j` when `|c| Λ > 1`. -/
@@ -118,6 +120,8 @@ end Lift
 end HasseSchmidtMap
 
 namespace CorankOne
+
+open HahnSeries Charts
 
 section Drop
 
@@ -136,12 +140,15 @@ variable {k}
 /-- The translation along `y` sends `h = y / x^{p + 1}` to `h + x^{-(p + 1)} t`. -/
 theorem translate_asElement (p : ℕ) :
     RatFuncTranslation.translate (asElement k p) =
-      C (asElement k p) + C (invXPow k (p + 1)) * X := by
+      PowerSeries.C (asElement k p) + PowerSeries.C (invXPow k (p + 1)) * PowerSeries.X := by
   have hconst (a : RatFunc k) : RatFuncTranslation.translate
-      (algebraMap (RatFunc k) (RatFunc (RatFunc k)) a) = C (algebraMap _ _ a) := by
+      (algebraMap (RatFunc k) (RatFunc (RatFunc k)) a) =
+        PowerSeries.C (algebraMap (RatFunc k) (RatFunc (RatFunc k)) a) := by
     rw [RatFunc.algebraMap_eq_C, ← RatFunc.algebraMap_C, RatFuncTranslation.translate_algebraMap_C]
-  rw [asElement, map_mul, ← RatFunc.algebraMap_X, RatFuncTranslation.translate_algebraMap_X,
-    invXPow, hconst, map_mul]
+  have hX : RatFuncTranslation.translate (RatFunc.X : RatFunc (RatFunc k)) =
+      PowerSeries.C RatFunc.X + PowerSeries.X := by
+    rw [← RatFunc.algebraMap_X, RatFuncTranslation.translate_algebraMap_X]
+  rw [asElement, invXPow, map_mul, hconst, hX, map_mul]
   ring
 
 variable {κ : Type*} [Field κ] [Algebra k κ] {ℓ : ℕ → ℕ} (hℓ : StrictMono ℓ)
@@ -164,8 +171,8 @@ theorem ev_asElement_mul (p : ℕ) :
     RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
       (fun _ hP => eval₂_ne_zero hℓ hprime hP) (asElement k p) * single ((p + 1 : ℕ) : ℝ) 1 =
       tail κ (expo_strictMono hℓ hprime) 0 := by
-  rw [asElement, map_mul, ev_X, ev_invXPow, mul_assoc,
-    inv_mul_cancel₀ (single_ne_zero one_ne_zero), mul_one]
+  rw [asElement, map_mul, ev_X hℓ hprime, ev_invXPow hℓ hprime, mul_assoc,
+    inv_mul_cancel₀ (single_ne_zero (one_ne_zero : (1 : κ) ≠ 0)), mul_one]
 
 /-- `h ≠ 0` in `Ω`, of order `v(h) = q_0 - p - 1 = -p - 1/ℓ_0`. -/
 theorem order_ev_asElement (p : ℕ) :
@@ -173,15 +180,18 @@ theorem order_ev_asElement (p : ℕ) :
       (fun _ hP => eval₂_ne_zero hℓ hprime hP) (asElement k p) ≠ 0 ∧
     (RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
       (fun _ hP => eval₂_ne_zero hℓ hprime hP) (asElement k p)).order = expo ℓ 0 - (p + 1) := by
-  have hmul := ev_asElement_mul hℓ hprime p
-  have h0 := left_ne_zero_of_mul (hmul ▸ tail_ne_zero (expo_strictMono hℓ hprime) 0)
+  have hmul := ev_asElement_mul (k := k) (κ := κ) hℓ hprime p
+  have h1 : (1 : κ) ≠ 0 := one_ne_zero
+  have h0 : RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
+      (fun _ hP => eval₂_ne_zero hℓ hprime hP) (asElement k p) ≠ 0 := fun h =>
+    tail_ne_zero (κ := κ) (expo_strictMono hℓ hprime) 0 (by rw [← hmul, h, zero_mul])
   refine ⟨h0, ?_⟩
   have := congrArg HahnSeries.order hmul
-  rw [CorankOne.order_mul_eq_add h0 (single_ne_zero one_ne_zero), order_single one_ne_zero,
-    order_tail] at this
+  rw [CorankOne.order_mul_eq_add h0 (single_ne_zero h1), order_single h1, order_tail] at this
   push_cast at this
   linarith
 
+include hprime in
 /-- If `p` divides no `ℓ_m`, every element of `G = ∑_m (1/ℓ_m) ℤ` is `n/d` with `p ∤ d`. -/
 theorem exists_mul_eq_int_of_mem_valueGroup {p : ℕ} (hp : p.Prime) (hℓp : ∀ m, ¬ p ∣ ℓ m)
     {γ : ℝ} (hγ : γ ∈ valueGroup ℓ) : ∃ d : ℕ, ¬ p ∣ d ∧ ∃ n : ℤ, γ * d = n := by
@@ -215,21 +225,21 @@ theorem valuation_asElement_ne_pow :
       (tail κ (expo_strictMono hℓ hprime) 0) (fun _ hP => eval₂_ne_zero hℓ hprime hP))
       (asElement k p) ≠ absVal.comap (RatFuncTranslation.ev (embed (k := k) κ)
       (tail κ (expo_strictMono hℓ hprime) 0) (fun _ hP => eval₂_ne_zero hℓ hprime hP)) c ^ p := by
+  obtain ⟨h0, hord⟩ := order_ev_asElement (k := k) (κ := κ) hℓ hprime p
   set E := RatFuncTranslation.ev (embed (k := k) κ) (tail κ (expo_strictMono hℓ hprime) 0)
     (fun _ hP => eval₂_ne_zero hℓ hprime hP) with hE
-  obtain ⟨h0, hord⟩ := order_ev_asElement (κ := κ) hℓ hprime p
-  rw [← hE] at h0 hord
   have hℓp (m : ℕ) : ¬ p ∣ ℓ m := fun h => hchar m ((CharP.cast_eq_zero_iff k p (ℓ m)).2 h)
   have hl : (ℓ 0 : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (hprime 0).ne_zero
   refine ⟨?_, fun c hc => ?_⟩
-  · rw [Valuation.comap_apply, ← absVal.map_one, ← not_le, absVal_le_iff, not_le, orderTop_one,
-      ← order_eq_orderTop_of_ne_zero h0, hord, ← WithTop.coe_zero, WithTop.coe_lt_coe]
-    linarith [expo_lt_one hprime 0]
-  rw [Valuation.comap_apply, Valuation.comap_apply, ← map_pow, ← map_pow, absVal_eq_iff] at hc
+  · rw [Valuation.comap_apply, ← not_le, ← (absVal (κ := κ)).map_one, absVal_le_iff, not_le,
+      orderTop_one, ← order_eq_orderTop_of_ne_zero h0, hord, ← WithTop.coe_zero,
+      WithTop.coe_lt_coe]
+    linarith [expo_lt_one hprime 0, (Nat.cast_nonneg p : (0 : ℝ) ≤ p)]
+  rw [Valuation.comap_apply, Valuation.comap_apply, ← map_pow, absVal_eq_iff] at hc
   rcases eq_or_ne c 0 with rfl | hc0
-  · rw [zero_pow hp.out.ne_zero, map_zero, orderTop_zero, ← order_eq_orderTop_of_ne_zero h0] at hc
+  · rw [map_zero, zero_pow hp.out.ne_zero, orderTop_zero, ← order_eq_orderTop_of_ne_zero h0] at hc
     exact WithTop.coe_ne_top hc
-  have hEc : E c ≠ 0 := (map_ne_zero E).2 hc0
+  have hEc : E c ≠ 0 := (_root_.map_ne_zero E).2 hc0
   have hpow (n : ℕ) : (E c ^ n).order = n * (E c).order := by
     induction n with
     | zero => simp
@@ -237,20 +247,20 @@ theorem valuation_asElement_ne_pow :
       rw [pow_succ, CorankOne.order_mul_eq_add (pow_ne_zero n hEc) hEc, ih]
       push_cast
       ring
-  rw [map_pow, ← order_eq_orderTop_of_ne_zero h0,
-    ← order_eq_orderTop_of_ne_zero (pow_ne_zero p hEc), WithTop.coe_inj, hpow, hord, expo] at hc
-  obtain ⟨d, hd, n, hn⟩ := exists_mul_eq_int_of_mem_valueGroup hprime hp.out hℓp
-    (order_ev_mem hℓ hprime hc0)
-  rw [← hE] at hn
+  rw [← order_eq_orderTop_of_ne_zero h0, ← order_eq_orderTop_of_ne_zero (pow_ne_zero p hEc),
+    WithTop.coe_inj, hpow, hord, expo] at hc
+  obtain ⟨d, hd, n, hn⟩ : ∃ d : ℕ, ¬ p ∣ d ∧ ∃ n : ℤ, (E c).order * d = n :=
+    exists_mul_eq_int_of_mem_valueGroup hprime hp.out hℓp (order_ev_mem hℓ hprime hc0)
   have hLL : (ℓ 0 : ℝ) * (ℓ 0 : ℝ)⁻¹ = 1 := mul_inv_cancel₀ hl
   have key : ((d : ℤ) : ℝ) = (((p : ℤ) * (-(ℓ 0 * d + ℓ 0 * n)) : ℤ) : ℝ) := by
     push_cast
     linear_combination (-((ℓ 0 : ℝ) * d)) * hc - ((p : ℝ) * ℓ 0) * hn - (d : ℝ) * hLL
   exact hd (Int.natCast_dvd_natCast.1 ⟨_, Int.cast_injective key⟩)
 
+include hℓ hprime in
 /-- **Example 18.5.3**, the degree: `Z^p - Z - h` is irreducible over `K`, so `[L : K] = p`. A root `c ∈ K` would have `v(c^p - c) = v(h)`, which `valuation_asElement_ne_pow` rules out. -/
 theorem irreducible_asElement : Irreducible (artinSchreierPoly p (asElement k p)) := by
-  obtain ⟨h1, hpow⟩ := valuation_asElement_ne_pow (κ := κ) hℓ hprime hchar
+  obtain ⟨h1, hpow⟩ := valuation_asElement_ne_pow (k := k) (κ := k) hℓ hprime hchar
   refine artinSchreierPoly_irreducible p fun c hc => ?_
   exact valuation_ne_valuation_pow_sub_self _ hp.out.two_le h1 hpow c
     (by rw [sub_eq_zero.1 hc])
@@ -265,7 +275,7 @@ theorem valuation_root_asElement
     w (AdjoinRoot.root _) ^ p = absVal.comap (RatFuncTranslation.ev (embed (k := k) κ)
       (tail κ (expo_strictMono hℓ hprime) 0) (fun _ hP => eval₂_ne_zero hℓ hprime hP))
       (asElement k p) ∧ 1 < w (AdjoinRoot.root _) := by
-  obtain ⟨h1, hpow⟩ := valuation_asElement_ne_pow (κ := κ) hℓ hprime hchar
+  obtain ⟨h1, hpow⟩ := valuation_asElement_ne_pow (k := k) (κ := κ) hℓ hprime hchar
   have hz := (HasseSchmidtMap.orthogonal_of_one_lt hw h1 hpow).2
   refine ⟨hz, not_le.1 fun hle => ?_⟩
   rw [← hz] at h1
@@ -284,10 +294,12 @@ theorem radius_artinSchreierExtend_asElement [IsAlgClosed κ]
   refine ⟨?_, ?_⟩
   · have hc : invXPow k (p + 1) ≠ 0 :=
       (map_ne_zero _).2 (inv_ne_zero (pow_ne_zero _ RatFunc.X_ne_zero))
-    have := HasseSchmidtMap.radius_artinSchreierExtend_le hw (translate_asElement p) hc
-    rwa [Valuation.comap_apply, ev_invXPow, map_inv₀, inv_inv] at this
-  · rw [translation_radius hℓ hprime hchar, ENNReal.coe_lt_coe, ← not_le, absVal_le_iff,
-      orderTop_single one_ne_zero, orderTop_single one_ne_zero, WithTop.coe_le_coe, not_le]
+    have := HasseSchmidtMap.radius_artinSchreierExtend_le (θ := RatFuncTranslation.translation)
+      hw (translate_asElement p) hc
+    rwa [Valuation.comap_apply, ev_invXPow hℓ hprime, map_inv₀, inv_inv] at this
+  · have h1 : (1 : κ) ≠ 0 := one_ne_zero
+    rw [translation_radius hℓ hprime hchar, ENNReal.coe_lt_coe, ← not_le, absVal_le_iff,
+      orderTop_single h1, orderTop_single h1, WithTop.coe_le_coe, not_le]
     have : (0 : ℝ) < p := Nat.cast_pos.2 hp.out.pos
     push_cast
     linarith
