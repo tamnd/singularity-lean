@@ -147,6 +147,7 @@ import Singularity.Charts.MonomialChart
 import Singularity.Charts.Regularity
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
+import Singularity.Charts.Henselization
 import Singularity.Charts.GenericFlow
 import Singularity.Charts.ToricRefinement
 import Singularity.Charts.Ascent
