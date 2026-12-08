@@ -22,7 +22,8 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 * `Singularity.isPBasis_union`: a finite `p`-basis of `k` that stays `p`-independent in `K`, together with a finite `p`-basis of `K` over `k`, is a `p`-basis of `K`.
 * `Singularity.isPBasis_union_of_algebraicIndependent`, `Singularity.pDegree_eq_card_add`: Theorem 3.2.4(a).
 * `Singularity.pDegree_eq_card_add_of_isTranscendenceBasis`: Theorem 3.2.4(c), with a transcendence basis indexed by a finite type.
-* `Singularity.pDegree_eq_trdeg_add`: Theorem 3.2.4(c), `pdeg L = trdeg_k L + pdeg k` for `L / k` essentially of finite type. That `L` is F-finite is `Singularity.isFFiniteField_of_essFiniteType` in `Singularity/AllFields/FUExamples.lean`.
+* `Singularity.pDegree_eq_trdeg_add`: Theorem 3.2.4(c), `pdeg L = trdeg_k L + pdeg k` for `L / k` essentially of finite type.
+* `Singularity.isFFiniteField_of_essFiniteType`: Theorem 3.2.4(c), a finitely generated extension of an F-finite field is F-finite.
 * `Singularity.finrank_frobenius_fieldRange_eq_pow`: `[K : K^p] = p ^ pdeg K` for an F-finite field `K` (Theorem 3.2.3(c)).
 * `Singularity.pDegree_eq_of_isAbsolutePBasis`: a finite family that is an absolute `p`-basis has `pdeg K` members.
 * `Singularity.finrank_frobenius_fieldRange_eq_pow_trdeg_add`, `Singularity.finrank_frobenius_fieldRange_eq_pow_add`: the rank count of Theorem 3.2.4(c), `[K : K^p] = p ^ (d + s)` for `d = trdeg_k K` and `s = pdeg k`.
@@ -206,6 +207,13 @@ theorem pDegree_eq_card_add_of_isTranscendenceBasis [Fact p.Prime] [CharP k p] [
     have hx : x ∈ IntermediateField.adjoin k (Set.range t') := htop ▸ IntermediateField.mem_top
     exact isSeparable_algebraMap (⟨x, hx⟩ : IntermediateField.adjoin k (Set.range t'))⟩
   exact pDegree_eq_card_add hk ht'
+
+/-- A finitely generated extension `L` of an F-finite field `k` is F-finite (Theorem 3.2.4(c)): `pdeg L = |t| + pdeg k` is finite for a finite transcendence basis `t`. -/
+theorem isFFiniteField_of_essFiniteType [Fact p.Prime] [CharP k p] [CharP L p]
+    [Algebra.EssFiniteType k L] (hk : IsFFiniteField k p) : IsFFiniteField L p := by
+  obtain ⟨t, ht⟩ := exists_finset_isTranscendenceBasis k L
+  rw [← pDegree_lt_top_iff, pDegree_eq_card_add_of_isTranscendenceBasis hk ht]
+  exact WithTop.add_lt_top.2 ⟨ENat.natCast_lt_top _, pDegree_lt_top_iff.2 hk⟩
 
 end FinitelyGenerated
 

@@ -13,7 +13,6 @@ Proposition 23.2.7 of Volume 10 of the handbook: every F-finite field, every alg
 ## Main results
 
 * `isFFiniteField_of_isAlgebraic`: an algebraic extension of an F-finite field is F-finite. This is the part of Theorem 3.2.4(e) that the proof of the book uses.
-* `isFFiniteField_of_essFiniteType`: a finitely generated extension of an F-finite field is F-finite, from Theorem 3.2.4(c).
 * `isFU_of_fFinite`: Proposition 23.2.7(1).
 * `isFU_of_algebraic`: Proposition 23.2.7(2).
 * `isFU_of_separablyGenerated`: Proposition 23.2.7(3).
@@ -80,13 +79,6 @@ theorem isFU_of_fFinite (hK : IsFFiniteField K p) : IsFU p K :=
 theorem isFU_of_algebraic {F : Type u} [Field F] [CharP F p] [Algebra F K]
     [Algebra.IsAlgebraic F K] (hF : IsFFiniteField F p) : IsFU p K :=
   isFU_of_fFinite (isFFiniteField_of_isAlgebraic hF)
-
-/-- A finitely generated extension `K` of an F-finite field `F` is F-finite (Theorem 3.2.4(c)). -/
-theorem isFFiniteField_of_essFiniteType {F : Type u} [Field F] [CharP F p] [Algebra F K]
-    [Algebra.EssFiniteType F K] (hF : IsFFiniteField F p) : IsFFiniteField K p := by
-  obtain ⟨t, ht⟩ := exists_finset_isTranscendenceBasis F K
-  rw [← pDegree_lt_top_iff, pDegree_eq_card_add_of_isTranscendenceBasis hF ht]
-  exact WithTop.add_lt_top.2 ⟨ENat.natCast_lt_top _, pDegree_lt_top_iff.2 hF⟩
 
 /-- **Separably generated extensions of F-finite fields are in class (FU)** (Proposition 23.2.7(3)). Let `F` be F-finite and let `T ⊆ K` be algebraically independent over `F`, of any cardinality, with `K / F(T)` separable algebraic. Then `K` is in class (FU). -/
 theorem isFU_of_separablyGenerated {F : Type u} [Field F] [CharP F p] [Algebra F K] {T : Set K}

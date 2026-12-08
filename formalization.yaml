@@ -56798,6 +56798,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(c) of the handbook: for k F-finite and L/k finitely generated with a finite transcendence basis t, pdeg L = |t| + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isFFiniteField_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 3.2.4(c) of the handbook, used for Proposition 23.2.7(3): a finitely generated extension of an F-finite field is F-finite.'
     - name: Singularity.pDegree_eq_trdeg_add
       kind: theorem
       status: proved
@@ -56982,10 +56986,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.7(2) of the handbook (map node SG0V10230B): every algebraic extension of an F-finite field is in class (FU).'
-    - name: Singularity.isFFiniteField_of_essFiniteType
-      kind: theorem
-      status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 3.2.4(c) of the handbook, used for Proposition 23.2.7(3): a finitely generated extension of an F-finite field is F-finite.'
     - name: Singularity.isFU_of_separablyGenerated
       kind: theorem
       status: proved
