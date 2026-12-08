@@ -62436,6 +62436,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.4 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega of corank 0 has bounded derivations, from Theorem 17.2.3 and Lemma 14.2.2 (IsTerminalPair.corank_pos).'
+    - name: Singularity.Monomialization.hasBoundedDerivations_iff_exists_isThickValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.1.7 of the handbook over a perfect field of characteristic p: a function field in Omega has bounded derivations if and only if its valuation is thick for some finite p-basis, from Theorem 16.4.2, (i) is equivalent to (vi) (isThick_iff_isThickValuation), and a separating transcendence basis, which is a finite p-basis (isPBasis_of_algebraicIndependent).'
+    - name: Singularity.Monomialization.exists_isThickValuation_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.4 of the handbook, the thickness half, in one big field over a perfect field of characteristic p, with Omega algebraically closed: the valuation of a function field in Omega of corank 0 is thick for some finite p-basis, from hasBoundedDerivations_of_corank_eq_zero and Proposition 17.1.7.'
     - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin
       kind: lemma
       status: proved
