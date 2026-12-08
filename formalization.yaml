@@ -59786,6 +59786,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the freeness theorem of Kunz: for an F-finite regular local ring of characteristic p, a regular system of parameters together with lifts of a p-basis of the residue field is a p-basis of the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.frobeniusBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the basis in Theorem 3.4.4 of the handbook: for a p-basis x of a reduced ring R of characteristic p, the monomials x^c with exponents below p are a basis of F_* R over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.prod_algebraMap_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the image under a ring map of a monomial in a family is the monomial in the images, used for Theorem 3.4.4 of the handbook. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.isAbsolutePBasis_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 3 of the proof of Theorem 3.4.4 of the handbook, localizing at the zero ideal: a p-basis of a domain R maps to a p-basis of its fraction field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.finrank_frobenius_fieldRange_eq_pow_card
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the degree in Theorem 3.4.4 of the handbook: for a p-basis x indexed by a finite type of a domain R with fraction field K, [K : K^p] is p to the number of members of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.kaehlerBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Theorem 3.4.4 of the handbook: for a p-basis x of a ring R of characteristic p, the differentials dx_i are a basis of the absolute differentials of R. The proof uses the derivations of the p-basis in place of [Mat, Theorem 25.2]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.kaehlerBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the basis vectors of the basis of the differentials in Theorem 3.4.4 of the handbook are the dx_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.flat_frobeniusPushforward_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, flatness: the Frobenius of an F-finite regular local ring of characteristic p is flat, since F_* R is free on the monomials. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_frobenius_fieldRange_eq_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the degree: for an F-finite regular local ring R of dimension N whose residue field has a p-basis of e elements, the fraction field K has [K : K^p] = p^(N + e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_kaehlerBasis_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the differentials: for an F-finite regular local ring R, the module of absolute differentials of R is free with basis du_1, ..., du_N and the differentials of the lifts of a p-basis of the residue field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: known
