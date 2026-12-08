@@ -56,7 +56,7 @@ A field `k` with `CharP k p` has `p = 0` or `p` prime (`CharP.char_is_prime_or_z
 ## The scope of the result
 
 * The statements are about one class of valuations: rank 1, residue field `k`, rational rank `r`, and `dim_{F_p} Γ/pΓ ≥ r`. Local uniformization of all valuations in characteristic `p` in dimension 4 or more is not proved here. The wild case `dim_{F_p} Γ/pΓ < r` is Target T3 (`Singularity.LocalUniformizationWildCorankOne`). This file does not prove it. `Singularity.T3Main.localUniformizationWildCorankOne_holds` proves it in Lean for each `p` and `r` (Volume 9, Theorem 7.14.1 of the handbook).
-* The case `p = 0` is not in this file. It is in `Singularity/Valuation/T2CharZero.lean`, which proves `T2Hypotheses 0 r` and the statements for `p = 0` and for each `p`. The proof for `p = 0` uses `localUniformizationTameCorankOne_of_propertyMTameCorankOne` and does not use Target T1.
+* The case `p = 0` is not in this file. It is in `Archive/Singularity/Valuation/T2CharZero.lean`, which proves `T2Hypotheses 0 r` and the statements for `p = 0` and for each `p`. The proof for `p = 0` uses `localUniformizationTameCorankOne_of_propertyMTameCorankOne` and does not use Target T1.
 * `#print axioms` of the main theorems shows only `propext`, `Classical.choice` and `Quot.sound`. The result has not yet been checked by a reader outside the project.
 
 ## References

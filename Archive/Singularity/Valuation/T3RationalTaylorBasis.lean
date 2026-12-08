@@ -34,7 +34,7 @@ For the linearity, the Taylor map `T` is a ring homomorphism, so `T (b ^ (p ^ r)
 
 ## The scope
 
-* Lemma 7.4.3, part 2 (the truncated maps `T_r`), is not proved. The file `Singularity/Valuation/T3RationalTaylor.lean` builds `T` with no truncation and proves its uniqueness (`eq_taylor`).
+* Lemma 7.4.3, part 2 (the truncated maps `T_r`), is not proved. The file `Archive/Singularity/Valuation/T3RationalTaylor.lean` builds `T` with no truncation and proves its uniqueness (`eq_taylor`).
 * Local uniformization in characteristic `p` in transcendence degree 4 or more is open. This file does not prove it, and it does not prove a part of a proof of it.
 
 ## References

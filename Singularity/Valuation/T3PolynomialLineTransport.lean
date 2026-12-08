@@ -42,7 +42,7 @@ For the set `𝒜`, an isomorphism `σ` of valued fields over `k` maps a rationa
 
 ## The scope of the result
 
-* The handbook takes the ring `A = k[[ζ]]` in Corollary A7.6, parts 3 and 4. This file proves part 4 for the ring `k[ζ] = Algebra.adjoin k (Set.range ζ)`, the ring that `Singularity.T3MinorDerivation.minorDerivation_map_adjoin` uses for part 3. The embedding of `k[[ζ]]` (Lemma 6.12.3) and the equality `ψ(k[[ζ]]) = k[[ψ ∘ ζ]]` are in `Singularity/Valuation/T3PowerSeriesEmbedding.lean`. Parts 3 and 4 for `k[[ζ]]` are in `Singularity/Valuation/T3PowerSeriesLine.lean`.
+* The handbook takes the ring `A = k[[ζ]]` in Corollary A7.6, parts 3 and 4. This file proves part 4 for the ring `k[ζ] = Algebra.adjoin k (Set.range ζ)`, the ring that `Singularity.T3MinorDerivation.minorDerivation_map_adjoin` uses for part 3. The embedding of `k[[ζ]]` (Lemma 6.12.3) and the equality `ψ(k[[ζ]]) = k[[ψ ∘ ζ]]` are in `Archive/Singularity/Valuation/T3PowerSeriesEmbedding.lean`. Parts 3 and 4 for `k[[ζ]]` are in `Archive/Singularity/Valuation/T3PowerSeriesLine.lean`.
 * The equivalence (i) ⇔ (ii) of Corollary A7.7 is about the ideal `J` of A1, which is not in Lean. This file proves the three claims of A7.7 after the equivalence: the closure, the rationality (`T3PolynomialLine.isRationalCompleteField_map_iff`) and the set `𝒜`.
 * The results use no quoted literature and no named hypothesis. `#print axioms` of the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 

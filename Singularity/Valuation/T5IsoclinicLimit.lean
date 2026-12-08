@@ -30,7 +30,7 @@ All fields are intermediate fields of an algebraically closed field `Ω` of char
 
 * The handbook asks `ν(a n i) ≥ β` for a real `β > 0`. The file asks `w (a n i) ≤ b` for a value `b < 1` of `W`. With a real weight `ev` of `T5Data.IsRealValued` this is `ev (w (a n i)) ≥ ev b` with `ev b > 0`.
 * The handbook states the closure of `K₀` as `dist(s 0, K₀) = ∞`. The file states it as `¬ HasFiniteDistance W K₀ (s 0)`. This is the negation of `Singularity.HasFiniteDistance`, the form of a finite distance `λ < ∞` in the project. It says that for each `y ≠ 0` there is `c ∈ K₀` with `w (s 0 - c) < w y`.
-* The handbook proves part 4 with Theorem 9.13.1, parts 1 to 3. That theorem is in Lean for a normed field (`Singularity/Valuation/T5AdditiveTower.lean`). The file does not build the norm. It repeats the short proof of parts 2 and 3 in valuation form, with the value `1` of all `s n` from part 4, first claim, in place of part 1. The lemma `exists_pow_of_descent` is the valuation form of `T5AdditiveTower.exists_pow_of_descent`.
+* The handbook proves part 4 with Theorem 9.13.1, parts 1 to 3. That theorem is in Lean for a normed field (`Archive/Singularity/Valuation/T5AdditiveTower.lean`). The file does not build the norm. It repeats the short proof of parts 2 and 3 in valuation form, with the value `1` of all `s n` from part 4, first claim, in place of part 1. The lemma `exists_pow_of_descent` is the valuation form of `T5AdditiveTower.exists_pow_of_descent`.
 * The field `N(U)` of the handbook is the henselian field `L n` of the move, and `F^h` is the field that contains all `s n`.
 
 ## What is not proved
