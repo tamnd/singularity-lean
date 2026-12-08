@@ -15,7 +15,7 @@ This file proves Corollary 18.2.6(a) and (b) of Volume 10 and the equivalent for
 
 Both sides are ring maps `K → K[[X, Y]]` with constant term the identity that send `b ∈ B` to `b + X_b + Y_b`, so they agree by the uniqueness in Theorem 3.3.5(c) with `2|B|` variables.
 
-The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i = X (inr i)`. In one variable the coefficient of `s^m t^l` in `f(s + t)` is `C(m + l, l)` times the coefficient of `u^{m + l}` in `f(u)` (`Singularity.coeff_subst_inl_add_inr`). This gives the equivalence of Definition 18.2.2: a Hasse-Schmidt map `θ` satisfies `θ_m θ_l = C(m + l, l) θ_{m + l}` if and only if `θ^{(t)} ∘ θ^{(s)} = θ^{(s + t)}`. Corollary 18.2.6(b) follows by the uniqueness in Theorem 3.3.5(c) with two variables. The identity of Hasse derivatives in several variables, `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`, is not proved here.
+The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i = X (inr i)`. In one variable the coefficient of `s^m t^l` in `f(s + t)` is `C(m + l, l)` times the coefficient of `u^{m + l}` in `f(u)` (`Singularity.coeff_subst_inl_add_inr`). This gives the equivalence of Definition 18.2.2: a Hasse-Schmidt map `θ` satisfies `θ_m θ_l = C(m + l, l) θ_{m + l}` if and only if `θ^{(t)} ∘ θ^{(s)} = θ^{(s + t)}`. Corollary 18.2.6(b) follows by the uniqueness in Theorem 3.3.5(c) with two variables. In several variables the coefficient of `X^I Y^J` in `f(X + Y)` is `C(I + J, I)` times the coefficient of `X^{I + J}` in `f(X)` (`Singularity.coeff_subst_X_inl_add_X_inr`), and this gives the identity of Hasse derivatives `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`.
 
 ## Main definitions
 
@@ -25,6 +25,7 @@ The variables `X, Y` are indexed by `ι ⊕ ι`, with `X_i = X (inl i)` and `Y_i
 ## Main results
 
 * `Singularity.IsRingPBasis.taylor_comp`: Corollary 18.2.6(a), the exact group law of the Taylor map.
+* `Singularity.IsRingPBasis.coeff_taylor_coeff_taylor`: Corollary 18.2.6(a), the binomial form `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}`.
 * `Singularity.HasseSchmidtMap.isIterative_iff`: the equivalent form of Definition 18.2.2.
 * `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`: Corollary 18.2.6(b), a translation along a member of a finite `p`-basis that fixes its step is iterative.
 -/
@@ -210,6 +211,76 @@ theorem coeff_subst_inl_add_inr (f : MvPowerSeries Unit R) (m l : ℕ) :
     · exact absurd (by rw [Finsupp.unique_single d, h]) hd
     · rw [mul_zero]
 
+/-- The binomial theorem in `R[[X, Y]]`: `(X_s + Y_s)^n = ∑_m C(n, m) X_s^m Y_s^{n - m}`, with `X_s = X (inl s)` and `Y_s = X (inr s)`. -/
+theorem X_inl_add_X_inr_pow (s : σ) (n : ℕ) :
+    (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R) ^ n =
+      ∑ m ∈ Finset.range (n + 1), monomial
+        (Finsupp.single (Sum.inl s) m + Finsupp.single (Sum.inr s) (n - m)) (n.choose m : R) := by
+  rw [add_pow]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [X_pow_eq, X_pow_eq, monomial_mul_monomial, one_mul,
+    ← map_natCast (C (σ := σ ⊕ σ) (R := R)), ← monomial_zero_eq_C_apply, monomial_mul_monomial,
+    add_zero, one_mul]
+
+/-- The coefficient of `X^I Y^J` in `∏_s (X_s + Y_s)^{d_s}` is `∏_s C(d_s, I_s)` if `d = I + J`, and `0` otherwise. -/
+theorem coeff_prod_X_inl_add_X_inr_pow [Fintype σ] [DecidableEq σ] (d I J : σ →₀ ℕ) :
+    coeff ((sumSplit σ σ).symm (I, J))
+        (∏ s, (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R) ^ d s) =
+      if d = I + J then ∏ s, ((d s).choose (I s) : R) else 0 := by
+  have hn (n : σ ⊕ σ →₀ ℕ) : (sumSplit σ σ).symm (I, J) = n ↔
+      (∀ t, I t = n (Sum.inl t)) ∧ ∀ t, J t = n (Sum.inr t) := by
+    refine ⟨fun h => ?_, fun h => ?_⟩
+    · subst h
+      simp [sumSplit]
+    · ext (t | t) <;> simp [sumSplit, h.1, h.2]
+  have key : ∀ k ∈ Fintype.piFinset fun s => Finset.range (d s + 1),
+      (sumSplit σ σ).symm (I, J) = ∑ s, (Finsupp.single (Sum.inl s) (k s) +
+        Finsupp.single (Sum.inr s) (d s - k s)) ↔ k = ⇑I ∧ d = I + J := by
+    intro k hk
+    simp only [Fintype.mem_piFinset, Finset.mem_range, Nat.lt_succ_iff] at hk
+    rw [hn]
+    simp only [Finsupp.finsetSum_apply, Finsupp.add_apply, Finsupp.single_apply, Sum.inl.injEq,
+      Sum.inr.injEq, reduceCtorEq, ite_false, add_zero, zero_add, Finset.sum_ite_eq',
+      Finset.mem_univ, ite_true]
+    refine ⟨fun h => ⟨funext fun t => (h.1 t).symm, Finsupp.ext fun t => ?_⟩, fun h => ⟨fun t => ?_, fun t => ?_⟩⟩
+    · rw [Finsupp.add_apply, h.1 t, h.2 t]
+      have := hk t
+      omega
+    · rw [h.1]
+    · rw [h.2, h.1, Finsupp.add_apply]
+      omega
+  simp_rw [X_inl_add_X_inr_pow, Finset.prod_univ_sum, prod_monomial, map_sum, coeff_monomial]
+  have h : ∀ k ∈ Fintype.piFinset fun s => Finset.range (d s + 1),
+      (if (sumSplit σ σ).symm (I, J) = ∑ s, (Finsupp.single (Sum.inl s) (k s) +
+        Finsupp.single (Sum.inr s) (d s - k s)) then ∏ s, ((d s).choose (k s) : R) else 0) =
+      if k = ⇑I ∧ d = I + J then ∏ s, ((d s).choose (I s) : R) else 0 := by
+    intro k hk
+    simp only [key k hk]
+    split_ifs with hk'
+    · rw [hk'.1]
+    all_goals rfl
+  rw [Finset.sum_congr rfl h]
+  by_cases hd : d = I + J
+  · subst hd
+    simp [Fintype.mem_piFinset]
+  · simp [hd]
+
+/-- The coefficient of `X^I Y^J` in `f(X + Y)` is `C(I + J, I)` times the coefficient of `X^{I + J}` in `f(X)`, where `C(I + J, I) = ∏_s C(I_s + J_s, I_s)`. The variables are `X_s = X (inl s)` and `Y_s = X (inr s)`. -/
+theorem coeff_subst_X_inl_add_X_inr [Fintype σ] (f : MvPowerSeries σ R) (I J : σ →₀ ℕ) :
+    coeff ((sumSplit σ σ).symm (I, J))
+        (subst (fun s => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) f) =
+      (∏ s, ((I s + J s).choose (I s) : R)) * coeff (I + J) f := by
+  classical
+  have ha : HasSubst (fun s => (X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (σ ⊕ σ) R)) :=
+    hasSubst_of_constantCoeff_zero fun s => by simp
+  rw [coeff_subst ha, finsum_eq_single _ (I + J)]
+  · rw [Finsupp.prod_fintype _ _ fun _ => pow_zero _, coeff_prod_X_inl_add_X_inr_pow, smul_eq_mul,
+      mul_comm]
+    simp
+  · intro d hd
+    rw [Finsupp.prod_fintype _ _ fun _ => pow_zero _, coeff_prod_X_inl_add_X_inr_pow, smul_eq_mul]
+    simp [hd]
+
 end Subst
 
 namespace HasseSchmidtMap
@@ -269,6 +340,13 @@ theorem IsRingPBasis.taylor_comp (hx : IsRingPBasis p x) (g : K) :
         hx.taylor_coord, subst_add ha, subst_C, subst_X ha, add_assoc]⟩
   have h := congrArg (fun φ : K →+* MvPowerSeries (ι ⊕ ι) K => φ g) (h1.trans h2.symm)
   simpa using h
+
+/-- **Corollary 18.2.6(a)**, the binomial form, which is Theorem 3.3.5(b): `D^{(J)} D^{(I)} = C(I + J, I) D^{(I + J)}` for all `I, J ∈ ℕ^B`, where `D^{(I)} g` is the coefficient of `X^I` in `T_B(g)` and `C(I + J, I) = ∏_b C(I_b + J_b, I_b)`. -/
+theorem IsRingPBasis.coeff_taylor_coeff_taylor (hx : IsRingPBasis p x) (g : K) (I J : ι →₀ ℕ) :
+    coeff J (hx.taylor (coeff I (hx.taylor g))) =
+      (∏ i, ((I i + J i).choose (I i) : K)) * coeff (I + J) (hx.taylor g) := by
+  have h := congrArg (coeff ((sumSplit ι ι).symm (I, J))) (hx.taylor_comp g)
+  rwa [coeff_extendCoeffwise, AddEquiv.apply_symm_apply, coeff_subst_X_inl_add_X_inr] at h
 
 /-- **Corollary 18.2.6(b).** Let `x` be a finite `p`-basis of `K`, `i₀` an index and `λ ∈ K`. The translation along `x i₀` with step `λ`, the Hasse-Schmidt map `θ` with `θ(x i₀) = x i₀ + λ t` and `θ(x j) = x j` for `j ≠ i₀`, is iterative if `θ(λ) = λ`. -/
 theorem HasseSchmidtMap.isIterative_of_isRingPBasis (hx : IsRingPBasis p x) (θ : HasseSchmidtMap K)

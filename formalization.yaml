@@ -355,6 +355,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. The coefficient of s^m t^l in f(s + t) is C(m + l, l) times the coefficient of u^(m + l) in f(u).'
+    - name: Singularity.X_inl_add_X_inr_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The binomial theorem in R[[X, Y]]: (X_s + Y_s)^n is the sum of C(n, m) X_s^m Y_s^(n - m).'
+    - name: Singularity.coeff_prod_X_inl_add_X_inr_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of X^I Y^J in the product of the (X_s + Y_s)^(d_s) is the product of the C(d_s, I_s) if d = I + J, and 0 otherwise.'
+    - name: Singularity.coeff_subst_X_inl_add_X_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of X^I Y^J in f(X + Y) is C(I + J, I) times the coefficient of X^(I + J) in f(X), with C(I + J, I) the product of the C(I_s + J_s, I_s).'
+    - name: Singularity.IsRingPBasis.coeff_taylor_coeff_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(a), the binomial form, Theorem 3.3.5(b): D^(J) D^(I) = C(I + J, I) D^(I + J) for the Hasse derivatives along a finite p-basis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.coeff_extendCoeffwise_apply
       kind: theorem
       status: proved
