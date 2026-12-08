@@ -27,6 +27,7 @@ The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` 
 * `exists_absVal_sub_lt_of_mem_henselizationIn`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, `l^h` lies in the closure of `l` in `Ω`.
 * `mem_henselizationIn_of_forall_absVal_sub_lt`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, an element of the closure of `l` separable over `l` lies in `l^h`.
 * `mem_henselizationIn_iff`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, `l^h` is the set of the elements of the closure of `l` that are separable over `l`.
+* `Singularity.Charts.henselization_eq_henselizationIn`: for `Ω` algebraically closed, the henselization of Definition 20.2.5 (a), `Singularity.Charts.henselization l`, is `henselizationIn l`.
 * `henselizationIn_mono`: Proposition 13.3.2, `F ⊆ F'` gives `F^h ⊆ F'^h`.
 * `distance_henselizationIn`: Lemma 15.1.3(b), `dist(U, l^h) = dist(U, l)`.
 * `IsState.disc_henselizationIn`: Lemma 15.1.3(c), `B_l(U) = B_{l^h}(U)`.
@@ -145,6 +146,12 @@ theorem mem_henselizationIn_iff [IsAlgClosed (HahnSeries ℝ κ)] {z : HahnSerie
   obtain ⟨x, -, rfl⟩ := (IntermediateField.mem_map _).1
     ((IntermediateField.mem_restrictScalars k).1 h)
   exact mem_separableClosure_iff.1 x.2
+
+/-- Definition 20.2.5 (a) and Definition 4.5.1 agree. Let `Ω` be algebraically closed. The henselization `Singularity.Charts.henselization l` of `Singularity/Statements/StableChart.lean`, the elements of `Ω` separable algebraic over `l` that are limits of elements of `l` (Definition 20.2.5 (a)), is the henselization `henselizationIn l` of Definition 4.5.1, the fixed field of the decomposition group. This is Proposition 13.3.2 (H1), `mem_henselizationIn_iff`. -/
+theorem _root_.Singularity.Charts.henselization_eq_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)]
+    (l : IntermediateField k (HahnSeries ℝ κ)) :
+    Charts.henselization l = (henselizationIn l : Set (HahnSeries ℝ κ)) :=
+  Set.ext fun _ => mem_henselizationIn_iff.symm
 
 /-- Lemma 15.1.3(b), for `Ω` algebraically closed: `dist(U, l^h) = dist(U, l)`, so no `c ∈ l^h` has `|U - c| < δ`. It follows from (H1), `exists_absVal_sub_lt_of_mem_henselizationIn`. The book states it for a state `(l, U)`; it holds for every `U ∈ Ω`. -/
 theorem distance_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)] :
