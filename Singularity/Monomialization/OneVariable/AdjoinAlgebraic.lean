@@ -15,6 +15,7 @@ The book reads the invariance of the rational rank and of the residue transcende
 
 ## Main results
 
+* `valueGroup` and `exists_nsmul_order_mem_valueGroup`: the value group of a subfield of `Ω`, and a positive multiple at most the degree of a relation of the order of an algebraic element lies in it.
 * `ratRank_eq_of_isAlgebraic` and `residueTrdeg_eq_of_isAlgebraic`: `rr(G) = rr(F)` and `s(G) = s(F)` when `F ⊆ G` and `G` is algebraic over `F`.
 * `isFunctionFieldIn_adjoinOne` and `trdeg_adjoinOne_of_isAlgebraic`: Proposition 15.1.5(a), `l(a)` is a function field in `Ω` with the transcendence degree of `l`.
 * `IsState.ratRank_adjoinOne_adjoinOne` and `IsState.residueTrdeg_adjoinOne_adjoinOne`: Proposition 15.1.5(a), `rr(l(a)(U)) = rr(l(a))` and `s(l(a)(U)) = s(l(a))`.
@@ -164,11 +165,32 @@ section Invariants
 
 variable {F G : IntermediateField k (HahnSeries ℝ κ)}
 
-/-- The order of a non-zero element `g` algebraic over `F` lies in the `ℚ`-span of the orders of the non-zero elements of `F`. -/
-theorem order_mem_span_of_isAlgebraic {g : HahnSeries ℝ κ} (hg : g ≠ 0) (ha : IsAlgebraic F g) :
-    g.order ∈ Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} := by
+/-- The order of an inverse. -/
+theorem order_inv {f : HahnSeries ℝ κ} (hf : f ≠ 0) : f⁻¹.order = -f.order := by
+  have h := HahnSeries.order_mul hf (inv_ne_zero hf)
+  rw [mul_inv_cancel₀ hf, HahnSeries.order_one] at h
+  linarith
+
+variable (F) in
+/-- The value group `|F^×|` of the subfield `F`, written additively: the orders of the non-zero elements of `F`, a subgroup of `ℝ`. Its `ℚ`-span has dimension `rr(F)`. -/
+def valueGroup : AddSubgroup ℝ where
+  carrier := {x | ∃ f ∈ F, f ≠ 0 ∧ f.order = x}
+  add_mem' := by
+    rintro _ _ ⟨f, hf, hf0, rfl⟩ ⟨g, hg, hg0, rfl⟩
+    exact ⟨f * g, F.mul_mem hf hg, mul_ne_zero hf0 hg0, HahnSeries.order_mul hf0 hg0⟩
+  zero_mem' := ⟨1, F.one_mem, one_ne_zero, HahnSeries.order_one⟩
+  neg_mem' := by
+    rintro _ ⟨f, hf, hf0, rfl⟩
+    exact ⟨f⁻¹, F.inv_mem hf, inv_ne_zero hf0, order_inv hf0⟩
+
+theorem mem_valueGroup {x : ℝ} : x ∈ valueGroup F ↔ ∃ f ∈ F, f ≠ 0 ∧ f.order = x :=
+  Iff.rfl
+
+/-- If `g ≠ 0` is a root of a non-zero polynomial `p` over `F`, then `m ord(g)` lies in the value group of `F` for some `1 ≤ m ≤ deg p`, because two terms of `p(g)` have the same order. -/
+theorem exists_nsmul_order_mem_valueGroup {g : HahnSeries ℝ κ} (hg : g ≠ 0) {p : F[X]}
+    (hp : p ≠ 0) (hpg : aeval g p = 0) :
+    ∃ m : ℕ, 0 < m ∧ m ≤ p.natDegree ∧ m • g.order ∈ valueGroup F := by
   classical
-  obtain ⟨p, hp, hpg⟩ := ha
   rw [aeval_def, eval₂_eq_sum, Polynomial.sum_def] at hpg
   set t : ℕ → HahnSeries ℝ κ := fun i => (p.coeff i : HahnSeries ℝ κ) * g ^ i with ht
   replace hpg : ∑ i ∈ p.support, t i = 0 := hpg
@@ -176,11 +198,9 @@ theorem order_mem_span_of_isAlgebraic {g : HahnSeries ℝ κ} (hg : g ≠ 0) (ha
     simpa using mem_support_iff.1 hi
   have ht0 : ∀ i ∈ p.support, t i ≠ 0 := fun i hi =>
     mul_ne_zero (hc i hi) (pow_ne_zero _ hg)
-  have hord : ∀ i ∈ p.support, (t i).order = (p.coeff i : HahnSeries ℝ κ).order + i * g.order :=
-    fun i hi => by
-      rw [ht, HahnSeries.order_mul (hc i hi) (pow_ne_zero _ hg),
-        HahnSeries.order_pow, nsmul_eq_mul]
-  obtain ⟨i, hi, j, hj, hij, heq⟩ : ∃ i ∈ p.support, ∃ j ∈ p.support, i ≠ j ∧
+  have hord : ∀ i ∈ p.support, (t i).order = (p.coeff i : HahnSeries ℝ κ).order + i • g.order :=
+    fun i hi => by rw [ht, HahnSeries.order_mul (hc i hi) (pow_ne_zero _ hg), HahnSeries.order_pow]
+  obtain ⟨i, hi, j, hj, hij, heq⟩ : ∃ i ∈ p.support, ∃ j ∈ p.support, j < i ∧
       absVal (t i) = absVal (t j) := by
     by_contra hne
     simp only [not_exists, not_and] at hne
@@ -188,28 +208,40 @@ theorem order_mem_span_of_isAlgebraic {g : HahnSeries ℝ κ} (hg : g ≠ 0) (ha
       (support_nonempty.2 hp)
     have := Valuation.map_sum_eq_of_lt absVal hj fun i hi => by
       rw [Finset.mem_sdiff, Finset.mem_singleton] at hi
-      exact lt_of_le_of_ne (hmax i hi.1) (hne i hi.1 j hj hi.2)
+      refine lt_of_le_of_ne (hmax i hi.1) fun h => ?_
+      rcases lt_or_gt_of_ne hi.2 with h' | h'
+      · exact hne j hj i hi.1 h' h.symm
+      · exact hne i hi.1 j hj h' h
     rw [hpg, map_zero] at this
     exact (Valuation.ne_zero_iff _).2 (ht0 j hj) this.symm
   have key := order_eq_of_absVal_eq (ht0 i hi) (ht0 j hj) heq
   rw [hord i hi, hord j hj] at key
-  have hij' : (i : ℝ) - j ≠ 0 := sub_ne_zero.2 (Nat.cast_injective.ne hij)
-  have hg' : g.order = (((i : ℚ) - j)⁻¹ : ℚ) •
-      ((p.coeff j : HahnSeries ℝ κ).order - (p.coeff i : HahnSeries ℝ κ).order) := by
-    rw [Rat.smul_def]
+  refine ⟨i - j, Nat.sub_pos_of_lt hij, (Nat.sub_le i j).trans (le_natDegree_of_mem_supp i hi), ?_⟩
+  have h : (i - j) • g.order = (p.coeff j : HahnSeries ℝ κ).order -
+      (p.coeff i : HahnSeries ℝ κ).order := by
+    rw [nsmul_eq_mul, Nat.cast_sub hij.le]
+    simp only [nsmul_eq_mul] at key
+    linarith
+  rw [h]
+  exact sub_mem ⟨_, (p.coeff j).2, hc j hj, rfl⟩ ⟨_, (p.coeff i).2, hc i hi, rfl⟩
+
+/-- The order of a non-zero element `g` algebraic over `F` lies in the `ℚ`-span of the value group of `F`. -/
+theorem order_mem_span_of_isAlgebraic {g : HahnSeries ℝ κ} (hg : g ≠ 0) (ha : IsAlgebraic F g) :
+    g.order ∈ Submodule.span ℚ (valueGroup F : Set ℝ) := by
+  obtain ⟨p, hp, hpg⟩ := ha
+  obtain ⟨m, hm, -, hmem⟩ := exists_nsmul_order_mem_valueGroup hg hp hpg
+  have h : g.order = ((m : ℚ)⁻¹ : ℚ) • (m • g.order) := by
+    rw [Rat.smul_def, nsmul_eq_mul]
     push_cast
     field_simp
-    linarith
-  rw [hg']
-  exact Submodule.smul_mem _ _ (Submodule.sub_mem _
-    (Submodule.subset_span ⟨_, (p.coeff j).2, hc j hj, rfl⟩)
-    (Submodule.subset_span ⟨_, (p.coeff i).2, hc i hi, rfl⟩))
+  rw [h]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span hmem)
 
 /-- If `F ⊆ G` and `G` is algebraic over `F`, then `rr(G) = rr(F)`. -/
 theorem ratRank_eq_of_isAlgebraic (h : F ≤ G) (hG : ∀ y ∈ G, IsAlgebraic F y) :
     ratRank G = ratRank F := by
-  have hspan : Submodule.span ℚ {x : ℝ | ∃ f ∈ G, f ≠ 0 ∧ f.order = x} =
-      Submodule.span ℚ {x : ℝ | ∃ f ∈ F, f ≠ 0 ∧ f.order = x} := by
+  have hspan : Submodule.span ℚ (valueGroup G : Set ℝ) =
+      Submodule.span ℚ (valueGroup F : Set ℝ) := by
     refine le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_mono ?_)
     · rintro _ ⟨g, hg, hg0, rfl⟩
       exact order_mem_span_of_isAlgebraic hg0 (hG g hg)

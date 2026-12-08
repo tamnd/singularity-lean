@@ -18,6 +18,7 @@ Abhyankar's inequality `rr(L) + s(L) ≤ trdeg_k L` for the subfields `L` of `Ω
 * `ratRank_add_residueTrdeg_le`: for `L` finitely generated over `k`, `rr(L)` and `s(L)` are finite and `rr(L) + s(L) ≤ trdeg_k L` as natural numbers.
 * `IsAbhyankarIn`: Definition 13.4.1, `rr(L) + s(L) = trdeg_k L`.
 * `isAbhyankarIn_iff_corank_eq_zero`: for `L` finitely generated, `L` is Abhyankar if and only if `cork(L) = 0`.
+* `trdeg_eq_of_corank_eq_zero` and `isAlgebraic_of_corank_eq_zero`: for `L` finitely generated of corank `0`, `trdeg_k L = rr(L) + s(L)`, and `L` is algebraic over every subfield that contains `rr(L)` elements with independent orders and `s(L)` elements with independent residues.
 -/
 
 open Cardinal
@@ -112,5 +113,43 @@ theorem isAbhyankarIn_iff_corank_eq_zero {L : IntermediateField k (HahnSeries �
   · intro h
     exact (toNat_injOn (add_lt_aleph0 hr' hs) (trdeg_lt_aleph0_of_fg hL)
       ((toNat_le_toNat (lift_ratRank_add_residueTrdeg_le L) (trdeg_lt_aleph0_of_fg hL)).antisymm h))
+
+/-- A finitely generated `L` of corank `0` has `trdeg_k L = rr(L) + s(L)`. -/
+theorem trdeg_eq_of_corank_eq_zero {L : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG)
+    (h0 : corank L = 0) :
+    Algebra.trdeg k L = ((ratRank L).toNat + (residueTrdeg L).toNat : ℕ) := by
+  obtain ⟨hr, hs, -⟩ := ratRank_add_residueTrdeg_le hL
+  have h : lift.{u} (ratRank L) + residueTrdeg L = Algebra.trdeg k L :=
+    (isAbhyankarIn_iff_corank_eq_zero hL).2 h0
+  rw [← h, Nat.cast_add, ← lift_natCast.{u, 0} (ratRank L).toNat, cast_toNat_of_lt_aleph0 hr,
+    cast_toNat_of_lt_aleph0 hs]
+
+/-- Let `E ⊆ L` be subfields of `Ω`. If `E` contains a finite family `v` algebraically independent over `k` with `trdeg_k L ≤ #v`, then `L` is algebraic over `E`. -/
+theorem isAlgebraic_of_algebraicIndependent {E L : IntermediateField k (HahnSeries ℝ κ)}
+    (hEL : E ≤ L) {ι : Type*} [Finite ι] {v : ι → HahnSeries ℝ κ} (hvE : ∀ i, v i ∈ E)
+    (hv : AlgebraicIndependent k v) (hL : Algebra.trdeg k L ≤ Nat.card ι)
+    {f : HahnSeries ℝ κ} (hf : f ∈ L) : IsAlgebraic E f := by
+  by_contra h
+  have ht : Transcendental (Algebra.adjoin k (Set.range v)) f :=
+    Transcendental.of_tower_top_of_subalgebra_le (B := E.toSubalgebra)
+      (Algebra.adjoin_le (Set.range_subset_iff.2 hvE)) h
+  have hi := (AlgebraicIndependent.of_comp (x := fun o : Option ι => (⟨o.elim f v, by
+    cases o
+    exacts [hf, hEL (hvE _)]⟩ : L)) L.val ((hv.option_iff_transcendental f).2 ht)).lift_cardinalMk_le_trdeg
+  rw [← Nat.cast_card, lift_natCast, Finite.card_option] at hi
+  have h' := hi.trans (lift_le.2 hL)
+  rw [lift_natCast, Nat.cast_le] at h'
+  exact Nat.not_succ_le_self _ h'
+
+/-- Let `L` be finitely generated of corank `0`, with `r = rr(L)` and `s = s(L)`, and let `E ⊆ L` contain `x_1, …, x_r`, non-zero with `ℤ`-independent orders, and `W_1, …, W_s` with `|W_l| ≤ 1` and algebraically independent residues. Then `L` is algebraic over `E`. -/
+theorem isAlgebraic_of_corank_eq_zero {L E : IntermediateField k (HahnSeries ℝ κ)} (hL : L.FG)
+    (h0 : corank L = 0) (hEL : E ≤ L) {x : Fin (ratRank L).toNat → HahnSeries ℝ κ}
+    {W : Fin (residueTrdeg L).toNat → HahnSeries ℝ κ} (hxE : ∀ i, x i ∈ E) (hx0 : ∀ i, x i ≠ 0)
+    (hx : LinearIndependent ℤ fun i => (x i).order) (hWE : ∀ l, W l ∈ E)
+    (hW : ∀ l, absVal (W l) ≤ 1) (hres : AlgebraicIndependent k fun l => residue (W l))
+    {f : HahnSeries ℝ κ} (hf : f ∈ L) : IsAlgebraic E f :=
+  isAlgebraic_of_algebraicIndependent hEL (v := Sum.elim x W)
+    (by rintro (i | l); exacts [hxE i, hWE l]) (algebraicIndependent_sumElim hW hres hx0 hx)
+    (by rw [trdeg_eq_of_corank_eq_zero hL h0, Nat.card_sum, Nat.card_fin, Nat.card_fin]) hf
 
 end Singularity.Monomialization

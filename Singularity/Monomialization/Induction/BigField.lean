@@ -32,8 +32,7 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 /-- The nonzero elements of `k` have order `0` in `Ω`: the `ℚ`-span of their orders is `0`. -/
 theorem span_order_bot :
-    Submodule.span ℚ {x : ℝ | ∃ f ∈ (⊥ : IntermediateField k (HahnSeries ℝ κ)), f ≠ 0 ∧ f.order = x} =
-      ⊥ := by
+    Submodule.span ℚ (valueGroup (⊥ : IntermediateField k (HahnSeries ℝ κ)) : Set ℝ) = ⊥ := by
   refine Submodule.span_eq_bot.2 ?_
   rintro x ⟨f, hf, -, rfl⟩
   obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 hf

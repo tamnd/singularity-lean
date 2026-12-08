@@ -57834,3 +57834,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 13.4.1 of the handbook: a subfield of the big field finitely generated over k is Abhyankar if and only if its corank is 0.'
+    - name: Singularity.Monomialization.valueGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 13.4 of the handbook: the value group of a subfield L of the big field, the orders of the non-zero elements of L, a subgroup of the reals. Its span over Q has dimension rr(L).'
+    - name: Singularity.Monomialization.exists_nsmul_order_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 13.4 of the handbook: if g ≠ 0 is a root of a non-zero polynomial p over F, then m ord(g) lies in the value group of F for some 1 ≤ m ≤ deg p.'
+    - name: Singularity.Monomialization.trdeg_eq_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 13.4.1 of the handbook: a finitely generated subfield L of corank 0 has trdeg_k L = rr(L) + s(L).'
+    - name: Singularity.Monomialization.isAlgebraic_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Proposition 13.4.2 of the handbook: if L is finitely generated of corank 0 and a subfield E of L contains rr(L) elements with orders independent over Z and s(L) elements with |W| ≤ 1 and residues algebraically independent over k, then L is algebraic over E.'
+    - name: Singularity.Monomialization.gaussTower
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 13.4.5 of the handbook: the tower F_0 = F, F_{i+1} = F_i(x_i) of subfields of the big field.'
+    - name: Singularity.Monomialization.order_mem_span_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 13.4.5 of the handbook: over a trivially valued F, for x_0, ..., x_{r-1} with orders independent over Z and n ≤ r, the order of every non-zero element of F_n is an integer combination of the orders of x_0, ..., x_{n-1}.'
+    - name: Singularity.Monomialization.isGaussTuple_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 13.4.5 of the handbook: for n < r, x_n is a Gauss element over F_n, the hypothesis of Proposition 13.2.4 for F_n and x_n.'
+    - name: Singularity.Monomialization.residue_mem_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Proposition 13.4.2 of the handbook: the residues of the elements of F_n with |f| ≤ 1 lie in the field generated over k by the residues of F.'
+    - name: Singularity.Monomialization.exists_basis_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) of the handbook, the values: for a finitely generated subfield K of the big field of corank 0 with r = rr(K), there are x_1, ..., x_r in K whose orders form a basis over Z of the value group of K. The book quotes Theorem 4.3.2; here it is proved directly from Abhyankar inequality in the big field.'
