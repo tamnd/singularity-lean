@@ -9130,7 +9130,7 @@ status:
     - name: Singularity.apply_le_monomialNorm
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10, maximality of monomial points, with the monomial seminorm computed in the ring itself. This is the statement of the book when all weights are positive; for zero weights the book also uses I_t meet R = I_t^R from Theorem 7.2.3(1), which is not in Lean.'
+      note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10, maximality of monomial points, with the monomial seminorm computed in the ring itself. This is the statement of the book when all weights are positive; for zero weights the book also uses I_t meet R = I_t^R from Theorem 7.2.3(1); that form is apply_le_monomialNorm_algebraMap in Singularity/Link/MonomialUnique.lean.'
     - name: Singularity.rpowAbsValue
       kind: def
       status: proved
@@ -9319,6 +9319,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.16 [EGA2, (7.1.7)], proved: a Noetherian local domain that is not a field is dominated by a discrete valuation ring of its fraction field. The proof blows up m, localizes at a minimal prime over x, and uses isDiscreteValuationRing_of_krullDimLE_one in place of the theorem of Krull and Akizuki.'
+    - name: Singularity.apply_le_monomialNorm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10 as in the book, with the monomial seminorm computed in S = R_{p_alpha}: the weights may vanish. It follows from apply_le_monomialNorm and monomialNorm_algebraMap (I_t meet R = I_t^R, Theorem 7.2.3(1)).'
+    - name: Singularity.exponentWeight_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.2.6 of Volume 10: if the weights are linearly independent over Q, distinct exponents have distinct weights.'
+    - name: Singularity.pos_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.2.6 of Volume 10: nonnegative weights that are linearly independent over Q are positive.'
+    - name: Singularity.weightPrime_eq_maximalIdeal_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.6 of Volume 10: if the weights are linearly independent over Q, then p_alpha is the maximal ideal.'
+    - name: Singularity.exists_constantCoeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.2.6 of Volume 10: every coefficient in K of the expansion in the completion K[[z]] is the constant coefficient of an element of R, since R and its completion have the same residue field.'
+    - name: Singularity.apply_eq_monomialNorm_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.6 of Volume 10 (one point fibres): if the weights are linearly independent over Q, a bounded ultrametric multiplicative seminorm with |z_i| = exp(-alpha_i) for all i is the monomial seminorm.'
+    - name: Singularity.eq_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.6 of Volume 10: if the weights are linearly independent over Q, the monomial point is the only bounded ultrametric multiplicative seminorm with |z_i| = exp(-alpha_i) for all i.'
+    - name: Singularity.apply_lt_one_iff_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.6 of Volume 10: if the weights are linearly independent over Q, such a seminorm has centre the maximal ideal: |f| < 1 exactly for f in m.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

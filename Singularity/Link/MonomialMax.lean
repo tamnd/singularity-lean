@@ -22,7 +22,8 @@ have value at most `1`, so the ultrametric inequality gives `|f|_w ≤ e^{-t}` f
 
 When every `α_i` is positive, the ring `S = R_{𝔭_α}` of the book is `R` itself, and this is the
 statement of the book. When some `α_i` vanish, the book computes `|f|_α` with the ideals `I_t` of
-`S` and uses `I_t ∩ R = I_t^R` from Theorem 7.2.3(1). That equality is not proved here.
+`S` and uses `I_t ∩ R = I_t^R` from Theorem 7.2.3(1); that form is
+`Singularity.apply_le_monomialNorm_algebraMap` in `Singularity.Link.MonomialUnique`.
 -/
 
 open scoped NNReal
