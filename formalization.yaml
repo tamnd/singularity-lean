@@ -60032,15 +60032,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(b) of the handbook, the step at the origin in the generality of the book argument: a Noetherian local domain R is not log regular for an ideal P with the radical of p_1 ... p_n when the p_i are primes, none dividing another, and n is larger than dim R. The orders of a monomial along the p_i are additive, Nakayama and Krull give a bound on the rank of a chart, and an integer relation among the orders gives a contradiction, as in the case analysis of the book. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.originIdeal
+    - name: Singularity.planeOriginIdeal
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(b) of the handbook: the maximal ideal (x, y) of k[x, y], the kernel of the constant coefficient.'
-    - name: Singularity.originIdeal_isMaximal
+    - name: Singularity.planeOriginIdeal_isMaximal
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(b) of the handbook: the instance that the ideal (x, y) of k[x, y] is maximal.'
-    - name: Singularity.originIdeal_eq_span
+    - name: Singularity.planeOriginIdeal_eq_span
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(b) of the handbook: the kernel of the constant coefficient of k[x, y] is the ideal spanned by x and y. The axioms are propext, Classical.choice and Quot.sound.'

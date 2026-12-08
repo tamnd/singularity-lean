@@ -26,7 +26,7 @@ At the origin we take `R = k[x, y]_(x, y)`, which has dimension 2, and the prime
 
 * `exists_associated_prod_pow_of_dvd`: a divisor of `∏ p_i^(n_i)`, for primes `p_i`, is associated to some `∏ p_i^(m_i)`.
 * `not_isLogRegular_of_prime_branches`: a Noetherian local domain is not log regular for an ideal with the radical of `p_1 ⋯ p_n` when `p_1, …, p_n` are primes, none dividing another, and `n > dim R`. This is the step of Proposition 9.4.2(b) at the origin.
-* `originIdeal`, `originIdeal_eq_span`: the maximal ideal `(x, y)` of `k[x, y]`.
+* `planeOriginIdeal`, `planeOriginIdeal_eq_span`: the maximal ideal `(x, y)` of `k[x, y]`.
 * `prime_algebraMap_atPrime`, `dvd_of_algebraMap_dvd_atPrime`: primes in a prime ideal `𝔭` stay prime in the localization at `𝔭`, and divisibility between their images comes from the ring.
 * `prime_X_add_X`, `not_dvd_of_eval_eq_zero`: `x + y` is prime in `k[x, y]`, and a polynomial vanishing at a point does not divide one that does not.
 * `not_isLogRegular_origin`: the local ring `k[x, y]_(x, y)` is not log regular for `(x y (x + y))`.
@@ -319,15 +319,15 @@ section Origin
 variable (k : Type*) [Field k]
 
 /-- The ideal `(x, y)` of the origin of `𝔸² = Spec k[x, y]`: the kernel of the constant coefficient. -/
-noncomputable def originIdeal : Ideal (MvPolynomial (Fin 2) k) :=
+noncomputable def planeOriginIdeal : Ideal (MvPolynomial (Fin 2) k) :=
   RingHom.ker (constantCoeff : MvPolynomial (Fin 2) k →+* k)
 
 /-- The ideal of the origin is maximal, since the constant coefficient maps `k[x, y]` onto `k`. -/
-instance originIdeal_isMaximal : (originIdeal k).IsMaximal :=
+instance planeOriginIdeal_isMaximal : (planeOriginIdeal k).IsMaximal :=
   RingHom.ker_isMaximal_of_surjective _ fun a => ⟨C a, constantCoeff_C _ a⟩
 
 /-- The ideal of the origin is `(x, y)`. -/
-theorem originIdeal_eq_span : originIdeal k = Ideal.span {X 0, X 1} := by
+theorem planeOriginIdeal_eq_span : planeOriginIdeal k = Ideal.span {X 0, X 1} := by
   refine le_antisymm (fun q hq => ?_) (Ideal.span_le.mpr ?_)
   · have hq' : q ∈ idealOfVars (Fin 2) k ^ 1 := by
       rw [mem_pow_idealOfVars_iff']
@@ -341,7 +341,7 @@ theorem originIdeal_eq_span : originIdeal k = Ideal.span {X 0, X 1} := by
     fin_cases i
     · exact Ideal.subset_span (Set.mem_insert _ _)
     · exact Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))
-  · rintro _ (rfl | rfl) <;> simp [originIdeal]
+  · rintro _ (rfl | rfl) <;> simp [planeOriginIdeal]
 
 variable {k}
 
@@ -399,11 +399,11 @@ theorem not_dvd_of_eval_eq_zero {pt : Fin 2 → k} {q q' : MvPolynomial (Fin 2) 
 
 /-- The algebraic part of Proposition 9.4.2(b) of Volume 10 of the handbook: the local ring `k[x, y]_(x, y)` of `𝔸²` at the origin is not log regular for `π = x y (x + y)`. The three lines `x`, `y` and `x + y` are pairwise non-associate primes of the local ring, which has dimension at most `2` since its maximal ideal is `(x, y)`; so `not_isLogRegular_of_prime_branches` applies. -/
 theorem not_isLogRegular_origin :
-    ¬ IsLogRegular (Localization.AtPrime (originIdeal k))
+    ¬ IsLogRegular (Localization.AtPrime (planeOriginIdeal k))
       (Ideal.span {algebraMap _ _ (X 0 * X 1 * (X 0 + X 1) : MvPolynomial (Fin 2) k)}) := by
   classical
-  set R := Localization.AtPrime (originIdeal k)
-  have hmem : ∀ q : MvPolynomial (Fin 2) k, constantCoeff q = 0 → q ∈ originIdeal k :=
+  set R := Localization.AtPrime (planeOriginIdeal k)
+  have hmem : ∀ q : MvPolynomial (Fin 2) k, constantCoeff q = 0 → q ∈ planeOriginIdeal k :=
     fun q hq => hq
   let q : Fin 3 → MvPolynomial (Fin 2) k := ![X 0, X 1, X 0 + X 1]
   have hq : ∀ i, Prime (q i) := by
@@ -412,7 +412,7 @@ theorem not_isLogRegular_origin :
     · exact X_prime
     · exact X_prime
     · exact prime_X_add_X
-  have hqm : ∀ i, q i ∈ originIdeal k := by
+  have hqm : ∀ i, q i ∈ planeOriginIdeal k := by
     intro i
     fin_cases i <;> exact hmem _ (by simp [q])
   let pt : Fin 3 → Fin 2 → k := ![![0, 1], ![1, 0], ![1, -1]]
@@ -429,7 +429,7 @@ theorem not_isLogRegular_origin :
     set a := algebraMap (MvPolynomial (Fin 2) k) R
     have hmax : maximalIdeal R = Ideal.span (↑({a (X 0), a (X 1)} : Finset R) : Set R) := by
       rw [← Localization.AtPrime.map_eq_maximalIdeal,
-        congrArg (Ideal.map (algebraMap _ R)) (originIdeal_eq_span k), Ideal.map_span,
+        congrArg (Ideal.map (algebraMap _ R)) (planeOriginIdeal_eq_span k), Ideal.map_span,
         Set.image_pair]
       simp [a]
     have hle := Ideal.height_span_le_card_of_span_ne_top
@@ -449,7 +449,7 @@ theorem not_isLogRegular_origin :
 
 /-- The origin of `𝔸²_k = Spec k[x, y]`, the point of the maximal ideal `(x, y)`. -/
 noncomputable def originPoint (k : Type u) [Field k] : Spec (.of (MvPolynomial (Fin 2) k)) :=
-  (⟨originIdeal k, inferInstance⟩ : PrimeSpectrum (MvPolynomial (Fin 2) k))
+  (⟨planeOriginIdeal k, inferInstance⟩ : PrimeSpectrum (MvPolynomial (Fin 2) k))
 
 /-- The ideal sheaf `π = (x y (x + y))` on `𝔸²_k = Spec k[x, y]` of the three lines through the origin of Proposition 9.4.2(b). -/
 noncomputable def threeLinesIdeal (k : Type u) [Field k] :
