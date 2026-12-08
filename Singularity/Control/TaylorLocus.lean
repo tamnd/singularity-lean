@@ -11,6 +11,7 @@ import Singularity.Control.PBasisSpread
 import Singularity.Control.Refinement
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.Transfer
+import Singularity.Scheme.StalkFiniteType
 
 /-!
 # The Taylor ideal on the log regular locus
@@ -61,22 +62,10 @@ theorem exists_isAbsolutePBasis_lift {p : ℕ} [Fact p.Prime] (k : Type u) [Fiel
     (x : W) : ∃ (n : ℕ) (b : Fin n → W.presheaf.stalk x),
       ∃ _ : ExpChar (ResidueField (W.presheaf.stalk x)) p,
         IsAbsolutePBasis p (fun m => residue _ (b m)) := by
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
-    W.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have hgerm : (W.presheaf.germ V x hxV).hom.EssFiniteType := by
-    let := W.presheaf.algebra_section_stalk ⟨x, hxV⟩
-    have := hV.isLocalization_stalk ⟨x, hxV⟩
-    exact RingHom.EssFiniteType.holdsForLocalization _
-      (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-  have hΓ : (Scheme.ΓSpecIso (.of k)).inv.hom.EssFiniteType :=
-    (RingHom.FiniteType.of_surjective _ fun y =>
-      ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩).essFiniteType
   let φ : k →+* ResidueField (W.presheaf.stalk x) := (residue _).comp
-    ((W.presheaf.germ V x hxV).hom.comp
-      ((h.appLE ⊤ V (by simp)).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))
-  have hφ : φ.EssFiniteType :=
-    ((hΓ.comp (h.finiteType_appLE (isAffineOpen_top _) hV _).essFiniteType).comp hgerm).comp
-      (RingHom.FiniteType.of_surjective _ residue_surjective).essFiniteType
+    ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ W.presheaf.germ ⊤ x trivial).hom
+  have hφ : φ.EssFiniteType := (essFiniteType_stalk k h x).comp
+    (RingHom.FiniteType.of_surjective _ residue_surjective).essFiniteType
   let := φ.toAlgebra
   have : Algebra.EssFiniteType k (ResidueField (W.presheaf.stalk x)) := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]

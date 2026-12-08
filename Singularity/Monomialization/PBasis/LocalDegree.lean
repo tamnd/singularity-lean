@@ -16,6 +16,7 @@ The local ring `R = O_{X,x}` is a local domain essentially of finite type over `
 
 * `Singularity.pDegree_eq_ringKrullDim_add`: Theorem 3.2.4(d), `pdeg K = dim R + pdeg κ` for a local domain `R` essentially of finite type over an F-finite field, with fraction field `K` and residue field `κ`.
 * `Singularity.pDegree_fractionRing_eq_ringKrullDim_add`: the same with `K = FractionRing R`.
+* `Singularity.finrank_frobenius_fractionRing_eq_pow`: `[K : K^p] = p^(d + s)` when `b_1, …, b_s` lift an absolute `p`-basis of the residue field.
 -/
 
 open IsLocalRing
@@ -53,5 +54,18 @@ theorem pDegree_fractionRing_eq_ringKrullDim_add [Fact p.Prime] {k R : Type u} [
     (hk : IsFFiniteField k p) {d : ℕ} (hd : ringKrullDim R = d) :
     pDegree (FractionRing R) p = d + pDegree (ResidueField R) p :=
   pDegree_eq_ringKrullDim_add hk (FractionRing R) hd
+
+/-- **`[K : K^p]` for a local ring essentially of finite type.** Let `k` be an F-finite field and `R` a local domain essentially of finite type over `k`, of dimension `d`, with fraction field `K`, and let `b_1, …, b_s ∈ R` lift an absolute `p`-basis of the residue field. Then `[K : K^p] = p^(d + s)`: by Theorem 3.2.4(d), `pdeg K = d + pdeg κ = d + s`, and `[K : K^p] = p^(pdeg K)` (Theorem 3.2.3(c)). -/
+theorem finrank_frobenius_fractionRing_eq_pow [Fact p.Prime] {k R : Type u} [Field k]
+    [CommRing R] [IsDomain R] [IsLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R] [CharP k p]
+    [CharP R p] (hk : IsFFiniteField k p) {d : ℕ} (hd : ringKrullDim R = d) {s : ℕ} (b : Fin s → R)
+    [ExpChar (ResidueField R) p] (hb : IsAbsolutePBasis p fun m => residue R (b m)) :
+    Module.finrank (frobenius (FractionRing R) p).fieldRange (FractionRing R) = p ^ (d + s) := by
+  have : CharP (ResidueField R) p := (Algebra.charP_iff k (ResidueField R) p).mp inferInstance
+  have hK : pDegree (FractionRing R) p = ((d + s : ℕ) : ℕ∞) := by
+    rw [pDegree_fractionRing_eq_ringKrullDim_add hk hd, pDegree_eq_of_isAbsolutePBasis hb,
+      Fintype.card_fin, Nat.cast_add]
+  rw [finrank_frobenius_fieldRange_eq_pow (pDegree_lt_top_iff.mp (hK ▸ ENat.natCast_lt_top _)), hK,
+    ENat.toNat_natCast]
 
 end Singularity
