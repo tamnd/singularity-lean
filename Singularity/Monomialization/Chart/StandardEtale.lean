@@ -2,10 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.RingTheory.Etale.Basic
 import Singularity.Monomialization.Chart.Regular
 
 /-!
-# The coordinates of a chart are algebraically independent
+# The coordinates of a chart and the standard étale presentation
 
 The first step of Lemma 13.3.3(a) of Volume 10 of the handbook: the coordinates
 `z = (x, y, W)` of a regular local chart `C = (R; x; y; W)` of `L` are algebraically independent
@@ -26,6 +27,17 @@ every coordinate `x_i, y_j`, so by (C1) the maximal ideal of `R`, of height `r +
 * `IsRegularLocalChart.algebraicIndependent_coord`: the coordinates are algebraically
   independent over `k`.
 * `IsRegularLocalChart.isTranscendenceBasis_coord`: they form a transcendence basis of `L / k`.
+
+## Main definitions
+
+* `StandardEtalePresentation k κ`: Lemma 13.3.3(b) and (c), the ring of a monomial chart is
+  essentially étale over the local ring of `k[z]` at its centre, with a primitive element `θ`.
+
+## What is not proved
+
+Lemma 13.3.3(b) and (c) are a named input. The book proves (b) by the miracle flatness theorem
+and (c) by the local structure theorem for étale homomorphisms, and neither is in Mathlib in the
+form needed here.
 -/
 
 universe u
@@ -204,5 +216,41 @@ theorem isTranscendenceBasis_coord : IsTranscendenceBasis k
   simp [Nat.add_assoc]
 
 end IsRegularLocalChart
+
+variable (k κ) in
+/-- **Lemma 13.3.3(b) and (c)**, the standard étale presentation of a chart, in the big field
+`Ω = κ((t^ℝ))`. Let `C = (R; x; y; W)` be a monomial chart of `L` with coordinates
+`z = (x, y, W)`, and let `P = k[z]_{(x, y)}` be the local ring of `k[z]` at its centre.
+
+(b) `P ⊆ R`, and `P → R` is flat with `m_P R = m_R`, the residue field of `R` is finite and
+separable over `k(W̄)`, and `R` is essentially étale over `P` (formally étale and essentially of
+finite type).
+
+(c) There is `θ ∈ R` whose minimal polynomial `G` over `k(z)` has its coefficients in `k[z]`, with
+`|G'(θ)| = 1`, such that `R` is the local ring at the centre of `k[z, θ]`.
+
+The book proves (b) by the miracle flatness theorem [Mat, Theorem 23.1] and [EGA4, Théorème
+17.6.1], and (c) by the local structure theorem for étale homomorphisms [EGA4, Théorème 18.4.6],
+[Stacks, Tag 00UE]. Neither is in Mathlib in this form, so for now this is a named input, which
+Proposition 20.4.4 takes as a hypothesis. Part (a) is proved: `isTranscendenceBasis_coord`. -/
+def StandardEtalePresentation : Prop :=
+  ∀ (L : IntermediateField k (HahnSeries ℝ κ)) (C : Chart k κ), IsMonomialChart L C →
+    let S := Algebra.adjoin k (Set.range C.coord)
+    let E := IntermediateField.adjoin k (Set.range fun l => residue (C.w l))
+    let K := IntermediateField.adjoin E (residue '' (C.ring : Set (HahnSeries ℝ κ)))
+    (∃ h : localRing S ≤ C.ring,
+      letI : Algebra (localRing S) C.ring := (Subalgebra.inclusion h).toRingHom.toAlgebra
+      Module.Flat (localRing S) C.ring ∧
+      (Ideal.span (algebraMap (localRing S) C.ring ''
+          {p | absVal (p : HahnSeries ℝ κ) < 1}) : Set C.ring) =
+        {f : C.ring | absVal (f : HahnSeries ℝ κ) < 1} ∧
+      FiniteDimensional E K ∧ Algebra.IsSeparable E K ∧
+      Algebra.FormallyEtale (localRing S) C.ring ∧ Algebra.EssFiniteType (localRing S) C.ring) ∧
+    ∃ θ ∈ C.ring,
+      (∀ i, ((minpoly (IntermediateField.adjoin k (Set.range C.coord)) θ).coeff i :
+        HahnSeries ℝ κ) ∈ S) ∧
+      absVal (Polynomial.aeval θ (Polynomial.derivative
+        (minpoly (IntermediateField.adjoin k (Set.range C.coord)) θ))) = 1 ∧
+      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))
 
 end Singularity.Monomialization
