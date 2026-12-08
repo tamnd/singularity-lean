@@ -5051,6 +5051,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and locally of finite type over a field: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
+    - name: Singularity.exists_specializes_comap_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Used in Definition 6.2.3 of Volume 10: a prime p of the local ring at y is the inverse image of the maximal ideal at a generization eta of y, and the local ring at eta is the localization at p (fractions with denominators outside p, kernel killed outside p).'
+    - name: Singularity.eq_of_comap_maximalIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Used in Definition 6.2.3 of Volume 10: a generization of y is determined by the inverse image in the local ring at y of its maximal ideal, through Spec of the local ring at y.'
+    - name: Singularity.IsReesPoint
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10: the points of V(I O_Y) with no other generization in V(I O_Y), the generic points of its components. The Rees valuations are the valuations of the local rings there.'
+    - name: Singularity.mem_support_iff_pullbackIdealAt_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Used in Definition 6.2.3 of Volume 10: a point lies in V(I O_Y) iff the inverse image of I there lies in the maximal ideal.'
+    - name: Singularity.IsReesPoint.maximalIdeal_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10, first step: at a Rees point the maximal ideal is minimal over the inverse image of I.'
+    - name: Singularity.IsReesPoint.isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10, the claim of the definition: on the normalized blowup of a locally Noetherian scheme along I with nowhere dense support, the local ring at a Rees point is a discrete valuation ring, by Krull principal ideal theorem and the TFAE characterisation.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
