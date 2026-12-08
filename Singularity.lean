@@ -145,6 +145,7 @@ import Singularity.Algebra.RegularLocusField
 import Singularity.Algebra.Normalization
 import Singularity.Algebra.NormalizationCharP
 import Singularity.Algebra.GenericNormality
+import Singularity.Algebra.IntegralClosurePow
 import Singularity.Scheme.NormalDimOne
 import Singularity.Scheme.AffineDimension
 import Singularity.Scheme.Dimension
