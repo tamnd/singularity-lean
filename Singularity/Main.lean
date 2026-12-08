@@ -194,6 +194,7 @@ import Singularity.Charts.LargeModel
 import Singularity.Charts.LargeKaplansky
 import Singularity.Charts.HahnResidue
 import Singularity.Charts.RadiusPos
+import Singularity.Charts.GaussRadius
 import Singularity.Charts.MonomialChart
 import Singularity.Charts.Regularity
 import Singularity.Charts.ChartPBasis
