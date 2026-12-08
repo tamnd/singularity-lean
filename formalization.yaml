@@ -59805,6 +59805,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.2.5 of the handbook: if for one affine model A_0 of a field K in the big field every finite set of non-zero elements is made monomial in a monomial chart with monomial denominators over A_0, then K has LM.'
+    - name: Singularity.Monomialization.HasLMWith
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.5 of the handbook with a property of the charts: a field has LM with charts satisfying a given property, as used for property (P) of Theorem 20.4.1.'
+    - name: Singularity.Monomialization.hasLM_iff_hasLMWith
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.5 of the handbook: LM is LM with charts satisfying the true property.'
+    - name: Singularity.Monomialization.HasLMWith.hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.5 of the handbook: LM with charts satisfying a property gives LM.'
+    - name: Singularity.Monomialization.hasLMWith_of_oneModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 13.2.5 of the handbook keeping a property of the charts that toric refinements keep, as used in Theorem 20.4.1.'
     - name: Singularity.Monomialization.absVal_coeff_mul_le_of_isGaussTuple
       kind: theorem
       status: proved
@@ -59921,6 +59937,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: F(a) has LM when F is finitely generated with LM, |a| < 1 and no g a^n with n non-zero has absolute value 1.'
+    - name: Singularity.Monomialization.hasLMWith_adjoinOne_caseOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.4 of the handbook, Case 1, keeping a property of the charts that toric refinements keep and that the Case 1 charts built on charts of F have.'
     - name: Singularity.Monomialization.gaussChartTwo
       kind: definition
       status: proved
@@ -59977,10 +59997,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: F(a) has LM.'
+    - name: Singularity.Monomialization.hasLMWith_adjoinOne_caseTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.4 of the handbook, Case 2, keeping a property of the charts that toric refinements keep and that the Case 2 charts built on charts of F have.'
     - name: Singularity.Monomialization.hasLM_adjoinOne_of_isGaussTuple
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, F(a) has LM for a Gauss element a over a finitely generated F with LM.'
+    - name: Singularity.Monomialization.hasLMWith_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.4 of the handbook keeping a property of the charts that toric refinements keep and that the charts of both cases built on charts of F from a and from its inverse have, as used for property (P) of Theorem 20.4.1.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
