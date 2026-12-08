@@ -107,6 +107,7 @@ import Singularity.Frames.PropertyRCases
 import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.ChartBlowup
+import Singularity.Frames.LocalMonomialCharts
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.TrivialFrameIso
@@ -243,6 +244,7 @@ import Singularity.Charts.Regularity
 import Singularity.Charts.ChartPBasis
 import Singularity.Charts.LogJacobian
 import Singularity.Charts.ValuedField
+import Singularity.Charts.ValuedFieldRegular
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.Henselization
