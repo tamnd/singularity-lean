@@ -422,42 +422,8 @@ theorem symm_mem_span_pow_of_mem_smul_top [IsLocalRing R] {n : ℕ} (z : Fin n �
 
 /-- **`F_* R` is a finite `R`-module** if `R` is essentially of finite type over a perfect field `k` of characteristic `p`. -/
 theorem finite_frobeniusPushforward (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
-    [Algebra k R] [Algebra.EssFiniteType k R] : Module.Finite R (FrobeniusPushforward R p) := by
-  classical
-  obtain ⟨σ, hσ⟩ := (Algebra.essFiniteType_iff k R).mp ‹Algebra.EssFiniteType k R›
-  let y : σ → R := fun s => s
-  have hA : ∀ x ∈ Algebra.adjoin k (σ : Set R), x ∈ frobeniusAdjoin p y := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx => exact coord_mem_frobeniusAdjoin p y ⟨x, hx⟩
-    | algebraMap a =>
-      obtain ⟨b, hb⟩ := exists_pow_eq_algebraMap p (R := R) a
-      rw [← hb]
-      exact pow_mem_frobeniusAdjoin p y b
-    | add x y _ _ hx hy => exact add_mem hx hy
-    | mul x y _ _ hx hy => exact mul_mem hx hy
-  let v : (σ → Fin p) → FrobeniusPushforward R p := fun c =>
-    of R p (taylorMonomial y fun l => (c l : ℕ))
-  have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
-  have hspan : Submodule.span R (Set.range v) = ⊤ := by
-    refine top_unique fun x _ => ?_
-    obtain ⟨t, htA, ht, hxt⟩ := hσ ((of R p).symm x)
-    obtain ⟨g, hg⟩ := mem_frobeniusAdjoin.mp
-      (hA _ (Subalgebra.mul_mem _ hxt (Subalgebra.pow_mem _ htA (p - 1))))
-    have key : (of R p).symm x =
-        ∑ c, (g c * ↑ht.unit⁻¹) ^ p * taylorMonomial y fun l => (c l : ℕ) := by
-      have e : (of R p).symm x =
-          (of R p).symm x * t * t ^ (p - 1) * (↑ht.unit⁻¹ : R) ^ p := by
-        rw [mul_assoc _ t, ← pow_succ', Nat.sub_add_cancel hp1, mul_assoc, ← mul_pow,
-          ht.mul_val_inv, one_pow, mul_one]
-      rw [e, hg, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun c _ => ?_
-      ring
-    rw [Submodule.mem_span_range_iff_exists_fun R]
-    refine ⟨fun c => g c * ↑ht.unit⁻¹, ?_⟩
-    rw [← (of R p).apply_symm_apply x, key, map_sum]
-    rfl
-  exact ⟨hspan ▸ Submodule.fg_span (Set.finite_range v)⟩
+    [Algebra k R] [Algebra.EssFiniteType k R] : Module.Finite R (FrobeniusPushforward R p) :=
+  finite_frobeniusPushforward_of_isFFiniteField k (isFFiniteField_of_perfectRing k p)
 
 /-- **A regular system of parameters is a `p`-basis.** Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Let `z_1, …, z_n` generate `𝔪`, with `n = dim R`. Then `z` is a `p`-basis of `R`: each element of `R` is a sum `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, and the coefficients `g_c ^ p` are unique. -/
 theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
