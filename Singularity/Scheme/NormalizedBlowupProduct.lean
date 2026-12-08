@@ -2,9 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Frames.BlowupTwist
-import Singularity.Scheme.IdealComap
-import Singularity.Scheme.NormalizedBlowupExists
+import Singularity.Scheme.BlowupProduct
 import Singularity.Scheme.NormalizedBlowupLift
 
 /-!
@@ -21,7 +19,6 @@ The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.
 * `Singularity.IsNormalization.iso_hom_comp`, `Singularity.IsNormalizedBlowup.iso_hom_comp`: a normalization or a normalized blowup composed with an isomorphism is one.
 * `Singularity.IsNormalizedBlowup.closure_mem_irreducibleComponents`: Proposition 6.2.5(1), the precise form: a point over a generic point is a generic point.
 * `Singularity.PreservesGenericPoints.comp`, `Singularity.IsNormalizedBlowup.preservesGenericPoints_of_comp`: composites and lifts of morphisms that preserve generic points.
-* `Singularity.isInvertibleInverseImage_comap_iff`: the inverse image of `J 𝒪_{X₁}` along `k` is invertible if and only if that of `J` along `k ≫ p` is.
 * `Singularity.IsNormalizedBlowup.isNowhereDense_support_comap`: the first claim of Proposition 6.2.5(3).
 * `Singularity.IsNormalizedBlowup.exists_iso_comp`: Proposition 6.2.5(3), `Bl^ν_{IJ} X ≅ Bl^ν_{J𝒪_{X₁}} X₁` over `X`.
 * `Singularity.IsNormalizedBlowup.comp`: Proposition 6.2.5(3) for integral Noetherian schemes locally of finite type over a field: `q ≫ p` is the normalized blowup along `I J`.
@@ -119,15 +116,6 @@ theorem isReduced_of_isDomain_stalk (hW : ∀ w : W, IsDomain (W.presheaf.stalk 
     have := hW w
     infer_instance
   exact isReduced_of_isReduced_stalk W
-
-/-- Let `p : Y ⟶ X` and `k : W ⟶ Y`. The inverse image of the ideal sheaf `J 𝒪_Y` along `k` is invertible if and only if the inverse image of `J` along `k ≫ p` is. -/
-theorem isInvertibleInverseImage_comap_iff {p : Y ⟶ X} {k : W ⟶ Y} :
-    IsInvertibleInverseImage k (J.comap p) ↔ IsInvertibleInverseImage (k ≫ p) J := by
-  have h : ∀ w, (stalkIdeal (J.comap p) (k w)).map (k.stalkMap w).hom =
-      (stalkIdeal J ((k ≫ p) w)).map ((k ≫ p).stalkMap w).hom := fun w => by
-    rw [stalkIdeal_comap, pullbackIdealAt, Ideal.map_map, Scheme.Hom.stalkMap_comp]
-    rfl
-  exact forall_congr' fun w => by rw [h w]
 
 /-- The support of a product of two ideal sheaves with nowhere dense supports is nowhere dense: it is the union of the two supports, since a product of two ideals of a local ring is the unit ideal only if both are. -/
 theorem isNowhereDense_support_mul (hI : IsNowhereDense (I.support : Set X))

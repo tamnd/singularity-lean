@@ -45,7 +45,7 @@ theorem IsBlowup.isBlowup_comp_of_comap_eq {p : Y ⟶ X} {J K : X.IdealSheafData
   refine hp.comp ?_
   rw [hK]
   have h1 : IsInvertibleInverseImage q (J.comap p) :=
-    (isInvertibleInverseImage_comap_iff q p J).2 (hq.isInvertibleInverseImage_comp hp.invertible)
+    isInvertibleInverseImage_comap_iff.2 (hq.isInvertibleInverseImage_comp hp.invertible)
   exact hq.of_mul (isInvertibleInverseImage_pow q h1 d) fun y => stalkIdeal_mul _ _ y
 
 /-- **Proposition 6.1.7(2) of Volume 10.** Let `X` be a Noetherian scheme, `p : Y ⟶ X` the

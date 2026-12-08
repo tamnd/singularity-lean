@@ -3835,10 +3835,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. A scheme whose local rings are domains is reduced.'
-    - name: Singularity.isInvertibleInverseImage_comap_iff
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. The inverse image of J O_{X_1} along k is invertible if and only if that of J along k composed with p is. Used for Proposition 6.2.5(3).'
     - name: Singularity.isNowhereDense_support_mul
       kind: theorem
       status: proved
