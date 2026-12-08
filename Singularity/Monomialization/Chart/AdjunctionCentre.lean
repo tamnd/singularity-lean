@@ -112,7 +112,9 @@ theorem residueHomIn_eq_zero_iff {f : localRing A} :
 theorem exists_monic_isInCoordIdeal_lift {ζ : HahnSeries ℝ κ} (hζ : absVal ζ ≤ 1)
     (halg : ∃ p : Polynomial (localRing A), (∃ i, absVal (p.coeff i : HahnSeries ℝ κ) = 1) ∧
       absVal (Polynomial.aeval ζ p) < 1) :
-    ∃ h : Polynomial (localRing A), h.Monic ∧ absVal (Polynomial.aeval ζ h) < 1 ∧
+    ∃ h : Polynomial (localRing A), h.Monic ∧
+      h.map (residueHomIn hA) = minpoly (residueFieldIn hA) (residue ζ) ∧
+      absVal (Polynomial.aeval ζ h) < 1 ∧
       ∀ ψ : Polynomial (localRing A), absVal (Polynomial.aeval ζ ψ) < 1 →
         ∃ q : Polynomial (localRing A), ∀ i, absVal ((ψ - h * q).coeff i : HahnSeries ℝ κ) < 1 := by
   have hzero : ∀ ψ : Polynomial (localRing A), absVal (Polynomial.aeval ζ ψ) < 1 ↔
@@ -128,7 +130,7 @@ theorem exists_monic_isInCoordIdeal_lift {ζ : HahnSeries ℝ κ} (hζ : absVal 
   obtain ⟨h, hmap, -, hmonic⟩ := Polynomial.lifts_and_degree_eq_and_monic
     ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => Set.mem_range.2
       (residueHomIn_surjective hA _)) (minpoly.monic hint)
-  refine ⟨h, hmonic, (hzero h).2 (by rw [hmap]; exact minpoly.aeval _ _), fun ψ hψ =>
+  refine ⟨h, hmonic, hmap, (hzero h).2 (by rw [hmap]; exact minpoly.aeval _ _), fun ψ hψ =>
     ⟨ψ /ₘ h, fun i => ?_⟩⟩
   have hrem : (ψ %ₘ h).map (residueHomIn hA) = 0 := by
     rw [Polynomial.map_modByMonic _ hmonic, hmap]
@@ -172,21 +174,24 @@ theorem exists_absVal_aeval_lt_one (hC : IsRegularLocalChart l C) {ζ : HahnSeri
       ← Polynomial.aeval_def]
     exact hP
 
-/-- (C1) for the chart of toric adjunction, Step 4 of the proof of Proposition 13.2.3: let `C` be a monomial chart of `l`, let `l(U)` have the residue transcendence degree of `l`, let `|x'_j| < 1`, `|ζ| = 1` and let each `x_i` have coordinates at least `1` along the `b_j`. Then some monic `h` over `R_C` has `|h(ζ)| < 1`, and for `θ = h(ζ)` and any `W'` the maximal ideal of `R_{C'}` is `(x', θ, y)`. -/
+/-- (C1) for the chart of toric adjunction, Step 4 of the proof of Proposition 13.2.3: let `C` be a monomial chart of `l`, let `l(U)` have the residue transcendence degree of `l`, let `|x'_j| < 1`, `|ζ| = 1` and let each `x_i` have coordinates at least `1` along the `b_j`. Then the monic lift `h` over `R_C` of the minimal polynomial of `ζ̄` over `κ(R_C)` has `|h(ζ)| < 1`, and for `θ = h(ζ)` and any `W'` the maximal ideal of `R_{C'}` is `(x', θ, y)`. -/
 theorem exists_adjChart_maximalIdeal (hC : IsMonomialChart l C) (hU : U ≠ 0)
     (hs : residueTrdeg (adjoinOne l U) = residueTrdeg l)
     (hx' : ∀ j, absVal (adjMonomial C U (B (some j))) < 1)
     (hζ : absVal (adjMonomial C U (B none)) = 1)
     (hx : ∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j)) :
-    ∃ h : Polynomial C.ring, h.Monic ∧ absVal (Polynomial.aeval (adjMonomial C U (B none)) h) < 1 ∧
+    ∃ h : Polynomial C.ring, h.Monic ∧
+      h.map (residueHomIn hC.model.2.2.2) =
+        minpoly (residueFieldIn hC.model.2.2.2) (residue (adjMonomial C U (B none))) ∧
+      absVal (Polynomial.aeval (adjMonomial C U (B none)) h) < 1 ∧
       ∀ (w' : Fin C.s → HahnSeries ℝ κ) (f : HahnSeries ℝ κ),
         f ∈ (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w').ring →
         (absVal f < 1 ↔ IsInCoordIdeal
           (adjChart C U B (Polynomial.aeval (adjMonomial C U (B none)) h) w') f) := by
-  obtain ⟨h, hmonic, hθ, hh⟩ := exists_monic_isInCoordIdeal_lift hC.model.2.2.2 hζ.le
+  obtain ⟨h, hmonic, hmap, hθ, hh⟩ := exists_monic_isInCoordIdeal_lift hC.model.2.2.2 hζ.le
     (exists_absVal_aeval_lt_one hC.toIsRegularLocalChart hζ.le
       (isAlgebraic_residue_adjMonomial hC hs hζ))
-  exact ⟨h, hmonic, hθ, fun w' f hf =>
+  exact ⟨h, hmonic, hmap, hθ, fun w' f hf =>
     adjChart_maximalIdeal hC.toIsRegularLocalChart hU hx' hζ hx hθ hh hf⟩
 
 end Singularity.Monomialization
