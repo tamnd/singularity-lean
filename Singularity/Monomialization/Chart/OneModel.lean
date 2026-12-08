@@ -41,6 +41,11 @@ theorem HasLMWith.hasLM {L : IntermediateField k (HahnSeries ℝ κ)} {Φ : Char
   hasLM_iff_hasLMWith.2 fun A hA Ψ hΨ => (h A hA Ψ hΨ).imp fun _ hC =>
     ⟨hC.1, hC.2.1, hC.2.2.1, trivial⟩
 
+/-- LM with charts satisfying `Φ` gives LM with charts satisfying any weaker property. -/
+theorem HasLMWith.mono {L : IntermediateField k (HahnSeries ℝ κ)} {Φ Φ' : Chart k κ → Prop}
+    (h : HasLMWith L Φ) (hΦ : ∀ C, Φ C → Φ' C) : HasLMWith L Φ' :=
+  fun A hA Ψ hΨ => (h A hA Ψ hΨ).imp fun C hC => ⟨hC.1, hC.2.1, hC.2.2.1, hΦ C hC.2.2.2⟩
+
 /-- Lemma 13.2.5 of Volume 10, one model suffices, keeping a property `Φ` of the charts that toric refinements keep: if for every finite set `Ψ` of non-zero elements of `K` some monomial chart of `K` with property `Φ` and with monomial denominators over the affine model `A₀` makes every element of `Ψ` a monomial, then `K` has LM with charts satisfying `Φ`. The chart is a toric refinement of the given one (Proposition 13.2.2(b)). -/
 theorem hasLMWith_of_oneModel {K : IntermediateField k (HahnSeries ℝ κ)}
     {A₀ : Subalgebra k (HahnSeries ℝ κ)} (hA₀ : IsAffineModelIn K A₀) {Φ : Chart k κ → Prop}
