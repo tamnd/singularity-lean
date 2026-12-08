@@ -6999,6 +6999,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 7.5.2: u is the image r(w) of w under the retraction onto the skeleton, the monomial point at the stratum through the centre of w with the weights alpha_i(w).'
+    - name: Singularity.SncLinkTheorem
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it: the book derives it from Theorem 7.2.3, which is not formalized.'
+    - name: Singularity.SncLinkDeformationRetract
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.5 (Thuillier): for an snc pair over a perfect field the skeleton is a strong deformation retract of the link, by a homotopy that ends at the retraction of Definition 7.5.2. This is a definition of a proposition. The book cites it and does not use it in any proof.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
