@@ -57522,6 +57522,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 8 in Case 2: (R''; x''; y; W, ζ) has monomial denominators over A_F[a].'
+    - name: Singularity.Monomialization.exists_basis_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 4 in Case 2: an adapted basis of Z x Z^r for the Case 2 chart.'
+    - name: Singularity.Monomialization.exists_chart_isMonomial_aeval_caseTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Steps 4 to 8 in Case 2: a monomial chart of F(a) with monomial denominators over A_F[a] in which given polynomial values P(a) are monomials.'
+    - name: Singularity.Monomialization.hasLM_adjoinOne_caseTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: F(a) has LM.'
+    - name: Singularity.Monomialization.hasLM_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, F(a) has LM for a Gauss element a over a finitely generated F with LM.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved

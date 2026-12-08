@@ -30,6 +30,9 @@ Steps 5 and 6 of the book: this is a monomial chart of `F(a)` (`isMonomialChart_
 * `isMonomialChart_gaussChartTwo`: in Case 2, `(R'; x'; y; W, ζ)` is a monomial chart of `F(a)`.
 * `isMonomial_gaussChartTwo`, `isMonomial_self_gaussChartTwo`: monomials of `S` and `a` are monomials of `gaussChartTwo S a B`.
 * `hasMonomialDenominators_gaussChartTwo`: Step 8 in Case 2, `gaussChartTwo S a B` has monomial denominators over `A_F[a]`.
+* `exists_basis_gaussChartTwo`: Step 4 in Case 2, an adapted basis of `ℤ × ℤ^r` for `gaussChartTwo`.
+* `exists_chart_isMonomial_aeval_caseTwo`, `hasLM_adjoinOne_caseTwo`: Step 7 in Case 2, `F(a)` has LM in Case 2.
+* `hasLM_adjoinOne_of_isGaussTuple`: Proposition 13.2.4, `F(a)` has LM for a Gauss element `a ≠ 0` over `F`.
 -/
 
 open NNReal Polynomial
@@ -380,5 +383,134 @@ theorem hasMonomialDenominators_gaussChartTwo {A : Subalgebra k (HahnSeries ℝ 
   exact mul_mem htd (hAa _ hd')
 
 end Chart
+
+/-- Proposition 13.2.4 of Volume 10, Step 4 in Case 2: for a monomial chart `S` of `F` and a Gauss element `a ≠ 0` with `|a| ≤ 1` and `rr(F(a)) = rr(F)`, there is a basis `B = (ν, b_1, …, b_r)` of `ℤ × ℤ^r` with `ν` spanning the kernel of `ω`, `ν_0 > 0`, `|x'_j| < 1`, `|ζ| = 1`, each `x_i` with coordinates at least `1` and `a` with nonnegative coordinates along the `b_j` (Proposition 13.2.3, Step 3). -/
+theorem exists_basis_gaussChartTwo {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hS : IsMonomialChart F S) (ha : a ≠ 0) (ha1 : absVal a ≤ 1)
+    (hrr : ratRank (adjoinOne F a) = ratRank F) :
+    ∃ (ν : ℤ × (Fin S.r → ℤ)) (B : Module.Basis (Option (Fin S.r)) ℤ (ℤ × (Fin S.r → ℤ))),
+      0 < ν.1 ∧ B none = ν ∧ (∀ x, adjOrder S a x = 0 ↔ ∃ t : ℤ, x = t • ν) ∧
+      (∀ j, absVal (adjMonomial S a (B (some j))) < 1) ∧
+      absVal (adjMonomial S a (B none)) = 1 ∧
+      (∀ i j, 1 ≤ B.repr (0, Pi.single i 1) (some j)) ∧ ∀ j, 0 ≤ B.repr (1, 0) (some j) := by
+  classical
+  have hz := hS.z_ne_zero
+  obtain ⟨ν, hν, hker⟩ := exists_ker_adjOrder hS ha hrr
+  have hν0 : ν ≠ 0 := fun h => by simp [h] at hν
+  let D : Finset (ℤ × (Fin S.r → ℤ)) := (Finset.univ.image fun i => ((0 : ℤ), Pi.single i 1)) ∪
+    ({((1 : ℤ), (0 : Fin S.r → ℤ))} : Finset _).filter fun e => 0 < adjOrder S a e
+  have hD : ∀ e ∈ D, 0 < adjOrder S a e := by
+    intro e he
+    rcases Finset.mem_union.1 he with he | he
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 he
+      have h := (absVal_zMonomial_lt_one_iff hz (Pi.single i 1)).1
+        (by rw [zMonomial_single]; exact hS.absVal_z_lt_one i)
+      simpa [adjOrder_apply] using h
+    · exact (Finset.mem_filter.1 he).2
+  obtain ⟨B, hBν, hpos, hrep⟩ := exists_adjBasis hν0 hker D hD
+  refine ⟨ν, B, hν, hBν, hker, fun j => ?_, ?_, fun i j => hrep _
+    (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))) j, fun j => ?_⟩
+  · refine absVal_lt_one_of_order_pos ?_
+    rw [order_adjMonomial ha hz]
+    exact hpos j
+  · rw [absVal_adjMonomial_eq_one_iff ha hz, hker]
+    exact ⟨1, by rw [hBν, one_smul]⟩
+  · by_cases h : 0 < adjOrder S a (1, 0)
+    · exact zero_le_one.trans (hrep _ (Finset.mem_union_right _
+        (Finset.mem_filter.2 ⟨Finset.mem_singleton_self _, h⟩)) j)
+    · have h0 : adjOrder S a (1, 0) = 0 := by
+        refine le_antisymm (not_lt.1 h) ?_
+        have h1 : absVal a ≤ 1 := ha1
+        rw [absVal_of_ne_zero ha, Real.toNNReal_le_one, Real.exp_le_one_iff, neg_nonpos] at h1
+        simpa [adjOrder_apply] using h1
+      obtain ⟨t, ht⟩ := (hker _).1 h0
+      rw [ht, map_zsmul, ← hBν, B.repr_self]
+      simp
+
+/-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 2: let `F` have LM, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ 𝒫`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x'; y; W, ζ)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. -/
+theorem exists_chart_isMonomial_aeval_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
+    {A : Subalgebra k (HahnSeries ℝ κ)} (hF : HasLM F) (hA : IsAffineModelIn F A)
+    (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
+    (ha1 : absVal a ≤ 1) (hrr : ratRank (adjoinOne F a) = ratRank F)
+    (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1)
+    (Ps : Finset F[X]) (hPs : ∀ P ∈ Ps, P ≠ 0) :
+    ∃ C : Chart k κ, IsMonomialChart (adjoinOne F a) C ∧
+      HasMonomialDenominators C (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))) ∧
+      ∀ P ∈ Ps, IsMonomial C (aeval a P) := by
+  classical
+  let Ψ₀ : Finset (HahnSeries ℝ κ) :=
+    Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ)
+  have hΨ₀ : ∀ ψ ∈ Ψ₀, ψ ∈ F ∧ ψ ≠ 0 := by
+    intro ψ hψ
+    obtain ⟨P, -, hψ⟩ := Finset.mem_biUnion.1 hψ
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hψ
+    exact ⟨(P.coeff i).2, by simpa using mem_support_iff.1 hi⟩
+  obtain ⟨S, hS, hSA, hSΨ⟩ := hF A hA Ψ₀ hΨ₀
+  obtain ⟨ν, B, hν, hBν, hker, hx', hζ, hx, ha'⟩ := exists_basis_gaussChartTwo hS ha ha1 hrr
+  let Ψ : Finset (HahnSeries ℝ κ) :=
+    Ps.biUnion fun P => P.support.image fun i => (P.coeff i : HahnSeries ℝ κ) * a ^ i
+  have hmemΨ : ∀ P ∈ Ps, ∀ i, P.coeff i ≠ 0 → (P.coeff i : HahnSeries ℝ κ) * a ^ i ∈ Ψ :=
+    fun P hP i hi => Finset.mem_biUnion.2 ⟨P, hP, Finset.mem_image.2 ⟨i, mem_support_iff.2 hi, rfl⟩⟩
+  have hz : ∀ j, (gaussChartTwo S a B).z j ≠ 0 := fun j => adjMonomial_ne_zero ha hS.z_ne_zero _
+  have hΨ : ∀ ψ ∈ Ψ, IsMonomial (gaussChartTwo S a B) ψ := by
+    intro ψ hψ
+    obtain ⟨P, hP, hψ⟩ := Finset.mem_biUnion.1 hψ
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hψ
+    have hc : (P.coeff i : HahnSeries ℝ κ) ∈ Ψ₀ :=
+      Finset.mem_biUnion.2 ⟨P, hP, Finset.mem_image.2 ⟨i, hi, rfl⟩⟩
+    exact isMonomial_mul hz (isMonomial_gaussChartTwo hS ha hx' hζ (hSΨ _ hc).1)
+      (isMonomial_pow hz (isMonomial_self_gaussChartTwo hS ha hx' hζ) i)
+  obtain ⟨b, hT, -, -, -, -, hmd, had, hdiv⟩ := exists_toricRefinement
+    (isMonomialChart_gaussChartTwo hS ha hx' hζ hG hrr hs hν hBν hker hx ha') Ψ hΨ
+  refine ⟨toricChart (gaussChartTwo S a B) b, hT,
+    hmd (Algebra.adjoin k (insert a (A : Set (HahnSeries ℝ κ)))).toSubring
+      (hasMonomialDenominators_gaussChartTwo hS ha hx' hζ hSA ha'), fun P hP => ?_⟩
+  exact isMonomial_aeval_of_isGaussTuple hG ha hT.model.2.2.2 hT.z_ne_zero (hPs P hP)
+    (fun i hi => (had _ (hmemΨ P hP i hi)).1)
+    (fun i j hi hj h => (hdiv _ (hmemΨ P hP i hi) _ (hmemΨ P hP j hj) h).2.1 h)
+
+/-- Proposition 13.2.4 of Volume 10 in Case 2: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F` with `|a| ≤ 1`, `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1`. Then `F(a)` has LM, by Lemma 13.2.5 (`hasLM_of_oneModel`) with the affine model `A_F[a]` and `exists_chart_isMonomial_aeval_caseTwo`. -/
+theorem hasLM_adjoinOne_caseTwo {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+    (ha : a ≠ 0) (ha1 : absVal a ≤ 1) (hrr : ratRank (adjoinOne F a) = ratRank F)
+    (hs : residueTrdeg (adjoinOne F a) = residueTrdeg F + 1) : HasLM (adjoinOne F a) := by
+  classical
+  obtain ⟨A, hA⟩ := exists_isAffineModelIn hFG
+  refine hasLM_of_oneModel (isAffineModelIn_adjoin_insert hA ha1) fun Ψ hΨ => ?_
+  have hpq : ∀ ψ : Ψ, ∃ p q : F[X], (ψ : HahnSeries ℝ κ) = aeval a p / aeval a q :=
+    fun ψ => exists_eq_div_of_mem_adjoinOne (hΨ ψ ψ.2).1
+  choose p q hpq using hpq
+  have hp : ∀ ψ, p ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, zero_div])
+  have hq : ∀ ψ, q ψ ≠ 0 := fun ψ h => (hΨ ψ ψ.2).2 (by rw [hpq ψ, h, map_zero, div_zero])
+  obtain ⟨C, hC, hmd, hmon⟩ := exists_chart_isMonomial_aeval_caseTwo hF hA hG ha ha1 hrr hs
+    (Finset.univ.image p ∪ Finset.univ.image q) (by
+      intro P hP
+      rcases Finset.mem_union.1 hP with hP | hP <;> obtain ⟨ψ, -, rfl⟩ := Finset.mem_image.1 hP
+      exacts [hp ψ, hq ψ])
+  refine ⟨C, hC, hmd, fun ψ hψ => ?_⟩
+  rw [show ψ = aeval a (p ⟨ψ, hψ⟩) / aeval a (q ⟨ψ, hψ⟩) from hpq ⟨ψ, hψ⟩, div_eq_mul_inv]
+  exact isMonomial_mul hC.z_ne_zero
+    (hmon _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))))
+    (isMonomial_inv (hmon _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _)))))
+
+/-- Proposition 13.2.4 of Volume 10: let `F` be finitely generated over `k` with LM, and `a ≠ 0` a Gauss element over `F`. Then `F(a)` has LM. Replacing `a` by `a^{-1}`, which is a Gauss element generating the same field (`isGaussTuple_inv`, `adjoinOne_inv`), we may assume `|a| ≤ 1`. In Case 1 no `g a^n` with `n ≠ 0` has absolute value `1`, so `|a| < 1` and `hasLM_adjoinOne_caseOne` applies. In Case 2 some `g₀ a^N` with `N > 0` has absolute value `1` and `N` divides every such `n`; then `rr(F(a)) = rr(F)` and `s(F(a)) = s(F) + 1` (Steps 1 and 3), and `hasLM_adjoinOne_caseTwo` applies. -/
+theorem hasLM_adjoinOne_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+    (hF : HasLM F) (hFG : F.FG) (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a)
+    (ha : a ≠ 0) : HasLM (adjoinOne F a) := by
+  have key : ∀ b : HahnSeries ℝ κ, IsGaussTuple F (fun _ : Unit => b) (fun _ => absVal b) →
+      b ≠ 0 → absVal b ≤ 1 → HasLM (adjoinOne F b) := by
+    intro b hGb hb hb1
+    rcases case_one_or_case_two (F := F) hb with h1 | ⟨g₀, hg₀, N, hN, hζ, hdvd⟩
+    · refine hasLM_adjoinOne_caseOne hF hFG hGb hb (lt_of_le_of_ne hb1 fun h => ?_) h1
+      exact one_ne_zero (h1 1 (one_mem F) 1 (by rw [zpow_one, one_mul, h]))
+    · exact hasLM_adjoinOne_caseTwo hF hFG hGb hb hb1
+        (ratRank_adjoinOne_of_isGaussTuple_of_absVal_eq_one hGb hb hg₀ hN hζ)
+        (residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd hGb hb hg₀ hN hζ hdvd)
+  by_cases ha1 : absVal a ≤ 1
+  · exact key a hG ha ha1
+  · rw [← adjoinOne_inv]
+    refine key a⁻¹ (isGaussTuple_inv hG ha) (inv_ne_zero ha) ?_
+    rw [map_inv₀]
+    exact inv_le_one_of_one_le₀ (not_le.1 ha1).le
 
 end Singularity.Monomialization
