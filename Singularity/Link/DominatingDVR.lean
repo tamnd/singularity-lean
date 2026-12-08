@@ -9,15 +9,15 @@ import Singularity.Link.ValuationRing
 /-!
 # Discrete valuation rings that dominate a Noetherian local domain
 
-This file states result A.1.16 of Appendix A of Volume 10 of the handbook, [EGA2, (7.1.7)], as a named input. Let `R` be a Noetherian local domain that is not a field. Then a discrete valuation ring of the fraction field of `R` dominates `R`. The handbook cites it without proof and uses it in Sections 6.2 and 8.2.
+This file states result A.1.16 of Appendix A of Volume 10 of the handbook, [EGA2, (7.1.7)], as a named input. It is proved in `Singularity/Link/DominatingDVRExists.lean` (`dominatingDVR_holds`). Let `R` be a Noetherian local domain that is not a field. Then a discrete valuation ring of the fraction field of `R` dominates `R`. The handbook cites it without proof and uses it in Sections 6.2 and 8.2.
 
-Mathlib has valuation rings that dominate a local subring (`LocalSubring.exists_le_valuationSubring`), but their rank can be larger than `1`. The value of a valuation of higher rank is not a real number, so it gives no point of `X^beth`. Mathlib does not prove that a discrete one exists. The proof in EGA blows up the maximal ideal and localizes the normalization at a height one prime, which needs the theorem of Krull and Akizuki.
+Mathlib has valuation rings that dominate a local subring (`LocalSubring.exists_le_valuationSubring`), but their rank can be larger than `1`. The value of a valuation of higher rank is not a real number, so it gives no point of `X^beth`. Mathlib does not prove that a discrete one exists. The proof in EGA blows up the maximal ideal and localizes the normalization at a height one prime, which needs the theorem of Krull and Akizuki; the proof in `DominatingDVRExists.lean` avoids the normalization.
 
 From a dominating discrete valuation ring with normalized valuation `v`, Lemma 8.2.4(3) of the handbook builds the seminorm `|f| = e^{-v(f)/v(t)}` on `R` for a nonzero `t` in the maximal ideal (`DominatingDVR.exists_seminorm`). It is at most `1` on `R`, smaller than `1` on the maximal ideal, and `|t| = e⁻¹`.
 
 ## Main definitions
 
-* `Singularity.DominatingDVR`: result A.1.16, as a named input.
+* `Singularity.DominatingDVR`: result A.1.16, as a named input (proved as `dominatingDVR_holds`).
 
 ## Main results
 
@@ -37,7 +37,7 @@ universe u
 
 namespace Singularity
 
-/-- **A.1.16 (dominating discrete valuation rings)** [EGA2, (7.1.7)], as a named input (Appendix A.1.16 of Volume 10). Let `R` be a Noetherian local domain in the universe `u` that is not a field. Then there is a discrete valuation ring `V` of the fraction field of `R` that dominates `R`: `R` lies in `V`, and the valuation of `V` is smaller than `1` on the maximal ideal of `R`. Mathlib does not have it; see the module docstring. -/
+/-- **A.1.16 (dominating discrete valuation rings)** [EGA2, (7.1.7)], as a named input (Appendix A.1.16 of Volume 10), proved as `dominatingDVR_holds`. Let `R` be a Noetherian local domain in the universe `u` that is not a field. Then there is a discrete valuation ring `V` of the fraction field of `R` that dominates `R`: `R` lies in `V`, and the valuation of `V` is smaller than `1` on the maximal ideal of `R`. -/
 def DominatingDVR : Prop :=
   ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsDomain R] [IsNoetherianRing R], ¬IsField R →
     ∃ V : ValuationSubring (FractionRing R), IsDiscreteValuationRing V ∧
