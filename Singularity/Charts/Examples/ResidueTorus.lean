@@ -395,11 +395,11 @@ theorem isAdapted_x (hω : ω ≠ 0) : IsAdapted (chart k ω) (single (1 : ℝ) 
     rw [Fin.prod_univ_one, hx]
     field_simp
 
-/-- **Example 21.2.2, Step 4.** Let `g` be an isometric automorphism of `Ω` that fixes the tuple `a` and is a torus flow for `y` over `k(x)`, with `g(y) = y (1 + a_l)`, and let `|1 + a_l| = 1` for all `l`. Then `g` maps `w` to `w (1 + a_l)²`, and `g` is stable at the chart `(k[y, w]_{(y)}; y; ; w)`, by Lemma 21.1.7(d) with `D = k[y, w]`. -/
+/-- **Example 21.2.2, Step 4.** Let `g` be an isometric automorphism of `Ω` that fixes the tuple `a` and is a torus flow for `y` over `k(x)`, with `g(y) = y (1 + a_l)`. Then `|1 + a_l| = 1`, since `g` preserves `|y|`, `g` maps `w` to `w (1 + a_l)²`, and `g` is stable at the chart `(k[y, w]_{(y)}; y; ; w)`, by Lemma 21.1.7(d) with `D = k[y, w]`. -/
 theorem isStableAt_chart (hω : ω ≠ 0) {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
     {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g) (ha : ∀ i, g (a i) = a i)
-    (ht : IsTorusFlow (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) ![y ω] 0 a g)
-    (hu : ∀ l, absVal (1 + a l) = 1) : IsStableAt (chart k ω) a g := by
+    (ht : IsTorusFlow (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) ![y ω] 0 a g) :
+    IsStableAt (chart k ω) a g := by
   set x : HahnSeries ℝ κ := single (1 : ℝ) (1 : κ)
   obtain ⟨hfix, ⟨l, hl⟩, -⟩ := ht
   change g (y ω) = y ω * (1 + a l) at hl
@@ -408,7 +408,11 @@ theorem isStableAt_chart (hω : ω ≠ 0) {N : ℕ} {a : Fin N → HahnSeries �
   have hHc : IsHenselClosed H := isHenselClosed_hensClosure _
   have hH : ∀ f ∈ (chart k ω).ring, f ∈ H := fun f hf =>
     le_hensClosure _ (Subring.subset_closure (Or.inl hf))
-  have hu1 : absVal u = 1 := hu l
+  have hy0 : y ω ≠ 0 := single_ne_zero hω
+  have hu1 : absVal u = 1 := by
+    have h := hg (y ω)
+    rw [hl, map_mul] at h
+    exact (mul_eq_left₀ (absVal.ne_zero_iff.2 hy0)).1 h
   have hu0 : u ≠ 0 := fun h => by simp [h] at hu1
   have huH : u ∈ H := H.add_mem H.one_mem (le_hensClosure _ (Subring.subset_closure
     (Or.inr ⟨l, rfl⟩)))
@@ -455,7 +459,7 @@ theorem isStableAt_chart (hω : ω ≠ 0) {N : ℕ} {a : Fin N → HahnSeries �
   refine ⟨image_chartHensel_eq_of_le_localRing le_rfl hg ha (hmap g u hgk hl hgw huH)
     (hmap g.symm u⁻¹ hgk' hy' hw' (hHc.1 u huH hu1)), fun _ => ?_⟩
   change g (y ω) / y ω ∈ H
-  rw [hl, mul_div_cancel_left₀ _ (single_ne_zero hω)]
+  rw [hl, mul_div_cancel_left₀ _ hy0]
   exact huH
 
 end Chart
