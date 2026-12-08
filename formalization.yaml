@@ -67528,6 +67528,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.1.4(d) of the handbook: for a prime p of O with convex subgroup Delta, the localization O_p is the coarsening along Delta, its maximal ideal meets O in p, its value group is Gamma/Delta, the image O/p of O in kappa(p) is a valuation ring with value group Delta, and O is the preimage of O/p. The converse is Singularity.ValuationSubring.liftResidue. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.localSubring_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.1 of the handbook, domination: a local subring B of K dominates A, A <= B in Mathlib, if and only if A is contained in B and the maximal ideal of B meets A in the maximal ideal of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chevalley_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.1.5 of the handbook (Chevalley): each local subring of a field is dominated by a valuation ring, and a local subring is a valuation ring if and only if it is maximal for domination. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ValuationSubring.eq_of_toLocalSubring_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.1.5 of the handbook, Step 3 of the proof: a local subring that dominates a valuation ring is equal to it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
       kind: theorem
       status: proved

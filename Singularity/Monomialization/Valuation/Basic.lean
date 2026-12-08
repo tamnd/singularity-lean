@@ -30,7 +30,7 @@ The rank counts the convex subgroups in `ℕ∞`. A set of infinite cardinality 
 
 ## What is not proved
 
-This file makes definitions only. Proposition 4.1.4 is proved in `Singularity/Monomialization/Valuation/Structure.lean`, and Abhyankar's inequality, Theorem 4.3.2, in `Singularity/Monomialization/Valuation/Abhyankar.lean`.
+This file makes definitions only. Proposition 4.1.4 is proved in `Singularity/Monomialization/Valuation/Structure.lean`, Theorem 4.1.5 in `Singularity/Monomialization/Valuation/Chevalley.lean`, and Abhyankar's inequality, Theorem 4.3.2, in `Singularity/Monomialization/Valuation/Abhyankar.lean`.
 -/
 
 open IsLocalRing TensorProduct
