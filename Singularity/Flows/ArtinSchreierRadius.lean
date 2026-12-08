@@ -115,7 +115,7 @@ private theorem coeff_pow_lt {F : R⟦X⟧} {c : ℝ≥0} (hc : 0 < c) (hF : ∀
 /-- The coefficients of the translation `z + c t` satisfy `|·| Λ^n ≤ |z|` when `|c| Λ ≤ |z|`. -/
 private theorem coeff_translation_le {z c : R} (h : w c * Λ ≤ w z) (n : ℕ) :
     w (coeff n (C z + C c * X)) * Λ ^ n ≤ w z := by
-  rcases n with _ | _ | n <;> simp [coeff_X, h]
+  rcases n with _ | _ | n <;> simp [h]
 
 /-- The coefficients of `t^n`, `n ≥ 1`, of `z + c t` satisfy `|·| Λ^n < |z|` when `|c| Λ < |z|`. -/
 private theorem coeff_translation_lt {z c : R} (h : w c * Λ < w z) {n : ℕ} (hn : 0 < n) :
@@ -152,9 +152,9 @@ private theorem tendsto_coeff_mul_polynomial {F : R⟦X⟧}
     refine h.congr' ((eventually_ge_atTop k).mono fun n hn => ?_)
     obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hn
     dsimp only [Function.comp_apply]
-    rw [← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.coe_mul, Polynomial.coe_C,
-      Polynomial.coe_pow, Polynomial.coe_X, ← mul_assoc F, coeff_mul_X_pow', if_pos hn, coeff_mul_C,
-      map_mul, Nat.add_sub_cancel_left, pow_add]
+    rw [Nat.add_sub_cancel_left, ← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.coe_mul,
+      Polynomial.coe_C, Polynomial.coe_pow, Polynomial.coe_X, ← mul_assoc F, add_comm k n,
+      coeff_mul_X_pow, coeff_mul_C, map_mul, pow_add]
     ring
 
 end Bounds
@@ -229,7 +229,7 @@ theorem radius_artinSchreierExtend (hw : ∀ g, w (ι g) = v g)
   · have := hΘ z 1
     rw [coeff_apply, artinSchreierExtend_root_eq hθh] at this
     simp only [map_add, coeff_C, coeff_C_mul, coeff_X, pow_one] at this
-    simp only [one_ne_zero, if_false, if_true, zero_add, mul_one, hw] at this
+    simp only [one_ne_zero, ↓reduceIte, zero_add, mul_one, hw] at this
     exact ENNReal.coe_le_coe.2 ((le_div_iff₀ hv).2 (by rwa [mul_comm]))
   · obtain ⟨h1, h2⟩ := lt_min_iff.1 hlt
     refine isIsometricAt_artinSchreierExtend hw hθh horth (isIsometricAt_of_le_radius hΛ h1.le) ?_
@@ -291,14 +291,14 @@ theorem artinSchreierExtend_tendsto (hw : ∀ g, w (ι g) = v g)
   rw [artinSchreierExtend_sum hθh]
   refine Finset.sum_induction _
     (fun F => Tendsto (fun m => w (PowerSeries.coeff m F) * Λ ^ m) atTop (𝓝 0))
-    (fun _ _ => tendsto_coeff_add w) (by simpa using tendsto_const_nhds) fun j _ => ?_
+    (fun _ _ => tendsto_coeff_add w) (by simp) fun j _ => ?_
   have hP : (C z + C (ι lam) * X : (AdjoinRoot (artinSchreierPoly p h))⟦X⟧) ^ j =
       ((Polynomial.C z + Polynomial.C (ι lam) * Polynomial.X) ^ j : Polynomial _) := by
     rw [Polynomial.coe_pow, Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_C,
       Polynomial.coe_C, Polynomial.coe_X]
   rw [hP]
   refine tendsto_coeff_mul_polynomial w ?_ _
-  simpa only [coeff_map, hw] using hθ (g j)
+  simpa only [coeff_map, hw, coeff_apply] using hθ (g j)
 
 /-- **Proposition 19.3.1(b)**, iterativity: if `θ(h) = h - λ t + λ^p t^p`, `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative. -/
 theorem isIterative_artinSchreierExtend
@@ -335,6 +335,7 @@ theorem isIterative_artinSchreierExtend
   have := RingHom.congr_fun key G
   simpa using this
 
+omit [CharP K p] in
 /-- **Proposition 19.3.1(c)**, the first criterion: if `|h| > 1` and `|h|` is not the `p`-th power of a value of `K`, then the powers of `z` are orthogonal and `|z|^p = |h|`. The values `|g_j z^j|` with `g_j ≠ 0` are pairwise distinct (`Singularity.valuation_sum_smul_pow_eq_sup'_of_artinSchreier`). -/
 theorem orthogonal_of_one_lt (hw : ∀ g, w (ι g) = v g) (hh : 1 < v h)
     (hhp : ∀ c : K, v h ≠ v c ^ p) :
