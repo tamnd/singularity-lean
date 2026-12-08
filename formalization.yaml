@@ -1307,6 +1307,78 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is not proved.'
+    - name: Singularity.Charts.gaussNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of a polynomial P over a subfield F at radii c, the largest |P_d| c^d over the monomials d of P.'
+    - name: Singularity.Charts.absVal_aeval_le_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: if |b_i| <= c_i for all i, then |P(b)| is at most the Gauss norm of P at c, by the ultrametric inequality.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.3(a): a Gauss tuple of radii c has |a_i| = c_i.'
+    - name: Singularity.Charts.IsGaussTuple.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, (G1) of Section 20.2: a sub-tuple of a Gauss tuple, along an injective map of indices, is a Gauss tuple with the corresponding radii.'
+    - name: Singularity.Charts.IsGaussTuple.mul_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, (G1) of Section 20.2: if a is a Gauss tuple of radii c over F and epsilon, e are tuples in F with |epsilon_i| = 1 and |e_i| <= c_i, then (epsilon_i a_i + e_i) is a Gauss tuple of radii c over F.'
+    - name: Singularity.Charts.IsGaussTuple.of_limit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, (G3) of Section 20.2: a Gauss tuple over F is a Gauss tuple over every subfield F2 whose elements are limits of elements of F.'
+    - name: Singularity.Charts.coeff_mul_le_gaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: each term |P_d| c^d of a polynomial is at most its Gauss norm.'
+    - name: Singularity.Charts.gaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm is at most mu when every term |P_d| c^d is.'
+    - name: Singularity.Charts.gaussNorm_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of the monomial a Y^d is |a| c^d.'
+    - name: Singularity.Charts.gaussNorm_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of a constant a is |a|.'
+    - name: Singularity.Charts.gaussNorm_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of the variable Y_i is c_i.'
+    - name: Singularity.Charts.gaussNorm_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm is ultrametric.'
+    - name: Singularity.Charts.gaussNorm_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: a finite sum of polynomials of Gauss norm at most mu has Gauss norm at most mu.'
+    - name: Singularity.Charts.gaussNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm is submultiplicative.'
+    - name: Singularity.Charts.gaussNorm_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of P^n is at most the n-th power of the Gauss norm of P.'
+    - name: Singularity.Charts.gaussNorm_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the Gauss norm of a finite product is at most the product of the Gauss norms.'
+    - name: Singularity.Charts.gaussNorm_bind₁_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(b): substituting Y + e with |e_i| <= c_i does not increase the Gauss norm at radii c.'
+    - name: Singularity.Charts.gaussNorm_bind₁_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.2.9(b), shift invariance: if |e_i| <= c_i for all i, then the Gauss norms at radii c of P(Y + e) and P agree.'
     - name: Singularity.Charts.Chart.refine
       kind: definition
       status: proved
