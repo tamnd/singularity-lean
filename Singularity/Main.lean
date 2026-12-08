@@ -133,6 +133,7 @@ import Singularity.Link.Orbits
 import Singularity.Link.BoundaryCentres
 import Singularity.Link.ValuationRing
 import Singularity.Link.ValuationDimOne
+import Singularity.Link.DominatingDVRExists
 import Singularity.Link.DominatingDVR
 import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
