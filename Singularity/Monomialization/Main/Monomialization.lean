@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Singularity.Monomialization.Chart.StatementM
-import Singularity.Monomialization.Induction.Main
+import Singularity.Monomialization.Main.OneVariableStep
 import Singularity.Statements.Monomialization
 
 /-!
