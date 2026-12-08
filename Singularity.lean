@@ -208,6 +208,7 @@ import Singularity.Scheme.BlowupComposite
 import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.BlowupCompositeCharts
 import Singularity.Scheme.BlowupCompositePower
+import Singularity.Scheme.BlowupProduct
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
