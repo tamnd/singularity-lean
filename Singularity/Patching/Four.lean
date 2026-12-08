@@ -17,6 +17,7 @@ This file states Definition 10.4.1 of Volume 10 of the handbook, the four statem
 * `PatchingSystem.PointFilling i k`: `Pt(i, k)`, filling near one level fibre.
 * `PatchingSystem.GlobalModels k`: `Glob(k)`, global models.
 * `PatchingSystem.FamilyPrincipalizationAt i`: the hypothesis P7 on `L_{[i]}` on its own.
+* `PatchingSystem.PointFillingHypotheses`: the hypotheses P1, P2, P4, P5 and P6 of Proposition 10.4.4, with `PatchingSystem.Hypotheses.pointFillingHypotheses`.
 * `Patching.HypersurfaceJoinOfSphereFilling`: the statement of Proposition 10.4.2.
 * `Patching.SphereFillingOfPointFilling`: the statement of Proposition 10.4.3.
 * `Patching.PointFillingHolds`: the statement of Proposition 10.4.4.
@@ -131,6 +132,48 @@ def FamilyPrincipalizationAt (i : ℕ) : Prop :=
         K l ∩ interior (G.Vis (s l) f) ⊆ interior (G.Vis (s l) (G.logFn (t l))) ∧
         K l ∩ {z | ψ.eval z ≤ a'} ⊆ interior (G.Mt (t l) t₀)
 
+/-- The hypotheses of Proposition 10.4.4: P1, P2, P4, P5 and P6 of Definition 10.1.9. -/
+structure PointFillingHypotheses : Prop where
+  /-- P1 (gluing). -/
+  gluing : G.GluingProperty
+  /-- P2 (slice gluing). -/
+  sliceGluing : G.SliceGluingProperty
+  /-- P4 (local box condition). -/
+  localBox : ∀ (i : ℕ) (w : G.L ∅) (Ξ : G.M (cubeVars i)) (f : G.L ∅ → ℝ), f ∈ G.Φ ∅ →
+    ∀ (Q : Set (Fin i → ℝ)) (B : Box), IsCompact Q → Q.Nonempty →
+    (∀ r ∈ Q, ∀ l, -1 < r l ∧ r l < 0) →
+    (∀ z : G.L (cubeVars i), G.base z ∈ G.levelFibre w → G.cubeCoords i z ∈ Q →
+      z ∈ interior (G.Vis Ξ (fun z => f (G.base z)))) →
+    ∃ (U : Finset Var) (c : Var → ℝ) (W : G.M (cubeVars i ∪ U)),
+      (∀ u ∈ U, u.IsAux) ∧ (∀ u ∈ U, -u.bound < c u ∧ c u < 0) ∧
+      ∀ z : G.L (cubeVars i ∪ U), G.base z ∈ G.levelFibre w →
+        (∀ u ∈ U, G.coord _ u z = c u) →
+        (∀ l < i, G.coord _ (Var.cube l) z ∈ Set.Icc (B.lo l) (B.hi l)) →
+        z ∈ G.Vis W (fun z => f (G.base z)) ∧
+          (G.cubeCoords i z ∈ Q → G.radius (G.res Finset.subset_union_left Ξ) W z)
+  /-- P5 (extension by a variable). -/
+  extension : ∀ {S : Finset Var} (t W : G.M S) (K₀ : Set (G.L S)), K₀ ⊆ G.Val t →
+    (∀ z ∈ K₀, G.radius t W z) →
+    ∃ (v : Var) (_ : v ∉ S) (l₀ l₁ : ℝ) (X : G.M (insert v S)),
+      -v.bound < l₀ ∧ l₀ < l₁ ∧ l₁ < -1 ∧ ∀ u : G.L (insert v S),
+        (G.proj (Finset.subset_insert v S) u ∈ K₀ → l₀ ≤ G.coord _ v u →
+          u ∈ G.Vis X (fun u => G.logFn t (G.proj (Finset.subset_insert v S) u))) ∧
+        (G.proj (Finset.subset_insert v S) u ∈ G.Val t → -1 ≤ G.coord _ v u →
+          u ∈ G.Mt X (G.res (Finset.subset_insert v S) t)) ∧
+        (G.proj (Finset.subset_insert v S) u ∈ K₀ → l₀ ≤ G.coord _ v u → G.coord _ v u ≤ l₁ →
+          u ∈ G.Mt X (G.res (Finset.subset_insert v S) W))
+  /-- P6 (independent thickening). -/
+  thickening : ∀ {S : Finset Var} (Z : G.M S) (ψ : G.L S → ℝ), ψ ∈ G.Φ S →
+    ∀ C : Set (G.L S), C ⊆ G.Vis Z ψ →
+    (∀ z ∈ C, ∃ f : Fin (S.card + 1) → (G.L S → ℝ), (∀ j, f j ∈ G.Φ S) ∧
+      (∀ j, z ∈ G.Vis Z (f j)) ∧ LinearIndependent ℚ (fun j => f j z)) →
+    ∃ Z' : G.M S, C ⊆ interior (G.Vis Z' ψ) ∧ G.Vis Z ψ ⊆ G.Mt Z' Z
+
+/-- P1 to P8 contain the hypotheses of Proposition 10.4.4. -/
+theorem Hypotheses.pointFillingHypotheses {D : ℕ} (hG : G.Hypotheses D) :
+    G.PointFillingHypotheses :=
+  ⟨hG.gluing, hG.sliceGluing, hG.localBox, hG.extension, hG.thickening⟩
+
 /-- `Sph(i, k)` holds for `k ≥ D`: by Lemma 10.3.1(b) the set `K` is empty. -/
 theorem sphereFilling_of_le {D : ℕ} (hG : G.Hypotheses D) {i k : ℕ} (hk : D ≤ k) :
     G.SphereFilling i k := by
@@ -154,9 +197,9 @@ def SphereFillingOfPointFilling : Prop :=
     G.FamilyPrincipalizationAt (i + 1) → G.PointFilling i k → G.HypersurfaceJoin (i + 1) k →
     G.SphereFilling i k
 
-/-- The statement of Proposition 10.4.4 (filling near a level fibre): `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it from P1, P2, P4, P5 and P6 with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is proved as `Patching.pointFillingHolds` in `Singularity.Patching.PointFilling`. -/
+/-- The statement of Proposition 10.4.4 (filling near a level fibre): for a patching system that satisfies P1, P2, P4, P5 and P6, `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is proved as `Patching.pointFillingHolds` in `Singularity.Patching.PointFilling`. -/
 def PointFillingHolds : Prop :=
-  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ, i + 1 ≤ k →
+  ∀ G : PatchingSystem.{u, v}, G.PointFillingHypotheses → ∀ i k : ℕ, i + 1 ≤ k →
     G.PointFilling i k
 
 end Patching
