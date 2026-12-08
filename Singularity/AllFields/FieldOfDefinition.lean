@@ -15,6 +15,8 @@ Proposition 23.1.3 of Volume 10 of the handbook. A reduced separated scheme `X` 
 
 * `exists_model_over_subfield`: Proposition 23.1.3, existence of models.
 * `isVariety_of_isPullback_specOfSubfield`: Proposition 23.1.3, a model is reduced and separated, of the same dimension.
+* `exists_iso_preimage_affineOpen`: the preimage of an affine open `Spec A` of a model is `Spec (A ⊗_E K)`.
+* `topologicalKrullDim_eq_of_isPullback`: a scheme of finite type over `E` and its base change to `K` have the same dimension.
 
 ## The proof
 
@@ -54,18 +56,14 @@ theorem exists_model_over_subfield (h : SchemeOverFilteredUnion.{u}) (X : Scheme
 variable (hdim : KrullDimBaseChangeField.{u}) {E : Subfield K} {X X₀ : Scheme.{u}}
   {f : X ⟶ Spec (.of K)} {f₀ : X₀ ⟶ Spec (.of E)} {q : X ⟶ X₀}
 
-include hdim in
-/-- Let `X_E` be a scheme of finite type over a subfield `E ⊆ K` and `X = X_E ×_E K`. The preimage in `X` of an affine open `V` of `X_E` has the dimension of `V`: it is `Spec (Γ(V) ⊗_E K)`, and Appendix A.6.4 is the hypothesis `hdim`. -/
-theorem topologicalKrullDim_preimage_affineOpen [LocallyOfFiniteType f₀]
+/-- Let `X_E` be a scheme locally of finite type over a subfield `E ⊆ K`, let `X = X_E ×_E K` and let `q : X ⟶ X_E` be the projection. For an affine open `V` of `X_E`, the ring `Γ(V)` is a finitely generated `E`-algebra and `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)`. -/
+theorem exists_iso_preimage_affineOpen [LocallyOfFiniteType f₀]
     (hq : IsPullback q f f₀ (specOfSubfield E)) (V : X₀.affineOpens) :
-    topologicalKrullDim (q ⁻¹ᵁ V.1) = topologicalKrullDim V.1 := by
+    ∃ _ : Algebra E Γ(X₀, V.1), Algebra.FiniteType E Γ(X₀, V.1) ∧
+      Nonempty ((q ⁻¹ᵁ V.1 : Scheme.{u}) ≅ Spec (.of (Γ(X₀, V.1) ⊗[E] K))) := by
   obtain ⟨V, hV⟩ := V
   let φ : CommRingCat.of E ⟶ Γ(X₀, V) := (Scheme.ΓSpecIso _).inv ≫ f₀.appLE ⊤ V le_top
   let := φ.hom.toAlgebra
-  have : Algebra.FiniteType E Γ(X₀, V) :=
-    RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f₀ ‹_›
-      ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top)
-      (.of_surjective _ (Scheme.ΓSpecIso _).symm.commRingCatIsoToRingEquiv.surjective)
   have hφ : V.ι ≫ f₀ = hV.isoSpec.hom ≫ Spec.map φ := by
     rw [← hV.isoSpec_hom_fromSpec, Category.assoc,
       ← IsAffineOpen.SpecMap_appLE_fromSpec f₀ (isAffineOpen_top _) hV le_top,
@@ -74,12 +72,37 @@ theorem topologicalKrullDim_preimage_affineOpen [LocallyOfFiniteType f₀]
       (specOfSubfield E) :=
     ((isPullback_morphismRestrict q V).paste_vert hq).of_iso (Iso.refl _) hV.isoSpec
       (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simpa using hφ) (by simp)
-  let e := h₁.isoIsPullback _ _
-    (isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct E Γ(X₀, V) K))
+  exact ⟨this, RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f₀
+      ‹_› ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top)
+      (.of_surjective _ (Scheme.ΓSpecIso _).symm.commRingCatIsoToRingEquiv.surjective),
+    ⟨h₁.isoIsPullback _ _ (isPullback_SpecMap_of_isPushout _ _ _ _
+      (CommRingCat.isPushout_tensorProduct E Γ(X₀, V) K))⟩⟩
+
+include hdim in
+/-- Let `X_E` be a scheme locally of finite type over a subfield `E ⊆ K` and `X = X_E ×_E K`. The preimage in `X` of an affine open `V` of `X_E` has the dimension of `V`: it is `Spec (Γ(V) ⊗_E K)`, and Appendix A.6.4 is the hypothesis `hdim`. -/
+theorem topologicalKrullDim_preimage_affineOpen [LocallyOfFiniteType f₀]
+    (hq : IsPullback q f f₀ (specOfSubfield E)) (V : X₀.affineOpens) :
+    topologicalKrullDim (q ⁻¹ᵁ V.1) = topologicalKrullDim V.1 := by
+  obtain ⟨_, _, ⟨e⟩⟩ := exists_iso_preimage_affineOpen hq V
   rw [IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph,
-    IsHomeomorph.topologicalKrullDim_eq _ hV.isoSpec.hom.homeomorph.isHomeomorph]
+    IsHomeomorph.topologicalKrullDim_eq _ V.2.isoSpec.hom.homeomorph.isHomeomorph]
   exact (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _).trans
-    ((hdim E K Γ(X₀, V)).trans (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _).symm)
+    ((hdim E K Γ(X₀, V.1)).trans (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _).symm)
+
+include hdim in
+/-- Let `X_E` be a scheme locally of finite type over a subfield `E ⊆ K` and `X = X_E ×_E K`. Then `dim X_E = dim X`: the preimages of the affine opens of `X_E` cover `X`, each of the dimension of its image by `topologicalKrullDim_preimage_affineOpen`. Appendix A.6.4 is the hypothesis `hdim`. -/
+theorem topologicalKrullDim_eq_of_isPullback [LocallyOfFiniteType f₀]
+    (hq : IsPullback q f f₀ (specOfSubfield E)) :
+    topologicalKrullDim X₀ = topologicalKrullDim X := by
+  rw [topologicalKrullDim_eq_iSup_of_cover (U := fun V : X₀.affineOpens => (V.1 : Set X₀))
+      (fun V => V.1.isOpen) fun x => ?_,
+    topologicalKrullDim_eq_iSup_of_cover (U := fun V : X₀.affineOpens => (q ⁻¹ᵁ V.1 : Set X))
+      (fun V => (q ⁻¹ᵁ V.1).isOpen) fun x => ?_]
+  · exact iSup_congr fun V => (topologicalKrullDim_preimage_affineOpen hdim hq V).symm
+  · obtain ⟨V, hV⟩ := Opens.mem_iSup.1
+      (show q x ∈ ⨆ V : X₀.affineOpens, V.1 by rw [iSup_affineOpens_eq_top]; trivial)
+    exact ⟨V, hV⟩
+  · exact Opens.mem_iSup.1 (by rw [iSup_affineOpens_eq_top]; trivial)
 
 include hdim in
 /-- **Fields of definition** (Proposition 23.1.3, models). Let `X` be a reduced separated scheme of finite type over a field `K`. Every scheme `X_E` of finite type over a subfield `E ⊆ K` with `X_E ×_E K ≅ X` over `K` is reduced and separated, and `dim X_E = dim X`. Appendices A.6.2 and A.6.4 are the hypotheses `hsep` and `hdim`. -/
@@ -99,16 +122,8 @@ theorem isVariety_of_isPullback_specOfSubfield (hsep : FpqcDescentSeparated.{u})
     exact isReduced_of_injective _ ‹RingHom.FaithfullyFlat _›.injective
   have : MorphismProperty.DescendsAlong (@IsSeparated : MorphismProperty Scheme.{u})
     (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := hsep
-  refine ⟨⟨isReduced_of_isReduced_stalk X₀, ‹_›, ‹_›, MorphismProperty.of_isPullback_of_descendsAlong
-    hq.flip (specOfSubfield_faithfullyFlat E) (IsVariety.separated (f := f))⟩, ?_⟩
-  rw [topologicalKrullDim_eq_iSup_of_cover (U := fun V : X₀.affineOpens => (V.1 : Set X₀))
-      (fun V => V.1.isOpen) fun x => ?_,
-    topologicalKrullDim_eq_iSup_of_cover (U := fun V : X₀.affineOpens => (q ⁻¹ᵁ V.1 : Set X))
-      (fun V => (q ⁻¹ᵁ V.1).isOpen) fun x => ?_]
-  · exact iSup_congr fun V => (topologicalKrullDim_preimage_affineOpen hdim hq V).symm
-  · obtain ⟨V, hV⟩ := Opens.mem_iSup.1
-      (show q x ∈ ⨆ V : X₀.affineOpens, V.1 by rw [iSup_affineOpens_eq_top]; trivial)
-    exact ⟨V, hV⟩
-  · exact Opens.mem_iSup.1 (by rw [iSup_affineOpens_eq_top]; trivial)
+  exact ⟨⟨isReduced_of_isReduced_stalk X₀, ‹_›, ‹_›, MorphismProperty.of_isPullback_of_descendsAlong
+    hq.flip (specOfSubfield_faithfullyFlat E) (IsVariety.separated (f := f))⟩,
+    topologicalKrullDim_eq_of_isPullback hdim hq⟩
 
 end Singularity

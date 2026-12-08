@@ -2,22 +2,28 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.CategoryTheory.MorphismProperty.Descent
+import Mathlib.FieldTheory.TranscendentalSeparable
+import Singularity.Statements.Blowup
 
 /-!
 # Base change along a field extension
 
-Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield `E` by base change along `Spec K ⟶ Spec E`. This file defines this morphism and states the results of Appendix A.6 of the handbook on limits, descent and field extensions that the proofs of Proposition 23.1.3 and Theorem 23.1.4 cite.
+Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield `E` by base change along `Spec K ⟶ Spec E`. This file defines this morphism and states the results of Appendix A.6 of the handbook on limits, descent, field extensions and blowups that the proofs of Proposition 23.1.3 and Theorem 23.1.4 cite.
 
 ## Main definitions
 
 * `specOfSubfield E`: the morphism `Spec K ⟶ Spec E` of the inclusion of a subfield `E` of `K`.
 * `SchemeOverFilteredUnion`: Appendix A.6.1 for fields, a scheme of finite type over `K` is defined over a subfield finitely generated over a given subfield `k`.
 * `FpqcDescentSeparated`: Appendix A.6.2 for separated morphisms, separatedness descends along faithfully flat quasi-compact morphisms.
+* `SeparableGeometricallyRegular`: the consequence for schemes in Appendix A.6.3, a base change along a separable field extension preserves the singular locus and the snc condition.
+* `ReducedBaseChangeSeparable`: the first claim of Appendix A.6.4, `A ⊗_E K` is reduced for a reduced `E`-algebra `A` and a separable extension `K / E`.
 * `KrullDimBaseChangeField`: the second claim of Appendix A.6.4, `dim (A ⊗_E K) = dim A` for a finitely generated algebra `A` over a field `E ⊆ K`.
+* `BlowupFlatBaseChange`: Appendix A.6.5, blowing up commutes with flat base change.
 
 ## Main results
 
@@ -25,7 +31,9 @@ Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield 
 
 ## Why these are cited
 
-Mathlib descends finite type and smoothness along faithfully flat quasi-compact morphisms, but not separatedness. It has neither the limit theorem for schemes of finite presentation nor the dimension of a base change along a field extension. The statements are the ones of Appendix A.6, as definitions of propositions.
+Mathlib descends finite type and smoothness along faithfully flat quasi-compact morphisms, but not separatedness. It has neither the limit theorem for schemes of finite presentation, nor the dimension or the reducedness of a base change along a field extension, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions.
+
+A field extension `K / K₀` is separable in the sense of Appendix A.6.3 and [Stacks, Tag 030O] if it is `Algebra.IsTranscendentalSeparable K₀ K`: every finitely generated subextension is separably generated. A blowup is `IsBlowup`, the universal property of [Stacks, Tag 0806] among locally Noetherian schemes, so Appendix A.6.5 is stated for locally Noetherian schemes, where every quasi-coherent ideal is of finite type.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits TensorProduct
@@ -63,5 +71,24 @@ def FpqcDescentSeparated : Prop :=
 def KrullDimBaseChangeField : Prop :=
   ∀ (E K A : Type u) [Field E] [Field K] [Algebra E K] [CommRing A] [Algebra E A]
     [Algebra.FiniteType E A], ringKrullDim (A ⊗[E] K) = ringKrullDim A
+
+/-- **Separable extensions are geometrically regular** (Appendix A.6.3, [Stacks, Tags 0322, 07BZ, 07EQ, 0381 and 0382], with Appendix A.1.9), the consequence for schemes, a cited result. Let `K₀ ⊆ K` be fields with `K / K₀` separable, let `X₀` be a locally Noetherian scheme over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `q` preserves the singular locus, `Sing X = q⁻¹(Sing X₀)`, and the snc condition: the inverse image `D 𝒪_X` of a divisor `D` with simple normal crossings on `X₀` is a divisor with simple normal crossings on `X`. Appendix A.6.3 also states that `q` is flat with regular fibres, which Mathlib gives or Section 23.1 does not use. This is a definition of a proposition. -/
+def SeparableGeometricallyRegular : Prop :=
+  ∀ (K : Type u) [Field K] (K₀ : Subfield K) [Algebra.IsTranscendentalSeparable K₀ K]
+    (X₀ X : Scheme.{u}) (f₀ : X₀ ⟶ Spec (.of K₀)) (f : X ⟶ Spec (.of K)) (q : X ⟶ X₀),
+    IsLocallyNoetherian X₀ → IsPullback q f f₀ (specOfSubfield K₀) →
+      (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ ∧
+      ∀ D : X₀.IdealSheafData, IsSncDivisor D → IsSncDivisor (D.comap q)
+
+/-- **Reducedness under field extension** (Appendix A.6.4, first claim, [Stacks, Tag 030U]), a cited result. Let `E ⊆ K` be fields with `K / E` separable. If `A` is a reduced `E`-algebra, then `A ⊗_E K` is reduced. This is a definition of a proposition. -/
+def ReducedBaseChangeSeparable : Prop :=
+  ∀ (E K A : Type u) [Field E] [Field K] [Algebra E K] [Algebra.IsTranscendentalSeparable E K]
+    [CommRing A] [Algebra E A] [_root_.IsReduced A], _root_.IsReduced (A ⊗[E] K)
+
+/-- **Blowups and flat base change** (Appendix A.6.5, [Stacks, Tag 0805]), a cited result. Let `X` and `X'` be locally Noetherian schemes, `J` an ideal sheaf on `X` and `g : X' ⟶ X` a flat morphism. If `π : W ⟶ X` is the blowup of `X` along `J`, then its base change `W ×_X X' ⟶ X'` is the blowup of `X'` along the inverse image `J 𝒪_{X'}`. This is a definition of a proposition. -/
+def BlowupFlatBaseChange : Prop :=
+  ∀ (X X' W W' : Scheme.{u}) (g : X' ⟶ X) (π : W ⟶ X) (π' : W' ⟶ X') (g' : W' ⟶ W)
+    (J : X.IdealSheafData), IsLocallyNoetherian X → IsLocallyNoetherian X' → Flat g →
+      IsBlowup π J → IsPullback g' π' π g → IsBlowup π' (J.comap g)
 
 end Singularity
