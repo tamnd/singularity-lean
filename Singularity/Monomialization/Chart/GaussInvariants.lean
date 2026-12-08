@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+import Singularity.Monomialization.Chart.Adjunction
 import Singularity.Monomialization.Chart.Gauss
 import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 
@@ -224,19 +225,6 @@ end Residue
 
 section RatRank
 
-/-- `ord(a^n) = n ord(a)` for `a ≠ 0` and `n ∈ ℤ`. -/
-theorem order_zpow (ha : a ≠ 0) (n : ℤ) : (a ^ n).order = n * a.order := by
-  rcases n with m | m
-  · simp [HahnSeries.order_pow, nsmul_eq_mul]
-  · have h1 : a ^ Int.negSucc m * a ^ (m + 1) = 1 := by
-      rw [zpow_negSucc, inv_mul_cancel₀ (pow_ne_zero _ ha)]
-    have h2 := congrArg HahnSeries.order h1
-    rw [HahnSeries.order_mul (zpow_ne_zero _ ha) (pow_ne_zero _ ha), HahnSeries.order_pow,
-      HahnSeries.order_one, nsmul_eq_mul] at h2
-    rw [Int.cast_negSucc]
-    push_cast at h2 ⊢
-    linarith
-
 /-- An element `x` of the `ℚ`-span of the values of `L` has a positive multiple `d x` that is the order of a non-zero element of `L`. -/
 theorem exists_mul_eq_order_of_mem_span {L : IntermediateField k (HahnSeries ℝ κ)} {x : ℝ}
     (hx : x ∈ Submodule.span ℚ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x}) :
@@ -259,7 +247,7 @@ theorem exists_mul_eq_order_of_mem_span {L : IntermediateField k (HahnSeries ℝ
     obtain ⟨d, hd, f, hf, hf0, hx⟩ := hx
     refine ⟨q.den * d, Nat.mul_pos q.den_pos hd, f ^ q.num, zpow_mem hf _, zpow_ne_zero _ hf0, ?_⟩
     have hq : (q.den : ℝ) * q = q.num := by exact_mod_cast Rat.den_mul_eq_num q
-    rw [order_zpow hf0, ← hx, Rat.smul_def]
+    rw [order_zpow hf0, zsmul_eq_mul, ← hx, Rat.smul_def]
     push_cast
     linear_combination ((d : ℝ) * x) * hq
 
@@ -274,7 +262,7 @@ theorem span_order_adjoinOne_le :
   rintro _ ⟨f, hf, hf0, rfl⟩
   obtain ⟨g, hg, hg0, n, hfg⟩ := exists_absVal_eq_of_mem_adjoinOne hG ha hf hf0
   rw [order_eq_of_absVal_eq hf0 (mul_ne_zero hg0 (zpow_ne_zero _ ha)) hfg,
-    HahnSeries.order_mul hg0 (zpow_ne_zero _ ha), order_zpow ha]
+    HahnSeries.order_mul hg0 (zpow_ne_zero _ ha), order_zpow ha, zsmul_eq_mul]
   refine Submodule.add_mem_sup (Submodule.subset_span ⟨g, hg, hg0, rfl⟩) ?_
   rw [show (n : ℝ) * a.order = (n : ℚ) • a.order by rw [Rat.smul_def]; push_cast; rfl]
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
@@ -297,7 +285,7 @@ theorem ratRank_adjoinOne_of_isGaussTuple
     have hu : absVal (f⁻¹ * a ^ (d : ℤ)) = 1 := by
       have h0 : f⁻¹ * a ^ (d : ℤ) ≠ 0 := mul_ne_zero (inv_ne_zero hf0) (zpow_ne_zero _ ha)
       rw [absVal_of_ne_zero h0, HahnSeries.order_mul (inv_ne_zero hf0) (zpow_ne_zero _ ha),
-        order_zpow ha]
+        order_zpow ha, zsmul_eq_mul]
       have hinv : f⁻¹.order = -f.order := by
         have := HahnSeries.order_mul (inv_ne_zero hf0) hf0
         rw [inv_mul_cancel₀ hf0, HahnSeries.order_one] at this
