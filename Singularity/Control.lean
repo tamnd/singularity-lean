@@ -38,6 +38,7 @@ import Singularity.Control.GaussUnique
 import Singularity.Control.BoundaryControl
 import Singularity.Control.LogRefinement
 import Singularity.Control.PrimeBranches
+import Singularity.Control.ThreeLines
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
@@ -97,5 +98,6 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `setOf_liesOver_centre_mem_support_eq`, `isOpen_setOf_liesOver_idealNorm_lt_one`: Lemma 9.4.3, the tube of a closed set `Z` of a normalized blowup `X_I` is `{w : |I_Z|_w < 1}` and is open in `L(X, π)`.
 * `setOf_liesOver_centre_mem_subset_interior_visibleSet`: Lemma 9.4.4, if the local rings of `X_I` along a closed set `Z` are log regular and `J` is generated there by boundary sections, the tube of `Z` lies in the interior of `Vis_I(J)`, given `KatoBoundarySections` and `LogPBasisAt`.
 * `not_isLogRegular_of_prime_branches`, `not_isLogRegular_origin`, `originPoint_notMem_logRegularLocus`: Proposition 9.4.2(b) at the origin, the origin of `𝔸²_k` is not in the log regular locus of `(x y (x + y))`, because `x`, `y` and `x + y` are three primes of the two-dimensional local ring there, none dividing another.
+* `mem_logRegularLocus_of_isGoodAt_top`, `planePoint`, `continuous_planePoint`, `validLocus_top_threeLines_subset`, `planePoint_zero_notMem_interior_validLocus`: Proposition 9.4.2(b), the valid locus `Val(𝒪)` of `(𝔸², x y (x + y))` is not open. The unit ideal is good only at points with log regular centre, so no point of `Val(𝒪)` is centred at the origin, and the point `w₀ = e^{-ord_x}` is a limit of monomial points `w_b` centred at the origin.
 * `GaussPointOnLink.visibleSet_eq_of_idealNorm_eq`, `GaussPointOnLink.visibleSet_pow`, `GaussPointOnLink.visibleSet_eq_of_idealNorm_pow_eq`, `GaussPointOnLink.visibleSet_mul`, `GaussPointOnLink.visibleSet_inter_subset_sup`: Proposition 9.4.5, control depends only on the norm function `w ↦ |J|_w` on the link, and the visible sets of functions that follow it.
 -/
