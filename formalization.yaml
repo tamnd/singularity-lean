@@ -2222,7 +2222,7 @@ status:
     - name: Singularity.Charts.hasLM_gaussExtension
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, the LM part: if L is finitely generated over k with LM and b is a finite Gauss tuple over L with positive radii, then L(b) has LM. Property (P) on the shape of the chart is not formalized.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, the LM part: if L is finitely generated over k with LM and b is a finite Gauss tuple over L with positive radii, then L(b) has LM. Property (P) is in hasLMWith_gaussExtension.'
     - name: Singularity.Charts.hasLMAtAllEmbeddings_of_statements
       kind: theorem
       status: proved
@@ -2275,6 +2275,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 4 of the proof of property (P): the chart of Case 2 of Proposition 13.2.4 keeps property (P) when the adjoined element has the form lambda b^beta.'
+    - name: Singularity.Charts.HasGaussShape.of_comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1 of the handbook, property (P) transported along a reindexing of the Gauss tuple.'
+    - name: Singularity.Charts.hasLMWith_gaussExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1 of the handbook with property (P): if L is finitely generated over k with LM and b is a finite Gauss tuple over L with positive radii, then L(b) has LM with charts whose ring is the local ring at the centre of R_0[xi] for the ring R_0 of a monomial chart of L and finitely many xi of the form lambda b^beta, and whose monomial coordinates have this form.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
@@ -59981,6 +59989,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 13.2.5 of the handbook keeping a property of the charts that toric refinements keep, as used in Theorem 20.4.1.'
+    - name: Singularity.Monomialization.HasLMWith.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.5 of the handbook: LM with charts satisfying a property gives LM with charts satisfying any weaker property.'
     - name: Singularity.Monomialization.absVal_coeff_mul_le_of_isGaussTuple
       kind: theorem
       status: proved

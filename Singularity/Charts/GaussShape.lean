@@ -12,9 +12,11 @@ Theorem 20.4.1 of Volume 10 of the handbook gives, after adjoining a Gauss tuple
 Step 2 of the proof, localization at the centre: for subalgebras `D ≤ T ≤ R_D` the local rings `R_T` and `R_D` agree (`Charts.localRing_eq_of_le`). So adjoining elements to `R_D` and localizing at the centre is the same as adjoining them to `D` and localizing (`Charts.localRing_adjoin_localRing_union`). Two consequences are used in the proof: a chart of `L` has property (P) with `D = R_0` and `M = 0`, which starts the induction of Step 1 (`Charts.hasGaussShape_self`), and a chart whose ring is the local ring of a model of a chart with property (P) with finitely many elements of the form `λ b^β` adjoined has property (P) (`Charts.HasGaussShape.of_adjoin`).
 
 The elements of the form `λ b^β` are closed under products and integer powers when the `b_i` are non-zero (`Charts.IsLaurentIn.mul`, `Charts.IsLaurentIn.zpow`). So the charts that the proofs of Proposition 13.2.4 and Lemma 13.2.5 build keep property (P): the toric refinement of Proposition 13.2.2(b) (`Charts.HasGaussShape.toricChart`), and the charts of Cases 1 and 2 of Proposition 13.2.4 when the adjoined element has the form `λ b^β` (`Charts.HasGaussShape.gaussChart`, `Charts.HasGaussShape.gaussChartTwo`). Property (P) for the first entries of `b` gives it for `b` (`Charts.HasGaussShape.of_comp_some`).
+
+Theorem 20.4.1 with property (P) follows by Step 1, adjoining the entries of `b` one at a time: `L(b)` has LM with charts having property (P) relative to the ring of a monomial chart of `L` (`Charts.hasLMWith_gaussExtension`), through Lemma 13.2.5 and Proposition 13.2.4 in the forms that keep a property of the charts (`Monomialization.HasLMWith`).
 -/
 
-universe u
+universe u v
 
 namespace Singularity
 
@@ -151,7 +153,20 @@ theorem of_comp_some {b : Option ι → HahnSeries ℝ κ} {f : HahnSeries ℝ �
   obtain ⟨c, hc, hc0, β, rfl⟩ := hf
   exact ⟨c, hc, hc0, fun o => o.elim 0 β, by simp [Fintype.prod_option]⟩
 
+/-- An element `λ (b ∘ e)^β`, for an equivalence `e`, has the form `λ b^β`. -/
+theorem of_comp_equiv {ι' : Type*} [Fintype ι'] (e : ι' ≃ ι) {f : HahnSeries ℝ κ}
+    (hf : IsLaurentIn L (b ∘ e) f) : IsLaurentIn L b f := by
+  obtain ⟨c, hc, hc0, β, rfl⟩ := hf
+  exact ⟨c, hc, hc0, β ∘ e.symm, congrArg (c * ·) (Fintype.prod_equiv e _ _ fun i => by simp)⟩
+
 end IsLaurentIn
+
+/-- Property (P) for the tuple `b ∘ e`, for an equivalence `e`, gives property (P) for `b`. -/
+theorem HasGaussShape.of_comp_equiv {ι' : Type*} [Fintype ι'] (e : ι' ≃ ι)
+    {R₀ : Subalgebra k (HahnSeries ℝ κ)} {C : Chart k κ} (hC : HasGaussShape L R₀ (b ∘ e) C) :
+    HasGaussShape L R₀ b C := by
+  obtain ⟨Ξ, hΞ, hz, hR⟩ := hC
+  exact ⟨Ξ, fun ξ hξ => (hΞ ξ hξ).of_comp_equiv e, fun i => (hz i).of_comp_equiv e, hR⟩
 
 /-- Property (P) for the first entries of `b`, indexed by `some`, gives property (P) for `b`. -/
 theorem HasGaussShape.of_comp_some {b : Option ι → HahnSeries ℝ κ}
@@ -223,6 +238,53 @@ theorem HasGaussShape.gaussChartTwo (hb : ∀ i, b i ≠ 0) {S : Chart k κ} {a 
     tauto
 
 end Shape
+
+section Gauss
+
+/-- Theorem 20.4.1 of Volume 10 with property (P): if `L` is finitely generated over `k` and has LM, and `b` is a finite Gauss tuple over `L` of radii `c > 0`, then `L(b)` has LM with charts having property (P), relative to the ring of a monomial chart of `L` and the tuple `b`. Step 1 of the proof, adjoining the entries one at a time as in `hasLM_gaussExtension`: a chart of `L` has property (P) with `D = R_0` (`hasGaussShape_self`), and Proposition 13.2.4 in the form `Monomialization.hasLMWith_adjoinOne_of_isGaussTuple` keeps property (P), since the charts of its two cases built from `a = b_N` or `a = b_N^{-1}` and the toric refinements keep it (`HasGaussShape.gaussChart`, `HasGaussShape.gaussChartTwo`, `HasGaussShape.toricChart`). -/
+theorem hasLMWith_gaussExtension {L : IntermediateField k (HahnSeries ℝ κ)} (hL : HasLM L)
+    (hLfg : L.FG) {ι : Type v} [Fintype ι] {b : ι → HahnSeries ℝ κ} {c : ι → NNReal}
+    (hG : IsGaussTuple L b c) (hc : ∀ i, 0 < c i) :
+    HasLMWith (adjoinTuple L b) fun C =>
+      ∃ C₀ : Chart k κ, IsMonomialChart L C₀ ∧ HasGaussShape L C₀.ring b C := by
+  suffices key : ∀ (ι : Type v) [Finite ι] [Fintype ι] (b : ι → HahnSeries ℝ κ)
+      (c : ι → NNReal), IsGaussTuple L b c → (∀ i, 0 < c i) →
+      HasLMWith (adjoinTuple L b) fun C =>
+        ∃ C₀ : Chart k κ, IsMonomialChart L C₀ ∧ HasGaussShape L C₀.ring b C from
+    key ι b c hG hc
+  intro ι _
+  induction ι using Finite.induction_empty_option with
+  | @of_equiv α β e ih =>
+    intro _ b c hG hc
+    let _ : Fintype α := Fintype.ofEquiv β e.symm
+    have h := ih (b ∘ e) (c ∘ e) (hG.comp e.injective) fun i => hc (e i)
+    rw [show adjoinTuple L (b ∘ e) = adjoinTuple L b by
+      simp only [adjoinTuple, e.surjective.range_comp]] at h
+    exact h.mono fun C ⟨C₀, hC₀, hC⟩ => ⟨C₀, hC₀, hC.of_comp_equiv e⟩
+  | h_empty =>
+    intro _ b c _ _
+    rw [adjoinTuple_of_isEmpty]
+    exact fun A hA Ψ hΨ => (hL A hA Ψ hΨ).imp fun C hC =>
+      ⟨hC.1, hC.2.1, hC.2.2, C, hC.1, hasGaussShape_self hC.1.toIsRegularLocalChart⟩
+  | @h_option α _ ih =>
+    intro inst b c hG hc
+    obtain rfl : inst = instFintypeOption := Subsingleton.elim _ _
+    have hb : ∀ i, b i ≠ 0 := fun i h => (hc i).ne' (by rw [← hG.absVal_eq i, h, map_zero])
+    rw [adjoinTuple_option]
+    refine hasLMWith_adjoinOne_of_isGaussTuple
+      (ih (b ∘ some) (c ∘ some) (hG.comp (Option.some_injective α)) fun i => hc (some i)) ?_ ?_
+      (fg_adjoinTuple hLfg _) (isGaussTuple_adjoinTuple_some hG) (hb none)
+    · rintro a ha S ⟨C₀, hC₀, hS⟩
+      have ha' : IsLaurentIn L b a := by
+        rcases ha with rfl | rfl
+        · exact IsLaurentIn.self none
+        · simpa using (IsLaurentIn.self (L := L) (b := b) none).zpow (-1)
+      exact ⟨⟨C₀, hC₀, hS.of_comp_some.gaussChart ha'⟩,
+        fun B => ⟨C₀, hC₀, hS.of_comp_some.gaussChartTwo hb ha' B⟩⟩
+    · rintro C B ⟨C₀, hC₀, hC⟩
+      exact ⟨C₀, hC₀, hC.toricChart hb B⟩
+
+end Gauss
 
 end Charts
 
