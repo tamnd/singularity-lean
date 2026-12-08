@@ -7575,6 +7575,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10, maximality of monomial points, with the monomial seminorm computed in the ring itself. This is the statement of the book when all weights are positive; for zero weights the book also uses I_t meet R = I_t^R from Theorem 7.2.3(1), which is not in Lean.'
+    - name: Singularity.rpowAbsValue
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The absolute value x to |x|^s for an ultrametric absolute value and s > 0, used for the action of Proposition 7.3.6 of Volume 10.'
+    - name: Singularity.rpowAbsValue_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The value of x to |x|^s.'
+    - name: Singularity.isNonarchimedean_rpowAbsValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. x to |x|^s is ultrametric.'
+    - name: Singularity.AnPoint.rpowPos
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The point w^t of X^an before Proposition 7.3.6 of Volume 10.'
+    - name: Singularity.AnPoint.rpowPos_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The point of X under w^t is that of w.'
+    - name: Singularity.AnPoint.rpowPos_absValue_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The absolute value of w^t is that of w to the power t.'
+    - name: Singularity.AnPoint.value_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. |f| at w^t is |f| at w to the power t.'
+    - name: Singularity.AnPoint.rpowPos_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. w^1 = w on X^an.'
+    - name: Singularity.AnPoint.rpowPos_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. (w^s)^t = w^(st) on X^an.'
+    - name: Singularity.AnPoint.isCentre_rpowPos_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.3.6(1) of Volume 10: the conditions of Proposition 7.1.5(1) hold for w^t exactly when they hold for w.'
+    - name: Singularity.AnPoint.isBeth_rpowPos_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10 on X^an: w^t is in X^beth exactly when w is.'
+    - name: Singularity.AnPoint.red_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10 on X^an: w^t and w have the same centre.'
+    - name: Singularity.AnPoint.continuous_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10 on X^an: the action of the positive reals is continuous.'
+    - name: Singularity.BethPoint.toAnPoint_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: the action on X^an extends the action on X^beth.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
