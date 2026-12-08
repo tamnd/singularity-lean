@@ -35,6 +35,7 @@ import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupIso
+import Singularity.Scheme.NowhereDenseImage
 import Singularity.Scheme.GenericPoints
 import Singularity.Scheme.NormalizedBlowupGeneric
 import Singularity.Scheme.NormalIsoCriterion
