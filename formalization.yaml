@@ -5829,7 +5829,7 @@ status:
     - name: Singularity.gaussSeminorm
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Definition 7.2.2 and Theorem 7.2.4 for polynomials: the Gauss seminorm with positive radii r over an ultrametric multiplicative seminorm v, built from Mathlib MvPowerSeries.gaussNorm, as a MulRingSeminorm on MvPolynomial. The ring of restricted power series is not treated.'
+      note: 'Milestone M1, issue #1431. Definition 7.2.2 and Theorem 7.2.4 for polynomials: the Gauss seminorm with positive radii r over an ultrametric multiplicative seminorm v, built from Mathlib MvPowerSeries.gaussNorm, as a MulRingSeminorm on MvPolynomial. The ring of restricted power series is Singularity.gaussRestricted, with Singularity.gaussRestrictedSeminorm.'
     - name: Singularity.gaussSeminorm_mul
       kind: theorem
       status: proved
@@ -7631,6 +7631,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: the action on X^an extends the action on X^beth.'
+    - name: Singularity.gaussTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.2.2 of Volume 10: the value v(a_t) r^t of the term of exponent t of a power series.'
+    - name: Singularity.IsGaussRestricted
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.2.2 of Volume 10: a power series is restricted when for every positive epsilon only finitely many terms have value at least epsilon.'
+    - name: Singularity.prod_radius_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For positive radii r, the monomial value r^t is positive.'
+    - name: Singularity.gaussTerm_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The value of a term is nonnegative.'
+    - name: Singularity.isGaussRestricted_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: polynomials are restricted power series.'
+    - name: Singularity.IsGaussRestricted.hasGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The terms of a restricted power series are bounded, so it has a Gauss norm.'
+    - name: Singularity.gaussTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Each term of a restricted power series is at most its Gauss norm.'
+    - name: Singularity.IsGaussRestricted.finite_attained
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.2.4 of Volume 10: a restricted power series of positive Gauss norm attains it, at finitely many exponents.'
+    - name: Singularity.exists_lexMin_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.2.4 of Volume 10: the lexicographically least exponent where a bound is attained.'
+    - name: Singularity.exists_dominant_of_isGaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Theorem 7.2.4 of Volume 10: the dominant pair of exponents for restricted power series.'
+    - name: Singularity.IsGaussRestricted.neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the negative of a restricted power series is restricted.'
+    - name: Singularity.IsGaussRestricted.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: a sum of restricted power series is restricted, by the ultrametric inequality.'
+    - name: Singularity.IsGaussRestricted.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: a product of restricted power series is restricted.'
+    - name: Singularity.gaussRestricted
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.2.2 and Theorem 7.2.4 of Volume 10: the ring of restricted power series, as a subring of the power series ring.'
+    - name: Singularity.mem_gaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Membership in the ring of restricted power series.'
+    - name: Singularity.coe_mem_gaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the polynomial ring lies in the ring of restricted power series.'
+    - name: Singularity.gaussNorm_mul_of_isGaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10, the Gauss lemma for restricted power series: the Gauss norm of a product is the product of the Gauss norms.'
+    - name: Singularity.gaussRestrictedSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.2.2 and Theorem 7.2.4 of Volume 10: the Gauss seminorm on the ring of restricted power series, as a MulRingSeminorm.'
+    - name: Singularity.gaussRestrictedSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The Gauss seminorm on restricted power series is the Mathlib Gauss norm.'
+    - name: Singularity.gaussRestrictedSeminorm_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: on polynomials the Gauss seminorm of restricted power series is that of the polynomial ring, so its restriction to the coefficient ring is v.'
+    - name: Singularity.gaussRestrictedSeminorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the Gauss seminorm on restricted power series is multiplicative.'
+    - name: Singularity.isNonarchimedean_gaussRestrictedSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the Gauss seminorm on restricted power series is ultrametric.'
+    - name: Singularity.gaussNorm_le_one_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.2.4 of Volume 10: the Gauss norm is at most 1 when v is bounded and every radius is at most 1.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
