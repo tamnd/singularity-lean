@@ -210,6 +210,7 @@ import Singularity.Flows.TranslationPBasis
 import Singularity.Flows.CorankOne
 import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.CorankOneFrobenius
+import Singularity.Flows.TightTranslation
 import Singularity.Flows.FrobeniusExtension
 import Singularity.Flows.ArtinSchreierDrop
 import Singularity.Flows.ArcPoint

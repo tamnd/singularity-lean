@@ -2055,6 +2055,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.2: if 2 is nonzero in the field k, the Tschirnhausen substitution y -> y - x/2 gives f(x, y - x/2) = y^2 + (x^3 - x^2/4).'
+    - name: Singularity.TightTranslation.radius_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.1: for v = ord_x on k(x), with k(x) in the Hahn field over an algebraically closed field, the radius of the translation g(x) -> g(x + t) is |x|. The book bounds the coefficients by the Gauss norm on polynomials; the proof here uses translation_lt, since every root of a polynomial over k is a constant at distance at least |x| from x.'
+    - name: Singularity.TightTranslation.not_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.1: the translation on k(x) with v = ord_x is not an approximate flow of any radius, since its radius |x| is attained at g = x, m = 1.'
     - name: Singularity.CorankOne.translation_isApproximateAdditiveFlow
       kind: theorem
       status: proved
