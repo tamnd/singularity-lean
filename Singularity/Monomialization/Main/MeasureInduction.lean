@@ -27,7 +27,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 
 ## What is not proved
 
-The five results of Chapter 15 in `MeasureInductionInputs` are named inputs, and the book proves each of them. The proof also takes the inclusion (H1) of Proposition 13.3.2 (`HenselizationInClosure`) as a hypothesis, for the tame step.
+The five results of Chapter 15 in `MeasureInductionInputs` are named inputs, and the book proves each of them. The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal
@@ -143,11 +143,11 @@ theorem resolvingChartsExist_of_absVal_lt {p : ℕ}
     (fun h => absurd h hU1.ne) hCβ g hg A hA Ψ hΨ
   exact ⟨C, hC', hCg⟩
 
-/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed, with (H1): fix `d ≥ 1` and let `2 ≤ p`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
+/-- Theorem 17.3.2, the measure induction, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `d ≥ 1` and let `2 ≤ p`. Assume `LM_d(Ω)` and Statements O and X in transcendence degree `d`. Then `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
 The proof is the book's, by induction on `μ(l, U, ψ)`. The results of Chapter 15 that it uses and the main line does not prove yet are the hypothesis `h`. -/
 theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
-    (hcl : HenselizationInClosure k κ) {p d : ℕ} (hp : 2 ≤ p)
+    {p d : ℕ} (hp : 2 ≤ p)
     (h : MeasureInductionInputs k κ p) (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) :
     ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
@@ -201,7 +201,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
   obtain ⟨a, j, hK⟩ := h.krasnerPairExists l U hs hδ τ' hτ' hτ'U
   -- Step 3: case T.
   rcases Nat.eq_zero_or_pos j with rfl | hj
-  · exact hK.resolvingChartsExist_of_tame hcl h.smallChartsOfPowerApproximation
+  · exact hK.resolvingChartsExist_of_tame h.smallChartsOfPowerApproximation
       h.descentFromAdjoin hLM hd hψ hn0 IH
   by_cases hW : ∃ c ∈ adjoinOne l a, absVal (U - c) ∉ valueSet (adjoinOne l a)
   · -- Step 4: case W-out.

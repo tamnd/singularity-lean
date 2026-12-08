@@ -19,11 +19,11 @@ Section 15.5 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: 
 ## Main results
 
 * `IsKrasnerPair.resolvingChartsExist`: Steps 5 and 6 of Theorem 15.5.3, from Lemmas 15.5.1(b) and 15.5.2, for a Krasner pair `(a, j)` of any level. The proof of Theorem 17.3.2 uses it in case W-out.
-* `IsKrasnerPair.resolvingChartsExist_of_tame`: Theorem 15.5.3, for `κ` algebraically closed, with (H1).
+* `IsKrasnerPair.resolvingChartsExist_of_tame`: Theorem 15.5.3, for `κ` algebraically closed, using (H1).
 
 ## What is not proved
 
-Lemmas 15.5.1(b) and 15.5.2 are named inputs, and the book proves both of them. The tame step takes them, and the inclusion (H1) of Proposition 13.3.2, as hypotheses.
+Lemmas 15.5.1(b) and 15.5.2 are named inputs, and the book proves both of them. The tame step takes them as hypotheses. It uses the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal Polynomial
@@ -110,9 +110,9 @@ theorem IsKrasnerPair.resolvingChartsExist {p j : ℕ} {a : HahnSeries ℝ κ}
   rw [aeval_map_inclusion] at hCg
   exact ⟨C, β, hC', hCg, hβ⟩
 
-/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed, with (H1) and Lemmas 15.5.1(b) and 15.5.2: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`. Assume `LM_d(Ω)`, and `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then `RC(l, U, ψ)` holds. -/
+/-- Theorem 15.5.3, the tame step, for `κ` algebraically closed, with Lemmas 15.5.1(b) and 15.5.2: let `(l, U)` be a state with `trdeg_k l = d`, let `ψ ∈ l[Y]` be non-zero with positive first measure entry, and let `(a, 0)` be a Krasner pair for `(l, U)`. Assume `LM_d(Ω)`, and `RC(l', U', ψ')` for every state `(l', U')` with `trdeg_k l' = d` and every non-zero `ψ' ∈ l'[Y]` with `μ(l', U', ψ') < μ(l, U, ψ)`. Then `RC(l, U, ψ)` holds. -/
 theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
-    (hcl : HenselizationInClosure k κ) {p d : ℕ} (h1551 : SmallChartsOfPowerApproximation k κ p)
+    {p d : ℕ} (h1551 : SmallChartsOfPowerApproximation k κ p)
     (h152 : DescentFromAdjoin k κ p) (hLM : LMInDim k κ d) {a : HahnSeries ℝ κ}
     (hK : IsKrasnerPair p l U a 0) (hd : Algebra.trdeg k l = d) {ψ : Polynomial l}
     (hψ : ψ ≠ 0) (hn : 0 < (ofLex (measure l U ψ)).1)
@@ -131,7 +131,7 @@ theorem IsKrasnerPair.resolvingChartsExist_of_tame [IsAlgClosed κ]
   -- Steps 2 and 3: the measure drops (Lemma 17.3.1(c)), and the induction hypothesis applies.
   have hRC := IH _ _ hs' hd' _
     (comp_X_add_C_ne_zero_iff.2 ((Polynomial.map_ne_zero_iff (RingHom.injective _)).2 hψ))
-    (hK.measure_comp_X_add_C_lt hcl hn)
+    (hK.measure_comp_X_add_C_lt hn)
   -- Step 4: recentring at radius `δ`.
   refine hK.resolvingChartsExist h1551 h152 (hLM l hs.isFunctionFieldIn hd) hψ
     fun A' hA' Ψ' hΨ' => ?_

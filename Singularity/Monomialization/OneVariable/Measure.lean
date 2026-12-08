@@ -4,7 +4,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Disc
 import Singularity.Monomialization.Valuation.Henselization
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Singularity.Charts.RadiusPos
+import Singularity.Valuation.HahnAlgClosed.Basic
+import Singularity.Valuation.HenselizationClosure
 
 /-!
 # Potential, root degree sum and measure
@@ -19,22 +21,22 @@ The zeros of `ψ` in `Ω` with multiplicity are the multiset `Polynomial.roots` 
 * `pot F U ψ`: Definition 15.1.2, the potential, the number of zeros of `ψ` in `B_F(U)`.
 * `rootDegreeSum l ψ`: Definition 15.1.2, the root degree sum `rds(l, ψ)`.
 * `measure l U ψ`: Definition 15.1.2, the measure `μ(l, U, ψ)` in `ℕ ×ₗ ℕ`.
-* `HenselizationInClosure k κ`: the inclusion of Proposition 13.3.2 (H1) when `κ`, and so `Ω`, is algebraically closed, `l^h` lies in the closure of `l` in `Ω` for every subfield `l`.
 
 ## Main results
 
+* `exists_absVal_sub_lt_of_mem_henselizationIn`: Proposition 13.3.2 (H1), for `Ω` algebraically closed, `l^h` lies in the closure of `l` in `Ω`.
 * `henselizationIn_mono`: Proposition 13.3.2, `F ⊆ F'` gives `F^h ⊆ F'^h`.
 * `distance_henselizationIn`: Lemma 15.1.3(b), `dist(U, l^h) = dist(U, l)`.
 * `IsState.disc_henselizationIn`: Lemma 15.1.3(c), `B_l(U) = B_{l^h}(U)`.
 * `measure_wellFounded`: Lemma 15.1.4, `ℕ ×ₗ ℕ` is well ordered, so the measure cannot decrease forever.
 
-## What is not proved
+## The proof of (H1)
 
-Proposition 13.3.2 (H1) is not proved. Lemma 15.1.3(b) and (c) take its inclusion `HenselizationInClosure k κ` as a named hypothesis, for `κ` algebraically closed.
+The book proves (H1) with the completion of `l`, which is henselian since the valuation has rank one. Here the closure of `l` in `Ω` plays its part: the value group of `Ω` is a subgroup of `ℝ`, so it is archimedean, and then the closure of `l` in `Ω` is a henselian field (`Singularity.henselianLocalRing_valuationClosure`, Hensel's lemma by the Newton method), so it contains `l^h` by the minimality of the henselization (`Singularity.henselizationOver_le_valuationClosure`).
 
 ## Choices
 
-The book takes `Ω` algebraically closed (Proposition 14.1.1(a)), and (H1) needs this. For an arbitrary `κ` the inclusion fails: for `k = κ = ℚ` and `l = ℚ(t)`, the only cube root of unity in `Ω` is `1`, so every `l`-automorphism of the separable closure of `l` in `Ω` fixes `t^{1/3}`, which therefore lies in `henselizationIn l`, while `|t^{1/3} - c| ≥ e^{-1/3}` for every `c ∈ l`. So the lemmas that use (H1) ask that `κ` be algebraically closed. Then `Ω` is algebraically closed (Proposition 14.1.1(a), the instance `Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`), which makes the separable closure of `l` in `Ω` a Galois extension of `l` and `henselizationIn l` the henselization of the book.
+The book takes `Ω` algebraically closed (Proposition 14.1.1(a)), and (H1) needs this. For an arbitrary `κ` the inclusion fails: for `k = κ = ℚ` and `l = ℚ(t)`, the only cube root of unity in `Ω` is `1`, so every `l`-automorphism of the separable closure of `l` in `Ω` fixes `t^{1/3}`, which therefore lies in `henselizationIn l`, while `|t^{1/3} - c| ≥ e^{-1/3}` for every `c ∈ l`. So the lemmas that use (H1) ask that `Ω` be algebraically closed. This holds when `κ` is algebraically closed (Proposition 14.1.1(a), the instance `Singularity.T5HahnAlgClosed.instIsAlgClosedHahnSeries`), and it makes the separable closure of `l` in `Ω` a Galois extension of `l` and `henselizationIn l` the henselization of the book.
 -/
 
 universe u
@@ -47,13 +49,6 @@ variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 noncomputable def henselizationIn (l : IntermediateField k (HahnSeries ℝ κ)) :
     IntermediateField k (HahnSeries ℝ κ) :=
   (henselization l Charts.absVal.valuationSubring).restrictScalars k
-
-variable (k κ) in
-/-- The inclusion of Proposition 13.3.2 (H1): if `κ` is algebraically closed, so that `Ω` is algebraically closed, then for every subfield `l` every element of the henselization `l^h` is a limit of elements of `l`. It is not proved here, and results that use it take it as a hypothesis. Without it the inclusion can fail (see the module docstring). -/
-def HenselizationInClosure : Prop :=
-  IsAlgClosed κ → ∀ l : IntermediateField k (HahnSeries ℝ κ),
-    ∀ c ∈ henselizationIn l, ∀ ε : NNReal, 0 < ε →
-      ∃ c' ∈ l, Charts.absVal (c - c') < ε
 
 /-- The subfield `l` lies in its henselization `l^h`. -/
 theorem le_henselizationIn (l : IntermediateField k (HahnSeries ℝ κ)) : l ≤ henselizationIn l :=
@@ -93,15 +88,44 @@ noncomputable def measure (l : IntermediateField k (HahnSeries ℝ κ)) (U : Hah
 
 variable {l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ}
 
-/-- Lemma 15.1.3(b), for `κ` algebraically closed, with (H1): `dist(U, l^h) = dist(U, l)`, so no `c ∈ l^h` has `|U - c| < δ`. The book states it for a state `(l, U)`; it holds for every `U ∈ Ω`. -/
-theorem distance_henselizationIn [IsAlgClosed κ]
-    (hcl : HenselizationInClosure k κ) : distance (henselizationIn l) U = distance l U :=
-  distance_eq_of_isDense (le_henselizationIn l) (hcl inferInstance l)
+open Charts in
+/-- **Proposition 13.3.2 (H1)**, the inclusion `l^h ⊆ \hat l`. Let `Ω` be algebraically closed. Then every element `c` of the henselization `l^h` of `l` in `Ω` is a limit of elements of `l`: for every `ε > 0` there is `c' ∈ l` with `|c - c'| < ε`. The value group of `Ω` is a subgroup of `ℝ`, so it is archimedean, and the closure of `l` in `Ω` is a henselian field that contains `l^h` (`Singularity.henselizationOver_le_valuationClosure`). -/
+theorem exists_absVal_sub_lt_of_mem_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)]
+    {c : HahnSeries ℝ κ} (hc : c ∈ henselizationIn l) {ε : NNReal} (hε : 0 < ε) :
+    ∃ c' ∈ l, absVal (c - c') < ε := by
+  set W := (absVal : Valuation (HahnSeries ℝ κ) NNReal).valuationSubring
+  have hW := Valuation.isEquiv_valuation_valuationSubring
+    (absVal : Valuation (HahnSeries ℝ κ) NNReal)
+  have harch : ∀ e y : HahnSeries ℝ κ, W.valuation e < 1 → y ≠ 0 →
+      ∃ n : ℕ, W.valuation e ^ n < W.valuation y := fun e y he hy => by
+    rw [← map_one W.valuation, ← hW.lt_iff_lt, map_one] at he
+    obtain ⟨n, hn⟩ :=
+      exists_pow_lt_of_lt_one (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hy)) he
+    refine ⟨n, ?_⟩
+    rw [← map_pow, ← hW.lt_iff_lt, map_pow]
+    exact hn
+  set t : HahnSeries ℝ κ := HahnSeries.single (1 : ℝ) (1 : κ)
+  have ht : absVal t < 1 :=
+    absVal_lt_one_of_order_pos (by rw [HahnSeries.order_single one_ne_zero]; exact one_pos)
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε ht
+  have hy0 : t ^ n ≠ 0 := pow_ne_zero _ (HahnSeries.single_ne_zero one_ne_zero)
+  obtain ⟨c', hc'⟩ := henselizationOver_le_valuationClosure (F := l) W harch
+    ((IntermediateField.mem_restrictScalars k).1 hc) (t ^ n) hy0
+  refine ⟨c', c'.2, ?_⟩
+  rw [← hW.lt_iff_lt, map_pow] at hc'
+  exact hc'.trans hn
 
-/-- Lemma 15.1.3(c), for a state `(l, U)` and `κ` algebraically closed, with (H1): `B_l(U) = B_{l^h}(U)`. -/
-theorem IsState.disc_henselizationIn [IsAlgClosed κ] (h : IsState l U)
-    (hcl : HenselizationInClosure k κ) : disc l U = disc (henselizationIn l) U :=
-  disc_eq_of_isDense (le_henselizationIn l) (hcl inferInstance l)
+/-- Lemma 15.1.3(b), for `Ω` algebraically closed: `dist(U, l^h) = dist(U, l)`, so no `c ∈ l^h` has `|U - c| < δ`. It follows from (H1), `exists_absVal_sub_lt_of_mem_henselizationIn`. The book states it for a state `(l, U)`; it holds for every `U ∈ Ω`. -/
+theorem distance_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)] :
+    distance (henselizationIn l) U = distance l U :=
+  distance_eq_of_isDense (le_henselizationIn l) fun _ hc _ hε =>
+    exists_absVal_sub_lt_of_mem_henselizationIn hc hε
+
+/-- Lemma 15.1.3(c), for a state `(l, U)` and `Ω` algebraically closed: `B_l(U) = B_{l^h}(U)`. It follows from (H1), `exists_absVal_sub_lt_of_mem_henselizationIn`. -/
+theorem IsState.disc_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)] (h : IsState l U) :
+    disc l U = disc (henselizationIn l) U :=
+  disc_eq_of_isDense (le_henselizationIn l)
+    (fun _ hc _ hε => exists_absVal_sub_lt_of_mem_henselizationIn hc hε)
     (not_mem_henselizationIn h.transcendental)
 
 /-- Lemma 15.1.4, the lexicographic order on `ℕ²`, where the measure takes its values, is well founded. -/
