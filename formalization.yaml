@@ -2743,6 +2743,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d): if R lies in the local ring of D and an isometric automorphism g fixes a and maps D into H(C, a), and so does its inverse, then g(H(C, a)) = H(C, a).'
+    - name: Singularity.Charts.seriesCoeff_aeval_of_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(a): if a ring map of L(u) agrees with a map of L on L and fixes each u_i, the coefficient of X^e at P(u) is the value at u of the coefficients of P mapped to their coefficients of X^e.'
+    - name: Singularity.Charts.IsNormNonincreasingAt.adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(a): for a Gauss tuple u over L, a ring map of L(u) that agrees with a norm-nonincreasing map of L on L and fixes u is norm-nonincreasing at the same radius.'
+    - name: Singularity.Charts.seriesSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8: the power series over L whose coefficients lie in a subring R of the Hahn field, the ring R[[X]] inside L[[X]].'
+    - name: Singularity.Charts.mem_seriesSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8: membership in R[[X]] is membership of every coefficient in R.'
+    - name: Singularity.Charts.mem_seriesSubring_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(b): if F G = H with F and H in R[[X]] and the constant coefficient of F invertible in R, then G lies in R[[X]].'
+    - name: Singularity.Charts.coe_coeff_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8: the coefficient of X^e in the rescaled series f -> alpha(f)(vX) is v^e times the coefficient of X^e in alpha(f).'
+    - name: Singularity.Charts.rescale_mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(b): if a ring map fixes k and its rescaling maps each element of S into R[[X]], it maps k[S] into R[[X]].'
+    - name: Singularity.Charts.rescale_mem_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(b): if the rescaled map sends an affine model A into R_A[[X]], it sends the local ring R_A into R_A[[X]].'
+    - name: Singularity.Charts.rescaled_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(b): if the ring R of a chart is the local ring of k[S] and the rescaled map sends each generator in S into R[[X]], it sends R into R[[X]].'
+    - name: Singularity.Charts.IsToricRefinement.rescaled_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.8(c): the two integrality conditions of clause (3b), on the ring and on the ratios at the monomial coordinates, pass from a chart to each toric refinement.'
     - name: Singularity.Charts.IsToricRefinement.ne_zero
       kind: theorem
       status: proved
