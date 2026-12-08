@@ -3963,6 +3963,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.4: condition (C2) follows from (C3), because pi is invertible with |pi|_w = e^(-1) > 0 on the link.'
+    - name: Singularity.LinkFrame.FlowBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.3 (node SG0V10110S): the condition N_{J,z}(rho) = |J|_z for a Hasse-Schmidt map theta of K, that is |theta_d(f)|_z rho^d <= |J|_z for every germ f of J at the centre of z and every d >= 1. The term d = 0 is |f|_z <= |J|_z.'
+    - name: Singularity.LinkFrame.criticalRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.3 (node SG0V10110S): the critical radius rho_J(z), the largest rho in (0, Lambda] with N_{J,z}(rho) = |J|_z. It is a maximum once some rho in (0, Lambda] has N_{J,z}(rho) = |J|_z (flowBounded_criticalRadius), which holds under (C2) for (theta, Lambda) at z.'
+    - name: Singularity.LinkFrame.flowBounded_iff_le_criticalRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.3 (node SG0V10110S): for 0 < rho <= Lambda, N_{J,z}(rho) = |J|_z if and only if rho <= rho_J(z), so the set of such rho is the interval (0, rho_J(z)]. The hypothesis is one rho_0 in (0, Lambda] with N_{J,z}(rho_0) = |J|_z.'
+    - name: Singularity.LinkFrame.mul_idealNorm_le_criticalRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.3 (node SG0V10110S): rho_J(z) >= Lambda |J|_z > 0 for a stable ideal J, given (C2) for (theta, Lambda) at z.'
+    - name: Singularity.LinkFrame.snocFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. After Definition 11.4.3 (node SG0V10110S): the frame A with the flow theta of radius rho appended to its chain, given that theta has constant term the identity, a character (C1), and (C3) for (theta, rho) at every point of the link.'
+    - name: Singularity.LinkFrame.isChainExtension_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. After Definition 11.4.3 (node SG0V10110S): if theta has a character (C1) and (theta, Lambda) satisfies (C2) at z, then for 0 < rho <= Lambda the flow theta with radius rho extends the chain of A at z if and only if rho <= rho_pi(z).'
+    - name: Singularity.LinkFrame.isStable_snocFlow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. After Definition 11.4.3 (node SG0V10110S): a stable ideal for the chain with (theta, rho) appended is a stable ideal J of A with N_{J,z}(rho) = |J|_z at every point z of the link.'
+    - name: Singularity.LinkFrame.isStable_snocFlow_iff_le_criticalRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. After Definition 11.4.3 (node SG0V10110S): if (theta, Lambda) satisfies (C2) at every point of the link and 0 < rho <= Lambda, then a stable ideal J of A is stable for the chain with (theta, rho) appended if and only if rho <= rho_J(z) for every z.'
     - name: Singularity.LinkFrame.IsStable.sup
       kind: theorem
       status: proved
@@ -4791,6 +4823,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame for any choice of Gauss points GaussPointOnLink, given the named input TaylorValueTransfer for each cube and the base change of control between cube frames, CubeControlBaseChange, which gives (V5).'
+    - name: Singularity.LinkFrame.frameSystemOf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of LinkFrame.framePatchingSystemOf is a LinkFrame.FrameSystem, identified with the link of A at the level of the empty set through the isomorphism X_0 = X of the cube frame for no variables, for any choice of Gauss points, given TaylorValueTransfer for each cube and CubeControlBaseChange.'
     - name: Singularity.LinkFrame.frameGaussPoints
       kind: definition
       status: proved
@@ -5578,6 +5614,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Clause (R3) holds at every point of the link of a frame with m(A) = 0.'
+    - name: Singularity.LinkFrame.m_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The reading of m(A) = 0 before Question 11.4.7 (node SG0V10110W): m(A) = 0 if and only if the codimension cod_c(z) vanishes at every point z of the support of the boundary. Question 11.4.7 itself, P5 and P7 when m(A) = 0, is not proved: it is the hypothesis LinkFrame.FrameSystem.CodimZero, clause (f) of Statement P.'
+    - name: Singularity.LinkFrame.trdeg_le_orbitRank_of_m_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The reading of m(A) = 0 before Question 11.4.7 (node SG0V10110W): if m(A) = 0, then trdeg_k K <= omega_c(z) at every point z of the support of the boundary, so the torus, the flows and the boundary characters account for all directions at z. Question 11.4.7 itself stays the hypothesis LinkFrame.FrameSystem.CodimZero.'
     - name: Singularity.LinkFrame.tube
       kind: definition
       status: proved
