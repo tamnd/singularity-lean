@@ -46,11 +46,10 @@ matter, and the statements below keep the signs of a general ring.
 
 ## What is not proved
 
-The claims of Proposition 2.5.2 about schemes are not formalized here. These are that
-`Bl_{𝔪 J} X = Bl_{I_Q} X_1`, which needs the blowup of a product of ideals [Stacks, Tag 080A], that
-`W` is regular, that `ρ⁻¹(0)` is a divisor with simple normal crossings and dual graph `D_4`, and
-that `𝔪 𝒪_W` is the ideal of `2 Ẽ + F_0 + F_1 + F_2`. The library does not have the blowup of a
-product of ideals as an iterated blowup.
+The claims of Proposition 2.5.2 about schemes are not formalized here. The first one,
+`Bl_{𝔪 J} X = Bl_{I_Q} X_1`, is in `Singularity.Surface.Examples.DFourOneIdealBlowup`. The others are
+open: that `W` is regular, that `ρ⁻¹(0)` is a divisor with simple normal crossings and dual graph
+`D_4`, and that `𝔪 𝒪_W` is the ideal of `2 Ẽ + F_0 + F_1 + F_2`.
 -/
 
 namespace Singularity.DFourOneIdeal
