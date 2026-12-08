@@ -120,6 +120,7 @@ import Singularity.Link.SeminormKernel
 import Singularity.Link.Analytification
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
+import Singularity.Link.CentreCriterion
 import Singularity.General.G11Arcs.PthPower
 import Singularity.Threefold.Moh.Bound
 import Singularity.Monomialization.PBasis

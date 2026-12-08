@@ -5611,6 +5611,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.4(2) of Volume 10: every valuation of rank at most one of a residue field is equivalent to the valuation of a point of the analytification over that point.'
+    - name: Singularity.AnPoint.IsExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5 of Volume 10: a morphism from the spectrum of the valuation ring of a point of the analytification that extends the canonical morphism from the spectrum of the residue field.'
+    - name: Singularity.AnPoint.IsBeth
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5 of Volume 10: a point of the analytification lies in X beth when the canonical morphism extends to the spectrum of its valuation ring.'
+    - name: Singularity.AnPoint.IsExtension.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(2) of Volume 10: on a separated scheme the extension to the spectrum of the valuation ring is unique.'
+    - name: Singularity.AnPoint.red
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(2) of Volume 10: the centre of a point of X beth, the image of the closed point under an extension.'
+    - name: Singularity.AnPoint.red_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(2) of Volume 10: on a separated scheme the centre is the image of the closed point under any extension.'
+    - name: Singularity.AnPoint.exists_isExtension_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(3) of Volume 10: the existence part of the valuative criterion at a point of the analytification.'
+    - name: Singularity.AnPoint.isBeth_of_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(3) of Volume 10: if X is universally closed over a field k, every point of the analytification trivial on k lies in X beth.'
+    - name: Singularity.AnPoint.exists_lift_of_red_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.5(5) of Volume 10: an extension whose closed point lies in an open set U factors through U, and the point lies over U.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
