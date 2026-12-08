@@ -2319,6 +2319,122 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.2(3), (D2): p_ST^* ℓ_v = ℓ_v for v ∈ S.'
+    - name: Singularity.seminormIdeal_eq_rpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: for v <= 1 and a finitely generated ideal I, the norm of I for f -> v(f)^s is |I|_v^s.'
+    - name: AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The ideal sheaf of an ideal of global sections is monotone in the ideal.'
+    - name: Singularity.BethPoint.rpowPos
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: the point w^s of X^beth for any s > 0, with the same centre and the seminorm f -> |f|_w^s.'
+    - name: Singularity.BethPoint.idealNorm_rpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. |J|_(w^s) = |J|_w^s for 0 < s <= 1 on a locally Noetherian scheme.'
+    - name: Singularity.BethPoint.idealNorm_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. |J|_(w^s) = |J|_w^s for s > 0 on a locally Noetherian scheme.'
+    - name: Singularity.BethPoint.idealNorm_ofIdealTop_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The norm of the ideal sheaf (f) of a global section f is the value of the germ of f.'
+    - name: Singularity.LinkFrame.CubeFrame.prod_coordNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: on L_S, the product of the |t_v|_z over v in S is e^(-c(z)).'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_prod_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The norm of the product of the t_v at a point of the link of A_S is the product of the |t_v|.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_prod_coord_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: on L_S, the norm of the product of the t_v is e^(-c(z)).'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_cubeBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: on L_S, |π_S|_z = e^(-1) e^(-c(z)).'
+    - name: Singularity.LinkFrame.CubeFrame.isAdmissible_cubeBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. An ideal sheaf whose support lies in the support of π is admissible for π_S.'
+    - name: Singularity.LinkFrame.CubeFrame.isAdmissible_cubeBoundary_of_isStable
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A stable ideal of A_S is admissible for π_S.'
+    - name: Singularity.LinkFrame.CubeFrame.isAdmissible_prod_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The ideal of the product of the t_v is admissible for π_S.'
+    - name: Singularity.LinkFrame.CubeFrame.isAdmissible_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The ideal (t_v) is admissible for π_S.'
+    - name: Singularity.LinkFrame.CubeFrame.one_add_shift_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. 1 + c(z) > 0.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_rescale
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: |J|_ẑ = |J|_z^(1/(1 + c(z))).'
+    - name: Singularity.LinkFrame.CubeFrame.rescaleLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: the rescaled point ẑ of a point z of L_S lies on the link L(X_S, π_S).'
+    - name: Singularity.LinkFrame.CubeFrame.rescaleLink_toBethPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The point ẑ of L(X_S, π_S) is the rescaled point of z.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussLink
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: the Gauss point η = η_I(ẑ) of L(X_S, π_S), given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussBeth
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: the point η̃ = η_I(ẑ)^(1 + c(z)) of X_S^beth.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. |J|_η̃ = |J|_η^(1 + c(z)).'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_rescale_rpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. (|J|_z^(1/(1 + c)))^(1 + c) = |J|_z.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_gaussBeth_of_boundarySection
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3 with Proposition 9.2.2(3): η̃ keeps the values of the boundary sections of π_S, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_le_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3 with Proposition 9.2.2(4): |J|_z <= |J|_η̃ for every ideal sheaf J, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.controlsAt_iff_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3 with Proposition 9.2.4: I controls J at z on the cube if and only if |J|_η̃ = |J|_z, for J admissible for π_S, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.coordNorm_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: |t_v|_η̃ = |t_v|_z, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_boundary_gaussBeth
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: |π|_η̃ = e^(-1), given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: η̃ is a point of the link of A_S.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussPoint_mem_cubeLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: η̃ lies in L_S, given the named input GaussPointOnLink.'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
@@ -54818,6 +54934,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, given the remark after it, TaylorValueTransfer, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.GaussPointOnLink
+      kind: structure
+      status: known
+      note: 'Milestone M2, issue #1432. Volume 10, Definition 9.2.1 and Propositions 9.2.2(3), 9.2.2(4), 9.2.4 (through 9.2.2(2)) and 9.2.5(5) of the handbook: the Gauss point of a good admissible ideal at a point of the link is a point of the link, it keeps the values of boundary sections, it bounds every ideal value from above, control is the equality of the values at the Gauss point and at the point, and a good ideal controls itself. One field per result. The book proves them from Lemmas 9.1.6(1) and 9.1.8. The package does not prove them yet, and the main line takes them as a named input. It is a structure, not an axiom.'
+    - name: Singularity.GaussPointOnLink.idealNorm_eq_of_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 9.2.5(5) with Proposition 9.2.4 of the handbook: the value of a good admissible ideal I at its Gauss point is its value at the point, given the named input GaussPointOnLink. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.KatoBoundarySections
       kind: statement
       status: known

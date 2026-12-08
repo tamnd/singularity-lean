@@ -22,6 +22,7 @@ import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.Transfer
 import Singularity.Control.Transitivity
+import Singularity.Control.GaussLink
 import Singularity.Control.ValueTransfer
 
 /-!
