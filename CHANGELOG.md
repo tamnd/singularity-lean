@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.46 - 2026-12-09
+
+This release completes Section 4.7, proves Lemma 11.1.2, Proposition 6.2.11(3) from cited inputs and the precise form of Proposition 19.2.1, and adds the discs of Section 5.3.
+
+### Added
+- Definition 4.7.2 does not depend on the generator (`Valuation/Distance.lean`), and Definition 16.1.1 agrees with Definition 4.7.2 in rank one (`OneVariable/Defect.lean`) (#2137).
+- Lemma 11.1.2(3) and (5): the Laurent ring and quotients over torus stable affine opens. Parts (1) and the directness in (2) are fields of `LinkFrame`, proved by each constructor (#2138).
+- Proposition 6.2.11(3) (`IsNormalization.exists_isBlowup`, `Scheme/NormalizationIsBlowup.lean`): the finite normalization of an integral scheme quasi-projective over a Noetherian ring is a blowup, from the cited inputs `ProjectiveBirationalIsBlowup` (Proposition 6.1.9, A.2.2) and `FiniteIsProjectiveHom` (A.2.3) (#2139).
+- Proposition 19.2.1, precise form (`rank_add_trdeg_eq_of_trdeg_le_one`, `Flows/Known/TrdegOne.lean`): corank zero in transcendence degree at most one (#2140).
+- Definition 5.3.2, the closed and open discs; Theorem 5.3.4 pointed to Lean; Theorem 5.3.6(a) for every radius R at least rho' (#2110).
+
 ## 0.11.45 - 2026-12-09
 
 This release proves Theorem 3.2.7(ii), the last clause of Proposition 6.1.7, Proposition 18.4.5 and Proposition 19.2.4(b), and fixes the statement hash of StableChart.
