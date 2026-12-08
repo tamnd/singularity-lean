@@ -18,6 +18,7 @@ import Singularity.Monomialization.Chart.NewtonIterates
 import Singularity.Monomialization.Chart.OneModel
 import Singularity.Monomialization.Chart.Refinement
 import Singularity.Monomialization.Chart.Regular
+import Singularity.Monomialization.Chart.RootFlat
 import Singularity.Monomialization.Chart.StatementM
 import Singularity.Monomialization.Chart.Toric
 import Singularity.Monomialization.Chart.Trivial
