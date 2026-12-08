@@ -5327,6 +5327,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The form of [Mat, Theorem 11.5] used in Theorem 6.2.8 of Volume 10: in a Noetherian integrally closed domain, if b is nonzero and a is not in b R, there is a height one prime p minimal over b with s a not in b R for all s outside p. Proved here, not a named input.'
+    - name: Singularity.IsNormalizedBlowup.mem_pullbackIdealAt_pow_of_forall_isReesPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The local step of Theorem 6.2.8(1) of Volume 10: on the normalized blowup along an ideal sheaf with nowhere dense support, an element of the local ring at y whose image at each Rees point specializing to y lies in the n th power of the inverse image ideal lies in the n th power at y. Uses Mat Theorem 11.5 via exists_height_one_of_notMem_span_singleton.'
+    - name: Singularity.IsNormalizedBlowup.isIntegralOverIdeal_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 at the stalks: f is integral over the n th power of I at x if and only if v(f) is at least n v(I) for every Rees valuation, stated as membership in the n th power of the principal ideal I O at each Rees point over a generization of x. The book assumes a quasi-excellent Noetherian domain; here the local rings of X are assumed integrally closed.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
