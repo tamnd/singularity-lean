@@ -19,6 +19,7 @@ import Singularity.Control.StepConstruction
 import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.ModelLifting
 import Singularity.Control.RefinementMap
+import Singularity.Control.TaylorLocus
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.Transfer
@@ -57,5 +58,6 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `normalizedBlowupComposition`: Proposition 6.2.10(1), the named hypothesis `NormalizedBlowupComposition`, for an integral normal Noetherian scheme locally of finite type over a field, from Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`).
 * `exists_stalkIdeal_eq`: ideals of the local rings that come locally from ideals of sections on affine opens are the stalks of an ideal sheaf on a Noetherian scheme, the gluing step in the proof of Proposition 9.3.5(1).
 * `TaylorData.exists_isPBasis_away`: a `p`-basis of Taylor data at a prime of a Noetherian ring with `F_*R` finite is a `p`-basis on a basic open neighbourhood, the spreading step in the proof of Proposition 9.3.5(1).
+* `exists_taylorIdeal_logRegularLocus`: Proposition 9.3.5(1), the ideal sheaf on the log regular locus whose stalks are the Taylor coefficient ideals, for a Noetherian normal scheme of finite type over an F-finite field, from `KatoChartNear`, `LogPBasisAt` and `KatoBoundarySections`.
 * `taylorIdealSheaf_of_taylorIdealOnLocus`, `exists_isStepAt_of_taylorIdealOnLocus`: the extension of the Taylor ideal from the log regular locus in the proof of Proposition 9.3.5(2), so that the step needs Proposition 9.3.5(1) only in the form of the book, `TaylorIdealOnLocus`.
 -/
