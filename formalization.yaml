@@ -7962,46 +7962,57 @@ status:
       status: proved
       note: 'The corrected endpoint of Target T1. In an immediate extension of rank one the real endpoint is the greatest lower bound of the real values of w(t - a), and it is not attained.'
     - name: Singularity.dvd_sub_one_and_coprime_of_tie
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1, the case split of the endpoint. If d is the least exponent such that E ^ d is the image of a value of K and there is a tie at 1 and at J = p ^ r with r > 0, then d divides J - 1 and d is prime to p.'
     - name: Singularity.no_tie_of_forall_pow_ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. If no power E ^ n with n > 0 is the image of a value of K, then there is no tie between two different indices. So the case where E is not in Q tensor Gamma has no tie, and the tie theorem is vacuous.'
     - name: Singularity.exists_eq_of_pow_eq_of_coprime
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1, the prime to p descent. If x ^ p and x ^ d are values of K and d is prime to p, then x is a value of K.'
     - name: Singularity.exists_sum_smul_pow_eq_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Each element of K(y) with y ^ d in K is a sum of a_i y ^ i with i < d and a_i in K.'
     - name: Singularity.exists_valuation_sub_le_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. If F is immediate over K, t is in F and the powers y, ..., y ^ (d - 1) have no values in the value group of K, then each z in K(y) has an element a of K with w(t - a) at most w(t - z).'
     - name: Singularity.realEndpoint_range_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. The real endpoint of the values w(t - z) with z in K(y) is the real endpoint of the values w(t - a) with a in K.'
     - name: Singularity.not_mem_range_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. If t is not in K, then t is not in the Kummer extension K(y).'
     - name: Singularity.immediateOver_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. If F is immediate over K, then F(y) is immediate over K(y). The equality F(y) = L is a hypothesis.'
     - name: Singularity.isGLB_adjoin_kummerRoot
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1, the endpoint over K(y). If phi(w c0) = E ^ d with d least and y ^ d = c0, then the value of y is the greatest lower bound of the values w(t - z) with z in K(y), and the real endpoint over K(y) is E.'
     - name: Singularity.exists_kummerRoot_isGLB
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1. If some power E ^ n with n > 0 is the image of a value of K and L has the roots of the elements of K, then a Kummer root y gives the greatest lower bound Lambda = y over K(y).'
     - name: Singularity.tie_value_mem_pGroup_of_tameBaseChange
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of A9.10 for Target T1, the tie theorem after the tame base change. From the endpoint E over K, a Kummer root y, a tie at 1 and at J over K in real form and the hypotheses over K(y), beta_J is in p Gamma_K. The hypotheses PseudoCauchyTranscendental and TieObstruction over K(y), the henselian ring and F(y) = L are not proved. Target T1 is not proved.'
@@ -9372,78 +9383,97 @@ status:
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 4 of the handbook, the descent of the field. If B <= F, y_i ^ n is in B, F <= B(y) and the monomials are linearly independent over F, then B = F. The inclusion of the henselization in B_V(y) is a hypothesis.'
     - name: Singularity.charProj
+      archive: true
       kind: definition
       status: proved
       note: 'Volume 9, Lemma 4.6.1 of the handbook. The component of u for a character chi of the Galois group G, the average of chi(sigma)^(-1) sigma(u) over G.'
     - name: Singularity.charProj_add
+      archive: true
       kind: theorem
       status: proved
       note: 'The component for a character is additive.'
     - name: Singularity.charProj_smul
+      archive: true
       kind: theorem
       status: proved
       note: 'The component for a character is linear over the base field.'
     - name: Singularity.charProjLinearMap
+      archive: true
       kind: definition
       status: proved
       note: 'The component for a character as a linear map over the base field.'
     - name: Singularity.charProjLinearMap_apply
+      archive: true
       kind: theorem
       status: proved
       note: 'The value of charProjLinearMap is charProj.'
     - name: Singularity.charProj_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'The component of a difference is the difference of the components.'
     - name: Singularity.charProj_apply
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 4.6.1 of the handbook. The component for chi moves by chi: tau(u_chi) = chi(tau) u_chi.'
     - name: Singularity.charProj_div_mem_bot
+      archive: true
       kind: theorem
       status: proved
       note: 'If M/F is Galois and z moves by chi, then u_chi / z is in F.'
     - name: Singularity.charProj_eq_self_of_eigen
+      archive: true
       kind: theorem
       status: proved
       note: 'If z moves by chi and the order of G is not 0 in M, the component of z for chi is z.'
     - name: Singularity.charProj_eq_zero_of_eigen
+      archive: true
       kind: theorem
       status: proved
       note: 'If z moves by chi'' and chi is not chi'', the component of z for chi is 0, by the sum of the values of a nontrivial character.'
     - name: Singularity.charProj_sum_smul_of_eigen
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 9, Lemma 4.6.1 of the handbook. If the z_a move by different characters chi_a, the chi_a-component of the sum of the c_b z_b is c_a z_a.'
     - name: Singularity.sum_charProj_eq_self
+      archive: true
       kind: theorem
       status: proved
       note: 'An element of the span of the z_a is the sum of its components.'
     - name: Singularity.eq_one_of_pow_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'In a linearly ordered commutative group with zero, an element with a positive power equal to 1 is 1.'
     - name: Singularity.valuation_algebraMap_char_inv
+      archive: true
       kind: theorem
       status: proved
       note: 'The values of a character of a finite group are roots of unity, so their values for a valuation are 1.'
     - name: Singularity.valuation_charProj_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 2 of the handbook, the averaging. If w is invariant under G and w(|G|) = 1, then w(u_chi) <= w(u). The invariance of w (the uniqueness for the henselization, Level 3 of the plan) is a hypothesis.'
     - name: Singularity.valuation_charProj_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'The strict form of valuation_charProj_le.'
     - name: Singularity.valuation_charProj_sub_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 3 of the handbook. If w is invariant under G, w(|G|) = 1 and w(u - t) < r, then w(u_chi - t_chi) < r.'
     - name: Singularity.valuation_smul_le_of_eigen
+      archive: true
       kind: theorem
       status: proved
       note: 'Each term c_a z_a of a sum of eigenvectors for different characters has a value at most the value of the sum.'
     - name: Singularity.exists_valuation_sub_lt_iff_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 9, Proposition 4.6.2, Step 5 of the handbook, the shift of the distance. For z not 0 in a subfield S, z^(-1) T is at a distance less than r from S if and only if T is at a distance less than r w(z) from S.'
@@ -11371,6 +11401,7 @@ status:
       status: proved
       note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.2.4 of the handbook: if the p-th powers of a finite set S lie in a subring R, then R[S] is spanned over R by the p-monomials of S.'
     - name: Singularity.RankTwoExample.v_pos_iff_constantCoeff_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 3, Example 1.6.8 of the handbook, the center of the rank 2 valuation.'
@@ -11513,6 +11544,7 @@ status:
       status: proved
       note: 'Volume 6, Example 4.3.6 of the handbook. The invariant iota is (3, 3, 2) at the point x prime in characteristic 3.'
     - name: Singularity.FactorialSeries.arcOrder_Y_sub_sum
+      archive: true
       kind: theorem
       status: proved
       note: 'Volume 3, Example 1.6.9 of the handbook, the values of the valuation.'
@@ -16690,78 +16722,97 @@ status:
       status: proved
       note: "In characteristic p, if the Hasse derivative D^k f is not zero, i <= k and p does not divide C(k, i), then D^i f is not zero. This is the part of (H) that says that i is in S. The strict inequality of (H) is not proved."
     - name: Singularity.ZeroOrMem
+      archive: true
       kind: definition
       status: proved
       note: "The predicate that a value x in a linearly ordered commutative group with zero is 0 or the image of an element of a subgroup H of the units. In additive notation, the value is infinity or in H."
     - name: Singularity.valuation_sum_eq_sup
+      archive: true
       kind: theorem
       status: proved
       note: "If the nonzero terms of a finite sum have pairwise distinct values, then the value of the sum is the Finset.sup of the values of the terms."
     - name: Singularity.mul_pow_ne_mul_pow
+      archive: true
       kind: theorem
       status: proved
       note: "In a commutative group, if gamma^j is not in G for 0 < j < e, then h gamma^j and h' gamma^j' are distinct for h, h' in G and distinct j, j' less than e."
     - name: Singularity.valuation_sum_mul_pow_eq_sup
+      archive: true
       kind: theorem
       status: proved
       note: "Let v(Q) = gamma, let gamma^j be outside H for 0 < j < e, and let each v(a_j) be 0 or in H. Then the value of the sum of a_j Q^j for j < e is the largest of the values v(a_j) gamma^j. In additive notation, v(sum a_j Q^j) = min_j (v(a_j) + j gamma) (MacLane, Vaquie)."
     - name: Singularity.zeroOrMem_valuation_sum_mul_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Under the hypotheses of valuation_sum_mul_pow_eq_sup, the value of the sum of a_j Q^j for j < e is 0 or in H joined with the subgroup generated by gamma."
     - name: Singularity.mixedRadixGroup
+      archive: true
       kind: definition
       status: proved
       note: "The group Gamma_l generated by H and the elements gamma_m with m < l, for a family gamma indexed by Fin n."
     - name: Singularity.mixedRadix_injOn
+      archive: true
       kind: theorem
       status: proved
       note: "If gamma_l^j is outside Gamma_l for 0 < j < e_l, then the map from the box of the alpha with alpha_l < e_l to the quotient by H, alpha to the product of the gamma_l^alpha_l, is injective."
     - name: Singularity.valuation_sum_mul_prod_pow_eq_sup
+      archive: true
       kind: theorem
       status: proved
       note: "The iterated form. Let v(Q_l) = gamma_l, let gamma_l^j be outside Gamma_l for 0 < j < e_l, and let each v(c_alpha) be 0 or in H. Then the value of the sum over the box of c_alpha times the product of the Q_l^alpha_l is the largest of the values v(c_alpha) times the product of the gamma_l^alpha_l."
     - name: Singularity.zeroOrMem_valuation_sum_mul_prod_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Under the hypotheses of valuation_sum_mul_prod_pow_eq_sup, the value of the sum is 0 or in H joined with the subgroup generated by the gamma_l."
     - name: Singularity.mixedRadixWeight
+      archive: true
       kind: definition
       status: proved
       note: "The weight d_l, the product of the e_m for m < l, of the index l in the mixed radix with the digits e."
     - name: Singularity.mixedRadixIndex
+      archive: true
       kind: definition
       status: proved
       note: "The number sum of alpha_l d_l for the digits alpha_l in the mixed radix with the digits e."
     - name: Singularity.natDegree_prod_pow_mixedRadix
+      archive: true
       kind: theorem
       status: proved
       note: "If each Q_l is monic of degree d_l, then the product of the Q_l^alpha_l is monic of degree sum of alpha_l d_l (with monic_prod_pow)."
     - name: Singularity.mixedRadixIndex_injOn
+      archive: true
       kind: theorem
       status: proved
       note: "The map alpha to the sum of alpha_l d_l is injective on the box of the alpha with alpha_l < e_l. The proof uses finPiFinEquiv."
     - name: Singularity.image_mixedRadixIndex
+      archive: true
       kind: theorem
       status: proved
       note: "The image of the box under the map alpha to the sum of alpha_l d_l is the set of the natural numbers less than D, the product of the e_l."
     - name: Singularity.exists_eq_sum_mixedRadix
+      archive: true
       kind: theorem
       status: proved
       note: "If each Q_l is monic of degree d_l, then each polynomial f with natDegree f < D is the sum over the box of C (c alpha) times the product of the Q_l^alpha_l, for some family c."
     - name: Singularity.eq_zero_of_sum_mixedRadix_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: "If each Q_l is monic of degree d_l and the sum over the box of C (c alpha) times the product of the Q_l^alpha_l is 0, then c alpha = 0 for each alpha in the box."
     - name: Singularity.existsUnique_sum_mixedRadix
+      archive: true
       kind: theorem
       status: proved
       note: "The basis. If each Q_l is monic of degree d_l, then each f with natDegree f < D has an expansion over the box, and the coefficients are unique on the box. The degrees of key polynomials are a hypothesis. There is no statement on degree D or more."
     - name: Singularity.exists_valuation_eq_sup_mixedRadix
+      archive: true
       kind: theorem
       status: proved
       note: "Under the hypotheses of valuation_sum_mul_prod_pow_eq_sup and with the values of the constants 0 or in H, each f with natDegree f < D has an expansion over the box, and v f is the largest of the values v(C (c alpha)) times the product of the gamma_l^alpha_l (MacLane, Vaquie)."
     - name: Singularity.zeroOrMem_valuation_of_natDegree_lt
+      archive: true
       kind: theorem
       status: proved
       note: "Under the same hypotheses, the value of each f with natDegree f < D is 0 or in H joined with the subgroup generated by the gamma_l."
@@ -18980,86 +19031,107 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension. The form with no hypothesis is Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds.'
     - name: Singularity.T5Ostrowski.valuation_le_sum_of_ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. A lemma on values: if the nonzero values of the terms of a finite sum are different, then the value of each term is at most the value of the sum.'
     - name: Singularity.T5Ostrowski.mul_pow_le_valuation_sum
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. If v(f k) = b k * x^k for each k in s and these values are different, then b k * x^k is at most the value of the sum.'
     - name: Singularity.T5Ostrowski.valuation_multiset_sum_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If each element of a multiset has a value at most r, then the value of the sum is at most r.'
     - name: Singularity.T5Ostrowski.eventually_mul_pow_ne_of_strictAnti
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. For a strictly decreasing sequence gamma of nonzero values and k different from l, the values b * gamma n ^ k and c * gamma n ^ l are eventually different.'
     - name: Singularity.T5Ostrowski.eventually_pairwise_mul_pow_ne
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. For a strictly decreasing sequence gamma of nonzero values and a finite set of indices, the values b k * gamma n ^ k are eventually pairwise different.'
     - name: Singularity.T5Ostrowski.aeval_sub_aeval_eq_sum_hasseDeriv
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. The Taylor formula with Hasse derivatives: f(y) - f(x) is the sum over k from 1 to N of (hasseDeriv k f)(x) (y - x)^k, for N at least the degree of f.'
     - name: Singularity.T5Ostrowski.multiset_sum_map_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). The sum of the elements a - b over a multiset is the sum of the multiset minus card times b.'
     - name: Singularity.T5Ostrowski.valuation_natCast_eq_one_of_residue
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If the natural number n is not zero in the residue field of W, then the value of n is 1.'
     - name: Singularity.T5Ostrowski.natCast_ne_zero_of_not_dvd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If n is not zero and the characteristic exponent of a field k does not divide n, then n is not zero in k.'
     - name: Singularity.T5Ostrowski.exists_choose_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. If d is at least 2 and is not a power of the characteristic exponent of a field k, then there is i with 0 < i < d such that the binomial coefficient C(d, i) is not zero in k. From the theorem of Lucas (Singularity.exists_pow_lt_not_dvd_choose).'
     - name: Singularity.T5Ostrowski.exists_best_approximation
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). Let W in H be henselian and let x be integral over H of degree m with v(m) = 1. Then the mean of the conjugates of x over H is an element a of H with v(x - a) at most v(x - b) for each b in H.'
     - name: Singularity.T5Ostrowski.mem_of_best_approximation
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If H(x)/H is immediate and x has a best approximation in H, then x is in H.'
     - name: Singularity.T5Ostrowski.mem_of_valuation_natDegree_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If H is henselian, H(x)/H is immediate and the degree m of x over H has v(m) = 1, then x is in H.'
     - name: Singularity.T5Ostrowski.natDegree_minpoly_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case of a degree prime to p. If H is henselian, H(x)/H is immediate and the characteristic exponent of the residue field does not divide the degree of x over H, then the degree is 1.'
     - name: Singularity.T5Ostrowski.ostrowskiImmediate_of_charZero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If the residue field of W has characteristic 0, then T5SettingS.OstrowskiImmediate 1 K W holds.'
     - name: Singularity.T5Ostrowski.OstrowskiDvdCase
+      archive: true
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case where the residue characteristic divides the degree. If H is henselian, H(x)/H is immediate and the characteristic exponent p of the residue field divides the degree of x over H, then the degree is a power of p. A named statement, not an axiom. It is not proved.'
     - name: Singularity.T5Ostrowski.ostrowskiImmediate_of_dvdCase
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). OstrowskiDvdCase K W gives T5SettingS.OstrowskiImmediate p K W with p the characteristic exponent of the residue field. The case of a degree prime to p is natDegree_minpoly_eq_one.'
     - name: Singularity.T5Ostrowski.SettingS.exists_eventually_valuation_hasseDeriv_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, for k at least 1 the value of the Hasse derivative of g of order k over the henselization along c is eventually constant (from part 2).'
     - name: Singularity.T5Ostrowski.SettingS.aeval_hasseDeriv_natDegree
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, the Hasse derivative of g of order d is the constant 1.'
     - name: Singularity.T5Ostrowski.SettingS.valuation_choose_ne_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, v(C(d, i)) is not 1 for 0 < i < d. The argument of Kaplansky on the Hasse derivatives, with part 5.'
     - name: Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, d = p^e with e at least 1 and p the characteristic exponent of the residue field, with no hypothesis. This is T5SettingS.SettingS.exists_eq_prime_pow without the hypothesis OstrowskiImmediate.'
@@ -19376,138 +19448,172 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Theorem 9.5.32, part 3 of the handbook. If v(s_0) = 1, then kappa_n < 1 for each n < r, that is kappa_n > 0 in additive notation.'
     - name: Singularity.T5AdditiveTower.phi
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The additive polynomial phi_n(Y) = Y^(p^e) - sum over i < e of c_i Y^(p^i), as a map on V.'
     - name: Singularity.T5AdditiveTower.IsTower
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. A tower: a sequence (s_n) with s_n = phi_n(s_(n+1)) for each n.'
     - name: Singularity.T5AdditiveTower.CondV1
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The condition (V1) in multiplicative form: a nonzero x whose norm is a p^j-th power of a norm for each j has the norm 1.'
     - name: Singularity.T5AdditiveTower.CondV2
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The condition (V2): the subfield k lies in the valuation ring and maps onto the residue field.'
     - name: Singularity.T5AdditiveTower.IsContracting
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The conditions on the tower data: r < 1, e_n at least 1, and the norm of each c_(n,i) at most r. The real r is exp(-beta).'
     - name: Singularity.T5AdditiveTower.coeffField
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. The subfield k(c_(n,i)) generated by k and all the coefficients c_(n,i).'
     - name: Singularity.T5AdditiveTower.le_coeffField
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. The field k is contained in k(c_(n,i)).'
     - name: Singularity.T5AdditiveTower.coeff_mem_coeffField
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. Each coefficient c_(n,i) with i < e_n is in k(c_(n,i)).'
     - name: Singularity.T5AdditiveTower.phi_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. If the coefficients and y are in a subfield N, then phi(y) is in N.'
     - name: Singularity.T5AdditiveTower.continuous_phi
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, parts 3 and 5 of the handbook. The map phi is continuous.'
     - name: Singularity.T5AdditiveTower.IsContracting.nonneg
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The bound r is not negative.'
     - name: Singularity.T5AdditiveTower.exists_pow_of_descent
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 1 of the handbook. If a property P of the index passes from n to n + 1 along the tower, then the value at the start is a p^j-th power for each j.'
     - name: Singularity.T5AdditiveTower.norm_eq_one_of_descent
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 1 of the handbook. By (V1), a nonzero element whose norm is a p^j-th power of a norm for each j has the norm 1.'
     - name: Singularity.T5AdditiveTower.phi_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 4 of the handbook. In characteristic p the map phi is additive.'
     - name: Singularity.T5AdditiveTower.phi_sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 4 of the handbook. In characteristic p, phi(y - z) = phi(y) - phi(z).'
     - name: Singularity.T5AdditiveTower.IsTower.sub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 4 of the handbook. In characteristic p the difference of two towers with the same data is a tower.'
     - name: Singularity.T5AdditiveTower.ultra_norm_sub_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The ultrametric inequality for a difference.'
     - name: Singularity.T5AdditiveTower.ultra_norm_add_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. If the norm of y is less than the norm of x, then the norm of x + y is the norm of x.'
     - name: Singularity.T5AdditiveTower.residue_unique
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook. Under (V2), two elements of k with the residue of x are equal.'
     - name: Singularity.T5AdditiveTower.norm_lower_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1 of the handbook. The lower terms of phi(y) have the norm at most r times the norm of y, when the norm of y is at most 1.'
     - name: Singularity.T5AdditiveTower.norm_phi_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, parts 2 to 5 of the handbook. The contraction: if the norm of w is at most r, then the norm of phi(w) is at most r times the norm of w.'
     - name: Singularity.T5AdditiveTower.norm_pow_sub_phi_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook. The norm of y^(p^e) - phi(y) is at most r when the norm of y is at most 1.'
     - name: Singularity.T5AdditiveTower.norm_phi_le_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 1 of the handbook. If the norm of y is at most 1, then the norm of phi(y) is at most 1.'
     - name: Singularity.T5AdditiveTower.IsTower.norm_le_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 1 of the handbook. Each s_n of a tower has the norm at most 1, that is nu(s_n) >= 0.'
     - name: Singularity.T5AdditiveTower.IsTower.exists_residue
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook. There is a sequence a_n in k with the residue of s_n.'
     - name: Singularity.T5AdditiveTower.IsTower.residue_eq_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook. a_n = a_(n+1)^(q_n).'
     - name: Singularity.T5AdditiveTower.IsTower.norm_sub_residue_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 2 of the handbook. The norm of s_n - a_n is at most r, that is nu(s_n - a_n) >= beta.'
     - name: Singularity.T5AdditiveTower.IsTower.exists_approx
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. For each j there are elements y_n of N with the norm of s_n - y_n at most r^(j+1).'
     - name: Singularity.T5AdditiveTower.IsTower.mem_closure
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. Each s_n is in the closure of each subfield N that contains k and all c_(n,i).'
     - name: Singularity.T5AdditiveTower.IsTower.mem_of_isClosed
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. Each s_n is in each closed subfield N that contains k and all c_(n,i).'
     - name: Singularity.T5AdditiveTower.IsTower.mem_topologicalClosure
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 3 of the handbook. Each s_n is in the closure of k(c_(n,i)).'
     - name: Singularity.T5AdditiveTower.IsTower.eq_of_norm_sub_lt_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 4 of the handbook. Two towers with the same data and the same residue of s_0 are equal.'
     - name: Singularity.T5AdditiveTower.exists_isTower
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 5 of the handbook. If V is complete and k is perfect, then for each b in k there is a tower with the norm of s_0 - b at most r, in the closure of k(c_(n,i)).'
     - name: Singularity.T5AdditiveTower.exists_isTower_residue
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box G8, Volume IX, Theorem 9.13.1, part 5 of the handbook. If V is complete and k is perfect, then for each b in k there is a tower with s_0 of the residue of b.'
@@ -20440,62 +20546,77 @@ status:
       status: proved
       note: The same as exists_linearIndependent_add_nsmul_of_linearIndependent for a subgroup Γ of the real numbers, with the real numbers as a vector space over Q. This is the form for the value group of a valuation of rank 1.
     - name: Singularity.valuation_natCast_le_one'
+      archive: true
       kind: theorem
       status: proved
       note: For a valuation v on a ring R and a natural number n, the value v n of the image of n in R is at most 1.
     - name: Singularity.valuation_intCast_le_one
+      archive: true
       kind: theorem
       status: proved
       note: For a valuation v on a ring R and an integer n, the value v n of the image of n in R is at most 1.
     - name: Singularity.valuation_zmodCast_le_one
+      archive: true
       kind: theorem
       status: proved
       note: For a valuation v on a ring R and i in ZMod p, the value of the image of i in R is at most 1.
     - name: Singularity.valuation_zmodCast_mul_le
+      archive: true
       kind: theorem
       status: proved
       note: For a valuation v on a ring R, i in ZMod p and g in R, v (i g) is at most v g.
     - name: Singularity.valuation_pow_apply_le
+      archive: true
       kind: theorem
       status: proved
       note: If an endomorphism f of R satisfies v (f g) ≤ v g for each g, then v ((f ^ n) g) ≤ v g for each n and g.
     - name: Singularity.valuation_gradingProj_apply_le
+      archive: true
       kind: theorem
       status: proved
       note: Let R be a commutative ring of characteristic p and let δ be a derivation of R. If v (δ g) ≤ v g for each g, then v (π_i g) ≤ v g for each projection π_i = 1 - (δ - i)^(p-1).
     - name: Singularity.valuation_apply_le_of_gradingProj
+      archive: true
       kind: theorem
       status: proved
       note: Let δ^p = δ. If v (π_i g) ≤ v g for each i and g, then v (δ g) ≤ v g for each g.
     - name: Singularity.forall_valuation_apply_le_iff
+      archive: true
       kind: theorem
       status: proved
       note: Let δ^p = δ. Then v (δ g) ≤ v g for each g if and only if v (π_i g) ≤ v g for each i and g. This is the algebraic core of the grading of a ramified purely inseparable extension of degree p (Volume 9, Section 6.7 of the handbook). The grading statement of the handbook is not proved.
     - name: Singularity.valuation_le_valuation_sum_weightSpace
+      archive: true
       kind: theorem
       status: proved
       note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (c i) ≤ v (Σ_j c j) for each i.
     - name: Singularity.valuation_sum_weightSpace_eq_sup'
+      archive: true
       kind: theorem
       status: proved
       note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (Σ_i c i) is the largest of the values v (c i).
     - name: Singularity.exists_valuation_sum_weightSpace_eq
+      archive: true
       kind: theorem
       status: proved
       note: If v (δ g) ≤ v g for each g and c i is in the weight space R_i for each i, then v (Σ_i c i) = v (c j) for some j.
     - name: Singularity.valuation_add_eq_max_of_mem_weightSpace
+      archive: true
       kind: theorem
       status: proved
       note: If v (δ g) ≤ v g for each g, g is in R_i, h is in R_j and i ≠ j, then v (g + h) = max (v g) (v h).
     - name: Singularity.index_range_nsmul_eq_relIndex_map
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 6.11 of the handbook, the step by a p-th root. Let n G be the image of multiplication by n on an additive commutative group G, and let this map be injective. If H is a subgroup of G that contains n G, then the index of n G in G is the index of n H in H. For a value group Γ and Γ ⊆ Γ' ⊆ p⁻¹Γ this gives [Γ' : pΓ'] = [Γ : pΓ]."
     - name: Singularity.zpow_mul_zpow_pow_eq_self
+      archive: true
       kind: theorem
       status: proved
       note: Let g be not zero in a field and let a a' + p b' = 1 for integers a, a', b' and a natural number p. Then (g^a)^a' (g^b')^p = g.
     - name: Singularity.mem_of_zpow_mem_of_pow_mem
+      archive: true
       kind: theorem
       status: proved
       note: Volume 9, Section 6.11 of the handbook, the step by a p-th root. If a subfield K of F contains x^p for each x in F and g^a is in K with a a' + p b' = 1, then g is in K. This gives F^p(g^a) = F^p(g) when p does not divide a.
@@ -20664,90 +20785,112 @@ status:
       status: proved
       note: The strict form of Lemma 6.10.7 of Volume 9 of the handbook. If g is not 0, g splits over L, and r < v (u - theta) for each root theta of g in L, then v (g' u) * r < v (g u). The file is algebra. It does not construct a derivation of a complete field and does not prove a statement on resolution of singularities.
     - name: Singularity.NormOrthogonal
+      archive: true
       kind: definition
       status: proved
       note: A family x of vectors of a vector space V over a field K with a valuation v is orthogonal for a function N from V to the value group with zero of v if v (c i) * N (x i) <= N (sum over s of c j x j) for each finite set s of indices, each family c of scalars and each i in s. For an ultrametric norm N the other bound always holds, so the norm of a combination is the largest of the values v (c i) * N (x i). In multiplicative notation a larger additive norm of the handbook (Volume 9, Section 6.19) is a smaller value of N.
     - name: Singularity.norm_sum_smul_le_sup'
+      archive: true
       kind: theorem
       status: proved
       note: For an ultrametric norm N and each family x, the norm of the sum of the c i x i over a nonempty finite set s is at most the largest of the values v (c i) * N (x i).
     - name: Singularity.NormOrthogonal.norm_sum_smul_eq_sup'
+      archive: true
       kind: theorem
       status: proved
       note: If x is orthogonal for an ultrametric norm N, then for each nonempty finite set s the norm of the sum of the c i x i over s is the largest of the values v (c i) * N (x i).
     - name: Singularity.normOrthogonal_iff
+      archive: true
       kind: theorem
       status: proved
       note: For an ultrametric norm N, a family x is orthogonal if and only if for each nonempty finite set s and each family c of scalars the norm of the sum of the c i x i over s is the largest of the values v (c i) * N (x i).
     - name: Singularity.NormOrthogonal.norm_sum_smul_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: If x is an orthogonal family of nonzero vectors for an ultrametric norm N and c i is not 0 for some i in s, then the sum of the c j x j over s has a nonzero norm.
     - name: Singularity.NormOrthogonal.linearIndependent
+      archive: true
       kind: theorem
       status: proved
       note: An orthogonal family of nonzero vectors for an ultrametric norm is linearly independent over K.
     - name: Singularity.NormOrthogonal.card_le_finrank
+      archive: true
       kind: theorem
       status: proved
       note: If V is finite dimensional over K, a finite orthogonal family of nonzero vectors for an ultrametric norm has at most dim V elements.
     - name: Singularity.normOrthogonal_of_norm_cosets
+      archive: true
       kind: theorem
       status: proved
       note: For an ultrametric norm N, a family whose norms lie in different cosets of the value group of K is orthogonal.
     - name: Singularity.NormOrthogonal.comp
+      archive: true
       kind: theorem
       status: proved
       note: A subfamily of an orthogonal family is orthogonal. If x is orthogonal and f is injective, then x composed with f is orthogonal.
     - name: Singularity.NormOrthogonal.smul
+      archive: true
       kind: theorem
       status: proved
       note: If x is orthogonal for an ultrametric norm, then the family of the vectors a i x i is orthogonal for each family a of scalars.
     - name: Singularity.NormOrthogonal.linearIndependent_of_norm_sub_lt
+      archive: true
       kind: theorem
       status: proved
       note: The approximation lemma. If x is an orthogonal family of nonzero vectors for an ultrametric norm N and N (x i - w i) < N (x i) for each i, then the family w is linearly independent over K.
     - name: Singularity.NormOrthogonal.card_le_finrank_of_norm_sub_lt
+      archive: true
       kind: theorem
       status: proved
       note: If V is finite dimensional, x is a finite orthogonal family of nonzero vectors for an ultrametric norm N, and w is a family of vectors of a subspace W with N (x i - w i) < N (x i) for each i, then the family has at most dim W elements.
     - name: Singularity.not_normOrthogonal_of_forall_exists_norm_sub_lt
+      archive: true
       kind: theorem
       status: proved
       note: Let V be finite dimensional and let W be a subspace with dim W < dim V. If each nonzero y in V has a w in W with N (y - w) < N y, then no orthogonal family of nonzero vectors for the ultrametric norm N has dim V elements.
     - name: Singularity.not_normOrthogonal_basis_of_forall_exists_norm_sub_lt
+      archive: true
       kind: theorem
       status: proved
       note: Let W be a subspace of V with dim W < dim V. If each nonzero y in V has a w in W with N (y - w) < N y, then no finite basis of V is orthogonal for the ultrametric norm N. The file does not construct the norm on the differentials of a field and does not prove that a given field has or has no orthogonal basis.
     - name: Singularity.map_sub_self_eq_add_pow
+      archive: true
       kind: theorem
       status: proved
       note: Proposition 6.16.20 of Volume 9 of the handbook, the identity. In a commutative ring R of characteristic p, for a ring homomorphism phi of R and s, b in R, phi s - s = (phi (s - b ^ p) - (s - b ^ p)) + (phi b - b) ^ p.
     - name: Singularity.valuation_map_sub_self_sub_pow_le
+      archive: true
       kind: theorem
       status: proved
       note: Proposition 6.16.20, part 1, of Volume 9 of the handbook, in multiplicative notation. If v (phi g - g) <= E * v g for each g, then v (phi s - s - (phi b - b) ^ p) <= E * v (s - b ^ p).
     - name: Singularity.valuation_pow_mul_sub_mul_pow
+      archive: true
       kind: theorem
       status: proved
       note: Lemma 6.16.17, part 2, of Volume 9 of the handbook, in pointwise form. For each c, h and b, v (c ^ p * h - (c * b) ^ p) = v c ^ p * v (h - b ^ p).
     - name: Singularity.valuation_add_pow_sub_add_pow
+      archive: true
       kind: theorem
       status: proved
       note: Lemma 6.16.17, part 2, of Volume 9 of the handbook, in pointwise form. In characteristic p, v (h + c ^ p - (b + c) ^ p) = v (h - b ^ p) for each h, b and c.
     - name: Singularity.valuation_map_eq_of_gain
+      archive: true
       kind: theorem
       status: proved
       note: If v (phi g - g) <= E * v g for each g and E < 1, then v (phi g) = v g for each g.
     - name: Singularity.valuation_map_sub_map_pow
+      archive: true
       kind: theorem
       status: proved
       note: If v (phi g - g) <= E * v g for each g and E < 1, then v (phi s - phi b ^ p) = v (s - b ^ p) for each s and b.
     - name: Singularity.le_valuation_sub_pow_of_map
+      archive: true
       kind: theorem
       status: proved
       note: Proposition 6.16.20, part 2, of Volume 9 of the handbook, one direction. If v (phi g - g) <= E * v g for each g, E < 1 and gamma <= v (phi s - b ^ p) for each b, then gamma <= v (s - b ^ p) for each b.
     - name: Singularity.le_valuation_map_sub_pow
+      archive: true
       kind: theorem
       status: proved
       note: Proposition 6.16.20, part 2, of Volume 9 of the handbook, the converse. In characteristic p, if v (phi g - g) <= E * v g for each g, gamma <= v (s - b ^ p) for each b and E * v (s - b0 ^ p) < gamma for one b0, then gamma <= v (phi s - b' ^ p) for each b'. The file has no statement on the series description, on the set of the tie or on the supremum, and the bound on phi is a hypothesis.
@@ -20960,46 +21103,57 @@ status:
       status: proved
       note: "Volume 9, Proposition 6.12.1, part 1, of the handbook. If u ^ p is in F for each u in L, w extends v and the index of the value groups is finite, then the index of the p-th powers is the same for the two value groups."
     - name: Singularity.T3GoodElementBall.isOpen_of_forall_exists_ball
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4 of the handbook. A set of a complete valued field of rank one that contains a ball about each of its points is open."
     - name: Singularity.T3GoodElementBall.exists_ball_algEquiv
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook, the first claims, with one radius. For a finite p-basis of K and s not in K^p, there is a radius e > 0 with e at most v(s - b ^ p) for each b, such that each s' with v(s' - s) < e is the image of s by an automorphism of the valued field K over k."
     - name: Singularity.T3GoodElementBall.exists_ball_isGoodElement_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook. With the same radius, each s' near s is not a p-th power, is good if and only if s is good, and has v(s' - b ^ p) = v(s - b ^ p) for each b."
     - name: Singularity.T3GoodElementBall.algEquiv_apply_not_mem_pthPowers
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2, of the handbook. An automorphism maps an element outside K^p to an element outside K^p."
     - name: Singularity.T3GoodElementBall.isOpen_algEquiv_orbit
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The orbit of an element outside K^p under the automorphisms of the valued field K over k is open."
     - name: Singularity.T3GoodElementBall.isOpen_setOf_isGoodElement
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The set of the good elements is open in K."
     - name: Singularity.T3GoodElementBall.isOpen_setOf_not_isGoodElement
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook. The set of the elements that are not p-th powers and not good is open in K."
     - name: Singularity.T3GoodElementBall.isClopen_setOf_isGoodElement
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the last claim. The set of the good elements is open and closed in the subspace K minus K^p."
     - name: Singularity.T3GoodElementBall.exists_ball_isGoodElement_iff_of_coordinate
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, parts 2 and 6 (Proposition 6.11.11, parts 2 and 6), of the handbook, for a rational coordinate system in the analytic regime."
     - name: Singularity.T3GoodElementBall.exists_ball_algEquiv_of_coordinate
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the ball of automorphisms, for a rational coordinate system in the analytic regime."
     - name: Singularity.T3GoodElementBall.isClopen_setOf_isGoodElement_of_coordinate
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 2 (Proposition 6.11.11, part 2), of the handbook, the last claim, for a rational coordinate system in the analytic regime."
@@ -21152,6 +21306,7 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.3.4 (Theorem 6.6.3), parts 1 to 3, of the handbook, with no named hypothesis. For all but finitely many λ in k, t' = a + λ t has the properties of parts 1 and 2, and F lies in the henselization of k(B, t') in Ω."
     - name: Singularity.T3IsometryGroup.mem_isometryGroup_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.3.3, part 1 (Lemma 6.6.2, part 1), of the handbook. An automorphism of K̃ over K keeps the valuation if and only if it fixes each point of the henselization K^h of K in Ω."
@@ -21712,22 +21867,27 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) of the handbook, the case d <= m. In the Setting with [F^ : F^^p] = p ^ d and d <= m, there is x with values linearly independent over Q, a p-basis (x, t) of F, F in C_x, and x gives the coordinates of HR(F)."
     - name: Singularity.T3NoInseparableDefect.card_le_rank_of_isIndependentModP
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.55.6, part 1, of the handbook. If G has no torsion and g_1, ..., g_r are independent modulo p, then r <= rank G."
     - name: Singularity.T3NoInseparableDefect.linearIndependent_logValue_of_isIndependentModP
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.55.6, part 1, of the handbook, for the value group of F. If the values of y_1, ..., y_r are independent modulo p, then their additive values are linearly independent over Q."
     - name: Singularity.T3NoInseparableDefect.card_le_of_isIndependentModP
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.55.6, part 1, of the handbook, the bound s <= m. If no m + 1 values of F are linearly independent over Q, then each family of values that is independent modulo p has at most m elements."
     - name: Singularity.T3NoInseparableDefect.noInseparableDefect
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.3.13 (Theorem 6.6.7) of the handbook. In the Setting with d = s, there is x as in Theorem 7.3.12 with x_i = y_i w_i^p for i <= d, where the classes of the values of y are a basis of the value group modulo p, F is in C_x, and x gives the coordinates of HR(F)."
     - name: Singularity.T3NoInseparableDefect.perfectCompletion
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.3.13 (Theorem 6.6.7) of the handbook, the last claim. If the completion of F is perfect, then s = d = 0 and HR(F) holds."
@@ -22152,38 +22312,47 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook and link L9 of the research note A11: HR(E_0) if and only if the closure E' of E_0 is a rational complete field of rational rank m."
     - name: Singularity.T3GoodElementRamified.hasRationalHenselianSubfield_of_hasPropertyM
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.50.7 of the handbook, the step from part 1 to part 3: in the setting of Target T2, the property M gives HR."
     - name: Singularity.T3GoodElementRamified.hasPropertyM_iff_hasRationalHenselianSubfield
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.50.7, parts 1 and 3, of the handbook: with the hypothesis RationalM, the property M and HR are equivalent in the setting of Target T2."
     - name: Singularity.T3GoodElementRamified.adjoin_preimage_eq_top
+      archive: true
       kind: theorem
       status: proved
       note: "The elements of F(s) that lie in s generate F(s) over F."
     - name: Singularity.T3GoodElementRamified.isGoodElement_of_hasRationalHenselianSubfield
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook with Lemma 7.4.10, part 4: if HR holds for R(g_0^(1/p)), then g_0 is good."
     - name: Singularity.T3GoodElementRamified.hasPropertyM_rootField
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.50.10 of the handbook for R = k(zeta), with Proposition 3.50.7 and the hypothesis RationalM: if the value of g_0 in R is not the value of a p-th power, then R(g_0^(1/p)) has the property M."
     - name: Singularity.T3GoodElementRamified.isGoodElement_of_forall_root
+      archive: true
       kind: theorem
       status: proved
       note: "If g_0 is not a p-th power and g_0 is good when tested in each root field K(y) with y^p = g_0, then g_0 is good."
     - name: Singularity.T3GoodElementRamified.isGoodElement_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 5, of the handbook for g_0 in R = k(zeta), with the hypothesis RationalM."
     - name: Singularity.T3GoodElementRamified.isGoodElement_of_valuation_sub_pow_ne
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.28, part 5, of the handbook (Proposition 6.11.11, part 5), with the hypothesis RationalM: if v(c - b^p) is not the value of a p-th power, then c is good."
     - name: Singularity.T3GoodElementRamified.stepByPthRootProblem_of_hasRationalHenselianSubfield
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.27, part 3, of the handbook (Theorem 6.11.10, part 3): HR for each field of the Setting with d = m + 1 gives (UP_m)."
@@ -22344,78 +22513,97 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.4.9, part 1, of the handbook (Theorem 6.11.8, part 1, of Chapter 6), link L9 for a subfield F of k(zeta) with k(zeta)^p in F: HR(F) gives that the closure of F in G is a rational complete field of rational rank m, when the closure contains G^p."
     - name: Singularity.T3DensityRoute.pow_mem_of_mem_closure_insert
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 7.12.20 of the handbook, and the research notes of package C, C13.16, for Target T3, box D13. If θ^p is in H_0, then c^p is in H_0 for each c in H_0(θ)."
     - name: Singularity.T3DensityRoute.isClosed_submodule_of_isClosed
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.18, part 2, of the handbook, for Target T3, box D13. Over a closed subfield H of a complete field G of rank one, each subspace of G of finite dimension over H is closed."
     - name: Singularity.T3DensityRoute.continuous_coord_of_isClosed
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.18, part 2, of the handbook, for Target T3, box D13. Over a closed subfield H of a complete field G of rank one, the coordinates of a finite basis of a subspace of G are continuous."
     - name: Singularity.T3DensityRoute.relfinrank_topologicalClosure_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the degree count in the proof of Lemma 7.12.20 of the handbook, and Theorem 9 of the research notes of package C (C13.16), for Target T3, box D13. If G is complete of rank one and characteristic p, θ^p is in H_0, H_0(θ) is dense in G and the closure C of H_0 is not G, then [G : C] = p. It uses Lemma 7.12.18, part 3, in the form of fact (F1) of Section 7.2."
     - name: Singularity.T3DensityRoute.topologicalClosure_eq_of_dense_adjoin_pthRoot
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.20 of the handbook (the completion descent), and Theorem 9 of the research notes of package C (C13.16), for Target T3, box D13. If G is complete of rank one and characteristic p, E' is a closed subfield with E' ≠ G, H_0 ⊆ E', θ^p is in H_0 and H_0(θ) is dense in G, then the closure of H_0 is E'."
     - name: Singularity.T3DensityRoute.relfinrank_eq_of_dense_adjoin_pthRoot
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.20 of the handbook, and the research notes of package C, C13.16, for Target T3, box D13. In the situation of Lemma 7.12.20, [G : E'] = p."
     - name: Singularity.T3DensityRoute.denseSubfield_comap_of_dense_adjoin_pthRoot
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.20 of the handbook, the first claim, for Target T3, box D13. In the situation of Lemma 7.12.20, H_0 is dense in E'."
     - name: Singularity.T3DensityRoute.algebraicIndependent_of_dense_of_pDegree
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.21 and Lemma 7.4.10, part 1, of the handbook, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. If k is perfect, K is complete of rank one and characteristic p with [K : K^p] = p^n, and k(w_1, ..., w_n) is dense in K, then w is algebraically independent over k and a p-basis of K. It uses fact (F3) of Section 7.2."
     - name: Singularity.T3DensityRoute.algebraicIndependent_of_dense_of_pDegree_of_isClosed
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.21 of the handbook for a closed subfield, as Step 0 of the proof of Theorem 7.12.22 uses it, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. Lemma 7.12.21 for a closed intermediate field E' of a complete field G of rank one."
     - name: Singularity.T3DensityRoute.isRationalCompleteField_of_dense_of_pDegree
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.21, Step 0 of the proof of Theorem 7.12.22 and Definition 6.11.7 of the handbook, and Theorem 10 of the research notes of package C (C13.19), for Target T3, box D13. With the conditions of Definition 6.11.7 on the residue field and the values as hypotheses, density of k(w) and [K : K^p] = p^(m+1) make K a rational complete field over w."
     - name: Singularity.T3DensityRoute.valuation_le_of_mem_span
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Step 2 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. If v ≤ 1 on R and v(u_i) ≤ q, then v ≤ q on the ideal (u)."
     - name: Singularity.T3DensityRoute.valuation_le_pow_of_mem_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Step 2 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. If v ≤ 1 on R and v(u_i) ≤ q, then v ≤ q^N on (u)^N."
     - name: Singularity.T3DensityRoute.exists_sub_mem_pow_succ
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Step 1 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. Each element of (u)^N is congruent modulo (u)^(N+1) to an element of R in k_0(u)."
     - name: Singularity.T3DensityRoute.exists_sub_mem_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Step 1 of the proof of Lemma 7.12.19 of the handbook, and the research notes of package C, C13.15, for Target T3, box D13. Each element of R is congruent modulo (u)^N to an element of R in k_0(u)."
     - name: Singularity.T3DensityRoute.denseSubfield_closure_of_span
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.19 of the handbook in a general form, and Theorem 8 of the research notes of package C (C13.15), for Target T3, box D13. If F = Frac R, v ≤ 1 on R, v(u_i) < 1 and R = k_0 + (u) in the sense of congruences, then k_0(u) is dense in F."
     - name: Singularity.T3DensityRoute.denseSubfield_of_maximalIdeal_span
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.12.19 of the handbook, and Theorem 8 of the research notes of package C (C13.15), for Target T3, box D13. If R is a local subring of F with F = Frac R, v ≤ 1 on R, v < 1 on m_R, m_R = (u_1, ..., u_n) and k → R/m_R surjective, then k(u) is dense in F. R need not be noetherian."
     - name: Singularity.T3DensityRoute.apply_mem_span_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. For a finite set σ in R and a in k[σ], D(a) is in the R-span of D(σ)."
     - name: Singularity.T3DensityRoute.span_range_apply_fg
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. If R is essentially of finite type over k, the R-span of D(R) is finitely generated. This is the hypothesis hfg of T3LogDerivationModule.apply_mem_logModule."
     - name: Singularity.T3DensityRoute.apply_mem_logModule_of_essFiniteType
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.7.3, part 2, of the handbook, for Target T3, box D13. D(R) ⊆ J_R(D) for R essentially of finite type over k, when the ideal spanned by t and the x_j is in the Jacobson radical and R has residue field k."
@@ -23125,74 +23313,92 @@ status:
       status: proved
       note: "Volume 9, Theorem 6.7.4, Case 2, Step 5, of the handbook. There are a_0 in F_p and an eigenvector t' with E t' = a_0 t' such that (ξ', t') is a regular system of parameters of R."
     - name: Singularity.T3PowerSeriesEmbedding.mem_maximalIdeal_pow_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. For finitely many variables over a field, f is in m^n if and only if each coefficient of f of degree less than n is 0."
     - name: Singularity.T3PowerSeriesEmbedding.embedding
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. The homomorphism ε from k[[Y]] to K of k-algebras with ε(Y_i) = ζ_i, by the evaluation in the valuation ring."
     - name: Singularity.T3PowerSeriesEmbedding.hasSum_embedding
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. ε(f) is the sum of the family a_α ζ^α."
     - name: Singularity.T3PowerSeriesEmbedding.valuation_embedding_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. For f in m^n, v(ε f) ≤ q^n with q the largest value of the ζ_i, that is ν(ε(f)) ≥ nμ."
     - name: Singularity.T3PowerSeriesEmbedding.eq_embedding
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. A homomorphism of k-algebras with ε'(Y_i) = ζ_i and the bound on m^n is ε."
     - name: Singularity.T3PowerSeriesEmbedding.existsUnique_embedding
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, part 1, of the handbook. There is exactly one homomorphism of k-algebras from k[[Y]] to K with ε(Y_i) = ζ_i and ν(ε(f)) ≥ nμ for f in m^n."
     - name: Singularity.T3PowerSeriesEmbedding.map_powerSeriesRing
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3 and the definition of k[[T, X]] after it. An isomorphism ψ of valued fields over k maps k[[ζ]] onto k[[ψ ∘ ζ]]."
     - name: Singularity.T3PowerSeriesLine.apply_embedding
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.12.3, and research note A7, Corollary A7.6, part 3. For a derivation D with v(D x) ≤ C v(x) and D(ζ_l) = ε(g_l), D(ε f) = ε(Σ_l g_l ∂f/∂Y_l)."
     - name: Singularity.T3PowerSeriesLine.apply_mem_powerSeriesRing_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: "Research note R4, R4.1, part 3. A bounded derivation with D(ζ_l) in k[ζ] for each l maps k[[ζ]] into itself."
     - name: Singularity.T3PowerSeriesLine.exists_valuation_apply_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.2.7, the equivalence of norms. On a complete field of rank one with a finite p-basis, each derivation satisfies v(D x) ≤ C v(x)."
     - name: Singularity.T3PowerSeriesLine.minorDerivation_mem_powerSeriesRing
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A7, Corollary A7.6, part 3, the claim D'(A) ⊆ A for A = k[[ζ]]. The minor derivation of polynomials c'_i in k[ζ] maps k[[ζ]] into itself."
     - name: Singularity.T3PowerSeriesLine.exists_conj_powerSeries_line
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A7, Corollary A7.6, part 4, for A = k[[ζ]]. For ψ = φ⁻¹ and D = ψ D' φ, ψ ∘ ζ is a positive rational coordinate system with k[[ψ ∘ ζ]] = ψ(k[[ζ]]), D ≠ 0 kills E, and D(k[[ψ ∘ ζ]]) ⊆ k[[ψ ∘ ζ]]."
     - name: Singularity.T3PowerSeriesLine.exists_conj_powerSeries_line_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A7, Corollary A7.6, part 4, for A = k[[ζ]], with the hypothesis D'(ζ_l) in k[ζ]. The derivation D' maps k[[ζ]] into itself by continuity."
     - name: Singularity.T3LineIdeal.lineIdeal
+      archive: true
       kind: definition
       status: proved
       note: "Research note A1, the conventions. The module J_A(D), the A-submodule of K that D(T), D(X_1)/X_1, ..., D(X_m)/X_m generate, with A = k[[ω]]."
     - name: Singularity.T3LineIdeal.IsPrincipalFor
+      archive: true
       kind: definition
       status: proved
       note: "J is principal for (Der_E(K), ω): ω is a positive rational coordinate system and J_{k[[ω]]}(D) is principal for some D ≠ 0 that kills E."
     - name: Singularity.T3LineIdeal.isPrincipal_lineIdeal_smul_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A1, Lemma A1.1, part 3. For f ≠ 0, J_A(f D) is principal if and only if J_A(D) is principal."
     - name: Singularity.T3LineIdeal.isPrincipal_lineIdeal_conj_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A1, Lemma A1.3, part 3. For ψ = φ⁻¹ and D = ψ D' φ, J_{k[[ψ ∘ ω]]}(D) = ψ(J_{k[[ω]]}(D')), so one is principal if and only if the other is."
     - name: Singularity.T3LineIdeal.forall_isPrincipalFor_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Research note A7, Corollary A7.7, (i) ⇔ (ii). J is principal for each line Der_E(K) with K^p ⊆ E and [K : E] = p if and only if this holds for the fields E' = K^p(c'_1, ..., c'_m) with c'_i in k[ζ]."
@@ -23845,18 +24051,22 @@ status:
       status: open
       note: "Volume 9, Section 7.4 (Section 6.9) of the handbook. The three quoted inputs of the split disc, Theorems 7.4.13, 7.4.14 and 3.52.6, as named fields."
     - name: Singularity.T3CurveFacts.formallySmooth_of_isSeparable
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4, the fact (A1) (Proposition 6.9.5), of the handbook, a step. If t is transcendental over K and F is separable over K(t), then F is formally smooth over K."
     - name: Singularity.T3CurveFacts.isFractionRing_adjoin_of_eq_top
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4, the fact (A1), of the handbook, a step. If s generates F as a field over K, then F is the fraction field of K[s]."
     - name: Singularity.T3CurveFacts.trdeg_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4, the fact (A1), of the handbook, a step. If t is transcendental over K and F is separable over K(t), then trdeg_K F = 1."
     - name: Singularity.T3CurveFacts.exists_smooth_model
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.4, the fact (A1) before Proposition 7.4.15 (Proposition 6.9.5), of the handbook. A finitely generated field F over K, separable over K(t) for a transcendental t, is the fraction field of a smooth K-algebra of finite type, and trdeg_K F = 1."
@@ -24001,18 +24211,22 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9), the case d at most m, of the handbook. HR(phi_n(L)) gives HR(L). For L = F_n this is the step from HR(E_n), the conclusion of Theorem 7.3.12, to HR(F_n)."
     - name: Singularity.T3TowerShift.closure_map_iterateFrobenius_union_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the proof of the second claim, of the handbook. K.E_r^(p^n) = E_(r+n): the p^n-th powers of E_r and x generate E_(r+n)."
     - name: Singularity.T3TowerShift.closure_map_union_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the proof of the second claim, of the handbook. K.E_r^(p^n) = E_(r+n) for the images of the fields in Omega."
     - name: Singularity.T3TowerShift.exists_hrWith_closure_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.12, parts 1 and 4 (Lemma 6.9.1), of the handbook. HR(F_n) holds for some pair if and only if HR(E_n) holds for some pair."
     - name: Singularity.T3TowerShift.hrWith_of_hrWith_shift
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.4.20 (Corollary 6.9.10), the second claim, of the handbook, from the conclusion of Theorem 7.4.19 for E_r as an explicit hypothesis. If HR(K.E_r^(p^n)) holds for each n at least n0, then HR(F_N) and HR(E_N) hold for each N at least r + n0."
@@ -25673,14 +25887,17 @@ status:
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypotheses KnafKuhlmannTrivialBase and PerturbationOfGenerators."
     - name: Singularity.T3WeightGroup.valuation_coeff_inv_mul_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.52.8, part 2, of the handbook. If S has a nonzero constant term s_0 and its norm is at least the value of s_0, then the norm of the inverse of S is at least minus the value of s_0."
     - name: Singularity.T3WeightGroup.weightedSubgroup
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 3.52.8, part 3, of the handbook. For a ring homomorphism T_K from K to K[[Z]] with T_K(g) = g modulo (Z), the units g of K with norm of T_K(g) at least the value of g form a subgroup of the units of K."
     - name: Singularity.T3WeightGroup.mem_weightedSubgroup_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.52.8, part 3, of the handbook. The condition of the subgroup, coefficient by coefficient."
@@ -25849,38 +26066,47 @@ status:
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 4. Two admissible families zeta and zeta' have an analytic bound together, so the two forms of item 4 agree. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.algebraMap_completion_apply
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.2 of the handbook. The map from F to its completion is the inclusion. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.linearIndependent_pow_of_linearIndependent
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If a basis of F over F^p stays linearly independent over the p-th powers of the completion, then the completion satisfies the condition of MacLane over F. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.linearIndependent_of_forall_linearIndepOn_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If the completion satisfies the condition of MacLane over F, then a basis of F over F^p stays linearly independent over the p-th powers of the completion. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.isAnalyticRegime_completion_iff_linearIndepOn_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5. If [F : F^p] = p^(m+1), then d = m + 1 if and only if the completion satisfies the condition of MacLane over F. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.le_iff_not_linearIndepOn_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5, with separability in the sense of MacLane. d is at most m if and only if the completion does not satisfy the condition of MacLane over F. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.isTranscendentalSeparable_of_isAnalyticRegime
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5, one direction. If d = m + 1, then the completion is separable over F in the sense of Mathlib (Algebra.IsTranscendentalSeparable). No named hypotheses."
     - name: Singularity.T3CompletionSeparable.le_of_not_isTranscendentalSeparable
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 5 gives item 1 with separability in the sense of Mathlib. No named hypotheses."
     - name: Singularity.T3CompletionSeparable.not_isTranscendentalSeparable_of_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, item 1 gives item 5 with separability in the sense of Mathlib. If d <= m, then the completion is not separable over F in the sense of Mathlib. Uses the criterion of MacLane, (1) to (2). No named hypotheses."
     - name: Singularity.T3CompletionSeparable.le_iff_not_isTranscendentalSeparable
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.18 (Corollary 6.8.14) of the handbook, items 1 and 5 with separability in the sense of Mathlib. d <= m if and only if the completion is not separable over F. No named hypotheses."
@@ -26405,30 +26631,37 @@ status:
       status: proved
       note: "Volume 9, Theorem 7.2.15 (Theorem 6.8.12) and Lemma 3.52.9 of the handbook, for the polynomials in ζ_i. If [F̂ : F̂^p] = p^(m+1), then there is ε > 0 such that v((hasseDeriv l f)(ζ_i)) ε^l ≤ v(f(ζ_i)) for each l and each f with coefficients algebraic over k(ζ_j : j ≠ i). The extension to quotients and Lemma 3.52.10 are not proved."
     - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. A family zeta_0, ..., zeta_r in Omega, algebraically independent over k, with h(k(zeta)) equal to the henselization of K, such that zeta_1, ..., zeta_r are not zero and have free values."
     - name: Singularity.T3RationalGenerators.insert_range_succ
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Section 7.2 of the handbook. The range of a family on Fin (r + 1) is its entry at 0 together with the range of the other entries."
     - name: Singularity.T3RationalGenerators.IsHenselianGeneratingFamily.mem_henselization
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook. Each entry of a generating family lies in the henselization of K."
     - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_of_isHenselianGeneratingFamily
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim HR(K), for d = r + 1. If the henselization of K has a generating family, then HR(K) holds."
     - name: Singularity.T3RationalGenerators.hasPropertyM_of_isHenselianGeneratingFamily
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 1 (Corollary 6.8.13, part 1), of the handbook, the claim M(K), for d = r + 1, with the named hypothesis RationalM for Proposition 3.50.7."
     - name: Singularity.T3RationalGenerators.exists_isHenselianGeneratingFamily
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, the converse. If HR(K) holds with x and t, then (t, x_1, ..., x_r) is a generating family of the henselization of K."
     - name: Singularity.T3RationalGenerators.hasRationalHenselianSubfield_iff
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Corollary 7.2.16, part 3 (Corollary 6.8.13, part 3), of the handbook, for d = r + 1. HR(K) holds if and only if the henselization of K has a generating family."
@@ -26469,158 +26702,197 @@ status:
       status: proved
       note: "Volume 9, Lemma 7.4.10, part 4 (Lemma 6.11.9, part 4), of the handbook, the last claim. For a dense subfield R there is g_0 in R with v(g_0) = v(g), g_0 not in K^p, and K(g^{1/p}) isomorphic to K(g_0^{1/p}) as valued fields over k."
     - name: Singularity.T3RationalTaylor.fdiv
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The quotient alpha'' in alpha = alpha' + p alpha'' with alpha' < p."
     - name: Singularity.T3RationalTaylor.degree_fdiv_lt
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. The quotient alpha'' has a smaller degree than a nonzero alpha, so the recursion for the Hasse derivatives ends."
     - name: Singularity.T3RationalTaylor.binom
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The product of the binomial coefficients choose (beta i) (mu i) in K."
     - name: Singularity.T3RationalTaylor.shift
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The family zeta_i + Z_i in K[[Z]]."
     - name: Singularity.T3RationalTaylor.mon_shift_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The binomial expansion of (zeta + Z) ^ gamma."
     - name: Singularity.T3RationalTaylor.coeff_pow_mul_pmon
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. For beta < p the coefficient of Z ^ alpha in F ^ p (zeta + Z) ^ beta is binom beta alpha' (coeff alpha'' F) ^ p zeta ^ (beta - alpha')."
     - name: Singularity.T3RationalTaylor.hasse
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The Hasse derivative along a finite p-basis, defined by the recursion of the proof of Lemma 7.4.4, part 2."
     - name: Singularity.T3RationalTaylor.hasse_zero
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The Hasse derivative of order 0 is the identity."
     - name: Singularity.T3RationalTaylor.hasse_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The formula for the Hasse derivative of g = sum c_beta ^ p zeta ^ beta."
     - name: Singularity.T3RationalTaylor.hasse_add
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. Each Hasse derivative is additive."
     - name: Singularity.T3RationalTaylor.taylor
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3 (Lemma 6.11.3, part 3), of the handbook. The Taylor map T : K -> K[[Z]] along a finite p-basis, as a ring homomorphism."
     - name: Singularity.T3RationalTaylor.coeff_taylor
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 3, of the handbook. The coefficient of Z ^ alpha in T g is the Hasse derivative of order alpha of g."
     - name: Singularity.T3RationalTaylor.constantCoeff_taylor
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The constant coefficient of T g is g."
     - name: Singularity.T3RationalTaylor.taylor_zeta
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. T (zeta_i) = zeta_i + Z_i."
     - name: Singularity.T3RationalTaylor.taylor_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 5, of the handbook. T (a ^ p) = T a ^ p."
     - name: Singularity.T3RationalTaylor.hasse_pow_smul
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 5, of the handbook. The Hasse derivative of order p gamma of a ^ p is the p-th power of the Hasse derivative of order gamma of a."
     - name: Singularity.T3RationalTaylor.taylor_eq
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. T g = sum T (c_beta) ^ p (zeta + Z) ^ beta."
     - name: Singularity.T3RationalTaylor.hasse_mul
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. The product formula for the Hasse derivatives."
     - name: Singularity.T3RationalTaylor.taylor_algebraMap
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. T fixes the elements of a perfect subfield k."
     - name: Singularity.T3RationalTaylor.hasse_algebraMap_mul
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. Each Hasse derivative is linear over a perfect subfield k."
     - name: Singularity.T3RationalTaylor.hasse_algebraMap
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4, of the handbook. The Hasse derivatives of nonzero order vanish on a perfect subfield k."
     - name: Singularity.T3RationalTaylor.eq_taylor
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, parts 2 and 3 (Lemma 6.11.3), of the handbook. A ring homomorphism K -> K[[Z]] with constant coefficient the identity and zeta_i -> zeta_i + Z_i is T."
     - name: Singularity.T3RationalTaylor.bexp
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, the proof of Lemma 7.4.4, part 2, of the handbook. The exponent S(r) = (p ^ r - 1) / (p - 1) of the bound."
     - name: Singularity.T3RationalTaylor.valuation_hasse_mul_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, the induction in the proof of Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. For alpha < p ^ r, v(Hasse derivative) v(zeta ^ alpha) <= Kc ^ S(r) v(g)."
     - name: Singularity.T3RationalTaylor.valuation_hasse_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.4, part 2 (Lemma 6.11.4, part 2), of the handbook. The linear bound v(Hasse derivative of order alpha of g) v(zeta ^ alpha) <= (Kc ^ (p / (p - 1))) ^ |alpha| v(g)."
     - name: Singularity.T3RationalTaylor.exists_valuation_hasse_le
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.4 (Lemma 6.11.4), parts 1 and 2 together, of the handbook, for a complete valued field of rank one with a finite p-basis."
     - name: Singularity.T3RationalTaylor.exists_pow_eq_of_mem_pthPowers_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, a step. In characteristic p, an element of K^(p^r) is a p^r-th power."
     - name: Singularity.T3RationalTaylor.digitEquiv
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, a step. The bijection (gamma, beta) to beta + p gamma between pairs of exponents and the exponents less than p^(r+1)."
     - name: Singularity.T3RationalTaylor.powMon
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomial zeta^delta for an exponent delta less than p^r."
     - name: Singularity.T3RationalTaylor.exists_expansion_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, the spanning. Each g in K is a sum of c_delta^(p^r) zeta^delta over the exponents delta less than p^r."
     - name: Singularity.T3RationalTaylor.eq_zero_of_sum_powMon_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook, the uniqueness of the expansion."
     - name: Singularity.T3RationalTaylor.linearIndependent_powMon
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r are linearly independent over K^(p^r)."
     - name: Singularity.T3RationalTaylor.mem_span_powMon
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r span K over K^(p^r)."
     - name: Singularity.T3RationalTaylor.basisPowMon
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The monomials zeta^delta with delta less than p^r are a basis of K over K^(p^r)."
     - name: Singularity.T3RationalTaylor.finrank_pthPowers_pow
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 1 (Lemma 6.11.3, part 1), of the handbook. The degree of K over K^(p^r) is (p^r)^n for a p-basis of n elements."
     - name: Singularity.T3RationalTaylor.hasse_pow_pow_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook, a step. The Hasse derivative of b^(p^r) of a nonzero order alpha less than p^r is zero."
     - name: Singularity.T3RationalTaylor.hasse_pow_pow_mul
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative of b^(p^r) g is b^(p^r) times the Hasse derivative of g."
     - name: Singularity.T3RationalTaylor.hasse_smul_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative commutes with the multiplication by K^(p^r)."
     - name: Singularity.T3RationalTaylor.hasseLinearMap
+      archive: true
       kind: definition
       status: proved
       note: "Volume 9, Lemma 7.4.3, part 4 (Lemma 6.11.3, part 4), of the handbook. For alpha less than p^r, the Hasse derivative is a linear map over K^(p^r)."
@@ -29215,46 +29487,57 @@ status:
       status: proved
       note: 'Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for Target T2 and each p. T2Perturbation.UnionBaseMaximal p r gives the field change (T2Assembly.MonomialChange p r) of T2Assembly.T2Hypotheses p r.'
     - name: Singularity.T2CharZeroComplete.supportStep_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18, steps 2 to 4 of the proof, of the handbook, for p = 0. T2SupportChoice.SupportStep 0 r holds. This is T2SupportChoice.exists_supportStep with q = 1.'
     - name: Singularity.T2CharZeroComplete.supportChoice_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18 of the handbook, for p = 0. T2CompleteChoice.SupportChoice 0 r holds.'
     - name: Singularity.T2CharZeroComplete.completeChoice_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Lemma 3.55.18 and Proposition 3.55.19 of the handbook, for p = 0. The field complete of T2Assembly.T2Hypotheses 0 r holds.'
     - name: Singularity.T2CharZeroComplete.monomialChange_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Theorem 5.5.3, step 2 of the proof, of the handbook, for p = 0. The field change of T2Assembly.T2Hypotheses 0 r holds.'
     - name: Singularity.T2CharZeroChain.henselization_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Proposition 5.4.10 of the handbook, for p = 0. Let K/k(x, t) be separable. Then K^h = B(t)^h, where B is the union base. K^h is algebraic and immediate over the henselian field B(t)^h, and a henselian field of residue characteristic 0 is algebraically maximal.'
     - name: Singularity.T2CharZeroChain.chainExists_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Proposition 5.4.10 of the handbook, for p = 0. The field chain of T2Assembly.T2Hypotheses 0 r holds, with n0 = 1, psi = phi and no defect step.'
     - name: Singularity.T2CharZero.t2Hypotheses_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for p = 0. The fourteen named hypotheses T2Assembly.T2Hypotheses 0 r hold.'
     - name: Singularity.T2CharZero.propertyMTameCorankOne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, for p = 0. For each r, PropertyMTameCorankOne 0 r holds.'
     - name: Singularity.T2CharZero.localUniformizationTameCorankOne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580, for p = 0. For each r, LocalUniformizationTameCorankOne 0 r holds. The proof uses Lemma 3.45.6 (T2Proof.localUniformizationTameCorankOne_of_propertyMTameCorankOne) and does not use Target T1.'
     - name: Singularity.T2CharZero.propertyMTameCorankOne_all
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580. For each p and r, PropertyMTameCorankOne p r holds.'
     - name: Singularity.T2CharZero.localUniformizationTameCorankOne_all
+      archive: true
       kind: theorem
       status: proved
       note: 'Target T2, issue #580. For each p and r, LocalUniformizationTameCorankOne p r holds.'
@@ -38582,566 +38865,707 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for each Delta of odd index: the statement RemovalLemmaStatement.'
     - name: Singularity.T5TestTwoAlgMax.isOddIndex_gamma0
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The group Gamma_0 has odd index in itself.'
     - name: Singularity.T5TestTwoAlgMax.le_orderTop_of_support
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If all support points of x are at least a, then nu(x) >= a.'
     - name: Singularity.T5TestTwoAlgMax.le_orderTop_sum
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If each term of a finite sum has value at least a, then the sum has value at least a.'
     - name: Singularity.T5TestTwoAlgMax.orderTop_le_orderTop_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) >= 0 and n >= 1, then nu(z^n) >= nu(z).'
     - name: Singularity.T5TestTwoAlgMax.exists_lt_orderTop_pow_two_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) > 0, then nu(z^(2^N)) > R for some N.'
     - name: Singularity.T5TestTwoAlgMax.add_pow_two_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. (x + y)^(2^N) = x^(2^N) + y^(2^N) in characteristic 2.'
     - name: Singularity.T5TestTwoAlgMax.eq_sum_phi_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. x = sum_(j < N) phi(x)^(2^j) + x^(2^N) in characteristic 2.'
     - name: Singularity.T5TestTwoAlgMax.orderTop_phi_nonneg
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. If nu(z) >= 0, then nu(phi(z)) >= 0.'
     - name: Singularity.T5TestTwoAlgMax.ArtinSchreierClosed
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The closure of B_Delta is closed under Artin-Schreier roots in H_Delta: if y is in H_Delta and phi(y) is in the closure of B_Delta, then y is in the closure of B_Delta. The closure form of Proposition 9.22.7, part 5, and of item 4 of Theorem 9.21.16.'
     - name: Singularity.T5TestTwoAlgMax.artinSchreierClosed_of_removalLemma
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta with Gamma_0 in Delta gives ArtinSchreierClosed.'
     - name: Singularity.T5TestTwoAlgMax.removalLemma_of_artinSchreierClosed
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. ArtinSchreierClosed gives Theorem 9.31.6 for one Delta, for k algebraically closed.'
     - name: Singularity.T5TestTwoAlgMax.removalLemma_iff_artinSchreierClosed
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.6 for one Delta holds if and only if ArtinSchreierClosed holds, for k algebraically closed.'
     - name: Singularity.T5TestTwoAlgMax.artinSchreierClosed
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. ArtinSchreierClosed for each Delta of odd index.'
     - name: Singularity.T5TestTwoAlgMax.isInClosure_of_phi_mem_BD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 for Artin-Schreier roots: each y in H with phi(y) in B lies in the closure of B.'
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReduction
+      archive: true
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. The open step of Corollary 9.31.7: Theorem 9.31.6 for all Delta of odd index gives item 5 of Theorem 9.21.16. This is Proposition 9.22.7, parts 3, 5 and 6, with Theorem 9.21.16. It needs henselizations, Krasner''s lemma, Theorem 9.21.9, Corollary 9.21.10 and Propositions 9.21.11 to 9.21.15, which are not in Mathlib. T5AlgMaxSplit.algMaxReduction_of_open reduces it to the smaller open statements NoImmediateSqrtAllOdd and ArtinSchreierReduction.'
     - name: Singularity.T5TestTwoAlgMax.AlgMaxReductionStatement
+      archive: true
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. AlgMaxReduction for every algebraically closed k of characteristic 2. Not proved.'
     - name: Singularity.T5TestTwoAlgMax.algMaxItemFive_of_reduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Item 5 of Theorem 9.21.16 for one k, from AlgMaxReduction and Theorem 9.31.6.'
     - name: Singularity.T5TestTwoAlgMax.algMaxStatement_of_reduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from the open statement AlgMaxReductionStatement.'
     - name: Singularity.T5TestTwoAlgMax.not_mem_phi_of_deeper_level_finite
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1, for finite coefficients: if mu > lambda^(M+1), i >= 3 is odd, E_i has a nonzero coefficient at 0 and h >= (t - i) mu for each term u^h Psi_M^t with t >= 1, then the expansion is not in phi(H_Delta). The terms may have h > 0.'
     - name: Singularity.T5TestTwoAlgMax.not_mem_phi_of_deeper_level
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, part 1 (the deeper level), for coefficients c''_t in K_Delta: under the condition (F-a), c'' is not in phi(H_Delta).'
     - name: Singularity.T5AlgMaxSplit.sqrtHahn
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The square root of a Hahn series over a perfect field of characteristic 2: the coefficient at h is the square root of the coefficient at 2h.'
     - name: Singularity.T5AlgMaxSplit.sqrtHahn_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. sqrtHahn x squared is x.'
     - name: Singularity.T5AlgMaxSplit.CD
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta, the closure of B_Delta in the Hahn field, as a subfield.'
     - name: Singularity.T5AlgMaxSplit.CD_le_HD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is in H_Delta when Gamma_0 is in Delta.'
     - name: Singularity.T5AlgMaxSplit.NoBestApprox
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. y has no best approximation in F: for each e in F there is e'' in F with v(y - e) < v(y - e''). By Lemma 9.21.3 this means that F(y) is immediate over F.'
     - name: Singularity.T5AlgMaxSplit.noBestApprox_of_mem_HD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each y in H_Delta outside C_Delta has no best approximation in C_Delta: subtract the leading term.'
     - name: Singularity.T5AlgMaxSplit.mem_HD_of_dist_nonneg
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.14: if phi(y) is in C_Delta and y has approximations in C_Delta of each negative order, then y is in H_Delta.'
     - name: Singularity.T5AlgMaxSplit.mem_CD_of_dist_nonneg
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If phi(y) is in C_Delta, Delta has odd index and y has approximations in C_Delta of each negative order, then y is in C_Delta. This uses Theorem 9.31.6.'
     - name: Singularity.T5AlgMaxSplit.NoImmediateSqrt
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: if eta^2 is in C_Delta, then eta has a best approximation in C_Delta. Proved for each Delta of odd index over a perfect field of characteristic 2 as Singularity.T5NoImmediateSqrt.noImmediateSqrt.'
     - name: Singularity.T5AlgMaxSplit.NoImmediateSqrtAllOdd
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrt for all Delta of odd index. Proved over a perfect field of characteristic 2 as Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd.'
     - name: Singularity.T5AlgMaxSplit.dist_nonneg_of_noImmediateSqrt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.13: if phi(y) is in C_Delta, y has no best approximation in C_Delta and NoImmediateSqrt holds, then y has approximations in C_Delta of each negative order.'
     - name: Singularity.T5AlgMaxSplit.not_noBestApprox_of_phi_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta has no immediate Artin-Schreier extension for Delta of odd index, from NoImmediateSqrt and Theorem 9.31.6.'
     - name: Singularity.T5AlgMaxSplit.mem_CD_of_pow_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.21.10, part 1: if b^(2^n) is in C_Gamma0 and NoImmediateSqrt holds for Gamma_0, then b is in C_Gamma0.'
     - name: Singularity.T5AlgMaxSplit.ArtinSchreierReduction
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.12 with Proposition 9.21.11 and Lemma 9.21.3: each separable algebraic b in H_Gamma0 outside C_Gamma0 gives Delta of odd index and an Artin-Schreier root y over C_Delta with no best approximation in C_Delta. It needs Galois theory of the closure, Sylow subgroups and the tame extensions of odd degree. Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction reduces it to the smaller open statement QuadraticReduction. Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.artinSchreierReduction.'
     - name: Singularity.T5AlgMaxSplit.mem_CD_of_isSeparable
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each separable algebraic b in H_Gamma0 is in C_Gamma0, from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
     - name: Singularity.T5AlgMaxSplit.isAlgebraic_CD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. An element algebraic over B_Gamma0 is algebraic over C_Gamma0.'
     - name: Singularity.T5AlgMaxSplit.exists_isSeparable_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For b algebraic over C_Gamma0 there is n with b^(2^n) separable over C_Gamma0.'
     - name: Singularity.T5AlgMaxSplit.algMaxItemFive_of_open
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Item 5 of Theorem 9.21.16 for one k from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
     - name: Singularity.T5AlgMaxSplit.algMaxReduction_of_open
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. AlgMaxReduction of Corollary 9.31.7 for one k from ArtinSchreierReduction and NoImmediateSqrtAllOdd.'
     - name: Singularity.T5AlgMaxSplit.AlgMaxOpenSteps
+      archive: true
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction and NoImmediateSqrtAllOdd for every algebraically closed k of characteristic 2. These are the two open steps of AlgMaxReductionStatement. NoImmediateSqrtAllOdd is proved as Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd; ArtinSchreierReduction is not proved.'
     - name: Singularity.T5AlgMaxSplit.algMaxReductionStatement_of_open
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. AlgMaxReductionStatement from AlgMaxOpenSteps.'
     - name: Singularity.T5AlgMaxSplit.algMaxStatement_of_open
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from AlgMaxOpenSteps.'
     - name: Singularity.T5NoImmediateSqrt.DistGE
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(y, F) >= D: for each R < D some e in F has nu(y - e) > R.'
     - name: Singularity.T5NoImmediateSqrt.DistLE
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(y, F) <= D: each e in F has nu(y - e) <= D.'
     - name: Singularity.T5NoImmediateSqrt.distGE_ser
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with exponents f(n) in Delta that increase to alpha has distance at least alpha to C_Delta.'
     - name: Singularity.T5NoImmediateSqrt.distLE_ser
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with exponents in Delta below alpha that converge to alpha, with alpha not in Delta, has distance at most alpha to C_Delta. This uses Lemma 9.21.6.'
     - name: Singularity.T5NoImmediateSqrt.serP
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The series P = sum over n of u^((-lambda^(2n+2) - 1)/2).'
     - name: Singularity.T5NoImmediateSqrt.serQ
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The series Q = sum over n of u^((-lambda^(2n+1) - 1 - sqrt 2)/2).'
     - name: Singularity.T5NoImmediateSqrt.distGE_serP
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(P, C_Delta) >= -1/2.'
     - name: Singularity.T5NoImmediateSqrt.distLE_serP
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(P, C_Delta) <= -1/2 for Delta of odd index.'
     - name: Singularity.T5NoImmediateSqrt.distGE_serQ
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(Q, C_Delta) >= -(1 + sqrt 2)/2.'
     - name: Singularity.T5NoImmediateSqrt.distLE_serQ
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. dist(Q, C_Delta) <= -(1 + sqrt 2)/2 for Delta of odd index.'
     - name: Singularity.T5NoImmediateSqrt.sqrtHahn_eq_of_sq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, if y^2 = x, then sqrtHahn x = y.'
     - name: Singularity.T5NoImmediateSqrt.sqrtHahn_Y
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.7: Y^(1/2) = u^(1/2) P + u^(1/2) u^(sqrt 2/2) Q.'
     - name: Singularity.T5NoImmediateSqrt.tower
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The ring B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)].'
     - name: Singularity.T5NoImmediateSqrt.sqrtHahn_mem_tower
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, the square root of each element of B_Delta lies in B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)]. This uses Lemma 9.21.5.'
     - name: Singularity.T5NoImmediateSqrt.exists_decomp
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of B_Delta[Y^(1/2), u^(sqrt 2/2), u^(1/2)] is x0 + s1 x1 + s2 x2 + s1 s2 x3 with x0 = a + n0 P + n1 u^(sqrt 2) Q and x2 = a'' + n0 Q + n1 P, where a, a'', n0 and n1 are in B_Delta and x1 and x3 are in H_Delta.'
     - name: Singularity.T5NoImmediateSqrt.not_noBestApprox_of_split
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If x0 is in H_Delta, w has no coefficients in Delta and some d in C_Delta has nu(x0 - d) >= nu(w), then x0 + w has a best approximation in C_Delta.'
     - name: Singularity.T5NoImmediateSqrt.exists_close
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Step 4 of the proof of Theorem 9.21.9: if n0 or n1 is not zero, then x2 is not zero and some d in C_Delta has nu(x0 - d) > sqrt 2/2 + nu(x2).'
     - name: Singularity.T5NoImmediateSqrt.not_noBestApprox_sqrtHahn
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for elements of B_Delta: for Delta of odd index and c in B_Delta, the square root of c has a best approximation in C_Delta.'
     - name: Singularity.T5NoImmediateSqrt.noImmediateSqrt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Theorem 9.21.9 for C_Delta: NoImmediateSqrt k Delta for each Delta of odd index, over a perfect field k of characteristic 2. Replace eta^2 in C_Delta by a close element of B_Delta.'
     - name: Singularity.T5NoImmediateSqrt.noImmediateSqrtAllOdd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. NoImmediateSqrtAllOdd k over a perfect field k of characteristic 2.'
     - name: Singularity.T5NoImmediateSqrt.algMaxStatement_of_artinSchreierReduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from ArtinSchreierReduction for every algebraically closed k of characteristic 2.'
     - name: Singularity.T5ArtinSchreierStep.noBestApprox_affine
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If z has no best approximation in F, then a z + c has no best approximation in F, for a and c in F with a not zero.'
     - name: Singularity.T5ArtinSchreierStep.phi_inv_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If z^2 + p z + q = 0 with p not zero, then phi(z/p) = -q/p^2.'
     - name: Singularity.T5ArtinSchreierStep.exists_artinSchreier_of_quadratic
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The last step of Proposition 9.21.12: a root z of X^2 + p X + q with p, q in F, p not zero and no best approximation in F gives y = z/p with phi(y) in F and no best approximation in F.'
     - name: Singularity.T5ArtinSchreierStep.exists_quadratic_of_natDegree_eq_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an element that is separable of degree 2 over a subfield F is a root of X^2 + p X + q with p, q in F and p not zero.'
     - name: Singularity.T5ArtinSchreierStep.artinSchreier_of_natDegree_eq_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The conclusion of ArtinSchreierReduction for each b in H_Gamma0 outside C_Gamma0 that is separable of degree 2 over C_Gamma0, with Delta = Gamma_0.'
     - name: Singularity.T5ArtinSchreierStep.QuadraticReduction
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The Sylow part of Proposition 9.21.12 for C_Delta, with Proposition 9.21.11 and Lemma 9.21.3: each separable b in H_Gamma0 outside C_Gamma0 gives Delta of odd index, p and q in C_Delta with p not zero, and a root z of X^2 + p X + q with no best approximation in C_Delta. It needs Galois theory of C_Delta, Sylow subgroups, the tame extensions of odd degree and the fundamental equality. Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension reduces it to the smaller open statement OddDegreeExtension (Proposition 9.21.11 for C_Gamma0). Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.quadraticReduction.'
     - name: Singularity.T5ArtinSchreierStep.artinSchreierReduction_of_quadraticReduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction from QuadraticReduction, by the Artin-Schreier substitution.'
     - name: Singularity.T5ArtinSchreierStep.algMaxStatement_of_quadraticReduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from QuadraticReduction for every algebraically closed k of characteristic 2.'
     - name: Singularity.T5QuadraticReduction.KD_mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. K_Delta is monotone in Delta.'
     - name: Singularity.T5QuadraticReduction.BD_mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. B_Delta is monotone in Delta.'
     - name: Singularity.T5QuadraticReduction.closureField_mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The relative algebraic closure in H is monotone in the subfield.'
     - name: Singularity.T5QuadraticReduction.CD_mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is monotone in Delta.'
     - name: Singularity.T5QuadraticReduction.HD_mono
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. H_Delta is monotone in Delta.'
     - name: Singularity.T5QuadraticReduction.orderTop_sub_le_of_disjoint
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If u is in H_Gamma0 and the support of r has no point in Gamma_0, then the value of u + r is at most the value of r.'
     - name: Singularity.T5QuadraticReduction.IsSplit
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x = a + r with a in C_Gamma0 and the support of r outside Gamma_0.'
     - name: Singularity.T5QuadraticReduction.isSplit_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. 0 is split.'
     - name: Singularity.T5QuadraticReduction.isSplit_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A sum of split elements is split.'
     - name: Singularity.T5QuadraticReduction.isSplit_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A product of an element of C_Gamma0 and a split element is split.'
     - name: Singularity.T5QuadraticReduction.isSplit_single
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each monomial t^g is split.'
     - name: Singularity.T5QuadraticReduction.monos
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The monomials t^g with g in Delta.'
     - name: Singularity.T5QuadraticReduction.mem_closure_monos
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of the monoid closure of the monomials of Delta is a monomial of Delta.'
     - name: Singularity.T5QuadraticReduction.isSplit_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Gamma0[t^g : g in Delta] is split.'
     - name: Singularity.T5QuadraticReduction.isIntegral_single
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, each monomial t^g with g in Delta is integral over C_Gamma0.'
     - name: Singularity.T5QuadraticReduction.mem_CD_gamma0_of_mem_CD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For Delta of odd index, an element of C_Delta that is in H_Gamma0 is in C_Gamma0, by the projection to the monomials of Gamma_0.'
     - name: Singularity.T5QuadraticReduction.exists_natDegree_eq_two_of_finrank_eq_two_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In a Galois extension N/E of degree 2^r, each subextension T other than E has an element of degree 2 over E, from a subgroup of index 2 that contains the fixing group of T.'
     - name: Singularity.T5QuadraticReduction.exists_oddDegree_twoPower
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each finite Galois extension N/F has an intermediate field E with [E:F] odd and [N:E] a power of 2, the fixed field of a Sylow 2-subgroup.'
     - name: Singularity.T5QuadraticReduction.exists_coeff_of_natDegree_eq_two
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an element of degree 2 is a root of X^2 + p X + q with p and q in the base field.'
     - name: Singularity.T5QuadraticReduction.CDI
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta as an intermediate field over C_Gamma0, for Gamma_0 in Delta.'
     - name: Singularity.T5QuadraticReduction.OddDegreeExtension
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: each finite extension of odd degree of C_Gamma0 is isomorphic over C_Gamma0 to C_Delta for some Delta of odd index. Proved for each algebraically closed k of characteristic 2 as Singularity.T5OddDegreeExtension.oddDegreeExtension.'
     - name: Singularity.T5QuadraticReduction.quadraticReduction_of_oddDegreeExtension
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. QuadraticReduction (the Sylow part of Proposition 9.21.12) from OddDegreeExtension, by the splitting field of the minimal polynomial of b, a Sylow 2-subgroup and a subgroup of index 2.'
     - name: Singularity.T5QuadraticReduction.algMaxStatement_of_oddDegreeExtension
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement) from OddDegreeExtension for every algebraically closed k of characteristic 2.'
     - name: Singularity.T5OddDegreeExtension.restr
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part of a Hahn series with exponents in a set S.'
     - name: Singularity.T5OddDegreeExtension.coeff_restr
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The coefficients of the part of x on S.'
     - name: Singularity.T5OddDegreeExtension.orderTop_le_restr
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part of x on S has value at least the value of x.'
     - name: Singularity.T5OddDegreeExtension.QD
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The quotient Delta / Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.rep
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A representative in Delta of a class in Delta / Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.rep_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The representative of a class lies in Delta.'
     - name: Singularity.T5OddDegreeExtension.mk_eq_mk_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Two elements of Delta have the same class if and only if their difference lies in Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.eq_mk_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The class of b is q if and only if b minus the representative of q lies in Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.sub_rep_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. g minus the representative of its class lies in Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.cls
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The coset of Gamma_0 that is a class of Delta / Gamma_0, as a set of reals.'
     - name: Singularity.T5OddDegreeExtension.rep_sub_rep_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Two classes are equal if the difference of their representatives lies in Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.sum_restr
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. A series with support in Delta is the sum of its parts on the cosets of Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.restr_mul_single
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The part on a coset of a u^r with a in C_Gamma0.'
     - name: Singularity.T5OddDegreeExtension.HasDecomp
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x is a sum of a_q u^(r_q) with a_q in C_Gamma0, over the classes q of Delta / Gamma_0.'
     - name: Singularity.T5OddDegreeExtension.hasDecomp_of_mem_adjoin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of the C_Gamma0-algebra generated by the monomials u^g, g in Delta, is such a sum.'
     - name: Singularity.T5OddDegreeExtension.hasDecomp_of_mem_CD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Delta is a sum of a_q u^(r_q) with a_q in C_Gamma0, for Delta of odd index.'
     - name: Singularity.T5OddDegreeExtension.finite_QD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Delta / Gamma_0 is finite for Delta of odd index.'
     - name: Singularity.T5OddDegreeExtension.isAlgebraic_CDI
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta is algebraic over C_Gamma0 for Delta of odd index.'
     - name: Singularity.T5OddDegreeExtension.isOddIndex_of_mul_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If n is odd and n Delta lies in Gamma_0, with Gamma_0 in Delta, then Delta has odd index.'
     - name: Singularity.T5OddDegreeExtension.intVS
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The valuation ring of the order valuation on C_Gamma0.'
     - name: Singularity.T5OddDegreeExtension.mem_intVS
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. x lies in the valuation ring if and only if its value is at least 0.'
     - name: Singularity.T5OddDegreeExtension.isUnit_intVS_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The units of the valuation ring are the elements of value 0.'
     - name: Singularity.T5OddDegreeExtension.mem_maximalIdeal_intVS_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The maximal ideal of the valuation ring is the set of elements of positive value.'
     - name: Singularity.T5OddDegreeExtension.henselianLocalRing_intVS
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Gamma0 is henselian, in the form of a henselian local ring.'
     - name: Singularity.T5OddDegreeExtension.natCast_odd_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In characteristic 2, an odd number is 1.'
     - name: Singularity.T5OddDegreeExtension.orderTop_sub_C_pos
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If x has value at least 0, then x minus its constant term has positive value.'
     - name: Singularity.T5OddDegreeExtension.constF
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The constants k in C_Gamma0.'
     - name: Singularity.T5OddDegreeExtension.valuation_le_one_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. For a valuation ring V over the valuation ring of C_Gamma0, w(c) is at most 1 if and only if the value of c is at least 0.'
     - name: Singularity.T5OddDegreeExtension.valuation_eq_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. w(c) = 1 if the value of c is 0.'
     - name: Singularity.T5OddDegreeExtension.valuation_lt_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. w(c) < 1 if the value of c is positive.'
     - name: Singularity.T5OddDegreeExtension.valuation_eq_of_orderTop_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Elements of C_Gamma0 with the same value have the same value under w.'
     - name: Singularity.T5OddDegreeExtension.exists_valuation_sub_lt_one
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The residue field of C_Gamma0 is k: each algebraic x with w(x) at most 1 is congruent to a constant.'
     - name: Singularity.T5OddDegreeExtension.exists_valuation_eq_pow
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The norm: for x in E there is c in C_Gamma0 with w(c) = w(x)^n, n = [E : C_Gamma0].'
     - name: Singularity.T5OddDegreeExtension.exists_pow_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Hensel''s lemma: if n is odd and w(x)^n = w(s), then s is an n-th power in E.'
     - name: Singularity.T5OddDegreeExtension.valGroup
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The group of g such that u^(n g) lies in C_Gamma0 and is an n-th power in E.'
     - name: Singularity.T5OddDegreeExtension.gamma0_le_valGroup
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Gamma_0 lies in the group valGroup.'
     - name: Singularity.T5OddDegreeExtension.mul_mem_of_mem_valGroup
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. n g lies in Gamma_0 for g in valGroup.'
     - name: Singularity.T5OddDegreeExtension.coe_algebraMap_CDI
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. The image of s in C_Delta is s as a Hahn series.'
     - name: Singularity.T5OddDegreeExtension.single_pow_CDI
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. In C_Delta the n-th power of u^g is u^(n g).'
     - name: Singularity.T5OddDegreeExtension.exists_eq_sum_CDI
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each element of C_Delta is a sum of the elements a_q u^(r_q) with a_q in C_Gamma0.'
     - name: Singularity.T5OddDegreeExtension.mem_range_of_mem_valGroup
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. If u^(n g) is an n-th power y^n in E, each map of C_Delta into a field over E sends u^g to mu^i y, which lies in the image of E.'
     - name: Singularity.T5OddDegreeExtension.nonempty_algHom
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. C_Delta embeds into E over C_Gamma0 when u^(n g) is an n-th power in E for each g in Delta: the n-th roots of unity come from k.'
     - name: Singularity.T5OddDegreeExtension.surjective_of_odd
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Each embedding of C_Delta into E over C_Gamma0 is onto, when Delta contains valGroup. The degree of E over the image is odd, so it is 1 in characteristic 2, and Proposition 3.1.6 (Singularity.finrank_eq_one_of_henselian) gives equality.'
     - name: Singularity.T5OddDegreeExtension.oddDegreeExtension
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Proposition 9.21.11 for C_Gamma0: OddDegreeExtension k for each algebraically closed k of characteristic 2.'
     - name: Singularity.T5OddDegreeExtension.quadraticReduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. QuadraticReduction k (the Sylow part of Proposition 9.21.12) for each algebraically closed k of characteristic 2.'
     - name: Singularity.T5OddDegreeExtension.artinSchreierReduction
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. ArtinSchreierReduction k (Proposition 9.21.12) for each algebraically closed k of characteristic 2.'
     - name: Singularity.T5OddDegreeExtension.algMaxStatement
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.21 of the handbook. Corollary 9.31.7 (AlgMaxStatement): for each algebraically closed k of characteristic 2, each element of H that is algebraic over B lies in the closure of B.'
@@ -39438,306 +39862,382 @@ status:
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Item 4 of Example 9.37.18 for a countable field k with no hypothesis: regime (A) for B = K_0(Y) has a member.'
     - name: Singularity.T5FrobeniusTranscendence.eventually_coeff_mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. The window formula: if G and each G - v with v in the support of X are not left accumulation points of the support of B, then the coefficient of B X at G + w is B(G) X(w) for all w < 0 close to 0.'
     - name: Singularity.T5FrobeniusTranscendence.false_of_sum_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. The chain argument: a relation sum_j B_j X_j = 0 with X_j supported on {p^j e_n} is impossible when no e_n is p^D e_m for arbitrarily large D.'
     - name: Singularity.T5FrobeniusTranscendence.exists_frobenius_relation
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. An algebraic element x satisfies a relation sum_j b_j x^(p^j) = 0 with coefficients not all zero.'
     - name: Singularity.T5FrobeniusTranscendence.transcendental_of_isLocFin
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. In characteristic p, the series sum_n c_n u^(e_n) with c_n nonzero and e_n increasing to 0 is transcendental over each field of series with locally finite support, if no e_n is p^D e_m for arbitrarily large D. The proof uses the Frobenius and not [Kuh10].'
     - name: Singularity.T5FrobeniusTranscendence.transcendentalOverKD_ySeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Lemma 9.33.6, part 1, in characteristic p: if Gamma_0 has a basis over Z and each a_n is nonzero, then Y = sum_n a_n^p u^(-delta_n) is transcendental over K_Delta for each group Delta. This proves TranscendentalOverKD for this Y.'
     - name: Singularity.T5FrobeniusTranscendence.not_mem_LDelta_ySeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Proposition 9.33.30 with no open hypothesis: W is not in L_Delta = h(K_Delta(Y)) and [L_Delta(W) : L_Delta] = p for each W with W^p = mu Y, mu a nonzero element of K_Delta.'
     - name: Singularity.T5FrobeniusTranscendence.transcendental_single_mul_seqSeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. In characteristic p, the series sum_n u^(t_n) with t_n in Gamma_0 increasing to a point alpha with z alpha not in Gamma_0 for each nonzero integer z is transcendental over each field of series with good support.'
     - name: Singularity.T5FrobeniusTranscendence.existsTranscendentalTail_of_mem_goodSub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. ExistsTranscendentalTail for each field k of characteristic p, if Gamma_0 is countable and dense and Y has a good support.'
     - name: Singularity.T5FrobeniusTranscendence.existsTranscendentalTail_ySeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. ExistsTranscendentalTail for each field k of characteristic p and Y = sum_n a_n^p u^(-delta_n), if Gamma_0 has a finite basis over Z.'
     - name: Singularity.T5FrobeniusTranscendence.exists_isRegimeAMember_ySeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.33 of the handbook. Corollary 9.37.17 and item 4 of Example 9.37.18 in characteristic p with no open hypothesis and for each field k: regime (A) for B = K_0(Y) has a member.'
     - name: Singularity.T5CaseBDistances.IsAdmissible
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Admissible groups (the Setting of Section 9.41): Delta contains Gamma_0, and n Delta lies in Gamma_0 for some n >= 1 prime to p.'
     - name: Singularity.T5CaseBDistances.IsAdmissible.mem_of_mul_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1, the main step: if x is in Delta and p x is in Gamma_0, then x is in Gamma_0.'
     - name: Singularity.T5CaseBDistances.IsAdmissible.div_not_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1: for g in Gamma_0 outside p Gamma_0, g/p is not in Delta.'
     - name: Singularity.T5CaseBDistances.orderTop_sum_eq_inf
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The value of a finite sum whose nonzero terms have pairwise different values is the least value of a term.'
     - name: Singularity.T5CaseBDistances.orderTop_sum_shift
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: if the shifts a_i lie in pairwise different cosets of Delta and f_i is in H_Delta, then nu(sum u^(a_i) f_i) is the least value a_i + nu(f_i).'
     - name: Singularity.T5CaseBDistances.exists_orderTop_sum_shift
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: a nonzero sum has the value a_i + nu(f_i) of a term with f_i nonzero.'
     - name: Singularity.T5CaseBDistances.eq_zero_of_sum_shift_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2, the uniqueness: if sum u^(a_i) f_i = 0, then every f_i is 0.'
     - name: Singularity.T5CaseBDistances.orderTop_add_sub_eq_min
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Formula (33.7): if x_0 - d is in H_Delta and nu(r) = m is not in Delta, then nu(x_0 + r - d) = min(nu(x_0 - d), m).'
     - name: Singularity.T5CaseBDistances.DistGE
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. D(f) >= D: for every r < D some d in F has nu(f - d) > r.'
     - name: Singularity.T5CaseBDistances.DistNA
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. D(f) = D, and the distance is not attained.'
     - name: Singularity.T5CaseBDistances.distNA_of_mem_HD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 4: for K_Delta in F in H_Delta and f in H_Delta, a finite distance D(f) is not attained.'
     - name: Singularity.T5CaseBDistances.DistNA.mul
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(t a) = nu(t) + D(a) for t a nonzero element of F, not attained when D(a) is not attained.'
     - name: Singularity.T5CaseBDistances.DistNA.add_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(a + s) = D(a) for s in F.'
     - name: Singularity.T5CaseBDistances.DistGE.add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 5: D(a + b) >= min(D(a), D(b)).'
     - name: Singularity.T5CaseBDistances.DistNA.add_distGE
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 6 (Lemma 9.34.14): if D(a) is not attained and D(b) > D(a), then D(a + b) = D(a), not attained.'
     - name: Singularity.T5CaseBDistances.distNA_seqSeries
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7 (Lemma 9.33.27 without (H0)): a class series with exponents in Delta that increase to alpha outside Delta has the distance alpha to every F between K_Delta and the good series, and it is not attained.'
     - name: Singularity.T5CaseBDistances.LD
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The field L_Delta, the henselization of B_Delta = K_Delta(Y).'
     - name: Singularity.T5CaseBDistances.henselization_le_goodSub
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If Y has a good support, then every element of L_Delta has a good support.'
     - name: Singularity.T5CaseBDistances.distNA_seqSeries_henselization
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, for F = L_Delta.'
     - name: Singularity.T5CaseBDistances.exists_orderTop_eq_of_distGE
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 5 of Theorem 9.41.4 with formula (33.7): if nu(r) = m and D(x_0) > m, then some d in F has nu(x_0 + r - d) = m.'
     - name: Singularity.T5CaseBEveryPrime.eval_prod_ne_zero_and_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The main step of Lemma 9.41.3 for a monic product: if nu(z - theta) < 0 for each root, then P(z) is not 0 and nu(P(z)) < nu(P''(z)).'
     - name: Singularity.T5CaseBEveryPrime.orderTop_eval_lt_derivative
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The main step of Lemma 9.41.3: if G splits and every root theta has nu(z - theta) < 0, then nu(G(z)) < nu(G''(z)).'
     - name: Singularity.T5CaseBEveryPrime.FarFromLowDegree
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The conclusion of Lemma 9.41.2 for a field L'' and an element z: every nonzero polynomial over L'' of degree less than p splits, and every root theta has nu(z - theta) < 0.'
     - name: Singularity.T5CaseBEveryPrime.hasseDeriv_eval_ne_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3, the finiteness, from FarFromLowDegree: F^[i](z) is not 0 for i <= deg F < p.'
     - name: Singularity.T5CaseBEveryPrime.orderTop_hasseDeriv_eval_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3, the chain, from FarFromLowDegree: nu(F^[i](z)) < nu(F^[i+1](z)) for i < deg F < p.'
     - name: Singularity.T5CaseBEveryPrime.eval_add_eq_sum_hasseDeriv
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Taylor formula F(z + w) = sum_i F^[i](z) w^i.'
     - name: Singularity.T5CaseBEveryPrime.orderTop_hasseDeriv_eval_add
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 2 of Theorem 9.41.4: if the values kappa_i have gaps at least epsilon and nu(w) > -epsilon, then nu(F^[i](z + w)) = kappa_i.'
     - name: Singularity.T5CaseBEveryPrime.distNA_component
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 4 of Theorem 9.41.4: the distance of the component x_sigma_1, not attained.'
     - name: Singularity.T5CaseBEveryPrime.distGE_component
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 5 of Theorem 9.41.4: the distance of the component x_0 is at least kappa_1.'
     - name: Singularity.T5CaseBEveryPrime.exists_sub_orderTop_not_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Steps 4 and 5 of Theorem 9.41.4 with formula (33.7): a sum over different cosets of Delta with one component of a small distance that is not attained and the component at 0 of a large distance has nu(x - d) outside Delta for some d in F.'
     - name: Singularity.T5CaseBEveryPrime.LPD
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The field L''_Delta = L_Delta(u^(g/p) : g in Gamma_0).'
     - name: Singularity.T5CaseBEveryPrime.H0
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Condition (H0) of Section 9.33: the class 0 does not recur.'
     - name: Singularity.T5CaseBEveryPrime.H2
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Condition (H2) of Section 9.33: two recurring classes whose difference is not 0 in Gamma_0/p Gamma_0.'
     - name: Singularity.T5CaseBEveryPrime.exists_recurring_ne_zero_of_H2
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. (H2) gives a recurring class that is not 0, the hypothesis of Lemmas 9.41.2 and 9.41.3.'
     - name: Singularity.T5CaseBEveryPrime.CaseBAt
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The conclusion of Theorem 9.41.4 for a field L: for every x with x^p in L and not a p-th power in L, some d in L has nu(x - d) outside Delta.'
     - name: Singularity.T5CaseBEveryPrime.FarFromLowDegreeStatement
+      archive: true
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.2: Z is far from every element of degree less than p over L''_Delta. Not proved. The proof needs the defect formula for henselian fields. Theorem 9.41.4 is proved without it.'
     - name: Singularity.T5CaseBEveryPrime.CaseBEveryPrimeStatement
+      archive: true
       kind: statement
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: Case B of Remark 9.33.34 for every prime under (H0) and (H2). Proved by Singularity.T5CaseBProof.caseBEveryPrimeStatement, which does not use Lemma 9.41.2.'
     - name: Singularity.T5CaseBEveryPrime.hasseChain_of_statement
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.3 from Lemma 9.41.2 (FarFromLowDegreeStatement) under (H2).'
     - name: Singularity.T5CaseBEveryPrime.mem_of_pow_mem_of_caseBAt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 2, from Case B: if x is in H_Delta and x^p is in L, then x is in L.'
     - name: Singularity.T5CaseBEveryPrime.exists_orderTop_not_mem_of_caseBAt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 1, from Case B: if y is not in L and y^(p^s) is in L, then L(y) has an element of value outside Delta.'
     - name: Singularity.T5CaseBEveryPrime.mem_of_pow_mem_of_statement
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 2, from Theorem 9.41.4 (CaseBEveryPrimeStatement).'
     - name: Singularity.T5CaseBEveryPrime.exists_orderTop_not_mem_of_statement
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 1, from Theorem 9.41.4 (CaseBEveryPrimeStatement): L_Delta has no proper immediate purely inseparable algebraic extension.'
     - name: Singularity.T5CaseBEveryPrime.noImmediateSqrt_of_caseBAt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. For p = 2, Case B at L_Delta = h(B_Delta) gives T5AlgMaxSplit.NoImmediateSqrt (Theorem 9.21.9 for C_Delta).'
     - name: Singularity.T5CaseBField.isHenselian_henselization
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The henselization h(B) in HahnSeries R k is henselian.'
     - name: Singularity.T5CaseBField.isHenselian_of_pow_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If K is a henselian subfield of E and x^p is in K for every x in E, then E is henselian.'
     - name: Singularity.T5CaseBField.isHenselian_of_frobenius_image
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The image of a henselian field under the Frobenius map is henselian.'
     - name: Singularity.T5CaseBField.pow_mem_of_mem_LPD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: every x in L''_Delta has x^p in L_Delta.'
     - name: Singularity.T5CaseBField.isHenselian_LPD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: the field L''_Delta is henselian.'
     - name: Singularity.T5CaseBField.sh
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The shift g_tau/p of a class tau in Gamma_0/p Gamma_0, with the box representative g_tau.'
     - name: Singularity.T5CaseBField.sh_sub_not_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 1: the shifts g_tau/p of different classes lie in different cosets of an admissible group Delta.'
     - name: Singularity.T5CaseBField.exists_decomp_of_mem_LPD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 3: every x in L''_Delta is sum_tau u^(g_tau/p) x_tau with x_tau in L_Delta.'
     - name: Singularity.T5CaseBField.exists_poly_of_pow_mem
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Step 1 of Theorem 9.41.4: if x^p is in L_Delta, then x = G(Z) for a polynomial G over L''_Delta of degree less than p.'
     - name: Singularity.T5CaseBProof.comp
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The component sum_(g in Delta) y_(g+s) u^g of a series y at the shift s.'
     - name: Singularity.T5CaseBProof.shGroup
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The group Delta'' = Delta + (1/p) Gamma_0, the union of the cosets g_tau/p + Delta.'
     - name: Singularity.T5CaseBProof.sum_comp
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 2: every y in H''_Delta is sum_tau u^(g_tau/p) y_tau with the components y_tau in H_Delta.'
     - name: Singularity.T5CaseBProof.distGE_of_finite
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. If f in H_Delta has only finitely many support points below each r < D, then D(f) >= D.'
     - name: Singularity.T5CaseBProof.distNA_of_seq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, the general form: a series in H_Delta whose support points increase to alpha not in Delta has the distance alpha, not attained.'
     - name: Singularity.T5CaseBProof.tail
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The tail w_M = Z - Z_M of Z = sum_n a_n u^(-delta_n/p).'
     - name: Singularity.T5CaseBProof.comp_tail_eq_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The component of a late tail of Z at a class that does not recur is 0.'
     - name: Singularity.T5CaseBProof.distNA_comp_tail
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 7, for the series T_rho of Step 1: the component of a tail of Z at a recurring class sigma not 0 has the distance -g_sigma/p, not attained.'
     - name: Singularity.T5CaseBProof.comp_zero_mem_HD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 8: the component W_0 of Z at the class 0 lies in H.'
     - name: Singularity.T5CaseBProof.distGE_comp_zero
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Lemma 9.41.1, part 8: D(W_0) >= 0.'
     - name: Singularity.T5CaseBProof.main_step
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Steps 2 to 5 of Theorem 9.41.4: if the values of G^[i](Z) increase strictly for 1 <= i <= deg G, then nu(G(Z)) < nu(G^[1](Z)) and some d in L_Delta has nu(G(Z) - d) not in Delta.'
     - name: Singularity.T5CaseBProof.chain
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. The chain of Lemma 9.41.3 by induction on the degree, with the conclusion of Theorem 9.41.4 for each G of degree 1 to p - 1. It does not use Lemma 9.41.2.'
     - name: Singularity.T5CaseBProof.caseBAt_LD
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: under (H0) and (H2), L_Delta has Case B for every admissible Delta.'
     - name: Singularity.T5CaseBProof.caseBEveryPrimeStatement
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: CaseBEveryPrimeStatement p for every prime p.'
@@ -44362,70 +44862,87 @@ status:
       status: proved
       note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg in rank 3 and 4, Example 3.5. The positivity beta_k - t beta_4 > 0 for beta_k > 0 outside a convex subgroup that contains beta_4. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_iff
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The constant of L(theta). If each polynomial over L of degree less than the dimension of a power basis with the generator theta splits over L, a constant B is valid for a derivation D on L(theta) if and only if it is valid on L and on the elements theta - c, c in L. In additive notation C_D(L(theta)) = max(C_D(L), T).'
     - name: Singularity.T5DerivationBound.valuation_derivation_multiset_prod_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The logarithmic derivative of a finite product: if v(D x) <= B v(x) for each factor x, the same bound holds for the product.'
     - name: Singularity.T5DerivationBound.valuation_derivation_le_max
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A constant B0 on L and a constant T on the elements theta - c give the constant max B0 T on L(theta).'
     - name: Singularity.T5DerivationBound.derivation_sub_pow_add_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. For theta^p - theta = a in characteristic p, D(a - c^p + c) = -D(theta - c).'
     - name: Singularity.T5DerivationBound.forall_valuation_derivation_le_of_jump
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The jump bound in multiplicative form on the field: with the conclusion of the derivation test for dependence as a hypothesis, max(B0, B0 delta^(p - 1)) is valid on L(theta). In additive notation C_D(L(theta)) <= C_D(L) + (p - 1)|d|.'
     - name: Singularity.T5DerivationBound.sub_le_mul_abs
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A jump bounds the dependence: with the conclusion of the derivation test for dependence as a hypothesis, C1 - C0 <= (p - 1)|d| for d = dist(theta, L). The proof needs no limit.'
     - name: Singularity.T5DerivationBound.ne_zero_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A jump C0 < C1 of the best constant along an Artin-Schreier step forces d != 0, that is, a dependent step.'
     - name: Singularity.T5DerivationBound.sub_le_mul_abs_of_le_of_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The sharper form of the jump bound of the referee: the distance over L_X = L(x^(1/p^infinity)) bounds the jump over L.'
     - name: Singularity.T5DerivationBound.sub_le_mul_sum_abs
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The telescoping of the step bounds along a chain: C(L_n) - C(L_0) <= (p - 1) times the sum of the |d_i|.'
     - name: Singularity.T5DerivationBound.exists_isDependent_of_lt
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. A rise of the constant along a chain forces a dependent step, for a named predicate IsDependent of the steps.'
     - name: Singularity.T5DerivationBound.exists_isDependent_of_rise
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. With the monotonicity of the constants: a field L inside the top of a chain with C(L) > C(L_0) forces a dependent step of the chain.'
     - name: Singularity.T5DerivationBound.levelLimit
+      archive: true
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The limit of p^l (D_l - delta) for a sequence D_l of distances on the Frobenius levels of a gap-step base.'
     - name: Singularity.T5DerivationBound.levelLimit_eq
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. If D_l = delta + d / p^l for all large l, the limit of p^l (D_l - delta) is d, so d depends on the base only.'
     - name: Singularity.T5DerivationBound.le_of_forall_le
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The monotonicity of the number d of a gap-step base: D_l <= D''_l for each l gives d <= d''.'
     - name: Singularity.T5DerivationBound.exists_eventually_unique_min
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The last step of the Taylor form of the test: for finitely many affine functions with distinct slopes, one index gives the minimum at mu and is the only index with the minimum for each gamma < mu near mu.'
     - name: Singularity.T5DerivationBound.tendsto_inf'
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The minimum of finitely many affine functions with distinct slopes tends to its value at mu as gamma increases to mu.'
     - name: Singularity.T5DerivationBound.lt_iff_of_eq_inf'
+      archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, the derivation test on an Artin-Schreier defect step, in an abstract form. The comparison of the two constants of the Taylor form of the test: Lambda_2 < Lambda(N) if and only if some j != 1 has q_j + j mu < q_1 + mu.'
