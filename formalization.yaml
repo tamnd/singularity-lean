@@ -59352,6 +59352,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook: the same inequality for the values of the ideals at a seminorm bounded by 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorCoeffIdeal_map_le_of_logPBasisAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook (transfer): for the local ring R of a point of a normal scheme of finite type over an F-finite field with a log chart and a ring map phi from R to a Noetherian local ring R prime with a log chart, such that the radical of phi(m) R prime contains P prime for every boundary section m of R, the Taylor coefficient ideal of phi(J) R prime is contained in phi of the Taylor coefficient ideal of J, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminormIdeal_taylorCoeffIdeal_map_le_of_logPBasisAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook, the inequality of values: in the setting of taylorCoeffIdeal_map_le_of_logPBasisAt, the value of the Taylor coefficient ideal of phi(J) R prime is at most the value of phi of the Taylor coefficient ideal of J for every seminorm bounded by 1, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.monoSubmonoid
       kind: definition
       status: proved
