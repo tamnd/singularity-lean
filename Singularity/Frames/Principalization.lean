@@ -17,7 +17,7 @@ The proof is pointwise. Off the preimage of the support of `π` the stalk of `J`
 2. since `I ▷_w J`, the inverse image of `J` at `y` is principal, say `(g)` (the "only if" half of Proposition 9.3.5(3), `isPrincipal_of_controlsAt`);
 3. the local ring at `y` is log regular for the inverse image of `π` (Proposition 9.1.2(c)), and since `π ⊆ √J` the zero set of `g` lies in the zero set of `π`. The chart makes `g` nonzero, and Lemma 9.1.8 (`LogChart.span_eq_span_mono`) writes `g` as a unit times a monomial `e^a` of the chart.
 
-In `exists_boundarySection_of_controls_everywhere`, item 1, the property `IsStepAt` of the step that the value argument of Proposition 9.3.5(3) starts from, and the log regularity of Proposition 9.1.2(c) are hypotheses. Lemma 9.1.8 is proved from Kato's theorem `KatoBoundarySections`, a named hypothesis. Admissibility of `J` is the stalkwise inclusion `π ⊆ √J`.
+In `exists_boundarySection_of_controls_everywhere`, item 1 is Lemma 8.2.4(3) (`exists_linkPoint_centre`), from the local rings of `Y₁` being domains and the inverse image of `π` being invertible. The property `IsStepAt` of the step that the value argument of Proposition 9.3.5(3) starts from, and the log regularity of Proposition 9.1.2(c) are hypotheses. Lemma 9.1.8 is proved from Kato's theorem `KatoBoundarySections`, a named hypothesis. Admissibility of `J` is the stalkwise inclusion `π ⊆ √J`.
 
 Invertibility needs less. When the local rings of `Y₁` are domains and `π 𝒪_{Y₁}` is invertible, the generator `g` of item 2 is nonzero because the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so items 3 and Proposition 9.1.2(c) are not needed. Item 1 is Lemma 8.2.4(3) (`exists_linkPoint_centre`), proved with A.1.16. This gives `principal_of_controls_everywhere`, which Step 3 of the proof of Theorem 12.3.1 (`exists_regular_model`) applies to the step of Proposition 9.3.5(1), (2).
 
@@ -62,7 +62,7 @@ theorem pullbackIdealAt_eq_top_of_not_mem {f : Y₁ ⟶ Y} {π J : Y.IdealSheafD
 
 /-- Lemma 12.3.2, control everywhere gives principalization, in boundary section form. Let `J` be admissible for `π` and `I ▷_w J` at every point `w` of the link `L(Y, π)`, and let `f : Y₁ ⟶ Y` be the normalized blowup along the step `I₁ = step(I, J)`, given by the properties used in the proof:
 
-* `hcentre`, Lemma 8.2.4(3): every point of `Y₁` over the support of `π` is the centre of a point over a point of the link, proved as `exists_linkPoint_centre` when the local rings of `Y₁` are domains and the inverse image of `π` is invertible;
+* `hdom` and `hπ`: the local rings of `Y₁` are domains and the inverse image of `π` is invertible, so that every point of `Y₁` over the support of `π` is the centre of a point over a point of the link (Lemma 8.2.4(3), `exists_linkPoint_centre`);
 * `hstep`, Propositions 9.3.5(1), 9.3.5(2) and 6.2.5: `f` has the property `IsStepAt` of the step at every point of the link, from which `isPrincipal_of_controlsAt` proves Proposition 9.3.5(3);
 * `hlog`, Proposition 9.1.2(c): every point of `Y₁` over the support of `π` is log regular for the inverse image of `π`;
 * `hK`, Kato's theorem `KatoBoundarySections`, from which `LogChart.span_eq_span_mono` proves Lemma 9.1.8.
@@ -72,12 +72,10 @@ theorem exists_boundarySection_of_controls_everywhere [IsLocallyNoetherian Y₁]
     {f : Y₁ ⟶ Y}
     {π I J : Y.IdealSheafData} (hJ : ∀ x, stalkIdeal π x ≤ (stalkIdeal J x).radical)
     (hcontrol : ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint)
-    (hcentre : ∀ y : Y₁, f y ∈ π.support → ∃ (w : LinkPoint Y π) (w' : BethPoint Y₁),
-      w'.LiesOver f w.toBethPoint ∧ w'.centre = y)
     (hstep : ∀ w : LinkPoint Y π, IsStepAt p f π I J w.toBethPoint)
     (hlog : ∀ y : Y₁, f y ∈ π.support → IsLogRegular (Y₁.presheaf.stalk y) (pullbackIdealAt f π y))
-    (hK : KatoBoundarySections.{u})
-    (y : Y₁) : pullbackIdealAt f J y = ⊤ ∨
+    (hK : KatoBoundarySections.{u}) (hdom : ∀ y : Y₁, IsDomain (Y₁.presheaf.stalk y))
+    (hπ : IsInvertibleInverseImage f π) (y : Y₁) : pullbackIdealAt f J y = ⊤ ∨
       ∃ C : LogChart (Y₁.presheaf.stalk y) (pullbackIdealAt f π y),
         ∃ a, pullbackIdealAt f J y = Ideal.span {C.mono a} := by
   by_cases hy : f y ∈ π.support
@@ -85,7 +83,7 @@ theorem exists_boundarySection_of_controls_everywhere [IsLocallyNoetherian Y₁]
   · exact Or.inl (pullbackIdealAt_eq_top_of_not_mem hJ hy)
   right
   obtain ⟨C⟩ := hlog y hy
-  obtain ⟨w, w', hw', rfl⟩ := hcentre y hy
+  obtain ⟨w, w', hw', rfl⟩ := exists_linkPoint_centre hdom hπ y hy
   obtain ⟨g, hg⟩ := isPrincipal_of_controlsAt (hJ _) (hstep w) (hcontrol w) hw'
   rw [Ideal.submodule_span_eq] at hg
   have hrad : pullbackIdealAt f π w'.centre ≤ (Ideal.span {g}).radical := by

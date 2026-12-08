@@ -6257,7 +6257,7 @@ status:
     - name: Singularity.OneBlowup.exists_boundarySection_of_controls_everywhere
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Lemma 12.3.2 in boundary section form: if I controls J at every point of the link, the inverse image of J on the normalized blowup along step(I, J) is the unit ideal or a monomial of a log chart at every point. Lemma 8.2.4(3), the property IsStepAt of the step from Propositions 9.3.5(1), 9.3.5(2) and 6.2.5, Proposition 9.1.2(c), and the theorem of Kato KatoBoundarySections are hypotheses, since the step and log blowups are not in the library. The only if half of Proposition 9.3.5(3) and Lemma 9.1.8 are proved from them.'
+      note: 'Milestone M2, issue #1432. Lemma 12.3.2 in boundary section form: if I controls J at every point of the link, the inverse image of J on the normalized blowup along step(I, J) is the unit ideal or a monomial of a log chart at every point (map node SG0V10120B). Lemma 8.2.4(3) is proved (exists_linkPoint_centre) from the local rings of Y_1 being domains and the inverse image of pi being invertible. The property IsStepAt of the step from Propositions 9.3.5(1), 9.3.5(2) and 6.2.5, Proposition 9.1.2(c), and the theorem of Kato KatoBoundarySections remain hypotheses, since the step and log blowups are not in the library. The only if half of Proposition 9.3.5(3) and Lemma 9.1.8 are proved from them.'
     - name: Singularity.OneBlowup.principal_of_controls_everywhere
       kind: theorem
       status: proved
