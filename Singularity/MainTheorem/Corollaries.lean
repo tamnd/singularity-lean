@@ -29,7 +29,7 @@ A closed nowhere dense subset `E` of `X` is a closed set `E : TopologicalSpace.C
 
 The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and Steps 1 to 5 of the proof of Theorem 12.3.1 over `k`, which the book proves and the main line does not prove yet. As there, `k` may be any field.
 
-Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components (Lemma 8.1.2(1)) is the named hypothesis `SncComponentsRegular`.
+Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components is Lemma 8.1.2(1) (`isRegularScheme_subscheme_of_isSncDivisor`).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -156,25 +156,24 @@ def IsSmoothWithComponents {k : Type u} [Field k] {W : Scheme.{u}} (g : W ⟶ Sp
 
 /-- A regular scheme `W` locally of finite type over a perfect field `k` is smooth over `k`, and so is every irreducible component of an snc divisor on `W`, which is regular by Lemma 8.1.2(1) and of finite type over `k`. -/
 theorem IsSmoothWithComponents.of_isRegularScheme {k : Type u} [Field k] [PerfectField k]
-    (hsnc : SncComponentsRegular.{u}) {W : Scheme.{u}} (g : W ⟶ Spec (.of k))
+    {W : Scheme.{u}} (g : W ⟶ Spec (.of k))
     [LocallyOfFiniteType g] (hW : IsRegularScheme W) {D : W.IdealSheafData} (hD : IsSncDivisor D) :
     IsSmoothWithComponents g D := by
   have := LocallyOfFiniteType.isLocallyNoetherian g
   exact ⟨smooth_of_regularLocus_eq_univ W g ((regularLocus_eq_univ_iff W).2 hW), fun Z hZ =>
-    smooth_of_regularLocus_eq_univ _ _ ((regularLocus_eq_univ_iff _).2 (hsnc W D hD Z hZ))⟩
+    smooth_of_regularLocus_eq_univ _ _ ((regularLocus_eq_univ_iff _).2 (isRegularScheme_subscheme_of_isSncDivisor W hD Z hZ))⟩
 
 /-- Corollary 22.2.3, perfect ground fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then the conclusions of Theorem 22.1.1 and of Corollaries 22.2.1 and 22.2.2 hold over `k`, and in each of them the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`.
 
-The first part is `resolution_of_statements`, and Corollaries 22.2.1 and 22.2.2 follow from it by `ResolutionConclusionsOver.logResolution` and `ResolutionConclusionsOver.monomialPrincipalization`. The second part gives smoothness for every regular scheme `W` proper over a variety `X` over `k` and every snc divisor on `W`, so for the `W` and the divisor of each conclusion. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any perfect field. Lemma 8.1.2(1), the regularity of the components of an snc divisor, is the named hypothesis `hsnc`. -/
+The first part is `resolution_of_statements`, and Corollaries 22.2.1 and 22.2.2 follow from it by `ResolutionConclusionsOver.logResolution` and `ResolutionConclusionsOver.monomialPrincipalization`. The second part gives smoothness for every regular scheme `W` proper over a variety `X` over `k` and every snc divisor on `W`, so for the `W` and the divisor of each conclusion. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any perfect field. -/
 theorem resolution_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
-    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k)
-    (hsnc : SncComponentsRegular.{u}) :
+    (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k) :
     ResolutionConclusionsOver n k ∧
       ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] (W : Scheme.{u}) (σ : W ⟶ X)
         [IsProper σ], IsRegularScheme W → ∀ D : W.IdealSheafData, IsSncDivisor D →
           IsSmoothWithComponents (σ ≫ f) D := by
   refine ⟨resolution_of_statements k h hin, fun X f _ W σ _ hW D hD => ?_⟩
   have : LocallyOfFiniteType f := IsVariety.finiteType
-  exact .of_isRegularScheme hsnc (σ ≫ f) hW hD
+  exact .of_isRegularScheme (σ ≫ f) hW hD
 
 end Singularity

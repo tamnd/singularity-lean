@@ -60022,10 +60022,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis, and k may be any field.'
-    - name: Singularity.SncComponentsRegular
-      kind: statement
-      status: known
-      note: 'Milestone M6, issue #1436. Lemma 8.1.2(1) of Volume 10 (map node SG0V100801), the part that Corollary 22.2.3 uses: the irreducible components of an snc divisor on a locally Noetherian scheme, with their reduced structure, are regular. The book proves it after Definition 8.1.1. This is a definition of a proposition.'
+    - name: Singularity.isRegularScheme_subscheme_of_isSncDivisor
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Lemma 8.1.2(1) of Volume 10 (map node SG0V100801), the part that Corollary 22.2.3 uses: the irreducible components of an snc divisor on a locally Noetherian scheme, with their reduced structure, are regular. The proof is the one after Definition 8.1.1.'
+    - name: Singularity.ker_stalkMap_subschemeι
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Lemma 8.1.2(1): the kernel of the map of local rings of the closed subscheme of an ideal sheaf is the stalk of the ideal sheaf.'
+    - name: Singularity.stalkSubschemeEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Lemma 8.1.2(1): the local ring of the closed subscheme of an ideal sheaf is the quotient of the local ring of the ambient scheme by the stalk of the ideal sheaf.'
+    - name: Singularity.fromSpecStalk_mem_support_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Lemma 8.1.2(1): the point given by a prime of a local ring lies in the support of an ideal sheaf if and only if the prime contains the stalk of the ideal sheaf.'
     - name: Singularity.IsSmoothWithComponents
       kind: definition
       status: proved
