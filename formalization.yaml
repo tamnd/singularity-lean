@@ -64608,6 +64608,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Theorem 17.5.1 in transcendence degree three, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field of characteristic p > 0, Statements O and X in transcendence degree two and the inputs of Theorem 17.5.1 give Statement M_3(k) in the weak form. Statements O and X in transcendence degree one come from Corollary 22.3.5 and Statement T_3 from Corollary 17.2.14(b) (statementT_three).'
+    - name: Singularity.resolution_two_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 for n = 2 (map node SG0V10010M), as Section 22.3 reads it after Proposition 22.3.2: over an F-finite field k of characteristic p, Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) is Proposition 22.3.2 (rankOneMonomializationOver_two), from [Lip78] and [CJS20, Theorem 0.3]. The inputs of Theorem 12.3.1 (OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
+    - name: Singularity.resolution_two_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 2 (map node SG0V102201), the remark after it: over a perfect field k of characteristic p, no hypothesis of Part IV remains, and Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3].'
+    - name: Singularity.resolution_three_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 (map node SG0V102201), the remark after it and the remark after Corollary 22.3.5: over a perfect field k of characteristic p > 0, Statements O and X in transcendence degree two, Statements F_3(k), C_3(k) and P_3(k) and a positive answer to Question 8.4.3 for k and n = 3 give conclusions (1) to (3). Statement M_3(k) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: Proposition 17.2.13 (MonomialChartsFromResolution), the inputs of Theorem 17.5.1 (MonomializationInputs) and of Theorem 12.3.1 (OneBlowupInputs).'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved

@@ -14,6 +14,7 @@ import Singularity.MainTheorem.LocalUniformization
 import Singularity.MainTheorem.MonomialChart
 import Singularity.MainTheorem.Questions
 import Singularity.MainTheorem.SmallDim
+import Singularity.MainTheorem.SmallDimMain
 import Singularity.MainTheorem.SmallDimTwo
 import Singularity.MainTheorem.SmallDimTwoLM
 import Singularity.MainTheorem.SmallDimTwoOmega
@@ -56,6 +57,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of the proof of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding into `Ω`.
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only.
+* `resolution_two_of_statements`, `resolution_two_of_perfect`, `resolution_three_of_perfect`: Theorems 22.1.1 and 22.1.3 in dimension two, with Statements `F_2(k)`, `C_2(k)`, `P_2(k)` and Question 8.4.3 as the only open hypotheses, and Theorem 22.1.3 in dimension three, which adds only Statements O and X in transcendence degree two.
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
 * `smoothProperModel_of_statements`: Corollary 25.1.2(a), smooth proper models of function fields over perfect fields.
