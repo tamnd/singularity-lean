@@ -55494,6 +55494,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.2(b) of the handbook: toric refinement, a dominating monomial chart with monomial denominators over the old ring in which given monomials and their quotients of absolute value at most 1 are adapted.'
+    - name: Singularity.Monomialization.order_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the order of an integer power, ord(U^n) = n ord(U).'
+    - name: Singularity.Monomialization.adjMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the Laurent monomial (U, x)^a.'
+    - name: Singularity.Monomialization.adjOrder
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the additive map omega(a) = a_0 ord(U) + sum_i a_i ord(x_i).'
+    - name: Singularity.Monomialization.adjOrder_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the formula for omega.'
+    - name: Singularity.Monomialization.adjMonomial_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: (U, x)^a is not zero.'
+    - name: Singularity.Monomialization.order_adjMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: the order of (U, x)^a is omega(a).'
+    - name: Singularity.Monomialization.absVal_adjMonomial_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: |(U, x)^a| = 1 exactly when omega(a) = 0.'
+    - name: Singularity.Monomialization.exists_zsmul_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 1, N ord(U) = sum_i gamma_i ord(x_i) with N nonzero.'
+    - name: Singularity.Monomialization.one_le_r_of_ratRank_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: Step 1, the chart has a monomial coordinate.'
+    - name: Singularity.Monomialization.exists_ker_adjOrder
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.3 of the handbook: part (a), the kernel of omega is Z nu with nu_0 > 0.'
     - name: Singularity.Monomialization.isSeparable_map
       kind: theorem
       status: proved
