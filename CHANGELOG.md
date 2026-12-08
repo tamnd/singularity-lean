@@ -4,6 +4,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.24 - 2026-12-08
+
+The Frobenius barycentre (Theorem 15.3.5) and the standard étale presentation (Lemma 13.3.3) are proved, and both named inputs are gone. Proposition 17.2.2 is complete, Section 5.3 gains Theorem 5.3.5, and the Gauss point on the link is constructed.
+
+### Added
+
+- Chapter 5: Theorem 5.3.5, continuity of roots and the closure of an algebraically closed subfield (#1944); Step 1 of Theorem 5.2.5(b), extension and correction of isometric embeddings, with the conjugation theorem A.4.8 as a cited input (#1937).
+- Chapter 7: Proposition 7.3.4, continuity of X^beth to X^an, with 7.3.4(2) stated (#1919); Proposition 7.3.6(4), every point of V(π) is a centre of the link (#1945).
+- Chapter 9: the Gauss point on the link from Definition 9.2.1 and Propositions 9.2.2, 9.2.4 and 9.2.5 (#1947).
+- Chapter 12: Propositions 12.1.2 and 12.1.4 in the form of the book (#1942).
+- Chapter 13: Lemma 13.3.3(b), a chart is flat and étale over the local ring of its coordinates (#1939); Proposition 13.3.4(b), descent of a monomial chart along the root of a unit Hensel datum (#1940).
+- Chapter 15: Proposition 15.3.4, Theorem 15.3.5 and Corollary 15.3.6(a), the Frobenius barycentre (#1851).
+- Chapter 16: Theorem 16.4.6, last sentence, the coordinates of a regular local chart form a p-basis (#1936).
+- Chapter 17: Proposition 17.2.2 with the inclusions of l (#1941).
+- Chapter 18: Example 18.3.9, Step 4, the translation along the Hahn series point is an approximate flow of radius |x| (#1946).
+- Chapter 23: graded quotients and base change of Proj, for Proposition 23.3.5 (#1938).
+
+### Changed
+
+- Statement P drops clause (a), which the patching system of a frame contains as `vis_res` (#1943).
+- Theorem 15.4.5, Theorem 16.2.1 and Corollary 16.2.3 use the proved Frobenius barycentre; 16.2.1 and 16.2.3 assume Ω algebraically closed (#1851).
+
+### Removed
+
+- The named inputs `StandardEtalePresentation` (#1939) and `FrobeniusBarycentre` (#1851).
+
 ## 0.11.23 - 2026-12-08
 
 Theorem 12.3.1(3) holds on every component, and the patching system of a link frame is now pinned to Definition 11.3.1 at every level. Section 5.4 is complete with Theorems 5.4.4 and 5.4.5, Lemma 13.3.3(b) and (c) are proved, and Corollary 17.5.2(a) gives local uniformization of rank one valuations over perfect fields.
