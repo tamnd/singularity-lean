@@ -6,6 +6,7 @@ import Singularity.Control.BoundarySection
 import Singularity.Control.BoundaryTaylor
 import Singularity.Control.ChartEquiv
 import Singularity.Control.Gauss
+import Singularity.Control.GaussIndependence
 import Singularity.Control.GaussPoint
 import Singularity.Control.IdealSheafGlue
 import Singularity.Control.Lifting
@@ -51,6 +52,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `gaussIdealValue_eq`, `norm_le_gaussIdealValue`: `|J|_η = |Tc(J)|_w ≥ |J|_w` (Proposition 9.2.2(4)).
 * `controls_iff_gaussIdealValue`: control is the equality `|J|_η = |J|_w` (Proposition 9.2.4).
 * `taylorCoeffIdeal_span_singleton`, `controlsAt_self_of_isGoodAt`: the computation `Tc_R(g R) = g R` for a boundary section `g` in the proof of Proposition 9.2.2(3), and Proposition 9.2.5(5) with `a = 𝒪_X`, given `KatoBoundarySections`.
+* `norm_taylorCoeffIdeal_eq_of_liesOver`: Proposition 9.2.2(2), `|Tc_R(J R)|_w'` does not depend on the normalized blowup, the point over `w` or the choices at its centre, given `KatoBoundarySections` and `LogPBasisAt`.
 * `controlsAt_trans`: transitivity of control (Proposition 9.3.7), given the remark after it as the named hypothesis `TaylorValueTransfer`.
 * `taylorCoeffIdeal_map_eq_of_isLogRefinementMap`: Proposition 9.3.3 along the log refinement map `R → R'` of Proposition 9.1.2(c).
 * `modelLogLifting_of_logPBasisAt`: for `X` of finite type over an F-finite field the lifting property at the local rings of the models (`ModelLogLifting`) follows from `LogPBasisAt`.

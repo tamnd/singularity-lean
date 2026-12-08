@@ -55682,6 +55682,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.5(5) of the handbook with a = O_X: if I is admissible for pi and good at w then I controls itself at w, given KatoBoundarySections, from taylorCoeffIdeal_span_singleton. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.norm_taylorCoeffIdeal_eq_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.2.2(2) of the handbook: for an integral normal scheme of finite type over an F-finite field, an admissible I and a point w of the link, the value of Tc_R(J R) at a point over w on a normalized blowup along I does not depend on the normalized blowup, the point, the log chart, the lifts of a p-basis or the log Taylor map, given KatoBoundarySections and LogPBasisAt. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.seminormIdeal_map_eq
       kind: theorem
       status: proved
