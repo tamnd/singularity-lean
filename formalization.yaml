@@ -69484,3 +69484,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y): for F-finite M the translation is an approximate additive flow of radius rho. The extension to a finite separable K inside the closure of C(y) is not proved here.'
+    - name: Singularity.RatFuncTranslation.closureField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: the closure E of F(y) in L, the C-hat(y) of the book.'
+    - name: Singularity.RatFuncTranslation.evClosure
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: the embedding g to g(y) of F(Y) in the closure E.'
+    - name: Singularity.RatFuncTranslation.valuation_translation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 1 of the proof: if every root alpha of every nonzero P^phi has |y - alpha| > rho, then |theta_m g| rho^m <= |g| on F(y).'
+    - name: Singularity.RatFuncTranslation.closureTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: the translation of F(y) extends by continuity to a Hasse-Schmidt map Theta of the closure E of F(y).'
+    - name: Singularity.RatFuncTranslation.closureTranslation_evClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: Theta extends the translation, Theta_m(g(y)) = (theta_m g)(y).'
+    - name: Singularity.RatFuncTranslation.valuation_coeff_closureTranslation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: |Theta_m g| rho^m <= |g| on the closure E.'
+    - name: Singularity.RatFuncTranslation.valuation_coeff_closureTranslation_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof, (F1) on the closure E: |Theta_m g| rho^m < |g| for g not 0 and m > 0, which is (19.2.2). The restriction to a finite separable K through a p-basis, Step 3, is not proved here.'
+    - name: Singularity.RatFuncTranslation.closureTranslation_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof, (F4) on the closure E: |Theta_m g| rho^m tends to 0.'
+    - name: Singularity.RatFuncTranslation.closureTranslation_isIterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof: Theta is iterative, by continuity from the translation of F(y).'
