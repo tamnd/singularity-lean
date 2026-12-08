@@ -281,7 +281,8 @@ theorem lift_cardinalMk_eq_trdeg_adjoin {ι : Type v} {y : ι → HahnSeries ℝ
   let y' : ι → M := fun j => ⟨y j, IntermediateField.subset_adjoin _ _ ⟨j, rfl⟩⟩
   have hy' : AlgebraicIndependent k y' := hy.of_comp M.val
   have hmap : (IntermediateField.adjoin k (Set.range y')).map M.val = M := by
-    rw [IntermediateField.adjoin_map, ← Set.range_comp] <;> rfl
+    rw [IntermediateField.adjoin_map, ← Set.range_comp]
+    rfl
   have htop : IntermediateField.adjoin k (Set.range y') = ⊤ := by
     refine eq_top_iff.2 fun z _ => ?_
     obtain ⟨w, hw, hwz⟩ := (IntermediateField.mem_map _).1 (hmap.symm ▸ z.2 :
