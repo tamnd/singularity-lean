@@ -62552,6 +62552,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook: for an Artin-Schreier defect extension K(theta)/K, dist(theta, K) is at most 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_hullVal_sub_lt_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(a) of the handbook with values in the divisible hull: if F/K is immediate, then w(x - K) has no largest element for x in F outside K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.nsmul_mem_cutNSMul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: n mu lies below the cut n delta if and only if mu lies below delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_nsmul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: every element of a Q-vector space is n times an element, for n nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.cutNSMul_cutAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: n (delta + beta) = n delta + n beta for cuts of the divisible hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.cutNSMul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.7.3(b) of the handbook: if delta is at most 0^- and n is at least 1, then n delta is at most delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_convexCut_iff_of_ordConnected
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: for a convex subgroup H, gamma lies below H^- if and only if gamma is negative and not in H. The axiom is propext.'
+    - name: Singularity.Monomialization.cutNSMul_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b), (i) iff (ii), of the handbook: a cut delta at most 0^- has n delta = delta, with n at least 2, if and only if delta is H^- for a convex subgroup H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.hullVal_sub_eq_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.7.3(b) of the handbook, the step (*): if w(b - a) > dist(a, K), then w(b - c) = w(a - c) for every c in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.distanceCut_eq_of_not_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.7.3(b) of the handbook: if w(b - a) > dist(a, K), then b is not in K and dist(b, K) = dist(a, K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isImmediate_of_defect_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.7.3(b) and (c) of the handbook: an extension F/K of prime degree p with defect a power of p is immediate if w(x - K) has no largest element for some x in F outside K, by Corollary 4.4.8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sub_pow_eq_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.7.3(b) of the handbook: if theta^p - theta = a and eta^p = e with a, e in K, then (theta - eta)^p = theta - (e - a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.sub_ne_zero_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b) of the handbook: for an Artin-Schreier defect extension K(theta)/K and eta with eta^p in K, theta - eta is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.isDependentDefectExtension_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b), (i) iff (ii), of the handbook: an Artin-Schreier defect extension is dependent if and only if p delta is not delta for its distance delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.cutNSMul_ne_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b), (iii) implies (ii), of the handbook: if eta^p is in K and w(theta - eta) > delta, then p delta is not delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_of_cutNSMul_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b), (ii) implies (iii), of the handbook: if p delta is not delta, then there is eta with eta^p in K such that K(eta)/K is immediate of degree p and w(theta - eta) > delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.tfae
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(b) of the handbook, of Kuhlmann: for an Artin-Schreier defect extension, dependent, p delta not delta, and the existence of a close purely inseparable immediate eta are equivalent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDependentDefectExtension_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(c) of the handbook, of Kuhlmann: an immediate purely inseparable K(eta)/K of degree p and b with (p - 1) v(b) + w(eta) > p dist(eta, K) give a dependent Artin-Schreier defect extension K(theta)/K with theta^p - theta = (eta/b)^p, with its value and distance. The proof uses Theorem 4.4.4, so it takes the named input RamificationTheory, Theorem 4.5.3, which the book cites as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved
