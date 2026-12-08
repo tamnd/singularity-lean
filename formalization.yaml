@@ -20403,6 +20403,78 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Example 2.3.11, part 3 of the handbook, the order of z along E_0. On the strict transform, z y_1 (1 + y_1) = -z_1^3.'
+    - name: Singularity.DFourOneIdeal.maxIdeal
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal m = (x, y, z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealJ
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal J = (z^2) + z m^2 + m^4 of Step 8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealJ_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): J is contained in m, and m^4 in J (pow_four_le_idealJ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.zeroLocus_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): first claim of the proof of Proposition 2.5.2, V(m J) = V(m), since m^5 is contained in m J, which is contained in m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealJ_swap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): J is symmetric in x and y, so chart 2 is chart 1 with x and y exchanged. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eq_zero_of_singular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 1, in a domain the only zero of z^2 + x^3 + y^3 where x^2 and y^2 vanish is the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.one_add_cube_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 2, if w^2 + w + 1 = 0 then 1 + y^3 = (y + 1)(y + w)(y + w^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chart_singular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 2, in a domain the singular points of chart 1, z_1^2 + x (1 + y_1^3) = 0, have x = z_1 = 0 and y_1^3 = -1 (with the partial derivatives of characteristic 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chart_singular_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 2, at a singular point of chart 1, y_1 is a root of y_1 + 1, y_1 + w or y_1 + w^2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chart_three_regular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 2, chart 3 is regular, since x_2^3 + y_2^3 does not vanish on 1 + z (x_2^3 + y_2^3) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.maxIdeal_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8, on chart 1 (y = x y_1, z = x z_1) the ideal m becomes (x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealJ_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8, on chart 1 with z_1^2 + x (1 + y_1^3) = 0, J becomes (m O)^3 I_Q with I_Q = (x, z_1, 1 + y_1^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.mul_idealJ_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8, on chart 1, m J becomes (m O)^4 I_Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealJ_chart_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8, on chart 3, J is the unit ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.local_form
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, near q_j the surface is z_1^2 + x'' u = 0 with u = y_1 + w^j and x'' = x times a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isUnit_eps_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, the unit eps_0 at q_0 is (1 + w)(1 + w^2) = 1 (isUnit_eps_one and isUnit_eps_two for q_1 and q_2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.blowup_chart_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, the charts of the blowup of q_j: z_1^2 + x'' u = x''^2 (z''^2 + u''), u^2 (z''''^2 + x'''') and z_1^2 (1 + a b) (blowup_chart_two, blowup_chart_three). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.boundary_crossing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
