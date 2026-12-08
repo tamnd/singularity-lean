@@ -33,9 +33,9 @@ The book treats transcendence degree zero separately (Step 2). The proof here do
 
 For Statement `F_1(k)` the book cites Proposition 19.2.1, that a valuation in transcendence degree at most one has corank zero. The Lean statement of `F_n(k)` has the hypothesis `rr(v) + s(v) < trdeg_k K`, and a non-trivial valuation has `rr(v) ≥ 1`, so in transcendence degree at most one no valuation satisfies it. This is the content of Proposition 19.2.1 that Statement `F_1(k)` uses.
 
-## What is not proved
+## Related files
 
-Proposition 22.3.2, Statement `M_2(k)`, is in `Singularity.MainTheorem.SmallDimTwo`, in the weak form of Section 8.3 and from the cited theorems [Lip78] and [CJS20, Theorem 0.3]. Steps 4 to 6 of its proof, a Euclidean algorithm by monomial blowups that gives the form with `rr(V)` parameters, are not formalized.
+Proposition 22.3.2, Statement `M_2(k)`, is in `Singularity.MainTheorem.SmallDimTwo` (Steps 1 to 3, the weak form of Section 8.3) and `Singularity.MainTheorem.SmallDimTwoRatRank` (Steps 4 to 6, the form with `rr(V)` parameters), from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
 -/
 
 open IsLocalRing
@@ -247,25 +247,29 @@ theorem rankOneMonomializationOver_one (k : Type u) [Field k] : RankOneMonomiali
 
 end MOne
 
-/-- A non-trivial valuation has rational rank at least one: the `ℚ`-vector space `ℚ ⊗ Γ_v` is not zero, since the value group `Γ_v` is torsion free and not trivial. -/
-theorem rank_valueGroup_ne_zero {K : Type u} [Field K] {v : Valuation K NNReal} (hv : v.IsNontrivial) :
-    Module.rank ℚ (ℚ ⊗[ℤ] Additive v.valuationSubring.ValueGroupˣ) ≠ 0 := by
-  obtain ⟨x, hx0, hx1⟩ := hv.exists_val_nontrivial
-  have he := v.isEquiv_valuation_valuationSubring
-  have hw0 : v.valuationSubring.valuation x ≠ 0 := by
-    rwa [Valuation.ne_zero_iff, ← Valuation.ne_zero_iff v]
-  have hw1 : v.valuationSubring.valuation x ≠ 1 := fun h => hx1 (he.eq_one_iff_eq_one.2 h)
-  let f := TensorProduct.mk ℤ ℚ (Additive v.valuationSubring.ValueGroupˣ) 1
+/-- A valuation ring with an element of value neither `0` nor `1` has rational rank at least one: the `ℚ`-vector space `ℚ ⊗ Γ_V` is not zero, since the value group `Γ_V` is torsion free and not trivial. -/
+theorem rank_valueGroup_ne_zero_of_valuation {K : Type u} [Field K] {V : ValuationSubring K}
+    {x : K} (hx0 : V.valuation x ≠ 0) (hx1 : V.valuation x ≠ 1) :
+    Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ≠ 0 := by
+  let f := TensorProduct.mk ℤ ℚ (Additive V.ValueGroupˣ) 1
   have : IsLocalizedModule (nonZeroDivisors ℤ) f :=
     (isLocalizedModule_iff_isBaseChange (nonZeroDivisors ℤ) ℚ f).2 (TensorProduct.isBaseChange ℤ _ ℚ)
   rw [Ne, rank_zero_iff]
   intro hsub
   obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_zero_iff (nonZeroDivisors ℤ) f
-    (m := Additive.ofMul (Units.mk0 _ hw0))).1 (Subsingleton.elim _ _)
-  have hc' : (Units.mk0 _ hw0) ^ (c : ℤ) = 1 := by
+    (m := Additive.ofMul (Units.mk0 _ hx0))).1 (Subsingleton.elim _ _)
+  have hc' : (Units.mk0 _ hx0) ^ (c : ℤ) = 1 := by
     simpa [Submonoid.smul_def] using congrArg Additive.toMul hc
   rw [IsMulTorsionFree.zpow_eq_one_iff_left (nonZeroDivisors.coe_ne_zero c)] at hc'
-  exact hw1 (congrArg Units.val hc')
+  exact hx1 (congrArg Units.val hc')
+
+/-- A non-trivial valuation has rational rank at least one. -/
+theorem rank_valueGroup_ne_zero {K : Type u} [Field K] {v : Valuation K NNReal} (hv : v.IsNontrivial) :
+    Module.rank ℚ (ℚ ⊗[ℤ] Additive v.valuationSubring.ValueGroupˣ) ≠ 0 := by
+  obtain ⟨x, hx0, hx1⟩ := hv.exists_val_nontrivial
+  have he := v.isEquiv_valuation_valuationSubring
+  exact rank_valueGroup_ne_zero_of_valuation (x := x)
+    (by rwa [Valuation.ne_zero_iff, ← Valuation.ne_zero_iff v]) fun h => hx1 (he.eq_one_iff_eq_one.2 h)
 
 /-- Statement `F_1(k)`, for every field `k`. A function field of transcendence degree at most one carries no valuation that satisfies the hypotheses of Statement F: a non-trivial valuation has rational rank at least one, so `rr(v) + s(v) < trdeg_k K ≤ 1` fails. -/
 theorem approximateAdditiveFlowOver_one (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] :
