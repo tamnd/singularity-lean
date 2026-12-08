@@ -74,7 +74,7 @@ theorem exists_primitive_element_of_subset_henselizationIn [IsAlgClosed (HahnSer
   set E := adjoin F (S : Set (HahnSeries ℝ κ))
   have hsep : ∀ s ∈ (S : Set (HahnSeries ℝ κ)), IsSeparable F s := fun s hs =>
     (mem_henselizationIn_iff.1 (hS hs)).1
-  have hE : E ≤ henselization F Charts.absVal.valuationSubring :=
+  have hE : E ≤ henselizationOver (F := F) Charts.absVal.valuationSubring :=
     adjoin_le_iff.2 fun s hs => (IntermediateField.mem_restrictScalars k).1 (hS hs)
   have : FiniteDimensional F E := finiteDimensional_adjoin fun s hs => (hsep s hs).isIntegral
   have : Algebra.IsSeparable F E := (isSeparable_adjoin_iff_isSeparable F _).2 hsep

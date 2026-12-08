@@ -18,7 +18,6 @@ Sections 4.4 to 4.6 of Volume 10 of the handbook, as definitions. A valuation is
 * `ramificationIndex K W` and `inertiaDegree K W`: Definition 4.4.1, `e = (Γ_w : Γ_v)` and `f = [κ_w : κ_v]` for the restriction `v` of `w` to `K`.
 * `defect K W`, `IsDefectlessExtension K W`, `IsImmediate K W` and `IsDefectless V`: Definition 4.4.2, the defect `d(L / K) = [L : K] / (e f)`, defectless and immediate extensions, and defectless henselian fields.
 * `IsHenselian V`: Definition 4.5.1, `v` has exactly one extension to every algebraic extension of `K`.
-* `henselization K W`: Definition 4.5.1, the henselization of `K` inside a fixed big field `Ω`, the fixed field of the decomposition group of `W` in the separable closure of `K` in `Ω`.
 * `IsPseudoCauchy v a`, `IsPseudoLimit w a x`: Definition 4.6.1, pseudo-Cauchy sequences and their limits.
 * `IsAlgebraicType v a` and `IsTranscendentalType v a`: Definition 4.6.2.
 * `IsMaximallyComplete V` and `IsAlgebraicallyMaximal V`: Definition 4.6.3.
@@ -31,7 +30,7 @@ The defect is a rational number. That it is a natural number, a power of the res
 
 Definition 4.5.1 defines a henselian field by the uniqueness of extensions to algebraic extensions, and `IsHenselian` uses this form. The equivalent form by Hensel's lemma is Mathlib's `HenselianLocalRing V`; the equivalence [EP, Theorem 4.1.3] is not proved here. The algebraic extensions are taken in the universe of `K`, which loses nothing since each of them embeds in an algebraic closure of `K`.
 
-The henselization is defined inside a fixed field `Ω`, as Chapter 14 does with its big field `Ω = κ((t^ℝ))`. For `K` with a map to `Ω` and a valuation ring `W` of `Ω`, the separable closure `K^s` is the separable closure of `K` in `Ω` (Mathlib's `separableClosure K Ω`), a separable closure of `K` when `Ω` is separably closed. The valuation `v^s` is the restriction of `W` to `K^s`, and its decomposition group is Mathlib's `ValuationSubring.decompositionSubgroup`. The henselization is its fixed field, mapped to `Ω`.
+The henselization of Definition 4.5.1 is not defined here. It is `Singularity.henselizationOver` of `Singularity/Valuation/T1Henselization.lean`, with its properties, and `Singularity.henselization w F` for an intermediate field `F`. It is defined inside a fixed field `Ω`, as Chapter 14 does with its big field `Ω = κ((t^ℝ))`. For `K` with a map to `Ω` and a valuation ring `W` of `Ω`, the separable closure `K^s` is the separable closure of `K` in `Ω` (Mathlib's `separableClosure K Ω`), a separable closure of `K` when `Ω` is separably closed. The valuation `v^s` is the restriction of `W` to `K^s`, and its decomposition group is Mathlib's `ValuationSubring.decompositionSubgroup`. The henselization is its fixed field, mapped to `Ω`.
 
 A pseudo-Cauchy sequence of Definition 4.6.1 is indexed by the ordinals `ρ < λ` of a limit ordinal `λ`. Here it is indexed by a nonempty well ordered type `ι` without a largest element, the order type of such a `λ`, with its successor function `ρ ↦ ρ + 1`. Valuations are multiplicative: the additive inequality `v(a_σ - a_ρ) < v(a_τ - a_σ)` is `v(a_τ - a_σ) < v(a_σ - a_ρ)` here, and an increasing additive value is a decreasing multiplicative value.
 
@@ -39,7 +38,7 @@ The distance and the Artin-Schreier defect extensions of Section 4.7 use cuts in
 
 ## What is not proved
 
-This file makes definitions only. The fundamental inequality, Theorem 4.4.4, the properties of the henselization of Definition 4.5.1 and Kaplansky's theorems of Section 4.6 are not proved here.
+This file makes definitions only. The fundamental inequality, Theorem 4.4.4 and Kaplansky's theorems of Section 4.6 are not proved here.
 -/
 
 open IsLocalRing
@@ -113,18 +112,6 @@ def IsAlgebraicallyMaximal (V : ValuationSubring K) : Prop :=
     IsExtension V W → IsImmediate K W → Function.Surjective (algebraMap K L)
 
 end Field
-
-section Henselization
-
-variable {Ω : Type v} [Field Ω] (K : Type u) [Field K] [Algebra K Ω]
-
-/-- Definition 4.5.1, the henselization `K^h` of `K` inside the field `Ω`, for the valuation ring `W` of `Ω`. Let `K^s` be the separable closure of `K` in `Ω` and `v^s` the restriction of `W` to `K^s`. The henselization is the fixed field of the decomposition group `G^Z = {σ ∈ Gal(K^s / K) : v^s ∘ σ = v^s}`, as a subfield of `Ω`. Its valuation `v^h` is the restriction of `W`. -/
-noncomputable def henselization (W : ValuationSubring Ω) : IntermediateField K Ω :=
-  (IntermediateField.fixedField
-    ((W.comap (algebraMap (separableClosure K Ω) Ω)).decompositionSubgroup K)).map
-    (separableClosure K Ω).val
-
-end Henselization
 
 section PseudoCauchy
 
