@@ -851,6 +851,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: for L finitely generated over a perfect field with a discrete absolute value, L is thick exactly when s + 1 = r.'
+    - name: Singularity.Monomialization.pMonomial_pi_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: the p-monomial of the exponent Pi.single b j is b^j.'
+    - name: Singularity.Monomialization.not_isThicknessConstant_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: if b in B is approximated arbitrarily well by sums of the other p-monomials with p-th power coefficients, B has no thickness constant.'
+    - name: Singularity.Monomialization.exists_absVal_sub_sum_pow_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 16.4.4 and 16.4.8 of the handbook: for x = t and a series y supported in N with coefficients in the prime field, the truncations of y are sums of g_j^p x^j with j < p and tend to y.'
+    - name: Singularity.Monomialization.not_isThickValuation_of_coeff_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: a subfield containing x = t and a nonzero series y in the prime field power series is not thick for any finite set containing x and y.'
+    - name: Singularity.Monomialization.not_bounded_derivation_of_coeff_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.4 of the handbook: for such a field and a p-basis containing x and y over a perfect field, the dual derivations are not bounded.'
+    - name: Singularity.Monomialization.not_forall_le_pPowerDistance_of_coeff_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.8 of the handbook: on such a field, for derivations dual to a finite set containing x and y, no inequality max_b |b D_b(a)| <= C dist(a, L^p) holds, so the second inequality of Theorem 16.4.6 fails without thickness.'
+    - name: Singularity.Monomialization.pPowerDistance_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.7 of the handbook: if |a| <= 1 and the residue of a is not the p-th power of a residue of L, then dist(a, L^p) = 1.'
+    - name: Singularity.Monomialization.residue_mem_bot_of_mem_adjoinOne_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.7 of the handbook: the residue field of k(t) is k.'
+    - name: Singularity.Monomialization.pPowerDistance_algebraMap_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.4.7 of the handbook: for lambda in k not a p-th power in k and l = k(t), every k-derivation of l kills lambda while dist(lambda, l^p) = 1.'
     - name: Singularity.artinSchreierCorrection
       kind: definition
       status: proved
