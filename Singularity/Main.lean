@@ -80,6 +80,7 @@ import Singularity.Frames.SelfCube
 import Singularity.Frames.FrameSystemExists
 import Singularity.Frames.CriticalRadius
 import Singularity.Frames.RoundFrame
+import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClosureFrame
 import Singularity.Frames.LocalBox
 import Singularity.Frames.OneBlowup
