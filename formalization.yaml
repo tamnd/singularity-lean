@@ -7305,8 +7305,44 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4: the polytope P_sigma of the n in sigma with <m_0, n> = 1.'
     - name: Singularity.ToricLink
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1) and (2): for a full-dimensional cone sigma and m_0 in the interior of the dual cone, the seminorms |.|_n for n in P_sigma give a closed embedding of the compact convex set P_sigma into the link of (U_sigma, (chi^{m_0})), and w to n(w) is a continuous retraction of the link onto it. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1) and (2): for a full-dimensional cone sigma and m_0 in the interior of the dual cone, the seminorms |.|_n for n in P_sigma give a closed embedding of the compact convex set P_sigma into the link of (U_sigma, (chi^{m_0})), and w to n(w) is a continuous retraction of the link onto it. This is a definition of a proposition. It is proved by Singularity.toricLink. As in the book, sigma has dimension r. Part (3), about toric morphisms, is not stated, because the package has no toric variety X_Sigma of a fan.'
+    - name: Singularity.toricLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1) and (2), proved: the proof of ToricLink.'
+    - name: Singularity.Toric.fg_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4, Gordan''s lemma (Section 6.4): the monoid sigma dual meet M of a rational polyhedral cone is finitely generated, so A is Noetherian.'
+    - name: Singularity.Toric.isCompact_slice
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1): the slice of sigma by <m_0, n> = 1 is the convex hull of finitely many points, so it is compact, for m_0 in the interior of the dual cone.'
+    - name: Singularity.Toric.mem_cone_of_forall_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(2), duality: a vector with <m, x> >= 0 for every m in sigma dual meet M lies in sigma, by Hahn-Banach and rational approximation.'
+    - name: Singularity.Toric.dotProduct_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(2): an additive function on sigma dual meet M is m to <m, n> for one vector n, since the monoid generates M.'
+    - name: Singularity.Toric.toricNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1): |f g|_n = |f|_n |g|_n, by a unique pair of monomials of smallest weight.'
+    - name: Singularity.Toric.toricSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(1): |.|_n as a multiplicative seminorm on A.'
+    - name: Singularity.Toric.valuationVec
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(2): the vector n(w) of a point w of the link, with <m, n(w)> = -log |chi^m|_w.'
+    - name: Singularity.Toric.toricValue_le_toricNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(2): |f|_w <= |f|_{n(w)} on A, by the ultrametric inequality.'
     - name: Singularity.seminorm_eq_one_of_isUnit
       kind: theorem
       status: proved
