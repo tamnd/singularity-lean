@@ -18,6 +18,7 @@ The book quotes Theorem 4.3.2. Here it is proved directly. Elements `y₁, …, 
 * `finiteDimensional_of_isAlgebraic`: a finitely generated subfield of `Ω` algebraic over a subfield `E` is finite over `E`.
 * `factorial_nsmul_order_mem_valueGroup`: for `L` finite of degree `D` over `E`, `D!` times an order of `L` is an order of `E`.
 * `exists_linearIndependent_order` and `exists_algebraicIndependent_residue`: for `K` finitely generated, `rr(K)` elements with independent orders and `s(K)` elements with independent residues.
+* `exists_finiteDimensional_gaussTower`: for `K` of corank `0`, `K` is finite over a Gauss tower `k(W)(y)` with `W` and `y` in `K`.
 * `exists_basis_valueGroup`: Proposition 13.4.2(a) for the values, `x₁, …, x_r ∈ K` whose orders form a basis of the value group of `K`.
 -/
 
@@ -83,19 +84,20 @@ theorem exists_algebraicIndependent_residue {L : IntermediateField k (HahnSeries
   simp only [hWw]
   exact hwi.comp e e.injective
 
-/-- **Proposition 13.4.2(a)**, the values. Let `K` be a function field in `Ω` of corank `0` with `r = rr(K)`. There are `x₁, …, x_r ∈ K` whose orders form a basis of the value group of `K` over `ℤ`. -/
-theorem exists_basis_valueGroup (hK : K.FG) (h0 : corank K = 0) :
-    ∃ x : Fin (ratRank K).toNat → HahnSeries ℝ κ, (∀ i, x i ∈ K ∧ x i ≠ 0) ∧
-      LinearIndependent ℤ (fun i => (x i).order) ∧
-      ∀ f ∈ K, f ≠ 0 → f.order ∈ span ℤ (Set.range fun i => (x i).order) := by
+/-- Step 1 of the proof of Proposition 13.4.2: let `K` be a function field in `Ω` of corank `0`. There are `W₁, …, W_s ∈ K` with `|W_l| ≤ 1` and residues algebraically independent over `k`, and `y₁, …, y_r ∈ K^×` with orders independent over `ℤ`, and `K` is finite over the Gauss tower `E = k(W)(y)`. Here `s = s(K)`, `r = rr(K)` and `y_i = z_i` for `i < r`. -/
+theorem exists_finiteDimensional_gaussTower (hK : K.FG) (h0 : corank K = 0) :
+    ∃ (W : Fin (residueTrdeg K).toNat → HahnSeries ℝ κ) (z : ℕ → HahnSeries ℝ κ),
+      (∀ l, W l ∈ K ∧ absVal (W l) ≤ 1) ∧ (AlgebraicIndependent k fun l => residue (W l)) ∧
+      (LinearIndependent ℤ fun i : Fin (ratRank K).toNat => (z i).order) ∧
+      ∃ hEK : gaussTower (IntermediateField.adjoin k (Set.range W)) z (ratRank K).toNat ≤ K,
+        FiniteDimensional (gaussTower (IntermediateField.adjoin k (Set.range W)) z (ratRank K).toNat)
+          (IntermediateField.extendScalars hEK) := by
   set r := (ratRank K).toNat
   obtain ⟨y, hy, hyi⟩ := exists_linearIndependent_order hK
   obtain ⟨W, hW, hres⟩ := exists_algebraicIndependent_residue hK
-  -- The subfield `E = k(W)(y)`, over which `K` is finite.
   set z : ℕ → HahnSeries ℝ κ := Function.extend Fin.val y 0
   have hz (i : Fin r) : z i = y i := Fin.val_injective.extend_apply y 0 i
   have hzi : LinearIndependent ℤ fun i : Fin r => (z i).order := by simpa only [hz] using hyi
-  have hF := fun c hc hc0 => absVal_eq_one_of_mem_adjoin (fun l => (hW l).2) hres (c := c) hc hc0
   set E := gaussTower (IntermediateField.adjoin k (Set.range W)) z r
   have hEK : E ≤ K := gaussTower_le
     (IntermediateField.adjoin_le_iff.2 (Set.range_subset_iff.2 fun l => (hW l).1))
@@ -105,27 +107,37 @@ theorem exists_basis_valueGroup (hK : K.FG) (h0 : corank K = 0) :
       (fun i => (hy i).2) hyi
       (fun l => le_gaussTower r (IntermediateField.subset_adjoin k _ ⟨l, rfl⟩))
       (fun l => (hW l).2) hres hf
-  have := finiteDimensional_of_isAlgebraic hEK hK hEalg
+  exact ⟨W, z, hW, hres, hzi, hEK, finiteDimensional_of_isAlgebraic hEK hK hEalg⟩
+
+/-- **Proposition 13.4.2(a)**, the values. Let `K` be a function field in `Ω` of corank `0` with `r = rr(K)`. There are `x₁, …, x_r ∈ K` whose orders form a basis of the value group of `K` over `ℤ`. -/
+theorem exists_basis_valueGroup (hK : K.FG) (h0 : corank K = 0) :
+    ∃ x : Fin (ratRank K).toNat → HahnSeries ℝ κ, (∀ i, x i ∈ K ∧ x i ≠ 0) ∧
+      LinearIndependent ℤ (fun i => (x i).order) ∧
+      ∀ f ∈ K, f ≠ 0 → f.order ∈ span ℤ (Set.range fun i => (x i).order) := by
+  set r := (ratRank K).toNat
+  obtain ⟨W, z, hW, hres, hzi, hEK, _⟩ := exists_finiteDimensional_gaussTower hK h0
+  have hF := fun c hc hc0 => absVal_eq_one_of_mem_adjoin (fun l => (hW l).2) hres (c := c) hc hc0
+  set E := gaussTower (IntermediateField.adjoin k (Set.range W)) z r
   set D := (Module.finrank E (IntermediateField.extendScalars hEK)).factorial
-  -- `D` times an order of `K` is an integer combination of the orders of `y`.
+  -- `D` times an order of `K` is an integer combination of the orders of `z`.
   have hspan (f : HahnSeries ℝ κ) (hf : f ∈ K) (hf0 : f ≠ 0) :
-      (D : ℝ) * f.order ∈ span ℤ (Set.range fun i => (y i).order) := by
+      (D : ℝ) * f.order ∈ span ℤ (Set.range fun i : Fin r => (z i).order) := by
     obtain ⟨g, hg, hg0, hgo⟩ := factorial_nsmul_order_mem_valueGroup hEK hf hf0
     have h := order_mem_span_gaussTower hF hzi le_rfl hg hg0
     rw [hgo, ← Fin.range_val, ← Set.range_comp] at h
-    simpa only [Function.comp_def, hz, nsmul_eq_mul] using h
-  -- So the value group of `K` lies in the span of the orders of `y` divided by `D`.
+    simpa only [Function.comp_def, nsmul_eq_mul] using h
+  -- So the value group of `K` lies in the span of the orders of `z` divided by `D`.
   have hD : (D : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
   set φ : ℝ →ₗ[ℤ] ℝ := (AddMonoidHom.mulLeft (D : ℝ)⁻¹).toIntLinearMap
   have hφ : LinearMap.ker φ = ⊥ := LinearMap.ker_eq_bot.2 (mul_right_injective₀ (inv_ne_zero hD))
   set N := (valueGroup K).toIntSubmodule
-  have hN : N ≤ span ℤ (Set.range (φ ∘ fun i => (y i).order)) := by
+  have hN : N ≤ span ℤ (Set.range (φ ∘ fun i : Fin r => (z i).order)) := by
     intro γ hγ
     obtain ⟨f, hf, hf0, rfl⟩ := mem_valueGroup.1 (show γ ∈ valueGroup K from hγ)
     have h := mem_map_of_mem (f := φ) (hspan f hf hf0)
     rwa [map_span, ← Set.range_comp, show φ ((D : ℝ) * f.order) = f.order from
       inv_mul_cancel_left₀ hD _] at h
-  obtain ⟨n, bas⟩ := basisOfPidOfLESpan (hyi.map' φ hφ) hN
+  obtain ⟨n, bas⟩ := basisOfPidOfLESpan (hzi.map' φ hφ) hN
   choose x hxK hx0 hxo using fun j => mem_valueGroup.1
     (show (bas j : ℝ) ∈ valueGroup K from (bas j).2)
   have hxi : LinearIndependent ℤ fun j => (x j).order := by

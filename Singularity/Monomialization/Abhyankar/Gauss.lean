@@ -20,6 +20,7 @@ Together these give the algebraic independence of the tuple `(x, W)` over `k`, w
 * `absVal_aeval_eq_sup`: the Gauss formula `|∑ c_a x^a| = max |c_a| |x|^a` for coefficients of absolute value `1`.
 * `isGaussTuple_of_linearIndependent`: Proposition 13.4.2(c), `x` is a Gauss tuple over a trivially valued subfield.
 * `absVal_eq_one_of_mem_adjoin`: Step 2, the absolute value is trivial on `k(W)`.
+* `residue_mem_adjoin`: Step 2, the residues of `k(W)` lie in `k(W̄)`.
 * `algebraicIndependent_sumElim`: the tuple `(x, W)` is algebraically independent over `k`.
 -/
 
@@ -159,6 +160,19 @@ theorem absVal_eq_one_of_mem_adjoin (hW : ∀ l, absVal (W l) ≤ 1)
   have hq : q ≠ 0 := by rintro rfl; simp at hc0
   have hp : p ≠ 0 := by rintro rfl; simp at hc0
   rw [map_div₀, absVal_aeval_eq_one hW hres hp, absVal_aeval_eq_one hW hres hq, div_one]
+
+/-- Step 2 of the proof of Proposition 13.4.2: the residue of an element of `k(W)` lies in `k(W̄)`. -/
+theorem residue_mem_adjoin (hW : ∀ l, absVal (W l) ≤ 1)
+    (hres : AlgebraicIndependent k fun l => residue (W l)) {c : HahnSeries ℝ κ}
+    (hc : c ∈ IntermediateField.adjoin k (Set.range W)) :
+    residue c ∈ IntermediateField.adjoin k (Set.range fun l => residue (W l)) := by
+  obtain ⟨p, q, rfl⟩ := (IntermediateField.mem_adjoin_range_iff k W c).1 hc
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp [residue]
+  obtain ⟨hp1, hp⟩ := absVal_aeval_le_one_and_residue hW p
+  rw [residue_div hp1 (absVal_aeval_eq_one hW hres hq), hp,
+    (absVal_aeval_le_one_and_residue hW q).2]
+  exact (IntermediateField.mem_adjoin_range_iff k _ _).2 ⟨p, q, rfl⟩
 
 /-- The tuple `(x, W)` is algebraically independent over `k` when the orders of `x` are independent over `ℤ` and the residues of `W` are algebraically independent over `k`. -/
 theorem algebraicIndependent_sumElim (hW : ∀ l, absVal (W l) ≤ 1)
