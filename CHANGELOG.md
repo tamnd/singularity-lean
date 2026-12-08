@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.16 - 2026-12-08
+
+Theorem 12.3.1, one blowup from global property (R), is proved over a field. Proposition 9.3.5(1), the Taylor ideal on the log regular locus, is proved. Lemma 20.2.9 and Proposition 16.4.5 are proved, and Proposition 14.1.4 has (H11).
+
+### Added
+
+- Chapter 6: [Mat, Theorem 11.5], height one primes and principal ideals in a normal Noetherian domain, for Theorem 6.2.8 (#1837).
+- Chapter 9: Proposition 9.3.5(1), the Taylor ideal on the log regular locus (#1834).
+- Chapter 12: Theorem 12.3.1 over a field from global property (R), with Steps 1 to 5 glued over the components of the normalization and the scheme form of Lemma 12.2.2 (#1827). It takes Proposition 9.3.5(1) over k as the hypothesis `TaylorIdealOnLocusOver`, which is next to go.
+- Chapter 14: Proposition 14.1.4 (H11), the value group of the inertia field of a henselian field (#1831).
+- Chapter 16: Proposition 16.4.5, Gauss extensions of thick valuations are thick (#1832).
+- Chapter 18: Example 18.3.9, Step 4: the translation is an approximate flow of radius rho (#1838).
+- Chapter 20: Lemma 20.2.9(a) and (c), so Lemma 20.2.9 is proved in full (#1833).
+
+### Fixed
+
+- The statement hash of `Statements/Monomialization.lean` after #1789 (#1835).
+
 ## 0.11.15 - 2026-12-08
 
 One more named input is gone: `KunzFreeness`, by Theorem 3.4.4. Resolution of singularities is proved in dimension at most 1 over every field, with no hypothesis (Exercise 22.5.6). Krasner's lemma and the continuity of roots, items (H4) and (H9) of Proposition 14.1.4, are proved.
