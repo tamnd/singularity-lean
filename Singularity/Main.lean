@@ -192,6 +192,7 @@ import Singularity.Charts.Correction
 import Singularity.Charts.GaussEmbedding
 import Singularity.Charts.LargeModel
 import Singularity.Charts.LargeKaplansky
+import Singularity.Charts.LargeClosure
 import Singularity.Charts.HahnResidue
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.GaussRadius
