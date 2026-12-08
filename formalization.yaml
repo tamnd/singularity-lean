@@ -7675,6 +7675,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10 for ideal sheaves with equal inverse images along a modification, as in Proposition 6.2.10(4).'
+    - name: Singularity.isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, first claim, as stated with dominating discrete valuations: I and J have the same integral closure. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
     - name: Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR
       kind: theorem
       status: proved
