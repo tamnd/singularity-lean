@@ -293,6 +293,7 @@ import Singularity.Scheme.BlowupCompositePower
 import Singularity.Scheme.BlowupProduct
 import Singularity.Scheme.BlowupCompositeBlowup
 import Singularity.Scheme.BlowupChartPresentation
+import Singularity.Scheme.BlowupSequenceComposite
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
