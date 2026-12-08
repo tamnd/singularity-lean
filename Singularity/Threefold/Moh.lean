@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Threefold.Moh.PurelyInseparableOrder
 import Singularity.Threefold.Moh.Bound
+import Singularity.Threefold.Moh.Series
 
 /-!
 # The bound of Moh
@@ -14,4 +15,7 @@ This module collects the files on the purely inseparable equations `z^p + g` and
 
 * `Singularity.Threefold.Moh.PurelyInseparableOrder`: the derivatives, the translations and the order of `z^p + G`, the algebraic part of Volume 6, Lemma 2.3.2.
 * `Singularity.Threefold.Moh.Bound`: the bound of Moh, the residual order goes up by at most `p^(e-1)` under a point blowup, and it does not go up if `q ∤ ord F`. This is Volume 7, Theorem 1.4.1.
+* `Singularity.Threefold.Moh.Series`: the residual order of a power series and the bound of Moh
+  for power series, Volume 10, Definition 1.4.4 and Proposition 1.4.6, by truncation to the
+  polynomial bound.
 -/

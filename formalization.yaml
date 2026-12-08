@@ -6536,6 +6536,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.2.2 of the handbook, second part (map node SG00000015): if q = p^e does not divide ord F, the residual order does not go up at the point with translations in an extension field L of k, after base change to L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesDivisorExponent
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the exponents r_i, i in Delta, of the factorization g = x^r G of a power series g, r_i the least exponent of x_i in a term of g.'
+    - name: Singularity.seriesResidualFactor
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the power series G with g = x^r G, r the exponents of seriesDivisorExponent.'
+    - name: Singularity.seriesResidualOrderAlong
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the residual order of z^q + g along Delta for a power series g, the order of G in C_q(g) = x^r G with C_q(g) the clean part of g, and infinity when C_q(g) = 0.'
+    - name: Singularity.coeff_seriesResidualFactor
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the coefficient of x^d in the residual factor of g is the coefficient of x^(d + r) in g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesDivisorExponent_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): r_i is the least exponent of x_i in a term of g for i in Delta, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesDivisorExponent_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the exponents r are at most every exponent in the support of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesDivisorExponent_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): for a polynomial the exponents r as a power series are those of divisorExponent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualFactor_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): for a polynomial the residual factor as a power series is the residual factor of the polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): for a polynomial F the residual order of F as a power series is residualOrderAlong, the residual order of Definition 24.2.1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Definition 1.4.4 of the handbook (map node SG00000013): the residual order of the zero series is infinity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R): a power series g of order m has a polynomial truncation of order m that agrees with g below any given total degree and whose support lies in the support of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_residualOrderAlong_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R): for g nonzero and clean, every polynomial that agrees with g below a large total degree and whose support lies in the support of g has residual order at most that of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_seriesResidualOrderAlong_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R): if the clean part of g is nonzero, every polynomial that agrees with g below a large total degree has residual order at least that of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_le_of_truncation
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R): the reduction of Moh''s bound for power series to polynomials by truncation; if the residual order goes up by at most n under the chart for every clean polynomial of order m, it goes up by at most n for every clean power series of order m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_pointChart_map_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R): Moh''s bound d'' <= d + p^(e-1) for a clean power series g over k with ord g >= q, q = p^e, at the point with translations t in an extension field L of k, such as the residue field of a closed point over the origin, after base change to L, in coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_pointChart_map_le_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.2.2 of the handbook, second part (map node SG00000015), for power series: if q = p^e does not divide ord g, the residual order does not go up at the point with translations in an extension field L of k, after base change to L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_pointChart_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.4.6 of the handbook (map node SG0V10010R) at a k-rational point: Moh''s bound d'' <= d + p^(e-1) for a clean power series g with ord g >= q under the chart with translations in k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesResidualOrderAlong_pointChart_le_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.2.2 of the handbook, second part (map node SG00000015), for power series: if q = p^e does not divide ord g, the residual order does not go up under the chart with translations in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.natDegree_eq_of_map_lt
       kind: theorem
       status: proved
