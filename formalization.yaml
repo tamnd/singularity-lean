@@ -6235,6 +6235,70 @@ status:
       kind: def
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10 for a model of a pair: Y^beth minus V(pi O_Y)^an is homeomorphic to X^beth minus V(pi)^an.'
+    - name: Singularity.BethPoint.rpowPos_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: w^s has the same centre as w.'
+    - name: Singularity.BethPoint.rpowPos_seminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: the seminorm of w^s is the s-th power of the seminorm of w.'
+    - name: Singularity.BethPoint.rpowPos_eq_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: w^1 = w.'
+    - name: Singularity.BethPoint.continuous_rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: the action of the positive reals on X^beth by powers is continuous.'
+    - name: Singularity.BethPoint.band
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The set B of Proposition 7.3.6(2) of Volume 10: the points w of X^beth with 0 < |pi|_w < 1.'
+    - name: Singularity.BethPoint.mem_band_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(2) of Volume 10: B is the set of points centred in V(pi) whose kernel point is not in V(pi).'
+    - name: Singularity.BethPoint.rpowPos_mem_band
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: B is stable under the action.'
+    - name: Singularity.BethPoint.linkExponent
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The exponent t(w) = -1 / log |pi|_w of Proposition 7.3.6(3) of Volume 10.'
+    - name: Singularity.BethPoint.linkExponent_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: t(w) > 0 on B.'
+    - name: Singularity.BethPoint.idealNorm_rpowPos_eq_exp_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.3.6(3) of Volume 10: for w in B, the point w^s is on the link exactly when s = t(w).'
+    - name: Singularity.BethPoint.existsUnique_rpowPos_mem_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: the link meets the orbit of each point of B in exactly one point.'
+    - name: Singularity.BethPoint.linkRetraction
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. The retraction r(w) = w^t(w) of B onto the link of Proposition 7.3.6(3) of Volume 10.'
+    - name: Singularity.BethPoint.linkRetraction_toBethPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: r(w) is w^t(w).'
+    - name: Singularity.BethPoint.continuous_linkRetraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: the retraction r is continuous.'
+    - name: Singularity.LinkPoint.mem_band
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: the link lies in B.'
+    - name: Singularity.BethPoint.linkRetraction_toBethPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: the retraction r is the identity on the link.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
