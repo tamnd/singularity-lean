@@ -15,6 +15,7 @@ The proof is the equivalence of the forms (i) and (iii) of Proposition 18.4.4 (`
 
 * `Singularity.Monomialization.isThick_iff_isThickValuation`: Theorem 16.4.2, (i) is equivalent to (vi), for a finite `p`-basis.
 * `Singularity.Monomialization.IsThicknessConstant.absVal_repr_mul_pMonomial_le`: for a thickness constant `C`, the terms of the expansion `g = ∑_α c_α^p x^α` satisfy `|c_α^p x^α| ≤ C⁻¹ |g|`.
+* `Singularity.Monomialization.derivation_eq_pBasisPartial`: the derivations dual to the `p`-basis are the partial derivatives `Singularity.pBasisPartial`.
 * `Singularity.Monomialization.mul_derivation_eq_sum_pBasis_repr`: the Euler identity `x_i ∂_i(∑_α c_α x^α) = ∑_α α_i c_α x^α` for the derivations dual to the `p`-basis.
 * `Singularity.Monomialization.IsThicknessConstant.absVal_mul_derivation_le`: the last claim of Theorem 16.4.2, `|x_i ∂_i g| ≤ C⁻¹ |g|` for a thickness constant `C`.
 -/
@@ -74,6 +75,16 @@ theorem IsThicknessConstant.absVal_repr_mul_pMonomial_le [Fact p.Prime] [CharP k
   exact Finset.le_sup (f := fun β => absVal ((d β ^ p * pMonomial B β : L) : HahnSeries ℝ κ))
     (Finset.mem_univ α)
 
+/-- The derivations dual to a finite `p`-basis `B` of `L` are the partial derivatives: if `D b b' = 1` for `b = b'` and `D b b' = 0` otherwise, then `D b = ∂_b`. -/
+theorem derivation_eq_pBasisPartial {L : Type*} [Field L] [Algebra k L] [CharP L p] [NeZero p]
+    {B : Finset L} [DecidableEq B] (hB : IsPBasis k p B) {D : B → Derivation k L L}
+    (hD : ∀ b b' : B, D b b' = if b = b' then 1 else 0) (b : B) : D b = pBasisPartial hB b := by
+  refine derivation_ext_pBasis hB fun c hc => ?_
+  show D b ((⟨c, hc⟩ : B) : L) = pBasisPartial hB b ((⟨c, hc⟩ : B) : L)
+  by_cases h : b = ⟨c, hc⟩
+  · rw [hD, ite_eq_left h, ← h, pBasisPartial_apply_self]
+  · rw [hD, ite_eq_right h, pBasisPartial_apply_of_ne hB (Ne.symm h)]
+
 /-- The Euler identity for the derivations dual to a finite `p`-basis `B` of `L`: if `D b b' = 1` for `b = b'` and `D b b' = 0` otherwise, then `b D_b(g) = ∑_α α_b c_α x^α`, where `g = ∑_α c_α x^α` with `c_α ∈ k L^p`. -/
 theorem mul_derivation_eq_sum_pBasis_repr [hp : Fact p.Prime] {L : Type*} [Field L] [Algebra k L]
     [CharP L p] {B : Finset L} [DecidableEq B] (hB : IsPBasis k p B) {D : B → Derivation k L L}
@@ -81,13 +92,7 @@ theorem mul_derivation_eq_sum_pBasis_repr [hp : Fact p.Prime] {L : Type*} [Field
     (b : L) * D b g = ∑ α, ((α b : ℕ) : L) *
       (((Module.Basis.mk hB.1 hB.2).repr g α : L) * pMonomial B α) := by
   have : NeZero p := ⟨hp.out.ne_zero⟩
-  have hDb : D b = pBasisPartial hB b := by
-    refine derivation_ext_pBasis hB fun c hc => ?_
-    show D b ((⟨c, hc⟩ : B) : L) = pBasisPartial hB b ((⟨c, hc⟩ : B) : L)
-    by_cases h : b = ⟨c, hc⟩
-    · rw [hD, ite_eq_left h, ← h, pBasisPartial_apply_self]
-    · rw [hD, ite_eq_right h, pBasisPartial_apply_of_ne hB (Ne.symm h)]
-  rw [hDb]
+  rw [derivation_eq_pBasisPartial hB hD b]
   conv_lhs => rw [← sum_pBasis_repr hB g]
   rw [map_sum, Finset.mul_sum]
   simp only [mul_pBasisPartial_mul_pMonomial]

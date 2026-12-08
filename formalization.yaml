@@ -735,6 +735,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, the last claim: for a thickness constant C and the derivations dual to the p-basis, |x_b D_b(g)| is at most C^-1 |g|.'
+    - name: Singularity.Monomialization.derivation_eq_pBasisPartial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.4 of the handbook: the derivations dual to a finite p-basis are the partial derivatives pBasisPartial.'
+    - name: Singularity.Monomialization.valuedAbsVal
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: the valued field structure of a subfield of the big field, from the absolute value of the big field.'
+    - name: Singularity.Monomialization.valued_coe_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: the value of an element of L in the completion is its absolute value in the big field.'
+    - name: Singularity.Monomialization.pSubring_eq_pthPowers
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: over a perfect field k of characteristic p, the ring k K^p is the field K^p.'
+    - name: Singularity.Monomialization.span_pMonomial_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, a step of the proof: the p-monomials of a finite p-basis of L span the completion over its p-th powers.'
+    - name: Singularity.Monomialization.IsThicknessConstant.linearIndependent_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, (i) implies (iii): for a thickness constant, the p-monomials are linearly independent over the p-th powers of the completion.'
+    - name: Singularity.Monomialization.exists_isThicknessConstant_of_linearIndependent_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, (iii) implies (i): if the p-monomials are linearly independent over the p-th powers of the completion, there is a thickness constant.'
+    - name: Singularity.Monomialization.finrank_completion_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, (ii) is equivalent to (iii): [L^ : L^^p] = [L : L^p] exactly when the p-monomials are linearly independent over the p-th powers of the completion.'
+    - name: Singularity.Monomialization.linearIndependent_completion_iff_preservesPIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, (iii) is equivalent to (iv): the p-monomials are linearly independent over the p-th powers of the completion exactly when the completion is separable over L in the sense of Definition 3.2.2.'
+    - name: Singularity.Monomialization.isThickValuation_iff_bounded_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, (i) is equivalent to (v): the valuation is thick exactly when the derivations dual to the p-basis are bounded.'
+    - name: Singularity.Monomialization.isThickValuation_tfae
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: the six forms of thickness are equivalent, for a finite p-basis over a perfect field and a nontrivial absolute value.'
     - name: Singularity.artinSchreierCorrection
       kind: definition
       status: proved
