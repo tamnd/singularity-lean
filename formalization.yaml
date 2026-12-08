@@ -1823,6 +1823,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the Frobenius defect of the corank one point is 1.'
+    - name: Singularity.CorankOne.essFiniteType_ratFunc_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: k(x)(y) is essentially of finite type over k.'
+    - name: Singularity.CorankOne.charP_ratFunc_ratFunc
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: k(x)(y) has characteristic p.'
+    - name: Singularity.CorankOne.finrank_frobenius_fieldRange_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: for k F-finite, the degree of K over K^p is p to the power 2 + pdeg k.'
+    - name: Singularity.CorankOne.defect_frobenius_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: for k F-finite, the defect of K over K^p at the corank one point is p.'
+    - name: Singularity.finrank_frobenius_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the degree of an F-finite field K over K^p is p to the power pdeg K.'
+    - name: Singularity.ramificationIndex_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the ramification index of K over K^p is the order of the value group modulo p.'
+    - name: Singularity.ramificationIndex_frobenius_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the ramification index of K over K^p is p to the power e prime when the value group modulo p is finite.'
+    - name: Singularity.mem_valuationSubring_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): an element whose p-th power lies in the valuation ring lies in the valuation ring.'
+    - name: Singularity.residueImage_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the residue field of the restriction of v to K^p is the field of p-th powers of the residue field.'
+    - name: Singularity.inertiaDegree_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b): the inertia degree of K over K^p is p to the power pdeg of the residue field.'
+    - name: Singularity.defect_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.2.4(b), the defect formula without the uniqueness of the extension: for k and the residue field F-finite, K essentially of finite type over k and the value group modulo p finite, the defect of K over K^p is p to the power of the Frobenius defect.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open

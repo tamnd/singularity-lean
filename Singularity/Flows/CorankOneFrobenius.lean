@@ -4,18 +4,18 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.HahnModel
 import Singularity.Flows.CorankOneInvariants
-import Singularity.Flows.Known.FrobeniusDefect
+import Singularity.Flows.FrobeniusExtension
 import Singularity.Monomialization.Valuation.AbhyankarLocal
 import Singularity.Scheme.Dimension
 
 /-!
 # The Frobenius number and defect of the corank one point
 
-This file proves `e'(v) = 1` and `δ(v) = 1` of Example 19.2.8 of Volume 10 for the corank one point of `Singularity.Flows.CorankOne`.
+This file proves `e'(v) = 1`, `δ(v) = 1`, `[K : K^p] = p^{2 + pdeg k}` and `d(K / K^p) = p` of Example 19.2.8 of Volume 10 for the corank one point of `Singularity.Flows.CorankOne`.
 
 Let `k` have characteristic `p`, let `ℓ_0 < ℓ_1 < ⋯` be primes different from `p`, and let `G = ∑_m (1/ℓ_m)ℤ`. The value group of the corank one point `v` of `K = k(x)(y)` is `G` (`Singularity.CorankOne.values_eq`). The number `e'(v)` is the dimension of `G/pG` over `𝔽_p`. Write `1 = a ℓ_m + b p`. Then `1/ℓ_m = a + p (b/ℓ_m)`, so every element of `G` is an integer modulo `pG`, and `G/pG` is spanned by the class of `1`. Every element of `G` is `n/d` with `d` prime to `p`, so `1 ∉ pG`, and the class of `1` is not zero. Hence `e'(v) = 1`.
 
-An element of `K` of valuation at most `1` has residue in `k`, since its leading coefficient lies in `k` (`Singularity.CorankOne.leadingCoeff_ev_mem`). So the residue field `κ_v` is `k`, and `pdeg κ_v = pdeg k`. Since `trdeg_k K = 2`, the Frobenius defect is `δ(v) = 2 + pdeg k - 1 - pdeg k = 1`.
+An element of `K` of valuation at most `1` has residue in `k`, since its leading coefficient lies in `k` (`Singularity.CorankOne.leadingCoeff_ev_mem`). So the residue field `κ_v` is `k`, and `pdeg κ_v = pdeg k`. Since `trdeg_k K = 2`, the Frobenius defect is `δ(v) = 2 + pdeg k - 1 - pdeg k = 1`. For `k` F-finite, `K` is essentially of finite type over `k`, so `pdeg K = 2 + pdeg k` by Theorem 3.2.4(c), and Proposition 19.2.4(b) (`Singularity.defect_frobenius`) gives the defect `p^{δ(v)} = p` of `K / K^p`.
 
 ## Main definitions
 
@@ -32,6 +32,9 @@ An element of `K` of valuation at most `1` has residue in `k`, since its leading
 * `Singularity.CorankOne.pDegree_residueField`: `pdeg κ_v = pdeg k`.
 * `Singularity.CorankOne.trdeg_ratFunc_ratFunc`: `trdeg_k k(x)(y) = 2`.
 * `Singularity.CorankOne.frobeniusDefect_eq_one`: Example 19.2.8, `δ(v) = 1`.
+* `Singularity.CorankOne.essFiniteType_ratFunc_ratFunc`: `k(x)(y)` is essentially of finite type over `k`.
+* `Singularity.CorankOne.finrank_frobenius_fieldRange_eq`: Example 19.2.8, `[K : K^p] = p^{2 + pdeg k}`.
+* `Singularity.CorankOne.defect_frobenius_eq`: Example 19.2.8, `d(K / K^p) = p`.
 -/
 
 open Polynomial HahnSeries
@@ -283,6 +286,34 @@ theorem trdeg_ratFunc_ratFunc : Algebra.trdeg k (RatFunc (RatFunc k)) = 2 := by
     trdeg_eq_of_isFractionRing (RatFunc k) (RatFunc k)[X] (RatFunc (RatFunc k)),
     Polynomial.trdeg_of_isDomain, Polynomial.trdeg_of_isDomain, one_add_one_eq_two]
 
+variable (k) in
+/-- `k(x)(y)` is essentially of finite type over `k`: `k(x)` is a localization of `k[x]`, and `k(x)(y)` is a localization of `k(x)[y]`. -/
+theorem essFiniteType_ratFunc_ratFunc : Algebra.EssFiniteType k (RatFunc (RatFunc k)) := by
+  have : Algebra.EssFiniteType k[X] (RatFunc k) :=
+    .of_isLocalization (RatFunc k) (nonZeroDivisors k[X])
+  have : Algebra.EssFiniteType (RatFunc k)[X] (RatFunc (RatFunc k)) :=
+    .of_isLocalization (RatFunc (RatFunc k)) (nonZeroDivisors (RatFunc k)[X])
+  have : Algebra.EssFiniteType k (RatFunc k) := .comp k k[X] (RatFunc k)
+  have : Algebra.EssFiniteType (RatFunc k) (RatFunc (RatFunc k)) :=
+    .comp (RatFunc k) (RatFunc k)[X] (RatFunc (RatFunc k))
+  exact .comp k (RatFunc k) (RatFunc (RatFunc k))
+
+omit [Fact p.Prime] in
+/-- `k(x)(y)` has characteristic `p`. -/
+instance charP_ratFunc_ratFunc : CharP (RatFunc (RatFunc k)) p :=
+  charP_of_injective_algebraMap (algebraMap k (RatFunc (RatFunc k))).injective p
+
+/-- Example 19.2.8, `[K : K^p] = p^{2 + pdeg k}` for `k` F-finite: `pdeg K = trdeg_k K + pdeg k` by Theorem 3.2.4(c). -/
+theorem finrank_frobenius_fieldRange_eq (hk : IsFFiniteField k p) :
+    Module.finrank (frobenius (RatFunc (RatFunc k)) p).fieldRange (RatFunc (RatFunc k)) =
+      p ^ (2 + (pDegree k p).toNat) := by
+  have := essFiniteType_ratFunc_ratFunc k
+  obtain ⟨d, hd⟩ : ∃ d : ℕ, pDegree k p = d :=
+    ⟨_, (ENat.natCast_toNat (pDegree_lt_top_iff.2 hk).ne).symm⟩
+  rw [finrank_frobenius_fieldRange p (isFFiniteField_of_essFiniteType hk), pDegree_eq_trdeg_add hk,
+    trdeg_ratFunc_ratFunc, hd, Cardinal.toNat_ofNat, ENat.toNat_natCast]
+  rfl
+
 variable [IsAlgClosed κ] (hchar : ∀ m, (ℓ m : k) ≠ 0)
 include hchar
 
@@ -293,6 +324,26 @@ theorem frobeniusDefect_eq_one :
     trdeg_ratFunc_ratFunc, pDegree_residueField (κ := κ) (k := k) hℓ hprime, Cardinal.toNat_ofNat]
   push_cast
   ring
+
+/-- Example 19.2.8, the defect of `K / K^p` for `k` F-finite: `d(K / K^p) = p^{δ(v)} = p` (Proposition 19.2.4(b)). Here `[K : K^p] = p^{2 + pdeg k}`, the value group gives `e = p` and the residue field `κ_v = k` gives `f = p^{pdeg k}`. -/
+theorem defect_frobenius_eq (hk : IsFFiniteField k p) :
+    Monomialization.defect (frobenius (RatFunc (RatFunc k)) p).fieldRange
+      (pointValuation κ k hℓ hprime).valuationSubring = p := by
+  have := essFiniteType_ratFunc_ratFunc k
+  let := ((IsLocalRing.residue _).comp (constHom κ k hℓ hprime)).toAlgebra
+  have : CharP (IsLocalRing.ResidueField (pointValuation κ k hℓ hprime).valuationSubring) p :=
+    charP_of_injective_algebraMap (bijective_residue_constHom (κ := κ) (k := k) hℓ hprime).1 p
+  have hκ : IsFFiniteField
+      (IsLocalRing.ResidueField (pointValuation κ k hℓ hprime).valuationSubring) p := by
+    rw [← pDegree_lt_top_iff, pDegree_residueField (κ := κ) (k := k) hℓ hprime]
+    exact pDegree_lt_top_iff.2 hk
+  have : Module.Finite (ZMod p)
+      (ModN (Additive (pointValuation κ k hℓ hprime).valuationSubring.ValueGroupˣ) p) :=
+    Module.finite_of_finrank_pos (by
+      change 0 < frobeniusValueNumber p _
+      rw [frobeniusValueNumber_eq_one (κ := κ) hℓ hprime hchar]
+      exact one_pos)
+  rw [defect_frobenius p hk _ hκ, frobeniusDefect_eq_one hℓ hprime hchar, zpow_one]
 
 end Defect
 
