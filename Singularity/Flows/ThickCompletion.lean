@@ -126,12 +126,12 @@ theorem isThick_tfae_completion [DecidableEq (UniformSpace.Completion K)] :
     simp only [hbas]
   have h13 := Monomialization.isAbsolutelyThick_tfae hB (Valued.v : Valuation K ℝ≥0)
   have hM := Monomialization.isAbsolutelyThick_tfae_completion hB
-  tfae_have 1 ↔ 2 := h13.out 0 1
-  tfae_have 1 ↔ 3 := h13.out 0 2
-  tfae_have 4 ↔ 1 := h4.trans (hM.out 2 5)
-  tfae_have 5 ↔ 1 := hM.out 1 5
+  tfae_have 1 ↔ 2 := h13.out 1 2
+  tfae_have 1 ↔ 3 := h13.out 1 3
+  tfae_have 4 ↔ 1 := h4.trans (hM.out 3 6)
+  tfae_have 5 ↔ 1 := hM.out 2 6
   tfae_have 6 ↔ 4 := h6.symm.trans h4.symm
-  tfae_have 7 ↔ 1 := hM.out 3 5
+  tfae_have 7 ↔ 1 := hM.out 4 6
   tfae_finish
 
 end Singularity
