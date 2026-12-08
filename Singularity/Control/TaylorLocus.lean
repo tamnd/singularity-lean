@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.AllFields.FUExamples
 import Singularity.Control.BoundarySection
 import Singularity.Control.IdealSheafGlue
 import Singularity.Control.LogPBasis
@@ -11,6 +10,7 @@ import Singularity.Control.PBasisSpread
 import Singularity.Control.Refinement
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.Transfer
+import Singularity.Monomialization.PBasis.DegreeCount
 import Singularity.Scheme.StalkFiniteType
 
 /-!
