@@ -30800,7 +30800,7 @@ status:
     - name: Singularity.T1CompleteCase.mem_adjoin_of_valuation_sub_lt
       kind: theorem
       status: proved
-      note: 'Volume IX, Section 3.45, fact (c) of the handbook, Krasner''s lemma inside an algebraically closed field Ω over a henselian subfield N. If β is nearer to α than the other conjugates of α, then α is in N(β).'
+      note: 'Volume IX, Section 3.45, fact (c) of the handbook, Krasner''s lemma inside an algebraically closed field Ω over a henselian subfield N. If β is nearer to α than the other conjugates of α, then α is in N(β). This is also Volume 10, Theorem 5.3.4 of the handbook (Milestone M4, issue #1434), with the algebraic closure of K = N inside Ω.'
     - name: Singularity.T1CompleteCase.limits
       kind: definition
       status: proved
@@ -64312,6 +64312,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 14.3.1 of the handbook: the distance dist(U, L) of an element of the big field from a subfield.'
+    - name: Singularity.Monomialization.closedDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: the closed disc D(a, r) = {z in Omega : |z - a| <= r}.'
+    - name: Singularity.Monomialization.openDisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: the open disc D^-(a, r) = {z in Omega : |z - a| < r}.'
+    - name: Singularity.Monomialization.mem_closedDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: membership in the closed disc.'
+    - name: Singularity.Monomialization.mem_openDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: membership in the open disc.'
+    - name: Singularity.Monomialization.openDisc_subset_closedDisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: the open disc lies in the closed disc.'
+    - name: Singularity.Monomialization.mem_closedDisc_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: the centre lies in the closed disc.'
+    - name: Singularity.Monomialization.mem_openDisc_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: the centre lies in the open disc of positive radius.'
+    - name: Singularity.Monomialization.closedDisc_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: every point of a closed disc is a centre of it.'
+    - name: Singularity.Monomialization.openDisc_eq_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 5.3.2 of the handbook: every point of an open disc is a centre of it.'
     - name: Singularity.Monomialization.IsState
       kind: definition
       status: proved
@@ -65475,15 +65511,15 @@ status:
     - name: Singularity.Monomialization.frobeniusBarycentre_estimate
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook in one big field, the barycentre estimate: for Omega algebraically closed and p the characteristic exponent of k, a monic g in E[Y] of degree p^j m with p not dividing m, whose roots lie within rho2 of U, and c in E with rho2 < |U - c|, the Frobenius barycentre b lies in E and has |U^(p^j) - b| <= |U - c|^(p^j - 1) rho2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook in one big field, the barycentre estimate: for Omega algebraically closed and p the characteristic exponent of k, a monic g in E[Y] of degree p^j m with p not dividing m, whose roots lie within rho2 of U, and c in E with rho2 <= |U - c|, the Frobenius barycentre b lies in E and has |U^(p^j) - b| <= |U - c|^(p^j - 1) rho2. This is also Volume 10, Theorem 5.3.6(a) (Milestone M4, issue #1434).'
     - name: Singularity.Monomialization.exists_frobeniusBarycentre
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.3.5 of the handbook in one big field, the Frobenius barycentre: for Omega algebraically closed and p the characteristic exponent of k, an open disc witness for U over E of degree p^j m with p not dividing m gives b in E with |U^(p^j) - b| < dist(U, E)^(p^j). Used by Theorem 15.4.5.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.3.5 of the handbook in one big field, the Frobenius barycentre: for Omega algebraically closed and p the characteristic exponent of k, an open disc witness for U over E of degree p^j m with p not dividing m gives b in E with |U^(p^j) - b| < dist(U, E)^(p^j). Used by Theorem 15.4.5. This is also Volume 10, Theorem 5.3.6(b) (Milestone M4, issue #1434).'
     - name: Singularity.Monomialization.not_isOpenDiscWitness
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6(a) of the handbook in one big field: for Omega algebraically closed and p the characteristic exponent of k, there is no open disc witness of degree prime to p.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6(a) of the handbook in one big field: for Omega algebraically closed and p the characteristic exponent of k, there is no open disc witness of degree prime to p. This is also the claim j >= 1 of Volume 10, Theorem 5.3.6(b) (Milestone M4, issue #1434).'
     - name: Singularity.Monomialization.distance_le_absVal_sub_of_pow_mem
       kind: theorem
       status: proved
