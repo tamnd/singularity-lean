@@ -65336,6 +65336,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(d) of the handbook: when F = k(x, y, W) and c_0 is in F, the exchanged field and zeta generate F(U), that is, l prime_0(zeta) = F(U).'
+    - name: Singularity.Monomialization.exchangedOrder
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: the map alpha to ord(x prime^alpha) on Z^r for the exchanged monomial coordinates x prime, x_2, ..., x_r.'
+    - name: Singularity.Monomialization.exchangedOrder_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: ord(x prime^alpha) is omega of the exponent vector, with x prime = u^A x_m^B.'
+    - name: Singularity.Monomialization.range_exchangedOrder
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: basis check, the values of x prime, x_2, ..., x_r generate Gamma_S + Z|u| when |zeta| = 1 and A g_m + B e = 1.'
+    - name: Singularity.Monomialization.exchangedOrder_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: basis check, the values of x prime, x_2, ..., x_r are independent when the kernel of omega is Z(e, -g) and A g_m + B e = 1.'
+    - name: Singularity.Monomialization.algebraicIndependent_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: a finite family generating the same field as an algebraically independent family of the same size is algebraically independent, by transcendence degrees.'
+    - name: Singularity.Monomialization.algebraicIndependent_exchangedCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: (d), when F = k(x, y, W) the elements x prime, x_2, ..., x_r, y, W, zeta are algebraically independent over k, from (C4) by Lemma 13.3.3(a).'
+    - name: Singularity.Monomialization.transcendental_exchangedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: (d), when F = k(x, y, W) zeta is transcendental over the exchanged field l prime_0.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved
