@@ -7511,6 +7511,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.5(5) of Volume 10: U^beth is the preimage of U under the reduction map.'
+    - name: Singularity.apply_prod_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.2.5 of Volume 10: a monomial z^beta has value at most e^(-<alpha, beta>) at a seminorm with |z_i| at most e^(-alpha_i).'
+    - name: Singularity.apply_le_exp_of_mem_monomialIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proof of Proposition 7.2.5 of Volume 10: a bounded ultrametric multiplicative seminorm with |z_i| at most e^(-alpha_i) is at most e^(-t) on the ideal I_t.'
+    - name: Singularity.mem_monomialIdeal_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.2.1 of Volume 10: the ideal I_0 is the whole ring.'
+    - name: Singularity.apply_le_monomialNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10, maximality of monomial points, with the monomial seminorm computed in the ring itself. This is the statement of the book when all weights are positive; for zero weights the book also uses I_t meet R = I_t^R from Theorem 7.2.3(1), which is not in Lean.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved

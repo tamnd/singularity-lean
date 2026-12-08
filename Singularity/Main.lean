@@ -132,6 +132,7 @@ import Singularity.Link.BethAnSeparated
 import Singularity.Link.WeakTopology
 import Singularity.Link.BasicOpen
 import Singularity.Link.Monomial
+import Singularity.Link.MonomialMax
 import Singularity.Link.Skeleton
 import Singularity.Link.SncLink
 import Singularity.Link.ToricLink
