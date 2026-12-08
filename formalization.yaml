@@ -5479,6 +5479,18 @@ status:
       kind: instance
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.4.1, compactness: for a quasi-compact locally Noetherian scheme X and an ideal sheaf pi, the normalized link L(X, pi) is compact for the topology given by the norms of ideal sheaves. The Hausdorff half is Singularity.LinkPoint.t2Space.'
+    - name: Singularity.BethPoint.compactSpace
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.4.1, compactness of X^beth: for a quasi-compact locally Noetherian scheme X, the space X^beth with the topology given by the norms of ideal sheaves is compact. The book uses the topology of pointwise convergence of the regular functions, which agrees with this one for X separated of finite type over k; separatedness is not needed here.'
+    - name: Singularity.BethPoint.t2Space
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.4.1, the Hausdorff half for X^beth: for a locally Noetherian scheme X the norms of ideal sheaves separate the points of X^beth (Singularity.BethPoint.eq_of_idealNorm_eq).'
+    - name: Singularity.LinkPoint.isClosedEmbedding_toBethPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 7.4.1: the normalized link L(X, pi) is the closed subset {w : |pi|_w = e^-1} of X^beth (Singularity.LinkPoint.range_toBethPoint), with the subspace topology.'
     - name: Singularity.BethPoint.ofSeminorm
       kind: definition
       status: proved
