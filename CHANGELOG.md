@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.29 - 2026-12-08
+
+Section 9.2 is proved in full, and Lemmas 9.3.1 and 9.3.6, Proposition 9.3.3 and the first claim of 9.3.5(3) are now in Lean. Theorem 15.2.3 (potential zero) is proved, which removes the last named input of Theorem 17.3.2. Section 15.3 is complete. Proposition 17.3.4 and Corollary 17.3.5 give Statements O and X from LM one dimension up.
+
+### Added
+
+- Chapter 9: Proposition 9.2.5(4), I controls the unit ideal at w if and only if the centre is log regular (#1998); the generization part of Proposition 9.2.2(3) (#1999); Lemma 9.3.1, control and principality (#2000); Definition 9.3.2 and Proposition 9.3.3, log refinements preserve control (#2001); the first claim of Proposition 9.3.5(3) (#2002); Lemma 9.3.6 at the local rings of a model (#2003).
+- Chapter 13: Proposition 13.2.3 with r >= 1 and h the lift of the minimal polynomial (#1990); Corollary 13.1.12 in the form of the book (#1995).
+- Chapter 15: Theorem 15.2.3, potential zero (#1996); Proposition 15.3.7(1) and (3), minimal power approximations (#1993).
+- Chapter 17: Proposition 17.3.4 and Corollary 17.3.5, Statements O and X from LM one dimension up (#1991).
+- Chapter 21: Proposition 21.2.1, Statement C when every flow is a torus flow (#1994).
+- Appendix A: the resolution of A.7.2(a) is a composite of blowups of closed points (#1997).
+
+### Removed
+
+- The named inputs `ResolvingChartOfPotentialZero` and `MeasureInductionInputs`, now proved (#1996), and `RankOneMonomializationOver.hasLocalUniformization` (#1995).
+
+### Fixed
+
+- The statement hashes of StableChart, OneBlowup and ToricStep (#1992).
+
 ## 0.11.28 - 2026-12-08
 
 Sections 7.5 and 7.6, the link of an snc pair and the behaviour of the link under blowups, are now in Lean, partly as statements. Lemma 21.1.8 is proved, and Chapter 16 gains the outside and inside cases.
