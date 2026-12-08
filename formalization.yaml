@@ -2107,6 +2107,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(d): a flow stable at a chart is stable at each toric refinement of the chart.'
+    - name: Singularity.Charts.image_chartHensel_subset_of_le_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d), one inclusion: if R lies in the local ring of D and an isometric automorphism g fixes a and maps D into H(C, a), then g maps H(C, a) into itself.'
+    - name: Singularity.Charts.image_chartHensel_eq_of_le_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(d): if R lies in the local ring of D and an isometric automorphism g fixes a and maps D into H(C, a), and so does its inverse, then g(H(C, a)) = H(C, a).'
     - name: Singularity.Charts.IsToricRefinement.ne_zero
       kind: theorem
       status: proved
