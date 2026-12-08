@@ -139,6 +139,7 @@ import Singularity.Flows.Bridge
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.Additive
 import Singularity.Flows.Translation
+import Singularity.Flows.CorankOne
 import Singularity.Flows.Questions
 import Singularity.Charts.Large
 import Singularity.Charts.GaussTuple
