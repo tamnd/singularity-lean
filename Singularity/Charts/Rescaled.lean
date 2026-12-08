@@ -94,13 +94,13 @@ theorem IsNormNonincreasingAt.adjoinTuple {c : ι → ℝ≥0} (hu : IsGaussTupl
     change gaussNorm _ c * s ^ e ≤ gaussNorm P c
     rcases eq_or_ne (s ^ e) 0 with hs | hs
     · rw [hs, mul_zero]
-      exact zero_le _
+      exact zero_le
     rw [← le_div_iff₀ (pos_iff_ne_zero.2 hs)]
     refine gaussNorm_sum_le _ _ fun d _ => ?_
     rw [gaussNorm_monomial, le_div_iff₀ (pos_iff_ne_zero.2 hs), mul_right_comm]
     have := h (P.coeff d) e
     rw [seriesCoeff, ofAmbient_coe] at this
-    exact (mul_le_mul_right' this _).trans (coeff_mul_le_gaussNorm P c d)
+    exact (mul_le_mul_left this _).trans (coeff_mul_le_gaussNorm P c d)
   have hP0 : ∀ P : MvPolynomial ι L, seriesCoeff (Charts.adjoinTuple L u) α' 0 (MvPolynomial.aeval u P) =
       MvPolynomial.aeval u P := by
     intro P
@@ -150,21 +150,21 @@ def seriesSubring (L : IntermediateField k (HahnSeries ℝ κ)) (R : Subalgebra 
     Subring (PowerSeries L) where
   carrier := {F | ∀ e, ((PowerSeries.coeff e F : L) : HahnSeries ℝ κ) ∈ R}
   mul_mem' {F G} hF hG e := by
-    simp only [Set.mem_ofPred_eq, PowerSeries.coeff_mul]
+    simp only [PowerSeries.coeff_mul]
     push_cast
     exact sum_mem fun p _ => mul_mem (hF _) (hG _)
   one_mem' e := by
-    simp only [Set.mem_ofPred_eq, PowerSeries.coeff_one]
+    simp only [PowerSeries.coeff_one]
     split_ifs
     · exact one_mem R
     · exact zero_mem R
   add_mem' {F G} hF hG e := by
-    simp only [Set.mem_ofPred_eq, map_add]
+    simp only [map_add]
     push_cast
     exact add_mem (hF e) (hG e)
   zero_mem' e := by simp
   neg_mem' {F} hF e := by
-    simp only [Set.mem_ofPred_eq, map_neg]
+    simp only [map_neg]
     push_cast
     exact neg_mem (hF e)
 
@@ -220,8 +220,8 @@ theorem rescale_mem_of_mem_adjoin
     change ((PowerSeries.coeff e (PowerSeries.rescale v (α (algebraMap k L c))) : L) :
       HahnSeries ℝ κ) ∈ R
     rw [hk, PowerSeries.coeff_rescale, PowerSeries.coeff_C]
-    split_ifs
-    · simpa using R.algebraMap_mem c
+    split_ifs with he
+    · simp [he]
     · simp
   have hxU : (x : HahnSeries ℝ κ) ∈ U := by
     apply hSU
@@ -332,7 +332,7 @@ theorem IsToricRefinement.rescaled_mem_ring (hα0 : ∀ f, PowerSeries.constantC
   have hfL : f ∈ L := by
     obtain ⟨a, ha, s, hs, -, rfl⟩ := mem_localRing.1 hf
     exact div_mem (hAL ha) (hAL hs)
-  have := rescale_mem_of_mem_localRing hα0 hAL (fun x hx => rescale_mem_of_mem_adjoin hk
+  have := rescale_mem_of_mem_localRing (v := v) hα0 hAL (fun x hx => rescale_mem_of_mem_adjoin (v := v) hk
     (Set.union_subset hL (Set.range_subset_iff.2 hT.mem)) (fun x hx e => ?_) x hx) ⟨f, hfL⟩ hf e
   · rwa [coe_coeff_rescale] at this
   rw [coe_coeff_rescale]
