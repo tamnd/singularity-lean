@@ -62732,6 +62732,110 @@ status:
       kind: statement
       status: open
       note: 'Milestone M3, issue #1433. Volume 10, Statement 16.6.4 of the handbook, Statement X in transcendence degree d over k, in every big field of Proposition 14.1.1. Used as a hypothesis of Theorems 22.1.3 and 22.1.4. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.normalizedVar
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: the normalized variable T = (U - c)/b of the normalized inside state.'
+    - name: Singularity.Monomialization.normalizedApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: the normalized approximant (a - c^q)/b^q of the normalized inside state.'
+    - name: Singularity.Monomialization.normalizedGap
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: the gap sigma = |T^q - a~| of the normalized inside state.'
+    - name: Singularity.Monomialization.IsCaseWIn.exists_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: in case W-in, for every c in l(a) some b in l(a) has |b| = |U - c|.'
+    - name: Singularity.Monomialization.absVal_pos_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: a non-zero element of the big field has positive absolute value.'
+    - name: Singularity.Monomialization.absVal_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (1): |T| = 1.'
+    - name: Singularity.Monomialization.adjoinOne_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (1): F(T) = F(U).'
+    - name: Singularity.Monomialization.pow_sub_eq_mul_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: U^(p^i) - (c^(p^i) + b^(p^i) e) = b^(p^i) (T^(p^i) - e) in characteristic p.'
+    - name: Singularity.Monomialization.normalizedApprox_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook: the normalized approximant lies in F.'
+    - name: Singularity.Monomialization.pow_sub_eq_mul_normalizedGap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (2): U^q - a = b^q (T^q - a~).'
+    - name: Singularity.Monomialization.normalizedGap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (2): sigma = |U^q - a| / |U - c|^q.'
+    - name: Singularity.Monomialization.normalizedGap_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (2): sigma < 1.'
+    - name: Singularity.Monomialization.distance_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (3): dist(T, F) = dist(U, F)/|b|.'
+    - name: Singularity.Monomialization.absVal_pow_normalizedVar_sub_lt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (3): approximants of T^(p^i) and of U^(p^i) correspond.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.normalized
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (3): (a~, j) is a minimal power approximation of T over F.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.le_absVal_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.7(2) of the handbook: |a - e^p| >= rho^q for a minimal power approximation with j >= 1.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.ne_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.7(2) of the handbook: the approximant of a minimal power approximation with j >= 1 is not a p-th power.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.le_absVal_normalizedApprox_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (4): dist(a~, F^p) >= (rho/|b|)^q.'
+    - name: Singularity.Monomialization.isState_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (5): if |U - c| = dist(U, F), then (F, T) is a state.'
+    - name: Singularity.Monomialization.not_isState_normalizedVar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.1 of the handbook, property (5): if |U - c| > dist(U, F), then (F, T) is not a state.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_pow_eq_of_logDual_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.6 of the handbook: over a perfect field, an element killed by every log-dual derivation of a regular local chart is a p-th power.'
+    - name: Singularity.Monomialization.IsExchangeDirection
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(a) of the handbook: an exchange direction, an index i with |d_i(f)| = max_j |d_j(f)| > 0.'
+    - name: Singularity.Monomialization.exists_isExchangeDirection
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(a) of the handbook: an element that is not a p-th power has an exchange direction.'
+    - name: Singularity.Monomialization.exists_isExchangeDirection_normalizedApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(a) of the handbook: the normalized approximant has an exchange direction.'
+    - name: Singularity.Monomialization.pot_chain_of_pot_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, the chain p d <= q d <= q m <= pot(l, U, psi) for a new state with potential d <= m, with the count pot(F, U, psi) = q m of Corollary 16.3.3(b) as a hypothesis.'
+    - name: Singularity.Monomialization.fst_measure_lt_of_pot_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: the first measure entry drops, with the count of Corollary 16.3.3(b) as a hypothesis.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
