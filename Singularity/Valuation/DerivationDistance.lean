@@ -106,7 +106,7 @@ end Additive
 
 section Derivation
 
-/-- **A derivation kills the `p`-th powers.** Let `A` be a commutative ring of characteristic `p` and let `D` be a derivation of `A` over `R`. Then `D (c ^ p) = 0` for each `c ∈ A`. The case of a derivation over `ℤ` of a field is `Singularity.Algebra.derivation_pow_char_eq_zero` in `Singularity/Algebra/SamuelExamples.lean`. -/
+/-- **A derivation kills the `p`-th powers.** Let `A` be a commutative ring of characteristic `p` and let `D` be a derivation of `A` over `R`. Then `D (c ^ p) = 0` for each `c ∈ A`. The case of a derivation over `ℤ` of a field is `Singularity.Algebra.derivation_pow_char_eq_zero` in `Archive/Singularity/Algebra/SamuelExamples.lean`. -/
 theorem derivation_apply_pow_char_eq_zero {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     (p : ℕ) [CharP A p] (D : Derivation R A A) (c : A) : D (c ^ p) = 0 := by
   rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
