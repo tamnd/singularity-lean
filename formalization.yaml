@@ -53906,6 +53906,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook: a multiplicative map from a monoid that generates Z^r to a commutative group is a product of powers of r elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 and Proposition 9.3.5(1) of the handbook: the data of a Taylor map away from a log chart, a submonoid Q of Z^r that generates Z^r with a multiplicative map e from Q to R, elements y_1 to y_c and elements b_1 to b_s of R.'
+    - name: Singularity.TaylorData.IsTaylorMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.3 of the handbook for Taylor data: tau from R to R[[X, Y, Z]] has constant term the identity and sends e^a, y_l and b_m to e^a times the product of the (1 + X_i)^(a_i), y_l + Y_l and b_m + Z_m.'
+    - name: Singularity.TaylorData.map
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook: the image of Taylor data under a ring map.'
+    - name: Singularity.TaylorData.HasLifting
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3: the lifting property of a ring R for Taylor data. A ring map from R to a complete separated F_p-algebra S is determined by its reduction modulo the defining ideal of S and its values on the e^a, the y_l and the b_m, and every compatible choice of these values is realized. This is a definition of a proposition.'
+    - name: Singularity.TaylorData.existsUnique_isTaylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 4, for Taylor data: if R has the lifting property for the data, there is exactly one Taylor map for them. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_oneUnits_of_eq_unit_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook, first step: if psi from R to R[[M]] has constant term the identity and each m(a) of a multiplicative family is a unit times a nonzerodivisor g with psi(g) equal to g times a unit of constant coefficient 1, then psi(m(a)) is m(a) times a unit W_a of constant coefficient 1, and W is multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.coeff_mem_map_taylorCoeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 and Proposition 9.3.3 of the handbook for Taylor data: if R has the lifting property and psi from R to T[[M]] lifts phi from R to T and sends e^a to phi(e^a) times a unit of constant coefficient 1 that is multiplicative in a, then the coefficients of psi(f) for f in J lie in the extension of Tc(J) along phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.taylorCoeffIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook for the identity and Taylor data: if R has the lifting property, tau is a Taylor map and psi from R to R[[M]] has constant term the identity and sends each e^a, up to a unit of R, to itself times a unit of constant coefficient 1, then Tc_psi(J) is contained in Tc_tau(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorCoeffIdeal_map_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.5 of the handbook along a ring map g: if tau prime of g(f) is tau(f) with g applied to the coefficients, then Tc for tau prime of the extension of J is the extension of Tc_tau(J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.toTaylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook: the Taylor data of a log chart and lifts of a p-basis.'
+    - name: Singularity.IsLogTaylorMap.isTaylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.3 of the handbook: a log Taylor map is a Taylor map for the Taylor data of the chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_transferUnit
       kind: theorem
       status: proved
