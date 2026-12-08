@@ -34,7 +34,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the book proves and the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and Theorem 13.4.5 (`LMOfCorankZero`), which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input.
+The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the inputs of Corollary 17.4.2 (`lm_of_statements`), which are Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input.
 -/
 
 open NNReal
@@ -45,12 +45,12 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.5, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorems 13.3.7 and 13.4.3, which give Corollary 17.4.2, then Proposition 14.1.1(b). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
-  /-- Theorem 13.4.5 in every big field, which gives Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
-  lmOfCorankZero :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → LMOfCorankZero k κ
+  /-- Theorem 13.4.3 in every big field, Appendix A.4.17 [Kuh10, Theorem 1.1], which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
+  generalizedStability :
+    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → GeneralizedStability k κ
   /-- Theorem 13.3.7 in every big field, which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`). -/
   henselizationInvariance :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HenselizationInvariance k κ
@@ -133,7 +133,7 @@ theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field
   have : ExpChar k p := ExpChar.prime Fact.out
   exact ⟨κ, inferInstance, inferInstance, h.hasIsometricEmbeddings κ hκ,
     lm_of_statements (Fact.out : p.Prime).two_le
-      (h.lmOfCorankZero κ hκ)
+      (h.generalizedStability κ hκ)
       (h.henselizationInvariance κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
 

@@ -3034,7 +3034,7 @@ status:
     - name: Singularity.Charts.corankZero_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted, and with property (P) of Theorem 20.4.1 for L = K. Theorem 13.4.5 is the hypothesis LMOfCorankZero.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.4 without parts (a) and (b): over a perfect k, for K finitely generated of corank 0, a finite Gauss tuple b over K of radii in (0, 1], an affine model A of K and a finite set Psi, A[b] is an affine model of K(b) of corank 0 with a monomial chart without non-monomial coordinates, with monomial denominators over A[b], in which Psi and the b_i are adapted, and with property (P) of Theorem 20.4.1 for L = K. Theorem 13.4.5 is Monomialization.lm_of_corank_eq_zero, from Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance), which are hypotheses.'
     - name: Singularity.Charts.corankZero_model_etale
       kind: theorem
       status: proved
@@ -62324,10 +62324,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.1.2(b) of the handbook: a function field in the big field has transcendence degree at least 1 over k.'
-    - name: Singularity.Monomialization.LMOfCorankZero
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook in one big field: every function field in the big field of corank 0 has local monomialization. The book proves it. This is a definition of a proposition.'
     - name: Singularity.Monomialization.IsTerminalPair.trdeg_eq_sub_one
       kind: theorem
       status: proved
@@ -62339,7 +62335,7 @@ status:
     - name: Singularity.Monomialization.lm_of_oneVariable_terminal
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field: if OV_d holds for 1 <= d <= n - 1 and every function field in the big field of positive corank and transcendence degree at most n has a terminal pair, then LM_m holds for 1 <= m <= n, from Theorem 14.4.1 and Theorem 13.4.5 (LMOfCorankZero). Used by Corollary 17.4.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook in one big field: if OV_d holds for 1 <= d <= n - 1 and every function field in the big field of positive corank and transcendence degree at most n has a terminal pair, then LM_m holds for 1 <= m <= n, from Theorem 14.4.1 and Theorem 13.4.5 (lm_of_corank_eq_zero), given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance). Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.vecAbs
       kind: definition
       status: proved
@@ -62888,6 +62884,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10: if F is contained in G and G is algebraic over F, then s(G) = s(F); used for Proposition 15.1.5(a) of the handbook.'
+    - name: Singularity.Monomialization.fg_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, used in Proposition 15.1.5(a) and Step 3 of the proof of Theorem 13.4.5 of the handbook: l(a) is finitely generated over k if l is.'
     - name: Singularity.Monomialization.isFunctionFieldIn_adjoinOne
       kind: theorem
       status: proved
@@ -63983,11 +63983,11 @@ status:
     - name: Singularity.Monomialization.lm_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.4.2 of the handbook in one big field: Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give LM_m for 1 <= m <= n, from Corollary 14.4.2 (lm_of_oneVariable_terminal) with Theorem 13.4.5 (LMOfCorankZero), Theorem 17.4.1 (oneVariableProperty_of_statementO_X) and Theorem 17.2.3 (exists_isTerminalPair_of_not_hasBoundedDerivations). Used by Theorem 17.5.1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.4.2 of the handbook in one big field: Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give LM_m for 1 <= m <= n, from Corollary 14.4.2 (lm_of_oneVariable_terminal) with Theorem 13.4.5 (lm_of_corank_eq_zero, from Theorem 13.4.3, GeneralizedStability), Theorem 17.4.1 (oneVariableProperty_of_statementO_X) and Theorem 17.2.3 (exists_isTerminalPair_of_not_hasBoundedDerivations). Used by Theorem 17.5.1.'
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b) and Corollary 14.4.2, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b) and Corollary 14.4.2, which give Corollary 17.4.2, and Proposition 14.1.1(b). Corollary 14.4.2 is now proved from Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1].'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -64087,7 +64087,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Theorem 13.3.7 (which gives Proposition 14.3.5(b)) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2), Theorem 13.3.7 (which gives Proposition 14.3.5(b)) and Proposition 14.1.1(b) (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved
@@ -65040,3 +65040,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(b) of the handbook, descent along the root of a unit Hensel datum: for A in K finitely generated with |A| <= 1, a unit Hensel datum H over A with root Z and deg H = [K(Z) : K], and a monomial chart C'' of K(Z) with monomial denominators over A[Z] and H(0) / (x''_1 ... x''_r) in R_{C''}, there is a monomial chart C of K with monomial denominators over A, R_{C''} the local ring at the centre of R_C[Z], and the same monomials, adapted monomials and multiples of the full monomial in K. The etale pair of Chart/RootFlat.lean replaces [Mat, Theorem 22.5], and [Mat, Theorems 23.7 and 15.1] are not needed.'
+    - name: Singularity.Monomialization.hasLM_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 1 to 3 of the proof of Theorem 13.4.5 of the handbook: for k perfect and F trivially valued and finitely generated over k, the tower F_n = F(x_0, ..., x_{n-1}) over elements with orders independent over Z is finitely generated over k and has LM, by Propositions 13.1.9 and 13.2.4.'
+    - name: Singularity.Monomialization.lm_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook, Abhyankar valuations have LM: for k perfect and the big field algebraically closed, every function field in the big field of corank 0 has LM, given Theorem 13.4.3 (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance).'

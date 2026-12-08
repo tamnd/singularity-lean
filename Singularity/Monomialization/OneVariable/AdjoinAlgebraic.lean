@@ -17,6 +17,7 @@ The book reads the invariance of the rational rank and of the residue transcende
 
 * `valueGroup` and `exists_nsmul_order_mem_valueGroup`: the value group of a subfield of `Ω`, and a positive multiple at most the degree of a relation of the order of an algebraic element lies in it.
 * `ratRank_eq_of_isAlgebraic` and `residueTrdeg_eq_of_isAlgebraic`: `rr(G) = rr(F)` and `s(G) = s(F)` when `F ⊆ G` and `G` is algebraic over `F`.
+* `fg_adjoinOne`: `l(a)` is finitely generated over `k` if `l` is.
 * `isFunctionFieldIn_adjoinOne` and `trdeg_adjoinOne_of_isAlgebraic`: Proposition 15.1.5(a), `l(a)` is a function field in `Ω` with the transcendence degree of `l`.
 * `IsState.ratRank_adjoinOne_adjoinOne` and `IsState.residueTrdeg_adjoinOne_adjoinOne`: Proposition 15.1.5(a), `rr(l(a)(U)) = rr(l(a))` and `s(l(a)(U)) = s(l(a))`.
 * `IsState.adjoin_algebraic`: Proposition 15.1.5(b), `(l(a), U)` is a state if `|U| < 1` or `dist(U, l(a)) = 1`.
@@ -372,26 +373,31 @@ theorem adjoinOne_sub_eq (ha : a ∈ L) : adjoinOne L (U - a) = adjoinOne L U :=
     · have := add_mem (mem_adjoinOne_self (L := L) (U := U - a)) (le_adjoinOne L _ ha)
       rwa [sub_add_cancel] at this
 
-/-- Proposition 15.1.5(a), `l(a)` is a function field in `Ω` if `l` is. -/
-theorem isFunctionFieldIn_adjoinOne (hl : IsFunctionFieldIn l) (a : HahnSeries ℝ κ) :
-    IsFunctionFieldIn (adjoinOne l a) := by
+/-- The subfield `l(a)` of `Ω` is finitely generated over `k` if `l` is. -/
+theorem fg_adjoinOne (hl : l.FG) (a : HahnSeries ℝ κ) : (adjoinOne l a).FG := by
   classical
-  obtain ⟨⟨S, hS⟩, f, hf, hf0, hf1⟩ := hl
+  obtain ⟨S, hS⟩ := hl
   have hSl : ∀ x ∈ (S : Set (HahnSeries ℝ κ)), x ∈ l := fun x hx =>
     hS ▸ IntermediateField.subset_adjoin k _ hx
-  refine ⟨⟨insert a S, le_antisymm (IntermediateField.adjoin_le_iff.2 ?_)
-    (IntermediateField.adjoin_le_iff.2 ?_)⟩, f, le_adjoinOne l a hf, hf0, hf1⟩
+  refine ⟨insert a S, le_antisymm (IntermediateField.adjoin_le_iff.2 ?_)
+    (IntermediateField.adjoin_le_iff.2 ?_)⟩
   · intro x hx
     rw [Finset.coe_insert] at hx
     rcases hx with rfl | hx
     · exact mem_adjoinOne_self
     · exact le_adjoinOne l a (hSl x hx)
-  · have hl : l ≤ IntermediateField.adjoin k ((insert a S : Finset _) : Set (HahnSeries ℝ κ)) :=
+  · have hlS : l ≤ IntermediateField.adjoin k ((insert a S : Finset _) : Set (HahnSeries ℝ κ)) :=
       hS ▸ IntermediateField.adjoin_le_iff.2 fun x hx =>
         IntermediateField.subset_adjoin k _ (by rw [Finset.coe_insert]; exact Set.mem_insert_of_mem _ hx)
     rintro x (hx | ⟨_, rfl⟩)
-    · exact hl hx
+    · exact hlS hx
     · exact IntermediateField.subset_adjoin k _ (by simp)
+
+/-- Proposition 15.1.5(a), `l(a)` is a function field in `Ω` if `l` is. -/
+theorem isFunctionFieldIn_adjoinOne (hl : IsFunctionFieldIn l) (a : HahnSeries ℝ κ) :
+    IsFunctionFieldIn (adjoinOne l a) :=
+  let ⟨f, hf, hf0, hf1⟩ := hl.2
+  ⟨fg_adjoinOne hl.1 a, f, le_adjoinOne l a hf, hf0, hf1⟩
 
 /-- Proposition 15.1.5(a), `trdeg_k l(a) = trdeg_k l` for `a` algebraic over `l`. -/
 theorem trdeg_adjoinOne_of_isAlgebraic (ha : IsAlgebraic l a) :
