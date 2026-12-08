@@ -65500,6 +65500,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: an element of k(z) is A(z) / B(z) with A, B in k[z] and B(z) nonzero.'
+    - name: Singularity.Monomialization.lift_cardinalMk_eq_trdeg_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: the subfield of Omega generated over k by an algebraically independent family has transcendence degree the number of its elements.'
+    - name: Singularity.Monomialization.trdeg_insideExchangedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2(b) of the handbook, the check after the definition: if z_1, ..., z_d, T are algebraically independent over k, the exchanged field l prime_i = k(z_j : j not i)(T) has transcendence degree d over k.'
     - name: Singularity.Monomialization.transcendental_coord_insideExchangedField
       kind: theorem
       status: proved
