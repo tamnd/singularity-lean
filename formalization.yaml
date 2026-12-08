@@ -5451,6 +5451,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.3(1) of Volume 10: a multiplicative seminorm v on A extends uniquely to an absolute value on the residue field at its kernel, and the extension is ultrametric when v is.'
+    - name: Singularity.AnPoint
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.1.2(1) of Volume 10: a point of the analytification, a point of X with an ultrametric absolute value on its residue field. The field k of the book is left out, as for BethPoint.'
+    - name: Singularity.AnPoint.value
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.1.2(1) of Volume 10: the value of a section f over U at a point w of the analytification, the absolute value of the image of f in the residue field, and 0 when the point of w is not in U.'
+    - name: Singularity.AnPoint.subbasis
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 7.1.2(1) of Volume 10: the subbasis of the topology of the analytification, the sets U^an and the sets of w in U^an with the value of f in an open set of the reals.'
+    - name: Singularity.AnPoint.toSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(2) of Volume 10: the multiplicative seminorm f to the value of f at w on R, for w a point of the analytification of Spec R.'
+    - name: Singularity.AnPoint.bijective_toSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 7.1.3(2) of Volume 10: the map from the analytification of Spec R to the ultrametric multiplicative seminorms on R is a bijection. The inverse uses the kernel and the extension of Proposition 7.1.3(1).'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
