@@ -2143,6 +2143,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 2 of the proof of property (P), for charts: property (P) passes to a chart whose ring is the local ring of the old model with finitely many elements lambda b^beta adjoined.'
+    - name: Singularity.Charts.HasGaussShape.toricChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 5 of the proof of property (P): the toric refinement of Proposition 13.2.2(b) keeps property (P).'
+    - name: Singularity.Charts.HasGaussShape.gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 4 of the proof of property (P): the chart of Case 1 of Proposition 13.2.4 keeps property (P) when the adjoined element has the form lambda b^beta.'
+    - name: Singularity.Charts.HasGaussShape.gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, Step 4 of the proof of property (P): the chart of Case 2 of Proposition 13.2.4 keeps property (P) when the adjoined element has the form lambda b^beta.'
     - name: Singularity.LinkInputsFFinite
       kind: statement
       status: open
