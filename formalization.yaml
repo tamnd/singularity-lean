@@ -3778,7 +3778,7 @@ status:
     - name: Singularity.LinkFrame.FrameSystem
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.3.1 on the base level: a patching system whose base level is the link of the frame, whose models there are the stable ideals, whose log functions are the rational multiples of log norms of stable ideals, and whose visible sets are given by control. On the other levels it records that (R2) at a point gives P4 there.'
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 up to isomorphism: a patching system whose level L_S is the cube of a cube frame A_S, with p_ST the restriction of points and l_v = log |t_v|, whose models are the stable ideals of A_S with s|_T = s O_(X_T), whose log functions are the rational multiples of log norms of stable ideals, whose visible sets are given by control (Proposition 11.3.2(1)) and whose radius relation is the stable chart relation (Definition 11.1.8). The base level is also identified with the link of the frame, and the system records that (R2) at a point gives P4 there.'
     - name: Singularity.LinkFrame.idealNorm_pos
       kind: theorem
       status: proved
