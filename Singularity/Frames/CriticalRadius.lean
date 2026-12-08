@@ -39,9 +39,9 @@ namespace BethPoint
 
 variable {X : Scheme.{u}} [IsIntegral X] {w : BethPoint X}
 
-/-- The bound `|q|_w ≤ c` holds for every representation `q = a / b` with `|b|_w > 0`. -/
+/-- The bound `|q|_w ≤ c` gives `|a|_w ≤ c |b|_w` for every representation `q = a / b`. -/
 theorem NormLE.seminorm_le {q : X.functionField} {c : ℝ} (h : w.NormLE q c)
-    {a b : X.presheaf.stalk w.centre} (hb : 0 < w.seminorm b)
+    {a b : X.presheaf.stalk w.centre}
     (hq : q * algebraMap _ X.functionField b = algebraMap _ X.functionField a) :
     w.seminorm a ≤ c * w.seminorm b := by
   obtain ⟨a', b', hb', hq', ha'⟩ := h
@@ -59,10 +59,9 @@ theorem NormLE.of_forall_lt {q : X.functionField} {c : ℝ} (h : ∀ c', c < c' 
     w.NormLE q c := by
   obtain ⟨a, b, hb, hq, -⟩ := h (c + 1) (lt_add_one c)
   refine ⟨a, b, hb, hq, ?_⟩
-  by_contra hlt
-  push_neg at hlt
+  refine le_of_not_gt fun hlt => ?_
   have hr : c < w.seminorm a / w.seminorm b := (lt_div_iff₀ hb).2 hlt
-  have h1 := (h _ (left_lt_add_div_two.2 hr)).seminorm_le hb hq
+  have h1 := (h _ (left_lt_add_div_two.2 hr)).seminorm_le hq
   have h2 := mul_lt_mul_of_pos_right (add_div_two_lt_right.2 hr) hb
   rw [div_mul_cancel₀ _ hb.ne'] at h2
   linarith
@@ -123,12 +122,13 @@ theorem criticalRadius_pos : 0 < criticalRadius θ Λ J z :=
   hρ₀.trans_le (le_criticalRadius hρ₀ hρ₀Λ h₀)
 
 theorem criticalRadius_le : criticalRadius θ Λ J z ≤ Λ :=
-  csSup_le ⟨ρ₀, hρ₀, hρ₀Λ, h₀⟩ fun _ h => h.2.1
+  csSup_le (s := {ρ | 0 < ρ ∧ ρ ≤ Λ ∧ FlowBounded θ ρ J z}) ⟨ρ₀, hρ₀, hρ₀Λ, h₀⟩ fun _ h => h.2.1
 
 /-- The critical radius is a maximum: `N_{J,z}(ρ_J(z)) = |J|_z`. -/
 theorem flowBounded_criticalRadius : FlowBounded θ (criticalRadius θ Λ J z) J z := by
   refine flowBounded_of_forall_lt (criticalRadius_pos hρ₀ hρ₀Λ h₀) fun ρ hρ hlt => ?_
-  obtain ⟨ρ', ⟨-, -, h'⟩, hρ'⟩ := exists_lt_of_lt_csSup ⟨ρ₀, hρ₀, hρ₀Λ, h₀⟩ hlt
+  obtain ⟨ρ', ⟨-, -, h'⟩, hρ'⟩ := exists_lt_of_lt_csSup
+    (s := {ρ | 0 < ρ ∧ ρ ≤ Λ ∧ FlowBounded θ ρ J z}) ⟨ρ₀, hρ₀, hρ₀Λ, h₀⟩ hlt
   exact h'.anti hρ hρ'.le
 
 /-- Definition 11.4.3: for `0 < ρ ≤ Λ`, `N_{J,z}(ρ) = |J|_z` if and only if `ρ ≤ ρ_J(z)`. The set of such `ρ` is the interval `(0, ρ_J(z)]`. -/
@@ -149,7 +149,8 @@ theorem flowBounded_mul_idealNorm {Λ : ℝ} (hΛ : 0 < Λ) {J : A.X.IdealSheafD
   intro f _ m hm
   refine (hC2 f m).mono ?_
   rw [mul_pow, div_le_div_iff₀ (pow_pos hΛ m) (mul_pos (pow_pos hΛ m) (pow_pos hpos m)), one_mul]
-  exact mul_le_mul_of_nonneg_left (pow_le_of_le_one hpos.le hle hm.ne') (pow_pos hΛ m).le
+  exact (mul_le_mul_of_nonneg_left (pow_le_of_le_one hpos.le hle hm.ne') (pow_pos hΛ m).le).trans_eq
+    (mul_comm _ _)
 
 /-- Definition 11.4.3: under (C2) at `z`, `ρ_J(z) ≥ Λ |J|_z`. -/
 theorem mul_idealNorm_le_criticalRadius {Λ : ℝ} (hΛ : 0 < Λ) {J : A.X.IdealSheafData}
@@ -174,8 +175,8 @@ theorem isChainExtension_iff {Λ : ℝ} (hΛ : 0 < Λ) {z : A.Link}
   exact and_iff_right hC1
 
 variable (A θ) in
-/-- The frame `A` with the flow `θ` of radius `ρ` appended to its chain, when `θ` has a character (C1) and satisfies (C3) for `ρ` at every point of the link. -/
-noncomputable def snocFlow (ρ : ℝ) (hρ : 0 < ρ)
+/-- The frame `A` with the flow `θ` of radius `ρ` appended to its chain, when `θ` is a Hasse-Schmidt map (constant term the identity), has a character (C1) and satisfies (C3) for `ρ` at every point of the link. -/
+noncomputable def snocFlow (ρ : ℝ) (hρ : 0 < ρ) (hθ : ∀ g, constantCoeff (θ g) = g)
     (hC1 : ∃ χ : Fin A.rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ A.weight ℓ →
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC3 : ∀ z, FlowBounded θ ρ A.boundary z) : LinkFrame.{u} k :=
@@ -184,34 +185,63 @@ noncomputable def snocFlow (ρ : ℝ) (hρ : 0 < ρ)
     flow := Fin.snoc (α := fun _ => _) A.flow θ
     radius := Fin.snoc (α := fun _ => ℝ) A.radius ρ
     radius_pos := Fin.lastCases (by simpa using hρ) fun i => by simpa using A.radius_pos i
-    constantCoeff_flow := Fin.lastCases (fun g => by simp) fun i g => by
+    constantCoeff_flow := Fin.lastCases (fun g => by simpa using hθ g) fun i g => by
       simpa using A.constantCoeff_flow i g
     flow_weight := Fin.lastCases (by simpa using hC1) fun i => by simpa using A.flow_weight i
     flow_boundary := Fin.lastCases (fun z g hg m hm => by simpa using hC3 z g hg m hm)
       fun i => by simpa using A.flow_boundary i }
 
+section Snoc
+
+variable {ρ : ℝ} {hρ : 0 < ρ} {hθ : ∀ g, constantCoeff (θ g) = g}
+  {hC1 : ∃ χ : Fin A.rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ A.weight ℓ →
+    coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ)}
+  {hC3 : ∀ z, FlowBounded θ ρ A.boundary z}
+
+theorem snocFlow_flow_castSucc (i : Fin A.chainLength) :
+    (A.snocFlow θ ρ hρ hθ hC1 hC3).flow i.castSucc = A.flow i :=
+  Fin.snoc_castSucc (α := fun _ => _) _ _ _
+
+theorem snocFlow_radius_castSucc (i : Fin A.chainLength) :
+    (A.snocFlow θ ρ hρ hθ hC1 hC3).radius i.castSucc = A.radius i :=
+  Fin.snoc_castSucc (α := fun _ => ℝ) _ _ _
+
+theorem snocFlow_flow_last : (A.snocFlow θ ρ hρ hθ hC1 hC3).flow (Fin.last _) = θ :=
+  Fin.snoc_last (α := fun _ => _) _ _
+
+theorem snocFlow_radius_last : (A.snocFlow θ ρ hρ hθ hC1 hC3).radius (Fin.last _) = ρ :=
+  Fin.snoc_last (α := fun _ => ℝ) _ _
+
+end Snoc
+
 /-- After Definition 11.4.3: a stable ideal for the longer chain is a stable ideal of `A` with `N_{J,z}(ρ) = |J|_z` at every point of the link. -/
-theorem isStable_snocFlow_iff {ρ : ℝ} (hρ : 0 < ρ)
+theorem isStable_snocFlow_iff {ρ : ℝ} (hρ : 0 < ρ) (hθ : ∀ g, constantCoeff (θ g) = g)
     (hC1 : ∃ χ : Fin A.rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ A.weight ℓ →
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC3 : ∀ z, FlowBounded θ ρ A.boundary z) {J : A.X.IdealSheafData} :
-    (A.snocFlow θ ρ hρ hC1 hC3).IsStable J ↔ A.IsStable J ∧ ∀ z, FlowBounded θ ρ J z := by
+    (A.snocFlow θ ρ hρ hθ hC1 hC3).IsStable J ↔ A.IsStable J ∧ ∀ z, FlowBounded θ ρ J z := by
   refine ⟨fun h => ⟨⟨h.1, h.2.1, fun i z f hf m hm => ?_⟩, fun z f hf m hm => ?_⟩,
     fun h => ⟨h.1.1, h.1.2.1, Fin.lastCases (fun z f hf m hm => ?_) fun i z f hf m hm => ?_⟩⟩
-  · simpa [snocFlow] using h.2.2 i.castSucc z f hf m hm
-  · simpa [snocFlow] using h.2.2 (Fin.last _) z f hf m hm
-  · simpa [snocFlow] using h.2 z f hf m hm
-  · simpa [snocFlow] using h.1.2.2 i z f hf m hm
+  · have := h.2.2 i.castSucc z f hf m hm
+    rw [snocFlow_flow_castSucc, snocFlow_radius_castSucc] at this
+    exact this
+  · have := h.2.2 (Fin.last _) z f hf m hm
+    rw [snocFlow_flow_last, snocFlow_radius_last] at this
+    exact this
+  · rw [snocFlow_flow_last, snocFlow_radius_last]
+    exact h.2 z f hf m hm
+  · rw [snocFlow_flow_castSucc, snocFlow_radius_castSucc]
+    exact h.1.2.2 i z f hf m hm
 
 /-- After Definition 11.4.3: if `(θ, Λ)` satisfies (C2) at every point of the link and `0 < ρ ≤ Λ`, then a stable ideal `J` of `A` is stable for the chain with `(θ, ρ)` appended if and only if `ρ ≤ ρ_J(z)` for every `z`. -/
 theorem isStable_snocFlow_iff_le_criticalRadius {Λ : ℝ} (hΛ : 0 < Λ) {ρ : ℝ} (hρ : 0 < ρ)
-    (hρΛ : ρ ≤ Λ)
+    (hρΛ : ρ ≤ Λ) (hθ : ∀ g, constantCoeff (θ g) = g)
     (hC1 : ∃ χ : Fin A.rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ A.weight ℓ →
       coeff m (θ g) ∈ A.weight (ℓ + (m : ℤ) • χ))
     (hC2 : ∀ (z : A.Link) (g : A.X.presheaf.stalk z.centre) (m : ℕ),
       z.NormLE (coeff m (θ (algebraMap _ _ g))) (1 / Λ ^ m))
     (hC3 : ∀ z, FlowBounded θ ρ A.boundary z) {J : A.X.IdealSheafData} (hJ : A.IsStable J) :
-    (A.snocFlow θ ρ hρ hC1 hC3).IsStable J ↔ ∀ z, ρ ≤ criticalRadius θ Λ J z := by
+    (A.snocFlow θ ρ hρ hθ hC1 hC3).IsStable J ↔ ∀ z, ρ ≤ criticalRadius θ Λ J z := by
   rw [isStable_snocFlow_iff, and_iff_right hJ]
   exact forall_congr' fun z => flowBounded_iff_le_criticalRadius
     (mul_pos hΛ (idealNorm_pos hJ z)) (mul_le_of_le_one_right hΛ.le (z.idealNorm_le_one J))
