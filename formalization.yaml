@@ -59498,6 +59498,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the module of Kähler differentials of the ring of a regular local chart over k is free.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coordIn
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the coordinate z_m of a regular local chart of L, as an element of L.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.normalizerIn
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the normalizer nu_m of a regular local chart of L (x_m for a monomial coordinate, 1 otherwise), as an element of L.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coe_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the coordinate z_m in L has underlying element z_m.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coe_normalizerIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the normalizer nu_m in L has underlying element nu_m.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.ofAmbient_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: ofAmbient L sends the coordinate z_m to coordIn.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.ofAmbient_normalizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: ofAmbient L sends the normalizer nu_m to normalizerIn.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.normalizer_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the normalizers of a regular local chart lie in its ring.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.normalizerIn_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the normalizers of a regular local chart are non-zero.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.isSeparable_adjoin_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: L is separable over k(z), in the form used by the partial derivatives.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.partialCoord
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the partial derivative along the coordinate z_j of a regular local chart, a k-derivation of L (Lemma 17.1.2).'
+    - name: Singularity.Monomialization.IsRegularLocalChart.partialCoord_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the partial derivative along z_j sends z_i to delta_ij.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the log-dual derivation d_j = nu_j times the partial derivative along z_j.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j(f) = nu_j times the partial derivative of f along z_j.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j(z_i) = delta_ij nu_i.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.derivation_eq_zero_of_map_coordIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: a k-derivation of L into an L-vector space that vanishes on the coordinates of a regular local chart is zero.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.eq_logDual
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j is the only k-derivation of L with d_j(z_i) = delta_ij nu_i.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.derivation_eq_sum_logDual
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: every k-derivation of L into an L-vector space is the sum over j of nu_j inverse times its value at z_j times d_j.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the log-dual derivations map the ring R of the chart into R, since Omega_{R/k} is free on dz.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coordIn_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the monomial coordinate x_i in L has underlying element x_i.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.logDual_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j(x^a) = a_j x^a for a monomial coordinate, and 0 for the other coordinates.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_logDual_monomial_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: d_j(x^a R) is contained in x^a R.'
     - name: Singularity.Monomialization.IsRegularLocalChart.prime_z
       kind: theorem
       status: proved
