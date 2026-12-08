@@ -3151,6 +3151,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(1), the first part of Worked example 20.4.6: for the corank one point y of Example 18.3.9 and x = t, the chart (k[x, y]_(x, y); x; y; ) is a monomial chart of L = k(x, y), with r = 1, c = 1 and s = 0.'
+    - name: Singularity.Charts.ResidueTorus.isMonomialChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Steps 1 and 2: for x = t, y = omega t^(1/2) with omega in kappa transcendental over k, and w = y^2 / x, the chart (k[y, w]_(y); y; ; w) is a monomial chart of K = k(x, y), with r = 1, c = 0 and s = 1. Abhyankar''s inequality gives rr(K) = s(K) = 1 and trdeg_k K = 2.'
+    - name: Singularity.Charts.ResidueTorus.hasMonomialDenominators_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 3: the chart (k[y, w]_(y); y; ; w) has monomial denominators over A = k[x, y], with denominator b = x^N h = (h / w^N) y^(2N) for f = g / h.'
+    - name: Singularity.Charts.ResidueTorus.isAdapted_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 3: x = w^(-1) y^2 is an adapted monomial of the chart (k[y, w]_(y); y; ; w).'
+    - name: Singularity.Charts.ResidueTorus.isStableAt_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.2, Step 4: an isometric torus flow g for y over k(x) that fixes a, with g(y) = y (1 + a_l) and |1 + a_l| = 1, maps w to w (1 + a_l)^2 and is stable at the chart (k[y, w]_(y); y; ; w), by Lemma 21.1.7(d) with D = k[y, w].'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
