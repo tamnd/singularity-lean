@@ -16,6 +16,7 @@ import Singularity.Control.Refinement
 import Singularity.Control.PowerSeriesAdic
 import Singularity.Control.Step
 import Singularity.Control.StepConstruction
+import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.ModelLifting
 import Singularity.Control.RefinementMap
 import Singularity.Control.TaylorSheaf
@@ -52,6 +53,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.mapEquiv`, `taylorCoeffIdeal_mapEquiv`: log charts, log Taylor maps and Taylor coefficient ideals are transported along isomorphisms of local rings.
 * `exists_eq_span_singleton_of_mul_eq_span_singleton`: fact (b) of the proof of Proposition 6.1.6 in a local ring.
 * `exists_isStepAt`: the step exists and has the property `IsStepAt` at every point of the link (Proposition 9.3.5(1), (2)), from Propositions 6.2.5(1) and (2) (`IsNormalizedBlowup.universalProperty`) and the named hypotheses `NormalizedBlowupComposition` and `TaylorIdealSheaf` for Propositions 6.2.10(1) and 9.3.5(1). The remark after Definition 6.2.2 is proved (`IsNormalizedBlowup.isIso_restrict_supportCompl`).
+* `normalizedBlowupComposition`: Proposition 6.2.10(1), the named hypothesis `NormalizedBlowupComposition`, for an integral normal Noetherian scheme locally of finite type over a field, from Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`).
 * `exists_stalkIdeal_eq`: ideals of the local rings that come locally from ideals of sections on affine opens are the stalks of an ideal sheaf on a Noetherian scheme, the gluing step in the proof of Proposition 9.3.5(1).
 * `TaylorData.exists_isPBasis_away`: a `p`-basis of Taylor data at a prime of a Noetherian ring with `F_*R` finite is a `p`-basis on a basic open neighbourhood, the spreading step in the proof of Proposition 9.3.5(1).
 * `taylorIdealSheaf_of_taylorIdealOnLocus`, `exists_isStepAt_of_taylorIdealOnLocus`: the extension of the Taylor ideal from the log regular locus in the proof of Proposition 9.3.5(2), so that the step needs Proposition 9.3.5(1) only in the form of the book, `TaylorIdealOnLocus`.
