@@ -4631,6 +4631,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.11(1) of Volume 10: if R is Noetherian, R to A is injective and g in R is a nonzerodivisor of A with gA in R, then Spec A to Spec R is the blowup along gA. The chart R[a/g] of the blowup is A and covers the blowup.'
+    - name: Singularity.IsNormalizedBlowup.of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(4) of Volume 10, the comparison step: two ideal sheaves with nowhere dense supports and the same inverse image on the normalized blowup along J have the same normalized blowups, by Corollary 6.2.7.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and locally of finite type over a field: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
