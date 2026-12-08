@@ -103,7 +103,9 @@ namespace Singularity.Monomialization
 
 open Charts
 
-variable {k : Type*} [Field k] {κ : Type*} [Field κ] [Algebra k κ]
+universe u
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 /-- Proposition 14.1.1(a), the completeness: if `κ` satisfies the hypotheses of Proposition 14.1.1, then every Cauchy sequence in the big field `Ω = κ((t^ℝ))` for `|·|` has a limit. This is Theorem 5.1.5(b), which needs no hypothesis on `κ`. -/
 theorem IsBigFieldConstants.exists_limit_absVal (_ : IsBigFieldConstants k κ)
