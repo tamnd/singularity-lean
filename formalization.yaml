@@ -2231,10 +2231,46 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.1: a Gauss tuple of positive radii over F is algebraically independent over F.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_adjoinTuple_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(b), Step 3, and Theorem 5.3.7, Step 1: an embedding sigma of a subfield F of the model with |P^sigma(a prime)| = |P(a)| for every polynomial P over F, a algebraically independent over F, extends to an isometric embedding of F(a) sending a to a prime.'
     - name: Singularity.Charts.exists_isIsometricEmbedding_adjoinTuple
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Steps 2 and 3, and Proposition 20.2.4(c): an embedding sigma of a subfield F of the model, which need not fix k, with |P^sigma(a prime)| equal to the Gauss norm of P for every polynomial P over F, extends to an isometric embedding of F(a) sending a to a prime, for a Gauss tuple a of positive radii over F.'
+    - name: Singularity.Charts.mem_limitClosure_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 3: if a subfield F of the model is closed under p-th roots, so is its closure.'
+    - name: Singularity.Charts.not_isOpenDiscWitness_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 5, and Example 5.3.8: over a subfield closed under p-th roots, with p the characteristic exponent of k, there is no open disc witness, by the Frobenius barycentre of Theorem 5.3.6(b).'
+    - name: Singularity.Charts.isConjRoot_of_isConjRoot_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 4: if A is algebraically closed in the model, two elements conjugate over A meet D are conjugate over D.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_adjoinOne_of_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 4: a conjugate of alpha over a henselian subfield D containing H gives an isometric embedding of H(alpha) fixing H with alpha sent to the conjugate.'
+    - name: Singularity.Charts.distance_algebraicClosure_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 1, under the named inputs KaplanskyUniqueness and ConjugationTheorem of (I1): if every isometric automorphism fixing M moves tau by at most r, then dist(tau, algebraic closure of M) <= r.'
+    - name: Singularity.Charts.distance_perfectClosure_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), under the named inputs KaplanskyUniqueness and ConjugationTheorem of (I1), for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and > #k, and trdeg_k M <= aleph_0: if every isometric automorphism of the model fixing M moves tau by at most r, then dist(tau, M^perf) <= r. Any r >= 0 is allowed.'
+    - name: Singularity.Charts.absVal_sub_le_distance_perfectClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), the converse inequality: an isometric automorphism fixing M moves tau by at most dist(tau, M^perf).'
+    - name: Singularity.Charts.isLUB_distance_perfectClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), under the named inputs of (I1): dist(tau, M^perf) is the supremum of |g(tau) - tau| over the isometric automorphisms g fixing M.'
     - name: Singularity.Charts.cardinalMk_eq_of_isTranscendenceBasis
       kind: lemma
       status: proved
