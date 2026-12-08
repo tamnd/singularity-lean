@@ -12,9 +12,8 @@ This file proves Lemma 10.3.5 of Volume 10 of the handbook: the gluing hypothesi
 ## Main results
 
 * `PatchingSystem.GluingProperty`: the gluing hypothesis P1 on its own, and `PatchingSystem.Hypotheses.gluingProperty`.
-* `PatchingSystem.glue_interior_of`: (a) from P1 alone.
-* `PatchingSystem.glue_interior`: (a), two models that see a PL function `ψ` on a neighbourhood of `K ∩ {ψ ≤ c}`, resp. of `K ∩ {ψ ≥ b}`, and match on a neighbourhood of the band, glue to one model.
-* `PatchingSystem.glue_collar`: (b), gluing along a level of a universally seen PL function over a compact set.
+* `PatchingSystem.glue_interior_of`: (a) from P1 alone, two models that see a PL function `ψ` on a neighbourhood of `K ∩ {ψ ≤ c}`, resp. of `K ∩ {ψ ≥ b}`, and match on a neighbourhood of the band, glue to one model.
+* `PatchingSystem.glue_collar`: (b) from P1 alone, gluing along a level of a universally seen PL function over a compact set.
 -/
 
 universe u v
@@ -114,18 +113,8 @@ theorem glue_interior_of (hglue : G.GluingProperty) {K : Set (G.L S)} (ψ : G.PL
         hst ⟨hz.1, hz.2, by linarith [not_lt.mp h]⟩
       exact mem_interior_mt_trans h1 h2
 
-/-- Lemma 10.3.5(a), gluing with interiors. -/
-theorem glue_interior (hG : G.Hypotheses D) {K : Set (G.L S)} (ψ : G.PLFun S) {b c : ℝ}
-    (hbc : b < c) {s t : G.M S}
-    (hs : K ∩ {z | ψ.eval z ≤ c} ⊆ interior (G.VisPL s ψ))
-    (ht : K ∩ {z | b ≤ ψ.eval z} ⊆ interior (G.VisPL t ψ))
-    (hst : K ∩ {z | b ≤ ψ.eval z ∧ ψ.eval z ≤ c} ⊆ interior (G.Mt s t)) :
-    ∃ r : G.M S, K ∩ {z | ψ.eval z ≤ c} ⊆ interior (G.Mt r s) ∧
-      K ∩ {z | b ≤ ψ.eval z} ⊆ interior (G.Mt r t) :=
-  glue_interior_of hG.gluingProperty ψ hbc hs ht hst
-
-/-- Lemma 10.3.5(b), gluing along a level of a universally seen PL function over a compact set. -/
-theorem glue_collar (hG : G.Hypotheses D) {C : Set (G.L S)} (hC : IsCompact C)
+/-- Lemma 10.3.5(b) from P1 alone, gluing along a level of a universally seen PL function over a compact set. -/
+theorem glue_collar (hglue : G.GluingProperty) {C : Set (G.L S)} (hC : IsCompact C)
     {θ : G.PLFun S} (hθ : θ.IsUnivSeen) {f f₀ : ℝ} (hf : f < f₀) {s t : G.M S}
     (hs : C ∩ {z | θ.eval z ≤ f₀} ⊆ interior (G.Val s))
     (ht : C ∩ {z | f ≤ θ.eval z} ⊆ interior (G.Val t))
@@ -142,7 +131,7 @@ theorem glue_collar (hG : G.Hypotheses D) {C : Set (G.L S)} (hC : IsCompact C)
   have hfc : f < c := lt_min (by linarith) hf
   have hcf₀ : c ≤ f₀ := min_le_right _ _
   have hcd : c ≤ f + d / 2 := min_le_left _ _
-  obtain ⟨r, hr1, hr2⟩ := glue_interior hG (K := C) θ hfc (s := s) (t := t)
+  obtain ⟨r, hr1, hr2⟩ := glue_interior_of hglue (K := C) θ hfc (s := s) (t := t)
     (fun z hz => hθ.interior_val_subset s (hs ⟨hz.1, le_trans hz.2 hcf₀⟩))
     (fun z hz => hθ.interior_val_subset t (ht hz))
     (fun z hz => hdN ⟨⟨hz.1, hz.2.1⟩, by

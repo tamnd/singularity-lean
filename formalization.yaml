@@ -62065,14 +62065,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.4 of the handbook, the collar of a box: a universally seen PL function that is at most 0 on the boundary of the box, whose small sublevel sets lie in a given neighbourhood of the boundary and whose superlevel sets are smaller boxes. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Patching.PatchingSystem.glue_interior
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(a) of the handbook, gluing two models with interiors. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.glue_collar
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(b) of the handbook, gluing along a level of a universally seen PL function over a compact set. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(b) of the handbook, gluing along a level of a universally seen PL function over a compact set, from P1 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.isOpen_sliceSet_subset
       kind: theorem
       status: proved
@@ -62144,7 +62140,7 @@ status:
     - name: Singularity.Patching.PatchingSystem.familyPrincipalization_finset
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, P7 for a family indexed by a finite set instead of Fin n, used in the proof of Proposition 10.4.3 of the handbook. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, P7 on L_[i] alone for a family indexed by a finite set instead of Fin n, used in the proof of Proposition 10.4.3 of the handbook. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.exists_bump_of_subset
       kind: theorem
       status: proved
@@ -62152,19 +62148,19 @@ status:
     - name: Singularity.Patching.PatchingSystem.exists_local_fill
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 1: near one level fibre, a cutoff along a collar, P7 and Pt(i, k) give a model that is valid over the box and matches the given model on its boundary. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 1: near one level fibre, a cutoff along a collar, P1, P7 on L_[i+1] and Pt(i, k) give a model that is valid over the box and matches the given model on its boundary. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.exists_join
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 4: the local models are joined one bump at a time by Hyp(i + 1, k) and Lemma 10.3.5(a). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook, Step 4: the local models are joined one bump at a time by Hyp(i + 1, k) and Lemma 10.3.5(a), from P1 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.sphereFilling_of_pointFilling
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: under P1 and P7, Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook (map node SG0V10100M): for a patching system that satisfies P1 (GluingProperty) and P7 on L_[i+1] (FamilyPrincipalizationAt), with no other hypothesis, Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.sphereFillingOfPointFilling
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: the statement SphereFillingOfPointFilling holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook (map node SG0V10100M): the statement SphereFillingOfPointFilling holds, from P1, and P7 on L_[i+1], alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.SphereFilling
       kind: definition
       status: proved
@@ -62181,6 +62177,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 10.4.1 of the handbook, the statement Glob(k).'
+    - name: Singularity.Patching.PatchingSystem.FamilyPrincipalizationAt
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: the family principalization hypothesis P7 of Definition 10.1.9 on L_[i] on its own.'
     - name: Singularity.Patching.HypersurfaceJoinOfSphereFilling
       kind: statement
       status: proved
@@ -62188,7 +62188,7 @@ status:
     - name: Singularity.Patching.SphereFillingOfPointFilling
       kind: statement
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook: Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.sphereFillingOfPointFilling.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.3 of the handbook (map node SG0V10100M): for a patching system that satisfies P1, and P7 on L_[i+1], Pt(i, k) and Hyp(i + 1, k) imply Sph(i, k). This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.sphereFillingOfPointFilling.'
     - name: Singularity.Patching.PointFillingHolds
       kind: statement
       status: proved
