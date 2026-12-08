@@ -5225,7 +5225,11 @@ status:
     - name: Singularity.trivialFrame_isIso
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, the isomorphism claims and part (3): nu is an isomorphism over X minus B, rho over the normalization minus V(pi), nu after rho over X minus B, the inverse images of X minus B are the complements of the supports of the inverse images of B, and X minus B is regular. The projectivity of rho is not formalized, since Mathlib has no projective morphisms; rho is proper (IsNormalizedBlowup.isProper).'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, the isomorphism claims and part (3): nu is an isomorphism over X minus B, rho over the normalization minus V(pi), nu after rho over X minus B, the inverse images of X minus B are the complements of the supports of the inverse images of B, and X minus B is regular. rho is proper (IsNormalizedBlowup.isProper), and locally projective under the named hypothesis FiniteCompProjOver (trivialFrame_isLocallyProjective).'
+    - name: Singularity.trivialFrame_isLocallyProjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(2), the projectivity of rho: the normalized blowup rho of the normalization along B is locally projective (Proj of a finitely generated algebra generated in degree 1 over every affine open set), under the named hypothesis FiniteCompProjOver (EGA II 6.1.11 and 5.5.5(ii)), which is not proved.'
     - name: Singularity.IsGeneratedByBoundarySections
       kind: definition
       status: proved
@@ -66400,6 +66404,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 6.1.4(1) of the handbook: the identity of a locally Noetherian scheme is locally projective, as the blowup along the unit ideal sheaf.'
+    - name: Singularity.FiniteCompProjOver
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: a finite morphism followed by a morphism that is Proj over an affine base is Proj over that base (EGA II 6.1.11 and 5.5.5(ii), Stacks 0B3I and 0C4P). Classically true; its proof needs the relative Proj of a coherent graded algebra, which Mathlib lacks. Step 3 of the proof of Proposition 8.2.2 uses it.'
+    - name: Singularity.IsNormalizedBlowup.isLocallyProjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(2): a normalized blowup of a locally Noetherian scheme is locally projective, under the named hypothesis FiniteCompProjOver.'
     - name: Singularity.isHomogeneous_weierstrassPolynomial
       kind: theorem
       status: proved
