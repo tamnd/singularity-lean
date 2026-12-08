@@ -58586,3 +58586,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) of the handbook, the values: for a finitely generated subfield K of the big field of corank 0 with r = rr(K), there are x_1, ..., x_r in K whose orders form a basis over Z of the value group of K. The book quotes Theorem 4.3.2; here it is proved directly from Abhyankar inequality in the big field.'
+    - name: Singularity.Algebra.EtalePair.instEtale
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: for f, g in R[X] with f'' p_1 + f p_2 = g^n, the algebra R[X][1/g]/(f) is étale over R, with no monic condition on f. It replaces the local flatness criterion [Mat, Theorem 22.5] of the book.'
+    - name: Singularity.Algebra.EtalePair.flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: the algebra R[X][1/g]/(f) of an étale pair is flat over R.'
+    - name: Singularity.Algebra.EtalePair.exists_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 13.3.4 of the handbook: each element of R[X][1/g]/(f) is p(X) / g(X)^n.'
