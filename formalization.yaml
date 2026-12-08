@@ -7087,6 +7087,38 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. This is a definition of a proposition, without the star subdivision of the cells. The package does not prove it.'
+    - name: Singularity.BethPoint.idealNorm_le_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, the converse, from Proposition 7.1.6(3): if I is integral over J at the centre of w, then |I|_w is at most |J|_w.'
+    - name: Singularity.BethPoint.idealNorm_eq_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, the converse: ideal sheaves with the same integral closure at the centre of w have the same norm at w.'
+    - name: Singularity.BethPoint.ofValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.1.4, as used in Proposition 7.6.6: the point of X beth centred at x of a discrete valuation of the function field that dominates the local ring at x, with seminorm 2^(log v).'
+    - name: Singularity.BethPoint.exists_valuation_le_of_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, the main step: if |I| = |J| on the link and v is a discrete valuation dominating the local ring at a point x of V(pi), then every element of I_x has value at most that of some element of J_x.'
+    - name: Singularity.IsPair.exists_valuation_le_of_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6: for a pair and V(J) contained in V(pi), if |I| = |J| on the link, then every element of I_x has value at most that of some element of J_x for each discrete valuation dominating the local ring at x.'
+    - name: Singularity.IsPair.interior_support_eq_empty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 7.3.1: for a pair (X, pi), an ideal sheaf J with V(J) contained in V(pi) has support with empty interior.'
+    - name: Singularity.IsPair.isIntegralOverIdeal_of_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then I and J have the same integral closure.'
+    - name: Singularity.IsPair.exists_iso_of_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.6, from the cited result A.1.16: for a pair with X integral and V(I), V(J) contained in V(pi), if |I| = |J| on the link, then the normalized blowups along I and J are isomorphic over X.'
     - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
       kind: theorem
       status: proved
