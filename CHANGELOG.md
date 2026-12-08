@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.48 - 2026-12-09
+
+This release proves Theorem 4.1.5, Proposition 20.2.2(c), Proposition 6.2.11(1) for any ring, the transcendence degree of the exchanged field, that the patching system of a frame is a frame system, and adds the critical radius and the cited genus one inputs of Section 23.3.
+
+### Added
+- Proposition 20.2.2(c): isometric embeddings of fields of countable transcendence degree into the model (`Charts.exists_algHom_absVal_eq`, with the general `Charts.nonempty_algHom_of_trdeg_le`) (#2147).
+- Theorem 4.1.5, Chevalley's extension theorem in the form of the book (#2148).
+- Definition 16.6.2: the exchanged field has transcendence degree d (`trdeg_insideExchangedField`) (#2149).
+- The patching system of a frame is a frame system (`frameSystemOf`, `Frames/FrameSystemExists.lean`) (#2150).
+- Section 23.3: the genus as dim H^0(Omega^1), the point at infinity of a Weierstrass curve, and the cited inputs A.6.8(a) to (c) and A.6.9(c) to (f) (`AllFields/GenusOne.lean`) (#2151).
+- Proposition 6.2.11(1) for any ring R, in isomorphism form (`exists_iso_blowupScheme_subalgebra`); the `IsBlowup` forms keep R Noetherian and are derived from it (#2152).
+- Definition 11.4.3, the critical radius (`Frames/CriticalRadius.lean`) (#2153).
+
 ## 0.11.47 - 2026-12-09
 
 This release completes Sections 4.3 to 4.7 with Theorem 4.6.4(c), proves Theorem 5.3.7 from the inputs of (I1), Proposition 19.2.9, part P4 of Proposition 11.4.1 and the value equality of Proposition 9.3.3.
