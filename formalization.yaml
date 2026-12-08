@@ -1587,6 +1587,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(5): for k F-finite, the translation along the Hahn series point y is an approximate additive flow of radius the absolute value of x, polynomial on the p-basis B_k together with x and y.'
+    - name: Singularity.CorankOne.map_mem_of_ratFunc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a ring map out of F(X) lands in a subfield if it maps F and X into it.'
+    - name: Singularity.CorankOne.hahnSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the subring of series of the Hahn field with exponents in a subgroup G and coefficients in k.'
+    - name: Singularity.CorankOne.single_mem_hahnSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a monomial with exponent in G and coefficient in k lies in the subring of series with exponents in G and coefficients in k.'
+    - name: Singularity.CorankOne.order_mem_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: a nonzero quotient of series with exponents in G and coefficients in k has order in G and leading coefficient in k.'
+    - name: Singularity.CorankOne.embed_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the embedding of k(x) in the Hahn field sends a constant of k to the constant series.'
+    - name: Singularity.CorankOne.valueGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the group G, the sum of the groups (1/l_m)Z.'
+    - name: Singularity.CorankOne.one_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the value 1 of x lies in G.'
+    - name: Singularity.CorankOne.expo_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: each exponent q_m = 1 - 1/l_m lies in G.'
+    - name: Singularity.CorankOne.tail_mem_hahnSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the point y has exponents in G and coefficients in k.'
+    - name: Singularity.CorankOne.ev_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the image of K = k(x)(y) in the Hahn field lies in the fraction field of the series with exponents in G and coefficients in k.'
+    - name: Singularity.CorankOne.order_ev_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the value group of the corank one point lies in G.'
+    - name: Singularity.CorankOne.leadingCoeff_ev_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: every nonzero element of K = k(x)(y) has leading coefficient in k, so the residue field of the corank one point lies in k.'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
