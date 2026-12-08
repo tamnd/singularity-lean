@@ -24,6 +24,8 @@ The proof follows Step 1 of the book. The orders of the `x_i` are linearly indep
 * `exists_ker_adjOrder`: Proposition 13.2.3(a), the kernel of `adjOrder C U` is `ℤν` with `ν_0 > 0`.
 * `absVal_adjMonomial_eq_one_iff`: `|(U, x)^a| = 1` exactly when `a` lies in the kernel of `adjOrder C U`.
 * `isAlgebraic_residue_adjMonomial`: Proposition 13.2.3(b), the residue of `ζ = (U, x)^ν` is algebraic over `k(W̄) ⊆ κ(R_C)`.
+* `exists_adjBasis`: Step 3 of the proof of Proposition 13.2.3(c), a basis `ν, b_1, …, b_r` of `ℤ × ℤ^r` with `|(U, x)^{b_j}| < 1` in which a given finite set of positive exponents has coordinates at least `1` along the `b_j`, from the lattice statement `exists_basis_option_one_le_repr`.
+* `adjMonomial_basis`: `(U, x)^a` factors along any basis of `ℤ × ℤ^r`.
 -/
 
 open NNReal Cardinal
