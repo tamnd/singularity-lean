@@ -8,7 +8,7 @@ import Singularity.Monomialization.PBasis.Taylor
 /-!
 # `p`-bases and differentials
 
-This file proves Theorem 3.3.4(a) of Volume 10 of the handbook for a field with a finite `p`-basis. Let `K` be a field of characteristic `p` with a finite `p`-basis `B` (Definition 3.2.1). The absolute differentials are `Ω_K = Ω[K⁄ℤ]`, the differentials over the prime field, and the absolute derivations into a `K`-vector space `M` are `Derivation ℤ K M`.
+This file proves Theorem 3.3.4(a) and (b) of Volume 10 of the handbook for a field with a finite `p`-basis. Let `K` be a field of characteristic `p` with a finite `p`-basis `B` (Definition 3.2.1). The absolute differentials are `Ω_K = Ω[K⁄ℤ]`, the differentials over the prime field, and the absolute derivations into a `K`-vector space `M` are `Derivation ℤ K M`.
 
 ## Main results
 
@@ -16,6 +16,8 @@ This file proves Theorem 3.3.4(a) of Volume 10 of the handbook for a field with 
 * `Singularity.IsPBasis.derivationEquiv`: `D ↦ (D b)_b` is an isomorphism `Der(K, M) ≅ M^B` of `K`-vector spaces.
 * `Singularity.IsPBasis.existsUnique_derivation`: for every family `(c_b)_{b ∈ B}` in `M` there is a unique derivation `D : K → M` with `D b = c_b`.
 * `Singularity.IsPBasis.finrank_kaehlerDifferential` and `Singularity.IsPBasis.pDegree_eq_finrank_kaehlerDifferential`: `dim_K Ω_K = |B| = pdeg K`.
+* `Singularity.isPIndependent_iff_linearIndependent_kaehlerD`: a finite set `S` is `p`-independent if and only if the `ds`, `s ∈ S`, are linearly independent in `Ω_K` (part (b)). The direction from independent differentials is `Singularity.isPIndependent_of_linearIndependent_kaehlerD` and needs no `p`-basis.
+* `Singularity.isPBasis_iff_kaehlerD`: `S` is a `p`-basis if and only if the `ds` are a basis of `Ω_K` (part (b)).
 
 ## The proof
 
@@ -23,7 +25,7 @@ A finite `p`-basis of the field `K` is a `p`-basis of the ring `K` (`Singularity
 
 ## What is not here
 
-Infinite `p`-bases, and parts (b) and (c) of Theorem 3.3.4.
+Infinite `p`-bases, infinite sets `S` in part (b), and part (c) of Theorem 3.3.4.
 -/
 
 open Module Singularity.Algebra
@@ -76,5 +78,101 @@ theorem IsPBasis.finrank_kaehlerDifferential (hB : IsPBasis (⊥ : Subfield K) p
 theorem IsPBasis.pDegree_eq_finrank_kaehlerDifferential (hB : IsPBasis (⊥ : Subfield K) p B) :
     pDegree K p = finrank K Ω[K⁄ℤ] := by
   rw [IsPBasis.pDegree_eq hB, IsPBasis.finrank_kaehlerDifferential hB]
+
+/-- If `x` lies in `K^p(T)`, then `dx` lies in the `K`-span of the `dt`, `t ∈ T` (Theorem 3.3.4(b) of Volume 10 of the handbook, proof). The elements whose differential lies in this span form a subfield of `K`, by the Leibniz rule and `d(x⁻¹) = -x⁻² dx`. It contains `K^p`, since `d(a^p) = 0`, and it contains `T`. -/
+theorem kaehlerD_mem_span_of_mem_adjoin {T : Set K} {x : K}
+    (hx : x ∈ IntermediateField.adjoin (pSubring (K := K) (⊥ : Subfield K) p) T) :
+    KaehlerDifferential.D ℤ K x ∈ Submodule.span K (KaehlerDifferential.D ℤ K '' T) := by
+  set N := Submodule.span K (KaehlerDifferential.D ℤ K '' T)
+  let F : Subfield K :=
+    { carrier := {x | KaehlerDifferential.D ℤ K x ∈ N}
+      mul_mem' := fun {a b} ha hb => by
+        simp only [Set.mem_setOf_eq, Derivation.leibniz]
+        exact add_mem (N.smul_mem a hb) (N.smul_mem b ha)
+      one_mem' := by simp
+      add_mem' := fun {a b} ha hb => by
+        simp only [Set.mem_setOf_eq, map_add]
+        exact add_mem ha hb
+      zero_mem' := by simp
+      neg_mem' := fun {a} ha => by
+        simp only [Set.mem_setOf_eq, map_neg]
+        exact neg_mem ha
+      inv_mem' := fun a ha => by
+        simp only [Set.mem_setOf_eq, Derivation.leibniz_inv]
+        exact N.smul_mem _ ha }
+  have hle :
+      (IntermediateField.adjoin (pSubring (K := K) (⊥ : Subfield K) p) T).toSubfield ≤ F := by
+    rw [IntermediateField.adjoin_toSubfield]
+    refine Subfield.closure_le.mpr
+      (Set.union_subset ?_ fun t ht => Submodule.subset_span ⟨t, ht, rfl⟩)
+    rintro _ ⟨y, rfl⟩
+    obtain ⟨a, ha⟩ : (y : K) ∈ (frobenius K p).range := by
+      rw [← pSubring_bot (K := K) p]
+      exact y.2
+    show KaehlerDifferential.D ℤ K (y : K) ∈ N
+    rw [← ha, frobenius_def, Derivation.map_pow_char]
+    exact zero_mem N
+  exact hle hx
+
+/-- **Independent differentials give `p`-independence** (Theorem 3.3.4(b) of Volume 10 of the handbook, first claim, one direction). If the differentials `ds`, `s ∈ S`, are linearly independent in `Ω_K`, then the finite set `S` is `p`-independent. Otherwise some `s ∈ S` lies in `K^p(S ∖ {s})`, and `ds` lies in the span of the other `ds'`. -/
+theorem isPIndependent_of_linearIndependent_kaehlerD {S : Finset K}
+    (h : LinearIndependent K fun s : S => KaehlerDifferential.D ℤ K (s : K)) :
+    IsPIndependent (⊥ : Subfield K) p S := by
+  rw [isPIndependent_iff]
+  intro s hs hmem
+  have himg : (fun t : S => KaehlerDifferential.D ℤ K (t : K)) '' {t | t ≠ ⟨s, hs⟩} =
+      KaehlerDifferential.D ℤ K '' ((S.erase s : Finset K) : Set K) := by
+    ext ω
+    constructor
+    · rintro ⟨t, ht, rfl⟩
+      exact ⟨t, Finset.mem_erase.mpr ⟨fun h => ht (Subtype.ext h), t.2⟩, rfl⟩
+    · rintro ⟨x, hx, rfl⟩
+      obtain ⟨hxs, hxS⟩ := Finset.mem_erase.mp hx
+      exact ⟨⟨x, hxS⟩, fun h => hxs (congrArg Subtype.val h), rfl⟩
+  exact h.notMem_span_image (x := ⟨s, hs⟩) (s := {t | t ≠ ⟨s, hs⟩}) (fun h => h rfl)
+    (himg ▸ kaehlerD_mem_span_of_mem_adjoin hmem)
+
+/-- **`p`-independence gives independent differentials** (Theorem 3.3.4(b) of Volume 10 of the handbook, first claim, other direction), for a field `K` with a finite `p`-basis `B`. If the finite set `S` is `p`-independent, it extends to a `p`-basis `B'` (Theorem 3.2.3(a)), and the `db`, `b ∈ B'`, are a basis of `Ω_K` by part (a). -/
+theorem IsPIndependent.linearIndependent_kaehlerD (hB : IsPBasis (⊥ : Subfield K) p B)
+    {S : Finset K} (hS : IsPIndependent (⊥ : Subfield K) p S) :
+    LinearIndependent K fun s : S => KaehlerDifferential.D ℤ K (s : K) := by
+  have : Module.Finite (pSubring (K := K) (⊥ : Subfield K) p) K :=
+    Module.Finite.of_basis (Basis.mk hB.1 hB.2)
+  obtain ⟨B', hSB', hB'⟩ := hS.exists_isPBasis_superset
+  have h : LinearIndependent K fun b : B' => KaehlerDifferential.D ℤ K (b : K) := by
+    convert (IsPBasis.kaehlerBasis hB').linearIndependent using 1
+    funext b
+    exact (IsPBasis.kaehlerBasis_apply hB' b).symm
+  exact h.comp (fun s : S => (⟨s, hSB' s.2⟩ : B')) fun a b hab =>
+    Subtype.ext (by simpa using congrArg Subtype.val hab)
+
+/-- **`p`-independence and differentials** (Theorem 3.3.4(b) of Volume 10 of the handbook, first claim), for a field `K` with a finite `p`-basis `B`. A finite set `S ⊆ K` is `p`-independent if and only if the differentials `ds`, `s ∈ S`, are linearly independent in `Ω_K`. -/
+theorem isPIndependent_iff_linearIndependent_kaehlerD (hB : IsPBasis (⊥ : Subfield K) p B)
+    (S : Finset K) :
+    IsPIndependent (⊥ : Subfield K) p S ↔
+      LinearIndependent K fun s : S => KaehlerDifferential.D ℤ K (s : K) :=
+  ⟨IsPIndependent.linearIndependent_kaehlerD hB, isPIndependent_of_linearIndependent_kaehlerD⟩
+
+/-- **`p`-bases and bases of `Ω_K`** (Theorem 3.3.4(b) of Volume 10 of the handbook, second claim), for a field `K` with a finite `p`-basis `B`. A finite set `S ⊆ K` is a `p`-basis if and only if the differentials `ds`, `s ∈ S`, are a basis of `Ω_K`, that is, linearly independent and spanning. For the converse, `S` is `p`-independent by the first claim and extends to a `p`-basis `B' ⊇ S`; then `|B'| = dim_K Ω_K = |S|` by part (a), so `S = B'`. -/
+theorem isPBasis_iff_kaehlerD (hB : IsPBasis (⊥ : Subfield K) p B) (S : Finset K) :
+    IsPBasis (⊥ : Subfield K) p S ↔
+      LinearIndependent K (fun s : S => KaehlerDifferential.D ℤ K (s : K)) ∧
+        ⊤ ≤ Submodule.span K (Set.range fun s : S => KaehlerDifferential.D ℤ K (s : K)) := by
+  constructor
+  · intro hS
+    have hfun : (fun s : S => KaehlerDifferential.D ℤ K (s : K)) = IsPBasis.kaehlerBasis hS :=
+      funext fun s => (IsPBasis.kaehlerBasis_apply hS s).symm
+    rw [hfun]
+    exact ⟨(IsPBasis.kaehlerBasis hS).linearIndependent, (IsPBasis.kaehlerBasis hS).span_eq.ge⟩
+  · rintro ⟨hli, hsp⟩
+    have hS : IsPIndependent (⊥ : Subfield K) p S :=
+      isPIndependent_of_linearIndependent_kaehlerD hli
+    have : Module.Finite (pSubring (K := K) (⊥ : Subfield K) p) K :=
+      Module.Finite.of_basis (Basis.mk hB.1 hB.2)
+    obtain ⟨B', hSB', hB'⟩ := hS.exists_isPBasis_superset
+    have hcard : B'.card = S.card := by
+      rw [← IsPBasis.finrank_kaehlerDifferential hB', finrank_eq_card_basis (Basis.mk hli hsp),
+        Fintype.card_coe]
+    rwa [Finset.eq_of_subset_of_card_le hSB' hcard.le]
 
 end Singularity
