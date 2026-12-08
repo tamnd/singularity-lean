@@ -25,6 +25,7 @@ The proofs reuse what Chapter 13 proves for regular local charts. There `ξ` is 
 * `Charts.IsRegularLocalChart.isPBasis_union_coord`: `B_k ∪ ξ` is a `p`-basis of `L` (Lemma 20.1.3(c), Lemma 20.1.8(a)).
 * `Singularity.derivation_algebraMap_eq_zero_of_isPBasis`: a derivation that vanishes on `B_k` vanishes on `k`.
 * `Charts.IsRegularLocalChart.existsUnique_derivation_dual`: the `k`-derivations of `L` dual to `ξ` exist and are unique (Lemma 20.1.3(c)).
+* `Charts.isLogJacobianMatrix_logDual`, `Charts.IsLogJacobianMatrix.eq_logDual`, `Charts.isFull_iff_logDual`: the logarithmic Jacobian of `C` with respect to a regular local chart `C'` exists in `Ω_{L/k}` and is `(n'_m ∂'_m(ξ_l) / n_l)`, so fullness is the same with differentials (Definition 8.3.4(3)) or with dual derivations (Definition 20.1.6(b)).
 * `Charts.IsRegularLocalChart.existsUnique_isCoordinateTranslation`: the coordinate translation along `ξ_l` exists and is unique (Lemma 20.1.8(b)).
 * `Singularity.HasseSchmidtMap.extendCoeffwise_eq_subst_of_isRingPBasis`: the multiplicative law of the translation `x_{i₀} ↦ x_{i₀}(1 + t)` along a member of a finite `p`-basis.
 * `Charts.IsCoordinateTranslation.isIterative`, `Charts.IsCoordinateTranslation.extendCoeffwise_eq_subst`: the group laws of Lemma 20.1.8(c).
@@ -131,7 +132,7 @@ theorem IsRegularLocalChart.isPBasis_union_coord {p : ℕ} [Fact p.Prime] [CharP
   exact isPBasis_union_of_algebraicIndependent (t := coordIn hC) (isTranscendenceBasis_coord hC).1 hB
 
 open Monomialization.IsRegularLocalChart in
-/-- **Lemma 20.1.3(c)**, the dual derivations. For a regular local chart `C` of `L` there is exactly one family of `k`-derivations `∂_l` of `L` with `∂_l(ξ_m) = 1` for `l = m` and `0` otherwise. These are the derivations in `Charts.IsFull`, so the `k`-derivations there are the book's `∂_l`. The derivations are the partial derivatives of Lemma 13.3.6, and no hypothesis on `k` is needed. -/
+/-- **Lemma 20.1.3(c)**, the dual derivations. For a regular local chart `C` of `L` there is exactly one family of `k`-derivations `∂_l` of `L` with `∂_l(ξ_m) = 1` for `l = m` and `0` otherwise. These are the derivations of Definition 20.1.6(b) (`Charts.isFull_iff_logDual`). The derivations are the partial derivatives of Lemma 13.3.6, and no hypothesis on `k` is needed. -/
 theorem IsRegularLocalChart.existsUnique_derivation_dual (hC : IsRegularLocalChart L C) :
     ∃! D : C.Idx → Derivation k L L,
       ∀ l m, D l (ofAmbient L (C.coord m)) = if l = m then 1 else 0 := by
@@ -265,5 +266,56 @@ theorem IsCoordinateTranslation.extendCoeffwise_eq_subst {p : ℕ} [Fact p.Prime
   have h1 := h.map_self
   rw [ofAmbient_coord hC, ofAmbient_normalizer hC, hn] at h1
   exact h1
+
+/-! ### The logarithmic Jacobian -/
+
+section LogJacobian
+
+open Monomialization.IsRegularLocalChart
+
+variable {C' : Chart k κ}
+
+/-- **Definition 20.1.6(b)**, existence. Let `C'` be a regular local chart of `L`. The matrix `(n'_m ∂'_m(ξ_l) / n_l)`, with the `k`-derivations `∂'_m` dual to the coordinates of `C'`, expresses the logarithmic differentials of the coordinates of `C` in those of `C'` in `Ω_{L/k}`. Here `n'_m ∂'_m` is the log-dual derivation `Monomialization.IsRegularLocalChart.logDual` of Lemma 13.3.6. -/
+theorem isLogJacobianMatrix_logDual (hC' : IsRegularLocalChart L C') (e : C.Idx ≃ C'.Idx) :
+    IsLogJacobianMatrix L C C' e (Matrix.of fun l m =>
+      (ofAmbient L (C.normalizer l))⁻¹ * logDual hC' (e m) (ofAmbient L (C.coord l))) := by
+  intro l
+  rw [derivation_eq_sum_logDual hC' (KaehlerDifferential.D k L) (ofAmbient L (C.coord l)),
+    Finset.smul_sum, ← Equiv.sum_comp e]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [Matrix.of_apply, ofAmbient_normalizer hC', ofAmbient_coord hC', smul_smul, smul_smul]
+  congr 1
+  ring
+
+/-- **Definition 20.1.6(b)**, uniqueness. The logarithmic Jacobian matrix of `C` with respect to a regular local chart `C'` is `(n'_m ∂'_m(ξ_l) / n_l)`. Apply the log-dual derivations of `C'`, through `Ω_{L/k}`, to the defining equations. -/
+theorem IsLogJacobianMatrix.eq_logDual (hC' : IsRegularLocalChart L C') {e : C.Idx ≃ C'.Idx}
+    {M : Matrix C.Idx C.Idx L} (h : IsLogJacobianMatrix L C C' e M) :
+    M = Matrix.of fun l m =>
+      (ofAmbient L (C.normalizer l))⁻¹ * logDual hC' (e m) (ofAmbient L (C.coord l)) := by
+  ext l m
+  have h1 := congrArg (logDual hC' (e m)).liftKaehlerDifferential (h l)
+  simp only [map_smul, map_sum, Derivation.liftKaehlerDifferential_comp_D, ofAmbient_coord hC',
+    ofAmbient_normalizer hC', logDual_coord, e.apply_eq_iff_eq, smul_eq_mul, mul_ite, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, if_true, inv_mul_cancel₀ (normalizerIn_ne_zero hC' _),
+    mul_one] at h1
+  rw [Matrix.of_apply, h1]
+
+/-- **Definition 20.1.6**, the two forms of fullness. The field `L` is full exactly when some monomial chart `C` has a bound `ε > 0` with `ε ≤ |det (n'_m ∂'_m(ξ_l) / n_l)|` for every monomial chart `C'` that dominates `C` and every bijection of the coordinates, where `∂'_m` are the `k`-derivations of `L` dual to the coordinates of `C'` (Lemma 20.1.3(c)). -/
+theorem isFull_iff_logDual :
+    IsFull L ↔ ∃ C : Chart k κ, IsMonomialChart L C ∧ ∃ ε : NNReal, 0 < ε ∧
+      ∀ C' : Chart k κ, ∀ hC' : IsMonomialChart L C', C'.Dominates C → ∀ e : C.Idx ≃ C'.Idx,
+        ε ≤ absVal (((Matrix.of fun l m => (ofAmbient L (C.normalizer l))⁻¹ *
+          logDual hC'.toIsRegularLocalChart (e m) (ofAmbient L (C.coord l))).det : L) :
+            HahnSeries ℝ κ) := by
+  constructor
+  · rintro ⟨C, hC, ε, hε, h⟩
+    exact ⟨C, hC, ε, hε, fun C' hC' hd e =>
+      h C' hC' hd e _ (isLogJacobianMatrix_logDual hC'.toIsRegularLocalChart e)⟩
+  · rintro ⟨C, hC, ε, hε, h⟩
+    refine ⟨C, hC, ε, hε, fun C' hC' hd e M hM => ?_⟩
+    rw [hM.eq_logDual hC'.toIsRegularLocalChart]
+    exact h C' hC' hd e
+
+end LogJacobian
 
 end Singularity.Charts
