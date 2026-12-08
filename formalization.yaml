@@ -943,6 +943,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation is rho.'
+    - name: Singularity.CorankOne.tail
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the series sum over m at least N of x^(q_m) in the Hahn field kappa((x^R)), for a strictly increasing sequence q. For N = 0 it is the point y of the example.'
+    - name: Singularity.CorankOne.partialSum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the partial sum c_N, the sum over m less than N of x^(q_m).'
+    - name: Singularity.CorankOne.expo
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the exponent q_m = 1 - 1/l_m for a sequence of primes l_m.'
+    - name: Singularity.CorankOne.lattice
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 1: the subring of the Hahn field of series whose exponents lie in (1/L)Z.'
+    - name: Singularity.CorankOne.embed
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the embedding of k(x) in the Hahn field through Laurent series.'
+    - name: Singularity.CorankOne.tail_zero_sub_partialSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: y - c_N is the series sum over m at least N of x^(q_m).'
+    - name: Singularity.CorankOne.tendsto_absVal_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the distance from y to c_N, which is e^(-q_N), tends to the absolute value of x, e^(-1).'
+    - name: Singularity.CorankOne.eval_ne_zero_of_lattice
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 1: a nonzero polynomial of degree less than a prime l, with coefficients with exponents in (1/L)Z for l not dividing L, does not vanish at a series of order 1 - 1/l, since its terms have pairwise distinct orders.'
+    - name: Singularity.CorankOne.absVal_tail_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9, Step 1: a root alpha of a nonzero P in k(x)[Y] with deg P less than l_N has distance from y at least the distance from y to c_N.'
+    - name: Singularity.CorankOne.absVal_x_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(1): every root of every nonzero polynomial over k(x) has distance from y more than the absolute value of x.'
+    - name: Singularity.CorankOne.eval₂_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(1): y is transcendental over k(x).'
     - name: Singularity.QuestionPositiveDistance
       kind: statement
       status: open
