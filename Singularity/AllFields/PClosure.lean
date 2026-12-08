@@ -26,6 +26,7 @@ Lemma 23.1.2(c), Definition 23.2.3, Proposition 23.2.4, Corollary 23.2.5 and Pro
 * `exists_fFinite_iff_exists_pClosure`, `isFU_iff_exists_pClosure`: Corollary 23.2.5.
 * `isSeparablyPlaced_comap_sepHull`: Proposition 23.2.6(a), second claim, `E / C_K(S)` is separable for every separably placed `E ⊇ S`. The first claim is `sepHull_le`.
 * `pDegree_sepHull_le`, `isFFiniteField_sepHull`: Proposition 23.2.6(b), `pdeg C_K(S) ≤ pdeg E` for every separably placed `E ⊇ S`.
+* `pDegree_sepHull_le_pDegree`, `isFFiniteField_sepHull_of_isFFiniteField`: Proposition 23.2.6(c), `pdeg C_K(S) ≤ pdeg K`, so `C_K(S)` is F-finite when `K` is.
 * `isFU_iff_sepHull_fFinite`: Proposition 23.2.6(d), `K` is in class (FU) if and only if `C_K(S)` is F-finite for every finite `S`.
 * `sepHull_le_pClosure`, `sepHull_le_le_pClosure`: Proposition 23.2.6(e), `C_K(S) ⊆ E ⊆ K_{B₀}`.
 
@@ -39,11 +40,7 @@ Lemma 23.1.2(c) follows the book. The family of `z` and the monomials `b^α` is 
 
 The book writes `y ∈ K_{B₀}` as `∑ c_α^p b^α` with `c_α ∈ K` and shows `c_α ∈ K^{p^e}(B₀)` by splitting the exponents of an expansion over `K^{p^{e+1}}`. The proof here uses the same uniqueness of expansions with a shortcut: `K^{p^{e+1}}(B₀)` lies in `E^p(B₀)` for `E = K^{p^e}(B₀)`, and every element of `E^p(B₀)` is `∑ d_α^p b^α` with `d_α ∈ E` (`exists_expansion`), so `c_α = d_α ∈ E`. Part (3) does not use the separability of `K / K₀`, which the book uses only to know that `B₀` is `p`-independent in `K`.
 
-For Proposition 23.2.6(b) the book extends a `p`-basis of `C_K(S)` to one of `E` by Theorem 3.2.7. The proof here only needs that a `p`-independent set of `C_K(S)` stays `p`-independent in `K` (`IsPIndependent.image_of_preservesPIndep`), hence in `E` (`IsPIndependent.of_image`), so it has at most `pdeg E` elements.
-
-## What is not here
-
-Part (c) is the case `E = ⊤` of (b), up to the equality `pdeg ⊤ = pdeg K`, which is not in Lean.
+For Proposition 23.2.6(b) the book extends a `p`-basis of `C_K(S)` to one of `E` by Theorem 3.2.7. The proof here only needs that a `p`-independent set of `C_K(S)` stays `p`-independent in `K` (`IsPIndependent.image_of_preservesPIndep`), hence in `E` (`IsPIndependent.of_image`), so it has at most `pdeg E` elements. The book proves part (c) by taking `E = K` in (b). Here `K` is a type and not a subfield, so part (c) runs the same count in `K` directly.
 -/
 
 open Singularity.Algebra
@@ -316,29 +313,27 @@ theorem isFU_iff_exists_pClosure : IsFU p K ↔
     ∀ S : Finset K, ∃ B₀ : Finset K, IsPIndependent (⊥ : Subfield K) p B₀ ∧ (S : Set K) ⊆ pClosure p B₀ :=
   forall_congr' fun S => exists_fFinite_iff_exists_pClosure (S : Set K)
 
-/-- A subfield `H ⊆ E` of `K` with `K / H` separable has `pdeg H ≤ pdeg E`: a `p`-independent set of `H` stays `p`-independent in `K`, so in `E`. -/
-private theorem pDegree_le_of_le {H E : Subfield K} (hHE : H ≤ E) (hH : IsSeparablyPlaced p H) :
-    pDegree H p ≤ pDegree E p := by
+/-- A subfield `H` of `K` whose finite `p`-independent sets give `p`-independent sets of the same size in a field `F` has `pdeg H ≤ pdeg F`. -/
+private theorem pDegree_le_of_exists {F : Type*} [Field F] [CharP F p] {H : Subfield K}
+    (h : ∀ T : Finset H, IsPIndependent (⊥ : Subfield H) p T →
+      ∃ T' : Finset F, IsPIndependent (⊥ : Subfield F) p T' ∧ T'.card = T.card) :
+    pDegree H p ≤ pDegree F p := by
   classical
-  by_cases hE : IsFFiniteField E p
+  by_cases hF : IsFFiniteField F p
   swap
-  · rw [← pDegree_lt_top_iff, not_lt_top_iff] at hE
-    exact hE ▸ le_top
-  obtain ⟨BE, hBE⟩ := isFFiniteField_iff_hasPBasis.1 hE
-  have key (T : Finset H) (hT : IsPIndependent (⊥ : Subfield H) p T) : T.card ≤ BE.card := by
-    have hTE : IsPIndependent (⊥ : Subfield E) p (T.image (Subfield.inclusion hHE)) := by
-      refine IsPIndependent.of_image (k := E) (K := K) ?_
-      rw [Finset.image_image]
-      exact IsPIndependent.image_of_preservesPIndep hH hT
-    have h := IsPIndependent.pow_card_le hE hTE
-    rw [Finset.card_image_of_injective _ (Subfield.inclusion hHE).injective,
-      finrank_frobenius_range_eq hBE] at h
+  · rw [← pDegree_lt_top_iff, not_lt_top_iff] at hF
+    exact hF ▸ le_top
+  obtain ⟨BF, hBF⟩ := isFFiniteField_iff_hasPBasis.1 hF
+  have key (T : Finset H) (hT : IsPIndependent (⊥ : Subfield H) p T) : T.card ≤ BF.card := by
+    obtain ⟨T', hT', hcard⟩ := h T hT
+    have h := IsPIndependent.pow_card_le hF hT'
+    rw [hcard, finrank_frobenius_range_eq hBF] at h
     exact (Nat.pow_le_pow_iff_right hp.out.one_lt).1 h
-  by_cases hH' : IsFFiniteField H p
-  · obtain ⟨BH, hBH⟩ := isFFiniteField_iff_hasPBasis.1 hH'
-    rw [IsPBasis.pDegree_eq hBH, IsPBasis.pDegree_eq hBE]
+  by_cases hH : IsFFiniteField H p
+  · obtain ⟨BH, hBH⟩ := isFFiniteField_iff_hasPBasis.1 hH
+    rw [IsPBasis.pDegree_eq hBH, IsPBasis.pDegree_eq hBF]
     exact_mod_cast key BH hBH.1
-  · obtain ⟨T, hT, hcard⟩ := exists_isPIndependent_card hH' (BE.card + 1)
+  · obtain ⟨T, hT, hcard⟩ := exists_isPIndependent_card hH (BF.card + 1)
     exact absurd (key T hT) (by omega)
 
 /-- **The hull and the closure** (Proposition 23.2.6(a), second claim). If `E ⊇ S` is a subfield with `K / E` separable, then `E / C_K(S)` is separable: `C_K(S)`, as a subfield of `E`, is separably placed in `E`. The hull lies in `E` (`sepHull_le`) and `K / C_K(S)` is separable, so this is Lemma 23.1.2(a). -/
@@ -348,14 +343,33 @@ theorem isSeparablyPlaced_comap_sepHull {S : Set K} {E : Subfield K} (hS : S ⊆
 
 /-- **The hull and the closure** (Proposition 23.2.6(b)). If `E ⊇ S` is a subfield with `K / E` separable, then `pdeg C_K(S) ≤ pdeg E`. -/
 theorem pDegree_sepHull_le {S : Set K} {E : Subfield K} (hS : S ⊆ E) (hE : IsSeparablyPlaced p E) :
-    pDegree (sepHull p S) p ≤ pDegree E p :=
-  pDegree_le_of_le (sepHull_le hS hE) ((sepHull_spec S).1.2)
+    pDegree (sepHull p S) p ≤ pDegree E p := by
+  classical
+  have hle := sepHull_le hS hE
+  refine pDegree_le_of_exists fun T hT => ⟨T.image (Subfield.inclusion hle),
+    IsPIndependent.of_image (k := E) (K := K) ?_,
+    Finset.card_image_of_injective _ (Subfield.inclusion hle).injective⟩
+  rw [Finset.image_image]
+  exact IsPIndependent.image_of_preservesPIndep (sepHull_spec S).1.2 hT
 
 /-- **The hull and the closure** (Proposition 23.2.6(b)). If some subfield `E ⊇ S` with `K / E` separable is F-finite, then `C_K(S)` is F-finite. -/
 theorem isFFiniteField_sepHull {S : Set K} {E : Subfield K} (hS : S ⊆ E)
     (hE : IsSeparablyPlaced p E) (hF : IsFFiniteField E p) : IsFFiniteField (sepHull p S) p := by
   rw [← pDegree_lt_top_iff] at hF ⊢
   exact (pDegree_sepHull_le hS hE).trans_lt hF
+
+/-- **The hull and the closure** (Proposition 23.2.6(c)). `pdeg C_K(S) ≤ pdeg K`. This is the case `E = K` of (b): a `p`-independent set of `C_K(S)` stays `p`-independent in `K`. -/
+theorem pDegree_sepHull_le_pDegree (S : Set K) : pDegree (sepHull p S) p ≤ pDegree K p := by
+  classical
+  exact pDegree_le_of_exists fun T hT => ⟨T.image (algebraMap _ K),
+    IsPIndependent.image_of_preservesPIndep (sepHull_spec S).1.2 hT,
+    Finset.card_image_of_injective _ (algebraMap (sepHull p S) K).injective⟩
+
+/-- **The hull and the closure** (Proposition 23.2.6(c)). If `K` is F-finite, then `C_K(S)` is F-finite. -/
+theorem isFFiniteField_sepHull_of_isFFiniteField (S : Set K) (hK : IsFFiniteField K p) :
+    IsFFiniteField (sepHull p S) p := by
+  rw [← pDegree_lt_top_iff] at hK ⊢
+  exact (pDegree_sepHull_le_pDegree S).trans_lt hK
 
 /-- **The hull and the closure** (Proposition 23.2.6(d)). The field `K` is in class (FU) if and only if the hull `C_K(S)` is F-finite for every finite `S ⊆ K`. -/
 theorem isFU_iff_sepHull_fFinite : IsFU p K ↔ ∀ S : Finset K, IsFFiniteField (sepHull p (S : Set K)) p :=
