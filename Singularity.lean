@@ -90,6 +90,7 @@ import Singularity.Link.Tubes
 import Singularity.Link.Restrict
 import Singularity.Link.Models
 import Singularity.Link.ValuationRing
+import Singularity.Link.SeminormKernel
 import Singularity.Monomialization.PBasis
 import Singularity.Algebra.Regular
 import Singularity.Algebra.RegularSystem
