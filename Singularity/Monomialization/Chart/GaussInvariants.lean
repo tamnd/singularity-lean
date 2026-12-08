@@ -354,7 +354,7 @@ theorem case_one_or_case_two (ha : a ≠ 0) :
         refine ⟨g⁻¹, inv_mem hg, ?_⟩
         rw [zpow_neg, ← mul_inv, map_inv₀, hgn, inv_one] }
   have hH : ∀ n, n ∈ H ↔ ∃ g ∈ F, absVal (g * a ^ n) = 1 := fun n => Iff.rfl
-  obtain ⟨⟨m, hmH⟩, hgen⟩ := (Int.subgroup_cyclic H).exists_generator
+  obtain ⟨⟨m, hmH⟩, hgen⟩ := (AddSubgroup.isAddCyclic H).exists_generator
   have hdvd : ∀ g ∈ F, ∀ n : ℤ, absVal (g * a ^ n) = 1 → m ∣ n := by
     intro g hg n hn
     obtain ⟨j, hj⟩ := AddSubgroup.mem_zmultiples_iff.1 (hgen ⟨n, (hH n).2 ⟨g, hg, hn⟩⟩)

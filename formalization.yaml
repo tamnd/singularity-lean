@@ -56266,6 +56266,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b) and Lemma 20.3.3(a): the refined chart is a monomial chart when the new monomial coordinates are nonzero, lie in L, have absolute value less than 1 and independent orders, the old ones lie in the new coordinate ideal, and the new residue coordinates satisfy (C3).'
+    - name: Singularity.Monomialization.isMonomialChart_refine_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.2(b): the refined chart is a monomial chart of L when its model is an affine model of L, the old model need not be one; the elements of the old model of absolute value less than 1 lie in the old coordinate ideal.'
     - name: Singularity.Monomialization.zMonomial
       kind: definition
       status: proved
@@ -56642,6 +56646,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 2: for a ≠ 0, either no g a^n with g ∈ F and n ≠ 0 has absolute value 1, or some g₀ a^N with N > 0 does and N divides every such n.'
+    - name: Singularity.Monomialization.snocChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: the chart S with the monomial coordinates (x, a), as data.'
+    - name: Singularity.Monomialization.gaussChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: the chart (R''; x, a; y; W) of F(a).'
+    - name: Singularity.Monomialization.isAffineModelIn_gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: B[x, a] is an affine model of F(a) when |a| is at most 1.'
+    - name: Singularity.Monomialization.isMonomialChart_gaussChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: (R''; x, a; y; W) is a monomial chart of F(a).'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
