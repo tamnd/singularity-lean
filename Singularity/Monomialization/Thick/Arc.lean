@@ -96,7 +96,7 @@ theorem exists_absVal_sub_sum_pow_mul_lt [hp : Fact p.Prime] [CharP k p] {x y : 
     refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun j _ => ?_
     rw [hx, single_pow, ← single_zero_natCast, single_mul_single, zero_add, one_pow, mul_one,
       nsmul_eq_mul, mul_one]
-    congr 1 <;> simp [finProdFinEquiv] <;> push_cast <;> ring
+    congr 1
   have hle : absVal ((y : HahnSeries ℝ κ) - ∑ n ∈ Finset.range N, single (n : ℝ) ((a n : ℕ) : κ)) ≤
       absVal (single ((N : ℝ) - 1) (1 : κ)) := by
     refine absVal_sub_le_of_coeff_eq fun γ hγ => ?_
@@ -104,7 +104,8 @@ theorem exists_absVal_sub_sum_pow_mul_lt [hp : Fact p.Prime] [CharP k p] {x y : 
     by_cases hn : ∃ n : ℕ, γ = n
     · obtain ⟨n, rfl⟩ := hn
       have hnN : n < N := by exact_mod_cast (show (n : ℝ) < N by linarith)
-      rw [ha n, Finset.sum_eq_single n (fun i _ hi => coeff_single_of_ne (by exact_mod_cast hi.symm))
+      rw [ha n,
+        Finset.sum_eq_single n (fun i _ hi => coeff_single_of_ne (by exact_mod_cast hi.symm))
         (fun h => absurd (Finset.mem_range.2 hnN) h), coeff_single_same]
     · rw [Finset.sum_eq_zero fun i _ => coeff_single_of_ne fun h => hn ⟨i, h⟩]
       by_contra h0
@@ -140,7 +141,7 @@ theorem not_isThickValuation_of_coeff_natCast [hp : Fact p.Prime] [CharP k p] {B
   obtain ⟨g, hg⟩ := exists_absVal_sub_sum_pow_mul_lt hx hsupp hcoeff hε
   set c : (B → Fin p) → L := fun α =>
     if α = Pi.single yb 1 then 1 else if ∃ j, α = Pi.single xb j then -g (α xb) else 0
-  refine ⟨c, if_pos rfl, ?_⟩
+  refine ⟨c, ite_eq_left rfl, ?_⟩
   -- the exponents with a nonzero coefficient
   set S := insert (Pi.single yb 1) (Finset.univ.image fun j : Fin p => (Pi.single xb j : B → Fin p))
   have hne : ∀ j : Fin p, (Pi.single xb j : B → Fin p) ≠ Pi.single yb 1 := fun j h => by
@@ -155,14 +156,15 @@ theorem not_isThickValuation_of_coeff_natCast [hp : Fact p.Prime] [CharP k p] {B
   have hsum : ∑ α, c α ^ p * pMonomial B α = y - ∑ j : Fin p, g j ^ p * x ^ (j : ℕ) := by
     rw [← Finset.sum_subset (Finset.subset_univ S) fun α _ hα => ?_, Finset.sum_insert hyS,
       Finset.sum_image fun i _ j _ h => Pi.single_injective xb h]
-    · rw [show c (Pi.single yb 1) = 1 from if_pos rfl, one_pow, one_mul, pMonomial_pi_single, Fin.val_one',
+    · rw [show c (Pi.single yb 1) = 1 from ite_eq_left rfl, one_pow, one_mul, pMonomial_pi_single,
+        Fin.val_one',
         Nat.mod_eq_of_lt hp.out.one_lt, pow_one, sub_eq_add_neg, ← Finset.sum_neg_distrib]
       refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
-      simp only [c, if_neg (hne j), Pi.single_eq_same, pMonomial_pi_single]
-      rw [if_pos ⟨j, rfl⟩, ← frobenius_def, map_neg, frobenius_def, neg_mul]
+      simp only [c, ite_eq_right (hne j), Pi.single_eq_same, pMonomial_pi_single]
+      rw [ite_eq_left ⟨j, rfl⟩, ← frobenius_def, map_neg, frobenius_def, neg_mul]
     · simp only [S, Finset.mem_insert, Finset.mem_image, Finset.mem_univ, true_and, not_or,
         not_exists] at hα
-      simp only [c, if_neg hα.1, if_neg (fun h : ∃ j, α = Pi.single xb j =>
+      simp only [c, ite_eq_right hα.1, ite_eq_right (fun h : ∃ j, α = Pi.single xb j =>
         let ⟨j, hj⟩ := h; hα.2 j hj.symm)]
       rw [zero_pow hp.out.ne_zero, zero_mul]
   rw [hsum]
@@ -201,10 +203,10 @@ theorem not_forall_le_pPowerDistance_of_coeff_natCast [hp : Fact p.Prime] [CharP
     (div_pos hy (show (0 : ℝ≥0) < C' + 1 from add_pos_of_nonneg_of_pos zero_le one_pos))
   set a : L := y - ∑ j : Fin p, g j ^ p * x ^ (j : ℕ)
   -- `∂_y` kills `x` and the `p`-th powers, so `∂_y(a) = 1`
-  have hDx : D yb x = 0 := by rw [show x = (xb : L) from rfl, hD, if_neg hxyb.symm]
+  have hDx : D yb x = 0 := by rw [show x = (xb : L) from rfl, hD, ite_eq_right hxyb.symm]
   have hDa : D yb a = 1 := by
     simp only [a, map_sub, map_sum, Derivation.leibniz, Derivation.leibniz_pow, hDx]
-    rw [show y = (yb : L) from rfl, hD, if_pos rfl]
+    rw [show y = (yb : L) from rfl, hD, ite_eq_left rfl]
     simp [CharP.cast_eq_zero]
   have hdist : pPowerDistance L p a ≤ absVal (a : HahnSeries ℝ κ) := by
     unfold pPowerDistance
