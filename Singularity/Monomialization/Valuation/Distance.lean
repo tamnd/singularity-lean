@@ -9,7 +9,7 @@ import Singularity.Valuation.ArtinSchreier
 /-!
 # The distance and Artin-Schreier defect extensions
 
-Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) of Volume 10 of the handbook. Let `(L, w) / (K, v)` be an extension of valued fields and `Γ̃` the divisible hull of the value group. A cut of `Γ̃` is recorded by its lower set. The distance `dist(a, K)` of `a ∈ L \ K` is the cut whose lower set is the smallest initial segment of `Γ̃` containing the values `w(a - c)`, `c ∈ K` (Definition 4.7.1). Over a henselian field `K` of characteristic `p`, an Artin-Schreier defect extension is an extension `K(ϑ) / K` of degree `p` with `ϑ^p - ϑ ∈ K` and `e = f = 1`. It is independent if its distance is `H^-` for a convex subgroup `H` of `Γ̃`, and dependent otherwise (Definition 4.7.2). Theorem 4.7.3(a) says that every value `w(ϑ - c)` is negative and that there is no largest one, so `dist(ϑ, K) ≤ 0^-`.
+Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) of Volume 10 of the handbook. Let `(L, w) / (K, v)` be an extension of valued fields and `Γ̃` the divisible hull of the value group. A cut of `Γ̃` is recorded by its lower set. The distance `dist(a, K)` of `a ∈ L \ K` is the cut whose lower set is the smallest initial segment of `Γ̃` containing the values `w(a - c)`, `c ∈ K` (Definition 4.7.1). Over a henselian field `K` of characteristic `p`, an Artin-Schreier defect extension is an extension `K(ϑ) / K` of degree `p` with `ϑ^p - ϑ ∈ K` and `e = f = 1`. It is independent if its distance is `H^-` for a convex subgroup `H` of `Γ̃`, and dependent otherwise (Definition 4.7.2). This does not depend on the generator: another generator `ϑ'` with `ϑ'^p - ϑ' ∈ K` is `i ϑ + c` with `c ∈ K` and `i ≠ 0` in `𝔽_p`, and `dist(ϑ', K) = dist(ϑ, K)`. Theorem 4.7.3(a) says that every value `w(ϑ - c)` is negative and that there is no largest one, so `dist(ϑ, K) ≤ 0^-`.
 
 ## Main definitions
 
@@ -23,12 +23,17 @@ Definitions 4.7.1 and 4.7.2 and Theorem 4.7.3(a) of Volume 10 of the handbook. L
 
 * `Singularity.Monomialization.hullVal_sub_mem_distanceCut` and `Singularity.Monomialization.distanceCut_le`: `w(a - c) < dist(a, K)` for every `c ∈ K`, and `dist(a, K)` is the least cut with this property.
 * `Singularity.Monomialization.distanceCut_sub_algebraMap` and `Singularity.Monomialization.distanceCut_algebraMap_mul`: the two rules after Definition 4.7.1, `dist(a - c, K) = dist(a, K)` and `dist(b a, K) = dist(a, K) + v(b)`.
+* `Singularity.Monomialization.exists_nsmul_eq_hullVal`: every element of `Γ̃` has a positive multiple which is a value `w(x)`.
+* `Singularity.Monomialization.finrank_adjoin_eq_of_sub_mem`: if `ϑ ∉ K` and `ϑ^p - ϑ ∈ K`, then `[K(ϑ) : K] = p`.
+* `Singularity.Monomialization.distanceCut_mul_add`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_eq_mul_add`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.of_adjoin_eq`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_eq_of_adjoin_eq`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.isIndependentDefectExtension_iff_of_adjoin_eq` and `Singularity.Monomialization.IsArtinSchreierDefectExtension.isDependentDefectExtension_iff_of_adjoin_eq`: Definition 4.7.2 does not depend on the generator. If `K(ϑ') = K(ϑ)` with `ϑ'^p - ϑ' ∈ K`, then `ϑ' = i ϑ + c` with `c ∈ K` and `i ≠ 0` in `𝔽_p`, so `dist(ϑ', K) = dist(ϑ, K)`, and `ϑ'` gives an independent extension if and only if `ϑ` does.
 * `Singularity.Monomialization.exists_hullVal_sub_lt_of_isImmediate`: Theorem 4.6.4(a) with the values `hullVal`. If `F / K` is immediate, then `w(x - K)` has no largest element for `x ∈ F` outside `K`.
 * `Singularity.Monomialization.IsArtinSchreierDefectExtension.hullVal_sub_neg`, `Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_hullVal_sub_lt` and `Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_le_Iio`: Theorem 4.7.3(a).
 
 ## The proof
 
 The proof of Theorem 4.7.3(a) is the book's, except for the case `w(ϑ - c) > 0`, where the book applies Hensel's lemma to `T^p - T - (ϑ'^p - ϑ')` with `ϑ' = ϑ - c`. Here a henselian field is one whose valuation has a unique extension to every algebraic extension (`IsHenselian`, Definition 4.5.1), and the case is done with this property. The polynomial `T^p - T - (ϑ^p - ϑ)` is the minimal polynomial of `ϑ`, so there is a `K`-embedding `τ` of `K(ϑ)` into `L` with `τ(ϑ) = ϑ + 1`. The valuation ring of `L` pulled back along `τ` extends `v`, so it is the restriction of `w` to `K(ϑ)`. So `w(τ(ϑ')) > 0` when `w(ϑ') > 0`, and then `1 = τ(ϑ') - ϑ'` has positive value, which is false. The case `w(ϑ - c) = 0` uses `f = 1`, and the absence of a largest value is Theorem 4.6.4(a) (`exists_valuation_sub_lt`), as in the book.
+
+The independence of Definition 4.7.2 from the generator is proved as in the book, with one change. The book uses that `σ : ϑ ↦ ϑ + 1` generates the Galois group of `K(ϑ) / K`, so an element fixed by `σ` lies in `K`. Here `τ` is the `K`-embedding of `K(ϑ)` into `L` with `τ(ϑ) = ϑ + 1`, and an element `z` of `K(ϑ)` fixed by `τ` lies in `K`: otherwise `K(z) = K(ϑ)`, since `[K(ϑ) : K] = p` is prime, so `τ` would fix `ϑ`.
 
 ## Choices
 
@@ -70,6 +75,15 @@ omit [IsOrderedAddMonoid Γ] in
 theorem mem_convexCut {H : AddSubgroup Γ} {γ : Γ} : γ ∈ convexCut H ↔ ∀ h ∈ H, γ < h :=
   Iff.rfl
 
+omit [IsOrderedAddMonoid Γ] in
+/-- For a convex subgroup `H`, `γ < H^-` if and only if `γ < 0` and `γ ∉ H`. -/
+theorem mem_convexCut_iff_of_ordConnected {H : AddSubgroup Γ} (hH : (H : Set Γ).OrdConnected)
+    {γ : Γ} : γ ∈ convexCut H ↔ γ < 0 ∧ γ ∉ H := by
+  rw [mem_convexCut]
+  refine ⟨fun h => ⟨h 0 H.zero_mem, fun hγ => lt_irrefl γ (h γ hγ)⟩, fun ⟨hγ, hγH⟩ k hk => ?_⟩
+  by_contra hkγ
+  exact hγH (hH.out hk H.zero_mem ⟨not_lt.mp hkγ, hγ.le⟩)
+
 variable [Module ℚ Γ] [PosSMulMono ℚ Γ]
 
 /-- The cut `n δ` of Section 4.7, whose lower set is `n Λ^L`, the set of `n γ` with `γ ∈ Λ^L` (`mem_cutNSMul_iff`). It is defined as the set of `γ` with `γ / n ∈ Λ^L`. -/
@@ -88,6 +102,12 @@ theorem mem_cutNSMul_iff {n : ℕ} (hn : n ≠ 0) {δ : LowerSet Γ} {γ : Γ} :
   · rintro ⟨μ, hμ, rfl⟩
     change ((n : ℚ)⁻¹) • (n • μ) ∈ δ
     rwa [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, inv_mul_cancel₀ hn', one_smul]
+
+/-- A `ℚ`-vector space is divisible: `γ = n μ` for some `μ`, for every `n ≠ 0`. -/
+theorem exists_nsmul_eq {Γ' : Type*} [AddCommGroup Γ'] [Module ℚ Γ'] {n : ℕ} (hn : n ≠ 0)
+    (γ : Γ') : ∃ μ : Γ', n • μ = γ :=
+  ⟨((n : ℚ)⁻¹) • γ, by
+    rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, mul_inv_cancel₀ (by exact_mod_cast hn), one_smul]⟩
 
 end Cut
 
@@ -177,6 +197,20 @@ theorem hullVal_add_eq_of_lt {x y : L} (hx : x ≠ 0) (hy : y ≠ 0) (h : hullVa
   have hxy : x + y ≠ 0 := fun h0 => hx ((Valuation.zero_iff W.valuation).mp (by
     rw [← hv, h0, map_zero]))
   exact ⟨hxy, (hullVal_eq_hullVal_iff hxy hx).mpr hv⟩
+
+/-- Every element `γ` of `Γ̃` has a positive multiple `n γ` which is a value `w(x)`, since `Γ̃` is the divisible hull of the value group. -/
+theorem exists_nsmul_eq_hullVal (γ : ValueHull W) :
+    ∃ n : ℕ, 0 < n ∧ ∃ x : L, x ≠ 0 ∧ n • γ = hullVal W x := by
+  induction γ using DivisibleHull.ind with
+  | mk m s =>
+    obtain ⟨x, hx⟩ := W.valuation_surjective (OrderDual.ofDual m.toMul : W.ValueGroupˣ)
+    have hx0 : x ≠ 0 := fun h0 => (OrderDual.ofDual m.toMul).ne_zero (by rw [← hx, h0, map_zero])
+    refine ⟨s, s.pos, x, hx0, ?_⟩
+    have hu : Units.mk0 (W.valuation x) ((Valuation.ne_zero_iff _).mpr hx0) =
+        OrderDual.ofDual m.toMul := Units.ext hx
+    rw [hullVal_of_ne_zero hx0, hu, DivisibleHull.nsmul_mk, DivisibleHull.coe,
+      DivisibleHull.mk_eq_mk_iff_smul_eq_smul]
+    simp
 
 end Hull
 
@@ -299,6 +333,50 @@ theorem exists_hullVal_sub_lt_of_isImmediate {W : ValuationSubring L} {F : Inter
   exact (hullVal_lt_hullVal_iff (sub_algebraMap_ne_zero hxK c)
     (sub_algebraMap_ne_zero hxK c')).mpr hc'
 
+/-- If `ϑ ∉ K` and `ϑ^p - ϑ = a ∈ K` in characteristic `p`, then `T^p - T - a` is irreducible, so `[K(ϑ) : K] = p`: a root `x ∈ K` would make `ϑ - x` a root of `T^p - T`, an element of the prime field. -/
+theorem finrank_adjoin_eq_of_sub_mem {p : ℕ} [hp : Fact p.Prime] [CharP K p] {ϑ : L}
+    (hϑK : ϑ ∉ Set.range (algebraMap K L)) {a : K} (ha : algebraMap K L a = ϑ ^ p - ϑ) :
+    Module.finrank K (IntermediateField.adjoin K {ϑ}) = p := by
+  classical
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  have hϑroot : ϑ ^ p - ϑ - algebraMap K L a = 0 := by rw [ha, sub_self]
+  have hirr : Irreducible (artinSchreierPoly p a) := by
+    refine artinSchreierPoly_irreducible p fun x hx => hϑK ?_
+    have hxroot : algebraMap K L x ^ p - algebraMap K L x - algebraMap K L a = 0 := by
+      rw [← map_pow, ← map_sub, ← map_sub, hx, map_zero]
+    have hy := sub_pow_eq_sub_of_artinSchreier p hϑroot hxroot
+    have h0root : (0 : L) ^ p - 0 - 0 = 0 := by rw [zero_pow hp.out.ne_zero, sub_self, sub_self]
+    have hmem : ϑ - algebraMap K L x ∈ (artinSchreierPoly p (0 : L)).roots.toFinset := by
+      rw [Multiset.mem_toFinset, mem_roots (artinSchreierPoly_monic p (0 : L)).ne_zero, IsRoot.def,
+        eval_artinSchreierPoly, hy, sub_self, sub_zero]
+    rw [artinSchreierPoly_roots_toFinset p h0root] at hmem
+    obtain ⟨n, -, hn⟩ := Finset.mem_image.mp hmem
+    exact ⟨x + n, by rw [map_add, map_natCast, ← zero_add (n : L), hn, add_sub_cancel]⟩
+  have hroot : aeval ϑ (artinSchreierPoly p a) = 0 := by
+    rw [artinSchreierPoly, map_sub, map_sub, map_pow, aeval_X, aeval_C]
+    exact hϑroot
+  have hmon := artinSchreierPoly_monic p a
+  have hint : IsIntegral K ϑ := ⟨_, hmon, by rwa [← aeval_def]⟩
+  rw [IntermediateField.adjoin.finrank hint, ← minpoly.eq_of_irreducible_of_monic hirr hroot hmon,
+    artinSchreierPoly_natDegree]
+
+/-- After Definition 4.7.2: `dist(i a + c, K) = dist(a, K)` for `c ∈ K` and `i ≠ 0` in the prime field `𝔽_p`, that is, `i^p = i`. Here `w(i) = 0` since `i^(p-1) = 1`. -/
+theorem distanceCut_mul_add {W : ValuationSubring L} {p : ℕ} [hp : Fact p.Prime] {a : L}
+    (ha : a ∉ Set.range (algebraMap K L)) {i : K} (hi0 : i ≠ 0) (hip : i ^ p = i) (c : K) :
+    distanceCut K W (algebraMap K L i * a + algebraMap K L c) = distanceCut K W a := by
+  have hi : algebraMap K L i ≠ 0 := (_root_.map_ne_zero _).mpr hi0
+  have hp1 : p - 1 ≠ 0 := Nat.sub_ne_zero_of_lt hp.out.one_lt
+  have hv : hullVal W (algebraMap K L i) = 0 := by
+    have h1 : i ^ (p - 1) = 1 :=
+      mul_right_cancel₀ hi0 (by rw [pow_sub_one_mul hp.out.ne_zero, hip, one_mul])
+    have h2 := hullVal_pow (W := W) hi (p - 1)
+    rw [← map_pow, h1, map_one, hullVal_one] at h2
+    exact le_antisymm ((nsmul_le_nsmul_iff_right hp1).mp (by rw [← h2, nsmul_zero]))
+      ((nsmul_le_nsmul_iff_right hp1).mp (by rw [← h2, nsmul_zero]))
+  rw [← sub_neg_eq_add, ← map_neg, distanceCut_sub_algebraMap, distanceCut_algebraMap_mul ha hi0,
+    hv]
+  exact SetLike.ext fun γ => by rw [mem_cutAdd, sub_zero]
+
 namespace IsArtinSchreierDefectExtension
 
 variable {W : ValuationSubring L} {p : ℕ} [hp : Fact p.Prime] {ϑ : L}
@@ -332,26 +410,31 @@ theorem minpoly_eq (h : IsArtinSchreierDefectExtension K W p ϑ) {a : K}
   · simp [artinSchreierPoly, ha]
   · rw [artinSchreierPoly_natDegree, ← IntermediateField.adjoin.finrank hint, h.finrank_adjoin]
 
+/-- The `K`-embedding `τ` of `K(ϑ)` into `L` with `τ(ϑ) = ϑ + 1`. It exists because `T^p - T - (ϑ^p - ϑ)` is the minimal polynomial of `ϑ` and has the root `ϑ + 1`. -/
+theorem exists_algHom_gen (h : IsArtinSchreierDefectExtension K W p ϑ) :
+    ∃ τ : IntermediateField.adjoin K {ϑ} →ₐ[K] L,
+      τ (IntermediateField.AdjoinSimple.gen K ϑ) = ϑ + 1 := by
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  obtain ⟨a, ha⟩ := h.sub_mem
+  let pb := IntermediateField.adjoin.powerBasis h.isIntegral
+  have hroot : aeval (ϑ + 1) (minpoly K pb.gen) = 0 := by
+    rw [IntermediateField.adjoin.powerBasis_gen, IntermediateField.minpoly_gen, h.minpoly_eq ha]
+    simp [artinSchreierPoly, add_pow_char, ha]
+  exact ⟨pb.lift (ϑ + 1) hroot, pb.lift_gen (ϑ + 1) hroot⟩
+
 /-- **Theorem 4.7.3(a).** If `K(ϑ) / K` is an Artin-Schreier defect extension, then `w(ϑ - c) < 0` for every `c ∈ K`. -/
 theorem hullVal_sub_neg (h : IsArtinSchreierDefectExtension K W p ϑ) (c : K) :
     hullVal W (ϑ - algebraMap K L c) < 0 := by
   set F := IntermediateField.adjoin K {ϑ}
   have := h.finiteDimensional
-  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  obtain ⟨a, ha⟩ := h.sub_mem
   set g := IntermediateField.AdjoinSimple.gen K ϑ
   have hgL : ∀ c : K, algebraMap F L (g - algebraMap K F c) = ϑ - algebraMap K L c := fun c => by
     rw [map_sub, IntermediateField.AdjoinSimple.algebraMap_gen, ← IsScalarTower.algebraMap_apply]
   -- the embedding `τ` of `K(ϑ)` with `τ(ϑ) = ϑ + 1`
-  let pb := IntermediateField.adjoin.powerBasis h.isIntegral
-  have hroot : aeval (ϑ + 1) (minpoly K pb.gen) = 0 := by
-    rw [IntermediateField.adjoin.powerBasis_gen, IntermediateField.minpoly_gen, h.minpoly_eq ha]
-    simp [artinSchreierPoly, add_pow_char, ha]
-  let τ : F →ₐ[K] L := pb.lift (ϑ + 1) hroot
+  obtain ⟨τ, hτgen⟩ := h.exists_algHom_gen
   have hτ : ∀ c : K, τ (g - algebraMap K F c) = ϑ + 1 - algebraMap K L c := fun c => by
     rw [map_sub, AlgHom.commutes]
     congr 1
-    exact pb.lift_gen (ϑ + 1) hroot
   -- `W` pulled back along `τ` is the restriction of `W` to `K(ϑ)`
   obtain ⟨W₀, -, huniq⟩ := h.isHenselian F inferInstance
   have hext : W.comap (τ : F →+* L) = W.comap (algebraMap F L) := by
@@ -406,6 +489,122 @@ theorem distanceCut_le_Iio (h : IsArtinSchreierDefectExtension K W p ϑ) :
   intro γ hγ
   obtain ⟨c, hc⟩ := (mem_distanceCut_iff h.not_mem_range).mp hγ
   exact hc.trans_lt (h.hullVal_sub_neg c)
+
+/-- After Definition 4.7.2: if `K(ϑ') = K(ϑ)` with `ϑ'^p - ϑ' ∈ K`, then `ϑ' = i ϑ + c` with `c ∈ K` and `i ≠ 0` in the prime field `𝔽_p`, that is, `i^p = i`. As in the book, `τ(ϑ')` is a root of the Artin-Schreier polynomial of `ϑ'`, so `τ(ϑ') = ϑ' + i`, and `z = ϑ' - i ϑ` is fixed by `τ`. If `z ∉ K`, then `K(z) = K(ϑ)` since `p` is prime, so `τ` is the identity of `K(ϑ)`, which is false since `τ(ϑ) = ϑ + 1`. The book says instead that `τ` generates the Galois group. -/
+theorem exists_eq_mul_add (h : IsArtinSchreierDefectExtension K W p ϑ) {ϑ' : L}
+    (hE : IntermediateField.adjoin K {ϑ'} = IntermediateField.adjoin K {ϑ})
+    (hϑ' : ϑ' ^ p - ϑ' ∈ Set.range (algebraMap K L)) :
+    ∃ i c : K, i ≠ 0 ∧ i ^ p = i ∧ ϑ' = algebraMap K L i * ϑ + algebraMap K L c := by
+  classical
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  have := h.finiteDimensional
+  set E := IntermediateField.adjoin K {ϑ}
+  obtain ⟨τ, hτ⟩ := h.exists_algHom_gen
+  -- an element of `K(ϑ)` fixed by `τ` lies in `K`
+  have hfix : ∀ z : E, τ z = algebraMap E L z →
+      algebraMap E L z ∈ Set.range (algebraMap K L) := fun z hτz => by
+    have hle : IntermediateField.adjoin K {algebraMap E L z} ≤ E :=
+      IntermediateField.adjoin_simple_le_iff.mpr z.2
+    have hdvd := IntermediateField.finrank_dvd_of_le_right hle
+    rw [h.finrank_adjoin] at hdvd
+    rcases (Nat.dvd_prime hp.out).mp hdvd with h1 | hpz
+    · exact IntermediateField.mem_bot.mp (IntermediateField.adjoin_simple_eq_bot_iff.mp
+        (IntermediateField.finrank_eq_one_iff.mp h1))
+    · exfalso
+      have hEz : E = IntermediateField.adjoin K {algebraMap E L z} :=
+        (IntermediateField.eq_of_le_of_finrank_eq hle (by rw [hpz, h.finrank_adjoin])).symm
+      have hτE : τ = E.val := IntermediateField.algHom_ext_of_eq_adjoin K hEz fun x hx => by
+        rw [Set.mem_singleton_iff] at hx
+        subst hx
+        exact hτz
+      have h1 := hτ
+      rw [hτE] at h1
+      simp at h1
+  -- `τ(ϑ') = ϑ' + n` with `n ∈ 𝔽_p`
+  obtain ⟨a', ha'⟩ := hϑ'
+  have hmem : ϑ' ∈ E := hE ▸ IntermediateField.mem_adjoin_simple_self K ϑ'
+  obtain ⟨y, hyL⟩ : ∃ y : E, algebraMap E L y = ϑ' := ⟨⟨ϑ', hmem⟩, rfl⟩
+  have hy : y ^ p - y = algebraMap K E a' := (algebraMap E L).injective (by
+    rw [map_sub, map_pow, hyL, ← IsScalarTower.algebraMap_apply, ha'])
+  have hτy : τ y ^ p - τ y - algebraMap K L a' = 0 := by
+    rw [← map_pow, ← map_sub, hy, AlgHom.commutes, sub_self]
+  have hϑ'root : ϑ' ^ p - ϑ' - algebraMap K L a' = 0 := by rw [ha', sub_self]
+  have hj := sub_pow_eq_sub_of_artinSchreier p hτy hϑ'root
+  have h0root : (0 : L) ^ p - 0 - 0 = 0 := by rw [zero_pow hp.out.ne_zero, sub_self, sub_self]
+  have hmemj : τ y - ϑ' ∈ (artinSchreierPoly p (0 : L)).roots.toFinset := by
+    rw [Multiset.mem_toFinset, mem_roots (artinSchreierPoly_monic p (0 : L)).ne_zero, IsRoot.def,
+      eval_artinSchreierPoly, hj, sub_self, sub_zero]
+  rw [artinSchreierPoly_roots_toFinset p h0root] at hmemj
+  obtain ⟨n, -, hn⟩ := Finset.mem_image.mp hmemj
+  have hτy' : τ y = ϑ' + n := by
+    rw [zero_add] at hn
+    rw [hn]
+    ring
+  -- `ϑ' - n ϑ` is fixed by `τ`
+  obtain ⟨z, hz⟩ : ∃ z : E, z = y - algebraMap K E n * IntermediateField.AdjoinSimple.gen K ϑ :=
+    ⟨_, rfl⟩
+  have hzL : algebraMap E L z = ϑ' - algebraMap K L n * ϑ := by
+    rw [hz, map_sub, map_mul, hyL, ← IsScalarTower.algebraMap_apply,
+      IntermediateField.AdjoinSimple.algebraMap_gen]
+  have hτz : τ z = algebraMap E L z := by
+    rw [hzL, hz, map_sub, map_mul, AlgHom.commutes, hτ, hτy', map_natCast]
+    ring
+  obtain ⟨c, hc⟩ := hfix z hτz
+  refine ⟨n, c, fun hn0 => ?_, by rw [← frobenius_def, map_natCast], by rw [hc, hzL]; ring⟩
+  -- if `n = 0`, then `τ` fixes `ϑ'`, so `ϑ' ∈ K`, which is false since `[K(ϑ') : K] = p`
+  rw [← map_natCast (algebraMap K L), hn0, map_zero, add_zero, ← hyL] at hτy'
+  obtain ⟨c', hc'⟩ := hfix y hτy'
+  have h1 : IntermediateField.adjoin K {ϑ'} = ⊥ :=
+    IntermediateField.adjoin_simple_eq_bot_iff.mpr
+      (IntermediateField.mem_bot.mpr ⟨c', hc'.trans hyL⟩)
+  have h2 : Module.finrank K (IntermediateField.adjoin K {ϑ'}) = p := by
+    rw [hE]
+    exact h.finrank_adjoin
+  rw [h1, IntermediateField.finrank_bot] at h2
+  exact hp.out.one_lt.ne h2
+
+omit hp [CharP K p] in
+/-- Another generator `ϑ'` of `K(ϑ)` with `ϑ'^p - ϑ' ∈ K` gives the same Artin-Schreier defect extension. -/
+theorem of_adjoin_eq (h : IsArtinSchreierDefectExtension K W p ϑ) {ϑ' : L}
+    (hE : IntermediateField.adjoin K {ϑ'} = IntermediateField.adjoin K {ϑ})
+    (hϑ' : ϑ' ^ p - ϑ' ∈ Set.range (algebraMap K L)) :
+    IsArtinSchreierDefectExtension K W p ϑ' where
+  isHenselian := h.isHenselian
+  finrank_adjoin := by
+    rw [hE]
+    exact h.finrank_adjoin
+  sub_mem := hϑ'
+  isImmediate := by
+    rw [hE]
+    exact h.isImmediate
+
+/-- **Definition 4.7.2 does not depend on the generator.** If `K(ϑ') = K(ϑ)` with `ϑ'^p - ϑ' ∈ K`, then `dist(ϑ', K) = dist(ϑ, K)`, since `ϑ' = i ϑ + c` (`exists_eq_mul_add`, `distanceCut_mul_add`). -/
+theorem distanceCut_eq_of_adjoin_eq (h : IsArtinSchreierDefectExtension K W p ϑ) {ϑ' : L}
+    (hE : IntermediateField.adjoin K {ϑ'} = IntermediateField.adjoin K {ϑ})
+    (hϑ' : ϑ' ^ p - ϑ' ∈ Set.range (algebraMap K L)) :
+    distanceCut K W ϑ' = distanceCut K W ϑ := by
+  obtain ⟨i, c, hi0, hip, rfl⟩ := h.exists_eq_mul_add hE hϑ'
+  exact distanceCut_mul_add h.not_mem_range hi0 hip c
+
+/-- **Definition 4.7.2 does not depend on the generator.** If `K(ϑ') = K(ϑ)` with `ϑ'^p - ϑ' ∈ K`, then `K(ϑ') / K` is independent if and only if `K(ϑ) / K` is. -/
+theorem isIndependentDefectExtension_iff_of_adjoin_eq
+    (h : IsArtinSchreierDefectExtension K W p ϑ) {ϑ' : L}
+    (hE : IntermediateField.adjoin K {ϑ'} = IntermediateField.adjoin K {ϑ})
+    (hϑ' : ϑ' ^ p - ϑ' ∈ Set.range (algebraMap K L)) :
+    IsIndependentDefectExtension K W p ϑ' ↔ IsIndependentDefectExtension K W p ϑ := by
+  unfold IsIndependentDefectExtension
+  rw [h.distanceCut_eq_of_adjoin_eq hE hϑ']
+  exact and_congr_left fun _ => iff_of_true (h.of_adjoin_eq hE hϑ') h
+
+/-- **Definition 4.7.2 does not depend on the generator.** If `K(ϑ') = K(ϑ)` with `ϑ'^p - ϑ' ∈ K`, then `K(ϑ') / K` is dependent if and only if `K(ϑ) / K` is. -/
+theorem isDependentDefectExtension_iff_of_adjoin_eq
+    (h : IsArtinSchreierDefectExtension K W p ϑ) {ϑ' : L}
+    (hE : IntermediateField.adjoin K {ϑ'} = IntermediateField.adjoin K {ϑ})
+    (hϑ' : ϑ' ^ p - ϑ' ∈ Set.range (algebraMap K L)) :
+    IsDependentDefectExtension K W p ϑ' ↔ IsDependentDefectExtension K W p ϑ := by
+  unfold IsDependentDefectExtension
+  rw [h.distanceCut_eq_of_adjoin_eq hE hϑ']
+  exact and_congr_left fun _ => iff_of_true (h.of_adjoin_eq hE hϑ') h
 
 end IsArtinSchreierDefectExtension
 

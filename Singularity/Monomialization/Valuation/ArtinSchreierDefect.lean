@@ -46,11 +46,6 @@ theorem nsmul_mem_cutNSMul_iff {n : ℕ} (hn : n ≠ 0) {δ : LowerSet Γ} {μ :
   change ((n : ℚ)⁻¹) • (n • μ) ∈ δ ↔ _
   rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, inv_mul_cancel₀ hn', one_smul]
 
-theorem exists_nsmul_eq {Γ' : Type*} [AddCommGroup Γ'] [Module ℚ Γ'] {n : ℕ} (hn : n ≠ 0)
-    (γ : Γ') : ∃ μ : Γ', n • μ = γ :=
-  ⟨((n : ℚ)⁻¹) • γ, by
-    rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, mul_inv_cancel₀ (by exact_mod_cast hn), one_smul]⟩
-
 /-- `n (δ + β) = n δ + n β`. -/
 theorem cutNSMul_cutAdd {n : ℕ} (hn : n ≠ 0) (δ : LowerSet Γ) (β : Γ) :
     cutNSMul n (cutAdd δ β) = cutAdd (cutNSMul n δ) (n • β) := by
@@ -65,15 +60,6 @@ theorem cutNSMul_le {N : LowerSet Γ} (hN : N ≤ LowerSet.Iio 0) {n : ℕ} (hn 
   obtain ⟨μ, hμ, rfl⟩ := (mem_cutNSMul_iff (by omega)).mp hγ
   have hμ0 : μ ≤ 0 := (show μ < 0 by simpa using hN hμ).le
   exact N.lower (by simpa using nsmul_le_nsmul_left_of_nonpos hμ0 hn) hμ
-
-omit [IsOrderedAddMonoid Γ] [Module ℚ Γ] [PosSMulMono ℚ Γ] in
-/-- For a convex subgroup `H`, `γ < H^-` if and only if `γ < 0` and `γ ∉ H`. -/
-theorem mem_convexCut_iff_of_ordConnected {H : AddSubgroup Γ} (hH : (H : Set Γ).OrdConnected)
-    {γ : Γ} : γ ∈ convexCut H ↔ γ < 0 ∧ γ ∉ H := by
-  rw [mem_convexCut]
-  refine ⟨fun h => ⟨h 0 H.zero_mem, fun hγ => lt_irrefl γ (h γ hγ)⟩, fun ⟨hγ, hγH⟩ k hk => ?_⟩
-  by_contra hkγ
-  exact hγH (hH.out hk H.zero_mem ⟨not_lt.mp hkγ, hγ.le⟩)
 
 /-- **Theorem 4.7.3(b), (i) ⇔ (ii).** Let `δ ≤ 0^-` be a cut of an ordered `ℚ`-vector space and `n ≥ 2`. Then `n δ = δ` if and only if `δ = H^-` for a convex subgroup `H`. -/
 theorem cutNSMul_eq_iff {N : LowerSet Γ} (hN : N ≤ LowerSet.Iio 0) {n : ℕ} (hn : 2 ≤ n) :
@@ -324,7 +310,6 @@ theorem isDependentDefectExtension_of_pow_mem (hR : RamificationTheory.{u})
       hullVal W ϑ = hullVal W η - hullVal W (algebraMap K L b) ∧
       distanceCut K W ϑ = cutAdd (distanceCut K W η) (-hullVal W (algebraMap K L b)) ∧
       hullVal W (ϑ - η / algebraMap K L b) ∉ distanceCut K W ϑ := by
-  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
   have hp0 := hp.out.ne_zero
   have hp1 := hp.out.one_lt
@@ -409,31 +394,10 @@ theorem isDependentDefectExtension_of_pow_mem (hR : RamificationTheory.{u})
   have hstar := hullVal_sub_eq_of_not_mem hζK hϑζ' hϑζN
   obtain ⟨hϑK, hdist⟩ := distanceCut_eq_of_not_mem hζK hϑζ' hϑζN
   -- `[K(ϑ) : K] = p`
-  have hϑroot : ϑ ^ p - ϑ - algebraMap K L (e / b ^ p) = 0 := by rw [hϑ, hζpow, sub_self]
-  have hirr : Irreducible (artinSchreierPoly p (e / b ^ p)) := by
-    refine artinSchreierPoly_irreducible p fun x hx => hϑK ?_
-    have hxroot : algebraMap K L x ^ p - algebraMap K L x - algebraMap K L (e / b ^ p) = 0 := by
-      rw [← map_pow, ← map_sub, ← map_sub, hx, map_zero]
-    have hy := sub_pow_eq_sub_of_artinSchreier p hϑroot hxroot
-    have h0root : (0 : L) ^ p - 0 - 0 = 0 := by rw [zero_pow hp0, sub_self, sub_self]
-    have hmem : ϑ - algebraMap K L x ∈ (artinSchreierPoly p (0 : L)).roots.toFinset := by
-      rw [Multiset.mem_toFinset, mem_roots (artinSchreierPoly_monic p (0 : L)).ne_zero, IsRoot.def,
-        eval_artinSchreierPoly, hy, sub_self, sub_zero]
-    rw [artinSchreierPoly_roots_toFinset p h0root] at hmem
-    obtain ⟨n, -, hn⟩ := Finset.mem_image.mp hmem
-    exact ⟨x + n, by rw [map_add, map_natCast, ← zero_add (n : L), hn, add_sub_cancel]⟩
-  have hroot : aeval ϑ (artinSchreierPoly p (e / b ^ p)) = 0 := by
-    rw [artinSchreierPoly, map_sub, map_sub, map_pow, aeval_X, aeval_C]
-    exact hϑroot
-  have hmon := artinSchreierPoly_monic p (e / b ^ p)
-  have hint : IsIntegral K ϑ := ⟨_, hmon, by rwa [← aeval_def]⟩
-  have hmin : minpoly K ϑ = artinSchreierPoly p (e / b ^ p) :=
-    (minpoly.eq_of_irreducible_of_monic hirr hroot hmon).symm
-  have hfinϑ : Module.finrank K (IntermediateField.adjoin K {ϑ}) = p := by
-    rw [IntermediateField.adjoin.finrank hint, hmin, artinSchreierPoly_natDegree]
+  have hfinϑ := finrank_adjoin_eq_of_sub_mem hϑK (hϑ.trans hζpow).symm
   -- `K(ϑ) / K` is immediate
   have : FiniteDimensional K (IntermediateField.adjoin K {ϑ}) :=
-    IntermediateField.adjoin.finiteDimensional hint
+    Module.finite_of_finrank_pos (by rw [hfinϑ]; exact hp.out.pos)
   have hpV : ((p : ℕ) : W.comap (algebraMap K L)) = 0 := by
     ext
     simp

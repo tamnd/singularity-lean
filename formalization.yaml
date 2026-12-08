@@ -62876,6 +62876,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook: for an Artin-Schreier defect extension K(theta)/K, dist(theta, K) is at most 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_nsmul_eq_hullVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: every element of the divisible hull of the value group has a positive multiple which is a value w(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_adjoin_eq_of_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: if theta is not in K and theta^p - theta is in K, in characteristic p, then [K(theta) : K] = p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.distanceCut_mul_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: dist(i a + c, K) = dist(a, K) for c in K and i nonzero in the prime field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_algHom_gen
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: for an Artin-Schreier defect extension K(theta)/K there is a K-embedding tau of K(theta) with tau(theta) = theta + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_eq_mul_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: if K(theta2) = K(theta) with theta2^p - theta2 in K, then theta2 = i theta + c with c in K and i nonzero in the prime field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: another Artin-Schreier generator of K(theta) gives the same Artin-Schreier defect extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_eq_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: the distance does not depend on the generator, dist(theta2, K) = dist(theta, K) when K(theta2) = K(theta) and theta2^p - theta2 is in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.isIndependentDefectExtension_iff_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: independence does not depend on the Artin-Schreier generator. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.isDependentDefectExtension_iff_of_adjoin_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Definition 4.7.2 of the handbook: dependence does not depend on the Artin-Schreier generator. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_hullVal_sub_lt_of_isImmediate
       kind: theorem
       status: proved
@@ -65008,6 +65044,34 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.1.1 of the handbook: a dependent Artin-Schreier defect extension.'
+    - name: Singularity.Monomialization.hullVal_le_hullVal_iff_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.1 of the handbook: in rank one, w(x) is at most w(y) if and only if |y| is at most |x|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.hullVal_neg_iff_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.1 of the handbook: in rank one, w(x) is negative if and only if |x| > 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isArtinSchreierDefect_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.1.1 and Definition 4.7.2 of the handbook: an Artin-Schreier defect extension in the sense of Chapter 16 is one in the sense of Section 4.7. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.one_le_distance
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook in rank one: dist(theta, F) is at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.distance_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.1.1 and Definition 4.7.2 of the handbook in rank one: dist(theta, F) = 1 if and only if the cut dist(theta, F) is H^- for a convex subgroup H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isIndependentDefect_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.1.1 of the handbook: independent defect in Chapter 16 is independent defect in the sense of Definition 4.7.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDependentDefect_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.1.1 of the handbook: dependent defect in Chapter 16 is dependent defect in the sense of Definition 4.7.2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.qAdicQuotient
       kind: definition
       status: proved
