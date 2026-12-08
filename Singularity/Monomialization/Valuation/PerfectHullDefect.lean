@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Valuation.ArtinSchreierDefect
 
 /-!
-# E3 in full
+# The example E3, in part
 
 Proposition 4.7.5 of Volume 10 of the handbook. Let `k` be a perfect field of characteristic `p`, `L = ⋃_m k(x^{1/p^m})` the perfect hull of `k(x)` with the extension `v` of the `x`-adic valuation, `L^h` its henselization, `ϑ` a root of `T^p - T - x⁻¹`, `a_m = ∑_{i=1}^m x^{-1/p^i}` and `ϑ_m = ϑ - a_m`. Then: (a) `ϑ_m^p - ϑ_m = x^{-1/p^m}`, `w(ϑ_m) = -1/p^{m+1}`, and `w(ϑ - c) ≤ -1/p^{m+1}` for `c ∈ k(x^{1/p^m})`; (b) `w(ϑ - c) < 0` for every `c ∈ L^h`, and `dist(ϑ, L^h) = 0^-`; (c) `[L^h(ϑ) : L^h] = p`, `e = f = 1` and `d = p`; (d) `L^h(ϑ) / L^h` is an independent Artin-Schreier defect extension.
 
