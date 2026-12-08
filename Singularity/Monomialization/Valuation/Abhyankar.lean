@@ -21,7 +21,6 @@ Theorem 4.3.2 of Volume 10 of the handbook, for the valuations of `K` trivial on
 
 ## Named inputs
 
-* `Singularity.Monomialization.AbhyankarLocalInequality`: Theorem 4.3.2 for a Noetherian local domain `R` dominated by `v`, `rr(v) + trdeg_{R/𝔪} κ_v ≤ dim R` [Abh56, Theorem 1]. The book proves it with the Hilbert-Samuel polynomial [AM69, Theorem 11.14], which Mathlib does not have.
 * `Singularity.Monomialization.AbhyankarLocalEquality`: the case of equality of the local form, Appendix A.4.3: the value group is free of rank `rr(v)` and `κ_v` is finitely generated over `R/𝔪`.
 
 ## What is not here
@@ -103,16 +102,6 @@ theorem isAbhyankarValuation_iff_toValuationSubring (hK : IsFunctionField k K)
 end FunctionField
 
 section Local
-
-/-- **Theorem 4.3.2, the local form** [Abh56, Theorem 1]. Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`: the valuation ring `O_v` is an `R`-algebra, and `R → O_v` is a local map. Then `rr(v)` and `trdeg_{R/𝔪} κ_v` are finite and `rr(v) + trdeg_{R/𝔪} κ_v ≤ dim R`.
-
-The book proves this by induction on `dim R`, and compares the lengths of the quotients `R / 𝔪^N` with the Hilbert-Samuel polynomial, of degree `dim R` [AM69, Theorem 11.14]. Mathlib does not have the Hilbert-Samuel polynomial, so the statement is a named input here. This is a definition of a proposition. -/
-def AbhyankarLocalInequality : Prop :=
-  ∀ (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R] (K : Type u)
-    [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K) [Algebra R V]
-    [IsScalarTower R V K] [IsLocalHom (algebraMap R V)],
-    ∃ r s : ℕ, valuationRationalRank V = r ∧
-      Algebra.trdeg (ResidueField R) (ResidueField V) = s ∧ ((r + s : ℕ) : WithBot ℕ∞) ≤ ringKrullDim R
 
 /-- **Theorem 4.3.2, the case of equality of the local form**, Appendix A.4.3 [Abh56, Theorem 1]. Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. If `rr(v) = r`, `trdeg_{R/𝔪} κ_v = s` and `r + s = dim R`, then the value group `Γ_v` is free with a basis of `r` elements, and `κ_v` is finitely generated over `R/𝔪`. This is a definition of a proposition. -/
 def AbhyankarLocalEquality : Prop :=

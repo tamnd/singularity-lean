@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Valuation.Abhyankar
+import Singularity.Monomialization.Valuation.AbhyankarLocal
 import Singularity.Monomialization.Valuation.Basic
 import Singularity.Monomialization.Valuation.Extension
 import Singularity.Monomialization.Valuation.Fundamental
@@ -16,5 +17,5 @@ import Singularity.Monomialization.Valuation.Structure
 /-!
 # Valuations
 
-Chapter 4 of Volume 10 of the handbook, as definitions: valuation rings, rank, rational rank, residue transcendence degree and corank (`Valuation/Basic.lean`), and extensions, ramification index, inertia degree, defect, henselian fields, the henselization inside a fixed big field, pseudo-Cauchy sequences and maximal fields (`Valuation/Extension.lean`). It also proves Proposition 4.1.4, the structure of a valuation ring (`Valuation/Structure.lean`), Theorem 4.3.2, Abhyankar's inequality for function fields (`Valuation/Abhyankar.lean`), Theorem 4.4.3, the fundamental inequality (`Valuation/Fundamental.lean`), the monotonicity of the henselization inside a big field from Proposition 13.3.2 (`Valuation/Henselization.lean`), Step 1 of Ostrowski's lemma 4.4.4 (`Valuation/Ostrowski.lean`), Theorem 4.6.4(a) of Kaplansky on immediate extensions (`Valuation/Kaplansky.lean`), Theorem 4.6.4(b) to (d) and Corollary 4.6.5(a) and (b) on pseudo-Cauchy sequences and maximal fields (`Valuation/KaplanskyExtension.lean`), and Corollary 4.6.5(c), the existence of a maximal immediate extension (`Valuation/MaximalImmediate.lean`).
+Chapter 4 of Volume 10 of the handbook, as definitions: valuation rings, rank, rational rank, residue transcendence degree and corank (`Valuation/Basic.lean`), and extensions, ramification index, inertia degree, defect, henselian fields, the henselization inside a fixed big field, pseudo-Cauchy sequences and maximal fields (`Valuation/Extension.lean`). It also proves Proposition 4.1.4, the structure of a valuation ring (`Valuation/Structure.lean`), Theorem 4.3.2, Abhyankar's inequality for function fields (`Valuation/Abhyankar.lean`) and in the local form, by Step 3 of the book (`Valuation/AbhyankarLocal.lean`), Theorem 4.4.3, the fundamental inequality (`Valuation/Fundamental.lean`), the monotonicity of the henselization inside a big field from Proposition 13.3.2 (`Valuation/Henselization.lean`), Step 1 of Ostrowski's lemma 4.4.4 (`Valuation/Ostrowski.lean`), Theorem 4.6.4(a) of Kaplansky on immediate extensions (`Valuation/Kaplansky.lean`), Theorem 4.6.4(b) to (d) and Corollary 4.6.5(a) and (b) on pseudo-Cauchy sequences and maximal fields (`Valuation/KaplanskyExtension.lean`), and Corollary 4.6.5(c), the existence of a maximal immediate extension (`Valuation/MaximalImmediate.lean`).
 -/
