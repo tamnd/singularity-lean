@@ -56230,6 +56230,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(iii) of the handbook: for B_0 = {s, t_1, ..., t_N}, the closure K_{B_0} is F_p(t_1, ..., t_N)((s)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.isPIndependent_closureBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Worked example 23.2.8(i) of the handbook (map node SG0V10230M): for every N >= 0, the set B_0 = {s, t_1, ..., t_N} is p-independent in K = L((s)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.InfLaurent.ofPowerSeries
       kind: definition
       status: proved

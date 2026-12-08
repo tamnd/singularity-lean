@@ -10,16 +10,19 @@ import Singularity.AllFields.PClosure
 /-!
 # The closure `K_{B₀}` of `B₀ = {s, t₁, …, t_N}` in `K = L((s))`
 
-Worked example 23.2.8(iii) of Volume 10 of the handbook. For `L = 𝔽_p(t₁, t₂, …)`, `K = L((s))`, `N ≥ 0` and `B₀ = {s, t₁, …, t_N}`, the closure `K_{B₀}` is `𝔽_p(t₁, …, t_N)((s))`.
+Worked example 23.2.8(i) and (iii) of Volume 10 of the handbook. For `L = 𝔽_p(t₁, t₂, …)`, `K = L((s))`, `N ≥ 0` and `B₀ = {s, t₁, …, t_N}`, the set `B₀` is `p`-independent in `K`, and the closure `K_{B₀}` is `𝔽_p(t₁, …, t_N)((s))`.
 
 ## Main results
 
 * `InfRatFun.iInf_closure_pow_eq`: `⋂_{e ≥ 1} L^{p^e}(t₁, …, t_N) = 𝔽_p(t₁, …, t_N)`.
 * `InfLaurent.pClosure_closureBasis`: Worked example 23.2.8(iii), `K_{B₀} = 𝔽_p(t₁, …, t_N)((s))`.
+* `InfLaurent.isPIndependent_closureBasis`: Worked example 23.2.8(i), `B₀` is `p`-independent in `K`.
 
 ## The proof
 
-By Worked example 23.2.8(ii) the closure is `(⋂_e L_e)((s))` with `L_e = L^{p^e}(t₁, …, t_N)`, so it remains to show `⋂_e L_e = G` for `G = 𝔽_p(t₁, …, t_N)`. The book does this with two facts on rational functions: `⋂_e R(x^{p^e}) = R` by a degree count, and `A(U₁) ∩ A(U₂) = A` by comparing coefficients.
+For part (i), each `b ∈ B₀` lies outside a subfield of `K` that contains `K^p` and `B₀ \ {b}`, so `b ∉ K^p(B₀ \ {b})`. For `b = s` this is the subfield of the series supported on `pℤ`. For `b = t_j` it is `F((s))`, where `F` is the subfield of the `c ∈ L` whose Taylor series in `t_j`, described below, has no term `X^k` with `0 < k < p`. It contains `L^p` and the `t_i` with `i ≠ j`, but not `t_j`, whose series is `t_j + X`. The book instead compares coefficients of `s^{pm+j}` and uses that `t₁, …, t_N` are `p`-independent in `L`.
+
+For part (iii), by Worked example 23.2.8(ii) the closure is `(⋂_e L_e)((s))` with `L_e = L^{p^e}(t₁, …, t_N)`, so it remains to show `⋂_e L_e = G` for `G = 𝔽_p(t₁, …, t_N)`. The book does this with two facts on rational functions: `⋂_e R(x^{p^e}) = R` by a degree count, and `A(U₁) ∩ A(U₂) = A` by comparing coefficients.
 
 The proof here removes one variable `t_j`, `j > N`, at a time by a Taylor expansion. The substitution `t_j ↦ t_j + X` is a ring map `L → L[[X]]`, and it sends `L^{p^e}` into the series whose coefficients of `X^k` vanish for `0 < k < p^e`, and fixes the `t_i` with `i ≠ j`. These series form a subfield, so an element `c` of `⋂_e L_e` is sent to the constant series `c`. Write `c = f / g` with polynomials `f` and `g`, and let `ρ` set `t_j` to zero. Since the series of `c` is constant, `f(t_j + X) g = c g(t_j + X) g = f g(t_j + X)`, and substituting `t_j ↦ 0` and `X ↦ t_j` gives `ρ(f) g = ρ(g) f`. If `ρ(g) ≠ 0`, then `c = ρ(f) / ρ(g)` does not involve `t_j`. If `ρ(g) = 0`, then `ρ(f) = 0`, so `t_j` divides `f` and `g`, and the argument repeats with `f / t_j` and `g / t_j`, which have smaller degree. Removing the finitely many variables `t_j`, `j > N`, of `f` and `g` one at a time puts `c` in `G`.
 -/
@@ -182,6 +185,16 @@ private theorem pow_mem_taylorSubfield (j : ℕ+) (e : ℕ) (x : InfRatFun p) :
     PowerSeries.coeff_map,
     PowerSeries.coeff_expand_of_not_dvd _ _ _ (Nat.not_dvd_of_pos_of_lt hk hkq), map_zero]
 
+private theorem t_mem_taylorSubfield {i j : ℕ+} (h : i ≠ j) (q : ℕ) :
+    t p i ∈ taylorSubfield j q :=
+  fun k hk _ => by simp [taylor_t h, PowerSeries.coeff_C, hk.ne']
+
+/-- The Taylor series of `t_j` in `t_j` is `t_j + X`, so `t_j` is not in the Taylor subfield. -/
+private theorem t_notMem_taylorSubfield (j : ℕ+) : t p j ∉ taylorSubfield j p := fun h => by
+  have h1 := h 1 one_pos (Fact.out : p.Prime).one_lt
+  rw [t, taylor_algebraMap] at h1
+  simp [shift, toSeries] at h1
+
 /-- For `j > N`, the field `L^{p^e}(t₁, …, t_N)` lies in the Taylor subfield of `t_j`. -/
 private theorem closure_le_taylorSubfield {N : ℕ} {j : ℕ+} (hj : N < (j : ℕ)) (e : ℕ) :
     Subfield.closure (Set.range (fun x : InfRatFun p => x ^ p ^ e) ∪ tSet p N) ≤
@@ -331,6 +344,78 @@ theorem iInf_closure_pow_eq (N : ℕ) :
 
 end InfRatFun
 
+section PIndependent
+
+open Singularity.Algebra
+
+variable {K : Type*} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
+
+/-- If a subfield `F` contains `K^p` and `S` but not `b`, then `b ∉ K^p(S)`. -/
+private theorem not_mem_adjoin_of_subfield {F : Subfield K} (hF : ∀ x : K, x ^ p ∈ F)
+    {S : Set K} (hS : S ⊆ F) {b : K} (hb : b ∉ F) :
+    b ∉ IntermediateField.adjoin (pSubring (K := K) (⊥ : Subfield K) p) S := by
+  refine fun h => hb (Subfield.closure_le.2 (Set.union_subset ?_ hS)
+    (IntermediateField.mem_toSubfield _ _ |>.2 h))
+  rintro _ ⟨y, rfl⟩
+  obtain ⟨x, hx⟩ : (y : K) ∈ (frobenius K p).range := by
+    rw [← pSubring_bot (K := K) p]
+    exact y.2
+  show (y : K) ∈ F
+  rw [← hx, frobenius_def]
+  exact hF x
+
+variable (p) in
+/-- The Laurent series supported on `pℤ`. -/
+private noncomputable def pSupport : Subring (LaurentSeries K) where
+  carrier := {x | ∀ n : ℤ, ¬ (p : ℤ) ∣ n → x.coeff n = 0}
+  mul_mem' {x y} hx hy n hn := by
+    rw [HahnSeries.coeff_mul]
+    refine Finset.sum_eq_zero fun ij hij => ?_
+    obtain ⟨-, -, hij⟩ := Finset.mem_antidiagonal.1 hij
+    by_cases h : (p : ℤ) ∣ ij.1
+    · rw [hy _ fun h' => hn (hij ▸ dvd_add h h'), mul_zero]
+    · rw [hx _ h, zero_mul]
+  one_mem' n hn := by
+    rw [HahnSeries.coeff_one, ite_eq_right]
+    rintro rfl
+    exact hn (dvd_zero _)
+  add_mem' hx hy n hn := by rw [HahnSeries.coeff_add, hx n hn, hy n hn, add_zero]
+  zero_mem' _ _ := HahnSeries.coeff_zero
+  neg_mem' hx n hn := by rw [HahnSeries.coeff_neg, hx n hn, neg_zero]
+
+/-- A `p`-th power of a Laurent series is supported on `pℤ`. -/
+private theorem pow_mem_pSupport (x : LaurentSeries K) : x ^ p ∈ pSupport p := by
+  rw [← LaurentSeries.single_order_mul_powerSeriesPart x, mul_pow, HahnSeries.single_pow,
+    ← map_pow, ← PowerSeries.map_frobenius_expand p hp.out.ne_zero]
+  refine mul_mem (fun n hn => ?_) fun n hn => ?_
+  · rw [HahnSeries.coeff_single, ite_eq_right]
+    rintro rfl
+    exact hn (by simp)
+  · rw [PowerSeries.coeff_coe]
+    split_ifs with h
+    · rfl
+    rw [PowerSeries.coeff_map, PowerSeries.coeff_expand_of_not_dvd, map_zero]
+    rwa [← Int.natCast_dvd_natCast, Int.natAbs_of_nonneg (not_lt.1 h)]
+
+variable (p) in
+/-- The subfield of the Laurent series supported on `pℤ`. It contains all `p`-th powers. -/
+private noncomputable def pSupportSubfield : Subfield (LaurentSeries K) where
+  __ := pSupport p
+  inv_mem' x hx := by
+    rcases eq_or_ne x 0 with rfl | h0
+    · rw [inv_zero]
+      exact zero_mem (pSupport p)
+    have e : x ^ (p - 1) * x⁻¹ ^ p = x⁻¹ := by
+      rw [inv_pow, ← pow_sub_one_mul hp.out.ne_zero x, mul_inv, ← mul_assoc,
+        mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
+    exact e ▸ mul_mem (pow_mem hx _) (pow_mem_pSupport x⁻¹)
+
+private theorem mem_pSupportSubfield {x : LaurentSeries K} :
+    x ∈ pSupportSubfield p ↔ ∀ n : ℤ, ¬ (p : ℤ) ∣ n → x.coeff n = 0 :=
+  Iff.rfl
+
+end PIndependent
+
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **Worked example 23.2.8(iii).** For `B₀ = {s, t₁, …, t_N}`, the closure `K_{B₀}` is `𝔽_p(t₁, …, t_N)((s))`. -/
@@ -341,5 +426,47 @@ theorem InfLaurent.pClosure_closureBasis (N : ℕ) :
   simp only [pClosure, Subfield.mem_iInf, InfLaurent.closure_pow_eq, mem_laurentSubfield,
     ← InfRatFun.iInf_closure_pow_eq N]
   exact forall_comm
+
+private theorem InfLaurent.mem_closureBasis {N : ℕ} {x : InfLaurent p}
+    (hx : x ∈ InfLaurent.closureBasis p N) :
+    x = InfLaurent.s p ∨ ∃ k < N, x = HahnSeries.C (InfRatFun.t p k.succPNat) := by
+  classical
+  simp only [InfLaurent.closureBasis, InfRatFun.tSet, Finset.mem_insert, Finset.mem_image,
+    Finset.mem_range] at hx
+  rcases hx with rfl | ⟨_, ⟨k, hk, rfl⟩, rfl⟩
+  exacts [Or.inl rfl, Or.inr ⟨k, hk, rfl⟩]
+
+/-- **Worked example 23.2.8(i).** The set `B₀ = {s, t₁, …, t_N}` is `p`-independent in `K = L((s))`. -/
+theorem InfLaurent.isPIndependent_closureBasis (N : ℕ) :
+    Algebra.IsPIndependent (⊥ : Subfield (InfLaurent p)) p (InfLaurent.closureBasis p N) := by
+  classical
+  refine (Algebra.isPIndependent_iff _).2 fun b hb => ?_
+  suffices ∃ F : Subfield (InfLaurent p), (∀ x : InfLaurent p, x ^ p ∈ F) ∧
+      (∀ x ∈ InfLaurent.closureBasis p N, x ≠ b → x ∈ F) ∧ b ∉ F by
+    obtain ⟨F, hF, hB, hbF⟩ := this
+    exact not_mem_adjoin_of_subfield hF
+      (fun x hx => hB x (Finset.mem_of_mem_erase hx) (Finset.ne_of_mem_erase hx)) hbF
+  rcases InfLaurent.mem_closureBasis p hb with rfl | ⟨i, -, rfl⟩
+  · refine ⟨pSupportSubfield p, pow_mem_pSupport, fun x hx hne => ?_, fun h => ?_⟩
+    · obtain ⟨k, -, rfl⟩ := (InfLaurent.mem_closureBasis p hx).resolve_left hne
+      refine mem_pSupportSubfield.2 fun n hn => ?_
+      rw [HahnSeries.C_apply, HahnSeries.coeff_single, ite_eq_right]
+      rintro rfl
+      exact hn (dvd_zero _)
+    · have h1 := mem_pSupportSubfield.1 h 1 (by exact_mod_cast (Fact.out : p.Prime).not_dvd_one)
+      simp [InfLaurent.s] at h1
+  · refine ⟨laurentSubfield (InfRatFun.taylorSubfield i.succPNat p), fun x => ?_,
+      fun x hx hne => ?_, fun h => ?_⟩
+    · simpa using pow_mem_laurentSubfield (F := InfRatFun.taylorSubfield i.succPNat p) (e := 1)
+        (fun y => by simpa using InfRatFun.pow_mem_taylorSubfield i.succPNat 1 y) x
+    · rcases InfLaurent.mem_closureBasis p hx with rfl | ⟨k, -, rfl⟩
+      · exact single_mem_laurentSubfield _ 1
+      · refine mem_laurentSubfield.2 fun n => ?_
+        rw [HahnSeries.C_apply, HahnSeries.coeff_single]
+        split_ifs
+        · exact InfRatFun.t_mem_taylorSubfield (fun h => hne (by rw [h])) p
+        · exact zero_mem _
+    · exact InfRatFun.t_notMem_taylorSubfield i.succPNat
+        (by simpa using mem_laurentSubfield.1 h 0)
 
 end Singularity
