@@ -179,7 +179,7 @@ noncomputable def framePatchingSystem
       (w := (A.cubeFrame _).rescaleLink z) hts hsf
   vis_local s α β f g _ _ _ _ z hα hβ hf hfg := ⟨hα.1, by
     rw [← hfg _ (by rw [hα.2, hβ.2]), hf.2, hfg z rfl]⟩
-  vis_res h s hf := frameVis_res G hB h s hf
+  vis_res h s := frameVis_res G hB h s
 
 end LinkFrame
 
