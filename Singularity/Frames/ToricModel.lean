@@ -6,6 +6,7 @@ import Singularity.Control.ValueTransfer
 import Singularity.Frames.Integral
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.OneBlowupGlue
+import Singularity.Scheme.ConductorResolution
 import Singularity.Statements.ToricStep
 
 /-!
