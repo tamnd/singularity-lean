@@ -2895,6 +2895,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Section 11.3: η̃ lies in L_S, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.frameGauss
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Section 11.3: the point η̃ of L_S for a model good at z, and z otherwise.'
+    - name: Singularity.LinkFrame.frameVis
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: the visible set Vis_I(f) of G(A), the points z of L_S at which I is good and f(η̃) = f(z).'
+    - name: Singularity.LinkFrame.idealNorm_frameGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. At a point where I is good, the norm of J at η̃ is |J|_η̃.'
+    - name: Singularity.LinkFrame.coordNorm_frameGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. |t_v| at η̃ is |t_v|_z, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.le_frameGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 9.2.2(4): f(z) <= f(η̃) for a log function f where I is good at z, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.mem_frameVis_log_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 9.2.4: z lies in Vis_I(log |J|) if and only if I controls J at z on the cube, for a stable J, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.frameVis_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. (V2): Vis_I(q f) = Vis_I(f) for q > 0.'
+    - name: Singularity.LinkFrame.mem_frameVis_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1: z lies in Vis_I(q log |J|) if and only if I controls J at z on the cube, given the named input GaussPointOnLink.'
+    - name: Singularity.LinkFrame.FrameBaseChange
+      kind: statement
+      status: known
+      note: 'Milestone M2, issue #1432. (V5) of Definition 10.1.2 for G(A): if I sees f at p_ST(z), then I O_(X_T) sees p_ST^* f at z. The book leaves it open (Question 11.4.2). The package does not prove it, and the patching system G(A) takes it as a named hypothesis. It is a definition of a proposition, not an axiom.'
+    - name: Singularity.LinkFrame.framePatchingSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame, given the named inputs GaussPointOnLink and TaylorValueTransfer for each cube and the named hypothesis FrameBaseChange (V5).'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
