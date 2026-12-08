@@ -374,12 +374,11 @@ variable {k : Type*} [Field k] [Algebra k κ] {ℓ : ℕ → ℕ} (hℓ : Strict
   (hprime : ∀ m, (ℓ m).Prime) (hchar : ∀ m, (ℓ m : k) ≠ 0)
 include hchar
 
-/-- Example 18.3.9, Step 4: `c_N` is a simple root of its minimal polynomial over `k(x)`, and the other roots are farther from `y` than `c_N`. Each root is `σ(c_N)` for an embedding `σ` of `k(x)(u)`, `u = x^{1/L}`, and `σ(u) = ζ u` with `ζ` a constant root of unity. So `c_N - σ(c_N) = ∑_{m < N} (1 - ζ^{L q_m}) x^{q_m}` has order less than `q_N`. -/
+/-- Example 18.3.9, Step 4: `c_N` is a simple root of its minimal polynomial over `k(x)`, and every other root `α` has `|y - α| = e^{-q_m}` for some `m < N`, so it is farther from `y` than `c_N`. Each root is `σ(c_N)` for an embedding `σ` of `k(x)(u)`, `u = x^{1/L}`, and `σ(u) = ζ u` with `ζ` a constant root of unity. So `c_N - σ(c_N) = ∑_{m < N} (1 - ζ^{L q_m}) x^{q_m}` has order `q_m` for some `m < N`, less than `q_N`. -/
 theorem exists_sharp_witness [DecidableEq (HahnSeries ℝ κ)] (N : ℕ) : ∃ P : (RatFunc k)[X], P ≠ 0 ∧
     partialSum κ (expo ℓ) N ∈ (P.map (embed κ)).roots ∧
     ∀ α ∈ (P.map (embed κ)).roots.erase (partialSum κ (expo ℓ) N),
-      absVal (tail κ (expo_strictMono hℓ hprime) N) <
-        absVal (tail κ (expo_strictMono hℓ hprime) 0 - α) := by
+      ∃ m < N, (tail κ (expo_strictMono hℓ hprime) 0 - α).orderTop = expo ℓ m := by
   let _ : Algebra (RatFunc k) (HahnSeries ℝ κ) := (embed κ).toAlgebra
   set hq := expo_strictMono hℓ hprime
   set L := ∏ m ∈ Finset.range N, ℓ m with hLdef
@@ -457,9 +456,10 @@ theorem exists_sharp_witness [DecidableEq (HahnSeries ℝ κ)] (N : ℕ) : ∃ P
     rw [← not_le, absVal_le_iff, not_le, ← order_eq_orderTop_of_ne_zero hd,
       ← order_eq_orderTop_of_ne_zero (tail_ne_zero hq N), order_tail, WithTop.coe_lt_coe, ← hme]
     exact hq (Finset.mem_range.1 hm)
-  rw [show tail κ hq 0 - α = (tail κ hq 0 - c) + (c - α) by ring,
-    Valuation.map_add_eq_of_lt_right _ (by rwa [tail_zero_sub_partialSum])]
-  exact hlt
+  refine ⟨m, Finset.mem_range.1 hm, ?_⟩
+  rw [show tail κ hq 0 - α = (tail κ hq 0 - c) + (c - α) by ring, absVal_eq_iff.1
+    (Valuation.map_add_eq_of_lt_right _ (by rwa [tail_zero_sub_partialSum])),
+    ← order_eq_orderTop_of_ne_zero hd, hme]
 
 /-- Example 18.3.9, Step 4, condition (F3): for each `Λ₁ > |x|` some nonzero `P ∈ k(x)[Y]` has a root `α₀` with `|y - α₀| ≤ Λ₁` strictly nearer to `y` than its other roots. -/
 theorem exists_sharp [DecidableEq (HahnSeries ℝ κ)] {Λ₁ : ℝ≥0} (hΛ : absVal (single (1 : ℝ) (1 : κ)) < Λ₁) :
@@ -472,7 +472,10 @@ theorem exists_sharp [DecidableEq (HahnSeries ℝ κ)] {Λ₁ : ℝ≥0} (hΛ : 
   obtain ⟨P, hP, hc, hfar⟩ := exists_sharp_witness (κ := κ) hℓ hprime hchar N
   refine ⟨P, hP, _, hc, ?_, fun α hα => ?_⟩ <;> rw [tail_zero_sub_partialSum]
   · exact hN.le
-  · exact hfar α hα
+  · obtain ⟨m, hm, hme⟩ := hfar α hα
+    rw [← not_le, absVal_le_iff, not_le, hme, ← order_eq_orderTop_of_ne_zero (tail_ne_zero _ N),
+      order_tail, WithTop.coe_lt_coe]
+    exact expo_strictMono hℓ hprime hm
 
 /-- Example 18.3.9(4): the translation along `y` is an approximate flow of radius `|x| = e^{-1}` on `k(x)(y)`. -/
 theorem translation_isApproximateFlow :

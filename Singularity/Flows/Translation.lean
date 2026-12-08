@@ -278,6 +278,10 @@ def ev : RatFunc F →+* Ω :=
 theorem ev_algebraMap (P : F[X]) : ev φ y hy (algebraMap F[X] (RatFunc F) P) = eval₂ φ y P :=
   IsLocalization.lift_eq _ _
 
+theorem ev_algebraMap_self (a : F) : ev φ y hy (algebraMap F (RatFunc F) a) = φ a := by
+  rw [IsScalarTower.algebraMap_apply F F[X] (RatFunc F), ev_algebraMap, Polynomial.algebraMap_eq,
+    eval₂_C]
+
 /-- Applied coefficientwise, `g ↦ g(y)` sends the translate `P(Y + t)` to `P^φ(y + t)`. -/
 theorem map_ev_translate_algebraMap (P : F[X]) :
     PowerSeries.map (ev φ y hy) (translate (algebraMap F[X] (RatFunc F) P)) =
