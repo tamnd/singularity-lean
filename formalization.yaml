@@ -2375,6 +2375,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: the residue of an element of the valuation ring of the Hahn field is its constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.leadingCoeffHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook, the leading coefficient: the leading coefficient of Definition 5.1.2 is multiplicative, lc(ab) = lc(a) lc(b), so it is a homomorphism of monoids with zero from the Hahn field to κ.'
+    - name: Singularity.HahnField.leadingCoeffHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook, the leading coefficient: the map leadingCoeffHom is the leading coefficient. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HahnField.isAlgClosed_residueField
       kind: theorem
       status: proved

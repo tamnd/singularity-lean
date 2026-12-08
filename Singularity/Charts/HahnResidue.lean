@@ -14,6 +14,7 @@ Theorem 5.1.4 and Theorem 5.1.6(a) of Volume 10 of the handbook, for any ordered
 * The value group of `v` is `Γ`: the monomial `t^γ` has value `γ`.
 * An element lies in `O_v` if and only if its order is nonnegative, and in the maximal ideal if and only if its order is positive.
 * The residue field of `v` is `κ`, and the residue of an element of `O_v` is its constant coefficient.
+* The leading coefficient of Definition 5.1.2 is multiplicative: `lc(ab) = lc(a) lc(b)`.
 * If `Γ` is divisible and `κ` is algebraically closed, then `κ((t^Γ))` is algebraically closed.
 
 ## Main results
@@ -22,6 +23,7 @@ Theorem 5.1.4 and Theorem 5.1.6(a) of Volume 10 of the handbook, for any ordered
 * `Singularity.HahnField.mem_valuationSubring_addVal_iff` and `Singularity.HahnField.mem_maximalIdeal_addVal_iff`: the valuation ring and its maximal ideal.
 * `Singularity.HahnField.residueEquiv`: Theorem 5.1.4, the residue field of `v` is `κ`, through the constants.
 * `Singularity.HahnField.residueEquiv_symm_residue`: the residue of an element of `O_v` is its constant coefficient.
+* `Singularity.HahnField.leadingCoeffHom`: Theorem 5.1.4, the leading coefficient is a homomorphism of monoids with zero `κ((t^Γ)) → κ`.
 * `Singularity.HahnField.isAlgClosed`: Theorem 5.1.6(a).
 
 ## The proof
@@ -98,6 +100,19 @@ noncomputable def residueEquiv : κ ≃+* ResidueField (addVal Γ κ).toValuatio
 theorem residueEquiv_symm_residue (x : (addVal Γ κ).toValuation.valuationSubring) :
     (residueEquiv Γ κ).symm (residue _ x) = (x : HahnSeries Γ κ).coeff 0 :=
   (RingEquiv.symm_apply_eq _).2 (residue_constRingHom_coeff_zero x).symm
+
+variable (Γ κ) in
+/-- **Theorem 5.1.4, the leading coefficient.** The leading coefficient `lc` of Definition 5.1.2 is multiplicative, `lc(ab) = lc(a) lc(b)`, with `lc(1) = 1` and `lc(0) = 0`: it is a homomorphism of monoids with zero `κ((t^Γ)) → κ`. The proof is Step 2 of the book, `HahnSeries.leadingCoeff_mul`. -/
+noncomputable def leadingCoeffHom : HahnSeries Γ κ →*₀ κ where
+  toFun := leadingCoeff
+  map_zero' := leadingCoeff_zero
+  map_one' := leadingCoeff_one
+  map_mul' x y := leadingCoeff_mul x y
+
+/-- The map `leadingCoeffHom` is the leading coefficient. -/
+@[simp]
+theorem leadingCoeffHom_apply (a : HahnSeries Γ κ) : leadingCoeffHom Γ κ a = a.leadingCoeff :=
+  rfl
 
 /-- If `κ` is algebraically closed, then so is the residue field of `v`. -/
 theorem isAlgClosed_residueField [IsAlgClosed κ] :
