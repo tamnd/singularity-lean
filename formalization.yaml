@@ -1279,6 +1279,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: for K complete and F an algebraically closed subfield, every monic polynomial of positive degree with coefficients in the closure of F has a root in the closure of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationClosureSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: the closure of a subfield for the absolute value is a subfield.'
+    - name: Singularity.Monomialization.isAlgClosed_valuationClosureSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.5(b) of the handbook: for K complete and F an algebraically closed subfield, the closure of F is an algebraically closed subfield. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved
