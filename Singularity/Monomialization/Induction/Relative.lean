@@ -14,7 +14,7 @@ Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((
 
 ## Main definitions
 
-* `HenselizationInvariance k κ`: Theorem 13.3.7 in `Ω`, LM depends only on the henselization.
+* `HenselizationInvariance k κ`: the statement of Theorem 13.3.7 in `Ω`, LM depends only on the henselization.
 
 ## Main results
 
@@ -33,7 +33,7 @@ The henselization here is `Singularity.Charts.henselization` of Definition 20.2.
 
 ## What is not proved
 
-Theorem 13.3.7 is the named input `HenselizationInvariance`; the book proves it in Section 13.3 with étale charts. Proposition 14.3.5(a) and the direction "only if" of Proposition 14.3.5(b) are not stated.
+Theorem 13.3.7 is proved for `Ω` algebraically closed as `henselizationInvariance` in `Chart/HenselizationInvariance.lean`, which imports this file. Proposition 14.3.5(a) and the direction "only if" of Proposition 14.3.5(b) are not stated.
 -/
 
 universe u
@@ -199,7 +199,7 @@ theorem exists_isState (hlT : IsTerminalPair K l T) :
 end IsTerminalPair
 
 variable (k κ) in
-/-- Theorem 13.3.7, henselization invariance, in the big field `Ω = κ((t^ℝ))`: let `K` and `K'` be function fields in `Ω` with `K^h = K'^h`. If `K` has LM, then `K'` has LM. The book proves this in Section 13.3, and the main line does not prove it yet. -/
+/-- Theorem 13.3.7, henselization invariance, in the big field `Ω = κ((t^ℝ))`: let `K` and `K'` be function fields in `Ω` with `K^h = K'^h`. If `K` has LM, then `K'` has LM. For `Ω` algebraically closed it is proved as `henselizationInvariance` in `Chart/HenselizationInvariance.lean`. -/
 def HenselizationInvariance : Prop :=
   ∀ K K' : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn K → IsFunctionFieldIn K' →
     henselization K = henselization K' → HasLM K → HasLM K'

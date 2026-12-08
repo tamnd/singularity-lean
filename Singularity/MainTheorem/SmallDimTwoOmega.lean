@@ -13,7 +13,7 @@ import Singularity.Monomialization.Thick.Discrete
 /-!
 # Local monomialization in transcendence degree two
 
-Proposition 22.3.4 of Volume 10 of the handbook, `LM_2(Ω)`: over a perfect field `k`, every function field `L` in `Ω = κ((t^ℝ))` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`), and Theorem 13.4.5 for the fields of corank zero (`lm_of_corank_eq_zero`), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`GeneralizedStability`) and Theorem 13.3.7 (`HenselizationInvariance`).
+Proposition 22.3.4 of Volume 10 of the handbook, `LM_2(Ω)`: over a perfect field `k`, every function field `L` in `Ω = κ((t^ℝ))` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`), and Theorem 13.4.5 for the fields of corank zero (`lm_of_corank_eq_zero`), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`GeneralizedStability`) and Theorem 13.3.7 (`henselizationInvariance`).
 
 ## Main definitions
 
@@ -320,13 +320,13 @@ theorem isMonomialChart_twoChart [PerfectField k] (htr : Algebra.trdeg k L = (2 
 
 end TwoChart
 
-/-- **Proposition 22.3.4, `LM_2(Ω)`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`hS`) and Theorem 13.3.7 (`hH`). -/
+/-- **Proposition 22.3.4, `LM_2(Ω)`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (`hS`) and Theorem 13.3.7 (`henselizationInvariance`). -/
 theorem lmInDim_two [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
     (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u})
-    (hS : GeneralizedStability k κ) (hH : HenselizationInvariance k κ) : LMInDim k κ 2 := by
+    (hS : GeneralizedStability k κ) : LMInDim k κ 2 := by
   intro L hLff htr
   by_cases hc : corank L = 0
-  · exact lm_of_corank_eq_zero hS hH hLff hc
+  · exact lm_of_corank_eq_zero hS hLff hc
   -- Step 1: `rr(L) = 1` and `s(L) = 0`.
   obtain ⟨π, hπL, hπ0, hπ1⟩ := hLff.exists_absVal_lt_one
   obtain ⟨hrr, hst, hle⟩ := ratRank_add_residueTrdeg_le hLff.1
