@@ -1043,6 +1043,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Theorem 5.1.5(a): the Hahn field R((t^Gamma)) with HahnSeries.addVal is maximally complete in the sense of Definition 4.6.3.'
+    - name: Singularity.HahnField.addVal_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook, the value group: the monomial t^gamma of the Hahn field has value gamma, so the value group of HahnSeries.addVal is Gamma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.mem_valuationSubring_addVal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: a Hahn series lies in the valuation ring of HahnSeries.addVal if and only if its order is nonnegative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.mem_maximalIdeal_addVal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: an element of the valuation ring of HahnSeries.addVal lies in the maximal ideal if and only if its order is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.zero_lt_orderTop_of_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Section 5.1 of the handbook: a Hahn series whose coefficients vanish at all exponents at most 0 has positive order. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.constRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: the constants of the Hahn field, as a ring map from kappa to the valuation ring of HahnSeries.addVal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.residue_constRingHom_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: an element of the valuation ring of the Hahn field and its constant coefficient have the same residue. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.residueEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook, the residue field: the residue field of HahnSeries.addVal on kappa((t^Gamma)) is kappa, through the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.residueEquiv_symm_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.4 of the handbook: the residue of an element of the valuation ring of the Hahn field is its constant coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.isAlgClosed_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Section 5.1 of the handbook: if kappa is algebraically closed, then so is the residue field of HahnSeries.addVal on kappa((t^Gamma)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(a) of the handbook: if Gamma is divisible and kappa is algebraically closed, then the Hahn field kappa((t^Gamma)) is algebraically closed, by Theorem 5.1.5(a) and the remark after Theorem 5.1.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.absVal_le_iff
       kind: theorem
       status: proved
@@ -58192,6 +58232,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isImmediate_of_isAlgClosed_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the remark after Theorem 5.1.6 of the handbook: over a valuation ring with divisible value group and algebraically closed residue field, every finite extension is immediate for every extension of the valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAlgClosed_of_isMaximallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the remark after Theorem 5.1.6 of the handbook: a maximal valued field with divisible value group and algebraically closed residue field is algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsExtension
       kind: definition
       status: proved
