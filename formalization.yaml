@@ -131,6 +131,14 @@ status:
       kind: statement
       status: open
       note: 'Milestone M0, issue #1438. Statement M of the proof over a field k: for a rank one valuation ring V of a function field of transcendence degree at most n over k, an affine model A in V and a finite set of non-zero elements, there is an affine model B with A in B in V whose local ring at the center of V is regular, with a regular system of parameters in which each element of the set is a unit times a Laurent monomial. This is a definition of a proposition.'
+    - name: Singularity.RankOneMonomializationRatRankOver
+      kind: statement
+      status: open
+      note: 'Milestone M6, issue #1436. Volume 10, Statement M of Section 8.3 (map node SG0V10010H) in the book''s form: as RankOneMonomializationOver, with each element of the set a unit times a Laurent monomial in a subset of the regular system of parameters with rr(V) members, rr(V) the rational rank of the value group. This is a definition of a proposition.'
+    - name: Singularity.RankOneMonomializationRatRankOver.rankOneMonomializationOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. The book''s form of Statement M gives the weak form RankOneMonomializationOver.'
     - name: Singularity.RankOneMonomializationFFiniteInDim
       kind: statement
       status: open
@@ -58525,7 +58533,35 @@ status:
     - name: Singularity.rankOneMonomializationOver_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system; Steps 4 to 6, which give it, are not formalized. The proof uses no assumption on k, so the theorem is for every field k.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system, which Steps 4 to 6 give: rankOneMonomializationRatRankOver_two. The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.centerRing
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. The local ring of an affine model B in V at the center of V, as a B-subalgebra of the function field: its elements are those of centerLocalRing, its units are the elements of value 1, and its maximal ideal is the set of elements of value less than 1.'
+    - name: Singularity.chart_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Step 5 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2, trdeg_k K is at most 2, and z1 = w z2 with v(w) < 1, then on the model B[w] the local ring at the center has maximal ideal (w, z2) and dimension two. The book cites Proposition 6.3.7; the proof here computes the maximal ideal from the minimal polynomial of w over the residue field.'
+    - name: Singularity.chart_exists_isRegularSystemOfParameters
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Step 6 of its proof: under the same hypotheses with v(w) = 1, the local ring of B[w] at the center of V is regular with a regular system of parameters containing z2.'
+    - name: Singularity.exists_monomial_of_valuation_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 5 and 6 of its proof: if the local ring of B at the center of V is regular of dimension two with parameters z1, z2 and v(z1)^b = v(z2)^a, the Euclidean algorithm by monomial blowups gives a model B'' containing B whose local ring is regular with a regular system of parameters containing one element z such that each element of the set is a unit times a power of z. The algorithm runs until a = b, without assuming a and b coprime.'
+    - name: Singularity.RankOneMonomializationOver.ratRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2, Steps 4 to 6 of its proof: for n at most 2, the weak form of Statement M_n(k) gives the book''s form with rr(V) parameters. In dimension one the local ring is a discrete valuation ring and rr(V) = 1; in dimension two Abhyankar''s inequality gives rr(V) at most 2, rr(V) = 2 needs nothing, and rr(V) = 1 is exists_monomial_of_valuation_pow_eq.'
+    - name: Singularity.rankOneMonomializationRatRankOver_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.rankOneMonomializationRatRankOver_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.1 (map node SG0V102206): Statement M_1(k) in the book''s form with rr(V) parameters, for every field k.'
     - name: Singularity.NagataCompactification
       kind: statement
       status: known

@@ -23,9 +23,9 @@ Let `A ⊆ V` be an affine model of `K/k` with `trdeg_k K = 2`, and let `h ∈ A
 * `stalkIdeal_radical_le`: the stalk of the radical of an ideal sheaf lies in the radical of the stalk.
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`.
 
-## What is not proved
+## Related files
 
-Steps 4 to 6 of the proof of Proposition 22.3.2, the Euclidean algorithm by monomial blowups that brings the monomials down to `rr(V)` members of the regular system of parameters, are not formalized. `RankOneMonomializationOver` is the weak form of Statement M.
+Steps 4 to 6 of the proof of Proposition 22.3.2, the Euclidean algorithm by monomial blowups that brings the monomials down to `rr(V)` members of the regular system of parameters, are in `Singularity.MainTheorem.SmallDimTwoRatRank`, which proves the book's form `rankOneMonomializationRatRankOver_two`.
 
 ## References
 
@@ -87,7 +87,7 @@ theorem stalkIdeal_radical_le {Z : Scheme.{u}} (J : Z.IdealSheafData) (z : Z) :
 
 /-- **Proposition 22.3.2 of Volume 10, weak form.** Statement `M_2(k)`, from the resolution of excellent surfaces [Lip78] (`LipmanSurfaceResolution`) and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`).
 
-The book states Proposition 22.3.2 for an F-finite field `k` of characteristic `p > 0`, in the form of Section 8.3: the elements of `Ψ` become units times Laurent monomials in `rr(V)` members of a regular system of parameters. This theorem is the weak form, with Laurent monomials in a whole regular system of parameters (`RankOneMonomializationOver`), which Steps 1 to 3 of the book's proof give; Steps 4 to 6, which reduce the number of parameters to `rr(V)`, are not formalized. The proof uses no assumption on `k`, so `k` is any field.
+The book states Proposition 22.3.2 for an F-finite field `k` of characteristic `p > 0`, in the form of Section 8.3: the elements of `Ψ` become units times Laurent monomials in `rr(V)` members of a regular system of parameters. This theorem is the weak form, with Laurent monomials in a whole regular system of parameters (`RankOneMonomializationOver`), which Steps 1 to 3 of the book's proof give; Steps 4 to 6, which reduce the number of parameters to `rr(V)`, are `RankOneMonomializationOver.ratRank`, and the book's form is `rankOneMonomializationRatRankOver_two`. The proof uses no assumption on `k`, so `k` is any field.
 
 Step 1: in transcendence degree at most one this is Proposition 22.3.1 (`rankOneMonomializationOver_one`). Step 2: Lipman's theorem resolves `X₀ = Spec A` by an integral regular `X₁`, and embedded resolution makes the preimage of `V(h)` on a regular `X₂ ⟶ X₁` an snc divisor, where `h` is a common multiple of the numerators and denominators of `Ψ`. Step 3: at each point of `X₂` the image of `h` lies in the radical of the ideal of the snc divisor, so it divides a power of the product of a regular system of parameters, and `exists_monomial_of_isIso_over` gives the conclusion. -/
 theorem rankOneMonomializationOver_two (hL : LipmanSurfaceResolution.{u})

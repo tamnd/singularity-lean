@@ -4,14 +4,17 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.CenterChart
 import Singularity.MainTheorem.CenterLift
+import Singularity.MainTheorem.CenterRing
 import Singularity.MainTheorem.Compactification
 import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.LocalUniformization
+import Singularity.MainTheorem.MonomialChart
 import Singularity.MainTheorem.Questions
 import Singularity.MainTheorem.SmallDim
 import Singularity.MainTheorem.SmallDimTwo
+import Singularity.MainTheorem.SmallDimTwoRatRank
 
 /-!
 # The main theorem
@@ -37,6 +40,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `localUniformization_of_statements`: Corollary 22.2.5, local uniformization for valuations of any rank.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
 * `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
+* `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the book's form with `rr(V)` parameters, for every field `k`, from the same cited theorems.
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
 * `smoothProperModel_of_statements`: Corollary 25.1.2(a), smooth proper models of function fields over perfect fields.
