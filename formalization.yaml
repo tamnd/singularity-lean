@@ -1867,6 +1867,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 2, the residue field: when trdeg_k kappa exceeds aleph_0 and #k, an isometric embedding sigma of a subfield F with #F at most #k + aleph_0, which need not fix k, extends isometrically to F(omega), for a transcendence basis omega of kappa over the residues of F, sending omega to a transcendence basis of kappa over the residues of sigma(F).'
+    - name: Singularity.Charts.absVal_eval₂_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 3, fact (i) with s = 0: if a map of fields sigma sends every non-zero element to a series whose order lies in a Q-subspace V of R, and the orders of a tuple a are linearly independent over Q modulo V, then |P^sigma(a)| is the largest |sigma(P_d)| |a|^d.'
+    - name: Singularity.Charts.exists_isIsometricEmbedding_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 3, the value group: for a Q-basis delta of a complement of the Q-span of the orders of F, the orders of F(t^delta) span R over Q, and an isometric embedding sigma of F, which need not fix k, extends isometrically to F(t^delta) fixing every t^delta_j.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
