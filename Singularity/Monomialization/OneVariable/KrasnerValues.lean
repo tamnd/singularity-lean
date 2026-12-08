@@ -51,8 +51,9 @@ theorem exists_absVal_sub_lt_of_isImmediate
   set b : L := ⟨U, hUL⟩ - algebraMap F L ⟨c, hc⟩
   have hb0 : b ≠ 0 := sub_ne_zero.2 fun h => hx ⟨⟨c, hc⟩, h.symm⟩
   have hUc : U - c ≠ 0 := sub_ne_zero.2 fun h => hU (h ▸ hc)
-  have hlt := (valuation_comap_lt_one_iff L.val.toRingHom
-    ((⟨U, hUL⟩ - algebraMap F L c') / b)).1 (by
+  have hlt := ((Singularity.valuation_comap_lt_one_iff absVal.valuationSubring L.val.toRingHom
+    ((⟨U, hUL⟩ - algebraMap F L c') / b)).trans
+      (Valuation.isEquiv_valuation_valuationSubring absVal).lt_one_iff_lt_one.symm).1 (by
       rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hb0))]
       exact hc')
   rw [show L.val.toRingHom ((⟨U, hUL⟩ - algebraMap F L c') / b) = (U - c') / (U - c) from rfl,
