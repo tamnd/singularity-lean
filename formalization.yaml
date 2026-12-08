@@ -291,10 +291,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Lemma 18.3.3: a positive finite radius lies in the set of Definition 18.3.2.'
+    - name: Singularity.HasseSchmidtMap.rpow_lt_inv_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. For Lambda > 0, g nonzero and m >= 1, (|theta_m g| / |g|)^(1/m) < Lambda^(-1) if and only if |theta_m g| Lambda^m < |g|.'
+    - name: Singularity.HasseSchmidtMap.rpow_le_sigma
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Each (|theta_m g| / |g|)^(1/m) with g nonzero and m >= 1 is at most sigma(theta).'
+    - name: Singularity.HasseSchmidtMap.isApproxFlow_radius_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.5: for Lambda > 0, (F1) and (F3) hold if and only if the radius is Lambda and no pair (g, m) attains sigma(theta).'
     - name: Singularity.IsApproximateFlow.radius_eq
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. One direction of Lemma 18.3.5: an approximate flow of radius Lambda has radius Lambda in the sense of Definition 18.3.2, by (F1) and (F3).'
+      note: 'Milestone M2, issue #1432. An approximate flow of radius Lambda has radius Lambda in the sense of Definition 18.3.2, by Lemma 18.3.5 applied to (F1) and (F3).'
     - name: Singularity.sumSplit
       kind: definition
       status: proved
