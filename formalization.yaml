@@ -1939,6 +1939,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4, under Kaplansky uniqueness theorem (Theorem 5.2.4, Appendix A.4.15): for kappa algebraically closed of characteristic p, an isometric embedding sigma of a subfield E with value group R and residue field kappa, which need not fix k and whose image also has residue field kappa, extends to an isometric automorphism of the model.'
+    - name: Singularity.Charts.residueSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), from Steps 2 and 3 to Step 4: the residues of the elements of absolute value at most 1 of a subfield S of the model form a subfield of kappa, the residue field of S.'
+    - name: Singularity.Charts.mem_residueSubfield
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. Membership in the residue field of a subfield S of the model.'
+    - name: Singularity.Charts.exists_absVal_eq_of_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), from Step 3 to Step 4: an algebraically closed subfield S of the model containing a set whose orders span R over Q has value group R.'
+    - name: Singularity.Charts.mem_residueSubfield_of_monic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), from Step 2 to Step 4: for S an algebraically closed subfield of the model, a root in kappa of a monic polynomial with coefficients in the residue field of S lies in it.'
+    - name: Singularity.Charts.mem_residueSubfield_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), from Step 2 to Step 4: the residue field of an algebraically closed subfield of the model is algebraically closed in kappa.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
