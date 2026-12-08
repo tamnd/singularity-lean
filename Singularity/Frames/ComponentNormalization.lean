@@ -124,7 +124,8 @@ theorem IsNormalization.componentVariety {k : Type u} [Field k] (f : X ⟶ Spec 
   have := isVariety_comp f (ν ≫ X.irreducibleComponentι Z.1 Z.2)
   have := IsVariety.finiteType (f := (ν ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f)
   obtain ⟨U, hU, -, _⟩ := hν.birational
-  refine ⟨inferInstance, (topologicalKrullDim_le_of_isIso_restrict _ ν U hU.nonempty).trans
+  refine ⟨inferInstance, (topologicalKrullDim_le_of_isIso_restrict
+    ((ν ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f) ν U hU.nonempty).trans
     (X.irreducibleComponentι Z.1 Z.2).isClosedEmbedding.isInducing.topologicalKrullDim_le, ?_⟩
   -- A point of `Z` off the other components and off `B`.
   obtain ⟨x, hxO, hxB⟩ : ∃ x ∈ (X.irreducibleComponentOpen Z.1 : Set X), x ∉ B.support := by

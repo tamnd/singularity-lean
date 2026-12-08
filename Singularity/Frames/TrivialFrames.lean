@@ -114,6 +114,7 @@ theorem exists_controls_of_trivialFrame {p : ℕ} {Y : Scheme.{u}} {f : Y ⟶ Sp
 end LinkFrame
 
 /-- Global property (R) of the trivial frames over a normal integral variety `Y` with a boundary ideal sheaf `D` (Definition 12.1.1 of Volume 10). For every normalized blowup `p₁ : X₁ ⟶ Y` along `D` the trivial frame on `(X₁, D 𝒪_{X₁})` has global property (R) for the characteristic `p`. In the book `Y` is a component of the normalization of a pair `(X, B)`, `D` the inverse image of the ideal of `B`, and `X₁` a component of the model `X₁` of Proposition 8.2.2. Two normalized blowups along `D` are isomorphic over `Y` (`IsNormalizedBlowup.exists_iso`), so this is a condition on one frame. The properties of `X₁` and `D 𝒪_{X₁}` that `LinkFrame.trivialFrame` needs are arguments; they hold when `Y` is regular off the support of `D` and that support is nowhere dense (`exists_normalizedBlowup_model`). -/
+open CategoryTheory in
 def TrivialFramesHaveGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of k)) (D : Y.IdealSheafData) : Prop :=
   ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ Y), IsNormalizedBlowup p₁ D →
