@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.59 - 2026-12-09
+
+This release proves Theorem 3.6.2 (Artin-Schreier extensions), Proposition 3.6.3 and Corollary 18.4.2 with the leading index named. It resolves curves without assuming separatedness, gives the blowup along a product of ideals as an isomorphism, and starts Proposition 6.3.7.
+
+### Added
+- Theorem 1.1.6, the last sentence without separatedness: a reduced Noetherian scheme of dimension at most 1, locally of finite type over a field, has a resolution (`Curves.exists_resolution_of_dim_le_one`, with `Reduction.resolution_of_componentResolution` for the reduction to components) (#2228).
+- Theorem 3.6.2: Artin-Schreier extensions (`isGalois_adjoin_artinSchreier`, `exists_artinSchreier_of_finrank_eq`, `adjoin_artinSchreier_eq_iff`, `Algebra/ArtinSchreierGalois.lean`). Part (b) is proved with the nilpotent map σ - 1 (#2224).
+- Proposition 3.6.3: purely inseparable extensions of degree p (`adjoin_eq_top_of_purelyInseparable`, `finrank_adjoin_pthRoot`, `adjoin_pthRoot_eq_iff`, `Algebra/PurelyInseparableDegreeP.lean`) (#2230).
+- Proposition 6.3.7, in part: the chart of the blowup of a codimension two stratum is A[X]/(aX - b), with the monomial identity (`stratumChartMap`, `ker_stratumChartMap_of_span_eq_maximalIdeal`, `Scheme/BlowupStratumChart.lean`). Step 1 for s ≥ 3, Step 2, the scheme statements and part 4 are not in Lean (#2229).
+- The blowup along a product of ideals as an isomorphism, Stacks 080A (`IsBlowup.exists_iso_comp`, `exists_isBlowup_comp_comap`, `IsBlowup.exists_iso_comp_of_comap_eq`, `Surface/Blowup/ProductIso.lean`) (#2225).
+- Corollary 18.4.2 with the leading index named (`IsApproximateFlow.leadingDerivation_spec`, `IsApproximateFlow.leadingDerivation_lt`, `Flows/Leading.lean`) (#2227).
+
 ## 0.11.58 - 2026-12-09
 
 This release proves Theorem 3.3.4(b) and Proposition 20.4.7(a), and Corollary 13.5.3 from LM and the cited Theorem 13.5.2(b). It also adds the algebraic steps of Proposition 2.5.2 and the first step of Example 9.4.6.
