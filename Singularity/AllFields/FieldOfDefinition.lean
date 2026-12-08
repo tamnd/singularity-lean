@@ -20,7 +20,7 @@ Proposition 23.1.3 of Volume 10 of the handbook. A reduced separated scheme `X` 
 
 ## The proof
 
-The proof follows the book, with the cited results of Appendix A.6 as hypotheses: `SchemeOverFilteredUnion` (A.6.1), `FpqcDescentSeparated` (A.6.2) and `KrullDimBaseChangeField` (A.6.4). The book takes `X` defined over a subfield `K₁` finitely generated over the prime field and `S` a set of generators of `K₁`; here `S` comes from A.6.1 with `k = ⊥`. A model over `E ⊇ S` is the base change of the model over `K₁`.
+The proof follows the book, with the cited results `SchemeOverFilteredUnion` (A.6.1) and `KrullDimBaseChangeField` (A.6.4) of Appendix A.6 as hypotheses. Appendix A.6.2, the descent of separatedness, is proved as `fpqcDescentSeparated_holds`. The book takes `X` defined over a subfield `K₁` finitely generated over the prime field and `S` a set of generators of `K₁`; here `S` comes from A.6.1 with `k = ⊥`. A model over `E ⊇ S` is the base change of the model over `K₁`.
 
 For reducedness the book uses that `A → A ⊗_E K` is injective for an affine open `Spec A` of `X_E`. The proof here uses the same fact on stalks: `q : X ⟶ X_E` is flat and surjective, so each stalk map of `q` is a flat local homomorphism, hence faithfully flat and injective. For the dimension, the preimage of an affine open `V` of `X_E` is `Spec (Γ(V) ⊗_E K)`, as the pullback of `Spec K ⟶ Spec E` along `V ⟶ Spec E`, and the dimension of a scheme is the supremum of the dimensions of the members of an open cover.
 -/
@@ -105,8 +105,8 @@ theorem topologicalKrullDim_eq_of_isPullback [LocallyOfFiniteType f₀]
   · exact Opens.mem_iSup.1 (by rw [iSup_affineOpens_eq_top]; trivial)
 
 include hdim in
-/-- **Fields of definition** (Proposition 23.1.3, models). Let `X` be a reduced separated scheme of finite type over a field `K`. Every scheme `X_E` of finite type over a subfield `E ⊆ K` with `X_E ×_E K ≅ X` over `K` is reduced and separated, and `dim X_E = dim X`. Appendices A.6.2 and A.6.4 are the hypotheses `hsep` and `hdim`. -/
-theorem isVariety_of_isPullback_specOfSubfield (hsep : FpqcDescentSeparated.{u}) [IsVariety X f]
+/-- **Fields of definition** (Proposition 23.1.3, models). Let `X` be a reduced separated scheme of finite type over a field `K`. Every scheme `X_E` of finite type over a subfield `E ⊆ K` with `X_E ×_E K ≅ X` over `K` is reduced and separated, and `dim X_E = dim X`. Appendix A.6.4 is the hypothesis `hdim`, and Appendix A.6.2 is `fpqcDescentSeparated_holds`. -/
+theorem isVariety_of_isPullback_specOfSubfield [IsVariety X f]
     [LocallyOfFiniteType f₀] [QuasiCompact f₀] (hq : IsPullback q f f₀ (specOfSubfield E)) :
     IsVariety X₀ f₀ ∧ topologicalKrullDim X₀ = topologicalKrullDim X := by
   obtain ⟨⟨hs, hfl⟩, -⟩ := specOfSubfield_faithfullyFlat E
@@ -120,8 +120,6 @@ theorem isVariety_of_isPullback_specOfSubfield (hsep : FpqcDescentSeparated.{u})
       @Module.FaithfullyFlat.of_flat_of_isLocalHom _ _ _ _ _ _ _ (Flat.stalkMap q x)
         (q.toLRSHom.prop x)
     exact isReduced_of_injective _ ‹RingHom.FaithfullyFlat _›.injective
-  have : MorphismProperty.DescendsAlong (@IsSeparated : MorphismProperty Scheme.{u})
-    (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := hsep
   exact ⟨⟨isReduced_of_isReduced_stalk X₀, ‹_›, ‹_›, MorphismProperty.of_isPullback_of_descendsAlong
     hq.flip (specOfSubfield_faithfullyFlat E) (IsVariety.separated (f := f))⟩,
     topologicalKrullDim_eq_of_isPullback hdim hq⟩

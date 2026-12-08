@@ -69,15 +69,15 @@ omit [Fact p.Prime] [CharP K p] in
 theorem countable_sepHull_finset (S : Finset K) : Countable (sepHull p (S : Set K)) :=
   (countable_sepHull S.finite_toSet.countable).to_subtype
 
-/-- **Resolution from the hulls** (Proposition 23.3.2(b)). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds. Appendices A.6.1, A.6.2 and A.6.4, used for Proposition 23.1.3, are the hypotheses `hmod`, `hsep` and `hdim`, and Appendices A.6.3 and A.6.5, used for Theorem 23.1.4, are the hypotheses `hreg` and `hbl`. -/
+/-- **Resolution from the hulls** (Proposition 23.3.2(b)). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds. Appendices A.6.1 and A.6.4, used for Proposition 23.1.3, are the hypotheses `hmod` and `hdim`, and Appendices A.6.3 and A.6.5, used for Theorem 23.1.4, are the hypotheses `hreg` and `hbl`. -/
 theorem resolution_of_sepHull (hmod : SchemeOverFilteredUnion.{u})
-    (hsep : FpqcDescentSeparated.{u}) (hdim : KrullDimBaseChangeField.{u})
+    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u})
     (hres : ∀ S : Finset K, ResolutionOver n (sepHull p (S : Set K))) : ResolutionOver n K := by
   intro X f _ hX
   obtain ⟨S, hS⟩ := exists_model_over_subfield hmod X f
   obtain ⟨X₀, f₀, q, _, _, hq⟩ := hS (sepHull p (S : Set K)) (subset_sepHull _)
-  obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hdim hsep hq
+  obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hdim hq
   obtain ⟨W₀, π₀, J₀, hJ₀⟩ := hres S X₀ f₀ (hdim₀ ▸ hX)
   exact ⟨_, _, _, strongResolution_baseChange_of_separable hreg hbl (sepHull_spec _).1.2 hq hJ₀
     (IsPullback.of_hasPullback π₀ q)⟩
@@ -91,23 +91,23 @@ theorem isFU_iff_isFFiniteField_of_isOwnHull (hK : IsOwnHull p K) :
   rw [hS] at hF
   exact isFFiniteField_top_iff.1 hF
 
-/-- **Reduction to own-hull fields** (Proposition 23.3.2(d)). If `Res_n(E)` holds for every own-hull field `E` of characteristic `p`, then `Res_n(K)` holds for every field `K` of characteristic `p`. The hypotheses `hmod`, `hsep`, `hdim`, `hreg` and `hbl` are those of `resolution_of_sepHull`. -/
+/-- **Reduction to own-hull fields** (Proposition 23.3.2(d)). If `Res_n(E)` holds for every own-hull field `E` of characteristic `p`, then `Res_n(K)` holds for every field `K` of characteristic `p`. The hypotheses `hmod`, `hdim`, `hreg` and `hbl` are those of `resolution_of_sepHull`. -/
 theorem resolution_of_ownHull (hmod : SchemeOverFilteredUnion.{u})
-    (hsep : FpqcDescentSeparated.{u}) (hdim : KrullDimBaseChangeField.{u})
+    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u})
     (hres : ∀ (E : Type u) [Field E] [CharP E p], IsOwnHull p E → ResolutionOver n E)
     (K : Type u) [Field K] [CharP K p] : ResolutionOver n K :=
-  resolution_of_sepHull hmod hsep hdim hreg hbl fun S => hres _ (isOwnHull_sepHull S)
+  resolution_of_sepHull hmod hdim hreg hbl fun S => hres _ (isOwnHull_sepHull S)
 
-/-- **The exact gap** (Theorem 23.3.7). Assume `Res_n(k)` for every F-finite field `k` of characteristic `p`. Then `Res_n(K)` holds for every field `K` of characteristic `p` if and only if it holds for every own-hull field `K` of characteristic `p` with `[K : K^p] = ∞`, which is a positive answer to Question 23.3.8 (`QuestionOwnHull`). The hypotheses `hmod`, `hsep`, `hdim`, `hreg` and `hbl` are those of `resolution_of_sepHull`. -/
+/-- **The exact gap** (Theorem 23.3.7). Assume `Res_n(k)` for every F-finite field `k` of characteristic `p`. Then `Res_n(K)` holds for every field `K` of characteristic `p` if and only if it holds for every own-hull field `K` of characteristic `p` with `[K : K^p] = ∞`, which is a positive answer to Question 23.3.8 (`QuestionOwnHull`). The hypotheses `hmod`, `hdim`, `hreg` and `hbl` are those of `resolution_of_sepHull`. -/
 theorem resolution_iff_ownHull_infinite (hmod : SchemeOverFilteredUnion.{u})
-    (hsep : FpqcDescentSeparated.{u}) (hdim : KrullDimBaseChangeField.{u})
+    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u})
     (hF : ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → ResolutionOver n k) :
     (∀ (K : Type u) [Field K] [CharP K p], ResolutionOver n K) ↔
       ∀ (K : Type u) [Field K] [CharP K p], IsOwnHull p K → ¬ IsFFiniteField K p →
         ResolutionOver n K := by
-  refine ⟨fun h K _ _ _ _ => h K, fun h => resolution_of_ownHull hmod hsep hdim hreg hbl ?_⟩
+  refine ⟨fun h K _ _ _ _ => h K, fun h => resolution_of_ownHull hmod hdim hreg hbl ?_⟩
   intro E _ _ hE
   by_cases hEF : IsFFiniteField E p
   exacts [hF E hEF, h E hE hEF]
