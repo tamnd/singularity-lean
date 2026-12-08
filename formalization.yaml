@@ -60076,6 +60076,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(b) of the handbook: R is essentially of finite type over the local ring P of k[z] at the centre.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_standardEtalePair_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(c) of the handbook: the local structure theorem for unramified algebras gives a standard étale pair over k[z] and a map from its algebra to R whose image contains the affine model.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_monic_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(c) of the handbook: there are theta in R and a monic f over k[z] with f(theta) = 0 and |f prime(theta)| = 1 such that R is the local ring of k[z, theta].'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_minpoly_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(c) of the handbook: the minimal polynomial G of theta over k(z) has coefficients in k[z] and |G prime(theta)| = 1, and R is the local ring of k[z, theta].'
     - name: Singularity.Monomialization.IsRegularLocalChart.prime_z
       kind: theorem
       status: proved
