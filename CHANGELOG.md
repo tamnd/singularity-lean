@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.54 - 2026-12-09
+
+This release proves Theorem 3.3.4(a), Lemma 13.1.8(e) and Proposition 11.2.3(1), Theorem 19.2.6 for K = M(y), and the distance and power approximation of Example 15.3.8.
+
+### Added
+- Theorem 3.3.4(a): a finite p-basis B of K gives the basis db of Ω_K, Der(K, M) = M^B and dim Ω_K = pdeg K (`IsPBasis.kaehlerBasis`, `IsPBasis.derivationEquiv`, `IsPBasis.pDegree_eq_finrank_kaehlerDifferential`, `PBasis/Differentials.lean`) (#2190).
+- Proposition 11.2.3(1): n and j of cube frames and round frames (`Frames/CubeInvariants.lean`) (#2193).
+- Lemma 13.1.8(e): the exponents of a monomial in a monomial chart (`IsMonomialChart.mul_prod_zpow_mem_ring_iff`, `IsMonomialChart.isAdapted_mul_prod_zpow_iff`, `Chart/MonomialExponents.lean`) (#2191).
+- Example 15.3.8: δ = |x|^{1/p} is not in the value group, the power approximations (x, 1) and (x^p, 2), and pot = p (`distance_eq_rpow_rootExample`, `pot_rootExample`, `OneVariable/RootExample.lean`); the state, rds and μ are not yet in Lean (#2192).
+- Theorem 19.2.6 for K = M(y): Step 5 and the approximate additive flow of radius ρ (`tameCoordinate_isApproximateAdditiveFlow`, `Flows/Known/Tame.lean`); K finite separable over M(y) is not yet in Lean (#2189).
+
 ## 0.11.53 - 2026-12-09
 
 This release proves Proposition 23.3.5 from the genus one facts cited in Appendix A, adds the computations of Example 16.5.5 and the bound n(Z) ≤ n(A) for closure frames, and removes the bare `import Mathlib` from every file but one.
