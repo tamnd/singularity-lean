@@ -62316,6 +62316,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, The remark after Proposition 4.6.7 of the handbook: a henselian field with residue field of characteristic 0 is algebraically maximal, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.cutAdd
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: the cut delta + beta of the divisible hull, whose lower set is the lower set of delta shifted by beta.'
+    - name: Singularity.Monomialization.cutNSMul
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: the cut n delta of the divisible hull, whose lower set is n times the lower set of delta.'
+    - name: Singularity.Monomialization.convexCut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: the cut H^- of a convex subgroup H of the divisible hull, whose lower set is the set of elements below H.'
+    - name: Singularity.Monomialization.ValueHull
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: the divisible hull of the value group, ordered as the values of the additive valuation.'
+    - name: Singularity.Monomialization.hullVal
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: the additive valuation w(x) of a nonzero x, with values in the divisible hull of the value group.'
+    - name: Singularity.Monomialization.distanceCut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.7.1 of the handbook: the distance dist(a, K), the smallest cut of the divisible hull above every value w(a - c) with c in K.'
+    - name: Singularity.Monomialization.distanceCut_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.7.1 of the handbook: for a not in K, dist(a, K) is the least cut above every value w(a - c) with c in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.distanceCut_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook, the remark after Definition 4.7.1: dist(a - c, K) = dist(a, K) for c in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.distanceCut_algebraMap_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook, the remark after Definition 4.7.1: dist(b a, K) = dist(a, K) + v(b) for a not in K and nonzero b in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.7.2 of the handbook: an Artin-Schreier defect extension K(theta)/K, of degree p over a henselian field with theta^p - theta in K and immediate.'
+    - name: Singularity.Monomialization.IsIndependentDefectExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.7.2 of the handbook: an Artin-Schreier defect extension is independent if dist(theta, K) = H^- for a convex subgroup H of the divisible hull.'
+    - name: Singularity.Monomialization.IsDependentDefectExtension
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.7.2 of the handbook: an Artin-Schreier defect extension is dependent if it is not independent.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.minpoly_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.7 of the handbook: for an Artin-Schreier defect extension K(theta)/K with theta^p - theta = a, the minimal polynomial of theta is X^p - X - a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.hullVal_sub_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook: for an Artin-Schreier defect extension K(theta)/K, w(theta - c) < 0 for every c in K. The case w(theta - c) > 0 uses the uniqueness of the extension of a henselian valuation in place of Hensel lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.exists_hullVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook: for an Artin-Schreier defect extension K(theta)/K, the set w(theta - K) has no largest element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_le_Iio
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(a) of the handbook: for an Artin-Schreier defect extension K(theta)/K, dist(theta, K) is at most 0^-. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved
