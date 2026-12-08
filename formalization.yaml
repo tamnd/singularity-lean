@@ -3839,6 +3839,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 7: the translation alpha'' of K(u) along x that fixes y and u, rescaled by v = u, maps R into R[[X]], and alpha''_u(z_j) / z_j lies in R[[X]] for every j: clause (3b) of Statement C at C.'
+    - name: Singularity.Charts.CorankOneLevelZero.isMonomialChart_pairChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6: the pair chart (k[X, U, W]_(X, U, W); X, U; W; ) is a monomial chart of L when it contains the model of a monomial chart of L with two monomial and one non-monomial coordinate, X, U and W lie in L with absolute value below 1, and ord X and ord U are independent over Z.'
+    - name: Singularity.Charts.CorankOneLevelZero.isStableAt_pairChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, the torus flows: an isometric automorphism fixing k and a, with |1 + a_l| = 1, that fixes X and multiplies U by 1 + a_l and W by (1 + a_l)^(-1) is stable at the pair chart, by Lemma 21.1.7(d).'
+    - name: Singularity.Charts.CorankOneLevelZero.isToricRefinement_refChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Steps 4 and 7: for n ord U < ord X < (n + 1) ord U, z = (U^(n + 1) / X, X / U^n) gives a toric refinement of the pair chart with exponent matrix (n, n + 1; 1, 1) of determinant -1.'
+    - name: Singularity.Charts.CorankOneLevelZero.isAdapted_refChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6: an element e z_1^(a + 1) z_2^(b + 1) with e a unit of the ring of the refined pair chart is an adapted monomial of it.'
+    - name: Singularity.Charts.CorankOneLevelZero.isMonomialChart_gaussChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.4 in Worked example 20.4.6: for x = t, y with rational exponents and coefficients in k, transcendental over k[x], and u a Gauss element over K = k(x, y) of irrational order, the Gauss chart of the chart (k[x, y]_(x, y); x; y; ) of K by u is a monomial chart of K(u).'
+    - name: Singularity.Charts.CorankOneLevelZero.isMonomialChart_chart₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: for x = t, y of positive order with rational exponents and coefficients in k and transcendental over k[x], and u a Gauss element over K = k(x, y) of irrational order 0 < ord u < ord y, the chart C_0 = (k[x, u, w]_(x, u, w); x, u; w; ) with w = y / u is a monomial chart of K(u).'
+    - name: Singularity.Charts.CorankOneLevelZero.hasMonomialDenominators_chart₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: C_0 has monomial denominators over A[u] = k[x, y, u], since u is a monomial of C_0 and w u = y.'
+    - name: Singularity.Charts.CorankOneLevelZero.isStableAt_chart₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: a torus flow of u over K, isometric, fixing k and a, with |1 + a_l| = 1, is stable at C_0 by Lemma 21.1.7(d), since it fixes x and multiplies u by 1 + a_l and w by (1 + a_l)^(-1).'
+    - name: Singularity.Charts.CorankOneLevelZero.isToricRefinement_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 4 at level 0: for n with n ord u < 1 < (n + 1) ord u, z = (u^(n + 1) / x, x / u^n) gives a toric refinement C of C_0 with exponent matrix (n, n + 1; 1, 1) of determinant -1.'
+    - name: Singularity.Charts.CorankOneLevelZero.isMonomialChart_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: the toric refinement C of C_0 is a monomial chart of K(u).'
+    - name: Singularity.Charts.CorankOneLevelZero.hasMonomialDenominators_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: C has monomial denominators over A[u] = k[x, y, u], by Lemma 20.3.3(a).'
+    - name: Singularity.Charts.CorankOneLevelZero.isAdapted_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: for n >= 1, x = z_1^n z_2^(n + 1) is an adapted monomial of C.'
+    - name: Singularity.Charts.CorankOneLevelZero.isAdapted_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: u = z_1 z_2 is an adapted monomial of C.'
+    - name: Singularity.Charts.CorankOneLevelZero.isStableAt_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: the torus flow theta_1 of u over K is stable at C, since C is a toric refinement of C_0.'
+    - name: Singularity.Charts.CorankOneLevelZero.rescaled_mem_ring_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6 at level 0: the translation alpha of K(u) along y that fixes x and u, rescaled by v = u, maps R into R[[X]], alpha_u(z_j) / z_j lies in R[[X]] for each j, and the coefficient u coeff_1 alpha(w) of X at w is 1: clauses (3b) and (3c) of Statement C at C.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
