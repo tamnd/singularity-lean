@@ -15,7 +15,7 @@ import Singularity.Scheme.Reduction
 
 This file builds the first two maps of the proof of Theorem 12.3.1 of Volume 10 for an integral variety `X` over a field `k`, with a boundary `B` whose support contains the singular locus and has empty interior. The maps are the normalization `ν : X̃ ⟶ X` and the normalized blowup `p : X₁ ⟶ X̃` along `π = B 𝒪_X̃`.
 
-The normalization exists by the theorem of E. Noether (`exists_isNormalization_of_locallyOfFiniteType`). The normalized blowup exists by Theorem 6.2.4 (`exists_isNormalizedBlowup`). Both maps are isomorphisms off the boundary. So their sources are again integral normal varieties of dimension at most that of `X`, regular off the inverse image of the boundary. The inverse image of `π` on `X₁` is invertible, since a normalized blowup maps generic points to generic points. These are the hypotheses on `X₁` of Proposition 12.1.4 (`GlobalRTrivialInDim.exists_toric_model`) and of Step 3 (`exists_step_isInvertibleInverseImage`).
+The normalization exists by the theorem of E. Noether (`exists_isNormalization_of_locallyOfFiniteType`). The normalized blowup exists by Theorem 6.2.4 (`exists_isNormalizedBlowup`). Both maps are isomorphisms off the boundary. So their sources are again integral normal varieties of dimension at most that of `X`, regular off the inverse image of the boundary. The inverse image of `π` on `X₁` is invertible, since a normalized blowup maps generic points to generic points. These are the hypotheses on `X₁` of Proposition 12.1.4 (`GlobalRTrivialInDim.exists_toric_model`) and of Steps 2 to 4 of the proof of Theorem 12.3.1 (`exists_regular_model`).
 
 ## Main results
 
