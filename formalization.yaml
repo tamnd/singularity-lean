@@ -2279,6 +2279,14 @@ status:
       kind: statement
       status: open
       note: 'Milestone M5, issue #1435. Volume 10, Question 21.3.3 with a positive answer: at a finitely generated subfield of corank 0 over an F-finite k, every monomial chart is dominated by a monomial chart at which given generic flows with group laws are stable. This is a definition of a proposition.'
+    - name: Singularity.Charts.absVal_eval₂_C_eq_one
+      kind: lemma
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.6 in the case of radius 1, the normalized case: under a map of fields sigma into the model, a polynomial with coefficients of absolute value at most 1, one of them 1, takes absolute value 1 at constants algebraically independent over a field containing the residues of the image.'
+    - name: Singularity.Charts.absVal_eval₂_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.6 in the case of radius 1, under a map of fields sigma into the model that need not fix k: for constants algebraically independent over a field containing the residues of the image, |P^sigma(omega)| is the maximum of the |sigma(P_d)|. Step 2 of Theorem 5.2.5(b) uses it on the image side.'
     - name: Singularity.Charts.isGaussTuple_C
       kind: theorem
       status: proved
