@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.27 - 2026-12-08
+
+Section 15.3, the Frobenius barycentre, is complete, and both halves of Proposition 9.3.5(3) are proved. Chapter 19 gains the Artin-Schreier lift of Proposition 19.3.1 and the first half of Example 19.2.8, and Chapter 17 gains absolute thickness.
+
+### Added
+
+- Chapter 5: the Gauss formula of radius 1 for constants under any map of fields into Ω, toward Theorem 5.2.5(b) (#1970).
+- Chapter 9: Proposition 9.3.5(3), the if half: principality after the step gives control (#1974).
+- Chapter 15: Proposition 15.3.4 for the explicit barycentre and Corollary 15.3.6(b) (#1975).
+- Chapter 17: Definition 17.6.1 and Proposition 17.6.2(a), forms (i), (v) and (vi) (#1969).
+- Chapter 19: Example 19.2.8, first half: the value group of the corank one point lies in G and its leading coefficients lie in k (#1971); Proposition 19.3.1(a), the transfer of (F1), (F3), (F4) and iterativity in (b), and the orthogonality criterion of (c) for |h| > 1 (#1973).
+
 ## 0.11.26 - 2026-12-08
 
 Proposition 7.3.4 is complete and the named input `BethTopologyEqInduced` is gone, so Theorem 7.4.1 holds for the book's topology. The Gauss point on the link is stated as in the book, Section 16.4 is complete, and Proposition 13.2.3 is proved.
