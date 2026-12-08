@@ -4,6 +4,34 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.7 - 2026-12-08
+
+Seven named inputs are gone: `StepFactorization`, `KaplanskyLimitExtension`, `ExistsModelOverSubfield`, the `TameStep` field, `HenselizationInClosure`, `NormalizedBlowupExists` and `StrongResolutionBaseChangeOfSeparable`. Theorem 6.2.4 is proved in the main line, Theorems 23.1.3 and 23.1.4 are proved from the cited results of Appendix A.6, Proposition 13.3.2 (H1) is proved in both directions, and Proposition 14.1.1(a) is proved in full. The root `Singularity.lean` builds again.
+
+### Added
+
+- Chapter 3: Theorem 3.2.3(a), (b) for infinite p-bases (#1700) and Theorem 3.2.4(c), (e) (#1686, #1706).
+- Chapter 4: Kaplansky's Theorem 4.6.4(b) to (d) and Corollary 4.6.5(a), (b) (#1680), and Kaplansky's theorems for sequences indexed by an order with successors (#1670). Theorem 5.1.5(b), the Hahn field over the reals is complete (#1694).
+- Chapter 6: Theorem 6.2.4, normalized blowups exist (#1683, #1703), Proposition 6.1.7(1) with the ideal K_d (#1674, #1707), and Proposition 6.2.10(1) for a blowup along a power (#1716).
+- Chapter 9: Steps 1 and 2 of Theorem 9.1.4 (#1684, #1696, #1710), the remark after Proposition 9.3.7 and Proposition 9.3.7 through two normalized blowups (#1668), and the Taylor data away from a log chart (#1702).
+- Chapters 11 and 12: conditions (C1) and (C3) for the chain of a cube frame (#1685, #1698), Lemma 12.2.1 for schemes (#1676), Step 1 of Proposition 12.1.4 on one component (#1687), and Steps 1 and 3 of Theorem 12.3.1 (#1679, #1714).
+- Chapter 13: Theorem 13.1.11 (#1672), Lemma 13.1.8(c), (d) (#1681), Proposition 13.2.3(a), (b) (#1713, #1719), Proposition 13.2.4, Steps 1 and 3 (#1678, #1699, #1712), Proposition 13.3.2 (H1) in both directions (#1701, #1708), and the Gauss formulas, Abhyankar's inequality in Ω and Definition 13.4.1 (#1691).
+- Chapters 14 and 15: Proposition 14.1.1(a) (#1675, #1711), Proposition 14.1.4 (H6) and (H10) (#1673, #1695), Proposition 14.3.5(b) (#1661), and Theorem 15.5.3, the tame step (#1693).
+- Chapter 17: Lemmas 17.1.2 and 17.1.4 (#1677, #1690) and (D1), extension of derivations along separable algebraic extensions (#1682).
+- Chapter 18: Corollary 18.2.6(a) (#1692), Definition 18.3.1(ii) (#1704), Lemma 18.3.5 (#1697) and Lemma 18.3.8 (#1717).
+- Chapter 22: Statement M_2(k) in the weak form, Proposition 22.3.2, Steps 1 to 3 (#1671).
+- Chapter 23: Proposition 23.1.3 and Theorem 23.1.4 from Appendix A.6 (#1688, #1705), and Proposition 23.2.6(a), (c) (#1715, #1718).
+- Chapter 25: Corollaries 25.1.1 and 25.1.2 (#1689, #1709). Corollary 25.1.2(a) gives a proper model, since Mathlib has no projective morphisms.
+
+### Changed
+
+- The Chapter 9 inputs `LogLifting` and `KatoOpenness` are replaced by the narrower `LogPBasisAt` and the cited `KatoChartNear` (A.3.2) (#1684).
+- `IsRegularSystemOfParameters.notMem_sq` has one copy, in `Frames/RegularParameters.lean`, for Noetherian local rings (#1720).
+
+### Removed
+
+- The named inputs listed above (#1668, #1680, #1688, #1693, #1701, #1703, #1705).
+
 ## 0.11.6 - 2026-12-08
 
 Eleven named inputs are gone: `ConductorLifts`, `MonomializationShift`, `NormalizedBlowupIsoOffSupport`, `LocalMonomializationOfStatements`, `TubesOfClosedPointsOpen`, `OneVariablePropertyOfStatements`, `LMOfOneVariableTerminal`, `NormalizedBlowupUniversal`, `ResolvingChartsOfStatements`, `TerminalPairOfUnbounded` and `OneModelSuffices`. Proposition 6.2.5, the universal property of the normalized blowup, is proved in full. Theorems 17.4.1, 17.3.2 and 17.2.3 and Corollary 17.4.2 are proved from narrower inputs, and Corollary 22.2.5 gives local uniformization for valuations of any rank. Section 20.3 on stability is complete.
