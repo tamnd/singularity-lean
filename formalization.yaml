@@ -1963,14 +1963,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.3: the image of a field with LM at all embeddings under a k-embedding has LM at all embeddings.'
-    - name: Singularity.Charts.isGaussTuple_comp
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2, part of (G1): a sub-tuple of a Gauss tuple is a Gauss tuple with the same radii.'
-    - name: Singularity.Charts.absVal_eq_of_isGaussTuple
-      kind: theorem
-      status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Section 20.2: the entries of a Gauss tuple have absolute values equal to the radii.'
     - name: Singularity.Charts.le_adjoinTuple
       kind: theorem
       status: proved
