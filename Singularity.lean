@@ -547,6 +547,7 @@ import Singularity.Algebra.GluingRegular
 import Singularity.Algebra.T6DimensionFormula
 import Singularity.Algebra.Frobenius
 import Singularity.Algebra.FlatLocal
+import Singularity.Algebra.EtalePair
 import Singularity.Algebra.ArtinRees
 import Singularity.Algebra.Completion
 import Singularity.Algebra.Hensel
