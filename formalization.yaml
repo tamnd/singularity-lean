@@ -61101,10 +61101,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.2.1 of the handbook in one big field, separable descent of henselizations: for Omega algebraically closed, K and M finitely generated over k, M inside K^h, T in K^h and K inside (M^s(T))^h, there is l finitely generated over k with M inside l inside M^s meet K^h and (l(T))^h = K^h. Used by Proposition 17.2.2.'
-    - name: Singularity.Monomialization.TerminalPairOfZeroDistance
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L. The book proves it from Lemma 17.2.1, which is proved (exists_separableDescent). This is a definition of a proposition.'
+    - name: Singularity.Monomialization.ratRank_le_of_forall_exists_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Proposition 17.2.2: if every element of G is a limit of elements of F, then rr(G) <= rr(F).'
+    - name: Singularity.Monomialization.residueTrdeg_le_of_forall_exists_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 4 of the proof of Proposition 17.2.2: if every element of G is a limit of elements of F, then s(G) <= s(F).'
+    - name: Singularity.Monomialization.mem_valuationClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Proposition 17.2.2: the closure of a subfield C of Omega is the set of limits of elements of C. It stands in for the completion of the book.'
+    - name: Singularity.Monomialization.transcendental_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 17.2: an element x of an algebraically independent finite set s is transcendental over k(s minus x).'
+    - name: Singularity.Monomialization.exists_absVal_ne_one_of_distance_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Proposition 17.2.2: if x is transcendental over M and at distance 0 from the algebraic closure of M in Omega, the absolute value is nontrivial on M.'
+    - name: Singularity.Monomialization.exists_isTerminalPair_of_coordinateDistance_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.2.2 of the handbook in one big field with Omega algebraically closed: if a coordinate distance of a separating transcendence basis of a function field L is 0, the coordinate is the second entry of a terminal pair for L, from (H7), A.5.3 for single elements, (H1) and Lemma 17.2.1 (exists_separableDescent). Used by Theorem 17.2.3.'
     - name: Singularity.Monomialization.existsUnique_derivation_of_formallyEtale
       kind: theorem
       status: proved
@@ -61324,7 +61344,7 @@ status:
     - name: Singularity.Monomialization.exists_isTerminalPair_of_not_hasBoundedDerivations
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 (hasBoundedDerivations_of_coordinateDistance_pos) and Proposition 17.2.2. Used by Corollary 17.4.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 (hasBoundedDerivations_of_coordinateDistance_pos) and Proposition 17.2.2 (exists_isTerminalPair_of_coordinateDistance_eq_zero). Used by Corollary 17.4.2.'
     - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin
       kind: lemma
       status: proved
@@ -61356,7 +61376,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2, Theorem 17.1.6, Proposition 17.2.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -61392,7 +61412,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Theorem 17.1.6 with Lemma 17.1.2, Proposition 17.2.2, Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorems 17.2.3 and 17.3.2 are proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorem 17.3.2 is proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved

@@ -9,21 +9,16 @@ import Singularity.Monomialization.Thick.Basic
 /-!
 # Separating transcendence bases and coordinate distances
 
-Sections 17.1 and 17.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`: the separating transcendence bases of Lemma 17.1.2, the coordinate distances of Definition 17.1.3, and the statement of Proposition 17.2.2. Over a perfect field `k`, a function field `L` in `Ω` has a separating transcendence basis `t_1, ..., t_n` (this is `exists_isTranscendenceBasis_and_isSeparable_of_perfectField` of Mathlib). Theorem 17.1.6 and Theorem 17.2.3, which use these, are in `Main/PositiveDistance.lean`.
+Section 17.1 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`: the separating transcendence bases of Lemma 17.1.2 and the coordinate distances of Definition 17.1.3. Over a perfect field `k`, a function field `L` in `Ω` has a separating transcendence basis `t_1, ..., t_n` (this is `exists_isTranscendenceBasis_and_isSeparable_of_perfectField` of Mathlib). Theorem 17.1.6, which uses these, is in `Main/PositiveDistance.lean`, and Proposition 17.2.2 and Theorem 17.2.3 are in `Main/ZeroDistance.lean`.
 
 ## Main definitions
 
 * `IsSeparatingBasisIn L s`: `s` is a separating transcendence basis of `L` over `k`.
 * `coordinateDistance s x`: Definition 17.1.3, the coordinate distance `ϱ_i = dist(t_i, C_i)`.
-* `TerminalPairOfZeroDistance k κ`: Proposition 17.2.2, a zero coordinate distance gives a terminal pair.
 
 ## Main results
 
 * `exists_isSeparatingBasisIn`: a function field in `Ω` over a perfect field has a separating transcendence basis.
-
-## What is not proved
-
-Proposition 17.2.2 is a named input. The book proves it in Section 17.2.
 -/
 
 open NNReal
@@ -52,13 +47,5 @@ theorem exists_isSeparatingBasisIn [PerfectField k] {L : IntermediateField k (Ha
     (hL : IsFunctionFieldIn L) : ∃ s : Finset L, IsSeparatingBasisIn L s := by
   have : Algebra.EssFiniteType k L := IntermediateField.essFiniteType_iff.2 hL.1
   exact exists_isTranscendenceBasis_and_isSeparable_of_perfectField k L
-
-variable (k κ)
-
-/-- Proposition 17.2.2, a zero distance gives a terminal pair, in the big field `Ω = κ((t^ℝ))`: if a function field `L` in `Ω` has a separating transcendence basis `s` and the coordinate distance of `x ∈ s` is `0`, then `(l, x)` is a terminal pair for `L` for some subfield `l` of `Ω`. The book proves this from Lemma 17.2.1, and the main line does not prove it yet. -/
-def TerminalPairOfZeroDistance : Prop :=
-  ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L → ∀ s : Finset L,
-    IsSeparatingBasisIn L s → ∀ x ∈ s, coordinateDistance s x = 0 →
-      ∃ l : IntermediateField k (HahnSeries ℝ κ), IsTerminalPair L l x
 
 end Singularity.Monomialization

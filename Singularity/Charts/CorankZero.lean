@@ -30,7 +30,6 @@ open Monomialization in
 theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ}
     [ExpChar k p] (hp : 2 ≤ p) (h1345 : LMOfCorankZero k κ)
     (h1337 : HenselizationInvariance k κ) (h1732 : MeasureInductionInputs k κ p)
-    (h1722 : TerminalPairOfZeroDistance k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG)
     (hn : Algebra.trdeg k K₀ ≤ n) : HasLMAtAllEmbeddings K₀ := by
@@ -49,7 +48,7 @@ theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p 
   have hmn : m ≤ n := by
     rw [hm] at hd
     exact_mod_cast hd
-  exact lm_of_statements hp h1345 h1337 h1732 h1722 hOX hT m (Nat.one_le_iff_ne_zero.2 hm0) hmn
+  exact lm_of_statements hp h1345 h1337 h1732 hOX hT m (Nat.one_le_iff_ne_zero.2 hm0) hmn
     _ hL hm
 
 section CorankZero
