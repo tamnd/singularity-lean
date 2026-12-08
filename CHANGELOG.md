@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.40 - 2026-12-09
+
+Proposition 17.2.12 is proved for every theta and G satisfying Lemma 13.3.3(c), and Corollary 17.2.14 is stated in the book's form. Proposition 6.1.4(1) is proved: blowups are projective. Example 21.2.2 no longer needs the hypothesis |1 + a_l| = 1.
+
+### Added
+
+- Chapter 6: projective morphisms over an affine base and locally, with Proposition 6.1.4(1), blowups are projective (#2096).
+- Chapter 7: the toric morphism from the toric variety of a regular fan to U_sigma, toward Proposition 7.5.4(3) (#2100).
+- Chapter 17: Corollary 17.2.14 in the book's form, with no bounded derivations, from the cited A.7.1, A.7.2 and A.7.3 and from Lemma 17.2.13 (#2099); Proposition 17.2.12 for every theta and G satisfying Lemma 13.3.3(c) (#2102).
+
+### Changed
+
+- Example 21.2.2: Step 4 derives |1 + a_l| = 1 from the isometry, so the hypothesis is dropped (#2098).
+
 ## 0.11.39 - 2026-12-09
 
 Definition 7.6.1 is proved: the divisorial point of a prime divisor exists and is unique. Proposition 20.2.4 is proved: the model over a Hahn field is large. Definition 8.3.1 now works over any commutative ring.
