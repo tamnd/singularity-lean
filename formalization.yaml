@@ -55382,6 +55382,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F, the residues of F(a) lie in the field generated over k by the residues of the elements g a^n of absolute value 1.'
+    - name: Singularity.Monomialization.trdeg_eq_add_one_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for subfields F ⊆ G with G ⊆ F(t) and t ∈ G transcendental over F, trdeg_k G = trdeg_k F + 1.'
+    - name: Singularity.Monomialization.trdeg_adjoinOne_of_transcendental
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: trdeg_k F(a) = trdeg_k F + 1 for a transcendental over F.'
+    - name: Singularity.Monomialization.mem_residueSet_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: the residue field of F is the set of residues of the elements of F of absolute value at most 1.'
+    - name: Singularity.Monomialization.residueTrdeg_adjoinOne_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F such that no g a^n with g ∈ F and n ≠ 0 has absolute value 1, s(F(a)) = s(F).'
+    - name: Singularity.Monomialization.transcendental_residue_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F and ζ = g₀ a^N of absolute value 1 with g₀ ∈ F and N > 0, the residue of ζ is transcendental over the residue field of F.'
+    - name: Singularity.Monomialization.residueTrdeg_adjoinOne_of_isGaussTuple_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 3: for a Gauss element a over F and ζ = g₀ a^N of absolute value 1 with N > 0 dividing every n with |g a^n| = 1 for some g ∈ F, s(F(a)) = s(F) + 1.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
