@@ -10,20 +10,20 @@ import Singularity.Valuation.DecompositionField
 /-!
 # The normal form of corank `0`
 
-Proposition 13.4.2(b) of Volume 10 of the handbook. Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`. There is a finitely generated subfield `κ₀ = k(W, θ)` of the henselization `K^h`, with `W` in `K`, on which the absolute value is trivial and whose residue field is the residue field `κ_K` of `K`.
+Proposition 13.4.2(a) and (b) of Volume 10 of the handbook. Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`. There are `W₁, …, W_s ∈ K` with `|W_l| = 1`, where `s = s(K)`, and `θ ∈ K^h` with `|θ| ≤ 1`, such that the absolute value is trivial on `κ₀ = k(W, θ)` and the residue field of `κ₀` is the residue field `κ_K` of `K`.
 
 ## Main results
 
 * `exists_root_henselizationIn`: Hensel's lemma in `K^h` (Definition 4.5.1), a simple root of the reduction of a monic polynomial over `K^h` lifts to a root in `K^h`.
 * `absVal_eval_map_le_one_and_residue`: over a trivially valued field `F`, `|p(u)| ≤ 1` and the residue of `p(u)` is `p̄(ū)` when `|u| ≤ 1`.
-* `exists_trivial_residueField_eq`: Proposition 13.4.2(b).
-* `IsNormalForm` and `exists_isNormalForm`: the normal form `κ₀`, `x₁, …, x_r` of Proposition 13.4.2, with (a) and (b).
+* `exists_trivial_residueField_eq`: Proposition 13.4.2(b), with `κ₀ = k(W, θ)`, `W` in `K` with `|W_l| = 1`, and `θ ∈ K^h` with `|θ| ≤ 1`.
+* `IsNormalForm` and `exists_isNormalForm`: the normal form `κ₀ = k(W, θ)`, `x₁, …, x_r` of Proposition 13.4.2, with (a) and (b) as in the book.
 
 ## The proof
 
 The proof is the book's, Steps 1 to 3. The residue field `κ_K` is finitely generated over `k` (`fg_residueField`), so over the perfect field `k` it has a separating transcendence basis `W̄`, and `κ_K = k(W̄)(ϑ̄)` for a primitive element `ϑ̄`. Lift `W̄` to `W ∈ K` with `|W| ≤ 1`. The residue map identifies the trivially valued field `F = k(W)` with `k(W̄)`, and carries a monic `g ∈ F[X]` to the minimal polynomial `ḡ` of `ϑ̄`. By Hensel's lemma in `K^h`, `g` has a root `θ ∈ K^h` with residue `ϑ̄`. A non-zero element of `κ₀ = F(θ)` is `h(θ)` with `h ∈ F[X]`, and `g` does not divide `h`, so its residue `h̄(ϑ̄)` is not zero and its absolute value is `1`.
 
-The book takes `W̄` of `s` elements and indexes the transcendence basis by `Fin s`. Here `W̄` is indexed by a finite set of elements of `κ_K`. Hensel's lemma is applied through `Singularity.henselianLocalRing_henselizationOver`, the henselian property of the valuation ring of `K^h`.
+The book takes `W̄` of `s` elements. Mathlib gives `W̄` as a finite set of elements of `κ_K`, of `s = s(K)` elements since it is a transcendence basis, and the statement reindexes `W` by `Fin s`. The residues `W̄_l` are not `0`, so `|W_l| = 1`. Hensel's lemma is applied through `Singularity.henselianLocalRing_henselizationOver`, the henselian property of the valuation ring of `K^h`.
 -/
 
 open Polynomial
@@ -100,11 +100,13 @@ theorem absVal_eval_map_le_one_and_residue (p : F[X]) {u : HahnSeries ℝ κ} (h
 
 end Trivial
 
-/-- **Proposition 13.4.2(b)**. Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`. There is a finitely generated subfield `κ₀ ⊆ K^h` with the trivial absolute value whose residue field is the residue field `κ_K` of `K`. In the book `κ₀ = k(W, θ)` with `W` in `K` and `θ ∈ K^h`. -/
+/-- **Proposition 13.4.2(b)**, with the `W` of (a). Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`, with `s = s(K)`. There are `W₁, …, W_s ∈ K` with `|W_l| = 1` and `θ ∈ K^h` with `|θ| ≤ 1` such that the absolute value is trivial on `κ₀ = k(W, θ)` and the residue field of `κ₀` is the residue field `κ_K` of `K`. Since the absolute value is trivial on `κ₀`, the residue map is injective on `κ₀`, so it is an isomorphism `κ₀ → κ_K`. -/
 theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
     (hK : K.FG) (h0 : corank K = 0) :
-    ∃ κ₀ : IntermediateField k (HahnSeries ℝ κ), κ₀.FG ∧ κ₀ ≤ henselizationIn K ∧
-      (∀ c ∈ κ₀, c ≠ 0 → absVal c = 1) ∧ residueField κ₀ = residueField K := by
+    ∃ (W : Fin (residueTrdeg K).toNat → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ),
+      (∀ l, W l ∈ K ∧ absVal (W l) = 1) ∧ θ ∈ henselizationIn K ∧ absVal θ ≤ 1 ∧
+      (∀ c ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}), c ≠ 0 → absVal c = 1) ∧
+      residueField (IntermediateField.adjoin k (Set.range W ∪ {θ})) = residueField K := by
   classical
   set R := residueField K
   -- Step 1: a separating transcendence basis `W̄` of `κ_K` and a primitive element `ϑ̄`.
@@ -210,9 +212,10 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
     rintro _ (⟨i, rfl⟩ | h)
     · exact le_henselizationIn K (hW i).1
     · rwa [Set.mem_singleton_iff.1 h]
-  refine ⟨_, IntermediateField.fg_adjoin_of_finite ((Set.finite_range W).union
-    (Set.finite_singleton θ)), hκK, fun c hc hc0 => ?_, ?_⟩
-  · have hθa : IsAlgebraic F θ := ⟨g, hgm.ne_zero, hgθ⟩
+  have htrivκ : ∀ c ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}), c ≠ 0 →
+      absVal c = 1 := by
+    intro c hc hc0
+    have hθa : IsAlgebraic F θ := ⟨g, hgm.ne_zero, hgθ⟩
     have hc' : c ∈ (F⟮θ⟯).toSubalgebra := by
       rw [hκ₀] at hc
       exact (IntermediateField.mem_restrictScalars k).1 hc
@@ -224,7 +227,9 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
     exact hh.1.antisymm (not_lt.1 fun hlt => hc0 (aeval_eq_zero_of_dvd_aeval_eq_zero
       (hρ h (hh.2.symm.trans (residue_eq_zero_of_absVal_lt_one hlt))) hgθ))
   -- The residue field of `κ₀` is `κ_K`.
-  · have hθκ : θ ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}) :=
+  have hresκ : residueField (IntermediateField.adjoin k (Set.range W ∪ {θ})) =
+      residueField K := by
+    have hθκ : θ ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}) :=
       IntermediateField.subset_adjoin k _ (Or.inr rfl)
     refine le_antisymm ?_ (hgen _ (fun i => ?_) ?_)
     · refine le_of_le_of_eq ?_ (residueField_henselizationIn K)
@@ -234,29 +239,55 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
       exact mem_residueField (IntermediateField.subset_adjoin k _ (Or.inl ⟨i, rfl⟩)) (hW1 i)
     · rw [← hθr]
       exact mem_residueField hθκ hθ1
+  -- The residues of the `W` are not `0`, so `|W| = 1`, and `W` has `s(K)` elements.
+  have hW1' (i : s) : absVal (W i) = 1 :=
+    (hW1 i).antisymm (not_lt.1 fun h => hres.ne_zero i (residue_eq_zero_of_absVal_lt_one h))
+  have hR : residueTrdeg K = Algebra.trdeg k R := by
+    show Algebra.trdeg k (IntermediateField.adjoin k (R : Set κ)) = _
+    rw [IntermediateField.adjoin_self]
+  have hn : Nat.card s = (residueTrdeg K).toNat := by
+    rw [hR, ← hsb.cardinalMk_eq_trdeg]
+    rfl
+  set e : Fin (residueTrdeg K).toNat ≃ s := (Finite.equivFinOfCardEq hn).symm
+  have hrange : Set.range (W ∘ e) = Set.range W := e.surjective.range_comp W
+  refine ⟨W ∘ e, θ, fun l => ⟨(hW (e l)).1, hW1' (e l)⟩, hθK, hθ1, ?_, ?_⟩
+  · rw [hrange]
+    exact htrivκ
+  · rw [hrange]
+    exact hresκ
 
 variable (K) in
-/-- The normal form of **Proposition 13.4.2** for a subfield `K` of `Ω`, with `r = rr(K)`: (a) `x_1, …, x_r` lie in `K` and their orders form a basis of the value group of `K`, and (b) `κ₀ ⊆ K^h` is finitely generated over `k`, the absolute value is trivial on `κ₀`, and the residue field of `κ₀` is the residue field `κ_K` of `K`. The book takes `κ₀ = k(W, θ)` with `W` in `K` and `θ ∈ K^h`; the results below use only these properties of `κ₀`. The tuple `x` is indexed by `ℕ` from `0`, as in `gaussTower`, and only `x_0, …, x_{r-1}` matter. -/
+/-- The normal form of **Proposition 13.4.2** for a subfield `K` of `Ω`, with `r = rr(K)` and `s = s(K)`: (a) `x_1, …, x_r` lie in `K` and their orders form a basis of the value group of `K`, and `W_1, …, W_s ∈ K` have `|W_l| = 1`, and (b) `κ₀ = k(W, θ)` for some `θ ∈ K^h` with `|θ| ≤ 1`, the absolute value is trivial on `κ₀`, and the residue field of `κ₀` is the residue field `κ_K` of `K`. So `κ₀` is the field of the book. The fields `fg` and `le_henselization` follow from `exists_eq_adjoin`, and are kept since the results below use them. The tuple `x` is indexed by `ℕ` from `0`, as in `gaussTower`, and only `x_0, …, x_{r-1}` matter. -/
 structure IsNormalForm (κ₀ : IntermediateField k (HahnSeries ℝ κ)) (x : ℕ → HahnSeries ℝ κ) :
     Prop where
   mem : ∀ i < (ratRank K).toNat, x i ∈ K
   linearIndependent : LinearIndependent ℤ fun i : Fin (ratRank K).toNat => (x i).order
   order_mem_span : ∀ f ∈ K, f ≠ 0 →
     f.order ∈ Submodule.span ℤ (Set.range fun i : Fin (ratRank K).toNat => (x i).order)
+  exists_eq_adjoin : ∃ (W : Fin (residueTrdeg K).toNat → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ),
+    (∀ l, W l ∈ K ∧ absVal (W l) = 1) ∧ θ ∈ henselizationIn K ∧ absVal θ ≤ 1 ∧
+      κ₀ = IntermediateField.adjoin k (Set.range W ∪ {θ})
   fg : κ₀.FG
   le_henselization : κ₀ ≤ henselizationIn K
   absVal_eq_one : ∀ c ∈ κ₀, c ≠ 0 → absVal c = 1
   residueField_eq : residueField κ₀ = residueField K
 
-/-- **Proposition 13.4.2(a) and (b)**: for `k` perfect and `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` has a normal form, from `exists_basis_valueGroup` and `exists_trivial_residueField_eq`. -/
+/-- **Proposition 13.4.2(a) and (b)**: for `k` perfect and `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` has a normal form, with `κ₀ = k(W, θ)` as in the book, from `exists_basis_valueGroup` and `exists_trivial_residueField_eq`. -/
 theorem exists_isNormalForm [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] (hK : K.FG)
     (h0 : corank K = 0) : ∃ κ₀ x, IsNormalForm K κ₀ x := by
-  obtain ⟨κ₀, hfg, hκK, hκ, hres⟩ := exists_trivial_residueField_eq hK h0
+  obtain ⟨W, θ, hW, hθK, hθ1, hκ, hres⟩ := exists_trivial_residueField_eq hK h0
+  have hκK : IntermediateField.adjoin k (Set.range W ∪ {θ}) ≤ henselizationIn K := by
+    refine IntermediateField.adjoin_le_iff.2 ?_
+    rintro _ (⟨i, rfl⟩ | h)
+    · exact le_henselizationIn K (hW i).1
+    · rwa [Set.mem_singleton_iff.1 h]
   obtain ⟨y, hy, hyi, hyspan⟩ := exists_basis_valueGroup hK h0
   have hxy (i : Fin (ratRank K).toNat) : Function.extend Fin.val y 0 i = y i :=
     Fin.val_injective.extend_apply y 0 i
-  refine ⟨κ₀, Function.extend Fin.val y 0, fun i hi => ?_, by simpa only [hxy] using hyi,
-    by simpa only [hxy] using hyspan, hfg, hκK, hκ, hres⟩
+  refine ⟨_, Function.extend Fin.val y 0, fun i hi => ?_, by simpa only [hxy] using hyi,
+    by simpa only [hxy] using hyspan, ⟨W, θ, hW, hθK, hθ1, rfl⟩,
+    IntermediateField.fg_adjoin_of_finite ((Set.finite_range W).union (Set.finite_singleton θ)),
+    hκK, hκ, hres⟩
   rw [show Function.extend Fin.val y 0 i = y ⟨i, hi⟩ from hxy ⟨i, hi⟩]
   exact (hy _).1
 
