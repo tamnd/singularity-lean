@@ -3,8 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Bridge
-import Singularity.Monomialization.PBasis.Degree
-import Singularity.Valuation.T3CompletionDegree
+import Singularity.Monomialization.Thick.ValuedCompletion
 
 /-!
 # Forms of thickness
@@ -24,7 +23,6 @@ Theorem 16.4.2 of Volume 10 of the handbook. Let `k` be a perfect field of chara
 
 ## Main results
 
-* `finrank_pthPowers_eq`: `[L : L^p] = p^{|B|}` for a finite `p`-basis `B`.
 * `span_pMonomial_completion`: the `p`-monomials of a `p`-basis of `L` span `L̂` over `L̂^p`.
 * `IsThicknessConstant.linearIndependent_completion`: (i) implies (iii). The proof is `linearIndependent_completion_of_le`, for any finite family with a thickness inequality.
 * `exists_isThicknessConstant_of_linearIndependent_completion`: (iii) implies (i).
@@ -32,6 +30,8 @@ Theorem 16.4.2 of Volume 10 of the handbook. Let `k` be a perfect field of chara
 * `linearIndependent_completion_iff_preservesPIndep`: (iii) is equivalent to (iv).
 * `isThickValuation_iff_bounded_derivation`: (i) is equivalent to (v).
 * `isThickValuation_tfae`: Theorem 16.4.2.
+
+The steps (i) to (iv) hold for any valued field: they are the lemmas of `Singularity/Monomialization/Thick/ValuedCompletion.lean`, applied to `L`, and `[L : L^p] = p^{|B|}` is `finrank_pthPowers_eq` there.
 
 The last claim of Theorem 16.4.2 is `IsThicknessConstant.absVal_mul_derivation_le`, and (i) is equivalent to (vi) by `isThick_iff_isThickValuation`, both in `Singularity/Flows/Bridge.lean`.
 
@@ -69,115 +69,23 @@ theorem valued_coe_completion (z : L) :
     Valued.v (z : UniformSpace.Completion L) = absVal (z : HahnSeries ℝ κ) :=
   Valued.valuedCompletion_apply z
 
-/-- Over a perfect field `k` of characteristic `p`, the ring `k K^p` is the field `K^p`. -/
-theorem pSubring_eq_pthPowers {K : Type*} [Field K] [Algebra k K] [Fact p.Prime] [CharP k p]
-    [PerfectField k] [CharP K p] : pSubring (K := K) k p = (pthPowers K p).toSubring := by
-  rw [pSubring_eq_frobenius_range]
-  ext x
-  rw [Subfield.mem_toSubring, RingHom.mem_range, ← SetLike.mem_coe, coe_pthPowers_eq_range]
-  rfl
-
-omit [(Valued.v : Valuation L ℝ≥0).IsNontrivial] in
-/-- For a finite `p`-basis `B` of `L` over a perfect field `k`, the degree `[L : L^p]` is `p^{|B|}`. -/
-theorem finrank_pthPowers_eq [Fact p.Prime] [CharP k p] [PerfectField k] {B : Finset L}
-    (hB : IsPBasis k p B) : finrank (pthPowers L p) L = p ^ B.card := by
-  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  show finrank (pthPowers L p).toSubring L = _
-  rw [← pSubring_eq_pthPowers (k := k)]
-  exact finrank_pSubring_eq hB
-
 /-- Theorem 16.4.2 of Volume 10, a step of the proof: the `p`-monomials of a finite `p`-basis `B` of `L` over a perfect field `k` span the completion `L̂` over `L̂^p`. -/
 theorem span_pMonomial_completion [Fact p.Prime] [CharP k p] [PerfectField k] {B : Finset L}
     (hB : IsPBasis k p B) :
     Submodule.span (pthPowers (UniformSpace.Completion L) p)
       (Set.range fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L)) = ⊤ := by
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  have hspan : Submodule.span (pthPowers L p) (Set.range (pMonomial (p := p) B)) = ⊤ :=
-    eq_top_iff.2 ((span_subring_eq_top_congr pSubring_eq_pthPowers _).1 hB.2)
-  rw [show (fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L)) =
-    UniformSpace.Completion.coeRingHom ∘ pMonomial (p := p) B from rfl, Set.range_comp]
-  exact span_image_eq_top _ UniformSpace.Completion.denseRange_coe (Set.finite_range _) hspan
+  exact ValuedCompletion.span_pMonomial hB
 
 /-- Theorem 16.4.2 of Volume 10, the proof that (i) implies (iii), for any finite family: if nonzero `x_i ∈ L` satisfy `C max_i |c_i^p x_i| ≤ |∑_i c_i^p x_i|` for all `c_i ∈ L`, with `C > 0`, then they are linearly independent over `L̂^p`. -/
-theorem linearIndependent_completion_of_le [hp : Fact p.Prime] [CharP k p] {ι : Type*} [Fintype ι]
+theorem linearIndependent_completion_of_le [Fact p.Prime] [CharP k p] {ι : Type*} [Fintype ι]
     {b : ι → L} (hb0 : ∀ i, b i ≠ 0) {C : ℝ≥0} (hC0 : 0 < C)
     (hC : ∀ c : ι → L, C * Finset.univ.sup (fun i => absVal ((c i ^ p * b i : L) : HahnSeries ℝ κ)) ≤
       absVal ((∑ i, c i ^ p * b i : L) : HahnSeries ℝ κ)) :
     LinearIndependent (pthPowers (UniformSpace.Completion L) p)
       fun i => ((b i : L) : UniformSpace.Completion L) := by
-  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  let f : L →+* UniformSpace.Completion L := UniformSpace.Completion.coeRingHom
-  have hv : ∀ z : L, Valued.v (f z) = absVal (z : HahnSeries ℝ κ) := valued_coe_completion
-  set x : ι → UniformSpace.Completion L := fun i => f (b i)
-  have hx0 : ∀ i, Valued.v (x i) ≠ 0 := fun i =>
-    (Valuation.ne_zero_iff _).2 ((map_ne_zero f).2 (hb0 i))
-  have hdense : ∀ (y : UniformSpace.Completion L) {γ : ℝ≥0}, 0 < γ →
-      ∃ z : L, Valued.v (y - f z) < γ := fun y γ hγ => by
-    let := rankOne (Valued.v : Valuation (UniformSpace.Completion L) ℝ≥0)
-    let := Valued.toNormedField (UniformSpace.Completion L) ℝ≥0
-    obtain ⟨z, hz⟩ := UniformSpace.Completion.denseRange_coe.exists_dist_lt y
-      (show (0 : ℝ) < γ by exact_mod_cast hγ)
-    rw [dist_eq_norm, norm_eq] at hz
-    exact ⟨z, by exact_mod_cast hz⟩
-  rw [Fintype.linearIndependent_iff]
-  intro g hg
-  have hge : ∀ i, ∃ e, e ^ p = (g i : UniformSpace.Completion L) := fun i => by
-    have h := (g i).2
-    rwa [← SetLike.mem_coe, coe_pthPowers_eq_range] at h
-  choose e he using hge
-  have hsum : ∑ i, e i ^ p * x i = 0 := by
-    rw [← hg]
-    exact Finset.sum_congr rfl fun i _ => by rw [he]; rfl
-  have hterm : ∀ i, e i ^ p * x i = 0 := by
-    by_contra! hne
-    obtain ⟨i₀, hi₀⟩ := hne
-    set M := Finset.univ.sup fun i => Valued.v (e i ^ p * x i) with hM
-    obtain ⟨β, -, hβ⟩ := Finset.exists_mem_eq_sup Finset.univ ⟨i₀, Finset.mem_univ _⟩
-      fun i => Valued.v (e i ^ p * x i)
-    have hMβ : M = Valued.v (e β ^ p * x β) := hβ
-    have hM0 : 0 < M := lt_of_lt_of_le (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hi₀))
-      (Finset.le_sup (f := fun i => Valued.v (e i ^ p * x i)) (Finset.mem_univ i₀))
-    set ε := min M (C * M) with hε
-    have hε0 : 0 < ε := lt_min hM0 (mul_pos hC0 hM0)
-    have hc : ∀ i, ∃ c : L, Valued.v ((f c - e i) ^ p * x i) < ε := fun i => by
-      have hxi : 0 < Valued.v (x i) := zero_lt_iff.2 (hx0 i)
-      obtain ⟨c, hc⟩ := hdense (e i) (lt_min one_pos (div_pos hε0 hxi))
-      refine ⟨c, ?_⟩
-      rw [Valuation.map_mul, Valuation.map_pow, Valuation.map_sub_swap]
-      calc Valued.v (e i - f c) ^ p * Valued.v (x i) ≤ Valued.v (e i - f c) * Valued.v (x i) := by
-            gcongr
-            exact pow_le_of_le_one zero_le (hc.le.trans (min_le_left _ _)) hp.out.ne_zero
-        _ < ε := (lt_div_iff₀ hxi).1 (hc.trans_le (min_le_right _ _))
-    choose c hc using hc
-    have hsum' : f (∑ i, c i ^ p * b i) = ∑ i, (f (c i) - e i) ^ p * x i := by
-      simp only [sub_pow_char, sub_mul, Finset.sum_sub_distrib, hsum, sub_zero, map_sum, map_mul,
-        map_pow]
-      rfl
-    have hlt : Valued.v (f (∑ i, c i ^ p * b i)) < ε := by
-      rw [hsum']
-      exact Valuation.map_sum_lt _ hε0.ne' fun i _ => hc i
-    have hβeq : Valued.v (f (c β ^ p * b β)) = M := by
-      rw [hMβ]
-      refine Valuation.map_eq_of_sub_lt _ ?_
-      have h : f (c β ^ p * b β) - e β ^ p * x β = (f (c β) - e β) ^ p * x β := by
-        rw [sub_pow_char, sub_mul, map_mul, map_pow]
-      rw [h]
-      exact (hc β).trans_le ((min_le_left _ _).trans hMβ.le)
-    have h2 : C * M ≤ C * Finset.univ.sup
-        (fun i => absVal ((c i ^ p * b i : L) : HahnSeries ℝ κ)) := by
-      gcongr
-      rw [← hβeq, hv]
-      exact Finset.le_sup (f := fun i => absVal ((c i ^ p * b i : L) : HahnSeries ℝ κ))
-        (Finset.mem_univ β)
-    have h3 := h2.trans (hC c)
-    rw [← hv] at h3
-    exact lt_irrefl _ (h3.trans_lt (hlt.trans_le (min_le_right _ _)))
-  intro i
-  have h := hterm i
-  rw [mul_eq_zero, or_iff_left ((Valuation.ne_zero_iff _).1 (hx0 i)),
-    pow_eq_zero_iff hp.out.ne_zero] at h
-  exact Subtype.ext (by rw [← he i, h, zero_pow hp.out.ne_zero]; rfl)
+  exact ValuedCompletion.linearIndependent_of_le hb0 hC0 hC
 
 /-- Theorem 16.4.2 of Volume 10, (i) implies (iii): if the valuation of `L` has a thickness constant `C` for the finite `p`-basis `B`, then the `p`-monomials of `B` are linearly independent over `L̂^p`. -/
 theorem IsThicknessConstant.linearIndependent_completion [Fact p.Prime] [CharP k p]
@@ -193,34 +101,8 @@ theorem exists_isThicknessConstant_of_linearIndependent_completion [Fact p.Prime
     (h : LinearIndependent (pthPowers (UniformSpace.Completion L) p)
       fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L)) :
     ∃ C, IsThicknessConstant L p B C := by
-  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  let f : L →+* UniformSpace.Completion L := UniformSpace.Completion.coeRingHom
-  have hv : ∀ z : L, Valued.v (f z) = absVal (z : HahnSeries ℝ κ) := valued_coe_completion
-  obtain ⟨C', hC'⟩ := exists_valuation_coeff_le h
-  set X := Finset.univ.sup fun α : B → Fin p => Valued.v (f (pMonomial B α)) with hX
-  refine ⟨(C' * X + 1)⁻¹, by positivity, fun c => ?_⟩
-  rw [inv_mul_le_iff₀ (by positivity)]
-  refine Finset.sup_le fun α _ => ?_
-  have h1 : Valued.v (f (c α) ^ p) ≤ C' * Valued.v (f (∑ β, c β ^ p * pMonomial B β)) := by
-    refine (hC' (fun β => f (c β) ^ p) (fun β => pow_mem_pthPowers p _) α).trans_eq ?_
-    rw [map_sum f]
-    congr 2
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [map_mul, map_pow]
-    rfl
-  calc absVal ((c α ^ p * pMonomial B α : L) : HahnSeries ℝ κ)
-        = Valued.v (f (c α) ^ p) * Valued.v (f (pMonomial B α)) := by
-          rw [← hv, map_mul, map_pow, Valuation.map_mul]
-    _ ≤ C' * Valued.v (f (∑ β, c β ^ p * pMonomial B β)) * X :=
-          mul_le_mul' h1 (Finset.le_sup (f := fun α : B → Fin p => Valued.v (f (pMonomial B α)))
-            (Finset.mem_univ α))
-    _ = C' * X * absVal ((∑ β, c β ^ p * pMonomial B β : L) : HahnSeries ℝ κ) := by
-          rw [hv]
-          ring
-    _ ≤ (C' * X + 1) * absVal ((∑ β, c β ^ p * pMonomial B β : L) : HahnSeries ℝ κ) := by
-          gcongr
-          exact le_self_add
+  exact ValuedCompletion.exists_le_of_linearIndependent h
 
 /-- Theorem 16.4.2 of Volume 10, (ii) is equivalent to (iii): for a finite `p`-basis `B` of `L` over a perfect field `k`, `[L̂ : L̂^p] = [L : L^p]` exactly when the `p`-monomials of `B` are linearly independent over `L̂^p`. -/
 theorem finrank_completion_eq_iff [Fact p.Prime] [CharP k p] [PerfectField k] {B : Finset L}
@@ -229,10 +111,8 @@ theorem finrank_completion_eq_iff [Fact p.Prime] [CharP k p] [PerfectField k] {B
         finrank (pthPowers L p) L ↔
       LinearIndependent (pthPowers (UniformSpace.Completion L) p)
         fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L) := by
-  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, span_pMonomial_completion hB,
-    finrank_top, finrank_pthPowers_eq hB, Fintype.card_fun, Fintype.card_fin, Fintype.card_coe, eq_comm]
+  exact ValuedCompletion.finrank_eq_iff hB
 
 omit [(Valued.v : Valuation L ℝ≥0).IsNontrivial] in
 /-- Theorem 16.4.2 of Volume 10, (iii) is equivalent to (iv): for a finite `p`-basis `B` of `L` over a perfect field `k`, the `p`-monomials of `B` are linearly independent over `L̂^p` exactly when `L̂/L` is separable in the sense of Definition 3.2.2. -/
@@ -241,17 +121,8 @@ theorem linearIndependent_completion_iff_preservesPIndep [Fact p.Prime] [CharP k
     LinearIndependent (pthPowers (UniformSpace.Completion L) p)
         (fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L)) ↔
       PreservesPIndep p L (UniformSpace.Completion L) := by
-  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-  have hB' : IsPBasis (⊥ : Subfield L) p B :=
-    (isPBasis_congr (pSubring_eq_frobenius_range.trans (pSubring_bot p).symm) B).1 hB
-  have hT : (pthPowers (UniformSpace.Completion L) p).toSubring =
-      (frobenius (UniformSpace.Completion L) p).range := by
-    ext x
-    rw [Subfield.mem_toSubring, RingHom.mem_range, ← SetLike.mem_coe, coe_pthPowers_eq_range]
-    rfl
-  refine (linearIndependent_subring_congr hT _).trans ((isPIndependent_image_iff B).symm.trans ?_)
-  exact ⟨preservesPIndep_of_isPBasis hB', fun h => IsPIndependent.image_of_preservesPIndep h hB'.1⟩
+  exact ValuedCompletion.linearIndependent_iff_preservesPIndep hB
 
 omit [(Valued.v : Valuation L ℝ≥0).IsNontrivial] in
 open Classical in
