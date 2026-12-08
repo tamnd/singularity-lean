@@ -2,6 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.PBasisSeparable
+import Singularity.Flows.Bridge
 import Singularity.Monomialization.Chart.GaussInvariants
 import Singularity.Monomialization.Chart.Refinement
 import Singularity.Monomialization.Induction.Relative
@@ -12,7 +14,7 @@ import Singularity.Monomialization.Main.SeparableDescent
 /-!
 # A zero distance gives a terminal pair
 
-Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l ⊆ k(s ∖ {x})^s ∩ L^h`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair (Theorem 17.2.3), and with Lemma 14.2.2 a function field of corank `0` has bounded derivations (Corollary 17.2.4).
+Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l ⊆ k(s ∖ {x})^s ∩ L^h`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair (Theorem 17.2.3), and with Lemma 14.2.2 a function field of corank `0` has bounded derivations (Corollary 17.2.4). By Proposition 17.1.7, bounded derivations is thickness for some finite `p`-basis, so a function field of corank `0` is thick.
 
 ## Main results
 
@@ -20,9 +22,10 @@ Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big f
 * `mem_valuationClosure_iff`: the closure of a subfield `C` of `Ω` is the set of limits of elements of `C`.
 * `transcendental_of_algebraicIndependent`: an element `x` of an algebraically independent finite set `s` is transcendental over `k(s ∖ {x})`.
 * `exists_absVal_ne_one_of_distance_eq_zero`: Step 1 of the book's proof, the absolute value is nontrivial on `M`.
+* `hasBoundedDerivations_iff_exists_isThickValuation`: Proposition 17.1.7.
 * `exists_isTerminalPair_of_coordinateDistance_eq_zero`: Proposition 17.2.2.
 * `exists_isTerminalPair_of_not_hasBoundedDerivations`: Theorem 17.2.3.
-* `hasBoundedDerivations_of_corank_eq_zero`: Corollary 17.2.4.
+* `hasBoundedDerivations_of_corank_eq_zero`, `exists_isThickValuation_of_corank_eq_zero`: Corollary 17.2.4.
 
 ## The proof
 
@@ -139,6 +142,20 @@ theorem exists_absVal_ne_one_of_distance_eq_zero {M : IntermediateField k (HahnS
       _ < 1 := max_lt hlt (hlt'.trans hlt)
   exact h1.ne (hC _ (sub_mem hc' hc) hne)
 
+/-- **Proposition 17.1.7**, bounded derivations and thickness, over a perfect field `k` of characteristic `p`: a function field `L` in `Ω` has bounded derivations if and only if its valuation is thick for some finite `p`-basis of `L` (Definition 16.4.1). The book's proof is Theorem 16.4.2, (i) is equivalent to (vi), which is `isThick_iff_isThickValuation` for one `p`-basis, and `L` has a finite `p`-basis, a separating transcendence basis (Volume 1, Proposition 6.2.5). By `isThick_iff_isThickValuation` the valuation is then thick for every finite `p`-basis. -/
+theorem hasBoundedDerivations_iff_exists_isThickValuation {p : ℕ} [Fact p.Prime] [CharP k p]
+    [PerfectField k] {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L) :
+    HasBoundedDerivations L ↔ ∃ B : Finset L, IsThickValuation L p B := by
+  refine ⟨fun h => ?_, fun ⟨B, hB⟩ => (isThick_iff_isThickValuation hB.1).2 hB⟩
+  classical
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  obtain ⟨s, hs, hsep⟩ := exists_isSeparatingBasisIn hL
+  have : Algebra.IsSeparable (IntermediateField.adjoin k (Set.range ((↑) : s → L))) L := by
+    rw [Subtype.range_coe_subtype]
+    exact hsep
+  have hB := Singularity.Algebra.isPBasis_of_algebraicIndependent (p := p) hs.1
+  exact ⟨_, (isThick_iff_isThickValuation hB).1 h⟩
+
 variable [IsAlgClosed (HahnSeries ℝ κ)]
 
 /-- **Proposition 17.2.2**, a zero distance gives a terminal pair, in the big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if a function field `L` in `Ω` has a separating transcendence basis `s` and the coordinate distance of `x ∈ s` is `0`, then `(l, x)` is a terminal pair for `L` for some subfield `l` of `Ω` with `M ⊆ l ⊆ M^s ∩ L^h`, where `M = k(s ∖ {x})`. The field `l` is finitely generated over `k`, by Lemma 17.2.1. -/
@@ -242,5 +259,12 @@ theorem hasBoundedDerivations_of_corank_eq_zero [PerfectField k]
   by_contra hb
   obtain ⟨l, T, hlT⟩ := exists_isTerminalPair_of_not_hasBoundedDerivations hL hb
   exact hlT.corank_pos.ne' h0
+
+/-- **Corollary 17.2.4**, corank `0` gives thickness, in the big field `Ω = κ((t^ℝ))` over a perfect field `k` of characteristic `p`, with `Ω` algebraically closed: the valuation of a function field in `Ω` of corank `0` is thick for some finite `p`-basis (Definition 16.4.1). This is `hasBoundedDerivations_of_corank_eq_zero` with Proposition 17.1.7. -/
+theorem exists_isThickValuation_of_corank_eq_zero {p : ℕ} [Fact p.Prime] [CharP k p]
+    [PerfectField k] {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L)
+    (h0 : corank L = 0) : ∃ B : Finset L, IsThickValuation L p B :=
+  (hasBoundedDerivations_iff_exists_isThickValuation hL).1
+    (hasBoundedDerivations_of_corank_eq_zero hL h0)
 
 end Singularity.Monomialization
