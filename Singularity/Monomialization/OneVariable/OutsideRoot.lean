@@ -52,15 +52,21 @@ theorem eq_pow_mul_inv_of_secondCoord (hx : x ≠ 0) (hU : U ≠ 0)
       ζ₂ = (U ^ p - x) / (x * U ^ N) := by
   have hN : U ^ N ≠ 0 := pow_ne_zero _ hU
   have hp : U ^ p ≠ 0 := pow_ne_zero _ hU
+  have h1' : U ^ N * ζ₂ = U ^ p / x - 1 := by rw [hζ₂, mul_div_cancel₀ _ hN]
   have h1 : 1 + U ^ N * ζ₂ = U ^ p / x := by
-    rw [hζ₂, mul_div_cancel₀ _ hN]
+    rw [h1']
     ring
+  have hxx : x * (U ^ p / x) = U ^ p := mul_div_cancel₀ _ hx
   refine ⟨?_, ?_, ?_⟩
   · rw [h1, inv_div, mul_div, mul_div_cancel_left₀ _ hp]
-  · rw [h1, hζ₂, pow_add]
-    field_simp
-  · rw [hζ₂]
-    field_simp
+  · rw [h1, eq_div_iff (div_ne_zero hp hx), pow_add]
+    linear_combination (-U ^ p) * h1' + (-1 : K) * hxx
+  · rw [hζ₂, div_eq_div_iff hN (mul_ne_zero hx hN)]
+    linear_combination U ^ N * hxx
+
+/-- Example 16.5.4 of Volume 10: `ψ(U) = U^p - x = x(ζ - 1)` for `ζ = U^p / x`. -/
+theorem pow_sub_eq_mul_sub_one (hx : x ≠ 0) : U ^ p - x = x * (U ^ p / x - 1) := by
+  rw [mul_sub, mul_div_cancel₀ _ hx, mul_one]
 
 end Chart
 
@@ -77,7 +83,8 @@ theorem pow_eq_mul_one_add_pow (hx : x = single 1 1)
 /-- An element `1 + g` with `|g| < 1` has absolute value `1`. -/
 theorem absVal_one_add_of_absVal_lt_one {g : HahnSeries ℝ κ} (hg : absVal g < 1) :
     absVal (1 + g) = 1 := by
-  rw [add_comm, (absVal (κ := κ)).map_add_eq_of_lt_right (by rwa [map_one]), map_one]
+  rw [add_comm, (absVal (κ := κ)).map_add_eq_of_lt_right (x := g) (y := 1) (by rwa [map_one]),
+    map_one]
 
 /-- An element `g` with `|g| = 1` is non-zero. -/
 theorem ne_zero_of_absVal_eq_one {g : HahnSeries ℝ κ} (hg : absVal g = 1) : g ≠ 0 := by
@@ -87,10 +94,11 @@ theorem ne_zero_of_absVal_eq_one {g : HahnSeries ℝ κ} (hg : absVal g = 1) : g
 /-- Example 16.5.4 of Volume 10: `|U|^p = |x|`. -/
 theorem absVal_pow_eq_absVal (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻¹) 1 * (1 + f))
     (hf : 0 < f.order) : absVal U ^ p = absVal x := by
-  rw [← map_pow, pow_eq_mul_one_add_pow hx hU, map_mul,
-    absVal_one_add_of_absVal_lt_one (by
-      rw [map_pow]
-      exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero), mul_one]
+  have hfp : absVal (f ^ p) < 1 := by
+    rw [map_pow]
+    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
+  rw [← map_pow, pow_eq_mul_one_add_pow hx hU, map_mul, absVal_one_add_of_absVal_lt_one hfp,
+    mul_one]
 
 /-- Example 16.5.4 of Volume 10, the unit monomial: `ζ = U^p / x = 1 + f^p`. -/
 theorem div_eq_one_add_pow (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻¹) 1 * (1 + f)) :
@@ -108,10 +116,6 @@ theorem residue_div_eq_one (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻�
     exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   rw [div_eq_one_add_pow hx hU, residue_add, residue_eq_zero_of_absVal_lt_one hfp, add_zero]
   simp [residue, HahnSeries.coeff_one]
-
-/-- Example 16.5.4 of Volume 10: `ψ(U) = U^p - x = x(ζ - 1)`. -/
-theorem pow_sub_eq_mul_sub_one (hx : x ≠ 0) : U ^ p - x = x * (U ^ p / x - 1) := by
-  rw [mul_sub, mul_div_cancel₀ _ hx, mul_one]
 
 /-- Example 16.5.4 of Volume 10: `|ζ - 1| = |f|^p`. -/
 theorem absVal_div_sub_one_eq_pow (hx : x = single 1 1)
@@ -143,7 +147,8 @@ theorem secondCoord_eq (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻¹) 1
     rw [single_mul_single, mul_one, nsmul_eq_mul, Nat.cast_mul,
       show (p : ℝ) * m + p * -m = 0 by ring, single_zero_one]
   have hUN : U ^ (p ^ 2 * m) = single (((p * m : ℕ) : ℝ)) 1 * (1 + f ^ p) ^ (p * m) := by
-    rw [show p ^ 2 * m = p * (p * m) by ring, pow_mul, pow_eq_mul_one_add_pow hx hU, mul_pow,
+    rw [show p ^ 2 * m = p * (p * m) by ring, pow_mul U p (p * m), pow_eq_mul_one_add_pow hx hU,
+    mul_pow,
       hx, single_pow, one_pow, nsmul_eq_mul, mul_one]
   rw [div_eq_one_add_pow hx hU, add_sub_cancel_left, hUN, mul_pow, single_pow, one_pow,
     div_eq_div_iff (mul_ne_zero (single_ne_zero one_ne_zero) hg) hg]
@@ -159,11 +164,11 @@ theorem absVal_secondCoord (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻�
   have hf0 : f ≠ 0 := by
     rintro rfl
     simp at hf
+  have hfp : absVal (f ^ p) < 1 := by
+    rw [map_pow]
+    exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero
   rw [secondCoord_eq hx hU hf, map_div₀, map_pow, map_pow, absVal_mul_single_neg m hf0 hm,
-    absVal_one_add_of_absVal_lt_one (by
-      rw [map_pow]
-      exact pow_lt_one₀ (zero_le _) (absVal_lt_one_of_order_pos hf) hp.out.ne_zero),
-    one_pow, one_pow, div_one]
+    absVal_one_add_of_absVal_lt_one hfp, one_pow, one_pow, div_one]
 
 /-- Example 16.5.4 of Volume 10: the residue of `ζ_2 = (ζ - 1) / U^{p^2 m}` is `f_m^p`. -/
 theorem residue_secondCoord (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻¹) 1 * (1 + f))
@@ -181,8 +186,9 @@ theorem residue_secondCoord (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻
   have h1 := absVal_one_add_of_absVal_lt_one hfp
   have hh := absVal_mul_single_neg m hf0 hm
   have h1r : residue (1 : HahnSeries ℝ κ) = 1 := by simp [residue, HahnSeries.coeff_one]
-  rw [secondCoord_eq hx hU hf, residue_div (by rw [map_pow, hh, one_pow])
-      (by rw [map_pow, h1, one_pow]), residue_pow hh.le, residue_pow h1.le, residue_add,
+  have ha : absVal ((f * single (-(m : ℝ)) (1 : κ)) ^ p) ≤ 1 := by rw [map_pow, hh, one_pow]
+  have hs : absVal ((1 + f ^ p) ^ (p * m)) = 1 := by rw [map_pow, h1, one_pow]
+  rw [secondCoord_eq hx hU hf, residue_div ha hs, residue_pow hh.le, residue_pow h1.le, residue_add,
     residue_eq_zero_of_absVal_lt_one hfp, add_zero, h1r, one_pow, div_one,
     residue_mul_single_neg m hm]
 
@@ -194,7 +200,7 @@ theorem absVal_div_sub_one (hx : x = single 1 1) (hU : U = single ((p : ℝ)⁻�
     rintro h
     have := absVal_pow_eq_absVal hx hU (by rw [hm]; exact_mod_cast hm0)
     rw [h, map_zero, zero_pow hp.out.ne_zero, hx] at this
-    exact single_ne_zero (one_ne_zero (α := κ)) ((map_eq_zero _).1 this.symm)
+    exact single_ne_zero one_ne_zero ((map_eq_zero absVal).1 this.symm)
   rw [← map_pow, ← div_mul_cancel₀ (U ^ p / x - 1) (pow_ne_zero (p ^ 2 * m) hU0), map_mul,
     absVal_secondCoord hx hU m hm hm0, one_mul]
 
