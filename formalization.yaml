@@ -67584,6 +67584,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook: a limit of a sequence of transcendental type in any extension is transcendental over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_valuation_aeval_eq_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook, the values at a limit: for a limit x of a sequence of transcendental type in any extension, w(q(x)) = w(q(a rho)) for rho large. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_aeval_le_iff_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook, two limits of a sequence of transcendental type, in two extensions, order the values of polynomials in the same way. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.comap_eq_of_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook, each K-algebra map K(T) to L with T sent to a limit x pulls the valuation ring of L back to any valuation ring of K(T) extending O_v with T a limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_algHom_ratFunc_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook, the isomorphism of valued fields: T to x is a K-algebra map of K(T) onto K(x) that pulls the valuation ring of L back to that of K(T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.eq_of_isPseudoLimit_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(c) of the handbook, the uniqueness: at most one valuation ring of K(T) extends O_v and has T as a limit of the sequence. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoLimit_root
       kind: theorem
       status: proved
