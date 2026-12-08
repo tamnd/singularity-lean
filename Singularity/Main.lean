@@ -188,6 +188,7 @@ import Singularity.Monomialization.Thick
 import Singularity.Monomialization.Statements
 import Singularity.Monomialization.Main
 import Singularity.Flows.GaussNorm
+import Singularity.Flows.Tschirnhausen
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
 import Singularity.Flows.Twist
