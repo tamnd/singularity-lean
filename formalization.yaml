@@ -751,10 +751,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: over a perfect field k of characteristic p, the ring k K^p is the field K^p.'
+    - name: Singularity.Monomialization.finrank_pthPowers_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: for a finite p-basis B of L over a perfect field, [L : L^p] = p^|B|.'
     - name: Singularity.Monomialization.span_pMonomial_completion
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, a step of the proof: the p-monomials of a finite p-basis of L span the completion over its p-th powers.'
+    - name: Singularity.Monomialization.linearIndependent_completion_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook, the proof that (i) implies (iii), for any finite family of nonzero elements with a thickness inequality: they are linearly independent over the p-th powers of the completion.'
     - name: Singularity.Monomialization.IsThicknessConstant.linearIndependent_completion
       kind: theorem
       status: proved
@@ -779,6 +787,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.4.2 of the handbook: the six forms of thickness are equivalent, for a finite p-basis over a perfect field and a nontrivial absolute value.'
+    - name: Singularity.Monomialization.residue_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.4 of the handbook: the residue of 1 is 1.'
+    - name: Singularity.Monomialization.residue_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 16.4 of the handbook: the residue of a finite product of elements of absolute value at most 1 is the product of the residues.'
+    - name: Singularity.Monomialization.absVal_le_one_and_residue_sum_pow_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: a sum of terms e_j^p times products of powers of elements of absolute value at most 1 has absolute value at most 1, and its residue is computed termwise.'
+    - name: Singularity.Monomialization.le_mul_of_lt_of_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: for a valuation whose values are the powers of v(pi), an element of smaller value than y has value at most v(pi) v(y).'
+    - name: Singularity.Monomialization.eq_of_pow_mul_zpow_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: for 0 < q < 1, the numbers q^i (q^m)^p with 0 <= i < p determine i.'
+    - name: Singularity.Monomialization.exists_lift_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: every element of the residue field is the residue of an element of L of absolute value at most 1.'
+    - name: Singularity.Monomialization.residueTrdeg_eq_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: the residue transcendence degree is the transcendence degree of the residue field.'
+    - name: Singularity.Monomialization.exists_isPBasis_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook, Step 1: the residue field has a finite p-basis with at most s elements, and with exactly s elements when it is finitely generated.'
+    - name: Singularity.Monomialization.one_le_toNat_ratRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: a subfield with an element of absolute value strictly between 0 and 1 has rational rank at least 1.'
+    - name: Singularity.Monomialization.residueMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: the products pi^i times the product of the lifts l(y)^beta(y), for 0 <= i < p and beta with values below p, which play the part of the basis of kappa((pi)) over kappa^p((pi^p)).'
+    - name: Singularity.Monomialization.exists_absVal_sum_pow_mul_prod_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook, the residue step: for T p-independent in the residue field, a sum of a_beta^p times monomials in the lifts has absolute value |d|^p for a largest coefficient d.'
+    - name: Singularity.Monomialization.le_absVal_sum_residueMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: for a discrete absolute value and T p-independent, the absolute value of a sum of c_j^p times the products is at least that of each term.'
+    - name: Singularity.Monomialization.residueMonomial_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: the products are not 0 when T is p-independent.'
+    - name: Singularity.Monomialization.linearIndependent_residueMonomial_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook, the lower bound: for T p-independent, the products are linearly independent over the p-th powers of the completion.'
+    - name: Singularity.Monomialization.span_residueMonomial_completion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook, the upper bound: for T a p-basis of the residue field, the products span the completion over its p-th powers.'
+    - name: Singularity.Monomialization.isThickValuation_iff_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.4.3 of the handbook: for L finitely generated over a perfect field with a discrete absolute value, L is thick exactly when s + 1 = r.'
     - name: Singularity.artinSchreierCorrection
       kind: definition
       status: proved
