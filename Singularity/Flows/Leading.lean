@@ -30,7 +30,9 @@ Corollary 18.4.2: an approximate flow of radius `Λ` is not the identity, by (F3
 * `Singularity.HasseSchmidtMap.leadingDerivation_ne_zero`: Proposition 18.4.1(a), the derivation is nonzero.
 * `Singularity.HasseSchmidtMap.radius_ne_top` and `Singularity.HasseSchmidtMap.leadingDerivation_le`: Proposition 18.4.1(b).
 * `Singularity.HasseSchmidtMap.IsIterative.leadingIndex_eq_pow`: Proposition 18.4.1(c).
-* `Singularity.exists_boundedDerivation_of_approxFlow`: Corollary 18.4.2.
+* `Singularity.IsApproximateFlow.leadingDerivation_spec`: Corollary 18.4.2, stated with the leading index `m₀` and the leading derivation `θ_{m₀}`.
+* `Singularity.IsApproximateFlow.leadingDerivation_lt`: the bound `|θ_{m₀} g| Λ^{m₀} < |g|` of Corollary 18.4.2.
+* `Singularity.exists_boundedDerivation_of_approxFlow`: Corollary 18.4.2 with the index under an existential.
 -/
 
 open NNReal
@@ -134,7 +136,28 @@ theorem IsApproximateFlow.exists_coeff_ne_zero (h : IsApproximateFlow v θ Λ) :
   have hz : PowerSeries.coeff m (θ g) = 0 := DFunLike.congr_fun h0 g
   rwa [hz, v.map_zero, zero_mul, le_zero_iff, v.zero_iff] at hle
 
-/-- Corollary 18.4.2: the leading coefficient `D = θ_{m₀}` of an approximate flow of radius `Λ` is a nonzero derivation of `K` with `|D g| Λ^{m₀} < |g|` for all `g ≠ 0`, and `m₀` is a power of `p` if the flow is iterative. -/
+/-- Corollary 18.4.2, the bound: for an approximate flow of radius `Λ` with leading index `m₀` and leading coefficient `D = θ_{m₀}`, `|D g| Λ^{m₀} < |g|` for all `g ≠ 0`. This is (F1) at `m = m₀`. -/
+theorem IsApproximateFlow.leadingDerivation_lt (h : IsApproximateFlow v θ Λ) {g : K} (hg : g ≠ 0) :
+    v (h.toHasseSchmidtMap.leadingDerivation h.exists_coeff_ne_zero g) *
+        Λ ^ h.toHasseSchmidtMap.leadingIndex h.exists_coeff_ne_zero < v g :=
+  h.lt g hg _ (h.toHasseSchmidtMap.leadingIndex_pos _)
+
+/-- Corollary 18.4.2 with the leading index named. Let `θ` be an approximate flow of radius `Λ` on `K`, and let `m₀` be its leading index. Then `D = θ_{m₀}` is a nonzero derivation of `K` with `|D g| Λ^{m₀} < |g|` for all `g ≠ 0`, and if `θ` is iterative, `m₀` is a power of `p`. -/
+theorem IsApproximateFlow.leadingDerivation_spec (p : ℕ) [Fact p.Prime] [CharP K p]
+    (h : IsApproximateFlow v θ Λ) :
+    0 < h.toHasseSchmidtMap.leadingIndex h.exists_coeff_ne_zero ∧
+      h.toHasseSchmidtMap.leadingDerivation h.exists_coeff_ne_zero ≠ 0 ∧
+      (∀ g : K, h.toHasseSchmidtMap.leadingDerivation h.exists_coeff_ne_zero g =
+        PowerSeries.coeff (h.toHasseSchmidtMap.leadingIndex h.exists_coeff_ne_zero) (θ g)) ∧
+      (∀ g : K, g ≠ 0 → v (h.toHasseSchmidtMap.leadingDerivation h.exists_coeff_ne_zero g) *
+        Λ ^ h.toHasseSchmidtMap.leadingIndex h.exists_coeff_ne_zero < v g) ∧
+      (h.toHasseSchmidtMap.IsIterative →
+        ∃ e : ℕ, h.toHasseSchmidtMap.leadingIndex h.exists_coeff_ne_zero = p ^ e) :=
+  ⟨h.toHasseSchmidtMap.leadingIndex_pos _, h.toHasseSchmidtMap.leadingDerivation_ne_zero _,
+    fun _ => rfl, fun _ hg => h.leadingDerivation_lt hg,
+    fun hit => hit.leadingIndex_eq_pow _ _ p⟩
+
+/-- Corollary 18.4.2: the leading coefficient `D = θ_{m₀}` of an approximate flow of radius `Λ` is a nonzero derivation of `K` with `|D g| Λ^{m₀} < |g|` for all `g ≠ 0`, and `m₀` is a power of `p` if the flow is iterative. The form with the leading index named is `Singularity.IsApproximateFlow.leadingDerivation_spec`. -/
 theorem exists_boundedDerivation_of_approxFlow (p : ℕ) [Fact p.Prime] [CharP K p]
     (h : IsApproximateFlow v θ Λ) :
     ∃ (m₀ : ℕ) (D : Derivation ℤ K K), 0 < m₀ ∧ D ≠ 0 ∧
