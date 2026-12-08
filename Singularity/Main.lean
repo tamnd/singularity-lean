@@ -121,6 +121,7 @@ import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
 import Singularity.Reduction.LinkCentre
+import Singularity.Reduction.SncMonomial
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
