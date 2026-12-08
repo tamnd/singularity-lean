@@ -10,7 +10,7 @@ import Singularity.Scheme.SmoothRegular
 /-!
 # A regular compactification
 
-This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2(b), the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, is a cited input.
+This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2, smooth proper models and the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, is a cited input.
 
 Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem gives an open immersion `ι : U ⟶ Ū` with `Ū` proper over `k`. The scheme-theoretic image `Z` of `ι` is the closure of `U` with its reduced structure, and `U` is a dense open subscheme of `Z` (`Scheme.Hom.toImage`). So `Z` is a variety, proper over `k`, of the dimension of `U` (`topologicalKrullDim_le_of_dense`), and the complement `E` of `U` is closed, nowhere dense and contains the singular locus of `Z`. Conclusion (1) of Theorem 22.1.1 gives a strong resolution `σ : W ⟶ Z` of the pair `(Z, E)`. It is an isomorphism over `U`, the preimage of `U` is dense, and the preimage of `E` is an snc divisor.
 
@@ -24,10 +24,13 @@ Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem 
 * `topologicalKrullDim_le_of_dense`: a reduced Noetherian scheme locally of finite type over a field has the dimension of each dense open subset.
 * `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`: Corollary 25.1.1.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b).
+* `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`: Corollary 25.1.2(a), with a proper model.
 
 ## The choices
 
 The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` are a named hypothesis, and `k` may be any field.
+
+Corollary 25.1.2(a) asks for a projective model of a function field. Mathlib has no projective morphisms, so the model is proper over `k`, as in `Statements/Fundamental.lean`, and the proof compactifies the regular locus of an affine model by Corollary 25.1.1 in place of taking a closure in a projective space.
 
 ## References
 
@@ -198,5 +201,129 @@ theorem smoothCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Typ
   obtain ⟨W, g, j, hj, hjg, hg, -, hd, hD, hsm⟩ := regularCompactification_of_statements k h hin hN
     U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
   exact ⟨W, g, j, hj, hjg, hg, hsm ‹_›, hd, hD⟩
+
+/-- A function field `K/k` has an affine model: if `K = k(a_1, ..., a_m)`, then `k[a_1, ..., a_m]` is finitely generated over `k` with fraction field `K`. -/
+theorem IsFunctionField.exists_isAffineModel {k K : Type*} [Field k] [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) : ∃ A : Subalgebra k K, IsAffineModel A := by
+  obtain ⟨s, hs⟩ := hK
+  refine ⟨Algebra.adjoin k s, Subalgebra.fg_adjoin_finset s, IsFractionRing.of_field _ K fun z => ?_⟩
+  have hz : z ∈ IntermediateField.adjoin k (s : Set K) := hs ▸ IntermediateField.mem_top
+  obtain ⟨x, hx, y, hy, rfl⟩ := IntermediateField.mem_adjoin_iff_div.mp hz
+  exact ⟨⟨x, hx⟩, ⟨y, hy⟩, rfl⟩
+
+section FunctionField
+
+variable {k : Type u} [Field k]
+
+/-- Let `j : X ⟶ Y` be an open immersion of integral schemes over `k`. Then `j` identifies the function fields: `K(Y) ≅ K(X)` as `k`-algebras. The open immersion maps the generic point of `X` to the generic point of `Y`, and its map on that stalk is an isomorphism. -/
+theorem nonempty_functionField_algEquiv {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+    (j : X ⟶ Y) [IsOpenImmersion j] (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    (h : j ≫ g = f) :
+    letI := functionFieldAlgebra f
+    letI := functionFieldAlgebra g
+    Nonempty (Y.functionField ≃ₐ[k] X.functionField) := by
+  let _ := functionFieldAlgebra f
+  let _ := functionFieldAlgebra g
+  have hY : Inseparable (genericPoint Y) (j (genericPoint X)) :=
+    .of_eq (genericPoint_eq_of_isOpenImmersion j).symm
+  let e : Y.functionField ≅ X.functionField :=
+    Y.presheaf.stalkCongr hY ≪≫ asIso (j.stalkMap (genericPoint X))
+  refine ⟨AlgEquiv.ofRingEquiv (f := e.commRingCatIsoToRingEquiv) fun a => ?_⟩
+  subst h
+  have key : Y.presheaf.germ ⊤ (genericPoint Y) trivial ≫ e.hom =
+      j.app ⊤ ≫ X.presheaf.germ (j ⁻¹ᵁ ⊤) (genericPoint X) trivial :=
+    (Y.presheaf.germ_stalkSpecializes_assoc (U := ⊤) (y := genericPoint Y) trivial hY.ge
+      _).trans (j.germ_stalkMap ⊤ (genericPoint X) trivial)
+  exact congr(($key).hom (((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom a))
+
+/-- Let `A ⊆ K` be a `k`-subalgebra with fraction field `K`. Then the function field of `Spec A`, a `k`-algebra through `Spec A ⟶ Spec k`, is `K`. -/
+theorem nonempty_functionField_Spec_algEquiv {K : Type u} [Field K] [Algebra k K]
+    (A : Subalgebra k K) [IsFractionRing A K] :
+    letI := functionFieldAlgebra (Spec.map (CommRingCat.ofHom (algebraMap k A)))
+    Nonempty ((Spec (.of A)).functionField ≃ₐ[k] K) := by
+  let _ := functionFieldAlgebra (Spec.map (CommRingCat.ofHom (algebraMap k A)))
+  have : IsDomain (CommRingCat.of A) := inferInstanceAs (IsDomain A)
+  let _ : Algebra A (Spec (.of A)).functionField := instAlgebraCarrierFunctionFieldSpec (.of A)
+  have : IsFractionRing A (Spec (.of A)).functionField :=
+    functionField_isFractionRing_of_affine (.of A)
+  have : IsScalarTower k A (Spec (.of A)).functionField := by
+    refine IsScalarTower.of_algebraMap_eq fun a => ?_
+    have h₁ : algebraMap k (Spec (.of A)).functionField a =
+        (Spec (.of A)).presheaf.germ ⊤ _ trivial (((Scheme.ΓSpecIso (.of k)).inv ≫
+          (Spec.map (CommRingCat.ofHom (algebraMap k A))).appTop) a) := rfl
+    have h₂ : ∀ b : A, algebraMap A (Spec (.of A)).functionField b =
+        (Spec (.of A)).presheaf.germ ⊤ _ trivial ((Scheme.ΓSpecIso (.of A)).inv b) := fun _ => rfl
+    rw [h₁, h₂, ← Scheme.ΓSpecIso_inv_naturality]
+    rfl
+  exact ⟨(IsLocalization.algEquiv (nonZeroDivisors A) (Spec (.of A)).functionField
+    K).restrictScalars k⟩
+
+end FunctionField
+
+/-- Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over `k` and Nagata's theorem, in a form over any field. Let `K/k` be a function field with `trdeg_k K ≤ n`. Then there is an integral regular scheme `W` proper over `k` with function field `K`, and `W` is smooth over `k` if `k` is perfect.
+
+The book takes an affine model `X_0 = Spec A` of `K`, its closure `X` in a projective space, and a strong resolution of `X`. Here the regular locus `U` of `Spec A` is a regular open subscheme with function field `K`, of dimension at most `trdeg_k K`, and Corollary 25.1.1 (`regularCompactification`) gives a dense open immersion `U ⟶ W` with `W` regular and proper over `k`. The scheme `W` is regular, so reduced, and irreducible as the closure of the image of `U`, so it is integral, and the open immersions `U ⟶ W` and `U ⟶ Spec A` identify the function fields of `W`, `U` and `Spec A` with `K`. -/
+theorem ResolutionConclusionsOver.regularProperModel {n : ℕ} {k : Type u} [Field k]
+    (h : ResolutionConclusionsOver n k) (hN : NagataCompactification.{u}) {K : Type u} [Field K]
+    [Algebra k K] (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), IsProper g ∧
+      IsRegularScheme W ∧ (PerfectField k → Smooth g) ∧
+        letI := functionFieldAlgebra g
+        Nonempty (W.functionField ≃ₐ[k] K) := by
+  obtain ⟨A, hfg, hfr⟩ := hK.exists_isAffineModel
+  have hft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).mp hfg
+  let f : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
+  have : IsVariety (Spec (.of A)) f :=
+    ⟨inferInstance, HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr hft),
+      inferInstance, inferInstance⟩
+  have : LocallyOfFiniteType f := IsVariety.finiteType
+  have := Reduction.isNoetherian_of_isVariety f
+  have hX : topologicalKrullDim (Spec (.of A)) ≤ n := by
+    rw [show topologicalKrullDim (Spec (.of A)) = ringKrullDim A from
+      PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A, ringKrullDim_eq_toENat_trdeg k A,
+      ← trdeg_eq_of_isFractionRing k A K]
+    exact WithBot.coe_le_coe.mpr (Cardinal.toENat_le_natCast.mpr htr)
+  -- The regular locus `U` of `Spec A`, a nonempty regular open subscheme.
+  let U : (Spec (.of A)).Opens := ⟨regularLocus _, regularLocus_isOpen_of_field _ f⟩
+  have : Nonempty U := by
+    have hd := interior_compl_regularLocus_of_isReduced (Spec (.of A))
+    rw [interior_eq_empty_iff_dense_compl, compl_compl] at hd
+    obtain ⟨x, hx⟩ := hd.nonempty
+    exact ⟨⟨x, hx⟩⟩
+  have hU : IsRegularScheme U := fun x => by
+    have : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk (U.ι x)) := x.2
+    exact IsRegularLocalRing.of_ringEquiv (asIso (U.ι.stalkMap x)).commRingCatIsoToRingEquiv
+  have hdimU : topologicalKrullDim U ≤ n :=
+    U.ι.isEmbedding.isInducing.topologicalKrullDim_le.trans hX
+  -- Corollary 25.1.1 for `U`.
+  obtain ⟨W, g, j, _, hjg, hg, hW, hd, -, hsm⟩ := h.regularCompactification hN U (U.ι ≫ f) hU hdimU
+  have : IsIntegral W := by
+    have := isReduced_of_isRegularScheme hW
+    have : IrreducibleSpace W := by
+      rw [irreducibleSpace_def, Set.top_eq_univ, ← hd.closure_eq, ← Set.image_univ]
+      exact ((IrreducibleSpace.isIrreducible_univ U).image j j.continuous.continuousOn).closure
+    exact isIntegral_of_irreducibleSpace_of_isReduced W
+  -- The function fields of `W`, `U` and `Spec A`.
+  let _ := functionFieldAlgebra f
+  let _ := functionFieldAlgebra g
+  let _ := functionFieldAlgebra (U.ι ≫ f)
+  obtain ⟨e₁⟩ := nonempty_functionField_algEquiv j (U.ι ≫ f) g hjg
+  obtain ⟨e₂⟩ := nonempty_functionField_algEquiv U.ι (U.ι ≫ f) f rfl
+  obtain ⟨e₃⟩ := nonempty_functionField_Spec_algEquiv A
+  exact ⟨W, g, inferInstance, hg, hW, hsm, ⟨e₁.trans (e₂.symm.trans e₃)⟩⟩
+
+/-- Corollary 25.1.2(a), smooth models of function fields over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every function field `K/k` with `trdeg_k K ≤ n` has a smooth proper model: an integral scheme `W`, smooth and proper over `k`, with function field `K`.
+
+The book asks for a projective model. Mathlib has no projective morphisms, so `W` is proper over `k`, as in `Statements/Fundamental.lean`; the proof of the book gives a projective model from the closure of an affine model in a projective space, and this proof uses Nagata's theorem (`hN`, Appendix A.2.7) in its place. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, Steps 1 to 5 of the proof of Theorem 12.3.1 over `k` (`hin`) are a named hypothesis, and `k` may be any perfect field. -/
+theorem smoothProperModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputsOver p n k)
+    (hN : NagataCompactification.{u}) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProper g ∧
+      letI := functionFieldAlgebra g
+      Nonempty (W.functionField ≃ₐ[k] K) := by
+  obtain ⟨W, g, hi, hg, -, hsm, he⟩ :=
+    (resolution_of_statements k h hin).regularProperModel hN hK htr
+  exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
 
 end Singularity

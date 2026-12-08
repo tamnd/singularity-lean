@@ -56682,6 +56682,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypotheses as Corollary 25.1.1.'
+    - name: Singularity.IsFunctionField.exists_isAffineModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Step (a) of the proof of Corollary 25.1.2: a function field K = k(a_1, ..., a_m) has the affine model k[a_1, ..., a_m].'
+    - name: Singularity.nonempty_functionField_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. An open immersion of integral schemes over k identifies their function fields as k-algebras.'
+    - name: Singularity.nonempty_functionField_Spec_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. For a k-subalgebra A of K with fraction field K, the function field of Spec A is K as a k-algebra.'
+    - name: Singularity.ResolutionConclusionsOver.regularProperModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over any field k and Nagata''s theorem: a function field K/k with trdeg <= n has an integral regular model W proper over k, smooth over k if k is perfect.'
+    - name: Singularity.smoothProperModel_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem (Appendix A.2.7) replaces the projective closure. Steps 1 to 5 of the proof of Theorem 12.3.1 over k are a named hypothesis.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved
