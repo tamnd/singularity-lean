@@ -76,7 +76,7 @@ private theorem coeff_mul_le {F F' : R⟦X⟧} {c c' : ℝ≥0} (hF : ∀ n, w (
     w (coeff n (F * F')) * Λ ^ n ≤ c * c' := by
   rw [coeff_mul]
   refine map_sum_mul_le w fun q hq => ?_
-  rw [map_mul, ← Finset.HasAntidiagonal.mem_antidiagonal.1 hq, pow_add, mul_mul_mul_comm]
+  rw [map_mul, ← Finset.mem_antidiagonal.1 hq, pow_add, mul_mul_mul_comm]
   exact mul_le_mul (hF _) (hF' _) zero_le zero_le
 
 /-- If moreover the bounds are strict for `n ≥ 1` and `c, c' > 0`, then `|(F F')_n| Λ^n < c c'` for `n ≥ 1`. -/
@@ -86,7 +86,7 @@ private theorem coeff_mul_lt {F F' : R⟦X⟧} {c c' : ℝ≥0} (hc : 0 < c) (hc
     {n : ℕ} (hn : 0 < n) : w (coeff n (F * F')) * Λ ^ n < c * c' := by
   rw [coeff_mul]
   refine map_sum_mul_lt w (mul_pos hc hc') fun q hq => ?_
-  have hq' := Finset.HasAntidiagonal.mem_antidiagonal.1 hq
+  have hq' := Finset.mem_antidiagonal.1 hq
   rw [map_mul, ← hq', pow_add, mul_mul_mul_comm]
   rcases Nat.eq_zero_or_pos q.1 with h1 | h1
   · exact (mul_le_mul_of_nonneg_right (hF _) zero_le).trans_lt
@@ -180,7 +180,7 @@ private theorem mvCoeff_mul_le {σ : Type*} {F F' : MvPowerSeries σ R} {c c' : 
   classical
   rw [MvPowerSeries.coeff_mul]
   refine map_sum_mul_le w fun q hq => ?_
-  rw [map_mul, ← Finset.HasAntidiagonal.mem_antidiagonal.1 hq, map_add, pow_add, mul_mul_mul_comm]
+  rw [map_mul, ← Finset.mem_antidiagonal.1 hq, map_add, pow_add, mul_mul_mul_comm]
   exact mul_le_mul (hF _) (hF' _) zero_le zero_le
 
 /-- If `|F_n| Λ^{|n|} ≤ c` for all exponents `n`, then `|(F^j)_n| Λ^{|n|} ≤ c^j`. -/
