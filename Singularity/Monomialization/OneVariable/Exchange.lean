@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Chart.StandardEtale
 import Singularity.Monomialization.OneVariable.Inside
 
 /-!
@@ -27,14 +28,20 @@ Definition 16.6.2(b) to (d) of Volume 10 of the handbook. Let `S` be a chart of 
 * `exists_aeval_eq_div` and `exists_eval_add_mul_eq_div`: Definition 16.6.2(c), the polynomials `N` and `D` exist.
 * `aeval_exchangePoly` and `eval_eq_aeval_exchangePoly_div`: Definition 16.6.2(c), `Φ_i(z_i) = N(z, T)` and `ψ(U) = Φ_i(z_i) / D(z)`.
 * `exists_isExchangePoint`: Definition 16.6.2(d), an exchange point exists when the numerator is not constant.
+* `algebraicIndependent_normalizedVar` and `transcendental_coord_insideExchangedField`: the first check after Definition 16.6.2, `z_1, …, z_d, T` are algebraically independent over `k` and `z_i` is transcendental over `l'_i`.
+* `natDegree_exchangeNumerator_pos` and `exists_isExchangePoint_of_isExchangeDirection`: the second check, in an exchange direction the numerator `A - T^q B` is not constant, so an exchange point exists.
 
 ## Choices
 
 The coordinates are the `coord` of a `Chart`, indexed by `S.Idx`, and `F = k(z)` is `IntermediateField.adjoin k (Set.range S.coord)`. In `k[z, T]` the variable `T` is `none` and `z_j` is `some j`. The exchange point is taken among the zeros of the numerator `A - T^q B`, which the book uses to show that zeros exist.
 
+## Proof notes
+
+The book counts transcendence degrees: `trdeg F(U) = d + 1`, so `z_1, …, z_d, T` are algebraically independent. Here the independence of `z_1, …, z_d` is Lemma 13.3.3(a), `IsRegularLocalChart.algebraicIndependent_coord`, which uses (C4), and `T` is transcendental over `F` because `F(T) = F(U)` and `U` is transcendental over `F`. If `A - T^q B` were constant in `Y`, then `A(z) - t^q B(z)` would not depend on `z_i` for every `t`, so `ã` would lie in `k(z_j : j ≠ i)` and its log derivative `∂_i` would vanish, against the exchange direction.
+
 ## What is not proved
 
-The checks that need the transcendence degree: that `z_1, …, z_d, T` are algebraically independent, so `l'_i` has transcendence degree `d` and `z_i` is transcendental over `l'_i`, and that the numerator `A - T^q B` is not constant in an exchange direction, are not formalized; the second is the hypothesis of `exists_isExchangePoint`. The exchanged field when the chart needs an étale generator is part of the sixth claim after Statement 16.6.4 and is open in the book.
+That `l'_i` has transcendence degree `d` is not stated. The exchanged field when the chart needs an étale generator is part of the sixth claim after Statement 16.6.4 and is open in the book.
 -/
 
 open NNReal Polynomial
@@ -118,6 +125,23 @@ theorem aeval_exchangePoly (i : C.Idx) (N : MvPolynomial (Option C.Idx) k) :
   have h : ((Polynomial.aeval (C.coord i)).restrictScalars k).comp
       (MvPolynomial.aeval (exchangeVar C T i)) =
       MvPolynomial.aeval (fun o : Option C.Idx => o.elim T C.coord) := by
+    refine MvPolynomial.algHom_ext fun o => ?_
+    rcases o with _ | j
+    · simp [exchangeVar]
+    · by_cases h : j = i
+      · subst h
+        simp [exchangeVar]
+      · simp [exchangeVar, h]
+  exact DFunLike.congr_fun h N
+
+/-- Definition 16.6.2(c), the exchange polynomial at a point `w`: `Φ_i(w) = N(z_1, …, z_{i-1}, w, z_{i+1}, …, z_d, T)`. -/
+theorem aeval_exchangePoly_update (i : C.Idx) (N : MvPolynomial (Option C.Idx) k)
+    (w : HahnSeries ℝ κ) :
+    Polynomial.aeval w (exchangePoly C T i N) = MvPolynomial.aeval
+      (Function.update (fun o : Option C.Idx => o.elim T C.coord) (some i) w) N := by
+  have h : ((Polynomial.aeval w).restrictScalars k).comp
+      (MvPolynomial.aeval (exchangeVar C T i)) = MvPolynomial.aeval
+        (Function.update (fun o : Option C.Idx => o.elim T C.coord) (some i) w) := by
     refine MvPolynomial.algHom_ext fun o => ?_
     rcases o with _ | j
     · simp [exchangeVar]
@@ -216,5 +240,190 @@ theorem exists_isExchangePoint [IsAlgClosed (HahnSeries ℝ κ)] {i : C.Idx} {q 
   obtain ⟨w₀, hw₀, hmin⟩ := Finset.exists_min_image P.roots.toFinset
     (fun w => absVal (C.coord i - w)) hne
   exact ⟨w₀, Multiset.mem_toFinset.1 hw₀, fun w hw => hmin w (Multiset.mem_toFinset.2 hw)⟩
+
+/-- Definition 16.6.2(d): an element of `k(z)` is a rational function `A(z) / B(z)` with `A, B ∈ k[z]` and `B(z) ≠ 0`. -/
+theorem exists_eq_aeval_div {f : HahnSeries ℝ κ}
+    (hf : f ∈ IntermediateField.adjoin k (Set.range C.coord)) :
+    ∃ A B : MvPolynomial C.Idx k, MvPolynomial.aeval C.coord B ≠ 0 ∧
+      f = MvPolynomial.aeval C.coord A / MvPolynomial.aeval C.coord B := by
+  obtain ⟨r, s, h⟩ := (IntermediateField.mem_adjoin_range_iff k C.coord _).1 hf
+  by_cases hs : MvPolynomial.aeval C.coord s = 0
+  · exact ⟨0, 1, by simp, by rw [h, hs, div_zero, map_zero, zero_div]⟩
+  · exact ⟨r, s, hs, h⟩
+
+/-- Definition 16.6.2(b), the check: if `z_1, …, z_d, T` are algebraically independent over `k`, then `z_i` is transcendental over `l'_i = k(z_j : j ≠ i)(T)`. -/
+theorem transcendental_coord_insideExchangedField
+    (hind : AlgebraicIndependent k fun o : Option C.Idx => o.elim T C.coord) (i : C.Idx) :
+    Transcendental (insideExchangedField C T i) (C.coord i) := by
+  set x := fun o : Option C.Idx => o.elim T C.coord with hx
+  have himage : x '' {some i}ᶜ = insert T (C.coord '' {i}ᶜ) := by
+    ext w
+    constructor
+    · rintro ⟨_ | j, hj, rfl⟩
+      · exact Set.mem_insert _ _
+      · exact Set.mem_insert_of_mem _ ⟨j, fun h => hj (congrArg some h), rfl⟩
+    · rintro (rfl | ⟨j, hj, rfl⟩)
+      · exact ⟨none, by simp, rfl⟩
+      · exact ⟨some j, by simpa using hj, rfl⟩
+  have hon : AlgebraicIndepOn k x (insert (some i) {some i}ᶜ) :=
+    hind.comp _ Subtype.val_injective
+  have h := ((AlgebraicIndepOn.insert_iff
+    (by simp : some i ∉ ({some i}ᶜ : Set (Option C.Idx)))).1 hon).2
+  rw [himage] at h
+  exact IntermediateField.transcendental_adjoin_iff.2 h
+
+/-- Definition 16.6.2(d), the check: if `z_1, …, z_d, T` are algebraically independent over `k`, `q > 0` and `ã = A(z) / B(z)` does not lie in `k(z_j : j ≠ i)`, then the exchange numerator `A - T^q B` is not constant. If it were, then `A(z) - t^q B(z)` would not change when `z_i` is replaced by `0`, for every `t`, and `ã` would lie in `k(z_j : j ≠ i)`. -/
+theorem natDegree_exchangeNumerator_pos
+    (hind : AlgebraicIndependent k fun o : Option C.Idx => o.elim T C.coord) {i : C.Idx}
+    {q : ℕ} (hq : 0 < q) {A B : MvPolynomial C.Idx k} {f : HahnSeries ℝ κ}
+    (hf : f = MvPolynomial.aeval C.coord A / MvPolynomial.aeval C.coord B)
+    (hi : f ∉ IntermediateField.adjoin k (C.coord '' {i}ᶜ)) :
+    0 < (exchangeNumerator C T i q A B).natDegree := by
+  set N : MvPolynomial (Option C.Idx) k :=
+    MvPolynomial.rename some A - MvPolynomial.X none ^ q * MvPolynomial.rename some B with hNdef
+  set σ : MvPolynomial (Option C.Idx) k →ₐ[k] MvPolynomial (Option C.Idx) k :=
+    MvPolynomial.aeval (Function.update MvPolynomial.X (some i) 0) with hσdef
+  set z' := Function.update C.coord i 0 with hz'
+  -- evaluating after `σ` puts `z_i = 0`
+  have hσ : ∀ y : Option C.Idx → HahnSeries ℝ κ,
+      MvPolynomial.aeval y (σ N) = MvPolynomial.aeval (Function.update y (some i) 0) N := by
+    intro y
+    have h : (MvPolynomial.aeval y).comp σ =
+        MvPolynomial.aeval (Function.update y (some i) 0) := by
+      refine MvPolynomial.algHom_ext fun o => ?_
+      by_cases h : o = some i
+      · subst h
+        simp [σ]
+      · simp [σ, Function.update_of_ne h]
+    exact DFunLike.congr_fun h N
+  have hN : ∀ (t : HahnSeries ℝ κ) (g : C.Idx → HahnSeries ℝ κ),
+      MvPolynomial.aeval (fun o : Option C.Idx => o.elim t g) N =
+        MvPolynomial.aeval g A - t ^ q * MvPolynomial.aeval g B := by
+    intro t g
+    rw [hNdef, map_sub, map_mul, map_pow, MvPolynomial.aeval_X, MvPolynomial.aeval_rename,
+      MvPolynomial.aeval_rename]
+    rfl
+  have hupd : ∀ t : HahnSeries ℝ κ,
+      Function.update (fun o : Option C.Idx => o.elim t C.coord) (some i) 0 =
+        fun o => o.elim t z' := by
+    intro t
+    funext o
+    rcases o with _ | j
+    · simp
+    · simp [z', Function.update_apply]
+  -- `A(z') - t^q B(z')` with `z' = (z_1, …, 0, …, z_d)` lies in `k(z_j : j ≠ i)`
+  have hmem : ∀ P : MvPolynomial C.Idx k,
+      MvPolynomial.aeval z' P ∈ IntermediateField.adjoin k (C.coord '' {i}ᶜ) := by
+    intro P
+    induction P using MvPolynomial.induction_on with
+    | C a =>
+      rw [MvPolynomial.aeval_C]
+      exact IntermediateField.algebraMap_mem _ a
+    | add P R hP hR =>
+      rw [map_add]
+      exact add_mem hP hR
+    | mul_X P j hP =>
+      rw [map_mul, MvPolynomial.aeval_X]
+      refine mul_mem hP ?_
+      by_cases h : j = i
+      · rw [h, hz', Function.update_self]
+        exact zero_mem _
+      · rw [hz', Function.update_of_ne h]
+        exact IntermediateField.subset_adjoin _ _ ⟨j, h, rfl⟩
+  by_contra h
+  have h0 := Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_not_pos h)
+  -- the numerator is constant in `Y`, so `N = σ N` by the algebraic independence
+  have hNσ : N = σ N := by
+    refine (algebraicIndependent_iff_injective_aeval.1 hind) ?_
+    calc MvPolynomial.aeval (fun o : Option C.Idx => o.elim T C.coord) N
+        = Polynomial.aeval (C.coord i) (exchangeNumerator C T i q A B) :=
+          (aeval_exchangePoly i N).symm
+      _ = Polynomial.aeval 0 (exchangeNumerator C T i q A B) := by
+          rw [h0]
+          simp
+      _ = _ := aeval_exchangePoly_update i N 0
+      _ = _ := (hσ _).symm
+  have hAB : ∀ t : HahnSeries ℝ κ,
+      MvPolynomial.aeval C.coord A - t ^ q * MvPolynomial.aeval C.coord B =
+        MvPolynomial.aeval z' A - t ^ q * MvPolynomial.aeval z' B := by
+    intro t
+    rw [← hN, ← hN, ← hupd, ← hσ, ← hNσ]
+  have hA : MvPolynomial.aeval C.coord A = MvPolynomial.aeval z' A := by
+    simpa [zero_pow hq.ne'] using hAB 0
+  have hB : MvPolynomial.aeval C.coord B = MvPolynomial.aeval z' B := by
+    have h1 := hAB 1
+    rw [one_pow, one_mul, one_mul, hA] at h1
+    exact sub_right_injective h1
+  apply hi
+  rw [hf, hA, hB]
+  exact div_mem (hmem A) (hmem B)
+
+section Independence
+
+variable {F : IntermediateField k (HahnSeries ℝ κ)}
+
+/-- Definition 16.6.2(b), the check: if `S` is a regular local chart of `F`, `U` is transcendental over `F`, `c, b ∈ F` and `b ≠ 0`, then `z_1, …, z_d, T` are algebraically independent over `k`, for `T = (U - c) / b`. The book counts transcendence degrees: `F(U)` has transcendence degree `d + 1` and is generated by `z` and `T`. Here `z` is algebraically independent by Lemma 13.3.3(a), which uses the count (C4), and `T` is transcendental over `F ⊇ k[z]`, since `F(T) = F(U)`. -/
+theorem algebraicIndependent_normalizedVar (hC : IsRegularLocalChart F C)
+    (hU : Transcendental F U) (hc : c ∈ F) (hb : b ∈ F) (hb0 : b ≠ 0) :
+    AlgebraicIndependent k fun o : Option C.Idx => o.elim (normalizedVar U c b) C.coord := by
+  refine AlgebraicIndependent.option_iff.2
+    ⟨Monomialization.IsRegularLocalChart.algebraicIndependent_coord hC, ?_⟩
+  have hT : Transcendental F (normalizedVar U c b) := fun h => hU
+    (isAlgebraic_of_mem_adjoinOne h (by
+      rw [adjoinOne_normalizedVar hc hb hb0]
+      exact mem_adjoinOne_self))
+  have hle : Algebra.adjoin k (Set.range C.coord) ≤ F.toSubalgebra :=
+    Algebra.adjoin_le (Set.range_subset_iff.2 fun m => hC.coord_mem m)
+  exact Transcendental.of_tower_top_of_subalgebra_le hle hT
+
+/-- Definition 16.6.2(d), the check: the log-dual derivation `d_i` of a regular local chart of `F` kills the elements of `k(z_j : j ≠ i)`, since it kills the `z_j` with `j ≠ i`. -/
+theorem IsRegularLocalChart.logDual_eq_zero_of_mem_adjoin (hC : IsRegularLocalChart F C)
+    {i : C.Idx} {f : F}
+    (hf : (f : HahnSeries ℝ κ) ∈ IntermediateField.adjoin k (C.coord '' {i}ᶜ)) :
+    IsRegularLocalChart.logDual hC i f = 0 := by
+  have hle : IntermediateField.adjoin k (C.coord '' {i}ᶜ) ≤ F :=
+    IntermediateField.adjoin_le_iff.2 (by
+      rintro _ ⟨j, -, rfl⟩
+      exact hC.coord_mem j)
+  suffices h : ∀ x (hx : x ∈ IntermediateField.adjoin k (C.coord '' {i}ᶜ)),
+      IsRegularLocalChart.logDual hC i ⟨x, hle hx⟩ = 0 from h f hf
+  intro x hx
+  induction hx using IntermediateField.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨j, hj, rfl⟩ := hx
+    have hj' : j ≠ i := hj
+    have h := IsRegularLocalChart.logDual_coord hC j i
+    simp only [hj', ↓reduceIte] at h
+    exact h
+  | algebraMap a => exact (IsRegularLocalChart.logDual hC i).map_algebraMap a
+  | add x y hx hy hx' hy' =>
+    have e : (⟨x + y, hle (add_mem hx hy)⟩ : F) = ⟨x, hle hx⟩ + ⟨y, hle hy⟩ := rfl
+    rw [e, map_add, hx', hy', add_zero]
+  | inv x hx hx' =>
+    have e : (⟨x⁻¹, hle (inv_mem hx)⟩ : F) = (⟨x, hle hx⟩ : F)⁻¹ := rfl
+    rw [e, Derivation.leibniz_inv, hx', smul_zero]
+  | mul x y hx hy hx' hy' =>
+    have e : (⟨x * y, hle (mul_mem hx hy)⟩ : F) = ⟨x, hle hx⟩ * ⟨y, hle hy⟩ := rfl
+    rw [e, Derivation.leibniz, hx', hy', smul_zero, smul_zero, add_zero]
+
+/-- Definition 16.6.2(d), the check: in an exchange direction `i` of `f ∈ F`, `d_i(f) ≠ 0`, so `f ∉ k(z_j : j ≠ i)`. -/
+theorem IsExchangeDirection.notMem_adjoin {hC : IsRegularLocalChart F C} {f : F} {i : C.Idx}
+    (hi : IsExchangeDirection hC f i) :
+    (f : HahnSeries ℝ κ) ∉ IntermediateField.adjoin k (C.coord '' {i}ᶜ) := fun h => by
+  have h1 := hi.1
+  rw [IsRegularLocalChart.logDual_eq_zero_of_mem_adjoin hC h] at h1
+  simp at h1
+
+/-- Definition 16.6.2(d): if `S` is a regular local chart of `F`, `U` is transcendental over `F`, `i` is an exchange direction of `ã = A(z) / B(z)`, `q > 0` and `Ω` is algebraically closed, then an exchange point exists. The exchange numerator is not constant by `natDegree_exchangeNumerator_pos` and `algebraicIndependent_normalizedVar`. The book takes `ã` the normalized approximant and `q = p^j` with `j ≥ 1`. -/
+theorem exists_isExchangePoint_of_isExchangeDirection [IsAlgClosed (HahnSeries ℝ κ)]
+    (hC : IsRegularLocalChart F C) (hU : Transcendental F U) (hc : c ∈ F) (hb : b ∈ F)
+    (hb0 : b ≠ 0) {f : F} {i : C.Idx} (hi : IsExchangeDirection hC f i) {q : ℕ} (hq : 0 < q)
+    {A B : MvPolynomial C.Idx k}
+    (hf : (f : HahnSeries ℝ κ) = MvPolynomial.aeval C.coord A / MvPolynomial.aeval C.coord B) :
+    ∃ w₀, IsExchangePoint C (normalizedVar U c b) i q A B w₀ :=
+  exists_isExchangePoint (natDegree_exchangeNumerator_pos
+    (algebraicIndependent_normalizedVar hC hU hc hb hb0) hq hf hi.notMem_adjoin)
+
+end Independence
 
 end Singularity.Monomialization
