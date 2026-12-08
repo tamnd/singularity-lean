@@ -116,6 +116,7 @@ import Singularity.Algebra.PBasisRing
 import Singularity.Algebra.FrobeniusPushforward
 import Singularity.Algebra.RegularPBasis
 import Singularity.Algebra.RelativeFrobenius
+import Singularity.Algebra.GradedMonoidAlgebra
 import Singularity.Algebra.PBasisSeparable
 import Singularity.Algebra.SeparatingBasis
 import Singularity.Algebra.RegularSequence
