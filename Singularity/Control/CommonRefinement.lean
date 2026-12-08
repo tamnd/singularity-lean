@@ -34,6 +34,8 @@ For (b), `R'_l` is log regular by Proposition 9.3.3, the remark after Propositio
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
 
+open scoped Pointwise
+
 universe u
 
 namespace Singularity
@@ -78,7 +80,8 @@ theorem prod_eq_span_of_eq_span {R : Type*} [CommRing R] {P : R → Prop} (h1 : 
   induction s using Finset.induction_on with
   | empty =>
     rw [Finset.prod_empty, Ideal.one_eq_top]
-    exact ((Ideal.eq_top_iff_one _).2 (Ideal.subset_span ⟨Submodule.mem_top, h1⟩)).symm
+    exact ((Ideal.eq_top_iff_one _).2 (Ideal.subset_span
+      (show (1 : R) ∈ {e | e ∈ (⊤ : Ideal R) ∧ P e} from ⟨Submodule.mem_top, h1⟩))).symm
   | insert a s ha ih =>
     have hA := hI a (Finset.mem_insert_self a s)
     have hB := ih fun m hm => hI m (Finset.mem_insert_of_mem hm)
@@ -223,7 +226,8 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
       have hz : ∀ z, stalkIdeal (t.comap g) z = stalkIdeal (s.comap g ^ d * P.comap e.hom) z :=
         fun z => by
           rw [stalkIdeal_comap t g z, hpb t z, ht, Ideal.map_mul, Ideal.map_pow, ← hpb s z,
-            ← stalkIdeal_comap P e.hom z, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap s g z]
+            show Ideal.map (e.hom.stalkMap z).hom (stalkIdeal P (e.hom z)) =
+              stalkIdeal (P.comap e.hom) z from (stalkIdeal_comap P e.hom z).symm, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap s g z]
       exact le_antisymm (le_of_stalkIdeal_le fun z => (hz z).le)
         (le_of_stalkIdeal_le fun z => (hz z).ge)
     have htsupp' : (t.support : Set X) ⊆
@@ -283,7 +287,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
     have hprod : stalkIdeal ((P.comap e.hom).comap U.ι) z =
         ∏ m, stalkIdeal (((T₀ m).comap e.hom).comap U.ι) z := by
       rw [hP]
-      simp only [stalkIdeal_comap, stalkIdeal_prod, ideal_map_prod]
+      simp only [stalkIdeal_comap, pullbackIdealAt, stalkIdeal_prod, ideal_map_prod]
     refine ⟨{x | x ∈ ∏ m, stalkIdeal (((T₀ m).comap e.hom).comap U.ι) z ∧ ∃ a, C'.mono a = x},
       ?_, hprod.trans (prod_eq_span_of_eq_span (P := fun x => ∃ a, C'.mono a = x)
         ⟨0, C'.mono_zero⟩ (fun x y ⟨a, ha⟩ ⟨b, hb⟩ => ⟨a + b, by rw [C'.mono_add, ha, hb]⟩)
@@ -292,7 +296,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
     exact C'.le_radical_span_mono a
   · -- The property `IsStepAt` for `J m`, with the other factors as the further factor.
     refine isStepAt_of_pullbackIdealAt_eq_mul hnormal hπ hs hg₀ (hTτ m)
-      (T' := ∏ m' ∈ Finset.univ.erase m, T₀ m') (fun z => ?_) hadm Y f hf w
+      (T' := ∏ m' ∈ Finset.univ.erase m, T₀ m') (d := d) (fun z => ?_) hadm Y f hf w
     rw [ht z, ← stalkIdeal_mul, Finset.mul_prod_erase _ _ (Finset.mem_univ m), hP]
 
 /-- **Proposition 9.3.8 of Volume 10** of the handbook (common log refinements). Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s_l` finitely many admissible ideal sheaves. There are admissible log refinements `s'_l` of `s_l` such that, for every point `w` of the link `L(X, π)` and all `l, m` with `s_l ∼_w s_m`:
@@ -396,7 +400,8 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
     have e₁₂ := e₁.trans (e₃.trans e₂.symm)
     refine ⟨e₁₂, e₂.trans e₃.symm, e₃, ?_⟩
     intro J Y₁ f₁ hf₁ w₁ hw₁ C₁ n₁ b₁ hb₁ τ₁ hτ₁ Y₂ f₂ hf₂ w₂ hw₂ C₂ n₂ b₂ hb₂ τ₂ hτ₂
-    rw [← G.idealNorm_eq_norm_taylorCoeffIdeal (s' l) w (hadm l) _ J hf₁ hw₁ C₁ hb₁ hτ₁,
-      ← G.idealNorm_eq_norm_taylorCoeffIdeal (s' m) w (hadm m) _ J hf₂ hw₂ C₂ hb₂ hτ₂, e₁₂]
+    rw [← G.idealNorm_eq_norm_taylorCoeffIdeal (s' l) w (hadm l) hl'm.isGoodAt J hf₁ hw₁ C₁ hb₁
+        hτ₁, ← G.idealNorm_eq_norm_taylorCoeffIdeal (s' m) w (hadm m) hm'l.isGoodAt J hf₂ hw₂ C₂ hb₂
+        hτ₂, e₁₂]
 
 end Singularity
