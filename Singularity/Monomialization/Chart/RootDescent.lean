@@ -179,9 +179,9 @@ theorem mem_localRing_of_mem_localRing_adjoin_insert (hB : IsAffineModelIn K B)
     (hg' : g ∈ localRing (Algebra.adjoin k (insert Z (localRing B : Set (HahnSeries ℝ κ))))) :
     g ∈ localRing B := by
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hB.2.2.1 g hg
-  exact div_mem_of_div_mem_localRing_adjoin_insert hB.2.2.2 hH
-    (exists_C_mul_eq_mul_of_isAffineModelIn hB hH.ne_zero hH.1.1 hH.2.1 hdeg)
-    (mem_localRing_of_mem ha) (mem_localRing_of_mem hb) hb0 hg'
+  exact div_mem_of_div_mem_localRing_adjoin_insert
+    (faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq hB hH hdeg) (mem_localRing_of_mem ha)
+    (mem_localRing_of_mem hb) hb0 hg'
 
 variable {C C' : Chart k κ}
 
@@ -268,8 +268,8 @@ theorem isMonomialChart_of_localRing_adjoin_insert (hC' : IsMonomialChart (adjoi
         (fun i => hz1 i ▸ hC'.absVal_z_lt_one (σ i)) hy1 h⟩
       obtain ⟨g, h, hg, hh, hfgh⟩ := IsInCoordIdeal.of_subset hD.ge hDz hDy
         ((hC'.maximalIdeal f (hRR' hf)).1 hf1)
-      obtain ⟨b, hb, hfb⟩ := exists_eq_sum_of_eq_sum_localRing_adjoin_insert hB1 hH
-        (exists_C_mul_eq_mul_of_isAffineModelIn hB hH.ne_zero hH.1.1 hH.2.1 hdeg)
+      obtain ⟨b, hb, hfb⟩ := exists_eq_sum_of_eq_sum_localRing_adjoin_insert
+        (faithfullyFlat_localRing_adjoin_insert_of_natDegree_eq hB hH hdeg)
         (v := Sum.elim C.z C.y) (fun | .inl i => hz i | .inr j => hy j) hf
         (a := Sum.elim g h) (fun | .inl i => hg i | .inr j => hh j)
         (by rw [Fintype.sum_sum_type]; exact hfgh)
