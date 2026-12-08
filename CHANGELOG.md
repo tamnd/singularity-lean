@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.28 - 2026-12-08
+
+Sections 7.5 and 7.6, the link of an snc pair and the behaviour of the link under blowups, are now in Lean, partly as statements. Lemma 21.1.8 is proved, and Chapter 16 gains the outside and inside cases.
+
+### Added
+
+- Chapter 5: Step 2 of Theorem 5.2.5(b), the residue field (#1977).
+- Chapter 7: Definitions 7.2.1, 7.5.1 and 7.5.2, monomial seminorms and the skeleton of an snc pair (#1972); Proposition 7.5.4, the toric link (#1982); Definitions 7.6.1 and 7.6.2, Theorem 7.6.3(1) and Proposition 7.6.4(1), divisorial points, tubes and the reduction map (#1984, #1985); Proposition 7.6.6, normalized blowups are seen by the link (#1987).
+- Chapter 7, statements only, not yet proved: Theorems 7.5.3 and 7.5.5, the link of an snc pair (#1981); Proposition 7.6.5, stratum blowups subdivide the skeleton (#1986).
+- Chapter 16: Lemmas 16.5.1 and 16.5.2 and Definition 16.5.3, the outside case (#1983); Definitions 16.6.1 and 16.6.2(a), Proposition 16.6.3 and Proposition 15.3.7(2), the inside case (#1988).
+- Chapter 21: Lemma 21.1.8, norm-nonincreasing extensions and rescaled translations (#1979).
+
+### Changed
+
+- The `IsFull` convention is documented as agreeing with the book over every F-finite field (#1978).
+
 ## 0.11.27 - 2026-12-08
 
 Section 15.3, the Frobenius barycentre, is complete, and both halves of Proposition 9.3.5(3) are proved. Chapter 19 gains the Artin-Schreier lift of Proposition 19.3.1 and the first half of Example 19.2.8, and Chapter 17 gains absolute thickness.
