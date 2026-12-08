@@ -10,7 +10,7 @@ import Singularity.Frames.PropertyRCases
 
 This file completes the patching system `G(A)` of a link frame `A` (Definition 11.3.1 of Volume 10 of the handbook) and proves (V1) to (V4) of Definition 10.1.2 for it (part 4 of the proof of Proposition 11.3.2).
 
-A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The book sets `Vis_I(q log |J|) = {z ∈ L_S | I ▷_z J}`. To make this a function of the log function and not of the pair `(q, J)`, this file reads control through the Gauss point: `Vis_I(f)` is the set of points `z` at which `I` is good and `f(η̃) = f(z)`, where `η̃ = η_I(ẑ)^(1 + c(z))` is the point of `L_S` of `Singularity.Frames.FrameGauss`. By Proposition 9.2.4, `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J` (`mem_frameVis_iff`), as in the book. The facts about the Gauss point are the named input `GaussPointOnLink` for each `(X_S, π_S)`.
+A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The book sets `Vis_I(q log |J|) = {z ∈ L_S | I ▷_z J}`. To make this a function of the log function and not of the pair `(q, J)`, this file reads control through the Gauss point: `Vis_I(f)` is the set of points `z` at which `I` is good and `f(η̃) = f(z)`, where `η̃ = η_I(ẑ)^(1 + c(z))` is the point of `L_S` of `Singularity.Frames.FrameGauss`. By Proposition 9.2.4, `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J` (`mem_frameVis_iff`), as in the book. The facts about the Gauss point are the structure `GaussPointOnLink` for each `(X_S, π_S)`, which `frameGaussPoints` constructs over an F-finite field from `KatoBoundarySections` and `LogPBasisAt`.
 
 (V1) and (V2) follow from `|J|_z ≤ |J|_η̃`. (V3) is Proposition 9.3.7, from the named hypothesis `TaylorValueTransfer` for each `(X_S, π_S)`. (V4) holds because `η̃` lies on the level set of `α - β` through `z` when the model sees `α` and `β` at `z`. (V5), part (a) of Statement P, follows from the named statement `CubeControlBaseChange`, the base change of control between cube frames, which the book leaves open and discusses after Proposition 11.3.2 (`frameVis_res`). The radius relation is the stable chart relation (Definition 11.1.8).
 
@@ -18,7 +18,9 @@ A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The bo
 
 * `LinkFrame.frameGauss`: the point `η̃` of `L_S` for a model good at `z`, and `z` otherwise.
 * `LinkFrame.frameVis`: the visible sets of `G(A)`.
-* `LinkFrame.framePatchingSystem`: the patching system `G(A)`.
+* `LinkFrame.framePatchingSystemOf`: the patching system `G(A)` for any choice of Gauss points.
+* `LinkFrame.frameGaussPoints`: the Gauss points on the links of the cubes over an F-finite field.
+* `LinkFrame.framePatchingSystem`: the patching system `G(A)` with the Gauss points `frameGaussPoints`.
 
 ## Main results
 
@@ -124,8 +126,8 @@ theorem frameVis_res (hB : A.CubeControlBaseChange p) {S T : Finset Patching.Var
     (z.1.toBethPoint.liesOver_comap _) ((mem_frameVis_iff G hq hJ).1 hz)
 
 variable (A) in
-/-- The patching system `G(A)` of a link frame `A` (Definition 11.3.1 and Proposition 11.3.2), given the Gauss points `GaussPointOnLink` and the remark after Proposition 9.3.7, `TaylorValueTransfer`, for each cube `(X_S, π_S)`, and the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). -/
-noncomputable def framePatchingSystem
+/-- The patching system `G(A)` of a link frame `A` (Definition 11.3.1 and Proposition 11.3.2) for any choice of Gauss points `GaussPointOnLink`, given the remark after Proposition 9.3.7, `TaylorValueTransfer`, for each cube `(X_S, π_S)`, and the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). -/
+noncomputable def framePatchingSystemOf
     (hT : ∀ S, TaylorValueTransfer p (A.cubeFrame S).cubeBoundary) (hB : A.CubeControlBaseChange p) :
     Patching.PatchingSystem.{u, u} where
   L := A.frameCube
@@ -180,6 +182,21 @@ noncomputable def framePatchingSystem
   vis_local s α β f g _ _ _ _ z hα hβ hf hfg := ⟨hα.1, by
     rw [← hfg _ (by rw [hα.2, hβ.2]), hf.2, hfg z rfl]⟩
   vis_res h s := frameVis_res G hB h s
+
+variable (A) in
+/-- The Gauss points on the links of the cubes `(X_S, π_S)` of `A` (`CubeFrame.gaussPointOnLink`), for an F-finite field `k` of characteristic `p`, given `KatoBoundarySections` and `LogPBasisAt`. -/
+noncomputable def frameGaussPoints [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
+    (hK : KatoBoundarySections.{u}) (hP : LogPBasisAt.{u} p) :
+    ∀ S, GaussPointOnLink p (A.cubeFrame S).cubeBoundary :=
+  fun S => (A.cubeFrame S).gaussPointOnLink hk hK hP
+
+variable (A) in
+/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2), with the Gauss points `frameGaussPoints`, given `KatoBoundarySections`, `LogPBasisAt`, the remark after Proposition 9.3.7, `TaylorValueTransfer`, for each cube `(X_S, π_S)`, and the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). -/
+noncomputable def framePatchingSystem [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
+    (hK : KatoBoundarySections.{u}) (hP : LogPBasisAt.{u} p)
+    (hT : ∀ S, TaylorValueTransfer p (A.cubeFrame S).cubeBoundary)
+    (hB : A.CubeControlBaseChange p) : Patching.PatchingSystem.{u, u} :=
+  A.framePatchingSystemOf (A.frameGaussPoints hk hK hP) hT hB
 
 end LinkFrame
 
