@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.45 - 2026-12-09
+
+This release proves Theorem 3.2.7(ii), the last clause of Proposition 6.1.7, Proposition 18.4.5 and Proposition 19.2.4(b), and fixes the statement hash of StableChart.
+
+### Added
+- Theorem 3.2.7(ii) (`PBasis/MacLane.lean`): K/k is separable if and only if K tensor k^(1/p) is reduced (#2131).
+- Proposition 6.1.7, last clause (`IsBlowup.map_compositeIdeal_ideal`, `Scheme/BlowupPushforward.lean`): the ideal of a composite of blowups, with p_*O = O on affine opens (`IsBlowup.bijective_app`) (#2133).
+- Proposition 19.2.4(b) (`Flows/FrobeniusExtension.lean`): uniqueness of the extension, the defect under the hypotheses of the book, nonnegativity of the defect, and the defectless criterion (#2134).
+- Proposition 18.4.5 (`Flows/Divisorial.lean`): divisorial valuations of fields in Omega over a perfect field have rational rank one, are discrete of rank one, are thick, and have bounded derivations (#2135).
+
+### Fixed
+- The statement hash of `Statements/StableChart.lean` after the restatement of fullness with the logarithmic Jacobian in Kähler differentials in #2106 (#2132).
+
 ## 0.11.44 - 2026-12-09
 
 This release proves Steps 2 to 5 of Proposition 17.2.13 and the first part of Lemma 8.2.4.
