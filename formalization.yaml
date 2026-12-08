@@ -2019,6 +2019,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
+    - name: Singularity.Charts.isLarge_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, the model is large over k.'
+    - name: Singularity.Charts.IsLarge.exists_isIsometric_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), for a large model: for F with trdeg_k F at most aleph_0, an embedding sigma of F, a finite Gauss tuple a of positive radii c over F and a Gauss tuple a prime of radii c over sigma(F), some isometric automorphism agrees with sigma on F and sends a to a prime.'
+    - name: Singularity.Charts.exists_isIsometric_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8), for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
@@ -2410,7 +2422,7 @@ status:
     - name: Singularity.Charts.IsLarge
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is not proved.'
+      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8).'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
