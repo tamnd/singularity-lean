@@ -56030,6 +56030,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook: for Omega algebraically closed, every element of the henselization l^h is a limit of elements of l, so l^h lies in the closure of l.'
+    - name: Singularity.Monomialization.mem_henselizationIn_of_forall_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook, the converse inclusion: for Omega algebraically closed, an element of Omega separable over l that is a limit of elements of l lies in l^h.'
+    - name: Singularity.Monomialization.mem_henselizationIn_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.2 (H1) of the handbook: for Omega algebraically closed, l^h is the set of the elements of Omega separable over l that lie in the closure of l.'
     - name: Singularity.Monomialization.distance_henselizationIn
       kind: theorem
       status: proved
