@@ -67820,6 +67820,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the projective Weierstrass cubic commutes with base change: W(E_S) is the pullback of W(E) along Spec S -> Spec F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_connectedComponent_of_noetherianSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): in a Noetherian topological space every connected component is open, since its complement is a finite union of irreducible components. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isPullback_of_isClosed_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Step 2: a connected open and closed subscheme of Y_Omega is the base change of a connected component D of Y, which is geometrically connected by the cited input A.6.8(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_variableChange_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 3 and 4: a scheme D over an algebraically closed k with D_Omega isomorphic to W(E'') has a Weierstrass equation E over k with C . E_Omega = E'' for a change of coordinates C, from the cited inputs A.6.4, A.6.8(b), (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
