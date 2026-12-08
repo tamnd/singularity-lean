@@ -7715,6 +7715,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.5 (node SG0V100604): the kernel of psi is the saturation of L, that is psi(F) = 0 if and only if g_i^N F lies in L for some N. With map_idealChart_eq_span and algebraMap_mem_nonZeroDivisors_idealChart for the first claim, this is the whole proposition.'
+    - name: Singularity.IsBlowupSequenceIn
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.1.8 (node SG0V100607): the morphism Y -> X is the composite of a finite sequence of blowups X_{i+1} = Bl_{J_i} X_i whose centers V(J_i) have image in the set S of X.'
+    - name: Singularity.IsBlowupSequenceIn.exists_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.1.8 (node SG0V100607): on a Noetherian scheme X, a composite of a sequence of blowups whose centers have image in S is the blowup of X along one ideal sheaf K with V(K) in S. The induction splits off the last blowup and uses Proposition 6.1.7(2); S need not be closed, and the empty sequence is the blowup along the unit ideal.'
     - name: Singularity.isNowhereDense_union_image
       kind: theorem
       status: proved
