@@ -128,7 +128,7 @@ theorem nonempty_of_controlsAt {J : X.IdealSheafData} (h : ControlsAt p π I J w
   let ⟨c, _⟩ := controlsAt_iff.1 h
   ⟨c⟩
 
-variable [IsLocallyNoetherian X] (c : GaussChoice p π I w)
+variable (c : GaussChoice p π I w)
 
 /-- The Gauss point `|f|_η = max_α |∂^(α) f|_{w'}` on the local ring at the centre of `w'`, a multiplicative seminorm (Proposition 9.2.2(1)). -/
 noncomputable def gaussSeminorm : MulRingSeminorm (c.Y.presheaf.stalk c.point.centre) :=
