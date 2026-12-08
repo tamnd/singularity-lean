@@ -4,6 +4,34 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.20 - 2026-12-08
+
+Two more named inputs are gone from the main chain: `SncComponentsRegular`, by Lemma 8.1.2(1), and `FlowShift`, by Theorem 19.2.5. The allFields field is proved over fields of class (FU), Theorem 5.4.2 of Ore is proved as stated, and Moh's bound holds at every closed point over the origin after base change.
+
+### Added
+
+- Chapter 1: Moh's bound at points with translations in an extension field of k, after base change, for Proposition 1.4.6 (#1872).
+- Chapter 5: Theorem 5.4.2(c), the Galois descent, so Theorem 5.4.2 is proved as stated (#1867).
+- Chapter 7: Proposition 7.1.3(1), the kernel of a multiplicative seminorm and its residue absolute value (#1870), Proposition 7.1.3(2), the analytification of an affine scheme (#1875), and Theorem 7.4.1 for X^beth, compactness and the Hausdorff property (#1874).
+- Chapter 8: Lemma 8.1.2(1), the components of an snc divisor are regular (#1866).
+- Chapter 9: Proposition 9.2.2(2), the Gauss point value does not depend on the choices (#1859), and the Gauss point of one choice of data with Propositions 9.2.2(3), (4) and one direction of 9.2.4 (#1863).
+- Chapter 13: Lemma 13.3.3(a), the coordinates of a regular local chart are a transcendence basis (#1865).
+- Chapter 16: Theorem 16.4.2 (ii) to (v) (#1858).
+- Chapter 17: (H7), density of separable elements, and A.5.3 for single elements (#1878).
+- Chapter 19: Theorem 19.2.5, the dimension shift of Statement F (#1876).
+- Chapter 20: Proposition 20.4.5 (#1869) and Proposition 20.4.4 without property (P) and parts (a), (b) (#1873).
+- Chapter 23: the allFields field over fields of class (FU), `FFiniteToAllFieldsInDim` (#1861).
+
+### Changed
+
+- Lemma 13.3.3(b), (c) are stated as the named input `StandardEtalePresentation` (#1877).
+- `isFFiniteField_of_essFiniteType` moves to `PBasis/DegreeCount` (#1871), duplicate Gauss tuple lemmas are removed (#1864), and the statement hash of `PthPower.lean` is updated (#1862).
+- 26 unused modules of `Singularity/Valuation` move to `Archive` (#1868).
+
+### Removed
+
+- The named inputs `SncComponentsRegular` (#1866) and `FlowShift` (#1876).
+
 ## 0.11.19 - 2026-12-08
 
 Ostrowski's lemma 4.4.4 is proved from the main theorem of ramification theory, and the named input `OstrowskiLemma` is gone. Theorem 6.2.8(1) and Lemma 17.2.1 are proved in full, and Theorem 9.1.4, Step 2 now has the degree [K : K^p] = p^(r+c+s).
