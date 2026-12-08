@@ -124,6 +124,7 @@ noncomputable def restrictSeparableClosureHom (h : F ≤ F')
 noncomputable def restrictSeparableClosure (h : F ≤ F')
     (σ : separableClosure F' Ω ≃ₐ[F'] separableClosure F' Ω) :
     separableClosure F Ω ≃ₐ[F] separableClosure F Ω :=
+  haveI : Module.IsTorsionFree F (separableClosure F Ω) := DivisionSemiring.to_moduleIsTorsionFree
   AlgEquiv.ofBijective (restrictSeparableClosureHom h σ) (Algebra.IsAlgebraic.algHom_bijective _)
 
 /-- Proposition 13.3.2, for subfields `F ⊆ F'` of `Ω`: the henselization `F^h` lies in `F'^h`. For `a ∈ F'` this gives the inclusion `F^h(a) ⊆ F(a)^h` of (H5). -/
