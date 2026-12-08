@@ -203,6 +203,7 @@ import Singularity.Flows.CorankOne
 import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.CorankOneFrobenius
 import Singularity.Flows.FrobeniusExtension
+import Singularity.Flows.ArtinSchreierDrop
 import Singularity.Flows.Questions
 import Singularity.Flows.Known
 import Singularity.Charts.Large

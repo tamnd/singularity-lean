@@ -1111,6 +1111,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(c), first criterion: if |h| > 1 and |h| is not the p-th power of a value of K, the powers of z are orthogonal and |z|^p = |h|.'
+    - name: Singularity.HasseSchmidtMap.radius_le_inv_of_coeff_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if p >= 2, a > 0 and |theta_{p^j}(g)| = a^{p^j} for all j, then the radius of theta is at most 1/a.'
+    - name: Singularity.HasseSchmidtMap.coeff_artinSchreierCorrection_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: for delta = a t, the coefficient of t^{p^j} in Lambda = -(sum of the delta^{p^i}) is -a^{p^j}.'
+    - name: Singularity.HasseSchmidtMap.coeff_artinSchreierCorrection_C_mul_X_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: for delta = a t, the coefficient of t^m in Lambda is 0 when m is not a power of p.'
+    - name: Singularity.HasseSchmidtMap.coeff_artinSchreierExtend_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if theta(h) = h + c t, the extension of Proposition 18.5.4 has Theta_{p^j}(z) = -c^{p^j}.'
+    - name: Singularity.HasseSchmidtMap.coeff_artinSchreierExtend_root_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if theta(h) = h + c t, then Theta_m(z) = 0 when m >= 1 is not a power of p.'
+    - name: Singularity.HasseSchmidtMap.radius_artinSchreierExtend_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if theta(h) = h + c t with c nonzero and w extends v, the extension has radius at most 1/|c|.'
+    - name: Singularity.CorankOne.invXPow
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. The element x^{-n} of K = k(x)(y).'
+    - name: Singularity.CorankOne.asElement
+      kind: def
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the element h = y / x^{p + 1} of K = k(x)(y).'
+    - name: Singularity.CorankOne.translate_asElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the translation along y sends h to h + x^{-(p + 1)} t.'
+    - name: Singularity.CorankOne.ev_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The point y of Omega is the image of Y.'
+    - name: Singularity.CorankOne.ev_invXPow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The image of x^{-n} in Omega is the inverse of t^n.'
+    - name: Singularity.CorankOne.ev_asElement_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the image of h times x^{p + 1} is y.'
+    - name: Singularity.CorankOne.order_ev_asElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: h is nonzero with v(h) = q_0 - p - 1 = -p - 1/l_0.'
+    - name: Singularity.CorankOne.exists_mul_eq_int_of_mem_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if p divides no l_m, every element of G is n/d with d prime to p.'
+    - name: Singularity.CorankOne.valuation_asElement_ne_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: |h| > 1 and |h| is not the p-th power of a value of K.'
+    - name: Singularity.CorankOne.irreducible_asElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: Z^p - Z - h is irreducible over K, so [L : K] = p.'
+    - name: Singularity.CorankOne.valuation_root_asElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: every extension of the valuation to L has |z|^p = |h| and |z| > 1.'
+    - name: Singularity.CorankOne.radius_artinSchreierExtend_asElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the extension of the translation along y to L has radius at most |x|^{p + 1}, less than |x|, the radius of the translation. The exact radius is not computed.'
     - name: Singularity.IsAdditivePoly
       kind: definition
       status: proved
