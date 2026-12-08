@@ -155,6 +155,7 @@ import Singularity.Algebra.IntegralClosureValuation
 import Singularity.Algebra.IntegralClosureRees
 import Singularity.Algebra.IntegralClosureChart
 import Singularity.Algebra.IntegralClosureInvertible
+import Singularity.Scheme.IntegralClosureIdealSheaf
 import Singularity.Scheme.NormalDimOne
 import Singularity.Scheme.AffineDimension
 import Singularity.Scheme.Dimension
