@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.MonomialEndCases
 import Singularity.Valuation.MonomialNormalForm
-import Singularity.Algebra.MonomialParameter
+import Singularity.Frames.RegularParameters
 import Singularity.Invariant.ToricStepCores
 
 /-!
@@ -30,7 +30,6 @@ The toric step has nine steps. Steps 1 to 3 (the lattice, the order and the basi
 
 ## Main results
 
-* `Singularity.IsRegularSystemOfParameters.notMem_sq`: a member of a regular system of parameters is not in `𝔪 ^ 2`.
 * `Singularity.exists_pow_eq_mul_prod_of_eq_add`: Lemma 4.3.7, part 2, the reduction of the exponents.
 * `Singularity.exists_toric_chart_valuationSubring` and `Singularity.exists_toric_chart_mem`: Steps 1 to 4 of the toric step with the valuation.
 * `Singularity.hasRegularCenter_of_eq_add_prod`: the monomial step for a form of the ramified type, from the toric case.
@@ -57,41 +56,6 @@ open scoped Matrix
 universe u v
 
 namespace Singularity
-
-section Parameters
-
-variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-
-/-- **A member of a regular system of parameters is not in `𝔪 ^ 2`.** Let `R` be a Noetherian local ring and let `s` be a regular system of parameters. Then `s` is a minimal set of generators of `𝔪`, so no member of `s` is in `𝔪 ^ 2` (Nakayama's lemma). -/
-theorem IsRegularSystemOfParameters.notMem_sq {s : Finset R} (hs : IsRegularSystemOfParameters s)
-    {x : R} (hx : x ∈ s) : x ∉ maximalIdeal R ^ 2 := by
-  have h1 : (maximalIdeal R).spanFinrank ≤ s.card := by
-    rw [← hs.1]
-    exact (Submodule.spanFinrank_span_le_ncard_of_finite s.finite_toSet).trans_eq
-      (Set.ncard_coe_finset s)
-  have h2 : ((s.card : ℕ) : WithBot ℕ∞) ≤ ((maximalIdeal R).spanFinrank : WithBot ℕ∞) :=
-    hs.2 ▸ ringKrullDim_le_spanFinrank_maximalIdeal R
-  have h3 : s.card ≤ (maximalIdeal R).spanFinrank := by exact_mod_cast h2
-  set t : Fin s.card → R := fun i => (s.equivFin.symm i : R) with ht
-  have hrange : Set.range t = (s : Set R) := by
-    ext y
-    constructor
-    · rintro ⟨i, rfl⟩
-      exact (s.equivFin.symm i).2
-    · intro hy
-      exact ⟨s.equivFin ⟨y, hy⟩, by simp [ht]⟩
-  have hx' : x = t (s.equivFin ⟨x, hx⟩) := by simp [ht]
-  rw [hx']
-  exact Singularity.Algebra.notMem_maximalIdeal_sq_of_span_eq t (by rw [hrange]; exact hs.1)
-    (le_antisymm h1 h3) _
-
-omit [IsNoetherianRing R] in
-/-- A member of a regular system of parameters is in the maximal ideal. -/
-theorem IsRegularSystemOfParameters.mem_maximalIdeal {s : Finset R}
-    (hs : IsRegularSystemOfParameters s) {x : R} (hx : x ∈ s) : x ∈ maximalIdeal R :=
-  hs.1 ▸ Ideal.subset_span hx
-
-end Parameters
 
 section Exponents
 

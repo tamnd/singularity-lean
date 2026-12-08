@@ -2513,7 +2513,7 @@ status:
     - name: Singularity.IsRegularSystemOfParameters.notMem_sq
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. A member of a regular system of parameters of a regular local ring is not in the square of the maximal ideal, by Nakayama''s lemma. Used for Lemma 12.3.3.'
+      note: 'Milestone M2, issue #1432. A member of a regular system of parameters of a Noetherian local ring is not in the square of the maximal ideal, by Nakayama''s lemma. Used for Lemma 12.3.3 and for the monomial step of Volume 5.'
     - name: Singularity.IsRegularSystemOfParameters.prime
       kind: theorem
       status: proved
