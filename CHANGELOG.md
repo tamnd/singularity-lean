@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.26 - 2026-12-08
+
+Proposition 7.3.4 is complete and the named input `BethTopologyEqInduced` is gone, so Theorem 7.4.1 holds for the book's topology. The Gauss point on the link is stated as in the book, Section 16.4 is complete, and Proposition 13.2.3 is proved.
+
+### Added
+
+- Chapter 5: Theorem 5.3.5(b), the closure of an algebraically closed subfield is an algebraically closed subfield (#1960).
+- Chapter 7: Proposition 7.3.4(2), the topology of X^beth for separated X (#1962); Proposition 7.1.5(1) for points of X^an (#1965).
+- Chapter 9: Proposition 9.2.4, Proposition 9.2.2(2) and (3) for ideals with principal pullback, and Proposition 9.2.5(1), (2), (3) and (5) (#1966).
+- Chapter 13: Proposition 13.2.3(c) and (d), the chart of toric adjunction is a monomial chart (#1967).
+- Chapter 16: Proposition 16.1.3, independent defect is handled by the tame step (#1964); Proposition 16.4.3, discrete valuations and thickness (#1961); Examples 16.4.4, 16.4.7 and 16.4.8 (#1963).
+
+### Changed
+
+- `GaussPointOnLink` carries 9.2.2(4) for every choice of data, as in the book (#1966).
+
+### Removed
+
+- The named input `BethTopologyEqInduced` (#1962).
+
 ## 0.11.25 - 2026-12-08
 
 Lemma 9.1.6 is complete and the named input `TaylorCoeffBoundaryGenerated` is gone, so `OneBlowupInputs` has six fields. Proposition 13.3.4 is complete and `RescaledRootDescent` is gone. The Gauss points on the cube links are now constructed, and Lemma 21.1.7 is proved.
