@@ -45,6 +45,14 @@ theorem idealNorm_frameCubeEmptyHomeomorph (z : A.frameCube ∅) (J : A.X.IdealS
   (CubeFrame.idealNorm_restrictLink (CubeFrame.restricts_cubeIso (A.cubeFrame ∅) A.selfCube) z.1
     (stalkIdeal_comap J _)).symm
 
+/-- The value at the point of the link of `A` given by `z ∈ L_∅` of the ideal `J` of `X_∅` read on `X` is the value of `J` at `z`. -/
+theorem idealNorm_frameCubeEmptyHomeomorph_comap_inv (z : A.frameCube ∅)
+    (J : (A.cubeFrame ∅).frame.X.IdealSheafData) :
+    (A.frameCubeEmptyHomeomorph z).idealNorm
+      (J.comap (CubeFrame.cubeIso (A.cubeFrame ∅) A.selfCube).inv) = z.1.idealNorm J :=
+  (idealNorm_frameCubeEmptyHomeomorph z _).trans
+    (congrArg (fun I => z.1.idealNorm I) (comap_inv_comap_hom _ J))
+
 variable (A) in
 /-- The patching system `G(A)` of a link frame `A` (Definition 11.3.1 and Proposition 11.3.2), for any choice of Gauss points, given `TaylorValueTransfer` for each cube and `CubeControlBaseChange`, is a `FrameSystem`: its level `S` is the cube of the cube frame `A_S = A.cubeFrame S`, and its level `∅` is the link of `A` through the isomorphism `X_∅ ≅ X`. -/
 noncomputable def frameSystemOf
@@ -66,26 +74,25 @@ noncomputable def frameSystemOf
       (CubeFrame.restricts_cubeIso (A.cubeFrame ∅) A.selfCube).isStable
         (stalkIdeal_comap J _) hJ, ?_⟩⟩
     · rw [hf]
-      exact funext fun z => by
-        rw [idealNorm_frameCubeEmptyHomeomorph, comap_inv_comap_hom]
+      exact funext fun z => congrArg (fun x => (q : ℝ) * Real.log x)
+        (idealNorm_frameCubeEmptyHomeomorph_comap_inv z J).symm
     · rw [hf]
-      exact funext fun z => by rw [idealNorm_frameCubeEmptyHomeomorph]
-  logFn_eq s z := by
-    rw [idealNorm_frameCubeEmptyHomeomorph, comap_inv_comap_hom]
-    rfl
+      exact funext fun z => congrArg (fun x => (q : ℝ) * Real.log x)
+        (idealNorm_frameCubeEmptyHomeomorph z J)
+  logFn_eq s z := congrArg Real.log (idealNorm_frameCubeEmptyHomeomorph_comap_inv z s.1).symm
   vis_eq s J hJ := by
-    have hJ' := (CubeFrame.restricts_cubeIso (A.cubeFrame ∅) A.selfCube).isStable
-      (stalkIdeal_comap J _) hJ
-    ext z
-    change z ∈ frameVis G s (fun z => Real.log (A.frameCubeEmptyHomeomorph z).idealNorm J) ↔ _
-    simp only [idealNorm_frameCubeEmptyHomeomorph]
-    rw [mem_frameVis_log_iff G hJ', Set.mem_ofPred_eq,
-      ← controlsAt_selfCube_iff (A.frameCubeEmptyHomeomorph z)]
-    exact (CubeFrame.controlsAt_restrictLink_iff
+    have hfun : (fun z : A.frameCube ∅ => Real.log ((A.frameCubeEmptyHomeomorph z).idealNorm J)) =
+        fun z => Real.log (z.1.idealNorm (J.comap (CubeFrame.cubeIso (A.cubeFrame ∅) A.selfCube).hom)) :=
+      funext fun z => congrArg Real.log (idealNorm_frameCubeEmptyHomeomorph z J)
+    refine Set.ext fun z => (Iff.of_eq (congrArg (z ∈ frameVis G s ·) hfun)).trans ?_
+    refine (mem_frameVis_log_iff G ((CubeFrame.restricts_cubeIso (A.cubeFrame ∅) A.selfCube).isStable
+      (stalkIdeal_comap J _) hJ)).trans ?_
+    refine (CubeFrame.controlsAt_restrictLink_iff
       (CubeFrame.restricts_cubeIso (A.cubeFrame ∅) A.selfCube)
       (stalkIdeal_eq_pullbackIdealAt_inv (CubeFrame.cubeIso (A.cubeFrame ∅) A.selfCube).symm
         (stalkIdeal_comap s.1 _))
-      (stalkIdeal_comap J _) z.1).symm
+      (stalkIdeal_comap J _) z.1).symm.trans ?_
+    exact controlsAt_selfCube_iff _
   cube S := A.cubeFrame S
   cubeMap h := CubeFrame.restrictMap _ _ h
   restricts_cubeMap h := CubeFrame.restricts_restrictMap _ _ h
