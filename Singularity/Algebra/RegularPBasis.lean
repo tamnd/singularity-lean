@@ -14,7 +14,7 @@ import Mathlib.RingTheory.EssentialFiniteness
 /-!
 # A regular system of parameters is a `p`-basis
 
-This file is general algebra for Target T7 (tamnd/singularity-lean#685, item B3.1). Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Let `z_1, …, z_n` be a regular system of parameters of `R`. Then `z` is a `p`-basis of `R` (`Singularity.IsRingPBasis`): each element of `R` is a sum `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, and the coefficients `g_c ^ p` are unique.
+This file is general algebra for Volume 10, Theorem 3.4.4 and for Target T7 (tamnd/singularity-lean#685, item B3.1). Let `R` be a regular local ring of characteristic `p` such that `F_* R` is a finite `R`-module. Let `z_1, …, z_n` be a regular system of parameters of `R`, and let `b` be a family of `R` whose classes behave like a `p`-basis of the residue field, in the form of the two hypotheses of `isRingPBasis_sumElim`. Then `(z, b)` is a `p`-basis of `R` (`Singularity.IsRingPBasis`): each element of `R` is a sum `∑_c g_c ^ p (z, b)^c` over the exponents `c` with entries in `{0, …, p - 1}`, and the coefficients `g_c ^ p` are unique.
 
 ## Main results
 
@@ -22,17 +22,18 @@ This file is general algebra for Target T7 (tamnd/singularity-lean#685, item B3.
 * `Singularity.Algebra.IsWeaklyRegular.map_pow_char`: the `p`-th powers of a weakly regular sequence of a regular local ring are a weakly regular sequence.
 * `Singularity.Algebra.isWeaklyRegular_ofFn_of_span_eq`: a regular system of parameters is a weakly regular sequence.
 * `Singularity.Algebra.mem_of_mul_mem_span_pow`: `z_1` is a nonzerodivisor modulo `(z_2^p, …, z_n^p)`.
-* `Singularity.Algebra.eq_zero_of_monomialSum_mem_span_pow`: the monomials `z^c` with `c ∈ {0, …, p - 1}^n` are linearly independent over `k` modulo `(z_1^p, …, z_n^p)`.
-* `Singularity.Algebra.exists_mem_frobeniusAdjoin_sub_mem`: each element of `R` is in `R^p[z]` modulo `(z_1^p, …, z_n^p)`.
-* `Singularity.Algebra.isRingPBasis_of_isRegularLocalRing`: the main result.
+* `Singularity.Algebra.mem_maximalIdeal_of_pSum_mem`: if `∑_α (∑_β t_{α β} ^ p b^β) z^α` is in `(z_1^p, …, z_n^p)`, then each `t_{α β}` is in the maximal ideal.
+* `Singularity.Algebra.exists_mem_sub_mem_span_pow`: if a subring `S` contains `z` and meets each class modulo the maximal ideal, then each element of `R` is in `S` modulo `(z_1^p, …, z_n^p)`.
+* `Singularity.Algebra.isRingPBasis_sumElim`: the main result.
+* `Singularity.Algebra.isRingPBasis_of_isRegularLocalRing`: the case of a ring essentially of finite type over a perfect field `k` with residue field `k`, where `b` is empty.
 
 ## The proof
 
-Let `M = F_* R`. It is a finite `R`-module, because `R` is essentially of finite type over the perfect field `k`. Each element of `R` is `a / t = a t^{p - 1} (1 / t)^p` with `a` and `t` in a finitely generated `k`-algebra `k[y]`, and each element of `k[y]` is a sum `∑_c g_c ^ p y^c`.
+Let `M = F_* R`, a finite `R`-module. Let `S` be the subring of the sums `∑_c g_c ^ p (z, b)^c`. It contains `z`, and it meets each class modulo `𝔪` by the hypothesis on `b`.
 
-The monomials `z^c` span `M` over `R`. The `R`-submodule `𝔪 M` of `M` is the ideal `(z_1^p, …, z_n^p)` of `R`. Each element of `R` is a polynomial in `z` with coefficients in `k` modulo `𝔪^N` for each `N`, by induction on `N`, and `𝔪^N ⊆ (z_1^p, …, z_n^p)` for a large `N`. So the monomials span `M` modulo `𝔪 M`, and Nakayama's lemma gives that they span `M`.
+The monomials span `M` over `R`. The `R`-submodule `𝔪 M` of `M` is the ideal `(z_1^p, …, z_n^p)` of `R`. Each element of `R` is in `S` modulo `𝔪^N` for each `N`, by induction on `N`, and `𝔪^N ⊆ (z_1^p, …, z_n^p)` for a large `N`. So the monomials span `M` modulo `𝔪 M`, and Nakayama's lemma gives that they span `M`.
 
-The monomials are linearly independent over `R`. The module `M` is flat by the theorem of Kunz, so it is enough that their images in `M / 𝔪 M` are linearly independent over the residue field `k` (`Module.IsLocalRing.linearIndependent_of_flat`). This is the statement that the monomials `z^c` are linearly independent over `k` modulo `(z_1^p, …, z_n^p)`. We prove it by induction on `n`. Write a sum as `∑_{j < p} z_1^j u_j`, where the `u_j` involve only `z_2, …, z_n`. Modulo `z_1`, the ring `R / (z_1)` is regular with the regular system of parameters `z_2, …, z_n`, so `u_0 = 0` by induction. Then we divide by `z_1`. This is possible because `z_1` is a nonzerodivisor modulo `(z_2^p, …, z_n^p)`. The sequence `z_1, …, z_n` is regular, so the sequence `z_1^p, …, z_n^p` is regular by the flatness of the Frobenius, and a regular sequence in a local ring is regular in each order.
+The monomials are linearly independent over `R`. The module `M` is flat by the theorem of Kunz, so it is enough that their images in `M / 𝔪 M` are linearly independent over the residue field (`Module.IsLocalRing.linearIndependent_of_flat`). This is the statement that a sum `∑_α (∑_β t_{α β} ^ p b^β) z^α` lies in `(z_1^p, …, z_n^p)` only if each `t_{α β}` is in `𝔪`. We prove it by induction on `n`. Write the sum as `∑_{j < p} z_1^j u_j`, where the `u_j` involve only `z_2, …, z_n`. Modulo `z_1`, the ring `R / (z_1)` is regular with the regular system of parameters `z_2, …, z_n`, so the coefficients of `u_0` are in `𝔪` by induction, and then `u_0` is in `(z_1^p, …, z_n^p)`. Then we divide by `z_1`. This is possible because `z_1` is a nonzerodivisor modulo `(z_2^p, …, z_n^p)`. The sequence `z_1, …, z_n` is regular, so the sequence `z_1^p, …, z_n^p` is regular by the flatness of the Frobenius, and a regular sequence in a local ring is regular in each order.
 
 ## References
 
@@ -143,31 +144,37 @@ theorem mem_of_mul_mem_span_pow [IsRegularLocalRing R] {n : ℕ} (z : Fin (n + 1
   rw [this]
   exact Ideal.mul_mem_left _ _ hy
 
+/-- If `r ∈ (z_1, …, z_n)`, then `r ^ p ∈ (z_1^p, …, z_n^p)`. -/
+theorem pow_mem_span_pow {n : ℕ} (z : Fin n → R) {r : R} (hr : r ∈ span (Set.range z)) :
+    r ^ p ∈ span (Set.range fun i => z i ^ p) := by
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hr
+  rw [sum_pow_char]
+  refine sum_mem fun i _ => ?_
+  rw [smul_eq_mul, mul_pow]
+  exact Ideal.mul_mem_left _ _ (subset_span ⟨i, rfl⟩)
+
 end Sequences
 
 /-! ### Linear independence of the monomials modulo `(z_1^p, …, z_n^p)` -/
 
 section Independence
 
-variable (k : Type*) [Field k] (p : ℕ)
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ℕ)
 
-/-- The sum `∑_c a_c z^c` over `c ∈ {0, …, p - 1}^n`, with coefficients `a_c` in `k`. -/
-noncomputable def monomialSum {S : Type*} [CommRing S] [Algebra k S] {n : ℕ} (z : Fin n → S)
-    (a : (Fin n → Fin p) → k) : S :=
-  ∑ c, algebraMap k S (a c) * taylorMonomial z fun l => (c l : ℕ)
+/-- The sum `∑_α (∑_β t_{α β} ^ p b^β) z^α` over `α ∈ {0, …, p - 1}^n` and `β ∈ {0, …, p - 1}^ι`. -/
+noncomputable def pSum {S : Type*} [CommRing S] (b : ι → S) {n : ℕ} (z : Fin n → S)
+    (t : (Fin n → Fin p) → (ι → Fin p) → S) : S :=
+  ∑ α, (∑ β, t α β ^ p * taylorMonomial b fun l => (β l : ℕ)) *
+    taylorMonomial z fun l => (α l : ℕ)
 
-variable {k p}
+variable {p}
 
-theorem monomialSum_zero {S : Type*} [CommRing S] [Algebra k S] {n : ℕ} (z : Fin n → S) :
-    monomialSum k p z 0 = 0 := by
-  simp [monomialSum]
-
-/-- Split `∑_c a_c z^c` along the exponent of `z_1`. -/
-theorem monomialSum_succ {S : Type*} [CommRing S] [Algebra k S] {n : ℕ} (z : Fin (n + 1) → S)
-    (a : (Fin (n + 1) → Fin p) → k) :
-    monomialSum k p z a = ∑ j : Fin p, z 0 ^ (j : ℕ) *
-      monomialSum k p (fun i => z i.succ) fun c => a (Fin.cons j c) := by
-  unfold monomialSum
+/-- Split `pSum` along the exponent of `z_1`. -/
+theorem pSum_succ {S : Type*} [CommRing S] (b : ι → S) {n : ℕ} (z : Fin (n + 1) → S)
+    (t : (Fin (n + 1) → Fin p) → (ι → Fin p) → S) :
+    pSum p b z t = ∑ j : Fin p, z 0 ^ (j : ℕ) *
+      pSum p b (fun i => z i.succ) fun α => t (Fin.cons j α) := by
+  unfold pSum
   rw [← (Fin.consEquiv fun _ : Fin (n + 1) => Fin p).sum_comp, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Finset.mul_sum]
@@ -176,108 +183,141 @@ theorem monomialSum_succ {S : Type*} [CommRing S] [Algebra k S] {n : ℕ} (z : F
     Fin.cons_succ]
   ring
 
-theorem mk_monomialSum {S : Type*} [CommRing S] [Algebra k S] (I : Ideal S) {n : ℕ}
-    (z : Fin n → S) (a : (Fin n → Fin p) → k) :
-    Ideal.Quotient.mk I (monomialSum k p z a) =
-      monomialSum k p (fun i => Ideal.Quotient.mk I (z i)) a := by
-  simp only [monomialSum, taylorMonomial, map_sum, map_mul, map_prod, map_pow,
-    Ideal.Quotient.mk_algebraMap]
+/-- The image of `pSum` in a quotient. -/
+theorem mk_pSum {S : Type*} [CommRing S] (I : Ideal S) (b : ι → S) {n : ℕ} (z : Fin n → S)
+    (t : (Fin n → Fin p) → (ι → Fin p) → S) :
+    Ideal.Quotient.mk I (pSum p b z t) =
+      pSum p (fun l => Ideal.Quotient.mk I (b l)) (fun i => Ideal.Quotient.mk I (z i))
+        fun α β => Ideal.Quotient.mk I (t α β) := by
+  simp only [pSum, taylorMonomial, map_sum, map_mul, map_prod, map_pow]
 
-variable [Fact p.Prime] [CharP k p]
+/-- If the `p`-th powers of all coefficients are in an ideal `I`, then so is `pSum`. -/
+theorem pSum_mem {S : Type*} [CommRing S] {I : Ideal S} (b : ι → S) {n : ℕ} (z : Fin n → S)
+    {t : (Fin n → Fin p) → (ι → Fin p) → S} (ht : ∀ α β, t α β ^ p ∈ I) : pSum p b z t ∈ I :=
+  sum_mem fun α _ => Ideal.mul_mem_right _ _ (sum_mem fun β _ => Ideal.mul_mem_right _ _ (ht α β))
 
-/-- **The monomials are linearly independent modulo `(z_1^p, …, z_n^p)`.** Let `R` be a regular local ring that is an algebra over a field `k` of characteristic `p`, and let `z_1, …, z_n` be a regular system of parameters. If `∑_c a_c z^c ∈ (z_1^p, …, z_n^p)` with `a_c ∈ k` and `c ∈ {0, …, p - 1}^n`, then each `a_c` is zero. -/
-theorem eq_zero_of_monomialSum_mem_span_pow (n : ℕ) :
-    ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R] [Algebra k R] (z : Fin n → R),
+variable [Fact p.Prime]
+
+/-- **The monomials are independent modulo `(z_1^p, …, z_n^p)`.** Let `R` be a regular local ring of characteristic `p` with a regular system of parameters `z_1, …, z_n`. Let `b` be a family of `R` such that `∑_β g_β ^ p b^β ∈ 𝔪` forces each `g_β ∈ 𝔪`. If `∑_α (∑_β t_{α β} ^ p b^β) z^α ∈ (z_1^p, …, z_n^p)`, then each `t_{α β}` is in `𝔪`. -/
+theorem mem_maximalIdeal_of_pSum_mem (n : ℕ) :
+    ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R] [CharP R p] (b : ι → R) (z : Fin n → R),
       span (Set.range z) = maximalIdeal R → ringKrullDim R = n →
-        ∀ a : (Fin n → Fin p) → k,
-          monomialSum k p z a ∈ span (Set.range fun i => z i ^ p) → a = 0 := by
+      (∀ g : (ι → Fin p) → R, ∑ β, g β ^ p * taylorMonomial b (fun l => (β l : ℕ)) ∈
+        maximalIdeal R → ∀ β, g β ∈ maximalIdeal R) →
+      ∀ t, pSum p b z t ∈ span (Set.range fun i => z i ^ p) → ∀ α β, t α β ∈ maximalIdeal R := by
   induction n with
   | zero =>
-    intro R _ _ _ z _ _ a ha
-    rw [Set.range_eq_empty, Ideal.span_empty, Ideal.mem_bot, monomialSum, Fintype.sum_unique,
-      taylorMonomial, Fin.prod_univ_zero, mul_one,
-      map_eq_zero_iff _ (algebraMap k R).injective] at ha
-    funext c
-    rw [Pi.zero_apply]
-    convert ha
+    intro R _ _ _ b z _ _ hb t ht α
+    rw [Set.range_eq_empty, Ideal.span_empty, Ideal.mem_bot, pSum, Fintype.sum_subsingleton _ α,
+      taylorMonomial, Fin.prod_univ_zero, mul_one] at ht
+    refine hb _ ?_
+    rw [ht]
+    exact zero_mem _
   | succ n ih =>
-    intro R _ _ _ z hz hd a ha
-    have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+    intro R _ _ _ b z hz hd hb t ht
     obtain ⟨hQ, hQd, hQm⟩ := quotient_span_head z hz hd
     have := hQ
     rw [← maximalIdeal_quotient_eq_map] at hQm
+    have hQp : CharP (R ⧸ span {z 0}) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (by
+      rw [← map_natCast (Ideal.Quotient.mk (span {z 0})), CharP.cast_eq_zero, map_zero])
+    have hz0 : z 0 ∈ maximalIdeal R := by
+      rw [← hz]
+      exact subset_span ⟨0, rfl⟩
+    have hmk : ∀ y : R, Ideal.Quotient.mk (span {z 0}) y ∈ maximalIdeal (R ⧸ span {z 0}) →
+        y ∈ maximalIdeal R := fun y hy => by
+      rwa [maximalIdeal_quotient_eq_map, mk_mem_map_iff,
+        sup_eq_right.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hz0)] at hy
+    -- The condition on `b` passes to `R / (z_1)`.
+    have hbQ : ∀ g : (ι → Fin p) → R ⧸ span {z 0}, ∑ β, g β ^ p *
+        taylorMonomial (fun l => Ideal.Quotient.mk (span {z 0}) (b l)) (fun l => (β l : ℕ)) ∈
+          maximalIdeal (R ⧸ span {z 0}) → ∀ β, g β ∈ maximalIdeal (R ⧸ span {z 0}) := by
+      intro g hg β
+      choose g' hg' using fun β => Ideal.Quotient.mk_surjective (I := span {z 0}) (g β)
+      have h1 : ∑ β, g' β ^ p * taylorMonomial b (fun l => (β l : ℕ)) ∈ maximalIdeal R := by
+        apply hmk
+        simpa only [map_sum, map_mul, map_pow, taylorMonomial, map_prod, hg'] using hg
+      rw [← hg' β, maximalIdeal_quotient_eq_map]
+      exact Ideal.mem_map_of_mem _ (hb g' h1 β)
     set J := span (Set.range fun i : Fin n => z i.succ ^ p) with hJ
     have hJmap : J.map (Ideal.Quotient.mk (span {z 0})) =
         span (Set.range fun i : Fin n => Ideal.Quotient.mk (span {z 0}) (z i.succ) ^ p) := by
       rw [hJ, Ideal.map_span, ← Set.range_comp]
       simp only [Function.comp_def, map_pow]
-    have key : ∀ t : ℕ, ∀ μ : ℕ → (Fin n → Fin p) → k,
-        ∑ j ∈ range t, z 0 ^ j * monomialSum k p (fun i => z i.succ) (μ j) ∈
-          span {z 0 ^ t} ⊔ J → ∀ j < t, μ j = 0 := by
-      intro t
-      induction t with
-      | zero => intro μ _ j hj; omega
-      | succ t iht =>
-        intro μ hμ
-        set X := ∑ j ∈ range t, z 0 ^ j * monomialSum k p (fun i => z i.succ) (μ (j + 1))
-          with hX
-        have hsplit : ∑ j ∈ range (t + 1), z 0 ^ j * monomialSum k p (fun i => z i.succ) (μ j) =
-            z 0 * X + monomialSum k p (fun i => z i.succ) (μ 0) := by
+    have hspan : span (Set.range fun i => z i ^ p) = span {z 0 ^ p} ⊔ J := by
+      rw [Fin.range_fin_succ, Ideal.span_insert]
+      rfl
+    have key : ∀ s, s ≤ p → ∀ μ : ℕ → (Fin n → Fin p) → (ι → Fin p) → R,
+        ∑ j ∈ range s, z 0 ^ j * pSum p b (fun i => z i.succ) (μ j) ∈ span {z 0 ^ s} ⊔ J →
+          ∀ j < s, ∀ α β, μ j α β ∈ maximalIdeal R := by
+      intro s
+      induction s with
+      | zero => intro _ μ _ j hj; omega
+      | succ s ihs =>
+        intro hs μ hμ
+        set X := ∑ j ∈ range s, z 0 ^ j * pSum p b (fun i => z i.succ) (μ (j + 1)) with hX
+        have hsplit : ∑ j ∈ range (s + 1), z 0 ^ j * pSum p b (fun i => z i.succ) (μ j) =
+            z 0 * X + pSum p b (fun i => z i.succ) (μ 0) := by
           rw [sum_range_succ', hX, Finset.mul_sum, pow_zero, one_mul]
           congr 1
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [pow_succ', mul_assoc]
         rw [hsplit] at hμ
-        obtain ⟨y1, hy1, y2, hy2, hy⟩ := Submodule.mem_sup.mp hμ
-        obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.mp hy1
-        -- The term `u_0` is zero, by induction on `n`.
-        have h0 : μ 0 = 0 := by
-          refine ih (R ⧸ span {z 0}) _ hQm hQd _ ?_
-          have hmem : Ideal.Quotient.mk (span {z 0})
-              (monomialSum k p (fun i => z i.succ) (μ 0)) ∈ J.map (Ideal.Quotient.mk _) := by
+        -- The coefficients of `u_0` are in `𝔪`, by induction on `n`.
+        have h0 : ∀ α β, μ 0 α β ∈ maximalIdeal R := by
+          obtain ⟨y1, hy1, y2, hy2, hy⟩ := Submodule.mem_sup.mp hμ
+          obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hy1
+          intro α β
+          refine hmk _ (ih (R ⧸ span {z 0}) _ _ hQm hQd hbQ
+            (fun α β => Ideal.Quotient.mk (span {z 0}) (μ 0 α β)) ?_ α β)
+          have hmem : Ideal.Quotient.mk (span {z 0}) (pSum p b (fun i => z i.succ) (μ 0)) ∈
+              J.map (Ideal.Quotient.mk _) := by
             rw [mk_mem_map_iff]
-            have e : monomialSum k p (fun i => z i.succ) (μ 0) =
-                z 0 * (b * z 0 ^ t - X) + y2 := by
+            have e : pSum p b (fun i => z i.succ) (μ 0) = z 0 * (c * z 0 ^ s - X) + y2 := by
               rw [eq_sub_of_add_eq' hy]
               ring
             rw [e]
-            exact Submodule.add_mem_sup (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
-              hy2
-          rw [mk_monomialSum, hJmap] at hmem
+            exact Submodule.add_mem_sup
+              (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)) hy2
+          rw [mk_pSum, hJmap] at hmem
           exact hmem
-        rw [h0, monomialSum_zero, add_zero] at hy
+        -- So `z_1 X ∈ (z_1^(s + 1)) + J`.
+        have hle : span (Set.range fun i => z i ^ p) ≤ span {z 0 ^ (s + 1)} ⊔ J := by
+          rw [hspan]
+          exact sup_le_sup_right
+            (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow _ hs)) _
+        have hzX : z 0 * X ∈ span {z 0 ^ (s + 1)} ⊔ J := by
+          have h := sub_mem hμ (pSum_mem (t := μ 0) b (fun i => z i.succ)
+            fun α β => hle (pow_mem_span_pow z (by rw [hz]; exact h0 α β)))
+          rwa [add_sub_cancel_right] at h
+        obtain ⟨y1, hy1, y2, hy2, hy⟩ := Submodule.mem_sup.mp hzX
+        obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hy1
         -- Divide by `z_1`.
-        have hX : X ∈ span {z 0 ^ t} ⊔ J := by
-          have h1 : z 0 * (X - b * z 0 ^ t) ∈ J := by
-            have : z 0 * (X - b * z 0 ^ t) = y2 := by
+        have hX : X ∈ span {z 0 ^ s} ⊔ J := by
+          have h1 : z 0 * (X - c * z 0 ^ s) ∈ J := by
+            have : z 0 * (X - c * z 0 ^ s) = y2 := by
               rw [mul_sub, ← hy]
               ring
             rw [this]
             exact hy2
           have h2 := mem_of_mul_mem_span_pow z hz hd h1
-          have : X = b * z 0 ^ t + (X - b * z 0 ^ t) := by ring
+          have : X = c * z 0 ^ s + (X - c * z 0 ^ s) := by ring
           rw [this]
           exact Submodule.add_mem_sup (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)) h2
-        have hrest := iht (fun j => μ (j + 1)) hX
+        have hrest := ihs (by omega) (fun j => μ (j + 1)) hX
         intro j hj
         rcases j with _ | j
         · exact h0
         · exact hrest j (by omega)
-    let μ : ℕ → (Fin n → Fin p) → k := fun j c =>
-      if h : j < p then a (Fin.cons ⟨j, h⟩ c) else 0
-    have hsum : monomialSum k p z a =
-        ∑ j ∈ range p, z 0 ^ j * monomialSum k p (fun i => z i.succ) (μ j) := by
-      rw [monomialSum_succ, ← Fin.sum_univ_eq_sum_range]
+    let μ : ℕ → (Fin n → Fin p) → (ι → Fin p) → R := fun j α =>
+      if h : j < p then t (Fin.cons ⟨j, h⟩ α) else 0
+    have hsum : pSum p b z t = ∑ j ∈ range p, z 0 ^ j * pSum p b (fun i => z i.succ) (μ j) := by
+      rw [pSum_succ, ← Fin.sum_univ_eq_sum_range]
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp only [μ, dite_eq_left j.isLt, Fin.eta]
-    have hspan : span (Set.range fun i => z i ^ p) = span {z 0 ^ p} ⊔ J := by
-      rw [Fin.range_fin_succ, Ideal.span_insert]
-      rfl
-    rw [hsum, hspan] at ha
-    have hμ := key p μ ha
-    funext c
-    have := congrFun (hμ (c 0) (c 0).isLt) (Fin.tail c)
-    simp only [μ, dite_eq_left (c 0).isLt, Fin.eta, Fin.cons_self_tail] at this
+      simp only [μ, Fin.is_lt, ↓reduceDIte, Fin.eta]
+    rw [hsum, hspan] at ht
+    intro c β
+    have := key p le_rfl μ ht (c 0) (c 0).isLt (Fin.tail c) β
+    simp only [μ, Fin.is_lt, ↓reduceDIte, Fin.eta, Fin.cons_self_tail] at this
     exact this
 
 end Independence
@@ -286,28 +326,18 @@ end Independence
 
 section Spanning
 
-variable {k : Type*} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP R p]
-  [IsLocalRing R] [Algebra k R]
+variable [IsLocalRing R]
 
-omit [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP R p] in
-/-- If the residue field of `R` is `k`, then each element of `R` is in `k` modulo `𝔪`. -/
-theorem exists_algebraMap_sub_mem (hk : Function.Surjective (algebraMap k (ResidueField R)))
-    (f : R) : ∃ a : k, f - algebraMap k R a ∈ maximalIdeal R := by
-  obtain ⟨a, ha⟩ := hk (residue R f)
-  refine ⟨a, ?_⟩
-  rw [← residue_eq_zero_iff, map_sub, ← ha, IsScalarTower.algebraMap_apply k R (ResidueField R),
-    ResidueField.algebraMap_eq, sub_self]
-
-/-- Let `z` generate `𝔪`. Then each `y ∈ 𝔪` is `h` modulo `𝔪^2` for some `h ∈ R^p[z] ∩ 𝔪`. -/
-theorem exists_mem_frobeniusAdjoin_sub_mem_sq
-    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
-    (hz : span (Set.range z) = maximalIdeal R) {y : R} (hy : y ∈ maximalIdeal R) :
-    ∃ h ∈ frobeniusAdjoin p z, h ∈ maximalIdeal R ∧ y - h ∈ maximalIdeal R ^ 2 := by
+/-- Let `S` be a subring of `R` that meets each class modulo `𝔪` and contains `z`, and let `z` generate `𝔪`. Then each `y ∈ 𝔪` is `h` modulo `𝔪^2` for some `h ∈ S ∩ 𝔪`. -/
+theorem exists_mem_sub_mem_sq (S : Subring R) (hS : ∀ f, ∃ s ∈ S, f - s ∈ maximalIdeal R)
+    {n : ℕ} (z : Fin n → R) (hz : span (Set.range z) = maximalIdeal R) (hzS : ∀ i, z i ∈ S)
+    {y : R} (hy : y ∈ maximalIdeal R) :
+    ∃ h ∈ S, h ∈ maximalIdeal R ∧ y - h ∈ maximalIdeal R ^ 2 := by
   rw [← hz] at hy
   induction hy using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
-    refine ⟨z i, coord_mem_frobeniusAdjoin p z i, ?_, by simp⟩
+    refine ⟨z i, hzS i, ?_, by simp⟩
     rw [← hz]
     exact subset_span ⟨i, rfl⟩
   | zero => exact ⟨0, zero_mem _, zero_mem _, by simp⟩
@@ -319,37 +349,31 @@ theorem exists_mem_frobeniusAdjoin_sub_mem_sq
     exact add_mem h1s h2s
   | smul r x _ hx =>
     obtain ⟨h, hF, hm, hs⟩ := hx
-    obtain ⟨a, ha⟩ := exists_algebraMap_sub_mem hk r
-    obtain ⟨b, hb⟩ := exists_pow_eq_algebraMap p (R := R) a
-    refine ⟨algebraMap k R a * h, ?_, Ideal.mul_mem_left _ _ hm, ?_⟩
-    · rw [← hb]
-      exact pow_mul_mem_frobeniusAdjoin p b hF
-    · have e : r • x - algebraMap k R a * h = r * (x - h) + (r - algebraMap k R a) * h := by
-        rw [smul_eq_mul]
-        ring
-      rw [e]
-      refine add_mem (Ideal.mul_mem_left _ _ hs) ?_
-      rw [pow_two]
-      exact Ideal.mul_mem_mul ha hm
+    obtain ⟨a, haS, ha⟩ := hS r
+    refine ⟨a * h, mul_mem haS hF, Ideal.mul_mem_left _ _ hm, ?_⟩
+    have e : r • x - a * h = r * (x - h) + (r - a) * h := by
+      rw [smul_eq_mul]
+      ring
+    rw [e]
+    refine add_mem (Ideal.mul_mem_left _ _ hs) ?_
+    rw [pow_two]
+    exact Ideal.mul_mem_mul ha hm
 
-/-- Let `z` generate `𝔪`. Then each `w ∈ 𝔪^N` is in `R^p[z]` modulo `𝔪^(N + 1)`. -/
-theorem exists_mem_frobeniusAdjoin_sub_mem_pow_succ
-    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
-    (hz : span (Set.range z) = maximalIdeal R) (N : ℕ) {w : R} (hw : w ∈ maximalIdeal R ^ N) :
-    ∃ g ∈ frobeniusAdjoin p z, w - g ∈ maximalIdeal R ^ (N + 1) := by
+/-- Under the hypotheses of `exists_mem_sub_mem_sq`, each `w ∈ 𝔪^N` is in `S` modulo `𝔪^(N + 1)`. -/
+theorem exists_mem_sub_mem_pow_succ (S : Subring R) (hS : ∀ f, ∃ s ∈ S, f - s ∈ maximalIdeal R)
+    {n : ℕ} (z : Fin n → R) (hz : span (Set.range z) = maximalIdeal R) (hzS : ∀ i, z i ∈ S)
+    (N : ℕ) {w : R} (hw : w ∈ maximalIdeal R ^ N) :
+    ∃ g ∈ S, w - g ∈ maximalIdeal R ^ (N + 1) := by
   induction N generalizing w with
   | zero =>
-    obtain ⟨a, ha⟩ := exists_algebraMap_sub_mem hk w
-    obtain ⟨b, hb⟩ := exists_pow_eq_algebraMap p (R := R) a
-    refine ⟨algebraMap k R a, ?_, by rwa [zero_add, pow_one]⟩
-    rw [← hb]
-    exact pow_mem_frobeniusAdjoin p z b
+    obtain ⟨a, haS, ha⟩ := hS w
+    exact ⟨a, haS, by rwa [zero_add, pow_one]⟩
   | succ N ih =>
     rw [pow_succ] at hw
     refine Submodule.mul_induction_on hw ?_ ?_
     · intro x hx y hy
       obtain ⟨g, hg, hxg⟩ := ih hx
-      obtain ⟨h, hF, hm, hs⟩ := exists_mem_frobeniusAdjoin_sub_mem_sq hk z hz hy
+      obtain ⟨h, hF, hm, hs⟩ := exists_mem_sub_mem_sq S hS z hz hzS hy
       refine ⟨g * h, mul_mem hg hF, ?_⟩
       have e : x * y - g * h = x * (y - h) + (x - g) * h := by ring
       rw [e]
@@ -363,48 +387,85 @@ theorem exists_mem_frobeniusAdjoin_sub_mem_pow_succ
       rw [add_sub_add_comm]
       exact add_mem h1 h2
 
-/-- Let `z` generate `𝔪`. Then each element of `R` is in `R^p[z]` modulo `𝔪^N`. -/
-theorem exists_mem_frobeniusAdjoin_sub_mem_pow
-    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
-    (hz : span (Set.range z) = maximalIdeal R) (N : ℕ) (f : R) :
-    ∃ g ∈ frobeniusAdjoin p z, f - g ∈ maximalIdeal R ^ N := by
+/-- Under the hypotheses of `exists_mem_sub_mem_sq`, each element of `R` is in `S` modulo `𝔪^N`. -/
+theorem exists_mem_sub_mem_pow (S : Subring R) (hS : ∀ f, ∃ s ∈ S, f - s ∈ maximalIdeal R)
+    {n : ℕ} (z : Fin n → R) (hz : span (Set.range z) = maximalIdeal R) (hzS : ∀ i, z i ∈ S)
+    (N : ℕ) (f : R) : ∃ g ∈ S, f - g ∈ maximalIdeal R ^ N := by
   induction N with
   | zero => exact ⟨0, zero_mem _, by simp⟩
   | succ N ih =>
     obtain ⟨g, hg, hfg⟩ := ih
-    obtain ⟨g', hg', h⟩ := exists_mem_frobeniusAdjoin_sub_mem_pow_succ hk z hz N hfg
+    obtain ⟨g', hg', h⟩ := exists_mem_sub_mem_pow_succ S hS z hz hzS N hfg
     exact ⟨g + g', add_mem hg hg', by rwa [← sub_sub]⟩
 
-/-- **The monomials span `R` modulo `(z_1^p, …, z_n^p)`.** Let `R` be a Noetherian local ring with residue field `k`, and let `z` generate `𝔪`. Then each element of `R` is in `R^p[z]` modulo `(z_1^p, …, z_n^p)`. -/
-theorem exists_mem_frobeniusAdjoin_sub_mem [IsNoetherianRing R]
-    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
-    (hz : span (Set.range z) = maximalIdeal R) (f : R) :
-    ∃ g ∈ frobeniusAdjoin p z, f - g ∈ span (Set.range fun i => z i ^ p) := by
+/-- **The subring `S` spans `R` modulo `(z_1^p, …, z_n^p)`.** Let `R` be a Noetherian local ring, let `z` generate `𝔪`, and let `S` be a subring that contains `z` and meets each class modulo `𝔪`. Then each element of `R` is in `S` modulo `(z_1^p, …, z_n^p)`, for each `p > 0`. -/
+theorem exists_mem_sub_mem_span_pow [IsNoetherianRing R] (p : ℕ) (S : Subring R)
+    (hS : ∀ f, ∃ s ∈ S, f - s ∈ maximalIdeal R) {n : ℕ} (z : Fin n → R)
+    (hz : span (Set.range z) = maximalIdeal R) (hzS : ∀ i, z i ∈ S) (f : R) :
+    ∃ g ∈ S, f - g ∈ span (Set.range fun i => z i ^ p) := by
   have hle : maximalIdeal R ≤ (span (Set.range fun i => z i ^ p)).radical := by
     rw [← hz, span_le]
     rintro _ ⟨i, rfl⟩
     exact Ideal.mem_radical_of_pow_mem (Ideal.le_radical (subset_span ⟨i, rfl⟩))
   obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hle
     (maximalIdeal R).fg_of_isNoetherianRing
-  obtain ⟨g, hg, hfg⟩ := exists_mem_frobeniusAdjoin_sub_mem_pow hk z hz N f
+  obtain ⟨g, hg, hfg⟩ := exists_mem_sub_mem_pow S hS z hz hzS N f
   exact ⟨g, hg, hN hfg⟩
 
 end Spanning
 
-/-! ### The main result -/
+/-! ### The main results -/
 
 section Main
 
 variable {p : ℕ} [Fact p.Prime] [CharP R p]
 
-/-- If `r ∈ (z_1, …, z_n)`, then `r ^ p ∈ (z_1^p, …, z_n^p)`. -/
-theorem pow_mem_span_pow {n : ℕ} (z : Fin n → R) {r : R} (hr : r ∈ span (Set.range z)) :
-    r ^ p ∈ span (Set.range fun i => z i ^ p) := by
-  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hr
-  rw [sum_pow_char]
-  refine sum_mem fun i _ => ?_
-  rw [smul_eq_mul, mul_pow]
-  exact Ideal.mul_mem_left _ _ (subset_span ⟨i, rfl⟩)
+/-- A `p`-basis stays a `p`-basis after a change of the index set. -/
+theorem _root_.Singularity.IsRingPBasis.comp_equiv {ι κ : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype κ] [DecidableEq κ] {x : ι → R} (hB : IsRingPBasis p x) (e : κ ≃ ι) :
+    IsRingPBasis p (x ∘ e) := by
+  let E : (ι → Fin p) ≃ (κ → Fin p) := e.symm.arrowCongr (Equiv.refl _)
+  have hE : ∀ c, taylorMonomial (x ∘ e) (fun l => (E c l : ℕ)) =
+      taylorMonomial x fun l => (c l : ℕ) := fun c => by
+    simp only [E, taylorMonomial, Equiv.arrowCongr_apply, Equiv.symm_symm, Function.comp_apply,
+      Equiv.refl_apply]
+    exact e.prod_comp fun l => x l ^ (c l : ℕ)
+  have hsum : ∀ g : (κ → Fin p) → R, ∑ c, g c ^ p * taylorMonomial (x ∘ e) (fun l => (c l : ℕ)) =
+      ∑ c, g (E c) ^ p * taylorMonomial x fun l => (c l : ℕ) := fun g => by
+    rw [← E.sum_comp]
+    exact sum_congr rfl fun c _ => by rw [hE]
+  refine ⟨fun f => ?_, fun g g' h c => ?_⟩
+  · obtain ⟨g, rfl⟩ := hB.mem f
+    refine mem_frobeniusAdjoin.mpr ⟨fun c => g (E.symm c), ?_⟩
+    rw [hsum]
+    simp only [Equiv.symm_apply_apply]
+  · rw [hsum, hsum] at h
+    simpa using hB.unique (fun c => g (E c)) (fun c => g' (E c)) h (E.symm c)
+
+/-- `frobeniusAdjoin p b` lies in `frobeniusAdjoin p (Sum.elim z b)`. -/
+theorem frobeniusAdjoin_le_sumElim {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] (z : κ → R) (b : ι → R) :
+    frobeniusAdjoin p b ≤ frobeniusAdjoin p (Sum.elim z b) := by
+  rintro f ⟨g, rfl⟩
+  refine sum_mem fun c _ => pow_mul_mem_frobeniusAdjoin p _ ?_
+  rw [taylorMonomial]
+  exact Subring.prod_mem _ fun j _ =>
+    Subring.pow_mem _ (coord_mem_frobeniusAdjoin p (Sum.elim z b) (Sum.inr j)) _
+
+omit [Fact p.Prime] [CharP R p] in
+/-- A sum over the monomials of `Sum.elim z b` is a `pSum`. -/
+theorem sum_pow_mul_taylorMonomial_sumElim {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
+    (z : Fin n → R) (b : ι → R) (t : (Fin n ⊕ ι → Fin p) → R) :
+    ∑ c, t c ^ p * taylorMonomial (Sum.elim z b) (fun l => (c l : ℕ)) =
+      pSum p b z fun α β => t (Sum.elim α β) := by
+  rw [← (Equiv.sumArrowEquivProdArrow (Fin n) ι (Fin p)).symm.sum_comp, Fintype.sum_prod_type,
+    pSum]
+  refine Finset.sum_congr rfl fun α _ => ?_
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun β _ => ?_
+  have e : (Equiv.sumArrowEquivProdArrow (Fin n) ι (Fin p)).symm (α, β) = Sum.elim α β := rfl
+  simp only [e, taylorMonomial, Fintype.prod_sum_type, Sum.elim_inl, Sum.elim_inr]
+  ring
 
 /-- The submodule `𝔪 F_* R` of `F_* R` is the ideal `(z_1^p, …, z_n^p)` of `R`, if `z` generates `𝔪`. Here is the inclusion that we use. -/
 theorem symm_mem_span_pow_of_mem_smul_top [IsLocalRing R] {n : ℕ} (z : Fin n → R)
@@ -420,21 +481,20 @@ theorem symm_mem_span_pow_of_mem_smul_top [IsLocalRing R] {n : ℕ} (z : Fin n �
     rw [map_add]
     exact add_mem hx hy
 
-/-- **`F_* R` is a finite `R`-module** if `R` is essentially of finite type over a perfect field `k` of characteristic `p`. -/
-theorem finite_frobeniusPushforward (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
-    [Algebra k R] [Algebra.EssFiniteType k R] : Module.Finite R (FrobeniusPushforward R p) :=
-  finite_frobeniusPushforward_of_isFFiniteField k (isFFiniteField_of_perfectRing k p)
+/-- **A regular system of parameters with a family `b` independent modulo `𝔪` is a `p`-basis.** Let `R` be a regular local ring of characteristic `p` such that `F_* R` is a finite `R`-module. Let `z_1, …, z_n` generate `𝔪`, with `n = dim R`. Let `b` be a family of `R` such that `∑_β g_β ^ p b^β ∈ 𝔪` forces each `g_β ∈ 𝔪`, and such that each element of `R` is in `R^p[b]` modulo `𝔪`. Then `z, b` is a `p`-basis of `R`.
 
-/-- **A regular system of parameters is a `p`-basis.** Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Let `z_1, …, z_n` generate `𝔪`, with `n = dim R`. Then `z` is a `p`-basis of `R`: each element of `R` is a sum `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, and the coefficients `g_c ^ p` are unique. -/
-theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
-    [IsRegularLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R]
-    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
-    (hz : span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = n) : IsRingPBasis p z := by
-  have := finite_frobeniusPushforward (R := R) (p := p) k
-  let v : (Fin n → Fin p) → FrobeniusPushforward R p := fun c =>
-    of R p (taylorMonomial z fun l => (c l : ℕ))
-  have hv : ∀ g : (Fin n → Fin p) → R, ∑ c, g c • v c =
-      of R p (∑ c, g c ^ p * taylorMonomial z fun l => (c l : ℕ)) := fun g => by
+The monomials span `F_* R` modulo `𝔪 F_* R`, so they span `F_* R` by Nakayama's lemma. The module `F_* R` is flat by the theorem of Kunz, so the monomials are independent over `R` if their images in `F_* R / 𝔪 F_* R` are independent over the residue field. That is `mem_maximalIdeal_of_pSum_mem`. -/
+theorem isRingPBasis_sumElim [IsRegularLocalRing R] [Module.Finite R (FrobeniusPushforward R p)]
+    {n : ℕ} (z : Fin n → R) (hz : span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = n)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (b : ι → R)
+    (hbi : ∀ g : (ι → Fin p) → R, ∑ β, g β ^ p * taylorMonomial b (fun l => (β l : ℕ)) ∈
+      maximalIdeal R → ∀ β, g β ∈ maximalIdeal R)
+    (hbs : ∀ f, ∃ s ∈ frobeniusAdjoin p b, f - s ∈ maximalIdeal R) :
+    IsRingPBasis p (Sum.elim z b) := by
+  let v : (Fin n ⊕ ι → Fin p) → FrobeniusPushforward R p := fun c =>
+    of R p (taylorMonomial (Sum.elim z b) fun l => (c l : ℕ))
+  have hv : ∀ g : (Fin n ⊕ ι → Fin p) → R, ∑ c, g c • v c =
+      of R p (∑ c, g c ^ p * taylorMonomial (Sum.elim z b) fun l => (c l : ℕ)) := fun g => by
     rw [map_sum]
     rfl
   have hzm : ∀ i, z i ∈ maximalIdeal R := fun i => by
@@ -445,7 +505,9 @@ theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [Pe
     refine top_unique (Submodule.le_of_le_smul_of_le_jacobson_bot (I := maximalIdeal R)
       Module.Finite.fg_top (maximalIdeal_le_jacobson _) ?_)
     intro x _
-    obtain ⟨g, hg, hfg⟩ := exists_mem_frobeniusAdjoin_sub_mem hk z hz ((of R p).symm x)
+    obtain ⟨g, hg, hfg⟩ := exists_mem_sub_mem_span_pow p (frobeniusAdjoin p (Sum.elim z b))
+      (fun f => (hbs f).imp fun s hs => ⟨frobeniusAdjoin_le_sumElim z b hs.1, hs.2⟩) z hz
+      (fun i => coord_mem_frobeniusAdjoin p (Sum.elim z b) (Sum.inl i)) ((of R p).symm x)
     obtain ⟨g', hg'⟩ := mem_frobeniusAdjoin.mp hg
     have h1 : of R p g ∈ Submodule.span R (Set.range v) := by
       rw [hg', ← hv]
@@ -468,14 +530,14 @@ theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [Pe
     refine Module.IsLocalRing.linearIndependent_of_flat v ?_
     rw [Fintype.linearIndependent_iff]
     intro g hg c
-    choose t ht using fun c => hk (g c)
-    have hsmul : ∀ c, algebraMap k R (t c) •
+    choose t ht using fun c => residue_surjective (R := R) (g c)
+    have hsmul : ∀ c, t c •
         TensorProduct.mk R (ResidueField R) (FrobeniusPushforward R p) 1 (v c) =
           g c • TensorProduct.mk R (ResidueField R) (FrobeniusPushforward R p) 1 (v c) :=
       fun c => by
-        rw [← ht c, IsScalarTower.algebraMap_apply k R (ResidueField R)]
+        rw [← ht c, ← ResidueField.algebraMap_eq]
         exact (algebraMap_smul (ResidueField R) _ _).symm
-    have hmem : ∑ c, algebraMap k R (t c) • v c ∈
+    have hmem : ∑ c, t c • v c ∈
         maximalIdeal R • (⊤ : Submodule R (FrobeniusPushforward R p)) := by
       rw [← LinearMap.ker_tensorProductMk, LinearMap.mem_ker]
       change TensorProduct.mk R (ResidueField R) (FrobeniusPushforward R p) 1 _ = 0
@@ -483,14 +545,12 @@ theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [Pe
       simp only [map_smul, hsmul]
       simpa using hg
     have h2 := symm_mem_span_pow_of_mem_smul_top z hz hmem
-    have h3 : (of R p).symm (∑ c, algebraMap k R (t c) • v c) =
-        monomialSum k p z fun c => t c ^ p := by
-      rw [hv, RingEquiv.symm_apply_apply]
-      simp only [monomialSum, map_pow]
-    rw [h3] at h2
-    have h4 : t c ^ p = 0 :=
-      congrFun (eq_zero_of_monomialSum_mem_span_pow n R z hz hd _ h2) c
-    rw [← ht c, (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero).mp h4, map_zero]
+    rw [hv, RingEquiv.symm_apply_apply, sum_pow_mul_taylorMonomial_sumElim] at h2
+    have h3 : t (Sum.elim (c ∘ Sum.inl) (c ∘ Sum.inr)) ∈ maximalIdeal R :=
+      mem_maximalIdeal_of_pSum_mem n R b z hz hd hbi _ h2 (c ∘ Sum.inl) (c ∘ Sum.inr)
+    rw [Sum.elim_comp_inl_inr] at h3
+    rw [← ht c, residue_eq_zero_iff]
+    exact h3
   refine ⟨fun f => ?_, fun g g' h c => ?_⟩
   · have hf : of R p f ∈ Submodule.span R (Set.range v) := by
       rw [hspan]
@@ -500,11 +560,40 @@ theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [Pe
     exact mem_frobeniusAdjoin.mpr ⟨g, (of R p).injective hg.symm⟩
   · have h' : ∑ c, (g c - g' c) • v c = 0 := by
       rw [hv]
-      have e : ∑ c, (g c - g' c) ^ p * taylorMonomial z (fun l => (c l : ℕ)) = 0 := by
+      have e : ∑ c, (g c - g' c) ^ p * taylorMonomial (Sum.elim z b) (fun l => (c l : ℕ)) = 0 := by
         simp only [sub_pow_char, sub_mul, Finset.sum_sub_distrib, h, sub_self]
       rw [e, map_zero]
     have := Fintype.linearIndependent_iff.mp hli _ h' c
     rw [sub_eq_zero.mp this]
+
+/-- If the residue field of `R` is `k`, then each element of `R` is in `k` modulo `𝔪`. -/
+theorem exists_algebraMap_sub_mem {k : Type*} [Field k] [IsLocalRing R] [Algebra k R]
+    (hk : Function.Surjective (algebraMap k (ResidueField R))) (f : R) :
+    ∃ a : k, f - algebraMap k R a ∈ maximalIdeal R := by
+  obtain ⟨a, ha⟩ := hk (residue R f)
+  refine ⟨a, ?_⟩
+  rw [← residue_eq_zero_iff, map_sub, ← ha, IsScalarTower.algebraMap_apply k R (ResidueField R),
+    ResidueField.algebraMap_eq, sub_self]
+
+/-- **`F_* R` is a finite `R`-module** if `R` is essentially of finite type over a perfect field `k` of characteristic `p`. -/
+theorem finite_frobeniusPushforward (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
+    [Algebra k R] [Algebra.EssFiniteType k R] : Module.Finite R (FrobeniusPushforward R p) :=
+  finite_frobeniusPushforward_of_isFFiniteField k (isFFiniteField_of_perfectRing k p)
+
+/-- **A regular system of parameters is a `p`-basis.** Let `k` be a perfect field of characteristic `p`, and let `R` be a regular local ring that is essentially of finite type over `k`, with residue field `k`. Let `z_1, …, z_n` generate `𝔪`, with `n = dim R`. Then `z` is a `p`-basis of `R`: each element of `R` is a sum `∑_c g_c ^ p z^c` over `c ∈ {0, …, p - 1}^n`, and the coefficients `g_c ^ p` are unique. This is `isRingPBasis_sumElim` with an empty family `b`. -/
+theorem isRingPBasis_of_isRegularLocalRing (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
+    [IsRegularLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R]
+    (hk : Function.Surjective (algebraMap k (ResidueField R))) {n : ℕ} (z : Fin n → R)
+    (hz : span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = n) : IsRingPBasis p z := by
+  have := finite_frobeniusPushforward (R := R) (p := p) k
+  have hB := isRingPBasis_sumElim z hz hd (Fin.elim0 : Fin 0 → R) (fun g hg β => by
+      rw [Fintype.sum_subsingleton _ β, taylorMonomial, Fin.prod_univ_zero, mul_one] at hg
+      exact (maximalIdeal.isMaximal R).isPrime.mem_of_pow_mem p hg)
+    fun f => by
+      obtain ⟨a, ha⟩ := exists_algebraMap_sub_mem hk f
+      obtain ⟨c, hc⟩ := exists_pow_eq_algebraMap p (R := R) a
+      exact ⟨c ^ p, pow_mem_frobeniusAdjoin p _ c, by rwa [hc]⟩
+  exact hB.comp_equiv (Equiv.sumEmpty (Fin n) (Fin 0)).symm
 
 end Main
 

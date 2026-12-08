@@ -33378,14 +33378,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B3.1. A regular system of parameters of a regular local ring is a weakly regular sequence.'
-    - name: Singularity.Algebra.eq_zero_of_monomialSum_mem_span_pow
+    - name: Singularity.Algebra.mem_maximalIdeal_of_pSum_mem
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let z be a regular system of parameters of a regular local ring R that contains a field k. A sum of the monomials z^c, 0 <= c_i < p, with coefficients in k lies in the ideal (z_1^p, ..., z_n^p) only if all the coefficients are zero.'
-    - name: Singularity.Algebra.exists_mem_frobeniusAdjoin_sub_mem
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the independence step: let z be a regular system of parameters of a regular local ring R of characteristic p, and let b be a family whose p-th power combinations are in the maximal ideal only with coefficients in the maximal ideal. If the sum of the terms t_ab^p b^b z^a lies in (z_1^p, ..., z_n^p), then each t_ab is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_mem_sub_mem_span_pow
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let R be a noetherian local ring with residue field k, and let z generate the maximal ideal. Each element of R is a sum of the elements a^p z^c modulo the ideal (z_1^p, ..., z_n^p).'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the spanning step: let R be a noetherian local ring, let z generate the maximal ideal, and let S be a subring that contains z and meets each class modulo the maximal ideal. Then each element of R is in S modulo (z_1^p, ..., z_n^p). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.finite_frobeniusPushforward
       kind: theorem
       status: proved
@@ -33394,10 +33394,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 1, Proposition 3.4.2, used in Volume 10, Theorem 9.1.4, Step 2: a ring essentially of finite type over an F-finite field is finite over its subring of p-th powers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRingPBasis_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook in ring form: let R be a regular local ring of characteristic p that is finite over its subring of p-th powers, let z be a regular system of parameters, and let b be a family whose classes behave like a p-basis of the residue field. Then z together with b is a p-basis of R. The proof uses Nakayama and the flatness theorem of Kunz. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. A p-basis stays a p-basis after a change of the index set. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isRingPBasis_of_isRegularLocalRing
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let R be a regular local ring essentially of finite type over a perfect field k, with residue field k. Then each regular system of parameters of R is a p-basis. The proof uses Nakayama and the theorem of Kunz.'
+      note: 'Part of the work on Target T7 (issue #685), item B3.1. Let R be a regular local ring essentially of finite type over a perfect field k, with residue field k. Then each regular system of parameters of R is a p-basis. It is the case of Singularity.Algebra.isRingPBasis_sumElim with no lifts.'
     - name: Singularity.regularParametersArePBasis
       kind: theorem
       status: proved
@@ -59434,10 +59442,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, the regular half for r equations: a prime of k[T]/(g_1, ..., g_r) that does not contain an r by r minor of the absolute Jacobian matrix is in the regular locus. The converse and the Fitting ideal description are not proved. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.KunzFreeness
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the freeness theorem of Kunz, as a named input: for an F-finite regular local ring of characteristic p, a regular system of parameters together with lifts of a p-basis of the residue field is a p-basis of the ring. The book proves it with Theorems 3.5.2 and 3.5.3; Lean has the case of a perfect residue field (Singularity.Algebra.isRingPBasis_of_isRegularLocalRing). This is a definition of a proposition.'
+    - name: Singularity.isRingPBasis_sumElim_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.4 of the handbook, the freeness theorem of Kunz: for an F-finite regular local ring of characteristic p, a regular system of parameters together with lifts of a p-basis of the residue field is a p-basis of the ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: known
