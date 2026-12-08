@@ -52,7 +52,7 @@ variable {X Y Z : Scheme.{u}}
 
 /-- The inverse image of `J 𝒪_Y` along `q : Z ⟶ Y` is invertible if and only if the inverse image
 of `J` along `q ≫ p` is. -/
-theorem isInvertibleInverseImage_comap_iff (q : Z ⟶ Y) (p : Y ⟶ X) (J : X.IdealSheafData) :
+theorem isInvertibleInverseImage_comap_iff {q : Z ⟶ Y} {p : Y ⟶ X} {J : X.IdealSheafData} :
     IsInvertibleInverseImage q (J.comap p) ↔ IsInvertibleInverseImage (q ≫ p) J := by
   have h : ∀ z, (stalkIdeal (J.comap p) (q z)).map (q.stalkMap z).hom =
       (stalkIdeal J ((q ≫ p) z)).map ((q ≫ p).stalkMap z).hom := fun z => by
@@ -136,12 +136,12 @@ theorem IsBlowup.comp {p : Y ⟶ X} {q : Z ⟶ Y} {I J : X.IdealSheafData} (hp :
   have hP : ∀ x, stalkIdeal (I * J) x = stalkIdeal I x * stalkIdeal J x := stalkIdeal_mul I J
   refine ⟨inferInstance, (OneBlowup.isInvertibleInverseImage_mul_iff (q ≫ p) hP).2
     ⟨hq.isInvertibleInverseImage_comp hp.invertible,
-      (isInvertibleInverseImage_comap_iff q p J).1 hq.invertible⟩, fun T _ g hg => ?_,
+      isInvertibleInverseImage_comap_iff.1 hq.invertible⟩, fun T _ g hg => ?_,
     inferInstance⟩
   obtain ⟨hgI, hgJ⟩ := (OneBlowup.isInvertibleInverseImage_mul_iff g hP).1 hg
   obtain ⟨h, hh, huniq⟩ := hp.universal T g hgI
   obtain ⟨k, hk, hkuniq⟩ := hq.universal T h
-    ((isInvertibleInverseImage_comap_iff h p J).2 (by rw [hh]; exact hgJ))
+    (isInvertibleInverseImage_comap_iff.2 (by rw [hh]; exact hgJ))
   refine ⟨k, show k ≫ q ≫ p = g by rw [← Category.assoc, hk, hh],
     fun k' hk' => hkuniq k' (huniq (k' ≫ q) ?_)⟩
   show (k' ≫ q) ≫ p = g
