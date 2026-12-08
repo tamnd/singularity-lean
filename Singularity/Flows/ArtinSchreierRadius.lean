@@ -2,28 +2,30 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Control.TaylorLocus
 import Singularity.Flows.ArtinSchreier
+import Singularity.Flows.GroupLaw
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
+import Singularity.Monomialization.PBasis.Degree
 import Singularity.Valuation.Temkin.ArtinSchreierRamified
 
 /-!
 # Artin-Schreier lifts of exact translations
 
-This file proves part (a) of Proposition 19.3.1 of Volume 10, the parts of (b) on (F1), (F3), (F4) and iterativity, and the first criterion of (c). Let `K` be a field of characteristic `p` with a rank one valuation `v`, written multiplicatively as an absolute value, let `θ` be a Hasse-Schmidt map of `K` and let `L = K[Z]/(Z^p - Z - h)` with `Z^p - Z - h` irreducible, `z` the class of `Z`. Let `w` be a valuation of `L` extending `v`. Assume `θ(h) = h - λ t + λ^p t^p` with `λ ∈ K`, so that the extension `Θ` of `θ` to `L` of Proposition 18.5.4 sends `z` to `z + λ t`, and that the powers of `z` are orthogonal:
+This file proves parts (a) and (b) of Proposition 19.3.1 of Volume 10 and the first criterion of (c). Let `K` be a field of characteristic `p` with a rank one valuation `v`, written multiplicatively as an absolute value, let `θ` be a Hasse-Schmidt map of `K` and let `L = K[Z]/(Z^p - Z - h)` with `Z^p - Z - h` irreducible, `z` the class of `Z`. Let `w` be a valuation of `L` extending `v`. Assume `θ(h) = h - λ t + λ^p t^p` with `λ ∈ K`, so that the extension `Θ` of `θ` to `L` of Proposition 18.5.4 sends `z` to `z + λ t`, and that the powers of `z` are orthogonal:
 
   `|∑_{j < p} g_j z^j| = max_j |g_j| |z|^j` for all `g_0, ..., g_{p-1} ∈ K`.
 
 Then:
 
 * (a) if `λ ≠ 0`, the radius of `Θ` is `min(r(θ), |z| / |λ|)`;
-* (b) for `Λ > 0` with `|λ| Λ < |z|`, conditions (F1), (F3) and (F4) at `Λ` pass from `θ` to `Θ`; and if `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative.
-
+* (b) for `Λ > 0` with `|λ| Λ < |z|`, conditions (F1), (F3), (F4) and (F5) at `Λ` pass from `θ` to `Θ`. If in addition `θ(λ) = λ` and `θ` satisfies (F2) at `Λ` with the constant `c₀`, then so does `Θ`, with the same `c₀`; and if `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative. In particular, if `θ` is an approximate additive flow of radius `Λ` and `θ(λ) = λ`, then so is `Θ`.
 * (c) if `|h| > 1` and `|h|` is not the `p`-th power of a value of `K`, the powers of `z` are orthogonal and `|z|^p = |h|`.
 
-The other two statements of (c), for `|h| ≤ 1` and for `e(w/v) = f(w/v) = 1`, and the parts of (b) on (F2) and (F5) are not in this file. The proposition concerns the defectless case: by (c), the orthogonality forces `e(w/v) = p` or `f(w/v) = p`.
+The other two statements of (c), for `|h| ≤ 1` and for `e(w/v) = f(w/v) = 1`, are not in this file. The orthogonality is the hypothesis (19.3.1) of the book, nothing stronger; it is the defectless case, since by (c) it fails when `e(w/v) = f(w/v) = 1`.
 
-The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and `Θ(G) = ∑_j θ(g_j) (z + λ t)^j`. At a radius `Λ` with `|λ| Λ ≤ |z|`, each coefficient of `t^n` in `z + λ t` has size at most `|z| Λ^{-n}`, so each coefficient of `t^m` in a term has size at most `|g_j| |z|^j Λ^{-m}`, and the orthogonality says the largest of the numbers `|g_j| |z|^j` is `|G|`. The bounds are kept coefficientwise, through the ultrametric inequality: if `|F_n| Λ^n ≤ c` and `|F'_n| Λ^n ≤ c'` for all `n`, then `|(F F')_n| Λ^n ≤ c c'`, with strict inequality for `n ≥ 1` when both bounds are strict for `n ≥ 1`. For (F4), a series whose terms `|F_n| Λ^n` tend to `0` keeps this property after multiplication by a polynomial. For iterativity, the two ring maps `Θ^{(t)} ∘ Θ^{(s)}` and `Θ^{(s + t)}` from `L` to `L[[s, t]]` agree on `K` because `θ` is iterative, and on `z`, where both give `z + λ (s + t)` because `θ(λ) = λ`.
+The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and `Θ(G) = ∑_j θ(g_j) (z + λ t)^j`. At a radius `Λ` with `|λ| Λ ≤ |z|`, each coefficient of `t^n` in `z + λ t` has size at most `|z| Λ^{-n}`, so each coefficient of `t^m` in a term has size at most `|g_j| |z|^j Λ^{-m}`, and the orthogonality says the largest of the numbers `|g_j| |z|^j` is `|G|`. The bounds are kept coefficientwise, through the ultrametric inequality: if `|F_n| Λ^n ≤ c` and `|F'_n| Λ^n ≤ c'` for all `n`, then `|(F F')_n| Λ^n ≤ c c'`, with strict inequality for `n ≥ 1` when both bounds are strict for `n ≥ 1`. For (F4), a series whose terms `|F_n| Λ^n` tend to `0` keeps this property after multiplication by a polynomial. For (F2) and iterativity, the two ring maps `Θ^{(s)} Θ^{(t)}` and `Θ^{(s + t)}` from `L` to `L[[s, t]]` both send `z` to `z + λ (s + t)` because `θ(λ) = λ`. So their difference at `G` is `∑_j D(g_j) (z + λ (s + t))^j`, where `D(g_j)` is their difference at `g_j ∈ K`, and the same coefficientwise bounds, now in two variables with the weight `Λ^{l + m}` on `s^l t^m`, give (F2) with the same `c₀`. For (F5), `L / K` is separable, so a `p`-basis of `K` is one of `L` (Lemma 3.2.6), and `Θ` agrees with `θ` on it.
 
 ## Main results
 
@@ -31,7 +33,10 @@ The proof is the book's. Every element of `L` is `G = ∑_{j < p} g_j z^j`, and 
 * `Singularity.HasseSchmidtMap.isIsometricAt_artinSchreierExtend`: if `|θ_m g| Λ^m ≤ |g|` for all `g`, `m` and `|λ| Λ ≤ |z|`, then the same holds for `Θ`.
 * `Singularity.HasseSchmidtMap.radius_artinSchreierExtend`: Proposition 19.3.1(a), `r(Θ) = min(r(θ), |z| / |λ|)`.
 * `Singularity.HasseSchmidtMap.artinSchreierExtend_lt`, `Singularity.HasseSchmidtMap.artinSchreierExtend_sharp`, `Singularity.HasseSchmidtMap.artinSchreierExtend_tendsto`: Proposition 19.3.1(b), conditions (F1), (F3) and (F4) pass from `θ` to `Θ`.
+* `Singularity.HasseSchmidtMap.artinSchreierExtend_almostAdditive`: Proposition 19.3.1(b), (F2) passes from `θ` to `Θ` with the same `c₀` when `θ(λ) = λ`.
+* `Singularity.HasseSchmidtMap.artinSchreierExtend_polynomial`: Proposition 19.3.1(b), (F5) passes from `θ` to `Θ`.
 * `Singularity.HasseSchmidtMap.isIterative_artinSchreierExtend`: Proposition 19.3.1(b), `Θ` is iterative if `θ` is and `θ(λ) = λ`.
+* `Singularity.HasseSchmidtMap.isApproximateAdditiveFlow_artinSchreierExtend`: Proposition 19.3.1(b), an approximate additive flow with `θ(λ) = λ` lifts to one.
 * `Singularity.HasseSchmidtMap.orthogonal_of_one_lt`: Proposition 19.3.1(c), the first criterion for the orthogonality.
 -/
 
@@ -157,6 +162,60 @@ private theorem tendsto_coeff_mul_polynomial {F : R⟦X⟧}
       coeff_mul_X_pow, coeff_mul_C, map_mul, pow_add]
     ring
 
+/-- If `|F_n| Λ^{|n|} ≤ c` and `|F'_n| Λ^{|n|} ≤ c` for all exponents `n`, then `|(F + F')_n| Λ^{|n|} ≤ c`. -/
+private theorem mvCoeff_add_le {σ : Type*} {F F' : MvPowerSeries σ R} {c : ℝ≥0}
+    (hF : ∀ n, w (MvPowerSeries.coeff n F) * Λ ^ n.degree ≤ c)
+    (hF' : ∀ n, w (MvPowerSeries.coeff n F') * Λ ^ n.degree ≤ c) (n : σ →₀ ℕ) :
+    w (MvPowerSeries.coeff n (F + F')) * Λ ^ n.degree ≤ c := by
+  rw [map_add]
+  refine (mul_le_mul_of_nonneg_right (w.map_add _ _) zero_le).trans ?_
+  rw [max_mul_of_nonneg _ _ zero_le]
+  exact max_le (hF n) (hF' n)
+
+/-- If `|F_n| Λ^{|n|} ≤ c` and `|F'_n| Λ^{|n|} ≤ c'` for all exponents `n`, then `|(F F')_n| Λ^{|n|} ≤ c c'`. -/
+private theorem mvCoeff_mul_le {σ : Type*} {F F' : MvPowerSeries σ R} {c c' : ℝ≥0}
+    (hF : ∀ n, w (MvPowerSeries.coeff n F) * Λ ^ n.degree ≤ c)
+    (hF' : ∀ n, w (MvPowerSeries.coeff n F') * Λ ^ n.degree ≤ c') (n : σ →₀ ℕ) :
+    w (MvPowerSeries.coeff n (F * F')) * Λ ^ n.degree ≤ c * c' := by
+  classical
+  rw [MvPowerSeries.coeff_mul]
+  refine map_sum_mul_le w fun q hq => ?_
+  rw [map_mul, ← Finset.mem_antidiagonal.1 hq, map_add, pow_add, mul_mul_mul_comm]
+  exact mul_le_mul (hF _) (hF' _) zero_le zero_le
+
+/-- If `|F_n| Λ^{|n|} ≤ c` for all exponents `n`, then `|(F^j)_n| Λ^{|n|} ≤ c^j`. -/
+private theorem mvCoeff_pow_le {σ : Type*} {F : MvPowerSeries σ R} {c : ℝ≥0}
+    (hF : ∀ n, w (MvPowerSeries.coeff n F) * Λ ^ n.degree ≤ c) (j : ℕ) (n : σ →₀ ℕ) :
+    w (MvPowerSeries.coeff n (F ^ j)) * Λ ^ n.degree ≤ c ^ j := by
+  classical
+  induction j generalizing n with
+  | zero =>
+    rw [pow_zero, pow_zero, MvPowerSeries.coeff_one]
+    split_ifs with h
+    · simp [h]
+    · simp
+  | succ j ih =>
+    rw [pow_succ, pow_succ]
+    exact mvCoeff_mul_le w ih hF n
+
+/-- The coefficients of `z + c (s + t)` in `R[[s, t]]` satisfy `|·| Λ^{|n|} ≤ |z|` when `|c| Λ ≤ |z|`. -/
+private theorem mvCoeff_translation_le {z c : R} (h : w c * Λ ≤ w z) (n : Unit ⊕ Unit →₀ ℕ) :
+    w (MvPowerSeries.coeff n (MvPowerSeries.C z + MvPowerSeries.C c *
+      (MvPowerSeries.X (Sum.inl ()) + MvPowerSeries.X (Sum.inr ())))) * Λ ^ n.degree ≤ w z := by
+  classical
+  have hX (i : Unit ⊕ Unit) (n : Unit ⊕ Unit →₀ ℕ) :
+      w (MvPowerSeries.coeff n (MvPowerSeries.C c * MvPowerSeries.X i)) * Λ ^ n.degree ≤ w z := by
+    rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
+    split_ifs with hn
+    · simpa [hn] using h
+    · simp
+  rw [mul_add]
+  refine mvCoeff_add_le w (fun n => ?_) (mvCoeff_add_le w (hX _) (hX _)) n
+  rw [MvPowerSeries.coeff_C]
+  split_ifs with hn
+  · simp [hn]
+  · simp
+
 end Bounds
 
 namespace HasseSchmidtMap
@@ -182,6 +241,20 @@ theorem exists_eq_sum_root (G : AdjoinRoot (artinSchreierPoly p h)) :
   rw [← AdjoinRoot.mk_leftInverse hf (AdjoinRoot.mk _ q), AdjoinRoot.modByMonicHom_mk,
     ← AdjoinRoot.aeval_eq, Polynomial.aeval_eq_sum_range' hlt]
   simp only [Algebra.smul_def, AdjoinRoot.algebraMap_eq]
+
+/-- The members of an absolute `p`-basis are pairwise distinct. -/
+private theorem injective_of_isAbsolutePBasis {d : ℕ} {τ : Fin d → K} (hτ : IsAbsolutePBasis p τ) :
+    Function.Injective τ := by
+  classical
+  let e (i : Fin d) : Fin d → Fin p := fun j => if j = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩
+  have he (i : Fin d) : ∏ j, τ j ^ (e i j : ℕ) = τ i := by
+    rw [Fintype.prod_eq_single i fun j hj => by simp [e, hj]]
+    simp [e]
+  intro i i' hii'
+  by_contra hne
+  have := congrFun (hτ.1.injective (show (fun α : Fin d → Fin p => ∏ j, τ j ^ (α j : ℕ)) (e i) =
+    (fun α : Fin d → Fin p => ∏ j, τ j ^ (α j : ℕ)) (e i') by simp only [he, hii'])) i
+  simp [e, hne] at this
 
 variable [Fact (Irreducible (artinSchreierPoly p h))] {v : Valuation K ℝ≥0}
   {w : Valuation (AdjoinRoot (artinSchreierPoly p h)) ℝ≥0} {θ : HasseSchmidtMap K} {lam : K}
@@ -300,40 +373,164 @@ theorem artinSchreierExtend_tendsto (hw : ∀ g, w (ι g) = v g)
   refine tendsto_coeff_mul_polynomial w ?_ _
   simpa only [coeff_map, hw, coeff_apply] using hθ (g j)
 
-/-- **Proposition 19.3.1(b)**, iterativity: if `θ(h) = h - λ t + λ^p t^p`, `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative. -/
-theorem isIterative_artinSchreierExtend
-    (hθh : θ.toRingHom h = C h - C lam * X + C (lam ^ p) * X ^ p) (hit : θ.IsIterative)
-    (hlam : θ.toRingHom lam = C lam) : (θ.artinSchreierExtend p h).IsIterative := by
+omit [Fact (Irreducible (artinSchreierPoly p h))] in
+/-- `Θ_m(g) = θ_m(g)` for `g ∈ K`. -/
+theorem coeff_artinSchreierExtend_of (g : K) (m : ℕ) :
+    (θ.artinSchreierExtend p h).coeff m (ι g) = ι (θ.coeff m g) := by
+  rw [coeff_apply, artinSchreierExtend_of, coeff_map]
+  rfl
+
+/-- The group law defect of `Θ` at `g ∈ K` is that of `θ`. -/
+theorem coeff_groupLawDefect_artinSchreierExtend_of (g : K) (n : Unit ⊕ Unit →₀ ℕ) :
+    MvPowerSeries.coeff n ((θ.artinSchreierExtend p h).groupLawDefect (ι g)) =
+      ι (MvPowerSeries.coeff n (θ.groupLawDefect g)) := by
+  simp only [coeff_groupLawDefect, coeff_artinSchreierExtend_of, map_sub, map_mul, map_natCast]
+
+/-- If `θ(h) = h - λ t + λ^p t^p` and `θ(λ) = λ`, the two ring maps `Θ^{(s)} Θ^{(t)}` and `Θ^{(s+t)}` from `L` to `L[[s, t]]` both send `z` to `z + λ (s + t)`. Hence the group law defect `Θ^{(s)} Θ^{(t)}(G) - Θ^{(s+t)}(G)` at `G = ∑_j g_j z^j` is `∑_j D(g_j) (z + λ (s + t))^j`, where `D(g_j)` is the defect at `g_j ∈ K`. -/
+theorem groupLawDefect_artinSchreierExtend
+    (hθh : θ.toRingHom h = C h - C lam * X + C (lam ^ p) * X ^ p) (hlam : θ.toRingHom lam = C lam)
+    (g : ℕ → K) :
+    (θ.artinSchreierExtend p h).groupLawDefect (∑ j ∈ Finset.range p, ι (g j) * z ^ j) =
+      ∑ j ∈ Finset.range p, (θ.artinSchreierExtend p h).groupLawDefect (ι (g j)) *
+        (MvPowerSeries.C z + MvPowerSeries.C (ι lam) *
+          (MvPowerSeries.X (Sum.inl ()) + MvPowerSeries.X (Sum.inr ()))) ^ j := by
   have ha : MvPowerSeries.HasSubst (fun _ : Unit => (MvPowerSeries.X (Sum.inl ()) +
       MvPowerSeries.X (Sum.inr ()) :
         MvPowerSeries (Unit ⊕ Unit) (AdjoinRoot (artinSchreierPoly p h)))) :=
     MvPowerSeries.hasSubst_of_constantCoeff_zero fun _ => by simp
-  have hcoeff (g : K) (m : ℕ) : (θ.artinSchreierExtend p h).coeff m (ι g) = ι (θ.coeff m g) := by
-    rw [coeff_apply, artinSchreierExtend_of, coeff_map]
-    rfl
-  have key : (extendCoeffwise (θ.artinSchreierExtend p h).toRingHom).comp
-      (θ.artinSchreierExtend p h).toRingHom =
-      (MvPowerSeries.substAlgHom ha).toRingHom.comp (θ.artinSchreierExtend p h).toRingHom := by
-    refine AdjoinRoot.ringHom_ext (RingHom.ext fun g => MvPowerSeries.ext fun n => ?_) ?_
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        MvPowerSeries.coe_substAlgHom]
-      rw [eq_sumSplit_symm n, coeff_extendCoeffwise_apply, coeff_subst_inl_add_inr, hcoeff,
-        hcoeff, hit, map_mul, map_natCast, add_comm (n (Sum.inl ())), Nat.choose_symm_add,
-        ← hcoeff]
-      rfl
-    · have hΘlam : (θ.artinSchreierExtend p h).toRingHom (ι lam) = C (ι lam) := by
-        rw [artinSchreierExtend_of, hlam, map_C]
-      rw [RingHom.comp_apply, RingHom.comp_apply, artinSchreierExtend_root_eq hθh]
-      simp only [extendCoeffwise, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        map_add, map_mul, MvPowerSeries.map_C, MvPowerSeries.map_X, hΘlam,
-        artinSchreierExtend_root_eq hθh, PowerSeries.C_apply, PowerSeries.X_apply, sumFlatten_C_C,
-        sumFlatten_C_X, sumFlatten_X]
-      simp only [MvPowerSeries.coe_substAlgHom, MvPowerSeries.subst_C, MvPowerSeries.subst_X ha]
-      ring
-  rw [isIterative_iff]
-  intro G
-  have := RingHom.congr_fun key G
-  simpa using this
+  have hΘlam : (θ.artinSchreierExtend p h).toRingHom (ι lam) = C (ι lam) := by
+    rw [artinSchreierExtend_of, hlam, map_C]
+  have hE : extendCoeffwise (θ.artinSchreierExtend p h).toRingHom
+      ((θ.artinSchreierExtend p h).toRingHom z) = MvPowerSeries.C z + MvPowerSeries.C (ι lam) *
+        (MvPowerSeries.X (Sum.inl ()) + MvPowerSeries.X (Sum.inr ())) := by
+    simp only [artinSchreierExtend_root_eq hθh, extendCoeffwise, RingHom.comp_apply, map_add,
+      map_mul, MvPowerSeries.map_C, MvPowerSeries.map_X, hΘlam, PowerSeries.C_apply,
+      PowerSeries.X_apply, sumFlatten_C_C, sumFlatten_C_X, sumFlatten_X]
+    ring
+  have hS : MvPowerSeries.substAlgHom ha ((θ.artinSchreierExtend p h).toRingHom z) =
+      MvPowerSeries.C z + MvPowerSeries.C (ι lam) *
+        (MvPowerSeries.X (Sum.inl ()) + MvPowerSeries.X (Sum.inr ())) := by
+    simp only [artinSchreierExtend_root_eq hθh, map_add, map_mul, PowerSeries.C_apply,
+      PowerSeries.X_apply]
+    simp only [MvPowerSeries.coe_substAlgHom, MvPowerSeries.subst_C, MvPowerSeries.subst_X ha]
+  rw [groupLawDefect, ← MvPowerSeries.coe_substAlgHom ha]
+  simp only [map_sum, map_mul, map_pow, hE, hS, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← sub_mul, groupLawDefect, MvPowerSeries.coe_substAlgHom]
+
+/-- **Proposition 19.3.1(b)**, iterativity: if `θ(h) = h - λ t + λ^p t^p`, `θ` is iterative and `θ(λ) = λ`, then `Θ` is iterative. -/
+theorem isIterative_artinSchreierExtend
+    (hθh : θ.toRingHom h = C h - C lam * X + C (lam ^ p) * X ^ p) (hit : θ.IsIterative)
+    (hlam : θ.toRingHom lam = C lam) : (θ.artinSchreierExtend p h).IsIterative := by
+  refine ((θ.artinSchreierExtend p h).isIterative_iff).2 fun G => sub_eq_zero.1 ?_
+  obtain ⟨g, rfl⟩ := exists_eq_sum_root G
+  change (θ.artinSchreierExtend p h).groupLawDefect _ = 0
+  rw [groupLawDefect_artinSchreierExtend hθh hlam]
+  refine Finset.sum_eq_zero fun j _ => ?_
+  have h0 : θ.groupLawDefect (g j) = 0 := sub_eq_zero.2 ((θ.isIterative_iff).1 hit (g j))
+  have hD : (θ.artinSchreierExtend p h).groupLawDefect (ι (g j)) = 0 :=
+    MvPowerSeries.ext fun n => by simp [coeff_groupLawDefect_artinSchreierExtend_of, h0]
+  rw [hD, zero_mul]
+
+/-- **Proposition 19.3.1(b)**, condition (F2): if `θ(λ) = λ`, `|λ| Λ ≤ |z|` and `θ` satisfies (F2) at `Λ` with the constant `c₀`, then `Θ` satisfies (F2) at `Λ` with the same constant `c₀`. -/
+theorem artinSchreierExtend_almostAdditive (hw : ∀ g, w (ι g) = v g)
+    (hθh : θ.toRingHom h = C h - C lam * X + C (lam ^ p) * X ^ p)
+    (horth : ∀ g : ℕ → K, w (∑ j ∈ Finset.range p, ι (g j) * z ^ j) =
+      (Finset.range p).sup fun j => v (g j) * w z ^ j)
+    (hlam : θ.toRingHom lam = C lam) {Λ : ℝ≥0} (hΛ : v lam * Λ ≤ w z) {c₀ : ℝ≥0}
+    (hθ : ∀ (g : K) (l m : ℕ),
+      v (θ.coeff m (θ.coeff l g) - ((m + l).choose l : K) * θ.coeff (m + l) g) * Λ ^ (m + l) ≤
+        c₀ * v g)
+    (G : AdjoinRoot (artinSchreierPoly p h)) (l m : ℕ) :
+    w ((θ.artinSchreierExtend p h).coeff m ((θ.artinSchreierExtend p h).coeff l G) -
+      ((m + l).choose l : AdjoinRoot (artinSchreierPoly p h)) *
+        (θ.artinSchreierExtend p h).coeff (m + l) G) * Λ ^ (m + l) ≤ c₀ * w G := by
+  have hdeg (n : Unit ⊕ Unit →₀ ℕ) : n.degree = n (Sum.inr ()) + n (Sum.inl ()) := by
+    simp [Finsupp.degree_eq_sum, add_comm]
+  have hD (g : K) (n : Unit ⊕ Unit →₀ ℕ) :
+      w (MvPowerSeries.coeff n ((θ.artinSchreierExtend p h).groupLawDefect (ι g))) *
+        Λ ^ n.degree ≤ c₀ * v g := by
+    rw [coeff_groupLawDefect_artinSchreierExtend_of, hw, coeff_groupLawDefect, hdeg]
+    exact hθ g _ _
+  obtain ⟨g, rfl⟩ := exists_eq_sum_root G
+  let n : Unit ⊕ Unit →₀ ℕ := Finsupp.single (Sum.inl ()) l + Finsupp.single (Sum.inr ()) m
+  have e1 : n (Sum.inl ()) = l := by simp [n]
+  have e2 : n (Sum.inr ()) = m := by simp [n]
+  have hn := coeff_groupLawDefect (θ.artinSchreierExtend p h)
+    (∑ j ∈ Finset.range p, ι (g j) * z ^ j) n
+  rw [e1, e2] at hn
+  rw [← hn, show m + l = n.degree by rw [hdeg, e1, e2], horth,
+    groupLawDefect_artinSchreierExtend hθh hlam, map_sum]
+  refine map_sum_mul_le w fun j hj => (mvCoeff_mul_le w (hD (g j))
+    (mvCoeff_pow_le w (mvCoeff_translation_le w (by rwa [hw])) j) n).trans ?_
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (Finset.le_sup (f := fun j => v (g j) * w z ^ j) hj) zero_le
+
+/-- `L / K` is separable: the derivative of `Z^p - Z - h` is `-1`. -/
+theorem isSeparable_artinSchreier : Algebra.IsSeparable K (AdjoinRoot (artinSchreierPoly p h)) := by
+  have hmonic := artinSchreierPoly_monic p h
+  have hx : IsSeparable K z := by
+    rw [IsSeparable, AdjoinRoot.minpoly_root hmonic.ne_zero, hmonic.leadingCoeff, inv_one, map_one,
+      mul_one, Polynomial.separable_def,
+      show Polynomial.derivative (artinSchreierPoly p h) = -1 by
+        simp [artinSchreierPoly_eq, Polynomial.derivative_X_pow, CharP.cast_eq_zero]]
+    exact isCoprime_one_right.neg_right
+  have hL := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable K _).2 hx
+  rw [IntermediateField.adjoin_root_eq_top] at hL
+  exact Algebra.IsSeparable.of_algHom K _
+    (IntermediateField.topEquiv (F := K) (E := AdjoinRoot (artinSchreierPoly p h))).symm.toAlgHom
+
+/-- **Proposition 19.3.1(b)**, condition (F5): if `θ` sends the members of an absolute `p`-basis of `K` to polynomials, so does `Θ` for an absolute `p`-basis of `L`. The same elements serve: `L / K` is separable, so a `p`-basis of `K` is one of `L` (Lemma 3.2.6), and `Θ(b) = θ(b)`. -/
+theorem artinSchreierExtend_polynomial
+    (hθ : ∃ (d : ℕ) (τ : Fin d → K), IsAbsolutePBasis p τ ∧
+      ∀ i, ∃ P : Polynomial K, θ.toRingHom (τ i) = (P : K⟦X⟧)) :
+    ∃ (d : ℕ) (τ : Fin d → AdjoinRoot (artinSchreierPoly p h)), IsAbsolutePBasis p τ ∧
+      ∀ i, ∃ P : Polynomial (AdjoinRoot (artinSchreierPoly p h)),
+        (θ.artinSchreierExtend p h).toRingHom (τ i) =
+          (P : (AdjoinRoot (artinSchreierPoly p h))⟦X⟧) := by
+  classical
+  have := isSeparable_artinSchreier (p := p) (h := h)
+  obtain ⟨d, τ, hτ, hP⟩ := hθ
+  have hinj := injective_of_isAbsolutePBasis hτ
+  let e : Fin d ≃ Finset.univ.image τ := Equiv.ofBijective
+    (fun i => ⟨τ i, Finset.mem_image_of_mem τ (Finset.mem_univ i)⟩)
+    ⟨fun i j hij => hinj (congrArg Subtype.val hij), fun b => by
+      obtain ⟨i, -, hi⟩ := Finset.mem_image.1 b.2
+      exact ⟨i, Subtype.ext hi⟩⟩
+  have hB : Algebra.IsPBasis (⊥ : Subfield K) p (Finset.univ.image τ) := by
+    have hfun : ((↑) : Finset.univ.image τ → K) = τ ∘ e.symm :=
+      funext fun b => (congrArg Subtype.val (e.apply_symm_apply b)).symm
+    refine (isAbsolutePBasis_iff_isPBasis p _).1 ?_
+    rw [hfun]
+    exact hτ.comp_equiv e.symm
+  let B' := (Finset.univ.image τ).image (algebraMap K (AdjoinRoot (artinSchreierPoly p h)))
+  have hL : IsAbsolutePBasis p ((↑) : B' → AdjoinRoot (artinSchreierPoly p h)) :=
+    (isAbsolutePBasis_iff_isPBasis p _).2 (IsPBasis.image_of_isSeparable_bot hB)
+  refine ⟨_, _, hL.comp_equiv B'.equivFin.symm, fun i => ?_⟩
+  have hmem : ((B'.equivFin.symm i : B') : AdjoinRoot (artinSchreierPoly p h)) ∈
+      (Finset.univ.image τ).image (algebraMap K (AdjoinRoot (artinSchreierPoly p h))) :=
+    (B'.equivFin.symm i).2
+  obtain ⟨b, hb, hbi⟩ := Finset.mem_image.1 hmem
+  obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hb
+  obtain ⟨P, hPj⟩ := hP j
+  refine ⟨P.map ι, ?_⟩
+  rw [Function.comp_apply, ← hbi, AdjoinRoot.algebraMap_eq, artinSchreierExtend_of, hPj,
+    Polynomial.polynomial_map_coe]
+
+/-- **Proposition 19.3.1(b)**, in particular: if `θ` is an approximate additive flow of radius `Λ` with `θ(h) = h - λ t + λ^p t^p`, `θ(λ) = λ` and `|λ| Λ < |z|`, then its extension `Θ` to `L` is an approximate additive flow of radius `Λ`. -/
+theorem isApproximateAdditiveFlow_artinSchreierExtend (hw : ∀ g, w (ι g) = v g)
+    (hθh : θ.toRingHom h = C h - C lam * X + C (lam ^ p) * X ^ p)
+    (horth : ∀ g : ℕ → K, w (∑ j ∈ Finset.range p, ι (g j) * z ^ j) =
+      (Finset.range p).sup fun j => v (g j) * w z ^ j)
+    (hlam : θ.toRingHom lam = C lam) {Λ : ℝ≥0} (hΛ : v lam * Λ < w z)
+    (hθ : IsApproximateAdditiveFlow p v θ.toRingHom Λ) :
+    IsApproximateAdditiveFlow p w (θ.artinSchreierExtend p h).toRingHom Λ := by
+  obtain ⟨⟨hpos, -, hlt, ⟨c₀, hc₀, hadd⟩, hsharp⟩, htendsto, hpoly⟩ := hθ
+  exact ⟨⟨hpos, (θ.artinSchreierExtend p h).constantCoeff_apply',
+    artinSchreierExtend_lt hw hθh horth hlt hΛ,
+    ⟨c₀, hc₀, artinSchreierExtend_almostAdditive hw hθh horth hlam hΛ.le hadd⟩,
+    fun Λ₁ h₁ => artinSchreierExtend_sharp hw hsharp Λ₁ h₁⟩,
+    artinSchreierExtend_tendsto hw hθh htendsto, artinSchreierExtend_polynomial hpoly⟩
 
 omit [CharP K p] in
 /-- **Proposition 19.3.1(c)**, the first criterion: if `|h| > 1` and `|h|` is not the `p`-th power of a value of `K`, then the powers of `z` are orthogonal and `|z|^p = |h|`. The values `|g_j z^j|` with `g_j ≠ 0` are pairwise distinct (`Singularity.valuation_sum_smul_pow_eq_sup'_of_artinSchreier`). -/

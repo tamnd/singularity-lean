@@ -1003,6 +1003,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): the extension is iterative if theta is iterative and theta(lambda) = lambda.'
+    - name: Singularity.HasseSchmidtMap.coeff_artinSchreierExtend_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficients of the extension agree with those of theta on K.'
+    - name: Singularity.HasseSchmidtMap.coeff_groupLawDefect_artinSchreierExtend_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The group law defect of the extension at g in K is that of theta.'
+    - name: Singularity.HasseSchmidtMap.groupLawDefect_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, proof of Proposition 19.3.1(b): if theta(lambda) = lambda, the group law defect of the extension at the sum of the g_j z^j is the sum of the defects at the g_j times (z + lambda (s + t))^j.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_almostAdditive
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): if theta(lambda) = lambda, |lambda| Lambda <= |z| and theta satisfies (F2) at Lambda with the constant c_0, the extension satisfies (F2) with the same c_0.'
+    - name: Singularity.HasseSchmidtMap.isSeparable_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The Artin-Schreier extension K[Z]/(Z^p - Z - h) is separable over K.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): condition (F5) passes from theta to the extension, with the same p-basis (Lemma 3.2.6).'
+    - name: Singularity.HasseSchmidtMap.isApproximateAdditiveFlow_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): if theta is an approximate additive flow of radius Lambda, theta(lambda) = lambda and |lambda| Lambda < |z|, the extension is an approximate additive flow of radius Lambda.'
     - name: Singularity.HasseSchmidtMap.orthogonal_of_one_lt
       kind: theorem
       status: proved
