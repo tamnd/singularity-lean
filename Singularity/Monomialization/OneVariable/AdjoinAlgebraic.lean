@@ -20,8 +20,9 @@ The book reads the invariance of the rational rank and of the residue transcende
 * `isFunctionFieldIn_adjoinOne` and `trdeg_adjoinOne_of_isAlgebraic`: Proposition 15.1.5(a), `l(a)` is a function field in `Ω` with the transcendence degree of `l`.
 * `IsState.ratRank_adjoinOne_adjoinOne` and `IsState.residueTrdeg_adjoinOne_adjoinOne`: Proposition 15.1.5(a), `rr(l(a)(U)) = rr(l(a))` and `s(l(a)(U)) = s(l(a))`.
 * `IsState.adjoin_algebraic`: Proposition 15.1.5(b), `(l(a), U)` is a state if `|U| < 1` or `dist(U, l(a)) = 1`.
-* `exists_isAffineModelIn` and `isAffineModelIn_adjoin_insert`: every function field in `Ω` has an affine model, and `A[U]` is an affine model of `l(U)` when `A` is one of `l` and `|U| ≤ 1` (Step 1 of the proof of Theorem 17.4.1).
+* `exists_isAffineModelIn` and `isAffineModelIn_adjoin_insert`: every function field in `Ω` has an affine model, and `A[U]` is an affine model of `l(U)` when `A` is one of `l` and `|U| ≤ 1` (Step 1 of the proofs of Lemma 15.5.2 and Theorem 17.4.1).
 * `IsState.adjoin_algebraic_sub`: Proposition 15.1.5(c), `(l(a), U - a)` is a state if `|U - a| < 1`.
+* `adjoinOne_comm`: `l(U)(a) = l(a)(U)`.
 -/
 
 open Polynomial
@@ -328,7 +329,7 @@ theorem exists_isAffineModelIn {l : IntermediateField k (HahnSeries ℝ κ)} (hl
   · rw [map_inv₀]
     exact inv_le_one_of_one_le₀ (not_le.1 h).le
 
-/-- Step 1 of the proof of Theorem 17.4.1: if `A` is an affine model of `l` and `|U| ≤ 1`, then `A_0 = A[U]` is an affine model of `l(U)`. -/
+/-- Step 1 of the proofs of Lemma 15.5.2 and Theorem 17.4.1: if `A` is an affine model of `l` and `|U| ≤ 1`, then `A_0 = A[U]` is an affine model of `l(U)`. -/
 theorem isAffineModelIn_adjoin_insert {l : IntermediateField k (HahnSeries ℝ κ)}
     {A : Subalgebra k (HahnSeries ℝ κ)} (hA : IsAffineModelIn l A) {U : HahnSeries ℝ κ}
     (hU : absVal U ≤ 1) :
@@ -413,6 +414,11 @@ theorem adjoinOne_le_adjoinOne_adjoinOne : adjoinOne l U ≤ adjoinOne (adjoinOn
   rintro t (ht | ⟨_, rfl⟩)
   · exact le_adjoinOne _ U (le_adjoinOne l a ht)
   · exact mem_adjoinOne_self
+
+/-- Adjoining two elements in either order gives the same field: `l(U)(a) = l(a)(U)`. -/
+theorem adjoinOne_comm : adjoinOne (adjoinOne l U) a = adjoinOne (adjoinOne l a) U :=
+  le_antisymm (adjoinOne_le adjoinOne_le_adjoinOne_adjoinOne (le_adjoinOne _ U mem_adjoinOne_self))
+    (adjoinOne_le adjoinOne_le_adjoinOne_adjoinOne (le_adjoinOne _ a mem_adjoinOne_self))
 
 /-- Every element of `l(a)(U)` is algebraic over `l(U)` when `a` is algebraic over `l`. -/
 theorem isAlgebraic_of_mem_adjoinOne_adjoinOne (ha : IsAlgebraic l a) {x : HahnSeries ℝ κ}

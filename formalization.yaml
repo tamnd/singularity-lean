@@ -59198,10 +59198,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.4.5 of the handbook in one big field, Krasner approximation: for Omega algebraically closed and p >= 2 the characteristic exponent of k, assuming Theorem 15.3.5 (FrobeniusBarycentre), a state (l, U) with distance delta > 0 and some tau algebraic over l with |U - tau| < delta has a Krasner pair. Used by Theorem 17.3.2.'
-    - name: Singularity.Monomialization.DescentFromAdjoin
+    - name: Singularity.Monomialization.rescaledRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(c) of the handbook: the rescaled root Z = f prime(tau) (tau - a) / f(tau), and Z = 1 when a = tau.'
+    - name: Singularity.Monomialization.RescaledRootDescent
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a): small resolving charts over l(a) with U^q - a = beta r give RC(l, U, psi) when a is an isolated simple root of its minimal polynomial at radius rho. The book proves it. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(c) of the handbook in one big field, descent along a rescaled root: a monomial chart of K(a) with monomial denominators over D[a], in which f prime(a) is a monomial and the Hasse ratios of f at a and tau are multiples of the full monomial, comes down to a monomial chart of K with monomial denominators over D through the rescaled root Z, with the same monomials, adapted monomials and multiples of the full monomial in K. The book proves it, by local flatness, faithful flatness and the descent of regularity. This is a definition of a proposition, and Lemma 15.5.2 takes it as a hypothesis.'
+    - name: Singularity.Monomialization.absVal_coeff_mul_X_sub_C_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 15.4.1 of the handbook: if |P_j| rho^j <= |P_0| for all j and rho <= |x|, the same holds for P (X - x).'
+    - name: Singularity.Monomialization.absVal_coeff_C_mul_prod_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 15.4.1 of the handbook: a product c prod (X - x) over linear factors with rho <= |x| has |P_j| rho^j <= |P_0|.'
+    - name: Singularity.Monomialization.IsIsolatedSimpleRoot.absVal_hasseDeriv_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 15.4.1 of the handbook, the Hasse bound: for Omega algebraically closed, if a is an isolated simple root of f at radius rho, then |f^[i](a)| rho^(i-1) <= |f prime(a)| for i >= 1.'
+    - name: Singularity.Monomialization.isIntegral_of_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. An element of the big field integral over a subfield F is integral over every subfield containing F.'
+    - name: Singularity.Monomialization.absVal_coeff_minpoly_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Lemma 15.5.2 of the handbook: for Omega algebraically closed, if a is separable over l with the same minimal polynomial f over l and over l^h, and |a| <= 1, the coefficients of f have absolute value at most 1, by (H3).'
+    - name: Singularity.Monomialization.mem_of_isAlgebraic_of_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook: for U transcendental over l, l is algebraically closed in l(U).'
+    - name: Singularity.Monomialization.natDegree_minpoly_eq_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook: for U transcendental over l and a integral over l, the minimal polynomial of a over l has degree [l(U)(a) : l(U)].'
+    - name: Singularity.Monomialization.IsSmallFor.of_ring_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook: smallness passes to a monomial chart of the same field whose ring contains R_C and in which the full monomial of C is adapted.'
+    - name: Singularity.Monomialization.localRing_le_ring
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. The local ring of a subalgebra A of R_C lies in R_C.'
+    - name: Singularity.Monomialization.resolvingChartsExist_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.5.2 of the handbook in one big field, descent from l(a): for Omega algebraically closed, with Proposition 13.3.4(c) (RescaledRootDescent), small resolving charts over l(a) with U^q - a = beta r, beta a monomial with |beta| < rho, give RC(l, U, psi) when a is an isolated simple root at radius rho of its minimal polynomial f over l and over l^h.'
     - name: Singularity.Monomialization.rootDegreeSum_lt
       kind: theorem
       status: proved
@@ -59213,15 +59257,15 @@ status:
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) (resolvingChart_isSmallFor) and descend to RC(l, U, psi) by Lemma 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 5 and 6 of the proof of Theorem 15.5.3 of the handbook: resolving charts over l(a) with U^q - a = beta r and beta a monomial with |beta| < delta^q are made small by Lemma 15.5.1(b) (resolvingChart_isSmallFor) and descend to RC(l, U, psi) by Lemma 15.5.2 (resolvingChartsExist_of_adjoin), with Proposition 13.3.4(c).'
     - name: Singularity.Monomialization.IsKrasnerPair.resolvingChartsExist_of_tame
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, from Lemmas 15.2.4, 15.5.1(b), 15.5.2 and 17.3.1(c).'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.5.3 of the handbook in one big field, the tame step: for kappa algebraically closed, with (H1), under LM_d and RC for all states of smaller measure, a Krasner pair (a, 0) gives RC(l, U, psi) when the first measure entry is positive, from Lemmas 15.2.4, 15.5.1(b), 15.5.2 and 17.3.1(c), with Proposition 13.3.4(c).'
     - name: Singularity.Monomialization.MeasureInductionInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Theorem 15.3.5 (which gives Theorem 15.4.5) and Lemma 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Theorem 15.3.5, which gives Theorem 15.4.5, and Proposition 13.3.4(c), which gives Lemma 15.5.2.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
@@ -59529,7 +59573,7 @@ status:
     - name: Singularity.Monomialization.isAffineModelIn_adjoin_insert
       kind: lemma
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proof of Theorem 17.4.1: A[U] is an affine model of l(U) when A is an affine model of l and |U| <= 1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Step 1 of the proofs of Lemma 15.5.2 and Theorem 17.4.1: A[U] is an affine model of l(U) when A is an affine model of l and |U| <= 1.'
     - name: Singularity.Monomialization.exists_aeval_eq_of_mem_adjoin
       kind: lemma
       status: proved

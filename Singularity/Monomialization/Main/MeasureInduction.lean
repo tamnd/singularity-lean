@@ -12,12 +12,12 @@ import Singularity.Monomialization.Statements
 
 Theorem 17.3.2 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: under `LM_d(Ω)` and Statements O and X in transcendence degree `d`, `RC(l, U, ψ)` holds for every state `(l, U)` with `trdeg_k l = d` and every non-zero `ψ ∈ l[Y]`.
 
-The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2. In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
+The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.4). If the first measure entry is `0`, Theorem 15.2.3 and Lemma 15.5.1(a) (`resolvingChartsExist_of_absVal_lt_one`) give the charts. Otherwise the distance `δ` is positive, Lemma 15.4.4(a) (`IsState.exists_isAlgebraic_absVal_sub_lt`) and Theorem 15.4.5 (`exists_krasnerPair`) give a Krasner pair `(a, j)`, and there are three cases. In case T (`j = 0`) the tame step, Theorem 15.5.3 (`IsKrasnerPair.resolvingChartsExist_of_tame`), applies. In case W-out, `|U| < 1` by Proposition 15.4.6(c), Statement O applies to the state `(l(a), U)`, and Steps 5 and 6 of the tame step (`IsKrasnerPair.resolvingChartsExist`) make its charts small by Lemma 15.5.1(b) (`resolvingChart_isSmallFor`) and descend from `l(a)` to `l` by Lemma 15.5.2 (`resolvingChartsExist_of_adjoin`). In case W-in, Statement X gives a state of smaller measure. Lemma 17.3.1(a) and (b) check that the measure drops in the wild cases.
 
 ## Main definitions
 
 * `ResolvingChartOfPotentialZero k κ`: Theorem 15.2.3.
-* `MeasureInductionInputs k κ p`: Theorem 15.2.3, Theorem 15.3.5 (`FrobeniusBarycentre`) of `OneVariable/Krasner.lean`, and Lemma 15.5.2 (`DescentFromAdjoin`) of `OneVariable/TameStep.lean`.
+* `MeasureInductionInputs k κ p`: Theorem 15.2.3, Theorem 15.3.5 (`FrobeniusBarycentre`) of `OneVariable/Krasner.lean`, and Proposition 13.3.4(c) (`RescaledRootDescent`) of `Chart/RescaledRoot.lean`, which gives Lemma 15.5.2.
 
 ## Main results
 
@@ -26,7 +26,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 
 ## What is not proved
 
-The three results of Chapter 15 in `MeasureInductionInputs` are named inputs, and the book proves each of them. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_krasnerPair`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+The three results in `MeasureInductionInputs` are named inputs, and the book proves each of them. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_krasnerPair`), and Lemma 15.5.2 from Proposition 13.3.4(c) (`resolvingChartsExist_of_adjoin`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal
@@ -47,14 +47,14 @@ def ResolvingChartOfPotentialZero : Prop :=
         ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
           ∃ C : Chart k κ, IsResolvingChart l U ψ A Ψ C
 
-/-- The results of Chapter 15 that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3, Theorem 15.3.5 and Lemma 15.5.2. -/
+/-- The results that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3, Theorem 15.3.5 and Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
 structure MeasureInductionInputs (p : ℕ) : Prop where
   /-- Theorem 15.2.3. -/
   resolvingChartOfPotentialZero : ResolvingChartOfPotentialZero k κ
   /-- Theorem 15.3.5. -/
   frobeniusBarycentre : FrobeniusBarycentre k κ p
-  /-- Lemma 15.5.2. -/
-  descentFromAdjoin : DescentFromAdjoin k κ p
+  /-- Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
+  rescaledRootDescent : RescaledRootDescent k κ
 
 variable {k κ}
 
@@ -159,7 +159,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
   obtain ⟨a, j, hK⟩ := exists_krasnerPair hp h.frobeniusBarycentre hs hδ hτ' hτ'U
   -- Step 3: case T.
   rcases Nat.eq_zero_or_pos j with rfl | hj
-  · exact hK.resolvingChartsExist_of_tame h.descentFromAdjoin hLM hd hψ hn0 IH
+  · exact hK.resolvingChartsExist_of_tame h.rescaledRootDescent hLM hd hψ hn0 IH
   by_cases hW : ∃ c ∈ adjoinOne l a, absVal (U - c) ∉ valueSet (adjoinOne l a)
   · -- Step 4: case W-out.
     have ha : IsAlgebraic l a := hK.isSeparable.isIntegral.isAlgebraic
@@ -185,7 +185,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
         IH l'' U'' hs'' hd'' ψ'' hψ'' (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt hp hUlt hπ
           (hpot.trans (pot_map_inclusion_le hle ψ))))
     rw [hdist] at hOa
-    exact hK.resolvingChartsExist h.descentFromAdjoin hLMl hψ hOa
+    exact hK.resolvingChartsExist h.rescaledRootDescent hLMl hOa
   · -- Step 5: case W-in.
     have hWin : IsCaseWIn l U a j := ⟨hj, fun c hc => not_not.1 fun h' => hW ⟨c, hc, h'⟩⟩
     obtain ⟨l', U', ψ', hs', hd', hU'1, hψ', hpot, htr⟩ := hX l U hs hd ψ hψ a j hK hWin hLM
