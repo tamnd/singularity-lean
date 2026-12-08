@@ -112,7 +112,7 @@ theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec 
 
 /-- A component of the normalization of a variety. Let `X` be a variety over `k`, `ν : Y ⟶ X_Z` a normalization of an irreducible component `X_Z` of `X`, and `B` an ideal sheaf on `X` whose support has empty interior. Then `Y` is a variety over `k` of dimension at most that of `X`, and the inverse image of `B` on `Y` has nowhere dense support, since a point of `X_Z` off the other components and off `B` lifts to `Y`. -/
 theorem IsNormalization.componentVariety {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
-    [IsVariety X f] {Z : irreducibleComponents X} {Y : Scheme.{u}}
+    [IsVariety X f] [IsNoetherian X] {Z : irreducibleComponents X} {Y : Scheme.{u}}
     {ν : Y ⟶ X.irreducibleComponent Z.1 Z.2} (hν : IsNormalization ν) {B : X.IdealSheafData}
     (hint : interior (B.support : Set X) = ∅) :
     IsVariety Y ((ν ≫ X.irreducibleComponentι Z.1 Z.2) ≫ f) ∧

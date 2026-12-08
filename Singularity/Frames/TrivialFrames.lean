@@ -117,8 +117,8 @@ end LinkFrame
 def TrivialFramesHaveGlobalR (p : ℕ) {k : Type u} [Field k] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of k)) (D : Y.IdealSheafData) : Prop :=
   ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ Y), IsNormalizedBlowup p₁ D →
-    ∀ [IsVariety X₁ (p₁ ≫ f)] [IsIntegral X₁]
-      (hX₁ : ∀ y : X₁, IsIntegrallyClosed (X₁.presheaf.stalk y))
+    ∀ [IsVariety X₁ (p₁ ≫ f)], ∀ [IsIntegral X₁],
+      ∀ (hX₁ : ∀ y : X₁, IsIntegrallyClosed (X₁.presheaf.stalk y))
       (hπ : ∀ y : X₁, ∃ a ∈ nonZeroDivisors (X₁.presheaf.stalk y),
         stalkIdeal (D.comap p₁) y = Ideal.span {a})
       (hreg : ((D.comap p₁).support : Set X₁)ᶜ ⊆ regularLocus X₁),
