@@ -68972,3 +68972,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (a): for k F-finite, K / k a function field and v trivial on k, an initial-form p-basis exists, with e prime (v) elements tau_i.'
+    - name: Singularity.RatFuncTranslation.exists_le_valuation_coeff_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 5 of the proof: over an algebraically closed valued field, if alpha_0 is a root of P and P(y) is not 0, there is m > 0 with |P(y)| <= |D_m P(y)| |y - alpha_0|^m, where m is the number of roots at the least distance from y.'
+    - name: Singularity.RatFuncTranslation.exists_le_translation_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 5 of the proof for K = M(y): for a root alpha_0 of a nonzero P^phi, some m > 0 has |P| <= |theta_m P| |y - alpha_0|^m.'
+    - name: Singularity.RatFuncTranslation.tameCoordinate_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y) in abstract form: if every root alpha of every nonzero P^phi has |y - alpha| > rho, which is hypothesis (b), and for every Lambda_1 > rho some root has |y - alpha| <= Lambda_1, which is the density of the algebraic closure of M in C, the translation is an approximate flow of radius rho with c_0 = 0.'
+    - name: Singularity.RatFuncTranslation.tameCoordinate_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y): under the same hypotheses the radius of the translation is rho.'
+    - name: Singularity.RatFuncTranslation.tameCoordinate_isApproximateAdditiveFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y): for F-finite M the translation is an approximate additive flow of radius rho. The extension to a finite separable K inside the closure of C(y) is not proved here.'
