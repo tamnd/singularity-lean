@@ -4,16 +4,13 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Induction.ContinuityOfRoots
 import Singularity.Monomialization.Induction.Krasner
+import Singularity.Monomialization.OneVariable.Barycentre
 import Singularity.Monomialization.OneVariable.Cases
 
 /-!
 # Krasner approximation
 
 Theorem 15.4.5 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: a state `(l, U)` with distance `δ > 0` that has an algebraic element `τ` with `|U - τ| < δ` has a Krasner pair.
-
-## Main definitions
-
-* `FrobeniusBarycentre k κ p`: Theorem 15.3.5, an open disc witness of degree `p^j m'` with `p ∤ m'` gives a level `j` approximant.
 
 ## Main results
 
@@ -26,13 +23,9 @@ Theorem 15.4.5 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))`
 
 ## The proof
 
-The proof is the book's. Put `E₀ = l^h` and `δ = dist(U, l)`. A power `t = τ^r`, `r = p^e`, is separable over `E₀`. Let `M` be the splitting field of the minimal polynomial of `t` over `E₀` in `Ω`, a finite Galois extension of `E₀`, and `H` the subgroup of the `σ ∈ Gal(M/E₀)` with `|σ t - t| < δ^r`; the elements of `Gal(M/E₀)` are isometries by (H3). Over the fixed field `E'` of `H`, the conjugates of `t` are the `σ t`, `σ ∈ H`, so the conjugates of `τ` stay within `δ` of `τ`. If `dist(U, E') < δ` there is a level `0` approximant in `E'`; otherwise the minimal polynomial of `τ` over `E'` is an open disc witness, and Theorem 15.3.5 gives an approximant. A level `j` approximant `a₀ ∈ E'` of least level is moved to a root `a` of a monic `f ∈ l[Y]` by (H1) and continuity of roots, and Krasner's lemma (H4) over `E₀` gives `E₀(a) = E₀(a₀) ⊆ E'`. A conjugate `a'` of `a` with `|a' - a| < δ^q` is `σ a` for some `σ ∈ Gal(M/E₀)`; then `σ` moves `t` by less than `δ^r`, so `σ ∈ H` and `a' = a`. The last condition (K4) is Krasner's lemma applied to `τ'^q`.
+The proof is the book's. Put `E₀ = l^h` and `δ = dist(U, l)`. A power `t = τ^r`, `r = p^e`, is separable over `E₀`. Let `M` be the splitting field of the minimal polynomial of `t` over `E₀` in `Ω`, a finite Galois extension of `E₀`, and `H` the subgroup of the `σ ∈ Gal(M/E₀)` with `|σ t - t| < δ^r`; the elements of `Gal(M/E₀)` are isometries by (H3). Over the fixed field `E'` of `H`, the conjugates of `t` are the `σ t`, `σ ∈ H`, so the conjugates of `τ` stay within `δ` of `τ`. If `dist(U, E') < δ` there is a level `0` approximant in `E'`; otherwise the minimal polynomial of `τ` over `E'` is an open disc witness, and Theorem 15.3.5 (`exists_frobeniusBarycentre`) gives an approximant. A level `j` approximant `a₀ ∈ E'` of least level is moved to a root `a` of a monic `f ∈ l[Y]` by (H1) and continuity of roots, and Krasner's lemma (H4) over `E₀` gives `E₀(a) = E₀(a₀) ⊆ E'`. A conjugate `a'` of `a` with `|a' - a| < δ^q` is `σ a` for some `σ ∈ Gal(M/E₀)`; then `σ` moves `t` by less than `δ^r`, so `σ ∈ H` and `a' = a`. The last condition (K4) is Krasner's lemma applied to `τ'^q`.
 
 The book extends `σ` to the algebraic closure of `E₀` in Step 5. Here the computation is done inside `M` with the elements `t^q` and `a^r` of `M`, which avoids the extension.
-
-## What is not proved
-
-Theorem 15.3.5, the Frobenius barycentre, is the named input `FrobeniusBarycentre`; the book proves it.
 -/
 
 open Polynomial
@@ -45,13 +38,6 @@ namespace Singularity.Monomialization
 open Charts
 
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
-
-variable (k κ) in
-/-- Theorem 15.3.5, the Frobenius barycentre, in the big field `Ω = κ((t^ℝ))`: let `E` be a subfield of `Ω` with `ρ = dist(U, E) > 0`, and let `g` be an open disc witness for `U` over `E` of degree `m = p^j m'` with `p ∤ m'`. Then `E` contains a level `j` approximant of `U`: there is `b ∈ E` with `|U^q - b| < ρ^q`, where `q = p^j`. The book proves it, and the main line does not prove it yet. -/
-def FrobeniusBarycentre (p : ℕ) : Prop :=
-  ∀ (E : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ) (g : Polynomial E) (j m : ℕ),
-    IsOpenDiscWitness E U g → g.natDegree = p ^ j * m → ¬ p ∣ m →
-      ∃ b, IsPowerApproximant p E U (distance E U) j b
 
 /-- Let `F` be a field of characteristic exponent `p` and `x` integral over `F`. Then some power `x^(p^e)` is separable over `F`. -/
 theorem exists_isSeparable_pow {F A : Type*} [Field F] [Field A] [Algebra F A] (p : ℕ)
@@ -360,8 +346,8 @@ theorem exists_isSeparable_near (l : IntermediateField k (HahnSeries ℝ κ)) {a
   obtain ⟨h1, h2, h3⟩ := isSeparable_of_mem_adjoinOne ha₀ hfm hfn haf ha₀a
   exact ⟨a, h1, h2, h3, hlt.trans_le hγ'γ⟩
 
-/-- **Theorem 15.4.5**: let `Ω` be algebraically closed and `p ≥ 2` the characteristic exponent of `k`, and assume Theorem 15.3.5 (`FrobeniusBarycentre`). Let `(l, U)` be a state with `δ = dist(U, l) > 0`, and let `τ ∈ Ω` be algebraic over `l` with `|U - τ| < δ`. Then `(l, U)` has a Krasner pair `(a, j)` (Definition 15.4.1). -/
-theorem exists_krasnerPair {p : ℕ} [ExpChar k p] (hp : 2 ≤ p) (h1535 : FrobeniusBarycentre k κ p)
+/-- **Theorem 15.4.5**: let `Ω` be algebraically closed and `p ≥ 2` the characteristic exponent of `k`. Let `(l, U)` be a state with `δ = dist(U, l) > 0`, and let `τ ∈ Ω` be algebraic over `l` with `|U - τ| < δ`. Then `(l, U)` has a Krasner pair `(a, j)` (Definition 15.4.1). -/
+theorem exists_krasnerPair {p : ℕ} [ExpChar k p] (hp : 2 ≤ p)
     {l : IntermediateField k (HahnSeries ℝ κ)} {U : HahnSeries ℝ κ} (hs : IsState l U)
     (hδ : 0 < distance l U) {τ : HahnSeries ℝ κ} (hτ : IsAlgebraic l τ)
     (hτU : absVal (U - τ) < distance l U) : ∃ a j, IsKrasnerPair p l U a j := by
@@ -395,7 +381,7 @@ theorem exists_krasnerPair {p : ℕ} [ExpChar k p] (hp : 2 ≤ p) (h1535 : Frobe
         exact absVal_sub_lt_of_lt hτU (by rw [Valuation.map_sub_swap]; exact hroots x hx)
       obtain ⟨j, m, hm, hdeg⟩ :=
         Nat.exists_eq_pow_mul_and_not_dvd (minpoly.natDegree_pos hτE).ne' p (by omega)
-      obtain ⟨b, hb⟩ := h1535 E U (minpoly E τ) j m hw hdeg hm
+      obtain ⟨b, hb⟩ := exists_frobeniusBarycentre p hw hdeg hm
       rw [heq] at hb
       exact ⟨j, b, hb⟩
   -- The least level `j`, with `q = p^j`.

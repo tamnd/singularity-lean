@@ -61908,10 +61908,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 15.4.4(a) of the handbook in one big field, progress: for kappa algebraically closed and a state (l, U) with distance delta, if some tau algebraic over l has |U - tau| <= delta, some tau2 algebraic over l has |U - tau2| < delta. Used by Theorem 17.3.2.'
-    - name: Singularity.Monomialization.FrobeniusBarycentre
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.3.5 of the handbook in one big field, the Frobenius barycentre: an open disc witness for U over E of degree p^j m with p not dividing m gives b in E with |U^(p^j) - b| < dist(U, E)^(p^j). The book proves it. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.choose_pow_mul_pow_eq
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook: in a field of characteristic exponent p, the binomial coefficient of p^j m over p^j is m.'
+    - name: Singularity.Monomialization.absVal_multiset_sum_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. The ultrametric inequality for a finite sum: if every term has absolute value at most r, so does the sum.'
+    - name: Singularity.Monomialization.absVal_prod_sub_pow_mul_le
+      kind: lemma
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook: if |y| <= R, rho2 <= R and |t - y| <= rho2 for t in s, then |prod s - y^n| R <= R^n rho2 for n the size of s.'
+    - name: Singularity.Monomialization.frobeniusBarycentre_estimate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook in one big field, the barycentre estimate: for Omega algebraically closed and p the characteristic exponent of k, a monic g in E[Y] of degree p^j m with p not dividing m, whose roots lie within rho2 of U, and c in E with rho2 < |U - c| give b in E with |U^(p^j) - b| <= |U - c|^(p^j - 1) rho2.'
+    - name: Singularity.Monomialization.exists_frobeniusBarycentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.3.5 of the handbook in one big field, the Frobenius barycentre: for Omega algebraically closed and p the characteristic exponent of k, an open disc witness for U over E of degree p^j m with p not dividing m gives b in E with |U^(p^j) - b| < dist(U, E)^(p^j). Used by Theorem 15.4.5.'
+    - name: Singularity.Monomialization.not_isOpenDiscWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6(a) of the handbook in one big field: for Omega algebraically closed and p the characteristic exponent of k, there is no open disc witness of degree prime to p.'
     - name: Singularity.Monomialization.exists_isSeparable_pow
       kind: lemma
       status: proved
@@ -61959,7 +61979,7 @@ status:
     - name: Singularity.Monomialization.exists_krasnerPair
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.4.5 of the handbook in one big field, Krasner approximation: for Omega algebraically closed and p >= 2 the characteristic exponent of k, assuming Theorem 15.3.5 (FrobeniusBarycentre), a state (l, U) with distance delta > 0 and some tau algebraic over l with |U - tau| < delta has a Krasner pair. Used by Theorem 17.3.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 15.4.5 of the handbook in one big field, Krasner approximation: for Omega algebraically closed and p >= 2 the characteristic exponent of k, by Theorem 15.3.5 (exists_frobeniusBarycentre), a state (l, U) with distance delta > 0 and some tau algebraic over l with |U - tau| < delta has a Krasner pair. Used by Theorem 17.3.2.'
     - name: Singularity.Monomialization.distance_pow_le
       kind: theorem
       status: proved
@@ -61983,23 +62003,23 @@ status:
     - name: Singularity.Monomialization.levelZeroDependence_tfae
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.2.1 of the handbook, level-zero dependence: a level 1 approximant, an open disc witness of degree p, and an open disc witness of degree p m with p not dividing m are equivalent. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.2.1 of the handbook, level-zero dependence: a level 1 approximant, an open disc witness of degree p, and an open disc witness of degree p m with p not dividing m are equivalent. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.exists_isPowerApproximant_iff_isOpenDiscWitness
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(a) of the handbook: a level j approximant exists exactly when an open disc witness of degree p^j exists. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(a) of the handbook: a level j approximant exists exactly when an open disc witness of degree p^j exists. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.setOf_isPowerApproximant_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: the levels of the power approximants are the p-adic valuations of the degrees of the open disc witnesses, so the least ones agree. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: the levels of the power approximants are the p-adic valuations of the degrees of the open disc witnesses, so the least ones agree. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.exists_isOpenDiscWitness_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: an open disc witness exists exactly when a power approximant exists at some level. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(b) of the handbook: an open disc witness exists exactly when a power approximant exists at some level. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.not_exists_isOpenDiscWitness_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(c) of the handbook: there is no open disc witness exactly when dist(U^q, E) = dist(U, E)^q for every q = p^j, that is, lambda_j = lambda_0 for every j. Assumes Theorem 15.3.5 (FrobeniusBarycentre) and p >= 2 the characteristic exponent of k.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.2.3(c) of the handbook: there is no open disc witness exactly when dist(U^q, E) = dist(U, E)^q for every q = p^j, that is, lambda_j = lambda_0 for every j. Assumes Omega algebraically closed and p >= 2 the characteristic exponent of k, and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.rescaledRoot
       kind: definition
       status: proved
@@ -62063,7 +62083,7 @@ status:
     - name: Singularity.Monomialization.MeasureInductionInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3, Theorem 15.3.5, which gives Theorem 15.4.5, and Proposition 13.3.4(c), which gives Lemma 15.5.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.3.2 uses and the main line does not prove yet: Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2.'
     - name: Singularity.Monomialization.aeval_map_inclusion
       kind: lemma
       status: proved
@@ -62467,7 +62487,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2 and the inputs of Theorem 17.3.2 from Chapter 15, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Proposition 14.3.5(b), Corollary 14.4.2 and the inputs of Theorem 17.3.2, which give Corollary 17.4.2, and Proposition 14.1.1(b).'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -62519,7 +62539,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 from Chapter 15 (Theorems 15.2.3 and 15.3.5, which gives Theorem 15.4.5, and Lemma 15.5.2), Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorem 17.3.2 is proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.5 (which gives Corollary 14.4.2), Lemma 13.1.8(d), Proposition 14.3.5(b), the inputs of Theorem 17.3.2 (Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2), Proposition 14.1.1(b) and Theorem 13.1.11 (Monomialization.MonomializationInputs; Theorem 17.3.2 is proved from them) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.frobeniusDefect
       kind: definition
       status: proved

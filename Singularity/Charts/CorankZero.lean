@@ -29,7 +29,7 @@ open Monomialization in
 /-- Proposition 20.4.5 of Volume 10, LM at all embeddings from the hypotheses of Corollary 17.4.2: let `k` be perfect and `n ≥ 1`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, then every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings. The other hypotheses are the named inputs of `Monomialization.lm_of_statements`. For a `k`-embedding `Q`, the image `Q(K₀)` has LM by Proposition 20.4.2 if its absolute value is trivial, and by Corollary 17.4.2 otherwise. -/
 theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ}
     [ExpChar k p] (hp : 2 ≤ p) (h1345 : LMOfCorankZero k κ)
-    (h1337 : HenselizationInvariance k κ) (h1732 : MeasureInductionInputs k κ p)
+    (h1337 : HenselizationInvariance k κ) (h1732 : MeasureInductionInputs k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG)
     (hn : Algebra.trdeg k K₀ ≤ n) : HasLMAtAllEmbeddings K₀ := by

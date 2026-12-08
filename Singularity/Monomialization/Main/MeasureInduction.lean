@@ -17,7 +17,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 ## Main definitions
 
 * `ResolvingChartOfPotentialZero k κ`: Theorem 15.2.3.
-* `MeasureInductionInputs k κ p`: Theorem 15.2.3, Theorem 15.3.5 (`FrobeniusBarycentre`) of `OneVariable/Krasner.lean`, and Proposition 13.3.4(c) (`RescaledRootDescent`) of `Chart/RescaledRoot.lean`, which gives Lemma 15.5.2.
+* `MeasureInductionInputs k κ`: Theorem 15.2.3 and Proposition 13.3.4(c) (`RescaledRootDescent`) of `Chart/RescaledRoot.lean`, which gives Lemma 15.5.2.
 
 ## Main results
 
@@ -26,7 +26,7 @@ The proof is the book's, by induction on the measure `μ(l, U, ψ)` (Lemma 15.1.
 
 ## What is not proved
 
-The three results in `MeasureInductionInputs` are named inputs, and the book proves each of them. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_krasnerPair`), and Lemma 15.5.2 from Proposition 13.3.4(c) (`resolvingChartsExist_of_adjoin`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
+The two results in `MeasureInductionInputs` are named inputs, and the book proves both. Theorem 15.4.5 is proved from Theorem 15.3.5 (`exists_frobeniusBarycentre`), and Lemma 15.5.2 from Proposition 13.3.4(c) (`resolvingChartsExist_of_adjoin`). The tame step uses the inclusion (H1) of Proposition 13.3.2, which is proved (`exists_absVal_sub_lt_of_mem_henselizationIn`).
 -/
 
 open NNReal
@@ -47,12 +47,10 @@ def ResolvingChartOfPotentialZero : Prop :=
         ∀ Ψ : Finset (HahnSeries ℝ κ), (∀ f ∈ Ψ, f ∈ l ∧ f ≠ 0) →
           ∃ C : Chart k κ, IsResolvingChart l U ψ A Ψ C
 
-/-- The results that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3, Theorem 15.3.5 and Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
-structure MeasureInductionInputs (p : ℕ) : Prop where
+/-- The results that the proof of Theorem 17.3.2 uses and the main line does not prove yet, in the big field `Ω = κ((t^ℝ))`: Theorem 15.2.3 and Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
+structure MeasureInductionInputs : Prop where
   /-- Theorem 15.2.3. -/
   resolvingChartOfPotentialZero : ResolvingChartOfPotentialZero k κ
-  /-- Theorem 15.3.5. -/
-  frobeniusBarycentre : FrobeniusBarycentre k κ p
   /-- Proposition 13.3.4(c), which gives Lemma 15.5.2. -/
   rescaledRootDescent : RescaledRootDescent k κ
 
@@ -107,7 +105,7 @@ theorem IsKrasnerPair.not_isCaseWOut {p j : ℕ} {a : HahnSeries ℝ κ}
 The proof is the book's, by induction on `μ(l, U, ψ)`. The results of Chapter 15 that it uses and the main line does not prove yet are the hypothesis `h`. -/
 theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
     {p d : ℕ} [ExpChar k p] (hp : 2 ≤ p)
-    (h : MeasureInductionInputs k κ p) (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
+    (h : MeasureInductionInputs k κ) (hLM : LMInDim k κ d) (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) :
     ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ), IsState l U →
       Algebra.trdeg k l = d → ∀ ψ : Polynomial l, ψ ≠ 0 → ResolvingChartsExist l U ψ := by
@@ -156,7 +154,7 @@ theorem resolvingChartsExist_of_statements [IsAlgClosed κ]
       exact ⟨0, isAlgebraic_zero, by rw [sub_zero, hs.distance_eq_one hU, hU]⟩
     · exact exists_isAlgebraic_le_distance hπ
   obtain ⟨τ', hτ', hτ'U⟩ := hs.exists_isAlgebraic_absVal_sub_lt hτ hτU
-  obtain ⟨a, j, hK⟩ := exists_krasnerPair hp h.frobeniusBarycentre hs hδ hτ' hτ'U
+  obtain ⟨a, j, hK⟩ := exists_krasnerPair hp hs hδ hτ' hτ'U
   -- Step 3: case T.
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · exact hK.resolvingChartsExist_of_tame h.rescaledRootDescent hLM hd hψ hn0 IH
