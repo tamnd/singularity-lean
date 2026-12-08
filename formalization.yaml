@@ -6487,6 +6487,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.6(4) of Volume 10, from A.1.16: for a pair (X, pi), the centres of the points of the normalized link are exactly the points of V(pi).'
+    - name: Singularity.LinkPoint.isCompact_tube_of_isOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(1) for the identity model: on a quasi-compact locally Noetherian scheme the tube of an open set in the normalized link is compact.'
+    - name: Singularity.LinkPoint.isCompact_setOf_liesOver_centre_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(1): for a morphism p from a quasi-compact locally Noetherian scheme Y, in particular a model of the pair, the tube in the normalized link of an open set of Y is compact.'
+    - name: Singularity.LinkPoint.injective_idealNorm_support_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(2): the norms of the ideal sheaves J with V(J) contained in V(pi) separate the points of the normalized link (Theorem 7.3.7).'
+    - name: Singularity.LinkPoint.isInducing_idealNorm_support_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(2): on a quasi-compact locally Noetherian scheme the topology of the normalized link is the coarsest topology for which the norms of the ideal sheaves J with V(J) contained in V(pi) are continuous.'
     - name: Singularity.BethPoint.kernelPoint_mem_basicOpen_iff
       kind: theorem
       status: proved
