@@ -17,7 +17,7 @@ This file proves parts 1 to 3 of Lemma 8.4.4 of Volume 10 (torus reduction). Let
 2. `|J|_{w^T} = |J|_w` for every torus invariant ideal sheaf `J`, and `|π|_{w^T} = e⁻¹`;
 3. `w^T` is a point of the link, valuative when `w` is, and it lies in the level fibre `Fib(w)`.
 
-Part 4, that `w^T` is the Gauss norm in the torus coordinates over the restriction of `w` to `K^T`, needs part 2 of Lemma 11.1.2 and is not proved here.
+Part 4, that `w^T` is the Gauss norm in the torus coordinates over the restriction of `w` to `K^T`, is not proved here. The file also proves part 5 of Lemma 11.1.2, which part 4 uses.
 
 ## The choices
 
@@ -44,6 +44,7 @@ For part 2, the sections of an invariant ideal sheaf `J` on `U_x` form an ideal 
 
 * `gradedValue_mul`: Lemma 8.4.4(1), multiplicativity.
 * `LinkFrame.isInternal_sectionWeight`: the ring of sections on `U_x` is graded by the `B_ℓ`.
+* `LinkFrame.exists_mul_eq_of_mem_weight`: Lemma 11.1.2(5), every `f ∈ K_ℓ` is a quotient `a / b` of homogeneous sections over `U_x`.
 * `LinkFrame.torusSeminorm_le_one`, `LinkFrame.eq_zero_of_torusSeminorm_eq_zero`: Lemma 8.4.4(1), the bound by `1` and, for valuative `w`, the norm property.
 * `LinkFrame.idealNorm_torusPoint`: Lemma 8.4.4(2), `|J|_{w^T} = |J|_w` for invariant `J`.
 * `LinkFrame.isValuative_torusLink`, `LinkFrame.torusLink_mem_levelFibre`: Lemma 8.4.4(3).
@@ -342,6 +343,59 @@ theorem decompose_mem_of_isGradedBy {S : AddSubgroup Γ(A.X, A.stableOpen x)}
       exact S.add_mem (hgS m) (hgS' m)
   rw [A.stableSectionsMap_injective x hg] at hgS
   exact hgS ℓ
+
+/-- Lemma 11.1.2(5): every `f ∈ K_ℓ` is a quotient `a / b` of sections `a ∈ B_{ℓ+ν}` and `b ∈ B_ν`
+over `U_x`, with `b ≠ 0`. Write `f = a / b` with `a, b ∈ B`. The sum of the `K_ℓ` is direct, so
+the components of `f b` and of `a` agree weight by weight: `f b_ν = a_{ℓ+ν}` for every `ν`. Take `ν`
+with `b_ν ≠ 0`. -/
+theorem exists_mul_eq_of_mem_weight {ℓ : Fin A.rank → ℤ} {f : A.X.functionField}
+    (hf : f ∈ A.weight ℓ) : ∃ ν, ∃ a ∈ A.sectionWeight x (ℓ + ν), ∃ b ∈ A.sectionWeight x ν,
+      b ≠ 0 ∧ f * A.stableSectionsMap x b = A.stableSectionsMap x a := by
+  classical
+  have : Nonempty (A.stableOpen x : A.X.Opens) := ⟨⟨x, A.mem_stableOpen x⟩⟩
+  have : IsFractionRing Γ(A.X, A.stableOpen x) A.X.functionField :=
+    functionField_isFractionRing_of_isAffineOpen A.X _ (A.stableOpen x).2
+  obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective Γ(A.X, A.stableOpen x) f
+  have heq : f * A.stableSectionsMap x b = A.stableSectionsMap x a := by
+    show f * sectionsToFunctionField _ x _ b = sectionsToFunctionField _ x _ a
+    rw [sectionsToFunctionField_apply, sectionsToFunctionField_apply, ← hab,
+      div_mul_cancel₀ _ (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb)]
+  obtain ⟨T, hbT, haT⟩ : ∃ T : Finset (Fin A.rank → ℤ),
+      (decompose (A.sectionWeight x) b).support ⊆ T ∧
+        ∀ μ ∈ (decompose (A.sectionWeight x) a).support, μ - ℓ ∈ T :=
+    ⟨(decompose (A.sectionWeight x) b).support ∪
+      (decompose (A.sectionWeight x) a).support.image (· - ℓ), Finset.subset_union_left,
+      fun μ hμ => Finset.mem_union_right _ (Finset.mem_image_of_mem (· - ℓ) hμ)⟩
+  have hb_sum : ∑ ν ∈ T, (decompose (A.sectionWeight x) b ν : Γ(A.X, A.stableOpen x)) = b :=
+    (Finset.sum_subset hbT fun ν _ hν =>
+      ZeroMemClass.coe_eq_zero.2 (DFinsupp.notMem_support_iff.1 hν)).symm.trans
+      (DirectSum.sum_support_decompose _ b)
+  have ha_sum :
+      ∑ ν ∈ T, (decompose (A.sectionWeight x) a (ℓ + ν) : Γ(A.X, A.stableOpen x)) = a := by
+    refine (Finset.sum_image (s := T) (g := (ℓ + ·)) (f := fun μ =>
+      (decompose (A.sectionWeight x) a μ : Γ(A.X, A.stableOpen x)))
+      fun _ _ _ _ h => add_left_cancel h).symm.trans ?_
+    refine (Finset.sum_subset (fun μ hμ => Finset.mem_image.2 ⟨μ - ℓ, haT μ hμ, by simp⟩)
+      fun μ _ hμ => ZeroMemClass.coe_eq_zero.2 (DFinsupp.notMem_support_iff.1 hμ)).symm.trans
+      (DirectSum.sum_support_decompose _ a)
+  have hsum : ∑ ν ∈ T, (f * A.stableSectionsMap x (decompose (A.sectionWeight x) b ν) -
+      A.stableSectionsMap x (decompose (A.sectionWeight x) a (ℓ + ν))) = 0 := by
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← map_sum, ← map_sum, hb_sum, ha_sum, heq,
+      sub_self]
+  obtain ⟨ν, hν⟩ : (decompose (A.sectionWeight x) b).support.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro h
+    refine nonZeroDivisors.ne_zero hb ?_
+    rw [← DirectSum.sum_support_decompose (A.sectionWeight x) b, h, Finset.sum_empty]
+  refine ⟨ν, _, (decompose (A.sectionWeight x) a (ℓ + ν)).2, _,
+    (decompose (A.sectionWeight x) b ν).2,
+    fun h => DFinsupp.mem_support_iff.1 hν (Subtype.ext h), sub_eq_zero.1 ?_⟩
+  exact iSupIndep.eq_zero_of_sum_eq_zero A.independent (f := (ℓ + ·))
+    (fun _ _ _ _ h => add_left_cancel h)
+    (v := fun ν => f * A.stableSectionsMap x (decompose (A.sectionWeight x) b ν) -
+      A.stableSectionsMap x (decompose (A.sectionWeight x) a (ℓ + ν)))
+    (fun ν _ => sub_mem (A.mul_mem_weight _ _ _ _ hf (decompose (A.sectionWeight x) b ν).2)
+      (decompose (A.sectionWeight x) a (ℓ + ν)).2) hsum (hbT hν)
 
 end Grading
 

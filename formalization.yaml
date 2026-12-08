@@ -4771,6 +4771,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. K_l is nonzero if and only if it has a nonzero element.'
+    - name: Singularity.LinkFrame.mem_weight_iff_exists_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(2) (node SG0V101102): each nonzero K_l is a line over K^T, the elements of K_l being the c g with c in K^T for one nonzero g in K_l. The sum of the K_l is direct by the field LinkFrame.independent.'
     - name: Singularity.LinkFrame.weightLattice
       kind: definition
       status: proved
@@ -5194,6 +5198,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1432. Lemma 8.4.4(2) (node SG0V10080K): an additive subgroup of B whose image in K is graded contains the homogeneous components of its elements, so a T-stable ideal of B is a graded ideal.'
+    - name: Singularity.LinkFrame.exists_mul_eq_of_mem_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1432. Lemma 11.1.2(5) (node SG0V101102): every f in K_l is a quotient a / b of sections a in B_(l+v) and b in B_v, b nonzero, of the ring B of the torus stable affine open set U_x. The proof compares the components of f b and a, using that the sum of the K_l is direct.'
     - name: Singularity.LinkFrame.weightLex
       kind: definition
       status: proved
