@@ -57078,6 +57078,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 2 of the proof of Theorem 17.1.6 of the handbook: a k-derivation D of F with |D f| <= B |f| extends to a k-derivation of every subfield E of Omega whose elements are limits of elements of F, with the same bound.'
+    - name: Singularity.Monomialization.exists_coeff_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the coefficient bound: for g separable over F of degree d, with conjugates over F of equal absolute value (H3 for F henselian), there is K >= 1 with |P_j| <= K |P(g)| for every P in F[X] of degree less than d. Proved by Lagrange interpolation at the conjugates.'
+    - name: Singularity.Monomialization.absVal_nsmul_le
+      kind: theorem
+      status: proved
+      note: 'The absolute value of Omega satisfies |n x| <= |x| for natural numbers n. Helper for Lemma 17.1.5.'
+    - name: Singularity.Monomialization.absVal_derivation_le_of_coeff_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 17.1.5 of the handbook, the bound on the derivation: a derivation D of F(g) into Omega with |D c| <= B |c| on F satisfies |D z| <= K sum_{j<d} (B |g|^j + |g|^(j-1) |D g|) |z|. The book has maxima in place of the sums.'
     - name: Singularity.Monomialization.transcendental_of_distance_pos
       kind: lemma
       status: proved
