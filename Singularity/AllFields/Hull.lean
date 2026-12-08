@@ -26,7 +26,7 @@ The book proves Proposition 23.1.7(a) with the reduced row echelon bases of the 
 
 ## What is not here
 
-Parts (b) and (c) of Proposition 23.1.7: the hull of a countable set is countable, and the hull of `S` in `C_K(S)` is `C_K(S)`.
+Part (b) of Proposition 23.1.7: the hull of a countable set is countable. Part (c), the hull of `S` in `C_K(S)` is `C_K(S)`, is `sepHull_sepHull` in `Singularity/AllFields/OwnHull.lean`, since its proof uses Lemma 23.1.2(b).
 -/
 
 namespace Singularity
