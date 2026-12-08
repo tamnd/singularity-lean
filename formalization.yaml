@@ -65596,39 +65596,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a homogeneous polynomial of degree n takes the value u^n phi(x) at u x. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.dehomogenize
+    - name: Singularity.projDehomogenize
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i, the R-algebra map R[X_j : j in sigma] to R[X_j : j != i] that sets X_i = 1.'
-    - name: Singularity.dehomogenize_X_self
+    - name: Singularity.projDehomogenize_X_self
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i sends X_i to 1. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.dehomogenize_C
+    - name: Singularity.projDehomogenize_C
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization fixes the constants. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.dehomogenize_X
+    - name: Singularity.projDehomogenize_X
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i sends X_j to X_j for j != i. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.eval₂_dehomogenize
+    - name: Singularity.eval₂_projDehomogenize
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a ring map applied to the dehomogenization of q at X_i is the evaluation of q at the point with i-th coordinate 1. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.pderiv_dehomogenize
+    - name: Singularity.pderiv_projDehomogenize
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i commutes with the partial derivatives in the other variables. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.dehomogenizeEquiv
+    - name: Singularity.projDehomogenizeEquiv
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for a homogeneous ideal I of R[X_j], the ring isomorphism from the part of degree 0 of the localization of R[X_j] / I away from X_i onto R[X_j : j != i] / I'', with I'' the image of I under the dehomogenization: the standard chart of Proj (R[X_j] / I).'
-    - name: Singularity.dehomogenizeEquiv_mk
+    - name: Singularity.projDehomogenizeEquiv_mk
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the chart isomorphism sends a / X_i^n, for a homogeneous of degree n, to the class of the dehomogenization of a. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.dehomogenizeEquiv_algebraMap
+    - name: Singularity.projDehomogenizeEquiv_algebraMap
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the chart isomorphism is compatible with the maps from R. The axioms are propext, Classical.choice and Quot.sound.'
