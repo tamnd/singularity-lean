@@ -32,6 +32,7 @@ with `0⁻¹ = ∞` and `∞⁻¹ = 0`. By Lemma 18.3.5, conditions (F1) and (F3
 * `Singularity.HasseSchmidtMap.radius_spec`: Lemma 18.3.3, `r(θ) = σ(θ)⁻¹`.
 * `Singularity.HasseSchmidtMap.radius_eq_top_iff`: Lemma 18.3.3, the radius is `∞` exactly when `θ_m = 0` for all `m ≥ 1`.
 * `Singularity.HasseSchmidtMap.isIsometricAt_radius`: Lemma 18.3.3, a positive finite radius belongs to the set of Definition 18.3.2.
+* `Singularity.HasseSchmidtMap.isIsometricAt_of_le_radius`: Lemma 18.3.3, every `Λ > 0` up to the radius belongs to the set of Definition 18.3.2.
 * `Singularity.HasseSchmidtMap.isApproxFlow_radius_iff`: Lemma 18.3.5, for `Λ > 0` conditions (F1) and (F3) of Definition 18.3.4 hold if and only if `r(θ) = Λ` and no pair `(g, m)` attains `σ(θ)`.
 * `Singularity.IsApproximateFlow.radius_eq`: an approximate flow of radius `Λ` has radius `Λ` in the sense of Definition 18.3.2.
 -/
@@ -111,6 +112,12 @@ theorem radius_spec : θ.radius v = (θ.sigma v)⁻¹ := by
     (ENNReal.le_of_forall_pos_nnreal_lt fun Λ hΛ hlt => le_radius ?_)
   · exact ENNReal.le_inv_iff_le_inv.2 ((isIsometricAt_iff hΛ).1 h)
   · exact (isIsometricAt_iff hΛ).2 (ENNReal.le_inv_iff_le_inv.1 hlt.le)
+
+/-- **Lemma 18.3.3**: every `Λ > 0` up to the radius belongs to the set of Definition 18.3.2. -/
+theorem isIsometricAt_of_le_radius {Λ : ℝ≥0} (hΛ : 0 < Λ) (h : (Λ : ℝ≥0∞) ≤ θ.radius v) :
+    θ.IsIsometricAt v Λ := by
+  rw [radius_spec] at h
+  exact (isIsometricAt_iff hΛ).2 (ENNReal.le_inv_iff_le_inv.1 h)
 
 /-- **Lemma 18.3.3**, the case `S = (0, ∞)`: the radius is `∞` exactly when `θ_m = 0` for all `m ≥ 1`, that is when `θ` is the identity. -/
 theorem radius_eq_top_iff : θ.radius v = ⊤ ↔ ∀ m, 0 < m → ∀ g, θ.coeff m g = 0 := by

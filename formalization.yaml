@@ -331,6 +331,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Lemma 18.3.3: a positive finite radius lies in the set of Definition 18.3.2.'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_of_le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.3: every Lambda > 0 up to the radius lies in the set of Definition 18.3.2.'
     - name: Singularity.HasseSchmidtMap.rpow_lt_inv_iff
       kind: theorem
       status: proved
@@ -963,6 +967,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: the extension sends z to z + lambda t exactly when theta(h) = h - lambda t + lambda^p t^p.'
+    - name: Singularity.HasseSchmidtMap.exists_eq_sum_root
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Every element of L = K[Z]/(Z^p - Z - h) is the sum of the g_j z^j for j below p, with g_j in K.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_root_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.5.4: if theta(h) = h - lambda t + lambda^p t^p, then the extension sends z to z + lambda t.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The extension sends the sum of the g_j z^j to the sum of the theta(g_j) (z + lambda t)^j.'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, proof of Proposition 19.3.1(a): if Lambda is in the set of Definition 18.3.2 for theta, |lambda| Lambda <= |z| and the powers of z are orthogonal, then Lambda is in the set for the extension.'
+    - name: Singularity.HasseSchmidtMap.radius_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(a): if theta(h) = h - lambda t + lambda^p t^p with lambda nonzero and the powers of z are orthogonal, the extension has radius min(r(theta), |z|/|lambda|).'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): condition (F1) at Lambda passes from theta to the extension when |lambda| Lambda < |z|.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_sharp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): condition (F3) at Lambda passes from theta to the extension.'
+    - name: Singularity.HasseSchmidtMap.artinSchreierExtend_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): condition (F4) at Lambda passes from theta to the extension.'
+    - name: Singularity.HasseSchmidtMap.isIterative_artinSchreierExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(b): the extension is iterative if theta is iterative and theta(lambda) = lambda.'
+    - name: Singularity.HasseSchmidtMap.orthogonal_of_one_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.1(c), first criterion: if |h| > 1 and |h| is not the p-th power of a value of K, the powers of z are orthogonal and |z|^p = |h|.'
     - name: Singularity.IsAdditivePoly
       kind: definition
       status: proved
