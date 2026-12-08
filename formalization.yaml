@@ -63536,10 +63536,22 @@ status:
       kind: statement
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.3.7 of the handbook in one big field: if K and K prime are function fields with the same henselization and K has LM, then K prime has LM. This is a definition of a proposition, proved for Omega algebraically closed as henselizationInvariance.'
+    - name: Singularity.Monomialization.IsState.isTerminalPair
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.3.4 of the handbook, the converse direction: a state (l, U) is a terminal pair for l(U).'
+    - name: Singularity.Monomialization.hasLM_iff_hasLM_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(a) of the handbook, for Omega algebraically closed: for a terminal pair (l, T) for K and U with l(U) = l(T), K has LM if and only if l(T) has LM, if and only if l(U) has LM. From Theorem 13.3.7 (henselizationInvariance).'
     - name: Singularity.Monomialization.oneVariableProperty_of_states
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction that is used, in one big field: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. From Lemma 14.3.4 and Theorem 13.3.7 (HenselizationInvariance, proved as henselizationInvariance).'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, the direction if, for Omega algebraically closed: under LM_d, if l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1, then OV_d holds. From Lemma 14.3.4 and Proposition 14.3.5(a).'
+    - name: Singularity.Monomialization.oneVariableProperty_iff_states
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.3.5(b) of the handbook, for Omega algebraically closed: OV_d holds if and only if, under LM_d, l(U) has LM for every state (l, U) with trdeg_k l = d and |U| < 1.'
     - name: Singularity.Monomialization.disc
       kind: definition
       status: proved

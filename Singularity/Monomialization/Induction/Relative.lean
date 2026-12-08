@@ -10,7 +10,7 @@ import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 /-!
 # Terminal pairs, states and the relative statement
 
-Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: a field with a terminal pair has positive corank (Lemma 14.2.2), the variable of a terminal pair adds neither values nor residues (Lemma 14.2.3), it can be normalized to have absolute value less than `1` (Lemma 14.2.4), so a terminal pair gives a state (Lemma 14.3.4), and the relative statement, Proposition 14.3.5(b), in the direction that is used.
+Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((t^ℝ))`: a field with a terminal pair has positive corank (Lemma 14.2.2), the variable of a terminal pair adds neither values nor residues (Lemma 14.2.3), and it can be normalized to have absolute value less than `1` (Lemma 14.2.4), so a terminal pair gives a state (Lemma 14.3.4). The relative statement, Proposition 14.3.5, is in `Induction/RelativeStatement.lean`.
 
 ## Main definitions
 
@@ -21,7 +21,6 @@ Sections 14.2 and 14.3 of Volume 10 of the handbook, in the big field `Ω = κ((
 * `IsTerminalPair.corank_add_one`, `IsTerminalPair.corank_pos`: Lemma 14.2.2. For a terminal pair `(l, T)` for `K`, `cork(l) = cork(K) - 1`, so `cork(K) ≥ 1`.
 * `IsTerminalPair.transcendental`, `IsTerminalPair.ratRank_adjoinOne`, `IsTerminalPair.residueTrdeg_adjoinOne`: Lemma 14.2.3. For a terminal pair `(l, T)`, `T` is transcendental over `l`, and `l(T)` has the rational rank and the residue transcendence degree of `l`.
 * `IsTerminalPair.exists_isState`: Lemmas 14.2.4 and 14.3.4. A terminal pair `(l, T)` gives a state `(l, U)` with `|U| < 1` and `l(U) = l(T)`.
-* `oneVariableProperty_of_states`: Proposition 14.3.5(b), the direction "if", given Theorem 13.3.7.
 
 ## The proof
 
@@ -31,9 +30,9 @@ The book reads Lemma 14.2.3 off the fact that the henselization is an immediate 
 
 The henselization here is `Singularity.Charts.henselization` of Definition 20.2.5 (a). For `Ω` algebraically closed it is the henselization `henselizationIn` of Definition 4.5.1, by `Singularity.Charts.henselization_eq_henselizationIn`.
 
-## What is not proved
+## Theorem 13.3.7 and Proposition 14.3.5
 
-Theorem 13.3.7 is proved for `Ω` algebraically closed as `henselizationInvariance` in `Chart/HenselizationInvariance.lean`, which imports this file. Proposition 14.3.5(a) and the direction "only if" of Proposition 14.3.5(b) are not stated.
+Theorem 13.3.7 is proved for `Ω` algebraically closed as `henselizationInvariance` in `Chart/HenselizationInvariance.lean`, which imports this file, and Proposition 14.3.5 follows from it in `Induction/RelativeStatement.lean`.
 -/
 
 universe u
@@ -203,17 +202,5 @@ variable (k κ) in
 def HenselizationInvariance : Prop :=
   ∀ K K' : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn K → IsFunctionFieldIn K' →
     henselization K = henselization K' → HasLM K → HasLM K'
-
-/-- Proposition 14.3.5(b), the direction that is used, in the big field `Ω = κ((t^ℝ))`, given Theorem 13.3.7: fix `d`. If, under `LM_d(Ω)`, the field `l(U)` has LM for every state `(l, U)` with `trdeg_k l = d` and `|U| < 1`, then `OV_d` holds. -/
-theorem oneVariableProperty_of_states (h : HenselizationInvariance k κ) {d : ℕ}
-    (hS : LMInDim k κ d → ∀ (l : IntermediateField k (HahnSeries ℝ κ)) (U : HahnSeries ℝ κ),
-      IsState l U → Algebra.trdeg k l = d → absVal U < 1 → HasLM (adjoinOne l U)) :
-    OneVariableProperty k κ d := by
-  rintro hLM K hK ⟨l, T, hlT, hd⟩
-  obtain ⟨U, hU, hU1, heq⟩ := hlT.exists_isState
-  refine h (adjoinOne l U) K (isFunctionFieldIn_adjoinOne hlT.isFunctionFieldIn U) hK ?_
-    (hS hLM l U hU hd hU1)
-  rw [heq]
-  exact hlT.henselization_eq
 
 end Singularity.Monomialization
