@@ -17,11 +17,13 @@ This file proves Lemma 20.1.9 of Volume 10. Let `α` be a coordinate translation
 * `Charts.IsCoordinateTranslation.radius`: the radius `r(α)`, the radius of this Hasse-Schmidt map in the sense of Definition 18.3.2.
 * `Charts.IsCoordinateTranslation.isNormNonincreasingAt_iff`: `α` is norm-nonincreasing at `ρ` exactly when `ρ ≤ r(α)`.
 * `Charts.IsCoordinateTranslation.radius_le`, `Charts.IsCoordinateTranslation.radius_le_one`, `Charts.IsCoordinateTranslation.radius_le_absVal_y`: the bounds of Lemma 20.1.9(a).
+* `Charts.IsTightAt`: tightness at `ρ` (Definition 20.1.7(d)).
+* `Charts.IsCoordinateTranslation.radius_eq_of_isTightAt`: Lemma 20.1.9(a), a coordinate translation is tight at `ρ` only if `ρ = r(α)`.
 * `HasseSchmidtMap.isIsometricAt_of_isFractionRing`, `Charts.IsCoordinateTranslation.isNormNonincreasingAt_of_isFractionRing`: Lemma 20.1.9(b), it is enough to test a ring whose fraction field is `L`.
 
 ## The choices
 
-The radius is the radius of Definition 18.3.2, `Singularity.HasseSchmidtMap.radius` of `Singularity/Flows/Radius.lean`, for the absolute value of `Ω` restricted to `L`, so it takes values in `[0, ∞]`. It is defined from the proof that `α` is a coordinate translation, which provides the constant term that a Hasse-Schmidt map needs; it depends only on `α`. Part (b) is proved for any Hasse-Schmidt map of a field and any ring with that fraction field, by induction on the degree, which avoids inverting `1 + G` in `L⟦X⟧`. The statement about tight translations in Lemma 20.1.9(a) is not proved here.
+The radius is the radius of Definition 18.3.2, `Singularity.HasseSchmidtMap.radius` of `Singularity/Flows/Radius.lean`, for the absolute value of `Ω` restricted to `L`, so it takes values in `[0, ∞]`. It is defined from the proof that `α` is a coordinate translation, which provides the constant term that a Hasse-Schmidt map needs; it depends only on `α`. Part (b) is proved for any Hasse-Schmidt map of a field and any ring with that fraction field, by induction on the degree, which avoids inverting `1 + G` in `L⟦X⟧`.
 -/
 
 open NNReal ENNReal
@@ -100,6 +102,27 @@ theorem IsNormNonincreasingAt.mono {L : IntermediateField k (HahnSeries ℝ κ)}
     {α : L → PowerSeries L} {ρ ρ' : ℝ≥0} (h : IsNormNonincreasingAt L α ρ) (hle : ρ' ≤ ρ) :
     IsNormNonincreasingAt L α ρ' := fun f e =>
   (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ zero_le hle e) zero_le).trans (h f e)
+
+/-- The map `α` is tight at `ρ` (Definition 20.1.7(d) of Volume 10): it is norm-nonincreasing at `ρ`, and `|coeff_e α(f)| ρ^e = |f|` for some `f ≠ 0` and some `e ≥ 1`. -/
+def IsTightAt (L : IntermediateField k (HahnSeries ℝ κ)) (α : L → PowerSeries L) (ρ : ℝ≥0) : Prop :=
+  IsNormNonincreasingAt L α ρ ∧ ∃ f : L, f ≠ 0 ∧ ∃ e : ℕ, 1 ≤ e ∧
+    absVal (seriesCoeff L α e f) * ρ ^ e = absVal (f : HahnSeries ℝ κ)
+
+/-- If `α` is tight at `ρ`, then it is norm-nonincreasing at no `ρ' > ρ` (proof of Lemma 20.1.9(a) of Volume 10): the witness `f ≠ 0`, `e ≥ 1` of tightness gives `|coeff_e α(f)| ρ'^e > |f|`. -/
+theorem IsTightAt.le_of_isNormNonincreasingAt {L : IntermediateField k (HahnSeries ℝ κ)}
+    {α : L → PowerSeries L} {ρ ρ' : ℝ≥0} (h : IsTightAt L α ρ) (h' : IsNormNonincreasingAt L α ρ') :
+    ρ' ≤ ρ := by
+  obtain ⟨-, f, hf, e, he, heq⟩ := h
+  by_contra hlt
+  have hf0 : 0 < absVal (f : HahnSeries ℝ κ) :=
+    pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 (by exact_mod_cast hf))
+  have hc : 0 < absVal (seriesCoeff L α e f) := by
+    refine pos_iff_ne_zero.2 fun h0 => ?_
+    rw [h0, zero_mul] at heq
+    exact hf0.ne heq
+  have := mul_lt_mul_of_pos_left
+    (pow_lt_pow_left₀ (not_le.1 hlt) zero_le (Nat.one_le_iff_ne_zero.1 he)) hc
+  exact (heq ▸ this).not_ge (h' f e)
 
 /-- The coordinates of a regular local chart of `L` lie in `L`. -/
 theorem IsRegularLocalChart.coord_mem {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
@@ -248,6 +271,14 @@ theorem isNormNonincreasingAt_iff (hσ : IsRegularLocalChart L C)
     IsNormNonincreasingAt L α ρ ↔ (ρ : ℝ≥0∞) ≤ h.radius :=
   ⟨h.le_radius, fun hρ => h.isNormNonincreasingAt_radius.mono
     (ENNReal.le_toNNReal_of_coe_le hρ (ne_top_of_le_ne_top one_ne_top (h.radius_le_one hσ)))⟩
+
+/-- Lemma 20.1.9(a) of Volume 10: a coordinate translation is tight at `ρ` only if `ρ = r(α)`. -/
+theorem radius_eq_of_isTightAt (h : IsCoordinateTranslation L C l α) {ρ : ℝ≥0}
+    (ht : IsTightAt L α ρ) : h.radius = ρ :=
+  le_antisymm
+    (HasseSchmidtMap.radius_le fun _ _ hΛ =>
+      ENNReal.coe_le_coe.2 (ht.le_of_isNormNonincreasingAt ((h.isIsometricAt_iff _).1 hΛ)))
+    (h.le_radius ht.1)
 
 /-- Lemma 20.1.9(b) of Volume 10: if `L` is the fraction field of `D`, for instance a subalgebra `D` of `L` with `Frac D = L`, and `|coeff_e α(f)| ρ^e ≤ |f|` for all `f ∈ D` and `e`, then `α` is norm-nonincreasing at `ρ`. -/
 theorem isNormNonincreasingAt_of_isFractionRing (h : IsCoordinateTranslation L C l α)

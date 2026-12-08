@@ -1387,6 +1387,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(b): a coordinate translation is norm-nonincreasing at rho once the bound holds on a ring D whose fraction field is L.'
+    - name: Singularity.Charts.IsTightAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.1.7(d): alpha is tight at rho, that is norm-nonincreasing at rho with |coeff_e alpha(f)| rho^e = |f| for some f != 0 and e >= 1.'
+    - name: Singularity.Charts.IsTightAt.le_of_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, proof of Lemma 20.1.9(a): a map tight at rho is norm-nonincreasing at no larger radius.'
+    - name: Singularity.Charts.IsCoordinateTranslation.radius_eq_of_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.9(a), the tightness clause: a coordinate translation is tight at rho only if rho = r(alpha).'
     - name: Singularity.Charts.IsIsometric.symm
       kind: theorem
       status: proved
