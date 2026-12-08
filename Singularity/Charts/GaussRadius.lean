@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.HahnModel
 import Singularity.Charts.LargeModel
 
 /-!
@@ -119,12 +120,6 @@ theorem absVal_sum_smul_eq_sup {K₀ : Type*} [Field K₀] [Algebra K₀ κ] {ι
     exact Real.toNNReal_le_toNNReal (Real.exp_le_exp.2 (neg_le_neg (hle d hd h0)))
   rw [hsup, absVal_of_ne_zero hS0, absVal_of_ne_zero hg₀, hord]
 
-/-- The monomial `t^{-log c}` with coefficient `1` has absolute value `c`, for `c > 0`. -/
-theorem absVal_single_neg_log_one {c : ℝ≥0} (hc : 0 < c) :
-    absVal (HahnSeries.single (-Real.log c) (1 : κ)) = c := by
-  rw [absVal_of_ne_zero (HahnSeries.single_ne_zero one_ne_zero), HahnSeries.order_single one_ne_zero,
-    neg_neg, Real.exp_log (NNReal.coe_pos.2 hc), Real.toNNReal_coe]
-
 /-- The Gauss formula of all radii under a map of fields (Theorem 5.2.6 of Volume 10, Step 2). Let `σ : R → Ω` be a map of fields, which need not fix `k`, and `ω_i ∈ κ` algebraically independent over a field `K₀ ⊆ κ` that contains the leading coefficient of every `σ(f)`. Let `c_i > 0` and `u_i = ω_i t^{-log c_i}`. Then `|P^σ(u)| = max_d |σ(P_d)| c^d` for every polynomial `P` over `R`. -/
 theorem absVal_eval₂_single {R : Type*} [Field R] (σ : R →+* HahnSeries ℝ κ)
     {K₀ : Type*} [Field K₀] [Algebra K₀ κ]
@@ -154,7 +149,7 @@ theorem absVal_eval₂_single {R : Type*} [Field R] (σ : R →+* HahnSeries ℝ
       rw [finsuppProd_single_pow]
       simp [Finsupp.prod]
     rw [hg, map_mul, h1, map_finsuppProd]
-    simp only [map_pow, absVal_single_neg_log_one (hc _)]
+    simp only [map_pow, absVal_single_neg_log (hc _)]
   have hlcg : ∀ d ∈ P.support, (g d).leadingCoeff ∈ Set.range (algebraMap K₀ κ) := by
     intro d _
     rw [hg, HahnSeries.leadingCoeff_mul, HahnSeries.leadingCoeff_of_single, mul_one]

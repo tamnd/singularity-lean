@@ -2523,10 +2523,6 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 10, Theorem 5.2.6 of the handbook (SG0V10050C), Step 2: for ω_i in κ algebraically independent over a field K₀ ⊆ κ and series g_d with leading coefficients in K₀, |∑_d ω^d g_d| = max_d |g_d|.'
-    - name: Singularity.Charts.absVal_single_neg_log_one
-      kind: theorem
-      status: proved
-      note: 'Volume 10, Theorem 5.2.6: the monomial t^{-log c} has absolute value c for c > 0.'
     - name: Singularity.Charts.absVal_eval₂_single
       kind: theorem
       status: proved
