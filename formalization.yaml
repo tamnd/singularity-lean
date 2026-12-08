@@ -2463,6 +2463,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(b): the units of the ring R of a monomial chart are its elements f with |f| = 1, by Lemma 13.1.8(b).'
+    - name: Singularity.derivation_algebraMap_eq_zero_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(c), first paragraph of the proof: a derivation of K that vanishes on the image of a finite p-basis of a subfield k vanishes on k.'
+    - name: Singularity.Charts.IsRegularLocalChart.isPBasis_union_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(c) and Lemma 20.1.8(a): for a regular local chart of L and a finite p-basis B_k of k, B_k together with the coordinates is a p-basis of L, the two parts disjoint, by Lemma 13.3.3(a) and Theorem 3.2.4(a).'
+    - name: Singularity.Charts.IsRegularLocalChart.existsUnique_derivation_dual
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.3(c): the k-derivations of L dual to the coordinates of a regular local chart exist and are unique, over every k, by Lemma 13.3.6; these are the derivations of IsFull.'
+    - name: Singularity.Charts.IsRegularLocalChart.existsUnique_isCoordinateTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.1.8(b): over an F-finite k, the coordinate translation along each coordinate of a regular local chart exists and is unique, by Theorem 18.2.4 for the p-basis B_k together with the coordinates.'
     - name: Singularity.Charts.IsCoordinateTranslation.toHasseSchmidtMap
       kind: definition
       status: proved
