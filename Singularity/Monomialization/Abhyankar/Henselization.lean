@@ -9,7 +9,7 @@ import Singularity.Monomialization.Induction.Relative
 /-!
 # The henselization of the normal form
 
-Proposition 13.4.2(d) and Corollary 13.4.4 of Volume 10 of the handbook. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`, and let `κ₀ ⊆ K^h` and `x₁, …, x_r ∈ K` be a normal form as in Proposition 13.4.2 (`IsNormalForm`): `κ₀` is trivially valued with the residue field of `K`, and the orders of the `x_i` form a basis of the value group of `K`. Then `K_0 = κ₀(x₁, …, x_r)` lies in `K^h` and has the value group and the residue field of `K` (13.4.2(d)), and `K_0^h = K^h` (13.4.4).
+Proposition 13.4.2(d) and Corollary 13.4.4 of Volume 10 of the handbook. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`, and let `κ₀ ⊆ K^h` and `x₁, …, x_r ∈ K` be a normal form as in Proposition 13.4.2 (`IsNormalForm`): `κ₀ = k(W, θ)` is the field of the book, trivially valued with the residue field of `K`, and the orders of the `x_i` form a basis of the value group of `K`. Then `K_0 = κ₀(x₁, …, x_r)` lies in `K^h` and has the value group and the residue field of `K` (13.4.2(d)), and `K_0^h = K^h` (13.4.4).
 
 By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` and `K^h` agree, so for `a ∈ K^h` the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`. The field `K_0` is defectless by Theorem 13.4.3 (`isDefectlessIn_gaussTower`), so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. The element `a` is algebraic over `K_0`, since `K_0` contains `x` and elements `W` with algebraically independent residues, `r + s(K)` elements algebraically independent over `k`, and `trdeg_k K^h = trdeg_k K = r + s(K)`.
 

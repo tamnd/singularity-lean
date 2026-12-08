@@ -66091,15 +66091,15 @@ status:
     - name: Singularity.Monomialization.exists_trivial_residueField_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook: for k perfect, the big field algebraically closed and K a finitely generated subfield of corank 0, there is a finitely generated trivially valued subfield κ₀ = k(W, θ) of K^h with the residue field of K.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook, with the W of (a): for k perfect, the big field algebraically closed and K a finitely generated subfield of corank 0, there are W_1, ..., W_s in K with |W_l| = 1, s = s(K), and θ in K^h with |θ| ≤ 1, such that the absolute value is trivial on κ₀ = k(W, θ) and κ₀ has the residue field of K.'
     - name: Singularity.Monomialization.IsNormalForm
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2 of the handbook, the normal form of a subfield K of corank 0: (a) x_1, ..., x_r in K with orders a basis of the value group of K, and (b) a finitely generated trivially valued κ₀ in K^h with the residue field of K.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2 of the handbook, the normal form of a subfield K of corank 0: (a) x_1, ..., x_r in K with orders a basis of the value group of K, and W_1, ..., W_s in K with |W_l| = 1, s = s(K), and (b) κ₀ = k(W, θ) with θ in K^h and |θ| ≤ 1, trivially valued with the residue field of K, as in the book.'
     - name: Singularity.Monomialization.exists_isNormalForm
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) and (b) of the handbook: for k perfect and the big field algebraically closed, a finitely generated subfield of corank 0 has a normal form.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) and (b) of the handbook: for k perfect and the big field algebraically closed, a finitely generated subfield of corank 0 has a normal form, with κ₀ = k(W, θ) as in the book.'
     - name: Singularity.Monomialization.mem_adjoin_insert_iff
       kind: theorem
       status: proved
@@ -66219,7 +66219,7 @@ status:
     - name: Singularity.Monomialization.IsNormalForm.henselizationIn_gaussTower_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for the big field algebraically closed and K finitely generated of corank 0, in Proposition 13.4.2 K^h = K_0^h.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.4.4 of the handbook, from Theorem 13.4.3: for the big field algebraically closed and K finitely generated of corank 0, in Proposition 13.4.2 K^h = K_0^h, for the field K_0 = k(W, θ)(x) of the book.'
     - name: Singularity.Monomialization.le_of_natDegree_le_relfinrank
       kind: theorem
       status: proved
