@@ -62460,10 +62460,14 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook: if |y| <= R, rho2 <= R and |t - y| <= rho2 for t in s, then |prod s - y^n| R <= R^n rho2 for n the size of s.'
+    - name: Singularity.Monomialization.frobeniusBarycentre
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook: the Frobenius barycentre b = binom(m, q)^(-1) e_q(tau_1 - c, ..., tau_m - c) + c^q of a polynomial g of degree m with roots tau_i and a centre c.'
     - name: Singularity.Monomialization.frobeniusBarycentre_estimate
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook in one big field, the barycentre estimate: for Omega algebraically closed and p the characteristic exponent of k, a monic g in E[Y] of degree p^j m with p not dividing m, whose roots lie within rho2 of U, and c in E with rho2 < |U - c| give b in E with |U^(p^j) - b| <= |U - c|^(p^j - 1) rho2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.4 of the handbook in one big field, the barycentre estimate: for Omega algebraically closed and p the characteristic exponent of k, a monic g in E[Y] of degree p^j m with p not dividing m, whose roots lie within rho2 of U, and c in E with rho2 < |U - c|, the Frobenius barycentre b lies in E and has |U^(p^j) - b| <= |U - c|^(p^j - 1) rho2.'
     - name: Singularity.Monomialization.exists_frobeniusBarycentre
       kind: theorem
       status: proved
@@ -62472,6 +62476,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6(a) of the handbook in one big field: for Omega algebraically closed and p the characteristic exponent of k, there is no open disc witness of degree prime to p.'
+    - name: Singularity.Monomialization.distance_le_absVal_sub_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 15.3.6(b) of the handbook in one big field: for Omega algebraically closed and p the characteristic exponent of k, if z^p lies in E and tau is algebraic over E with [E(tau) : E] < p, then dist(z, E) <= |z - tau|.'
     - name: Singularity.Monomialization.exists_isSeparable_pow
       kind: lemma
       status: proved
