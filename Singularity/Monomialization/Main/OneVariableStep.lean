@@ -25,7 +25,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The file has no named input of its own; the hypotheses of `lm_of_statements` are the named inputs of the results it uses, and the book proves them. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/ZeroDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`exists_isTerminalPair_of_coordinateDistance_eq_zero`), and it has no named input. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from the results in `MeasureInductionInputs` and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is `lm_of_oneVariable_terminal` of `Induction/Main.lean`, from Theorem 13.4.5 (`LMOfCorankZero`), which is the hypothesis `h1345` here. Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Theorem 13.3.7 belongs to Chapter 13, Corollary 14.4.2 to Chapter 14.
+The file has no named input of its own; the hypotheses of `lm_of_statements` are the named inputs of the results it uses, and the book proves them. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/ZeroDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`exists_isTerminalPair_of_coordinateDistance_eq_zero`), and it has no named input. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero` of `OneVariable/PotentialZero.lean`), which needs `k` perfect, and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is `lm_of_oneVariable_terminal` of `Induction/Main.lean`, from Theorem 13.4.5 (`LMOfCorankZero`), which is the hypothesis `h1345` here. Proposition 14.3.5(b) is proved from Theorem 13.3.7 (`HenselizationInvariance`) in `Induction/Relative.lean` (`oneVariableProperty_of_states`), and Theorem 13.3.7 is the hypothesis `h1337` here. Theorem 13.3.7 belongs to Chapter 13, Corollary 14.4.2 to Chapter 14.
 -/
 
 open NNReal
@@ -51,12 +51,11 @@ theorem exists_aeval_eq_of_mem_adjoin {l : IntermediateField k (HahnSeries ℝ �
     · exact ⟨Polynomial.C ⟨y, hAl hy⟩, by simp⟩
   exact hle hx
 
-/-- Theorem 17.4.1, the one variable property, for `κ` algebraically closed: fix `d ≥ 1`. If Statements O and X hold in `Ω = κ((t^ℝ))` in transcendence degree `d`, then `OV_d` holds.
+/-- Theorem 17.4.1, the one variable property, for `κ` algebraically closed and `k` perfect: fix `d ≥ 1`. If Statements O and X hold in `Ω = κ((t^ℝ))` in transcendence degree `d`, then `OV_d` holds.
 
-The proof is the book's. Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), and the inputs of Theorem 17.3.2 (`MeasureInductionInputs`) are the hypotheses `h1337` and `h1732`, Lemma 13.1.8(d) is `isMonomial_of_mul_isMonomial`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic exponent `p ≥ 2` of `k` enters through Lemma 15.5.1(b) and the measure. -/
-theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} [ExpChar k p] (hp : 2 ≤ p)
-    (h1337 : HenselizationInvariance k κ)
-    (h1732 : MeasureInductionInputs k κ)
+The proof is the book's. Theorem 13.3.7 (`HenselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is the hypothesis `h1337`, Lemma 13.1.8(d) is `isMonomial_of_mul_isMonomial`, Lemma 13.2.5 is `hasLM_of_oneModel` and Theorem 17.3.2 is `resolvingChartsExist_of_statements`. The characteristic exponent `p ≥ 2` of `k` enters through Lemma 15.5.1(b) and the measure. -/
+theorem oneVariableProperty_of_statementO_X [PerfectField k] [IsAlgClosed κ] {p d : ℕ} [ExpChar k p]
+    (hp : 2 ≤ p) (h1337 : HenselizationInvariance k κ)
     (hO : StatementOIn k κ p d)
     (hX : StatementXIn k κ p d) : OneVariableProperty k κ d := by
   classical
@@ -79,7 +78,7 @@ theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} [ExpCha
   obtain ⟨ψ, hψ⟩ := exists_aeval_eq_of_mem_adjoin hA.2.1 (hPA Ψ subset_rfl)
   have hψ0 : ψ ≠ 0 := by rintro rfl; rw [← hψ, map_zero] at hP0; exact hP0 rfl
   -- Step 3: a resolving chart for `(l, U, ψ; A, ∅)`, small for `h = 0`.
-  obtain ⟨C, hC, -⟩ := resolvingChartsExist_of_statements hp h1732 hLM hO hX l U hU hd ψ hψ0 0 ⟨fun i => by simp, by simp⟩ A hA ∅
+  obtain ⟨C, hC, -⟩ := resolvingChartsExist_of_statements hp hLM hO hX l U hU hd ψ hψ0 0 ⟨fun i => by simp, by simp⟩ A hA ∅
     (by simp)
   refine ⟨C, hC.isMonomialChart, hC.hasMonomialDenominators, fun g hg => ?_⟩
   -- Step 4: the factors of `P` in `R_C` are monomials.
@@ -100,14 +99,13 @@ theorem oneVariableProperty_of_statementO_X [IsAlgClosed κ] {p d : ℕ} [ExpCha
   rw [hgq g hg, div_eq_mul_inv]
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The input Theorem 13.4.5 of Corollary 14.4.2 (`lm_of_oneVariable_terminal`) is `h1345`, and the inputs of Theorem 17.4.1 are `h1337` and `h1732`. -/
+/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The input Theorem 13.4.5 of Corollary 14.4.2 (`lm_of_oneVariable_terminal`) is `h1345`, and the input of Theorem 17.4.1 is `h1337`. -/
 theorem lm_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ} [ExpChar k p] (hp : 2 ≤ p)
     (h1345 : LMOfCorankZero k κ) (h1337 : HenselizationInvariance k κ)
-    (h1732 : MeasureInductionInputs k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
   lm_of_oneVariable_terminal h1345 (fun d hd hd' => oneVariableProperty_of_statementO_X hp h1337
-      h1732 (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
+      (hOX d hd hd').1 (hOX d hd hd').2) fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L
     · exact hT L hL hn hc hb
     · exact exists_isTerminalPair_of_not_hasBoundedDerivations hL hb

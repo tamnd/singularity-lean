@@ -23,7 +23,7 @@ The book applies Proposition 13.2.2(a) at once to the exponents of `(a, x)` and 
 
 * `isAffineModelIn_gaussChart`: the model `B[x, a]` is an affine model of `F(a)`.
 * `isMonomialChart_gaussChart`: in Case 1, `(R'; x, a; y; W)` is a monomial chart of `F(a)`.
-* `isMonomial_aeval_of_isGaussTuple`: Step 7, `P(a)` is a monomial once its terms are monomials and their quotients of absolute value at most `1` lie in the ring.
+* `isMonomial_aeval_of_dominant`, `isMonomial_aeval_of_isGaussTuple`: Step 7, `P(a)` is a monomial once its terms are monomials, one of them is dominant, and their quotients of absolute value at most `1` lie in the ring.
 * `exists_chart_isMonomial_aeval_caseOne` and `hasLM_adjoinOne_caseOne`: in Case 1, finitely many `P(a)` are monomials of one chart with monomial denominators over `A_F[a]`, so `F(a)` has LM. `hasLMWith_adjoinOne_caseOne` keeps a property of the charts (`HasLMWith`).
 * `hasMonomialDenominators_gaussChart`: if `S` has monomial denominators over an affine model `A_F` of `F`, then `(R'; x, a; y; W)` has monomial denominators over `A_F[a]`.
 -/
@@ -281,16 +281,17 @@ theorem hasMonomialDenominators_gaussChart {F : IntermediateField k (HahnSeries 
   rw [show t / u * (u * d' * d) = t * d * d' by field_simp]
   exact mul_mem htd (hAa _ hd')
 
-/-- Proposition 13.2.4 of Volume 10, Step 7: let `a ≠ 0` be a Gauss element over `F` and `P ≠ 0` a polynomial over `F`. If, in a chart `C` whose model has absolute values at most `1`, every term `G_i a^i` of `P(a)` with `G_i ≠ 0` is a monomial and every quotient of two such terms of absolute value at most `1` lies in `R_C`, then `P(a)` is a monomial of `C`. With `G_{i_0} a^{i_0}` a term of largest absolute value, `P(a) = G_{i_0} a^{i_0} Σ` where `Σ ∈ R_C` and `|Σ| = 1` by the Gauss property, so `Σ` is a unit of `R_C`. -/
-theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
-    {C : Chart k κ} (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
-    (hB : ∀ b ∈ C.model, absVal b ≤ 1) (hz : ∀ i, C.z i ≠ 0) {p : F[X]} (hp : p ≠ 0)
+/-- Step 7 of the proof of Proposition 13.2.4 and Step 6 of the proof of Theorem 15.2.3 of Volume 10: let `P ≠ 0` be a polynomial over `F` and `a ≠ 0` such that some term `G_{i_0} a^{i_0}` with `G_{i_0} ≠ 0` has `|P(a)| = |G_{i_0}| |a|^{i_0}` and every term has `|G_i| |a|^i ≤ |P(a)|`. If, in a chart `C` whose model has absolute values at most `1`, every term `G_i a^i` with `G_i ≠ 0` is a monomial and every quotient `G_i a^i / G_{i_0} a^{i_0}` of absolute value at most `1` lies in `R_C`, then `P(a)` is a monomial of `C`: `P(a) = G_{i_0} a^{i_0} Σ` where `Σ ∈ R_C` and `|Σ| = 1`, so `Σ` is a unit of `R_C`. -/
+theorem isMonomial_aeval_of_dominant {F : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} (ha : a ≠ 0) (hB : ∀ b ∈ C.model, absVal b ≤ 1) (hz : ∀ i, C.z i ≠ 0)
+    {p : F[X]} {i₀ : ℕ} (hi₀ : p.coeff i₀ ≠ 0)
+    (habs : absVal (aeval a p) = absVal (p.coeff i₀ : HahnSeries ℝ κ) * absVal a ^ i₀)
+    (hle : ∀ i, absVal (p.coeff i : HahnSeries ℝ κ) * absVal a ^ i ≤ absVal (aeval a p))
     (hmon : ∀ i, p.coeff i ≠ 0 → IsMonomial C ((p.coeff i : HahnSeries ℝ κ) * a ^ i))
-    (hdiv : ∀ i j, p.coeff i ≠ 0 → p.coeff j ≠ 0 →
-      absVal ((p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j)) ≤ 1 →
-      (p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j) ∈ C.ring) :
+    (hdiv : ∀ i, p.coeff i ≠ 0 →
+      absVal ((p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff i₀ : HahnSeries ℝ κ) * a ^ i₀)) ≤ 1 →
+      (p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff i₀ : HahnSeries ℝ κ) * a ^ i₀) ∈ C.ring) :
     IsMonomial C (aeval a p) := by
-  obtain ⟨i₀, hi₀, habs⟩ := exists_absVal_aeval_eq_of_isGaussTuple hG hp
   set φ : HahnSeries ℝ κ := (p.coeff i₀ : HahnSeries ℝ κ) * a ^ i₀ with hφdef
   have hφ0 : φ ≠ 0 := mul_ne_zero (by simpa using hi₀) (pow_ne_zero _ ha)
   have hφ : absVal (aeval a p) = absVal φ := by rw [habs, hφdef, map_mul, map_pow]
@@ -305,11 +306,11 @@ theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries �
     refine sum_mem fun i _ => ?_
     by_cases hi : p.coeff i = 0
     · simp [hi, zero_mem]
-    · refine hdiv i i₀ hi hi₀ ?_
+    · refine hdiv i hi ?_
       rw [map_div₀]
       refine div_le_one_of_le₀ ?_ (by positivity)
       rw [map_mul, map_pow, ← hφ]
-      exact absVal_coeff_mul_le_of_isGaussTuple hG p i
+      exact hle i
   have hsum1 : absVal (∑ i ∈ Finset.range (p.natDegree + 1),
       (p.coeff i : HahnSeries ℝ κ) * a ^ i / φ) = 1 := by
     have h := congrArg absVal hsum
@@ -318,6 +319,19 @@ theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries �
   rw [hsum]
   exact isMonomial_mul hz (hmon i₀ hi₀)
     (isMonomial_of_isUnitIn ((isUnitIn_localRing_iff hB).2 ⟨hsumR, hsum1⟩))
+
+/-- Proposition 13.2.4 of Volume 10, Step 7: let `a ≠ 0` be a Gauss element over `F` and `P ≠ 0` a polynomial over `F`. If, in a chart `C` whose model has absolute values at most `1`, every term `G_i a^i` of `P(a)` with `G_i ≠ 0` is a monomial and every quotient of two such terms of absolute value at most `1` lies in `R_C`, then `P(a)` is a monomial of `C`, by `isMonomial_aeval_of_dominant` for a term `G_{i_0} a^{i_0}` of largest absolute value. -/
+theorem isMonomial_aeval_of_isGaussTuple {F : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} (hG : IsGaussTuple F (fun _ : Unit => a) fun _ => absVal a) (ha : a ≠ 0)
+    (hB : ∀ b ∈ C.model, absVal b ≤ 1) (hz : ∀ i, C.z i ≠ 0) {p : F[X]} (hp : p ≠ 0)
+    (hmon : ∀ i, p.coeff i ≠ 0 → IsMonomial C ((p.coeff i : HahnSeries ℝ κ) * a ^ i))
+    (hdiv : ∀ i j, p.coeff i ≠ 0 → p.coeff j ≠ 0 →
+      absVal ((p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j)) ≤ 1 →
+      (p.coeff i : HahnSeries ℝ κ) * a ^ i / ((p.coeff j : HahnSeries ℝ κ) * a ^ j) ∈ C.ring) :
+    IsMonomial C (aeval a p) := by
+  obtain ⟨i₀, hi₀, habs⟩ := exists_absVal_aeval_eq_of_isGaussTuple hG hp
+  exact isMonomial_aeval_of_dominant ha hB hz hi₀ habs
+    (fun i => absVal_coeff_mul_le_of_isGaussTuple hG p i) hmon fun i hi => hdiv i i₀ hi hi₀
 
 /-- Proposition 13.2.4 of Volume 10, Steps 4 to 8 in Case 1: let `F` have LM with charts satisfying `Φ`, `A_F` an affine model of `F`, and `a ≠ 0` a Gauss element over `F` with `|a| < 1` such that no `g a^n` with `g ∈ F` and `n ≠ 0` has absolute value `1`. For every finite set `𝒫` of non-zero polynomials over `F` there is a monomial chart of `F(a)` with monomial denominators over `A_F[a]` in which every `P(a)`, `P ∈ Ps`, is a monomial. The chart is a toric refinement (Proposition 13.2.2(b)) of `(R'; x, a; y; W)` for a chart `S` of `F` in which the coefficients of the `P` are monomials; it makes the terms `G_{P,i} a^i` and their quotients of absolute value at most `1` adapted, and Step 7 applies. If toric refinements keep a property `Φ'` of charts, and the chart `(R'; x, a; y; W)` built on a chart of `F` with property `Φ` has `Φ'`, then the chart has `Φ'`. -/
 theorem exists_chart_isMonomial_aeval_caseOne {F : IntermediateField k (HahnSeries ℝ κ)}
