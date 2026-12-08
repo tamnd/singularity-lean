@@ -4035,6 +4035,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.4.5 (node SG0V10110T): the remark after the definition through the critical radius (Definition 11.4.3): if J is a stable ideal of A and r <= rho_J(z0) at every point z0 of the link, then J O_{X''} is a stable ideal of A(theta, r).'
+    - name: Singularity.LinkFrame.ClosureFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.4.8 (node SG0V10110X): a closure frame Z of A along a torus stable integral closed subscheme Y of X, not all of X and meeting V(pi), is a link frame on a normalization of Y, over k through X, with the torus of A acting through Y, with V(pi_Z) containing the inverse image of V(pi) if Y is not in V(pi), and with flows induced by flows of A that preserve the local rings of X along Y, with smaller radii. Question 11.4.9 stays the hypothesis LinkFrame.FrameSystem.Closure of Statement P.'
+    - name: Singularity.LinkFrame.ClosureFrame.n_add_j_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 11.2.3(2) (node SG0V10110E), last part, for closure frames (Definition 11.4.8, node SG0V10110X): n(Z) + j(Z) < n(A) + j(A). The bounds n(Z) <= n(A) and m(Z) <= m(A) are not proved.'
+    - name: Singularity.LinkFrame.topologicalKrullDim_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102): the dimension of the variety of a link frame is n(A) + j(A).'
+    - name: Singularity.topologicalKrullDim_add_one_le_of_isClosedEmbedding
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Used for Proposition 11.2.3(2) (node SG0V10110E): a closed embedding of an irreducible space into an irreducible space that is not surjective raises the dimension by at least one.'
     - name: Singularity.LinkFrame.IsStable.sup
       kind: theorem
       status: proved
