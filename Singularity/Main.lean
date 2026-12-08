@@ -52,6 +52,7 @@ import Singularity.Scheme.GradedQuotient
 import Singularity.Scheme.ProjBaseChange
 import Singularity.Scheme.ProjChart
 import Singularity.Scheme.ProjSmooth
+import Singularity.Scheme.Projective
 import Singularity.Scheme.HypersurfaceSmooth
 import Singularity.Patching
 import Singularity.Control
