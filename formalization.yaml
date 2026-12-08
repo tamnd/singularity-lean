@@ -58548,6 +58548,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the coordinates of a regular local chart of L form a transcendence basis of L over k.'
+    - name: Singularity.Monomialization.StandardEtalePresentation
+      kind: statement
+      status: known
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(b) and (c) of the handbook in one big field, the standard étale presentation of a chart: for a monomial chart (R; x; y; W) with coordinates z, the local ring P of k[z] at its centre lies in R, P to R is flat with m_P R = m_R, the residue field of R is finite separable over k(W bar), and R is essentially étale over P; and there is theta in R whose minimal polynomial G over k(z) has coefficients in k[z], with |G prime(theta)| = 1, such that R is the local ring at the centre of k[z, theta]. The book proves it by miracle flatness and the local structure theorem for étale homomorphisms (EGA IV 18.4.6). This is a definition of a proposition, a named input for Proposition 20.4.4.'
     - name: Singularity.Monomialization.IsRegularLocalChart.prime_z
       kind: theorem
       status: proved
