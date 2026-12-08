@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.60 - 2026-12-09
+
+This release proves Proposition 17.2.13, which removes the named input MonomialChartsFromResolution from the main theorems in dimension three. It also proves Proposition 13.1.10(a) and Proposition 19.3.1(c), and Step 1 of Proposition 20.4.7(b).
+
+### Added
+- Proposition 13.1.10(a), second sentence: the image σ(K) of an isometric embedding is a function field in Ω with the same transcendence degree, rational rank and residue transcendence degree (`Monomialization.invariants_fieldRange`, `Monomialization/Chart/Transfer.lean`) (#2235).
+- Proposition 17.2.13: a resolution gives monomial charts (`exists_isMonomialChart_of_resolves`, `MainTheorem/MonomialChartFromResolution.lean`) (#2232).
+- Proposition 19.3.1(c): the criterion for |h| ≤ 1 and its failure when e = f = 1 (`HasseSchmidtMap.orthogonal_of_le_one`, `HasseSchmidtMap.not_orthogonal_of_isImmediate`, `Flows/ArtinSchreierRadius.lean`) (#2226).
+- Proposition 20.4.7(b), Step 1: a chart of corank zero determines the value group and the residue field (`Charts/CorankZeroValues.lean`). Steps 2 and 3 are not in Lean yet (#2234).
+
+### Removed
+- The named input `MonomialChartsFromResolution`. `statementT_two`, `statementT_three`, `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two` and `resolution_three_of_perfect` no longer take it (#2232).
+- The duplicate lemmas `T5ValueAscent.valuation_comap_lt_one_iff` and `T5Perturb.valuation_lt_one_iff_inv_notMem`; callers use `Singularity.valuation_comap_lt_one_iff` and `Singularity.valuation_lt_one_iff_eq_zero_or_inv_notMem` (#2233).
+
 ## 0.11.59 - 2026-12-09
 
 This release proves Theorem 3.6.2 (Artin-Schreier extensions), Proposition 3.6.3 and Corollary 18.4.2 with the leading index named. It resolves curves without assuming separatedness, gives the blowup along a product of ideals as an isomorphism, and starts Proposition 6.3.7.
