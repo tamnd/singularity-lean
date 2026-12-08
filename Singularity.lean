@@ -359,6 +359,7 @@ import Singularity.Invariant.LogJacobianCenterNonincrease
 import Singularity.Invariant.LogJacobianCenterAdapted
 import Singularity.Invariant.Tschirnhausen
 import Singularity.Invariant.MaximalContactSmall
+import Singularity.Invariant.MaximalContactDerivative
 import Singularity.Invariant.LogJacobianEndCase
 import Singularity.Invariant.LogJacobianMonomial
 import Singularity.Invariant.LogJacobianFirstIntegral
