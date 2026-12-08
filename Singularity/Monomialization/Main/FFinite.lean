@@ -212,6 +212,7 @@ theorem isAbsolutelyThick_tfae (v : Valuation K ℝ≥0) :
   have h := isThick_tfae hB v
   rwa [isThick_iff_isAbsolutelyThick k p v] at h
 
+omit [ExpChar k p] in
 open Classical in
 /-- Proposition 17.6.2(a), the two shapes of form (i). For a valuation `v` of `K` and a finite `p`-basis `B` of `K` over a perfect subfield `k`, write `g = ∑_α c_α B^α` with `c_α ∈ k K^p = K^p`. There is a constant `C` with `|c_α B^α| ≤ C |g|` for all `g` and `α` exactly when there is `C > 0` with `|∑_α c_α^p B^α| ≥ C max_α |c_α^p B^α|` for all families `(c_α)` in `K`, which is the book's form (i). -/
 theorem exists_repr_le_iff (v : Valuation K ℝ≥0) :
@@ -275,8 +276,8 @@ theorem isAbsolutelyThick_tfae_completion [Valued K ℝ≥0]
   tfae_have 3 → 1 := ValuedCompletion.exists_le_of_linearIndependent
   tfae_have 2 ↔ 3 := ValuedCompletion.finrank_eq_iff hB
   tfae_have 3 ↔ 4 := ValuedCompletion.linearIndependent_iff_preservesPIndep hB
-  tfae_have 6 ↔ 5 := h.out 0 1
-  tfae_have 6 ↔ 1 := (h.out 0 2).trans (exists_repr_le_iff hB _)
+  tfae_have 6 ↔ 5 := h.out 1 2
+  tfae_have 6 ↔ 1 := (h.out 1 3).trans (exists_repr_le_iff hB _)
   tfae_finish
 
 end AbsolutelyThick

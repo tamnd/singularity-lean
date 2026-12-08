@@ -80,8 +80,9 @@ theorem span_pMonomial_completion [Fact p.Prime] [CharP k p] [PerfectField k] {B
 /-- Theorem 16.4.2 of Volume 10, the proof that (i) implies (iii), for any finite family: if nonzero `x_i ∈ L` satisfy `C max_i |c_i^p x_i| ≤ |∑_i c_i^p x_i|` for all `c_i ∈ L`, with `C > 0`, then they are linearly independent over `L̂^p`. -/
 theorem linearIndependent_completion_of_le [Fact p.Prime] [CharP k p] {ι : Type*} [Fintype ι]
     {b : ι → L} (hb0 : ∀ i, b i ≠ 0) {C : ℝ≥0} (hC0 : 0 < C)
-    (hC : ∀ c : ι → L, C * Finset.univ.sup (fun i => absVal ((c i ^ p * b i : L) : HahnSeries ℝ κ)) ≤
-      absVal ((∑ i, c i ^ p * b i : L) : HahnSeries ℝ κ)) :
+    (hC : ∀ c : ι → L,
+      C * Finset.univ.sup (fun i => absVal ((c i ^ p * b i : L) : HahnSeries ℝ κ)) ≤
+        absVal ((∑ i, c i ^ p * b i : L) : HahnSeries ℝ κ)) :
     LinearIndependent (pthPowers (UniformSpace.Completion L) p)
       fun i => ((b i : L) : UniformSpace.Completion L) := by
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
@@ -101,6 +102,7 @@ theorem exists_isThicknessConstant_of_linearIndependent_completion [Fact p.Prime
     (h : LinearIndependent (pthPowers (UniformSpace.Completion L) p)
       fun α : B → Fin p => ((pMonomial B α : L) : UniformSpace.Completion L)) :
     ∃ C, IsThicknessConstant L p B C := by
+  classical
   have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
   exact ValuedCompletion.exists_le_of_linearIndependent h
 

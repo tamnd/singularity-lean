@@ -35,7 +35,7 @@ open scoped NNReal
 section PthPowers
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {p : ℕ} [Fact p.Prime] [CharP K p]
-  [ExpChar k p] [PerfectRing k p]
+  [PerfectRing k p]
 
 /-- Over a perfect field `k` of characteristic `p`, the ring `k K^p` is the field `K^p`. -/
 theorem pSubring_eq_pthPowers : pSubring (K := K) k p = (pthPowers K p).toSubring := by
@@ -171,7 +171,7 @@ theorem exists_le_of_linearIndependent {ι : Type*} [Fintype ι] {b : ι → K}
           gcongr
           exact le_self_add
 
-variable {k : Type*} [Field k] [Algebra k K] [ExpChar k p] [PerfectRing k p]
+variable {k : Type*} [Field k] [Algebra k K] [PerfectRing k p]
 
 /-- Theorem 16.4.2 and Proposition 17.6.2(a) of Volume 10, a step of the proof: the `p`-monomials of a finite `p`-basis `B` of `K` over a perfect field `k` span the completion `K̂` over `K̂^p`. -/
 theorem span_pMonomial {B : Finset K} (hB : IsPBasis k p B) :
