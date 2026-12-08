@@ -48,6 +48,7 @@ import Singularity.Frames.CubeWeight
 import Singularity.Frames.CubeRestrict
 import Singularity.Frames.CubeTransport
 import Singularity.Frames.SelfCube
+import Singularity.Frames.FrameSystemExists
 import Singularity.Frames.LocalBox
 import Singularity.Frames.Lex
 import Singularity.Frames.OneBlowup
