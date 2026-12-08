@@ -551,6 +551,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Proposition 18.3.6(c): (F2) holds with the constant c0 if and only if the Gauss norm of theta^(s) theta^(t)(g) - theta^(s+t)(g) in s and t is at most c0 |g| for all g.'
+    - name: Singularity.HasseSchmidtMap.iterCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient theta_(m_1) ... theta_(m_j) g of t_1^(m_1) ... t_j^(m_j) in the composite theta^(t_1) ... theta^(t_j)(g) of Lemma 18.3.7.'
+    - name: Singularity.HasseSchmidtMap.iterateCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The coefficient of t^m in the k-fold composite theta^(t) ... theta^(t)(g), each later map applied coefficientwise.'
+    - name: Singularity.HasseSchmidtMap.iterate
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The k-fold composite theta^(t) ... theta^(t)(g) in K[[t]], each later map applied coefficientwise.'
+    - name: Singularity.HasseSchmidtMap.iterateCoeff_zero_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The constant term of the k-fold composite of a Hasse-Schmidt map applied to g is g.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.7: under (F1) and (F2) with c0, the composite theta^(t_1) ... theta^(t_j)(g) differs from theta^(t_1 + ... + t_j)(g) by at most c0 |g| in Gauss norm, coefficient by coefficient with multinomial coefficients.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.iterateCoeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.7 in one variable: the coefficient of t^m in the k-fold composite is k^m theta_m g up to an error e with |e| Lambda^m at most c0 |g|.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_iterate_sub_C_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.7: in characteristic p, under (F1) and (F2) with c0, the p-fold composite satisfies the Gauss norm bound of its difference with g by c0 |g|.'
+    - name: Singularity.IsApproximateFlow.isIsometricAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. An approximate flow of radius Lambda satisfies |theta_m g| Lambda^m at most |g| for all g and m.'
+    - name: Singularity.IsApproximateFlow.gaussNorm_iterate_sub_C_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Lemma 18.3.7 for an approximate flow in characteristic p: for some c0 < 1 the p-fold composite is within c0 |g| of g in Gauss norm.'
     - name: Singularity.IsThick
       kind: definition
       status: proved
