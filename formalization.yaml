@@ -547,6 +547,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Proposition 18.3.6(a): the coefficientwise extension K[[s]] -> K[[s, t]] of such a theta keeps the Gauss norm of a series of finite norm.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(a): the coefficientwise extension K[[s]] -> K[[s, t]] of such a theta sends a series to one of finite Gauss norm exactly when the series has finite Gauss norm.'
+    - name: Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Proposition 18.3.6(a) in general: the coefficientwise extension K[[s]] -> K[[s, t]] of such a theta keeps the Gauss norm of every series.'
     - name: Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt
       kind: theorem
       status: proved
