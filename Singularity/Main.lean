@@ -50,6 +50,9 @@ import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.ConductorResolution
 import Singularity.Scheme.GradedQuotient
 import Singularity.Scheme.ProjBaseChange
+import Singularity.Scheme.ProjChart
+import Singularity.Scheme.ProjSmooth
+import Singularity.Scheme.HypersurfaceSmooth
 import Singularity.Patching
 import Singularity.Control
 import Singularity.Frames.Lex
@@ -212,6 +215,7 @@ import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.NoDescent
+import Singularity.AllFields.WeierstrassProj
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions

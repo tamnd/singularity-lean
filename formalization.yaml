@@ -64160,6 +64160,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proj (S (x)_R A) is the base change of Proj A along Spec S to Spec R: the square of Proj (S (x)_R A) to Proj A over Spec S to Spec R is a pullback. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eval₂_mul_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a homogeneous polynomial of degree n takes the value u^n phi(x) at u x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dehomogenize
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i, the R-algebra map R[X_j : j in sigma] to R[X_j : j != i] that sets X_i = 1.'
+    - name: Singularity.dehomogenize_X_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i sends X_i to 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dehomogenize_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization fixes the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dehomogenize_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i sends X_j to X_j for j != i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eval₂_dehomogenize
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a ring map applied to the dehomogenization of q at X_i is the evaluation of q at the point with i-th coordinate 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pderiv_dehomogenize
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization at X_i commutes with the partial derivatives in the other variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dehomogenizeEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for a homogeneous ideal I of R[X_j], the ring isomorphism from the part of degree 0 of the localization of R[X_j] / I away from X_i onto R[X_j : j != i] / I'', with I'' the image of I under the dehomogenization: the standard chart of Proj (R[X_j] / I).'
+    - name: Singularity.dehomogenizeEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the chart isomorphism sends a / X_i^n, for a homogeneous of degree n, to the class of the dehomogenization of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dehomogenizeEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the chart isomorphism is compatible with the maps from R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.smooth_of_span_pderiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the Jacobian criterion for a hypersurface: R[X] / (f) is smooth over R when the classes of the partial derivatives of f generate the unit ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isProper_projToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for a homogeneous ideal I of R[X_j : j in sigma] with sigma finite, Proj (R[X_j] / I) to Spec R is proper. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.smooth_projToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for a homogeneous ideal I of R[X_j], Proj (R[X_j] / I) to Spec R is smooth if every standard chart R[X_j : j != i] / I'' is smooth over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isHomogeneous_weierstrassPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the homogeneous Weierstrass cubic G = Y^2 Z + a_1 XYZ + a_3 YZ^2 - X^3 - a_2 X^2 Z - a_4 XZ^2 - a_6 Z^3 is homogeneous of degree 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the homogeneous ideal (G) of F[X, Y, Z] generated by the Weierstrass cubic of a Weierstrass equation E over a field F.'
+    - name: Singularity.weierstrassProj
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the plane projective cubic W(E) = Proj F[X, Y, Z] / (G) of a Weierstrass equation E over a field F.'
+    - name: Singularity.weierstrassToSpec
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the structure morphism W(E) to Spec F.'
+    - name: Singularity.isProper_weierstrassToSpec
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): W(E) is proper over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.smooth_weierstrassToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): W(E) is smooth over F when E is elliptic, by the Jacobian criterion on the three standard charts and Euler''s relation. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
