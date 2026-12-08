@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Main.Bookkeeping
 import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 import Singularity.Monomialization.OneVariable.BaseChange
+import Singularity.Monomialization.OneVariable.QAdicCount
 import Singularity.Monomialization.PBasis.Infinite
 import Singularity.Monomialization.Thick.PPowerCriterion
 
@@ -17,7 +18,7 @@ The properties after Definition 16.6.1 are proved: (1) `|T| = 1` and `F(T) = F(U
 
 For Definition 16.6.2 the chart `S` of `F` is a regular local chart, and `d_i` is the log-dual derivation `logDual` of Lemma 13.3.6 (`Chart/LogDual.lean`). Over a perfect field `k`, an element of `F` that every `d_i` kills is a `p`-th power, since the coordinates form a `p`-basis (Theorem 16.4.6, last sentence) and `dg = ∑_i ν_i⁻¹ d_i(g) dz_i` in `Ω_{F/k}`. So an exchange direction, an index `i` with `|d_i(ã)| = max_j |d_j(ã)| > 0`, exists.
 
-Proposition 16.6.3 is proved from the count `pot(F, U, ψ) = q m`, which is a hypothesis here: it is Corollary 16.3.3(b), the `q`-adic count of Section 16.3, which is not in Lean. Given it, `p pot(l', U', ψ') ≤ q pot(l', U', ψ') ≤ q m = pot(F, U, ψ) ≤ pot(l, U, ψ)` for `pot(l', U', ψ') ≤ m`, and the first measure entry drops, by Lemma 17.3.1(b), `fst_measure_lt_of_absVal_lt'`.
+Proposition 16.6.3 is proved from the count `pot(F, U, ψ) = q m`, which is Corollary 16.3.3(b) when the distance is attained, `IsMinimalPowerApproximation.exists_pot_eq` of `OneVariable/QAdicCount.lean`. Given the count, `p pot(l', U', ψ') ≤ q pot(l', U', ψ') ≤ q m = pot(F, U, ψ) ≤ pot(l, U, ψ)` for `pot(l', U', ψ') ≤ m`, and the first measure entry drops, by Lemma 17.3.1(b), `fst_measure_lt_of_absVal_lt'`.
 
 ## Main definitions
 
@@ -34,11 +35,13 @@ Proposition 16.6.3 is proved from the count `pot(F, U, ψ) = q m`, which is a hy
 * `isState_normalizedVar` and `not_isState_normalizedVar`: property (5).
 * `IsRegularLocalChart.exists_pow_eq_of_logDual_eq_zero`: an element of `F` killed by every `d_i` is a `p`-th power.
 * `exists_isExchangeDirection_normalizedApprox`: an exchange direction exists.
-* `pot_chain_of_pot_eq_mul` and `fst_measure_lt_of_pot_eq_mul`: Proposition 16.6.3, with the count as a hypothesis.
+* `pot_chain_of_pot_eq_mul` and `fst_measure_lt_of_pot_eq_mul`: Proposition 16.6.3 from the count.
+* `IsMinimalPowerApproximation.exists_pot_chain` and
+  `IsMinimalPowerApproximation.exists_fst_measure_lt`: Proposition 16.6.3.
 
 ## What is not proved
 
-Definition 16.6.2(b) to (d), the exchanged field, the exchange polynomial and the exchange point for `F = k(z)`, and the checks on them are not formalized. The count `pot(F, U, ψ) = q m` of Proposition 16.6.3 is a hypothesis, since Corollary 16.3.3(b) is not in Lean. Example 16.6.5 and Remark 16.6.6 are not formalized. Statement X (Statement 16.6.4) is `StatementX` of `Statements/StatementX.lean`, an open statement that stays a hypothesis, and the seven claims after it are open or only outlined in the book.
+Definition 16.6.2(b) to (d), the exchanged field, the exchange polynomial and the exchange point for `F = k(z)`, and the checks on them are not formalized. Example 16.6.5 and Remark 16.6.6 are not formalized. Statement X (Statement 16.6.4) is `StatementX` of `Statements/StatementX.lean`, an open statement that stays a hypothesis, and the seven claims after it are open or only outlined in the book.
 -/
 
 open NNReal Polynomial
@@ -272,7 +275,7 @@ theorem exists_isExchangeDirection_normalizedApprox [Fact p.Prime] [CharP k p] [
 
 variable {l l' : IntermediateField k (HahnSeries ℝ κ)} {U' : HahnSeries ℝ κ}
 
-/-- Proposition 16.6.3 of Volume 10, the chain of inequalities: if `l ⊆ F`, `pot(F, U, ψ) = q m` with `q = p^j`, and `pot(l', U', ψ') ≤ m`, then `p pot(l', U', ψ') ≤ q pot(l', U', ψ') ≤ q m = pot(F, U, ψ) ≤ pot(l, U, ψ)`. The count `pot(F, U, ψ) = q m` is Corollary 16.3.3(b) when the distance is attained, which is not in Lean, and is a hypothesis here. -/
+/-- Proposition 16.6.3 of Volume 10, the chain of inequalities: if `l ⊆ F`, `pot(F, U, ψ) = q m` with `q = p^j`, and `pot(l', U', ψ') ≤ m`, then `p pot(l', U', ψ') ≤ q pot(l', U', ψ') ≤ q m = pot(F, U, ψ) ≤ pot(l, U, ψ)`. The count `pot(F, U, ψ) = q m` is a hypothesis here; `IsMinimalPowerApproximation.exists_pot_chain` proves it. -/
 theorem pot_chain_of_pot_eq_mul (hlF : l ≤ F) {ψ : Polynomial l} {m : ℕ}
     (hcount : pot F U (ψ.map (IntermediateField.inclusion hlF)) = p ^ j * m) (hj : 1 ≤ j)
     {ψ' : Polynomial l'} (hm : pot l' U' ψ' ≤ m) :
@@ -292,5 +295,43 @@ theorem fst_measure_lt_of_pot_eq_mul (hp : 2 ≤ p) (hlF : l ≤ F) {ψ : Polyno
     (ofLex (measure l' U' ψ')).1 < (ofLex (measure l U ψ)).1 :=
   have h := pot_chain_of_pot_eq_mul hlF hcount hj hm
   fst_measure_lt_of_absVal_lt' hp hn hU' (h.1.trans (h.2.1.trans h.2.2))
+
+variable {a₀ : F} {b₀ : HahnSeries ℝ κ}
+
+/-- **Proposition 16.6.3** of Volume 10: let `Ω` be algebraically closed and `k` of characteristic `p`. Let `(a, j)` be a minimal power approximation of `U` over `F` at radius `δ = dist(U, F)` with `j ≥ 1`, `q = p^j`, `b_0^q = a`, `l ⊆ F`, `ψ ∈ l[Y]` non-zero, and assume that `δ` is attained in `F`. Then there is `r_0 < δ` such that for every `r` in the range `r_0 ≤ r`, `|U^q - a| ≤ r^q`, `r < δ` of Corollary 16.3.3(b), with `m = m(ψ, a, r)`, `pot(F, U, ψ) = q m`, and `p pot(l', U', ψ') ≤ q pot(l', U', ψ') ≤ q m ≤ pot(l, U, ψ)` for every `(l', U', ψ')` with `pot(l', U', ψ') ≤ m`. -/
+theorem IsMinimalPowerApproximation.exists_pot_chain [IsAlgClosed (HahnSeries ℝ κ)]
+    [Fact p.Prime] [CharP k p]
+    (ha : IsMinimalPowerApproximation p F U (distance F U) (a₀ : HahnSeries ℝ κ) j)
+    (hb : b₀ ^ p ^ j = a₀) (hj : 1 ≤ j) (hlF : l ≤ F) {ψ : Polynomial l} (hψ : ψ ≠ 0)
+    (hatt : ∃ c ∈ F, absVal (U - c) = distance F U) :
+    ∃ r₀ < distance F U, ∀ r, r₀ ≤ r →
+      absVal (U ^ p ^ j - (a₀ : HahnSeries ℝ κ)) ≤ r ^ p ^ j → r < distance F U →
+      pot F U (ψ.map (IntermediateField.inclusion hlF)) =
+          p ^ j * macLaneDegree a₀ (p ^ j) b₀ r (ψ.map (IntermediateField.inclusion hlF)) ∧
+        ∀ (l' : IntermediateField k (HahnSeries ℝ κ)) (U' : HahnSeries ℝ κ) (ψ' : Polynomial l'),
+          pot l' U' ψ' ≤ macLaneDegree a₀ (p ^ j) b₀ r (ψ.map (IntermediateField.inclusion hlF)) →
+          p * pot l' U' ψ' ≤ p ^ j * pot l' U' ψ' ∧
+            p ^ j * pot l' U' ψ' ≤
+              p ^ j * macLaneDegree a₀ (p ^ j) b₀ r (ψ.map (IntermediateField.inclusion hlF)) ∧
+            p ^ j * macLaneDegree a₀ (p ^ j) b₀ r (ψ.map (IntermediateField.inclusion hlF)) ≤
+              pot l U ψ := by
+  obtain ⟨r₀, hr₀, h⟩ := ha.exists_pot_eq hb (Polynomial.map_ne_zero hψ) hatt
+  exact ⟨r₀, hr₀, fun r h1 h2 h3 => ⟨h r h1 h2 h3, fun _ _ _ hm =>
+    pot_chain_of_pot_eq_mul hlF (h r h1 h2 h3) hj hm⟩⟩
+
+/-- **Proposition 16.6.3** of Volume 10, the last statement: under the hypotheses of `IsMinimalPowerApproximation.exists_pot_chain`, for `r` in the range there, `m = m(ψ, a, r)`, every `(l', U', ψ')` with `pot(l', U', ψ') ≤ m` and `|U'| < 1`, and a positive first measure entry `n` of `(l, U, ψ)`, the first measure entry of `(l', U', ψ')` is less than `n`. -/
+theorem IsMinimalPowerApproximation.exists_fst_measure_lt [IsAlgClosed (HahnSeries ℝ κ)]
+    [hp : Fact p.Prime] [CharP k p]
+    (ha : IsMinimalPowerApproximation p F U (distance F U) (a₀ : HahnSeries ℝ κ) j)
+    (hb : b₀ ^ p ^ j = a₀) (hj : 1 ≤ j) (hlF : l ≤ F) {ψ : Polynomial l} (hψ : ψ ≠ 0)
+    (hatt : ∃ c ∈ F, absVal (U - c) = distance F U) (hn : 0 < (ofLex (measure l U ψ)).1) :
+    ∃ r₀ < distance F U, ∀ r, r₀ ≤ r →
+      absVal (U ^ p ^ j - (a₀ : HahnSeries ℝ κ)) ≤ r ^ p ^ j → r < distance F U →
+        ∀ (l' : IntermediateField k (HahnSeries ℝ κ)) (U' : HahnSeries ℝ κ) (ψ' : Polynomial l'),
+          pot l' U' ψ' ≤ macLaneDegree a₀ (p ^ j) b₀ r (ψ.map (IntermediateField.inclusion hlF)) →
+          absVal U' < 1 → (ofLex (measure l' U' ψ')).1 < (ofLex (measure l U ψ)).1 := by
+  obtain ⟨r₀, hr₀, h⟩ := ha.exists_pot_eq hb (Polynomial.map_ne_zero hψ) hatt
+  exact ⟨r₀, hr₀, fun r h1 h2 h3 _ _ _ hm hU' =>
+    fst_measure_lt_of_pot_eq_mul hp.out.two_le hlF (h r h1 h2 h3) hj hm hn hU'⟩
 
 end Singularity.Monomialization

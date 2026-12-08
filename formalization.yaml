@@ -63196,6 +63196,70 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the MacLane degree m(psi, a, r).'
+    - name: Singularity.Monomialization.qAdicCoeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the coefficients P_k of the q-adic expansion vanish for k > deg psi.'
+    - name: Singularity.Monomialization.qAdicShift
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: the shifted coefficient P_k(b_0 + Z) of the q-adic expansion, read in Omega[Z].'
+    - name: Singularity.Monomialization.natDegree_qAdicShift_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: P_k(b_0 + Z) has degree less than q.'
+    - name: Singularity.Monomialization.coeff_zero_qAdicShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: the constant coefficient of P_k(b_0 + Z) is P_k(b_0).'
+    - name: Singularity.Monomialization.qAdicShift_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: P_k(b_0 + Z) = 0 for k > deg psi.'
+    - name: Singularity.Monomialization.map_comp_X_add_C_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: in characteristic p, psi(b_0 + Z) is the sum of P_k(b_0 + Z) Z^(qk), since (b_0 + Z)^q - a = Z^q.'
+    - name: Singularity.Monomialization.coeff_map_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: for i < q the coefficient of Z^(qk + i) in psi(b_0 + Z) is the coefficient pi_(k,i) of Z^i in P_k(b_0 + Z).'
+    - name: Singularity.Monomialization.absVal_coeff_qAdicShift_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, proof: if the roots of P_k are more than r away from b_0, then |pi_(k,i)| r^i < |P_k(b_0)| for i >= 1, by the Newton polygon count of Theorem 5.3.3(b).'
+    - name: Singularity.Monomialization.macLaneWeight_le_macLaneDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: every weight is at most the weight at the MacLane degree, and the later weights are smaller when it is positive.'
+    - name: Singularity.Monomialization.card_roots_filter_absVal_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, the q-adic count: if every root of every P_k is more than r > 0 away from b_0, then psi has q m(psi, a, r) roots in D(b_0, r), counted with multiplicity.'
+    - name: Singularity.Monomialization.exists_aeval_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 16.3.2 of the handbook, last claim: in characteristic p, P(b_0)^q lies in F for every P in F[X].'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.le_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.3.7(1) of the handbook: for a minimal power approximation (a, j) at radius rho = dist(U, F), every tau with [F^h(tau) : F^h] < p^j has |U - tau| >= rho. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.natDegree_minpoly_henselizationIn_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.3.3(a) of the handbook, proof: a root of a nonzero P in F[X] with deg P < q has degree less than q over F^h.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.card_roots_filter_le_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.3.3(a) of the handbook: for a minimal power approximation (a, j) and 0 < r < rho with |U^q - a| <= r^q, D(U, r) = D(b_0, r) and psi has q m(psi, a, r) roots in it. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_card_roots_filter_lt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.3.3(b) of the handbook: there is r_0 < rho such that for r_0 <= r < rho with |U^q - a| <= r^q, psi has q m(psi, a, r) roots in the open disc D^-(U, rho). Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_pot_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 16.3.3(b) of the handbook, last claim: if rho is attained, pot(F, U, psi) = q m(psi, a, r) for these r. Assumes Omega algebraically closed and uses Theorem 15.3.5 (exists_frobeniusBarycentre).'
     - name: Singularity.Monomialization.StatementOIn
       kind: statement
       status: open
@@ -63311,11 +63375,19 @@ status:
     - name: Singularity.Monomialization.pot_chain_of_pot_eq_mul
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, the chain p d <= q d <= q m <= pot(l, U, psi) for a new state with potential d <= m, with the count pot(F, U, psi) = q m of Corollary 16.3.3(b) as a hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, the chain p d <= q d <= q m <= pot(l, U, psi) for a new state with potential d <= m, given the count pot(F, U, psi) = q m of Corollary 16.3.3(b).'
     - name: Singularity.Monomialization.fst_measure_lt_of_pot_eq_mul
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: the first measure entry drops, with the count of Corollary 16.3.3(b) as a hypothesis.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: the first measure entry drops, given the count of Corollary 16.3.3(b).'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_pot_chain
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook: when the distance is attained, pot(F, U, psi) = q m for r in the range of Corollary 16.3.3(b), and p d <= q d <= q m <= pot(l, U, psi) for every new state with potential d <= m. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_fst_measure_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 16.6.3 of the handbook, last statement: when the distance is attained, the first measure entry drops for every new state with potential at most m and |U| < 1. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
