@@ -221,6 +221,7 @@ import Singularity.Scheme.NormalizedBlowupUniversal
 import Singularity.Scheme.NormalizedBlowupLift
 import Singularity.Scheme.IdealIntegralClosure
 import Singularity.Scheme.NormalizedBlowupProduct
+import Singularity.Scheme.NormalizedBlowupValuations
 import Singularity.Scheme.NormalizedBlowupComposite
 import Singularity.Scheme.BlowupComposite
 import Singularity.Scheme.BlowupCompositeBound
