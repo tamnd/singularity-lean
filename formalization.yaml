@@ -64464,6 +64464,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 8 of its proof (map node SG0V102208): each element of a model E'' has a multiplier m in E and in a submonoid P with m c in E. Denominators compose along chains of models, as in Lemma 13.2.1(a).'
+    - name: Singularity.exists_isRegularScheme_affineModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 2 of its proof (map node SG0V102208): if trdeg_k K = 2, every affine model A in a valuation ring V of K lies in an affine model A0 in V with Spec A0 regular, from [Lip78] (LipmanSurfaceResolution) and the center of V on the resolution.'
+    - name: Singularity.exists_unitsMulZPowers_of_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Steps 3 to 6 of its proof (map node SG0V102208): let trdeg_k K = 2, V a nontrivial valuation ring of K of rational rank one, and A0 in V an affine model with Spec A0 regular. For every finite set Psi of nonzero elements of K there are an affine model B containing A0 in V and a regular system of parameters of the local ring of B at the center of V, containing an element z, such that each psi is a unit times a power of z, and each element of B has a denominator in A0 of the same form. The proof uses [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and the Euclidean algorithm of Proposition 22.3.2.'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
