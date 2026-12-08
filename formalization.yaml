@@ -61936,6 +61936,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.2.3 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega without bounded derivations has a terminal pair, from Theorem 17.1.6 (hasBoundedDerivations_of_coordinateDistance_pos) and Proposition 17.2.2 (exists_isTerminalPair_of_coordinateDistance_eq_zero). Used by Corollary 17.4.2.'
+    - name: Singularity.Monomialization.hasBoundedDerivations_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.2.4 of the handbook in one big field over a perfect field, with Omega algebraically closed: a function field in Omega of corank 0 has bounded derivations, from Theorem 17.2.3 and Lemma 14.2.2 (IsTerminalPair.corank_pos).'
     - name: Singularity.Monomialization.absVal_le_one_of_mem_adjoin
       kind: lemma
       status: proved

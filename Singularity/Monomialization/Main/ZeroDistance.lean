@@ -12,7 +12,7 @@ import Singularity.Monomialization.Main.SeparableDescent
 /-!
 # A zero distance gives a terminal pair
 
-Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair.
+Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big field `Ω = κ((t^ℝ))` with `Ω` algebraically closed: if the coordinate distance of `x` in a separating transcendence basis `s` of a function field `L` in `Ω` is `0`, then `(l, x)` is a terminal pair for `L` for some field `l` with `k(s ∖ {x}) ⊆ l`. With Theorem 17.1.6, a function field in `Ω` over a perfect field without bounded derivations has a terminal pair (Theorem 17.2.3), and with Lemma 14.2.2 a function field of corank `0` has bounded derivations (Corollary 17.2.4).
 
 ## Main results
 
@@ -22,6 +22,7 @@ Proposition 17.2.2 and Theorem 17.2.3 of Volume 10 of the handbook, in one big f
 * `exists_absVal_ne_one_of_distance_eq_zero`: Step 1 of the book's proof, the absolute value is nontrivial on `M`.
 * `exists_isTerminalPair_of_coordinateDistance_eq_zero`: Proposition 17.2.2.
 * `exists_isTerminalPair_of_not_hasBoundedDerivations`: Theorem 17.2.3.
+* `hasBoundedDerivations_of_corank_eq_zero`: Corollary 17.2.4.
 
 ## The proof
 
@@ -228,5 +229,13 @@ theorem exists_isTerminalPair_of_not_hasBoundedDerivations [PerfectField k]
     obtain ⟨l, hl⟩ := exists_isTerminalPair_of_coordinateDistance_eq_zero hL hs hx
       (nonpos_iff_eq_zero.1 h0)
     exact ⟨l, x, hl⟩
+
+/-- **Corollary 17.2.4**, corank `0` gives bounded derivations, in the big field `Ω = κ((t^ℝ))` over a perfect field `k`, with `Ω` algebraically closed: a function field in `Ω` of corank `0` has bounded derivations. Otherwise Theorem 17.2.3 gives a terminal pair, and Lemma 14.2.2 gives positive corank. -/
+theorem hasBoundedDerivations_of_corank_eq_zero [PerfectField k]
+    {L : IntermediateField k (HahnSeries ℝ κ)} (hL : IsFunctionFieldIn L) (h0 : corank L = 0) :
+    HasBoundedDerivations L := by
+  by_contra hb
+  obtain ⟨l, T, hlT⟩ := exists_isTerminalPair_of_not_hasBoundedDerivations hL hb
+  exact hlT.corank_pos.ne' h0
 
 end Singularity.Monomialization
