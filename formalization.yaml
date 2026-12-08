@@ -7631,6 +7631,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1) for normalized blowups of an integral scheme with integrally closed local rings: the normalized blowup along J with V(J) contained in V(pi) induces a homeomorphism of normalized links. The book gets the isomorphism off V(J) from the pair condition; the package lemma IsNormalizedBlowup.isIso_restrict_supportCompl asks X to be integral with integrally closed local rings, so the normalized case carries these hypotheses.'
+    - name: Singularity.dense_preimage_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 (proof): if g is an isomorphism over an open set U whose inverse image is dense, the inverse image of every dense open set is dense.'
+    - name: Singularity.IsBlowup.dense_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 (proof): the inverse image of the complement of V(J) is dense in the blowup along J, since the inverse image of J is invertible.'
+    - name: Singularity.IsBlowup.isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 (proof): the blowup of a reduced locally Noetherian scheme is reduced.'
+    - name: Singularity.IsBlowup.isModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1), first half, and the paragraph after Definition 7.3.1: the blowup of a reduced locally Noetherian scheme along J with V(J) contained in V(pi) is a model of (X, pi) when V(pi) has empty interior.'
+    - name: Singularity.IsNormalizedBlowup.isModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1), first half, and the paragraph after Definition 7.3.1: the normalized blowup of a locally Noetherian scheme along J with V(J) contained in V(pi) is a model of (X, pi) when V(pi) has empty interior and contains the points where X is not regular. The normalization is an isomorphism over the regular part, whose local rings are integrally closed domains.'
+    - name: Singularity.IsModel.isHomeomorph_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.3.5(3) for a model, as a statement about the restriction map of links.'
+    - name: Singularity.IsPair.isModel_of_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1), first half, for blowups: for a pair (X, pi) and J with V(J) contained in V(pi), the blowup along J is a model.'
+    - name: Singularity.IsPair.isModel_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3(1), first half, for normalized blowups: for a pair (X, pi) and J with V(J) contained in V(pi), the normalized blowup along J is a model.'
+    - name: Singularity.IsPair.link_of_isModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 for a model of a pair: the restriction map of links is a homeomorphism, p(red_W(w)) = red_X(w), and |I O_W|_w = |I|_w for every ideal sheaf I on X.'
+    - name: Singularity.IsPair.link_of_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 for blowups, the full statement: for a pair (X, pi) and J with V(J) contained in V(pi), the blowup along J is a model, the restriction map of links is a homeomorphism, p(red_W(w)) = red_X(w), and |I O_W|_w = |I|_w for every ideal sheaf I on X.'
+    - name: Singularity.IsPair.link_of_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 for normalized blowups, the full statement: for a pair (X, pi) and J with V(J) contained in V(pi), the normalized blowup along J is a model, the restriction map of links is a homeomorphism, p(red_W(w)) = red_X(w), and |I O_W|_w = |I|_w for every ideal sheaf I on X. The pair condition gives the regularity of X off V(pi) that the normalization needs; X need not be integral.'
     - name: Singularity.StratumBlowupSubdivides
       kind: statement
       status: known
