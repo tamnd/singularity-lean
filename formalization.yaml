@@ -63568,3 +63568,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Step 6 of the proof of Proposition 13.3.4 of the handbook, the descended chart: if R_{C''} is the local ring at the centre of R_C[Z], x_i = u_i x''_i with units u_i, y_j - y''_j lies in (x'')R_{C''} and |W_l - W''_l| < 1, then C is a monomial chart of K. Nakayama''s lemma and [Mat, Theorems 23.7 and 15.1] are not needed.'
+    - name: Singularity.Monomialization.mem_localRing_of_sub_eq_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Proposition 13.3.4 of the handbook, the approximation (**): if v b = a, a - a_n and b - b_n lie in mu^N R_M, a_n / x^alpha and b_n / x^alpha lie in R_M, |b| = |x^alpha| and alpha_j <= N, then v lies in R_M.'
+    - name: Singularity.Monomialization.isAffineModelIn_of_le_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 5 of the proof of Proposition 13.3.4 of the handbook: a finitely generated B in K with |B| <= 1, such that the local ring at the centre of B[Z] contains the model of a monomial chart of K(Z), is an affine model of K.'
+    - name: Singularity.Monomialization.HasMonomialMultiple
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 7 of the proof of Proposition 13.3.4 of the handbook: d has a monomial multiplier over A in the chart C, a monomial b in A with d b in A. Sums, products, powers and inverses keep it.'
+    - name: Singularity.Monomialization.hasMonomialDenominators_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Step 7 of the proof of Proposition 13.3.4 of the handbook: if the model of C is k[S] and every element of S has a monomial multiplier over A, then C has monomial denominators over A.'
+    - name: Singularity.Monomialization.exists_isMonomialChart_descent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.3.4(b) of the handbook, descent along the root of a unit Hensel datum: for A in K finitely generated with |A| <= 1, a unit Hensel datum H over A with root Z and deg H = [K(Z) : K], and a monomial chart C'' of K(Z) with monomial denominators over A[Z] and H(0) / (x''_1 ... x''_r) in R_{C''}, there is a monomial chart C of K with monomial denominators over A, R_{C''} the local ring at the centre of R_C[Z], and the same monomials, adapted monomials and multiples of the full monomial in K. The etale pair of Chart/RootFlat.lean replaces [Mat, Theorem 22.5], and [Mat, Theorems 23.7 and 15.1] are not needed.'
