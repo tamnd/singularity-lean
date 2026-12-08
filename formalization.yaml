@@ -2459,6 +2459,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(d): a flow stable at a chart is stable at each toric refinement of the chart.'
+    - name: Singularity.Charts.map_aeval_of_mapsTo
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: a ring automorphism g of Omega that maps F into E sends P(x) to the polynomial with coefficients g(P) over E at g(x).'
+    - name: Singularity.Charts.IsGaussTuple.of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: if an isometric automorphism g maps F into E and g(y) is a Gauss tuple over E, then y is a Gauss tuple over F.'
+    - name: Singularity.Charts.IsGaussTuple.aeval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: a Gauss tuple with positive radii is algebraically independent, so a nonzero polynomial does not vanish at it.'
+    - name: Singularity.Charts.trdeg_adjoinTuple_le_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: adjoining a finite tuple to a subfield of transcendence degree at most aleph0 keeps the transcendence degree at most aleph0.'
+    - name: Singularity.Charts.henselizationField_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: the henselization is monotone in the subfield.'
+    - name: Singularity.Charts.nearIdentityFlows_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), a helper: the identity is a near identity flow.'
+    - name: Singularity.Charts.nearIdentityFlows_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: a near identity flow composed with an isometric automorphism that fixes k is a near identity flow.'
+    - name: Singularity.Charts.groundFixingFlows_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), a helper: the identity is a ground fixing flow.'
+    - name: Singularity.Charts.groundFixingFlows_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b), a helper: a ground fixing flow composed with an isometric automorphism that fixes k is a ground fixing flow.'
+    - name: Singularity.Charts.IsGenericFlow.exists_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(b): over a large Omega, for a Gauss tuple a of radius 1 over F with trdeg at most aleph0, a generic flow g over (F, a), a Gauss tuple b of positive radii over F(a) and units eps in the henselization of F(a), a is a Gauss tuple over F(b) and some generic flow over (F(b), a) agrees with g on the henselization of F(a) and sends b_i to eps_i b_i.'
+    - name: Singularity.Charts.IsGenericFlow.exists_extend_fixing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), second assertion: a generic flow over (F, a) extends to a generic flow over (F(u), a) that fixes the Gauss tuple u.'
+    - name: Singularity.Charts.exists_isTorusFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), third assertion: for a Gauss tuple b of positive radii over F(a), some generic flow over (F(b), a) is a torus flow with b_i mapped to b_i (1 + a_l).'
+    - name: Singularity.Charts.exists_isTorusFlow_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), first assertion: for a Gauss tuple T over K0 and a Gauss tuple a of radius 1 over K0(T), some generic flow over (K0(T), a) is a torus flow with T_i mapped to T_i (1 + a_l).'
     - name: Singularity.Charts.image_chartHensel_subset_of_le_localRing
       kind: theorem
       status: proved
