@@ -63636,6 +63636,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.6(c) of the handbook: no Krasner pair for a state (l, U) with |U| = 1 is in case W-out. Used by Theorem 17.3.2.'
+    - name: Singularity.Monomialization.exists_absVal_sub_lt_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.6.4(a) of the handbook in one big field: if F(U)/F is immediate for the restriction of the absolute value of Omega and U is not in F, then for every c in F some c2 in F has |U - c2| < |U - c|. Used by Proposition 15.4.7.'
+    - name: Singularity.Monomialization.IsState.absVal_lt_one_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.7(a) of the handbook: for a state (l, U) with l(U)/l immediate, |U| < 1.'
+    - name: Singularity.Monomialization.IsKrasnerPair.not_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.7(b) of the handbook: for Omega algebraically closed, the element a of a Krasner pair (a, 0), in case T, is not in l^h, by Lemma 15.1.3(b).'
+    - name: Singularity.Monomialization.IsKrasnerPair.not_isImmediate_of_isCaseWOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.7(c) of the handbook: for a Krasner pair (a, j) in case W-out, l(a)(U)/l(a) is not immediate.'
+    - name: Singularity.Monomialization.IsKrasnerPair.isCaseWIn_of_isImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 15.4.7(c) of the handbook, the consequence: a Krasner pair (a, j) with j at least 1 and l(a)(U)/l(a) immediate is in case W-in.'
     - name: Singularity.Monomialization.pow_le_natDegree_of_eval_eq_zero
       kind: lemma
       status: proved
