@@ -7,15 +7,18 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Data.Nat.Choose.Lucas
 import Mathlib.Data.Nat.Multiplicity
+import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.LinearCombination
 import Singularity.Valuation.T1TieAdditive
 
 /-!
 # Additive polynomials
 
-This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`.
+This file states Definition 5.4.1 of Volume 10 and proves Theorem 5.4.2(a), (b) and the first part of (c) of Ore. A polynomial `A ∈ K[T]` is additive if `A(X + Y) = A(X) + A(Y)` in `K[X, Y]`, and it is a `p`-polynomial if it has the form `∑_i a_i T^{p^i}`. Over a field of characteristic `p` the two notions agree, and over an infinite field `A` is additive as soon as `A(x + y) = A(x) + A(y)` for all `x, y ∈ K`. That a `p`-polynomial is additive as a function is `Singularity.eval_add_of_coeff_ne_zero`.
 
 The proof goes through the Hasse derivatives `D_n`. The Taylor expansion `A(X + Y) = ∑_n (D_n A)(X) Y^n` shows that `A` is additive exactly when `A(0) = 0` and `D_n A` is the constant `a_n` for every `n ≥ 1` (`Singularity.isAdditivePoly_iff_hasseDeriv`). The coefficient of `T^j` in `D_n A` is `C(j + n, n) a_{j + n}`. If `m` is a power of `p`, then `p` divides `C(m, n)` for `0 < n < m`. If `m ≥ 1` is not a power of `p`, then some `C(m, n)` with `0 < n < m` is prime to `p`, by Lucas (`Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat`).
+
+For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` satisfies `P_W(T + s) = P_W(T)` for `s ∈ W`. So `P_W(X + Y) - P_W(X) - P_W(Y)`, a polynomial in `Y` of degree less than `|W|`, vanishes at the `|W|` points of `W` and is zero. The Galois descent in (c), that `P_W` has coefficients in `K` when `W` is Galois stable, is not formalized.
 
 ## Main definitions
 
@@ -27,6 +30,8 @@ The proof goes through the Hasse derivatives `D_n`. The Taylor expansion `A(X + 
 * `Singularity.isAdditivePoly_iff_hasseDeriv`: `A` is additive exactly when `A(0) = 0` and `D_n A = a_n` for `n ≥ 1`.
 * `Singularity.isAdditivePoly_iff_isPPolynomial`: Theorem 5.4.2(a), over a field of characteristic `p` a polynomial is additive exactly when it is a `p`-polynomial.
 * `Singularity.isAdditivePoly_iff_eval_add`: Theorem 5.4.2(a), over an infinite field of characteristic `p` a polynomial is additive exactly when it is additive as a function.
+* `Singularity.IsPPolynomial.eq_C_mul_prod_roots`: Theorem 5.4.2(b), a split `p`-polynomial with `a_1 ≠ 0` has `deg A` distinct roots and `A = a_n ∏_w (T - w)`; its roots are closed under addition (`Singularity.IsPPolynomial.add_mem_roots`).
+* `Singularity.isAdditivePoly_prod_X_sub_C`, `Singularity.separable_prod_X_sub_C` and `Singularity.isPPolynomial_prod_X_sub_C`: Theorem 5.4.2(c), `P_W` is a separable additive polynomial, a `p`-polynomial in characteristic `p`, and `|W|` is a power of `p`.
 -/
 
 open Polynomial
@@ -127,5 +132,96 @@ theorem isAdditivePoly_iff_eval_add [Infinite K] {A : K[X]} :
     fun h => (isAdditivePoly_iff_isPPolynomial p).2 (isPPolynomial_of_eval_add p h)⟩
 
 end Field
+
+section Roots
+
+variable {F : Type*} [Field F]
+
+/-- The polynomial `P_W = ∏_{w ∈ W} (T - w)` of a finite additive subgroup `W` is invariant under the translations by `W`: `P_W(T + s) = P_W(T)` for `s ∈ W`. -/
+theorem prod_X_sub_C_comp_X_add_C (W : AddSubgroup F) [Fintype W] {s : F} (hs : s ∈ W) :
+    (∏ w : W, (X - C (w : F))).comp (X + C s) = ∏ w : W, (X - C (w : F)) := by
+  rw [prod_comp]
+  exact Fintype.prod_equiv (Equiv.subRight ⟨s, hs⟩) _ _ fun w => by
+    simp only [sub_comp, X_comp, C_comp, Equiv.subRight_apply, AddSubgroup.coe_sub, map_sub]
+    ring
+
+/-- Theorem 5.4.2(c) of Ore: for a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` is additive. The difference `P_W(X + Y) - P_W(X) - P_W(Y)`, a polynomial in `Y` over `F[X]`, has degree less than `|W|` because `P_W` is monic, and it vanishes at every `Y = w ∈ W` because `P_W(X + w) = P_W(X)` and `P_W(w) = 0`. So it is zero. -/
+theorem isAdditivePoly_prod_X_sub_C (W : AddSubgroup F) [Fintype W] :
+    IsAdditivePoly (∏ w : W, (X - C (w : F))) := by
+  set P : F[X] := ∏ w : W, (X - C (w : F)) with hP
+  have hdeg : P.natDegree = Fintype.card W := by
+    rw [hP, natDegree_prod_of_monic _ _ fun w _ => monic_X_sub_C _]
+    simp
+  have hM : (P.map C : F[X][X]).Monic := (monic_prod_of_monic _ _ fun w _ => monic_X_sub_C _).map C
+  have hMdeg : (P.map C : F[X][X]).natDegree = Fintype.card W := by
+    rw [natDegree_map_eq_of_injective C_injective, hdeg]
+  have hTm : (taylor X (P.map C)).Monic := by
+    rw [Monic, leadingCoeff_taylor]
+    exact hM
+  set Q : F[X][X] := (P.map C).comp (X + C X) - (P.map C + C P) with hQ
+  have hlt : Q.degree < Fintype.card W := by
+    have h1 : (taylor X (P.map C) - P.map C).degree < Fintype.card W := by
+      have h := degree_sub_lt_left (p := taylor X (P.map C)) (q := P.map C)
+        (by rw [degree_eq_natDegree hTm.ne_zero, degree_eq_natDegree hM.ne_zero, natDegree_taylor])
+        hTm.ne_zero (by rw [leadingCoeff_taylor])
+      rwa [degree_eq_natDegree hTm.ne_zero, natDegree_taylor, hMdeg] at h
+    have h2 : (C P : F[X][X]).degree < Fintype.card W :=
+      degree_C_le.trans_lt (by exact_mod_cast (Fintype.card_pos : 0 < Fintype.card W))
+    rw [hQ, ← sub_sub, ← taylor_apply]
+    exact (degree_sub_le _ _).trans_lt (max_lt h1 h2)
+  have heval : ∀ w : W, Q.eval (C (w : F)) = 0 := by
+    intro w
+    have hPw : P.eval (w : F) = 0 := by
+      rw [hP, eval_prod]
+      exact Finset.prod_eq_zero (Finset.mem_univ w) (by rw [eval_sub, eval_X, eval_C, sub_self])
+    have hc : P.eval₂ C (X + C (w : F)) = P := prod_X_sub_C_comp_X_add_C W w.2
+    rw [hQ, eval_sub, eval_add, eval_comp, eval_add, eval_X, eval_C, eval_C, eval_map, eval_map,
+      eval₂_hom, hPw, map_zero, add_comm, hc, zero_add, sub_self]
+  rw [IsAdditivePoly, ← sub_eq_zero]
+  by_contra h
+  exact h (eq_zero_of_natDegree_lt_card_of_eval_eq_zero Q (f := fun w : W => C (w : F))
+    (fun a b hab => Subtype.ext (C_injective hab)) heval ((natDegree_lt_iff_degree_lt h).2 hlt))
+
+/-- Theorem 5.4.2(c) of Ore: `P_W` has `|W|` distinct roots, so it is separable. -/
+theorem separable_prod_X_sub_C (W : AddSubgroup F) [Fintype W] :
+    (∏ w : W, (X - C (w : F))).Separable :=
+  separable_prod_X_sub_C_iff.2 Subtype.val_injective
+
+variable (p : ℕ) [hp : Fact p.Prime] [hF : CharP F p]
+
+/-- Theorem 5.4.2(c) of Ore: in characteristic `p`, `P_W` is a `p`-polynomial, and `|W|` is a power of `p`. -/
+theorem isPPolynomial_prod_X_sub_C (W : AddSubgroup F) [Fintype W] :
+    IsPPolynomial p (∏ w : W, (X - C (w : F))) ∧ ∃ n, Fintype.card W = p ^ n := by
+  have hA := (isAdditivePoly_iff_isPPolynomial p).1 (isAdditivePoly_prod_X_sub_C W)
+  have hmonic : (∏ w : W, (X - C (w : F))).Monic := monic_prod_of_monic _ _ fun w _ => monic_X_sub_C _
+  have hdeg : (∏ w : W, (X - C (w : F))).natDegree = Fintype.card W := by
+    rw [natDegree_prod_of_monic _ _ fun w _ => monic_X_sub_C _]
+    simp
+  refine ⟨hA, ?_⟩
+  rw [← hdeg]
+  exact hA _ (by rw [← leadingCoeff, hmonic.leadingCoeff]; exact one_ne_zero)
+
+/-- The roots of a `p`-polynomial form an additive subgroup: they contain `0` and are closed under addition. -/
+theorem IsPPolynomial.add_mem_roots {A : F[X]} (hA : IsPPolynomial p A) (hA0 : A ≠ 0) {x y : F}
+    (hx : x ∈ A.roots) (hy : y ∈ A.roots) : x + y ∈ A.roots := by
+  rw [mem_roots hA0, IsRoot] at hx hy ⊢
+  rw [eval_add_of_coeff_ne_zero hA, hx, hy, add_zero]
+
+omit hp in
+/-- Theorem 5.4.2(b) of Ore: a `p`-polynomial `A` with `a_1 ≠ 0` that splits in `F` has `deg A` distinct roots, and `A = a_n ∏_{w} (T - w)` over its roots. The derivative of `A` is the constant `a_1 ≠ 0`, so `A` is separable. -/
+theorem IsPPolynomial.eq_C_mul_prod_roots [DecidableEq F] {A : F[X]} (hA : IsPPolynomial p A) (h1 : A.coeff 1 ≠ 0)
+    (hs : Multiset.card A.roots = A.natDegree) :
+    A.roots.toFinset.card = A.natDegree ∧
+      A = C A.leadingCoeff * ∏ w ∈ A.roots.toFinset, (X - C w) := by
+  have hsep : A.Separable := by
+    rw [separable_def, derivative_eq_C_coeff_one hA]
+    exact isCoprime_one_right.of_isCoprime_of_dvd_right (isUnit_C.2 h1.isUnit).dvd
+  have hnd : A.roots.Nodup := nodup_roots hsep
+  have hval : A.roots.toFinset.val = A.roots := hnd.dedup
+  refine ⟨by rw [Multiset.toFinset_card_of_nodup hnd, hs], ?_⟩
+  conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C hs]
+  rw [Finset.prod_eq_multiset_prod, hval]
+
+end Roots
 
 end Singularity
