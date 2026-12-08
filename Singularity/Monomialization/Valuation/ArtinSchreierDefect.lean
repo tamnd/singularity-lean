@@ -10,7 +10,7 @@ import Singularity.Monomialization.Valuation.ValuationBasis
 /-!
 # Kuhlmann's classification of Artin-Schreier defect extensions
 
-Theorem 4.7.3(b) and (c) of Volume 10 of the handbook, for a valuation of any rank. Let `(K, v)` be henselian of characteristic `p` and `K(ϑ) / K` an Artin-Schreier defect extension with distance `δ = dist(ϑ, K)`. Part (b) says that the following are equivalent: (i) the extension is dependent; (ii) `p δ ≠ δ`; (iii) there is `η` with `η^p ∈ K` such that `K(η) / K` is immediate of degree `p` and `w(ϑ - η) > δ`. Part (c) builds a dependent Artin-Schreier defect extension from an immediate purely inseparable extension `K(η) / K` of degree `p`.
+Theorem 4.7.3(b) and (c) and Proposition 4.7.4 of Volume 10 of the handbook, for a valuation of any rank. Let `(K, v)` be henselian of characteristic `p` and `K(ϑ) / K` an Artin-Schreier defect extension with distance `δ = dist(ϑ, K)`. Part (b) says that the following are equivalent: (i) the extension is dependent; (ii) `p δ ≠ δ`; (iii) there is `η` with `η^p ∈ K` such that `K(η) / K` is immediate of degree `p` and `w(ϑ - η) > δ`. Part (c) builds a dependent Artin-Schreier defect extension from an immediate purely inseparable extension `K(η) / K` of degree `p`.
 
 ## Main results
 
@@ -18,6 +18,8 @@ Theorem 4.7.3(b) and (c) of Volume 10 of the handbook, for a valuation of any ra
 * `Singularity.Monomialization.IsArtinSchreierDefectExtension.tfae`: Theorem 4.7.3(b), for `L` algebraically closed.
 * `Singularity.Monomialization.IsArtinSchreierDefectExtension.isDependentDefectExtension_iff` and `Singularity.Monomialization.IsArtinSchreierDefectExtension.cutNSMul_ne_of_pow_mem`: the steps (i) ⇔ (ii) and (iii) ⇒ (ii), for any `L`.
 * `Singularity.Monomialization.isDependentDefectExtension_of_pow_mem`: Theorem 4.7.3(c).
+* `Singularity.Monomialization.IsArtinSchreierDefectExtension.isIndependentDefectExtension_of_perfectRing`: Proposition 4.7.4, a perfect field has only independent defect.
+* `Singularity.Monomialization.IsArtinSchreierDefectExtension.distanceCut_eq_Iio_of_perfectRing`: Proposition 4.7.4 in rank one, the distance is `0^-`.
 
 ## The proof
 
@@ -425,6 +427,42 @@ theorem isDependentDefectExtension_of_pow_mem (hR : RamificationTheory.{u})
   refine ⟨hAS.isDependentDefectExtension_iff.mpr
     (hAS.cutNSMul_ne_of_pow_mem ⟨e / b ^ p, hζpow.symm⟩ hϑδ), hϑv.trans hvζ,
     hdist.trans hdistζ, hϑδ⟩
+
+/-- Over a perfect field `K` of characteristic `p`, an element `η` with `η^p ∈ K` is in `K`. -/
+theorem mem_range_of_pow_mem [PerfectRing K p] {η : L}
+    (hη : η ^ p ∈ Set.range (algebraMap K L)) : η ∈ Set.range (algebraMap K L) := by
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  obtain ⟨e, he⟩ := hη
+  refine ⟨(frobeniusEquiv K p).symm e, frobenius_inj L p ?_⟩
+  rw [frobenius_def, frobenius_def, ← map_pow, ← frobenius_def,
+    frobenius_apply_frobeniusEquiv_symm, he]
+
+/-- **Proposition 4.7.4 (perfect fields have only independent defect).** Let `K` be a perfect field of characteristic `p`, and let `L` be algebraically closed. Then every Artin-Schreier defect extension `K(ϑ) / K` is independent. The proof is the book's: by Theorem 4.7.3(b), a dependent extension has `η` with `η^p ∈ K` and `[K(η) : K] = p`, but `η ∈ K` since `K` is perfect. -/
+theorem IsArtinSchreierDefectExtension.isIndependentDefectExtension_of_perfectRing [IsAlgClosed L]
+    [PerfectRing K p] {ϑ : L} (h : IsArtinSchreierDefectExtension K W p ϑ) :
+    IsIndependentDefectExtension K W p ϑ := by
+  by_contra hind
+  have hdep : IsDependentDefectExtension K W p ϑ := ⟨h, fun hH => hind ⟨h, hH⟩⟩
+  obtain ⟨η, hη, hfin, -, -⟩ := (h.tfae.out 1 3).1 hdep
+  obtain ⟨c, rfl⟩ := mem_range_of_pow_mem hη
+  rw [IntermediateField.adjoin_simple_eq_bot_iff.mpr (IntermediateField.mem_bot.mpr ⟨c, rfl⟩),
+    IntermediateField.finrank_bot] at hfin
+  exact hp.out.one_lt.ne hfin
+
+/-- **Proposition 4.7.4, rank one.** If moreover `Γ̃` has rank one, that is, its only convex subgroups are `0` and `Γ̃`, then the distance of every Artin-Schreier defect extension of `K` is `0^-`. The convex subgroup `Γ̃` gives the empty cut, which is not a distance. -/
+theorem IsArtinSchreierDefectExtension.distanceCut_eq_Iio_of_perfectRing [IsAlgClosed L]
+    [PerfectRing K p] {ϑ : L} (h : IsArtinSchreierDefectExtension K W p ϑ)
+    (hrank : ∀ H : AddSubgroup (ValueHull W), (H : Set (ValueHull W)).OrdConnected →
+      H = ⊥ ∨ H = ⊤) :
+    distanceCut K W ϑ = LowerSet.Iio 0 := by
+  obtain ⟨-, H, hH, hd⟩ := h.isIndependentDefectExtension_of_perfectRing
+  rcases hrank H hH with rfl | rfl
+  · rw [hd]
+    ext γ
+    simp [mem_convexCut]
+  · have hmem := hullVal_sub_mem_distanceCut (W := W) h.not_mem_range 0
+    rw [hd, mem_convexCut] at hmem
+    exact absurd (hmem _ (AddSubgroup.mem_top _)) (lt_irrefl _)
 
 end Defect
 
