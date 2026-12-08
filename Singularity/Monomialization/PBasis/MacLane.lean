@@ -5,6 +5,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.PBasis.Basic
 import Singularity.Algebra.MacLaneCriterion
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.TensorProduct.Free
 
 /-!
 # Separable extensions and the criterion of Mac Lane
@@ -23,6 +25,7 @@ A subset `B` of `k` is `p`-independent in `K` when its image `B.image (algebraMa
 * `Singularity.preservesPIndep_of_isPBasis`: if one finite `p`-basis of `k` is `p`-independent in `K`, then `K / k` is separable.
 * `Singularity.preservesPIndep_iff_isTranscendentalSeparable`: Definition 3.2.2 agrees with `Algebra.IsTranscendentalSeparable`, by the criterion of Mac Lane in `Singularity/Algebra/MacLaneCriterion.lean` and in Mathlib (Stacks, Tag 030W).
 * `Singularity.preservesPIndep_of_algebraicIndependent`, `Singularity.isTranscendentalSeparable_of_algebraicIndependent` and `Singularity.isTranscendentalSeparable_of_isSeparablyGenerated`: Corollary 3.2.10, a separably generated extension is separable.
+* `Singularity.preservesPIndep_iff_isReduced_tensorProduct` and `Singularity.isTranscendentalSeparable_iff_isReduced_tensorProduct`: Theorem 3.2.7, (i) if and only if (ii): `K / k` is separable if and only if `K ⊗_k k^{1/p}` is reduced. Here `k^{1/p}` is any field `L` over `k` whose `p`-th powers lie in `k` and in which every element of `k` has a `p`-th root; such a field exists (`Singularity.exists_field_algebraMap_eq_pow`).
 * `Singularity.macLane_tfae`: Theorem 3.2.7, conditions (i), (iii) and (iv), for a field `k` with a finite `p`-basis.
 * `Singularity.exists_isPBasis_superset_image`: Theorem 3.2.7, last claim: if `K / k` is separable and `K` is F-finite, a `p`-basis of `k` extends to a `p`-basis of `K`.
 
@@ -32,10 +35,13 @@ Let `B` be a `p`-basis of `k` with `p`-monomials `b^α`, and let `S ⊆ k` be fi
 
 ## What is not here
 
-Condition (ii) of Theorem 3.2.7, that `K ⊗_k k^{1/p}` is reduced, is not in Lean. Infinite `p`-bases are not in Lean.
+Infinite `p`-bases are not in Lean, so conditions (iii) and (iv) of Theorem 3.2.7 are only for a field `k` with a finite `p`-basis.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
+open scoped TensorProduct
+
+universe u
 
 namespace Singularity
 
@@ -204,6 +210,84 @@ theorem isTranscendentalSeparable_of_isSeparablyGenerated [CharP k p]
     [Algebra.IsSeparablyGenerated k K] : Algebra.IsTranscendentalSeparable k K := by
   obtain ⟨X, hX, _⟩ := ‹Algebra.IsSeparablyGenerated k K›.isSeparable
   exact isTranscendentalSeparable_of_algebraicIndependent (p := p) hX.1
+
+/-- **The `p`-th power of a tensor over `k^{1/p}`.** Let `L` be a field over `k` and let `a_i ∈ k` with `a_i = y_i^p` in `L`. Then `(∑ y_i ⊗ x_i)^p = 1 ⊗ ∑ a_i x_i^p` in `L ⊗_k K`. This is the computation in the proof of Theorem 3.2.7, (i) if and only if (ii), of Volume 10 of the handbook. -/
+theorem sum_tmul_pow_eq_one_tmul [CharP k p] {L : Type*} [Field L] [Algebra k L] {ι : Type*}
+    (s : Finset ι) {y : ι → L} {x : ι → K} {a : ι → k}
+    (ha : ∀ i ∈ s, algebraMap k L (a i) = y i ^ p) :
+    (∑ i ∈ s, y i ⊗ₜ[k] x i) ^ p = (1 : L) ⊗ₜ[k] ∑ i ∈ s, a i • x i ^ p := by
+  have : Nontrivial (L ⊗[k] K) :=
+    Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_flat_left (R := k) (A := L)
+      (B := K) (algebraMap k K).injective
+  have : CharP (L ⊗[k] K) p :=
+    charP_of_injective_algebraMap (algebraMap k (L ⊗[k] K)).injective p
+  rw [sum_pow_char, TensorProduct.tmul_sum]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [Algebra.TensorProduct.tmul_pow, ← ha i hi, Algebra.algebraMap_eq_smul_one,
+    TensorProduct.smul_tmul]
+
+/-- **The criterion of Mac Lane, (i) if and only if (ii)** (Theorem 3.2.7 of Volume 10 of the handbook). Let `L` play the role of `k^{1/p}`: a field over `k` whose `p`-th powers lie in `k`, and in which every element of `k` is a `p`-th power. Then `K / k` is separable in the sense of Definition 3.2.2 if and only if the ring `K ⊗_k k^{1/p}` is reduced. For `z ∈ k^{1/p} ⊗_k K`, `z^p = 1 ⊗ c` for some `c ∈ K`. Writing `z = ∑ y_i ⊗ x_i` with the `x_i` free over `k`, `c = ∑ y_i^p x_i^p`, and separability says that the `x_i^p` stay free over `k`. -/
+theorem preservesPIndep_iff_isReduced_tensorProduct [CharP k p] (L : Type*) [Field L]
+    [Algebra k L] (hpow : ∀ y : L, ∃ a : k, algebraMap k L a = y ^ p)
+    (hroot : ∀ a : k, ∃ y : L, algebraMap k L a = y ^ p) :
+    PreservesPIndep p k K ↔ IsReduced (K ⊗[k] L) := by
+  classical
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have hcomm : IsReduced (K ⊗[k] L) ↔ IsReduced (L ⊗[k] K) :=
+    ⟨fun _ => isReduced_of_injective (Algebra.TensorProduct.comm k L K).toRingHom
+      (Algebra.TensorProduct.comm k L K).injective,
+     fun _ => isReduced_of_injective (Algebra.TensorProduct.comm k K L).toRingHom
+      (Algebra.TensorProduct.comm k K L).injective⟩
+  rw [hcomm]
+  constructor
+  · intro hD
+    refine (isReduced_iff_pow_one_lt p hp.out.one_lt).mpr fun z hz => ?_
+    let b := Basis.ofVectorSpace k K
+    let B := Algebra.TensorProduct.basis L b
+    choose a ha using hpow
+    have hz' : z = ∑ i ∈ (B.repr z).support, B.repr z i ⊗ₜ[k] (b i : K) := by
+      conv_lhs => rw [← B.linearCombination_repr z]
+      simp [Finsupp.linearCombination_apply, Finsupp.sum, B, TensorProduct.smul_tmul']
+    have h0 : ∑ i ∈ (B.repr z).support, a (B.repr z i) • (b i : K) ^ p = 0 := by
+      apply Module.Flat.tensorProduct_mk_injective k K L
+      simp only [TensorProduct.mk_apply, TensorProduct.tmul_zero]
+      rw [← sum_tmul_pow_eq_one_tmul _ fun i _ => ha (B.repr z i), ← hz', hz]
+    have hli := Fintype.linearIndependent_iff.mp (linearIndependent_pow_of_preservesPIndep hD
+      (b.linearIndependent.comp (fun i : (B.repr z).support => (i : _)) Subtype.val_injective))
+      (fun i => a (B.repr z i))
+      ((Finset.sum_coe_sort _ fun i => a (B.repr z i) • (b i : K) ^ p).trans h0)
+    rw [hz']
+    refine Finset.sum_eq_zero fun i hi => ?_
+    have h1 : B.repr z i ^ p = 0 := by rw [← ha, hli ⟨i, hi⟩, map_zero]
+    rw [pow_eq_zero_iff hp.out.ne_zero |>.mp h1, TensorProduct.zero_tmul]
+  · intro _
+    refine preservesPIndep_of_linearIndependent_pow fun s hs => ?_
+    rw [Fintype.linearIndependent_iff]
+    intro g hg i
+    choose y hy using hroot
+    have hz : (∑ j : s, y (g j) ⊗ₜ[k] (j : K)) ^ p = 0 := by
+      rw [sum_tmul_pow_eq_one_tmul _ fun j _ => hy (g j), hg, TensorProduct.tmul_zero]
+    have hz0 := IsReduced.eq_zero _ ⟨p, hz⟩
+    have hli := Fintype.linearIndependent_iff.mp (Module.Flat.linearIndependent_one_tmul (S := L) hs)
+      (fun j => y (g j)) ((Finset.sum_congr rfl fun j _ => by
+        simp only [TensorProduct.smul_tmul', smul_eq_mul, mul_one]).trans hz0) i
+    have h1 : algebraMap k L (g i) = 0 := by rw [hy, hli, zero_pow hp.out.ne_zero]
+    exact (map_eq_zero_iff _ (algebraMap k L).injective).mp h1
+
+/-- **The criterion of Mac Lane, (i) if and only if (ii)** (Theorem 3.2.7 of Volume 10 of the handbook), in the language of Mathlib. With `L` as in `preservesPIndep_iff_isReduced_tensorProduct`, every finitely generated subextension of `K / k` has a separating transcendence basis if and only if `K ⊗_k k^{1/p}` is reduced. -/
+theorem isTranscendentalSeparable_iff_isReduced_tensorProduct [CharP k p] (L : Type*) [Field L]
+    [Algebra k L] (hpow : ∀ y : L, ∃ a : k, algebraMap k L a = y ^ p)
+    (hroot : ∀ a : k, ∃ y : L, algebraMap k L a = y ^ p) :
+    Algebra.IsTranscendentalSeparable k K ↔ IsReduced (K ⊗[k] L) :=
+  preservesPIndep_iff_isTranscendentalSeparable.symm.trans
+    (preservesPIndep_iff_isReduced_tensorProduct L hpow hroot)
+
+/-- **The field `k^{1/p}` exists** (Theorem 3.2.7 of Volume 10 of the handbook uses it). For a field `k` of characteristic `p` there is a field `L` over `k` whose `p`-th powers lie in `k` and in which every element of `k` is a `p`-th power: `k` itself, made a `k`-algebra by the Frobenius `a ↦ a^p`. -/
+theorem exists_field_algebraMap_eq_pow (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
+    [CharP k p] :
+    ∃ (L : Type u) (_ : Field L) (_ : Algebra k L),
+      (∀ y : L, ∃ a : k, algebraMap k L a = y ^ p) ∧ ∀ a : k, ∃ y : L, algebraMap k L a = y ^ p :=
+  ⟨k, inferInstance, (frobenius k p).toAlgebra, fun y => ⟨y, rfl⟩, fun a => ⟨a, rfl⟩⟩
 
 /-- **The criterion of Mac Lane** (Theorem 3.2.7, conditions (i), (iii) and (iv)). Let `k` have a finite `p`-basis. The following are equivalent: `K / k` is separable; some `p`-basis of `k` is `p`-independent in `K`; every `p`-basis of `k` is `p`-independent in `K`. -/
 theorem macLane_tfae [CharP k p] [DecidableEq K] (hk : HasPBasis k p) :
