@@ -3035,6 +3035,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Theorem 20.4.1, the LM part: if L is finitely generated over k with LM and b is a finite Gauss tuple over L with positive radii, then L(b) has LM. Property (P) is in hasLMWith_gaussExtension.'
+    - name: Singularity.Charts.hasLMAtAllEmbeddings_of_lmInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, the proof of Proposition 20.4.5: over a perfect k, if LM_m(Omega) holds for 1 <= m <= n, then every subfield finitely generated over k of transcendence degree at most n has LM at all embeddings, by Proposition 20.4.2 for the trivial absolute value and Lemma 14.1.2(b) otherwise.'
     - name: Singularity.Charts.hasLMAtAllEmbeddings_of_statements
       kind: theorem
       status: proved
@@ -64556,10 +64560,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 8 of its proof (map node SG0V102208): if each element of B has a denominator in A0 that is a unit of the local ring at the center times a power of z, then (R_B; z; y) has monomial denominators over A0.'
+    - name: Singularity.Monomialization.IsFunctionFieldIn.exists_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Definition 13.1.1: a function field in Omega has a nonzero element of absolute value less than one, since its absolute value is not trivial.'
     - name: Singularity.Monomialization.lmInDim_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance). The second sentence of the Proposition, for abstract fields (Step 9), is not formalized here.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.4.3 [Kuh10, Theorem 1.1] (GeneralizedStability) and Theorem 13.3.7 (HenselizationInvariance). The second sentence of the Proposition, for fields outside Omega (Step 9), is exists_hasLM_of_trdeg_le_two.'
     - name: Singularity.Monomialization.resolvingChartsExist_of_trdeg_eq_one
       kind: theorem
       status: proved
@@ -64580,6 +64588,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 22.3.5 (map node SG0V102209): Statement X in transcendence degree one over a perfect field k, for every big field of constants, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance) for each of them.'
+    - name: Singularity.Monomialization.lmInDim_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 14.4.3 in Omega (map node SG0V10140G): LM_1(Omega) over a perfect field k. A function field in Omega of transcendence degree one has rational rank at least one, hence corank zero, and Theorem 13.4.5 (lm_of_corank_eq_zero) applies, given Theorems 13.4.3 (GeneralizedStability) and 13.3.7 (HenselizationInvariance).'
+    - name: Singularity.Monomialization.hasLMAtAllEmbeddings_of_trdeg_le_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 20.4.5 for n = 2 with no open hypothesis, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field k, every subfield of Omega finitely generated over k of transcendence degree at most two has LM at all embeddings, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two). It uses [Lip78], [CJS20, Theorem 0.3] and Theorems 13.4.3 and 13.3.7, and no Statement O, X or T.'
+    - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 9 of its proof (map node SG0V102208): over a perfect field k, a function field K of transcendence degree at most two with a real absolute value trivial on k has LM, read through an isometric k-embedding into Omega whose image has LM (Proposition 13.1.10). The embedding is the named input HasIsometricEmbeddings (Proposition 13.1.10(a)); the image has LM by Proposition 20.4.5 for n = 2 (hasLMAtAllEmbeddings_of_trdeg_le_two), so by Proposition 20.4.2 if its absolute value is trivial and by Corollary 14.4.3 or Proposition 22.3.4 otherwise.'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved

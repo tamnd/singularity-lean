@@ -51,6 +51,15 @@ theorem order_pos_of_absVal_lt_one {f : HahnSeries ℝ κ} (hf0 : f ≠ 0) (hf :
   rw [absVal_of_ne_zero hf0, Real.toNNReal_lt_one, Real.exp_lt_one_iff] at hf
   linarith
 
+/-- A function field in `Ω` has a non-zero element of absolute value less than `1`, since its absolute value is not trivial. -/
+theorem IsFunctionFieldIn.exists_absVal_lt_one (hL : IsFunctionFieldIn L) :
+    ∃ π ∈ L, π ≠ 0 ∧ absVal π < 1 := by
+  obtain ⟨f, hf, hf0, hf1⟩ := hL.2
+  have hf0' : f ≠ 0 := fun h => hf0 (by rw [h, map_zero])
+  rcases hf1.lt_or_gt with h | h
+  · exact ⟨f, hf, hf0', h⟩
+  · exact ⟨f⁻¹, inv_mem hf, inv_ne_zero hf0', by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ h⟩
+
 /-- If `rr(L) ≤ 1`, then any two `x, y ∈ L` with `0 < |x|, |y| < 1` satisfy `|x|^b = |y|^a` for some positive integers `a` and `b`: their orders are positive rational multiples of each other. -/
 theorem exists_absVal_pow_eq_of_ratRank_le_one (hr : ratRank L ≤ 1) {x y : HahnSeries ℝ κ}
     (hx : x ∈ L) (hy : y ∈ L) (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hx1 : absVal x < 1)
@@ -319,12 +328,7 @@ theorem lmInDim_two [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
   by_cases hc : corank L = 0
   · exact lm_of_corank_eq_zero hS hH hLff hc
   -- Step 1: `rr(L) = 1` and `s(L) = 0`.
-  obtain ⟨π, hπL, hπ0, hπ1⟩ : ∃ π ∈ L, π ≠ 0 ∧ absVal π < 1 := by
-    obtain ⟨f, hf, hf0, hf1⟩ := hLff.2
-    have hf0' : f ≠ 0 := fun h => hf0 (by rw [h, map_zero])
-    rcases hf1.lt_or_gt with h | h
-    · exact ⟨f, hf, hf0', h⟩
-    · exact ⟨f⁻¹, inv_mem hf, inv_ne_zero hf0', by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ h⟩
+  obtain ⟨π, hπL, hπ0, hπ1⟩ := hLff.exists_absVal_lt_one
   obtain ⟨hrr, hst, hle⟩ := ratRank_add_residueTrdeg_le hLff.1
   have h1 := one_le_toNat_ratRank (π := ⟨π, hπL⟩) (pos_iff_ne_zero.2 ((map_ne_zero _).2 hπ0)) hπ1
     hrr

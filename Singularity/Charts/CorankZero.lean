@@ -12,7 +12,7 @@ import Singularity.Monomialization.Main.OneVariableStep
 
 Section 20.4 of Volume 10 of the handbook. This file has Proposition 20.4.5 and Proposition 20.4.4.
 
-Proposition 20.4.5: let `k` be perfect and `n ≥ 1`. Under the hypotheses of Corollary 17.4.2 (`Monomialization.lm_of_statements`), Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings (`Charts.hasLMAtAllEmbeddings_of_statements`). Let `Q` be a `k`-embedding of `K₀` and `L = Q(K₀)`; it is finitely generated over `k` with the same transcendence degree (Proposition 20.4.3). If the absolute value of `L` is trivial, `L` has LM by Proposition 20.4.2 (`Charts.hasLM_of_trivial`). Otherwise `L` is a function field in `Ω`, of transcendence degree at least `1` by Lemma 14.1.2(b), and Corollary 17.4.2 gives LM for `L`.
+Proposition 20.4.5: let `k` be perfect and `n ≥ 1`. Under the hypotheses of Corollary 17.4.2 (`Monomialization.lm_of_statements`), Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings (`Charts.hasLMAtAllEmbeddings_of_statements`). Let `Q` be a `k`-embedding of `K₀` and `L = Q(K₀)`; it is finitely generated over `k` with the same transcendence degree (Proposition 20.4.3). If the absolute value of `L` is trivial, `L` has LM by Proposition 20.4.2 (`Charts.hasLM_of_trivial`). Otherwise `L` is a function field in `Ω`, of transcendence degree at least `1` by Lemma 14.1.2(b), and Corollary 17.4.2 gives LM for `L`. The argument from `LM_m(Ω)` for `1 ≤ m ≤ n` is `Charts.hasLMAtAllEmbeddings_of_lmInDim`.
 
 The hypotheses are those of `Monomialization.lm_of_statements`, including the results of the book that the main line takes as named inputs there. Proposition 20.4.4, the model step at corank `0`, without its parts (a) and (b): let `k` be perfect, `K` a subfield finitely generated over `k` with `cork(K) = 0`, `b` a finite Gauss tuple over `K` of radii `c ∈ (0, 1]^N`, `A` an affine model of `K` and `Ψ ⊆ K(b)^×` finite. Then `A[b]` is an affine model of `K(b)` (`Charts.isAffineModelIn_adjoinTuple`), `cork(K(b)) = 0` (`Charts.corank_adjoinTuple`, from Lemma 20.2.9(a)), and there is a monomial chart of `K(b)` with monomial denominators over `A[b]`, without non-monomial coordinates, in which every element of `Ψ` and every `b_i` is an adapted monomial, with property (P) of Theorem 20.4.1 for `L = K` (`Charts.corankZero_model`). The field `K` has LM by Proposition 20.4.2 if its absolute value is trivial and by Theorem 13.4.5 (`Monomialization.lm_of_corank_eq_zero`) otherwise, given Theorems 13.4.3 (`Monomialization.GeneralizedStability`) and 13.3.7 (`Monomialization.HenselizationInvariance`). Theorem 20.4.1 with property (P) (`Charts.hasLMWith_gaussExtension`) gives the chart, and Lemma 20.1.3(a) (`Charts.IsMonomialChart.card_y_eq_cork`) shows that it has no non-monomial coordinates. Parts (a) and (b) (`Charts.corankZero_model_etale`) are Lemma 13.3.3(b) and (c) for this chart, proved in `Monomialization.IsRegularLocalChart.standardEtalePresentation`.
 -/
@@ -26,13 +26,10 @@ namespace Charts
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
 
 open Monomialization in
-/-- Proposition 20.4.5 of Volume 10, LM at all embeddings from the hypotheses of Corollary 17.4.2: let `k` be perfect and `n ≥ 1`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, then every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings. The other hypotheses are the named inputs of `Monomialization.lm_of_statements`. For a `k`-embedding `Q`, the image `Q(K₀)` has LM by Proposition 20.4.2 if its absolute value is trivial, and by Corollary 17.4.2 otherwise. -/
-theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ}
-    [ExpChar k p] (hp : 2 ≤ p) (h1343 : GeneralizedStability k κ)
-    (h1337 : HenselizationInvariance k κ)
-    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
-    (hT : StatementTIn k κ n) {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG)
-    (hn : Algebra.trdeg k K₀ ≤ n) : HasLMAtAllEmbeddings K₀ := by
+/-- The proof of Proposition 20.4.5 of Volume 10: let `k` be perfect. If `LM_m(Ω)` holds for `1 ≤ m ≤ n`, then every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings. For a `k`-embedding `Q`, the image `Q(K₀)` has LM by Proposition 20.4.2 if its absolute value is trivial. Otherwise it is a function field in `Ω` of the same transcendence degree, which is at least `1` by Lemma 14.1.2(b). -/
+theorem hasLMAtAllEmbeddings_of_lmInDim [PerfectField k] {n : ℕ}
+    (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) {K₀ : IntermediateField k (HahnSeries ℝ κ)}
+    (hK : K₀.FG) (hn : Algebra.trdeg k K₀ ≤ n) : HasLMAtAllEmbeddings K₀ := by
   intro Q
   by_cases htriv : ∀ f ∈ Q.fieldRange, f ≠ 0 → absVal f = 1
   · exact hasLM_of_trivial (fg_fieldRange hK Q) htriv
@@ -48,8 +45,17 @@ theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p 
   have hmn : m ≤ n := by
     rw [hm] at hd
     exact_mod_cast hd
-  exact lm_of_statements hp h1343 h1337 hOX hT m (Nat.one_le_iff_ne_zero.2 hm0) hmn
-    _ hL hm
+  exact hLM m (Nat.one_le_iff_ne_zero.2 hm0) hmn _ hL hm
+
+open Monomialization in
+/-- Proposition 20.4.5 of Volume 10, LM at all embeddings from the hypotheses of Corollary 17.4.2: let `k` be perfect and `n ≥ 1`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement T in transcendence degree `n`, then every subfield `K₀` finitely generated over `k` with `trdeg_k K₀ ≤ n` has LM at all embeddings. The other hypotheses are the named inputs of `Monomialization.lm_of_statements`. For a `k`-embedding `Q`, the image `Q(K₀)` has LM by Proposition 20.4.2 if its absolute value is trivial, and by Corollary 17.4.2 otherwise. -/
+theorem hasLMAtAllEmbeddings_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ}
+    [ExpChar k p] (hp : 2 ≤ p) (h1343 : GeneralizedStability k κ)
+    (h1337 : HenselizationInvariance k κ)
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
+    (hT : StatementTIn k κ n) {K₀ : IntermediateField k (HahnSeries ℝ κ)} (hK : K₀.FG)
+    (hn : Algebra.trdeg k K₀ ≤ n) : HasLMAtAllEmbeddings K₀ :=
+  hasLMAtAllEmbeddings_of_lmInDim (lm_of_statements hp h1343 h1337 hOX hT) hK hn
 
 section CorankZero
 
