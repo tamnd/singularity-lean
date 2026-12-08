@@ -2591,6 +2591,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.5(b) of the handbook for a subgroup Γ of the reals: every Cauchy sequence in κ((t^Γ)) for the absolute value |a| = exp(-v(a)) has a limit. The limit in κ((t^ℝ)) has no coefficient outside Γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.support_pow_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook, a step: the support of x^n lies in n • A when the support of x lies in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.isPWO_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook, a step: n • A is partially well ordered when A is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.nsmulEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook: the order embedding γ ↦ n • γ of a totally ordered cancellative monoid, for n ≠ 0.'
+    - name: Singularity.HahnField.nsmulEmbedding_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook: the embedding nsmulEmbedding sends γ to n • γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.expChar_hahnSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook, a step: Hahn series over a ring of exponential characteristic p have exponential characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.pow_expChar_eq_embDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook: in exponential characteristic p, (Σ f_γ t^γ)^p = Σ f_γ^p t^(pγ), for any commutative ring and any totally ordered cancellative monoid. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.coeff_pow_expChar_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the Frobenius formula after Theorem 5.1.6 of the handbook: in exponential characteristic p the coefficient of f^p at p • γ is f_γ^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.pthRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(b) of the handbook: the p-th root Σ a_γ^(1/p) t^(γ/p) of a Hahn series over a perfect field, as the series with coefficient the p-th root of a_(pγ) at γ.'
+    - name: Singularity.HahnField.coeff_pthRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(b) of the handbook: the coefficient of pthRoot p a at γ is the p-th root of the coefficient of a at p • γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.pthRoot_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(b) of the handbook: if every element of Γ is p times an element, then pthRoot p a is a p-th root of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(b) of the handbook: if κ is perfect of exponential characteristic p and Γ is p-divisible, then the Hahn series κ((t^Γ)) form a perfect ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HahnField.perfectField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.1.6(b) of the handbook: if κ is perfect of exponential characteristic p and the ordered abelian group Γ is p-divisible, then the Hahn field κ((t^Γ)) is perfect. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isAlgClosed_model
       kind: theorem
       status: proved
