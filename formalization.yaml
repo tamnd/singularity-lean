@@ -57374,6 +57374,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 1: F(a) has LM when F is finitely generated with LM, |a| < 1 and no g a^n with n non-zero has absolute value 1.'
+    - name: Singularity.Monomialization.gaussChartTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: the chart (R''; x''; y; W, ζ) of F(a), with x''_j and ζ the monomials of an adapted basis.'
+    - name: Singularity.Monomialization.absVal_coeff_lt_one_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 5 in Case 2: if |ψ(ζ)| < 1 for ζ = g₀ a^N of absolute value 1, every coefficient of ψ has absolute value less than 1.'
+    - name: Singularity.Monomialization.isInCoordIdeal_gaussChartTwo_of_absVal_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Step 5 in Case 2: an element of the ring of absolute value less than 1 lies in the ideal of the coordinates x'' and y.'
+    - name: Singularity.Monomialization.isSeparable_residue_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: (C3) for (R''; x''; y; W, ζ), the residue of every element of R'' is separable over k(W̄, ζ̄).'
+    - name: Singularity.Monomialization.algebraicIndependent_residue_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: (C3) for (R''; x''; y; W, ζ), the residues of W and ζ are algebraically independent when ζ̄ is transcendental over the residue field of F.'
+    - name: Singularity.Monomialization.isMonomialChart_gaussChartTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.2.4 of the handbook, Case 2: (R''; x''; y; W, ζ) is a monomial chart of F(a).'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
