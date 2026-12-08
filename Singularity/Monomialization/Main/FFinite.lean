@@ -2,12 +2,15 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Thick
 import Singularity.Monomialization.Main.Monomialization
 
 /-!
 # Statement M over a field finitely generated over a perfect field
 
-Section 17.6 of Volume 10 of the handbook: Theorem 17.6.3, the shift for Statement M, and Corollary 17.6.4.
+Section 17.6 of Volume 10 of the handbook: absolute thickness, Definition 17.6.1 and the forms (i), (v) and (vi) of Proposition 17.6.2(a), Theorem 17.6.3, the shift for Statement M, and Corollary 17.6.4.
+
+Definition 17.6.1 is `Singularity.IsAbsolutelyThick` of `Statements/Flow.lean`: every additive derivation of `K` is bounded. Let `B` be a finite `p`-basis of `K` over a perfect subfield `k`, for instance `𝔽_p`. Every additive derivation kills `k`, because an element of `k` is a `p`-th power, so absolute thickness is thickness over `k` (`isThick_iff_isAbsolutelyThick`), and `k K^p = K^p`. Then the relative forms of `Singularity.isThick_tfae` are the forms (vi), (v) and (i) of Proposition 17.6.2(a) (`isAbsolutelyThick_tfae`).
 
 Let `F` be a field and `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`. Theorem 17.6.3 says that `M_{n+e}(F)` gives `M_n(k)`. The proof follows Steps 1 to 5 of the book. A function field `K` over `k` is a function field over `F`, with `trdeg_F K = trdeg_k K + e`. Let `c` generate `k` over `F` and let `a` generate the affine model `A` over `k`. Then `A₀ = F[c, a]` is an affine model of `K/F` in `V`. Statement `M_{n+e}(F)` gives an affine model `B₀ ⊇ A₀`, and `B = k[B₀]` has the same local ring at the center of `V`. This holds since `k` lies in that local ring: an element of `k` is `f(c) / g(c)` with `g(c)` a nonzero element of `k`, so `g(c)` is a unit of `V`.
 
@@ -15,12 +18,16 @@ Corollary 17.6.4 says that over a field `k` finitely generated over a perfect fi
 
 ## Main results
 
+* `isThick_iff_isAbsolutelyThick`: over a perfect subfield, thickness is absolute thickness.
+* `isAbsolutelyThick_tfae`: Proposition 17.6.2(a), forms (i), (v) and (vi).
 * `monomialization_shift`: Theorem 17.6.3.
 * `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4.
 
 ## The choices
 
 The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, so `monomialization_shift` holds for every field `F`. Corollary 17.6.4 keeps the inputs of Theorem 17.5.1 over `F` (`MonomializationInputs`) as a hypothesis.
+
+The forms (ii) to (iv) of Proposition 17.6.2(a), about the completion of `K`, and Proposition 17.6.2(b) are not formalized here.
 -/
 
 universe u
@@ -165,5 +172,40 @@ theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] 
     (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :
     RankOneMonomializationOver k n :=
   monomialization_shift F k hk hr (monomialization_of_perfect F hOX hT h)
+
+section AbsolutelyThick
+
+open NNReal Singularity.Algebra
+
+variable {K : Type*} [Field K]
+
+/-- Over a perfect subfield `k` of `K`, a valuation of `K` is thick over `k` if and only if it is absolutely thick (Definition 17.6.1). Every additive derivation `D` of `K` kills the image of `k`: an element of `k` is `c = d^p`, and `D(d^p) = p d^{p-1} D d = 0`. -/
+theorem isThick_iff_isAbsolutelyThick (k : Type*) [Field k] [Algebra k K] (p : ℕ) [ExpChar k p]
+    [PerfectRing k p] [CharP K p] (v : Valuation K ℝ≥0) :
+    IsThick k v ↔ IsAbsolutelyThick v := by
+  refine ⟨fun h D => ?_, IsAbsolutelyThick.isThick k⟩
+  let D' : Derivation k K K := Derivation.mk'
+    { toFun := D, map_add' := D.map_add
+      map_smul' := fun c g => by
+        obtain ⟨d, rfl⟩ := surjective_frobenius k p c
+        rw [RingHom.id_apply, Algebra.smul_def, Algebra.smul_def, frobenius_def, map_pow,
+          D.leibniz, D.leibniz_pow]
+        simp [nsmul_eq_mul] }
+    fun a b => D.leibniz a b
+  exact h D'
+
+variable {k : Type*} [Field k] [Algebra k K] {p : ℕ} [ExpChar k p] [PerfectRing k p] [CharP K p]
+  [NeZero p] {B : Finset K} (hB : IsPBasis k p B)
+
+/-- **Proposition 17.6.2(a)**, the forms (i), (v) and (vi). Let `B` be a finite `p`-basis of `K` over a perfect subfield `k`, for instance `𝔽_p`, so that `B` is a `p`-basis of `K`, and write `g = ∑_α c_α B^α` with `c_α ∈ k K^p = K^p`. The following are equivalent: (vi) `v` is absolutely thick; (v) the partial derivatives `∂_b`, `b ∈ B`, are bounded; (i) there is a constant `C` with `|c_α B^α| ≤ C |g|` for all `g` and `α`, which is the book's `|∑_α c_α B^α| ≥ C⁻¹ max_α |c_α B^α|`. It is `Singularity.isThick_tfae` with `isThick_iff_isAbsolutelyThick`. -/
+theorem isAbsolutelyThick_tfae (v : Valuation K ℝ≥0) :
+    List.TFAE [IsAbsolutelyThick v,
+      ∀ b : B, ∃ C : ℝ≥0, ∀ g, v (pBasisPartial hB b g) ≤ C * v g,
+      ∃ C : ℝ≥0, ∀ (g : K) (α : B → Fin p),
+        v (((Module.Basis.mk hB.1 hB.2).repr g α : K) * pMonomial B α) ≤ C * v g] := by
+  have h := isThick_tfae hB v
+  rwa [isThick_iff_isAbsolutelyThick k p v] at h
+
+end AbsolutelyThick
 
 end Singularity.Monomialization
