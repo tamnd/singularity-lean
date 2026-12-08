@@ -57951,7 +57951,7 @@ status:
     - name: Singularity.InfLaurent.not_isAlgebraic_s_a
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, the end of the proof (map node SG0V10230H): no F-finite subfield k_0 of K = F_p(t_1, t_2, ...)((s)) with K/k_0 separable has s and a_0 both algebraic over it. Proposition 23.3.5 itself is open: Steps 1 to 3 need projective Weierstrass schemes and the genus as dim H^1, which Mathlib does not have. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, the end of the proof (map node SG0V10230H): no F-finite subfield k_0 of K = F_p(t_1, t_2, ...)((s)) with K/k_0 separable has s and a_0 both algebraic over it. Proposition 23.3.5 itself is open: Step 1 is smooth_isProper_of_isPullback, and Steps 2 and 3 need projective Weierstrass schemes and the genus as dim H^1, which Mathlib does not have. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isElliptic_of_variableChange_map
       kind: theorem
       status: proved
@@ -57967,7 +57967,7 @@ status:
     - name: Singularity.InfLaurent.not_weierstrassModels
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Steps 4 and 5 (map node SG0V10230H): over an F-finite subfield k_0 of K with K/k_0 separable, W(s) and W(a_0) are not both, over Omega, changes of Weierstrass coordinates of equations over a field algebraic over k_0. Steps 1 to 3, which produce these equations from a model over k_0, are not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Steps 4 and 5 (map node SG0V10230H): over an F-finite subfield k_0 of K with K/k_0 separable, W(s) and W(a_0) are not both, over Omega, changes of Weierstrass coordinates of equations over a field algebraic over k_0. Steps 2 and 3, which with Step 1 produce these equations from a model over k_0, are not in Lean. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isOwnHull_not_isFFiniteField
       kind: theorem
       status: proved
@@ -60968,6 +60968,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M7, issue #1437. The morphism Spec K to Spec E of the inclusion of a subfield E of K, along which Chapter 23 of Volume 10 of the handbook takes base change.'
+    - name: Singularity.spec_algebraMap_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Appendix A.6.2 and Proposition 23.3.5 of the handbook: the morphism Spec K to Spec E of a field extension K/E is surjective, flat and quasi-compact. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.specOfSubfield_faithfullyFlat
       kind: theorem
       status: proved
@@ -60978,8 +60982,40 @@ status:
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.1 of the handbook (Stacks Tag 01ZM, EGA4 8.8.2 and 8.10.5), for fields: a scheme of finite type over K is defined over a subfield finitely generated over a given subfield k. A cited result, used for Proposition 23.1.3. This is a definition of a proposition.'
     - name: Singularity.FpqcDescentSeparated
       kind: statement
-      status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (Stacks Tag 02KU), for separated morphisms: separatedness descends along surjective flat quasi-compact morphisms. A cited result, used for Proposition 23.1.3. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602, Stacks Tag 02KU), for separated morphisms: separatedness descends along surjective flat quasi-compact morphisms. Used for Proposition 23.1.3. This is a definition of a proposition, proved as fpqcDescentSeparated_holds.'
+    - name: Singularity.isSeparated_eq_diagonal_universallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602): a morphism of schemes is separated if and only if its diagonal is universally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.quasiCompact_of_comp_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602): if f followed by g is quasi-compact and f is surjective, then g is quasi-compact. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.quasiCompact_descendsAlong
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602): quasi-compactness descends along surjective flat quasi-compact morphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isSeparated_descendsAlong
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602, Stacks Tag 02KU): separatedness descends along surjective flat quasi-compact morphisms, since the diagonal is universally closed and universal closedness descends. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.fpqcDescentSeparated_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook for separated morphisms (map node SG0V10A602): the proposition FpqcDescentSeparated holds. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isProper_descendsAlong
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.2 of the handbook (map node SG0V10A602, Stacks Tag 02L1): properness descends along surjective flat quasi-compact morphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.of_commonBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.3.5 of the handbook, Step 1 of the proof (map node SG0V10230H): if Z is a base change of f along c and of g along d, P is stable under base change and descends along d, then P f implies P g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.smooth_isProper_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.5 of the handbook, Step 1 of the proof (map node SG0V10230H): a scheme Y over a field k whose base change to an extension Omega is the base change of a smooth proper scheme X over a field K is smooth and proper over k, by Appendix A.6.2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.KrullDimBaseChangeField
       kind: statement
       status: known
