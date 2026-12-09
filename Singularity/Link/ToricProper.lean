@@ -14,12 +14,12 @@ Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of 
 ## Main results
 
 * `Singularity.Toric.exists_le_forall_le_one`: the combinatorial heart of the valuative criterion. A valuation on the characters of `S_γ` that is at most `1` on `S_σ`, `γ ⊆ σ`, and vanishes off `γ^⊥`, is at most `1` on `S_τ` for some cone `τ ⊇ γ` of a finite cover of `σ`.
-* `Singularity.Fan.inf_mem_of_le`: for `τ ∈ Σ'` inside `ρ ∈ Σ` and `σ ∈ Σ`, `τ ∩ σ ∈ Σ'`.
 * `Singularity.Fan.exists_mem_le_of_support_eq`: if `|Σ'| = |Σ|`, the cones of `Σ'` inside a cone `σ ∈ Σ` cover `σ`.
-* `Singularity.Fan.exists_mem_range_ι_of_subdivisionMorphism`: a point of `X_{Σ'}` over `U_σ` lies in a chart `U_κ`, `κ ∈ Σ'`, `κ ⊆ σ`.
 * `Singularity.Fan.valuativeCriterion_existence`: the existence part of the valuative criterion for `f`.
 * `Singularity.Fan.subdivisionMorphism_toSpec`: `f` is a morphism over `Spec k`.
 * `Singularity.Fan.isProper_subdivisionMorphism`: `f` is proper.
+
+The chart lemmas `Singularity.Fan.inf_mem_of_le` and `Singularity.Fan.exists_mem_range_ι_of_subdivisionMorphism` are in `Singularity/Link/ToricSubdivisionIso.lean`.
 
 ## The proof
 
@@ -157,15 +157,6 @@ open Toric
 
 variable {r : ℕ}
 
-/-- Let `τ ∈ Σ'` lie in a cone `ρ ∈ Σ`. Then `τ ∩ σ ∈ Σ'` for every `σ ∈ Σ`: since `ρ ∩ σ = ρ ∩ m^⊥` is a face of `ρ` with `m ∈ ρ^∨ ⊆ τ^∨`, `τ ∩ σ = τ ∩ m^⊥` is a face of `τ`. -/
-theorem inf_mem_of_le {F F' : Fan r} {τ ρ σ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones)
-    (hρ : ρ ∈ F.cones) (hσ : σ ∈ F.cones) (hτρ : τ ≤ ρ) : τ ⊓ σ ∈ F'.cones := by
-  obtain ⟨m, hm, hmf⟩ := (F.isFan.2.2.2 ρ hρ σ hσ).1
-  refine F'.isFan.2.2.1 τ hτ _ ⟨m, fun u hu => hm u (hτρ hu), fun u => ⟨fun hu => ?_, fun hu => ?_⟩⟩
-  · obtain ⟨hu₁, hu₂⟩ := Submodule.mem_inf.1 hu
-    exact ⟨hu₁, ((hmf u).1 (Submodule.mem_inf.2 ⟨hτρ hu₁, hu₂⟩)).2⟩
-  · exact Submodule.mem_inf.2 ⟨hu.1, (Submodule.mem_inf.1 ((hmf u).2 ⟨hτρ hu.1, hu.2⟩)).2⟩
-
 /-- If `|Σ'| = |Σ|` and every cone of `Σ'` lies in a cone of `Σ`, the cones of `Σ'` inside a cone `σ ∈ Σ` cover `σ`. -/
 theorem exists_mem_le_of_support_eq {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
     (hs : support F'.cones = support F.cones) {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones)
@@ -178,38 +169,6 @@ theorem exists_mem_le_of_support_eq {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃
   exact ⟨τ ⊓ σ, inf_mem_of_le hτ hρ hσ hτρ, inf_le_right, Submodule.mem_inf.2 ⟨huτ, hu⟩⟩
 
 variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
-
-/-- A point of `X_{Σ'}` whose image under the toric morphism `f : X_{Σ'} → X_Σ` lies in the chart `U_σ`, `σ ∈ Σ`, lies in a chart `U_κ` of `X_{Σ'}` with `κ ⊆ σ`. -/
-theorem exists_mem_range_ι_of_subdivisionMorphism {σ : PointedCone ℝ (Fin r → ℝ)}
-    (hσ : σ ∈ F.cones) (x : F'.toricVariety k)
-    (hx : subdivisionMorphism k h x ∈ Set.range (F.ι k ⟨σ, hσ⟩)) :
-    ∃ κ : F'.cones, (κ : PointedCone ℝ (Fin r → ℝ)) ≤ σ ∧ x ∈ Set.range (F'.ι k κ) := by
-  obtain ⟨τ, y, rfl⟩ := F'.exists_ι_eq k x
-  obtain ⟨ρ, hρ, hτρ⟩ := h τ τ.2
-  have hx' : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
-      (F.ι k ⟨σ, hσ⟩).opensRange := by
-    rw [← Scheme.Hom.comp_apply, ← ι_subdivisionMorphism k h τ hρ hτρ, Scheme.Hom.comp_apply]
-    exact Scheme.Hom.mem_opensRange.2 hx
-  let θ : F.cones := ⟨ρ ⊓ σ, F.inf_mem hρ hσ⟩
-  have hmem : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
-      (F.ι k ⟨ρ, hρ⟩).opensRange ⊓ (F.ι k ⟨σ, hσ⟩).opensRange :=
-    ⟨Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩, hx'⟩
-  rw [F.opensRange_ι_inf k (ρ := θ) rfl] at hmem
-  obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.1 hmem
-  have hθρ : θ ≤ ⟨ρ, hρ⟩ := show ρ ⊓ σ ≤ ρ from inf_le_left
-  rw [← F.faceHom_comp_ι k hθρ, Scheme.Hom.comp_apply] at hz
-  have hz' := (F.ι k ⟨ρ, hρ⟩).isOpenEmbedding.injective hz
-  obtain ⟨w, hw⟩ := mem_range_comap_faceHom_inf (k := k) (F'.isRationalPolyhedral τ)
-    (F.isRationalPolyhedral ⟨ρ, hρ⟩) hτρ (F.isLatticeFace hθρ) y ⟨z, hz'⟩
-  have he : (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) = (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ := by
-    rw [← inf_assoc, inf_eq_left.2 hτρ]
-  let κ : F'.cones := ⟨(τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ),
-    he ▸ inf_mem_of_le τ.2 hρ hσ hτρ⟩
-  have hκτ : κ ≤ τ := show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ τ from inf_le_left
-  obtain ⟨w', hw'⟩ : ∃ w' : toricScheme k (κ : PointedCone ℝ (Fin r → ℝ)),
-      Spec.map (CommRingCat.ofHom (faceHom k hκτ).toRingHom) w' = y := ⟨w, hw⟩
-  refine ⟨κ, inf_le_right.trans inf_le_right, w', ?_⟩
-  rw [← hw', ← Scheme.Hom.comp_apply, F'.faceHom_comp_ι k hκτ]
 
 /-- **The existence part of the valuative criterion** for the toric morphism `f : X_{Σ'} → X_Σ` of a subdivision, `|Σ'| = |Σ|`. Given `Spec K → X_{Σ'}` and `Spec R → X_Σ` compatible with `f`, for a valuation ring `R` with fraction field `K`, the lift `Spec R → X_{Σ'}` is a chart `U_τ` for a cone `τ ∈ Σ'` given by `Singularity.Toric.exists_le_forall_le_one`. -/
 theorem valuativeCriterion_existence (hs : support F'.cones = support F.cones) :
