@@ -98,6 +98,7 @@ import Singularity.Frames.ConductorNormalLocus
 import Singularity.Frames.Twist
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
+import Singularity.Frames.ConductorLemma
 import Singularity.Frames.Veronese
 import Singularity.Frames.Principalization
 import Singularity.Frames.OneBlowupUnit

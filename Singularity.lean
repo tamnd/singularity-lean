@@ -62,6 +62,7 @@ import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent
+import Singularity.Frames.ConductorLemma
 import Singularity.Frames.ConductorNormalLocus
 import Singularity.Frames.ConductorSheaf
 import Singularity.Frames.ConductorSupport
