@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.111 - 2026-12-10
+
+This release proves Appendix A.6.3 for schemes locally of finite type, which removes the hypothesis hreg from the theorems over all fields. It also gives Proposition 6.3.7(1) to (3) for schemes, completes Proposition 2.5.2(c), proves Lemma 11.1.2 in the form of the book, proves Proposition 6.4.6(2) over a Noetherian integrally closed domain, adds most of Proposition 7.6.5 and the first part of Theorem 4.5.3, and cuts the last imports of the archive from the library.
+
+### Added
+- Appendix A.6.3: regular stalk maps and the scheme form for schemes of finite type (#2677), then for schemes locally of finite type (#2678)
+- Proposition 6.3.7(1) to (3) for schemes (#2679)
+- Proposition 2.5.2(c): the D4 boundary is snc on the charts k[Y, R] (#2674), and the reduced boundary of the D4 blowup is an snc divisor (#2683)
+- Lemma 11.1.2 in the form of the book, from a torus coaction (#2670)
+- Proposition 6.4.6(2) over a Noetherian integrally closed domain (#2675)
+- Proposition 7.6.5: the blowup of a stratum of an snc pair is an snc pair (#2669), the multiplicities of the strict transforms (#2672), and the multiplicity of the exceptional divisor (#2681)
+- Proposition 7.5.4(3): the strata of the toric resolution correspond to the nonzero cones of the fan (#2685)
+- Theorem 4.5.3: over the ramification field the value group grows by a p-group and the residue field grows purely inseparably (#2682)
+- Example 9.3.9: control of (x, y) at the point P2 (#2671)
+- Example 16.6.5, step 7: the values of the normalization (#2673), and step 8: the exchanged field and the new state (#2680)
+
+### Changed
+- The theorems over all fields no longer take the hypothesis hreg, since Appendix A.6.3 is now proved (#2678)
+- The library outside the archive no longer imports the archive (#2684)
+- formalization.yaml: two notes are escaped so that the file parses again (#2676)
+
 ## 0.11.110 - 2026-12-10
 
 This release proves Corollary 6.5.4(2) and Theorem 24.3.1 with no hypothesis, proves Theorem 6.2.8(2) so that the cited statement ReesValuationsMinimal is no longer needed, and gives Proposition 4.2.5 in the form of the book. It also completes Proposition 2.5.2(d) and the dual graph of Example 2.5.1, completes Sections 16.1 to 16.4, adds the ring part of Appendix A.6.3, and generalizes Proposition 6.4.4 to any commutative base ring.
