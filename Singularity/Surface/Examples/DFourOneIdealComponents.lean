@@ -41,6 +41,11 @@ their generic points. On the chart `s = Spec k[Y, R]` of `W` with `x ↦ -(1 + Y
 * `Singularity.DFourOneIdeal.eq_etaE_of_specializes`,
   `Singularity.DFourOneIdeal.eq_etaF_of_specializes`: a generization of `η_Ẽ` or `η_{F_i}` lying
   over a prime that contains `x` is that point.
+* `Singularity.DFourOneIdeal.support_comap_maxIdeal`: the support of `𝔪 𝒪_W` is
+  `closure {η_Ẽ} ∪ ⋃ i, closure {η_{F_i}}`.
+* `Singularity.DFourOneIdeal.closure_etaE_inter_closure_etaF_nonempty`,
+  `Singularity.DFourOneIdeal.closure_etaF_inter_closure_etaF`: `Ẽ` meets each `F_i`, and
+  `F_i ∩ F_j = ∅` for `i ≠ j`.
 
 ## Implementation notes
 
@@ -48,7 +53,9 @@ The charts of `W` are given by existence statements, so the points of two charts
 through the universal property of the blowup: two morphisms `Spec (C₁)_r ⟶ W` that agree over `X`
 are equal (`apply_comap_eq_of_isBlowup`, `exists_apply_eq_of_comp_eq`). The primes `(R)` and
 `(1 + ω^i Y)` are minimal over the image of `x`, so a point of another chart that lies over a
-prime containing `x` and generizes one of them is that point.
+prime containing `x` and generizes one of them is that point. The support and the intersections
+are computed over the cover of `W` by the charts of `exists_isOpenChartAt_of_isBlowup_mul_idealJ`.
+The chart on which `z` is a unit does not meet the support.
 -/
 
 open AlgebraicGeometry CategoryTheory Ideal MvPolynomial Singularity.Algebra
@@ -1017,5 +1024,401 @@ theorem eq_etaF_of_specializes (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) 
   exact eq_primeF_of_specializes h₀.comp_eq h₀.map_x hω h3 hP' hx
 
 end Points
+
+/-! ### Two lines `1 + ω^i Y` and `1 + ω^j Y` do not meet -/
+
+section Lines
+
+variable {k : Type u} [Field k] {ω : k}
+
+theorem omega_pow_ne (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i j : Fin 3} (hij : i ≠ j) :
+    ω ^ (i : ℕ) ≠ ω ^ (j : ℕ) := fun h => by
+  have e := eval_linY_root hω i
+  rw [eval_linY] at e
+  refine eval_linY_root_ne hω h3 hij ?_
+  rwa [eval_linY, ← h]
+
+/-- If `1 + g(a) t` and `1 + g(b) t` lie in a proper ideal, then `a = b`. -/
+theorem eq_of_one_add_mul_mem {R : Type*} [CommRing R] (g : k →+* R) {p : Ideal R} (hp : p ≠ ⊤)
+    {a b : k} (t : R) (ha : 1 + g a * t ∈ p) (hb : 1 + g b * t ∈ p) : a = b := by
+  by_contra hab
+  have e : g (b - a) = g b * (1 + g a * t) - g a * (1 + g b * t) := by rw [map_sub]; ring
+  have hmem : g (b - a) ∈ p := e ▸ sub_mem (mul_mem_left _ _ ha) (mul_mem_left _ _ hb)
+  exact hp (eq_top_of_isUnit_mem _ hmem ((sub_ne_zero.2 (Ne.symm hab)).isUnit.map g))
+
+/-- The images of `1 + ω^i Y` and `1 + ω^j Y`, for `i ≠ j`, do not lie in a common proper
+ideal. -/
+theorem not_linY_mem_and_mem {R : Type*} [CommRing R] (f : MvPolynomial (Fin 2) k →+* R)
+    {p : Ideal R} (hp : p ≠ ⊤) (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i j : Fin 3}
+    (hij : i ≠ j) (hi : f (linY ω i) ∈ p) (hj : f (linY ω j) ∈ p) : False := by
+  simp only [linY, map_add, map_one, map_mul] at hi hj
+  exact omega_pow_ne hω h3 hij (eq_of_one_add_mul_mem (f.comp C) hp (f (X 0)) hi hj)
+
+theorem not_primeF_le_and_le (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i j : Fin 3}
+    (hij : i ≠ j) (p : PrimeSpectrum (MvPolynomial (Fin 2) k)) (hi : primeF hω i ≤ p)
+    (hj : primeF hω j ≤ p) : False :=
+  not_linY_mem_and_mem (RingHom.id _) p.isPrime.ne_top hω h3 hij
+    (hi (mem_span_singleton_self _)) (hj (mem_span_singleton_self _))
+
+local notation "mk₁" => Ideal.Quotient.mk (span {chartOnePoly k})
+
+theorem not_xPrime_le_and_le (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i j : Fin 3}
+    (hij : i ≠ j) (p : PrimeSpectrum (ChartOne k)) (hi : xPrime hω i ≤ p)
+    (hj : xPrime hω j ≤ p) : False := by
+  have hi' : mk₁ (linX ω i) ∈ p.asIdeal := hi (subset_span (Set.mem_insert_of_mem _ rfl))
+  have hj' : mk₁ (linX ω j) ∈ p.asIdeal := hj (subset_span (Set.mem_insert_of_mem _ rfl))
+  simp only [linX, map_add, map_one, map_mul] at hi' hj'
+  exact omega_pow_ne hω h3 hij (eq_of_one_add_mul_mem ((Ideal.Quotient.mk (span {chartOnePoly k})).comp C)
+    p.isPrime.ne_top (mk₁ (X 1)) hi' hj')
+
+end Lines
+
+/-! ### The charts `z_1` -/
+
+section ZOneChart
+
+variable {k : Type u} [Field k] {ω : k} {A : Type u} [CommRing A] [Algebra k A] {x y z : A}
+  {W : Scheme.{u}} {w : W ⟶ Spec (CommRingCat.of A)}
+  {D : (Spec (CommRingCat.of A)).IdealSheafData}
+
+local notation "u₂" => algebraMap (MvPolynomial (Fin 2) k) (ChartTwo k)
+
+variable (w) in
+/-- The chart `z_1` of `W` in the orientation `(x, y)`: an open immersion
+`j : Spec k[Y, W, W⁻¹] ⟶ W` over `ψ` with `x ↦ -(1 + Y^3) W^2`, `y ↦ -(1 + Y^3) W^2 Y` and
+`z ↦ (1 + Y^3)^2 W^3`. -/
+structure IsZOneChart (x y z : A) (j : Spec (CommRingCat.of (ChartTwo k)) ⟶ W)
+    (ψ : A →+* ChartTwo k) : Prop where
+  isOpenImmersion : IsOpenImmersion j
+  comp_eq : j ≫ w = Spec.map (CommRingCat.ofHom ψ)
+  map_algebraMap (c : k) : ψ (algebraMap k A c) = u₂ (C c)
+  map_x : ψ x = -((1 + u₂ (X 0) ^ 3) * u₂ (X 1) ^ 2)
+  map_y : ψ y = -((1 + u₂ (X 0) ^ 3) * u₂ (X 1) ^ 2) * u₂ (X 0)
+  map_z : ψ z = -((1 + u₂ (X 0) ^ 3) * u₂ (X 1) ^ 2) * -((1 + u₂ (X 0) ^ 3) * u₂ (X 1))
+
+variable (k) in
+/-- The map `k[Y, W] → k[Y, R]_R` with `Y ↦ Y` and `W ↦ -R`. -/
+noncomputable def chartTwoEval : MvPolynomial (Fin 2) k →+* LocR k :=
+  eval₂Hom ((algebraMap (MvPolynomial (Fin 2) k) (LocR k)).comp C)
+    ![algebraMap (MvPolynomial (Fin 2) k) (LocR k) (X 0),
+      -algebraMap (MvPolynomial (Fin 2) k) (LocR k) (X 1)]
+
+theorem isUnit_chartTwoEval_X_one : IsUnit (chartTwoEval k (X 1)) := by
+  simp only [chartTwoEval, eval₂Hom_X', Matrix.cons_val_one]
+  exact (IsLocalization.Away.algebraMap_isUnit (X 1 : MvPolynomial (Fin 2) k)).neg
+
+variable (k) in
+/-- The map `k[Y, W, W⁻¹] → k[Y, R]_R` with `Y ↦ Y` and `W ↦ -R`, which compares the chart `z_1`
+with the chart `s`. -/
+noncomputable def chartTwoHom : ChartTwo k →+* LocR k :=
+  IsLocalization.Away.lift (X 1 : MvPolynomial (Fin 2) k) isUnit_chartTwoEval_X_one
+
+theorem chartTwoHom_algebraMap (a : MvPolynomial (Fin 2) k) :
+    chartTwoHom k (u₂ a) = chartTwoEval k a :=
+  IsLocalization.Away.lift_eq _ _ a
+
+theorem chartTwoEval_linY (i : Fin 3) :
+    chartTwoEval k (linY ω i) = algebraMap (MvPolynomial (Fin 2) k) (LocR k) (linY ω i) := by
+  simp [chartTwoEval, linY]
+
+theorem IsZOneChart.comp_chartTwoHom (hP : IsCubicPresentation k x y z)
+    {js : Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) ⟶ W} {ψ : A →+* MvPolynomial (Fin 2) k}
+    {j : Spec (CommRingCat.of (ChartTwo k)) ⟶ W} {ψ' : A →+* ChartTwo k}
+    (h' : IsZOneChart w x y z j ψ') (h : IsSChart w x y z js ψ) :
+    (algebraMap _ (LocR k)).comp ψ = (chartTwoHom k).comp ψ' := by
+  refine hP.ext (RingHom.ext fun c => ?_) ?_ ?_ ?_
+  · simp [h.map_algebraMap, h'.map_algebraMap, chartTwoHom_algebraMap, chartTwoEval]
+  all_goals
+    simp only [RingHom.comp_apply, h.map_x, h'.map_x, h.map_y, h'.map_y, h.map_z, h'.map_z, sX,
+      map_neg, map_mul, map_add, map_one, map_pow, chartTwoHom_algebraMap, chartTwoEval,
+      eval₂Hom_X', Matrix.cons_val_zero, Matrix.cons_val_one]
+    ring
+
+theorem disjoint_powers_of_notMem {R : Type*} [CommRing R] {r : R} {Q : Ideal R} [hQ : Q.IsPrime]
+    (hr : r ∉ Q) : Disjoint (Submonoid.powers r : Set R) Q := by
+  rw [Set.disjoint_left]
+  rintro _ ⟨n, rfl⟩ h
+  exact hr (hQ.mem_of_pow_mem n h)
+
+/-- The point `(1 + ω^i Y)` of the chart `z_1`, the generic point of `F_i` there. -/
+noncomputable def zOnePrime (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) : PrimeSpectrum (ChartTwo k) :=
+  ⟨(primeF hω i).asIdeal.map u₂, IsLocalization.isPrime_of_isPrime_disjoint
+    (Submonoid.powers (X 1)) _ _ (primeF hω i).isPrime
+    (disjoint_powers_of_notMem (X_one_notMem_primeF hω i))⟩
+
+theorem zOnePrime_le_iff (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) {p : PrimeSpectrum (ChartTwo k)} :
+    zOnePrime hω i ≤ p ↔ u₂ (linY ω i) ∈ p.asIdeal := by
+  change Ideal.map u₂ (span {linY ω i}) ≤ p.asIdeal ↔ _
+  rw [Ideal.map_span, Set.image_singleton, span_le, Set.singleton_subset_iff, SetLike.mem_coe]
+
+theorem not_zOnePrime_le_and_le (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i j : Fin 3}
+    (hij : i ≠ j) (p : PrimeSpectrum (ChartTwo k)) (hi : zOnePrime hω i ≤ p)
+    (hj : zOnePrime hω j ≤ p) : False :=
+  not_linY_mem_and_mem u₂ p.isPrime.ne_top hω h3 hij ((zOnePrime_le_iff hω i).1 hi)
+    ((zOnePrime_le_iff hω j).1 hj)
+
+/-- A prime of the chart `z_1` that contains the image of `x` contains one of the points
+`(1 + ω^i Y)`. -/
+theorem exists_zOnePrime_le (hω : ω ^ 2 + ω + 1 = 0) {p : PrimeSpectrum (ChartTwo k)}
+    (hp : -((1 + u₂ (X 0) ^ 3) * u₂ (X 1) ^ 2) ∈ p.asIdeal) : ∃ i, zOnePrime hω i ≤ p := by
+  have hu : IsUnit (u₂ (X 1) ^ 2) :=
+    (IsLocalization.Away.algebraMap_isUnit (X 1 : MvPolynomial (Fin 2) k)).pow 2
+  rw [neg_mem_iff] at hp
+  have h1 : u₂ (1 + X 0 ^ 3) ∈ p.asIdeal := by
+    rw [map_add, map_one, map_pow]
+    exact (p.isPrime.mem_or_mem hp).resolve_right fun h =>
+      p.isPrime.ne_top (eq_top_of_isUnit_mem _ h hu)
+  rw [one_add_X_pow_three_eq hω, map_mul, map_mul] at h1
+  simp only [zOnePrime_le_iff]
+  rcases p.isPrime.mem_or_mem h1 with h | h
+  · rcases p.isPrime.mem_or_mem h with h | h
+    · exact ⟨0, h⟩
+    · exact ⟨1, h⟩
+  · exact ⟨2, h⟩
+
+variable {js : Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) ⟶ W}
+  {ψ : A →+* MvPolynomial (Fin 2) k} {j : Spec (CommRingCat.of (ChartTwo k)) ⟶ W}
+  {ψ' : A →+* ChartTwo k}
+
+/-- On the chart `z_1`, the point `(1 + ω^i Y)` is `η_{F_i}`. -/
+theorem IsZOneChart.apply_zOnePrime (hw : IsBlowup w D) (hP : IsCubicPresentation k x y z)
+    (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) (h' : IsZOneChart w x y z j ψ')
+    (h : IsSChart w x y z js ψ) (i : Fin 3) : j (zOnePrime hω i) = js (primeF hω i) := by
+  have := h.isOpenImmersion
+  obtain ⟨p', hp', hmem⟩ := exists_apply_eq_of_comp_eq hw h.comp_eq h'.comp_eq (X 1)
+    (chartTwoHom k) (h'.comp_chartTwoHom hP h) (primeF hω i) (X_one_notMem_primeF hω i)
+  refine apply_eq_primeF_of_le h.comp_eq h.map_x hω h3 h'.comp_eq hp' ?_ ?_
+  · rw [zOnePrime_le_iff]
+    refine hmem _ ?_
+    rw [chartTwoHom_algebraMap, chartTwoEval_linY]
+    exact mem_map_of_mem _ (mem_span_singleton_self _)
+  · have e : ψ' x = u₂ (sX k) := by
+      rw [h'.map_x]
+      simp only [sX, map_neg, map_mul, map_add, map_one, map_pow]
+    change ψ' x ∈ Ideal.map u₂ (primeF hω i).asIdeal
+    rw [e]
+    exact mem_map_of_mem _ (sX_mem_primeF hω i)
+
+/-- On the chart `z_1`, a point is `η_{F_i}` exactly when it is `(1 + ω^i Y)`. -/
+theorem IsZOneChart.apply_eq_primeF_iff (hw : IsBlowup w D) (hP : IsCubicPresentation k x y z)
+    (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) (h' : IsZOneChart w x y z j ψ')
+    (h : IsSChart w x y z js ψ) (i : Fin 3) {p : PrimeSpectrum (ChartTwo k)} :
+    j p = js (primeF hω i) ↔ p = zOnePrime hω i := by
+  have := h'.isOpenImmersion
+  rw [← h'.apply_zOnePrime hw hP hω h3 h i]
+  exact j.isOpenEmbedding.injective.eq_iff
+
+/-- A point of the chart `z_1` lying over a prime that contains `x` is a specialization of some
+`η_{F_i}`. -/
+theorem IsZOneChart.exists_specializes (hw : IsBlowup w D) (hP : IsCubicPresentation k x y z)
+    (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) (h' : IsZOneChart w x y z j ψ')
+    (h : IsSChart w x y z js ψ) {p : PrimeSpectrum (ChartTwo k)} (hp : ψ' x ∈ p.asIdeal) :
+    ∃ i, js (primeF hω i) ⤳ j p := by
+  rw [h'.map_x] at hp
+  obtain ⟨i, hi⟩ := exists_zOnePrime_le hω hp
+  exact ⟨i, h'.apply_zOnePrime hw hP hω h3 h i ▸ apply_specializes_apply j hi⟩
+
+end ZOneChart
+
+/-! ### The support of `𝔪 O_W` and the intersections of the components -/
+
+section Support
+
+open Scheme.IdealSheafData in
+/-- A point `P` of `W` lies in the support of `J O_W` exactly when `J` lies in the prime `f(P)`. -/
+theorem mem_support_comap_specIdealSheaf {R : Type u} [CommRing R] {W : Scheme.{u}}
+    (f : W ⟶ Spec (CommRingCat.of R)) (J : Ideal R) (P : W) :
+    P ∈ ((specIdealSheaf J).comap f).support ↔ J ≤ PrimeSpectrum.asIdeal (f P) := by
+  rw [support_comap]
+  change f P ∈ ((specIdealSheaf J).support : Set (Spec (CommRingCat.of R))) ↔ _
+  rw [specIdealSheaf, coe_support_ofIdealTop]
+  simp only [Ideal.map, Scheme.zeroLocus_span]
+  rw [Spec_zeroLocus_eq_zeroLocus (R := CommRingCat.of R) (J : Set R)]
+  exact PrimeSpectrum.mem_zeroLocus _ _
+
+theorem maxIdeal_le_iff {R : Type*} [CommRing R] {x y z : R} {I : Ideal R} :
+    maxIdeal x y z ≤ I ↔ x ∈ I ∧ y ∈ I ∧ z ∈ I := by
+  rw [maxIdeal, span_le, Set.insert_subset_iff, Set.insert_subset_iff, Set.singleton_subset_iff]
+  rfl
+
+variable {k : Type u} [Field k] {ω : k}
+
+/-- A prime of `k[Y, R]` that contains `s = -(1 + Y^3) R^2` contains `(R)` or some
+`(1 + ω^i Y)`. -/
+theorem primeE_le_or_exists_primeF_le (hω : ω ^ 2 + ω + 1 = 0)
+    {p : PrimeSpectrum (MvPolynomial (Fin 2) k)} (hp : sX k ∈ p.asIdeal) :
+    primeE k ≤ p ∨ ∃ i, primeF hω i ≤ p := by
+  rcases X_one_mem_or_exists_linY_mem hω hp with h | ⟨i, h⟩
+  · exact Or.inl (show span {X 1} ≤ p.asIdeal from (span_singleton_le_iff_mem _).2 h)
+  · exact Or.inr ⟨i, show span {linY ω i} ≤ p.asIdeal from (span_singleton_le_iff_mem _).2 h⟩
+
+variable (ω) in
+/-- The point `(Y + ω^{2i}, R)` of the chart `s`, where `Ẽ` meets `F_i`. -/
+noncomputable def meetPrime (i : Fin 3) : PrimeSpectrum (MvPolynomial (Fin 2) k) :=
+  ⟨RingHom.ker (eval ![-ω ^ (2 * (i : ℕ)), 0]), RingHom.ker_isPrime _⟩
+
+theorem primeE_le_meetPrime (i : Fin 3) : primeE k ≤ meetPrime ω i := by
+  change span {X 1} ≤ RingHom.ker _
+  rw [span_singleton_le_iff_mem, RingHom.mem_ker, eval_X]
+  rfl
+
+theorem primeF_le_meetPrime (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) : primeF hω i ≤ meetPrime ω i := by
+  change span {linY ω i} ≤ RingHom.ker _
+  have e := eval_linY_root hω i
+  rw [eval_linY] at e
+  rw [span_singleton_le_iff_mem, RingHom.mem_ker, eval_linY]
+  exact e
+
+/-- If an open chart `j` sends `p₁` and `p₂` to `η₁` and `η₂`, and no prime contains both `p₁`
+and `p₂`, then no point of the chart is a common specialization of `η₁` and `η₂`. -/
+theorem not_specializes_and_specializes {R : Type u} [CommRing R] {W : Scheme.{u}}
+    (j : Spec (CommRingCat.of R) ⟶ W) [IsOpenImmersion j] {η₁ η₂ : W} {p₁ p₂ : PrimeSpectrum R}
+    (h₁ : j p₁ = η₁) (h₂ : j p₂ = η₂) (h : ∀ q : PrimeSpectrum R, p₁ ≤ q → p₂ ≤ q → False)
+    (q : PrimeSpectrum R) (hq₁ : η₁ ⤳ j q) (hq₂ : η₂ ⤳ j q) : False := by
+  rw [← h₁, apply_specializes_apply_iff] at hq₁
+  rw [← h₂, apply_specializes_apply_iff] at hq₂
+  exact h q hq₁ hq₂
+
+variable {A : Type u} [CommRing A] [Algebra k A] [IsNoetherianRing A] {x y z : A}
+  {W : Scheme.{u}} {w : W ⟶ Spec (CommRingCat.of A)}
+
+omit [IsNoetherianRing A] in
+theorem IsSChart.maxIdeal_le {js : Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) ⟶ W}
+    {ψ : A →+* MvPolynomial (Fin 2) k} (h : IsSChart w x y z js ψ)
+    {p : PrimeSpectrum (MvPolynomial (Fin 2) k)} (hp : sX k ∈ p.asIdeal) :
+    maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w (js p)) := by
+  rw [apply_of_comp_eq h.comp_eq, maxIdeal_le_iff]
+  simp only [PrimeSpectrum.comap_asIdeal, mem_comap, h.map_x, h.map_y, h.map_z]
+  exact ⟨hp, mul_mem_right _ _ hp, mul_mem_right _ _ hp⟩
+
+omit [IsNoetherianRing A] in
+theorem mem_of_comp_eq {C : Type u} [CommRing C] {j : Spec (CommRingCat.of C) ⟶ W}
+    {ψ : A →+* C} (hj : j ≫ w = Spec.map (CommRingCat.ofHom ψ)) {p : PrimeSpectrum C} {a : A}
+    (h : a ∈ PrimeSpectrum.asIdeal (w (j p))) : ψ a ∈ p.asIdeal := by
+  rwa [apply_of_comp_eq hj, PrimeSpectrum.comap_asIdeal, mem_comap] at h
+
+omit [IsNoetherianRing A] in
+theorem maxIdeal_le_of_specializes {P Q : W} (h : P ⤳ Q)
+    (hP' : maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w P)) :
+    maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w Q) :=
+  hP'.trans ((PrimeSpectrum.le_iff_specializes _ _).2 (h.map w.continuous))
+
+variable (hP : IsCubicPresentation k x y z) (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0)
+  (hw : IsBlowup w (specIdealSheaf (maxIdeal x y z * idealJ x y z)))
+include hP hf hw
+
+theorem maxIdeal_le_etaE : maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w (etaE hP hf hw)) := by
+  obtain ⟨ψ₀, h₀⟩ := exists_isSChart_sChart hP hf hw
+  exact h₀.maxIdeal_le sX_mem_primeE
+
+theorem maxIdeal_le_etaF (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) :
+    maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w (etaF hP hf hw hω i)) := by
+  obtain ⟨ψ₀, h₀⟩ := exists_isSChart_sChart hP hf hw
+  exact h₀.maxIdeal_le (sX_mem_primeF hω i)
+
+/-- A point of `W` whose image lies on the closed point `𝔪` is a specialization of `η_Ẽ` or of
+some `η_{F_i}`. -/
+theorem specializes_of_maxIdeal_le (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {P : W}
+    (hm : maxIdeal x y z ≤ PrimeSpectrum.asIdeal (w P)) :
+    etaE hP hf hw ⤳ P ∨ ∃ i, etaF hP hf hw hω i ⤳ P := by
+  obtain ⟨hx, hy, hz⟩ := maxIdeal_le_iff.1 hm
+  obtain ⟨ψ₀, h₀⟩ := exists_isSChart_sChart hP hf hw
+  obtain ⟨js₁, ψ₁, h₁⟩ := exists_isSChart_swap hP hf hw
+  have hω' := omega_sq hω
+  rcases exists_isOpenChartAt_of_isBlowup_mul_idealJ hP hf hw P with
+    ⟨a, b, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩ |
+      ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩ | ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩⟩ |
+    ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, -, hu, -, -⟩
+  · have h : IsXChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hx := mem_of_comp_eq hjw hx
+    exact Or.inr (h.exists_specializes hw hP hω h3 h₀ hx)
+  · have h : IsZOneChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hx := mem_of_comp_eq hjw hx
+    exact Or.inr (h.exists_specializes hw hP hω h3 h₀ hx)
+  · have h : IsSChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hx := mem_of_comp_eq hjw hx
+    rw [ha] at hx
+    rcases primeE_le_or_exists_primeF_le hω hx with hle | ⟨i, hle⟩
+    · exact Or.inl (h.apply_primeE_eq hP hf hw hω ▸ apply_specializes_apply j hle)
+    · exact Or.inr ⟨i, h.apply_primeF_eq hP hf hw hω h3 i ▸ apply_specializes_apply j hle⟩
+  · have h : IsXChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hy := mem_of_comp_eq hjw hy
+    obtain ⟨i, hi⟩ := h.exists_specializes hw hP.swap hω' h3 h₁ hy
+    exact Or.inr ⟨i, h₁.swap_apply_primeF_eq hP hf hw hω h3 i ▸ hi⟩
+  · have h : IsZOneChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hy := mem_of_comp_eq hjw hy
+    obtain ⟨i, hi⟩ := h.exists_specializes hw hP.swap hω' h3 h₁ hy
+    exact Or.inr ⟨i, h₁.swap_apply_primeF_eq hP hf hw hω h3 i ▸ hi⟩
+  · have h : IsSChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    replace hy := mem_of_comp_eq hjw hy
+    rw [ha] at hy
+    rcases primeE_le_or_exists_primeF_le hω' hy with hle | ⟨i, hle⟩
+    · exact Or.inl (h.swap_apply_primeE_eq hP hf hw hω ▸ apply_specializes_apply j hle)
+    · exact Or.inr ⟨i, h.swap_apply_primeF_eq hP hf hw hω h3 i ▸ apply_specializes_apply j hle⟩
+  · replace hz := mem_of_comp_eq hjw hz
+    exact (q.isPrime.ne_top (eq_top_of_isUnit_mem _ hz hu)).elim
+
+/-- **The support of `𝔪 O_W`** is the union of the closures `Ẽ` of `η_Ẽ` and `F_i` of
+`η_{F_i}`. -/
+theorem support_comap_maxIdeal (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) :
+    (((specIdealSheaf (maxIdeal x y z)).comap w).support : Set W) =
+      closure {etaE hP hf hw} ∪ ⋃ i, closure {etaF hP hf hw hω i} := by
+  ext P
+  simp only [SetLike.mem_coe, mem_support_comap_specIdealSheaf, Set.mem_union, Set.mem_iUnion,
+    ← specializes_iff_mem_closure]
+  refine ⟨specializes_of_maxIdeal_le hP hf hw hω h3, ?_⟩
+  rintro (h | ⟨i, h⟩)
+  · exact maxIdeal_le_of_specializes h (maxIdeal_le_etaE hP hf hw)
+  · exact maxIdeal_le_of_specializes h (maxIdeal_le_etaF hP hf hw hω i)
+
+/-- **`Ẽ` meets each `F_i`**, at the point `(Y + ω^{2i}, R)` of the chart `s`. -/
+theorem closure_etaE_inter_closure_etaF_nonempty (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) :
+    (closure {etaE hP hf hw} ∩ closure {etaF hP hf hw hω i}).Nonempty :=
+  ⟨sChart hP hf hw (meetPrime ω i),
+    specializes_iff_mem_closure.1 (apply_specializes_apply _ (primeE_le_meetPrime i)),
+    specializes_iff_mem_closure.1 (apply_specializes_apply _ (primeF_le_meetPrime hω i))⟩
+
+/-- **The curves `F_i` and `F_j` are disjoint** for `i ≠ j`. -/
+theorem closure_etaF_inter_closure_etaF (hω : ω ^ 2 + ω + 1 = 0) (h3 : (3 : k) ≠ 0) {i i' : Fin 3}
+    (hii' : i ≠ i') : closure {etaF hP hf hw hω i} ∩ closure {etaF hP hf hw hω i'} = ∅ := by
+  refine Set.eq_empty_of_forall_notMem fun P ⟨hPi, hPi'⟩ => ?_
+  rw [← specializes_iff_mem_closure] at hPi hPi'
+  have hm := maxIdeal_le_of_specializes hPi (maxIdeal_le_etaF hP hf hw hω i)
+  obtain ⟨-, -, hz⟩ := maxIdeal_le_iff.1 hm
+  obtain ⟨ψ₀, h₀⟩ := exists_isSChart_sChart hP hf hw
+  obtain ⟨js₁, ψ₁, h₁⟩ := exists_isSChart_swap hP hf hw
+  have hω' := omega_sq hω
+  rcases exists_isOpenChartAt_of_isBlowup_mul_idealJ hP hf hw P with
+    ⟨a, b, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩, ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩ |
+      ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩ | ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, hk, ha, hb, hc⟩⟩ |
+    ⟨ψ, ⟨j, hj, ⟨q, rfl⟩, hjw⟩, -, hu, -, -⟩
+  · have h : IsXChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j (h.apply_xPrime_eq hP hf hw hω h3 i)
+      (h.apply_xPrime_eq hP hf hw hω h3 i') (not_xPrime_le_and_le hω h3 hii') q hPi hPi'
+  · have h : IsZOneChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j (h.apply_zOnePrime hw hP hω h3 h₀ i)
+      (h.apply_zOnePrime hw hP hω h3 h₀ i') (not_zOnePrime_le_and_le hω h3 hii') q hPi hPi'
+  · have h : IsSChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j (h.apply_primeF_eq hP hf hw hω h3 i)
+      (h.apply_primeF_eq hP hf hw hω h3 i') (not_primeF_le_and_le hω h3 hii') q hPi hPi'
+  · have h : IsXChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j
+      ((h.apply_xPrime hw hP.swap hω' h3 h₁ i).trans (h₁.swap_apply_primeF_eq hP hf hw hω h3 i))
+      ((h.apply_xPrime hw hP.swap hω' h3 h₁ i').trans (h₁.swap_apply_primeF_eq hP hf hw hω h3 i'))
+      (not_xPrime_le_and_le hω' h3 hii') q hPi hPi'
+  · have h : IsZOneChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j
+      ((h.apply_zOnePrime hw hP.swap hω' h3 h₁ i).trans
+        (h₁.swap_apply_primeF_eq hP hf hw hω h3 i))
+      ((h.apply_zOnePrime hw hP.swap hω' h3 h₁ i').trans
+        (h₁.swap_apply_primeF_eq hP hf hw hω h3 i'))
+      (not_zOnePrime_le_and_le hω' h3 hii') q hPi hPi'
+  · have h : IsSChart w _ _ z j ψ := ⟨hj, hjw, hk, ha, hb, hc⟩
+    exact not_specializes_and_specializes j (h.swap_apply_primeF_eq hP hf hw hω h3 i)
+      (h.swap_apply_primeF_eq hP hf hw hω h3 i') (not_primeF_le_and_le hω' h3 hii') q hPi hPi'
+  · replace hz := mem_of_comp_eq hjw hz
+    exact q.isPrime.ne_top (eq_top_of_isUnit_mem _ hz hu)
+
+end Support
 
 end Singularity.DFourOneIdeal
