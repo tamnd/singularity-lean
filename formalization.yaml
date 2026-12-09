@@ -84773,3 +84773,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: for every closed point q of G_m, of any degree, the branch B_q is nonempty.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a Nagata ring C and a domain R that is a finite C-algebra, the integral closure of C in the fraction field of R is a finite C-module.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a Nagata ring C, a reduced finite C-algebra E and a localization F of E at nonzerodivisors, the integral closure of C in F is a finite C-module.'
+    - name: Singularity.Algebra.exists_finite_subalgebra_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a finite extension L of the fraction field of a domain A is the localization at the nonzero elements of A of a subalgebra that is a finite A-module.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_of_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): if A is a domain, C a faithfully flat A-algebra that is a Nagata ring and L a finite extension of the fraction field of A with C tensor L reduced, then the integral closure of A in L is a finite A-module. Applied with C the completion of a local ring of a quasi-excellent ring.'
