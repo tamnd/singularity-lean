@@ -386,6 +386,7 @@ import Singularity.AllFields.SeparableDescent
 import Singularity.Valuation.ProperModelLimit
 import Singularity.Valuation.ProperModelOfScheme
 import Singularity.Valuation.SchemeModelLimit
+import Singularity.Valuation.SchemeModelDirected
 
 /-!
 # The main line
