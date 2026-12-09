@@ -20,9 +20,9 @@ This file proves Theorem 3.3.4(c) of Volume 10 of the handbook for fields with f
 
 Let `B` be a finite `p`-basis of `k`. By part (a) the `db`, `b ∈ B`, are a basis of `Ω_k`, so the `1 ⊗ db` are a basis of `K ⊗_k Ω_k`. By Mac Lane's criterion (Theorem 3.2.7) the image of `B` in `K` is `p`-independent and extends to a `p`-basis `B'` of `K` (`Singularity.exists_isPBasis_superset_image`), and by part (a) for `K` the `db`, `b ∈ B'`, are a basis of `Ω_K`. The map sends `1 ⊗ db` to `db`, so it sends a basis to a linearly independent family and is injective. Conversely, if the map is injective, the `db`, `b ∈ B`, are linearly independent in `Ω_K`, so by part (b) the image of `B` is `p`-independent and Mac Lane's criterion gives separability. The last assertion is the exact sequence `K ⊗_k Ω_k → Ω_K → Ω_{K/k} → 0` (`KaehlerDifferential.exact_mapBaseChange_map`).
 
-## What is not here
+## Related files
 
-Infinite `p`-bases.
+The equivalence for any extension of fields of characteristic `p`, with a `p`-basis of `k` of any cardinality and no F-finite hypothesis on `K`, is `Singularity.isTranscendentalSeparable_iff_injective_mapBaseChange` in `Singularity.Monomialization.PBasis.DifferentialsInfinite`.
 -/
 
 open Module Singularity.Algebra
