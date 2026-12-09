@@ -9908,6 +9908,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: for q >= 1, Sigma_I subdivides the fan of faces of sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Helper for Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: the real vector of n v is n times the real vector of v.'
+    - name: Singularity.Toric.toReal_add_nsmul_dotProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Helper for Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: (m + n b)(u) = m(u) + n b(u).'
+    - name: Singularity.Toric.mem_monoid_of_isNewtonPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Helper for Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: a lattice point of the Newton polyhedron of exponents in S_sigma lies in S_sigma.'
+    - name: Singularity.Toric.mem_monoid_normalCone_of_isNewtonPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: if m + n a_j lies in n P, then m lies in S_tau_j.'
+    - name: Singularity.Toric.exists_isNewtonPoint_of_mem_monoid_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: for m in S_tau_j there is n with m + n a_j in n P, through Farkas'' lemma in place of the duality tau_j^dual = sigma^dual + R_{>=0}(a_i - a_j).'
+    - name: Singularity.Toric.mem_monoid_normalCone_iff_exists_isNewtonPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2, on exponents: S_tau_j is the union over n of the lattice points of n (P - a_j).'
+    - name: Singularity.Toric.single_mem_integralClosurePow_of_isNewtonPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 1 for I^n: for a lattice point x of n P, chi^x is integral over I^n.'
+    - name: Singularity.Toric.mem_monoid_normalCone_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: C_j'' = A[S_tau_j] on monomials, m lies in S_tau_j exactly when chi^(m + n a_j) is integral over I^n for some n. That C_j'' is the normalization of the chart (Proposition 6.2.9(1)) and Step 3 are not formalized.'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved
