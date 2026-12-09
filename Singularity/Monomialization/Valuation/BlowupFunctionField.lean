@@ -24,7 +24,7 @@ Let `A ⊆ K` have fraction field `K`. Every chart `A[g_1/g_i, ..., g_m/g_i]` ha
 
 ## What is not proved
 
-We do not glue the spectra of the charts of a Zariski-Samuel model into a scheme here (this is done outside the main line in `Singularity/Valuation/ProperModelScheme.lean`). The centre of `V` on the blowup, as a point in the sense of `Singularity.Scheme.IsCenter`, is in `Valuation/BlowupCenter.lean`.
+We do not glue the spectra of the charts of a Zariski-Samuel model into a scheme here (this is done in `Singularity/Valuation/ProperModelScheme.lean`). The centre of `V` on the blowup, as a point in the sense of `Singularity.Scheme.IsCenter`, is in `Valuation/BlowupCenter.lean`.
 -/
 
 open CategoryTheory AlgebraicGeometry Singularity.Algebra
