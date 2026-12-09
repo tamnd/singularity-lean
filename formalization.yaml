@@ -8894,7 +8894,7 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 need X_Sigma for a general fan, which the library builds only for regular fans. These are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 are statements on the toric variety X_Sigma of a fan (Singularity.Fan.toricVariety). These are not formalized.'
     - name: Singularity.Toric.mul_mem_supported
       kind: theorem
       status: proved
