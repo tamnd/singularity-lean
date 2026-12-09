@@ -75661,6 +75661,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2, the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U. Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_coeff_ne_zero_of_coeffRingHom_ofPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: the exponents of iota(phi(t)), for a power series phi and a field embedding iota, are natural numbers n with phi_n nonzero.'
+    - name: Singularity.Monomialization.trdeg_kuhlmannBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: for Omega algebraically closed, E_0 = k(u, w) has transcendence degree 2 over k.'
+    - name: Singularity.Monomialization.exists_chi_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: for k perfect of characteristic p and Omega algebraically closed, there is chi in u^2 F_p[[u]] inside H, so nu(chi) at least 2, transcendental over E_0; of two series f_1, f_2 with u, f_1, f_2 algebraically independent over F_p, hence over k by Remark 14.1.7, one is transcendental over E_0 since E_0 has transcendence degree 2.'
+    - name: Singularity.Monomialization.chiDefect
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: a series chi in u^2 F_p[[u]] inside H transcendental over E_0, chosen once.'
+    - name: Singularity.Monomialization.chiDefect_mem_kuhlmannH
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: chiDefect lies in H.'
+    - name: Singularity.Monomialization.two_le_order_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: nu(chiDefect) is at least 2.'
+    - name: Singularity.Monomialization.transcendental_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the series chi: chiDefect is transcendental over E_0.'
+    - name: Singularity.Monomialization.isState_exchange_kuhlmannS_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8 with no hypothesis on chi: for Omega algebraically closed, the series s of Example 16.1.5, chi = chiDefect and U = u(s + chi), (l prime, u) is a state for l prime = k(w, U).'
+    - name: Singularity.Monomialization.fst_measure_kuhlmannS_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13 with no hypothesis on chi: for p = 2, Omega algebraically closed, the series s of Example 16.1.5, chi = chiDefect and U = u(s + chi), the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U.'
     - name: Singularity.Monomialization.exists_finset_linearIndependent_restrict
       kind: theorem
       status: proved
