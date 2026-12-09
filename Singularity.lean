@@ -1360,6 +1360,7 @@ import Singularity.Valuation.T8HasseMaximalContact
 import Singularity.Valuation.T8KernelOneDegenerateFace
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.T8LUReg
+import Singularity.Valuation.KnafKuhlmannCharP
 import Singularity.Valuation.T8Uniformity
 import Singularity.Valuation.T8NagataDeligne
 import Singularity.Valuation.T8NagataSeparated
