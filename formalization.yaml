@@ -23886,7 +23886,7 @@ status:
     - name: Singularity.DFourOneIdeal.forall_not_lt_of_divisorE
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, the divisorial point of E_red lies in C: with |z_1| = e^{-1/2}, |y_1| = 1 and 1 + y_1^3 a unit, the seminorm is a point of the link and lies in no U_j. The valuation ord_{E_red} is not constructed.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, the divisorial point of E_red lies in C: with |z_1| = e^{-1/2}, |y_1| = 1 and 1 + y_1^3 a unit, the seminorm is a point of the link and lies in no U_j. The valuation ord_{E_red} is constructed in Singularity.DFourOneIdeal.seminormE.'
     - name: Singularity.DFourOneIdeal.eq_neg_mul_of_blowup
       kind: theorem
       status: proved
@@ -23910,7 +23910,207 @@ status:
     - name: Singularity.DFourOneIdeal.lt_of_divisorF
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point of F_j lies in U_j: with |u| = e^{-1} and |z''''| = 1, the seminorm is a point of the link and |y + w^j x| = e^{-2} < e^{-1}. The valuation ord_{F_j} is not constructed.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point of F_j lies in U_j: with |u| = e^{-1} and |z''''| = 1, the seminorm is a point of the link and |y + w^j x| = e^{-2} < e^{-1}. The valuation ord_{F_j} is constructed in Singularity.DFourOneIdeal.seminormF.'
+    - name: Singularity.DFourOneIdeal.ordSeminorm_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): in K[[t]], the uniformizer t has exp(-ord_t/c) = exp(-1/c).'
+    - name: Singularity.DFourOneIdeal.ordSeminorm_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): in K[[t]], a nonzero constant is a unit, so exp(-ord_t/c) of it is 1.'
+    - name: Singularity.DFourOneIdeal.eq_zero_of_divisorE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, with i (1 + s^3) = 1 and 2 = 0, x = i t^2, y = x s and z = x t satisfy z^2 + x^3 + y^3 = 0.'
+    - name: Singularity.DFourOneIdeal.eq_zero_of_divisorF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, with e'' the inverse of (u + a + a w)(u + a + a w^2), a^3 = 1 and 2 = 0, x = -u t^2 e'', y = x (u + a) and z = x u t satisfy z^2 + x^3 + y^3 = 0.'
+    - name: Singularity.DFourOneIdeal.coordRing
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate ring A = k[x, y, z]/(z^2 + x^3 + y^3).'
+    - name: Singularity.DFourOneIdeal.xA
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate x of A.'
+    - name: Singularity.DFourOneIdeal.yA
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate y of A.'
+    - name: Singularity.DFourOneIdeal.zA
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate z of A.'
+    - name: Singularity.DFourOneIdeal.liftCoord
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the ring map out of A given by images of x, y and z that satisfy the equation.'
+    - name: Singularity.DFourOneIdeal.liftCoord_xA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord sends x to the given image.'
+    - name: Singularity.DFourOneIdeal.liftCoord_yA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord sends y to the given image.'
+    - name: Singularity.DFourOneIdeal.liftCoord_zA
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord sends z to the given image.'
+    - name: Singularity.DFourOneIdeal.liftCoord_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord extends the given map on k.'
+    - name: Singularity.DFourOneIdeal.liftCoord_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord sends y + w^j x to the corresponding image.'
+    - name: Singularity.DFourOneIdeal.constSeries
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the constants k -> k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.varS
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the variable s of k(s).'
+    - name: Singularity.DFourOneIdeal.varS_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): s is not 0 in k(s).'
+    - name: Singularity.DFourOneIdeal.one_add_varS_pow_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): 1 + s^3 is not 0 in k(s).'
+    - name: Singularity.DFourOneIdeal.two_eq_zero_series
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): 2 = 0 in k(s)[[t]] in characteristic 2.'
+    - name: Singularity.DFourOneIdeal.constSeries_omega
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): w^2 + w + 1 = 0 in k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.constantCoeff_constSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the constant coefficient of a constant of k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.invE
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): 1/(1 + s^3) as a constant of k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.one_add_pow_mul_invE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (1 + s^3) times 1/(1 + s^3) is 1.'
+    - name: Singularity.DFourOneIdeal.ordSeminorm_invE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): 1/(1 + s^3) is a unit of k(s)[[t]], with value 1.'
+    - name: Singularity.DFourOneIdeal.ordSeminorm_X_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, |z_1|_E = |t| = e^{-1/2}.'
+    - name: Singularity.DFourOneIdeal.ringHomE
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, the ring map A -> k(s)[[t]] of the generic point of E_red, x to t^2/(1 + s^3), y to x s and z to x t, from y_1 = s and z_1 = t.'
+    - name: Singularity.DFourOneIdeal.seminormE
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Steps 2 and 3, the divisorial point |.|_E = exp(-ord_{E_red}/2) of E_red, the seminorm exp(-ord_t/2) pulled back along ringHomE.'
+    - name: Singularity.DFourOneIdeal.seminormE_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): |.|_E is bounded by 1.'
+    - name: Singularity.DFourOneIdeal.seminormE_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, ord_{E_red}(x) = 2: |x|_E = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.seminormE_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, ord_{E_red}(y) = 2: |y|_E = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.seminormE_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, ord_{E_red}(z) = 3: |z|_E = e^{-3/2}.'
+    - name: Singularity.DFourOneIdeal.seminormE_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, |.|_E is a point of the link, max(|x|, |y|, |z|) = e^{-1}, and lies in C: |y + w^j x|_E = e^{-1} for every j.'
+    - name: Singularity.DFourOneIdeal.epsF
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, eps_j = (y_1 + w^{j+1})(y_1 + w^{j+2}) with y_1 = t + w^j in k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.constantCoeff_epsF_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, eps_j has a nonzero constant term.'
+    - name: Singularity.DFourOneIdeal.epsF_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, eps_j is a unit of k(s)[[t]].'
+    - name: Singularity.DFourOneIdeal.pow_three_constSeries_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (w^j)^3 = 1.'
+    - name: Singularity.DFourOneIdeal.xF
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the image -t s^2 eps_j^{-1} of x along F_j.'
+    - name: Singularity.DFourOneIdeal.ordSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, |u|_{F_j} = |t| = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.xF_mul_epsF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, x eps_j = u x'''' with u = t and x'''' = -s^2.'
+    - name: Singularity.DFourOneIdeal.eq_add_add_of_divisorF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): t = t + a + a in characteristic 2.'
+    - name: Singularity.DFourOneIdeal.eq_zero_xF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the images of x, y and z along F_j satisfy the equation of X.'
+    - name: Singularity.DFourOneIdeal.ringHomF
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the ring map A -> k(s)[[t]] of the generic point of F_j, x to -t s^2 eps_j^{-1}, y to x (t + w^j) and z to x t s, from u = t and z'''' = s.'
+    - name: Singularity.DFourOneIdeal.seminormF
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point |.|_{F_j} = exp(-ord_{F_j}) of F_j, the seminorm exp(-ord_t) pulled back along ringHomF.'
+    - name: Singularity.DFourOneIdeal.seminormF_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): |.|_{F_j} is bounded by 1.'
+    - name: Singularity.DFourOneIdeal.eq_add_pow_of_divisorF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, u = y_1 + w^j with u = t and y_1 = t + w^j in characteristic 2.'
+    - name: Singularity.DFourOneIdeal.seminormF_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, ord_{F_j}(x) = 1: |x|_{F_j} = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.seminormF_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, ord_{F_j}(y) = 1: |y|_{F_j} = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.seminormF_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, ord_{F_j}(z) = 2: |z|_{F_j} = e^{-2}.'
+    - name: Singularity.DFourOneIdeal.seminormF_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, ord_{F_j}(y + w^j x) = 2: |y + w^j x|_{F_j} = e^{-2}.'
+    - name: Singularity.DFourOneIdeal.seminormF_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, |.|_{F_j} is a point of the link, max(|x|, |y|, |z|) = e^{-1}, and lies in U_j: |y + w^j x|_{F_j} = e^{-2} < e^{-1}.'
     - name: Singularity.DFourOneIdeal.map_maxIdeal
       kind: theorem
       status: proved

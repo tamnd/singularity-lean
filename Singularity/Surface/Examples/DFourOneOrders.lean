@@ -22,9 +22,9 @@ This file states the orders through a multiplicative seminorm `v` bounded by `1`
 * `Singularity.DFourOneIdeal.seminorm_x_of_blowup`, `seminorm_y_of_blowup`, `seminorm_z_of_blowup` and `seminorm_linear_of_blowup`: Step 6, `|x| = |y| = |u|`, `|z| = |u|^2` and `|y + ω^j x| = |u|^2`.
 * `Singularity.DFourOneIdeal.lt_of_divisorF`: Step 6, the divisorial point of `F_j` lies in `U_j`.
 
-## What is not proved
+## Where the valuations are
 
-The valuations `ord_{E_red}` and `ord_{F_j}` are not constructed: the statements take a seminorm with the values of the uniformizer and of the units as hypotheses.
+The statements here take a seminorm with the values of the uniformizer and of the units as hypotheses. The valuations `ord_{E_red}` and `ord_{F_j}` themselves are constructed in `Singularity.Surface.Examples.DFourOneDivisorial` (`Singularity.DFourOneIdeal.seminormE` and `Singularity.DFourOneIdeal.seminormF`), where these hypotheses are proved.
 -/
 
 namespace Singularity.DFourOneIdeal
