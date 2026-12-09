@@ -9,6 +9,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.129 - 2026-12-10
+
+Proposition 6.3.7(4), Goward's theorem, is proved: a monomial ideal along an snc divisor becomes invertible after finitely many blowups of strata. Also the reduced exceptional curve of the D4 example is a regular projective line, and the cusp point side of Example 7.6.7(2).
+
+### Added
+- Proposition 6.3.7(4), Goward's theorem (IsSncDivisor.exists_isStratumBlowupSeq_isInvertibleInverseImage, IsSncPair.exists_isStratumBlowupSeq_isInvertibleInverseImage, #2846).
+- Proposition 2.5.2: the reduced exceptional curve E of the D4 example is isomorphic to the projective line and is regular (#2844).
+- Example 7.6.7(2), the cusp point side: the cusp seminorm and its comparison with a Gauss seminorm (#2845).
+
 ## 0.11.128 - 2026-12-10
 
 Theorem 4.3.3 is proved over any field of characteristic p, in every rank, when the residue field is separably generated. Also more of Phase B of Theorem 6.2.4, a closed immersion criterion for the projective line, and the tubes of the closed points in Example 7.6.7(1).
