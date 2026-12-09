@@ -71644,6 +71644,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.4 of the handbook: the dependent row of Figure 16.1.1, psi is irreducible over l^h and no root of psi is reached by an element of degree less than p, given that s has degree p over l^h (Example 16.1.5, step 3).'
+    - name: Singularity.Monomialization.kuhlmannBeta
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the exponents beta_0 = -1/p, beta_(j+1) = (1 + beta_j)/p.'
+    - name: Singularity.Monomialization.kuhlmannBeta_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_0 = -1/p.'
+    - name: Singularity.Monomialization.kuhlmannBeta_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_(j+1) = (1 + beta_j)/p.'
+    - name: Singularity.Monomialization.div_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: Z[1/p] is closed under division by p.'
+    - name: Singularity.Monomialization.kuhlmannBeta_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_j lies in Z[1/p].'
+    - name: Singularity.Monomialization.kuhlmannBeta_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_j < 1/(p - 1).'
+    - name: Singularity.Monomialization.kuhlmannBeta_strictMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the beta_j increase strictly.'
+    - name: Singularity.Monomialization.kuhlmannBeta_zero_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_j >= -1/p.'
+    - name: Singularity.Monomialization.kuhlmannBeta_one_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_1 > 0.'
+    - name: Singularity.Monomialization.kuhlmannS
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the series s = sum of u^(beta_j).'
+    - name: Singularity.Monomialization.coeff_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the coefficients of s.'
+    - name: Singularity.Monomialization.support_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the support of s is the set of the beta_j.'
+    - name: Singularity.Monomialization.order_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: nu(s) = -1/p.'
+    - name: Singularity.Monomialization.kuhlmannS_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: s^p = u^(-1) + us.'
+    - name: Singularity.Monomialization.kuhlmannS_mem_kuhlmannH
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: s lies in H.'
+    - name: Singularity.Monomialization.absVal_kuhlmannS_sub_kuhlmannEta_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: nu(s - eta) > 0.'
+    - name: Singularity.Monomialization.absVal_kuhlmannS_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: |s - c| = |eta - c| when |eta - c| > 1.'
+    - name: Singularity.Monomialization.one_lt_absVal_kuhlmannS_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: nu(s - c) < 0 for every c in E_0^h, given fact 4 of Example 16.1.2.'
+    - name: Singularity.Monomialization.distance_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: sup nu(s - E_0^h) = 0, given fact 4 of Example 16.1.2.'
+    - name: Singularity.Monomialization.natDegree_minpoly_sigma_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: us has degree p over E_0^h, by the Frobenius barycentre.'
+    - name: Singularity.Monomialization.natDegree_minpoly_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: s has degree p over E_0^h.'
+    - name: Singularity.Monomialization.minpoly_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: X^p - uX - u^(-1) is the minimal polynomial of s over E_0^h.'
+    - name: Singularity.Monomialization.natDegree_minpoly_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: the series s of step 1 has degree p over E_0^h.'
+    - name: Singularity.Monomialization.minpoly_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: X^p - uX - u^(-1) is the minimal polynomial over E_0^h of the series s of step 1.'
+    - name: Singularity.Monomialization.measure_defectExample_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: with Example 16.6.5, step 3: mu(l, U, psi) = (2p, p^2) for the series s of step 1.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
