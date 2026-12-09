@@ -33,7 +33,7 @@ For the converse the integer `U` gives the weight `v_U(f) = min {⟨m, U⟩ : m 
 Part 1 is proved in full.
 
 * Part 2: `Bl^ν_I U_σ ≅ X_{Σ_I}`. Step 1, that `Σ_I` is a fan subdividing `σ`, is `Singularity.Toric.isFan_normalFan` and `Singularity.Toric.subdivides_normalFan`, through the theorem of Weyl `Singularity.Toric.IsRationalPolyhedral.dual`. The toric variety `X_Σ` of any fan is `Singularity.Fan.toricVariety`. The isomorphism needs normality of `A[S_σ]` (Proposition 6.4.4(3)) and the charts of the normalized blowup (Proposition 6.2.9(1)).
-* Part 3: it rests on Zariski's theorem that products of integrally closed ideals in a two dimensional regular local ring are integrally closed [ZS2, Appendix 5], [HS, Theorem 14.4.4], and on part 2.
+* Part 3: the first claim, that every power of an integrally closed monomial ideal of `A[x, y]` is integrally closed, is `Singularity.Toric.integralClosurePow_monomialIdeal_eq_pow` in `Singularity.Scheme.ToricMonomialIdealPow`, proved directly for monomial ideals in place of Zariski's theorem [ZS2, Appendix 5], [HS, Theorem 14.4.4]. The second claim, `Bl_I A² = X_{Σ_I}`, rests on part 2.
 -/
 
 open scoped Matrix NNReal Pointwise

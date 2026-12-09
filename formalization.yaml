@@ -9647,7 +9647,27 @@ status:
     - name: Singularity.Toric.mem_integralClosure_monomialIdeal_iff
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the integral closure of I is the span of the chi^m with m in P, over a domain A. Part 2 needs X_Sigma for fans that are not regular, normality of A[S_sigma] and Proposition 6.2.9(1); part 3 needs Zariski''s product theorem [ZS2, Appendix 5] and part 2. These are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the integral closure of I is the span of the chi^m with m in P, over a domain A. Part 2 needs X_Sigma for fans that are not regular, normality of A[S_sigma] and Proposition 6.2.9(1); the first claim of part 3 is Singularity.Toric.integralClosurePow_monomialIdeal_eq_pow, and its second claim needs part 2. Part 2 is not formalized.'
+    - name: Singularity.Toric.integralClosurePow_monomialIdeal_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, first claim: if a monomial ideal I of A[x, y] is integrally closed, then every power I^n is integrally closed, over any domain A. Proved directly for monomial ideals, in place of Zariski''s product theorem [ZS2, Appendix 5]. The second claim, Bl_I A^2 = X_Sigma_I, needs part 2.'
+    - name: Singularity.Toric.isNewtonPoint_nsmul_of_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 1 for I^n: every exponent of an element integral over I^n lies in n P.'
+    - name: Singularity.Toric.exists_inWedge
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, step: in the plane a lattice point of n P lies in n W(a_i, a_k) for a pair of generators, where W(A, B) is cut out by x_0 >= A_0, x_1 >= B_1 and the line through A and B.'
+    - name: Singularity.Toric.inWedge_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, step: if x lies in (n + 1) W(A, B) with n >= 1, then x - A or x - B lies in n W(A, B).'
+    - name: Singularity.Toric.single_mem_pow_of_inWedge
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, step: if I is integrally closed, the monomials of the lattice points of n W(a_i, a_k) lie in I^n.'
     - name: Singularity.Toric.mem_cone_iff_exists_sum
       kind: theorem
       status: proved
