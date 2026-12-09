@@ -28,6 +28,7 @@ with `0⁻¹ = ∞` and `∞⁻¹ = 0`. By Lemma 18.3.5, conditions (F1) and (F3
 
 * `Singularity.HasseSchmidtMap.IsIsometricAt.mono`: the set of Definition 18.3.2 is closed downwards.
 * `Singularity.HasseSchmidtMap.radius_refl`: the identity has radius `∞`.
+* `Singularity.HasseSchmidtMap.radius_eq_of_ringEquiv`: an isomorphism that carries one absolute value and Hasse-Schmidt map to another preserves the radius.
 * `Singularity.HasseSchmidtMap.isIsometricAt_iff`: Lemma 18.3.3, for `Λ > 0` the condition of Definition 18.3.2 holds at `Λ` if and only if `σ(θ) ≤ Λ⁻¹`.
 * `Singularity.HasseSchmidtMap.radius_spec`: Lemma 18.3.3, `r(θ) = σ(θ)⁻¹`.
 * `Singularity.HasseSchmidtMap.radius_eq_top_iff`: Lemma 18.3.3, the radius is `∞` exactly when `θ_m = 0` for all `m ≥ 1`.
@@ -145,6 +146,16 @@ theorem radius_refl : (refl K).radius v = ⊤ :=
     split_ifs with hm
     · simp [hm]
     · simp
+
+/-- The radius does not change under an isomorphism: if a ring isomorphism `e : K → K'` carries the absolute value `v` to `v'` and the coefficients of `θ` to those of `θ'`, then `θ'` and `θ` have the same radius. -/
+theorem radius_eq_of_ringEquiv {K' : Type*} [Field K'] {v' : Valuation K' ℝ≥0}
+    {θ' : HasseSchmidtMap K'} (e : K ≃+* K') (hv : ∀ g, v' (e g) = v g)
+    (hθ : ∀ m g, θ'.coeff m (e g) = e (θ.coeff m g)) : θ'.radius v' = θ.radius v := by
+  have h : ∀ Λ, θ'.IsIsometricAt v' Λ ↔ θ.IsIsometricAt v Λ := fun Λ =>
+    ⟨fun h g m => by simpa only [hθ, hv] using h (e g) m, fun h g m => by
+      obtain ⟨g, rfl⟩ := e.surjective g
+      simpa only [hθ, hv] using h g m⟩
+  simp only [radius, h]
 
 /-- **Lemma 18.3.5.** For `Λ > 0`, conditions (F1) and (F3) of Definition 18.3.4 hold if and only if the radius is `Λ` and no pair `(g, m)` with `g ≠ 0` and `m ≥ 1` attains the supremum `σ(θ)`. Condition (F1) says that every `(|θ_m g| / |g|)^{1/m}` is less than `Λ⁻¹`, and (F3) says that `σ(θ) ≥ Λ⁻¹`. -/
 theorem isApproxFlow_radius_iff {Λ : ℝ≥0} (hΛ : 0 < Λ) :

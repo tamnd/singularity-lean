@@ -307,6 +307,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The identity Hasse-Schmidt map has radius infinity.'
+    - name: Singularity.HasseSchmidtMap.radius_eq_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 18.3.2: a ring isomorphism that carries one absolute value and Hasse-Schmidt map to another preserves the radius. Used for Example 20.1.10(2).'
     - name: Singularity.HasseSchmidtMap.sigma
       kind: definition
       status: proved
@@ -4227,6 +4231,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(1), the first part of Worked example 20.4.6: for the corank one point y of Example 18.3.9 and x = t, the chart (k[x, y]_(x, y); x; y; ) is a monomial chart of L = k(x, y), with r = 1, c = 1 and s = 0.'
+    - name: Singularity.Charts.CorankOnePoint.embed_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: the embedding of k(x) in Omega lands in k(x, y).'
+    - name: Singularity.Charts.CorankOnePoint.ev_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: for y transcendental over k(x), the map g(Y) to g(y) sends k(x)(Y) into k(x, y).'
+    - name: Singularity.Charts.CorankOnePoint.ev_algebraMap_C_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: the map g(Y) to g(y) sends a constant of k to itself.'
+    - name: Singularity.Charts.CorankOnePoint.evL
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: the map g(Y) to g(y) as a ring map of k(x)(Y) into k(x, y).'
+    - name: Singularity.Charts.CorankOnePoint.ev_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: the map g(Y) to g(y) maps k(x)(Y) onto k(x, y).'
+    - name: Singularity.Charts.CorankOnePoint.comp_evL
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), a step: the coordinate translation of k(x, y) along y corresponds to the translation of k(x)(Y), alpha(g(y)) = g(y + T).'
+    - name: Singularity.Charts.CorankOnePoint.radius_eq_translation_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2) for a general point: for y transcendental over k(x), the coordinate translation of k(x, y) along y for the chart (k[x, y]_(x, y); x; y; ) has the radius of the translation g(Y) to g(Y + T) of k(x)(Y) of Example 18.3.9, for the absolute value g to |g(y)|.'
+    - name: Singularity.Charts.CorankOnePoint.radius_eq_absVal_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(2), Step 1 of Worked example 20.4.6: at the corank one point of Example 18.3.9, the coordinate translation along y has radius r(alpha) = |x|.'
+    - name: Singularity.Charts.CorankOnePoint.not_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(3), Step 1 of Worked example 20.4.6: at the corank one point of Example 18.3.9, the coordinate translation along y is tight at no radius.'
     - name: Singularity.Charts.CorankOnePoint.ratRank_adjoin_eq_one
       kind: theorem
       status: proved
