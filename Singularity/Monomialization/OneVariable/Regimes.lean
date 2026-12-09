@@ -244,6 +244,9 @@ theorem dependentRegime_irreducible_defectExample (hu : u = single 1 1)
   have hz' := natDegree_minpoly_root_defectExample hu hs hsdeg hz
   refine ⟨hz', fun b hb hlt hzb => ?_⟩
   have := IntermediateField.adjoin.finiteDimensional hb
+  have : Module.Free (henselizationIn (kuhlmannBase k κ p))
+      (IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b}) :=
+    Module.Free.of_divisionRing _ _
   have hle := minpoly.natDegree_le (A := henselizationIn (kuhlmannBase k κ p))
     (⟨z, hzb⟩ : IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b})
   rw [IntermediateField.minpoly_eq, IntermediateField.adjoin.finrank hb] at hle
