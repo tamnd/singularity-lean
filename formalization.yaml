@@ -3934,7 +3934,23 @@ status:
     - name: Singularity.Charts.Datum.Solution.IsSolution.c_eq_cap
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 8: if the translation alpha_l is norm-nonincreasing at 1, every solution has c_l(l) = cap(alpha_l), since by Lemma 21.1.8(a) the rescaled coefficients of positive index have absolute value less than 1 and clause (3c) fails otherwise.'
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 8: if the translation alpha_l is norm-nonincreasing at 1, every solution has c_l(l) = cap(alpha_l), by le_c_of_lt_cap at rho = 1, since c_l(l) < 1.'
+    - name: Singularity.Charts.IsCoordinateTranslation.forall_lt_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Remark 21.1.6(a): for a coordinate translation alpha of a regular local chart and gamma > 0, c < gamma s for every s > 0 at which alpha is not norm-nonincreasing if and only if c <= gamma r(alpha), the second half of clause (3a).'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.le_c_of_lt_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.1.9, Step 8, and Worked example 20.4.6, Step 1: if alpha_l is norm-nonincreasing at rho > 0 and a solution has c_l(l) < cap(alpha_l), then rho <= c_l(l), since otherwise the rescaled coefficients of positive index have absolute value at most c_l(l) / rho < 1 and clause (3c) fails.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.radius_le_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: a solution that does not use the cap of a coordinate translation alpha_l has r(alpha_l) <= c_l(l).'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.c_le_mul_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Remark 21.1.6(a): clause (3a) of a solution gives c_l(l) <= gamma r(alpha_l) for a coordinate translation alpha_l of a regular local chart.'
     - name: Singularity.Charts.IsToricRefinement.ne_zero
       kind: theorem
       status: proved
