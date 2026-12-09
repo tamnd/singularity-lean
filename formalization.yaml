@@ -67585,6 +67585,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.6.2 of the handbook: (d), over an algebraically closed Omega an exchange point exists in every exchange direction.'
+    - name: Singularity.Monomialization.pow_sigma_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 2, sigma^p = u^(p-1) + u^p sigma for sigma = us and s^p = 1/u + us.'
+    - name: Singularity.Monomialization.eval_sigma_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 2, sigma = us is a zero of psi = Y^p - u^p Y - u^(p-1).'
+    - name: Singularity.Monomialization.eval_add_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 2, for a zero sigma of psi, sigma + epsilon is a zero exactly when epsilon^p = u^p epsilon.'
+    - name: Singularity.Monomialization.sub_sigma_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3, U - sigma = u chi for U = u(s + chi).'
+    - name: Singularity.Monomialization.eval_mul_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3, psi(uX) = u^p (X^p - uX - 1/u).'
+    - name: Singularity.Monomialization.pow_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4, U^p = u^(p-1) + u^p sigma + u^p chi^p.'
+    - name: Singularity.Monomialization.pow_sub_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5, U^p - (u^(p-1) + u^p c) = u^p (sigma - c) + u^p chi^p.'
+    - name: Singularity.Monomialization.barycentre_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5, u^(p-1) + u^p c is the Frobenius barycentre (-1)^p psi(c) + c^p.'
+    - name: Singularity.Monomialization.div_pow_sub_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 7, for T = U / w, T^p - u^(p-1) / w^p = (U^p - u^(p-1)) / w^p.'
+    - name: Singularity.Monomialization.X_mul_derivative_X_pow_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 7, in characteristic p the logarithmic derivative of X^(p-1) is -X^(p-1).'
+    - name: Singularity.Monomialization.derivative_X_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 7, in characteristic p the derivative of X^p is 0.'
+    - name: Singularity.Monomialization.defectExchangePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9, the exchange polynomial Phi_u(Y) = U^p - U Y^p - Y^(p-1).'
+    - name: Singularity.Monomialization.eval_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9, the value of Phi_u at y is U^p - U y^p - y^(p-1).'
+    - name: Singularity.Monomialization.eval_self_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9, Phi_u(u) = psi(U).'
+    - name: Singularity.Monomialization.derivative_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9, in characteristic p the derivative of Phi_u is Y^(p-2).'
+    - name: Singularity.Monomialization.eval_derivative_ne_zero_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9, for U nonzero the derivative of Phi_u does not vanish at its zeros, so they are simple.'
+    - name: Singularity.Monomialization.pow_sub_div_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12, Y^(p-1) / w^p - (U / w)^p = (Y^(p-1) - U^p) / w^p.'
+    - name: Singularity.Monomialization.add_pow_sub_one_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12, in characteristic p, (a + b)^(p-1) is the sum over k < p of a^(p-1-k) (-b)^k.'
+    - name: Singularity.Monomialization.eval_add_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12, the expansion of Phi_u(Y_0 + Z) at a root Y_0 of Y^(p-1) = U^p.'
+    - name: Singularity.Monomialization.eq_sq_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12, for p = 2 the root of Y^(p-1) = U^p is U^2.'
+    - name: Singularity.Monomialization.adjoinOne_adjoin_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8, k(w, U) with u adjoined equals k(u, w) with U adjoined.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
