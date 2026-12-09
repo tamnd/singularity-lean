@@ -443,6 +443,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Corollary 18.2.6(b): for a finite p-basis, the translation along a member with step lambda is iterative when it fixes lambda.'
+    - name: Singularity.IsRingPBasis.derivationBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): for a finite p-basis B of a ring R of characteristic p, the derivations of the p-basis form a basis of the absolute derivations Der(R), the dual of the basis (db) of the differentials.'
+    - name: Singularity.IsRingPBasis.derivationBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): the member at b of derivationBasis is the derivation of the p-basis along b.'
+    - name: Singularity.IsRingPBasis.derivationBasis_repr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): the basis of Der(R) is dual to B, the coordinate of a derivation D at b is D(b).'
+    - name: Singularity.IsRingPBasis.eq_sum_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): every derivation is D = sum over b of D(b) times the derivation along b.'
+    - name: Singularity.IsRingPBasis.derivation_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): a derivation is determined by its values on a finite p-basis.'
+    - name: Singularity.IsRingPBasis.coeff_single_taylor_eq_derivationBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Corollary 18.2.6(c): for a finite p-basis of a field, the coefficient of X_b in the Taylor map is the member at b of the basis of Der(K) dual to B.'
     - name: Singularity.frobeniusTwist
       kind: definition
       status: proved
