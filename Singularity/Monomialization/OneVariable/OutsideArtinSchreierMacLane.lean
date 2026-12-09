@@ -29,7 +29,7 @@ The book computes the MacLane degree from the `p`-adic expansion `ψ = (Y^p - x^
 
 ## What is not proved
 
-In step 2, that each zero generates over `l^h` an extension of degree `p`, `rds = p^2` and `μ = (2p, p^2)`.
+Nothing of steps 3 and 4. The rest of step 2, that each zero has degree `p` over `l^h`, `rds = p^2` and `μ = (2p, p^2)`, is in `OneVariable/OutsideArtinSchreierDegree.lean`.
 -/
 
 open NNReal Polynomial

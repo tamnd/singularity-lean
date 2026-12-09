@@ -32,7 +32,7 @@ The chart takes the new coordinate `x' = x / U = U^{-1} x` of the book directly.
 
 ## What is not proved
 
-In step 2 the degree `p` extensions and `μ = (2p, p^2)` are not formalized. The Frobenius barycentre of step 3 and the count of step 4 are in `OneVariable/OutsideArtinSchreierMacLane.lean`.
+The degree `p` extensions and `μ = (2p, p^2)` of step 2 are in `OneVariable/OutsideArtinSchreierDegree.lean`. The Frobenius barycentre of step 3 and the count of step 4 are in `OneVariable/OutsideArtinSchreierMacLane.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
