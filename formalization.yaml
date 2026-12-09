@@ -11240,6 +11240,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10, the ideal J2_d as the push forward of (J O_Z)^d J1, for X not necessarily integral.'
+    - name: Singularity.IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul_of_isIntegral_open
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(2) of Volume 10 for X locally Noetherian with integrally closed local rings, not necessarily integral: v(J2) = d v(J) + v(J1) at a valuation of the function field of an integral open set V that dominates a point of V, from the integral case applied to the restriction of g over V.'
     - name: Singularity.IsNormalizedBlowup.comp_of_comap_eq_of_isDomain
       kind: theorem
       status: proved
