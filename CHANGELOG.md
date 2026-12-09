@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.62 - 2026-12-09
+
+This release completes Proposition 3.5.4, Theorem 3.3.4(c) for finite p-bases and Corollary 6.2.7. It proves Proposition 8.4.8 from local monomialization, identifies the two blowups of Proposition 2.5.2, and adds Propositions 6.4.4 and 24.7.1 in part.
+
+### Added
+- Proposition 2.5.2: Bl_{𝔪J} X = Bl_{I_Q} X_1, with a general lemma dividing an ideal sheaf by a power of an invertible one on a Noetherian scheme (`exists_eq_pow_mul_of_charts`, `Surface/Blowup/InvertibleDivide.lean`, `Surface/Examples/DFourOneIdealBlowup.lean`). Regularity of W, the snc divisor with dual graph D_4 and the ideal of 2Ẽ + F_0 + F_1 + F_2 are not in Lean (#2247).
+- Theorem 3.3.4(c), the converse and the relative differentials, for k with a finite p-basis (`isTranscendentalSeparable_of_injective_mapBaseChange`, `injective_mapBaseChange_iff_isTranscendentalSeparable`, `Monomialization/PBasis/DifferentialsSeparable.lean`) (#2243).
+- Proposition 3.5.4, the residue field of the example is F_p(y) (`residueFieldGroundEquiv`, `Algebra/CoefficientFieldGround.lean`). With #2239 the whole proposition is in Lean (#2249).
+- Corollary 6.2.7, first claim: equal values on dominating discrete valuations give equal integral closure (`isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`, `Scheme/NormalizedBlowupValuations.lean`), from the cited A.1.16 (#2246).
+- Proposition 6.4.4, in part: affine toric varieties over a field, part 1, U_σ a Noetherian domain, and U_σ regular for a regular cone (`isDomain_toricRing`, `isNoetherianRing_toricRing`, `Scheme/ToricAffine.lean`). Normality, dimension, the converse of part 4 and parts 5 to 7 are not in Lean (#2248).
+- Proposition 8.4.8 from local monomialization, with HasLM as a hypothesis (`LinkFrame.hasChartsAt_of_hasLM`, `LinkFrame.exists_controlsAt_of_hasLM`, `LinkFrame.chartNearFibreAt_of_hasLM`, `Frames/LocalMonomialCharts.lean`). Lemma 8.4.7 now also returns the isomorphism of local rings (#2245).
+- Proposition 24.7.1, in part: Zariski's reduction to finitely many models, with proper models where the book has projective ones (`ZariskiReduction.exists_finset_isRegularModel_chart`, `Valuation/ZariskiReduction.lean`) (#2244).
+
 ## 0.11.61 - 2026-12-09
 
 This release proves Proposition 3.6.4, Theorem 3.3.4(c) and the last sentence of Proposition 14.1.1(b), and parts of Propositions 3.3.7 and 3.5.4.
