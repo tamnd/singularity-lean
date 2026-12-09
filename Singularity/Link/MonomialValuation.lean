@@ -53,8 +53,9 @@ ring `K[[X_1, ..., X_d]]` with `X_i ↦ z_i` (`exists_hasPowerSeriesExpansion`).
   multiplicative and ultrametric on `R` (`monomialNorm_mul_of_hasPowerSeriesExpansion`).
 
 The weights may vanish, as in the book; `α ≠ 0` is not needed. The book states part (1) also for
-`S` with its own regular system of parameters `(z_i)_{i ∈ P}` and its own completion; that form,
-and parts (3) and (4), are not formalized here.
+`S` with its own regular system of parameters `(z_i)_{i ∈ P}` and its own completion; that form
+is not formalized here. Part (3) is in `Singularity/Link/MonomialValueGroup.lean`, and part (4)
+is not formalized.
 -/
 
 open IsLocalRing MvPowerSeries
