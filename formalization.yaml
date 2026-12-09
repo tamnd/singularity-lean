@@ -82213,6 +82213,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: if the prime Q covers the prime P in an F-finite Noetherian ring of characteristic p, then the p-degree of the residue field at P is that at Q plus 1. The localization of A/P at the image of Q is a local domain of dimension 1 whose field of fractions is the residue field at P and whose residue field is that at Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.LTSeries.head_eq_last_add_of_covBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: if a function to the extended naturals drops by one along each covering relation, then along a chain of covering relations it drops by the length of the chain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isCatenary_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: an F-finite Noetherian ring of characteristic p is catenary. Along a saturated chain of primes the p-degree of the residue field drops by one at each step (pDegree_residueField_eq_add_one_of_covBy), and it is finite, so the length of the chain is fixed by its ends. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isGRing_of_isFFinite
       kind: theorem
       status: proved
