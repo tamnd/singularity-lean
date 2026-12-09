@@ -8,7 +8,7 @@ import Singularity.Scheme.ToricNormal
 /-!
 # Toric varieties are normal varieties
 
-Let `Σ` be a fan and `k` a field. The chart lemmas, the structure morphism `X_Σ → Spec k`, its finite type and the quasi-compactness of `X_Σ` hold over any commutative ring `k`. This file proves the basic properties of the toric variety `X_Σ` (`Singularity.Fan.toricVariety`) that Volume 10 of the handbook uses without comment, for instance in the proof of Corollary 6.5.4(3): `X_Σ` is an integral Noetherian scheme, of finite type over `k`, whose local rings are integrally closed.
+Let `Σ` be a fan and `k` a field. The chart lemmas, the structure morphism `X_Σ → Spec k`, its finite type and the quasi-compactness of `X_Σ` hold over any commutative ring `k`, and `X_Σ` is Noetherian over any Noetherian ring `k`. This file proves the basic properties of the toric variety `X_Σ` (`Singularity.Fan.toricVariety`) that Volume 10 of the handbook uses without comment, for instance in the proof of Corollary 6.5.4(3): `X_Σ` is an integral Noetherian scheme, of finite type over `k`, whose local rings are integrally closed.
 
 ## The charts
 
@@ -133,16 +133,17 @@ instance compactSpace_toricVariety : CompactSpace (F.toricVariety k) := by
   rw [e]
   exact isCompact_iUnion fun σ => isCompact_range (F.ι k σ).continuous
 
+/-- `X_Σ` is locally Noetherian for a Noetherian ring `k`, since it is locally of finite type over `k`. -/
+instance isLocallyNoetherian_toricVariety [IsNoetherianRing k] :
+    IsLocallyNoetherian (F.toricVariety k) :=
+  LocallyOfFiniteType.isLocallyNoetherian (F.toSpec k)
+
+/-- `X_Σ` is Noetherian for a Noetherian ring `k`: it is locally Noetherian and quasi-compact. -/
+instance isNoetherian_toricVariety [IsNoetherianRing k] : IsNoetherian (F.toricVariety k) where
+
 end Ring
 
 variable (k : Type u) [Field k]
-
-/-- `X_Σ` is locally Noetherian, since it is locally of finite type over a field. -/
-instance isLocallyNoetherian_toricVariety : IsLocallyNoetherian (F.toricVariety k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (F.toSpec k)
-
-/-- `X_Σ` is Noetherian: it is locally Noetherian and quasi-compact. -/
-instance isNoetherian_toricVariety : IsNoetherian (F.toricVariety k) where
 
 /-- The local rings of `X_Σ` are integrally closed: they are local rings of the normal affine toric varieties `U_σ`. -/
 theorem isIntegrallyClosed_stalk (x : F.toricVariety k) :

@@ -120,7 +120,9 @@ theorem restrictLe_sub (F' : Fan r) (σ : PointedCone ℝ (Fin r → ℝ)) :
     ∀ τ ∈ (F'.restrictLe σ).cones, ∃ ρ ∈ F'.cones, τ ≤ ρ :=
   fun τ hτ => ⟨τ, hτ.1, le_rfl⟩
 
-variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+section Ring
+
+variable (k : Type u) [CommRing k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- The preimage of the chart `U_σ`, `σ ∈ Σ`, under the toric morphism `f : X_{Σ'} → X_Σ` is the union of the charts `U_τ` of `X_{Σ'}` of the cones `τ ⊆ σ` of `Σ'`. -/
 theorem preimage_opensRange_ι_eq_iSup_restrictLe (σ : F.cones) :
@@ -180,6 +182,10 @@ theorem exists_iso_restrictLe (σ : F.cones) :
   rw [← cancel_mono (F.ι k σ).opensRange.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc,
     hΦ, subdivisionMorphism_restrictLe_comp k h σ, Category.assoc,
     Scheme.Hom.isoOpensRange_hom_ι]
+
+end Ring
+
+variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- **Corollary 6.5.4(2)**, the chart `U_σ`: if the toric morphism `X_{Σ'_σ} → U_σ` is the normalized blowup of `U_σ` along the restriction of `I` to `U_σ`, then the toric morphism `f : X_{Σ'} → X_Σ` restricted to `f^{-1}(U_σ)` is the normalized blowup of `U_σ` along `I|_{U_σ}`. -/
 theorem isNormalizedBlowup_morphismRestrict_of_toricMorphism (I : (F.toricVariety k).IdealSheafData)

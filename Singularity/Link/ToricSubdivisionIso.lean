@@ -69,7 +69,7 @@ end Scheme
 
 namespace Toric
 
-variable {r : ℕ} {k : Type u} [Field k]
+variable {r : ℕ} {k : Type u} [CommRing k]
 
 /-- Let `τ ⊆ ρ` be rational polyhedral cones and `θ = ρ ∩ m^⊥` a face of `ρ` cut out by a lattice point `m ∈ S_ρ`. A point of `U_τ` whose image in `U_ρ` lies in `U_θ = D(χ^m)` lies in `U_{τ ∩ θ} = D(χ^m) ⊆ U_τ`. -/
 theorem mem_range_comap_faceHom_inf {τ ρ θ : PointedCone ℝ (Fin r → ℝ)}
@@ -120,7 +120,7 @@ theorem inf_mem_of_le {F F' : Fan r} {τ ρ σ : PointedCone ℝ (Fin r → ℝ)
     exact ⟨hu₁, ((hmf u).1 (Submodule.mem_inf.2 ⟨hτρ hu₁, hu₂⟩)).2⟩
   · exact Submodule.mem_inf.2 ⟨hu.1, (Submodule.mem_inf.1 ((hmf u).2 ⟨hτρ hu.1, hu.2⟩)).2⟩
 
-variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+variable (k : Type u) [CommRing k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- A point of `X_{Σ'}` whose image under the toric morphism `f : X_{Σ'} → X_Σ` lies in the chart `U_σ`, `σ ∈ Σ`, lies in a chart `U_κ` of `X_{Σ'}` with `κ ⊆ σ`. -/
 theorem exists_mem_range_ι_of_subdivisionMorphism {σ : PointedCone ℝ (Fin r → ℝ)}

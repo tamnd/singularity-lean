@@ -9,7 +9,7 @@ import Singularity.Scheme.ToricOrbitIdeal
 /-!
 # The toric morphism of a subdivision is proper and birational
 
-Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of `Σ`, and `|Σ'| = |Σ|`. This file proves that the toric morphism `f : X_{Σ'} → X_Σ` is proper (`Singularity.Fan.isProper_subdivisionMorphism`), the properness criterion of Theorem 6.4.5(2) of Volume 10, quoted in Corollary 6.5.4(1), and that it is birational (`Singularity.Fan.birational_subdivisionMorphism`), which completes Theorem 6.4.5(2) over a field.
+Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of `Σ`, and `|Σ'| = |Σ|`. This file proves that the toric morphism `f : X_{Σ'} → X_Σ` is proper (`Singularity.Fan.isProper_subdivisionMorphism`), the properness criterion of Theorem 6.4.5(2) of Volume 10, quoted in Corollary 6.5.4(1), and that it is birational (`Singularity.Fan.birational_subdivisionMorphism`), which completes Theorem 6.4.5(2). Properness holds over any commutative ring `k`, and birationality over a domain `k`, the setting of the book.
 
 ## Main results
 
@@ -22,7 +22,7 @@ Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of 
 * `Singularity.Fan.dense_opensRange_ι_bot`: the torus of `X_Σ` is dense, if `Σ` has a cone.
 * `Singularity.Fan.birational_subdivisionMorphism`: `f` is birational: an isomorphism over the dense torus of `X_Σ`, whose preimage is the dense torus of `X_{Σ'}`.
 
-With `Singularity.Toric.exists_mem_le_of_subdivides` (every cone of `Σ` is the union of the cones of `Σ'` inside it) and `Singularity.Fan.isIso_morphismRestrict`, `Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus` (`f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`, and the identity on `T`), this is Theorem 6.4.5(2) over a field.
+With `Singularity.Toric.exists_mem_le_of_subdivides` (every cone of `Σ` is the union of the cones of `Σ'` inside it) and `Singularity.Fan.isIso_morphismRestrict`, `Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus` (`f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`, and the identity on `T`), this is Theorem 6.4.5(2) over a domain `k`.
 
 The chart lemmas `Singularity.Fan.inf_mem_of_le` and `Singularity.Fan.exists_mem_range_ι_of_subdivisionMorphism` are in `Singularity/Link/ToricSubdivisionIso.lean`.
 
@@ -173,7 +173,7 @@ theorem exists_mem_le_of_support_eq {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃
   obtain ⟨ρ, hρ, hτρ⟩ := h τ hτ
   exact ⟨τ ⊓ σ, inf_mem_of_le hτ hρ hσ hτρ, inf_le_right, Submodule.mem_inf.2 ⟨huτ, hu⟩⟩
 
-variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+variable (k : Type u) [CommRing k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- **The existence part of the valuative criterion** for the toric morphism `f : X_{Σ'} → X_Σ` of a subdivision, `|Σ'| = |Σ|`. Given `Spec K → X_{Σ'}` and `Spec R → X_Σ` compatible with `f`, for a valuation ring `R` with fraction field `K`, the lift `Spec R → X_{Σ'}` is a chart `U_τ` for a cone `τ ∈ Σ'` given by `Singularity.Toric.exists_le_forall_le_one`. -/
 theorem valuativeCriterion_existence (hs : support F'.cones = support F.cones) :
@@ -321,7 +321,7 @@ theorem preimage_opensRange_ι_eq_iSup {σ : PointedCone ℝ (Fin r → ℝ)} (h
 
 section dense
 
-variable (F)
+variable (F) [IsDomain k]
 
 /-- The torus `U_0` of `X_Σ` is dense, if `Σ` has a cone: it meets every chart `U_τ`, and `U_τ` is
 irreducible. -/
@@ -346,7 +346,8 @@ theorem dense_opensRange_ι_bot {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ
 end dense
 
 /-- **Theorem 6.4.5(2)**, `f` is birational: if `Σ'` has a cone, `f` is an isomorphism over the torus `T` of `X_Σ`, `T` is dense in `X_Σ`, and `f^{-1}(T)`, the torus of `X_{Σ'}`, is dense in `X_{Σ'}`. -/
-theorem birational_subdivisionMorphism {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones) :
+theorem birational_subdivisionMorphism [IsDomain k] {τ : PointedCone ℝ (Fin r → ℝ)}
+    (hτ : τ ∈ F'.cones) :
     ∃ U : (F.toricVariety k).Opens, Dense (U : Set (F.toricVariety k)) ∧
       Dense ((subdivisionMorphism k h ⁻¹ᵁ U : (F'.toricVariety k).Opens) :
         Set (F'.toricVariety k)) ∧ IsIso (subdivisionMorphism k h ∣_ U) := by
