@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Link.Models
 import Singularity.Link.ToricLink
 import Singularity.Link.ToricSubdivisionIso
+import Singularity.Link.ToricVarietyNormal
 import Singularity.Scheme.ToricNormalFan
 
 /-!
@@ -171,12 +172,6 @@ namespace Fan
 open Toric
 
 variable {r : ℕ} (F : Fan r) (k : Type u) [Field k]
-
-/-- The toric variety `X_Σ` is reduced: its charts are spectra of the domains `k[S_σ]`. -/
-instance isReduced_toricVariety : IsReduced (F.toricVariety k) := by
-  have : ∀ σ : F.cones, IsReduced ((F.diagram k).obj σ) := fun σ =>
-    inferInstanceAs (IsReduced (Spec (.of (toricRing k (σ : PointedCone ℝ (Fin r → ℝ))))))
-  exact @IsReduced.of_openCover (F.toricVariety k) (F.openCover k) fun i => this i
 
 /-- The torus `U_0` of `X_Σ` is dense, if `Σ` has a cone: it meets every chart `U_τ`, and `U_τ` is
 irreducible. -/
