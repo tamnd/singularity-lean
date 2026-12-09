@@ -315,6 +315,7 @@ import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricDual
 import Singularity.Scheme.ToricMonomialIdeal
 import Singularity.Scheme.ToricNormal
+import Singularity.Scheme.ToricNormalFan
 import Singularity.Scheme.ToricOrbitIdeal
 import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
