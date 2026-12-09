@@ -75481,6 +75481,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2, the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U. Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_finset_linearIndependent_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 14.1.7 of the handbook: finitely many functions from a set to a field K that are linearly independent over K stay linearly independent on some finite set of points.'
+    - name: Singularity.Monomialization.coeffRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 14.1.7 of the handbook: the map F((t^R)) to kappa((t^R)) that applies a field embedding F to kappa to the coefficients, for fields in any universes.'
+    - name: Singularity.Monomialization.coeff_coeffRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 14.1.7 of the handbook: the coefficients of the image of a series under the coefficient map are the images of its coefficients.'
+    - name: Singularity.Monomialization.linearIndependent_coeffRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 14.1.7 of the handbook: series of F((t^R)) that are linearly independent over F stay linearly independent over kappa after a field embedding F to kappa is applied to their coefficients.'
+    - name: Singularity.Monomialization.algebraicIndependent_coeffRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 14.1.7 of the handbook: series of F((t^R)) that are algebraically independent over F stay algebraically independent over every field k with k to kappa after a field embedding F to kappa is applied to their coefficients; with F = F_p this is the second half of the remark.'
     - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
       kind: theorem
       status: proved
