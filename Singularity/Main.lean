@@ -265,6 +265,7 @@ import Singularity.Charts.MonomialChart
 import Singularity.Charts.Regularity
 import Singularity.Charts.ChartPBasis
 import Singularity.Charts.LogJacobian
+import Singularity.Charts.CorankZeroJacobian
 import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
 import Singularity.Charts.ValuedFieldRegular
@@ -275,6 +276,7 @@ import Singularity.Charts.GenericFlow
 import Singularity.Charts.ToricRefinement
 import Singularity.Charts.Ascent
 import Singularity.Charts.CorankZero
+import Singularity.Charts.CorankZeroFull
 import Singularity.Charts.GaussShape
 import Singularity.Charts.AxSenTate
 import Singularity.Charts.Known

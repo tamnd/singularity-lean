@@ -4447,6 +4447,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart of L with c = 0, every f ∈ L with |f| ≤ 1 has |f - g| < 1 for some g ∈ R, so κ(R) = κ_L.'
+    - name: Singularity.Charts.absVal_logDual_inl_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 2. For a monomial index i of a regular local chart, the log-dual derivation d_i = z_i d/dz_i maps R into the elements of absolute value less than 1.'
+    - name: Singularity.Charts.absVal_logDual_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 2. If a regular local chart has c = 0, every log-dual derivation d_j maps the maximal ideal (z) of R into the elements of absolute value less than 1.'
+    - name: Singularity.Charts.Chart.Dominates.absVal_det_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 2. If C and C'' are monomial charts of L with c = c'' = 0 and C'' dominates C, then |logJac(C, C'')| = 1 for every logarithmic Jacobian matrix of C with respect to C''.'
+    - name: Singularity.Charts.isFull_of_hasLM
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 3. A subfield L finitely generated over k with LM and cork(L) = 0 is full, with the bound 1.'
+    - name: Singularity.Charts.isFull_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 3. Corank zero is full: for k perfect and Omega algebraically closed, a subfield L finitely generated over k with cork(L) = 0 is full. LM is Proposition 20.4.2 or Theorem 13.4.5, from Theorem 13.4.3 (GeneralizedStability, a named input).'
     - name: Singularity.Charts.CorankOneSolution.datum
       kind: definition
       status: proved
@@ -67329,6 +67349,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: every k-derivation of L into an L-vector space is the sum over j of nu_j inverse times its value at z_j times d_j.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.partialCoord_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 13.3.6 of the handbook: the partial derivatives d/dz_j map the ring R of the chart into R, since Omega_{R/k} is free on dz. Used in Proposition 20.4.7(b) (SG0V10200V).'
     - name: Singularity.Monomialization.IsRegularLocalChart.logDual_mem
       kind: theorem
       status: proved

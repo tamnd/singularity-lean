@@ -31,7 +31,8 @@ Since `Ω_{R/k}` is free on `dz`, the coordinate functional of `dz_j` is a deriv
 
 * `IsRegularLocalChart.logDual_coord`, `IsRegularLocalChart.eq_logDual`: `d_j(z_i) = δ_ij ν_i`,
   and `d_j` is the only derivation with these values.
-* `IsRegularLocalChart.logDual_mem`: `d_j` maps `R` into `R`.
+* `IsRegularLocalChart.partialCoord_mem`, `IsRegularLocalChart.logDual_mem`: `∂/∂z_j` and `d_j`
+  map `R` into `R`.
 * `IsRegularLocalChart.logDual_monomial`: `d_j(x^a) = a_j x^a`, and `0` for `j` not monomial.
 * `IsRegularLocalChart.exists_logDual_monomial_mul`: `d_j(x^a R) ⊆ x^a R`.
 * `IsRegularLocalChart.derivation_eq_sum_logDual`: `∂ = ∑_j ν_j⁻¹ ∂(z_j) d_j`.
@@ -162,11 +163,11 @@ theorem derivation_eq_sum_logDual [DecidableEq C.Idx] {M : Type*} [AddCommGroup 
   rw [Derivation.sub_apply, hsum, Derivation.zero_apply, sub_eq_zero] at this
   exact this
 
-/-- **Lemma 13.3.6**: `d_j` maps the ring `R` of the chart into `R`. The coordinate functional of
-`dz_j` in the basis `dz` of `Ω_{R/k}` is a derivation of `R` into `R` which agrees with `∂/∂z_j`
-on the coordinates, hence on `R`. -/
-theorem logDual_mem [DecidableEq C.Idx] (j : C.Idx) {f : L}
-    (hf : (f : HahnSeries ℝ κ) ∈ C.ring) : (logDual hC j f : HahnSeries ℝ κ) ∈ C.ring := by
+/-- **Lemma 13.3.6**: `∂/∂z_j` maps the ring `R` of the chart into `R`. The coordinate
+functional of `dz_j` in the basis `dz` of `Ω_{R/k}` is a derivation of `R` into `R` which agrees
+with `∂/∂z_j` on the coordinates, hence on `R`. -/
+theorem partialCoord_mem [DecidableEq C.Idx] (j : C.Idx) {f : L}
+    (hf : (f : HahnSeries ℝ κ) ∈ C.ring) : (partialCoord hC j f : HahnSeries ℝ κ) ∈ C.ring := by
   have hsub : ∀ f : C.ring, (f : HahnSeries ℝ κ) ∈ L := fun f => hC.model.localRing_subset f.2
   let i : C.ring →+* L :=
     { toFun := fun f => ⟨f, hsub f⟩
@@ -193,9 +194,15 @@ theorem logDual_mem [DecidableEq C.Idx] (j : C.Idx) {f : L}
     rw [← Derivation.liftKaehlerDifferential_comp_D A, hAB,
       Derivation.liftKaehlerDifferential_comp_D]
   have h' : partialCoord hC j f = algebraMap C.ring L (δR ⟨f, hf⟩) := h.symm
-  have hν : (normalizerIn hC j : HahnSeries ℝ κ) ∈ C.ring := normalizer_mem_ring hC j
-  rw [logDual_apply, h', IntermediateField.coe_mul]
-  exact mul_mem hν (δR ⟨f, hf⟩).2
+  rw [h']
+  exact (δR ⟨f, hf⟩).2
+
+/-- **Lemma 13.3.6**: `d_j = ν_j ∂/∂z_j` maps the ring `R` of the chart into `R`, since `∂/∂z_j`
+does and `ν_j ∈ R`. -/
+theorem logDual_mem [DecidableEq C.Idx] (j : C.Idx) {f : L}
+    (hf : (f : HahnSeries ℝ κ) ∈ C.ring) : (logDual hC j f : HahnSeries ℝ κ) ∈ C.ring := by
+  rw [logDual_apply, IntermediateField.coe_mul]
+  exact mul_mem (normalizer_mem_ring hC j) (partialCoord_mem hC j hf)
 
 /-- The monomial coordinate `x_i` of a regular local chart, as an element of `L`. -/
 theorem coordIn_inl (i : Fin C.r) : (coordIn hC (.inl i) : HahnSeries ℝ κ) = C.z i := rfl
