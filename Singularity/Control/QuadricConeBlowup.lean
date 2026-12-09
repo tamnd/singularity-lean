@@ -315,6 +315,19 @@ noncomputable def chartPrime (p : Ideal (toricRing k quadricCone)) [p.IsPrime] :
     Spec (CommRingCat.of (idealChart (blowupIdeal k) (planeX k))) :=
   (⟨p.comap (xChartEquiv k), inferInstance⟩ : PrimeSpectrum (idealChart (blowupIdeal k) (planeX k)))
 
+instance chartPrime_isPrime (p : Ideal (toricRing k quadricCone)) [p.IsPrime] :
+    (chartPrime k p).asIdeal.IsPrime :=
+  (chartPrime k p).isPrime
+
+/-- The isomorphism `xChartEquiv` sends the complement of the point `chartPrime 𝔭` to the complement of `𝔭`. -/
+theorem map_primeCompl_chartPrime (p : Ideal (toricRing k quadricCone)) [p.IsPrime] :
+    (chartPrime k p).asIdeal.primeCompl.map (xChartEquiv k).toMonoidHom = p.primeCompl := by
+  ext z
+  refine ⟨fun ⟨w, hw, hwz⟩ => hwz ▸ hw, fun hz => ⟨(xChartEquiv k).symm z, ?_,
+    (xChartEquiv k).apply_symm_apply z⟩⟩
+  show (xChartEquiv k) ((xChartEquiv k).symm z) ∉ p
+  rwa [RingEquiv.apply_symm_apply]
+
 /-- The point of the blowup of `A²` along `(x, y²)` in the chart `x ≠ 0` over the prime `𝔭` of the quadric cone. -/
 noncomputable def chartPoint (p : Ideal (toricRing k quadricCone)) [p.IsPrime] :
     Algebra.blowupScheme (blowupIdeal k) :=
@@ -327,18 +340,11 @@ theorem isLogRegular_chartPoint_iff (p : Ideal (toricRing k quadricCone)) [p.IsP
           (Algebra.specIdealSheaf (Ideal.span {planeX k})) (chartPoint k p)) ↔
       IsLogRegular (Localization.AtPrime p)
         (Ideal.span {algebraMap _ (Localization.AtPrime p) (coneMono k 0)}) := by
-  have : (chartPrime k p).asIdeal.IsPrime := (chartPrime k p).isPrime
-  have hM : (chartPrime k p).asIdeal.primeCompl.map (xChartEquiv k).toMonoidHom =
-      p.primeCompl := by
-    ext z
-    refine ⟨fun ⟨w, hw, hwz⟩ => hwz ▸ hw, fun hz => ⟨(xChartEquiv k).symm z, ?_,
-      (xChartEquiv k).apply_symm_apply z⟩⟩
-    show (xChartEquiv k) ((xChartEquiv k).symm z) ∉ p
-    rwa [RingEquiv.apply_symm_apply]
   refine (Algebra.isLogRegular_pullbackIdealAt_blowupSchemeChartι_iff (planeX_mem_blowupIdeal k)
     (chartPrime k p) (Ideal.span {planeX k})).trans
     (isLogRegular_iff_of_ringEquiv (IsLocalization.ringEquivOfRingEquiv
-      (Localization.AtPrime (chartPrime k p).asIdeal) (Localization.AtPrime p) (xChartEquiv k) hM) ?_)
+      (Localization.AtPrime (chartPrime k p).asIdeal) (Localization.AtPrime p) (xChartEquiv k)
+      (map_primeCompl_chartPrime k p)) ?_)
   simp only [Ideal.map_span, Set.image_singleton, RingHom.comp_apply]
   rw [IsLocalization.ringEquivOfRingEquiv_eq, xChartEquiv_algebraMap_planeX]
 
