@@ -146,7 +146,8 @@ variable (F k)
 
 /-- For `τ ∈ Σ`, the ideals `I_{τ,σ} ⊆ k[S_σ]`, `σ ∈ Σ`, form a compatible family. -/
 theorem isCompatibleFamily_orbitIdeal (τ : PointedCone ℝ (Fin r → ℝ)) :
-    F.IsCompatibleFamily k fun σ => orbitIdeal k σ τ := fun ρ σ h => by
+    F.IsCompatibleFamily k fun σ => orbitIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) τ :=
+  fun ρ σ h => by
   obtain ⟨m, hm, hρ⟩ := F.isLatticeFace h
   exact map_faceHom_orbitIdeal (F.isRationalPolyhedral σ) hm hρ h
 
@@ -203,13 +204,17 @@ theorem specIdealSheaf_top {R : Type u} [CommRing R] : specIdealSheaf (⊤ : Ide
 /-- **Corollary 6.5.4(2)**, the ideal `I'` on `X_Σ`. Let `Σ'` be a fan subdividing the fan `Σ`, with a support function `φ`. There is `d ≥ 1` such that the ideals `I'_σ = ⊕ {k χ^m : m ∈ M, m ≥ dφ on σ}`, `σ ∈ Σ`, form a compatible family, so they glue to an ideal sheaf `I'` on `X_Σ` whose restriction to every chart `U_σ` is the ideal sheaf of `I'_σ`, and this restriction is the unit ideal sheaf if `φ = 0` on `σ`. -/
 theorem exists_supportIdealSheaf {F' : Fan r} {φ : (Fin r → ℝ) → ℝ} (hsub : Subdivides F'.cones F.cones)
     (hφ : IsSupportFunction F'.cones F.cones φ) :
-    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k σ fun u => d * φ u) ∧
-      (∀ σ : F.cones, (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u).comap (F.ι k σ) =
-        specIdealSheaf (supportIdeal k σ fun u => d * φ u)) ∧
+    ∃ d : ℕ, 0 < d ∧
+      F.IsCompatibleFamily k (fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) ∧
+      (∀ σ : F.cones,
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u).comap (F.ι k σ) =
+          specIdealSheaf (supportIdeal k σ fun u => d * φ u)) ∧
       ∀ σ : F.cones, (∀ u ∈ (σ : PointedCone ℝ (Fin r → ℝ)), φ u = 0) →
-        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u).comap (F.ι k σ) = ⊤ := by
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u).comap (F.ι k σ) =
+          ⊤ := by
   obtain ⟨d, hd, H⟩ := exists_supportIdeal k F.isFan F'.isFan hsub hφ
-  have hc : F.IsCompatibleFamily k (fun σ => supportIdeal k σ fun u => d * φ u) :=
+  have hc : F.IsCompatibleFamily k
+      (fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) :=
     fun ρ σ h => (H σ σ.2).2.2.1 ρ (F.isLatticeFace h)
   refine ⟨d, hd, hc, comap_ι_idealSheaf hc, fun σ h0 => ?_⟩
   rw [comap_ι_idealSheaf hc σ, (H σ σ.2).2.2.2 h0, specIdealSheaf_top]
