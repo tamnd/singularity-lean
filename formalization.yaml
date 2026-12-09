@@ -74612,6 +74612,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: pot(l, U, psi) = p m(psi, u^(p-1), r), the closed disc count.'
+    - name: Singularity.Monomialization.macLaneDegree_eq_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the MacLane degree m(psi, a, r) is any index whose weight is at least every weight and larger than every later weight.'
+    - name: Singularity.Monomialization.algebraMap_single_pow_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the worked example of Section 16.3 of the handbook: the coefficient u^p of psi = Y^p - u^p Y - u^(p-1) is not zero.'
+    - name: Singularity.Monomialization.absVal_algebraMap_single_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the worked example of Section 16.3 of the handbook: |u^p| = |u|^p for the coefficient u^p of psi.'
+    - name: Singularity.Monomialization.qAdicCoeff_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the worked example of Section 16.3 of the handbook: the p-adic expansion of psi = Y^p - u^p Y - u^(p-1) at a = u^(p-1) has P_0 = -u^p Y, P_1 = 1 and P_k = 0 for k >= 2.'
+    - name: Singularity.Monomialization.macLaneWeight_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Figure 16.3.1 of the handbook: the weights |P_k(b_0)| r^(pk) of psi at a = u^(p-1) are |u|^p |b_0|, r^p and then 0.'
+    - name: Singularity.Monomialization.macLaneDegree_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Figure 16.3.1 of the handbook: for r > 0, m(psi, u^(p-1), r) = 1 when |u|^p |b_0| <= r^p and 0 otherwise.'
+    - name: Singularity.Monomialization.card_roots_filter_absVal_sub_le_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the worked example of Section 16.3 of the handbook: for b_0^p = u^(p-1) and 0 < r < |b_0|, psi has p roots in D(b_0, r) when |u|^p |b_0| <= r^p and none otherwise, by Theorem 16.3.2. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.qAdicCoeff_sq_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Figure 16.3.1 of the handbook: for p != 2 the p-adic expansion of psi^2 at a = u^(p-1) has P_0 = u^(2p) Y^2, P_1 = -2u^p Y, P_2 = 1 and P_k = 0 for k >= 3.'
+    - name: Singularity.Monomialization.absVal_two_of_ne_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Figure 16.3.1 of the handbook: |2| = 1 in Omega when the characteristic p is not 2.'
+    - name: Singularity.Monomialization.macLaneWeight_sq_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Figure 16.3.1 of the handbook: for p != 2 and A = |u|^p |b_0|, the weights of psi^2 at a = u^(p-1) are A^2, A r^p, r^(2p) and then 0.'
+    - name: Singularity.Monomialization.macLaneDegree_sq_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Figure 16.3.1 of the handbook: for p != 2 and r > 0, m(psi^2, u^(p-1), r) = 2 when |u|^p |b_0| <= r^p and 0 otherwise.'
+    - name: Singularity.Monomialization.card_roots_filter_absVal_sub_le_sq_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the remark after Figure 16.3.1 of the handbook: for p != 2, b_0^p = u^(p-1) and 0 < r < |b_0|, psi^2 has 2p roots in D(b_0, r) when |u|^p |b_0| <= r^p and none otherwise. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
       kind: theorem
       status: proved
