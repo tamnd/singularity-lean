@@ -16,6 +16,8 @@ Let `R` be a Noetherian local ring with maximal ideal `𝔪` and let `s` be a re
 
 * `Singularity.IsRegularSystemOfParameters.mem_maximalIdeal`: a member of a regular system of parameters is in `𝔪`.
 * `Singularity.IsRegularSystemOfParameters.notMem_sq`: a member of a regular system of parameters is not in `𝔪²`.
+* `Singularity.IsRegularSystemOfParameters.map_ringEquiv`: a ring isomorphism carries a regular system of parameters to one.
+* `Singularity.IsRegularSystemOfParameters.of_span_eq`: a finite set of at most `dim R` elements that generates `𝔪` is a regular system of parameters.
 -/
 
 open IsLocalRing
@@ -53,5 +55,23 @@ theorem notMem_sq [IsNoetherianRing R] (hs : IsRegularSystemOfParameters s) {x :
   have := Finset.card_erase_of_mem hx
   have := Finset.card_pos.2 ⟨x, hx⟩
   omega
+
+/-- A ring isomorphism carries a regular system of parameters to a regular system of parameters. -/
+theorem map_ringEquiv {T : Type*} [CommRing T] [IsLocalRing T] (e : R ≃+* T)
+    (hs : IsRegularSystemOfParameters s) : IsRegularSystemOfParameters (s.image e) := by
+  classical
+  refine ⟨?_, ?_⟩
+  · rw [Finset.coe_image, ← Ideal.map_span, hs.1, IsLocalRing.map_ringEquiv_maximalIdeal]
+  · rw [Finset.card_image_of_injective _ e.injective, hs.2, ringKrullDim_eq_of_ringEquiv e]
+
+/-- Let `R` be a Noetherian local ring. A finite set of at most `dim R` elements that generates the maximal ideal is a regular system of parameters: by Krull's height theorem `𝔪` needs at least `dim R` generators. -/
+theorem of_span_eq [IsNoetherianRing R] (hspan : Ideal.span (s : Set R) = maximalIdeal R)
+    (hcard : (s.card : WithBot ℕ∞) ≤ ringKrullDim R) : IsRegularSystemOfParameters s := by
+  refine ⟨hspan, le_antisymm hcard ?_⟩
+  have h1 : (maximalIdeal R).spanFinrank ≤ s.card := by
+    rw [← hspan]
+    exact (Submodule.spanFinrank_span_le_ncard_of_finite s.finite_toSet).trans_eq
+      (Set.ncard_coe_finset s)
+  exact (ringKrullDim_le_spanFinrank_maximalIdeal R).trans (by exact_mod_cast h1)
 
 end Singularity.IsRegularSystemOfParameters

@@ -117,12 +117,11 @@ noncomputable def quotQuotSpanEquiv {S : Type u} [CommRing S] (φ : A →+* S) (
       (Ideal.quotEquivOfEq (by rw [Ideal.map_sup, Ideal.map_span, Set.image_singleton])))
 
 /-- Let `q` be a prime and let `y ∈ A`. If `g ∉ q` and `g y ∈ I`, then the image of `y` in
-`A_q` is in `I A_q`. -/
-theorem algebraMap_mem_map_of_mul_mem (q : Ideal A) [q.IsPrime] (I : Ideal A) {g y : A}
-    (hg : g ∉ q) (hgy : g * y ∈ I) :
-    algebraMap A (Localization.AtPrime q) y ∈ I.map (algebraMap A (Localization.AtPrime q)) := by
-  have hu : IsUnit (algebraMap A (Localization.AtPrime q) g) :=
-    IsLocalization.map_units (Localization.AtPrime q) (⟨g, hg⟩ : q.primeCompl)
+a localization `S` of `A` at `q` is in `I S`. -/
+theorem algebraMap_mem_map_of_mul_mem (q : Ideal A) [q.IsPrime] (I : Ideal A) {S : Type*}
+    [CommRing S] [Algebra A S] [IsLocalization.AtPrime S q] {g y : A} (hg : g ∉ q)
+    (hgy : g * y ∈ I) : algebraMap A S y ∈ I.map (algebraMap A S) := by
+  have hu : IsUnit (algebraMap A S g) := IsLocalization.map_units S (⟨g, hg⟩ : q.primeCompl)
   refine (Ideal.unit_mul_mem_iff_mem _ hu).mp ?_
   rw [← map_mul]
   exact Ideal.mem_map_of_mem _ hgy
@@ -132,6 +131,51 @@ theorem isLocalRing_localization_quotient (q : Ideal A) [q.IsPrime] {I : Ideal A
     (hI : I ≤ q) : IsLocalRing (Localization.AtPrime q ⧸ I.map (algebraMap A (Localization.AtPrime q))) := by
   refine isLocalRing_quotient_of_le_maximalIdeal (Ideal.map_le_iff_le_comap.mpr fun y hy => ?_)
   exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime q) q y).mpr (hI hy)
+
+/-- Let `p` be a prime of a Noetherian ring `A`, let `I` be an ideal and let `a ∈ A`. Assume
+that `y a ∈ I` implies `y ∈ I A_p`. Then there is `g ∉ p` such that the image of `a` is a
+nonzerodivisor of `A_q / I A_q` for each prime `q` with `g ∉ q`. -/
+theorem exists_notMem_mem_nonZeroDivisors [IsNoetherianRing A] (p : Ideal A) [p.IsPrime]
+    (I : Ideal A) (a : A)
+    (h : ∀ y : A, y * a ∈ I → algebraMap A (Localization.AtPrime p) y ∈
+      I.map (algebraMap A (Localization.AtPrime p))) :
+    ∃ g ∉ p, ∀ (q : Ideal A) [q.IsPrime], g ∉ q →
+      Ideal.Quotient.mk (I.map (algebraMap A (Localization.AtPrime q)))
+          (algebraMap A (Localization.AtPrime q) a) ∈
+        nonZeroDivisors (Localization.AtPrime q ⧸ I.map (algebraMap A (Localization.AtPrime q))) := by
+  have hcol : ∀ y ∈ Submodule.colon I {a}, ∃ s ∉ p, s * y ∈ I := by
+    intro y hy
+    obtain ⟨s, hs, hsy⟩ := (IsLocalization.algebraMap_mem_map_algebraMap_iff p.primeCompl _ I y).mp
+      (h y (Submodule.mem_colon_singleton.mp hy))
+    exact ⟨s, hs, hsy⟩
+  obtain ⟨g, hg, hgc⟩ := exists_notMem_forall_mul_mem p I (Submodule.colon I {a}) hcol
+  refine ⟨g, hg, fun q _ hgq => ?_⟩
+  refine mem_nonZeroDivisors_iff_right.mpr fun c hc => ?_
+  obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective c
+  obtain ⟨⟨b, t⟩, hw0⟩ := IsLocalization.mk'_surjective q.primeCompl w
+  dsimp only at hw0
+  subst hw0
+  rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem] at hc
+  have hut : IsUnit (algebraMap A (Localization.AtPrime q) t) :=
+    IsLocalization.map_units (Localization.AtPrime q) t
+  have hba : algebraMap A (Localization.AtPrime q) (b * a) ∈
+      I.map (algebraMap A (Localization.AtPrime q)) := by
+    have := Ideal.mul_mem_right (algebraMap A (Localization.AtPrime q) t) _ hc
+    rwa [mul_right_comm, IsLocalization.mk'_spec, ← map_mul] at this
+  obtain ⟨u, hu, hub⟩ :=
+    (IsLocalization.algebraMap_mem_map_algebraMap_iff q.primeCompl _ I _).mp hba
+  have hcol' : u * b ∈ Submodule.colon I {a} := by
+    rw [Submodule.mem_colon_singleton, smul_eq_mul, mul_assoc]
+    exact hub
+  have hb : algebraMap A (Localization.AtPrime q) b ∈
+      I.map (algebraMap A (Localization.AtPrime q)) := by
+    refine algebraMap_mem_map_of_mul_mem q I (g := g * u)
+      (fun h => (Ideal.IsPrime.mem_or_mem ‹_› h).elim hgq hu) ?_
+    rw [mul_assoc]
+    exact hgc _ hcol'
+  rw [Ideal.Quotient.eq_zero_iff_mem]
+  rw [← IsLocalization.mk'_spec (Localization.AtPrime q) b t] at hb
+  exact (Ideal.mul_unit_mem_iff_mem _ hut).mp hb
 
 /-- The induction step of the spreading lemma, for an ideal `I ⊆ p` with
 `dim A_p / I A_p = r`. -/
@@ -230,21 +274,17 @@ theorem exists_notMem_isRegularLocalRing_quotient [IsNoetherianRing A] (p : Idea
       apply hxm2
       rw [h0]
       exact Ideal.zero_mem _
-    have hcol : ∀ y ∈ Submodule.colon I {a}, ∃ s ∉ p, s * y ∈ I := by
-      intro y hy
-      have hya : y * a ∈ I := Submodule.mem_colon_singleton.mp hy
+    have hcol : ∀ y : A, y * a ∈ I → algebraMap A (Localization.AtPrime p) y ∈
+        I.map (algebraMap A (Localization.AtPrime p)) := by
+      intro y hya
       have h1 : Ideal.Quotient.mk (I.map (algebraMap A (Localization.AtPrime p)))
           (algebraMap A (Localization.AtPrime p) y) *
           Ideal.Quotient.mk (I.map (algebraMap A (Localization.AtPrime p)))
             (algebraMap A (Localization.AtPrime p) a) = 0 := by
         rw [← map_mul, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
         exact Ideal.mem_map_of_mem _ hya
-      have h2 := (mul_eq_zero.mp h1).resolve_right hx0
-      rw [Ideal.Quotient.eq_zero_iff_mem] at h2
-      obtain ⟨s, hs, hsy⟩ :=
-        (IsLocalization.algebraMap_mem_map_algebraMap_iff p.primeCompl _ I y).mp h2
-      exact ⟨s, hs, hsy⟩
-    obtain ⟨g, hg, hgc⟩ := exists_notMem_forall_mul_mem p I (Submodule.colon I {a}) hcol
+      exact Ideal.Quotient.eq_zero_iff_mem.mp ((mul_eq_zero.mp h1).resolve_right hx0)
+    obtain ⟨g, hg, hgc⟩ := exists_notMem_mem_nonZeroDivisors p I a hcol
     refine ⟨f * g, fun hm => (Ideal.IsPrime.mem_or_mem ‹_› hm).elim hf hg,
       fun q _ hpq hfgq hq => ?_⟩
     have hfq' : f ∉ q := fun h => hfgq (q.mul_mem_right g h)
@@ -258,34 +298,7 @@ theorem exists_notMem_isRegularLocalRing_quotient [IsNoetherianRing A] (p : Idea
       exact Ideal.mem_map_of_mem _
         ((IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime q) q a).mpr
           (hpq ha))
-    have hnzd : Ideal.Quotient.mk (I.map (algebraMap A (Localization.AtPrime q)))
-        (algebraMap A (Localization.AtPrime q) a) ∈ nonZeroDivisors C := by
-      refine mem_nonZeroDivisors_iff_right.mpr fun c hc => ?_
-      obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective c
-      obtain ⟨⟨b, t⟩, hw0⟩ := IsLocalization.mk'_surjective q.primeCompl w
-      dsimp only at hw0
-      subst hw0
-      rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem] at hc
-      have hut : IsUnit (algebraMap A (Localization.AtPrime q) t) :=
-        IsLocalization.map_units (Localization.AtPrime q) t
-      have hba : algebraMap A (Localization.AtPrime q) (b * a) ∈
-          I.map (algebraMap A (Localization.AtPrime q)) := by
-        have := Ideal.mul_mem_right (algebraMap A (Localization.AtPrime q) t) _ hc
-        rwa [mul_right_comm, IsLocalization.mk'_spec, ← map_mul] at this
-      obtain ⟨u, hu, hub⟩ :=
-        (IsLocalization.algebraMap_mem_map_algebraMap_iff q.primeCompl _ I _).mp hba
-      have hcol' : u * b ∈ Submodule.colon I {a} := by
-        rw [Submodule.mem_colon_singleton, smul_eq_mul, mul_assoc]
-        exact hub
-      have hb : algebraMap A (Localization.AtPrime q) b ∈
-          I.map (algebraMap A (Localization.AtPrime q)) := by
-        refine algebraMap_mem_map_of_mul_mem q I (g := g * u)
-          (fun h => (Ideal.IsPrime.mem_or_mem ‹_› h).elim hgq hu) ?_
-        rw [mul_assoc]
-        exact hgc _ hcol'
-      rw [Ideal.Quotient.eq_zero_iff_mem]
-      rw [← IsLocalization.mk'_spec (Localization.AtPrime q) b t] at hb
-      exact (Ideal.mul_unit_mem_iff_mem _ hut).mp hb
+    have hnzd := hgc q hgq
     set xq : C := Ideal.Quotient.mk (I.map (algebraMap A (Localization.AtPrime q)))
       (algebraMap A (Localization.AtPrime q) a)
     have hreg_q : IsRegularLocalRing (C ⧸ span {xq}) :=
