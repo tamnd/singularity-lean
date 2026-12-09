@@ -33,7 +33,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 
 * `MainInputsOver`: the hypotheses of Theorem 22.1.1 for one field.
 * `ResolutionConclusionsOver`: the conclusions of Theorem 22.1.1 for one field.
-* `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7, a cited input.
+* `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7. Corollaries 25.1.1 and 25.1.2 use it only for a regular scheme, which `exists_compactification_of_isRegularScheme` proves.
 * `QuestionEmbedded`, `QuestionNonSeparated`: Questions 25.2.6 and 25.2.11.
 * `ThreefoldResolution`, `EmbeddedResolutionOfDivisors`: [CP08, CP09] and [CJS20, Corollary 0.4], Appendix A.7.3 and A.7.2(b), cited inputs.
 
@@ -63,6 +63,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two`: Corollary 17.4.2 and Theorem 17.5.1 in transcendence degree three from Statements O and X in transcendence degree two only.
 * `resolution_two_of_statements`, `resolution_two_of_perfect`, `resolution_three_of_perfect`: Theorems 22.1.1 and 22.1.3 in dimension two, with Statements `F_2(k)`, `C_2(k)`, `P_2(k)` and Question 8.4.3 as the only open hypotheses, and Theorem 22.1.3 in dimension three, which adds only Statements O and X in transcendence degree two.
 * `resolution_of_finiteType_over_perfect_two`, `resolution_of_finiteType_over_perfect_three`: Theorem 22.1.4 for `n + r ≤ 2`, with no hypothesis of Part IV, and for `n + r ≤ 3`, which adds only Statements O and X in transcendence degree two over `F`.
+* `exists_compactification_of_isRegularScheme`: Nagata's compactification theorem for a regular scheme, Appendix A.2.7 in the case that Chapter 25 uses.
 * `regularCompactification_of_statements`: Corollary 25.1.1, regular compactification.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b), smooth compactification over perfect fields.
 * `smoothProperModel_of_statements`: Corollary 25.1.2(a), smooth proper models of function fields over perfect fields.

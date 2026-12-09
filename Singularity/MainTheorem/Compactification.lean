@@ -7,20 +7,23 @@ import Singularity.Scheme.BlowupVariety
 import Singularity.Scheme.ProjBlowupIdeal
 import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.SmoothRegular
+import Singularity.Valuation.NagataScheme
 
 /-!
 # A regular compactification
 
-This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2, smooth projective models and the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, is a cited input of Corollaries 25.1.1 and 25.1.2(b).
+This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2, smooth projective models and the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Corollaries 25.1.1 and 25.1.2(b) use Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, for a regular scheme. This file proves that case (`exists_compactification_of_isRegularScheme`) from Nagata's theorem for an integral scheme (`NagataScheme.exists_compactification_of_isIntegral`), so the corollaries have no Nagata hypothesis.
 
 Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem gives an open immersion `ι : U ⟶ Ū` with `Ū` proper over `k`. The scheme-theoretic image `Z` of `ι` is the closure of `U` with its reduced structure, and `U` is a dense open subscheme of `Z` (`Scheme.Hom.toImage`). So `Z` is a variety, proper over `k`, of the dimension of `U` (`topologicalKrullDim_le_of_dense`), and the complement `E` of `U` is closed, nowhere dense and contains the singular locus of `Z`. Conclusion (1) of Theorem 22.1.1 gives a strong resolution `σ : W ⟶ Z` of the pair `(Z, E)`. It is an isomorphism over `U`, the preimage of `U` is dense, and the preimage of `E` is an snc divisor.
 
 ## Main definitions
 
-* `NagataCompactification`: Nagata's compactification theorem over a field, Appendix A.2.7.
+* `NagataCompactification`: the statement of Nagata's compactification theorem over a field, Appendix A.2.7. It is proved here only for a regular scheme, the case that the corollaries use.
 
 ## Main results
 
+* `isIso_sigmaDesc_irreducibleComponentι`: a reduced Noetherian scheme whose local rings are domains is the disjoint union of its irreducible components.
+* `exists_compactification_of_isRegularScheme`: Nagata's compactification theorem for a regular scheme.
 * `isReduced_image`: the scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced.
 * `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`: Corollary 25.1.1.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b).
@@ -44,7 +47,7 @@ universe u
 
 namespace Singularity
 
-/-- Appendix A.2.7, Nagata's compactification theorem [Con07, Theorem 4.1], over a field: every separated scheme of finite type over a field `k` is an open subscheme of a scheme proper over `k`. The book states it over a quasi-compact quasi-separated base. Its proof uses only this case. -/
+/-- Appendix A.2.7, Nagata's compactification theorem [Con07, Theorem 4.1], over a field: every separated scheme of finite type over a field `k` is an open subscheme of a scheme proper over `k`. The book states it over a quasi-compact quasi-separated base. Its proof uses only this case, and only for a regular scheme, which `exists_compactification_of_isRegularScheme` proves. The general case, for a scheme that is not reduced or not a disjoint union of integral schemes, is not proved here. -/
 def NagataCompactification : Prop :=
   ∀ (k : Type u) [Field k] (U : Scheme.{u}) (f : U ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsSeparated f], ∃ (Y : Scheme.{u}) (ι : U ⟶ Y) (g : Y ⟶ Spec (.of k)),
@@ -60,18 +63,84 @@ instance isReduced_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [IsRe
     exact (inferInstance : IsReduced (Spec (.of (Γ(Y, V) ⧸ f.ker.ideal V))))
   exact @IsReduced.of_openCover f.image f.ker.subschemeCover.openCover this
 
-/-- Corollary 25.1.1 from the conclusions of Theorem 22.1.1 over `k` and Nagata's theorem. Let `U` be a regular separated scheme of finite type over `k` with `dim U ≤ n`. Then there is an open immersion `j : U ⟶ W` over `k` into a regular scheme `W` proper over `k` such that `U` is dense in `W` and `W ∖ U` is an snc divisor of `W`. If `k` is perfect, `W` is smooth over `k`.
+open CategoryTheory.Limits in
+/-- A reduced Noetherian scheme `X` whose local rings are domains is the disjoint union of its irreducible components, with the reduced structure. A point with a domain stalk lies on one component only (`Components.eq_of_mem_of_isDomain`), so the open sets off the other components cover `X`, and over each of them the inclusion of its component is an isomorphism (`Reduction.isIso_sigmaDesc_restrict_iSup`). -/
+theorem isIso_sigmaDesc_irreducibleComponentι {X : Scheme.{u}} [IsNoetherian X] [IsReduced X]
+    (hX : ∀ x : X, IsDomain (X.presheaf.stalk x)) :
+    IsIso (Sigma.desc fun Z : irreducibleComponents X => X.irreducibleComponentι Z.1 Z.2) := by
+  let σ := (irreducibleComponents X : Set (Set X))
+  let j : ∀ Z : σ, X.irreducibleComponent Z.1 Z.2 ⟶ X := fun Z => X.irreducibleComponentι Z.1 Z.2
+  let W : σ → X.Opens := fun Z => X.irreducibleComponentOpen Z.1
+  have hW : ⨆ _ : Unit, ⨆ Z, W Z = ⊤ := by
+    refine eq_top_iff.mpr fun x _ => ?_
+    have := hX x
+    obtain ⟨Z0, hZ0, hxZ0⟩ := Components.exists_mem_irreducibleComponents x
+    have hx : x ∈ W ⟨Z0, hZ0⟩ := Components.mem_irreducibleComponentOpen X Z0 fun Z' hZ' hx' =>
+      Components.eq_of_mem_of_isDomain hZ' hZ0 hx' hxZ0
+    simp only [iSup_const]
+    exact (le_iSup W ⟨Z0, hZ0⟩) hx
+  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) _ hW
+    fun _ => ?_
+  refine Reduction.isIso_sigmaDesc_restrict_iSup j W
+    (fun Z => Components.isIso_irreducibleComponentι_restrict X Z.1 Z.2 (W Z) le_rfl)
+    fun Z Z' x' hx => ?_
+  by_contra hne
+  refine hx ⟨Z'.1, ⟨Z'.2, fun h => hne (Subtype.ext h)⟩, ?_⟩
+  have : j Z' x' ∈ Set.range (j Z') := ⟨x', rfl⟩
+  rwa [Components.range_irreducibleComponentι] at this
 
-Step 1: Nagata's theorem gives `ι : U ⟶ Ū`, and `Z` is its scheme-theoretic image, the reduced closure of `U`, with `U` dense and open in `Z`. Step 2: the complement `E` of `U` is closed and nowhere dense and contains `Sing Z`. Step 3: conclusion (1) gives a strong resolution `σ : W ⟶ Z` of `(Z, E)`, an isomorphism over `U` (Proposition 8.1.4(1)) with `σ⁻¹(U)` dense (Proposition 8.1.4(2)). Step 4: `W` is proper over `k`, and smooth if `k` is perfect [RegSm]. -/
+set_option backward.isDefEq.respectTransparency false in
+open CategoryTheory.Limits in
+/-- **Nagata's compactification theorem for a regular scheme**, Appendix A.2.7 of the book for a regular `U`, the case that Corollaries 25.1.1 and 25.1.2 use. A regular scheme `U`, separated, quasi-compact and locally of finite type over `k`, is an open subscheme of a scheme proper over `k`.
+
+The local rings of `U` are domains, so `U` is the finite disjoint union of its irreducible components `U_i` (`isIso_sigmaDesc_irreducibleComponentι`), and each `U_i` is integral. Nagata's theorem for an integral scheme (`NagataScheme.exists_compactification_of_isIntegral`) gives open immersions `U_i ⟶ Y_i` with `Y_i` proper over `k`. The disjoint union of the `Y_i` is proper over `k` (`Reduction.isProper_sigmaDesc`), and the disjoint union of the open immersions is an open immersion, since their images lie in the disjoint pieces `Y_i`. -/
+theorem exists_compactification_of_isRegularScheme {k : Type u} [Field k] (U : Scheme.{u})
+    (f : U ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
+    (hU : IsRegularScheme U) :
+    ∃ (Y : Scheme.{u}) (ι : U ⟶ Y) (g : Y ⟶ Spec (.of k)),
+      IsOpenImmersion ι ∧ IsProper g ∧ ι ≫ g = f := by
+  have : IsReduced U := isReduced_of_isRegularScheme hU
+  have : IsLocallyNoetherian U := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace U := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian U := {}
+  let σ := (irreducibleComponents U : Set (Set U))
+  have : Finite σ := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
+  let j : ∀ Z : σ, U.irreducibleComponent Z.1 Z.2 ⟶ U := fun Z => U.irreducibleComponentι Z.1 Z.2
+  have : IsIso (Sigma.desc j) := isIso_sigmaDesc_irreducibleComponentι fun x => by
+    have : IsRegularLocalRing (U.presheaf.stalk x) := hU x
+    exact Algebra.isDomain_of_isRegularLocalRing _
+  choose Y ι g hι hg hιg using fun Z : σ =>
+    NagataScheme.exists_compactification_of_isIntegral (U.irreducibleComponent Z.1 Z.2) (j Z ≫ f)
+  have : ∀ Z, IsOpenImmersion (ι Z ≫ Sigma.ι Y Z) := fun Z => by have := hι Z; infer_instance
+  have : ∀ Z, IsProper (g Z) := hg
+  let ι' := Sigma.desc fun Z => ι Z ≫ Sigma.ι Y Z
+  have : IsOpenImmersion ι' := by
+    refine isOpenImmersion_sigmaDesc _ _ fun Z Z' hne => ?_
+    refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨a, rfl⟩ ⟨b, hb⟩
+    refine hne (Reduction.eq_of_sigmaι_eq (ι Z' b) (ι Z a) ?_).symm
+    simpa only [Scheme.Hom.comp_apply] using hb
+  have : LocallyOfFiniteType (Sigma.desc g) :=
+    IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) fun Z => inferInstance
+  have : IsLocallyNoetherian (∐ Y) := LocallyOfFiniteType.isLocallyNoetherian (Sigma.desc g)
+  refine ⟨∐ Y, inv (Sigma.desc j) ≫ ι', Sigma.desc g, inferInstance,
+    Reduction.isProper_sigmaDesc g, ?_⟩
+  rw [Category.assoc, IsIso.inv_comp_eq]
+  refine Sigma.hom_ext _ _ fun Z => ?_
+  simp [ι', hιg]
+
+/-- Corollary 25.1.1 from the conclusions of Theorem 22.1.1 over `k`. Let `U` be a regular separated scheme of finite type over `k` with `dim U ≤ n`. Then there is an open immersion `j : U ⟶ W` over `k` into a regular scheme `W` proper over `k` such that `U` is dense in `W` and `W ∖ U` is an snc divisor of `W`. If `k` is perfect, `W` is smooth over `k`.
+
+Step 1: Nagata's theorem for a regular scheme (`exists_compactification_of_isRegularScheme`) gives `ι : U ⟶ Ū`, and `Z` is its scheme-theoretic image, the reduced closure of `U`, with `U` dense and open in `Z`. Step 2: the complement `E` of `U` is closed and nowhere dense and contains `Sing Z`. Step 3: conclusion (1) gives a strong resolution `σ : W ⟶ Z` of `(Z, E)`, an isomorphism over `U` (Proposition 8.1.4(1)) with `σ⁻¹(U)` dense (Proposition 8.1.4(2)). Step 4: `W` is proper over `k`, and smooth if `k` is perfect [RegSm]. -/
 theorem ResolutionConclusionsOver.regularCompactification {n : ℕ} {k : Type u} [Field k]
-    (h : ResolutionConclusionsOver n k) (hN : NagataCompactification.{u}) (U : Scheme.{u})
+    (h : ResolutionConclusionsOver n k) (U : Scheme.{u})
     (f : U ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     (hU : IsRegularScheme U) (hdim : topologicalKrullDim U ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
       IsProper g ∧ IsRegularScheme W ∧ Dense (Set.range j) ∧
         (∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D) ∧
           (PerfectField k → Smooth g) := by
-  obtain ⟨Y, ι, g, _, _, hιg⟩ := hN k U f
+  obtain ⟨Y, ι, g, _, _, hιg⟩ := exists_compactification_of_isRegularScheme U f hU
   have : QuasiCompact (ι ≫ g) := hιg ▸ inferInstance
   have : QuasiCompact ι := QuasiCompact.of_comp ι g
   have : IsReduced U := isReduced_of_isRegularScheme hU
@@ -123,18 +192,18 @@ theorem ResolutionConclusionsOver.regularCompactification {n : ℕ} {k : Type u}
 
 /-- Corollary 25.1.1, regular compactification. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Let `U` be a regular separated scheme of finite type over `k` with `dim U ≤ n`. Then there is an open immersion `U ⊆ W` into a regular scheme `W` proper over `k` such that `U` is dense in `W` and `W ∖ U` is an snc divisor of `W`. If `k` is perfect, `W` is smooth over `k`.
 
-The open immersion is `j : U ⟶ W` over `k`, and the divisor is an ideal sheaf on `W` with support the complement of the range of `j`. Nagata's compactification theorem (`hN`) is a cited input, Appendix A.2.7. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis. -/
+The open immersion is `j : U ⟶ W` over `k`, and the divisor is an ideal sheaf on `W` with support the complement of the range of `j`. Nagata's compactification theorem, Appendix A.2.7, is proved for a regular `U` (`exists_compactification_of_isRegularScheme`). As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis. -/
 theorem regularCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
     (hin : OneBlowup.OneBlowupInputs.{u} p)
-    (hN : NagataCompactification.{u}) (U : Scheme.{u}) (f : U ⟶ Spec (.of k))
+    (U : Scheme.{u}) (f : U ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (hU : IsRegularScheme U)
     (hdim : topologicalKrullDim U ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
       IsProper g ∧ IsRegularScheme W ∧ Dense (Set.range j) ∧
         (∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D) ∧
           (PerfectField k → Smooth g) :=
-  (resolution_of_statements k hk h hin).regularCompactification hN U f hU hdim
+  (resolution_of_statements k hk h hin).regularCompactification U f hU hdim
 
 /-- Corollary 25.1.2(b), smooth compactification over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every smooth separated scheme `U` of finite type over `k` with `dim U ≤ n` is a dense open subscheme of a smooth proper scheme `W` over `k` such that `W ∖ U` is an snc divisor.
 
@@ -142,13 +211,13 @@ A smooth scheme over a field is regular (`regularLocus_eq_univ_of_smooth`), so C
 theorem smoothCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
     (hin : OneBlowup.OneBlowupInputs.{u} p)
-    (hN : NagataCompactification.{u}) (U : Scheme.{u}) (f : U ⟶ Spec (.of k)) [Smooth f]
+    (U : Scheme.{u}) (f : U ⟶ Spec (.of k)) [Smooth f]
     [QuasiCompact f] [IsSeparated f] (hdim : topologicalKrullDim U ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
       IsProper g ∧ Smooth g ∧ Dense (Set.range j) ∧
         ∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D := by
   obtain ⟨W, g, j, hj, hjg, hg, -, hd, hD, hsm⟩ := regularCompactification_of_statements k
-    (isFFiniteField_of_perfectRing k p) h hin hN U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
+    (isFFiniteField_of_perfectRing k p) h hin U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
   exact ⟨W, g, j, hj, hjg, hg, hsm ‹_›, hd, hD⟩
 
 /-- A function field `K/k` has an affine model: if `K = k(a_1, ..., a_m)`, then `k[a_1, ..., a_m]` is finitely generated over `k` with fraction field `K`. -/
@@ -209,11 +278,11 @@ theorem nonempty_functionField_Spec_algEquiv {K : Type u} [Field K] [Algebra k K
 
 end FunctionField
 
-/-- Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over `k` and Nagata's theorem, in a form over any field. Let `K/k` be a function field with `trdeg_k K ≤ n`. Then there is an integral regular scheme `W` proper over `k` with function field `K`, and `W` is smooth over `k` if `k` is perfect.
+/-- Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over `k`, in a form over any field. Let `K/k` be a function field with `trdeg_k K ≤ n`. Then there is an integral regular scheme `W` proper over `k` with function field `K`, and `W` is smooth over `k` if `k` is perfect.
 
 The book takes an affine model `X_0 = Spec A` of `K`, its closure `X` in a projective space, and a strong resolution of `X`. Here the regular locus `U` of `Spec A` is a regular open subscheme with function field `K`, of dimension at most `trdeg_k K`, and Corollary 25.1.1 (`regularCompactification`) gives a dense open immersion `U ⟶ W` with `W` regular and proper over `k`. The scheme `W` is regular, so reduced, and irreducible as the closure of the image of `U`, so it is integral, and the open immersions `U ⟶ W` and `U ⟶ Spec A` identify the function fields of `W`, `U` and `Spec A` with `K`. -/
 theorem ResolutionConclusionsOver.regularProperModel {n : ℕ} {k : Type u} [Field k]
-    (h : ResolutionConclusionsOver n k) (hN : NagataCompactification.{u}) {K : Type u} [Field K]
+    (h : ResolutionConclusionsOver n k) {K : Type u} [Field K]
     [Algebra k K] (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), IsProper g ∧
       IsRegularScheme W ∧ (PerfectField k → Smooth g) ∧
@@ -245,7 +314,7 @@ theorem ResolutionConclusionsOver.regularProperModel {n : ℕ} {k : Type u} [Fie
   have hdimU : topologicalKrullDim U ≤ n :=
     U.ι.isEmbedding.isInducing.topologicalKrullDim_le.trans hX
   -- Corollary 25.1.1 for `U`.
-  obtain ⟨W, g, j, _, hjg, hg, hW, hd, -, hsm⟩ := h.regularCompactification hN U (U.ι ≫ f) hU hdimU
+  obtain ⟨W, g, j, _, hjg, hg, hW, hd, -, hsm⟩ := h.regularCompactification U (U.ι ≫ f) hU hdimU
   have : IsIntegral W := by
     have := isReduced_of_isRegularScheme hW
     have : IrreducibleSpace W := by
@@ -263,17 +332,17 @@ theorem ResolutionConclusionsOver.regularProperModel {n : ℕ} {k : Type u} [Fie
 
 /-- Corollary 25.1.2(a), smooth models of function fields over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every function field `K/k` with `trdeg_k K ≤ n` has a smooth proper model: an integral scheme `W`, smooth and proper over `k`, with function field `K`.
 
-The book asks for a projective model. Mathlib has no projective morphisms, so `W` is proper over `k`, as in `Statements/Fundamental.lean`; the proof of the book gives a projective model from the closure of an affine model in a projective space, and this proof uses Nagata's theorem (`hN`, Appendix A.2.7) in its place. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis, and `k` is F-finite since it is perfect (`isFFiniteField_of_perfectRing`). -/
+The book asks for a projective model. Mathlib has no projective morphisms, so `W` is proper over `k`, as in `Statements/Fundamental.lean`; the proof of the book gives a projective model from the closure of an affine model in a projective space, and this proof uses Nagata's theorem for a regular scheme (`exists_compactification_of_isRegularScheme`, Appendix A.2.7) in its place. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis, and `k` is F-finite since it is perfect (`isFFiniteField_of_perfectRing`). -/
 theorem smoothProperModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
     (hin : OneBlowup.OneBlowupInputs.{u} p)
-    (hN : NagataCompactification.{u}) {K : Type u} [Field K] [Algebra k K]
+    {K : Type u} [Field K] [Algebra k K]
     (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
     ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProper g ∧
       letI := functionFieldAlgebra g
       Nonempty (W.functionField ≃ₐ[k] K) := by
   obtain ⟨W, g, hi, hg, -, hsm, he⟩ :=
-    (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProperModel hN
+    (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProperModel
       hK htr
   exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
 
