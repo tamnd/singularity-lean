@@ -84273,3 +84273,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example (1) after Definition 7.6.1 and Example 7.6.7(1): on W = Bl_0 A^2 with pi = (xy), the exceptional line E is the only component through its stratum point, m_E = ord_E(xy) = 2, and the divisorial point w_E exists and is the point w_(1/2) of E6.'
+    - name: Singularity.ATwoLink.fan
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b), auxiliary: the fan of the minimal resolution of the A_2 singularity z^3 = xy, the star subdivision of the faces of sigma at two rays, a regular fan.'
+    - name: Singularity.ATwoLink.support_fan
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b), auxiliary: the fan of the minimal resolution of the A_2 singularity has support sigma.'
+    - name: Singularity.ATwoLink.rays_fan
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): the rays of the fan of the minimal resolution of the A_2 singularity are the four rays (3, 0), (2, 1), (1, 2), (0, 3) of the book, in the basis (1, 2), (2, 1) of the lattice N.'
+    - name: Singularity.ATwoLink.charZ_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b), auxiliary: in the toric ring of sigma, z^3 = xy.'
+    - name: Singularity.ATwoLink.mem_toricPolytope
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): the polytope P_sigma of the pair (X, (z)) is the segment from (3, 0) to (0, 3) of the book.'
+    - name: Singularity.ATwoLink.toricNorm_charX
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): the value of x at the toric point of (a, 1 - a) is e^(-(2 - a)).'
+    - name: Singularity.ATwoLink.toricNorm_charY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): the value of y at the toric point of (a, 1 - a) is e^(-(1 + a)).'
+    - name: Singularity.ATwoLink.toricNorm_charZ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): the value of z at each toric point of P_sigma is e^(-1).'
+    - name: Singularity.ATwoLink.skeleton_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.7 (E2b): for X = V(z^3 - xy) with pi = (z), the minimal resolution X_Sigma of the A_2 singularity is a model, the pair is snc, its four boundary components have multiplicity 1, its skeleton is the segment P_sigma and its retraction is r_sigma, by Proposition 7.5.4(3).'
+    - name: Singularity.ATwoLink.divisorialPoint_vertex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (3) after Definition 7.6.1, with Example 7.5.7 (E2b): the vertex (2, 1) of the skeleton of the A_2 resolution is the divisorial point w_E of the exceptional curve of the ray (2, 1), with m_E = ord_E(z) = 1.'
