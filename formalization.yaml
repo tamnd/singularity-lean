@@ -9204,6 +9204,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The pointwise form of an equality J2 O_Y = (J O_Y)^d J1 of ideal sheaves.'
+    - name: Singularity.comap_eq_of_pullbackIdealAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(1) of Volume 10: an equality J2 O_{Y,y} = (J O_{Y,y})^d J1_y at each point of Y gives J2 O_Y = (J O_Y)^d J1.'
     - name: Singularity.isInvertibleInverseImage_comap_iff
       kind: theorem
       status: proved
@@ -10811,7 +10815,39 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian and normal, covered by spectra of quasi-excellent rings, given Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 as stated, for X Noetherian and normal, not necessarily integral, covered by spectra of quasi-excellent rings, given Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent.'
+    - name: Singularity.isIso_c_of_iSup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10 on a scheme that is not integral: the map from O_X to the push forward of the structure sheaf along f is an isomorphism if it is one over each member of an open cover.'
+    - name: Singularity.exists_finset_isIntegral_open
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10, the reduction to an integral X: a Noetherian scheme whose local rings are domains is covered by finitely many integral open sets.'
+    - name: Singularity.isNowhereDense_support_comap_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10: the restriction to an open set of an ideal sheaf with nowhere dense support has nowhere dense support.'
+    - name: Singularity.normalizedBlowupHypotheses_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.10 of Volume 10: the hypotheses of the proposition restrict to an open set of X.'
+    - name: Singularity.IsNormalizedBlowup.isIso_c_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10, the first claim g_* O_Z = O_X, for X Noetherian with integrally closed domains as local rings and universally finite normalizations locally, not necessarily integral.'
+    - name: Singularity.IsNormalizedBlowup.map_compositeIdeal_ideal_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10, the ideal J2_d as the push forward of (J O_Z)^d J1, for X not necessarily integral.'
+    - name: Singularity.IsNormalizedBlowup.comp_of_comap_eq_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(3) of Volume 10 for X not necessarily integral, from the integral case on a finite cover by integral open sets.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10(1) and (4) of Volume 10 for X Noetherian with integrally closed domains as local rings and universally finite normalizations locally, not necessarily integral, glued from the integral case on a finite cover by integral open sets.'
     - name: Singularity.exists_specializes_comap_maximalIdeal
       kind: theorem
       status: proved

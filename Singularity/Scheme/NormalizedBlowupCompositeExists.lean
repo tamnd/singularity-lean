@@ -16,7 +16,7 @@ Proposition 6.2.10 of Volume 10 says the following. Let `X` be an integral quasi
 3. the normalized blowup along `J'` of `Z` is the normalized blowup of `X` along `J J''_{d-1}`,
 4. it is also the normalized blowup of `X` along `J''_d`.
 
-The proofs here assume that `X` has universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`). This holds when `X` is locally of finite type over a field, and, given Theorem 6.2.4 as the named hypothesis `FiniteNormalizationOverQuasiExcellent`, when `X` is covered by spectra of quasi-excellent rings (`IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent`).
+The proofs here assume that `X` has universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`). This holds when `X` is locally of finite type over a field, and, given Theorem 6.2.4 as the named hypothesis `FiniteNormalizationOverQuasiExcellent`, when `X` is covered by spectra of quasi-excellent rings. The reduction to an integral `X` and the quasi-excellent case are in `Singularity.Scheme.NormalizedBlowupCompositeNormal`.
 
 This file only combines parts that are proved elsewhere. Part 1 is `Singularity.normalizedBlowupComposition`, from Proposition 6.2.9(3) and the case of a blowup along a power. Part 3 is `IsNormalizedBlowup.comp_of_comap_eq`. Part 4 is the new step here: the ideal sheaves `J J''_{d-1}` and `J''_d` have the same inverse image `(J 𝒪_Z)^d J'` on `Z`, so they have the same values on the valuations that dominate `X` (part 2, `hasSameValuations_of_pullbackIdealAt_eq`), and by Corollary 6.2.7 their normalized blowups agree (`IsNormalizedBlowup.of_comap_eq`).
 
@@ -25,7 +25,6 @@ This file only combines parts that are proved elsewhere. Part 1 is `Singularity.
 * `Singularity.IsNormalizedBlowup.of_comap_eq`: two ideal sheaves with nowhere dense supports and the same inverse image on the normalized blowup `g` along `J` have the same normalized blowups.
 * `Singularity.IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul`: part 2 of Proposition 6.2.10, the values of `J''_d` at a valuation that dominates a point of `X`.
 * `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp`: Proposition 6.2.10 for `X` with universally finite normalizations locally.
-* `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent`: Proposition 6.2.10 for quasi-excellent `X`, given Theorem 6.2.4.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -100,40 +99,16 @@ theorem IsNormalizedBlowup.exists_isNormalizedBlowup_comp [IsIntegral X] [IsNoet
   obtain ⟨d₀, hd₀⟩ := normalizedBlowupComposition hN hX J hJ Z g hg J' hJ'
   have hnd : IsNowhereDense ((J.support : Set X) ∪ g '' (J'.support : Set Z)) :=
     hg.isNowhereDense_support_union_image hX hJ J'.support.isClosed hJ'
-  -- The stalk condition of part 1 as an equality of ideal sheaves on `Z`.
-  have hcomap : ∀ {d : ℕ} {K : X.IdealSheafData},
-      (∀ z, pullbackIdealAt g K z = pullbackIdealAt g J z ^ d * stalkIdeal J' z) →
-        K.comap g = J.comap g ^ d * J' := fun {d} {K} hK => by
-    have h : ∀ z, stalkIdeal (K.comap g) z = stalkIdeal (J.comap g ^ d * J') z := fun z => by
-      rw [stalkIdeal_comap, hK, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap]
-    exact le_antisymm (le_of_stalkIdeal_le fun z => (h z).le)
-      (le_of_stalkIdeal_le fun z => (h z).ge)
   refine ⟨d₀ + 1, fun d hd => ?_⟩
   obtain ⟨hJ₂p, hJ₂s⟩ := hd₀ d (by omega)
   obtain ⟨hJ₁p, hJ₁s⟩ := hd₀ (d - 1) (by omega)
   refine ⟨hJ₂p, hJ₂s, fun Y' q hq => ?_⟩
-  have h1 := hcomap hJ₁p
+  have h1 := comap_eq_of_pullbackIdealAt_eq hJ₁p
   have h3 : IsNormalizedBlowup (q ≫ g) (J * compositeIdeal g J J' (d - 1)) :=
     IsNormalizedBlowup.comp_of_comap_eq hN hX hJ hg hJ' h1 hJ₁s hq
   refine IsNormalizedBlowup.of_comap_eq hN hX hJ hg
     (isNowhereDense_support_mul hJ (hnd.mono hJ₁s)) (hnd.mono hJ₂s) ?_ h3
-  rw [idealSheaf_comap_mul, h1, hcomap hJ₂p, ← mul_assoc, ← pow_succ',
+  rw [idealSheaf_comap_mul, h1, comap_eq_of_pullbackIdealAt_eq hJ₂p, ← mul_assoc, ← pow_succ',
     Nat.sub_add_cancel (by omega : 1 ≤ d)]
-
-/-- **Proposition 6.2.10 of Volume 10** for a quasi-excellent scheme, given Theorem 6.2.4 (`FiniteNormalizationOverQuasiExcellent`). Let `X` be an integral Noetherian scheme covered by affine open sets with quasi-excellent rings of sections, whose local rings are integrally closed. Let `g : Z ⟶ X` be the normalized blowup along an ideal sheaf `J` with nowhere dense support, and let `J'` be an ideal sheaf on `Z` with nowhere dense support. There is `d₀` such that for each `d ≥ d₀` the ideal sheaf `J''_d = g_*((J 𝒪_Z)^d J')` on `X` (`compositeIdeal g J J' d`, a push forward by `IsNormalizedBlowup.map_compositeIdeal_ideal`) has `J''_d 𝒪_{Z,z} = (J 𝒪_{Z,z})^d J'_z` at each point `z` of `Z` and `V(J''_d) ⊆ V(J) ∪ g(V(J'))`, and for each normalized blowup `q : Y' ⟶ Z` along `J'`, the composite `q ≫ g` is the normalized blowup of `X` along `J''_d`. -/
-theorem IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent [IsIntegral X]
-    [IsNoetherian X] (h624 : FiniteNormalizationOverQuasiExcellent.{u})
-    (hQE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ Algebra.IsQuasiExcellent Γ(X, U))
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
-    (hJ : IsNowhereDense (J.support : Set X)) {g : Z ⟶ X} (hg : IsNormalizedBlowup g J)
-    {J' : Z.IdealSheafData} (hJ' : IsNowhereDense (J'.support : Set Z)) :
-    ∃ d₀ : ℕ, ∀ d ≥ d₀,
-      (∀ z : Z, pullbackIdealAt g (compositeIdeal g J J' d) z =
-        pullbackIdealAt g J z ^ d * stalkIdeal J' z) ∧
-      ((compositeIdeal g J J' d).support : Set X) ⊆
-        (J.support : Set X) ∪ g '' (J'.support : Set Z) ∧
-      ∀ (Y' : Scheme.{u}) (q : Y' ⟶ Z), IsNormalizedBlowup q J' →
-        IsNormalizedBlowup (q ≫ g) (compositeIdeal g J J' d) :=
-  hg.exists_isNormalizedBlowup_comp (.of_isQuasiExcellent h624 hQE) hX hJ hJ'
 
 end Singularity
