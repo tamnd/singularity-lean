@@ -78626,7 +78626,27 @@ status:
     - name: Singularity.Monomialization.exists_iso_properModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): every integral scheme X proper over k with function field K is isomorphic over k to the scheme of a proper model of K/k in the sense of Zariski and Samuel, and the isomorphism preserves the local rings in K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): every integral scheme X proper over k with function field K is isomorphic over k to the scheme of a proper model of K/k in the sense of Zariski and Samuel, and the isomorphism preserves the local rings in K and is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.genericMap_eq_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map Spec K to W of the generic point of an integral scheme W, through an identification of its function field with K, is the map through the local ring at any point equal to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isKMap_of_genericMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a map of integral schemes whose composite with the map Spec K to W of the generic point is the map Spec K to X of the generic point is the identity on K: it maps the generic point to the generic point, and the map of function fields commutes with the identifications with K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.fractionSpec_chartι
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map Spec K to Spec A of a chart A of a proper model, followed by the inclusion of the chart in the scheme of the model, is the map of the generic point of that scheme. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.genericMap_schemeHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map of the scheme of the proper model to X, composed with the map Spec K to the scheme of the generic point, is the map Spec K to X of the generic point: the map is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isKMap_schemeHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map of the scheme of the proper model to X is the identity on K, in the form T8ModelSchemeData.IsKMap. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
