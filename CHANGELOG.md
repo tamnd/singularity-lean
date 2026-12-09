@@ -12,6 +12,8 @@ This release proves Corollary 11.1.12 in full, one more claim of Lemma 12.2.1, s
 - Corollary 11.1.12, the log regularity clause: some stable ideal makes the centre of every point of the link log regular (`LinkFrame.HasGlobalR.exists_isLogRegular`, `Control/GaussLink.lean`). It assumes that the ground field is F-finite, as Proposition 9.2.5(4) does. With `exists_controls_univ` the corollary is in Lean in full (#2314).
 - Lemma 12.2.1: the conductor is an ideal of ν_* O and the largest such ideal inside O_X (`OneBlowup.le_comap_conductorSheaf_iff`, `exists_app_eq_of_le_comap_conductorSheaf`, `Frames/ConductorSheaf.lean`). That V(e) is the non-normal locus is not in Lean (#2315).
 - Example 13.4.7, steps (2) to (4): the Hensel root θ of θ^2 = z^2 - x is not in K, k(θ) is trivially valued, and K^h = K_0^h (`exists_henselRoot`, `exists_sq_eq_near`, `absVal_aeval_eq_pow_natTrailingDegree`, `henselizationIn_fieldK_eq`, `Valuation/RankTwoLexHensel.lean`). The rings of Examples 13.5.5 and 13.5.6, including the ring of ord_x as a localization of the ring of v, R'_(z_1), R'/(z_1), R_p and R/p, are in `Valuation/RankTwoLexRings.lean` (#2316).
+- Proposition 6.3.7, Steps 1 and 2 for a stratum of any codimension: the chart of the blowup is R[T]/(a T_j - b_j), B/aB is a polynomial ring over R/I, and the chart is regular when a, b_0, ..., b_{n-1} are part of a regular system of parameters (`ker_stratumChartAeval`, `stratumChartQuotientEquiv`, `isRegularRing_idealChart_stratum`, `Scheme/BlowupStratumRegular.lean`). The snc conclusion, the statements on schemes and the cited part 4 are not in Lean (#2317).
+
 
 ## 0.11.72 - 2026-12-09
 
