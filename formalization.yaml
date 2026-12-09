@@ -87169,3 +87169,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: the case of isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing for an F-finite field K of characteristic p.'
+    - name: Singularity.Algebra.isAdicComplete_of_forall_smul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a module killed by an ideal I is I-adically complete.'
+    - name: Singularity.Algebra.bijective_includeRight_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a Noetherian local ring R and a finite R-algebra S killed by the maximal ideal, the map from S to the tensor product of the completion of R with S is bijective.'
+    - name: Singularity.Algebra.exists_nat_eq_of_nonneg_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: an element of WithBot ENat between 0 and a natural number is a natural number.'
+    - name: Singularity.Algebra.isReduced_tensorProduct_adicCompletion_of_isNagataRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a domain S that is a finite algebra over a Noetherian local ring R and a Nagata ring stays reduced after tensoring with the completion of R (Stacks 0331 in the semilocal form used in its proof).'
+    - name: Singularity.Algebra.isReduced_adicCompletion_of_isNagataRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian local domain that is a Nagata ring is analytically unramified (Stacks 0331).'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_isReduced_adicCompletion_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian local domain of characteristic p with reduced completion is N-1 (Stacks 032Y in characteristic p).'

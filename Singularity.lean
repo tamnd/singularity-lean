@@ -444,6 +444,7 @@ import Singularity.Algebra.CompleteNagataCharP
 import Singularity.Algebra.JapanesePolynomial
 import Singularity.Algebra.NagataLocalN1
 import Singularity.Algebra.NagataPermanence
+import Singularity.Algebra.AnalyticallyUnramified
 import Singularity.Algebra.AnalyticallyUnramifiedCriterion
 import Singularity.Algebra.CompleteNoetherCohen
 import Singularity.Algebra.NagataRing
