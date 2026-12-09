@@ -84077,6 +84077,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook over any field k, toward Theorem 4.3.3 (Knaf and Kuhlmann): for the big field algebraically closed, every function field in the big field of corank 0 whose residue field is separably generated over k has LM. The book takes k perfect, and uses it only for separating transcendence bases.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_preservesPIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: the criterion of Mac Lane, a finitely generated extension that is separable in the sense of Definition 3.2.2 is separably generated.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: a finitely generated field that embeds over k into a separably generated extension of k is separably generated over k.'
+    - name: Singularity.Monomialization.preservesPIndep_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: a subfield of a separable extension is separable, in the sense of Definition 3.2.2.'
+    - name: Singularity.Monomialization.preservesPIndep_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: a subfield of Omega contained in a subfield separable over k is separable over k.'
+    - name: Singularity.Monomialization.preservesPIndep_restrictScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: separability over k goes up a tower of subfields of Omega.'
+    - name: Singularity.Monomialization.preservesPIndep_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: adjoining to a subfield of Omega separable over k an element transcendental over it gives a field separable over k.'
+    - name: Singularity.Monomialization.preservesPIndep_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: the henselization in Omega of a subfield separable over k is separable over k.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_corank_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 of the handbook (Knaf and Kuhlmann) over any field k of characteristic p, the passage to higher rank: a function field in Omega of corank 0 whose residue field is separably generated over k is separably generated over k, since it lies in the henselization of its normal form kappa_0(x_1, ..., x_r) (Corollary 13.4.4).'
     - name: Singularity.Monomialization.exists_rank_of_ne_top
       kind: theorem
       status: proved
@@ -84129,6 +84161,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: the image in Omega of an Abhyankar valuation of rank one under an isometric embedding has corank 0.'
+    - name: Singularity.Monomialization.exists_isometric_of_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over any field k of characteristic p, for a residue field separably generated over k: an Abhyankar valuation ring of rank one embeds isometrically into an algebraically closed big field as a function field of corank 0 with residue field separably generated over k.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over any field k of characteristic p, for a residue field separably generated over k: a function field with an Abhyankar valuation ring of rank one whose residue field is separably generated over k is separably generated over k.'
     - name: Singularity.Monomialization.monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated
       kind: theorem
       status: proved

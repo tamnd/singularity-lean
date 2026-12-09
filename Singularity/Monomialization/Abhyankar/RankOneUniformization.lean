@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Abhyankar.LocalUniformization
-import Singularity.Monomialization.Abhyankar.Main
+import Singularity.Monomialization.Abhyankar.Separable
 import Singularity.Monomialization.Induction.BigFieldInvariants
 import Singularity.Valuation.Abhyankar.ResidueField
 
@@ -21,6 +21,8 @@ This is the book's. Let `|·|_V` be a real absolute value with valuation ring `V
 * `nonempty_algEquiv_residueField`: a real absolute value with valuation ring `V` has the residue field of `V`.
 * `trdeg_residueField_eq_residueTrdeg`: a real absolute value with valuation ring `V` has the residue transcendence degree of `V`.
 * `corank_fieldRange_eq_zero`: the image of an Abhyankar valuation of rank one in `Ω` has corank `0`.
+* `exists_isometric_of_isAbhyankarValuation`: the image in `Ω` of an Abhyankar valuation of rank one has corank `0` and the residue field of the valuation.
+* `isSeparablyGenerated_of_isAbhyankarValuation`: a function field with an Abhyankar valuation of rank one whose residue field is separably generated over `k` is separably generated over `k`.
 * `monomializationRatRank_of_isAbhyankarValuation`: the conclusion of Statement M for an Abhyankar valuation of rank one, with no hypothesis.
 * `hasMonomialLocalUniformization_of_isAbhyankarValuation`: local uniformization with monomial data.
 * `hasLocalUniformization_of_isAbhyankarValuation`: Remark 13.4.6, the rank one case of Theorem 4.3.3 over a perfect field of characteristic `p`.
@@ -125,20 +127,15 @@ theorem corank_fieldRange_eq_zero (hK : IsFunctionField k K) {V : ValuationSubri
     Cardinal.toNat_natCast]
   omega
 
-/-- **Remark 13.4.6, with monomial data in the form of Statement M**, over any field `k` of characteristic `p`. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`.
-
-The image of `(K, |·|_V)` in the big field `Ω` of Proposition 14.1.1 has corank `0` (`corank_fieldRange_eq_zero`), and its residue field is that of `V` (`nonempty_algEquiv_residueField_fieldRange`), so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero_of_isSeparablyGenerated`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
-theorem monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated {p : ℕ}
-    [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
-    [IsScalarTower k V K] [Algebra.IsSeparablyGenerated k (ResidueField V)]
-    (hV : Nonempty V.valuation.RankOne)
-    (hA : Singularity.IsAbhyankarValuation k V) (A : Subalgebra k K) (hAm : IsAffineModel A)
-    (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
-    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
-      (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
-      ∃ (_ : IsRegularLocalRing R) (s t : Finset R), IsRegularSystemOfParameters s ∧
-        t ⊆ s ∧ (t.card : Cardinal) = Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ∧
-        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ t, (x : K) ^ e x := by
+/-- **The image in `Ω` of an Abhyankar valuation of rank one.** Let `k` have characteristic `p`, `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. Then there are a big field `Ω = κ((t^ℝ))`, algebraically closed, a real absolute value `v` of `K` with valuation ring `V` and an isometric embedding `σ` of `(K, v)` into `Ω` over `k` whose image is a function field in `Ω` of corank `0` (`corank_fieldRange_eq_zero`) with residue field separably generated over `k` (`nonempty_algEquiv_residueField_fieldRange`). -/
+theorem exists_isometric_of_isAbhyankarValuation (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
+    [Algebra.IsSeparablyGenerated k (ResidueField V)] (hV : Nonempty V.valuation.RankOne)
+    (hA : Singularity.IsAbhyankarValuation k V) :
+    ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ) (_ : IsAlgClosed (HahnSeries ℝ κ))
+      (v : Valuation K ℝ≥0) (_ : ∀ a, v a ≤ 1 ↔ a ∈ V) (σ : K →ₐ[k] HahnSeries ℝ κ)
+      (_ : ∀ a, absVal (σ a) = v a), IsFunctionFieldIn σ.fieldRange ∧
+        corank σ.fieldRange = 0 ∧ Algebra.IsSeparablyGenerated k (residueField σ.fieldRange) := by
   obtain ⟨hR⟩ := hV
   have hkV : ∀ c : k, algebraMap k K c ∈ V := fun c =>
     IsScalarTower.algebraMap_apply k V K c ▸ (algebraMap k V c).2
@@ -166,19 +163,46 @@ theorem monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated {
     (by simpa using (hle 1 r).1 (by rw [hvr, map_one]))
   -- The isometric embedding into the big field and the invariants of its image.
   obtain ⟨κ, _, _, hκ⟩ := exists_isBigFieldConstants k
-  have := hκ.isAlgClosed
+  have hΩ := hκ.isAlgClosed
   obtain ⟨σ, hσ, hinv⟩ := hκ.exists_isometric_invariants p hK ⟨v, hvk⟩
   obtain ⟨hfun, htr, -, hs⟩ := hinv ⟨r, hr, hvr⟩
   have h0 := corank_fieldRange_eq_zero hK hA ⟨v, hvk⟩ hvV σ hσ htr hs
-  -- The residue field of `σ(K)` is that of `V`, so it is separably generated over `k`.
+  -- The residue field of `σ(K)` is that of `V`.
   have hring : (⟨v, hvk⟩ : ValuedField.AbsValue k K).ring = V := by
     ext a
     exact (ValuedField.AbsValue.mem_ring _).trans (hvV a)
   obtain ⟨e₁⟩ := nonempty_algEquiv_residueField ⟨v, hvk⟩ hring
   obtain ⟨e₂⟩ := nonempty_algEquiv_residueField_fieldRange ⟨v, hvk⟩ σ hσ
-  have := (e₁.trans e₂).isSeparablyGenerated
+  exact ⟨κ, _, _, hΩ, v, hvV, σ, hσ, hfun, h0, (e₁.trans e₂).isSeparablyGenerated⟩
+
+/-- **Remark 13.4.6, with monomial data in the form of Statement M**, over any field `k` of characteristic `p`. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`.
+
+The image of `(K, |·|_V)` in the big field `Ω` of Proposition 14.1.1 has corank `0`, and its residue field is that of `V` (`exists_isometric_of_isAbhyankarValuation`), so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero_of_isSeparablyGenerated`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
+theorem monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated {p : ℕ}
+    [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
+    [IsScalarTower k V K] [Algebra.IsSeparablyGenerated k (ResidueField V)]
+    (hV : Nonempty V.valuation.RankOne)
+    (hA : Singularity.IsAbhyankarValuation k V) (A : Subalgebra k K) (hAm : IsAffineModel A)
+    (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
+    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
+      (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
+      ∃ (_ : IsRegularLocalRing R) (s t : Finset R), IsRegularSystemOfParameters s ∧
+        t ⊆ s ∧ (t.card : Cardinal) = Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ∧
+        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ t, (x : K) ^ e x := by
+  obtain ⟨κ, _, _, _, v, hvV, σ, hσ, hfun, h0, _⟩ :=
+    exists_isometric_of_isAbhyankarValuation p hK V hV hA
   exact statementM_of_hasLM V v hvV σ hσ (lm_of_corank_eq_zero_of_isSeparablyGenerated hfun h0) A
     hAm hAV Ψ hΨ
+
+/-- **The function field of an Abhyankar valuation of rank one is separable.** Let `k` have characteristic `p`, `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. Then `K` is separably generated over `k`. The image of `K` in `Ω` has corank `0` and residue field separably generated over `k` (`exists_isometric_of_isAbhyankarValuation`), so it is separably generated by `isSeparablyGenerated_of_corank_eq_zero`. -/
+theorem isSeparablyGenerated_of_isAbhyankarValuation (p : ℕ) [Fact p.Prime] [CharP k p]
+    (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
+    [Algebra.IsSeparablyGenerated k (ResidueField V)] (hV : Nonempty V.valuation.RankOne)
+    (hA : Singularity.IsAbhyankarValuation k V) : Algebra.IsSeparablyGenerated k K := by
+  obtain ⟨κ, _, _, _, v, -, σ, -, hfun, h0, _⟩ :=
+    exists_isometric_of_isAbhyankarValuation p hK V hV hA
+  have := isSeparablyGenerated_of_corank_eq_zero (p := p) hfun.1 h0
+  exact σ.equivFieldRange.symm.isSeparablyGenerated
 
 /-- **Remark 13.4.6, with monomial data in the form of Statement M.** Let `k` be a perfect field of characteristic `p`, `K/k` a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`. The residue field of `V` is finitely generated over `k` (`IsAbhyankarValuation.fg_residueField`), so it is separably generated over the perfect field `k`. -/
 theorem monomializationRatRank_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime] [PerfectField k]
