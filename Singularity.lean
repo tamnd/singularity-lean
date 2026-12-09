@@ -142,6 +142,7 @@ import Singularity.Link.Skeleton
 import Singularity.Link.SkeletonDisjoint
 import Singularity.Link.SkeletonFace
 import Singularity.Link.SkeletonCover
+import Singularity.Link.StratumBlowupRegular
 import Singularity.Link.SkeletonClosed
 import Singularity.Link.SkeletonRetraction
 import Singularity.Link.RetractionBound
