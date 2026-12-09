@@ -9,7 +9,7 @@ import Singularity.Patching.Four
 /-!
 # Filling near a level fibre
 
-This file proves Proposition 10.4.4 of Volume 10 of the handbook: `Pt(i, k)` holds whenever `i + 1 ≤ k`. Near the boundary of the box over a level fibre `Fib(w)` the given model is joined to the local chart of P4 through the homotopy of P5, sliced back by Lemma 10.3.6 and glued with P1. This gives a model on `L_{[i+1] ∪ U}` that sees the target over the box at the frozen values `c` of the auxiliary variables `U`. While the values of the log functions at `w` and the frozen values are linearly dependent over `ℚ`, one auxiliary variable is a rational combination of the others on the slice, and slicing along it removes it. Once they are independent, P6 thickens the model, and slicing at rational values near `c` gives the filling.
+This file proves Proposition 10.4.4 of Volume 10 of the handbook: under P1, P2, P4, P5 and P6 alone, `Pt(i, k)` holds whenever `i + 1 ≤ k`. Near the boundary of the box over a level fibre `Fib(w)` the given model is joined to the local chart of P4 through the homotopy of P5, sliced back by Lemma 10.3.6 and glued with P1. This gives a model on `L_{[i+1] ∪ U}` that sees the target over the box at the frozen values `c` of the auxiliary variables `U`. While the values of the log functions at `w` and the frozen values are linearly dependent over `ℚ`, one auxiliary variable is a rational combination of the others on the slice, and slicing along it removes it. Once they are independent, P6 thickens the model, and slicing at rational values near `c` gives the filling.
 
 ## Main definitions
 
@@ -41,7 +41,7 @@ theorem not_mem_cubeVars_of_isAux {u : Var} (hu : u.IsAux) (i : ℕ) : u ∉ cub
 
 namespace PatchingSystem
 
-variable {G : PatchingSystem.{u, v}} {S T : Finset Var} {D : ℕ}
+variable {G : PatchingSystem.{u, v}} {S T : Finset Var}
 
 open PLFun
 
@@ -175,7 +175,7 @@ def FillInv (R : Finset Var) (A A' N : Set (G.L R)) (Ξ : G.M R) (F : G.L ∅ �
     (∀ z, G.proj Finset.subset_union_left z ∈ A' → (∀ y ∈ V, G.coord _ y z = c y) → z ∈ O)
 
 /-- Steps 1 to 5 of the proof of Proposition 10.4.4. If `Ξ` sees `F` near the boundary of the box over `Fib(w)`, there are auxiliary variables `U` with values `c` and a model on `L_{[i+1] ∪ U}` in the state `FillInv`. -/
-theorem exists_fillInv_start (hG : G.Hypotheses D) {i : ℕ} {w : G.L ∅} (B : Box)
+theorem exists_fillInv_start (hG : G.PointFillingHypotheses) {i : ℕ} {w : G.L ∅} (B : Box)
     (Ξ : G.M (cubeVars (i + 1))) {F : G.L ∅ → ℝ} (hF : F ∈ G.Φ ∅)
     (hΞ : G.boxBoundary (i + 1) (G.levelFibre w) B ⊆
       interior (G.Vis Ξ (fun z => F (G.base z)))) :
@@ -314,7 +314,7 @@ theorem exists_fillInv_start (hG : G.Hypotheses D) {i : ℕ} {w : G.L ∅} (B : 
     exact max_eq_left ((min_le_right _ _).trans (by linarith))
   have hmb : ∀ z, -v.bound < m.eval z ∧ m.eval z < 0 := fun z =>
     ⟨by linarith [(hm1 z).1], by linarith [(hm1 z).2]⟩
-  obtain ⟨W₁, hW₁, -⟩ := slice_one hG hv (Finset.subset_insert v _) rfl (G.logFn_mem t) m
+  obtain ⟨W₁, hW₁, -⟩ := slice_one hG.sliceGluing hv (Finset.subset_insert v _) rfl (G.logFn_mem t) m
     (hmu.isDominated (G.logFn_mem t)) X t W
   have hsl : ∀ w' u, u ∈ G.sliceSet (Finset.subset_insert v _) {v} (fun _ => m.eval) w' →
       G.proj (Finset.subset_insert v _) u = w' ∧ G.coord _ v u = m.eval w' :=
@@ -389,7 +389,7 @@ theorem exists_fillInv_start (hG : G.Hypotheses D) {i : ℕ} {w : G.L ∅} (B : 
     linarith [hθ0 _ _ hzA']
 
 /-- Step 6 of the proof of Proposition 10.4.4. If on the points over `A` with `ℓ_y = c_y` for `y ∈ V \ {u}` a PL function `m` dominated by `F` takes the value `c_u`, slicing along `ℓ_u = m` removes `u` from `V`. -/
-theorem fillInv_erase (hG : G.Hypotheses D) {R : Finset Var} {A A' N : Set (G.L R)} {Ξ : G.M R}
+theorem fillInv_erase (hG : G.PointFillingHypotheses) {R : Finset Var} {A A' N : Set (G.L R)} {Ξ : G.M R}
     {F : G.L ∅ → ℝ} (hF : F ∈ G.Φ ∅) (hNo : IsOpen N)
     (hN : N ⊆ interior (G.Vis Ξ (fun z => F (G.base z)))) (hA'A : A' ⊆ A) (hA'N : A' ⊆ N)
     {V : Finset Var} {c : Var → ℝ} {u : Var} (hu : u ∈ V) (huR : u ∉ R)
@@ -407,7 +407,7 @@ theorem fillInv_erase (hG : G.Hypotheses D) {R : Finset Var} {A A' N : Set (G.L 
     (Finset.mem_union.1 h).elim huR (Finset.notMem_erase u V)
   have hFS : (fun z => F (G.base z)) ∈ G.Φ (R ∪ V.erase u) := comp_base_mem hF
   have hFT : (fun z => F (G.base z)) ∈ G.Φ (R ∪ V) := comp_base_mem hF
-  obtain ⟨W', hW', -⟩ := slice_one hG huS hST hT hFS m hm Z
+  obtain ⟨W', hW', -⟩ := slice_one hG.sliceGluing huS hST hT hFS m hm Z
     (G.res Finset.subset_union_left Ξ) (G.res Finset.subset_union_left Ξ)
   have hsl : ∀ w' z, z ∈ G.sliceSet hST {u} (fun _ => m.eval) w' →
       G.proj Finset.subset_union_left z = G.proj Finset.subset_union_left w' ∧
@@ -521,7 +521,7 @@ theorem exists_reduction {R : Finset Var} {A : Set (G.L R)} {w : G.L ∅}
     rw [← mul_add, hS, neg_div, neg_mul_neg, one_div, ← mul_assoc, inv_mul_cancel₀ hhu', one_mul]
 
 /-- Steps 7 and 8 of the proof of Proposition 10.4.4. If the values at `w` of the `|R| + 1` log functions `λ_l` and the frozen values `c_y`, `y ∈ V`, are linearly independent over `ℚ`, P6 thickens the model of the state `FillInv`, and slicing at rational values near `c` gives a model on `L_R` that sees `F` on `A` and matches `Ξ` on `A'`. -/
-theorem exists_fill_of_fillInv (hG : G.Hypotheses D) {R : Finset Var} {A A' N : Set (G.L R)}
+theorem exists_fill_of_fillInv (hG : G.PointFillingHypotheses) {R : Finset Var} {A A' N : Set (G.L R)}
     {Ξ : G.M R} {F : G.L ∅ → ℝ} (hF : F ∈ G.Φ ∅) (hA : IsCompact A) (hA' : IsCompact A')
     (hN : N ⊆ interior (G.Vis Ξ (fun z => F (G.base z)))) (hA'A : A' ⊆ A) (hA'N : A' ⊆ N)
     {w : G.L ∅} (hAw : ∀ z ∈ A, G.base z ∈ G.levelFibre w) {n : ℕ} {lam : Fin n → G.L ∅ → ℝ}
@@ -609,7 +609,7 @@ theorem exists_fill_of_fillInv (hG : G.Hypotheses D) {R : Finset Var} {A A' N : 
     ⟨hz.1, fun y hy => by
       rw [hz.2 y (Finset.mem_sdiff.2 ⟨Finset.mem_union_right _ hy, Finset.disjoint_right.1 hRV hy⟩)]
       simp only [eval_const]⟩
-  obtain ⟨Ξ', h1, h2⟩ := slice_interior hG hRV' (comp_base_mem hF) (fun y => const (q y))
+  obtain ⟨Ξ', h1, h2⟩ := slice_interior hG.sliceGluing hRV' (comp_base_mem hF) (fun y => const (q y))
     (fun y _ => (isUnivSeen_const _).isDominated (comp_base_mem hF)) Z₂ Ξ hA'A
     (fun w' _ y hy => by
       have hyV : y ∈ V := (Finset.mem_union.1 (Finset.mem_sdiff.1 hy).1).resolve_left
@@ -627,8 +627,8 @@ theorem exists_fill_of_fillInv (hG : G.Hypotheses D) {R : Finset Var} {A A' N : 
         (hgq z (hslq w' z hz).2).trans (min_le_right _ _)⟩)
   exact ⟨Ξ', h1, h2⟩
 
-/-- Proposition 10.4.4: `Pt(i, k)` holds whenever `i + 1 ≤ k`. -/
-theorem pointFilling (hG : G.Hypotheses D) {i k : ℕ} (hik : i + 1 ≤ k) : G.PointFilling i k := by
+/-- Proposition 10.4.4: under P1, P2, P4, P5 and P6 alone, `Pt(i, k)` holds whenever `i + 1 ≤ k`. -/
+theorem pointFilling (hG : G.PointFillingHypotheses) {i k : ℕ} (hik : i + 1 ≤ k) : G.PointFilling i k := by
   intro K _ hKk w hw
   obtain ⟨lamk, hlamk, hlik⟩ := exists_indep_values hKk hw
   obtain ⟨lam, hlam, hli⟩ : ∃ lam : Fin (i + 2) → G.L ∅ → ℝ, (∀ l, lam l ∈ G.Φ ∅) ∧
@@ -692,9 +692,9 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- Proposition 10.4.4 holds: `Pt(i, k)` holds whenever `i + 1 ≤ k`. -/
+/-- Proposition 10.4.4 holds: for a patching system with P1, P2, P4, P5 and P6, `Pt(i, k)` holds whenever `i + 1 ≤ k`. -/
 theorem pointFillingHolds : PointFillingHolds.{u, v} :=
-  fun _ _ hG _ _ hik => pointFilling hG hik
+  fun _ hG _ _ hik => pointFilling hG hik
 
 end Patching
 

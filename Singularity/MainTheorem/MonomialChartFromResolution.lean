@@ -34,9 +34,6 @@ non-zero value. Steps 4 and 5 (`exists_isMonomialChart_of_isRegularSystemOfParam
 monomial chart.
 -/
 
--- With all of Mathlib imported, `HahnSeries.powerSeriesAlgebra` gives a second `Algebra k (HahnSeries ℝ κ)`; the fields of `Ω` use `HahnSeries.instAlgebra`.
-attribute [-instance] HahnSeries.powerSeriesAlgebra
-
 open Cardinal IsLocalRing
 
 universe u

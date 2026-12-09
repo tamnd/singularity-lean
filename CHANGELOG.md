@@ -4,6 +4,318 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.83 - 2026-12-09
+
+This release proves Appendix A.6.5, Theorem 3.2.4(a) for every p-basis, the chart of step 9 of Example 16.5.5 and Proposition 6.4.4(3), and deletes the named input `TaylorValueTransfer`.
+
+### Added
+- Appendix A.6.5: `blowupFlatBaseChange_holds` proves `BlowupFlatBaseChange` from Theorem 6.1.3(3), so the `hbl` hypothesis is removed from the separable descent, FU and own-hull resolution theorems (`AllFields/BlowupBaseChange.lean`). The Appendix A.6 inputs still cited are A.6.1, A.6.3 and A.6.4 (#2374).
+- Theorem 3.2.4(a) for a p-basis of any cardinality: pdeg K = d + pdeg k in ℕ∞, with no F-finite hypothesis (`pDegree_eq_card_add_of_algebraicIndependent`, `PBasis/DegreeCountInfinite.lean`) (#2375).
+- Example 16.5.5, step 9: ζ_2 has absolute value 1 and residue -f_m, k(x', ζ_2 + c) = l(U), and R = k[x', ζ_2] localized at (x', ζ_2 + f_m) is a monomial chart of l(U) (`OneVariable/OutsideArtinSchreierChart.lean`). Steps 2 to 4 and the rest of step 9 (the resolving chart) are not yet in Lean (#2376).
+- Proposition 6.4.4(3) over a ring A: A[S_σ] is integrally closed for A an integrally closed domain and Noetherian for A Noetherian; over a field, U_σ is normal of dimension r (`Scheme/ToricNormal.lean`) (#2378).
+
+### Changed
+- The remark after Proposition 9.3.7 is now proved: the named input `TaylorValueTransfer` is deleted and its consumers use `taylorValueTransfer`, from the cited inputs `KatoLogRefinement` and `KatoChartNear`. `CubeFrame.controlsAt_trans` gives Proposition 9.3.7 on a cube, and `framePatchingSystemOf`, `framePatchingSystem` and `frameSystemOf` take characteristic p and the two cited inputs in place of `hT` (#2377).
+
+## 0.11.82 - 2026-12-09
+
+This release proves Proposition 6.2.11(2) for reduced Noetherian rings, Proposition 19.3.3(a) and the radius bounds of (c), the binomial series of Example 13.4.7 and the ring statements of Example 13.5.6, and the combinatorial part of Theorem 24.3.1. It states the theorems of Gabber and Temkin and Theorem 6.3.5 as cited results, and puts Lemma 9.1.6 in the form of the book.
+
+### Added
+- Proposition 6.2.11(2) for a reduced Noetherian ring R with finite normalization: R_𝔭 is an integrally closed domain if and only if 𝔭 does not contain the conductor, so V(c) is the non-normal locus (`isDomain_and_isIntegrallyClosed_localization_iff`) (#2369).
+- Proposition 19.3.3(a) and the radius bounds of (c): `IsNearOrthogonalPBasis`, the Taylor bound |φ(g)_I w^I| ≤ c^(2|I| - 1) |g| (`valuation_coeff_mul_prod_pow_le`, `IsNearOrthogonalPBasis.taylor_bound`) and |b| / (c² |λ|) ≤ r ≤ |b| / |λ| for the translation along b = τ_i (`IsNearOrthogonalPBasis.le_radius`, `HasseSchmidtMap.radius_le_of_translation`, `Flows/NearOrthogonal.lean`). Part (b) and the flow claim of (c) are not in Lean (#2371).
+- Example 13.4.7, step (2): the Hensel root θ is the binomial series z - x/(2z) - x²/(8z³) - ..., built from the Catalan series (`binomialTheta`, `Valuation/RankTwoLexHenselSeries.lean`) (#2364).
+- Example 13.5.6: k[x, y, z] / (x y - z²) ≅ k[z²/y, y, z] (`RankTwo.ker_coneMap`, `RankTwo.coneEquiv`) and the centre (x, z) of ord_x (`Valuation/RankTwoLexCone.lean`) (#2365).
+- Theorem 24.3.1, the combinatorial part: every fan F has a regular fan F' that subdivides F, is projective over F and contains every regular cone of F (`toric_resolution`, `Frames/Toric/RegularFan.lean`). The statement on the toric varieties is not formalized (#2359).
+- Definition 24.5.1 and Theorems 24.5.3 and 24.5.4: the degree of an alteration (`IsAlteration.functionFieldMap`, `IsAlteration.degree`), and the theorems of Gabber (`exists_regular_alteration_coprime`) and Temkin as cited propositions (`Alteration/Degree.lean`) (#2358).
+- Theorem 6.3.5 as the cited results `KatoLogRegularNormal` ([Kat94, Theorem 4.1]) and `KatoLogRegularLocusOpen` (`Scheme/LogRegularNormal.lean`). Neither is proved in Lean (#2372).
+- Every face of a rational polyhedral cone is cut out by a lattice point, so U_τ is a basic open of U_σ for any fan (`Toric.IsFace.isLatticeFace`) (#2370).
+
+### Changed
+- Lemma 9.1.6 states the substitution σ of part (1) (`exists_substAlgHom_comp_eq_of_isLogTaylorMap`) and the integer combinations of part (2) (`exists_coeff_taylor_coeff_eq`); `taylorCoeffIdeal_taylorCoeffIdeal` is now derived from them (#2367).
+- CHANGELOG: #2362 added to 0.11.81 (#2366).
+
+## 0.11.81 - 2026-12-09
+
+This release proves Proposition 12.2.6 in the form of the book and Theorem 3.2.3(c) for every p-basis, states Corollary 8.5.2 with the statements for the field k alone, and proves the bound r(α) ≤ c of Worked example 20.4.6, Step 1.
+
+### Added
+- Proposition 12.2.6 in the form of the book, with no named hypotheses (`OneBlowup.exists_isStrongResolutionOfPair_of_isNormalizedBlowup`, `Frames/NormalizedDescent.lean`). The file also proves the local form of Lemma 12.2.2 on a Noetherian scheme whose local rings are domains, the blowup property on an open cover (`isBlowup_of_iSup_eq_top`) and the restriction of integral closures of powers (`comap_integralClosurePowSheaf`) (#2357).
+- Theorem 3.2.3(c) for every e and every p-basis: the p^e-monomials are linearly independent over K^(p^e), K = K^(p^e)[B], and [K : K^(p^e)] = p^(e |B|) for a finite p-basis (`IsPIndependent.linearIndependent_iterateFrobenius`, `IsPBasisSet.adjoin_iterateFrobenius_eq_top`, `IsPBasis.finrank_iterateFrobenius_range_eq`, `PBasis/FrobeniusPower.lean`) (#2361).
+- Remark 21.1.6(a) and the bound r(α) ≤ c of Worked example 20.4.6, Step 1 (`forall_lt_mul_iff`, `c_le_mul_radius`, `le_c_of_lt_cap`, `radius_le_c`, `Charts/Rescaled.lean`) (#2360).
+- Example 16.5.5, the reduced polynomial of step 7 and the new state of step 10: ψ(U) = x'^{p(p-1)} ζ^{p-1} ψ'(ζ) with ψ'(Z) = Z(1 - x'^{p-1}) - 1 over l' = k(x'), pot(l', ζ, ψ') = 0, and (l', ζ - Z_0) is a state of measure (0, 1) (`artinSchreierReducedPoly`, `pot_artinSchreierReducedPoly`, `isState_sub_inv_artinSchreierExample`, `measure_sub_inv_artinSchreierExample`, `OneVariable/OutsideArtinSchreierReduced.lean`), with the general `pot_C_mul` (#2362).
+
+### Changed
+- Corollary 8.5.2 takes the statements for the field k alone: `LinkInputsOver p k n` (M_n(k), F_n(k), C_n(k)), the three parts of Question 8.4.3 for k and `FramePatchingOver p n k` (P_n(k)). The proof uses Theorems 11.2.4 and 12.3.1 over k only. `linkPatchingInDim_of_statements` keeps the form over all fields (#2356).
+
+## 0.11.80 - 2026-12-09
+
+This release proves Lemma 9.1.8 in characteristic p and deletes the named input `KatoBoundarySections`. It also proves the dimension claim of Appendix A.6.4, Example 21.2.3, step 7 of Example 16.5.5 and the hypotheses of Theorem 19.2.6 in Example 19.2.7, and it removes the last `import Mathlib` workarounds.
+
+### Added
+- Lemma 9.1.8 in characteristic p: for a local ring R log regular for π with chart (Q, e), every g ≠ 0 with V(g) ⊆ V(π R) is u e^a with u a unit and a ∈ Q unique (`LogChart.exists_eq_unit_mul_mono`, `LogChart.eq_of_unit_mul_mono_eq`, `LogChart.span_eq_span_mono`, with the valuations `LogChart.level` in `Control/BoundaryValuation.lean`). The book assumes R contains a field; Lean proves the characteristic p case, the only one the volume uses (#2354).
+- Appendix A.6.4, the dimension claim: `krullDimBaseChangeField_holds`, by Noether normalization (`AllFields/KrullDimBaseChange.lean`) (#2350).
+- Example 21.2.3: the corank one point gives a solution of Statement C at levels 0 and 1 (`exists_isSolution_levelZero`, `exists_isSolution_levelOne`, `Charts/Examples/CorankOneSolution.lean`). With Proposition 21.2.1 and Example 21.2.2, every result the book proves in Section 21.2 is now in Lean (#2352).
+- Example 16.5.5, step 7: the residual polynomial is 1 - Z, and pot(l, U, ψ) = p (`pot_eq_mul_rootMultiplicity_artinSchreierExample`, `OneVariable/OutsideArtinSchreierCount.lean`) (#2351).
+- Example 19.2.7: the hypotheses of Theorem 19.2.6 hold for M = k(x) and ρ = |x|, and Step 5 holds at α = c_N (`CorankOne.tameCoordinate_hypotheses`, `CorankOne.exists_valuation_eq_mul_coeff_one`, `Flows/Known/CorankOneTame.lean`) (#2353).
+
+### Changed
+- The named input `KatoBoundarySections` is deleted. `framePatchingSystem`, `frameGaussPoints`, `OneBlowupInputs` and the Theorem 12.3.1 chain no longer take it (#2354).
+- The hypothesis `hdim` is removed from all `AllFields` theorems (#2350).
+- The `import Mathlib` workarounds of #2115 in `ArtinSchreierRadius`, `ResidueTorus` and `lmInDim_two` are removed, and `scan.sh` now rejects a bare `import Mathlib` (#2349).
+
+## 0.11.79 - 2026-12-09
+
+This release proves Step 4 of Theorem 3.3.6 and part (1) of Theorem 6.2.8 on an affine open, and states Propositions 10.4.2 to 10.4.4 from only the hypotheses their proofs use.
+
+### Added
+- Theorem 3.3.6, Step 4: in a regular local ring with maximal ideal 𝔪, let t = dim (I + 𝔪²)/𝔪². Then t ≤ ht I, and for I ⊆ 𝔪, R/I is regular if and only if t = ht I (`Algebra/CotangentHeight.lean`). The proof uses no Cohen-Macaulay theory. The statements Jac(A) = Fitt(Ω_A) and V(Jac) = Sing are not in Lean (#2343).
+- Theorem 6.2.8(1) on an affine open U: a section f of 𝒪_X(U) is integral over I(U)^n if and only if v(f) ≥ n v(I) for every Rees valuation centered in U (`IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff`). Part (2), that no Rees valuation can be omitted, is the named statement `ReesValuationsMinimal`, which the book cites and does not use (#2345).
+
+### Changed
+- Proposition 10.4.2: `hypersurfaceJoin_of_sphereFilling` takes P1 and the new `SliceGluingProperty` (P2) instead of all of P1 to P8, and the slicing lemmas of Lemma 10.3.6 take P2 alone (#2344).
+- Proposition 10.4.3: `sphereFilling_of_pointFilling` takes P1 and P7 on the single level L_{i+1} (`FamilyPrincipalizationAt`) (#2346).
+- Proposition 10.4.4: `pointFilling` takes the new `PointFillingHypotheses`, which bundles P1, P2, P4, P5 and P6 (#2347).
+
+## 0.11.78 - 2026-12-09
+
+This release proves Theorem 6.1.3(3), puts Corollary 8.5.2 and Lemma 12.3.2 in the form of the book, completes parts (c) to (e) of Proposition 19.3.2, and proves Steps 0 and 3 to 5 of Theorem 19.2.6.
+
+### Added
+- Theorem 6.1.3(3): if b is the blowup of X along D and u : X' → X is flat with X' locally Noetherian, then the base change of b is the blowup of X' along D 𝒪_{X'} (`IsBlowup.pullback_snd`, with `IsInvertibleInverseImage.comp_of_flat`, `Scheme/BlowupFlatBaseChange.lean`). With parts (1) and (2), 6.1.3 is complete (#2339).
+- Proposition 19.3.2, the second claim of (c), (d) and (e): the τ_i and ℓ(y) lie in a p-basis of K; every f ≠ 0 is approximated by a p-th power combination of initial monomials; and over an F-finite k, K has an orthogonal p-basis if and only if δ(v) = 0, while no p-basis is orthogonal when cork(v) > 0 (`exists_isPBasisSet_superset_initialForm`, `exists_valuation_sub_sum_initialMonomial_lt`, `IsOrthogonalPBasis`, `exists_isOrthogonalPBasis_iff`, `not_isOrthogonalPBasis_of_corank_pos`, `Flows/OrthogonalPBasis.lean`) (#2341).
+- Theorem 19.2.6, Steps 0 and 3 to 5: the translation θ of K with θ(y) = y + t, the restriction of the translation of the closure E to θ, and its iterativity, (F1), (F3) and (F4) (`tameTranslation`, `map_tameTranslation`, `tameTranslation_isIterative`, `Flows/Known/TameRestrict.lean`), with `IsPBasisSet.ringHom_ext_mvPowerSeries` (#2261).
+
+### Changed
+- Corollary 8.5.2 is in the form of the book: `exists_isStrongResolution_of_statements` no longer takes `RegularLocusOpenOverFields`, and gives that Sing X is closed with empty interior and is the support of an ideal whose blowup is a strong resolution. It goes through Corollary 8.1.6 and the new `OneBlowupMonomialInDim.oneBlowupInDim`. It still assumes the statements of the book and the cited inputs of `OneBlowupInputs` (#2338).
+- Lemma 12.3.2: `exists_boundarySection_of_controls_everywhere` replaces the hypothesis `hcentre` by `hdom` and `hπ`, and gets item 1 of the book's proof from Lemma 8.2.4(3) (#2340).
+
+## 0.11.77 - 2026-12-09
+
+This release proves Theorem 7.2.3(4), Lemma 8.2.4(3) under the book's hypothesis, and the resolving chart of Example 16.5.4, which completes that example.
+
+### Added
+- Example 16.5.4, the resolving chart: the chart of #2326 is a resolving chart for (l, U, ψ; k[x], {x}), with x' = U, ζ_2 and 1 + U^N ζ_2 units, and U^p - x = U^{p+N} r with r a unit and |U^{p+N}| < |x| (`isResolvingChart_rootExample`, `exists_isUnitIn_pow_sub_rootExample`, `OneVariable/OutsideRootResolving.lean`). This completes Example 16.5.4 (#2335).
+- Theorem 7.2.3(4): the residues of the Laurent monomials z^γ with ⟨α, γ⟩ = 0 form a transcendence basis of the residue field of v_α over κ(𝔭_α), so its transcendence degree is #P - dim_ℚ ∑ ℚ α_i (`isTranscendenceBasis_weightLatticeResidue`, `trdeg_residueField_monomialValuationSubring`, `trdeg_add_finrank_span_value_group`, `Link/MonomialResidueField.lean`). The identification dim S = #P is not formalized (#2336).
+- Lemma 8.2.4(3) under the book's hypothesis π ≠ 0: `IsBoundaryPair.exists_linkPoint_centre` no longer assumes that π O_W is invertible, and normalizes the seminorm by `linkRetraction` (Proposition 7.3.6(3)) (`Reduction/LinkCentreBlowup.lean`). The invertible form `exists_linkPoint_centre` stays for 12.1.2 and 12.3.2 (#2334).
+
+### Changed
+- `AllFields/Witness.lean` now says that Theorem 23.3.3 is proved in `OutsideFU.lean` and Proposition 25.2.5 in `PowerSeriesHull.lean` (#2336).
+
+## 0.11.76 - 2026-12-09
+
+This release completes Lemma 12.2.1 and Example 9.4.6, proves Lemma 12.2.4 for a reduced scheme, and proves Proposition 18.4.5 over an F-finite field.
+
+### Added
+- Lemma 12.2.1, last part: for the normalization of a reduced, locally Noetherian X, the support V(e) of the conductor is the non-normal locus (`OneBlowup.mem_support_conductorSheaf_iff`, `Frames/ConductorNormalLocus.lean`). The proof is pointwise and does not use openness of the normal locus (#2330).
+- Example 9.4.6, the interior: on the link of (𝔸²_k, x y) with I = 𝒪 and J = (x + y, x²), the interior of Vis_𝒪(J) is Vis_𝒪(J) minus w_{1/2} (`interior_visibleSet_sumSquareIdeal`, `Control/CrossingInteriorSet.lean`). The neighbourhoods are written with polynomials on 𝔸², so no blowup is needed (#2321).
+- Proposition 18.4.5 over an F-finite field: a real valuation v of a function field K / k, trivial on k, with s(v) = trdeg_k K - 1, is discrete and absolutely thick (`exists_uniformizer_of_residueTrdeg_add_one_eq`, `isAbsolutelyThick_of_residueTrdeg_add_one_eq`, `Flows/DivisorialFFinite.lean`). The proof reduces to Proposition 17.6.2(b) over a purely transcendental subfield E = k(y) (#2331).
+- Lemma 12.2.4 for a reduced X: a normalization is finite and dominant, so the composite with the blowup is a blowup and V(a) = ν(V(b)) (`IsNormalization.isBlowup_comp_map`, `Frames/ConductorLemma.lean`). X need not be integral (#2332).
+
+## 0.11.75 - 2026-12-09
+
+This release proves Proposition 4.7.5 for the fields of the book and the chart of Example 16.5.4, and narrows the Mathlib imports of `Algebra/CompletionCores`.
+
+### Added
+- Proposition 4.7.5 for the fields of the book: the union L of the fields k(x^(1/p^m)) and its henselization L^h inside an algebraically closed Ω satisfy `IsE3Datum`, so parts (a) to (d) hold for L^h(θ) with θ^p - θ = 1/x (`isE3Datum`, `isHenselian_of_henselianLocalRing`, `exists_e3Valuation`, `exists_e3`, `Valuation/PerfectHullExample.lean`). The book's embedding into the completion is replaced by the density of the henselization. The only named input is `RamificationTheory`, in (c) and (d) (#2327).
+- Example 16.5.4, the chart: R = k[U, ζ_2] localized at (U, ζ_2 - f_m^p) is a monomial chart of l(U) (`OneVariable/OutsideRootChart.lean`), with the general `pointChart` and `isMonomialChart_pointChart` in `Charts/Examples/CorankOne.lean`. That this chart resolves is not yet in Lean (#2326).
+
+### Changed
+- `Algebra/CompletionCores.lean` imports the ten Mathlib modules it uses instead of all of Mathlib. `Algebra/CoefficientFieldGround`, `Flows/Known/Tame` and `Flows/MonomialPoint` import what they use directly, and the four `[-instance] HahnSeries.powerSeriesAlgebra` workarounds of #2115 are removed (#2328).
+
+## 0.11.74 - 2026-12-09
+
+This release proves Corollary 18.2.6(c), parts (2) and (4) of Example 17.2.6, and Proposition 6.4.4(5) on an affine toric variety.
+
+### Added
+- Corollary 18.2.6(c): for a finite p-basis B of a ring of characteristic p, the derivations ∂_b form the basis of Der(R) dual to B (`IsRingPBasis.derivationBasis`, `IsRingPBasis.derivationBasis_apply`, `IsRingPBasis.derivationBasis_repr`, `IsRingPBasis.eq_sum_derivation`, `IsRingPBasis.derivation_ext`, `Flows/DerivationBasis.lean`). With `IsRingPBasis.coeff_single_taylor` the corollary is in Lean in full (#2323).
+- Example 17.2.6, parts (2) and (4): L = k(x, y) has rational rank 1, s = 0 and corank 1, and (k(x), y) is a terminal pair (`ratRank_adjoin_eq_one`, `corank_adjoin_pair`, `isTerminalPair_adjoin_pair`, `corank_corankOne`, `isTerminalPair_corankOne`, `Charts/Examples/TerminalPair.lean`). Parts (1) and (3) are not in Lean (#2322).
+- Proposition 6.4.4(5) on an affine toric variety U_σ: the orbit ideals, their quotients, their gluing along faces, and the smallest face of a point (`Toric.orbitIdeal`, `Toric.orbitQuotientEquiv`, `Toric.map_faceHom_orbitIdeal`, `Toric.exists_orbitCone`, `Scheme/ToricOrbitIdeal.lean`). The ideal sheaf on X_Σ needs the toric variety of a fan with cones that are not regular, which is not in Lean (#2324).
+
+### Changed
+- The 0.11.73 entry of this file now lists #2317 (#2319, #2320).
+
+## 0.11.73 - 2026-12-09
+
+This release proves Corollary 11.1.12 in full, one more claim of Lemma 12.2.1, steps (2) to (4) of Example 13.4.7, and the rings of Examples 13.5.5 and 13.5.6.
+
+### Added
+- Corollary 11.1.12, the log regularity clause: some stable ideal makes the centre of every point of the link log regular (`LinkFrame.HasGlobalR.exists_isLogRegular`, `Control/GaussLink.lean`). It assumes that the ground field is F-finite, as Proposition 9.2.5(4) does. With `exists_controls_univ` the corollary is in Lean in full (#2314).
+- Lemma 12.2.1: the conductor is an ideal of ν_* O and the largest such ideal inside O_X (`OneBlowup.le_comap_conductorSheaf_iff`, `exists_app_eq_of_le_comap_conductorSheaf`, `Frames/ConductorSheaf.lean`). That V(e) is the non-normal locus is not in Lean (#2315).
+- Example 13.4.7, steps (2) to (4): the Hensel root θ of θ^2 = z^2 - x is not in K, k(θ) is trivially valued, and K^h = K_0^h (`exists_henselRoot`, `exists_sq_eq_near`, `absVal_aeval_eq_pow_natTrailingDegree`, `henselizationIn_fieldK_eq`, `Valuation/RankTwoLexHensel.lean`). The rings of Examples 13.5.5 and 13.5.6, including the ring of ord_x as a localization of the ring of v, R'_(z_1), R'/(z_1), R_p and R/p, are in `Valuation/RankTwoLexRings.lean` (#2316).
+- Proposition 6.3.7, Steps 1 and 2 for a stratum of any codimension: the chart of the blowup is R[T]/(a T_j - b_j), B/aB is a polynomial ring over R/I, and the chart is regular when a, b_0, ..., b_{n-1} are part of a regular system of parameters (`ker_stratumChartAeval`, `stratumChartQuotientEquiv`, `isRegularRing_idealChart_stratum`, `Scheme/BlowupStratumRegular.lean`). The snc conclusion, the statements on schemes and the cited part 4 are not in Lean (#2317).
+
+## 0.11.72 - 2026-12-09
+
+This release proves Theorem 6.2.8(1) over any integral locally Noetherian scheme, Proposition 6.2.10(2), Proposition 3.4.2(e), and steps 1 to 3 of Example 16.5.5.
+
+### Added
+- Proposition 6.2.10(2): v(J''_d) = d v(J) + v(J') at any valuation that dominates a point (`IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul`, `NormalizedBlowupCompositeExists.lean`; `exists_map_stalkIdeal_eq_pow_mul`, `Scheme/ValuationPullback.lean`) (#2309).
+- Proposition 3.4.2(e): the completion of an F-finite Noetherian ring is F-finite (`IsFFinite.adicCompletion`, `IsFFinite.adicCompletion_maximalIdeal`, `IsFFinite.mvPowerSeries`, `Algebra/FFiniteCompletion.lean`), with `map_finite_of_finite`, `frobenius_mvPowerSeries_finite` and `IsFFinite.of_surjective` (#2310).
+- A normalized blowup is an isomorphism over a nonempty open set off the support, with no normality hypothesis (`IsNormalizedBlowup.exists_isIso_restrict`, `Scheme/NormalizedBlowupIso.lean`) (#2311).
+- Example 16.5.5, steps 1 to 3: the Artin-Schreier root τ with τ^p - τ = x^{-1}, the state (l, U), pot(l, U, ψ) = p, and the minimal power approximation in case W-out (`artinSchreierRoot`, `pow_sub_artinSchreierRoot`, `OneVariable/OutsideArtinSchreierState.lean`). Step 4 and parts of steps 2, 3, 7, 9 and 10 are not in Lean (#2312).
+
+### Changed
+- Theorem 6.2.8(1): `IsNormalizedBlowup.isIntegralOverIdeal_pow_iff` no longer assumes that the local rings of X are integrally closed, so it holds over any integral locally Noetherian X (#2311).
+- `exists_map_stalkIdeal_eq_pullbackIdealAt`, the valuative criterion step, is a lemma of its own, and `map_stalkIdeal_eq_of_pullbackIdealAt_eq` uses it (#2309).
+- The Frobenius section of `PowerSeriesBaseChange.lean` and `charP_mvPowerSeries` hold over any commutative ring (#2310).
+
+## 0.11.71 - 2026-12-09
+
+This release completes Lemma 23.1.2, proves Proposition 6.2.9(1), states the last clause of Proposition 6.1.7 with the book's hypothesis, and proves the algebraic steps of Corollary 6.5.4.
+
+### Added
+- Lemma 23.1.2(b): separably placed subfields are transitive (`IsSeparablyPlaced.trans`, `AllFields/SeparablyPlaced.lean`). With part (a) the lemma is in Lean in full (#2304).
+- Corollary 6.5.4, the algebraic steps of parts 2 and 3: the support ideal of a piecewise linear function and its gluing along faces (`Toric.supportIdeal`, `Toric.map_faceHom_supportIdeal`, `Toric.exists_supportIdeal`, `Toric.supportIdeal_starHeight_eq_top`, `Scheme/ToricSupportIdeal.lean`), and the first sentence of Theorem 6.4.5(2) (`Toric.exists_mem_le_of_subdivides`). The scheme parts need the toric variety of a fan with cones that are not regular, which is not in Lean (#2305).
+- Proposition 6.2.9(1): the normalized chart over D_+(g) is the integral closure of A[J/g] in A_g (`normalizedChart`, `normalizedChart_eq_integralClosure`, `isIntegrallyClosed_normalizedChart`, `normalizedChart_eq_idealChart`, `Algebra/NormalizedChart.lean`) (#2306).
+- Proposition 6.1.7, last clause, with the book's hypothesis that O_X -> p_* O_X1 is an isomorphism (`map_compositeIdeal_ideal_of_isIso`) (#2307).
+
+### Changed
+- `mem_idealChart_of_isIntegral` uses the new step `exists_mem_integralClosurePow_of_isIntegral` (`IntegralClosureChart.lean`) (#2306).
+
+## 0.11.70 - 2026-12-09
+
+This release proves Result A.1.16, so Lemma 8.2.4(3) no longer takes the named input DominatingDVR. It also proves Lemma 3.2.6 for any p-basis, Theorem 3.5.3(d), and Proposition 4.2.5 for models in the sense of Zariski and Samuel.
+
+### Added
+- Result A.1.16 (`exists_dominating_isDiscreteValuationRing`, `dominatingDVR_holds`, `Link/DominatingDVRExists.lean`). Lemma 8.2.4(3) is now `exists_linkPoint_centre`, with no hypothesis (#2301).
+- Lemma 3.2.6 for any p-basis, finite or not: a p-basis of M is a p-basis of L when L / M is separable algebraic (`IsPBasisSet.image_of_isSeparable`, `PBasis/MacLaneInfinite.lean`) (#2298).
+- Theorem 3.5.3(d): moving one coefficient field of a complete regular local ring to another by an automorphism that fixes the parameters and induces the identity on the residue field (`Algebra.exists_ringEquiv_coefficientField_change`, `Algebra.residue_apply_eq_constantCoeff`, `Algebra/CoefficientFieldChange.lean`) (#2300).
+- Proposition 4.2.5 for proper models in the sense of Zariski and Samuel: the Zariski-Riemann space is homeomorphic to the inverse limit of the proper models (`centerHomeomorph`, `ProperModel`, `graphModel`, `modelLimit`, `Valuation/ModelLimit.lean`). These models are not yet compared with the scheme models of Definition 4.2.1 (#2302).
+
+### Changed
+- `DominatingDVR` is no longer an argument in the frames chapter: `Frames/LogRegularModel.lean`, `Frames/Principalization.lean`, `Frames/ToricModel.lean`, `Frames/RegularModel.lean`, `Frames/OneBlowupGlue.lean` (including the field `dominatingDVR` of `OneBlowupInputs`) and `Reduction/BoundaryPair.lean` (#2301).
+- The 0.11.69 entry of this file now lists #2295 and #2296 (#2299).
+
+## 0.11.69 - 2026-12-09
+
+This release proves Theorem 22.1.4 for n + r at most 2 with no hypothesis of Part IV, and for n + r at most 3 from Statements O and X in transcendence degree two. It also proves Lemmas 11.1.11, 14.2.3 and 14.2.4, Lemma 14.1.2(a) in the book's form, Theorem 7.2.3(3), and the two open claims of Definition 16.3.1.
+
+### Added
+- Theorem 22.1.4 in small dimension: for n + r at most 2 with no hypothesis of Part IV (`resolution_of_finiteType_over_perfect_two`), and for n + r at most 3 with Statements O and X in transcendence degree two over F as the only Part IV hypotheses (`resolution_of_finiteType_over_perfect_three`, `MainTheorem/SmallDimMain.lean`). The general form takes Statement M_{n+r}(F) as the hypothesis of Step 2 (`resolution_of_finiteType_over_perfect_of_monomialization`, `MainTheorem/Conditional.lean`) (#2288).
+- Definition 16.3.1: the q-adic expansion is unique, and X^q - a has Mac Lane degree 1 (`qAdicCoeff_eq_of_eq_sum`, `macLaneDegree_X_pow_sub_C`, `OneVariable/QAdic.lean`, `OneVariable/QAdicCount.lean`) (#2289).
+- Lemma 11.1.11 (2) and (3): the translation along a member of a finite p-basis is iterative and maps R = R^p[B] into R[[ε]] (`isIterative_of_pBasis`, `coeff_mem_of_pBasis`, `HasseSchmidtMap.coeff_mem_of_forall_mem_frobeniusAdjoin`, `Frames/PBasis.lean`). With part (1) the lemma is in Lean (#2291).
+- Lemma 14.2.3: for a terminal pair (l, T), l(T) is a function field with the transcendence degree, value group and residue field of K (`IsTerminalPair.invariants`, `Induction/TerminalPairInvariants.lean`) (#2293).
+- Lemma 14.2.4 in the book's form: the base of a terminal pair has an element c with 0 < |c| < 1, and (l, c^N T) is a terminal pair for large N (`exists_absVal_lt_one`, `IsTerminalPair.zpow_mul`, `Induction/Relative.lean`) (#2292).
+- Theorem 7.2.3(3): the value group of the monomial valuation is the subgroup of ℝ generated by the α_i, so its rational rank is dim_ℚ ∑ ℚ α_i (`setOf_neg_log_monomialAbsoluteValue_eq_closure`, `Link/MonomialValueGroup.lean`). Part (4), the residue field, is not in Lean (#2294).
+- Theorem 3.2.7 for any p-basis, not only a finite one: Mac Lane's criterion (`macLane_tfae_set`, `preservesPIndep_of_isPBasisSet`, `IsPIndependentSet.image_of_preservesPIndep`, `exists_isPBasisSet_superset_image`, `PBasis/MacLaneInfinite.lean`) (#2296).
+- Example 16.5.4, the new state: (l', zeta - 1) is a state and pot' = 0 (`isState_div_sub_one_rootExample`, `pot_div_rootExample`, `OneVariable/OutsideRootState.lean`). The regularity of the chart ring and condition (iv) are not in Lean (#2295).
+
+### Changed
+- Lemma 14.1.2(a) for any subfield F on which the valuation is trivial, with values in any linearly ordered commutative group with zero (`Monomialization.valuation_eq_one_of_isAlgebraic`). Before, Lean had only F = k (#2290).
+
+## 0.11.68 - 2026-12-09
+
+This release completes Corollary 6.2.7, puts Corollary 8.1.6 in the form of the book, adds Proposition 3.4.2(c), and finishes the computations of Examples 13.4.7, 13.5.5 and 13.5.6. It also proves that the visible set of Example 9.4.6 is not open.
+
+### Added
+- Corollary 6.2.7, the last clause: if a v(I) = b v(J) for every dominating discrete valuation, then I^a and J^b have the same integral closure (`isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR`, `Scheme/NormalizedBlowupValuations.lean`). With #2246 the corollary is in Lean (#2282).
+- Corollary 8.1.6 as the book states it: under OB_n(k), for a variety X of dimension at most n, Sing X is closed with empty interior and one blowup with support Sing X resolves X (`OneBlowupInDim.exists_resolution`, `Reduction/OneBlowupResolution.lean`) (#2283).
+- Example 9.4.6, second part: the skeleton point w_{1/2} lies in Vis_O(J) but not in its interior, so Vis_O(J) is not open (`Control/CrossingInterior.lean`) (#2284).
+- Proposition 3.4.2(c): a finitely generated algebra over an F-finite ring is F-finite (`IsFFinite.of_finiteType`, `IsFFinite.polynomial`, `isIntegral_frobenius`, `Monomialization/PBasis/Basic.lean`) (#2285).
+- Examples 13.4.7, 13.5.5 and 13.5.6: the ring of ord_x is k[x, y]_(x), a discrete valuation ring with residue field k(ȳ) and residue valuation ord_y; the blowup charts and the cone chart are polynomial rings with the factorizations of the book; z^2 - x is not a square (`RankTwo.isLocalization_ordXRing`, `Valuation/RankTwoLexExamples.lean`). Steps 2 to 4 of 13.4.7 and some rings of 13.5.6 are not in Lean (#2286).
+
+## 0.11.67 - 2026-12-09
+
+This release completes Proposition 6.2.5(3) over a normal locally Noetherian scheme and adds Examples 18.2.7, 18.4.7, 18.4.8 and 18.5.2, which finishes the examples of Chapter 18.
+
+### Added
+- Example 18.2.7: the translation along s on F(s)(x) is iterative and not F(s)-linear, and for v = ord_x its radius 1 is attained, so it is not an approximate flow (`GroundShift.groundTranslation_isIterative`, `GroundShift.not_isApproximateFlow`, `Flows/GroundShift.lean`). The Taylor expansion along {s, x} is not in Lean (#2276).
+- Example 18.4.7: the monomial valuation of k(x, y) with v(x) = 1 and v(y) = √2 is thick (`MonomialPoint.isAbsolutelyThick`, `Flows/MonomialPoint.lean`) (#2277).
+- Example 18.4.8: over an F-finite field the corank one point of Example 18.3.9 is thick (`CorankOne.isAbsolutelyThick_pointValuation`, `Flows/CorankOneThick.lean`), with the uniqueness of Theorem 3.3.4(a) for additive maps with the Leibniz rule (`CorankOne.addMonoidHom_eq_of_leibniz`) (#2278).
+- Example 18.5.2: the Frobenius twist multiplies the leading index by p and keeps the leading coefficient, and the corank one point has leading index p^e after e twists (`IsApproximateFlow.leadingIndex_frobeniusTwist`, `CorankOne.leadingIndex_iterateTwist`, `Flows/TwistLeading.lean`) (#2279).
+
+### Changed
+- Proposition 6.2.5(3), the invertible factor, now holds over a scheme whose local rings are domains, for instance a normal locally Noetherian one, rather than an integral one (`IsNormalizedBlowup.mul_left`, `IsBlowup.isDomain_stalk`, `Scheme/NormalizedBlowupProduct.lean`) (#2280).
+
+## 0.11.66 - 2026-12-09
+
+This release proves Proposition 25.2.5 with no named inputs, which answers the question of Section 25.2 in the negative, and adds Examples 15.3.8, 16.5.4 (in part), 16.6.5 and 18.1.1.
+
+### Added
+- Proposition 25.2.5: for L = F_p(t_1, t_2, ...), K = L((s)) and y = ∑ t_n^(p^n) s^n, every subfield E of K with K/E separable and s, y in E has infinite p-degree, so the separable hull of {s, y} is an own-hull field of infinite p-degree (`InfLaurent.not_isFFiniteField_of_isSeparablyPlaced_hull`, `InfLaurent.isOwnHull_sepHull_hull`, `AllFields/PowerSeriesHull.lean`). `QuestionHullExample` moves from open to refuted (`not_questionHullExample`) (#2270).
+- Example 15.3.8, the state: U = x^(1/p)(1 + f) is transcendental over l = k(x), rr and s do not grow, and (l, U) is a state (`isState_rootExample`, `Monomialization/OneVariable/RootExampleState.lean`) (#2271).
+- Example 16.6.5, the identities of steps 2 to 8 for the dependent defect state (`pow_defectExample`, `barycentre_defectExample`, `adjoinOne_adjoin_defectExample`, `Monomialization/OneVariable/InsideDefect.lean`). The example is not complete in Lean (#2272).
+- Example 16.5.4, in part: the monomial chart, the dominant indices, the residual polynomial 1 - Z with the simple root 1, and pot(l, U, ψ) = p (`residualPoly_rootExample`, `pot_eq_mul_rootMultiplicity_rootExample`, `Monomialization/OneVariable/OutsideRootCount.lean`) (#2273).
+- Example 18.1.1: D^p = 0 for D = d/dx on k(x), the truncated exponential is not multiplicative, and the coefficient D^(p) of t^p agrees with no operator ∑ c_i D^i (`RatFuncTranslation.truncExp_mul_ne`, `RatFuncTranslation.not_forall_sum_iterate_derivY_eq`, `Flows/TruncatedExp.lean`) (#2274).
+
+## 0.11.65 - 2026-12-09
+
+This release completes Proposition 3.6.4(a) without a hypothesis on the extended valuation, adds Theorems 5.1.5(b) and 5.1.6(b) and part 1 of Proposition 6.4.6, and adds the rank two valuation of k(x, y) for Examples 13.4.7, 13.5.5 and 13.5.6.
+
+### Added
+- Theorem 5.1.5(b): for any subgroup Γ of ℝ, κ((t^Γ)) is complete (`Charts.exists_limit_absValSubgroup`, `Charts/HahnSubgroup.lean`) (#2264).
+- Theorem 5.1.6(b): if κ is perfect and Γ is p-divisible, κ((t^Γ)) is perfect, with the Frobenius formula (`HahnField.perfectField`, `HahnField.pow_expChar_eq_embDomain`, `Charts/HahnPerfect.lean`) (#2265).
+- The rank two valuation v of k(x, y) with values in ℤ × ℤ lex: its ring has dimension 2, its first component is ord_x, its centre is the origin, and the values used in Examples 13.4.7, 13.5.5 and 13.5.6 (`RankTwo.v`, `RankTwo.ringKrullDim_valuationSubring`, `Valuation/RankTwoLex.lean`). That the ring of ord_x is k[x, y]_(x) is not in Lean (#2266).
+- Proposition 6.4.6, part 1 over a domain A: the Newton polyhedron P is the set cut out by the support function, and the integral closure of a monomial ideal is spanned by the monomials in P (`Toric.mem_newtonPolyhedron_iff`, `Toric.mem_integralClosure_monomialIdeal_iff`, `Scheme/ToricMonomialIdeal.lean`). `Toric.isDomain_toricRing` now holds over any domain. Parts 2 and 3 are not in Lean (#2268).
+
+### Changed
+- Proposition 3.6.4(a): the irreducibility, minimal polynomial and degree results use only v. A ℚ-valued extension w of v to K(θ) exists, with w θ = exp(m/p), e = p and f = 1 (`exists_valuation_rat_extension`, `exists_valuation_adjoin_artinSchreier`, `Algebra/ArtinSchreierDiscrete.lean`) (#2267).
+
+## 0.11.64 - 2026-12-09
+
+This release adds Theorem 5.1.4 and Example 18.5.1, the first two pieces of Proposition 6.2.5(3) over a normal scheme, and removes Proposition 14.1.1(b) as a named input of Theorem 17.5.1.
+
+### Added
+- Theorem 5.1.4: the leading coefficient of the Hahn field is a monoid-with-zero hom (`HahnField.leadingCoeffHom`, `Charts/HahnResidue.lean`) (#2262).
+- Example 18.5.1: for v = ord_x on k(x), the translation g(x) ↦ g(x + t) has radius |x|, attained at g = x, so it is not an approximate flow of any radius (`TightTranslation.radius_translation`, `TightTranslation.not_isApproximateFlow`, `Flows/TightTranslation.lean`) (#2257).
+- A locally Noetherian scheme whose local rings are domains is locally integral (`exists_isIntegral_open_of_isDomain`, `Scheme/NormalIsoCriterion.lean`). First piece of Proposition 6.2.5(3) over a normal scheme (#2258).
+- The blowup restricted to an open set U is the blowup of U along the restricted ideal sheaf, and its preimage of an integral open set is integral (`IsBlowup.isBlowup_morphismRestrict`, `IsBlowup.isIntegral_preimage`, `Scheme/BlowupRestrict.lean`). Second piece of Proposition 6.2.5(3) over a normal scheme (#2259).
+
+### Changed
+- Theorem 17.5.1: `Monomialization.MonomializationInputs` no longer has the field `hasIsometricEmbeddings`. It takes the cited theorems `KaplanskyUniqueness` (Theorem 5.2.4) and `KrullBound` instead, and `exists_lmInDim_of_perfect` uses `IsBigFieldConstants.hasIsometricEmbeddings`, which is Theorem 5.2.5(a) from #2114 and #2147 (#2260).
+
+## 0.11.63 - 2026-12-09
+
+This release proves Examples 9.4.6, 18.1.2 and 18.4.6, extends Proposition 18.3.6(a) to every series, and records four declarations that were missing from formalization.yaml.
+
+### Added
+- Example 9.4.6: on the two crossing lines over an F-finite field, the visible set of J = (x + y, x^2) for I = O is {w : |x + y|_w >= e^(-1/2)} (`visibleSet_sumSquareIdeal`, `idealNorm_sumSquareIdeal`, `idealNorm_point_sumSquareIdeal`, `Control/CrossingVisible.lean`) (#2252).
+- Example 18.1.2: in characteristic 2 no substitution y ↦ u y + a removes the term x y of y^2 + x y + x^3, while for 2 ≠ 0 the substitution y ↦ y - x/2 does (`Tschirnhausen.coeff_one_cubic_comp_ne_zero`, `Tschirnhausen.cubic_comp_X_sub_half`, `Flows/Tschirnhausen.lean`) (#2255).
+- Example 18.4.6: the arc point valuation of s = ∑ x^{j!} is not thick, because ∂_y is unbounded (`ArcPoint.not_isThick`, `ArcPoint.not_isAbsolutelyThick`, `Flows/ArcPoint.lean`). Also adds the derivation ∂_y = τ_1 of F(Y) (`RatFuncTranslation.derivY`) (#2254).
+
+### Changed
+- Proposition 18.3.6(a) now holds for every series, not only those of finite Gauss norm: the coefficientwise extension preserves finiteness and the value of the Gauss norm (`HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff`, `HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq`) (#2253).
+- formalization.yaml records `Charts.absVal_C` (Proposition 14.1.1), `exists_natCast_of_artinSchreier` (Theorem 3.6.2(a)) and `DFourOneIdeal.blowup_chart_two` and `blowup_chart_three` (Proposition 2.5.2, Step 6) (#2251).
+
+## 0.11.62 - 2026-12-09
+
+This release completes Proposition 3.5.4, Theorem 3.3.4(c) for finite p-bases and Corollary 6.2.7. It proves Proposition 8.4.8 from local monomialization, identifies the two blowups of Proposition 2.5.2, and adds Propositions 6.4.4 and 24.7.1 in part.
+
+### Added
+- Proposition 2.5.2: Bl_{𝔪J} X = Bl_{I_Q} X_1, with a general lemma dividing an ideal sheaf by a power of an invertible one on a Noetherian scheme (`exists_eq_pow_mul_of_charts`, `Surface/Blowup/InvertibleDivide.lean`, `Surface/Examples/DFourOneIdealBlowup.lean`). Regularity of W, the snc divisor with dual graph D_4 and the ideal of 2Ẽ + F_0 + F_1 + F_2 are not in Lean (#2247).
+- Theorem 3.3.4(c), the converse and the relative differentials, for k with a finite p-basis (`isTranscendentalSeparable_of_injective_mapBaseChange`, `injective_mapBaseChange_iff_isTranscendentalSeparable`, `Monomialization/PBasis/DifferentialsSeparable.lean`) (#2243).
+- Proposition 3.5.4, the residue field of the example is F_p(y) (`residueFieldGroundEquiv`, `Algebra/CoefficientFieldGround.lean`). With #2239 the whole proposition is in Lean (#2249).
+- Corollary 6.2.7, first claim: equal values on dominating discrete valuations give equal integral closure (`isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`, `Scheme/NormalizedBlowupValuations.lean`), from the cited A.1.16 (#2246).
+- Proposition 6.4.4, in part: affine toric varieties over a field, part 1, U_σ a Noetherian domain, and U_σ regular for a regular cone (`isDomain_toricRing`, `isNoetherianRing_toricRing`, `Scheme/ToricAffine.lean`). Normality, dimension, the converse of part 4 and parts 5 to 7 are not in Lean (#2248).
+- Proposition 8.4.8 from local monomialization, with HasLM as a hypothesis (`LinkFrame.hasChartsAt_of_hasLM`, `LinkFrame.exists_controlsAt_of_hasLM`, `LinkFrame.chartNearFibreAt_of_hasLM`, `Frames/LocalMonomialCharts.lean`). Lemma 8.4.7 now also returns the isomorphism of local rings (#2245).
+- Proposition 24.7.1, in part: Zariski's reduction to finitely many models, with proper models where the book has projective ones (`ZariskiReduction.exists_finset_isRegularModel_chart`, `Valuation/ZariskiReduction.lean`) (#2244).
+
+## 0.11.61 - 2026-12-09
+
+This release proves Proposition 3.6.4, Theorem 3.3.4(c) and the last sentence of Proposition 14.1.1(b), and parts of Propositions 3.3.7 and 3.5.4.
+
+### Added
+- Theorem 3.3.4(c): for K / k separable, with k having a finite p-basis and K F-finite, the map K ⊗_k Ω_k → Ω_K is injective (`injective_mapBaseChange_of_isTranscendentalSeparable`, `Monomialization/PBasis/DifferentialsSeparable.lean`) (#2238).
+- Proposition 3.3.7, in part: the absolute Jacobian matrix under a separable base change and its ideals of minors (`IsRingPBasis.minorIdeal_absoluteJacobianMatrix_map`, `Monomialization/PBasis/JacobianBaseChange.lean`). The Fitting ideal form and the statement on singular loci are not in Lean (#2241).
+- Proposition 3.5.4, in part: the ground field need not lie in a coefficient field (`not_forall_mem_coefficientField_groundCompletion`, `Algebra/CoefficientFieldGround.lean`). The residue field of the example is not in Lean yet (#2239).
+- Proposition 3.6.4: Artin-Schreier extensions of a discretely valued field, with e = p and f = 1 (`irreducible_artinSchreierPoly_of_valuation`, `valuation_artinSchreier_root`, `exists_artinSchreier_reduct`, `Algebra/ArtinSchreierDiscrete.lean`) (#2237).
+- Proposition 14.1.1(b), last sentence: σ(K) is a function field in Ω with the invariants of (K, v), from the cited KaplanskyUniqueness and KrullBound (`Monomialization.IsBigFieldConstants.exists_isometric_invariants`, `Monomialization/Induction/BigFieldInvariants.lean`) (#2240).
+
+## 0.11.60 - 2026-12-09
+
+This release proves Proposition 17.2.13, which removes the named input MonomialChartsFromResolution from the main theorems in dimension three. It also proves Proposition 13.1.10(a) and Proposition 19.3.1(c), and Step 1 of Proposition 20.4.7(b).
+
+### Added
+- Proposition 13.1.10(a), second sentence: the image σ(K) of an isometric embedding is a function field in Ω with the same transcendence degree, rational rank and residue transcendence degree (`Monomialization.invariants_fieldRange`, `Monomialization/Chart/Transfer.lean`) (#2235).
+- Proposition 17.2.13: a resolution gives monomial charts (`exists_isMonomialChart_of_resolves`, `MainTheorem/MonomialChartFromResolution.lean`) (#2232).
+- Proposition 19.3.1(c): the criterion for |h| ≤ 1 and its failure when e = f = 1 (`HasseSchmidtMap.orthogonal_of_le_one`, `HasseSchmidtMap.not_orthogonal_of_isImmediate`, `Flows/ArtinSchreierRadius.lean`) (#2226).
+- Proposition 20.4.7(b), Step 1: a chart of corank zero determines the value group and the residue field (`Charts/CorankZeroValues.lean`). Steps 2 and 3 are not in Lean yet (#2234).
+
+### Removed
+- The named input `MonomialChartsFromResolution`. `statementT_two`, `statementT_three`, `lmInDim_le_three_of_statementOIn_two`, `monomialization_three_of_statementO_two` and `resolution_three_of_perfect` no longer take it (#2232).
+- The duplicate lemmas `T5ValueAscent.valuation_comap_lt_one_iff` and `T5Perturb.valuation_lt_one_iff_inv_notMem`; callers use `Singularity.valuation_comap_lt_one_iff` and `Singularity.valuation_lt_one_iff_eq_zero_or_inv_notMem` (#2233).
+
 ## 0.11.59 - 2026-12-09
 
 This release proves Theorem 3.6.2 (Artin-Schreier extensions), Proposition 3.6.3 and Corollary 18.4.2 with the leading index named. It resolves curves without assuming separatedness, gives the blowup along a product of ideals as an isomorphism, and starts Proposition 6.3.7.

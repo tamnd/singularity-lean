@@ -94,9 +94,11 @@ import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent
 import Singularity.Frames.ConductorSheaf
 import Singularity.Frames.ConductorSupport
+import Singularity.Frames.ConductorNormalLocus
 import Singularity.Frames.Twist
 import Singularity.Frames.BlowupTwist
 import Singularity.Frames.Descent
+import Singularity.Frames.ConductorLemma
 import Singularity.Frames.Veronese
 import Singularity.Frames.Principalization
 import Singularity.Frames.OneBlowupUnit
@@ -107,6 +109,7 @@ import Singularity.Frames.PropertyRCases
 import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.ChartBlowup
+import Singularity.Frames.LocalMonomialCharts
 import Singularity.Frames.LogRegularModel
 import Singularity.Frames.NormalModel
 import Singularity.Frames.TrivialFrameIso
@@ -115,13 +118,16 @@ import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
 import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.OneBlowupGlue
+import Singularity.Frames.NormalizedDescent
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Reduction.StrongResolution
 import Singularity.Reduction.Principalization
 import Singularity.Reduction.BoundaryPair
 import Singularity.Reduction.LinkCentre
+import Singularity.Reduction.LinkCentreBlowup
 import Singularity.Reduction.SncMonomial
+import Singularity.Reduction.OneBlowupResolution
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
@@ -156,6 +162,8 @@ import Singularity.Link.Monomial
 import Singularity.Link.MonomialMax
 import Singularity.Link.MonomialValuation
 import Singularity.Link.MonomialUnique
+import Singularity.Link.MonomialValueGroup
+import Singularity.Link.MonomialResidueField
 import Singularity.Link.Skeleton
 import Singularity.Link.SncLink
 import Singularity.Link.ToricCone
@@ -184,32 +192,45 @@ import Singularity.Monomialization.Abhyankar
 import Singularity.Monomialization.Induction
 import Singularity.Monomialization.OneVariable
 import Singularity.Monomialization.Thick
+import Singularity.Monomialization.Examples
 import Singularity.Monomialization.Statements
 import Singularity.Monomialization.Main
 import Singularity.Flows.GaussNorm
+import Singularity.Flows.Tschirnhausen
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
+import Singularity.Flows.DerivationBasis
 import Singularity.Flows.Twist
 import Singularity.Flows.GroupLaw
 import Singularity.Flows.Leading
 import Singularity.Flows.Thick
 import Singularity.Flows.Bridge
 import Singularity.Flows.Divisorial
+import Singularity.Flows.DivisorialFFinite
 import Singularity.Flows.ThickCompletion
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.ArtinSchreierRadius
 import Singularity.Flows.PBasis
+import Singularity.Flows.OrthogonalPBasis
+import Singularity.Flows.NearOrthogonal
 import Singularity.Flows.Additive
 import Singularity.Flows.AdditiveSeries
 import Singularity.Flows.AdditiveDiscs
 import Singularity.Flows.AdditiveSeriesDiscs
 import Singularity.Flows.Translation
 import Singularity.Flows.TranslationPBasis
+import Singularity.Flows.TruncatedExp
 import Singularity.Flows.CorankOne
 import Singularity.Flows.CorankOneInvariants
 import Singularity.Flows.CorankOneFrobenius
+import Singularity.Flows.TightTranslation
+import Singularity.Flows.GroundShift
 import Singularity.Flows.FrobeniusExtension
 import Singularity.Flows.ArtinSchreierDrop
+import Singularity.Flows.ArcPoint
+import Singularity.Flows.MonomialPoint
+import Singularity.Flows.CorankOneThick
+import Singularity.Flows.TwistLeading
 import Singularity.Flows.Questions
 import Singularity.Flows.Known
 import Singularity.Charts.Large
@@ -222,6 +243,8 @@ import Singularity.Charts.Rescaled
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
+import Singularity.Charts.HahnSubgroup
+import Singularity.Charts.HahnPerfect
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Correction
 import Singularity.Charts.GaussEmbedding
@@ -245,6 +268,7 @@ import Singularity.Charts.LogJacobian
 import Singularity.Charts.CorankZeroJacobian
 import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
+import Singularity.Charts.ValuedFieldRegular
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.Henselization
@@ -260,6 +284,7 @@ import Singularity.Charts.Examples
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.BaseChange
+import Singularity.AllFields.BlowupBaseChange
 import Singularity.AllFields.ClosureIntersection
 import Singularity.AllFields.FFiniteToAllFields
 import Singularity.AllFields.FU
@@ -267,11 +292,13 @@ import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.GenusOne
+import Singularity.AllFields.KrullDimBaseChange
 import Singularity.AllFields.NoDescent
 import Singularity.AllFields.NoDescentSteps
 import Singularity.AllFields.WeierstrassProj
 import Singularity.AllFields.WeierstrassBaseChange
 import Singularity.AllFields.OutsideFU
+import Singularity.AllFields.PowerSeriesHull
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
 import Singularity.AllFields.RegularMap
@@ -292,7 +319,7 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * Frames and property (R) on the link (`Singularity/Frames`).
 * The Frobenius, absolute `p`-bases, the `p`-degree, absolute derivations and F-finite rings of Chapter 3 (`Singularity/Monomialization/PBasis`).
 * Valuations, extensions, the henselization and immediate extensions of Chapter 4, as definitions (`Singularity/Monomialization/Valuation`).
-* The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 and the units of a chart, Lemma 13.1.8(b), trivially valued fields, Proposition 13.1.9, and the bookkeeping for toric charts, Lemma 13.2.1, the lattice part of toric refinement, Proposition 13.2.2(a), toric refinement, Proposition 13.2.2(b), the kernel and the residue of toric adjunction, Proposition 13.2.3(a) and (b), one model suffices, Lemma 13.2.5, and the first steps of Proposition 13.2.4 on Gauss extensions, with the transcendence degree, rational rank and residue transcendence degree of `F(a)`, and Hensel roots and unit Hensel data, Definition 13.3.1, with Proposition 13.3.2 (H8) (`Singularity/Monomialization/Chart`), the Gauss formulas of Proposition 13.4.2(c), the values and the trivially valued subfield of the normal form, Proposition 13.4.2(a) and (b), Abhyankar's inequality in `Ω` and Abhyankar subfields, Definition 13.4.1 (`Singularity/Monomialization/Abhyankar`), Lemma 14.1.2, Krasner's lemma, Proposition 14.1.4 (H4), Newton's lemma, Proposition 14.1.4 (H6), continuity of roots, Proposition 14.1.4 (H9), Gauss norms, Proposition 14.1.4 (H10), the inertia group and the inertia field, Proposition 14.1.4 (H11), terminal pairs, one variable states and the one variable property, Definitions 14.2.1 to 14.3.2, the relative statement, Proposition 14.3.5(b), and the induction on transcendence degree, Theorem 14.4.1 and Corollary 14.4.2 (`Singularity/Monomialization/Induction`), the disc, the potential, resolving charts, power approximants and Krasner pairs of Chapter 15, and Artin-Schreier defect and the `q`-adic expansion and MacLane degree, Definitions 16.1.1 and 16.3.1 (`Singularity/Monomialization/OneVariable`), thick valuations, Definition 16.4.1, the forms of thickness, Theorem 16.4.2, Gauss extensions of thick valuations, Proposition 16.4.5, the `p`-th power criterion, Theorem 16.4.6, and bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), and the open Statements O, X and T, Statements 16.5.6, 16.6.4 and 17.2.9 (`Singularity/Monomialization/Statements`), and Theorem 17.5.1, Statements O, X and T give Statement M over a perfect field, Corollary 17.5.2(a), local uniformization of rank one valuations, and its extension to fields finitely generated over a perfect field, Theorem 17.6.3 and Corollary 17.6.4 (`Singularity/Monomialization/Main`).
+* The big field `Ω` of Proposition 14.1.1 and function fields in it, Definition 13.1.1 (`Singularity/Monomialization/Basic`), the condition `LM_d(Ω)` of Definition 13.1.7 and the units of a chart, Lemma 13.1.8(b), trivially valued fields, Proposition 13.1.9, and the bookkeeping for toric charts, Lemma 13.2.1, the lattice part of toric refinement, Proposition 13.2.2(a), toric refinement, Proposition 13.2.2(b), the kernel and the residue of toric adjunction, Proposition 13.2.3(a) and (b), one model suffices, Lemma 13.2.5, and the first steps of Proposition 13.2.4 on Gauss extensions, with the transcendence degree, rational rank and residue transcendence degree of `F(a)`, and Hensel roots and unit Hensel data, Definition 13.3.1, with Proposition 13.3.2 (H8) (`Singularity/Monomialization/Chart`), the Gauss formulas of Proposition 13.4.2(c), the values and the trivially valued subfield of the normal form, Proposition 13.4.2(a) and (b), Abhyankar's inequality in `Ω` and Abhyankar subfields, Definition 13.4.1 (`Singularity/Monomialization/Abhyankar`), Lemma 14.1.2, Krasner's lemma, Proposition 14.1.4 (H4), Newton's lemma, Proposition 14.1.4 (H6), continuity of roots, Proposition 14.1.4 (H9), Gauss norms, Proposition 14.1.4 (H10), the inertia group and the inertia field, Proposition 14.1.4 (H11), terminal pairs, one variable states and the one variable property, Definitions 14.2.1 to 14.3.2, the relative statement, Proposition 14.3.5(b), and the induction on transcendence degree, Theorem 14.4.1 and Corollary 14.4.2 (`Singularity/Monomialization/Induction`), the disc, the potential, resolving charts, power approximants and Krasner pairs of Chapter 15, and Artin-Schreier defect and the `q`-adic expansion and MacLane degree, Definitions 16.1.1 and 16.3.1 (`Singularity/Monomialization/OneVariable`), thick valuations, Definition 16.4.1, the forms of thickness, Theorem 16.4.2, Gauss extensions of thick valuations, Proposition 16.4.5, the `p`-th power criterion, Theorem 16.4.6, and bounded derivations, Definition 17.1.1 (`Singularity/Monomialization/Thick`), the arc valuation, Examples 14.4.7 and 17.2.5 (`Singularity/Monomialization/Examples`), and the open Statements O, X and T, Statements 16.5.6, 16.6.4 and 17.2.9 (`Singularity/Monomialization/Statements`), and Theorem 17.5.1, Statements O, X and T give Statement M over a perfect field, Corollary 17.5.2(a), local uniformization of rank one valuations, and its extension to fields finitely generated over a perfect field, Theorem 17.6.3 and Corollary 17.6.4 (`Singularity/Monomialization/Main`).
 * The reduction to local statements of Chapter 8: strong resolutions of a pair, monomial principalization and boundary pairs (`Singularity/Reduction`).
 * The Hahn field of Chapter 5, the vocabulary of stable charts of Chapters 20 and 21 beyond Statement C, the vocabulary of Definition 8.3.4 for an abstract valued field, the radius of a coordinate translation of Lemma 20.1.9, the Hensel closure of Lemma 20.2.6(a) to (c), the group laws of torus flows and near flows of Lemma 20.2.8, toric refinements of monomial charts of Lemma 20.3.3(a), stability under inverses and toric refinements of Lemma 20.3.3(b) to (d), LM of trivially valued fields of Proposition 20.4.2, images of fields with LM at all embeddings of Proposition 20.4.3, and Corollary 21.1.5, positive radii from Statement C (`Singularity/Charts`).
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).

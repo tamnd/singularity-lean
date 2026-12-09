@@ -19,6 +19,11 @@ Chapter 23 of Volume 10 of the handbook works with subfields `E` of a field `K` 
 * `isSeparablyPlaced_top`: `K` is separably placed in itself.
 * `isSeparablyPlaced_iff`: the definition with all coefficients in `K`. A finite subset `B` of `E` that is linearly independent over `E^p` stays linearly independent over `K^p`, where a relation over `E^p` is a relation over `K^p` whose coefficients are `p`-th powers of elements of `E`.
 * `IsSeparablyPlaced.comap`: Lemma 23.1.2(a). If `k ⊆ E ⊆ K` and `K / k` is separable, then `E / k` is separable.
+* `IsSeparablyPlaced.trans`: Lemma 23.1.2(b). If `k ⊆ E ⊆ K`, `E / k` is separable and `K / E` is separable, then `K / k` is separable.
+
+## The proofs
+
+For Lemma 23.1.2(b) the book extends a `p`-basis of `k` to one of `E` and uses Theorem 3.2.7 twice. The proof here uses the definition directly: a finite subset of `k` that is linearly independent over `k^p` stays independent over `E^p`, since `E / k` is separable, and then over `K^p`, since `K / E` is separable.
 -/
 
 open Singularity.Algebra.MacLaneCriterion
@@ -106,5 +111,38 @@ theorem IsSeparablyPlaced.comap {k E : Subfield K} (hk : IsSeparablyPlaced p k) 
       exact Finset.sum_congr rfl fun c hc => by simp [ha' c hc]
   · rw [Finset.sum_map, ← map_zero E.subtype, ← hy, map_sum]
     exact Finset.sum_congr rfl fun c _ => by simp [hext]
+
+/-- **Separably placed subfields** (Lemma 23.1.2(b)). Let `k ⊆ E ⊆ K` be fields. If `E / k` and `K / E` are separable, then `K / k` is separable. A finite subset of `k` that is linearly independent over `k^p` stays independent over `E^p`, and then over `K^p`. -/
+theorem IsSeparablyPlaced.trans {k E : Subfield K} (hkE : k ≤ E)
+    (hk : IsSeparablyPlaced p (k.comap E.subtype)) (hE : IsSeparablyPlaced p E) :
+    IsSeparablyPlaced p k := by
+  classical
+  rw [isSeparablyPlaced_iff] at hk hE ⊢
+  intro B hBk hB
+  have hmem (x : K) (hx : x ∈ B) : x ∈ E := hkE (hBk hx)
+  refine hE B hmem fun a ha hsum b hb => ?_
+  -- `B` is linearly independent over `E^p`, since `E / k` is separable.
+  let B' : Finset E := B.subtype (· ∈ E)
+  have hsub (F : K → K) : ∑ c ∈ B', F c = ∑ x ∈ B, F x := Finset.sum_subtype_of_mem F hmem
+  let a' (c : E) : E := if h : a c ∈ E then ⟨a c, h⟩ else 0
+  have ha' (c : E) (hc : (c : K) ∈ B) : (a' c : K) = a c := by simp [a', ha c hc]
+  have h0 := hk B' (fun c hc => Subfield.mem_comap.2 (hBk (Finset.mem_subtype.1 hc)))
+    (fun a₁ ha₁ hs₁ c hc => ?_) a' ?_ ⟨b, hmem b hb⟩ (Finset.mem_subtype.2 hb)
+  · have h2 := congrArg Subtype.val h0
+    rw [ha' ⟨b, hmem b hb⟩ hb] at h2
+    exact h2
+  · -- A relation over `k^p` in `E` is a relation over `k^p` in `K`.
+    let a₂ (x : K) : K := if h : x ∈ E then a₁ ⟨x, h⟩ else 0
+    have ha₂ (c : E) : a₂ c = a₁ c := by simp [a₂]
+    have h1 := hB a₂ (fun x hx => ?_) ?_ c (Finset.mem_subtype.1 hc)
+    · exact Subtype.ext (by simpa [ha₂] using h1)
+    · simp only [a₂, hmem x hx, ↓reduceDIte]
+      exact Subfield.mem_comap.1 (ha₁ _ (Finset.mem_subtype.2 hx))
+    · rw [← hsub]
+      simpa [ha₂] using congrArg Subtype.val hs₁
+  · apply Subtype.val_injective
+    push_cast
+    rw [Finset.sum_congr rfl fun c hc => by rw [ha' c (Finset.mem_subtype.1 hc)]]
+    exact (hsub fun x => a x ^ p * x).trans hsum
 
 end Singularity

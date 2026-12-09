@@ -38,6 +38,28 @@ theorem exists_nat_mul_eq_intCast {ι : Type*} (s : Finset ι) (c : ι → ℚ) 
 
 variable {r : ℕ}
 
+/-- A form that is positive on the nonzero elements of a finite set `s` is positive on the nonzero elements of the monoid that `s` generates. -/
+theorem pos_dotProduct_of_mem_closure {s : Finset (Fin r → ℤ)} {ℓ : Fin r → ℤ}
+    (hs : ∀ g ∈ s, g ≠ 0 → 0 < ℓ ⬝ᵥ g) {a : Fin r → ℤ}
+    (ha : a ∈ AddSubmonoid.closure (s : Set (Fin r → ℤ))) (ha0 : a ≠ 0) : 0 < ℓ ⬝ᵥ a := by
+  suffices hP : 0 ≤ ℓ ⬝ᵥ a ∧ (a ≠ 0 → 0 < ℓ ⬝ᵥ a) from hP.2 ha0
+  clear ha0
+  induction ha using AddSubmonoid.closure_induction with
+  | mem g hg =>
+    by_cases h0 : g = 0
+    · subst h0
+      simp
+    · have := hs g hg h0
+      exact ⟨this.le, fun _ => this⟩
+  | zero => simp
+  | add a b _ _ ha hb =>
+    refine ⟨by rw [dotProduct_add]; exact add_nonneg ha.1 hb.1, fun hab => ?_⟩
+    rw [dotProduct_add]
+    by_cases ha0 : a = 0
+    · subst ha0
+      exact add_pos_of_nonneg_of_pos ha.1 (hb.2 fun hb0 => hab (by simp [hb0]))
+    · exact add_pos_of_pos_of_nonneg (ha.2 ha0) hb.1
+
 /-- **A positive form** (Step 1 of Theorem 9.1.4 of Volume 10). Let `Q ⊆ ℤ^r` be a finitely generated submonoid whose only element with its negative in `Q` is `0`. Then some integral form `ℓ` is positive on every nonzero element of `Q`. -/
 theorem exists_pos_dotProduct_of_fg {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG)
     (hpt : ∀ a ∈ Q, -a ∈ Q → a = 0) :
@@ -101,24 +123,8 @@ theorem exists_pos_dotProduct_of_fg {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.
       rw [hq]
       exact mul_pos (Nat.cast_pos.mpr hD) (lt_of_lt_of_le (hMpos h hh) hle)
     exact_mod_cast this
-  refine ⟨ℓ, fun a ha => ?_⟩
-  have hP : 0 ≤ ℓ ⬝ᵥ a ∧ (a ≠ 0 → 0 < ℓ ⬝ᵥ a) := by
-    induction ha using AddSubmonoid.closure_induction with
-    | mem g hg =>
-      by_cases h0 : g = 0
-      · subst h0
-        simp
-      · have := hpos g (Finset.mem_filter.mpr ⟨hg, h0⟩)
-        exact ⟨this.le, fun _ => this⟩
-    | zero => simp
-    | add a b _ _ ha hb =>
-      refine ⟨by rw [dotProduct_add]; exact add_nonneg ha.1 hb.1, fun hab => ?_⟩
-      rw [dotProduct_add]
-      by_cases ha0 : a = 0
-      · subst ha0
-        exact add_pos_of_nonneg_of_pos ha.1 (hb.2 fun hb0 => hab (by simp [hb0]))
-      · exact add_pos_of_pos_of_nonneg (ha.2 ha0) hb.1
-  exact hP.2
+  exact ⟨ℓ, fun a ha => pos_dotProduct_of_mem_closure
+    (fun g hg h0 => hpos g (Finset.mem_filter.mpr ⟨hg, h0⟩)) ha⟩
 
 namespace LogChart
 

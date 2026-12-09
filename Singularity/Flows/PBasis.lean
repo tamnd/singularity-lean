@@ -26,7 +26,7 @@ This file proves parts (a) and (b) and the first claim of part (c) of Propositio
 
 The book's. The class of the value of a component `τ^I a_I^p` in `Γ_v / pΓ_v` is `∑_i I_i [v(τ_i)]`, since the `ℓ(y)` are units. So the sums `S_I` of the components with the same `I` have distinct values when they are not zero, and the value of the whole sum is the largest of them. The components of one `S_I` are compared after division by the largest coefficient, and their residues do not cancel since `T` is `p`-independent (`exists_valuation_sum_pow_mul_prod_eq`).
 
-The extension of an initial-form `p`-basis to a `p`-basis of `K`, and parts (d) and (e), are not here.
+The extension of an initial-form `p`-basis to a `p`-basis of `K`, and parts (d) and (e), are in `Singularity.Flows.OrthogonalPBasis`.
 -/
 
 open NNReal IsLocalRing Module Singularity.Algebra Singularity.Monomialization.Curve

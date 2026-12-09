@@ -107,7 +107,7 @@ private theorem exists_expansion [DecidableEq K] {E : Subfield K} (hE : (B₀ : 
   have hyA : y ∈ A := (Subfield.closure_le (t := F)).2
     (Set.union_subset (by rintro _ ⟨x, hx, rfl⟩; exact hR hx) fun b hb => Algebra.subset_adjoin hb) hy
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1
-    (adjoin_le_span_pMonomial_of_pow_mem R B₀ (fun b hb => ⟨b, hE hb, rfl⟩) hyA)
+    (adjoin_le_span_pMonomial_of_pow_mem hp.out.pos R B₀ (fun b hb => ⟨b, hE hb, rfl⟩) hyA)
   choose d hd hdc using fun α => Subring.mem_map.1 (c α).2
   exact ⟨d, hd, hc.symm.trans (Finset.sum_congr rfl fun α _ => by
     rw [Subring.smul_def, smul_eq_mul, ← hdc, frobenius_def])⟩

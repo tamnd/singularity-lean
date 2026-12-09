@@ -14,6 +14,7 @@ import Singularity.Surface.Examples.EEightChart
 import Singularity.Surface.Examples.CubicConeBlowup
 import Singularity.Surface.Examples.CuspPairBlowup
 import Singularity.Surface.Examples.DFourOneIdeal
+import Singularity.Surface.Examples.DFourOneIdealBlowup
 
 /-!
 # The worked examples of surfaces
@@ -34,4 +35,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.CubicConeBlowup`: the cone over a plane cubic (Example 2.3.14) and the blowup of a point of a curve (Lemma 3.1.7).
 * `Singularity.Surface.Examples.CuspPairBlowup`: the embedded resolution of the two cusps `y^2 = x^3` and `y^2 = x^5` (Example 3.1.10, parts 1, 2 and 4).
 * `Singularity.Surface.Examples.DFourOneIdeal`: one blowup resolves `z^2 + x^3 + y^3` in characteristic `2`, the algebraic steps (Volume 10, Example 2.5.1 and Proposition 2.5.2).
+* `Singularity.Surface.Examples.DFourOneIdealBlowup`: the ideal sheaf `I_Q` on `X_1 = Bl_𝔪 X` with `J 𝒪_{X_1} = (𝔪 𝒪_{X_1})^3 I_Q`, and `Bl_{𝔪 J} X ≅ Bl_{I_Q} X_1` (Volume 10, Proposition 2.5.2).
 -/

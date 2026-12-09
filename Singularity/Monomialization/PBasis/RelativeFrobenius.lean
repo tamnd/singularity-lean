@@ -9,9 +9,9 @@ import Singularity.Control.PowerSeriesAdic
 import Singularity.Monomialization.PBasis.Infinite
 
 /-!
-# The relative Frobenius of a `p`-basis of any cardinality, and Theorem 18.2.4
+# The relative Frobenius of a `p`-basis of any cardinality, Lemma 3.2.11 and Theorem 18.2.4
 
-Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. The lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies, and it gives Theorem 18.2.4 for a `p`-basis that need not be finite.
+Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. The lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies, and it gives Theorem 18.2.4 for a `p`-basis that need not be finite. The pushout property `Singularity.Algebra.existsUnique_of_bijective_relativeFrobenius` gives Lemma 3.2.11, lifting along thickenings, for such a `p`-basis.
 
 ## Main definitions
 
@@ -27,12 +27,15 @@ Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, fi
 * `Singularity.IsPBasisSet.surjective_relativeFrobenius`: if `K = K^p(B)`, then `Φ` is surjective.
 * `Singularity.IsPBasisSet.bijective_relativeFrobenius`: if `B` is a `p`-basis, then `Φ` is bijective.
 * `Singularity.IsPBasisSet.existsUnique_ringHom_mvPowerSeries`: Theorem 18.2.4 for a `p`-basis `B` of any cardinality. For power series `P_b ∈ K[[X_1, …, X_r]]` with constant term `b`, there is exactly one ring map `K → K[[X_1, …, X_r]]` that reduces to the identity modulo `(X_1, …, X_r)` and sends each `b` to `P_b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries`.
+* `Singularity.IsPBasisSet.existsUnique_lift`: Lemma 3.2.11 for a `p`-basis `B` of any cardinality. Let `π : A → A'` be a surjective ring map of rings of characteristic `p` with `a ^ p = 0` for every `a` in its kernel. A ring map `φ₀ : K → A'` with prescribed lifts `β b` of the `φ₀ b` lifts uniquely to a ring map `φ : K → A` with `φ b = β b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_lift`.
 
 ## The proof
 
 Write an exponent `e` as `p q + r` with `r` reduced. As `c^p = c` in `𝔽_p`, `c X^e = (c X^q)^p X^r`, so `c X^e ⊗ g = X^r ⊗ (c b^q) g` in `F_*A ⊗_A K`. Hence each element of `F_*A ⊗_A K` is `∑_r X^r ⊗ g_r` with `r` reduced, and its image is `∑_r b^r g_r^p`. The monomials `b^r` that occur involve finitely many elements of `B`, and they are linearly independent over `K^p` by the `p`-independence of this finite set. So the image vanishes only if every `g_r` does. The image of `Φ` is a subring of `K` that contains `K^p` and `B`, so it is `K^p[B] = K^p(B)`.
 
 For Theorem 18.2.4, make `K[[X]]` an `A`-algebra by `X_b ↦ P_b`. As `P_b ≡ b` modulo `(X)`, the map `K → K[[X]]/(X)`, `g ↦ g`, is an `A`-algebra map, and `K[[X]]` is complete and separated for the `(X)`-adic topology. The lifting theorem gives exactly one `A`-algebra map `K → K[[X]]` over it, and an `A`-algebra map is a ring map that sends `b = X_b · 1` to `P_b`.
+
+For Lemma 3.2.11, the Frobenius of `A` kills the kernel of `π`, so it factors as `F ∘ π` with a ring map `F : A' → A`. The pushout property gives a ring map `φ : K → A` with `φ (X_b) = β b` on `𝔽_p[X_b : b ∈ B]` and `φ (g^p) = F (φ₀ g)`. The maps `π ∘ φ` and `φ₀` both send `X_b` to `φ₀ b` and `g^p` to `φ₀ g ^ p`, so they agree by the uniqueness of the pushout in `A'`. A ring map `φ'` with `π ∘ φ' = φ₀` and `φ' b = β b` has `φ' (g^p) = F (π (φ' g)) = F (φ₀ g)`, so it equals `φ`.
 -/
 
 open TensorProduct MvPolynomial Singularity.Algebra
@@ -260,6 +263,45 @@ theorem IsPBasisSet.existsUnique_ringHom_mvPowerSeries (hB : IsPBasisSet (⊥ : 
     refine congrArg AlgHom.toRingHom (hvu w' (AlgHom.ext fun g => ?_))
     change Ideal.Quotient.mk 𝔫 (w g) = Ideal.Quotient.mk 𝔫 (MvPowerSeries.C g)
     rw [hmk, hw₁, MvPowerSeries.constantCoeff_C]
+
+/-- **Lifting along thickenings for a `p`-basis of any cardinality** (Lemma 3.2.11 of Volume 10 of the handbook). Let `B` be a `p`-basis of `K`, and let `π : A → A'` be a surjective ring map of rings of characteristic `p` such that `a ^ p = 0` for each `a` in the kernel of `π`. Let `φ₀ : K → A'` be a ring map and `β b ∈ A` a lift of `φ₀ b` for each `b ∈ B`. Then there is a unique ring map `φ : K → A` with `π ∘ φ = φ₀` and `φ b = β b`. The Frobenius of `A` factors as `F ∘ π`, and the pushout property of `IsPBasisSet.bijective_relativeFrobenius` gives `φ` from `X_b ↦ β b` and `g ↦ F (φ₀ g)`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_lift`. -/
+theorem IsPBasisSet.existsUnique_lift (hB : IsPBasisSet (⊥ : Subfield K) p B) {A A' : Type*}
+    [CommRing A] [CommRing A'] [CharP A p] (π : A →+* A') (hs : Function.Surjective π)
+    (hπ : ∀ a ∈ RingHom.ker π, a ^ p = 0) (φ₀ : K →+* A') (β : B → A)
+    (hβ : ∀ b : B, π (β b) = φ₀ b) :
+    ∃! φ : K →+* A, π.comp φ = φ₀ ∧ ∀ b : B, φ b = β b := by
+  let F : A' →+* A := π.liftOfRightInverse (Function.surjInv hs)
+    (Function.rightInverse_surjInv hs)
+    ⟨frobenius A p, fun a ha => by rw [RingHom.mem_ker, frobenius_def]; exact hπ a ha⟩
+  have hF : ∀ a, F (π a) = a ^ p := fun a => π.liftOfRightInverse_comp_apply _ _ _ a
+  let ψ : MvPolynomial B (ZMod p) →+* A := eval₂Hom (ZMod.castHom dvd_rfl A) β
+  have hψX : ∀ b : B, ψ (X b) = β b := fun b => eval₂Hom_X' _ _ b
+  have hψ : π.comp ψ = φ₀.comp (pBasisEval p B) := ringHom_ext_mvPolynomial_zmod fun b => by
+    rw [RingHom.comp_apply, RingHom.comp_apply, hψX, pBasisEval_X, hβ]
+  let χ : K →+* A := F.comp φ₀
+  have hχ : ∀ g, π (χ g) = φ₀ (g ^ p) := fun g => by
+    obtain ⟨y, hy⟩ := hs (φ₀ g)
+    rw [RingHom.comp_apply, ← hy, hF, map_pow, hy, map_pow]
+  have hc : ∀ a, χ (algebraMap (MvPolynomial B (ZMod p)) K a) = ψ (a ^ p) := fun a => by
+    change F (φ₀ (pBasisEval p B a)) = ψ (a ^ p)
+    rw [← RingHom.comp_apply φ₀, ← hψ, RingHom.comp_apply, hF, map_pow]
+  obtain ⟨u, ⟨hu₁, hu₂⟩, hu⟩ :=
+    Algebra.existsUnique_of_bijective_relativeFrobenius hB.bijective_relativeFrobenius ψ χ hc
+  -- the uniqueness of the pushout in `A'` shows `π ∘ u = φ₀`
+  obtain ⟨u', -, hu'⟩ := Algebra.existsUnique_of_bijective_relativeFrobenius
+    hB.bijective_relativeFrobenius (π.comp ψ) (π.comp χ) fun a => congrArg π (hc a)
+  have hπu : π.comp u = φ₀ := by
+    refine (hu' _ ⟨?_, fun g => congrArg π (hu₂ g)⟩).trans
+      (hu' _ ⟨hψ.symm, fun g => (hχ g).symm⟩).symm
+    rw [RingHom.comp_assoc, hu₁]
+  refine ⟨u, ⟨hπu, fun b => ?_⟩, fun φ ⟨hφ₁, hφ₂⟩ => hu φ ⟨?_, fun g => ?_⟩⟩
+  · exact (congrArg u (pBasisEval_X b)).symm.trans
+      ((RingHom.congr_fun hu₁ (X b)).trans (hψX b))
+  · refine ringHom_ext_mvPolynomial_zmod fun b => ?_
+    change φ (pBasisEval p B (X b)) = ψ (X b)
+    rw [pBasisEval_X, hφ₂, hψX]
+  · rw [map_pow, ← hF, ← RingHom.comp_apply π φ, hφ₁]
+    rfl
 
 end Lift
 

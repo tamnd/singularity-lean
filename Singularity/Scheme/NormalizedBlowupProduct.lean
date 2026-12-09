@@ -2,13 +2,14 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Scheme.BlowupProduct
+import Singularity.Scheme.BlowupRestrict
+import Singularity.Scheme.NormalIsoCriterion
 import Singularity.Scheme.NormalizedBlowupLift
 
 /-!
 # Proposition 6.2.5(3): normalized blowups along a product
 
-Let `X` be a locally Noetherian scheme, `I` and `J` ideal sheaves on `X` whose supports are nowhere dense, `p : X₁ ⟶ X` the normalized blowup along `I` and `q : X₂ ⟶ X₁` the normalized blowup along `J 𝒪_{X₁}`. This file proves Proposition 6.2.5(3) of Volume 10: the support of `J 𝒪_{X₁}` is nowhere dense, and `q ≫ p` is the normalized blowup of `X` along `I J`. If `X` is normal and `L` is invertible, the normalized blowup along `K` is also the normalized blowup along `L K`, and the identity of `X` is the normalized blowup along `L`.
+Let `X` be a locally Noetherian scheme, `I` and `J` ideal sheaves on `X` whose supports are nowhere dense, `p : X₁ ⟶ X` the normalized blowup along `I` and `q : X₂ ⟶ X₁` the normalized blowup along `J 𝒪_{X₁}`. This file proves Proposition 6.2.5(3) of Volume 10: the support of `J 𝒪_{X₁}` is nowhere dense, and `q ≫ p` is the normalized blowup of `X` along `I J`. If `X` is normal and `L` is invertible, the normalized blowup along `K` is also the normalized blowup along `L K`, and the identity of `X` is the normalized blowup along `L`. A normal locally Noetherian scheme is integral only locally, so the first of these goes through an integral open cover of `X` (`exists_isIntegral_open_of_isDomain`) and the blowup over each open set (`IsBlowup.isIntegral_preimage`).
 
 The proof follows the book. Both `X₂` and the normalized blowup `Y` along `I J` are normal and map to `X` preserving generic points. On `X₂` the inverse images of `I` and `J` are invertible, hence so is that of `I J`, and part 2 of the proposition gives `α : X₂ ⟶ Y` over `X`. On `Y` the inverse image of `I J` is invertible, so both factors are (fact (b) of Proposition 6.1.6, `OneBlowup.isInvertibleInverseImage_mul_iff`), and part 2 gives `Y ⟶ X₁` and then `β : Y ⟶ X₂`. The composites are identities by the uniqueness in part 2 (`IsNormalizedBlowup.hom_ext`). The precise form of part 1, that a point of a normalized blowup over a generic point is a generic point, is what makes `Y ⟶ X₁` preserve generic points.
 
@@ -23,7 +24,8 @@ The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.
 * `Singularity.IsNormalizedBlowup.exists_iso_comp`: Proposition 6.2.5(3), `Bl^ν_{IJ} X ≅ Bl^ν_{J𝒪_{X₁}} X₁` over `X`.
 * `Singularity.IsNormalizedBlowup.comp`: Proposition 6.2.5(3) for integral Noetherian schemes locally of finite type over a field: `q ≫ p` is the normalized blowup along `I J`.
 * `Singularity.isNormalizedBlowup_id`: the identity of a normal scheme is the normalized blowup along an invertible ideal sheaf.
-* `Singularity.IsNormalizedBlowup.mul_left`: Proposition 6.2.5(3), the normalized blowup along `K` of an integral normal scheme is the normalized blowup along `L K` for invertible `L`.
+* `Singularity.IsBlowup.isDomain_stalk`: the local rings of a blowup of a normal scheme along an ideal sheaf with nowhere dense support are domains.
+* `Singularity.IsNormalizedBlowup.mul_left`: Proposition 6.2.5(3), the normalized blowup along `K` of a normal scheme is the normalized blowup along `L K` for invertible `L`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
@@ -194,16 +196,36 @@ theorem IsNormalizedBlowup.comp {k : Type u} [Field k] [IsIntegral X] [IsNoether
   rw [← he]
   exact hρ.iso_hom_comp e
 
-/-- An invertible ideal sheaf on an integral scheme has nowhere dense support: the generic point is not in it. -/
-theorem isNowhereDense_support_of_isInvertibleInverseImage_id [IsIntegral X] {L : X.IdealSheafData}
+/-- An invertible ideal sheaf has nowhere dense support: every point is a specialization of a point off the support (`IsInvertibleInverseImage.exists_specializes_notMem`), and an open set contains the generizations of its points. -/
+theorem isNowhereDense_support_of_isInvertibleInverseImage_id {L : X.IdealSheafData}
     (hL : IsInvertibleInverseImage (𝟙 X) L) : IsNowhereDense (L.support : Set X) := by
   rw [L.support.isClosed.isNowhereDense_iff, ← Set.not_nonempty_iff_eq_empty]
-  intro hne
-  have hη : genericPoint X ∈ interior (L.support : Set X) :=
-    ((genericPoint_spec X).mem_open_set_iff isOpen_interior).2 (by simpa using hne)
-  refine hL.notMem_support ?_ (interior_subset hη)
-  rw [closure_singleton_mem_irreducibleComponents_iff]
-  exact fun y _ => (genericPoint_spec X).specializes (Set.mem_univ y)
+  rintro ⟨x, hx⟩
+  obtain ⟨s, hs, hsn⟩ := hL.exists_specializes_notMem x
+  exact hsn (interior_subset (hs.mem_open isOpen_interior hx))
+
+/-- The preimage of a nowhere dense closed set under the inclusion of an open set is nowhere dense. -/
+theorem isNowhereDense_preimage_ι {Z : Set X} (hc : IsClosed Z) (hZ : IsNowhereDense Z)
+    (V : X.Opens) : IsNowhereDense (V.ι ⁻¹' Z) := by
+  rw [(hc.preimage V.ι.continuous).isNowhereDense_iff, ← Set.subset_empty_iff]
+  rw [hc.isNowhereDense_iff] at hZ
+  intro v hv
+  have h : V.ι v ∈ interior Z :=
+    interior_maximal (Set.image_subset_iff.2 interior_subset)
+      (V.ι.isOpenEmbedding.isOpenMap _ isOpen_interior) ⟨v, hv, rfl⟩
+  rw [hZ] at h
+  exact h
+
+/-- The local rings of a blowup of a locally Noetherian scheme whose local rings are domains, along an ideal sheaf with nowhere dense support, are domains. This holds for a normal scheme, as in Proposition 6.2.5(3) of Volume 10. The image point has an integral open neighbourhood `V` (`exists_isIntegral_open_of_isDomain`), and the preimage of `V` is integral (`IsBlowup.isIntegral_preimage`). -/
+theorem IsBlowup.isDomain_stalk [IsLocallyNoetherian X]
+    (hX : ∀ x : X, IsDomain (X.presheaf.stalk x)) {K : X.IdealSheafData} {b : W ⟶ X}
+    (hb : IsBlowup b K) (hK : IsNowhereDense (K.support : Set X)) (w : W) :
+    IsDomain (W.presheaf.stalk w) := by
+  obtain ⟨V, hV, _⟩ := exists_isIntegral_open_of_isDomain hX (b w)
+  have := hb.isIntegral_preimage V (isNowhereDense_preimage_ι K.support.isClosed hK V)
+  let v : (b ⁻¹ᵁ V).toScheme := ⟨w, hV⟩
+  have : IsDomain ((b ⁻¹ᵁ V).toScheme.presheaf.stalk v) := inferInstance
+  exact ((b ⁻¹ᵁ V).stalkIso v).commRingCatIsoToRingEquiv.symm.toMulEquiv.isDomain _
 
 /-- Proposition 6.2.5(3) of Volume 10, `Bl^ν_L X = X`: the identity of a locally Noetherian scheme whose local rings are integrally closed domains is the normalized blowup along an invertible ideal sheaf `L`. The identity is the blowup along `L` by the universal property, and it is a normalization. -/
 theorem isNormalizedBlowup_id [IsLocallyNoetherian X]
@@ -217,20 +239,20 @@ theorem isNormalizedBlowup_id [IsLocallyNoetherian X]
   · simp
   · infer_instance
 
-/-- **Proposition 6.2.5(3)** of Volume 10, an invertible factor: `Bl^ν_{LK} X ≅ Bl^ν_K X`. Let `X` be an integral locally Noetherian scheme, `L` an invertible ideal sheaf and `K` an ideal sheaf whose support is nowhere dense. A normalized blowup along `K` is a normalized blowup along `L K`. The blowup `b` along `K` is integral and preserves generic points, so the inverse image of `L` on it is invertible, and then `b` is the blowup along `L K` (Lemma 12.2.5, `IsBlowup.of_mul`). -/
-theorem IsNormalizedBlowup.mul_left [IsLocallyNoetherian X] [IsIntegral X]
+/-- **Proposition 6.2.5(3)** of Volume 10, an invertible factor: `Bl^ν_{LK} X ≅ Bl^ν_K X`. Let `X` be a locally Noetherian scheme whose local rings are domains, for instance a normal one, `L` an invertible ideal sheaf and `K` an ideal sheaf whose support is nowhere dense. A normalized blowup along `K` is a normalized blowup along `L K`. The local rings of the blowup `b` along `K` are domains (`IsBlowup.isDomain_stalk`, from the local integrality of `X`) and `b` preserves generic points, so the inverse image of `L` on it is invertible, and then `b` is the blowup along `L K` (Lemma 12.2.5, `IsBlowup.of_mul`). -/
+theorem IsNormalizedBlowup.mul_left [IsLocallyNoetherian X]
+    (hX : ∀ x : X, IsDomain (X.presheaf.stalk x))
     {L K : X.IdealSheafData} (hL : IsInvertibleInverseImage (𝟙 X) L)
     (hK : IsNowhereDense (K.support : Set X)) {f : Y ⟶ X} (hf : IsNormalizedBlowup f K) :
     IsNormalizedBlowup f (L * K) := by
   obtain ⟨B, b, ν, hb, hν, rfl⟩ := hf
   have := hb.locallyNoetherian
-  have := hb.isIntegral hK
   have := hb.isIso_restrict_supportCompl
   have hgb : PreservesGenericPoints b := fun η hη =>
     closure_mem_irreducibleComponents_of_isIso_restrict b (supportCompl K)
       (hb.invertible.notMem_support hη) hη
   have hLb : IsInvertibleInverseImage b L :=
-    hgb.isInvertibleInverseImage_of_comp (fun _ => inferInstance)
+    hgb.isInvertibleInverseImage_of_comp (hb.isDomain_stalk hX hK)
       (isNowhereDense_support_of_isInvertibleInverseImage_id hL) hL b (Category.comp_id b)
   exact ⟨B, b, ν, hb.of_mul hLb (stalkIdeal_mul L K), hν, rfl⟩
 

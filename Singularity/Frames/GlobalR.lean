@@ -8,11 +8,11 @@ import Singularity.Statements.GlobalR
 /-!
 # The absolute form of global property (R)
 
-This file proves the absolute form of global property (R) (the Remark after Definition 11.1.9): for every stable ideal `J` some stable ideal controls `J` at every point of the link. Chapter 12 uses this form.
+This file proves the absolute form of global property (R) (the Remark after Definition 11.1.9 and Corollary 11.1.12): for every stable ideal `J` some stable ideal controls `J` at every point of the link. Chapter 12 uses this form. The clause of Corollary 11.1.12 on log regularity, for `J = 𝒪`, needs Proposition 9.2.5(4) and is `LinkFrame.HasGlobalR.exists_isLogRegular` in `Singularity/Control/GaussLink.lean`.
 
 ## Main results
 
-* `LinkFrame.HasGlobalR.exists_controls_univ`: the absolute form of global property (R).
+* `LinkFrame.HasGlobalR.exists_controls_univ`: the absolute form of global property (R), Corollary 11.1.12.
 
 ## The choices
 

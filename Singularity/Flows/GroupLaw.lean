@@ -12,7 +12,7 @@ import Singularity.Flows.Twist
 
 This file proves Proposition 18.3.6 and Lemma 18.3.7 of Volume 10. Let `v` be a rank one valuation of a field `K`, written multiplicatively, and `θ` a Hasse-Schmidt map of `K` with `|θ_m g| Λ^m ≤ |g|` for all `g` and `m`, which holds under (F1) at `Λ`. Gauss norms are Mathlib's `PowerSeries.gaussNorm` in one variable and `MvPowerSeries.gaussNorm` with both weights `Λ` in the two variables `s` and `t`.
 
-(a) `‖θ(g)‖_Λ = |g|`, and the coefficientwise extension `K[[s]] → K[[s, t]]` of `θ` keeps the Gauss norm of a series of finite norm.
+(a) `‖θ(g)‖_Λ = |g|`, and the coefficientwise extension `K[[s]] → K[[s, t]]` of `θ` keeps the Gauss norm of every series. A series `h` has finite norm exactly when its image has, and then the norms agree; when the norm is infinite, Mathlib's `gaussNorm` gives the value `0` on both sides, so the equality holds for all `h`.
 
 (b) Under (F1) and (F4), `‖θ(g) - g‖_Λ < |g|` for `g ≠ 0`.
 
@@ -31,6 +31,7 @@ Lemma 18.3.7 says that the error does not accumulate under composition. For `Φ_
 * `Singularity.HasseSchmidtMap.coeff_groupLawDefect`: the coefficient of `s^l t^m` in it is `θ_m θ_l g - binom(m + l, l) θ_{m+l} g`.
 * `Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_eq`: Proposition 18.3.6(a), `‖θ(g)‖_Λ = |g|`.
 * `Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise`: Proposition 18.3.6(a), `‖θ(h)‖_Λ = ‖h‖_Λ` for `h` in `K[[s]]` of finite norm.
+* `Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff` and `Singularity.HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq`: Proposition 18.3.6(a) for every `h` in `K[[s]]`, of finite or infinite norm.
 * `Singularity.HasseSchmidtMap.gaussNorm_sub_C_lt`: Proposition 18.3.6(b).
 * `Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_groupLaw_iff`: Proposition 18.3.6(c).
 * `Singularity.HasseSchmidtMap.IsIsometricAt.approxFlow_iterate`: Lemma 18.3.7 in `j` variables.
@@ -119,6 +120,27 @@ theorem IsIsometricAt.gaussNorm_extendCoeffwise (h : θ.IsIsometricAt v Λ) {f :
   refine ciSup_le fun i => ?_
   have := MvPowerSeries.le_gaussNorm _ _ _ hbdd (Finsupp.single (Sum.inl ()) i)
   simpa [coeff_extendCoeffwise_eq, prod_pow_eq_pow_add, θ.coeff_zero_apply] using this
+
+/-- Proposition 18.3.6(a): if `|θ_m g| Λ^m ≤ |g|` for all `g` and `m`, then the coefficientwise extension of `θ` to `K[[s]]` has finite Gauss norm at `h` exactly when `h` has. The coefficient of `s^l t^0` in `θ(h)` is `h_l`, so a bound for `θ(h)` bounds `h`. -/
+theorem IsIsometricAt.hasGaussNorm_extendCoeffwise_iff (h : θ.IsIsometricAt v Λ)
+    (f : PowerSeries K) :
+    MvPowerSeries.HasGaussNorm (fun a => (v a : ℝ)) (fun _ => (Λ : ℝ))
+        (extendCoeffwise θ.toRingHom f) ↔
+      PowerSeries.HasGaussNorm (fun a => (v a : ℝ)) Λ f := by
+  refine ⟨fun ⟨B, hB⟩ => ⟨B, ?_⟩, fun hf => (h.gaussNorm_extendCoeffwise hf).1⟩
+  rintro _ ⟨i, rfl⟩
+  have := hB ⟨Finsupp.single (Sum.inl ()) i, rfl⟩
+  simpa [coeff_extendCoeffwise_eq, prod_pow_eq_pow_add, θ.coeff_zero_apply] using this
+
+/-- Proposition 18.3.6(a) for all `h`: if `|θ_m g| Λ^m ≤ |g|` for all `g` and `m`, then the coefficientwise extension `K[[s]] → K[[s, t]]` of `θ` keeps the Gauss norm, `‖θ(h)‖_Λ = ‖h‖_Λ`. For `h` of infinite norm both sides are infinite by `Singularity.HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff`, and both are the value `0` that Mathlib's `gaussNorm` takes for an unbounded series. -/
+theorem IsIsometricAt.gaussNorm_extendCoeffwise_eq (h : θ.IsIsometricAt v Λ) (f : PowerSeries K) :
+    MvPowerSeries.gaussNorm (fun a => (v a : ℝ)) (fun _ => (Λ : ℝ))
+        (extendCoeffwise θ.toRingHom f) = PowerSeries.gaussNorm (fun a => (v a : ℝ)) Λ f := by
+  by_cases hf : PowerSeries.HasGaussNorm (fun a => (v a : ℝ)) Λ f
+  · exact (h.gaussNorm_extendCoeffwise hf).2
+  · have hf' := mt (h.hasGaussNorm_extendCoeffwise_iff f).1 hf
+    rw [PowerSeries.gaussNorm_eq, Real.iSup_of_not_bddAbove hf]
+    exact Real.iSup_of_not_bddAbove hf'
 
 /-- Proposition 18.3.6(b): under (F1) and (F4) at `Λ`, `‖θ(g) - g‖_Λ < |g|` for `g ≠ 0`. -/
 theorem gaussNorm_sub_C_lt

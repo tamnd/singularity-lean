@@ -22,10 +22,10 @@ Part 1 in its local form, that `R/(z_1, ..., z_s)` is a regular local ring of di
 
 Let `L = (aX - b)`. As in Proposition 6.1.5, each `F` satisfies `a^d F ≡ c` modulo `L` with `a^d F(b/a) = c` in `A_a` (`Singularity.exists_pow_mul_sub_C_mem_span_C_mul_X_sub_C`). If `F(b/a) = 0`, then `a^M c = 0`, so `a^N F ∈ L` for some `N`. The book shows that `a` is a nonzerodivisor on `A[X]/L` by localizing and permuting a regular sequence. For one variable there is a direct argument (`Singularity.mem_span_C_mul_X_sub_C_of_C_mul_mem`): if `aF = (aX - b)G`, then comparing coefficients gives `b G_n ∈ (a)`, so `G = aH`, and cancelling `a` gives `F = (aX - b)H`.
 
+Step 1 for every `s` and Step 2, that `B` is regular, are in `Singularity.Scheme.BlowupStratumRegular`.
+
 ## What is not proved
 
-* Step 1 for `s ≥ 3`. The book localizes `R[T]` at a prime and permutes the regular sequence `z_1, z_1 T_2 - z_2, ..., z_1 T_s - z_s`.
-* Step 2, that `B` is regular. It needs that the localizations of a polynomial ring over a regular local ring are regular, which is not in Mathlib or the library.
 * The scheme statements of parts 1 to 3, which need flat base change of blowups (Theorem 6.1.3) to pass from the stalk to the scheme.
 * Part 4, which the book cites from [Gow05].
 

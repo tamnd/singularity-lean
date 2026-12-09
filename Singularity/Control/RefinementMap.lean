@@ -21,7 +21,6 @@ It also records the lifting property of Step 3 of the proof of Theorem 9.1.4 at 
 
 * `LogChart.map_le_radical_span_mono`: `P R' ⊆ √(ψ(e^a) R')` for every monomial `e^a`.
 * `taylorCoeffIdeal_map_eq_of_isLogRefinementMap`: Proposition 9.3.3 along a log refinement map.
-* `natCast_stalk_eq_zero_of_hom`: `p = 0` in the local rings of a scheme over `X` when it holds on `X`.
 -/
 
 open AlgebraicGeometry IsLocalRing
@@ -54,8 +53,8 @@ theorem LogChart.map_le_radical_span_mono (C : LogChart R P) (ψ : R →+* R') (
   rw [Ideal.map_span, Set.image_singleton]
 
 /-- Proposition 9.3.3 along a log refinement map: if `ψ : R → R'` is a log refinement map for the charts `C` and `C'`, `P' = P R'`, and both local rings have the lifting property, then `Tc_{R'}(ψ(J) R') = ψ(Tc_R(J)) R'`. -/
-theorem taylorCoeffIdeal_map_eq_of_isLogRefinementMap [IsNoetherianRing R']
-    (hK : KatoBoundarySections.{u}) {p : ℕ} {C : LogChart R P} {C' : LogChart R' P'}
+theorem taylorCoeffIdeal_map_eq_of_isLogRefinementMap [IsNoetherianRing R'] {p : ℕ}
+    [Fact p.Prime] {C : LogChart R P} {C' : LogChart R' P'}
     {s s' : ℕ} {b : Fin s → R} {b' : Fin s' → R'} {τ : R →+* MvPowerSeries (C.TaylorVars s) R}
     {τ' : R' →+* MvPowerSeries (C'.TaylorVars s') R'} (hL : C.HasLogLifting p b)
     (hp : (p : R) = 0) (hτ : IsLogTaylorMap C b τ) (hL' : C'.HasLogLifting p b')
@@ -68,18 +67,11 @@ theorem taylorCoeffIdeal_map_eq_of_isLogRefinementMap [IsNoetherianRing R']
   have hφ : ∀ a : C.monoid, P' ≤
       (Ideal.span {(algebraMap B R').comp (algebraMap R B) (C.mono a)}).radical :=
     fun a => by rw [← hP]; exact C.map_le_radical_span_mono _ a
-  exact taylorCoeffIdeal_map_eq hτ hB hK hL hp hL' hτ' hbd hφ J
+  exact taylorCoeffIdeal_map_eq hτ hB hL hp hL' hτ' hbd hφ J
 
 end Ring
 
-variable {X : Scheme.{u}}
-
-/-- `p = 0` in the local rings of `Y` when it holds in the local rings of `X` and `Y` maps to `X`. -/
-theorem natCast_stalk_eq_zero_of_hom {Y : Scheme.{u}} (f : Y ⟶ X) {p : ℕ}
-    (hp : ∀ x : X, (p : X.presheaf.stalk x) = 0) (y : Y) : (p : Y.presheaf.stalk y) = 0 := by
-  rw [← map_natCast (f.stalkMap y).hom, hp, map_zero]
-
-variable (p : ℕ) (π : X.IdealSheafData)
+variable {X : Scheme.{u}} (p : ℕ) (π : X.IdealSheafData)
 
 /-- The lifting property of Step 3 of the proof of Theorem 9.1.4 at the local rings of the models of `(X, π)`: for every normalized blowup `f : Y ⟶ X` of an admissible ideal, every point `y` of `Y`, every log chart `C` of the local ring at `y` for the inverse image of `π`, and every family `b` that lifts an absolute `p`-basis of the residue field, the local ring has the lifting property for `C` and `b`. When `X` is of finite type over an F-finite field of characteristic `p`, so is `Y`, and the lifting property holds (`modelLogLifting`). -/
 def ModelLogLifting : Prop :=

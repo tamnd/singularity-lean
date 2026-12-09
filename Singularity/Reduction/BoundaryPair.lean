@@ -23,7 +23,7 @@ This file states Definition 8.2.1 of Volume 10, a boundary pair `(Y, π)`, and p
 
 ## Part 3
 
-Part 3 of Lemma 8.2.4 says that each point of `W` over the support of `π` is the centre of a point of the link. It is proved in `Singularity/Reduction/LinkCentre.lean` (`DominatingDVR.exists_linkPoint_centre`) from the cited result A.1.16, a discrete valuation ring that dominates a Noetherian local domain [EGA2, 7.1.7], which Mathlib does not have.
+Part 3 of Lemma 8.2.4 says that each point of `W` over the support of `π` is the centre of a point of the link. It is proved in `Singularity/Reduction/LinkCentre.lean` (`exists_linkPoint_centre`) from result A.1.16, a discrete valuation ring that dominates a Noetherian local domain [EGA2, 7.1.7], which is proved in `Singularity/Link/DominatingDVRExists.lean`.
 -/
 
 open AlgebraicGeometry CategoryTheory

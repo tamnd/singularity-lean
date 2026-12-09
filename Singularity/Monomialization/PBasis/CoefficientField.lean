@@ -23,7 +23,7 @@ The book builds maps `s_j : κ → A/𝔪^j` one step at a time with Lemma 3.2.1
 
 ## What is not here
 
-The book allows an infinite `p`-basis; here it is finite. Part (c) of Theorem 3.5.3, the perfect case, is in Volume 1: `Singularity.Algebra.IsCoefficientField.eq` and `Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing`. Part (d) is not proved.
+The book allows an infinite `p`-basis; here it is finite. Part (c) of Theorem 3.5.3, the perfect case, is in Volume 1: `Singularity.Algebra.IsCoefficientField.eq` and `Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing`. Part (d) is `Singularity.Algebra.exists_ringEquiv_coefficientField_change`.
 -/
 
 open IsLocalRing MvPolynomial

@@ -15,7 +15,7 @@ Let `g : Z ⟶ X` be a normalized blowup along `s`, `T` an ideal sheaf on `Z` wh
 2. If `J R' = (a)`, then `a` is a boundary section of `R'` because `J` is admissible, so `Tc_{R'}(J R') = J R'` (Lemma 9.3.1(i), `taylorCoeffIdeal_span_singleton`).
 3. By Proposition 9.3.3, `Tc_{R'}(J R') = Tc_R(J) R'`, and the map `R → R'` preserves values, so `|Tc_R(J)|_w = |Tc_{R'}(J R')|_w = |J R'|_w = |J R|_w`, which is `s ▷_w J`.
 
-The inputs are the ones of `taylorValueTransfer`: Kato's results `KatoBoundarySections` (Lemma 9.1.8) and `KatoLogRefinement` (Proposition 9.1.2(c)); Theorem 9.1.4 (`hasLogLifting_comap`) and Lemma 9.1.6(3) are proved.
+The inputs are the ones of `taylorValueTransfer`: Kato's result `KatoLogRefinement` (Proposition 9.1.2(c)); Theorem 9.1.4 (`hasLogLifting_comap`), Lemma 9.1.6(3) and Lemma 9.1.8 (in characteristic `p`) are proved.
 
 ## Main results
 
@@ -33,7 +33,7 @@ variable {X : Scheme.{u}} {p : ℕ}
 /-- Proposition 9.3.5(3) of Volume 10 of the handbook, the "if" half. Let `X` be a Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `J` admissible for `π`, `g : Z ⟶ X` a normalized blowup along `s`, `T` an ideal sheaf on `Z` whose stalk at every point with a log chart is the Taylor coefficient ideal of `J` (Proposition 9.3.5(1)), `ρ : Y ⟶ Z` a normalized blowup along `T`, and `w'` a point of `Y` over `w`. If the local ring `R` of `Z` at the image of the centre of `w'` has a log chart, that is `R` is log regular, and the inverse image `J R'` at the centre of `w'` is principal, then `s ▷_w J`. -/
 theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h]
-    [QuasiCompact h] (hK : KatoBoundarySections.{u})
+    [QuasiCompact h]
     (hR : KatoLogRefinement.{u})
     {π s J : X.IdealSheafData} (hJ : IsAdmissible π J) {w : BethPoint X} {Z : Scheme.{u}}
     {g : Z ⟶ X} (hg : IsNormalizedBlowup g s) {T : Z.IdealSheafData}
@@ -79,12 +79,12 @@ theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [
     exact (Ideal.map_mono (hJ.stalkIdeal_le_radical _)).trans (Ideal.map_radical_le _)
   have h2 : taylorCoeffIdeal τ' (pullbackIdealAt (ρ ≫ g) J w'.centre) =
       pullbackIdealAt (ρ ≫ g) J w'.centre := by
-    rw [ha, taylorCoeffIdeal_span_singleton hK hτ' hrad]
+    rw [ha, taylorCoeffIdeal_span_singleton (natCast_eq_zero_stalk k (ρ ≫ g ≫ h) _) hτ' hrad]
   -- Step 3: Proposition 9.3.3 along `R → R'`.
   have h1 : taylorCoeffIdeal τ' (pullbackIdealAt (ρ ≫ g) J w'.centre) =
       (taylorCoeffIdeal τ (pullbackIdealAt g J (ρ w'.centre))).map (ρ.stalkMap w'.centre).hom := by
     rw [pullbackIdealAt_comp ρ g J]
-    exact taylorCoeffIdeal_map_eq_of_isLogRefinementMap hK hL (natCast_eq_zero_stalk k (g ≫ h) _)
+    exact taylorCoeffIdeal_map_eq_of_isLogRefinementMap hL (natCast_eq_zero_stalk k (g ≫ h) _)
       hτ hL' hτ' hψ (pullbackIdealAt_comp ρ g π _).symm _
   refine ⟨Z, g, hg, w'.comap ρ, hw₀, C, n, b, hb, τ, hτ, le_of_eq ?_⟩
   calc (w'.comap ρ).norm (taylorCoeffIdeal τ (pullbackIdealAt g J (ρ w'.centre)))

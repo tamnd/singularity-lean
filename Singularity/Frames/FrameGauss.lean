@@ -11,7 +11,7 @@ import Singularity.Frames.FrameCoords
 
 This file builds the point of `L_S` through which Section 11.3 of Volume 10 of the handbook reads control on a cube frame `A_S` of a link frame `A`. Control on `A_S` is measured at the rescaled point `ẑ`, with `|f|_ẑ = |f|_z^(1/(1 + c(z)))` and `c(z) = -∑_{v ∈ S} log |t_v|_z`, for the boundary `π_S = π ∏_{v ∈ S} t_v`. For `z ∈ L_S` the point `ẑ` lies on the link `L(X_S, π_S)`, since `|π_S|_z = e^(-1) e^(-c(z))`. If `I` is good at `z`, the Gauss point `η = η_I(ẑ)` of Section 9.2 is a point of `L(X_S, π_S)`, and `η̃ = η^(1 + c(z))` is a point of `L_S`: `η` keeps the values of the boundary sections `t_v` and `∏ t_v`, so `|t_v|_η̃ = |t_v|_z` and `|π|_η̃ = e^(-1)`.
 
-The facts about the Gauss point are the structure `GaussPointOnLink` for `(X_S, π_S)`. The coordinates `t_v` are not zero, so `π_S` is invertible, and `GaussPointOnLink.ofFiniteType` constructs the structure over an F-finite field from `KatoBoundarySections` (`gaussPointOnLink`). From it, `|J|_z ≤ |J|_η̃` for every ideal sheaf `J`, and `I ▷_z J` on the cube if and only if `|J|_η̃ = |J|_z`, for every admissible `J` (Proposition 9.2.4).
+The facts about the Gauss point are the structure `GaussPointOnLink` for `(X_S, π_S)`. The coordinates `t_v` are not zero, so `π_S` is invertible, and `GaussPointOnLink.ofFiniteType` constructs the structure over an F-finite field (`gaussPointOnLink`). From it, `|J|_z ≤ |J|_η̃` for every ideal sheaf `J`, and `I ▷_z J` on the cube if and only if `|J|_η̃ = |J|_z`, for every admissible `J` (Proposition 9.2.4).
 
 ## Main definitions
 
@@ -213,11 +213,11 @@ theorem cubeBoundary_invertible (z : C.frame.X) :
       Ideal.span_singleton_mul_span_singleton]
 
 /-- The Gauss point on the link of `(X_S, π_S)` (Section 9.2), from `GaussPointOnLink.ofFiniteType`: `X_S` is an integral normal variety over `k` and `π_S` is invertible. -/
-noncomputable def gaussPointOnLink {p : ℕ} [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
-    (hK : KatoBoundarySections.{u}) : GaussPointOnLink p C.cubeBoundary :=
+noncomputable def gaussPointOnLink {p : ℕ} [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p) :
+    GaussPointOnLink p C.cubeBoundary :=
   have : LocallyOfFiniteType C.frame.toBase := IsVariety.finiteType
   have : QuasiCompact C.frame.toBase := IsVariety.quasiCompact
-  .ofFiniteType C.frame.isIntegrallyClosed hK k hk C.frame.toBase C.cubeBoundary_invertible
+  .ofFiniteType C.frame.isIntegrallyClosed k hk C.frame.toBase C.cubeBoundary_invertible
 
 variable {p : ℕ} (G : GaussPointOnLink p C.cubeBoundary)
 

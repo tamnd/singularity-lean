@@ -27,8 +27,8 @@ variable {p : ℕ} {W V : Scheme.{u}} {R' : Type u} [CommRing R'] [IsLocalRing R
   [IsNoetherianRing R'] {P' : Ideal R'} {C' : LogChart R' P'} {s' : ℕ} {b' : Fin s' → R'}
   {τ' : R' →+* MvPowerSeries (C'.TaylorVars s') R'}
 
-/-- Lemma 9.3.6 of Volume 10 of the handbook. Let `W` be a normal scheme of finite type over an F-finite field `k` of characteristic `p`, `g : W ⟶ V` a morphism, `π` an ideal sheaf on `V`, and `R` the local ring of `W` at `x`, with a log chart `C` for `π R`, lifts `b` of an absolute `p`-basis of the residue field and a log Taylor map `τ`. Let `φ : R → R'` be a ring map to a Noetherian local ring with a log chart `C'` for `P'` and a log Taylor map `τ'`, such that `P' ⊆ √(φ(m) R')` for every boundary section `m` of `R`. Then `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'` for every ideal `J` of `R`, given `KatoBoundarySections`. -/
-theorem taylorCoeffIdeal_map_le_of_finiteType [Fact p.Prime] (hK : KatoBoundarySections.{u})
+/-- Lemma 9.3.6 of Volume 10 of the handbook. Let `W` be a normal scheme of finite type over an F-finite field `k` of characteristic `p`, `g : W ⟶ V` a morphism, `π` an ideal sheaf on `V`, and `R` the local ring of `W` at `x`, with a log chart `C` for `π R`, lifts `b` of an absolute `p`-basis of the residue field and a log Taylor map `τ`. Let `φ : R → R'` be a ring map to a Noetherian local ring with a log chart `C'` for `P'` and a log Taylor map `τ'`, such that `P' ⊆ √(φ(m) R')` for every boundary section `m` of `R`. Then `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'` for every ideal `J` of `R`. -/
+theorem taylorCoeffIdeal_map_le_of_finiteType [Fact p.Prime]
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : W ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     (hnormal : ∀ x : W, IsDomain (W.presheaf.stalk x) ∧ IsIntegrallyClosed (W.presheaf.stalk x))
@@ -44,12 +44,12 @@ theorem taylorCoeffIdeal_map_le_of_finiteType [Fact p.Prime] (hK : KatoBoundaryS
       P' ≤ (Ideal.span {φ m}).radical)
     (J : Ideal (W.presheaf.stalk x)) :
     taylorCoeffIdeal τ' (J.map φ) ≤ (taylorCoeffIdeal τ J).map φ :=
-  taylorCoeffIdeal_map_le hK (hasLogLifting_comap k hk h (fun y => (hnormal y).1) g π x C b hb)
+  taylorCoeffIdeal_map_le (hasLogLifting_comap k hk h (fun y => (hnormal y).1) g π x C b hb)
     (natCast_eq_zero_stalk k h x) hτ hτ' φ (fun a => hφ _ (C.le_radical_span_mono a)) J
 
 /-- Lemma 9.3.6 of Volume 10 of the handbook, the inequality of values: in the setting of `taylorCoeffIdeal_map_le_of_finiteType`, `|Tc_{R'}(φ(J) R')|_v ≤ |φ(Tc_R(J)) R'|_v` for every seminorm `v` on `R'` bounded by `1`. -/
 theorem seminormIdeal_taylorCoeffIdeal_map_le_of_finiteType [Fact p.Prime]
-    (hK : KatoBoundarySections.{u}) (k : Type u) [Field k] [CharP k p]
+    (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : W ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     (hnormal : ∀ x : W, IsDomain (W.presheaf.stalk x) ∧ IsIntegrallyClosed (W.presheaf.stalk x))
     (g : W ⟶ V) (π : V.IdealSheafData) (x : W)
@@ -66,6 +66,6 @@ theorem seminormIdeal_taylorCoeffIdeal_map_le_of_finiteType [Fact p.Prime]
     seminormIdeal v (taylorCoeffIdeal τ' (J.map φ)) ≤
       seminormIdeal v ((taylorCoeffIdeal τ J).map φ) :=
   seminormIdeal_mono hv
-    (taylorCoeffIdeal_map_le_of_finiteType hK k hk h hnormal g π x C b hb hτ hτ' φ hφ J)
+    (taylorCoeffIdeal_map_le_of_finiteType k hk h hnormal g π x C b hb hτ hτ' φ hφ J)
 
 end Singularity

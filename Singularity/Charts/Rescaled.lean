@@ -11,7 +11,7 @@ import Singularity.Monomialization.Chart.Monomial
 /-!
 # Norm-nonincreasing maps and rescaled translations
 
-This file proves Lemma 21.1.8 of Volume 10. Let `β` be a Hasse-Schmidt map of a subfield `L` of `Ω`, and for `v ∈ L` let `β_v(f) = β(f)(vX)`, so that the coefficient of `X^e` in `β_v(f)` is `v^e coeff_e β(f)`. Clause (3b) of a solution of Statement C asks that `β_v(R) ⊆ R[[X]]` and `β_v(z_i) / z_i ∈ R[[X]]` for the ring `R` and the monomial coordinates `z_i` of a chart.
+This file proves Lemma 21.1.8 and Remark 21.1.6(a) of Volume 10. Let `β` be a Hasse-Schmidt map of a subfield `L` of `Ω`, and for `v ∈ L` let `β_v(f) = β(f)(vX)`, so that the coefficient of `X^e` in `β_v(f)` is `v^e coeff_e β(f)`. Clause (3b) of a solution of Statement C asks that `β_v(R) ⊆ R[[X]]` and `β_v(z_i) / z_i ∈ R[[X]]` for the ring `R` and the monomial coordinates `z_i` of a chart.
 
 Lemma 21.1.8(a): if `u` is a Gauss tuple over `L` and `β'` is a ring map of `L(u)` that agrees with `β` on `L` and fixes `u`, then `β'` is norm-nonincreasing at `s` whenever `β` is (`Charts.IsNormNonincreasingAt.adjoinTuple`). The first assertion of (a), that it is enough to check a subring with fraction field `L`, is Lemma 20.1.9(b) (`HasseSchmidtMap.isIsometricAt_of_isFractionRing`).
 
@@ -19,7 +19,9 @@ Lemma 21.1.8(b): if the ring `R` of a chart is the local ring of `k[S]` and `β_
 
 Lemma 21.1.8(c): the two conditions of clause (3b) pass from a chart to each of its toric refinements (`Charts.IsToricRefinement.rescaled_mem_ring`).
 
-Example 21.1.9, Step 8: a translation that is norm-nonincreasing at `1` forces every solution to use its cap (`Charts.Datum.Solution.IsSolution.c_eq_cap`). By (a), the rescaled coefficients of positive index then have absolute value less than `1`, so clause (3c) fails unless the radius of the new variable is the cap.
+Example 21.1.9, Step 8: a translation that is norm-nonincreasing at `1` forces every solution to use its cap (`Charts.Datum.Solution.IsSolution.c_eq_cap`). By (a), the rescaled coefficients of positive index then have absolute value less than `1`, so clause (3c) fails unless the radius of the new variable is the cap. The same argument at any `ρ > 0` gives the bound of Worked example 20.4.6, Step 1: a translation that is norm-nonincreasing at `ρ` forces `ρ ≤ c` for a solution below the cap (`Charts.Datum.Solution.IsSolution.le_c_of_lt_cap`), hence `r(α) ≤ c` (`Charts.Datum.Solution.IsSolution.radius_le_c`).
+
+Remark 21.1.6(a): the second half of clause (3a), `c < γ s` for every `s > 0` at which `α` is not norm-nonincreasing, says `c ≤ γ r(α)` (`Charts.IsCoordinateTranslation.forall_lt_mul_iff`, `Charts.Datum.Solution.IsSolution.c_le_mul_radius`).
 
 ## The proofs
 
@@ -362,37 +364,83 @@ theorem IsGaussTuple.mono {F E : IntermediateField k (HahnSeries ℝ κ)} {ι : 
   simp only [MvPolynomial.coeff_map] at h'
   exact h'
 
-/-- **Example 21.1.9**, Step 8 (Volume 10): a translation `α_l` that is norm-nonincreasing at `1` forces every solution to use its cap, `c_{ℓ(l)} = cap(α_l)`. By Lemma 21.1.8(a) the extension `α'_l` is norm-nonincreasing at `1` on `K(u)`, so for `e ≥ 1` the elements `v^e coeff_e α'_l(f)` with `f ∈ R` and `v^e coeff_e α'_l(z_i) / z_i` have absolute value at most `c_{ℓ(l)} < 1`, and clause (3c) rules out `c_{ℓ(l)} < cap(α_l)`. Nothing about the chart is used. -/
-theorem Datum.Solution.IsSolution.c_eq_cap {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+/-- **Remark 21.1.6(a)** (Volume 10): the second half of clause (3a). For a coordinate translation `α` of a regular local chart of `L` and `γ > 0`, the radius `c` satisfies `c < γ s` for every `s > 0` at which `α` is not norm-nonincreasing if and only if `c ≤ γ r(α)`. The set of such `s` is `(r(α), ∞)` by Lemma 20.1.9(a). -/
+theorem IsCoordinateTranslation.forall_lt_mul_iff {L : IntermediateField k (HahnSeries ℝ κ)}
+    {C : Chart k κ} {j : C.Idx} {α : L →ₐ[k] PowerSeries L} (hσ : IsRegularLocalChart L C)
+    (h : IsCoordinateTranslation L C j α) {γ c : ℝ≥0} (hγ : 0 < γ) :
+    (∀ s : ℝ≥0, 0 < s → ¬ IsNormNonincreasingAt L α s → c < γ * s) ↔
+      (c : ENNReal) ≤ γ * h.radius := by
+  obtain ⟨R, hR⟩ : ∃ R : ℝ≥0, (R : ENNReal) = h.radius :=
+    ⟨_, ENNReal.coe_toNNReal (ne_top_of_le_ne_top ENNReal.one_ne_top (h.radius_le_one hσ))⟩
+  have hN : ∀ s, IsNormNonincreasingAt L α s ↔ s ≤ R := fun s => by
+    rw [h.isNormNonincreasingAt_iff hσ, ← hR, ENNReal.coe_le_coe]
+  rw [← hR, ← ENNReal.coe_mul, ENNReal.coe_le_coe]
+  simp only [hN, not_le]
+  refine ⟨fun H => not_lt.1 fun hlt => ?_, fun H s _ hs => H.trans_lt (mul_lt_mul_of_pos_left hs hγ)⟩
+  have hs : R < c / γ := (lt_div_iff₀ hγ).2 (by rwa [mul_comm])
+  have := H (c / γ) (zero_le.trans_lt hs) hs
+  rw [mul_div_cancel₀ _ hγ.ne'] at this
+  exact lt_irrefl _ this
+
+/-- **Example 21.1.9**, Step 8 (Volume 10), in the form of Worked example 20.4.6, Step 1: if the translation `α_l` is norm-nonincreasing at `ρ > 0` and a solution has `c_{ℓ(l)} < cap(α_l)`, then `ρ ≤ c_{ℓ(l)}`. By Lemma 21.1.8(a) the extension `α'_l` is norm-nonincreasing at `ρ` on `K(u)`, so if `c_{ℓ(l)} < ρ`, then for `e ≥ 1` the elements `v^e coeff_e α'_l(f)` with `f ∈ R` and `v^e coeff_e α'_l(z_i) / z_i` have absolute value at most `c_{ℓ(l)} / ρ < 1`, and clause (3c) fails. Nothing about the chart is used. -/
+theorem Datum.Solution.IsSolution.le_c_of_lt_cap {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
     {D : Datum k κ} {S : D.Solution} (hS : S.IsSolution G) {l : Fin D.m}
-    (hα0 : ∀ f, PowerSeries.constantCoeff (D.α l f) = f)
-    (h : IsNormNonincreasingAt D.field (D.α l) 1) : S.c (S.ℓ l) = D.cap l := by
-  refine le_antisymm (hS.cap l) (not_lt.1 fun hlt => ?_)
+    (hα0 : ∀ f, PowerSeries.constantCoeff (D.α l f) = f) {ρ : ℝ≥0} (hρ : 0 < ρ)
+    (h : IsNormNonincreasingAt D.field (D.α l) ρ) (hlt : S.c (S.ℓ l) < D.cap l) :
+    ρ ≤ S.c (S.ℓ l) := by
+  refine not_lt.1 fun hcρ => ?_
   have hN := h.adjoinTuple (hS.gauss.mono (le_adjoinTuple D.field D.a)) hα0 (hS.extension l)
     (hS.extension_fix l)
   have hv : absVal (S.u (S.ℓ l)) = S.c (S.ℓ l) := hS.gauss.absVal_eq _
-  have hc1 := hS.radius_lt_one (S.ℓ l)
+  have hq1 : S.c (S.ℓ l) / ρ < 1 := (div_lt_one hρ).2 hcρ
   have hbound : ∀ e, 1 ≤ e → ∀ f ∈ S.field,
-      absVal (S.u (S.ℓ l) ^ e * seriesCoeff S.field (S.α' l) e f) ≤ S.c (S.ℓ l) * absVal f := by
+      absVal (S.u (S.ℓ l) ^ e * seriesCoeff S.field (S.α' l) e f) ≤
+        S.c (S.ℓ l) / ρ * absVal f := by
     intro e he f hf
     have hNf := hN ⟨f, hf⟩ e
-    rw [one_pow, mul_one] at hNf
     rw [map_mul, map_pow, hv]
     calc S.c (S.ℓ l) ^ e * absVal (seriesCoeff S.field (S.α' l) e f)
-        ≤ S.c (S.ℓ l) ^ e * absVal f := mul_le_mul_right hNf _
-      _ ≤ S.c (S.ℓ l) * absVal f :=
-        mul_le_mul_left (pow_le_of_le_one zero_le hc1.le (by omega)) _
+        = (S.c (S.ℓ l) / ρ) ^ e * (absVal (seriesCoeff S.field (S.α' l) e f) * ρ ^ e) := by
+          rw [div_pow, mul_comm (absVal _) (ρ ^ e), ← mul_assoc,
+            div_mul_cancel₀ _ (pow_ne_zero e hρ.ne')]
+      _ ≤ (S.c (S.ℓ l) / ρ) ^ e * absVal f := mul_le_mul_right hNf _
+      _ ≤ S.c (S.ℓ l) / ρ * absVal f :=
+        mul_le_mul_left (pow_le_of_le_one zero_le hq1.le (by omega)) _
   have hmem : ∀ f ∈ S.C.ring, f ∈ S.field := fun f hf => hS.chart.model.localRing_subset hf
   obtain ⟨e, he, ⟨f, hf, hf1⟩ | ⟨i, hi⟩⟩ := hS.visible l hlt
   · have hle := (hbound e he f (hmem f hf)).trans
       (mul_le_of_le_one_right zero_le (hS.chart.model.absVal_le_one hf))
     rw [hf1] at hle
-    exact absurd hc1 (not_lt.2 hle)
+    exact absurd hq1 (not_lt.2 hle)
   · have hz0 : absVal (S.C.z i) ≠ 0 := (Valuation.ne_zero_iff _).2 (hS.chart.z_ne_zero i)
     have hle := hbound e he _ (hmem _ (hS.chart.z_mem i))
     rw [map_div₀, div_eq_one_iff_eq hz0] at hi
     rw [hi] at hle
-    exact absurd hc1 (not_lt.2 ((le_mul_iff_one_le_left (pos_iff_ne_zero.2 hz0)).1 hle))
+    exact absurd hq1 (not_lt.2 ((le_mul_iff_one_le_left (pos_iff_ne_zero.2 hz0)).1 hle))
+
+/-- **Example 21.1.9**, Step 8 (Volume 10): a translation `α_l` that is norm-nonincreasing at `1` forces every solution to use its cap, `c_{ℓ(l)} = cap(α_l)`, since `c_{ℓ(l)} < 1`. -/
+theorem Datum.Solution.IsSolution.c_eq_cap {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {D : Datum k κ} {S : D.Solution} (hS : S.IsSolution G) {l : Fin D.m}
+    (hα0 : ∀ f, PowerSeries.constantCoeff (D.α l f) = f)
+    (h : IsNormNonincreasingAt D.field (D.α l) 1) : S.c (S.ℓ l) = D.cap l :=
+  le_antisymm (hS.cap l) (not_lt.1 fun hlt =>
+    (hS.radius_lt_one (S.ℓ l)).not_ge (hS.le_c_of_lt_cap hα0 one_pos h hlt))
+
+/-- Worked example 20.4.6, Step 1 (Volume 10): a solution that does not use the cap of a coordinate translation `α_l` has `r(α_l) ≤ c_{ℓ(l)}`, by `le_c_of_lt_cap` at every `ρ ∈ (0, r(α_l))`. -/
+theorem Datum.Solution.IsSolution.radius_le_c {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {D : Datum k κ} {S : D.Solution} (hS : S.IsSolution G) {l : Fin D.m} {C : Chart k κ}
+    {j : C.Idx} (h : IsCoordinateTranslation D.field C j (D.α l))
+    (hlt : S.c (S.ℓ l) < D.cap l) : h.radius ≤ S.c (S.ℓ l) :=
+  ENNReal.le_of_forall_pos_nnreal_lt fun ρ hρ hρr => ENNReal.coe_le_coe.2
+    (hS.le_c_of_lt_cap h.constantCoeff_eq hρ
+      ((h.isIsometricAt_iff ρ).1 (HasseSchmidtMap.isIsometricAt_of_le_radius hρ hρr.le)) hlt)
+
+/-- **Remark 21.1.6(a)** (Volume 10) for a solution: clause (3a) gives `c_{ℓ(l)} ≤ γ r(α_l)`. -/
+theorem Datum.Solution.IsSolution.c_le_mul_radius {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    {D : Datum k κ} {S : D.Solution} (hS : S.IsSolution G) {l : Fin D.m} {C : Chart k κ}
+    {j : C.Idx} (hσ : IsRegularLocalChart D.field C) (h : IsCoordinateTranslation D.field C j (D.α l))
+    (hγ : 0 < D.γ) : (S.c (S.ℓ l) : ENNReal) ≤ D.γ * h.radius :=
+  (h.forall_lt_mul_iff hσ hγ).1 (hS.radius l)
 
 end Cap
 

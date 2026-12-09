@@ -28,6 +28,11 @@ scheme the inverse image of `I` is invertible exactly when the inverse image of 
 * `map_eq_span_singleton_of_isIntegralOverIdeal`: the local step, `I R = J R = h R`.
 * `isIntegralOverIdeal_stalkIdeal_of_hasSameValuations`: Corollary 6.2.7, first claim.
 * `IsNormalizedBlowup.exists_iso_of_isIntegralOverIdeal`: Corollary 6.2.7, second claim.
+* `isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`: Corollary 6.2.7, first claim, with
+  discrete valuation rings as in the book.
+* `isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR`: Corollary 6.2.7, the last clause:
+  if `a v(I) = b v(J)` for the dominating discrete valuations, then `I^a` and `J^b` have the same
+  integral closure.
 * `IsNormalizedBlowup.exists_iso_of_hasSameValuations` and
   `IsNormalizedBlowup.exists_iso_of_dominatingDVR`: Corollary 6.2.7 in valuation form.
 * `hasSameValuations_of_pullbackIdealAt_eq` and
@@ -253,12 +258,127 @@ theorem IsNormalizedBlowup.exists_iso_of_pullbackIdealAt_eq [IsIntegral X]
     ∃ e : Y ≅ Y', e.hom ≫ q = p :=
   hp.exists_iso_of_hasSameValuations hI hJ (hasSameValuations_of_pullbackIdealAt_eq r hU h) hq
 
+/-- **Corollary 6.2.7** of Volume 10, first claim, as stated in the book with discrete valuation
+rings. Let `X` be an integral locally Noetherian scheme and `I`, `J` ideal sheaves with nonzero
+stalks. Suppose that `v(I_x) = v(J_x)` for every point `x` and every discrete valuation `v` of the
+function field that dominates `𝒪_{X,x}`: each element of `I_x` has value at least that of some
+element of `J_x`, and the other way around. Then `I` and `J` have the same integral closure: an
+element of `𝒪_{X,x}` is integral over `I_x` exactly when it is integral over `J_x`.
+
+This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
+discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
+theorem isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR (hD : DominatingDVR.{u})
+    [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
+    (hI0 : ∀ x, stalkIdeal I x ≠ ⊥) (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥)
+    (hv : ∀ (x : X) (v : Valuation X.functionField ℤᵐ⁰),
+      (∀ r, v (algebraMap (X.presheaf.stalk x) X.functionField r) ≤ 1) →
+      (∀ r ∈ maximalIdeal (X.presheaf.stalk x),
+        v (algebraMap (X.presheaf.stalk x) X.functionField r) < 1) →
+      (∀ f ∈ stalkIdeal I x, ∃ g ∈ stalkIdeal J x,
+        v (algebraMap _ X.functionField f) ≤ v (algebraMap _ X.functionField g)) ∧
+      (∀ g ∈ stalkIdeal J x, ∃ f ∈ stalkIdeal I x,
+        v (algebraMap _ X.functionField g) ≤ v (algebraMap _ X.functionField f)))
+    (x : X) (f : X.presheaf.stalk x) :
+    IsIntegralOverIdeal (stalkIdeal I x) f ↔ IsIntegralOverIdeal (stalkIdeal J x) f := by
+  rw [isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hI0 x),
+    isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hJ0 x)]
+  constructor
+  · intro H v h1 hm
+    obtain ⟨g, hg, hfg⟩ := H v h1 hm
+    obtain ⟨g', hg', hgg'⟩ := (hv x v h1 hm).1 g hg
+    exact ⟨g', hg', hfg.trans hgg'⟩
+  · intro H v h1 hm
+    obtain ⟨g, hg, hfg⟩ := H v h1 hm
+    obtain ⟨g', hg', hgg'⟩ := (hv x v h1 hm).2 g hg
+    exact ⟨g', hg', hfg.trans hgg'⟩
+
+/-- Values on a power of an ideal, the induction behind the last clause of Corollary 6.2.7 of
+Volume 10. Let `v` be a valuation of `K` with `v ≤ 1` on `R`, and suppose that for every `f ∈ I`
+there is `g ∈ J` with `v(f)^a ≤ v(g)^b`. Then for every `f ∈ I^n` there is `g ∈ J` with
+`v(f)^a ≤ (v(g)^b)^n`. A product of an element of `I` and one of `I^n` is bounded by the larger
+of the two elements of `J`, and so is a sum, since `v(x + y) ≤ max(v(x), v(y))`. -/
+theorem exists_valuation_pow_le_of_mem_pow {R K : Type*} [CommRing R] [Field K] [Algebra R K]
+    (v : Valuation K ℤᵐ⁰) (h1 : ∀ r, v (algebraMap R K r) ≤ 1) {I J : Ideal R} {a b : ℕ}
+    (h : ∀ f ∈ I, ∃ g ∈ J, v (algebraMap R K f) ^ a ≤ v (algebraMap R K g) ^ b) (n : ℕ) {f : R}
+    (hf : f ∈ I ^ n) : ∃ g ∈ J, v (algebraMap R K f) ^ a ≤ (v (algebraMap R K g) ^ b) ^ n := by
+  induction n generalizing f with
+  | zero => exact ⟨0, J.zero_mem, by rw [pow_zero]; exact pow_le_one' (h1 f) a⟩
+  | succ n ih =>
+    rw [pow_succ'] at hf
+    refine Submodule.mul_induction_on hf (fun x hx y hy => ?_) (fun x y hx hy => ?_)
+    · obtain ⟨g₁, hg₁, e₁⟩ := h x hx
+      obtain ⟨g₂, hg₂, e₂⟩ := ih hy
+      have he : v (algebraMap R K (x * y)) ^ a ≤
+          v (algebraMap R K g₁) ^ b * (v (algebraMap R K g₂) ^ b) ^ n := by
+        rw [map_mul, map_mul, mul_pow]
+        exact mul_le_mul' e₁ e₂
+      rcases le_total (v (algebraMap R K g₁)) (v (algebraMap R K g₂)) with hle | hle
+      · refine ⟨g₂, hg₂, he.trans ?_⟩
+        rw [pow_succ']
+        exact mul_le_mul' (pow_le_pow_left₀ zero_le hle b) le_rfl
+      · refine ⟨g₁, hg₁, he.trans ?_⟩
+        rw [pow_succ']
+        exact mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le (pow_le_pow_left₀ zero_le hle b) n)
+    · obtain ⟨g₁, hg₁, e₁⟩ := hx
+      obtain ⟨g₂, hg₂, e₂⟩ := hy
+      rw [map_add]
+      rcases le_total (v (algebraMap R K x)) (v (algebraMap R K y)) with hle | hle
+      · exact ⟨g₂, hg₂, (pow_le_pow_left₀ zero_le (v.map_add_le hle le_rfl) a).trans e₂⟩
+      · exact ⟨g₁, hg₁, (pow_le_pow_left₀ zero_le (v.map_add_le le_rfl hle) a).trans e₁⟩
+
+/-- Let `v` be a valuation of `K` with `v ≤ 1` on `R`, and `a ≠ 0`. If for every `f ∈ I` there is
+`g ∈ J` with `v(f)^a ≤ v(g)^b`, which is `a v(I) ≥ b v(J)` in additive notation, then every
+element of `I^a` has value at most that of some element of `J^b`. -/
+theorem exists_mem_pow_valuation_le {R K : Type*} [CommRing R] [Field K] [Algebra R K]
+    (v : Valuation K ℤᵐ⁰) (h1 : ∀ r, v (algebraMap R K r) ≤ 1) {I J : Ideal R} {a b : ℕ}
+    (ha : a ≠ 0) (h : ∀ f ∈ I, ∃ g ∈ J, v (algebraMap R K f) ^ a ≤ v (algebraMap R K g) ^ b)
+    {f : R} (hf : f ∈ I ^ a) : ∃ g ∈ J ^ b, v (algebraMap R K f) ≤ v (algebraMap R K g) := by
+  obtain ⟨g, hg, e⟩ := exists_valuation_pow_le_of_mem_pow v h1 h a hf
+  refine ⟨g ^ b, Ideal.pow_mem_pow hg b, ?_⟩
+  rw [map_pow, map_pow]
+  exact (pow_le_pow_iff_left₀ zero_le zero_le ha).1 e
+
+/-- **Corollary 6.2.7** of Volume 10, the last clause, with discrete valuation rings as in the
+book. Let `X` be an integral locally Noetherian scheme, `I`, `J` ideal sheaves with nonzero stalks
+and `a`, `b` positive integers. Suppose that `a v(I_x) = b v(J_x)` for every point `x` and every
+discrete valuation `v` of the function field that dominates `𝒪_{X,x}`. In multiplicative notation:
+for each element `f` of `I_x` there is an element `g` of `J_x` with `v(f)^a ≤ v(g)^b`, and the other
+way around. Then `I^a` and `J^b` have the same integral closure. Since `v(I^a) = a v(I)`, this is
+`isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR` for `I^a` and `J^b`
+(`exists_mem_pow_valuation_le`).
+
+This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
+discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
+theorem isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR (hD : DominatingDVR.{u})
+    [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
+    (hI0 : ∀ x, stalkIdeal I x ≠ ⊥) (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥) {a b : ℕ} (ha : a ≠ 0)
+    (hb : b ≠ 0)
+    (hv : ∀ (x : X) (v : Valuation X.functionField ℤᵐ⁰),
+      (∀ r, v (algebraMap (X.presheaf.stalk x) X.functionField r) ≤ 1) →
+      (∀ r ∈ maximalIdeal (X.presheaf.stalk x),
+        v (algebraMap (X.presheaf.stalk x) X.functionField r) < 1) →
+      (∀ f ∈ stalkIdeal I x, ∃ g ∈ stalkIdeal J x,
+        v (algebraMap _ X.functionField f) ^ a ≤ v (algebraMap _ X.functionField g) ^ b) ∧
+      (∀ g ∈ stalkIdeal J x, ∃ f ∈ stalkIdeal I x,
+        v (algebraMap _ X.functionField g) ^ b ≤ v (algebraMap _ X.functionField f) ^ a))
+    (x : X) (f : X.presheaf.stalk x) :
+    IsIntegralOverIdeal (stalkIdeal (I ^ a) x) f ↔ IsIntegralOverIdeal (stalkIdeal (J ^ b) x) f := by
+  refine isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD (fun y => ?_) (fun y => ?_)
+    (fun y v h1 hm => ?_) x f
+  · rw [stalkIdeal_pow, ← Ideal.zero_eq_bot]
+    exact pow_ne_zero a (by rw [Ideal.zero_eq_bot]; exact hI0 y)
+  · rw [stalkIdeal_pow, ← Ideal.zero_eq_bot]
+    exact pow_ne_zero b (by rw [Ideal.zero_eq_bot]; exact hJ0 y)
+  · rw [stalkIdeal_pow, stalkIdeal_pow]
+    exact ⟨fun f hf => exists_mem_pow_valuation_le v h1 ha (hv y v h1 hm).1 hf,
+      fun g hg => exists_mem_pow_valuation_le v h1 hb (hv y v h1 hm).2 hg⟩
+
 /-- **Corollary 6.2.7** of Volume 10 as stated in the book, with discrete valuation rings. Let `X`
 be an integral locally Noetherian scheme and `I`, `J` ideal sheaves with nowhere dense supports and
 nonzero stalks. Suppose that `v(I_x) = v(J_x)` for every point `x` and every discrete valuation
-`v` of the function field that dominates `𝒪_{X,x}`: each element of `I_x` has value at least that
-of some element of `J_x`, and the other way around. Then `I` and `J` have the same integral closure,
-and the normalized blowups along `I` and along `J` are isomorphic over `X`.
+`v` of the function field that dominates `𝒪_{X,x}`, as in
+`isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR`. Then the normalized blowups along `I` and
+along `J` are isomorphic over `X`.
 
 This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
 discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
@@ -277,10 +397,10 @@ theorem IsNormalizedBlowup.exists_iso_of_dominatingDVR (hD : DominatingDVR.{u}) 
     {p : Y ⟶ X} {q : Y' ⟶ X} (hp : IsNormalizedBlowup p I) (hq : IsNormalizedBlowup q J) :
     ∃ e : Y ≅ Y', e.hom ≫ q = p :=
   hp.exists_iso_of_isIntegralOverIdeal hI hJ
-    (fun x f hf => (isIntegralOverIdeal_iff_forall_valuation hD (hJ0 x) f).2
-      fun v h1 hm => (hv x v h1 hm).1 f hf)
-    (fun x g hg => (isIntegralOverIdeal_iff_forall_valuation hD (hI0 x) g).2
-      fun v h1 hm => (hv x v h1 hm).2 g hg) hq
+    (fun x f hf => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x f).1
+      (isIntegralOverIdeal_of_mem hf))
+    (fun x g hg => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x g).2
+      (isIntegralOverIdeal_of_mem hg)) hq
 
 /-- **Corollary 6.2.7** of Volume 10 over an integral Noetherian scheme locally of finite type over
 a field `k`, where normalized blowups exist by Theorem 6.2.4. If the stalks of `I` and `J` are each

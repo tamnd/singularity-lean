@@ -9,7 +9,7 @@ import Singularity.Patching.Global
 /-!
 # Point fillings and joins give spheres
 
-This file proves Proposition 10.4.3 of Volume 10 of the handbook: `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. Near each level fibre of `K` the filling of `Pt(i, k)` gives a model that is valid over the box and matches `Ξ` on its boundary; a cutoff of the auxiliary function along a collar and P7 supply the boundary model that `Pt(i, k)` needs. Finitely many bumps cover `K`. A second collar, a cutoff and P7 for the whole family give models that see `λ'' = λ + Σ (β_w⁺ + β_w⁻)` on inner boxes and match one model `t₀` near the boundary. The local models are joined one bump at a time by `Hyp(i + 1, k)` and Lemma 10.3.5(a), and a last gluing along the collar by Lemma 10.3.5(b) gives the filling.
+This file proves Proposition 10.4.3 of Volume 10 of the handbook: under P1, and P7 on `L_{[i+1]}`, alone, `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. Near each level fibre of `K` the filling of `Pt(i, k)` gives a model that is valid over the box and matches `Ξ` on its boundary; a cutoff of the auxiliary function along a collar and P7 supply the boundary model that `Pt(i, k)` needs. Finitely many bumps cover `K`. A second collar, a cutoff and P7 for the whole family give models that see `λ'' = λ + Σ (β_w⁺ + β_w⁻)` on inner boxes and match one model `t₀` near the boundary. The local models are joined one bump at a time by `Hyp(i + 1, k)` and Lemma 10.3.5(a), and a last gluing along the collar by Lemma 10.3.5(b) gives the filling.
 
 ## Main results
 
@@ -31,7 +31,7 @@ namespace Patching
 
 namespace PatchingSystem
 
-variable {G : PatchingSystem.{u, v}} {S : Finset Var} {D : ℕ}
+variable {G : PatchingSystem.{u, v}} {S : Finset Var}
 
 open PLFun
 
@@ -72,7 +72,8 @@ theorem vis_lam_sum_subset {ι : Type*} [DecidableEq ι] (s : G.M S) {lam : G.L 
   exact (vis_add_iff s (comp_base_mem (β u).pos_mem) (comp_base_mem (β u).neg_mem)).mp (h3 u hu)
 
 /-- P7 for a family indexed by a finite set `F` instead of `Fin n`. -/
-theorem familyPrincipalization_finset (hG : G.Hypotheses D) (i : ℕ) {ι : Type*} (F : Finset ι)
+theorem familyPrincipalization_finset {i : ℕ} (hfam : G.FamilyPrincipalizationAt i) {ι : Type*}
+    (F : Finset ι)
     (K₀ : Set (G.L (cubeVars i))) (K : ι → Set (G.L (cubeVars i))) (ψ : G.PLFun (cubeVars i))
     {a' a : ℝ} {f : G.L (cubeVars i) → ℝ} (s₀ : G.M (cubeVars i)) (s : ι → G.M (cubeVars i))
     (ha : a' < a) (hf : f ∈ G.Φ (cubeVars i)) (hK₀ : G.IsSaturated K₀)
@@ -87,7 +88,7 @@ theorem familyPrincipalization_finset (hG : G.Hypotheses D) (i : ℕ) {ι : Type
         K u ∩ {z | ψ.eval z ≤ a'} ⊆ interior (G.Mt (t u) t₀) := by
   classical
   obtain ⟨e⟩ : Nonempty ({x // x ∈ F} ≃ Fin F.card) := ⟨F.equivFin⟩
-  obtain ⟨t₀, t, h₀, ht⟩ := hG.familyPrincipalization i F.card K₀ (fun l => K (e.symm l).1) ψ
+  obtain ⟨t₀, t, h₀, ht⟩ := hfam F.card K₀ (fun l => K (e.symm l).1) ψ
     a' a f s₀ (fun l => s (e.symm l).1) ha hf hK₀ (fun l => hK _ (e.symm l).2) hs₀
     (fun l => hs _ (e.symm l).2) (fun l => hm _ (e.symm l).2)
   refine ⟨t₀, fun u => if hu : u ∈ F then t (e ⟨u, hu⟩) else t₀, h₀, fun u hu => ?_⟩
@@ -119,7 +120,8 @@ theorem exists_bump_of_subset {Q Q' : Set (G.L S)} (hQ : IsCompact Q) (hQ' : IsC
     exact hβN (show G.base y ∈ {v | β.eval v ≤ 0} from hβ) (Or.inr ⟨y, ⟨hy, h⟩, rfl⟩)
 
 /-- Step 1 of the proof of Proposition 10.4.3: near the level fibre of `w ∈ K` there is a model that is valid on `Box_{i+1}(Fib(w), B)` and matches `Ξ` on its boundary. A cutoff of the function `Ψ` of `Pt(i, k)` along a collar and P7 give a model `t₀` that sees `Ψ` on an inner boundary and matches `Ξ` near the boundary; `Pt(i, k)` fills the inner box, and Lemma 10.3.5(b) glues. -/
-theorem exists_local_fill (hG : G.Hypotheses D) {i k : ℕ} (hP : G.PointFilling i k)
+theorem exists_local_fill (hglue : G.GluingProperty) {i k : ℕ}
+    (hfam : G.FamilyPrincipalizationAt (i + 1)) (hP : G.PointFilling i k)
     {K : Set (G.L ∅)} (hK : G.IsSaturated K) (hKk : G.HasIndepLevels K k) {w : G.L ∅}
     (hw : w ∈ K) (B : Box) (Ξ : G.M (cubeVars (i + 1)))
     (hΞ : G.boxBoundary (i + 1) (G.levelFibre w) B ⊆ interior (G.Val Ξ)) :
@@ -136,7 +138,7 @@ theorem exists_local_fill (hG : G.Hypotheses D) {i k : ℕ} (hP : G.PointFilling
   have h0 : G.boxSet (i + 1) (G.levelFibre w) B ∩ {z | θ.eval z ≤ f} ⊆
       interior (G.VisPL Ξ (const 0)) :=
     fun z hz => (isUnivSeen_const 0).interior_val_subset Ξ (hQN hz)
-  obtain ⟨t₀, -, ⟨h1, h2⟩, -⟩ := hG.familyPrincipalization (i + 1) 0 _ Fin.elim0 (const 0)
+  obtain ⟨t₀, -, ⟨h1, h2⟩, -⟩ := hfam 0 _ Fin.elim0 (const 0)
     (-1) 0 lc Ξ Fin.elim0 (by norm_num) hlc hK₀ (fun l => l.elim0) h0 (fun l => l.elim0)
     (fun l => l.elim0)
   -- the inner box at `θ = f / 2`
@@ -153,7 +155,7 @@ theorem exists_local_fill (hG : G.Hypotheses D) {i k : ℕ} (hP : G.PointFilling
     exact ⟨h, h⟩
   obtain ⟨t, ht1, ht2⟩ := hPt B' t₀ Ψ hΨ hΨt₀
   -- glue `t₀` and `t` along the collar
-  obtain ⟨s, hs1, hs2⟩ := glue_collar hG (isCompact_boxSet G (i + 1) hFw.1 B) hθ
+  obtain ⟨s, hs1, hs2⟩ := glue_collar hglue (isCompact_boxSet G (i + 1) hFw.1 B) hθ
     (show f / 2 < f by linarith) (s := t₀) (t := t)
     (fun z hz => interior_vis_subset_val t₀ hlc (h1 hz).1)
     (fun z hz => interior_vis_subset_val t hΨb
@@ -172,7 +174,7 @@ theorem exists_local_fill (hG : G.Hypotheses D) {i k : ℕ} (hP : G.PointFilling
     exact mem_interior_mt_trans (hs1 ⟨hz.1, show θ.eval z ≤ f / 2 by linarith⟩) hm
 
 /-- Step 4 of the proof of Proposition 10.4.3, the successive joins. Let `t_u` see `Λ` on the boxes over `K ∩ {β_u ≤ 0}` and match `t₀` on their boundaries, where `Λ` dominates each `β_u`. Then for `F' ⊆ F` and a saturated `K'' ⊆ K` covered by the sets `{β_u < c_u}`, `u ∈ F'`, some model sees `Λ` on the box over `K''` and matches `t₀` on its boundary. -/
-theorem exists_join (hG : G.Hypotheses D) {i k : ℕ} (hJ : G.HypersurfaceJoin (i + 1) k)
+theorem exists_join (hglue : G.GluingProperty) {i k : ℕ} (hJ : G.HypersurfaceJoin (i + 1) k)
     {K : Set (G.L ∅)} (hKk : G.HasIndepLevels K k) (B : Box) {Λ : G.L ∅ → ℝ}
     (hΛ : Λ ∈ G.Φ ∅) {ι : Type*} [DecidableEq ι] (F : Finset ι) (β : ι → G.PLFun ∅)
     (c : ι → ℝ) (hc : ∀ u, c u < 0)
@@ -243,7 +245,7 @@ theorem exists_join (hG : G.Hypotheses D) {i k : ℕ} (hJ : G.HypersurfaceJoin (
       have h' := hr₂1 ⟨⟨hz.1, h⟩, hz.2⟩
       rwa [hW] at h'
     -- glue `t_u` and `r₂` across the band `c_u ≤ β_u ≤ x'`
-    obtain ⟨r, hr1, hr2⟩ := glue_interior hG (K := G.boxSet (i + 1) K'' B)
+    obtain ⟨r, hr1, hr2⟩ := glue_interior_of hglue (K := G.boxSet (i + 1) K'' B)
       (comp (Finset.empty_subset _) (β u)) hx' (s := t u) (t := r₂)
       (fun z hz => interior_mono (hΛF u hu (t u))
         (htu z hz.1 (le_trans (show (β u).eval (G.base z) ≤ x' from hz.2) hx'0.le)))
@@ -265,9 +267,9 @@ theorem exists_join (hG : G.Hypotheses D) {i k : ℕ} (hJ : G.HypersurfaceJoin (
         have h₂ := hr₁2 ⟨⟨⟨hz.1.1, h'⟩, hz.1.2⟩, hz.2⟩
         exact mem_interior_mt_trans (hr2 ⟨hz.1, h'⟩) (mem_interior_mt_trans h₁ h₂)
 
-/-- Proposition 10.4.3 (point fillings and joins give spheres). Under P1 and P7, `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. -/
-theorem sphereFilling_of_pointFilling (hG : G.Hypotheses D) {i k : ℕ} (hP : G.PointFilling i k)
-    (hJ : G.HypersurfaceJoin (i + 1) k) : G.SphereFilling i k := by
+/-- Proposition 10.4.3 (point fillings and joins give spheres). Under P1, and P7 on `L_{[i+1]}`, `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. -/
+theorem sphereFilling_of_pointFilling (hglue : G.GluingProperty) {i k : ℕ}
+    (hfam : G.FamilyPrincipalizationAt (i + 1)) (hP : G.PointFilling i k) (hJ : G.HypersurfaceJoin (i + 1) k) : G.SphereFilling i k := by
   classical
   intro K hK hKk B Ξ lam hlam hΞ
   have hlamb : (fun z => lam (G.base z)) ∈ G.Φ (cubeVars (i + 1)) := comp_base_mem hlam
@@ -275,7 +277,7 @@ theorem sphereFilling_of_pointFilling (hG : G.Hypotheses D) {i k : ℕ} (hP : G.
   have hQ'c : IsCompact (G.boxBoundary (i + 1) K B) :=
     isCompact_boxBoundary (G := G) (i + 1) hK.1 B
   -- Step 1: valid models near each level fibre
-  choose sw hsw using fun w : K => exists_local_fill hG hP hK hKk w.2 B Ξ
+  choose sw hsw using fun w : K => exists_local_fill hglue hfam hP hK hKk w.2 B Ξ
     (fun z hz => interior_vis_subset_val Ξ hlamb (hΞ (boxBoundary_mono (hK.2 _ w.2) B hz)))
   -- Step 2: bumps and a finite subcover
   choose β c hc hβc hβs hβb using fun w : K =>
@@ -320,7 +322,7 @@ theorem sphereFilling_of_pointFilling (hG : G.Hypotheses D) {i k : ℕ} (hP : G.
     exact vis_lam_sum_subset s hlam F β hz
   obtain ⟨Λc, hΛc, hcut⟩ := exists_cutoff hθ hΛb (show f / 4 < f / 3 by linarith)
   -- P7 for the family of the bumps
-  obtain ⟨t₀, tw, ⟨h1, h2⟩, ht⟩ := familyPrincipalization_finset hG (i + 1) F
+  obtain ⟨t₀, tw, ⟨h1, h2⟩, ht⟩ := familyPrincipalization_finset hfam F
     (G.boxSet (i + 1) K B ∩ {z | θ.eval z ≤ f})
     (fun u => G.boxSet (i + 1) (K ∩ {v | (β u).eval v ≤ 0}) B) θ Ξ sw
     (show f / 2 < f by linarith) hΛc (hK.boxSet_inter_le (i + 1) B θ f)
@@ -348,11 +350,11 @@ theorem sphereFilling_of_pointFilling (hG : G.Hypotheses D) {i k : ℕ} (hP : G.
     rw [← (hB' (K ∩ {v | (β u).eval v ≤ 0})).2] at hz
     exact (ht u hu).2.2 ⟨hz.1, (show θ.eval z = f / 2 from hz.2).le⟩
   -- Step 4: the successive joins
-  obtain ⟨r, hr1, hr2⟩ := exists_join hG hJ hKk B' hΛ F β c hc
+  obtain ⟨r, hr1, hr2⟩ := exists_join hglue hJ hKk B' hΛ F β c hc
     (fun u hu s z hz => (hΛsub s z hz).2 u hu) t₀ tw ht1 ht2 F (Finset.Subset.refl F) K hK
     subset_rfl hcov
   -- Step 5: the final gluing along the collar
-  obtain ⟨Ξ', hΞ1, hΞ2⟩ := glue_collar hG hQc hθ (show f / 2 < f by linarith) (s := t₀) (t := r)
+  obtain ⟨Ξ', hΞ1, hΞ2⟩ := glue_collar hglue hQc hθ (show f / 2 < f by linarith) (s := t₀) (t := r)
     (fun z hz => interior_vis_subset_val t₀ hΛc (h1 hz).1)
     (fun z hz => interior_vis_subset_val r hΛb
       (hr1 (show z ∈ G.boxSet (i + 1) K B' by rw [← (hB' K).1]; exact hz)))
@@ -379,9 +381,9 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- Proposition 10.4.3 holds: `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. -/
+/-- Proposition 10.4.3 holds: for a patching system with P1, and P7 on `L_{[i+1]}`, `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. -/
 theorem sphereFillingOfPointFilling : SphereFillingOfPointFilling.{u, v} :=
-  fun _ _ hG _ _ hP hJ => sphereFilling_of_pointFilling hG hP hJ
+  fun _ hglue _ _ hfam hP hJ => sphereFilling_of_pointFilling hglue hfam hP hJ
 
 end Patching
 

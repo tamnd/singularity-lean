@@ -66,8 +66,9 @@ open PatchingSystem
 theorem abstractPatchingTheorem : AbstractPatchingTheorem.{u, v} := by
   intro G D hG lam α β hlam hα hβ x' x hx s₀ hs₀
   have hGl : G.GlobalModels 0 :=
-    globalModels_zero_of_steps hG (hypersurfaceJoinOfSphereFilling G D hG)
-      (sphereFillingOfPointFilling G D hG) (pointFillingHolds G D hG)
+    globalModels_zero_of_steps hG (hypersurfaceJoinOfSphereFilling G hG.gluing hG.sliceGluing)
+      (fun i k => sphereFillingOfPointFilling G hG.gluing i k (hG.familyPrincipalization (i + 1)))
+      (pointFillingHolds G hG.pointFillingHypotheses)
   let ψ : G.PLFun ∅ := ⟨α, β, hα, hβ⟩
   obtain ⟨-, hrel⟩ := hGl univ isSaturated_univ (hasIndepLevels_zero univ) lam hlam
   obtain ⟨s, hs, hss₀⟩ := hrel ψ x' x s₀ hx (fun z hz => by

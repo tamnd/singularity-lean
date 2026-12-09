@@ -31,7 +31,7 @@ For the regularity statement, the absolute derivations are derivations of the re
 
 ## What is not proved
 
-The other half of Theorem 3.3.6 is not proved: the bound `rank J(q) ≤ ht(I P_Q)`, the converse that a regular point has `rank J(q) = ht(I P_Q)`, and the description of `Jac(A)`. These need the Fitting ideals of `Ω_A`, which Mathlib does not have, and Step 3 of the book's proof, that the differentials of a local ring of characteristic `p` separate its cotangent space. The regularity statement here uses one `r × r` minor for `r` equations, so it is the case of a complete intersection at the point. The book takes minors of size `ht(I P_Q)` for any number of equations.
+The bound `rank J(q) ≤ ht(I P_Q)` and its equality case are in `Singularity/Monomialization/PBasis/JacobianRank.lean`. The description of `Jac(A)` as the Fitting ideal `Fitt_{n+δ}(Ω_A)` and `V(Jac(A)) = Sing(Spec A)` are not proved, since Mathlib has no Fitting ideals. The regularity statement here uses one `r × r` minor for `r` equations, so it is the case of a complete intersection at the point. The book takes minors of size `ht(I P_Q)` for any number of equations.
 -/
 
 namespace Singularity

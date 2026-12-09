@@ -21,6 +21,7 @@ For a minimal power approximation `(a, j)` of `U` over `F` with `j ≥ 1` and `�
 
 * `map_comp_X_add_C_eq_sum`: `ψ(b_0 + Z) = ∑_k P_k(b_0 + Z) Z^{qk}` in characteristic `p`.
 * `coeff_map_comp_X_add_C`: the coefficient of `Z^{qk + i}`, `i < q`, in `ψ(b_0 + Z)` is that of `Z^i` in `P_k(b_0 + Z)`.
+* `macLaneDegree_X_pow_sub_C`: the example after Definition 16.3.1, `m(X^q - a, a, r) = 1`.
 * `card_roots_filter_absVal_sub_le`: Theorem 16.3.2, the count `q m(ψ, a, r)`.
 * `exists_aeval_pow_eq`: Theorem 16.3.2, last claim, `P(b_0)^q ∈ F` for every `P ∈ F[X]`.
 * `IsMinimalPowerApproximation.le_absVal_sub`: Proposition 15.3.7(1), `|U - τ| ≥ ρ` when `[F^h(τ) : F^h] < q`.
@@ -187,6 +188,18 @@ theorem macLaneWeight_le_macLaneDegree (hq : 0 < q) (r : ℝ≥0) (ψ : Polynomi
     exact absurd this (not_le.2 hmn)
   · rw [hout n hn]
     exact hpos
+
+/-- Definition 16.3.1, the example after it (E2 of Chapter 15 with `q = p`): `m(X^q - a, a, r) = 1` for every `r > 0`, since `P_1 = 1` is the only non-zero coefficient. -/
+theorem macLaneDegree_X_pow_sub_C (a : F) (hq : 0 < q) (b₀ : HahnSeries ℝ κ) {r : ℝ≥0}
+    (hr : 0 < r) : macLaneDegree a q b₀ r (X ^ q - C a) = 1 := by
+  have hw (n : ℕ) : macLaneWeight a q b₀ r (X ^ q - C a) n = if n = 1 then r ^ q else 0 := by
+    rw [macLaneWeight, qAdicCoeff_X_pow_sub_C hq]
+    split_ifs with h <;> simp [h]
+  have h1 := (macLaneWeight_le_macLaneDegree a q b₀ hq r (X ^ q - C a)).1 1
+  simp only [hw, ↓reduceIte] at h1
+  by_contra h
+  simp only [h, ↓reduceIte] at h1
+  exact not_le.2 (pow_pos hr q) h1
 
 /-- **Theorem 16.3.2** (the `q`-adic count): let `k` have characteristic `p`, `q = p^j`, `b_0^q = a`, and `ψ ∈ F[X]` non-zero with `q`-adic expansion `∑_k P_k (X^q - a)^k`. If every root `τ` of every `P_k` has `|τ - b_0| > r > 0`, then `ψ` has `q m(ψ, a, r)` roots in the closed disc `D(b_0, r)`, counted with multiplicity. -/
 theorem card_roots_filter_absVal_sub_le [IsAlgClosed (HahnSeries ℝ κ)] [Fact p.Prime]
