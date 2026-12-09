@@ -10487,7 +10487,7 @@ status:
     - name: Singularity.Toric.blowupMonomialIdealIso
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: if all powers of the monomial ideal I of k[S_sigma] are integrally closed, the blowup of U_sigma along I is isomorphic to X_Sigma_I.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: over any commutative ring k, if all powers of the monomial ideal I of k[S_sigma] are integrally closed, the blowup of U_sigma along I is isomorphic to X_Sigma_I.'
     - name: Singularity.Toric.blowupSchemeChartι_blowupMonomialIdealIso_hom
       kind: theorem
       status: proved
@@ -10599,7 +10599,7 @@ status:
     - name: Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: for any monomial ideal I of k[S_sigma], the toric morphism X_Sigma_I -> U_sigma is the normalized blowup of U_sigma along I.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: over a Noetherian integrally closed domain k, the ring A of the book, for any monomial ideal I of k[S_sigma], the toric morphism X_Sigma_I -> U_sigma is the normalized blowup of U_sigma along I.'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved
@@ -12479,7 +12479,7 @@ status:
     - name: Singularity.Fan.toricMorphism
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): the toric morphism p from X_Sigma to U_sigma for a fan whose cones lie in sigma, glued from the maps U_tau to U_sigma given by sigma dual meet M inside tau dual meet M.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): the toric morphism p from X_Sigma to U_sigma over any commutative ring k for a fan whose cones lie in sigma, glued from the maps U_tau to U_sigma given by sigma dual meet M inside tau dual meet M.'
     - name: Singularity.Fan.ι_toricMorphism
       kind: theorem
       status: proved

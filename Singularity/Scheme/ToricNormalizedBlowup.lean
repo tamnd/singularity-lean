@@ -11,7 +11,7 @@ import Singularity.Link.ToricVarietyNormal
 /-!
 # The normalized blowup of an affine toric variety along a monomial ideal
 
-Proposition 6.4.6(2) of Volume 10 of the handbook. Let `k` be a field, `σ` a toric cone, `R = k[S_σ]` and `I = (χ^{a_1}, ..., χ^{a_q}) ⊆ R` a monomial ideal (`Singularity.Toric.monomialIdeal`), with the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}` (`Singularity.Toric.normalCone`) and the fan `Σ_I` of their faces. Then the toric morphism `X_{Σ_I} → U_σ` is the normalized blowup of `U_σ` along `I` (`Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal`). No condition on the powers of `I` is needed. When they are all integrally closed, the blowup itself is `X_{Σ_I}` (`Singularity.Toric.blowupMonomialIdealIso`).
+Proposition 6.4.6(2) of Volume 10 of the handbook. Let `k` be a Noetherian integrally closed domain, the ring `A` of the book, `σ` a toric cone, `R = k[S_σ]` and `I = (χ^{a_1}, ..., χ^{a_q}) ⊆ R` a monomial ideal (`Singularity.Toric.monomialIdeal`), with the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}` (`Singularity.Toric.normalCone`) and the fan `Σ_I` of their faces. Then the toric morphism `X_{Σ_I} → U_σ` is the normalized blowup of `U_σ` along `I` (`Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal`). No condition on the powers of `I` is needed. When they are all integrally closed, the blowup itself is `X_{Σ_I}` (`Singularity.Toric.blowupMonomialIdealIso`).
 
 ## The proof
 
@@ -96,7 +96,7 @@ variable {r q : ℕ} {s : Finset (Fin r → ℤ)}
 
 section Chart
 
-variable (k : Type u) [Field k] (a : Fin q → monoid (cone s))
+variable (k : Type u) [CommRing k] [IsDomain k] (a : Fin q → monoid (cone s))
 
 /-- The map `S_(χ^{a_j} t) ≅ k[S_σ][I/χ^{a_j}] → k[S_{τ_j}]` from the chart of the blowup of `U_σ` along `I = (χ^{a_1}, ..., χ^{a_q})` to its normalization, the inclusion of `k[S_σ][I/χ^{a_j}]` in its integral closure `C_j' ≅ k[S_{τ_j}]` of Step 2. -/
 noncomputable def normalizedChartHom (j : Fin q) :
@@ -239,9 +239,9 @@ theorem exists_normalizedChartHom_eq (j : Fin q)
   exact hb
 
 /-- **The normalized chart**: `Spec k[S_{τ_j}] → Spec S_(χ^{a_j} t)` is a normalization. -/
-theorem isNormalization_specMap_normalizedChartHom (hσ : IsToricCone (cone s)) (j : Fin q) :
+theorem isNormalization_specMap_normalizedChartHom [IsIntegrallyClosed k] (hσ : IsToricCone (cone s)) (j : Fin q) :
     IsNormalization (Spec.map (CommRingCat.ofHom (normalizedChartHom k a j))) := by
-  have := isIntegrallyClosed_toricRing k
+  have := isIntegrallyClosed_monoid k
     ((monomialIdealFan hσ a).isFan.2.1 _ (normalCone_mem_monomialIdealFan hσ a j))
   refine isNormalization_specMap _ (normalizedChartHom_injective k a j)
     (normalizedChartHom_finite k a j) _ ?_ (exists_normalizedChartHom_eq k a j)
@@ -252,7 +252,7 @@ end Chart
 
 section Overlap
 
-variable (k : Type u) [Field k] (a : Fin q → monoid (cone s))
+variable (k : Type u) [CommRing k] [IsDomain k] (a : Fin q → monoid (cone s))
 
 private theorem isUnit_faceHom_normalizedChartHom {ρ : PointedCone ℝ (Fin r → ℝ)} (i j : Fin q)
     (hi : ρ ≤ normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i)
@@ -380,6 +380,7 @@ private theorem spec_map_comp_ofHom' {R S T : Type u} [CommRing R] [CommRing S] 
   rw [← Spec.map_comp]
   rfl
 
+omit [IsDomain k] in
 private theorem faceHom_toRingHom_comp' {R : Type u} [CommRing R]
     {σ τ ρ : PointedCone ℝ (Fin r → ℝ)} (h₁ : ρ ≤ τ) (h₂ : τ ≤ σ) (f : R →+* toricRing k σ) :
     (faceHom k h₁).toRingHom.comp ((faceHom k h₂).toRingHom.comp f) =
@@ -388,6 +389,7 @@ private theorem faceHom_toRingHom_comp' {R : Type u} [CommRing R]
   change faceHom k h₁ (faceHom k h₂ (f z)) = faceHom k (h₁.trans h₂) (f z)
   rw [← AlgHom.comp_apply, faceHom_comp]
 
+omit [IsDomain k] in
 private theorem faceHom_refl_toRingHom_comp' {R : Type u} [CommRing R]
     {σ : PointedCone ℝ (Fin r → ℝ)} (h : σ ≤ σ) (f : R →+* toricRing k σ) :
     (faceHom k h).toRingHom.comp f = f := by
@@ -399,6 +401,7 @@ private theorem apply_apply_eq_of_comp_eq' {X Y Y' Z : Scheme.{u}} {f₁ : X ⟶
     {f₂ : X ⟶ Y'} {g₂ : Y' ⟶ Z} (h : f₁ ≫ g₁ = f₂ ≫ g₂) (x : X) : g₁ (f₁ x) = g₂ (f₂ x) := by
   rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
 
+omit [IsDomain k] in
 private theorem awayMap_awayι_comm' (i j : Fin q) :
     Spec.map (CommRingCat.ofHom (awayMap (reesGrade (monomialIdeal k a))
           (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl)) ≫
@@ -444,7 +447,7 @@ end Overlap
 
 section Scheme
 
-variable (k : Type u) [Field k] (hσ : IsToricCone (cone s)) (a : Fin q → monoid (cone s))
+variable (k : Type u) [CommRing k] [IsDomain k] (hσ : IsToricCone (cone s)) (a : Fin q → monoid (cone s))
 
 /-- The morphism `ν : X_{Σ_I} → Bl_I U_σ` from the toric variety of `Σ_I` to the blowup of `U_σ` along `I`. On the chart `U_ρ`, with `ρ` a face of `τ_c`, it is `U_ρ → U_{τ_c} → D₊(χ^{a_c} t)`, where `U_{τ_c} → D₊(χ^{a_c} t)` is the normalization of the chart. -/
 noncomputable def normalizedToBlowup :
@@ -582,7 +585,7 @@ theorem range_ι_normalCone_eq_preimage (j : Fin q) :
       ((monomialIdealFan hσ a).faceHom_comp_ι k (τ := ⟨_, hρj⟩) (σ := ρ) hle).symm) z
 
 /-- Over the chart `D₊(χ^{a_j} t)` of the blowup, the morphism `ν : X_{Σ_I} → Bl_I U_σ` is a normalization. -/
-theorem isNormalization_normalizedToBlowup_restrict (j : Fin q) :
+theorem isNormalization_normalizedToBlowup_restrict [IsIntegrallyClosed k] (j : Fin q) :
     IsNormalization (normalizedToBlowup k hσ a ∣_ (Proj.awayι (reesGrade (monomialIdeal k a)) _
       (reesDegOne_mem (single_mem_monomialIdeal k a j)) Nat.one_pos).opensRange) := by
   let D := (Proj.awayι (reesGrade (monomialIdeal k a)) _
@@ -609,8 +612,9 @@ end Scheme
 
 section Main
 
-/-- **Proposition 6.4.6(2)**: let `σ` be a toric cone and `I = (χ^{a_1}, ..., χ^{a_q})` a monomial ideal of `k[S_σ]`. Let `G` be the fan `Σ_I` of the faces of the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}`. Then the toric morphism `X_{Σ_I} → U_σ` is the normalized blowup of `U_σ` along `I`. -/
-theorem isNormalizedBlowup_toricMorphism_monomialIdeal {r : ℕ} (k : Type u) [Field k]
+/-- **Proposition 6.4.6(2)**: let `k` be a Noetherian integrally closed domain, `σ` a toric cone and `I = (χ^{a_1}, ..., χ^{a_q})` a monomial ideal of `k[S_σ]`. Let `G` be the fan `Σ_I` of the faces of the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}`. Then the toric morphism `X_{Σ_I} → U_σ` is the normalized blowup of `U_σ` along `I`. -/
+theorem isNormalizedBlowup_toricMorphism_monomialIdeal {r : ℕ} (k : Type u) [CommRing k]
+    [IsDomain k] [IsIntegrallyClosed k] [IsNoetherianRing k]
     {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsToricCone σ) {q : ℕ} (a : Fin q → monoid σ)
     (G : Fan r) (hG : G.cones = normalFan σ (fun i => (a i : Fin r → ℤ)))
     (hGσ : ∀ τ ∈ G.cones, τ ≤ σ) :

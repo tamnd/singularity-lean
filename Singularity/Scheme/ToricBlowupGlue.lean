@@ -10,7 +10,7 @@ import Singularity.Frames.Toric.StarSubdivision
 /-!
 # The blowup of an affine toric variety along a monomial ideal
 
-Step 3 of the proof of Proposition 6.4.6(2) of Volume 10 of the handbook. Let `k` be a field, `σ = ⟨s⟩` a toric cone, `R = k[S_σ]` and `I = (χ^{a_1}, ..., χ^{a_q}) ⊆ R` a monomial ideal (`Singularity.Toric.monomialIdeal`), with the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}` (`Singularity.Toric.normalCone`) and the fan `Σ_I` of their faces (`Singularity.Toric.monomialIdealFan`). If every power of `I` is integrally closed, then the blowup `Proj ⊕ I^n t^n` of `U_σ` along `I` is the toric variety `X_{Σ_I}` (`Singularity.Toric.blowupMonomialIdealIso`), over `U_σ` (`Singularity.Toric.blowupMonomialIdealIso_hom_toricMorphism`), and the chart `Spec R[I/χ^{a_j}]` of the blowup is the chart `U_{τ_j}` of `X_{Σ_I}`, by the ring isomorphism `R[I/χ^{a_j}] ≅ k[S_{τ_j}]` of Step 2 (`Singularity.Toric.blowupSchemeChartι_blowupMonomialIdealIso_hom`).
+Step 3 of the proof of Proposition 6.4.6(2) of Volume 10 of the handbook. Let `k` be a commutative ring, the ring `A` of the book, `σ = ⟨s⟩` a toric cone, `R = k[S_σ]` and `I = (χ^{a_1}, ..., χ^{a_q}) ⊆ R` a monomial ideal (`Singularity.Toric.monomialIdeal`), with the cones `τ_j = {u ∈ σ : a_j(u) ≤ a_i(u) for all i}` (`Singularity.Toric.normalCone`) and the fan `Σ_I` of their faces (`Singularity.Toric.monomialIdealFan`). If every power of `I` is integrally closed, then the blowup `Proj ⊕ I^n t^n` of `U_σ` along `I` is the toric variety `X_{Σ_I}` (`Singularity.Toric.blowupMonomialIdealIso`), over `U_σ` (`Singularity.Toric.blowupMonomialIdealIso_hom_toricMorphism`), and the chart `Spec R[I/χ^{a_j}]` of the blowup is the chart `U_{τ_j}` of `X_{Σ_I}`, by the ring isomorphism `R[I/χ^{a_j}] ≅ k[S_{τ_j}]` of Step 2 (`Singularity.Toric.blowupSchemeChartι_blowupMonomialIdealIso_hom`).
 
 ## The proof
 
@@ -149,7 +149,7 @@ end NormalCone
 
 section Chart
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 /-- The map `k[S_σ] → k[S_τ]` for `τ ⊆ σ` commutes with the embeddings in `k[M]`. -/
 theorem monoidIncl_faceHom {σ τ : PointedCone ℝ (Fin r → ℝ)} (h : τ ≤ σ) (z : toricRing k σ) :
@@ -330,7 +330,7 @@ end Chart
 
 section Scheme
 
-variable (k : Type u) [Field k] (hσ : IsToricCone (cone s)) (a : Fin q → monoid (cone s))
+variable (k : Type u) [CommRing k] (hσ : IsToricCone (cone s)) (a : Fin q → monoid (cone s))
   (hI : ∀ n, Algebra.integralClosurePow (monomialIdeal k a) n = monomialIdeal k a ^ n)
 
 /-- The fan `Σ_I` of a monomial ideal `I = (χ^{a_1}, ..., χ^{a_q})` of `k[S_σ]`: the faces of the cones `τ_j`. -/

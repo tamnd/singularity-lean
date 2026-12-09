@@ -8,7 +8,7 @@ import Singularity.Scheme.ToricNormal
 /-!
 # Toric varieties are normal varieties
 
-Let `Σ` be a fan and `k` a field. This file proves the basic properties of the toric variety `X_Σ` (`Singularity.Fan.toricVariety`) that Volume 10 of the handbook uses without comment, for instance in the proof of Corollary 6.5.4(3): `X_Σ` is an integral Noetherian scheme, of finite type over `k`, whose local rings are integrally closed.
+Let `Σ` be a fan and `k` a field. The chart lemmas, the structure morphism `X_Σ → Spec k`, its finite type and the quasi-compactness of `X_Σ` hold over any commutative ring `k`. This file proves the basic properties of the toric variety `X_Σ` (`Singularity.Fan.toricVariety`) that Volume 10 of the handbook uses without comment, for instance in the proof of Corollary 6.5.4(3): `X_Σ` is an integral Noetherian scheme, of finite type over `k`, whose local rings are integrally closed.
 
 ## The charts
 
@@ -37,7 +37,9 @@ namespace Singularity
 
 namespace Toric
 
-variable (k : Type u) [Field k] {r : ℕ}
+section Ring
+
+variable (k : Type u) [CommRing k] {r : ℕ}
 
 /-- For a rational polyhedral cone `σ`, `k[S_σ]` is a finitely generated `k`-algebra, by Gordan's lemma. -/
 theorem finiteType_toricRing {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsRationalPolyhedral σ) :
@@ -45,6 +47,10 @@ theorem finiteType_toricRing {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsRat
   obtain ⟨s, rfl⟩ := hσ
   have : AddMonoid.FG (monoid (cone s)) := fg_monoid s
   infer_instance
+
+end Ring
+
+variable (k : Type u) [Field k] {r : ℕ}
 
 /-- The local rings of `U_σ = Spec k[S_σ]` are integrally closed: they are localizations of the integrally closed domain `k[S_σ]` (Proposition 6.4.4(3)). -/
 theorem isIntegrallyClosed_stalk_toricScheme {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsToricCone σ)
@@ -64,7 +70,11 @@ variable {r : ℕ}
 
 namespace Fan
 
-variable (F : Fan r) (k : Type u) [Field k]
+variable (F : Fan r)
+
+section Ring
+
+variable (k : Type u) [CommRing k]
 
 /-- Every point of `X_Σ` lies in a chart. -/
 theorem exists_ι_eq (x : F.toricVariety k) :
@@ -112,10 +122,6 @@ instance locallyOfFiniteType_toSpec : LocallyOfFiniteType (F.toSpec k) := by
   have := H σ
   infer_instance
 
-/-- `X_Σ` is locally Noetherian, since it is locally of finite type over a field. -/
-instance isLocallyNoetherian_toricVariety : IsLocallyNoetherian (F.toricVariety k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (F.toSpec k)
-
 /-- `X_Σ` is quasi-compact: it is covered by the finitely many charts `U_σ`, `σ ∈ Σ`, which are affine. -/
 instance compactSpace_toricVariety : CompactSpace (F.toricVariety k) := by
   have : Finite F.cones := F.isFan.1.to_subtype
@@ -126,6 +132,14 @@ instance compactSpace_toricVariety : CompactSpace (F.toricVariety k) := by
       exact Set.mem_iUnion.2 ⟨σ, y, hy⟩).symm
   rw [e]
   exact isCompact_iUnion fun σ => isCompact_range (F.ι k σ).continuous
+
+end Ring
+
+variable (k : Type u) [Field k]
+
+/-- `X_Σ` is locally Noetherian, since it is locally of finite type over a field. -/
+instance isLocallyNoetherian_toricVariety : IsLocallyNoetherian (F.toricVariety k) :=
+  LocallyOfFiniteType.isLocallyNoetherian (F.toSpec k)
 
 /-- `X_Σ` is Noetherian: it is locally Noetherian and quasi-compact. -/
 instance isNoetherian_toricVariety : IsNoetherian (F.toricVariety k) where
