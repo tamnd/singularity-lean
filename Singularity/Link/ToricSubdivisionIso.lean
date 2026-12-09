@@ -21,7 +21,7 @@ Let `Σ` and `Σ'` be fans such that each cone of `Σ'` lies in a cone of `Σ`, 
 * `Singularity.Fan.isIso_morphismRestrict`: `f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`.
 * `Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`: `f^{-1}(T) = T`, and `f` is an isomorphism over `T`.
 * `Singularity.Fan.isIso_morphismRestrict_iSup`: `f` is an isomorphism over a union of charts `U_σ`, `σ ∈ Σ ∩ Σ'` (`Singularity.Scheme.isIso_morphismRestrict_iSup`: being an isomorphism is local on the target).
-* `Singularity.Fan.isIso_morphismRestrict_regular` and `Singularity.Fan.isIso_morphismRestrict_regularLocus`: Corollary 6.5.4(3), first claim. If every regular cone of `Σ` is a cone of `Σ'`, then `f` is an isomorphism over the charts of the regular cones of `Σ`. It is also an isomorphism over `X^reg`, given the half of Proposition 6.4.4(6) saying that `X^reg` is covered by these charts.
+* `Singularity.Fan.isIso_morphismRestrict_regular`: Corollary 6.5.4(3), first claim, over the charts. If every regular cone of `Σ` is a cone of `Σ'`, then `f` is an isomorphism over the charts of the regular cones of `Σ`. These charts cover `X^reg` by Proposition 6.4.4(6), so `f` is an isomorphism over `X^reg` (`Singularity.Fan.isIso_morphismRestrict_regularLocus`, in `Link/ToricResolutionRegularLocus.lean`).
 
 If `Σ'` is regular, `X_{Σ'}` is regular by `Singularity.Fan.isRegularScheme_toricVariety_iff` (`Link/ToricVarietyRegular.lean`), which is the regularity claim of Corollary 6.5.4(1).
 
@@ -226,18 +226,6 @@ theorem isIso_morphismRestrict_regular
       (F.ι k σ.1).opensRange) fun σ => ?_
   obtain ⟨⟨σ, hσ⟩, hσr⟩ := σ
   exact isIso_morphismRestrict k h hσ (hreg σ hσ hσr)
-
-/-- **Corollary 6.5.4(3)**, `f` is an isomorphism over the regular locus `X^reg`. Let every regular cone of `Σ` be a cone of `Σ'`, as for the last fan of a sequence of star subdivisions in Theorem 6.5.3(3). Let `U` be the open set `X^reg` of `X = X_Σ`. If every regular point of `X` lies in the chart of a regular cone, the half of Proposition 6.4.4(6) taken here as the hypothesis `hloc`, then the toric morphism `f : X_{Σ'} → X` is an isomorphism over `U`. -/
-theorem isIso_morphismRestrict_regularLocus
-    (hreg : ∀ σ ∈ F.cones, Toric.IsRegular σ → σ ∈ F'.cones) {U : (F.toricVariety k).Opens}
-    (hU : (U : Set (F.toricVariety k)) = regularLocus (F.toricVariety k))
-    (hloc : ∀ x ∈ regularLocus (F.toricVariety k),
-      ∃ σ : F.cones, Toric.IsRegular (σ : PointedCone ℝ (Fin r → ℝ)) ∧ x ∈ Set.range (F.ι k σ)) :
-    IsIso (subdivisionMorphism k h ∣_ U) := by
-  refine Scheme.isIso_morphismRestrict_of_le _ (fun x hx => ?_)
-    (isIso_morphismRestrict_regular k h hreg)
-  obtain ⟨σ, hσ, hxσ⟩ := hloc x (hU ▸ hx)
-  exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨σ, hσ⟩, hxσ⟩
 
 end Fan
 
