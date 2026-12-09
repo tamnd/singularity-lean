@@ -29,6 +29,7 @@ import Singularity.Statements.OneBlowup
 import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
+import Singularity.Statements.Excellent
 import Singularity.Frames.GlobalR
 import Singularity.Frames.StableIdeals
 import Singularity.Frames.CubeLink
@@ -353,6 +354,7 @@ import Singularity.Algebra.DedekindJ2
 import Singularity.Algebra.CompleteUniversallyCatenary
 import Singularity.Algebra.FiniteTypeCatenary
 import Singularity.Curves.Resolution
+import Singularity.Curves.Excellent
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative
 import Singularity.Fidelity.Core
