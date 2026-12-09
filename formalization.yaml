@@ -7594,6 +7594,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. A point of a locally Noetherian scheme whose local ring is a domain has an irreducible open neighbourhood.'
+    - name: Singularity.exists_isIntegral_open_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A locally Noetherian scheme whose local rings are domains, such as a normal one, is locally integral: every point has an integral open neighbourhood. Used for Proposition 6.2.5(3) of Volume 10 over a normal scheme.'
     - name: Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain
       kind: theorem
       status: proved

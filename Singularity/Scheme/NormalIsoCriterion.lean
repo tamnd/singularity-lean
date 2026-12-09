@@ -16,6 +16,7 @@ A point `x` whose local ring is a domain lies on only one irreducible component:
 
 * `Singularity.eq_of_mem_irreducibleComponents_of_isDomain`: a point whose local ring is a domain lies on only one irreducible component.
 * `Singularity.exists_isIrreducible_open_of_isDomain`: such a point of a locally Noetherian scheme has an irreducible open neighbourhood.
+* `Singularity.exists_isIntegral_open_of_isDomain`: a locally Noetherian scheme whose local rings are domains, for instance a normal one, is locally integral.
 * `Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain`: the isomorphism criterion over a normal locally Noetherian scheme.
 * `Singularity.isIso_morphismRestrict_of_isDomain`: the same criterion over an open set on which the local rings are integrally closed domains.
 -/
@@ -87,6 +88,24 @@ theorem exists_isIrreducible_open_of_isDomain [IsLocallyNoetherian X] (x : X)
     rw [← eq_of_mem_irreducibleComponents_of_isDomain hZ hZ₀ (hCZ ⟨_, hxC, rfl⟩) (hxZ₀ rfl)]
     exact hCZ ⟨y, hyC rfl, rfl⟩
   exact ⟨V, hxV, ⟨x, hxV⟩, hZ₀.1.2.open_subset V.isOpen hVZ⟩
+
+/-- A locally Noetherian scheme whose local rings are domains is locally integral: every point has
+an open neighbourhood that is an integral scheme. This applies to a normal locally Noetherian
+scheme, as in Proposition 6.2.5(3) of Volume 10. The irreducible open neighbourhood of
+`exists_isIrreducible_open_of_isDomain` is reduced, since its local rings are domains. -/
+theorem exists_isIntegral_open_of_isDomain [IsLocallyNoetherian X]
+    (hD : ∀ x : X, IsDomain (X.presheaf.stalk x)) (x : X) :
+    ∃ V : X.Opens, x ∈ V ∧ IsIntegral V.toScheme := by
+  have := hD x
+  obtain ⟨V, hxV, hV⟩ := exists_isIrreducible_open_of_isDomain x
+  have : IrreducibleSpace V := isIrreducible_iff_irreducibleSpace.mp hV
+  have : ∀ v : V.toScheme, _root_.IsReduced (V.toScheme.presheaf.stalk v) := fun v => by
+    have := hD (V.ι v)
+    let e := (asIso (V.ι.stalkMap v)).commRingCatIsoToRingEquiv
+    have : IsDomain (V.toScheme.presheaf.stalk v) := e.symm.injective.isDomain e.symm.toRingHom
+    infer_instance
+  have : IsReduced V.toScheme := isReduced_of_isReduced_stalk V.toScheme
+  exact ⟨V, hxV, isIntegral_of_irreducibleSpace_of_isReduced V.toScheme⟩
 
 /-- An integral morphism `g : Y ⟶ X` from a reduced scheme to a locally Noetherian scheme whose local rings are integrally closed domains is an isomorphism if it is an isomorphism over a dense open set `U` whose inverse image is dense. Over an irreducible open set `V` of `X`, which is an integral scheme, this is `isIso_of_isIntegralHom_of_isIso_morphismRestrict`, and such sets cover `X`. -/
 theorem isIso_of_isIntegralHom_of_isIso_morphismRestrict_of_isDomain (g : Y ⟶ X)
