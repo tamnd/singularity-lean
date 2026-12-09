@@ -24,10 +24,9 @@ Let `L = (aX - b)`. As in Proposition 6.1.5, each `F` satisfies `a^d F ≡ c` mo
 
 Step 1 for every `s` and Step 2, that `B` is regular, are in `Singularity.Scheme.BlowupStratumRegular`.
 
-## What is not proved
+## The scheme statements
 
-* The scheme statements of parts 1 to 3, which need flat base change of blowups (Theorem 6.1.3) to pass from the stalk to the scheme.
-* Part 4, which the book cites from [Gow05].
+The scheme statements of parts 1 to 3 are in `Singularity.Scheme.BlowupStratumScheme`. Part 4, Goward's theorem [Gow05], is in `Singularity.Scheme.BlowupStratumGoward`.
 
 ## Main results
 
