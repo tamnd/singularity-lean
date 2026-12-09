@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.116 - 2026-12-10
+
+This release proves A.6.3 for locally Noetherian schemes (with the corrected hypothesis), Example 15.3.8 in full, Remark 13.4.6 and the full Remark 2.5.3, and adds step 4 of Proposition 9.1.2(c) and the delta invariant for embedded resolution of curves.
+
+### Added
+
+- Example 15.3.8: the degree of x^{1/p} over l^h, rds and the measure (#2748).
+- Appendix A.6.3 for locally Noetherian schemes, assuming X_K locally Noetherian (#2749).
+- Proposition 9.1.2(c), step 4: the local rings of a normalized blowup (#2750).
+- Embedded resolution of curves, step (c): the delta invariant of a branch drops under a point blowup (#2751).
+- Remark 13.4.6: Abhyankar valuations of rank one over a perfect field have local uniformization (#2752).
+- Example (1) after Definition 7.6.1: the divisorial point of the exceptional line of Bl_0 A^2 is w_(1/2) (#2753).
+- Remark 2.5.3: the log regular locus of the D4 blowup is the curve C and is not open (#2754).
+
+### Changed
+
+- Speed: ToricBlowupGlue elaborates faster (#2747).
+
 ## 0.11.115 - 2026-12-10
 
 This release proves Proposition 7.6.5 in full, completes Examples 9.3.9 and 16.6.5 (apart from the open step 13 for p >= 3), proves the cited reduction to rank one over a field, and adds the chart algebras and the local ring of a normalized chart for Proposition 9.1.2(c).
