@@ -27,7 +27,6 @@ so these families are the global sections of `Ω¹_{D/k}`.
 * `genus f`: the genus `dim_k H⁰(D, Ω¹_{D/k})` of `f : D ⟶ Spec k`.
 * `weierstrassInfinity E`: the point at infinity `(0 : 1 : 0)` of `W(E)`, a section of
   `W(E) ⟶ Spec F`.
-* `ConnectedRationalPointGeometricallyConnected`: Appendix A.6.8(a), cited.
 * `ProperDimOneIsProjective`: Appendix A.6.8(b), cited.
 * `GenusBaseChange`: Appendix A.6.8(c), first equality, cited.
 * `WeierstrassGenusOneCurve`: Appendix A.6.9(c), cited.
@@ -177,17 +176,6 @@ theorem weierstrassInfinity_comp : weierstrassInfinity E ≫ weierstrassToSpec E
     MvPolynomial.algebraMap_eq, infinityHom, Ideal.Quotient.lift_mk, eval_C]
 
 end Infinity
-
-/-- **Connected schemes with a rational point** (Appendix A.6.8(a), [Stacks, Tag 04KV]), a cited
-result. A connected scheme over a field `k` with a `k`-rational point is geometrically connected.
-
-True as stated: [Stacks, Tag 04KV] asks for a point `x` with `k` algebraically closed in `κ(x)`,
-and a `k`-rational point has `κ(x) = k`. There are no finiteness hypotheses.
-
-This is a definition of a proposition. The library does not prove it. -/
-def ConnectedRationalPointGeometricallyConnected : Prop :=
-  ∀ (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : Spec (.of k) ⟶ X),
-    x ≫ f = 𝟙 _ → ConnectedSpace X → GeometricallyConnected f
 
 /-- **Proper curves are projective** (Appendix A.6.8(b), [Stacks, Tag 0A26]), a cited result. A
 proper scheme of dimension `1` over an algebraically closed field `k̄` is projective over `k̄`: a
