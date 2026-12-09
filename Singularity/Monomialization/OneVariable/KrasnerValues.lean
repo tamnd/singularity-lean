@@ -5,7 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Induction.InertiaField
 import Singularity.Monomialization.OneVariable.AdjoinAlgebraic
 import Singularity.Monomialization.OneVariable.Cases
-import Singularity.Monomialization.Valuation.Kaplansky
+import Singularity.Monomialization.Valuation.MaximalImmediate
 
 /-!
 # Krasner pairs and values
@@ -15,6 +15,7 @@ Proposition 15.4.7 of Volume 10 of the handbook. Let `(l, U)` be a state and `(a
 ## Main results
 
 * `exists_absVal_sub_lt_of_isImmediate`: Theorem 4.6.4(a) in `Ω`, if `F(U) / F` is immediate and `U ∉ F`, every `|U - c|`, `c ∈ F`, is beaten by some `|U - c'|`, `c' ∈ F`.
+* `isImmediate_of_forall_exists_absVal_sub_lt`: the converse, if every non-zero `y ∈ L` has some `c ∈ F` with `|y - c| < |y|`, then `L / F` is immediate.
 * `IsState.absVal_lt_one_of_isImmediate`: Proposition 15.4.7(a), if `l(U) / l` is immediate, then `|U| < 1`.
 * `IsKrasnerPair.not_mem_henselizationIn`: Proposition 15.4.7(b), for `Ω` algebraically closed, in case T, `a ∉ l^h`.
 * `IsKrasnerPair.not_isImmediate_of_isCaseWOut`: Proposition 15.4.7(c), in case W-out, `l(a)(U) / l(a)` is not immediate.
@@ -59,6 +60,24 @@ theorem exists_absVal_sub_lt_of_isImmediate
   rw [show L.val.toRingHom ((⟨U, hUL⟩ - algebraMap F L c') / b) = (U - c') / (U - c) from rfl,
     map_div₀, div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hUc))] at hlt
   exact ⟨c', c'.2, hlt⟩
+
+
+/-- Theorem 4.6.4(a) in `Ω`, the converse: if every non-zero `y ∈ L` has some `c ∈ F` with `|y - c| < |y|`, then `L / F` is immediate for the restriction of the absolute value of `Ω`. -/
+theorem isImmediate_of_forall_exists_absVal_sub_lt {L : IntermediateField F (HahnSeries ℝ κ)}
+    (h : ∀ y ∈ L, y ≠ 0 → ∃ c ∈ F, absVal (y - c) < absVal y) :
+    IsImmediate F (absVal.valuationSubring.comap L.val.toRingHom) := by
+  refine isImmediate_iff.2 fun y hy => ?_
+  have hy0 : (y : HahnSeries ℝ κ) ≠ 0 := fun h0 => hy (Subtype.ext h0)
+  obtain ⟨c, hc, hlt⟩ := h y y.2 hy0
+  refine ⟨⟨c, hc⟩, ?_⟩
+  have h1 := (Singularity.valuation_comap_lt_one_iff absVal.valuationSubring L.val.toRingHom
+    ((y - algebraMap F L ⟨c, hc⟩) / y)).2
+    ((Valuation.isEquiv_valuation_valuationSubring absVal).lt_one_iff_lt_one.1 (by
+      rw [show L.val.toRingHom ((y - algebraMap F L ⟨c, hc⟩) / y) =
+          ((y : HahnSeries ℝ κ) - c) / y from rfl, map_div₀,
+        div_lt_one₀ (absVal.pos_iff.2 hy0)]
+      exact hlt))
+  rwa [map_div₀, div_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hy))] at h1
 
 /-- **Proposition 15.4.7(a).** Let `(l, U)` be a state. If `l(U) / l` is immediate, then `|U| < 1`. If `|U| = 1`, the state condition gives `|U - c| ≥ 1` for every `c ∈ l`, while Theorem 4.6.4(a) gives `c ∈ l` with `|U - c| < |U - 0| = 1`. -/
 theorem IsState.absVal_lt_one_of_isImmediate (hs : IsState l U)
