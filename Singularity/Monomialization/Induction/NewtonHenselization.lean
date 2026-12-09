@@ -55,7 +55,7 @@ theorem derivation_aeval_eq_sum {R A M : Type*} [CommRing R] [CommRing A] [Algeb
       · simp [h, Ne.symm h]
     rw [map_mul, aeval_X, Derivation.leibniz, hp, Finset.smul_sum]
     simp only [h1, add_smul, Finset.sum_add_distrib, mul_smul, ite_smul, zero_smul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [add_comm]
 
 /-- Cramer's rule for vectors in a module: if `Σ_k A_ik w_k = 0` for all `i`, then `det A • w_j = 0`. -/
