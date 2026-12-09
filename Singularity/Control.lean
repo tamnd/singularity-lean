@@ -47,6 +47,7 @@ import Singularity.Control.ThreeLines
 import Singularity.Control.ThreeLinesValid
 import Singularity.Control.QuadricCone
 import Singularity.Control.QuadricConeBlowup
+import Singularity.Control.QuadricConePoints
 import Singularity.Control.CrossingLines
 import Singularity.Control.CrossingVisible
 import Singularity.Control.CrossingInterior
