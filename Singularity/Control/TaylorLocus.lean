@@ -41,21 +41,6 @@ namespace Singularity
 
 section PBasis
 
-/-- A `p`-basis stays a `p`-basis when the index set is changed along a bijection. -/
-theorem IsAbsolutePBasis.comp_equiv {K : Type*} [Field K] {p : ℕ} [ExpChar K p] {ι ι' : Type*}
-    [Fintype ι] [Fintype ι'] {τ : ι → K} (h : IsAbsolutePBasis p τ) (e : ι' ≃ ι) :
-    IsAbsolutePBasis p (τ ∘ e) := by
-  have hfun : (fun α : ι' → Fin p => ∏ i, (τ ∘ e) i ^ (α i : ℕ)) =
-      (fun α : ι → Fin p => ∏ i, τ i ^ (α i : ℕ)) ∘ e.arrowCongr (Equiv.refl (Fin p)) := by
-    funext α
-    simp only [Function.comp_apply, Equiv.arrowCongr_apply, Equiv.coe_refl]
-    exact Fintype.prod_equiv e _ _ fun i => by simp
-  refine ⟨?_, ?_⟩
-  · rw [hfun]
-    exact (linearIndependent_equiv _).2 h.1
-  · rw [hfun, EquivLike.range_comp]
-    exact h.2
-
 /-- Let `W` be a scheme locally of finite type over an F-finite field `k` of characteristic `p`. The residue field of every local ring of `W` is finitely generated over `k`, so it is F-finite (Theorem 3.2.4(c)) and has a finite absolute `p`-basis, which lifts to the local ring. -/
 theorem exists_isAbsolutePBasis_lift {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) {W : Scheme.{u}} (h : W ⟶ Spec (.of k)) [LocallyOfFiniteType h]

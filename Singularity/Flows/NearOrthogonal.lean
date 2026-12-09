@@ -5,12 +5,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.MvPowerSeries.Expand
 import Singularity.Flows.OrthogonalPBasis
 import Singularity.Flows.Radius
-import Singularity.Monomialization.PBasis.Taylor
+import Singularity.Flows.Taylor
 
 /-!
 # Taylor bounds along a near-orthogonal `p`-basis
 
-This file proves parts (a) and (c) of Proposition 19.3.3 of Volume 10 of the handbook. Let `K` be a field of characteristic `p` with a rank one absolute value `v`, and let `c ≥ 1`. A finite `p`-basis `τ` of `K` is `c`-near-orthogonal if every component `a_I^p τ^I` of every `g = ∑_I a_I^p τ^I` has `|a_I^p τ^I| ≤ c |g|`. It is orthogonal (`Singularity.IsOrthogonalPBasis`) exactly when this holds with `c = 1`.
+This file proves Proposition 19.3.3 of Volume 10 of the handbook. Let `K` be a field of characteristic `p` with a rank one absolute value `v`, and let `c ≥ 1`. A finite `p`-basis `τ` of `K` is `c`-near-orthogonal if every component `a_I^p τ^I` of every `g = ∑_I a_I^p τ^I` has `|a_I^p τ^I| ≤ c |g|`. It is orthogonal (`Singularity.IsOrthogonalPBasis`) exactly when this holds with `c = 1`.
 
 ## Main definitions
 
@@ -24,12 +24,16 @@ This file proves parts (a) and (c) of Proposition 19.3.3 of Volume 10 of the han
 * `Singularity.IsNearOrthogonalPBasis.taylor_bound`: Proposition 19.3.3(a), `|D^{(I)} g| |τ|^I ≤ c^{2|I| - 1} |g|` for `I ≠ 0`.
 * `Singularity.IsNearOrthogonalPBasis.isIsometricAt` and `Singularity.IsNearOrthogonalPBasis.le_radius`: Proposition 19.3.3(c), lower bound. The translation `θ_{b, λ}` along `b = τ_i` with step `λ ≠ 0` has radius at least `|b| / (c^2 |λ|)`.
 * `Singularity.HasseSchmidtMap.radius_le_of_translation`: Proposition 19.3.3(c), upper bound. A Hasse-Schmidt map with `θ(b) = b + λ t` has radius at most `|b| / |λ|`.
+* `Singularity.IsNearOrthogonalPBasis.isApproximateAdditiveFlow_iff`: Proposition 19.3.3(c), last claim. If `θ_{b, λ}(λ) = λ`, then `θ_{b, λ}` is an approximate additive flow of radius `Λ` if and only if `r(θ_{b, λ}) = Λ`, no pair `(g, m)` attains `σ(θ_{b, λ})`, and (F4) holds at `Λ`.
+* `Singularity.IsAbsolutePBasis.exists_isNearOrthogonalPBasis`: Proposition 19.3.3(b). If `v` is thick, every finite `p`-basis is `c`-near-orthogonal for some `c ≥ 1`.
 
 ## Proof
 
 The book's, written for a ring map `φ : K → K[[X_s : s ∈ σ]]` with constant term the identity and a weight `w : σ → K`. The Taylor map with `w = τ` gives (a), and the translation `θ_{b, λ}`, one variable with weight `b / λ`, gives (c) without identifying its coefficients with Hasse derivatives. Write `g = ∑_R a_R^p τ^R`, so `φ(g) = ∑_R φ(a_R)^p φ(τ)^R`. The weighted bound `|F_J w^J| ≤ a` for all `J` is multiplicative, so `|φ(τ^R)_J w^J| ≤ |τ^R|`. The coefficient of `X^{pJ}` in `φ(a_R)^p` is `(φ(a_R)_J)^p`, and the others vanish (`MvPowerSeries.map_frobenius_expand`). For `J ≠ 0` the induction hypothesis at `J`, with `p|J| ≤ |I|`, bounds `|φ(a_R)_J w^J|^p` by `c^{p(2|J| - 1)} |a_R|^p ≤ c^{2|I| - 2} |a_R|^p`, and `|a_R^p τ^R| ≤ c |g|`. So each term of the coefficient of `X^I` in `φ(a_R)^p φ(τ^R)` is at most `c^{2|I| - 1} |g|`. This bounds the terms of the product directly instead of writing out the coefficient formula (19.3.4) of the book.
 
-Part (b), that a thick absolute value makes every finite `p`-basis near-orthogonal, and the last claim of (c), the conditions for `θ_{b, λ}` to be an approximate additive flow, are not formalized here. That `θ_{b, λ}` is iterative when `θ_{b, λ}(λ) = λ` is Corollary 18.2.6(b), `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`.
+For the last claim of (c), `θ_{b, λ}` is iterative when `θ_{b, λ}(λ) = λ` by Corollary 18.2.6(b), `Singularity.HasseSchmidtMap.isIterative_of_isRingPBasis`, so (F2) holds with `c₀ = 0`, and its values on `τ` are polynomials, which is (F5). Lemma 18.3.5, `Singularity.HasseSchmidtMap.isApproxFlow_radius_iff`, turns (F1) and (F3) into the conditions on the radius, and the lower bound of (c) makes the radius positive.
+
+Part (b) is the implication (i) ⇒ (iii) of Proposition 18.4.4, `Singularity.Monomialization.isAbsolutelyThick_tfae` with `Singularity.Monomialization.exists_repr_le_iff`, for the set of the members of `τ`. It is a `p`-basis over the prime field, since the members of a `p`-basis are distinct (`Singularity.IsAbsolutePBasis.injective`).
 -/
 
 open NNReal MvPowerSeries Singularity.Algebra
@@ -299,6 +303,86 @@ theorem IsNearOrthogonalPBasis.le_radius (hτ : IsNearOrthogonalPBasis p v c τ)
     ((v (τ i₀) / (c ^ 2 * v lam) : ℝ≥0) : ENNReal) ≤ θ.radius v :=
   HasseSchmidtMap.le_radius (hτ.isIsometricAt hc h₀ h₁ hlam (mul_div_cancel₀ _
     (mul_ne_zero (pow_ne_zero 2 (zero_lt_one.trans_le hc).ne') ((Valuation.ne_zero_iff v).2 hlam))).le)
+
+/-- **Proposition 19.3.3(b).** If `v` is thick, every finite `p`-basis `τ` of `K` is `c`-near-orthogonal for some `c ≥ 1`. This is the implication (i) ⇒ (iii) of Proposition 18.4.4 (`Singularity.Monomialization.isAbsolutelyThick_tfae`), for the set `B` of the members of `τ`, a `p`-basis over the prime field. -/
+theorem IsAbsolutePBasis.exists_isNearOrthogonalPBasis (hv : IsAbsolutelyThick v)
+    (hτ : IsAbsolutePBasis p τ) : ∃ c : ℝ≥0, 1 ≤ c ∧ IsNearOrthogonalPBasis p v c τ := by
+  classical
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  let B : Finset K := Finset.univ.image τ
+  let f : ι → B := fun i => ⟨τ i, Finset.mem_image_of_mem τ (Finset.mem_univ i)⟩
+  have hf : Function.Bijective f := by
+    refine ⟨fun i j h => hτ.injective (congrArg Subtype.val h), fun b => ?_⟩
+    obtain ⟨i, -, hi⟩ := Finset.mem_image.1 b.2
+    exact ⟨i, Subtype.ext hi⟩
+  let e : B ≃ ι := (Equiv.ofBijective f hf).symm
+  have he (b : B) : τ (e b) = b :=
+    congrArg Subtype.val ((Equiv.ofBijective f hf).apply_symm_apply b)
+  have hB0 := hτ.comp_equiv e
+  rw [show τ ∘ e = ((↑) : B → K) from funext he] at hB0
+  let : Algebra (ZMod p) K := ZMod.algebra K p
+  have hB : IsPBasis (ZMod p) p B :=
+    (isPBasis_congr ((pSubring_eq_frobenius_range (k := ZMod p)).trans (pSubring_bot p).symm)
+      _).2 ((isAbsolutePBasis_iff_isPBasis p B).1 hB0)
+  obtain ⟨C, hC0, hC⟩ := (Monomialization.exists_repr_le_iff hB v).1
+    (((Monomialization.isAbsolutelyThick_tfae hB v).out 1 3).1 hv)
+  let E := e.arrowCongr (Equiv.refl (Fin p))
+  have hmon (γ : B → Fin p) : pMonomial B γ = ∏ i, τ i ^ (E γ i : ℕ) := by
+    rw [pMonomial]
+    exact Fintype.prod_equiv e _ _ fun b => by simp [E, he]
+  refine ⟨max C⁻¹ 1, le_max_right _ _, hτ, fun a α => ?_⟩
+  have h1 := hC fun γ => a (E γ)
+  have hsum : ∑ γ, a (E γ) ^ p * ∏ i, τ i ^ (E γ i : ℕ) = ∑ β, a β ^ p * ∏ i, τ i ^ (β i : ℕ) :=
+    E.sum_comp fun β => a β ^ p * ∏ i, τ i ^ (β i : ℕ)
+  simp only [hmon] at h1
+  rw [hsum] at h1
+  have h2 := Finset.le_sup (f := fun γ => v (a (E γ) ^ p * ∏ i, τ i ^ (E γ i : ℕ)))
+    (Finset.mem_univ (E.symm α))
+  simp only [Equiv.apply_symm_apply] at h2
+  have h3 := (mul_le_mul_of_nonneg_left h2 zero_le).trans h1
+  calc v (a α ^ p * ∏ i, τ i ^ (α i : ℕ))
+      = C⁻¹ * (C * v (a α ^ p * ∏ i, τ i ^ (α i : ℕ))) := (inv_mul_cancel_left₀ hC0.ne' _).symm
+    _ ≤ C⁻¹ * v (∑ β, a β ^ p * ∏ i, τ i ^ (β i : ℕ)) := by gcongr
+    _ ≤ max C⁻¹ 1 * v (∑ β, a β ^ p * ∏ i, τ i ^ (β i : ℕ)) := by
+        gcongr
+        exact le_max_left _ _
+
+open ENNReal Filter Topology in
+/-- **Proposition 19.3.3(c)**, last claim. Let `τ` be a `c`-near-orthogonal `p`-basis, `c ≥ 1`, and `θ` the translation along `b = τ_{i₀}` with step `λ ≠ 0`, and assume `θ(λ) = λ`. Then `θ` is iterative (Corollary 18.2.6(b)), so (F2) holds with `c₀ = 0`, and it sends each `τ_j` to a polynomial, which is (F5). By Lemma 18.3.5, `θ` is an approximate additive flow of radius `Λ` if and only if `r(θ) = Λ`, no pair `(g, m)` attains `σ(θ)`, and (F4) holds at `Λ`. -/
+theorem IsNearOrthogonalPBasis.isApproximateAdditiveFlow_iff (hτ : IsNearOrthogonalPBasis p v c τ)
+    (hc : 1 ≤ c)
+    (h₀ : θ.toRingHom (τ i₀) = PowerSeries.C (τ i₀) + PowerSeries.C lam * PowerSeries.X)
+    (h₁ : ∀ j, j ≠ i₀ → θ.toRingHom (τ j) = PowerSeries.C (τ j)) (hlam : lam ≠ 0)
+    (hfix : θ.toRingHom lam = PowerSeries.C lam) {Λ : ℝ≥0} :
+    IsApproximateAdditiveFlow p v θ.toRingHom Λ ↔
+      θ.radius v = Λ ∧ (∀ g : K, g ≠ 0 → ∀ m : ℕ, 0 < m →
+        (((v (θ.coeff m g) / v g) ^ (m : ℝ)⁻¹ : ℝ≥0) : ℝ≥0∞) ≠ θ.sigma v) ∧
+        ∀ g : K, Tendsto (fun m : ℕ => v (θ.coeff m g) * Λ ^ m) atTop (𝓝 0) := by
+  constructor
+  · intro h
+    obtain ⟨hr, hna⟩ :=
+      (HasseSchmidtMap.isApproxFlow_radius_iff (v := v) (θ := θ) h.pos).1 ⟨h.lt, h.sharp⟩
+    exact ⟨hr, hna, h.tendsto⟩
+  rintro ⟨hr, hna, ht⟩
+  have hpos : 0 < θ.radius v := lt_of_lt_of_le (ENNReal.coe_pos.2 (div_pos
+    ((Valuation.pos_iff v).2 (hτ.1.ne_zero i₀))
+    (mul_pos (pow_pos (zero_lt_one.trans_le hc) 2) ((Valuation.pos_iff v).2 hlam))))
+    (hτ.le_radius hc h₀ h₁ hlam)
+  rw [hr] at hpos
+  have hΛ : 0 < Λ := ENNReal.coe_pos.1 hpos
+  obtain ⟨h1, h3⟩ := (HasseSchmidtMap.isApproxFlow_radius_iff (v := v) (θ := θ) hΛ).2 ⟨hr, hna⟩
+  have hit := HasseSchmidtMap.isIterative_of_isRingPBasis hτ.1.isRingPBasis θ i₀ lam h₀ h₁ hfix
+  refine ⟨⟨hΛ, θ.constantCoeff_apply', h1, ⟨0, zero_lt_one, fun g l m => ?_⟩, h3⟩, ht,
+    Fintype.card ι, τ ∘ (Fintype.equivFin ι).symm, hτ.1.comp_equiv _, fun i => ?_⟩
+  · have h := hit m l g
+    simp only [HasseSchmidtMap.coeff_apply] at h
+    simp only [h, sub_self, map_zero, zero_mul, le_refl]
+  · rw [Function.comp_apply]
+    rcases eq_or_ne ((Fintype.equivFin ι).symm i) i₀ with hj | hj
+    · refine ⟨Polynomial.C (τ i₀) + Polynomial.C lam * Polynomial.X, ?_⟩
+      rw [hj, h₀]
+      simp
+    · exact ⟨Polynomial.C (τ ((Fintype.equivFin ι).symm i)), by rw [h₁ _ hj, Polynomial.coe_C]⟩
 
 end NearOrthogonal
 
