@@ -23,9 +23,9 @@ Example 16.6.5 of Volume 10 of the handbook, the state `D^∞`, the values of st
 * `normalizedGap_defectExample`: `σ_1 = |u^{2 - 1/p}|`.
 * `distance_normalizedVar_defectExample`: `dist(T, E_0) = |u^{1/p}|`.
 
-## What is not proved
+## Related files
 
-The exchange direction of step 7 needs a regular local chart of `E_0` with the `p`-basis `u, w`, and is not formalized; the derivatives of `ã` are `div_pow_sub_defectExample` and the lemmas after it in `OneVariable/InsideDefect.lean`.
+The exchange direction `u` of step 7, in the regular local chart `(k[u, w]_{(u, w)}; u; w; )` of `E_0` with the `p`-basis `u, w`, is in `OneVariable/InsideDefectDirection.lean`; the polynomial derivatives behind it are `div_pow_sub_defectExample` and the lemmas after it in `OneVariable/InsideDefect.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
