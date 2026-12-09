@@ -56,6 +56,6 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealCharts`: the charts of the blowup of `X_1` along `I_Q` are regular rings in characteristic `2` (Volume 10, Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIdealRegular`: the blowup `W` of `X` along `𝔪 J` is regular in characteristic `2` (Volume 10, Proposition 2.5.2(b)).
 * `Singularity.Surface.Examples.DFourOneIdealLocal`: the open charts of the blowup `W` of `X` along `𝔪 J` by explicit rings over `X`, and the stalks of an ideal sheaf pulled back from `X` in such a chart (Volume 10, Proposition 2.5.2).
-* `Singularity.Surface.Examples.DFourOneIdealComponents`: the generic points `η_Ẽ` and `η_{F_i}` of the components of the boundary of `W`, which are generic points of prime divisors and none of which specializes to another (Volume 10, Proposition 2.5.2(c),(d)).
+* `Singularity.Surface.Examples.DFourOneIdealComponents`: the generic points `η_Ẽ` and `η_{F_i}` of the components of the boundary of `W`, which are generic points of prime divisors and none of which specializes to another, the support of `𝔪 O_W` as the union of their closures, and the intersections `Ẽ ∩ F_i ≠ ∅` and `F_i ∩ F_j = ∅` (Volume 10, Proposition 2.5.2(c),(d)).
 * `Singularity.Surface.Examples.DFourOneIdealInvertible`: the ideal sheaf `𝔪 𝒪_W` on the blowup `W` of `X` along `𝔪 J` is invertible (Volume 10, Proposition 2.5.2(d)).
 -/
