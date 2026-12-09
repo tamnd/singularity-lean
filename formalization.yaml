@@ -23914,7 +23914,7 @@ status:
     - name: Singularity.DFourOneIdeal.lt_one_iff_of_chart
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on chart 1 of Bl_m X with y = x y_1, a point with |x| = e^{-1} has |y + w^j x| < e^{-1} if and only if |y_1 + w^j| < 1, so its centre is q_j exactly when it lies in U_j. The centre on the scheme X_1 is not formed.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on chart 1 of Bl_m X with y = x y_1, a point with |x| = e^{-1} has |y + w^j x| < e^{-1} if and only if |y_1 + w^j| < 1, so its centre is q_j exactly when it lies in U_j. The centre on the scheme X_1 is formed in Surface/Examples/DFourOneLinkCentre.lean (reduction_eq_pointQ_iff).'
     - name: Singularity.DFourOneIdeal.le_of_chart
       kind: theorem
       status: proved
@@ -24259,6 +24259,146 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point |.|_{F_j} of F_j is a point of U_j.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the seminorm r to |r|_v on the chart A[I/a] of the blowup of Spec A along I, for a point v whose centre lies on the chart of a.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the chart seminorm is bounded by 1.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm_eq_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the chart seminorm is the value of v on the sections of the chart.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): on the chart, the value of b in A is the value of the global section b of the blowup.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm_algebraMap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): if the centre of v lies on the chart of a, then |b|_v <= |a|_v for b in I, since b = a (b/a) on the chart.'
+    - name: Singularity.DFourOneIdeal.idealChartDiv_add'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (b + c)/a = b/a + c/a on the chart A[I/a].'
+    - name: Singularity.DFourOneIdeal.idealChartDiv_mul'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (c b)/a = c (b/a) on the chart A[I/a].'
+    - name: Singularity.DFourOneIdeal.idealChartDiv_self'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a/a = 1 on the chart A[I/a].'
+    - name: Singularity.DFourOneIdeal.chartIdealOf
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the prime ideal of A[I/a] of a point of the chart of a.'
+    - name: Singularity.DFourOneIdeal.chartIdealOf_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): equal points of the chart have equal prime ideals.'
+    - name: Singularity.DFourOneIdeal.mem_chartIdealOf_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Proposition 7.1.3(3) on the chart, the prime ideal of the centre of v is {r : |r|_v < 1}.'
+    - name: Singularity.DFourOneIdeal.eq_of_chartIdealOf_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a point of the chart is determined by its prime ideal.'
+    - name: Singularity.DFourOneIdeal.eq_of_le_of_isPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): if every element of R is a constant of k modulo Q, then a prime ideal containing Q is Q.'
+    - name: Singularity.DFourOneIdeal.toSection_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the identification of A with the global sections of X is injective.'
+    - name: Singularity.DFourOneIdeal.sectionValue_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the value at w of b in A is the value of the global section b of X_1 at the lift of w.'
+    - name: Singularity.DFourOneIdeal.chartSeminorm_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): on a chart of X_1 containing the reduction of w, the value of b in A is |b|_w.'
+    - name: Singularity.DFourOneIdeal.linkValue_le_of_mem_chartOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): if the reduction of w lies on the chart of a in m, then |b|_w <= |a|_w for b in m.'
+    - name: Singularity.DFourOneIdeal.linkValue_x_of_mem_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): if the reduction of w lies on the chart of x, then |x|_w = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.span_range_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the ideal (x, y, z) is (x, y + c x, z).'
+    - name: Singularity.DFourOneIdeal.xA_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): x is nonzero in A.'
+    - name: Singularity.DFourOneIdeal.isModel_blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the blowup X_1 of X along m is a model of (X, pi), since A is a Noetherian domain and V(m) has empty interior.'
+    - name: Singularity.DFourOneIdeal.idealQj
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, the ideal Q_j = (x, y_1 + w^j, z_1) of the chart A[m/x], with y = x y_1 and z = x z_1.'
+    - name: Singularity.DFourOneIdeal.exists_sub_mem_of_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): every element of A[m/x] is a constant of k modulo an ideal containing x, y_1 + d and z_1.'
+    - name: Singularity.DFourOneIdeal.omega_coordRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): w^2 + w + 1 = 0 in A.'
+    - name: Singularity.DFourOneIdeal.reduction_mem_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, the reduction on X_1 of a point of U_j lies on the chart of x.'
+    - name: Singularity.DFourOneIdeal.mem_linkU_iff_of_mem_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on the chart of x, w lies in U_j if and only if |y_1 + w^j| < 1 at the lift of w.'
+    - name: Singularity.DFourOneIdeal.idealQj_le_chartIdealOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on U_j the prime ideal of the reduction contains Q_j.'
+    - name: Singularity.DFourOneIdeal.exists_sub_mem_idealQj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): every element of A[m/x] is a constant of k modulo Q_j.'
+    - name: Singularity.DFourOneIdeal.chartIdealOf_reduction_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, the prime ideal of the reduction of a point of U_j is Q_j.'
+    - name: Singularity.DFourOneIdeal.linkPointF
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point |.|_{F_j} as a point of the link.'
+    - name: Singularity.DFourOneIdeal.linkPointF_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the point |.|_{F_j} lies in U_j.'
+    - name: Singularity.DFourOneIdeal.pointQ
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, the point q_j of X_1, the reduction of |.|_{F_j}.'
+    - name: Singularity.DFourOneIdeal.pointQ_mem_chartX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, q_j lies on the chart of x.'
+    - name: Singularity.DFourOneIdeal.chartIdealOf_pointQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, q_j = (x, y_1 + w^j, z_1) on the chart of x.'
+    - name: Singularity.DFourOneIdeal.reduction_eq_pointQ_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, a point w of the link reduces to q_j on X_1 if and only if w lies in U_j.'
     - name: Singularity.DFourOneIdeal.map_maxIdeal
       kind: theorem
       status: proved
