@@ -19,7 +19,9 @@ Let `w` be a point of `W` over `ξ ∈ X` and `R = 𝒪_{X,ξ}`. The stalk of `W
 
 ## Main results
 
+* `Singularity.exists_stratumChart_eq`: a chart `R[(z)/z_j]` with distinct members `z_i` of a regular system of parameters is the chart of a stratum of Proposition 7.6.5.
 * `Singularity.isRegularLocalRing_of_idealChart_span_subset`: a local ring of the chart `R[(z)/z_j]` over the maximal ideal is regular when the `z_i` are distinct members of a regular system of parameters of the regular local ring `R`.
+* `Singularity.bijective_algebraMap_comp_of_idealChart_isUnit`: the chart `R[I/f]` is `R` when `f ∈ I` is a unit, and so are its local rings over the maximal ideal.
 * `Singularity.isRegularLocalRing_of_idealChart_isUnit`: a local ring of the chart `R[I/f]` over the maximal ideal is regular when `f ∈ I` is a unit of the regular local ring `R`.
 * `Singularity.IsBlowup.isRegularScheme_of_isStratumPoint`: the blowup of a stratum of an snc pair is a regular scheme.
 -/
@@ -34,14 +36,13 @@ section Algebra
 
 variable {R : Type*} [CommRing R] [IsRegularLocalRing R]
 
-/-- Let `R` be a regular local ring, `z_i`, `i ∈ ι`, distinct members of a regular system of parameters `s` of `R`, and `Q` a prime of the chart `R[(z)/z_j]` over the maximal ideal of `R`. Then the localization of the chart at `Q` is a regular local ring. Listing `s` with `z_j` first and the other `z_i` next, the chart is that of Proposition 7.6.5. -/
-theorem isRegularLocalRing_of_idealChart_span_subset {s : Finset R}
-    (hs : IsRegularSystemOfParameters s) {ι : Type*} [Fintype ι] (z : ι → R)
-    (hz : Function.Injective z) (hzs : ∀ i, z i ∈ s) (j : ι)
-    (Q : Ideal (idealChart (Ideal.span (Set.range z)) (z j))) [Q.IsPrime]
-    (hQ : maximalIdeal R ≤ Q.comap (algebraMap R _)) (B : Type*) [CommRing B]
-    [Algebra (idealChart (Ideal.span (Set.range z)) (z j)) B] [IsLocalization.AtPrime B Q] :
-    IsRegularLocalRing B := by
+/-- Let `z_i`, `i ∈ ι`, be distinct members of a regular system of parameters `s` of `R`, and let `j ∈ ι`. Then `s` can be listed as `x_0, ..., x_{d-1}` with `x_0 = z_j` and `x_0, ..., x_k` the `z_i`, so that the chart `R[(z)/z_j]` is the chart of the stratum `(x_0, ..., x_k)` of Proposition 7.6.5. -/
+theorem exists_stratumChart_eq {s : Finset R} (hs : IsRegularSystemOfParameters s) {ι : Type*}
+    [Fintype ι] (z : ι → R) (hz : Function.Injective z) (hzs : ∀ i, z i ∈ s) (j : ι) :
+    ∃ (d k : ℕ) (x : Fin d → R) (hks : k + 1 ≤ d), Function.Injective x ∧ Set.range x = s ∧
+      ringKrullDim R = d ∧
+      Ideal.span (Set.range z) = Ideal.span (Set.range fun i : Fin (k + 1) => x ⟨i, by omega⟩) ∧
+      z j = x ⟨0, by omega⟩ := by
   classical
   have : Nonempty ι := ⟨j⟩
   obtain ⟨k, hk⟩ : ∃ k, Fintype.card ι = k + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
@@ -71,10 +72,17 @@ theorem isRegularLocalRing_of_idealChart_span_subset {s : Finset R}
       Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.union_sdiff_cancel]
     rw [← Set.image_univ, ← Finset.coe_univ, ← Finset.coe_image]
     exact Finset.coe_subset.mpr hzs'
-  have hx : Ideal.span (Set.range x) = maximalIdeal R := by rw [hrange, hs.1]
-  have hd : ringKrullDim R = (k + 1 + t.card : ℕ) := by
-    rw [← hs.2, ← Finset.card_sdiff_add_card_eq_card hzs',
-      Finset.card_image_of_injective _ hz, Finset.card_univ, hk, add_comm]
+  have hcard : s.card = k + 1 + t.card := by
+    rw [← Finset.card_sdiff_add_card_eq_card hzs', Finset.card_image_of_injective _ hz,
+      Finset.card_univ, hk, add_comm]
+  have hinj : Function.Injective x := by
+    have himage : Finset.univ.image x = s := Finset.coe_injective (by
+      rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hrange])
+    have h : (Finset.univ.image x).card = (Finset.univ : Finset (Fin (k + 1 + t.card))).card := by
+      rw [himage, Finset.card_univ, Fintype.card_fin, hcard]
+    exact fun c c' hcc => Finset.card_image_iff.mp h (Finset.mem_coe.mpr (Finset.mem_univ c))
+      (Finset.mem_coe.mpr (Finset.mem_univ c')) hcc
+  have hd : ringKrullDim R = (k + 1 + t.card : ℕ) := by rw [← hs.2, hcard]
   have hxa : (fun i : Fin (k + 1) => x ⟨i, by omega⟩) = a := funext fun i => by
     show Sum.elim a b (finSumFinEquiv.symm (Fin.castAdd t.card i)) = a i
     rw [finSumFinEquiv_symm_apply_castAdd, Sum.elim_inl]
@@ -84,6 +92,18 @@ theorem isRegularLocalRing_of_idealChart_span_subset {s : Finset R}
   have hf : z j = x ⟨0, by omega⟩ := by
     rw [← he]
     exact (congrFun hxa 0).symm
+  exact ⟨_, k, x, hks, hinj, hrange, hd, hI, hf⟩
+
+/-- Let `R` be a regular local ring, `z_i`, `i ∈ ι`, distinct members of a regular system of parameters `s` of `R`, and `Q` a prime of the chart `R[(z)/z_j]` over the maximal ideal of `R`. Then the localization of the chart at `Q` is a regular local ring. Listing `s` with `z_j` first and the other `z_i` next, the chart is that of Proposition 7.6.5. -/
+theorem isRegularLocalRing_of_idealChart_span_subset {s : Finset R}
+    (hs : IsRegularSystemOfParameters s) {ι : Type*} [Fintype ι] (z : ι → R)
+    (hz : Function.Injective z) (hzs : ∀ i, z i ∈ s) (j : ι)
+    (Q : Ideal (idealChart (Ideal.span (Set.range z)) (z j))) [Q.IsPrime]
+    (hQ : maximalIdeal R ≤ Q.comap (algebraMap R _)) (B : Type*) [CommRing B]
+    [Algebra (idealChart (Ideal.span (Set.range z)) (z j)) B] [IsLocalization.AtPrime B Q] :
+    IsRegularLocalRing B := by
+  obtain ⟨d, k, x, hks, -, hrange, hd, hI, hf⟩ := exists_stratumChart_eq hs z hz hzs j
+  have hx : Ideal.span (Set.range x) = maximalIdeal R := by rw [hrange, hs.1]
   -- the chart is that of the stratum `(x_0, ..., x_k)`
   have key : ∀ (I : Ideal R) (f : R),
       I = Ideal.span (Set.range fun i : Fin (k + 1) => x ⟨i, by omega⟩) →
@@ -95,11 +115,13 @@ theorem isRegularLocalRing_of_idealChart_span_subset {s : Finset R}
     exact (exists_isRegularSystemOfParameters_stratumChartCoord x hks hx hd Q hQ B).1
   exact key _ _ hI hf Q hQ
 
-/-- Let `R` be a regular local ring and `f ∈ I` a unit of `R`, and let `Q` be a prime of the chart `R[I/f]` over the maximal ideal of `R`. Then the localization of the chart at `Q` is a regular local ring: the chart is `R`. -/
-theorem isRegularLocalRing_of_idealChart_isUnit {I : Ideal R} {f : R} (hu : IsUnit f)
-    (Q : Ideal (idealChart I f)) [Q.IsPrime] (hQ : maximalIdeal R ≤ Q.comap (algebraMap R _))
-    (B : Type*) [CommRing B] [Algebra (idealChart I f) B] [IsLocalization.AtPrime B Q] :
-    IsRegularLocalRing B := by
+omit [IsRegularLocalRing R] in
+/-- Let `R` be a local ring and `f ∈ I` a unit of `R`, and let `Q` be a prime of the chart `R[I/f]` over the maximal ideal of `R`. Then the map from `R` to the localization of the chart at `Q` is bijective: the chart is `R`. -/
+theorem bijective_algebraMap_comp_of_idealChart_isUnit [IsLocalRing R] {I : Ideal R} {f : R}
+    (hu : IsUnit f) (Q : Ideal (idealChart I f)) [Q.IsPrime]
+    (hQ : maximalIdeal R ≤ Q.comap (algebraMap R _)) (B : Type*) [CommRing B]
+    [Algebra (idealChart I f) B] [IsLocalization.AtPrime B Q] :
+    Function.Bijective ((algebraMap (idealChart I f) B).comp (algebraMap R _)) := by
   obtain ⟨u, rfl⟩ := hu
   set φ := algebraMap R (idealChart I u)
   have hinv : IsLocalization.Away.invSelf (S := Localization.Away (u : R)) (u : R) =
@@ -129,18 +151,24 @@ theorem isRegularLocalRing_of_idealChart_isUnit {I : Ideal R} {f : R} (hu : IsUn
   have hunit : ∀ y ∉ Q, IsUnit y := fun y hy => by
     obtain ⟨r, rfl⟩ := hφ y
     exact (IsLocalRing.notMem_maximalIdeal.mp fun h => hy (hQ h)).map φ
-  have hψ : Function.Bijective ((algebraMap (idealChart I u) B).comp φ) := by
-    refine ⟨(IsLocalization.injective (M := Q.primeCompl) B fun y hy => (hunit y hy).mem_nonZeroDivisors).comp hφi,
-      fun c => ?_⟩
-    obtain ⟨⟨y, ⟨v, hv⟩⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl c
-    obtain ⟨w, hw⟩ := hunit v hv
-    obtain ⟨r, hr⟩ := hφ y
-    obtain ⟨r', hr'⟩ := hφ (↑w⁻¹ : idealChart I u)
-    refine ⟨r * r', ?_⟩
-    rw [RingHom.comp_apply, map_mul, hr, hr', IsLocalization.eq_mk'_iff_mul_eq, ← map_mul]
-    show algebraMap _ B (y * ↑w⁻¹ * v) = algebraMap _ B y
-    rw [← hw, mul_assoc, w.inv_mul, mul_one]
-  exact IsRegularLocalRing.of_ringEquiv (R := R) (RingEquiv.ofBijective _ hψ)
+  refine ⟨(IsLocalization.injective (M := Q.primeCompl) B fun y hy => (hunit y hy).mem_nonZeroDivisors).comp hφi,
+    fun c => ?_⟩
+  obtain ⟨⟨y, ⟨v, hv⟩⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl c
+  obtain ⟨w, hw⟩ := hunit v hv
+  obtain ⟨r, hr⟩ := hφ y
+  obtain ⟨r', hr'⟩ := hφ (↑w⁻¹ : idealChart I u)
+  refine ⟨r * r', ?_⟩
+  rw [RingHom.comp_apply, map_mul, hr, hr', IsLocalization.eq_mk'_iff_mul_eq, ← map_mul]
+  show algebraMap _ B (y * ↑w⁻¹ * v) = algebraMap _ B y
+  rw [← hw, mul_assoc, w.inv_mul, mul_one]
+
+/-- Let `R` be a regular local ring and `f ∈ I` a unit of `R`, and let `Q` be a prime of the chart `R[I/f]` over the maximal ideal of `R`. Then the localization of the chart at `Q` is a regular local ring: the chart is `R`. -/
+theorem isRegularLocalRing_of_idealChart_isUnit {I : Ideal R} {f : R} (hu : IsUnit f)
+    (Q : Ideal (idealChart I f)) [Q.IsPrime] (hQ : maximalIdeal R ≤ Q.comap (algebraMap R _))
+    (B : Type*) [CommRing B] [Algebra (idealChart I f) B] [IsLocalization.AtPrime B Q] :
+    IsRegularLocalRing B :=
+  IsRegularLocalRing.of_ringEquiv (R := R)
+    (RingEquiv.ofBijective _ (bijective_algebraMap_comp_of_idealChart_isUnit hu Q hQ B))
 
 end Algebra
 
@@ -171,7 +199,7 @@ theorem IsBlowup.isRegularScheme_of_isStratumPoint [IsLocallyNoetherian X] (hπ 
     (stalkIdeal_eq_map_germ _ U hy).symm
   by_cases hξ : ρ w ∈ closure {η}
   · obtain ⟨T, zx, hzx⟩ := hπ.exists_isLocalEquations (ρ w)
-    obtain ⟨s, hs, σ, hinj, hσs, -, hS⟩ :=
+    obtain ⟨s, hs, σ, hinj, hσs, -, -, hS⟩ :=
       hzx.stalkIdeal_componentIdeal_of_isStratumPoint hπ hη hξ
     set z : {i : T | η ∈ i.1} → X.presheaf.stalk (ρ w) := fun i => σ i.1
     have hz : ((componentIdeal {η}).ideal U).map (algebraMap Γ(X, U) _) =
