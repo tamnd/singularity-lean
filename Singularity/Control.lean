@@ -67,6 +67,7 @@ import Singularity.Control.StepE6Control
 import Singularity.Control.StepE6Vertex
 import Singularity.Control.StepE6Second
 import Singularity.Control.StepE6SecondBlowup
+import Singularity.Control.StepE6SecondGlue
 
 /-!
 # Control

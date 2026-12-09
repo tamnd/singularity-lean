@@ -83668,7 +83668,7 @@ status:
     - name: Singularity.StepE6.span_xy_tauTwo
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). On the chart of the cone spanned by (3, 2) and (0, 1) the second step is identified in Control/StepE6SecondBlowup.lean; the gluing of the charts is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). On the chart of the cone spanned by (3, 2) and (0, 1) the second step is identified in Control/StepE6SecondBlowup.lean, and the charts are glued in Control/StepE6SecondGlue.lean. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.StepE6.xyExpTwo
       kind: definition
       status: proved
@@ -83705,6 +83705,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: (x, y) = (y) on the chart of the cone spanned by (1, 0) and (3, 2), so the second step does not change it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNowhereDense_support_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 9.3.4 and 9.3.9 of the handbook: the ideal sheaf on Spec A of a nonzero ideal of a domain A has nowhere dense support. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.blowupIsoTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the blowup of the chart of the cone spanned by (3, 2) and (0, 1) along (x, y) is the toric surface of the subdivision of the cone by the ray (1, 1), by Step 3 of Proposition 6.4.6(2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.blowupIsoTwo_hom_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: under blowupIsoTwo the blowup of the chart of the cone spanned by (3, 2) and (0, 1) along (x, y) is the toric morphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.prodExp
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the exponents (3, 0), (2, 1), (1, 3) and (0, 4) of the generators of (x^2, y^3)(x, y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealXY_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the ideal (x, y) of k[x, y] is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJ_mul_idealXY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: (x^2, y^3)(x, y) = (x^3, x^2 y, x y^3, y^4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.mem_normalCone_prodExp_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at x^3 is the set of u >= 0 with u_0 <= u_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.mem_normalCone_prodExp_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at x^2 y is the set of u >= 0 with u_1 <= u_0 and 2 u_0 <= 3 u_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.normalCone_prodExp_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at x y^3 is the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.normalCone_prodExp_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at y^4 is the cone spanned by (1, 0) and (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_prodExp_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at x^3 has the monoid of the cone spanned by (1, 1) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_prodExp_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at x^2 y has the monoid of the cone spanned by (3, 2) and (1, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_prodExp_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x^2, y^3)(x, y) at y^4 has the monoid of the cone spanned by (1, 0) and (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.secondFan
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the normal fan of (x^2, y^3)(x, y), with the rays (1, 0), (3, 2), (1, 1) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.isNormalizedBlowup_toricMorphism_secondFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the toric morphism from the toric surface of the fan with rays (1, 0), (3, 2), (1, 1), (0, 1) to the plane is the normalized blowup of the plane along (x^2, y^3)(x, y), by Proposition 6.4.6(2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.exists_iso_secondFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the normalized blowup of X_{s''} along (x, y) is the toric surface of the fan with rays (1, 0), (3, 2), (1, 1), (0, 1), over the plane, by Propositions 6.2.5(3) and 6.4.6(2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.exists_isNormalizedBlowup_idealXY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the normalized blowup of X_{s''} along (x, y) exists, by Theorem 6.2.4. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.map_artinSchreierExamplePoly
       kind: theorem
       status: proved
