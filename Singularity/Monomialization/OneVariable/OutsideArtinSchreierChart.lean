@@ -32,7 +32,7 @@ As in `OneVariable/OutsideRootChart.lean`, the chart is `CorankOnePoint.pointCha
 
 ## What is not proved
 
-That `ψ(U)` is a monomial of the chart, condition (iv) of Definition 15.2.1 with `β = x'^{p-1}`, the factorization `U^p - x^{p-1} = β' r` with `β' = x'^{p^2 - 1}` and the monomial denominators of the chart over `k[x, U]`, the rest of step 9, are not formalized; the identities behind them are in `OneVariable/OutsideArtinSchreier.lean`.
+The rest of step 9, that `ψ(U)` is a monomial of the chart, condition (iv) of Definition 15.2.1 with `β = x'^{p-1}`, the factorization `U^p - x^{p-1} = β' r` with `β' = x'^{p^2 - 1}` and the monomial denominators of the chart over `k[x, U]`, is in `OneVariable/OutsideArtinSchreierResolving.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
