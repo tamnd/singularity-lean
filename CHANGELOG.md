@@ -9,6 +9,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.131 - 2026-12-10
+
+Embedded resolution of curves on regular surfaces over a field (Appendix A.7.2(a)) is proved. Also a Nagata step towards Theorem 6.2.4 and the regularity of the completion of a graded monoid algebra for Kato's chart theorem.
+
+### Added
+- Appendix A.7.2(a): embedded resolution of curves on regular surfaces over a field, by well-founded induction on the snc measure (embeddedResolutionOfCurves, #2855).
+- Theorem 6.2.4, Phase B: local Nagata domains are analytically unramified (Stacks 0331), and in characteristic p analytically unramified implies N-1 (Stacks 032Y) (#2854).
+- Appendix A.3.2, Kato (7.1) in characteristic p, piece (B): the completion of a graded monoid algebra and its regular local rings over regular points (#2853).
+
+### Changed
+- The named input EmbeddedResolutionOfCurves is now a theorem (#2855).
+
 ## 0.11.130 - 2026-12-10
 
 Example 7.6.7 is complete: the divisorial points of the cusp resolution are monomial with the stated weights. Also the first step of the Kato chart proof (A.3.2) and the first half of the mixed characteristic Noether normalization in Theorem 6.2.4.
