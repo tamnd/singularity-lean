@@ -11436,10 +11436,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): the skeleton is closed, a finite union of closed cells.'
+    - name: Singularity.IsLocalEquations.boundaryMultiplicity_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the multiplicities of the boundary along the components through x are the exponents of any expression of the boundary as a product of powers of local equations.'
+    - name: Singularity.IsLocalEquations.exists_isStratumPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): local equations at x generate a prime of the local ring, whose point is the generic point of the stratum through x, with the same components, local equations and multiplicities.'
+    - name: Singularity.LinkPoint.idealNorm_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the norm of the ideal of a component through the centre is the value of a local equation.'
+    - name: Singularity.LinkPoint.idealNorm_componentIdeal_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the norm of the ideal of a closed set that misses the centre is 1.'
+    - name: Singularity.LinkPoint.exp_neg_one_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): at the centre of a point of the link, e^(-1) is the product of the values of the local equations raised to the multiplicities.'
+    - name: Singularity.LinkPoint.seminorm_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): a point of the link is positive on local equations at its centre.'
+    - name: Singularity.LinkPoint.componentWeight_mem_stratumSimplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the coordinates of a point of the link along the components through its centre lie in the simplex.'
+    - name: Singularity.LinkPoint.exists_isRetraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the retraction r(w) of every point w of the link exists.'
+    - name: Singularity.LinkPoint.componentWeight_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the coordinates of a point of the link along the components are nonnegative.'
+    - name: Singularity.LinkPoint.IsRetraction.componentWeight_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Definition 7.5.2 and Theorem 7.5.3 (2): the retraction keeps the coordinates along the components of the boundary.'
     - name: Singularity.SncLinkTheorem
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The cells Phi_S are closed embeddings (LinkPoint.exists_isClosedEmbedding_stratumSimplex in Singularity/Link/StratumCell.lean). The open cells partition the skeleton (LinkPoint.eq_of_isMonomialAt_of_isStratumPoint in Singularity/Link/SkeletonDisjoint.lean and LinkPoint.existsUnique_of_mem_skeleton in Singularity/Link/SkeletonCover.lean). A monomial point at a stratum is a monomial point with positive weights at its centre, the generic point of a face (BethPoint.IsMonomialAt.isMonomialAt_centre in Singularity/Link/SkeletonFace.lean). The skeleton is closed (LinkPoint.isClosed_skeleton in Singularity/Link/SkeletonClosed.lean). Still missing: the retraction.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The cells Phi_S are closed embeddings (LinkPoint.exists_isClosedEmbedding_stratumSimplex in Singularity/Link/StratumCell.lean). The open cells partition the skeleton (LinkPoint.eq_of_isMonomialAt_of_isStratumPoint in Singularity/Link/SkeletonDisjoint.lean and LinkPoint.existsUnique_of_mem_skeleton in Singularity/Link/SkeletonCover.lean). A monomial point at a stratum is a monomial point with positive weights at its centre, the generic point of a face (BethPoint.IsMonomialAt.isMonomialAt_centre in Singularity/Link/SkeletonFace.lean). The skeleton is closed (LinkPoint.isClosed_skeleton in Singularity/Link/SkeletonClosed.lean). The retraction r(w) exists (LinkPoint.exists_isRetraction in Singularity/Link/SkeletonRetraction.lean) and keeps the coordinates along the components of the boundary (LinkPoint.IsRetraction.componentWeight_eq). Still missing: the continuity of r, r(u) = u on the skeleton, the inequality of seminorms, and the fibre statement.'
     - name: Singularity.SncLinkDeformationRetract
       kind: statement
       status: known
