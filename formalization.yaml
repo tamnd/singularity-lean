@@ -9960,6 +9960,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), part 3: if an ideal sheaf is monomial along an snc divisor D, its pullback to the blowup of a stratum is monomial along the reduced preimage of D, by Lemma 12.3.3 (Singularity.OneBlowup.isMonomialIn_of_le_radical). Part 4 cites [Gow05] and is not formalized.'
+    - name: Singularity.IsBlowup.injOn_compl_preimage_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a blowup along J is injective outside the inverse image of the support of J.'
+    - name: Singularity.IsBlowup.exists_base_eq_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a blowup along J is onto the complement of the support of J.'
+    - name: Singularity.mem_closure_preimage_diff_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a point z of W with f z outside S lies in the closure of f^-1(D) minus f^-1(S) exactly when f z lies in the closed set D.'
+    - name: Singularity.IsBlowup.componentsThrough_comap_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum S, the components of the boundary through a point z outside the exceptional set are the strict transforms of the components through the image of z.'
+    - name: Singularity.IsBlowup.injOn_closure_preimage_diff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum, distinct components of the boundary have distinct strict transforms.'
+    - name: Singularity.IsBlowup.ncard_componentsThrough_comap_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum, a point outside the exceptional set and its image lie on the same number of components of the boundary.'
+    - name: Singularity.IsBlowup.ringKrullDim_stalk_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the local rings of a blowup at a point outside the exceptional set and of the base at its image have the same dimension.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_closure_preimage_diff_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: at a point of a blowup outside the exceptional set, the multiplicity of the pullback of pi along the strict transform of a closed set D is that of pi along D at the image point.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_stratum_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the same for the blowup of a stratum, with the strict transform taken off the preimage of the stratum.'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
