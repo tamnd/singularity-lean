@@ -9195,6 +9195,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, step: duality (C1), Weyl theorem, the dual of a rational polyhedral cone is rational polyhedral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.IsFace.inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1, step: two faces of a cone meet in a face. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.IsFace.of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1, step: a face of sigma inside a cone tau <= sigma is a face of tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.IsFace.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1, step (C2): a face of a face of a rational polyhedral cone is a face of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.IsFace.inf_of_isFace_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1, step: if two cones meet in a face of each, a face of one meets a face of the other in a face of each, as in Step 3 of the proof of Theorem 6.4.5(1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.normalCone
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: the cone tau_j of the points of sigma where a_j is smallest.'
+    - name: Singularity.Toric.normalFan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: the normal fan Sigma_I, the faces of the cones tau_j.'
+    - name: Singularity.Toric.mem_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: u is in tau_j if and only if u is in sigma and a_j(u) <= a_i(u) for all i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.normalCone_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: tau_j lies in sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.IsRationalPolyhedral.normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: tau_j is rational polyhedral, by (C1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isFace_normalCone_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: tau_j and tau_k meet in the face of tau_j where a_k - a_j vanishes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isFan_normalFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: Sigma_I is a fan. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isFace_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1, step: a cone is a face of itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.subdivides_normalFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 1: for q >= 1, Sigma_I subdivides the fan of faces of sigma. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved

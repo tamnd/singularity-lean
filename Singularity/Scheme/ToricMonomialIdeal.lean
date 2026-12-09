@@ -32,7 +32,7 @@ For the converse the integer `U` gives the weight `v_U(f) = min {⟨m, U⟩ : m 
 
 Part 1 is proved in full.
 
-* Part 2: `Σ_I` is a fan subdividing `σ` and `Bl^ν_I U_σ ≅ X_{Σ_I}`. That the `τ_j` are rational polyhedral follows from the theorem of Weyl that the dual of a rational polyhedral cone is rational polyhedral, which is `Singularity.Toric.IsRationalPolyhedral.dual` and `Singularity.Toric.IsRationalPolyhedral.inf_dual_cone`. The isomorphism needs the toric variety `X_Σ` of a fan of cones that need not be regular (the library glues `X_Σ` only for regular fans, `Singularity.RegularFan.toricVariety`), normality of `A[S_σ]` (Proposition 6.4.4(3)), and the charts of the normalized blowup (Proposition 6.2.9(1)).
+* Part 2: `Bl^ν_I U_σ ≅ X_{Σ_I}`. Step 1, that `Σ_I` is a fan subdividing `σ`, is `Singularity.Toric.isFan_normalFan` and `Singularity.Toric.subdivides_normalFan`, through the theorem of Weyl `Singularity.Toric.IsRationalPolyhedral.dual`. The isomorphism needs the toric variety `X_Σ` of a fan of cones that need not be regular (the library glues `X_Σ` only for regular fans, `Singularity.RegularFan.toricVariety`), normality of `A[S_σ]` (Proposition 6.4.4(3)), and the charts of the normalized blowup (Proposition 6.2.9(1)).
 * Part 3: it rests on Zariski's theorem that products of integrally closed ideals in a two dimensional regular local ring are integrally closed [ZS2, Appendix 5], [HS, Theorem 14.4.4], and on part 2.
 -/
 
