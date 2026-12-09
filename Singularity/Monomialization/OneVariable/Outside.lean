@@ -42,7 +42,7 @@ Definition 16.5.3 attaches to a chart adapted to `(ψ, c_0, a)` the exchange exp
 
 ## Choices
 
-The residue field `κ_F` of `F` is not a separate type: residues are taken in `κ` by `residue`, and `ψ̄'` is a polynomial over `κ`. The chart is adapted in the form used by the checks: the coefficients `φ_n` on the support of `φ` are monomials of `S`. The coordinate `x_1` of the book is `x_m` for an index `m` with `p ∤ g_m`, and `∏_{i ≠ m} x_i^{g_i}` is `zMonomial S (Function.update g m 0)`.
+The residue field `κ_F` of `F` is not a separate type: residues are taken in `κ` by `residue`, and `ψ̄'` is a polynomial over `κ`. The chart is adapted in the form used by the checks: the coefficients `φ_n` on the support of `φ` are monomials of `S`. The coordinate `x_1` of the book is `x_m` for an index `m` with `p ∤ g_m`, and `∏_{i ≠ m} x_i^{g_i}` is `zMonomial S (Function.update g m 0)`. The book asks only for some `A, B` with `A g_1 + B e = 1`, and such a pair is not unique; `newCoord` fixes the Bézout pair `A = gcdA g_m e`, `B = gcdB g_m e` of `Nat.xgcd`. All the checks after Definition 16.5.3 hold for any such pair, but a worked example may pick another one. In Example 16.5.4 the book takes `A = 1`, `B = 0`, which is the pair of `newCoord` for every `p` (`newCoord_rootExample`). In Example 16.5.5, with `g = p - 1` and `e = p`, the book takes `A = -1`, `B = 1`, so `x' = x / U`; `newCoord` gives this pair for `p ≥ 3` but `A = 1`, `B = 0`, so `x' = U`, for `p = 2`, and `OneVariable/OutsideArtinSchreierResolving.lean` uses `x' = x / U` directly.
 
 ## Proof notes
 
