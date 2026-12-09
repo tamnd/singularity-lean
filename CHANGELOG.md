@@ -4,6 +4,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.73 - 2026-12-09
+
+This release proves Corollary 11.1.12 in full, one more claim of Lemma 12.2.1, steps (2) to (4) of Example 13.4.7, and the rings of Examples 13.5.5 and 13.5.6.
+
+### Added
+- Corollary 11.1.12, the log regularity clause: some stable ideal makes the centre of every point of the link log regular (`LinkFrame.HasGlobalR.exists_isLogRegular`, `Control/GaussLink.lean`). It assumes that the ground field is F-finite, as Proposition 9.2.5(4) does. With `exists_controls_univ` the corollary is in Lean in full (#2314).
+- Lemma 12.2.1: the conductor is an ideal of ν_* O and the largest such ideal inside O_X (`OneBlowup.le_comap_conductorSheaf_iff`, `exists_app_eq_of_le_comap_conductorSheaf`, `Frames/ConductorSheaf.lean`). That V(e) is the non-normal locus is not in Lean (#2315).
+- Example 13.4.7, steps (2) to (4): the Hensel root θ of θ^2 = z^2 - x is not in K, k(θ) is trivially valued, and K^h = K_0^h (`exists_henselRoot`, `exists_sq_eq_near`, `absVal_aeval_eq_pow_natTrailingDegree`, `henselizationIn_fieldK_eq`, `Valuation/RankTwoLexHensel.lean`). The rings of Examples 13.5.5 and 13.5.6, including the ring of ord_x as a localization of the ring of v, R'_(z_1), R'/(z_1), R_p and R/p, are in `Valuation/RankTwoLexRings.lean` (#2316).
+
 ## 0.11.72 - 2026-12-09
 
 This release proves Theorem 6.2.8(1) over any integral locally Noetherian scheme, Proposition 6.2.10(2), Proposition 3.4.2(e), and steps 1 to 3 of Example 16.5.5.
