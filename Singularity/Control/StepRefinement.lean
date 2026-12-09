@@ -18,8 +18,6 @@ The proof follows the book. Fix one normalized blowup `g₀ : Z₀ ⟶ X` along 
 ## Main results
 
 * `IsBlowup.morphismRestrict`: the restriction `b⁻¹(V) ⟶ V` of the blowup along `D` over an open set `V` is the blowup of `V` along the inverse image of `D`.
-* `IsNormalization.morphismRestrict`: the restriction of a normalization over an open set is a normalization.
-* `IsNormalizedBlowup.morphismRestrict`: the restriction of the normalized blowup along `I` over an open set `V` is the normalized blowup of `V` along the inverse image of `I`.
 * `exists_step_taylorIdeal`: Proposition 9.3.5(1) and (2), the step `s'` is admissible, has the property `IsStepAt`, and for every normalized blowup `g : Z ⟶ X` along `s` the morphism `q⁻¹(U) ⟶ U` is the normalized blowup along the ideal sheaf `𝔗` whose stalks are the Taylor coefficient ideals of `J`.
 * `exists_isLogRefinement_step`: Proposition 9.3.5(2), the step `step(s, J)` is an admissible log refinement of `s` with the property `IsStepAt`.
 -/
@@ -55,39 +53,6 @@ theorem IsBlowup.morphismRestrict {B : Scheme.{u}} {b : B ⟶ X} {D : X.IdealShe
     · beta_reduce at hk' ⊢
       rw [← hk', Category.assoc, morphismRestrict_ι]
   isProper := IsZariskiLocalAtTarget.restrict (P := @IsProper) hb.isProper V
-
-/-- The restriction of a normalization over an open set is a normalization. Let `ν : Y ⟶ B` be a normalization and `V` an open set of `B`. The local rings of `ν⁻¹(V)` are those of `Y`, finiteness is local on the target, and if `ν` is an isomorphism over a dense open `U₀` with dense preimage, then `ν⁻¹(V) ⟶ V` is an isomorphism over `V ∩ U₀`, which is dense in `V` with dense preimage. -/
-theorem IsNormalization.morphismRestrict {Y B : Scheme.{u}} {ν : Y ⟶ B} (hν : IsNormalization ν)
-    (V : B.Opens) : IsNormalization (ν ∣_ V) where
-  isDomain y :=
-    (isNormal_opens (fun y => ⟨hν.isDomain y, hν.isIntegrallyClosed y⟩) (ν ⁻¹ᵁ V) y).1
-  isIntegrallyClosed y :=
-    (isNormal_opens (fun y => ⟨hν.isDomain y, hν.isIntegrallyClosed y⟩) (ν ⁻¹ᵁ V) y).2
-  isFinite := haveI := hν.isFinite; inferInstance
-  birational := by
-    obtain ⟨U₀, hU₀, hνU₀, hiso⟩ := hν.birational
-    refine ⟨V.ι ⁻¹ᵁ U₀, hU₀.preimage V.ι.isOpenEmbedding.isOpenMap, ?_, ?_⟩
-    · have hset : ((ν ∣_ V) ⁻¹ᵁ (V.ι ⁻¹ᵁ U₀) : Set (ν ⁻¹ᵁ V).toScheme) =
-          (ν ⁻¹ᵁ V).ι ⁻¹' (ν ⁻¹ᵁ U₀ : Set Y) := by
-        ext y
-        change V.ι ((ν ∣_ V) y) ∈ U₀ ↔ ν ((ν ⁻¹ᵁ V).ι y) ∈ U₀
-        rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply]
-      rw [hset]
-      exact hνU₀.preimage (ν ⁻¹ᵁ V).ι.isOpenEmbedding.isOpenMap
-    · have : IsIso (ν ∣_ (V ⊓ U₀)) := Reduction.isIso_restrict_of_le ν inf_le_right
-      have e : V.ι ''ᵁ (V.ι ⁻¹ᵁ U₀) = V ⊓ U₀ := by
-        rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
-      have h := (MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-        (morphismRestrictRestrict ν V (V.ι ⁻¹ᵁ U₀))
-      rw [e] at h
-      exact h.mpr (show IsIso (ν ∣_ (V ⊓ U₀)) from inferInstance)
-
-/-- The restriction of a normalized blowup over an open set is a normalized blowup. Let `f : Y ⟶ X` be the normalized blowup along `I` and `V` an open set of `X`. Then `f⁻¹(V) ⟶ V` is the normalized blowup of `V` along the inverse image of `I`: the blowup and the normalization restrict (`IsBlowup.morphismRestrict`, `IsNormalization.morphismRestrict`). -/
-theorem IsNormalizedBlowup.morphismRestrict {Y : Scheme.{u}} {f : Y ⟶ X} {I : X.IdealSheafData}
-    (hf : IsNormalizedBlowup f I) (V : X.Opens) : IsNormalizedBlowup (f ∣_ V) (I.comap V.ι) := by
-  obtain ⟨B, b, ν, hb, hν, rfl⟩ := hf
-  exact ⟨_, b ∣_ V, ν ∣_ b ⁻¹ᵁ V, hb.morphismRestrict V, hν.morphismRestrict _,
-    (morphismRestrict_comp ν b V).symm⟩
 
 /-- **Proposition 9.3.5(1) and (2) of Volume 10** of the handbook, the step with its Taylor ideal. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideal sheaves. There is an admissible ideal sheaf `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link, and for every normalized blowup `g : Z ⟶ X` along `s` there are a normalized blowup `f : Y ⟶ X` along `s'` and `q : Y ⟶ Z` with `q ≫ g = f` such that, over the log regular locus `U` of `Z` for `π 𝒪_Z`, the morphism `q⁻¹(U) ⟶ U` is the normalized blowup along an ideal sheaf `𝔗` whose stalk at every point is the Taylor coefficient ideal of `J`, for every log chart, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map.
 
