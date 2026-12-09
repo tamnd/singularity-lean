@@ -6906,6 +6906,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 8.4.8: a monomial of a regular local chart divides a power of every h with h / (z_1 ... z_r) in R.'
+    - name: Singularity.Charts.ValuedField.Chart.map
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): the image (R_{sigma(A)}; sigma(z); sigma(y); sigma(w)) of a chart under a k-isomorphism sigma : L -> L''.'
+    - name: Singularity.Charts.ValuedField.isAffineModel_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): an isometric k-isomorphism sigma : L -> L'' of valued fields maps affine models of L to affine models of L''.'
+    - name: Singularity.Charts.ValuedField.apply_mem_chartRing_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma(f) lies in the local ring R_{sigma(A)} at the centre if and only if f lies in R_A.'
+    - name: Singularity.Charts.ValuedField.residueAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): the k-isomorphism of residue fields induced by an isometric k-isomorphism, with residue f mapped to residue sigma(f).'
+    - name: Singularity.Charts.ValuedField.ratRank_eq_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): an isometric k-isomorphism keeps the rational rank.'
+    - name: Singularity.Charts.ValuedField.residueTrdeg_eq_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): an isometric k-isomorphism keeps the residue transcendence degree.'
+    - name: Singularity.Charts.ValuedField.isRegularLocalChart_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma maps regular local charts of L to regular local charts of L''.'
+    - name: Singularity.Charts.ValuedField.isMonomialChart_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma maps monomial charts of L to monomial charts of L''.'
+    - name: Singularity.Charts.ValuedField.isMonomial_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma maps monomials of a chart C to monomials of sigma(C).'
+    - name: Singularity.Charts.ValuedField.div_prod_z_mem_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma maps multiples of the full monomial z_1 ... z_r of C to multiples of the full monomial of sigma(C).'
+    - name: Singularity.Charts.ValuedField.isAdapted_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma maps adapted monomials of C to adapted monomials of sigma(C).'
+    - name: Singularity.Charts.ValuedField.hasMonomialDenominators_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): sigma keeps monomial denominators.'
+    - name: Singularity.Charts.ValuedField.hasLM_iff_of_isometric
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(b) for valued function fields outside Omega (map node SG0V101309): for an isometric k-isomorphism sigma : L -> L'' of valued fields, L has LM if and only if L'' has LM.'
     - name: Singularity.gradedValue
       kind: definition
       status: proved

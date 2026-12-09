@@ -276,6 +276,7 @@ import Singularity.Charts.CorankZeroJacobian
 import Singularity.Charts.CorankZeroValues
 import Singularity.Charts.ValuedField
 import Singularity.Charts.ValuedFieldRegular
+import Singularity.Charts.ValuedFieldTransfer
 import Singularity.Charts.Translation
 import Singularity.Charts.HensClosure
 import Singularity.Charts.Henselization
