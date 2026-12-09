@@ -15,6 +15,7 @@ import Singularity.Control.GaussPoint
 import Singularity.Control.IdealSheafGlue
 import Singularity.Control.Lifting
 import Singularity.Control.LogBlowupChart
+import Singularity.Control.LogBlowupChartTensor
 import Singularity.Control.LogCompletionFlat
 import Singularity.Control.LogPBasis
 import Singularity.Control.LogPBasisStalk
