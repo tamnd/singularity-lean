@@ -1139,6 +1139,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.5 of the handbook (map node SG0V10170C): for the arc valuation y = f with f in k((x)) transcendental over k(x), the coordinate distance of y for the basis (x, y) is 0.'
+    - name: Singularity.Monomialization.not_bounded_derivation_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.5 of the handbook (map node SG0V10170C): for the arc valuation, a derivation D with D x = 0 and D y = 1, such as the partial derivative in y, is unbounded, for any f in k((x)).'
+    - name: Singularity.Monomialization.not_hasBoundedDerivations_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.5 of the handbook (map node SG0V10170C): the field k(x, f) of the arc valuation does not have bounded derivations.'
     - name: Singularity.Monomialization.hasLM_base
       kind: theorem
       status: proved
