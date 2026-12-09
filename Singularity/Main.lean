@@ -305,6 +305,7 @@ import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PowerSeriesHull
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
+import Singularity.AllFields.ReducedBaseChange
 import Singularity.AllFields.RegularMap
 import Singularity.AllFields.SeparableDescent
 

@@ -20,7 +20,7 @@ Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield 
 * `SchemeOverFilteredUnion`: Appendix A.6.1 for fields, a scheme of finite type over `K` is defined over a subfield finitely generated over a given subfield `k`.
 * `FpqcDescentSeparated`: Appendix A.6.2 for separated morphisms, separatedness descends along faithfully flat quasi-compact morphisms. It holds, `fpqcDescentSeparated_holds`.
 * `SeparableGeometricallyRegular`: the consequence for schemes in Appendix A.6.3, a base change along a separable field extension preserves the singular locus and the snc condition.
-* `ReducedBaseChangeSeparable`: the first claim of Appendix A.6.4, `A ⊗_E K` is reduced for a reduced `E`-algebra `A` and a separable extension `K / E`.
+* `ReducedBaseChangeSeparable`: the first claim of Appendix A.6.4, `A ⊗_E K` is reduced for a reduced `E`-algebra `A` and a separable extension `K / E`. It holds, `reducedBaseChangeSeparable_holds` in `Singularity/AllFields/ReducedBaseChange.lean`.
 * `KrullDimBaseChangeField`: the second claim of Appendix A.6.4, `dim (A ⊗_E K) = dim A` for a finitely generated algebra `A` over a field `E ⊆ K`. It holds, `krullDimBaseChangeField_holds` in `Singularity/AllFields/KrullDimBaseChange.lean`.
 * `BlowupFlatBaseChange`: Appendix A.6.5, blowing up commutes with flat base change. It holds, `blowupFlatBaseChange_holds` in `Singularity/AllFields/BlowupBaseChange.lean`.
 
@@ -33,7 +33,7 @@ Section 23.1 of Volume 10 of the handbook passes from a field `K` to a subfield 
 
 ## Why these are cited
 
-Mathlib descends universally closed, finite type and smooth morphisms along faithfully flat quasi-compact morphisms, and descends the diagonal of a property that descends. A morphism is separated if and only if its diagonal is universally closed, which gives Appendix A.6.2 for separated and proper morphisms. Mathlib has neither the limit theorem for schemes of finite presentation, nor the reducedness of a base change along a field extension, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions. The dimension of a base change is proved from Noether normalization in `Singularity/AllFields/KrullDimBaseChange.lean`, and Appendix A.6.5 from Theorem 6.1.3(3) in `Singularity/AllFields/BlowupBaseChange.lean`.
+Mathlib descends universally closed, finite type and smooth morphisms along faithfully flat quasi-compact morphisms, and descends the diagonal of a property that descends. A morphism is separated if and only if its diagonal is universally closed, which gives Appendix A.6.2 for separated and proper morphisms. Mathlib has neither the limit theorem for schemes of finite presentation, nor the regularity of separable field extensions, nor blowups. The statements are the ones of Appendix A.6, as definitions of propositions. The dimension of a base change is proved from Noether normalization in `Singularity/AllFields/KrullDimBaseChange.lean`, its reducedness from separating transcendence bases and unramified algebras in `Singularity/AllFields/ReducedBaseChange.lean`, and Appendix A.6.5 from Theorem 6.1.3(3) in `Singularity/AllFields/BlowupBaseChange.lean`.
 
 A field extension `K / K₀` is separable in the sense of Appendix A.6.3 and [Stacks, Tag 030O] if it is `Algebra.IsTranscendentalSeparable K₀ K`: every finitely generated subextension is separably generated. A blowup is `IsBlowup`, the universal property of [Stacks, Tag 0806] among locally Noetherian schemes, so Appendix A.6.5 is stated for locally Noetherian schemes, where every quasi-coherent ideal is of finite type.
 -/
@@ -167,7 +167,7 @@ def SeparableGeometricallyRegular : Prop :=
       (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ ∧
       ∀ D : X₀.IdealSheafData, IsSncDivisor D → IsSncDivisor (D.comap q)
 
-/-- **Reducedness under field extension** (Appendix A.6.4, first claim, [Stacks, Tag 030U]), a cited result. Let `E ⊆ K` be fields with `K / E` separable. If `A` is a reduced `E`-algebra, then `A ⊗_E K` is reduced. This is a definition of a proposition. -/
+/-- **Reducedness under field extension** (Appendix A.6.4, first claim, [Stacks, Tag 030U]), proved as `reducedBaseChangeSeparable_holds`. Let `E ⊆ K` be fields with `K / E` separable. If `A` is a reduced `E`-algebra, then `A ⊗_E K` is reduced. This is a definition of a proposition. -/
 def ReducedBaseChangeSeparable : Prop :=
   ∀ (E K A : Type u) [Field E] [Field K] [Algebra E K] [Algebra.IsTranscendentalSeparable E K]
     [CommRing A] [Algebra E A] [_root_.IsReduced A], _root_.IsReduced (A ⊗[E] K)

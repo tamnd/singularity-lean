@@ -8,7 +8,7 @@ import Singularity.Scheme.PatchedResolution
 /-!
 # From F-finite fields to the fields of class (FU)
 
-The field `allFields` of `PatchedKernelsInDim` passes from resolution over F-finite fields to resolution over every field of characteristic `p`. This file proves it over the fields of class (FU), with Theorem 23.2.2(a) of Volume 10 of the handbook and the cited Appendices A.6.1, A.6.3 and A.6.4 (reducedness); Appendices A.6.2, A.6.4 (dimension) and A.6.5 are proved. With the other four fields of `PatchedKernelsInDim`, it gives resolution of singularities in dimension `n` over every field of class (FU), with no use of the field `allFields`.
+The field `allFields` of `PatchedKernelsInDim` passes from resolution over F-finite fields to resolution over every field of characteristic `p`. This file proves it over the fields of class (FU), with Theorem 23.2.2(a) of Volume 10 of the handbook and the cited Appendices A.6.1 and A.6.3; Appendices A.6.2, A.6.4 and A.6.5 are proved. With the other four fields of `PatchedKernelsInDim`, it gives resolution of singularities in dimension `n` over every field of class (FU), with no use of the field `allFields`.
 
 ## Main definitions
 
