@@ -35,7 +35,7 @@ The book takes `k` algebraically closed, `H = k((u^{ℤ[1/p]}))`, `E_0 = k(u, w)
 
 ## What is not proved
 
-The field `H`, the elements `w` and `s` of Examples 16.1.2 and 16.1.5 and the choice of `χ` are not formalized, nor are the values. So the state `(l, U)` and its distance `δ` of step 1, the potential `p`, the irreducibility of `ψ`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)` of step 3, the minimal power approximation and case W-in of step 4, the supremum of step 5, the count of step 6, the values and the exchange direction of step 7, the transcendence degree and the state `(l', u)` of step 8, the Newton polygons of steps 9 and 12, steps 10 and 11, and the exchange point `w_0` of step 12 are not proved. Figure 16.6.1 is not formalized.
+The state `(l, U)` and its distance `δ` of step 1, the zeros of `ψ` and the potential `p` of steps 2 and 3, and the minimal power approximation, the Krasner pair and case W-in of step 4 are in `OneVariable/InsideDefectState.lean`, for `H` and `E_0` as in Example 16.1.2 and with the facts about `s` from Example 16.1.5 as hypotheses. The irreducibility of `ψ`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)` of step 3, the supremum of step 5, the count of step 6, the values and the exchange direction of step 7, the transcendence degree and the state `(l', u)` of step 8, the Newton polygons of steps 9 and 12, steps 10 and 11, and the exchange point `w_0` of step 12 are not proved. Figure 16.6.1 is not formalized.
 -/
 
 open Polynomial
