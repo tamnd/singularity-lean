@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.122 - 2026-12-10
+
+This release completes Theorem 4.5.3 and Proposition 1.3.3: part (b) of the ramification theorem is proved, and maximal contact in characteristic zero (part (4)) is proved, so Proposition 1.3.3 has no named input left. It also proves Theorem 13.4.5 over any field with separably generated residue field, and adds steps towards Proposition 7.6.5(3), Example 7.6.7 and Proposition 9.1.2(c).
+
+### Added
+
+- Proposition 7.6.5: the weights of a point of the link of the blowup of a stratum (#2800).
+- Proposition 9.1.2(c): the boundary of the log blowup chart (B_j)_q is regular (#2801).
+- Maximal contact: the conditions of Definition 1.3.2 at the start of the sequence (#2802), and maximal contact in characteristic zero, Proposition 1.3.3(4) (#2805).
+- Theorem 4.5.3(b): the inertia group modulo the ramification group (#2803).
+- Example 7.6.7(1): the tube of the origin on the blowup of the plane (#2796).
+- Theorem 13.4.5 over any field k with separably generated residue field (#2804).
+
 ## 0.11.121 - 2026-12-10
 
 This release proves Theorem 4.5.3(c) and (d), the defect bound towards Theorem 4.3.3 over any field of characteristic p, and adds steps towards Proposition 2.5.2(c), Theorem 6.2.4 and embedded resolution of curves.
