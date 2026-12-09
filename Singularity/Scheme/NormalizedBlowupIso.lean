@@ -21,6 +21,7 @@ The last step is affine local. Over a nonempty affine open set `V` of the target
 * `Singularity.isIntegrallyClosed_of_isAffineOpen`: on an integral scheme with integrally closed local rings, the ring of sections of a nonempty affine open set is integrally closed.
 * `Singularity.isIso_of_isIntegralHom_of_isIso_morphismRestrict`: an integral morphism from a reduced scheme onto an integral scheme with integrally closed local rings, which is an isomorphism over a nonempty open set with dense inverse image, is an isomorphism.
 * `Singularity.IsNormalizedBlowup.isIso_restrict_supportCompl`: a normalized blowup of a normal integral locally Noetherian scheme along `I` is an isomorphism over the complement of the support of `I`.
+* `Singularity.IsNormalizedBlowup.exists_isIso_restrict`: with no normality, a normalized blowup is an isomorphism over a nonempty open set inside the complement of the support of `I`.
 -/
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
@@ -195,5 +196,48 @@ theorem IsNormalizedBlowup.isIso_restrict_supportCompl [IsLocallyNoetherian X] [
       rw [← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply]
     rw [hset]
     exact hνU₀.preimage (ν ⁻¹ᵁ V).ι.isOpenEmbedding.isOpenMap
+
+/-- A normalized blowup `f : Y ⟶ X` along `I` is an isomorphism over some nonempty open set `V`
+contained in the complement of the support of `I`, whenever that complement is nonempty. No
+normality of `X` is needed. Write `f = ν ≫ b` with `b` the blowup, an isomorphism over the
+complement `W` of the support, and `ν` the normalization, an isomorphism over a dense open set
+`U₀`. Take `V = W ∖ b(B ∖ U₀)`, open because `b` is proper. Its inverse image lies in `U₀`, and it
+contains `b(u)` for a point `u` of `U₀` over `W`, because `b` is injective over `W`. This is the
+form of the isomorphism over the generic point used for Theorem 6.2.8(1) of Volume 10 over a domain
+that need not be normal. -/
+theorem IsNormalizedBlowup.exists_isIso_restrict [IsLocallyNoetherian X] {f : Y ⟶ X}
+    {I : X.IdealSheafData} (hf : IsNormalizedBlowup f I)
+    (hW : ((supportCompl I : X.Opens) : Set X).Nonempty) :
+    ∃ V : X.Opens, V ≤ supportCompl I ∧ (V : Set X).Nonempty ∧ IsIso (f ∣_ V) := by
+  obtain ⟨B, b, ν, hb, hν, rfl⟩ := hf
+  set W := supportCompl I
+  have hbW : IsIso (b ∣_ W) := hb.isIso_restrict_supportCompl
+  have := hb.isProper
+  obtain ⟨U₀, hU₀, -, hiso⟩ := hν.birational
+  have hcl : IsClosed (b '' (U₀ : Set B)ᶜ) := b.isClosedMap _ U₀.isOpen.isClosed_compl
+  let V : X.Opens := W ⊓ ⟨(b '' (U₀ : Set B)ᶜ)ᶜ, hcl.isOpen_compl⟩
+  have hinj : ∀ z u : B, (hz : z ∈ b ⁻¹ᵁ W) → (hu : u ∈ b ⁻¹ᵁ W) → b z = b u → z = u := by
+    intro z u hz hu he
+    let z' : (b ⁻¹ᵁ W).toScheme := ⟨z, hz⟩
+    let u' : (b ⁻¹ᵁ W).toScheme := ⟨u, hu⟩
+    have h : (b ∣_ W) z' = (b ∣_ W) u' := Subtype.ext ((morphismRestrict_base_coe b W z').trans
+      (he.trans (morphismRestrict_base_coe b W u').symm))
+    exact congrArg Subtype.val ((b ∣_ W).isOpenEmbedding.injective h)
+  have hVU : b ⁻¹ᵁ V ≤ U₀ := by
+    intro z hz
+    by_contra h
+    exact hz.2 ⟨z, h, rfl⟩
+  refine ⟨V, inf_le_left, ?_, ?_⟩
+  · obtain ⟨x, hx⟩ := hW
+    obtain ⟨u, huW, huU⟩ := dense_iff_inter_open.1 hU₀ _ (b ⁻¹ᵁ W).isOpen
+      ⟨_, (inv (b ∣_ W) ⟨x, hx⟩).2⟩
+    refine ⟨b u, huW, ?_⟩
+    rintro ⟨z, hz, he⟩
+    have hzW : z ∈ b ⁻¹ᵁ W := show b z ∈ W by rw [he]; exact huW
+    exact hz (hinj z u hzW huW he ▸ huU)
+  · have h1 : IsIso (b ∣_ V) := Reduction.isIso_restrict_of_le b inf_le_left
+    have h2 : IsIso (ν ∣_ b ⁻¹ᵁ V) := Reduction.isIso_restrict_of_le ν hVU
+    rw [morphismRestrict_comp]
+    exact @IsIso.comp_isIso _ _ _ _ _ _ _ h2 h1
 
 end Singularity

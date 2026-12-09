@@ -7750,6 +7750,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5 input for normalized blowups: a normalized blowup of an integral locally Noetherian scheme with integrally closed local rings along I is an isomorphism over the complement of the support of I. The blowup is an isomorphism there and the normalization is finite and birational onto a normal scheme.'
+    - name: Singularity.IsNormalizedBlowup.exists_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Theorem 6.2.8(1) of Volume 10 over a domain that need not be normal: a normalized blowup along I is an isomorphism over a nonempty open set inside the complement of the support of I, when that complement is nonempty. The blowup is injective there and the normalization is an isomorphism over a dense open set.'
     - name: Singularity.exists_isOpen_subset_of_mem_irreducibleComponents
       kind: theorem
       status: proved
@@ -8782,7 +8786,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.isIntegralOverIdeal_pow_iff
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 at the stalks: f is integral over the n th power of I at x if and only if v(f) is at least n v(I) for every Rees valuation, stated as membership in the n th power of the principal ideal I O at each Rees point over a generization of x. The book assumes a quasi-excellent Noetherian domain; here the local rings of X are assumed integrally closed.'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 at the stalks: f is integral over the n th power of I at x if and only if v(f) is at least n v(I) for every Rees valuation, stated as membership in the n th power of the principal ideal I O at each Rees point over a generization of x. The book assumes a quasi-excellent Noetherian domain; here X is any integral locally Noetherian scheme, since the normalized blowup is Noetherian and proper by definition.'
     - name: Singularity.seminormKer
       kind: definition
       status: proved
