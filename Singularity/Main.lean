@@ -277,6 +277,7 @@ import Singularity.AllFields.NoDescentSteps
 import Singularity.AllFields.WeierstrassProj
 import Singularity.AllFields.WeierstrassBaseChange
 import Singularity.AllFields.OutsideFU
+import Singularity.AllFields.PowerSeriesHull
 import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
 import Singularity.AllFields.RegularMap

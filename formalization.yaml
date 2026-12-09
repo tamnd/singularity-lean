@@ -64249,14 +64249,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.7 of the handbook (map node SG0V10230J), its last sentence: there is an own-hull field of characteristic p of infinite p-degree, for instance C_K({s, a_0}) of Theorem 23.3.3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.InfLaurent.hullPiece
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 1: the series y_{e,j}, the sum of t_n^{p^(n-e)} s^((n-j)/p^e) over the n >= 1 with n = j mod p^e.'
+    - name: Singularity.InfLaurent.hullPiece_zero_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 1: y_{0,0} = y.'
+    - name: Singularity.InfLaurent.hullPiece_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 2: if r = 0 or r >= e + 1, then y_{e,r} is the sum over i < p of s^i y_{e+1, r + i p^e}^p.'
+    - name: Singularity.InfLaurent.hullPiece_self_sub_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 4: for e >= 1, y_{e,e} - t_e lies in K^p(S) for every finite S containing s, since its coefficients lie in L^p.'
+    - name: Singularity.InfLaurent.mem_of_eq_sum_s_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 3: Lemma 23.1.2(c) for B_0 = {s}. If E is separably placed in K, s is in E and the sum over i < p of s^i c_i^p lies in E, then each c_i lies in E.'
+    - name: Singularity.InfLaurent.hullPiece_mem_of_isSeparablyPlaced
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 3: if E is separably placed in K and contains s and y, then y_{e, p^m mod p^e} lies in E for e <= p^m.'
+    - name: Singularity.InfLaurent.hullPiece_self_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 3: under the same hypotheses w_m = y_{p^m, p^m} lies in E.'
+    - name: Singularity.InfLaurent.not_isFFiniteField_of_isSeparablyPlaced_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505): a subfield E of K over which K is separable and which contains s and y has infinite p-degree.'
+    - name: Singularity.InfLaurent.isOwnHull_sepHull_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 5: the hull C_K({s, y}) is an own-hull field.'
+    - name: Singularity.InfLaurent.not_isFFiniteField_sepHull_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 5: the hull C_K({s, y}) has infinite p-degree.'
+    - name: Singularity.InfLaurent.not_subset_pClosure_hull
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505), Step 5: {s, y} lies in no K_{B_0} with B_0 finite and p-independent.'
+    - name: Singularity.not_questionHullExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 25.2.5 of the handbook (map node SG0V102505): the question of Section 25.2 (Singularity.QuestionHullExample) has a negative answer.'
     - name: Singularity.QuestionOwnHull
       kind: statement
       status: open
       note: 'Milestone M7, issue #1437. Volume 10, Question 23.3.8 of the handbook with a positive answer: Res_n(K) for every own-hull field K of characteristic p with [K : K^p] infinite. The book asks it for n >= 2. This is a definition of a proposition.'
     - name: Singularity.QuestionHullExample
       kind: statement
-      status: open
-      note: 'Milestone M7, issue #1437. Volume 10, Section 25.2 of the handbook: the question whether the separable hull of {s, y} in K = F_p(t_1, t_2, ...)((s)) is F-finite, with a positive answer. Proposition 25.2.5 answers it in the negative, which the package does not prove yet. This is a definition of a proposition.'
+      status: refuted
+      note: 'Milestone M7, issue #1437. Volume 10, Section 25.2 of the handbook: the question whether the separable hull of {s, y} in K = F_p(t_1, t_2, ...)((s)) is F-finite, with a positive answer. Proposition 25.2.5 answers it in the negative, proved as Singularity.not_questionHullExample. This is a definition of a proposition.'
     - name: Singularity.LinkInputsOver
       kind: statement
       status: open
