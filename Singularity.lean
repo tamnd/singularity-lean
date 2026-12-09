@@ -399,6 +399,7 @@ import Singularity.Scheme.BlowupStratumScheme
 import Singularity.Scheme.BlowupStratumGowardTransfer
 import Singularity.Scheme.BlowupStratumGowardLocal
 import Singularity.Scheme.BlowupStratumGowardStep
+import Singularity.Scheme.BlowupStratumGowardMonomial
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricBlowupChart
 import Singularity.Scheme.ToricBlowupGlue
