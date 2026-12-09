@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.64 - 2026-12-09
+
+This release adds Theorem 5.1.4 and Example 18.5.1, the first two pieces of Proposition 6.2.5(3) over a normal scheme, and removes Proposition 14.1.1(b) as a named input of Theorem 17.5.1.
+
+### Added
+- Theorem 5.1.4: the leading coefficient of the Hahn field is a monoid-with-zero hom (`HahnField.leadingCoeffHom`, `Charts/HahnResidue.lean`) (#2262).
+- Example 18.5.1: for v = ord_x on k(x), the translation g(x) ↦ g(x + t) has radius |x|, attained at g = x, so it is not an approximate flow of any radius (`TightTranslation.radius_translation`, `TightTranslation.not_isApproximateFlow`, `Flows/TightTranslation.lean`) (#2257).
+- A locally Noetherian scheme whose local rings are domains is locally integral (`exists_isIntegral_open_of_isDomain`, `Scheme/NormalIsoCriterion.lean`). First piece of Proposition 6.2.5(3) over a normal scheme (#2258).
+- The blowup restricted to an open set U is the blowup of U along the restricted ideal sheaf, and its preimage of an integral open set is integral (`IsBlowup.isBlowup_morphismRestrict`, `IsBlowup.isIntegral_preimage`, `Scheme/BlowupRestrict.lean`). Second piece of Proposition 6.2.5(3) over a normal scheme (#2259).
+
+### Changed
+- Theorem 17.5.1: `Monomialization.MonomializationInputs` no longer has the field `hasIsometricEmbeddings`. It takes the cited theorems `KaplanskyUniqueness` (Theorem 5.2.4) and `KrullBound` instead, and `exists_lmInDim_of_perfect` uses `IsBigFieldConstants.hasIsometricEmbeddings`, which is Theorem 5.2.5(a) from #2114 and #2147 (#2260).
+
 ## 0.11.63 - 2026-12-09
 
 This release proves Examples 9.4.6, 18.1.2 and 18.4.6, extends Proposition 18.3.6(a) to every series, and records four declarations that were missing from formalization.yaml.
