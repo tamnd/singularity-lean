@@ -32,6 +32,7 @@ support.
 * `Singularity.IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow`: Proposition 6.2.10(1)
   for a blowup `p` along `L` with `L 𝒪_Y = (J 𝒪_Y)^e`.
 * `Singularity.pullbackIdealAt_eq_of_comap_eq`: the same statement at each point of `Y`.
+* `Singularity.comap_eq_of_pullbackIdealAt_eq`: its converse.
 -/
 
 open AlgebraicGeometry CategoryTheory Scheme.IdealSheafData
@@ -98,5 +99,17 @@ theorem pullbackIdealAt_eq_of_comap_eq {p : Y ⟶ X} {J J'' : X.IdealSheafData}
     {J' : Y.IdealSheafData} {d : ℕ} (h : J''.comap p = J.comap p ^ d * J') (y : Y) :
     pullbackIdealAt p J'' y = pullbackIdealAt p J y ^ d * stalkIdeal J' y := by
   rw [← stalkIdeal_comap, h, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap]
+
+/-- The converse of `pullbackIdealAt_eq_of_comap_eq`: if `J'' 𝒪_{Y,y} = (J 𝒪_{Y,y})^d J'_y` at
+each point `y` of `Y`, then `J'' 𝒪_Y = (J 𝒪_Y)^d J'`, since an ideal sheaf is determined by its
+stalks. -/
+theorem comap_eq_of_pullbackIdealAt_eq {p : Y ⟶ X} {J J'' : X.IdealSheafData}
+    {J' : Y.IdealSheafData} {d : ℕ}
+    (h : ∀ y, pullbackIdealAt p J'' y = pullbackIdealAt p J y ^ d * stalkIdeal J' y) :
+    J''.comap p = J.comap p ^ d * J' := by
+  have h' : ∀ y, stalkIdeal (J''.comap p) y = stalkIdeal (J.comap p ^ d * J') y := fun y => by
+    rw [stalkIdeal_comap, h, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap]
+  exact le_antisymm (le_of_stalkIdeal_le fun y => (h' y).le)
+    (le_of_stalkIdeal_le fun y => (h' y).ge)
 
 end Singularity
