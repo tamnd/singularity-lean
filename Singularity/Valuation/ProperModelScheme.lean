@@ -34,7 +34,7 @@ The Target T8 files import modules of the archive, so this file is not part of t
 
 ## What is not proved
 
-We do not compare the morphisms of schemes between the schemes of two proper models with the relation `𝒜 ≤ ℬ` of `Singularity.Monomialization.ProperModel`.
+The morphisms of schemes for the relation `𝒜 ≤ ℬ` of `Singularity.Monomialization.ProperModel`, and the inverse limit of the schemes, are in `Singularity/Valuation/ProperModelLimit.lean`. We do not show that each morphism of the schemes over `Spec k` that is the identity on `K` comes from the relation `𝒜 ≤ ℬ`.
 
 ## References
 
