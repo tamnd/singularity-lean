@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.AllFields.BlowupBaseChange
 import Singularity.AllFields.FieldOfDefinition
+import Singularity.AllFields.ReducedBaseChange
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.SeparablyPlaced
 
@@ -20,7 +21,7 @@ Theorem 23.1.4 of Volume 10 of the handbook. A strong resolution over a subfield
 
 ## The proof
 
-The proof follows the book, with the cited results `SeparableGeometricallyRegular` (A.6.3) and `ReducedBaseChangeSeparable` (A.6.4) of Appendix A.6 as hypotheses, both in `Singularity/AllFields/BaseChange.lean`. The dimension claim of A.6.4 is `krullDimBaseChangeField_holds` and A.6.5 is `blowupFlatBaseChange_holds`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
+The proof follows the book, with the cited result `SeparableGeometricallyRegular` (A.6.3) of Appendix A.6 as a hypothesis, in `Singularity/AllFields/BaseChange.lean`. Appendix A.6.4 is proved, as `reducedBaseChangeSeparable_holds` for the reducedness and `krullDimBaseChangeField_holds` for the dimension, and A.6.5 is `blowupFlatBaseChange_holds`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
 
 ## The choices
 
@@ -35,14 +36,14 @@ namespace Singularity
 
 variable {K : Type u} [Field K] {X X₀ : Scheme.{u}} {f : X ⟶ Spec (.of K)} {q : X ⟶ X₀}
 
-/-- Let `E ⊆ K` be fields with `K / E` separable, let `X_E` be a reduced scheme locally of finite type over `E` and let `X = X_E ×_E K`. Then `X` is reduced: it is covered by the preimages `Spec (Γ(V) ⊗_E K)` of the affine opens `V` of `X_E`, and Appendix A.6.4 is the hypothesis `hred`. -/
-theorem isReduced_of_isPullback_specOfSubfield (hred : ReducedBaseChangeSeparable.{u})
+/-- Let `E ⊆ K` be fields with `K / E` separable, let `X_E` be a reduced scheme locally of finite type over `E` and let `X = X_E ×_E K`. Then `X` is reduced: it is covered by the preimages `Spec (Γ(V) ⊗_E K)` of the affine opens `V` of `X_E`, and Appendix A.6.4 is `reducedBaseChangeSeparable_holds`. -/
+theorem isReduced_of_isPullback_specOfSubfield
     {E : Subfield K} {f₀ : X₀ ⟶ Spec (.of E)} [Algebra.IsTranscendentalSeparable E K]
     [IsReduced X₀] [LocallyOfFiniteType f₀]
     (hq : IsPullback q f f₀ (specOfSubfield E)) : IsReduced X := by
   have (V : X₀.affineOpens) : IsReduced (q ⁻¹ᵁ V.1) := by
     obtain ⟨_, -, ⟨e⟩⟩ := exists_iso_preimage_affineOpen hq V
-    have := hred E K Γ(X₀, V.1)
+    have := reducedBaseChangeSeparable_holds E K Γ(X₀, V.1)
     exact isReduced_of_isOpenImmersion e.hom
   exact @IsReduced.of_openCover X (X.openCoverOfIsOpenCover (fun V : X₀.affineOpens => q ⁻¹ᵁ V.1)
     (IsOpenCover.comap (v := fun V : X₀.affineOpens => V.1) (iSup_affineOpens_eq_top X₀)
@@ -50,16 +51,15 @@ theorem isReduced_of_isPullback_specOfSubfield (hred : ReducedBaseChangeSeparabl
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p] {K₀ : Subfield K} {f₀ : X₀ ⟶ Spec (.of K₀)}
 
-/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendices A.6.3 and A.6.4 are the hypotheses `hreg` and `hred`, and `krullDimBaseChangeField_holds`. -/
+/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendix A.6.3 is the hypothesis `hreg`, and Appendix A.6.4 is `reducedBaseChangeSeparable_holds` and `krullDimBaseChangeField_holds`. -/
 theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.{u})
-    (hred : ReducedBaseChangeSeparable.{u})
     (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀] (hq : IsPullback q f f₀ (specOfSubfield K₀)) :
     IsVariety X f ∧ topologicalKrullDim X = topologicalKrullDim X₀ ∧
       (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ := by
   have := (isSeparablyPlaced_iff_isTranscendentalSeparable K₀).1 hK₀
   have : IsReduced X₀ := IsVariety.reduced (f := f₀)
   have : LocallyOfFiniteType f₀ := IsVariety.finiteType (f := f₀)
-  refine ⟨⟨isReduced_of_isPullback_specOfSubfield hred hq, MorphismProperty.of_isPullback hq ‹_›,
+  refine ⟨⟨isReduced_of_isPullback_specOfSubfield hq, MorphismProperty.of_isPullback hq ‹_›,
     MorphismProperty.of_isPullback hq (IsVariety.quasiCompact (f := f₀)),
     MorphismProperty.of_isPullback hq (IsVariety.separated (f := f₀))⟩,
     (topologicalKrullDim_eq_of_isPullback hq).symm,
