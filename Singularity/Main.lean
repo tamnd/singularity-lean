@@ -26,6 +26,7 @@ import Singularity.Statements.Frame
 import Singularity.Statements.GlobalR
 import Singularity.Statements.OneBlowup
 import Singularity.Statements.ToricStep
+import Singularity.Statements.Hironaka
 import Singularity.Statements.CubeFrame
 import Singularity.Statements.Codim
 import Singularity.Statements.PropertyR
