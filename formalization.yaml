@@ -27223,6 +27223,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced curve F_j of W is isomorphic to the projective line over k and is a regular scheme. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.faceCone
+      kind: definition
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, the cone of the points of a cone where every element of a monoid F vanishes; for a face F of S_sigma it is the dual face of sigma.'
+    - name: Singularity.Toric.exists_mem_one_le_dotProduct
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, step: for F inside S_<G> there is c_0 in F with c_0(g) at least 1 at every generator g where some element of F does not vanish.'
+    - name: Singularity.Toric.exists_add_nsmul_mem_monoid_of_one_le
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, step: an integral form nonnegative on the generators of the face becomes an element of S_<G> after adding a multiple of c_0.'
+    - name: Singularity.Toric.mem_of_forall_dotProduct_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, step: for a face F of S_<G>, an element of S_<G> vanishing on the generators of the dual face lies in F.'
+    - name: Singularity.Toric.isFace_faceCone
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, for F inside S_<G>, faceCone <G> F is a face of <G>.'
+    - name: Singularity.Toric.nonempty_map_equiv_of_isRegular
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, for a face F of S_<G> whose dual face is a regular cone and a surjection phi from Z^r onto Z^d with kernel F - F, the image of S_<G> under phi is isomorphic to N^d.'
+    - name: Singularity.Toric.mem_monoid_of_nsmul_mem
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, step: the monoid S_sigma is saturated.'
+    - name: Singularity.LogBlowup.chartMonoid_eq_monoid_normalCone
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, the chart monoid P_j of the normalized log blowup along the monomials e^{q_i} is the monoid of the cone tau_j of the normal fan of the q_i, when the monoid of the log chart is S_sigma for a cone sigma without lines.'
+    - name: Singularity.LogBlowup.nonempty_chartAtMonoid_equiv
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), toric step at the level of rings, the monoid of the log chart of (B_j)_q is free when every cone of the normal fan of the q_i is regular.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
