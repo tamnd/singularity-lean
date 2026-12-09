@@ -272,7 +272,8 @@ theorem exists_step_of_isNormalizedBlowup [IsIntegral X] [IsNoetherian X]
     ((hg₀.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsupp
   obtain ⟨d, hd⟩ :=
     normalizedBlowupComposition (.of_field h) (fun x => (hnormal x).2) s hsN Z₀ g₀ hg₀ T hTN
-  obtain ⟨t, ht, htsupp⟩ := hd d le_rfl
+  obtain ⟨ht, htsupp⟩ := hd d le_rfl
+  set t := compositeIdeal g₀ s T d
   have htadm : IsAdmissible π t := by
     intro x hx
     rcases htsupp hx with hx | ⟨z, hz, rfl⟩

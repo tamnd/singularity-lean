@@ -260,7 +260,8 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
   have hTN : IsNowhereDense (P.support : Set Z₀) :=
     ((hg₀.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsupp
   obtain ⟨d, hd⟩ := normalizedBlowupComposition (.of_field h) hX s hsN Z₀ g₀ hg₀ P hTN
-  obtain ⟨t, ht, htsupp⟩ := hd d le_rfl
+  obtain ⟨ht, htsupp⟩ := hd d le_rfl
+  set t := compositeIdeal g₀ s P d
   have htadm : IsAdmissible π t := by
     intro x hx
     rcases htsupp hx with hx | ⟨z, hz, rfl⟩
