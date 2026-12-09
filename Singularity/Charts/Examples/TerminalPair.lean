@@ -8,9 +8,11 @@ import Singularity.Monomialization.Induction.TerminalPair
 /-!
 # The terminal pair at the corank one point
 
-Parts (2) and (4) of Example 17.2.6 of Volume 10 of the handbook. In `Ω = κ((t^ℝ))` let `x = t`, and let `y` be a series with rational exponents and all coefficients in `k` that is transcendental over `k[x]`. Then `L = k(x, y)` has rational rank `1`, residue transcendence degree `0` and corank `1`, and `(k(x), y)` is a terminal pair for `L` (Definition 14.2.1). Example 17.2.6 applies this to the point `y = ∑_m t^{q_m}` of Example 18.3.9, with `q_m = 1 - 1/ℓ_m`, which is transcendental over `k[x]` by `transcendental_tail`.
+Parts (1), (2) and (4) of Example 17.2.6 of Volume 10 of the handbook. In `Ω = κ((t^ℝ))` let `x = t`, and let `y` be a series with rational exponents and all coefficients in `k` that is transcendental over `k[x]`. Then `L = k(x, y)` has rational rank `1`, residue transcendence degree `0` and corank `1`, and `(k(x), y)` is a terminal pair for `L` (Definition 14.2.1). Example 17.2.6 applies this to the point `y = ∑_m t^{q_m}` of Example 18.3.9, with `q_m = 1 - 1/ℓ_m`, which is transcendental over `k[x]` by `transcendental_tail`.
 
 The proof is the book's. Every element of `k(x)` and of `L` is a quotient of two series with rational exponents and coefficients in `k`, so its order is rational and, when it lies in the valuation ring, its residue lies in `k`. With `x` of order `1` this gives `rr = 1` and `s = 0` for both fields. The transcendence degrees are `1` and `2`, and `k(x)(y) = L`, so the henselizations agree.
+
+For part (1), every root in `Ω` of a nonzero polynomial over `k(x)` is farther than `|x|` from `y`, by `absVal_x_lt` of Example 18.3.9, while the partial sums of `y` are algebraic over `k(x)` and tend to `y` at distance `|x|^{q_N} → |x|`.
 
 ## Main results
 
@@ -18,6 +20,7 @@ The proof is the book's. Every element of `k(x)` and of `L` is a quotient of two
 * `isTerminalPair_adjoin_pair`: `(k(x), y)` is a terminal pair for `k(x, y)`.
 * `corank_adjoin_pair`: `k(x, y)` has corank `1`.
 * `corank_corankOne`, `isTerminalPair_corankOne`: Example 17.2.6(2) and (4).
+* `absVal_x_lt_absVal_sub_of_isAlgebraic`, `distance_algebraicClosure_tail`: Example 17.2.6(1), `|y - z| > |x|` for every `z` algebraic over `k(x)`, and `dist(y, C) = |x|` for the algebraic closure `C` of `k(x)`.
 -/
 
 open Polynomial HahnSeries
@@ -101,6 +104,18 @@ theorem corank_adjoin_pair {y : HahnSeries ℝ κ} (hy : y ∈ ratSeries k κ)
   rw [corank, hr, hs, trdeg_adjoin_pair transcendental_x hxy]
   simp
 
+/-- Every element of `k(x) ⊆ Ω`, for `x = t`, is the image of a rational function under the embedding `embed` of `k(x)` in `Ω`, since it is a quotient of two polynomials in `x`. -/
+theorem exists_embed_eq_of_mem_adjoin_x {f : HahnSeries ℝ κ}
+    (hf : f ∈ IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) :
+    ∃ a : RatFunc k, embed κ a = f := by
+  obtain ⟨a, ha, b, hb, rfl⟩ := IntermediateField.mem_adjoin_iff_div.1 hf
+  rw [Algebra.adjoin_singleton_eq_range_aeval] at ha hb
+  obtain ⟨p, rfl⟩ := (AlgHom.mem_range _).1 ha
+  obtain ⟨q, rfl⟩ := (AlgHom.mem_range _).1 hb
+  refine ⟨algebraMap k[X] (RatFunc k) p / algebraMap k[X] (RatFunc k) q, ?_⟩
+  rw [map_div₀, embed_algebraMap, embed_algebraMap]
+  rfl
+
 section CorankOne
 
 variable {ℓ : ℕ → ℕ} (hℓ : StrictMono ℓ) (hprime : ∀ m, (ℓ m).Prime)
@@ -124,6 +139,67 @@ theorem isTerminalPair_corankOne :
       (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})
       (tail κ (expo_strictMono hℓ hprime) 0) :=
   isTerminalPair_adjoin_pair (tail_mem_ratSeries hℓ hprime) (transcendental_tail hℓ hprime)
+
+omit hℓ in
+/-- Example 17.2.6(1): the monomial `t^{q_m}` is algebraic over `k(x)`, since its `ℓ_m`-th power is `x^{ℓ_m - 1}`. -/
+theorem single_expo_mem_algebraicClosure (m : ℕ) :
+    single (expo ℓ m) (1 : κ) ∈
+      algebraicClosure (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) (HahnSeries ℝ κ) := by
+  rw [mem_algebraicClosure_iff]
+  refine IsAlgebraic.of_pow (hprime m).pos ?_
+  have h0 : (ℓ m : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (hprime m).ne_zero
+  have h : single (expo ℓ m) (1 : κ) ^ ℓ m = single (1 : ℝ) (1 : κ) ^ (ℓ m - 1) := by
+    rw [single_pow, single_pow, one_pow, one_pow, nsmul_eq_mul, nsmul_eq_mul, expo,
+      Nat.cast_sub (hprime m).one_le, Nat.cast_one, mul_one, mul_sub, mul_one,
+      mul_inv_cancel₀ h0]
+  have hx : single (1 : ℝ) (1 : κ) ∈ IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)} :=
+    IntermediateField.subset_adjoin k _ rfl
+  rw [h]
+  exact (isAlgebraic_algebraMap (A := HahnSeries ℝ κ)
+    (⟨_, hx⟩ : IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})).pow _
+
+/-- **Example 17.2.6(1).** For `x = t` and the point `y = ∑_m t^{q_m}` of Example 18.3.9, every `z ∈ Ω` algebraic over `k(x)` has `|y - z| > |x|`. This is `Singularity.CorankOne.absVal_x_lt` for the roots of a nonzero polynomial over `k(x)`. -/
+theorem absVal_x_lt_absVal_sub_of_isAlgebraic {z : HahnSeries ℝ κ}
+    (hz : IsAlgebraic (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) z) :
+    absVal (single (1 : ℝ) (1 : κ)) < absVal (tail κ (expo_strictMono hℓ hprime) 0 - z) := by
+  obtain ⟨p, hp0, hpz⟩ := hz
+  have hlift : p.map (algebraMap (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})
+      (HahnSeries ℝ κ)) ∈ Polynomial.lifts (embed (k := k) κ) := by
+    refine (lifts_iff_coeff_lifts _).2 fun n => ?_
+    rw [coeff_map]
+    exact exists_embed_eq_of_mem_adjoin_x (p.coeff n).2
+  obtain ⟨P, hP⟩ := (mem_lifts _).1 hlift
+  have hP0 : P ≠ 0 := by
+    rintro rfl
+    rw [Polynomial.map_zero] at hP
+    exact hp0 ((Polynomial.map_eq_zero_iff Subtype.val_injective).1 hP.symm)
+  refine Singularity.CorankOne.absVal_x_lt hℓ hprime hP0 ?_
+  rw [mem_roots (Polynomial.map_ne_zero hP0), IsRoot, hP, eval_map, ← aeval_def, hpz]
+
+/-- **Example 17.2.6(1).** For `x = t` and the point `y = ∑_m t^{q_m}` of Example 18.3.9, `y` is transcendental over `k(x)`, since `|y - y| = 0` is not larger than `|x|`. -/
+theorem not_isAlgebraic_tail :
+    ¬ IsAlgebraic (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})
+      (tail κ (expo_strictMono hℓ hprime) 0) := fun h => by
+  have := absVal_x_lt_absVal_sub_of_isAlgebraic hℓ hprime h
+  rw [sub_self, map_zero] at this
+  exact not_lt_zero this
+
+/-- **Example 17.2.6(1).** For `x = t` and the point `y = ∑_m t^{q_m}` of Example 18.3.9, let `C` be the algebraic closure of `k(x)` in `Ω`. Then `dist(y, C) = |x| = e^{-1}`. The partial sums `y_N = ∑_{m < N} t^{q_m}` lie in `C` and `|y - y_N| = e^{-q_N}` tends to `e^{-1}`, and every `z ∈ C` has `|y - z| > |x|`. -/
+theorem distance_algebraicClosure_tail :
+    distance ((algebraicClosure (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})
+        (HahnSeries ℝ κ)).restrictScalars k) (tail κ (expo_strictMono hℓ hprime) 0) =
+      absVal (single (1 : ℝ) (1 : κ)) := by
+  refine le_antisymm ?_ (le_ciInf fun c => (absVal_x_lt_absVal_sub_of_isAlgebraic hℓ hprime
+    (mem_algebraicClosure_iff.1 c.2)).le)
+  refine ge_of_tendsto (Singularity.CorankOne.tendsto_absVal_tail (κ := κ) hℓ hprime)
+    (Filter.Eventually.of_forall fun N => ?_)
+  rw [← tail_zero_sub_partialSum (expo_strictMono hℓ hprime) N]
+  have hmem : partialSum κ (expo ℓ) N ∈
+      algebraicClosure (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)}) (HahnSeries ℝ κ) :=
+    sum_mem fun m _ => single_expo_mem_algebraicClosure hprime m
+  exact ciInf_le (OrderBot.bddBelow _)
+    (⟨_, hmem⟩ : (algebraicClosure (IntermediateField.adjoin k {single (1 : ℝ) (1 : κ)})
+      (HahnSeries ℝ κ)).restrictScalars k)
 
 end CorankOne
 

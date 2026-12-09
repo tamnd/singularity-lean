@@ -4354,7 +4354,27 @@ status:
     - name: Singularity.Charts.CorankOnePoint.isTerminalPair_corankOne
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(4) (map node SG0V10170D): for the corank one point y of Example 18.3.9 and x = t, (k(x), y) is a terminal pair for L = k(x, y). Parts (1) and (3), the distance of y to the algebraic closure of k(x) and the bounds on the derivations, are not formalized; part (1) gives that y is transcendental, which is transcendental_tail.'
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(4) (map node SG0V10170D): for the corank one point y of Example 18.3.9 and x = t, (k(x), y) is a terminal pair for L = k(x, y). Part (1) is distance_algebraicClosure_tail; part (3), the bounds on the derivations, is not formalized.'
+    - name: Singularity.Charts.CorankOnePoint.exists_embed_eq_of_mem_adjoin_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(1), a step: every element of k(x) in Omega, for x = t, is the image of a rational function under the embedding of k(x) in Omega.'
+    - name: Singularity.Charts.CorankOnePoint.single_expo_mem_algebraicClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(1), a step: each term t^(q_m) of the corank one point, with q_m = 1 - 1/l_m, is algebraic over k(x), since its l_m-th power is x^(l_m - 1).'
+    - name: Singularity.Charts.CorankOnePoint.absVal_x_lt_absVal_sub_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(1) (map node SG0V10170D): every z in Omega algebraic over k(x) has |y - z| > |x|, for the corank one point y of Example 18.3.9.'
+    - name: Singularity.Charts.CorankOnePoint.not_isAlgebraic_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(1) (map node SG0V10170D): the corank one point y is not algebraic over k(x).'
+    - name: Singularity.Charts.CorankOnePoint.distance_algebraicClosure_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(1) (map node SG0V10170D): the distance from y to the algebraic closure of k(x) in Omega is |x| = e^(-1), approached by the partial sums of y.'
     - name: Singularity.Charts.ResidueTorus.isMonomialChart_chart
       kind: theorem
       status: proved
