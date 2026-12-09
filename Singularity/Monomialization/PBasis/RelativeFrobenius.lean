@@ -9,9 +9,9 @@ import Singularity.Control.PowerSeriesAdic
 import Singularity.Monomialization.PBasis.Infinite
 
 /-!
-# The relative Frobenius of a `p`-basis of any cardinality, Lemma 3.2.11 and Theorem 18.2.4
+# The relative Frobenius of a `p`-basis of any cardinality, Lemma 3.2.11, Theorem 3.5.3(a) and Theorem 18.2.4
 
-Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. The lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies, and it gives Theorem 18.2.4 for a `p`-basis that need not be finite. The pushout property `Singularity.Algebra.existsUnique_of_bijective_relativeFrobenius` gives Lemma 3.2.11, lifting along thickenings, for such a `p`-basis.
+Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, finite or not. Put `A = 𝔽_p[X_b : b ∈ B]` and make `K` an `A`-algebra by `X_b ↦ b`. Before Theorem 9.1.4, Volume 10 of the handbook says that the generators of `A` form a log `p`-basis when the relative Frobenius `Φ : F_*A ⊗_A K → K`, `a ⊗ g ↦ a g^p`, is bijective. This file shows that a `p`-basis in the sense of Definition 3.2.1 (`IsPBasisSet`) satisfies this condition. The lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` then applies, and it gives Theorem 18.2.4 for a `p`-basis that need not be finite. The pushout property `Singularity.Algebra.existsUnique_of_bijective_relativeFrobenius` gives Lemma 3.2.11, lifting along thickenings, for such a `p`-basis, and the lifting theorem gives the section of Theorem 3.5.3(a).
 
 ## Main definitions
 
@@ -28,6 +28,7 @@ Let `p` be a prime, `K` a field of characteristic `p` and `B ⊆ K` a subset, fi
 * `Singularity.IsPBasisSet.bijective_relativeFrobenius`: if `B` is a `p`-basis, then `Φ` is bijective.
 * `Singularity.IsPBasisSet.existsUnique_ringHom_mvPowerSeries`: Theorem 18.2.4 for a `p`-basis `B` of any cardinality. For power series `P_b ∈ K[[X_1, …, X_r]]` with constant term `b`, there is exactly one ring map `K → K[[X_1, …, X_r]]` that reduces to the identity modulo `(X_1, …, X_r)` and sends each `b` to `P_b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_ringHom_mvPowerSeries`.
 * `Singularity.IsPBasisSet.existsUnique_lift`: Lemma 3.2.11 for a `p`-basis `B` of any cardinality. Let `π : A → A'` be a surjective ring map of rings of characteristic `p` with `a ^ p = 0` for every `a` in its kernel. A ring map `φ₀ : K → A'` with prescribed lifts `β b` of the `φ₀ b` lifts uniquely to a ring map `φ : K → A` with `φ b = β b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_lift`.
+* `Singularity.IsPBasisSet.existsUnique_section`: Theorem 3.5.3(a), the section, for a `p`-basis `B` of any cardinality. For a complete local ring `(A, 𝔪, κ)` of characteristic `p`, a `p`-basis `B` of `κ` and lifts `β b ∈ A` of the `b ∈ B`, there is exactly one ring section `κ → A` of the residue map with `b ↦ β b`. The coefficient fields of Theorem 3.5.3(a) and (b) are in `Singularity/Algebra/CoefficientFieldLift.lean`.
 
 ## The proof
 
@@ -304,5 +305,39 @@ theorem IsPBasisSet.existsUnique_lift (hB : IsPBasisSet (⊥ : Subfield K) p B) 
     rfl
 
 end Lift
+
+section CoefficientField
+
+open IsLocalRing
+
+/-- **Theorem 3.5.3(a), the section, for a `p`-basis of any cardinality.** Let `(A, 𝔪, κ)` be a local ring of characteristic `p` that is complete and separated for the `𝔪`-adic topology. Let `B` be a `p`-basis of `κ` and let `β b ∈ A` lift `b` for each `b ∈ B`. Then there is a unique ring map `s : κ → A` with `s a + 𝔪 = a` for all `a` and `s b = β b` for all `b ∈ B`. By `IsPBasisSet.bijective_relativeFrobenius` the lifting theorem `Singularity.Algebra.existsUnique_lift_of_bijective_relativeFrobenius` applies to the identity `κ → A/𝔪`, over `A = 𝔽_p[X_b : b ∈ B]` acting on `A` by `X_b ↦ β b`. For a finite `p`-basis this is `Singularity.IsRingPBasis.existsUnique_section`. -/
+theorem IsPBasisSet.existsUnique_section {A : Type*} [CommRing A] [IsLocalRing A] [CharP A p]
+    [CharP (ResidueField A) p] [IsAdicComplete (maximalIdeal A) A] {B : Set (ResidueField A)}
+    (hB : IsPBasisSet (⊥ : Subfield (ResidueField A)) p B) (β : B → A)
+    (hβ : ∀ b : B, residue A (β b) = b) :
+    ∃! s : ResidueField A →+* A, (∀ a, residue A (s a) = a) ∧ ∀ b : B, s b = β b := by
+  let ψ : MvPolynomial B (ZMod p) →+* A := eval₂Hom (ZMod.castHom dvd_rfl A) β
+  let _ : Algebra (MvPolynomial B (ZMod p)) A := ψ.toAlgebra
+  let _ : Algebra (MvPolynomial B (ZMod p)) (ResidueField A) := pBasisAlgebra p B
+  have hψX : ∀ b : B, ψ (X b) = β b := fun b => eval₂Hom_X' _ _ b
+  -- a ring map `κ → A` is an algebra map over `𝔽_p[X_b : b ∈ B]` when it sends `b` to `β b`
+  have hA : ∀ w : ResidueField A →+* A, (∀ b : B, w b = β b) → w.comp (pBasisEval p B) = ψ :=
+    fun w hw => ringHom_ext_mvPolynomial_zmod fun b => by
+      rw [RingHom.comp_apply, pBasisEval_X, hw, hψX]
+  have hcomp : (residue A).comp ψ = pBasisEval p B := ringHom_ext_mvPolynomial_zmod fun b => by
+    rw [RingHom.comp_apply, hψX, hβ, pBasisEval_X]
+  let u : ResidueField A →ₐ[MvPolynomial B (ZMod p)] A ⧸ maximalIdeal A :=
+    { RingHom.id (ResidueField A) with commutes' := fun r => (RingHom.congr_fun hcomp r).symm }
+  obtain ⟨v, hv, hvu⟩ := Algebra.existsUnique_lift_of_bijective_relativeFrobenius
+    hB.bijective_relativeFrobenius (maximalIdeal A) u
+  refine ⟨v.toRingHom, ⟨fun a => congr($hv a), fun b => ?_⟩, fun w ⟨hw₁, hw₂⟩ => ?_⟩
+  · have h := v.commutes (X b)
+    change v (pBasisEval p B (X b)) = ψ (X b) at h
+    rwa [pBasisEval_X, hψX] at h
+  · let w' : ResidueField A →ₐ[MvPolynomial B (ZMod p)] A :=
+      { w with commutes' := fun r => congr($(hA w hw₂) r) }
+    exact congrArg AlgHom.toRingHom (hvu w' (AlgHom.ext fun a => hw₁ a))
+
+end CoefficientField
 
 end Singularity
