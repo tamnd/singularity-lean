@@ -25,9 +25,9 @@ Example 16.5.4 of Volume 10 of the handbook, the chart. Let `κ` have characteri
 
 As in `OneVariable/RootExampleState.lean`, `k` is any subfield of `κ` and `f` is any series of positive integer order in `ratSeries k κ`, transcendental over `l`. The chart is `CorankOnePoint.pointChart k U (ζ_2 - f_m^p)`, the chart `(k[z, y]_{(z, y)}; z; y; )` at the point `(U, ζ_2 - f_m^p)`, as in Example 20.1.10(1).
 
-## What is not proved
+## Related files
 
-The monomial denominators of `C` over `k[x, U]`, condition (iv) of Definition 15.2.1 with `β = U`, and the factorization `U^p - x = β' r` with `β' = U^{p + p^2 m}` and `r` a unit of `R` are not formalized.
+The monomial denominators of `C` over `k[x, U]`, condition (iv) of Definition 15.2.1 with `β = U`, and the factorization `U^p - x = β' r` with `β' = U^{p + p^2 m}` and `r` a unit of `R` are in `OneVariable/OutsideRootResolving.lean`.
 -/
 
 open NNReal HahnSeries

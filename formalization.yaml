@@ -69445,6 +69445,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the ring R = k[U, zeta_2] localized at (U, zeta_2 - f_m^p), with monomial coordinate U and non-monomial coordinate zeta_2 - f_m^p, is a monomial chart of l(U).'
+    - name: Singularity.Monomialization.newCoord_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: for g = 1 and e = p the exchange exponents are A = 1 and B = 0, so the new coordinate is x prime = U and the exchanged field is k(U).'
+    - name: Singularity.Monomialization.isUnitIn_secondCoord_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: zeta_2 = (U^p / x - 1) / U^(p^2 m) and 1 + U^(p^2 m) zeta_2 are units of R = k[U, zeta_2] localized at (U, zeta_2 - f_m^p).'
+    - name: Singularity.Monomialization.isResolvingChart_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the chart of R is a resolving chart for (l, U, Y^p - x; k[x], {x}) (Definition 15.2.1): monomial denominators over k[x, U], x an adapted monomial, psi(U) a monomial, and condition (iv) with beta = U.'
+    - name: Singularity.Monomialization.exists_isUnitIn_pow_sub_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: U^p - x = U^(p + p^2 m) r with r a unit of R and |U^(p + p^2 m)| < |x| = delta^p.'
     - name: Singularity.Monomialization.pow_eq_pow_sub_one_mul_of_prime
       kind: theorem
       status: proved

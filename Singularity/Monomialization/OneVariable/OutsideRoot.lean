@@ -30,7 +30,7 @@ The book takes `k` algebraically closed, `l = k(x)` and `f ∈ x k[[x]]` transce
 
 ## What is not proved
 
-The facts that come from earlier results are not restated for this example: `δ = |x|^{1/p}` and the minimal power approximation `(x, 1)` are Example 15.3.8, in `OneVariable/RootExample.lean`. The residual polynomial `ψ̄'(Z) = 1 - Z` and the residual count are in `OneVariable/OutsideRootCount.lean`. The state `(l', ζ - 1)` with `pot' = 0` is in `OneVariable/OutsideRootState.lean`. The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` with its monomial chart is in `OneVariable/OutsideRootChart.lean`. The monomial denominators and condition (iv) of Definition 15.2.1 are not formalized.
+The facts that come from earlier results are not restated for this example: `δ = |x|^{1/p}` and the minimal power approximation `(x, 1)` are Example 15.3.8, in `OneVariable/RootExample.lean`. The residual polynomial `ψ̄'(Z) = 1 - Z` and the residual count are in `OneVariable/OutsideRootCount.lean`. The state `(l', ζ - 1)` with `pot' = 0` is in `OneVariable/OutsideRootState.lean`. The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` with its monomial chart is in `OneVariable/OutsideRootChart.lean`. The resolving chart, with its monomial denominators, condition (iv) of Definition 15.2.1 and the factorization of `U^p - x`, is in `OneVariable/OutsideRootResolving.lean`.
 -/
 
 open NNReal

@@ -33,7 +33,7 @@ The chart `S` is `AbhyankarPoint.monomialChart k (fun _ : Fin 1 => x)`, the char
 
 ## What is not proved
 
-The state `(l', ζ - 1)` with `pot' = 0` is in `OneVariable/OutsideRootState.lean`. The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` with its monomial chart is in `OneVariable/OutsideRootChart.lean`.
+The state `(l', ζ - 1)` with `pot' = 0` is in `OneVariable/OutsideRootState.lean`. The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` with its monomial chart is in `OneVariable/OutsideRootChart.lean`, and the resolving chart in `OneVariable/OutsideRootResolving.lean`.
 -/
 
 open NNReal Polynomial
