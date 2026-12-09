@@ -30,7 +30,7 @@ The value group of `E_0` is fact 2 of Example 16.1.2 (`valueGroup_kuhlmannBase`)
 
 ## What is not proved
 
-Step 4 of Example 16.1.5 is in `OneVariable/DependentDefectGenerator.lean`. Not proved here: the dependence of step 5.
+Step 4 of Example 16.1.5 is in `OneVariable/DependentDefectGenerator.lean`, and step 5 in `OneVariable/DependentDefectDependence.lean`.
 -/
 
 open NNReal HahnSeries Polynomial

@@ -74696,6 +74696,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F(theta)/F has defect p.'
+    - name: Singularity.Monomialization.restrictSupport
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the part of a series with exponents in a subgroup G of R.'
+    - name: Singularity.Monomialization.coeff_restrictSupport
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the coefficients of the part of a series with exponents in G.'
+    - name: Singularity.Monomialization.support_restrictSupport_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the support of the part with exponents in G lies in G.'
+    - name: Singularity.Monomialization.restrictSupport_of_support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: a series with support in G is its own part in G.'
+    - name: Singularity.Monomialization.restrictSupport_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: a series with support outside G has part zero in G.'
+    - name: Singularity.Monomialization.order_le_order_restrictSupport
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the order of a series is at most the order of its nonzero part in G.'
+    - name: Singularity.Monomialization.absVal_restrictSupport_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the part of a series in G has absolute value at most that of the series.'
+    - name: Singularity.Monomialization.restrictSupport_mul_of_support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: taking the part in G commutes with multiplication by a series with support in G.'
+    - name: Singularity.Monomialization.exists_mul_pow_eq_intCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: every element of Z[1/p] has an integer multiple x p^m.'
+    - name: Singularity.Monomialization.dvd_of_natCast_div_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: i/(p-1) lies in Z[1/p] only if p - 1 divides i.'
+    - name: Singularity.Monomialization.support_subset_zInvP_of_mem_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the support of an element of H lies in Z[1/p].'
+    - name: Singularity.Monomialization.restrictSupport_kuhlmannLambda_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the part of lambda^i in Z[1/p] lies in E_0.'
+    - name: Singularity.Monomialization.restrictSupport_mem_of_mem_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the part in Z[1/p] of an element of F lies in E_0^h.'
+    - name: Singularity.Monomialization.one_lt_absVal_kuhlmannS_sub_of_mem_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the absolute value of s - f exceeds 1 for every f in F.'
+    - name: Singularity.Monomialization.one_lt_absVal_kuhlmannLambda_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: the absolute value of 1/lambda exceeds 1.'
+    - name: Singularity.Monomialization.absVal_kuhlmannLambda_inv_le_distance
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: dist(theta, F) is at least the absolute value of 1/lambda.'
+    - name: Singularity.Monomialization.one_lt_distance_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: dist(theta, F) exceeds 1.'
+    - name: Singularity.Monomialization.isDependentDefect_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 5: F(theta)/F is a dependent Artin-Schreier defect extension.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
