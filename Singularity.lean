@@ -384,6 +384,7 @@ import Singularity.Scheme.BlowupVariety
 import Singularity.Scheme.BlowupChartPresentation
 import Singularity.Scheme.BlowupSequenceComposite
 import Singularity.Scheme.SncLogRegular
+import Singularity.Scheme.SncLogRegularScheme
 import Singularity.Scheme.LogRegularNormal
 import Singularity.Scheme.BlowupStratumChart
 import Singularity.Scheme.BlowupStratumRegular
