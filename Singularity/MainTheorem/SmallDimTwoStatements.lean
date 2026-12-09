@@ -25,6 +25,7 @@ The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` t
 * `lmInDim_one`: Corollary 14.4.3 in `Ω`, `LM_1(Ω)`, from Theorem 13.4.5.
 * `exists_hasLM_of_lmInDim`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` through an isometric embedding.
 * `exists_hasLM_of_trdeg_le_one`: Corollary 14.4.3 for fields outside `Ω`, of transcendence degree at most one.
+* `lm_and_exists_hasLM_of_oneVariable_terminal`: Corollary 14.4.2 with both conclusions, `LM_m(Ω)` for `1 ≤ m ≤ n` and LM for function fields outside `Ω` of transcendence degree at most `n`, through an isometric embedding.
 * `lmInDim_le_two`: `LM_1(Ω)` and `LM_2(Ω)` together.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10(b)).
@@ -114,6 +115,22 @@ theorem exists_hasLM_of_trdeg_le_one [IsAlgClosed (HahnSeries ℝ κ)]
   exists_hasLM_of_lmInDim hE (n := 1) (fun m hm1 hm2 => by
     obtain rfl : m = 1 := by omega
     exact lmInDim_one hS) hK (by exact_mod_cast hn) v hv
+
+/-- **Corollary 14.4.2**, the induction with Chapter 13. Let `k` be perfect and `Ω` algebraically closed, and assume Theorem 13.4.3 (the named input `hS`) and Proposition 14.1.1(b) (the named input `hE`). Fix `n`. If `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n` (`lm_of_oneVariable_terminal`), and every function field `K/k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10(b), `exists_hasLM_of_lmInDim`). -/
+theorem lm_and_exists_hasLM_of_oneVariable_terminal [IsAlgClosed (HahnSeries ℝ κ)]
+    (hE : HasIsometricEmbeddings k κ) (hS : GeneralizedStability k κ) {n : ℕ}
+    (hOV : ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariableProperty k κ d)
+    (hT : ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L →
+      Algebra.trdeg k L ≤ n → 0 < corank L →
+        ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T) :
+    (∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) ∧
+      ∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K →
+        Algebra.trdeg k K ≤ n → ∀ v : Valuation K ℝ≥0,
+          (∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) →
+          ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧
+            Charts.HasLM σ.fieldRange := by
+  have hLM := lm_of_oneVariable_terminal hS hOV hT
+  exact ⟨hLM, fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
 
 /-- `LM_1(Ω)` and `LM_2(Ω)` over a perfect field, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4 (`lmInDim_two`). -/
 theorem lmInDim_le_two [IsAlgClosed (HahnSeries ℝ κ)] (hL : LipmanSurfaceResolution.{u})
