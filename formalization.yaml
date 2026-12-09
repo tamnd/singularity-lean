@@ -16229,7 +16229,7 @@ status:
     - name: Singularity.Algebra.adjoin_le_span_pMonomial_of_pow_mem
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.2.4 of the handbook: if the p-th powers of a finite set S lie in a subring R, then R[S] is spanned over R by the p-monomials of S.'
+      note: 'Milestone M7, issue #1437. Used for Volume 10, Proposition 23.2.4 and Theorem 3.2.3(c) of the handbook: for p > 0, not necessarily prime, if the p-th powers of a finite set S lie in a subring R, then R[S] is spanned over R by the p-monomials of S.'
     - name: Singularity.RankTwoExample.v_pos_iff_constantCoeff_eq_zero
       archive: true
       kind: theorem
@@ -64297,6 +64297,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(b) of the handbook with Definition 3.2.1: pdeg K is the cardinality of any absolute p-basis of K, read in ENat, and it is infinite exactly when the p-basis is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_adjoin_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Theorem 3.2.3(c) of the handbook: if each element of a subring S lies in T[s], then S[s] lies in T[s]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_finset_of_mem_algebraAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Theorem 3.2.3(c) of the handbook: an element of R[s] lies in R[T] for a finite subset T of s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pow_mem_adjoin_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Theorem 3.2.3(c) of the handbook: if x lies in K^(p^e)[s], then x^p lies in K^(p^(e+1))[s]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.adjoin_iterateFrobenius_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: for a p-basis B of any cardinality and each e, K = K^(p^e)[B], so K = K^(p^e)(B). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependent.linearIndependent_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: for a finite p-independent set T and each e, the monomials with exponents below p^e in T are linearly independent over K^(p^e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.span_pMonomial_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: the monomials with exponents below p^e in a finite set T span K^(p^e)[T] over K^(p^e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.exists_mem_span_pMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: for a p-basis B of any cardinality and each e, every element of K is a K^(p^e)-linear combination of the monomials with exponents below p^e in a finite subset of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.iterateFrobeniusBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: for a finite p-basis B and each e, the basis of K over K^(p^e) formed by the monomials with exponents below p^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.coe_iterateFrobeniusBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: the basis IsPBasis.iterateFrobeniusBasis consists of the monomials with exponents below p^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasis.finrank_iterateFrobenius_range_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.3(c) of the handbook: [K : K^(p^e)] = p ^ (e |B|) for a finite p-basis B. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pBasisEval
       kind: definition
       status: proved
