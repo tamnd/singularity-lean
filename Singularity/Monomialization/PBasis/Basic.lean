@@ -40,10 +40,11 @@ Definition 3.3.1: an absolute derivation of `A` into `M` is an additive derivati
 * `Singularity.IsFFinite A p`: the Frobenius of `A` is a finite ring map (Definition 3.4.1). For a field it is `Singularity.IsFFiniteField` (`isFFiniteField_iff_isFFinite`).
 * `Singularity.IsFFinite.quotient`: a quotient of an F-finite ring is F-finite (Proposition 3.4.2(a)).
 * `Singularity.IsFFinite.of_finite`: an algebra that is finite as a module over an F-finite ring is F-finite (Proposition 3.4.2(d)).
+* `Singularity.IsFFinite.of_finiteType`: a finitely generated algebra over an F-finite ring is F-finite, and `Singularity.IsFFinite.polynomial`: so is `A[x]` (Proposition 3.4.2(c)). The Frobenius of any ring is integral, since `x` is a root of `T^p - x^p`, so it is finite once it is of finite type.
 
 ## What is not here
 
-All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Parts (b), (c) and (e) of Proposition 3.4.2 are not proved here.
+All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Part (b) of Proposition 3.4.2 is `Singularity.IsFFinite.localization` in `Singularity/AllFields/RegularMap.lean`, and part (e) is not proved here.
 -/
 
 open Module Singularity.Algebra
@@ -202,6 +203,27 @@ theorem IsFFinite.of_finite {B : Type*} [CommRing B] [Algebra A B] [Module.Finit
   refine RingHom.Finite.of_comp_finite (f := algebraMap A B) ?_
   rw [hcomm]
   exact (RingHom.finite_algebraMap.mpr inferInstance).comp h
+
+/-- The Frobenius of any ring of exponential characteristic `p` is integral: `x` is a root of the
+monic polynomial `T^p - x`, read through the Frobenius. -/
+theorem isIntegral_frobenius : (frobenius A p).IsIntegral := fun x =>
+  ⟨Polynomial.X ^ p - Polynomial.C x, Polynomial.monic_X_pow_sub_C x (expChar_ne_zero A p),
+    by simp [frobenius_def]⟩
+
+/-- A finitely generated algebra over an F-finite ring is F-finite (Proposition 3.4.2(c)). The
+Frobenius of `B` is of finite type because its composite with `A → B` is, and it is integral. -/
+theorem IsFFinite.of_finiteType {B : Type*} [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
+    [ExpChar B p] (h : IsFFinite A p) : IsFFinite B p := by
+  have hcomm : (frobenius B p).comp (algebraMap A B) = (algebraMap A B).comp (frobenius A p) :=
+    RingHom.ext fun x => ((algebraMap A B).map_frobenius p x).symm
+  have hft : ((frobenius B p).comp (algebraMap A B)).FiniteType := by
+    rw [hcomm]
+    exact (RingHom.finiteType_algebraMap.mpr inferInstance).comp h.finiteType
+  exact (isIntegral_frobenius (A := B) (p := p)).to_finite hft.of_comp_finiteType
+
+/-- The polynomial ring over an F-finite ring is F-finite (Proposition 3.4.2(c)). -/
+theorem IsFFinite.polynomial (h : IsFFinite A p) : IsFFinite (Polynomial A) p :=
+  h.of_finiteType
 
 end FFinite
 

@@ -63765,6 +63765,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(d) of the handbook: a finite algebra over an F-finite ring is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIntegral_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(c) of the handbook, a step: the Frobenius of any ring of exponential characteristic p is integral, since x is a root of T^p - x^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.of_finiteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(c) of the handbook: a finitely generated algebra over an F-finite ring is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(c) of the handbook: the polynomial ring A[x] over an F-finite ring A is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isPIndependent_image_iff
       kind: theorem
       status: proved
