@@ -67877,7 +67877,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the generator dualGen at the index of l in U is the dual vector of b_l. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Toric.dualVec_dotProduct_sum
+    - name: Singularity.Toric.dualVec_dotProduct_sum_eq_one
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): <e_i, sum of b_l over l in U> = 1 for i in U. The axioms are propext, Classical.choice and Quot.sound.'
