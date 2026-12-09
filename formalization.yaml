@@ -2043,6 +2043,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9(5): for k F-finite, the translation along the Hahn series point y is an approximate additive flow of radius the absolute value of x, polynomial on the p-basis B_k together with x and y.'
+    - name: Singularity.RatFuncTranslation.derivY
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. The derivation d/dY of F(Y) over F, the coefficient theta_1 of the translation g(Y) to g(Y + t).'
+    - name: Singularity.RatFuncTranslation.derivY_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The derivation d/dY kills F.'
+    - name: Singularity.RatFuncTranslation.derivY_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The derivation d/dY sends Y to 1.'
+    - name: Singularity.RatFuncTranslation.translation_leadingIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. The leading index of the translation g(Y) to g(Y + t) is 1.'
+    - name: Singularity.ArcPoint.arcPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: the series s, the sum of the x^(j!) for j at least 1.'
+    - name: Singularity.ArcPoint.eval₂_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: s is transcendental over k(x), by the degree argument of Section 8.3.'
+    - name: Singularity.ArcPoint.arcValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: the valuation of k(x, y) given by the order of g(x, s).'
+    - name: Singularity.ArcPoint.arcValuation_arcDiff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: the absolute value of y - s_N is e^(-(N+1)!).'
+    - name: Singularity.ArcPoint.derivY_arcDiff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: d/dy sends y - s_N to 1.'
+    - name: Singularity.ArcPoint.not_isThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: d/dy is unbounded, so the valuation is not thick over k(x).'
+    - name: Singularity.ArcPoint.not_isAbsolutelyThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: the valuation is not thick.'
     - name: Singularity.CorankOne.map_mem_of_ratFunc
       kind: theorem
       status: proved
