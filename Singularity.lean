@@ -1388,3 +1388,4 @@ import Singularity.Valuation.T0Open
 import Singularity.Valuation.T0OpenInDim
 import Singularity.General
 import Singularity.Patching
+import Singularity.Scheme.FiniteNormalizationFFinite

@@ -84497,3 +84497,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: every point of F_a other than w_a lies on exactly one branch B_q.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 over an F-finite ring, without FiniteNormalizationOverQuasiExcellent: an F-finite Noetherian ring of characteristic p has universally finite normalizations, by the theorem of Kunz (Appendix A.1.7).'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.spec_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. The spectrum of an F-finite Noetherian ring has universally finite normalizations locally.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. A scheme locally of finite type over the spectrum of an F-finite Noetherian ring has universally finite normalizations locally, with no cited input.'
+    - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a Noetherian scheme locally of finite type over an F-finite Noetherian ring whose local rings are integrally closed domains. No cited input: Theorem 6.2.4 is proved in this case.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10 of the handbook for a normal Noetherian scheme locally of finite type over an F-finite Noetherian ring. No cited input: Theorem 6.2.4 is proved in this case.'
