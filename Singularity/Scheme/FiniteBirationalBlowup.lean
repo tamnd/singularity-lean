@@ -42,8 +42,10 @@ contains a nonzerodivisor of `R`, and for each nonzerodivisor `g ∈ 𝔠` the n
 `Spec R' ⟶ Spec R` is the blowup along `g R'`, with `V(g R') ⊇ V(𝔠)`. We write `g ∈ 𝔠` as
 `g b ∈ R` for all `b ∈ R'`. The nonzerodivisor is a common denominator of finitely many
 generators of `R'`, and part 1 applies to `A = R'`. We do not need `R` reduced. The last claim of
-part 2, that `V(𝔠)` is the non-normal locus, is proved for a domain `R`: `R_𝔭` is integrally closed
-if and only if `𝔭 ⊉ 𝔠`.
+part 2, that `V(𝔠)` is the non-normal locus, is proved for a reduced Noetherian ring `R` as in the
+book: `R_𝔭` is an integrally closed domain if and only if `𝔭 ⊉ 𝔠`. The proof uses the idempotent
+`a / (a + b)` of `Q(R)` attached to a minimal prime, and the map from `Q(R)` to the fraction field
+of `R_𝔭` when `R_𝔭` is a domain. For a domain `R` the shorter proof is kept.
 
 ## Main results
 
@@ -61,8 +63,15 @@ if and only if `𝔭 ⊉ 𝔠`.
   `R`-module has a nonzerodivisor of `R` in its conductor.
 * `Singularity.isInteger_smul_of_mem_comap_span`: the ideal `g A` lies in the conductor.
 * `Singularity.isBlowup_spec_integralClosure`: Proposition 6.2.11(2).
+* `Singularity.exists_notMem_isInteger_smul_integralClosure`: if each element of `R'` has a
+  multiplier into `R` outside `𝔭`, one multiplier works for all of `R'`.
 * `Singularity.isIntegrallyClosed_localization_iff`: Proposition 6.2.11(2), `V(𝔠)` is the
   non-normal locus, for a domain.
+* `Singularity.fractionRingToAtPrime`: the map `Q(R) → Frac(R_𝔭)` when `R_𝔭` is a domain.
+* `Singularity.exists_notMem_smul_eq_zero_of_fractionRingToAtPrime`: its kernel is killed by
+  elements outside `𝔭`.
+* `Singularity.isDomain_and_isIntegrallyClosed_localization_iff`: Proposition 6.2.11(2), `V(𝔠)`
+  is the non-normal locus, for a reduced Noetherian ring, as in the book.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -317,53 +326,61 @@ theorem isBlowup_spec_integralClosure [IsNoetherianRing R] {K : Type u} [CommRin
   ⟨exists_mem_nonZeroDivisors_isInteger_smul R _, fun _ hg hgA =>
     isBlowup_spec_subalgebra _ hg hgA⟩
 
+/-- Let `K` be an `R`-algebra whose integral closure `R'` over `R` is a finite `R`-module and `𝔭` a
+prime of `R`. If each `b ∈ R'` has `t b ∈ R` for some `t ∉ 𝔭`, then a single `s ∉ 𝔭` has
+`s R' ⊆ R`, so `𝔭` does not contain the conductor: take the product of the elements `t` for
+finitely many generators of `R'`. -/
+theorem exists_notMem_isInteger_smul_integralClosure {K : Type u} [CommRing K] [Algebra R K]
+    [Module.Finite R (integralClosure R K)] (p : Ideal R) [p.IsPrime]
+    (h : ∀ b ∈ integralClosure R K, ∃ t ∉ p, IsLocalization.IsInteger R (t • b)) :
+    ∃ s ∉ p, ∀ b ∈ integralClosure R K, IsLocalization.IsInteger R (s • b) := by
+  classical
+  obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := R) (M := integralClosure R K)
+  choose t ht hti using fun b : integralClosure R K => h b b.2
+  have key : ∀ x : integralClosure R K, x ∈ Submodule.span R (T : Set (integralClosure R K)) →
+      IsLocalization.IsInteger R ((∏ b ∈ T, t b) • (x : K)) := fun x hx => by
+    induction hx using Submodule.span_induction with
+    | mem x hx =>
+      obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem t hx
+      rw [hc, mul_comm, mul_smul]
+      exact IsLocalization.isInteger_smul (hti x)
+    | zero =>
+      rw [ZeroMemClass.coe_zero, smul_zero]
+      exact IsLocalization.isInteger_zero
+    | add x y _ _ hx hy =>
+      rw [AddMemClass.coe_add, smul_add]
+      exact IsLocalization.isInteger_add hx hy
+    | smul r x _ hx =>
+      rw [SetLike.val_smul, smul_comm]
+      exact IsLocalization.isInteger_smul hx
+  refine ⟨∏ b ∈ T, t b, ?_, fun b hb => key ⟨b, hb⟩ (hT ▸ Submodule.mem_top)⟩
+  show _ ∈ p.primeCompl
+  exact Submonoid.prod_mem _ fun b _ => ht b
+
 /-- Proposition 6.2.11(2) of Volume 10, the non-normal locus. Let `R` be a domain whose
 normalization `R'`, the integral closure of `R` in its fraction field, is a finite `R`-module, and
 let `𝔭` be a prime of `R`. Then `R_𝔭` is integrally closed if and only if `𝔭` does not contain the
 conductor `𝔠`, that is, some `s ∉ 𝔭` has `s R' ⊆ R`. So `V(𝔠)` is the non-normal locus of
 `Spec R`. If `s ∉ 𝔭` lies in `𝔠` and `x` is integral over `R_𝔭`, then `m x ∈ R'` for some `m ∉ 𝔭`,
-so `x = (s m x) / (s m) ∈ R_𝔭`. Conversely, if `R_𝔭` is integrally closed, each of finitely many
-generators `b` of `R'` lies in `R_𝔭`, so `t b ∈ R` for some `t ∉ 𝔭`, and the product of these `t`
-lies in `𝔠`. -/
+so `x = (s m x) / (s m) ∈ R_𝔭`. Conversely, if `R_𝔭` is integrally closed, each element `b` of
+`R'` lies in `R_𝔭`, so `t b ∈ R` for some `t ∉ 𝔭`
+(`Singularity.exists_notMem_isInteger_smul_integralClosure`). -/
 theorem isIntegrallyClosed_localization_iff [IsDomain R]
     [Module.Finite R (integralClosure R (FractionRing R))] (p : Ideal R) [p.IsPrime] :
     IsIntegrallyClosed (Localization.AtPrime p) ↔ ∃ s ∉ p,
       ∀ b ∈ integralClosure R (FractionRing R), IsLocalization.IsInteger R (s • b) := by
-  classical
   set K := FractionRing R
   set Rp := Localization.AtPrime p
   constructor
   · intro hRp
-    obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := R) (M := integralClosure R K)
-    have h1 : ∀ b : integralClosure R K, ∃ t ∉ p, IsLocalization.IsInteger R (t • (b : K)) :=
-      fun b => by
-        have hb : IsIntegral Rp (b : K) := (b.2 : IsIntegral R (b : K)).tower_top
-        obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff K).1 hRp hb
-        obtain ⟨⟨r, t⟩, hrt⟩ := IsLocalization.mk'_surjective p.primeCompl y
-        replace hrt : IsLocalization.mk' Rp r t = y := hrt
-        refine ⟨t, t.2, r, ?_⟩
-        rw [Algebra.smul_def, ← hy, ← hrt, IsScalarTower.algebraMap_apply R Rp K,
-          IsScalarTower.algebraMap_apply R Rp K (t : R), ← map_mul, IsLocalization.mk'_spec']
-    choose t ht hti using h1
-    have key : ∀ x : integralClosure R K, x ∈ Submodule.span R (T : Set (integralClosure R K)) →
-        IsLocalization.IsInteger R ((∏ b ∈ T, t b) • (x : K)) := fun x hx => by
-      induction hx using Submodule.span_induction with
-      | mem x hx =>
-        obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem t hx
-        rw [hc, mul_comm, mul_smul]
-        exact IsLocalization.isInteger_smul (hti x)
-      | zero =>
-        rw [ZeroMemClass.coe_zero, smul_zero]
-        exact IsLocalization.isInteger_zero
-      | add x y _ _ hx hy =>
-        rw [AddMemClass.coe_add, smul_add]
-        exact IsLocalization.isInteger_add hx hy
-      | smul r x _ hx =>
-        rw [SetLike.val_smul, smul_comm]
-        exact IsLocalization.isInteger_smul hx
-    refine ⟨∏ b ∈ T, t b, ?_, fun b hb => key ⟨b, hb⟩ (hT ▸ Submodule.mem_top)⟩
-    show _ ∈ p.primeCompl
-    exact Submonoid.prod_mem _ fun b _ => ht b
+    refine exists_notMem_isInteger_smul_integralClosure p fun b hb => ?_
+    have hb' : IsIntegral Rp b := (hb : IsIntegral R b).tower_top
+    obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff K).1 hRp hb'
+    obtain ⟨⟨r, t⟩, hrt⟩ := IsLocalization.mk'_surjective p.primeCompl y
+    replace hrt : IsLocalization.mk' Rp r t = y := hrt
+    refine ⟨t, t.2, r, ?_⟩
+    rw [Algebra.smul_def, ← hy, ← hrt, IsScalarTower.algebraMap_apply R Rp K,
+      IsScalarTower.algebraMap_apply R Rp K (t : R), ← map_mul, IsLocalization.mk'_spec']
   · rintro ⟨s, hs, hsc⟩
     refine (isIntegrallyClosed_iff K).2 fun {x} hx => ?_
     obtain ⟨⟨m, hm⟩, hmx⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl x hx
@@ -376,5 +393,250 @@ theorem isIntegrallyClosed_localization_iff [IsDomain R]
     rw [IsScalarTower.algebraMap_apply R Rp K (u : R), ← map_mul, IsLocalization.mk'_spec',
       ← IsScalarTower.algebraMap_apply, hr, smul_smul, Algebra.smul_def]
     exact congrArg (· * x) (IsScalarTower.algebraMap_apply R Rp K (u : R))
+
+variable (R) in
+/-- Let `𝔭` be a prime of `R` with `R_𝔭` a domain. The `R`-algebra map from the total ring of
+fractions `Q(R)` to the fraction field of `R_𝔭`. It exists since a nonzerodivisor `d` of `R` stays
+nonzero in `R_𝔭`: `c d = 0` with `c ∉ 𝔭` would force `c = 0`. -/
+noncomputable def fractionRingToAtPrime (p : Ideal R) [p.IsPrime]
+    [IsDomain (Localization.AtPrime p)] :
+    FractionRing R →ₐ[R] FractionRing (Localization.AtPrime p) :=
+  IsLocalization.liftAlgHom (M := nonZeroDivisors R) (f := Algebra.ofId R _) fun d => by
+    refine isUnit_iff_ne_zero.2 ?_
+    rw [Algebra.ofId_apply, IsScalarTower.algebraMap_apply R (Localization.AtPrime p)]
+    refine IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
+      (mem_nonZeroDivisors_of_ne_zero fun h0 => ?_)
+    obtain ⟨c, hc⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl _ _).1 h0
+    exact c.2 (mem_nonZeroDivisors_iff_right.1 d.2 c hc ▸ p.zero_mem)
+
+/-- An element of `Q(R)` that maps to zero in the fraction field of the domain `R_𝔭` is killed by
+some element outside `𝔭`. -/
+theorem exists_notMem_smul_eq_zero_of_fractionRingToAtPrime (p : Ideal R) [p.IsPrime]
+    [IsDomain (Localization.AtPrime p)] {k : FractionRing R}
+    (hk : fractionRingToAtPrime R p k = 0) : ∃ v ∉ p, v • k = 0 := by
+  obtain ⟨⟨α, d⟩, hαd⟩ := IsLocalization.mk'_surjective (nonZeroDivisors R) k
+  replace hαd : IsLocalization.mk' (FractionRing R) α d = k := hαd
+  have h1 := congrArg (fractionRingToAtPrime R p) (IsLocalization.mk'_spec (FractionRing R) α d)
+  rw [map_mul, AlgHom.commutes, AlgHom.commutes, hαd, hk, zero_mul,
+    IsScalarTower.algebraMap_apply R (Localization.AtPrime p) (FractionRing _)] at h1
+  obtain ⟨v, hv⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl _ α).1
+    (IsFractionRing.injective (Localization.AtPrime p) _ (h1.symm.trans (map_zero _).symm))
+  refine ⟨v, v.2, ?_⟩
+  rw [← hαd, Algebra.smul_def, IsLocalization.mul_mk'_eq_mk'_of_mul, hv, IsLocalization.mk'_zero]
+
+/-- **Proposition 6.2.11(2) of Volume 10, the non-normal locus.** Let `R` be a reduced Noetherian
+ring whose normalization `R'`, the integral closure of `R` in its total ring of fractions `Q(R)`,
+is a finite `R`-module, and let `𝔭` be a prime of `R`. Then `R_𝔭` is an integrally closed domain
+if and only if `𝔭` does not contain the conductor `𝔠`, that is, some `s ∉ 𝔭` has `s R' ⊆ R`. So
+`V(𝔠)` is the non-normal locus of `Spec R`.
+
+Let `𝔮 ⊆ 𝔭` be a minimal prime of `R`, `b ∈ 𝔮` outside the other minimal primes and `a` in the
+other minimal primes but not in `𝔮`. Then `a b = 0` and `a + b` is a nonzerodivisor, since `R` is
+reduced. Suppose `s ∉ 𝔭` lies in `𝔠`. The idempotent `e = a / (a + b)` of `Q(R)` is integral over
+`R`, so `r = s e` lies in `R`, and `r / s` is an idempotent of the local ring `R_𝔭`, so it is `0`
+or `1`. It is not `0`, since `a ∉ 𝔮`; so `c s b = 0` for some `c ∉ 𝔭`, and `w = c s ∉ 𝔭` lies in
+every minimal prime other than `𝔮`. Then `w` kills `𝔮`, so `𝔮 R_𝔭 = 0` and `R_𝔭` is a domain.
+Every element of the fraction field of `R_𝔭` is the image of an element of `Q(R)`, a fraction
+with denominator `d w + b` for some `d ∉ 𝔮`, and the argument of the domain case
+(`Singularity.isIntegrallyClosed_localization_iff`) applies. Conversely, if `R_𝔭` is an
+integrally closed domain, each `b ∈ R'` maps into `R_𝔭`, so `t b ∈ R` for some `t ∉ 𝔭`
+(`Singularity.exists_notMem_isInteger_smul_integralClosure`). -/
+theorem isDomain_and_isIntegrallyClosed_localization_iff [IsReduced R] [IsNoetherianRing R]
+    [Module.Finite R (integralClosure R (FractionRing R))] (p : Ideal R) [p.IsPrime] :
+    (IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)) ↔
+      ∃ s ∉ p, ∀ b ∈ integralClosure R (FractionRing R), IsLocalization.IsInteger R (s • b) := by
+  classical
+  set K := FractionRing R
+  set Rp := Localization.AtPrime p
+  constructor
+  · rintro ⟨_, hRp⟩
+    set L := FractionRing Rp
+    refine exists_notMem_isInteger_smul_integralClosure p fun b hb => ?_
+    have hint : IsIntegral Rp (fractionRingToAtPrime R p b) :=
+      ((hb : IsIntegral R b).map (fractionRingToAtPrime R p)).tower_top
+    obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff L).1 hRp hint
+    obtain ⟨⟨r, t⟩, hrt⟩ := IsLocalization.mk'_surjective p.primeCompl y
+    replace hrt : IsLocalization.mk' Rp r t = y := hrt
+    obtain ⟨v, hv, hvk⟩ := exists_notMem_smul_eq_zero_of_fractionRingToAtPrime p
+      (k := (t : R) • b - algebraMap R K r) (by
+        rw [map_sub, map_smul, AlgHom.commutes, ← hy, ← hrt, Algebra.smul_def,
+          IsScalarTower.algebraMap_apply R Rp L, IsScalarTower.algebraMap_apply R Rp L r,
+          ← map_mul, IsLocalization.mk'_spec', sub_self])
+    refine ⟨v * t, p.primeCompl.mul_mem hv t.2, v * r, ?_⟩
+    rw [smul_sub, sub_eq_zero, smul_smul] at hvk
+    rw [hvk, map_mul, Algebra.smul_def]
+  rintro ⟨s, hs, hsc⟩
+  have : Nontrivial R := nontrivial_of_ne s 0 fun h => hs (h ▸ p.zero_mem)
+  obtain ⟨q, hq, hqp⟩ := Ideal.exists_minimalPrimes_le (bot_le : (⊥ : Ideal R) ≤ p)
+  have hqprime : q.IsPrime := Ideal.IsMinimalPrime.isPrime hq
+  set S := (minimalPrimes.finite_of_isNoetherianRing R).toFinset.erase q
+  have hS : ∀ q' ∈ S, q' ∈ minimalPrimes R ∧ q' ≠ q := fun q' h => by
+    rw [Finset.mem_erase, Set.Finite.mem_toFinset] at h
+    exact ⟨h.2, h.1⟩
+  have hzero : ∀ x : R, x ∈ q → (∀ q' ∈ S, x ∈ q') → x = 0 := fun x hxq hxS => by
+    have hx : x ∈ (⊥ : Ideal R).radical := by
+      rw [← Ideal.sInf_minimalPrimes]
+      refine Submodule.mem_sInf.2 fun q' h' => ?_
+      by_cases e : q' = q
+      · exact e ▸ hxq
+      · exact hxS q' (Finset.mem_erase.2 ⟨e, (Set.Finite.mem_toFinset _).2 h'⟩)
+    obtain ⟨n, hn⟩ := Ideal.mem_radical_iff.1 hx
+    exact IsReduced.eq_zero x ⟨n, Ideal.mem_bot.1 hn⟩
+  have hnzd : ∀ x : R, x ∉ q → (∀ q' ∈ S, x ∉ q') → x ∈ nonZeroDivisors R := fun x hxq hxS =>
+    mem_nonZeroDivisors_iff_right.2 fun y hy => hzero y
+      ((hqprime.mem_or_mem (show y * x ∈ q by rw [hy]; exact q.zero_mem)).resolve_right hxq)
+        fun q' h' => ((IsMinimalPrime.isPrime (hS q' h').1).mem_or_mem
+          (show y * x ∈ q' by rw [hy]; exact q'.zero_mem)).resolve_right (hxS q' h')
+  have hmin : ∀ {q' : Ideal R}, q' ∈ minimalPrimes R →
+      Minimal (fun I : Ideal R => I.IsPrime ∧ ⊥ ≤ I) q' := fun h => h
+  obtain ⟨b, hbq, hbS⟩ : ∃ b ∈ q, ∀ q' ∈ S, b ∉ q' := by
+    by_contra! h
+    obtain ⟨q', hq'S, hle⟩ := (Ideal.subset_union_prime q q (f := id)
+      fun i hi _ _ => IsMinimalPrime.isPrime (hS i hi).1).1 fun x hx => by
+        obtain ⟨q', h1, h2⟩ := h x hx
+        exact Set.mem_biUnion (Finset.mem_coe.2 h1) h2
+    exact (hS q' hq'S).2 (Minimal.eq_of_ge (hmin (hS q' hq'S).1) ⟨hqprime, bot_le⟩ hle)
+  obtain ⟨a, haS, haq⟩ : ∃ a, (∀ q' ∈ S, a ∈ q') ∧ a ∉ q := by
+    have : ¬ S.inf id ≤ q := fun hle => by
+      obtain ⟨q', hq'S, hle'⟩ := (Ideal.IsPrime.inf_le' hqprime).1 hle
+      exact (hS q' hq'S).2
+        (Minimal.eq_of_le (hmin hq) ⟨IsMinimalPrime.isPrime (hS q' hq'S).1, bot_le⟩ hle')
+    obtain ⟨a, ha, haq⟩ := IsConcreteLE.not_le_iff_exists.1 this
+    exact ⟨a, fun q' h => Finset.inf_le (f := id) h ha, haq⟩
+  have hab : a * b = 0 := hzero _ (q.mul_mem_left a hbq) fun q' h => q'.mul_mem_right b (haS q' h)
+  have hD : a + b ∈ nonZeroDivisors R := hnzd _ (fun h => haq ((q.add_mem_iff_left hbq).1 h))
+    fun q' h h' => hbS q' h ((q'.add_mem_iff_right (haS q' h)).1 h')
+  -- the idempotent `e = a / (a + b)` of `Q(R)`
+  set e : K := IsLocalization.mk' K a ⟨a + b, hD⟩
+  have he : e * (algebraMap R K a + algebraMap R K b) = algebraMap R K a := by
+    rw [← map_add]
+    exact IsLocalization.mk'_spec K a ⟨a + b, hD⟩
+  have hu : IsUnit (algebraMap R K a + algebraMap R K b) := by
+    rw [← map_add]
+    exact IsLocalization.map_units K (⟨a + b, hD⟩ : nonZeroDivisors R)
+  have hab' : algebraMap R K a * algebraMap R K b = 0 := by rw [← map_mul, hab, map_zero]
+  have hee : e * e = e := hu.mul_left_inj.1 (hu.mul_left_inj.1 (by
+    linear_combination (e * (algebraMap R K a + algebraMap R K b) - algebraMap R K b) * he - hab'))
+  have heint : IsIntegral R e := ⟨Polynomial.X ^ 2 - Polynomial.X,
+    (Polynomial.monic_X_pow 2).sub_of_left (by
+      rw [Polynomial.degree_X, Polynomial.degree_X_pow]; norm_num), by
+    rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_X, sq, hee, sub_self]⟩
+  obtain ⟨r, hr⟩ := hsc e heint
+  replace hr : algebraMap R K r = algebraMap R K s * e := by rw [hr, Algebra.smul_def]
+  have hrr : r * r = s * r := IsFractionRing.injective R K (by
+    rw [map_mul, map_mul]
+    linear_combination (algebraMap R K r + algebraMap R K s * e) * hr +
+      algebraMap R K s ^ 2 * hee - algebraMap R K s * hr)
+  -- `r / s` is an idempotent of the local ring `R_𝔭`
+  set z := IsLocalization.mk' Rp r (⟨s, hs⟩ : p.primeCompl) with hzdef
+  have hz : z * z = z := by
+    rw [hzdef, ← IsLocalization.mk'_mul, hrr, IsLocalization.mk'_mul]
+    exact (congrArg (· * _) (IsLocalization.mk'_self' (x := (⟨s, hs⟩ : p.primeCompl)) Rp)).trans
+      (one_mul _)
+  obtain ⟨w, hwp, hwS⟩ : ∃ w ∉ p, ∀ q' ∈ S, w ∈ q' := by
+    rcases IsLocalRing.isUnit_or_isUnit_one_sub_self z with h | h
+    · have h1 : z = 1 := (sub_eq_zero.1 (h.mul_right_eq_zero.1
+        (by rw [mul_sub, mul_one, hz, sub_self]))).symm
+      have h2 : algebraMap R Rp r = algebraMap R Rp s := by
+        rw [← IsLocalization.mk'_spec Rp r (⟨s, hs⟩ : p.primeCompl)]
+        change z * _ = _
+        rw [h1, one_mul]
+      obtain ⟨c, hc⟩ := (IsLocalization.eq_iff_exists p.primeCompl Rp).1 h2
+      have hc' := congrArg (algebraMap R K) hc
+      rw [map_mul, map_mul] at hc'
+      have hcsb : (c : R) * s * b = 0 := IsFractionRing.injective R K (by
+        rw [map_mul, map_mul, map_zero]
+        linear_combination -(algebraMap R K a + algebraMap R K b) * hc' +
+          (algebraMap R K a + algebraMap R K b) * algebraMap R K c * hr +
+          algebraMap R K c * algebraMap R K s * he)
+      refine ⟨c * s, p.primeCompl.mul_mem c.2 hs, fun q' h => ?_⟩
+      exact ((IsMinimalPrime.isPrime (hS q' h).1).mem_or_mem
+        (show (c : R) * s * b ∈ q' by rw [hcsb]; exact q'.zero_mem)).resolve_right (hbS q' h)
+    · have h0 : z = 0 := h.mul_right_eq_zero.1 (by rw [sub_mul, one_mul, hz, sub_self])
+      obtain ⟨c, hc⟩ := (IsLocalization.mk'_eq_zero_iff r _).1 h0
+      have hc' := congrArg (algebraMap R K) hc
+      rw [map_mul, map_zero] at hc'
+      have hcsa : (c : R) * s * a = 0 := IsFractionRing.injective R K (by
+        rw [map_mul, map_mul, map_zero]
+        linear_combination (algebraMap R K a + algebraMap R K b) * hc' -
+          (algebraMap R K a + algebraMap R K b) * algebraMap R K c * hr -
+          algebraMap R K c * algebraMap R K s * he)
+      have hmem : (c : R) * s * a ∈ q := by rw [hcsa]; exact q.zero_mem
+      rcases hqprime.mem_or_mem hmem with h3 | h3
+      · rcases hqprime.mem_or_mem h3 with h4 | h4
+        exacts [absurd (hqp h4) c.2, absurd (hqp h4) hs]
+      · exact absurd h3 haq
+  -- `w` kills `𝔮`, so `R_𝔭` is a domain
+  have hq0 : ∀ x ∈ q, algebraMap R Rp x = 0 := fun x hx =>
+    (IsLocalization.map_eq_zero_iff p.primeCompl Rp x).2
+      ⟨⟨w, hwp⟩, hzero _ (q.mul_mem_left w hx) fun q' h => q'.mul_mem_right x (hwS q' h)⟩
+  have hdom : IsDomain Rp := by
+    have hprime := IsLocalization.isPrime_of_isPrime_disjoint p.primeCompl Rp q hqprime
+      (Set.disjoint_left.2 fun x hx hxq => hx (hqp hxq))
+    rw [(Ideal.map_eq_bot_iff_le_ker _).2 fun x hx => RingHom.mem_ker.2 (hq0 x hx)] at hprime
+    exact @IsDomain.of_bot_isPrime Rp _ hprime
+  set L := FractionRing Rp
+  set ψ := fractionRingToAtPrime R p
+  refine ⟨hdom, (isIntegrallyClosed_iff L).2 fun {x} hx => ?_⟩
+  -- `x` is the image of an element `k` of `Q(R)`
+  obtain ⟨⟨y, ⟨z', hz'⟩⟩, hyz⟩ := IsLocalization.mk'_surjective (nonZeroDivisors Rp) x
+  replace hyz : IsLocalization.mk' L y ⟨z', hz'⟩ = x := hyz
+  obtain ⟨⟨c, t₂⟩, hc⟩ := IsLocalization.mk'_surjective p.primeCompl y
+  replace hc : IsLocalization.mk' Rp c t₂ = y := hc
+  obtain ⟨⟨d, t⟩, hd⟩ := IsLocalization.mk'_surjective p.primeCompl z'
+  replace hd : IsLocalization.mk' Rp d t = z' := hd
+  have hdq : d ∉ q := fun h => nonZeroDivisors.ne_zero hz' (by
+    rw [← hd, IsLocalization.mk'_eq_zero_iff]
+    exact (IsLocalization.map_eq_zero_iff p.primeCompl Rp d).1 (hq0 d h))
+  have hDn : d * t₂ * w + b ∈ nonZeroDivisors R := by
+    refine hnzd _ (fun h => ?_) fun q' h h' => hbS q' h ((q'.add_mem_iff_right
+      (q'.mul_mem_left _ (hwS q' h))).1 h')
+    rcases hqprime.mem_or_mem ((q.add_mem_iff_left hbq).1 h) with h1 | h1
+    · rcases hqprime.mem_or_mem h1 with h2 | h2
+      exacts [hdq h2, t₂.2 (hqp h2)]
+    · exact hwp (hqp h1)
+  set k : K := IsLocalization.mk' K (c * t * w) ⟨_, hDn⟩
+  have hDL : algebraMap R L (d * t₂ * w + b) = algebraMap R L (d * t₂ * w) := by
+    rw [map_add, IsScalarTower.algebraMap_apply R Rp L b, hq0 b hbq, map_zero, add_zero]
+  have hUD : IsUnit (algebraMap R L (d * t₂ * w + b)) := by
+    rw [← AlgHom.commutes ψ]
+    exact (IsLocalization.map_units K (⟨_, hDn⟩ : nonZeroDivisors R)).map ψ
+  have hk : ψ k * algebraMap R L (d * t₂ * w + b) = algebraMap R L (c * t * w) := by
+    rw [← AlgHom.commutes ψ, ← AlgHom.commutes ψ, ← map_mul]
+    exact congrArg ψ (IsLocalization.mk'_spec K _ _)
+  have h1 : x * algebraMap Rp L z' = algebraMap Rp L y := by
+    rw [← hyz]
+    exact IsLocalization.mk'_spec L y ⟨z', hz'⟩
+  have h2 := congrArg (algebraMap Rp L) (IsLocalization.mk'_spec Rp c t₂)
+  have h3 := congrArg (algebraMap Rp L) (IsLocalization.mk'_spec Rp d t)
+  rw [hc, map_mul, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at h2
+  rw [hd, map_mul, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at h3
+  have hxk : x = ψ k := by
+    refine hUD.mul_left_inj.1 ?_
+    rw [hk, hDL]
+    simp only [map_mul]
+    linear_combination -(x * algebraMap R L t₂ * algebraMap R L w) * h3 +
+      algebraMap R L t * algebraMap R L t₂ * algebraMap R L w * h1 +
+      algebraMap R L t * algebraMap R L w * h2
+  -- integrality over `R_𝔭` descends to integrality over `R` after a multiplier outside `𝔭`
+  rw [hxk] at hx
+  obtain ⟨m, P, hPm, hP⟩ :=
+    IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl (ψ k) hx
+  rw [Submonoid.smul_def, ← map_smul ψ (m : R) k, ← Polynomial.aeval_def,
+    Polynomial.aeval_algHom_apply] at hP
+  obtain ⟨v, hv, hvP⟩ := exists_notMem_smul_eq_zero_of_fractionRingToAtPrime p hP
+  have hint := isIntegral_leadingCoeff_smul (Polynomial.C v * P) ((m : R) • k) (by
+    rw [map_mul, Polynomial.aeval_C, ← Algebra.smul_def, hvP])
+  rw [Polynomial.leadingCoeff_mul_monic hPm, Polynomial.leadingCoeff_C] at hint
+  obtain ⟨ρ, hρ⟩ := hsc _ hint
+  have hρL := congrArg ψ hρ
+  rw [AlgHom.commutes, map_smul, map_smul, map_smul, ← hxk] at hρL
+  let u : p.primeCompl := ⟨s * (v * m), p.primeCompl.mul_mem hs (p.primeCompl.mul_mem hv m.2)⟩
+  refine ⟨IsLocalization.mk' Rp ρ u,
+    ((IsLocalization.map_units Rp u).map (algebraMap Rp L)).mul_left_inj.1 ?_⟩
+  rw [← map_mul, IsLocalization.mk'_spec, ← IsScalarTower.algebraMap_apply,
+    ← IsScalarTower.algebraMap_apply, hρL, show (u : R) = s * (v * m) from rfl]
+  simp only [Algebra.smul_def, map_mul]
+  ring
 
 end Singularity

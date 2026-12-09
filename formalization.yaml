@@ -9055,6 +9055,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10, last claim, for a domain R with finite normalization R1: the localization of R at a prime p is integrally closed if and only if some s outside p has sR1 in R, so V(c) is the non-normal locus.'
+    - name: Singularity.exists_notMem_isInteger_smul_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(2) of Volume 10: if the integral closure R1 of R in K is a finite R-module and each element of R1 has a multiplier into R outside the prime p, one multiplier outside p works for all of R1, so p does not contain the conductor.'
+    - name: Singularity.fractionRingToAtPrime
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(2) of Volume 10: the R-algebra map from the total ring of fractions Q(R) to the fraction field of the localization R_p, when R_p is a domain.'
+    - name: Singularity.exists_notMem_smul_eq_zero_of_fractionRingToAtPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(2) of Volume 10: an element of Q(R) in the kernel of the map to the fraction field of the domain R_p is killed by an element outside p.'
+    - name: Singularity.isDomain_and_isIntegrallyClosed_localization_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.11(2) of Volume 10, last claim, as in the book: for a reduced Noetherian ring R with finite normalization R1, the localization R_p is an integrally closed domain if and only if some s outside p has sR1 in R, so V(c) is the non-normal locus. The proof uses the idempotent a/(a + b) of Q(R) attached to a minimal prime in p, as the book does.'
     - name: Singularity.projectiveSpaceZ
       kind: definition
       status: proved
