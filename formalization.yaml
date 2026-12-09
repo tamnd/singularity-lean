@@ -2039,6 +2039,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation along the Hahn series point y is the absolute value of x.'
+    - name: Singularity.GroundShift.groundTranslation_isIterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.2.7: the translation theta_(s,1) along s with step 1 on K = F(s)(x), theta(s) = s + t and theta(x) = x, is iterative.'
+    - name: Singularity.GroundShift.groundTranslation_coeff_one_s
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.2.7: theta_1 s = 1, so theta_(s,1) is not F(s)-linear.'
+    - name: Singularity.GroundShift.groundTranslation_coeff_p_g
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.2.7: in characteristic p, theta_1 kills g = s^p x + x^(p+1) while theta_p g = x (the Hasse derivative D_B^(p,0) of the book). The full Taylor expansion of g along the p-basis {s, x} is not formalized here.'
+    - name: Singularity.GroundShift.radius_groundTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.2.7: for v = ord_x on F(s)(x), |theta_m g| <= |g| for all g and m, and the radius of theta_(s,1) is 1.'
+    - name: Singularity.GroundShift.not_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.2.7: the radius 1 of theta_(s,1) is attained at g = s, m = 1, so theta_(s,1) is not an approximate flow of any radius.'
     - name: Singularity.Tschirnhausen.cubic_comp_X_add_C
       kind: theorem
       status: proved
