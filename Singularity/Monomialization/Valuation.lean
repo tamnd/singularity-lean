@@ -36,6 +36,7 @@ import Singularity.Monomialization.Valuation.PerfectHullDefect
 import Singularity.Monomialization.Valuation.PerfectHullExample
 import Singularity.Monomialization.Valuation.Ramification
 import Singularity.Monomialization.Valuation.RamificationCharacter
+import Singularity.Monomialization.Valuation.RamificationNorm
 import Singularity.Monomialization.Valuation.RamificationNormal
 import Singularity.Monomialization.Valuation.SchemeModel
 import Singularity.Monomialization.Valuation.Structure
