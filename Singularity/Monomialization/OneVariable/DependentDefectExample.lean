@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Examples.KuhlmannDefect
 import Singularity.Monomialization.OneVariable.Barycentre
 import Singularity.Monomialization.OneVariable.InsideDefectIrreducible
+import Singularity.Monomialization.OneVariable.Regimes
 
 /-!
 # A dependent Artin-Schreier defect extension, steps 1 to 3
@@ -15,13 +16,14 @@ Example 16.1.5 of Volume 10 of the handbook, steps 1 to 3. Let `E_0 = k(u, w)`, 
 * Step 2: by fact 4 of Example 16.1.2 (`kuhlmannBaseDefect`, for `Ω` algebraically closed), `ν(s - c) = ν(η - c) < 0` for every `c ∈ E_0^h`, and `sup ν(s - E_0^h) = 0` (`absVal_kuhlmannS_sub`, `one_lt_absVal_kuhlmannS_sub`, `distance_kuhlmannS`).
 * Step 3: for `Ω` algebraically closed, if `s^p = u^{-1} + us` and `ν(s - c) < 0` for every `c ∈ E_0^h`, then `ψ_s = X^p - uX - u^{-1}` is the minimal polynomial of `s` over `E_0^h`, so it is irreducible and `s` has degree `p` (`natDegree_minpoly_sigma_of_absVal_sub`, `natDegree_minpoly_of_absVal_sub`, `minpoly_of_absVal_sub`, `natDegree_minpoly_kuhlmannS`, `minpoly_kuhlmannS`).
 
-So the hypothesis `hsdeg` of `OneVariable/InsideDefectIrreducible.lean` holds, and for `s` of step 1 the facts on `s` used in Example 16.6.5 hold (`measure_defectExample_kuhlmannS`).
+So the hypothesis `hsdeg` of `OneVariable/InsideDefectIrreducible.lean` holds, and for `s` of step 1 the facts on `s` used in Example 16.6.5 hold (`measure_defectExample_kuhlmannS`). The same facts discharge the hypotheses on `s` of the dependent row of Example 16.1.4 in `OneVariable/Regimes.lean` (`dependentRegime_kuhlmannS`, `dependentRegime_irreducible_kuhlmannS`).
 
 ## Main results
 
 * `kuhlmannS_pow`, `order_kuhlmannS` and `kuhlmannS_mem_kuhlmannH`: step 1.
 * `one_lt_absVal_kuhlmannS_sub` and `distance_kuhlmannS`: step 2.
 * `natDegree_minpoly_of_absVal_sub` and `minpoly_kuhlmannS`: step 3.
+* `dependentRegime_kuhlmannS` and `dependentRegime_irreducible_kuhlmannS`: the dependent row of Example 16.1.4 and Figure 16.1.1 for this `s`, with no hypothesis on `s`.
 
 ## Choices
 
@@ -434,5 +436,38 @@ theorem measure_defectExample_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] {χ U 
     measure (kuhlmannBase k κ p) U (defectExamplePoly k κ p) = toLex (2 * p, p ^ 2) :=
   measure_defectExample rfl kuhlmannS_pow order_kuhlmannS (one_lt_absVal_kuhlmannS_sub (k := k))
     (natDegree_minpoly_kuhlmannS (k := k)) hU hχ
+
+open scoped Classical in
+/-- **Example 16.1.4 of Volume 10, the dependent regime, for the series of Example 16.1.5.** For `Ω` algebraically closed, `u = t`, `l = E_0`, the series `s = ∑_j u^{β_j}` of Example 16.1.5, `χ ∈ H` transcendental over `E_0` with `ν(χ) ≥ 1`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the third row of Figure 16.1.1 holds with no hypothesis on `s`. The distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, `(u^{p-1}, 1)` is a Krasner pair of level `1` in case W-in, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, and `l(U) / l` is immediate. -/
+theorem dependentRegime_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] {χ U : HahnSeries ℝ κ}
+    (hU : U = single 1 1 * (kuhlmannS κ p + χ)) (hχ : 1 ≤ χ.order) (hχH : χ ∈ kuhlmannH k κ p)
+    (hχt : Transcendental (kuhlmannBase k κ p) χ) :
+    distance (kuhlmannBase k κ p) U = absVal (single (1 : ℝ) (1 : κ)) ∧
+      (∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ≠ distance (kuhlmannBase k κ p) U) ∧
+      disc (kuhlmannBase k κ p) U = {z | absVal (U - z) ≤ distance (kuhlmannBase k κ p) U} ∧
+      (∀ z ∈ (X ^ p - (Polynomial.C (single (1 : ℝ) (1 : κ) ^ p) * X +
+          Polynomial.C (single (1 : ℝ) (1 : κ) ^ (p - 1)))).roots,
+        absVal (U - z) < distance (kuhlmannBase k κ p) U) ∧
+      pot (kuhlmannBase k κ p) U (defectExamplePoly k κ p) = p ∧
+      IsKrasnerPair p (kuhlmannBase k κ p) U (single (1 : ℝ) (1 : κ) ^ (p - 1)) 1 ∧
+      (∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ∈ valueSet (kuhlmannBase k κ p)) ∧
+      IsCaseWIn (kuhlmannBase k κ p) U (single (1 : ℝ) (1 : κ) ^ (p - 1)) 1 ∧
+      IsImmediate (kuhlmannBase k κ p) (absVal.valuationSubring.comap
+        (IntermediateField.adjoin (kuhlmannBase k κ p) {U}).val.toRingHom) :=
+  dependentRegime_defectExample rfl kuhlmannS_pow order_kuhlmannS kuhlmannS_mem_kuhlmannH
+    (one_lt_absVal_kuhlmannS_sub (k := k)) (distance_kuhlmannS (k := k)) hU hχ hχH hχt
+
+/-- **Example 16.1.4 of Volume 10, the dependent regime, the irreducibility, for the series of Example 16.1.5.** For `Ω` algebraically closed, `u = t`, `l = E_0` and `ψ = Y^p - u^p Y - u^{p-1}`: `ψ` is irreducible over `l^h`, every root `z` of `ψ` has degree `p` over `l^h`, and `z ∉ l^h(b)` when `b` is algebraic of degree less than `p` over `l^h`. The degree of `s` over `l^h`, a hypothesis of `dependentRegime_irreducible_defectExample`, is step 3 of Example 16.1.5 (`natDegree_minpoly_kuhlmannS`). -/
+theorem dependentRegime_irreducible_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
+    Irreducible ((defectExamplePoly k κ p).map
+      (IntermediateField.inclusion (le_henselizationIn (kuhlmannBase k κ p)) :
+        kuhlmannBase k κ p →+* henselizationIn (kuhlmannBase k κ p))) ∧
+      ∀ z ∈ (X ^ p - (Polynomial.C (single (1 : ℝ) (1 : κ) ^ p) * X +
+          Polynomial.C (single (1 : ℝ) (1 : κ) ^ (p - 1)))).roots,
+        (minpoly (henselizationIn (kuhlmannBase k κ p)) z).natDegree = p ∧
+        ∀ b : HahnSeries ℝ κ, IsIntegral (henselizationIn (kuhlmannBase k κ p)) b →
+          (minpoly (henselizationIn (kuhlmannBase k κ p)) b).natDegree < p →
+            z ∉ IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b} :=
+  dependentRegime_irreducible_defectExample rfl kuhlmannS_pow (natDegree_minpoly_kuhlmannS (k := k))
 
 end Singularity.Monomialization

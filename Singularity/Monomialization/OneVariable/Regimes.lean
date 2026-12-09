@@ -33,7 +33,7 @@ In the dependent row, that no root of `ψ` is reached by an element of degree le
 
 ## What is not proved
 
-Example 16.1.5 itself: the facts on `s` are hypotheses, see above.
+Nothing of the rows. The facts on `s` are hypotheses here, see above; for the series `s` of Example 16.1.5 they are proved, and the dependent row without them is `dependentRegime_kuhlmannS` and `dependentRegime_irreducible_kuhlmannS` of `OneVariable/DependentDefectExample.lean`. The series `χ` is data, as in the book.
 -/
 
 open NNReal HahnSeries Polynomial
