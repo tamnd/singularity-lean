@@ -39400,6 +39400,14 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B5. Finitely many fractions rho(x)/rho(x'''') with rho(x'''') not 0 have a common denominator rho(y).'
+    - name: Singularity.T6RankReduction.LocalUniformizationOverInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Local uniformization over one fixed field k in transcendence degree m: each valuation ring containing k of each function field over k of transcendence degree m has local uniformization over k. This is a definition of a proposition.'
+    - name: Singularity.T6RankReduction.LocalUniformizationOverInDim.of_localUniformizationInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Local uniformization in transcendence degree m over all fields of characteristic p gives it over each such field k.'
     - name: Singularity.T6RankReduction.residueAlgHom
       kind: definition
       status: proved
@@ -39411,7 +39419,11 @@ status:
     - name: Singularity.T6RankReduction.exists_regular_quotient
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box B5. Step (ii) of the proof of Proposition 3.43.8 of Volume 9 of the handbook. If the residue field of V_1 has transcendence degree less than n and local uniformization holds below n, then an affine model A_1 in V lies in an affine model A_2 in V such that the local ring of A_2 at the center of V modulo the center of V_1 is regular. A regular local ring of A_1 at the center of V_1 stays regular for A_2.'
+      note: 'Target T6, issue #687, box B5. Step (ii) of the proof of Proposition 3.43.8 of Volume 9 of the handbook. If the residue field of V_1 has transcendence degree less than n and local uniformization over k holds below n (LocalUniformizationOverInDim), then an affine model A_1 in V lies in an affine model A_2 in V such that the local ring of A_2 at the center of V modulo the center of V_1 is regular. A regular local ring of A_1 at the center of V_1 stays regular for A_2.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_of_coarsening
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Proposition 3.43.8 of the handbook, with the local uniformization of the coarsening as a hypothesis: if local uniformization over k holds in each transcendence degree less than n = trdeg_k K, Delta is the smallest nontrivial convex subgroup of the value group of V, Delta is not the whole group, and the coarsening V_Delta has local uniformization, then V has local uniformization. Steps (i) and (ii) and the gluing lemma.'
     - name: Singularity.T6RankReduction.hasLocalUniformization_of_two_le_ringKrullDim
       kind: theorem
       status: proved
@@ -82153,6 +82165,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.5.1(b), (c) and (d) of the handbook: for K / k a function field, v a valuation of K trivial on k and q the smallest nonzero prime of O_v, the ring O_w = (O_v)_q has Krull dimension one, its maximal ideal meets O_v in q, it contains every valuation ring above O_v other than K, the image of O_v in the residue field of O_w is a valuation ring of Krull dimension one less than O_v with residue field that of O_v and preimage O_v, and trdeg_k of the residue field of w plus 1 is at most trdeg_k K.'
+    - name: Singularity.Monomialization.nonempty_rankOne_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. A valuation ring of Krull dimension one has rank one: its value group is archimedean and its valuation is not trivial.'
+    - name: Singularity.Monomialization.natCard_overring_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For valuation rings V strictly inside W with finitely many valuation rings above V, fewer valuation rings lie above W than above V.'
+    - name: Singularity.Monomialization.ne_coarsening
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. The coarsening of V along the smallest nontrivial convex subgroup of its value group is not V.'
+    - name: Singularity.Monomialization.hasLocalUniformization_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.5.2(a) of the handbook and Appendix A.4.18, the reduction to rank one of Novacoski and Spivakovsky [NS14, Theorem 1.1]: for a field k and n, if every valuation ring of rank one over k of every function field over k of transcendence degree at most n has local uniformization, then so does every valuation ring over k of every such field. The proof of Proposition 3.43.8 of Volume 9 over the fixed field k, by induction on the transcendence degree and on the number of valuation rings above V.'
     - name: Singularity.valueClass
       kind: definition
       status: proved
@@ -82384,7 +82412,7 @@ status:
     - name: Singularity.Monomialization.ReductionToRankOne
       kind: statement
       status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.5.2(b) of the handbook and Appendix A.4.18, the reduction to rank one of Novacoski and Spivakovsky [NS14, Theorems 1.1 and 1.2]: for a field k and n, if every valuation ring of rank one over k of every function field over k of transcendence degree at most n has local uniformization with monomial data, then so does every valuation ring over k of every such field. The book cites it. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.5.2(b) of the handbook and Appendix A.4.18, the reduction to rank one of Novacoski and Spivakovsky [NS14, Theorems 1.1 and 1.2]: for a field k and n, if every valuation ring of rank one over k of every function field over k of transcendence degree at most n has local uniformization with monomial data, then so does every valuation ring over k of every such field. The book cites it. This is a definition of a proposition. The proof in [NS14, Section 3.2] has a gap at the lifting step: the new generators of the centre can bring relation coefficients that are not monomial. The main line does not use it: Corollaries 13.5.3 and 17.5.2(b) use Theorem 13.5.2(a), which is proved (hasLocalUniformization_of_rankOne).'
     - name: Singularity.Monomialization.hasMonomialLocalUniformization_of_lmInDim
       kind: theorem
       status: proved
@@ -82392,11 +82420,11 @@ status:
     - name: Singularity.Monomialization.localUniformization_of_lm
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.5.3 of the handbook: given Theorem 13.5.2(b) (the named input ReductionToRankOne), Proposition 13.1.10(a) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, every valuation ring over k of a function field over k of transcendence degree at most n has local uniformization with monomial data, and so local uniformization.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.5.3 of the handbook: given Proposition 13.1.10(a) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, every valuation ring over k of a function field over k of transcendence degree at most n has local uniformization. The rank one case comes from LM with monomial data, and Theorem 13.5.2(a) (hasLocalUniformization_of_rankOne) gives every rank.'
     - name: Singularity.Monomialization.localUniformization_of_perfect_of_reductionToRankOne
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.5.2(b) (map node SG0V10170P): over a perfect field k of characteristic p, Statements O and X in transcendence degrees 1 to n - 1, Statement T_n and Theorem 13.5.2(b) (the cited named input ReductionToRankOne) give local uniformization with monomial data, and so local uniformization, for every valuation ring V with k in V of a function field over k of transcendence degree at most n. This is Corollary 13.5.3 (localUniformization_of_lm) in the big field from exists_lmInDim_of_perfect.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.5.2(b) (map node SG0V10170P): over a perfect field k of characteristic p, Statements O and X in transcendence degrees 1 to n - 1, Statement T_n give local uniformization for every valuation ring V with k in V of a function field over k of transcendence degree at most n. This is Corollary 13.5.3 (localUniformization_of_lm) in the big field from exists_lmInDim_of_perfect, with Theorem 13.5.2(a) in place of the cited Theorem 13.5.2(b).'
     - name: Singularity.isGalois_adjoin_artinSchreier
       kind: theorem
       status: proved

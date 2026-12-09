@@ -49,61 +49,9 @@ theorem hasLocalUniformization_of_two_le_ringKrullDim
     HasLocalUniformization k V := by
   obtain ⟨-, Δ, hΔ, hΔtop, hΔarch⟩ :=
     T6Coarsening.exists_isSmallestNontrivialConvexSubgroup_of_two_le_ringKrullDim V htr h2
-  have hLU : HasLocalUniformization k (coarsening V Δ) :=
-    T6Coarsening.hasLocalUniformization_coarsening hlow hK htr V hΔ.1 hΔ.2.1
-  obtain ⟨w, γ, hγΔ, hγ1, hwγ⟩ := T6Coarsening.exists_valuation_eq_lt_one V hΔ.2.1
-  have hw0 : w ≠ 0 := fun h0 => by
-    rw [h0, map_zero] at hwγ
-    exact Units.ne_zero γ hwγ.symm
-  have hwV : w ∈ V := by
-    refine (V.valuation_le_one_iff w).mp ?_
-    rw [hwγ, ← Units.val_one]
-    exact Units.val_le_val.mpr hγ1.le
-  have hw : (coarsening V Δ).valuation w = 1 :=
-    (ValuationSubring.valuation_eq_one_iff_mem_and_inv_mem _ hw0).mpr
-      ((mem_coarsening_and_inv_mem_iff V hΔ.1 hw0).mpr ⟨γ, hγΔ, hwγ⟩)
-  have hN : ∀ s : Finset K, (∀ c ∈ s, c ∈ coarsening V Δ) → ∃ N : ℕ, ∀ c ∈ s, c * w ^ N ∈ V :=
-    fun s hs => T6Coarsening.exists_pow_mul_mem V hγΔ hγ1 hwγ s hs
-  have hrr : rationalRank (coarsening V Δ) ≠ 0 := by
-    intro h0
-    rw [rationalRank_eq_rank_int, rank_zero_iff] at h0
-    have hsub : Subsingleton (coarsening V Δ).ValueGroupˣ := h0
-    obtain ⟨δ, hδ⟩ : ∃ δ, δ ∉ Δ := by
-      by_contra hc
-      exact hΔtop (eq_top_iff.mpr fun x _ => not_not.mp fun hx => hc ⟨x, hx⟩)
-    obtain ⟨x, hx⟩ := V.valuation_surjective (δ : V.ValueGroup)
-    have hx0 : x ≠ 0 := fun h0 => by
-      rw [h0, map_zero] at hx
-      exact Units.ne_zero δ hx.symm
-    have hall : ∀ z : K, z ≠ 0 → z ∈ coarsening V Δ := fun z hz => by
-      have hv : (coarsening V Δ).valuation z ≠ 0 := (Valuation.ne_zero_iff _).mpr hz
-      have h1 : Units.mk0 _ hv = 1 := Subsingleton.elim _ _
-      refine ((coarsening V Δ).valuation_le_one_iff z).mp ?_
-      rw [← Units.val_mk0 hv, h1, Units.val_one]
-    obtain ⟨γ', hγ', hxγ'⟩ :=
-      (mem_coarsening_and_inv_mem_iff V hΔ.1 hx0).mp ⟨hall x hx0, hall _ (inv_ne_zero hx0)⟩
-    rw [hx] at hxγ'
-    exact hδ (Units.ext hxγ' ▸ hγ')
-  have htr₁ : Algebra.trdeg k (ResidueField (coarsening V Δ)) < n := by
-    have hab := abhyankar_inequality (coarsening V Δ) (k := k)
-    rw [htr] at hab
-    have hle : Algebra.trdeg k (ResidueField (coarsening V Δ)) ≤ n := le_add_self.trans hab
-    obtain ⟨j, hj⟩ := Cardinal.lt_aleph0.mp (hle.trans_lt (Cardinal.natCast_lt_aleph0))
-    have h1 := Cardinal.one_le_iff_ne_zero.mpr hrr
-    have hjn : ((1 + j : ℕ) : Cardinal) ≤ n := by
-      push_cast
-      rw [← hj]
-      exact (add_le_add h1 le_rfl).trans hab
-    have hjn' : 1 + j ≤ n := by exact_mod_cast hjn
-    rw [hj]
-    exact_mod_cast (by omega : j < n)
-  intro Z hZ
-  obtain ⟨A₁, hA₁V, hA₁, hZA₁, hreg₁⟩ :=
-    exists_isRegularLocalRing_center_coarsening (le_coarsening V Δ) hK hLU hwV hw hN Z hZ
-  obtain ⟨A₂, hA₂V, hA₁A₂, hA₂, himp, hreg₂⟩ :=
-    exists_regular_quotient hlow (le_coarsening V Δ) htr₁ hA₁V hA₁
-  exact T6Gluing.hasRegularCenter_of_gluing (le_coarsening V Δ) hA₂V hA₂ (himp hreg₁) hreg₂
-    fun z hz => hA₁A₂ (hZA₁ hz)
+  exact hasLocalUniformization_of_coarsening
+    (fun m hm => .of_localUniformizationInDim k (hlow m hm)) hK htr V hΔ hΔtop
+    (T6Coarsening.hasLocalUniformization_coarsening hlow hK htr V hΔ.1 hΔ.2.1)
 
 /-- Assume local uniformization in each transcendence degree `m < n`. Let `K/k` be a function field of transcendence degree `n`, and let `V ⊇ k` be a valuation ring of `K`. If `V` has local uniformization when its Krull dimension is 1, then `V` has local uniformization. -/
 theorem hasLocalUniformization_of_ringKrullDim_eq_one_imp
