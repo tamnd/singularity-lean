@@ -19,7 +19,7 @@ The proof is pointwise. Off the preimage of the support of `π` the stalk of `J`
 
 In `exists_boundarySection_of_controls_everywhere`, item 1, the property `IsStepAt` of the step that the value argument of Proposition 9.3.5(3) starts from, and the log regularity of Proposition 9.1.2(c) are hypotheses. Lemma 9.1.8 is proved from Kato's theorem `KatoBoundarySections`, a named hypothesis. Admissibility of `J` is the stalkwise inclusion `π ⊆ √J`.
 
-Invertibility needs less. When the local rings of `Y₁` are domains and `π 𝒪_{Y₁}` is invertible, the generator `g` of item 2 is nonzero because the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so items 3 and Proposition 9.1.2(c) are not needed. Item 1 is proved from the cited result A.1.16 (`DominatingDVR.exists_linkPoint_centre`). This gives `principal_of_controls_everywhere`, which Step 3 of the proof of Theorem 12.3.1 (`exists_regular_model`) applies to the step of Proposition 9.3.5(1), (2).
+Invertibility needs less. When the local rings of `Y₁` are domains and `π 𝒪_{Y₁}` is invertible, the generator `g` of item 2 is nonzero because the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so items 3 and Proposition 9.1.2(c) are not needed. Item 1 is Lemma 8.2.4(3) (`exists_linkPoint_centre`), proved with A.1.16. This gives `principal_of_controls_everywhere`, which Step 3 of the proof of Theorem 12.3.1 (`exists_regular_model`) applies to the step of Proposition 9.3.5(1), (2).
 
 ## Main results
 
@@ -62,7 +62,7 @@ theorem pullbackIdealAt_eq_top_of_not_mem {f : Y₁ ⟶ Y} {π J : Y.IdealSheafD
 
 /-- Lemma 12.3.2, control everywhere gives principalization, in boundary section form. Let `J` be admissible for `π` and `I ▷_w J` at every point `w` of the link `L(Y, π)`, and let `f : Y₁ ⟶ Y` be the normalized blowup along the step `I₁ = step(I, J)`, given by the properties used in the proof:
 
-* `hcentre`, Lemma 8.2.4(3): every point of `Y₁` over the support of `π` is the centre of a point over a point of the link, proved from the cited result A.1.16 as `DominatingDVR.exists_linkPoint_centre`;
+* `hcentre`, Lemma 8.2.4(3): every point of `Y₁` over the support of `π` is the centre of a point over a point of the link, proved as `exists_linkPoint_centre` when the local rings of `Y₁` are domains and the inverse image of `π` is invertible;
 * `hstep`, Propositions 9.3.5(1), 9.3.5(2) and 6.2.5: `f` has the property `IsStepAt` of the step at every point of the link, from which `isPrincipal_of_controlsAt` proves Proposition 9.3.5(3);
 * `hlog`, Proposition 9.1.2(c): every point of `Y₁` over the support of `π` is log regular for the inverse image of `π`;
 * `hK`, Kato's theorem `KatoBoundarySections`, from which `LogChart.span_eq_span_mono` proves Lemma 9.1.8.
@@ -97,9 +97,9 @@ theorem exists_boundarySection_of_controls_everywhere [IsLocallyNoetherian Y₁]
 
 /-- Lemma 12.3.2, control everywhere gives principalization. Let `J` be admissible for `π`, in the form `π ⊆ √J` at every stalk, with `I ▷_w J` at every point `w` of the link `L(Y, π)`, and let `f : Y₁ ⟶ Y` have the property `IsStepAt` of the step `step(I, J)` at every point of the link. If the local rings of `Y₁` are domains and the inverse image of `π` on `Y₁` is invertible, then the inverse image of `J` on `Y₁` is invertible.
 
-A point `y` of `Y₁` over the support of `π` is the centre of a point over a point `w` of the link (Lemma 8.2.4(3), `DominatingDVR.exists_linkPoint_centre`), so `J 𝒪_{Y₁,y} = (g)` (Proposition 9.3.5(3), `isPrincipal_of_controlsAt`). Since `π ⊆ √J`, the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so `g ≠ 0`. The book also uses Proposition 9.1.2(c) and Lemma 9.1.8 to make `g` a monomial (`exists_boundarySection_of_controls_everywhere`), which invertibility does not need. -/
-theorem principal_of_controls_everywhere [IsLocallyNoetherian Y₁] (hD : DominatingDVR.{u})
-    {p : ℕ} {f : Y₁ ⟶ Y} {π I J : Y.IdealSheafData}
+A point `y` of `Y₁` over the support of `π` is the centre of a point over a point `w` of the link (Lemma 8.2.4(3), `exists_linkPoint_centre`), so `J 𝒪_{Y₁,y} = (g)` (Proposition 9.3.5(3), `isPrincipal_of_controlsAt`). Since `π ⊆ √J`, the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so `g ≠ 0`. The book also uses Proposition 9.1.2(c) and Lemma 9.1.8 to make `g` a monomial (`exists_boundarySection_of_controls_everywhere`), which invertibility does not need. -/
+theorem principal_of_controls_everywhere [IsLocallyNoetherian Y₁] {p : ℕ} {f : Y₁ ⟶ Y}
+    {π I J : Y.IdealSheafData}
     (hJ : ∀ x, stalkIdeal π x ≤ (stalkIdeal J x).radical)
     (hcontrol : ∀ w : LinkPoint Y π, ControlsAt p π I J w.toBethPoint)
     (hstep : ∀ w : LinkPoint Y π, IsStepAt p f π I J w.toBethPoint)
@@ -111,7 +111,7 @@ theorem principal_of_controls_everywhere [IsLocallyNoetherian Y₁] (hD : Domina
       rw [Ideal.span_singleton_one]
       exact pullbackIdealAt_eq_top_of_not_mem hJ hy⟩
   have := hdom y
-  obtain ⟨w, w', hw', rfl⟩ := hD.exists_linkPoint_centre hdom hπ y hy
+  obtain ⟨w, w', hw', rfl⟩ := exists_linkPoint_centre hdom hπ y hy
   obtain ⟨g, hg⟩ := isPrincipal_of_controlsAt (hJ _) (hstep w) (hcontrol w) hw'
   rw [Ideal.submodule_span_eq] at hg
   obtain ⟨a, ha, hspan⟩ := hπ w'.centre
