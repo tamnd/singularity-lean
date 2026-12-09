@@ -10076,6 +10076,158 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the same for the blowup of a stratum, with the strict transform taken off the preimage of the stratum.'
+    - name: Singularity.sSup_setOf_span_pow_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: in a domain, the largest power of a prime p dividing b is attained.'
+    - name: Singularity.boundaryComponents_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the components of the boundary of an ideal sheaf depend only on its support.'
+    - name: Singularity.componentsThrough_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the components of the boundary through a point depend only on the support.'
+    - name: Singularity.isStratumPoint_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the generic points of the strata depend only on the support.'
+    - name: Singularity.isLocalEquations_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: local equations of the boundary components depend only on the support.'
+    - name: Singularity.finite_componentsThrough
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: an snc pair has finitely many components through each point.'
+    - name: Singularity.boundaryMultiplicity_eq_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the multiplicity of an snc pair along a component D is constant along D: it is the same at x'' and at every specialization x of x'' in D.'
+    - name: Singularity.ncard_componentsThrough_le_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the number of components of an snc pair through x is at most the dimension of the local ring at x.'
+    - name: Singularity.isStratumPoint_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a point on some components whose local ring has dimension at most their number is the generic point of a stratum.'
+    - name: Singularity.isStratumPoint_iff_ringKrullDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on a Noetherian space, x is the generic point of a stratum of an snc pair exactly when some component passes through x and the dimension of the local ring at x is the number of components through x.'
+    - name: Singularity.IsLocalEquations.exists_isStratumPoint_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: for each nonempty set S of the components through x there is a stratum point specializing to x whose components are exactly S.'
+    - name: Singularity.multDiff
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the difference c_D(x) = m_a - m_b of the multiplicities of two ideal sheaves along D at x.'
+    - name: Singularity.IsGowardTriple
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a Goward centre (eta, P, N): eta is the generic point of a stratum with exactly the components P and N, and c_P > 0 > c_N.'
+    - name: Singularity.gowardValue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the weight (max(|a|, |b|), min(|a|, |b|)) in the lexicographic order.'
+    - name: Singularity.gowardValue_comm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the weight is symmetric.'
+    - name: Singularity.gowardValue_lt_of_natAbs_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the weight is monotone in the absolute value of each entry.'
+    - name: Singularity.gowardValue_add_lt_of_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: if b < 0 < a + b, the weight of (a + b, c) is less than that of (a, c).'
+    - name: Singularity.gowardValue_add_lt_of_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: if a + b < 0 < a, the weight of (a + b, c) is less than that of (b, c).'
+    - name: Singularity.gowardWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the weight of a Goward centre.'
+    - name: Singularity.finite_setOf_isGowardTriple
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on a Noetherian space there are finitely many Goward centres.'
+    - name: Singularity.gowardMeasure
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the multiset of the weights of the Goward centres of two ideal sheaves.'
+    - name: Singularity.gowardMeasure_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the multiset of the weights as a map over the finite set of the Goward centres.'
+    - name: Singularity.stalkIdeal_le_or_le_of_forall_not_isGowardTriple
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: if two snc pairs with the same support have no Goward centre, their ideals are comparable at every point.'
+    - name: Singularity.isDershowitzMannaLT_map_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the multiset form of the decrease: an injection of the old weights into the old centres other than a0, and new weights below the weight of a0, give a decrease in the Dershowitz-Manna order.'
+    - name: Singularity.coe_support_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the support of the ideal of the closure of Z is the closure of Z.'
+    - name: Singularity.IsStratumBlowupSeq
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a finite sequence of blowups of strata of the preimages of the boundary, each with at least two components through the generic point of the stratum.'
+    - name: Singularity.IsStratumBlowupSeq.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: two sequences of blowups of strata compose.'
+    - name: Singularity.IsStratumBlowupSeq.single
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: one blowup of a stratum is a sequence of blowups of strata.'
+    - name: Singularity.IsStratumBlowupSeq.of_support_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a sequence of blowups of strata depends only on the support.'
+    - name: Singularity.IsStratumBlowupSeq.isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the source of a sequence of blowups of strata of a locally Noetherian scheme is locally Noetherian.'
+    - name: Singularity.IsStratumBlowupSeq.compactSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the source of a sequence of blowups of strata of a quasi-compact scheme is quasi-compact.'
+    - name: Singularity.IsStratumBlowupSeq.isSncPair
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: after a sequence of blowups of strata an snc pair is still an snc pair.'
+    - name: Singularity.multDiff_eq_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: for two snc pairs with the same support, c_D is constant along D.'
+    - name: Singularity.gowardValue_lt_of_mem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: for a Goward centre of largest weight with components D_k, D_l and a component D_j through a point of its closure with c_j of the sign opposite to c_k + c_l, the weight of (c_k + c_l, c_j) is less, by the Goward centre of D_k and D_j, or of D_j and D_l.'
+    - name: Singularity.IsBlowup.gowardWeight_comap_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: after the blowup of a Goward centre of largest weight, each new Goward centre on the exceptional divisor weighs less.'
+    - name: Singularity.IsBlowup.exists_isGowardTriple_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: after the blowup of a stratum, a Goward centre off the exceptional divisor comes from a Goward centre of the base with the same weight.'
+    - name: Singularity.IsBlowup.gowardMeasure_comap_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the Goward step: the blowup of a Goward centre of largest weight lowers the multiset of the weights in the Dershowitz-Manna order.'
+    - name: Singularity.IsSncPair.exists_isStratumBlowupSeq_le_or_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: for two snc pairs with the same support on a quasi-compact locally Noetherian scheme, after finitely many blowups of strata the two ideals are comparable at every point. This is the core of the proof; the statement for a monomial ideal is not yet formalized.'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
