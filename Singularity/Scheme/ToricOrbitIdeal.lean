@@ -8,7 +8,7 @@ import Singularity.Link.ToricVariety
 /-!
 # The orbit ideals of an affine toric variety
 
-This file proves Proposition 6.4.4(5) of Volume 10 on an affine toric variety `U_σ = Spec k[S_σ]`. For cones `τ` and `σ`, let
+This file proves Proposition 6.4.4(5) of Volume 10 on an affine toric variety `U_σ = Spec k[S_σ]`, over any commutative ring `k`. For cones `τ` and `σ`, let
 
 `I_{τ,σ} = (χ^s : s ∈ S_σ \ τ^⊥) ⊆ k[S_σ]` if `τ ⊆ σ`, and `I_{τ,σ} = k[S_σ]` otherwise (`Singularity.Toric.orbitIdeal`).
 
@@ -23,9 +23,9 @@ This file proves Proposition 6.4.4(5) of Volume 10 on an affine toric variety `U
 
 For `τ ⊆ σ` and `a, b ∈ S_σ`, both are `≥ 0` on `τ`, so `a + b ∈ τ^⊥` exactly when `a, b ∈ τ^⊥` (`Singularity.Toric.perp_add_iff`). So `χ^m ↦ χ^m` for `m ∈ τ^⊥` and `χ^m ↦ 0` otherwise is a ring map `k[S_σ] → k[S_σ ∩ τ^⊥]` (`Singularity.Toric.orbitHom`). It is onto, and its kernel is `I_{τ,σ}` because it keeps the coefficients at `τ^⊥`. For the gluing, if `τ ⊄ σ₁` but `τ ⊆ σ`, then `m(u) > 0` for some `u ∈ τ`, so `χ^m ∈ I_{τ,σ}` becomes a unit. If `τ ⊆ σ₁`, then `m ∈ τ^⊥`, and for `x ∈ S_{σ₁} \ τ^⊥` some `x + N m` lies in `S_σ \ τ^⊥`, so `χ^x = χ^{x + N m} χ^{-N m}`. For a point `x`, the `g ∈ S_σ` with `χ^g(x) ≠ 0` form a face of the monoid `S_σ`. Let `m₀` be the sum of the generators of `S_σ` in this face, and `τ_x = σ ∩ m₀^⊥`. Every `g` of the face is a sum of such generators, so `g = 0` on `τ_x`, and `χ^s(x) = 0` for `s ∈ S_σ \ τ_x^⊥`.
 
-## Not proved here
+## The glued ideal sheaf
 
-The ideal sheaf `I_τ` on `X_Σ` glued from the `I_{τ,σ}`, the closed set `V(τ)`, and the cone `τ_x` of a point of `X_Σ`. The toric variety `X_Σ` is `Singularity.Fan.toricVariety`, and `U_σ ∩ U_{σ'} = U_{σ ∩ σ'}` inside it is `Singularity.Fan.opensRange_ι_inf`. What is missing is the gluing of ideals given on the charts `U_σ` to an ideal sheaf on `X_Σ`.
+The ideal sheaf `I_τ` on `X_Σ` glued from the `I_{τ,σ}`, its support `V(τ)` and the cone `τ_x` of a point of `X_Σ` are in `Singularity.Link.ToricIdealSheaf` (`Singularity.Fan.orbitIdealSheaf`, `Singularity.Fan.exists_orbitCone`).
 -/
 
 open scoped Matrix
@@ -60,7 +60,7 @@ theorem perp_add_iff {σ τ : PointedCone ℝ (Fin r → ℝ)} (h : τ ≤ σ) {
     constructor <;> linarith
   exact ⟨fun u hu => (key u hu).1, fun u hu => (key u hu).2⟩
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 open Classical in
 /-- The ideal `I_{τ,σ} = (χ^s : s ∈ S_σ \ τ^⊥)` of `k[S_σ]` if `τ ⊆ σ`, and the unit ideal otherwise (Proposition 6.4.4(5)). -/

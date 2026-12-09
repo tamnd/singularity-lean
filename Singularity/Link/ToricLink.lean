@@ -59,9 +59,9 @@ namespace Singularity
 
 namespace Toric
 
-variable (k : Type u) [Field k] {r : ℕ} (σ : PointedCone ℝ (Fin r → ℝ))
+variable (k : Type u) [CommRing k] {r : ℕ} (σ : PointedCone ℝ (Fin r → ℝ))
 
-/-- The semigroup ring `A = k[σ^∨ ∩ M]` of a cone. -/
+/-- The semigroup ring `A = k[σ^∨ ∩ M]` of a cone, over any commutative ring `k`. -/
 abbrev toricRing : Type u :=
   AddMonoidAlgebra k (monoid σ)
 

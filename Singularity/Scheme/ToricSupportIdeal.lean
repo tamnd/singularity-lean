@@ -42,7 +42,7 @@ variable {r : ℕ}
 
 section Ideal
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 /-- The ideal `I'_σ = ⊕ {k χ^m : m ∈ M, m ≥ h on σ}` of `k[S_σ]` (Corollary 6.5.4(2)). -/
 noncomputable def supportIdeal (σ : PointedCone ℝ (Fin r → ℝ)) (h : (Fin r → ℝ) → ℝ) :
@@ -98,8 +98,8 @@ theorem supportIdeal_eq_top {σ : PointedCone ℝ (Fin r → ℝ)} {h : (Fin r �
     rw [ZeroMemClass.coe_zero, toReal_zero, zero_dotProduct]
     exact hh u hu) 1
 
-/-- `I'_σ` is finitely generated, since `k[S_σ]` is Noetherian. -/
-theorem supportIdeal_fg {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsRationalPolyhedral σ)
+/-- `I'_σ` is finitely generated for `k` Noetherian, since then `k[S_σ]` is Noetherian. -/
+theorem supportIdeal_fg [IsNoetherianRing k] {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsRationalPolyhedral σ)
     (h : (Fin r → ℝ) → ℝ) : (supportIdeal k σ h).FG := by
   have := isNoetherianRing_toricRing (k := k) hσ
   exact IsNoetherian.noetherian _
@@ -155,7 +155,7 @@ theorem exists_add_nsmul_ge {σ τ : PointedCone ℝ (Fin r → ℝ)} {h : (Fin 
   rw [toReal_sub', sub_dotProduct, ← (hP p hp).2 u hup] at h1
   linarith
 
-variable {k : Type u} [Field k]
+variable {k : Type u} [CommRing k]
 
 /-- **Corollary 6.5.4(2)**, the gluing of the ideals: if `h ≥ 0` is piecewise linear with integral slopes on `σ` and `τ = σ ∩ m^⊥` with `m ∈ S_σ`, then `I'_σ k[S_τ] = I'_τ`. Since `U_τ = D(χ^m) ⊆ U_σ`, the ideals `I'_σ` glue to a coherent ideal. -/
 theorem map_faceHom_supportIdeal {σ τ : PointedCone ℝ (Fin r → ℝ)} {h : (Fin r → ℝ) → ℝ}
@@ -229,7 +229,7 @@ theorem exists_supportForm (hF : IsFan F) (hF' : IsFan F') (hφ : IsSupportFunct
   rw [hdot, mul_right_inj' hd'.ne', h₂]
   exact ⟨mul_le_mul_of_nonneg_left h₁ hd'.le, Iff.rfl⟩
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 /-- **Corollary 6.5.4(2)**, the ideal `I'`. Let `F'` be a fan subdividing the fan `F`, with a support function `φ`. There is `d ≥ 1` such that for every `σ ∈ F` the ideal `I'_σ = ⊕ {k χ^m : m ∈ M, m ≥ dφ on σ}` of `k[S_σ]`:
 1. contains, for each cone `σ' ⊆ σ` of `F'`, a character `χ^a` with `a = dφ` on `σ` exactly on `σ'`;
