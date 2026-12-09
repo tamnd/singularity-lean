@@ -95,48 +95,6 @@ theorem mapCoeff_single_eq_single (r : ℝ) :
   rw [coeff_mapCoeff]
   by_cases h : s = r <;> simp [h]
 
-/-- A finite extension of a subfield `F ⊆ H` with value group `ℤ[1/p]` inside `H` is immediate: an element `y` of it has its value in `ℤ[1/p]` and its leading coefficient in `k`, so some `c ∈ F` has the same leading term, and `|y - c| < |y|`. -/
-theorem isImmediate_adjoin_of_subset_kuhlmannH {F : IntermediateField k (HahnSeries ℝ κ)}
-    (hFH : (F : Set (HahnSeries ℝ κ)) ⊆ kuhlmannH k κ p) (hF : valueGroup F = zInvP p)
-    {U : HahnSeries ℝ κ} (hUH : U ∈ kuhlmannH k κ p) :
-    IsImmediate F (absVal.valuationSubring.comap
-      (IntermediateField.adjoin F {U}).val.toRingHom) := by
-  refine isImmediate_of_forall_exists_absVal_sub_lt fun y hy hy0 => ?_
-  obtain ⟨r, q, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff _ _).1 hy
-  have ha := aeval_mem_kuhlmannH hFH hUH r
-  have hb := aeval_mem_kuhlmannH hFH hUH q
-  generalize aeval U r = a at ha hy0 ⊢
-  generalize aeval U q = b at hb hy0 ⊢
-  have hb0 : b ≠ 0 := fun h => hy0 (by rw [h, div_zero])
-  obtain ⟨hao, α, hα⟩ := order_mem_zInvP_of_mem_kuhlmannH ha (fun h => hy0 (by rw [h, zero_div]))
-  obtain ⟨hbo, β, hβ⟩ := order_mem_zInvP_of_mem_kuhlmannH hb hb0
-  have hyb : a / b * b = a := div_mul_cancel₀ a hb0
-  have hord : (a / b).order + b.order = a.order := by
-    rw [← HahnSeries.order_mul hy0 hb0, hyb]
-  have hcoeff := coeff_mul_order_add_order (a / b) b
-  rw [hord, hyb, leadingCoeff_eq, leadingCoeff_eq] at hcoeff
-  have hb1 : b.coeff b.order ≠ 0 := mt coeff_order_eq_zero.1 hb0
-  have hyc : (a / b).coeff (a / b).order = algebraMap k κ (α / β) := by
-    rw [map_div₀, hα, hβ, hcoeff, mul_div_cancel_right₀ _ hb1]
-  have hyo : (a / b).order ∈ zInvP p := by
-    rw [show (a / b).order = a.order - b.order by linarith]
-    exact sub_mem hao hbo
-  rw [← hF, mem_valueGroup] at hyo
-  obtain ⟨c, hc, hc0, hco⟩ := hyo
-  obtain ⟨-, γ, hγ⟩ := order_mem_zInvP_of_mem_kuhlmannH (hFH hc) hc0
-  have hγ0 : γ ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hγ
-    exact mt coeff_order_eq_zero.1 hc0 hγ.symm
-  have hcoeff' : ∀ j, (algebraMap k (HahnSeries ℝ κ) (α / β / γ) * c).coeff j =
-      algebraMap k κ (α / β / γ) * c.coeff j := fun j => by
-    rw [HahnSeries.algebraMap_apply, C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
-  refine ⟨algebraMap k (HahnSeries ℝ κ) (α / β / γ) * c,
-    mul_mem (IntermediateField.algebraMap_mem _ _) hc,
-    absVal_sub_lt_of_coeff_eq hy0 (fun j hj => ?_) ?_⟩
-  · rw [hcoeff', coeff_eq_zero_of_lt_order (by rw [hco]; exact hj), mul_zero]
-  · rw [hcoeff', hyc, ← hco, ← hγ, ← map_mul, div_mul_cancel₀ _ hγ0]
-
 /-- `η ∈ H`. -/
 theorem kuhlmannEta_mem_kuhlmannH : kuhlmannEta κ p ∈ kuhlmannH k κ p := by
   refine mem_kuhlmannH_iff.2 fun γ hγ => ?_

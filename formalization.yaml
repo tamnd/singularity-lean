@@ -70008,7 +70008,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): nu(eta - z) < 0 for every z in the closure of K.'
-    - name: Singularity.Monomialization.KuhlmannBase.isImmediate_adjoin_of_subset_kuhlmannH
+    - name: Singularity.Monomialization.isImmediate_adjoin_of_subset_kuhlmannH
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 5): a simple extension inside H of a subfield of H with value group Z[1/p] is immediate.'
@@ -73083,7 +73083,7 @@ status:
     - name: Singularity.Monomialization.isCaseWIn_defectExample
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4: given fact 2 of Example 16.1.2, and fact 3 (kuhlmannBaseHenselization) for Omega algebraically closed, the Krasner pair is in case W-in.'
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4: by facts 2 and 3 of Example 16.1.2 (valueGroup_kuhlmannBase and kuhlmannBaseHenselization), for Omega algebraically closed, the Krasner pair is in case W-in.'
     - name: Singularity.Monomialization.absVal_pow_le_of_one_le_order
       kind: theorem
       status: proved
