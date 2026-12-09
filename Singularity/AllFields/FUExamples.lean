@@ -16,6 +16,11 @@ Proposition 23.2.7 of Volume 10 of the handbook: every F-finite field, every alg
 * `isFU_of_fFinite`: Proposition 23.2.7(1).
 * `isFU_of_algebraic`: Proposition 23.2.7(2).
 * `isFU_of_separablyGenerated`: Proposition 23.2.7(3).
+* `algebraicIndependent_X_fractionRing`, `adjoin_range_X_fractionRing`: the variables of `MvPolynomial σ k` are algebraically independent over `k` and generate its field of fractions over `k`.
+* `isFU_of_adjoin_eq_top`: a purely transcendental extension `F(T)` of an F-finite field `F` is in class (FU).
+* `isFU_mvPolynomial`: Proposition 23.2.7, last assertion, first claim. The field `𝔽_p(t₁, t₂, ...)` is in class (FU).
+* `isFU_of_essFiniteType`: a finitely generated separable extension of a purely transcendental extension `F(T)` of an F-finite field `F` is in class (FU).
+* `isFU_of_essFiniteType_mvPolynomial`: Proposition 23.2.7, last assertion, second claim. Every finitely generated separable extension of `𝔽_p(t₁, t₂, ...)` is in class (FU).
 
 ## The proofs
 
@@ -23,9 +28,11 @@ The book cites Theorem 3.2.4(e), `pdeg K ≤ pdeg F` for `K / F` algebraic. The 
 
 For (3), the book takes for a finite set `S` a finite `T₀ ⊆ T` such that `S` is algebraic over `F(T₀)`. Here `T₀` comes from the matroid of algebraic independence of Mathlib, which is finitary. The field `K₀ = F(T₀)(S)` is F-finite, `T \ T₀` is algebraically independent over `K₀`, and `K` is separable algebraic over `K₀(T \ T₀)`. Corollary 3.2.10 is `preservesPIndep_adjoin` followed by `PreservesPIndep.trans`.
 
-## What is not here
+For the last assertion, `𝔽_p(t₁, t₂, ...)` is `F(T)` with `F = 𝔽_p`, which is perfect and so F-finite, and `T` the set of the variables. A finitely generated separable extension `K` of `L = F(T)` has a separating transcendence basis `x` over `L` (`Algebra.IsTranscendentalSeparable` of Mathlib). The union of `x` and `T` is algebraically independent over `F` (`AlgebraicIndependent.sumElim_comp`), and the field it generates over `F` is `L(x)`, over which `K` is separable algebraic. Then (3) applies.
 
-The last assertion of Proposition 23.2.7, about `𝔽_p(t₁, t₂, ...)` and its finitely generated separable extensions, is not in this file.
+## The choices
+
+The field `𝔽_p(t₁, t₂, ...)` is the field of fractions of `MvPolynomial ℕ (ZMod p)`. A finitely generated extension is one that is essentially of finite type (`Algebra.EssFiniteType`), and a separable extension is one that is separable in the sense of Mathlib (`Algebra.IsTranscendentalSeparable`), which agrees with Definition 3.2.2 by `isSeparablyPlaced_iff_isTranscendentalSeparable`.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
@@ -126,5 +133,110 @@ theorem isFU_of_separablyGenerated {F : Type u} [Field F] [CharP F p] [Algebra F
     (isFFiniteField_iff_of_finite (M := E₀) (L := K₀)).2 (isFFiniteField_of_essFiniteType hF),
     PreservesPIndep.trans (E := L) (preservesPIndep_adjoin hT₁)
       (preservesPIndep_iff_isTranscendentalSeparable.mpr inferInstance)⟩
+
+/-- A purely transcendental extension `F(T)` of an F-finite field `F` is in class (FU): `T ⊆ K` is algebraically independent over `F` and generates `K` over `F`. -/
+theorem isFU_of_adjoin_eq_top {F : Type u} [Field F] [CharP F p] [Algebra F K] {T : Set K}
+    (hT : AlgebraicIndependent F ((↑) : T → K)) (htop : IntermediateField.adjoin F T = ⊤)
+    (hF : IsFFiniteField F p) : IsFU p K := by
+  have : Algebra.IsSeparable (IntermediateField.adjoin F T) K := ⟨fun x => by
+    have hx : x ∈ IntermediateField.adjoin F T := htop ▸ IntermediateField.mem_top
+    exact isSeparable_algebraMap (K := K) (⟨x, hx⟩ : IntermediateField.adjoin F T)⟩
+  exact isFU_of_separablyGenerated hT hF
+
+/-- The variables of `MvPolynomial σ k`, in its field of fractions, are algebraically independent over `k`. -/
+theorem algebraicIndependent_X_fractionRing (σ k : Type*) [Field k] :
+    AlgebraicIndependent k (algebraMap (MvPolynomial σ k) (FractionRing (MvPolynomial σ k)) ∘
+      MvPolynomial.X) :=
+  (MvPolynomial.algebraicIndependent_X σ k).map'
+    (f := IsScalarTower.toAlgHom k (MvPolynomial σ k) (FractionRing (MvPolynomial σ k)))
+    (IsFractionRing.injective _ _)
+
+/-- The field of fractions of `MvPolynomial σ k` is generated over `k` by the variables. -/
+theorem adjoin_range_X_fractionRing (σ k : Type*) [Field k] :
+    IntermediateField.adjoin k (Set.range (algebraMap (MvPolynomial σ k)
+      (FractionRing (MvPolynomial σ k)) ∘ MvPolynomial.X)) = ⊤ := by
+  set E := IntermediateField.adjoin k (Set.range (algebraMap (MvPolynomial σ k)
+    (FractionRing (MvPolynomial σ k)) ∘ MvPolynomial.X))
+  have hmem (a : MvPolynomial σ k) : algebraMap _ (FractionRing (MvPolynomial σ k)) a ∈ E := by
+    induction a using MvPolynomial.induction_on with
+    | C c =>
+      rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
+      exact IntermediateField.algebraMap_mem _ c
+    | add a b ha hb =>
+      rw [map_add]
+      exact add_mem ha hb
+    | mul_X a i ha =>
+      rw [map_mul]
+      exact mul_mem ha (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩)
+  refine eq_top_iff.2 fun x _ => ?_
+  obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := MvPolynomial σ k) x
+  exact div_mem (hmem a) (hmem b)
+
+/-- **The field `𝔽_p(t₁, t₂, ...)` is in class (FU)** (Proposition 23.2.7, last assertion, first claim). It is purely transcendental over the perfect, hence F-finite, field `𝔽_p`. -/
+theorem isFU_mvPolynomial : IsFU p (FractionRing (MvPolynomial ℕ (ZMod p))) :=
+  isFU_of_adjoin_eq_top (algebraicIndependent_X_fractionRing ℕ (ZMod p)).to_subtype_range
+    (adjoin_range_X_fractionRing ℕ (ZMod p)) (isFFiniteField_of_perfectRing (ZMod p) p)
+
+/-- **Finitely generated separable extensions of purely transcendental extensions of F-finite fields are in class (FU).** Let `F` be F-finite, `L = F(T)` with `T` algebraically independent over `F`, and `K` a finitely generated separable extension of `L`. Then `K` is in class (FU). A separating transcendence basis `x` of `K / L` and the image of `T` are together algebraically independent over `F`, they generate `L(x)` over `F`, and `K / L(x)` is separable algebraic, so Proposition 23.2.7(3) applies. -/
+theorem isFU_of_essFiniteType {F : Type u} {L : Type*} [Field F] [CharP F p] [Field L]
+    [Algebra F L] [Algebra L K] [Algebra F K] [IsScalarTower F L K] {T : Set L}
+    (hT : AlgebraicIndependent F ((↑) : T → L)) (htop : IntermediateField.adjoin F T = ⊤)
+    (hF : IsFFiniteField F p) [Algebra.EssFiniteType L K]
+    [Algebra.IsTranscendentalSeparable L K] : IsFU p K := by
+  have : Algebra.EssFiniteType L (⊤ : IntermediateField L K) :=
+    .of_surjective (IntermediateField.topEquiv (F := L) (E := K)).symm.toAlgHom
+      IntermediateField.topEquiv.symm.surjective
+  have := Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated (k := L) (K := K) ⊤ this
+  obtain ⟨s, hs, hsep⟩ := (IntermediateField.topEquiv (F := L) (E := K)).isSeparablyGenerated
+  set T' := Set.range (Sum.elim ((↑) : s → K) (algebraMap L K ∘ ((↑) : T → L)))
+  -- The image of `L` lies in `F(T')`, since `L = F(T)`.
+  have hL (l : L) : algebraMap L K l ∈ IntermediateField.adjoin F T' := by
+    have hl : l ∈ IntermediateField.adjoin F T := htop ▸ IntermediateField.mem_top
+    have h1 : algebraMap L K l ∈
+        (IntermediateField.adjoin F T).map (IsScalarTower.toAlgHom F L K) := ⟨l, hl, rfl⟩
+    rw [IntermediateField.adjoin_map] at h1
+    exact IntermediateField.adjoin.mono F _ _
+      (by rintro _ ⟨t, ht, rfl⟩; exact ⟨Sum.inr ⟨t, ht⟩, rfl⟩) h1
+  -- `L(x)` and `F(T')` are the same subfield of `K`.
+  have heq : (IntermediateField.adjoin L s).toSubfield =
+      (IntermediateField.adjoin F T').toSubfield := by
+    rw [IntermediateField.adjoin_toSubfield, IntermediateField.adjoin_toSubfield]
+    apply le_antisymm
+    · rw [Subfield.closure_le]
+      rintro _ (⟨l, rfl⟩ | hy)
+      · exact hL l
+      · exact Subfield.subset_closure (Or.inr ⟨Sum.inl ⟨_, hy⟩, rfl⟩)
+    · rw [Subfield.closure_le]
+      rintro _ (⟨c, rfl⟩ | ⟨i | i, rfl⟩)
+      · rw [IsScalarTower.algebraMap_apply F L K]
+        exact Subfield.subset_closure (Or.inl ⟨_, rfl⟩)
+      · exact Subfield.subset_closure (Or.inr i.2)
+      · exact Subfield.subset_closure (Or.inl ⟨_, rfl⟩)
+  -- So `K / F(T')` is separable, from `K / L(x)` by the tower `L(x) ⊆ F(T') ⊆ K`.
+  have hle (y : K) (hy : y ∈ IntermediateField.adjoin L s) :
+      y ∈ IntermediateField.adjoin F T' := by
+    show y ∈ (IntermediateField.adjoin F T').toSubfield
+    rw [← heq]
+    exact hy
+  let : Algebra (IntermediateField.adjoin L s) (IntermediateField.adjoin F T') :=
+    ((IntermediateField.adjoin L s).val.toRingHom.codRestrict (IntermediateField.adjoin F T')
+      fun y => hle y y.2).toAlgebra
+  have : IsScalarTower (IntermediateField.adjoin L s) (IntermediateField.adjoin F T') K :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsSeparable (IntermediateField.adjoin F T') K :=
+    ⟨fun x => (Algebra.IsSeparable.isSeparable (IntermediateField.adjoin L s) x).tower_top _⟩
+  exact isFU_of_separablyGenerated (hT.sumElim_comp hs.1).to_subtype_range hF
+
+/-- **Finitely generated separable extensions of `𝔽_p(t₁, t₂, ...)` are in class (FU)** (Proposition 23.2.7, last assertion, second claim). -/
+theorem isFU_of_essFiniteType_mvPolynomial {K : Type} [Field K] [CharP K p]
+    [Algebra (FractionRing (MvPolynomial ℕ (ZMod p))) K]
+    [Algebra.EssFiniteType (FractionRing (MvPolynomial ℕ (ZMod p))) K]
+    [Algebra.IsTranscendentalSeparable (FractionRing (MvPolynomial ℕ (ZMod p))) K] : IsFU p K := by
+  let L := FractionRing (MvPolynomial ℕ (ZMod p))
+  let _ : Algebra (ZMod p) K := ((algebraMap L K).comp (algebraMap (ZMod p) L)).toAlgebra
+  have : IsScalarTower (ZMod p) L K := .of_algebraMap_eq fun _ => rfl
+  exact isFU_of_essFiniteType (F := ZMod p) (L := L)
+    (algebraicIndependent_X_fractionRing ℕ (ZMod p)).to_subtype_range
+    (adjoin_range_X_fractionRing ℕ (ZMod p)) (isFFiniteField_of_perfectRing (ZMod p) p)
 
 end Singularity

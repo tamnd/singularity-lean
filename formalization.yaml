@@ -66222,6 +66222,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.7(3) of the handbook (map node SG0V10230B): a field containing a set T, of any cardinality, algebraically independent over an F-finite field F with K/F(T) separable algebraic is in class (FU).'
+    - name: Singularity.algebraicIndependent_X_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Used for Volume 10, Proposition 23.2.7 of the handbook, last assertion: the variables of MvPolynomial sigma k are algebraically independent over k in its field of fractions.'
+    - name: Singularity.adjoin_range_X_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Used for Volume 10, Proposition 23.2.7 of the handbook, last assertion: the field of fractions of MvPolynomial sigma k is generated over k by the variables.'
+    - name: Singularity.isFU_of_adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Used for Volume 10, Proposition 23.2.7 of the handbook, last assertion: a purely transcendental extension F(T) of an F-finite field F is in class (FU), by Proposition 23.2.7(3).'
+    - name: Singularity.isFU_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Volume 10, Proposition 23.2.7 of the handbook (map node SG0V10230B), last assertion, first claim: F_p(t_1, t_2, ...), the field of fractions of MvPolynomial N (ZMod p), is in class (FU).'
+    - name: Singularity.isFU_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Used for Volume 10, Proposition 23.2.7 of the handbook, last assertion: a finitely generated separable extension of a purely transcendental extension F(T) of an F-finite field F is in class (FU). A separating transcendence basis together with T is algebraically independent over F and generates the field over which K is separable algebraic.'
+    - name: Singularity.isFU_of_essFiniteType_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Volume 10, Proposition 23.2.7 of the handbook (map node SG0V10230B), last assertion, second claim: every finitely generated separable extension of F_p(t_1, t_2, ...) is in class (FU).'
     - name: Singularity.pClosure
       kind: definition
       status: proved
