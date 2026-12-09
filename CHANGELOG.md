@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.78 - 2026-12-09
+
+This release proves Theorem 6.1.3(3), puts Corollary 8.5.2 and Lemma 12.3.2 in the form of the book, completes parts (c) to (e) of Proposition 19.3.2, and proves Steps 0 and 3 to 5 of Theorem 19.2.6.
+
+### Added
+- Theorem 6.1.3(3): if b is the blowup of X along D and u : X' → X is flat with X' locally Noetherian, then the base change of b is the blowup of X' along D 𝒪_{X'} (`IsBlowup.pullback_snd`, with `IsInvertibleInverseImage.comp_of_flat`, `Scheme/BlowupFlatBaseChange.lean`). With parts (1) and (2), 6.1.3 is complete (#2339).
+- Proposition 19.3.2, the second claim of (c), (d) and (e): the τ_i and ℓ(y) lie in a p-basis of K; every f ≠ 0 is approximated by a p-th power combination of initial monomials; and over an F-finite k, K has an orthogonal p-basis if and only if δ(v) = 0, while no p-basis is orthogonal when cork(v) > 0 (`exists_isPBasisSet_superset_initialForm`, `exists_valuation_sub_sum_initialMonomial_lt`, `IsOrthogonalPBasis`, `exists_isOrthogonalPBasis_iff`, `not_isOrthogonalPBasis_of_corank_pos`, `Flows/OrthogonalPBasis.lean`) (#2341).
+- Theorem 19.2.6, Steps 0 and 3 to 5: the translation θ of K with θ(y) = y + t, the restriction of the translation of the closure E to θ, and its iterativity, (F1), (F3) and (F4) (`tameTranslation`, `map_tameTranslation`, `tameTranslation_isIterative`, `Flows/Known/TameRestrict.lean`), with `IsPBasisSet.ringHom_ext_mvPowerSeries` (#2261).
+
+### Changed
+- Corollary 8.5.2 is in the form of the book: `exists_isStrongResolution_of_statements` no longer takes `RegularLocusOpenOverFields`, and gives that Sing X is closed with empty interior and is the support of an ideal whose blowup is a strong resolution. It goes through Corollary 8.1.6 and the new `OneBlowupMonomialInDim.oneBlowupInDim`. It still assumes the statements of the book and the cited inputs of `OneBlowupInputs` (#2338).
+- Lemma 12.3.2: `exists_boundarySection_of_controls_everywhere` replaces the hypothesis `hcentre` by `hdom` and `hπ`, and gets item 1 of the book's proof from Lemma 8.2.4(3) (#2340).
+
 ## 0.11.77 - 2026-12-09
 
 This release proves Theorem 7.2.3(4), Lemma 8.2.4(3) under the book's hypothesis, and the resolving chart of Example 16.5.4, which completes that example.
