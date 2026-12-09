@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.RingTheory.Valuation.RankOne
 import Singularity.Algebra.Regular
 import Singularity.Monomialization.Abhyankar.RankOne
 import Singularity.Monomialization.Valuation.ZariskiModel
@@ -140,7 +141,7 @@ private theorem localUniformizationOverInDim_of_rankOne {n : ℕ}
     have hdim : ringKrullDim W = r := hrdim
     rcases (by omega : r = 1 ∨ 2 ≤ r) with rfl | h2
     · exact h1 K hK (by rw [htr]; exact_mod_cast hmn) W
-        (nonempty_rankOne_of_ringKrullDim_eq_one (by simp [hdim])) hkW
+        (nonempty_rankOne_of_ringKrullDim_eq_one (hdim.trans Nat.cast_one)) hkW
     obtain ⟨-, Δ, hΔ, hΔtop, hΔarch⟩ :=
       T6Coarsening.exists_isSmallestNontrivialConvexSubgroup_of_two_le_ringKrullDim W htr
         (by rw [hdim]; exact_mod_cast h2)
