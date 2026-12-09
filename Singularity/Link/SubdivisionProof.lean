@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Link.DivisorialVertex
+import Singularity.Link.StratumBlowupCells
 import Singularity.Link.StratumBlowupComponents
 import Singularity.Link.StratumBlowupRetraction
 import Singularity.Link.Subdivision
@@ -12,7 +13,7 @@ import Singularity.Link.Subdivision
 
 This file proves Proposition 7.6.5 of Volume 10 (`Singularity.StratumBlowupSubdivides`). Let `(X, π)` be an snc pair with `X` separated and of finite type over a field `k`, `η` the generic point of a stratum `S` with at least two components of the boundary through it, and `ρ : W ⟶ X` the blowup of `X` along `S`, with exceptional divisor `E = ρ⁻¹(S)`. Part (1) is `Singularity.IsBlowup.stratumBlowup_part_one`, and part (2) is `Singularity.IsBlowup.isRetraction_iff_comap` with `Singularity.IsBlowup.image_comap_skeleton`.
 
-Part (3): let `v` be a point of the link of `W` centred at the generic point `ξ` of `E`. The point `ξ` is the generic point of a stratum of `W` with `E` the only component through it, so `v` is the vertex `Φ_E(1/m_E)` of the skeleton of `W` (Example (2) after Definition 7.6.1). Then `v = r_W(v)`, and by part (2) its restriction `u = ρ(v)` is `r_X(u)`: it is the monomial point at the generic point of the stratum through its centre `ρ ξ = η`, with weights `α_D(u)`. These weights satisfy `∑_{D ∋ η} m_D α_D(u) = 1`, and each is at least `α_E(v) = 1/m_E`, since `I_D 𝒪_W ⊆ I_E`. As `m_E = ∑_{D ∋ η} m_D`, all the weights are `1/m_E`.
+Part (3): let `v` be a point of the link of `W` centred at the generic point `ξ` of `E`. The point `ξ` is the generic point of a stratum of `W` with `E` the only component through it, so `v` is the vertex `Φ_E(1/m_E)` of the skeleton of `W` (Example (2) after Definition 7.6.1). Then `v = r_W(v)`, and by part (2) its restriction `u = ρ(v)` is `r_X(u)`: it is the monomial point at the generic point of the stratum through its centre `ρ ξ = η`, with weights `α_D(u)`. These weights satisfy `∑_{D ∋ η} m_D α_D(u) = 1`, and each is at least `α_E(v) = 1/m_E`, since `I_D 𝒪_W ⊆ I_E`. As `m_E = ∑_{D ∋ η} m_D`, all the weights are `1/m_E`. The rest of part (3), the weight formula `α_D(ρ(v)) = α_{D'}(v) + [D ∋ η] α_E(v)` and the cells of `W`, is `Singularity.IsBlowup.componentWeight_comap`, `Singularity.IsBlowup.stratumCell_exceptional` and `Singularity.IsBlowup.stratumCell_strictTransform`.
 
 ## Main results
 
@@ -159,7 +160,7 @@ theorem IsBlowup.isMonomialAt_comap_of_isGenericPoint {k : Type u} [Field k]
   exact LinkPoint.isMonomialAt_of_isLocalEquations hπ hη hz' hz (k := k)
     (fun _ => div_nonneg zero_le_one (Nat.cast_nonneg _)) hmon'
 
-/-- **Proposition 7.6.5 of Volume 10** (blowing up a stratum subdivides the skeleton). Let `(X, π)` be an snc pair with `X` separated and of finite type over a field, `η` the generic point of a stratum `S` with at least two components of the boundary through it, and `ρ : W ⟶ X` the blowup of `X` along `S`, with exceptional divisor `E = ρ⁻¹(S)`. Then `(W, π 𝒪_W)` is an snc pair whose components are `E` and the strict transforms of the components of `X`, with `m_E = ∑_{D ∋ η} m_D`; the retractions of `W` and `X` agree under the identification of links, so the skeleta agree; and the divisorial point `w_E` is the monomial point at `η` with all weights `1/m_E`. -/
+/-- **Proposition 7.6.5 of Volume 10** (blowing up a stratum subdivides the skeleton). Let `(X, π)` be an snc pair with `X` separated and of finite type over a field, `η` the generic point of a stratum `S` with at least two components of the boundary through it, and `ρ : W ⟶ X` the blowup of `X` along `S`, with exceptional divisor `E = ρ⁻¹(S)`. Then `(W, π 𝒪_W)` is an snc pair whose components are `E` and the strict transforms of the components of `X`, with `m_E = ∑_{D ∋ η} m_D`; the retractions of `W` and `X` agree under the identification of links, so the skeleta agree; the divisorial point `w_E` is the monomial point at `η` with all weights `1/m_E`; and the cells of `W` give the star subdivision of the cells of `X` through `S` at `w_E`: the cones `C_{D_0}` over the strata in `S` and the cells of the strata not in `S` are cells of `W`. -/
 theorem stratumBlowupSubdivides : StratumBlowupSubdivides.{u} := by
   intro k _ X f _ _ _ π hπ η hη hη2 W ρ hρ E mE
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -167,6 +168,9 @@ theorem stratumBlowupSubdivides : StratumBlowupSubdivides.{u} := by
   have : IsNoetherian X := {}
   exact ⟨hρ.stratumBlowup_part_one hπ hη hη2, hρ.isRetraction_iff_comap f hπ hη,
     hρ.image_comap_skeleton f hπ hη,
-    fun v _ hv T z hz => hρ.isMonomialAt_comap_of_isGenericPoint f hπ hη hv hz⟩
+    fun v _ hv T z hz => hρ.isMonomialAt_comap_of_isGenericPoint f hπ hη hv hz,
+    fun v D hD => hρ.componentWeight_comap hπ hη hη2 v hD,
+    fun η'' h1 h2 D₀ h3 => hρ.stratumCell_exceptional f hπ hη hη2 h1 h2 h3,
+    fun η'' h1 h2 => hρ.stratumCell_strictTransform f hπ hη hη2 h1 h2⟩
 
 end Singularity
