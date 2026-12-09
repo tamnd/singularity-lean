@@ -217,6 +217,7 @@ import Singularity.Link.RetractionSkeleton
 import Singularity.Link.RetractionFibre
 import Singularity.Link.RetractionContinuous
 import Singularity.Link.StratumBlowupRetraction
+import Singularity.Link.StratumCellFace
 import Singularity.Link.SncLinkProof
 import Singularity.Link.SncLink
 import Singularity.Link.DualComplex

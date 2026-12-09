@@ -9888,6 +9888,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(2) (node SG0V100712), proved for X Noetherian: under the identification of the links by restriction, the skeleton of the blowup along a stratum is the skeleton of X.'
+    - name: Singularity.stalkIdeal_componentIdeal_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the stalk of the ideal of a closed set at a point off the set is the unit ideal.'
+    - name: Singularity.boundaryMultiplicity_eq_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the multiplicity of the boundary along a component Z is the same at a point c of Z and at every specialization x of c.'
+    - name: Singularity.stalkIdeal_componentIdeal_inf_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): for distinct components Z_1, Z_2 of the boundary of an snc pair, the stalks satisfy I_{Z_1} meet I_{Z_2} contained in I_{Z_1} I_{Z_2}.'
+    - name: Singularity.IsLocalEquations.mem_stratumSimplex_of_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the nonnegative weights of a point of the link that is a monomial point at a stratum point lie in the simplex of the stratum.'
+    - name: Singularity.LinkPoint.isMonomialAt_of_mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point of the skeleton whose centre is a generization of a stratum point eta is the monomial point at eta with the weights alpha_i(u) along the components through eta.'
+    - name: Singularity.LinkPoint.componentWeight_mem_stratumSimplex_of_mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the weights along the components through a stratum point eta of a point of the skeleton centred on a generization of eta lie in the simplex of the stratum.'
     - name: Singularity.componentsThrough_eq_of_isGenericPoint
       kind: theorem
       status: proved
