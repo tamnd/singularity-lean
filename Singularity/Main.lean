@@ -104,6 +104,7 @@ import Singularity.Frames.Reduction
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
+import Singularity.Frames.Coaction
 import Singularity.Frames.PBasis
 import Singularity.Frames.Conductor
 import Singularity.Frames.ConductorDescent

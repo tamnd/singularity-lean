@@ -4966,7 +4966,7 @@ status:
     - name: Singularity.LinkFrame
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii satisfying (C1) to (C3): equivariant for a character, bounded by the radii on the local rings, and bounded on the boundary. The condition that a flow normalizes the later flows is left out. Lemma 11.1.2(1) and the directness of the sum of the K_l (Lemma 11.1.2(2)) are the fields mul_mem_weight, inv_mem_weight, base_mem_weight and independent, since the structure has no torus coaction to derive them from; LinkFrame.trivialFrame and LinkFrame.cubeLinkFrame prove them when they build a frame.'
+      note: 'Milestone M2, issue #1432. Definitions 11.1.1 and 11.1.4. A link frame over k: a normal integral variety with a split torus action given by weight subgroups of the function field and a stable affine cover, an invertible stable boundary off which X is regular, and a chain of flows with radii satisfying (C1) to (C3): equivariant for a character, bounded by the radii on the local rings, and bounded on the boundary. The condition that a flow normalizes the later flows is left out. Lemma 11.1.2(1) and the directness of the sum of the K_l (Lemma 11.1.2(2)) are the fields mul_mem_weight, inv_mem_weight, base_mem_weight and independent, since the structure has no torus coaction to derive them from; LinkFrame.trivialFrame and LinkFrame.cubeLinkFrame prove them when they build a frame. The semi-invariants of a torus coaction satisfy them (mul_mem_semiInvariant, inv_mem_semiInvariant, algebraMap_mem_semiInvariant and iSupIndep_semiInvariant in Singularity.Frames.Coaction).'
     - name: Singularity.LinkFrame.IsStable
       kind: definition
       status: proved
@@ -6539,6 +6539,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2 (node SG0V101102): the subfield W_0 of a weight family.'
+    - name: Singularity.semiInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): for a coaction alpha^* : K -> L of k-algebras, with K[Gamma] embedded in L, the subgroup K_l of the f in K with alpha^*(f) = chi^l f.'
+    - name: Singularity.mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. f is in K_l if and only if alpha^*(f) = chi^l f.'
+    - name: Singularity.mul_mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction: K_l K_m is in K_(l+m).'
+    - name: Singularity.one_mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction: 1 is in K_0.'
+    - name: Singularity.algebraMap_mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction: k is in K^T = K_0.'
+    - name: Singularity.inv_mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction: f^(-1) is in K_(-l) for f in K_l.'
+    - name: Singularity.semiInvariantField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction: the invariant field K^T = K_0, a subfield of K containing k.'
+    - name: Singularity.mem_semiInvariantField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The elements of K^T are those of K_0.'
+    - name: Singularity.iSupIndep_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102) for a coaction: the sum of the K_l is direct, since the monomials chi^l are linearly independent over K.'
+    - name: Singularity.isWeightFamily_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction of the torus Spec k[Z^r]: the K_l form a weight family, so parts 2 to 4 for weight families apply.'
     - name: Singularity.IsWeightFamily.pow_mem
       kind: theorem
       status: proved
