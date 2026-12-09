@@ -16,6 +16,7 @@ This file states Definition 10.4.1 of Volume 10 of the handbook, the four statem
 * `PatchingSystem.HypersurfaceJoin i k`: `Hyp(i, k)`, joining across a hypersurface.
 * `PatchingSystem.PointFilling i k`: `Pt(i, k)`, filling near one level fibre.
 * `PatchingSystem.GlobalModels k`: `Glob(k)`, global models.
+* `PatchingSystem.FamilyPrincipalizationAt i`: the hypothesis P7 on `L_{[i]}` on its own.
 * `Patching.HypersurfaceJoinOfSphereFilling`: the statement of Proposition 10.4.2.
 * `Patching.SphereFillingOfPointFilling`: the statement of Proposition 10.4.3.
 * `Patching.PointFillingHolds`: the statement of Proposition 10.4.4.
@@ -115,6 +116,21 @@ theorem boxBoundary_zero (K : Set (G.L ∅)) (B : Box) : G.boxBoundary 0 K B = �
   · intro h
     exact h.elim
 
+/-- The family principalization hypothesis P7 on `L_{[i]}` on its own. It is the field `familyPrincipalization` of `Hypotheses` at `i`. -/
+def FamilyPrincipalizationAt (i : ℕ) : Prop :=
+  ∀ (n : ℕ) (K₀ : Set (G.L (cubeVars i))) (K : Fin n → Set (G.L (cubeVars i)))
+    (ψ : G.PLFun (cubeVars i)) (a' a : ℝ) (f : G.L (cubeVars i) → ℝ) (s₀ : G.M (cubeVars i))
+    (s : Fin n → G.M (cubeVars i)),
+    a' < a → f ∈ G.Φ (cubeVars i) → G.IsSaturated K₀ → (∀ l, G.IsSaturated (K l)) →
+    K₀ ⊆ interior (G.VisPL s₀ ψ) → (∀ l, K l ⊆ interior (G.VisPL (s l) ψ)) →
+    (∀ l, K l ∩ {z | ψ.eval z ≤ a} ⊆ K₀ ∩ interior (G.Mt (s l) s₀)) →
+    ∃ (t₀ : G.M (cubeVars i)) (t : Fin n → G.M (cubeVars i)),
+      (K₀ ⊆ interior (G.Vis t₀ f) ∩ interior (G.Vis t₀ (G.logFn s₀)) ∧
+        K₀ ∩ interior (G.Vis s₀ f) ⊆ interior (G.Vis s₀ (G.logFn t₀))) ∧
+      ∀ l, K l ⊆ interior (G.Vis (t l) f) ∩ interior (G.Vis (t l) (G.logFn (s l))) ∧
+        K l ∩ interior (G.Vis (s l) f) ⊆ interior (G.Vis (s l) (G.logFn (t l))) ∧
+        K l ∩ {z | ψ.eval z ≤ a'} ⊆ interior (G.Mt (t l) t₀)
+
 /-- `Sph(i, k)` holds for `k ≥ D`: by Lemma 10.3.1(b) the set `K` is empty. -/
 theorem sphereFilling_of_le {D : ℕ} (hG : G.Hypotheses D) {i k : ℕ} (hk : D ≤ k) :
     G.SphereFilling i k := by
@@ -132,10 +148,11 @@ def HypersurfaceJoinOfSphereFilling : Prop :=
   ∀ G : PatchingSystem.{u, v}, G.GluingProperty → G.SliceGluingProperty → ∀ i k : ℕ,
     G.SphereFilling i (k + 1) → G.HypersurfaceJoin i k
 
-/-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it from P1 and P7 with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is proved as `Patching.sphereFillingOfPointFilling` in `Singularity.Patching.SphereFilling`. -/
+/-- The statement of Proposition 10.4.3 (point fillings and joins give spheres): for a patching system that satisfies P1, and P7 on `L_{[i+1]}`, `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)`. The book proves it with Lemmas 10.3.1(e), 10.3.2, 10.3.4 and 10.3.5. It is proved as `Patching.sphereFillingOfPointFilling` in `Singularity.Patching.SphereFilling`. -/
 def SphereFillingOfPointFilling : Prop :=
-  ∀ (G : PatchingSystem.{u, v}) (D : ℕ), G.Hypotheses D → ∀ i k : ℕ,
-    G.PointFilling i k → G.HypersurfaceJoin (i + 1) k → G.SphereFilling i k
+  ∀ G : PatchingSystem.{u, v}, G.GluingProperty → ∀ i k : ℕ,
+    G.FamilyPrincipalizationAt (i + 1) → G.PointFilling i k → G.HypersurfaceJoin (i + 1) k →
+    G.SphereFilling i k
 
 /-- The statement of Proposition 10.4.4 (filling near a level fibre): `Pt(i, k)` holds whenever `i + 1 ≤ k`. The book proves it from P1, P2, P4, P5 and P6 with Lemmas 10.3.1(a), 10.3.1(d) and 10.3.6. It is proved as `Patching.pointFillingHolds` in `Singularity.Patching.PointFilling`. -/
 def PointFillingHolds : Prop :=
