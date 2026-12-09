@@ -64405,6 +64405,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook for given data: if t controls s at w with t and s admissible, the value of Tc(J) at a point over w on a normalized blowup along t is at most that on a normalized blowup along s, by taylorValueTransfer (from KatoLogRefinement and KatoChartNear) and Proposition 9.2.2(2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorValueEq_of_isEquivalentAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook for equivalent models: if s and t are admissible with s ~_w t, then |Tc_s(J)|_w = |Tc_t(J)|_w for every J and all data, by the remark in both directions (from KatoLogRefinement and KatoChartNear).'
+    - name: Singularity.GaussPointOnLink.point_eq_of_isEquivalentAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook: equivalent models have the same Gauss point, eta_s(w) = eta_t(w) if s ~_w t, by the equality of Taylor values, Proposition 9.2.2(4) and Theorem 7.3.7 (from KatoLogRefinement and KatoChartNear).'
     - name: Singularity.exists_isLogRefinement_step_prod
       kind: theorem
       status: proved
