@@ -84321,3 +84321,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example (3) after Definition 7.6.1, with Example 7.5.7 (E2b): the vertex (2, 1) of the skeleton of the A_2 resolution is the divisorial point w_E of the exceptional curve of the ray (2, 1), with m_E = ord_E(z) = 1.'
+    - name: Singularity.setOf_centre_eq_originPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4) of the handbook: in the link of (A^2, (xy)), the tube of the origin is the set of points w with 0 < a(w) < 1, that is r^(-1)({w_a : 0 < a < 1}).'
+    - name: Singularity.isOpen_setOf_centre_eq_originPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4) of the handbook: in the link of (A^2, (xy)), the tube of the origin is open, being cut out by |x| < 1 and |y| < 1.'
+    - name: Singularity.not_isClosed_setOf_centre_eq_originPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4) of the handbook: in the link of (A^2, (xy)), the tube of the origin is not closed, since w_a lies in it for 0 < a < 1 and w_a tends to w_1, which is centred at the generic point of D_1.'
