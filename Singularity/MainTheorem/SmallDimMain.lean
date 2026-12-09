@@ -30,10 +30,7 @@ These theorems carry, besides the cited inputs, the hypotheses that are open in 
 * Statements `F_n(k)`, `C_n(k)` and `P_n(k)`, and the three parts of Question 8.4.3 for `k` and `n`, for `n = 2` and `n = 3`.
 * For `n = 3`, Statements O and X in transcendence degree two.
 
-They also carry named inputs that the book proves or cites and the main line does not prove yet.
-
-* The inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`), as in `resolution_of_statements`.
-* For `n = 3`, the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). They contain Theorem 13.4.3.
+They also carry the named inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`) that the book cites and the main line does not prove yet, as in `resolution_of_statements`. Theorem 17.5.1 has no named input: the case of Theorem 13.4.3 that its proof uses is proved (`Monomialization.mem_henselizationIn_gaussTower`).
 -/
 
 universe u
@@ -67,7 +64,7 @@ theorem resolution_two_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field k
 
 /-- **Theorem 22.1.3 for `n = 3`.** Let `k` be a perfect field of characteristic `p > 0`. Assume Statements O and X in transcendence degree two (`hO`, `hX`), assume Statements `F_3(k)`, `C_3(k)` and `P_3(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n = 3` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k` in dimension three.
 
-Statement `M_3(k)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`). Statements O and X in transcendence degree one there come from Corollary 22.3.5, from [Lip78] (`hL`) and [CJS20, Theorem 0.3] (`hCJS`). Statement `T_3` comes from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`, A.7.3) and [CJS20, Corollary 0.4] (`hDiv`, A.7.2(b)). The named inputs are the inputs of Theorem 17.5.1 (`hM`) and those of Theorem 12.3.1 (`hin`). -/
+Statement `M_3(k)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`). Statements O and X in transcendence degree one there come from Corollary 22.3.5, from [Lip78] (`hL`) and [CJS20, Theorem 0.3] (`hCJS`). Statement `T_3` comes from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`, A.7.3) and [CJS20, Corollary 0.4] (`hDiv`, A.7.2(b)). The named inputs are those of Theorem 12.3.1 (`hin`). -/
 theorem resolution_three_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
     [CharP k p] (hL : LipmanSurfaceResolution.{u}) (hCJS : EmbeddedResolutionOfCurves.{u})
     (hCP : ThreefoldResolution.{u}) (hDiv : EmbeddedResolutionOfDivisors.{u})
@@ -75,10 +72,10 @@ theorem resolution_three_of_perfect {p : ℕ} [Fact p.Prime] (k : Type u) [Field
     (hF : ApproximateAdditiveFlowOver p k 3) (hC : StableChartOver k 3)
     (hP : FramePatchingOver p 3 k) (hQa : ChartNearFibreOfLinkInputsOver p 3 k)
     (hQb : ChartsOverBoxesOfLinkInputsOver p 3 k) (hQc : NewFlowOfLinkInputsOver p 3 k)
-    (hM : Monomialization.MonomializationInputs p 3 k) (hin : OneBlowup.OneBlowupInputs.{u} p) :
+    (hin : OneBlowup.OneBlowupInputs.{u} p) :
     ResolutionConclusionsOver 3 k :=
   resolution_of_statements k (isFFiniteField_of_perfectRing k p)
-    ⟨⟨Monomialization.monomialization_three_of_statementO_two k hL hCJS hCP hDiv hO hX hM,
+    ⟨⟨Monomialization.monomialization_three_of_statementO_two k hL hCJS hCP hDiv hO hX,
       hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
 
 /-- **Theorem 22.1.4 for `n + r ≤ 2`**, with no hypothesis of Part IV. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`), and let `n + r ≤ 2`. Assume Statements `F_{n+r}(F)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
@@ -99,7 +96,7 @@ theorem resolution_of_finiteType_over_perfect_two {p n r : ℕ} [Fact p.Prime] (
 
 /-- **Theorem 22.1.4 for `n + r ≤ 3`**, with Statements O and X in transcendence degree two over `F` as the only hypotheses of Part IV. Let `F` be a perfect field of characteristic `p > 0`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`), and let `n + r ≤ 3`. Assume Statements O and X in transcendence degree two over `F` (`hO`, `hX`), assume Statements `F_{n+r}(F)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`), and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
 
-Statement `M_3(F)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`), with Statements O and X in transcendence degree one from Corollary 22.3.5 and Statement `T_3` from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`) and [CJS20, Corollary 0.4] (`hDiv`). It gives `M_{n+r}(F)`, and the rest is `resolution_of_finiteType_over_perfect_of_monomialization`. The named inputs are those of Theorem 17.5.1 over `F` (`hM`) and of Theorem 12.3.1 (`hin`). -/
+Statement `M_3(F)` is Theorem 17.5.1 for `n = 3` (`Monomialization.monomialization_three_of_statementO_two`), with Statements O and X in transcendence degree one from Corollary 22.3.5 and Statement `T_3` from Corollary 17.2.14(b), from [CP08, CP09] (`hCP`) and [CJS20, Corollary 0.4] (`hDiv`). It gives `M_{n+r}(F)`, and the rest is `resolution_of_finiteType_over_perfect_of_monomialization`. The named inputs are those of Theorem 12.3.1 (`hin`). -/
 theorem resolution_of_finiteType_over_perfect_three {p n r : ℕ} [Fact p.Prime] (F k : Type u)
     [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
     (hr : Algebra.trdeg F k = r) (hnr : n + r ≤ 3) (hL : LipmanSurfaceResolution.{u})
@@ -108,11 +105,10 @@ theorem resolution_of_finiteType_over_perfect_three {p n r : ℕ} [Fact p.Prime]
     (hX : Monomialization.StatementX F p 2) (hF : ApproximateAdditiveFlowOver p F (n + r))
     (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
     (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
-    (hQc : NewFlowOfLinkInputsOver p n k) (hM : Monomialization.MonomializationInputs p 3 F)
-    (hin : OneBlowup.OneBlowupInputs.{u} p) : ResolutionConclusionsOver n k :=
+    (hQc : NewFlowOfLinkInputsOver p n k) (hin : OneBlowup.OneBlowupInputs.{u} p) : ResolutionConclusionsOver n k :=
   resolution_of_finiteType_over_perfect_of_monomialization F k hk hr
     (fun K _ _ hK hK3 => Monomialization.monomialization_three_of_statementO_two F hL hCJS hCP
-      hDiv hO hX hM K hK (hK3.trans (by exact_mod_cast hnr)))
+      hDiv hO hX K hK (hK3.trans (by exact_mod_cast hnr)))
     hF hC hP hQa hQb hQc hin
 
 end Singularity

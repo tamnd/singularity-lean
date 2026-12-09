@@ -13,12 +13,14 @@ Theorem 13.4.3 of Volume 10 of the handbook, Kuhlmann's generalized stability th
 
 A subfield `F` of `Ω` is defectless (Definition 4.4.2) when every finite extension `L` of its henselization `F^h` inside `Ω` has `[L : F^h] = e(L/F^h) f(L/F^h)`, with the ramification index `e` the index of the value groups and the inertia degree `f` the degree of the residue fields (`IsDefectlessIn`). The theorem is cited, so it enters as the named input `GeneralizedStability`: if `F` is defectless and `K/F` is finitely generated without transcendence defect, then `K` is defectless.
 
+The main line does not use this file's results: Corollary 13.4.4 uses Theorem 13.4.3 only to show that the henselization of `κ₀(x₁, …, x_r)` has no proper finite immediate extension in `Ω`, and that case is proved without it (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). The statement and the book's derivation of the special case stay here.
+
 The special case is proved from it. A trivially valued subfield `F` is defectless, since every finite extension of `F^h` is trivially valued, with `e = 1` and `f = [L : F^h]` (`isDefectlessIn_of_trivial`). For `x₁, …, x_r` with `ℤ`-independent orders, the field `F(x₁, …, x_r)` over `F` has transcendence degree `r`, rational rank `r` over the value group `0` of `F`, and the residue field of `F`, so it has no transcendence defect and is defectless (`isDefectlessIn_gaussTower`).
 
 ## Main definitions
 
 * `IsDefectlessIn F`: Definition 4.4.2, the subfield `F` of `Ω` is defectless.
-* `GeneralizedStability k κ`: Theorem 13.4.3, Kuhlmann's generalized stability theorem, a named input.
+* `GeneralizedStability k κ`: Theorem 13.4.3, Kuhlmann's generalized stability theorem, a cited statement that the main line no longer takes as an input.
 
 ## Main results
 

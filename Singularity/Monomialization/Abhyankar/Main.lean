@@ -19,9 +19,9 @@ The proof is the book's. Let `K` have corank `0`, and let `κ₀` and `x₁, …
 * `hasLM_gaussTower`: Step 3, the field `K_0 = κ₀(x₁, …, x_r)` has LM.
 * `lm_of_corank_eq_zero`: Theorem 13.4.5.
 
-## What is not proved
+## Inputs
 
-Theorem 13.4.3, Kuhlmann's generalized stability theorem, is the cited named input `GeneralizedStability`, used in Corollary 13.4.4. Theorem 13.3.7 is `henselizationInvariance` of `Chart/HenselizationInvariance.lean`.
+Corollary 13.4.4 uses Theorem 13.4.3, Kuhlmann's generalized stability theorem, only in the case that `K_0^h` has no proper finite immediate extension in `Ω`, and this case is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). So the theorem has no named input. Theorem 13.3.7 is `henselizationInvariance` of `Chart/HenselizationInvariance.lean`.
 -/
 
 universe u
@@ -45,11 +45,11 @@ theorem hasLM_gaussTower [PerfectField k] (hFG : F.FG) (hF : ∀ c ∈ F, c ≠ 
     exact ⟨hasLM_adjoinOne_of_isGaussTuple hLM hfg (isGaussTuple_gaussTower hF hx (by omega))
       (ne_zero_of_linearIndependent_order hx (by omega)), fg_adjoinOne hfg _⟩
 
-/-- **Theorem 13.4.5**, Abhyankar valuations have LM: for `k` perfect and `Ω` algebraically closed, every function field in `Ω` of corank `0` has LM, given Theorem 13.4.3 (`GeneralizedStability`). Theorem 13.3.7 is `henselizationInvariance`. -/
+/-- **Theorem 13.4.5**, Abhyankar valuations have LM: for `k` perfect and `Ω` algebraically closed, every function field in `Ω` of corank `0` has LM. Corollary 13.4.4 uses Theorem 13.4.3 in the case that is proved (`mem_henselizationIn_gaussTower`), and Theorem 13.3.7 is `henselizationInvariance`. -/
 theorem lm_of_corank_eq_zero [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
-    (hS : GeneralizedStability k κ) (hK : IsFunctionFieldIn K) (h0 : corank K = 0) : HasLM K := by
+    (hK : IsFunctionFieldIn K) (h0 : corank K = 0) : HasLM K := by
   obtain ⟨κ₀, x, h⟩ := exists_isNormalForm hK.1 h0
-  have heq := h.henselizationIn_gaussTower_eq hS hK.1 h0
+  have heq := h.henselizationIn_gaussTower_eq hK.1 h0
   obtain ⟨hLM, hK₀⟩ := hasLM_gaussTower h.fg h.absVal_eq_one h.linearIndependent le_rfl
   -- `K_0` has the value group of `K`, so its absolute value is not trivial.
   have hval := h.valueGroup_gaussTower

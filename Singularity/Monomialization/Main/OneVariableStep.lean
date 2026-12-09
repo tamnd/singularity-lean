@@ -26,7 +26,7 @@ The proof of Corollary 17.4.2 checks the hypotheses of Corollary 14.4.2. The one
 
 ## What is not proved
 
-The file has no named input of its own; the hypotheses of `lm_of_statements` are the named inputs of the results it uses, and the book proves them, except Theorem 13.4.3, which it cites. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/ZeroDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`exists_isTerminalPair_of_coordinateDistance_eq_zero`), and it has no named input. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero` of `OneVariable/PotentialZero.lean`), which needs `k` perfect, and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is `lm_of_oneVariable_terminal` of `Induction/Main.lean`, from Theorem 13.4.5 (`lm_of_corank_eq_zero` of `Abhyankar/Main.lean`), which is proved from Theorem 13.4.3 (`GeneralizedStability`, cited from [Kuh10, Theorem 1.1]) and Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`); Theorem 13.4.3 is the hypothesis `h1343` here. Proposition 14.3.5(b) is proved from Theorem 13.3.7 in `Induction/Relative.lean` (`oneVariableProperty_of_states`). Theorems 13.3.7 and 13.4.3 belong to Chapter 13, Corollary 14.4.2 to Chapter 14.
+The file has no named input of its own; the hypotheses of `lm_of_statements` are the statements of Corollary 17.4.2, and the results it uses have no named input. Theorem 17.2.3 is `exists_isTerminalPair_of_not_hasBoundedDerivations` of `Main/ZeroDistance.lean`, from Theorem 17.1.6 (`hasBoundedDerivations_of_coordinateDistance_pos`) and Proposition 17.2.2 (`exists_isTerminalPair_of_coordinateDistance_eq_zero`), and it has no named input. Theorem 17.3.2 is `resolvingChartsExist_of_statements` of `Main/MeasureInduction.lean`, from Theorem 15.2.3 (`exists_resolvingChart_of_potential_eq_zero` of `OneVariable/PotentialZero.lean`), which needs `k` perfect, and the inclusion (H1) of Proposition 13.3.2 (`exists_absVal_sub_lt_of_mem_henselizationIn`). Corollary 14.4.2 is `lm_of_oneVariable_terminal` of `Induction/Main.lean`, from Theorem 13.4.5 (`lm_of_corank_eq_zero` of `Abhyankar/Main.lean`), which is proved from Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`) and the case of Theorem 13.4.3 (cited from [Kuh10, Theorem 1.1]) that it uses, which is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). Proposition 14.3.5(b) is proved from Theorem 13.3.7 in `Induction/Relative.lean` (`oneVariableProperty_of_states`). Theorems 13.3.7 and 13.4.3 belong to Chapter 13, Corollary 14.4.2 to Chapter 14.
 -/
 
 open NNReal
@@ -83,29 +83,28 @@ theorem oneVariableProperty_of_statementO_X [PerfectField k] [IsAlgClosed κ] {p
     (by simp)
   refine ⟨C, hC.isMonomialChart, hC.hasMonomialDenominators, fun g hg => ?_⟩
   -- Step 4: the factors of `P` in `R_C` are monomials.
-  have hPmono : IsMonomial C (∏ g ∈ Ψ, (q g).1 * (q g).2) := by
+  have hPmono : Charts.IsMonomial C (∏ g ∈ Ψ, (q g).1 * (q g).2) := by
     rw [← hψ]; exact hC.isMonomial_aeval
   have hR : ∀ x ∈ A₀, x ∈ C.ring := fun x hx => hC.hasMonomialDenominators.1 hx
   have hrest := hPA (Ψ.erase g) (Finset.erase_subset g Ψ)
   have hPeq : ∏ g ∈ Ψ, (q g).1 * (q g).2 = (q g).1 * (q g).2 * ∏ g' ∈ Ψ.erase g, (q g').1 * (q g').2 :=
     (Finset.mul_prod_erase Ψ _ hg).symm
-  have ha : IsMonomial C (q g).1 :=
+  have ha : Charts.IsMonomial C (q g).1 :=
     isMonomial_of_mul_isMonomial hC.isMonomialChart (hR _ (hq1 g hg))
       (hR _ (mul_mem (hq2 g hg) hrest))
       (by rw [← mul_assoc, ← hPeq]; exact hPmono)
-  have hb : IsMonomial C (q g).2 :=
+  have hb : Charts.IsMonomial C (q g).2 :=
     isMonomial_of_mul_isMonomial hC.isMonomialChart (hR _ (hq2 g hg))
       (hR _ (mul_mem (hq1 g hg) hrest))
       (by rw [← mul_assoc, mul_comm (q g).2, ← hPeq]; exact hPmono)
   rw [hgq g hg, div_eq_mul_inv]
   exact isMonomial_mul hC.isMonomialChart.z_ne_zero ha (isMonomial_inv hb)
 
-/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. The input of Corollary 14.4.2 (`lm_of_oneVariable_terminal`) is Theorem 13.4.3, which is `h1343`. Theorem 13.3.7, which Corollary 14.4.2 and Theorem 17.4.1 also use, is `henselizationInvariance`. -/
+/-- Corollary 17.4.2, local monomialization in transcendence degree `n`, in the big field `Ω = κ((t^ℝ))` with `κ` algebraically closed: fix `n ≥ 1`. If Statements O and X hold in `Ω` in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds in `Ω`, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. Corollary 14.4.2 (`lm_of_oneVariable_terminal`) has no named input. Theorem 13.3.7, which Corollary 14.4.2 and Theorem 17.4.1 use, is `henselizationInvariance`. -/
 theorem lm_of_statements [PerfectField k] [IsAlgClosed κ] {p n : ℕ} [ExpChar k p] (hp : 2 ≤ p)
-    (h1343 : GeneralizedStability k κ)
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
     (hT : StatementTIn k κ n) : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
-  lm_of_oneVariable_terminal h1343 (fun d hd hd' =>
+  lm_of_oneVariable_terminal (fun d hd hd' =>
       oneVariableProperty_of_statementO_X hp (hOX d hd hd').1 (hOX d hd hd').2)
       fun L hL hn hc => by
     by_cases hb : HasBoundedDerivations L

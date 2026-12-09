@@ -23,7 +23,7 @@ The book's proof, by induction on `m`. Let `K` be a function field in `Ω` of tr
 
 ## What is not proved
 
-Theorem 13.4.5 is proved from Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1], and Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`), so Corollary 14.4.2 takes Theorem 13.4.3 as a hypothesis. The last sentence of Theorem 14.4.1, on abstract valued fields, needs Proposition 14.1.1(b) and is not stated here; Theorem 17.5.1 (`monomialization_of_perfect`) carries out that transfer.
+Theorem 13.4.5 uses Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1], only in the case that is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`), and Theorem 13.3.7 (`henselizationInvariance` of `Chart/HenselizationInvariance.lean`), so Corollary 14.4.2 has no named input. The last sentence of Theorem 14.4.1, on abstract valued fields, needs Proposition 14.1.1(b) and is not stated here; Theorem 17.5.1 (`monomialization_of_perfect`) carries out that transfer.
 -/
 
 universe u
@@ -74,14 +74,13 @@ theorem lm_of_corankZero_oneVariable_terminal {n : ℕ}
   | base => exact fun hn => step 1 hn fun h => absurd h (by norm_num)
   | succ m _ ih => exact fun hn => step (m + 1) hn fun _ => by simpa using ih (by omega)
 
-/-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`, for `k` perfect and `Ω` algebraically closed: given Theorem 13.4.3, which with Theorem 13.3.7 gives Theorem 13.4.5 (`lm_of_corank_eq_zero`), if `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. -/
-theorem lm_of_oneVariable_terminal [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
-    (hS : GeneralizedStability k κ) {n : ℕ}
+/-- Corollary 14.4.2, the induction with Chapter 13, in the big field `Ω = κ((t^ℝ))`, for `k` perfect and `Ω` algebraically closed, with Theorem 13.4.5 (`lm_of_corank_eq_zero`): if `OV_d` holds for `1 ≤ d ≤ n - 1` and every function field in `Ω` of positive corank and transcendence degree at most `n` has a terminal pair, then `LM_m(Ω)` holds for `1 ≤ m ≤ n`. -/
+theorem lm_of_oneVariable_terminal [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] {n : ℕ}
     (hOV : ∀ d, 1 ≤ d → d ≤ n - 1 → OneVariableProperty k κ d)
     (hT : ∀ L : IntermediateField k (HahnSeries ℝ κ), IsFunctionFieldIn L →
       Algebra.trdeg k L ≤ n → 0 < corank L →
         ∃ (l : IntermediateField k (HahnSeries ℝ κ)) (T : HahnSeries ℝ κ), IsTerminalPair L l T) :
     ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m :=
-  lm_of_corankZero_oneVariable_terminal (fun _ hL _ hc => lm_of_corank_eq_zero hS hL hc) hOV hT
+  lm_of_corankZero_oneVariable_terminal (fun _ hL _ hc => lm_of_corank_eq_zero hL hc) hOV hT
 
 end Singularity.Monomialization

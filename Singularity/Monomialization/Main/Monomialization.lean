@@ -16,10 +16,6 @@ Theorem 17.5.1 of Volume 10 of the handbook, for one `n`: over a perfect field `
 
 The proof follows the book. A valuation ring `V` of rank one of a function field `K/k` gives a real absolute value `|·|` on `K` with valuation ring `V`, trivial on `k` and nontrivial, so `K` is not algebraic over `k`. Proposition 14.1.1(b) embeds `(K, |·|)` isometrically into the big field `Ω = κ((t^ℝ))` as a function field `σ(K)` of the same transcendence degree `m`, with `1 ≤ m ≤ n`. Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)`, so `σ(K)` has LM, and Theorem 13.1.11 gives the conclusion of Statement M for `(K, V)`.
 
-## Main definitions
-
-* `MonomializationInputs p n k`: the result of Chapter 13 that the proof of Theorem 17.5.1 uses and the main line does not prove yet.
-
 ## Main results
 
 * `exists_isBigFieldConstants`: a field `κ` as in Proposition 14.1.1 exists, the algebraic closure of `k(x_1, x_2, ...)`.
@@ -35,9 +31,9 @@ The book states Theorem 17.5.1 for all `n` at once, under Statements O and X in 
 
 The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local monomialization in Lean is defined for subfields of `Ω` (`Singularity.Charts.HasLM`), so Theorem 13.1.11 (`statementM_of_hasLM` of `Chart/StatementM.lean`) asks that the image of an isometric `k`-embedding of `(K, |·|)` into `Ω` has LM, which is LM of `(K, |·|)` by Proposition 13.1.10(b).
 
-## What is not proved
+## Inputs
 
-The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the input of Corollary 17.4.2 (`lm_of_statements`), which is Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) is proved: it uses Kaplansky's uniqueness theorem [Kap42, Theorem 5], Appendix A.4.15, which is proved (`kaplanskyUniqueness` of `Valuation/KaplanskyUnique.lean`), and Krull's bound on immediate extensions [Kru32], Appendix A.4.14, which is proved (`exists_forall_isImmediate_mk_le`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
+The proof has no named input. Corollary 17.4.2 (`lm_of_statements`) uses Theorem 13.4.5 (`lm_of_corank_eq_zero`) through Corollary 14.4.2 (`lm_of_oneVariable_terminal`), and Theorem 13.4.5 uses Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1], only in the case that is proved (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`). Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) is proved: it uses Kaplansky's uniqueness theorem [Kap42, Theorem 5], Appendix A.4.15, which is proved (`kaplanskyUniqueness` of `Valuation/KaplanskyUnique.lean`), and Krull's bound on immediate extensions [Kru32], Appendix A.4.14, which is proved (`exists_forall_isImmediate_mk_le`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
 -/
 
 open NNReal
@@ -47,13 +43,6 @@ universe u
 namespace Singularity.Monomialization
 
 open Charts
-
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorem 13.4.3, which gives Corollary 17.4.2. Kaplansky's uniqueness theorem, which gives Proposition 14.1.1(b), is proved (`kaplanskyUniqueness`). -/
-structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
-    Prop where
-  /-- Theorem 13.4.3 in every big field, Appendix A.4.17 [Kuh10, Theorem 1.1], which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
-  generalizedStability :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → GeneralizedStability k κ
 
 /-- A field `κ` as in Proposition 14.1.1 exists: the algebraic closure of the field of rational functions `k(x_1, x_2, ...)` in countably many variables is algebraically closed and of infinite transcendence degree over `k`. -/
 theorem exists_isBigFieldConstants (k : Type u) [Field k] :
@@ -124,11 +113,11 @@ theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type 
     (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationOver k n :=
   (rankOneMonomializationRatRankOver_of_lmInDim hE hLM).rankOneMonomializationOver
 
-/-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs `h`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b), `IsBigFieldConstants.hasIsometricEmbeddings`) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
+/-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b), `IsBigFieldConstants.hasIsometricEmbeddings`) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
 theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) :
+    (hT : StatementT k n) :
     ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ),
       HasIsometricEmbeddings k κ ∧ ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m := by
   obtain ⟨κ, _, _, hκ⟩ := exists_isBigFieldConstants k
@@ -137,25 +126,23 @@ theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field
   exact ⟨κ, inferInstance, inferInstance,
     hκ.hasIsometricEmbeddings p,
     lm_of_statements (Fact.out : p.Prime).two_le
-      (h.generalizedStability κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
 
 /-- **Theorem 17.5.1**, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds in the form of the book: every `ψ ∈ Ψ` is a unit times a Laurent monomial in `rr(V)` members of a regular system of parameters.
 
-The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationRatRankOver_of_lmInDim`) gives `M_n(k)`. The result that the book cites and the main line does not prove yet, Theorem 13.4.3, is the hypothesis `h`. -/
+The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationRatRankOver_of_lmInDim`) gives `M_n(k)`. -/
 theorem monomializationRatRank_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) :
-    RankOneMonomializationRatRankOver k n := by
-  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+    (hT : StatementT k n) : RankOneMonomializationRatRankOver k n := by
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT
   exact rankOneMonomializationRatRankOver_of_lmInDim hE hLM
 
 /-- Theorem 17.5.1 for one `n`, in the weaker form `RankOneMonomializationOver`, with a monomial in all members of the regular system of parameters, which is the form that Chapters 8 to 12 use. -/
 theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
     [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n :=
-  (monomializationRatRank_of_perfect k hOX hT h).rankOneMonomializationOver
+    (hT : StatementT k n) : RankOneMonomializationOver k n :=
+  (monomializationRatRank_of_perfect k hOX hT).rankOneMonomializationOver
 
 end Singularity.Monomialization

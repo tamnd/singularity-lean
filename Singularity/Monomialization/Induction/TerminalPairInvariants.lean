@@ -83,7 +83,7 @@ theorem ratRank_henselizationIn (K : IntermediateField k (HahnSeries ℝ κ)) :
 
 /-- The henselization `K^h` has the residue transcendence degree of `K`, since it is algebraic over `K`. -/
 theorem residueTrdeg_henselizationIn (K : IntermediateField k (HahnSeries ℝ κ)) :
-    residueTrdeg (henselizationIn K) = residueTrdeg K :=
+    Charts.residueTrdeg (henselizationIn K) = Charts.residueTrdeg K :=
   residueTrdeg_eq_of_isAlgebraic (le_henselizationIn K) fun _ hy =>
     isAlgebraic_of_mem_henselizationIn hy
 
@@ -119,9 +119,9 @@ theorem invariants [IsAlgClosed (HahnSeries ℝ κ)] (hlT : IsTerminalPair K l T
       residueField K = residueField (henselizationIn K) ∧
       ratRank l = ratRank (adjoinOne l T) ∧ ratRank (adjoinOne l T) = ratRank K ∧
       ratRank K = ratRank (henselizationIn K) ∧
-      residueTrdeg l = residueTrdeg (adjoinOne l T) ∧
-      residueTrdeg (adjoinOne l T) = residueTrdeg K ∧
-      residueTrdeg K = residueTrdeg (henselizationIn K) :=
+      Charts.residueTrdeg l = Charts.residueTrdeg (adjoinOne l T) ∧
+      Charts.residueTrdeg (adjoinOne l T) = Charts.residueTrdeg K ∧
+      Charts.residueTrdeg K = Charts.residueTrdeg (henselizationIn K) :=
   ⟨hlT.transcendental, hlT.isFunctionFieldIn_adjoinOne, hlT.trdeg_adjoinOne,
     hlT.valueGroup_adjoinOne, (valueGroup_henselizationIn K).symm, hlT.residueField_adjoinOne,
     (residueField_henselizationIn K).symm, hlT.ratRank_adjoinOne.symm,
