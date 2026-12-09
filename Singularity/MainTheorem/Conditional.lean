@@ -29,6 +29,7 @@ The proof follows the book. The positive answer to Question 8.4.3 gives property
 * `resolution_of_statements`: Theorem 22.1.1.
 * `resolution_of_perfect_of_statements`: Theorem 22.1.3.
 * `resolution_of_finiteType_over_perfect`: Theorem 22.1.4.
+* `resolution_of_finiteType_over_perfect_of_monomialization`: Steps 1, 3 and 4 of the proof of Theorem 22.1.4, with Statement `M_{n+r}(F)` as a hypothesis.
 
 ## The choices
 
@@ -120,9 +121,30 @@ theorem resolution_of_perfect_of_statements {p n : ℕ} [Fact p.Prime] (k : Type
   resolution_of_statements k (isFFiniteField_of_perfectRing k p)
     ⟨⟨Monomialization.monomialization_of_perfect k hOX hT hM, hF, hC⟩, hQa, hQb, hQc, hP⟩ hin
 
+/-- Steps 1, 3 and 4 of the proof of Theorem 22.1.4, with Statement `M_{n+r}(F)` given in place of Step 2. Let `F` be a perfect field of characteristic `p` and `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`). Assume Statements `M_{n+r}(F)` and `F_{n+r}(F)` (`hMF`, `hF`), Statements `C_n(k)` and `P_n(k)` (`hC`, `hP`), and a positive answer to Question 8.4.3 for `k` and `n` (`hQa`, `hQb`, `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
+
+Statement `M_n(k)` is the shift of Theorem 17.6.3 (`Monomialization.monomialization_shift`) and Statement `F_n(k)` the shift of Theorem 19.2.5 (`ApproximateAdditiveFlowOver.shift`). The field `k` is F-finite by Theorem 3.2.4(c) (`isFFiniteField_of_essFiniteType`), since the perfect field `F` is F-finite. -/
+theorem resolution_of_finiteType_over_perfect_of_monomialization {p n r : ℕ} [Fact p.Prime]
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hr : Algebra.trdeg F k = r)
+    (hMF : RankOneMonomializationOver F (n + r)) (hF : ApproximateAdditiveFlowOver p F (n + r))
+    (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
+    (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
+    (hQc : NewFlowOfLinkInputsOver p n k) (hin : OneBlowup.OneBlowupInputs.{u} p) :
+    ResolutionConclusionsOver n k := by
+  have : CharP k p := charP_of_injective_algebraMap (algebraMap F k).injective p
+  have : Algebra.EssFiniteType F (⊤ : IntermediateField F k) :=
+    IntermediateField.essFiniteType_iff.mpr hk
+  have : Algebra.EssFiniteType F k :=
+    .of_surjective IntermediateField.topEquiv.toAlgHom IntermediateField.topEquiv.surjective
+  exact resolution_of_statements k
+    (isFFiniteField_of_essFiniteType (isFFiniteField_of_perfectRing F p))
+    ⟨⟨Monomialization.monomialization_shift F k hk hr hMF, hF.shift hk hr, hC⟩, hQa, hQb, hQc,
+      hP⟩ hin
+
 /-- Theorem 22.1.4, fields finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r` (`hk`, `hr`), and let `n ≥ 0`. Assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}`, all over `F` (`hOX`, `hT`); assume Statements `F_{n+r}(F)`, `C_n(k)` and `P_n(k)` (`hF`, `hC`, `hP`); and assume that Question 8.4.3 has a positive answer for `k` and `n` (its parts `hQa`, `hQb` and `hQc`). Then conclusions (1), (2) and (3) of Theorem 22.1.1 hold over `k`.
 
-Statement `M_n(k)` is Corollary 17.6.4 (`Monomialization.monomialization_of_finiteType_over_perfect`), Theorem 17.5.1 over `F` followed by the shift of Theorem 17.6.3. Statement `F_n(k)` is the shift of Theorem 19.2.5 (`ApproximateAdditiveFlowOver.shift`). Two further hypotheses are results that the main line does not prove yet: the inputs of Theorem 17.5.1 over `F` with `n + r` in place of `n` (`hM`), and the inputs of Theorem 12.3.1 (`hin`). Step 1 of the book, that `k` is F-finite, follows from Theorem 3.2.4(c) (`isFFiniteField_of_essFiniteType`), since the perfect field `F` is F-finite. -/
+Statement `M_n(k)` is Corollary 17.6.4, Theorem 17.5.1 over `F` (`Monomialization.monomialization_of_perfect`) followed by the shift of Theorem 17.6.3, as in `resolution_of_finiteType_over_perfect_of_monomialization`. Statement `F_n(k)` is the shift of Theorem 19.2.5 (`ApproximateAdditiveFlowOver.shift`). Two further hypotheses are results that the main line does not prove yet: the inputs of Theorem 17.5.1 over `F` with `n + r` in place of `n` (`hM`), and the inputs of Theorem 12.3.1 (`hin`). Step 1 of the book, that `k` is F-finite, follows from Theorem 3.2.4(c) (`isFFiniteField_of_essFiniteType`), since the perfect field `F` is F-finite. -/
 theorem resolution_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k : Type u) [Field F]
     [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
     (hr : Algebra.trdeg F k = r)
@@ -132,15 +154,8 @@ theorem resolution_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k 
     (hC : StableChartOver k n) (hP : FramePatchingOver p n k)
     (hQa : ChartNearFibreOfLinkInputsOver p n k) (hQb : ChartsOverBoxesOfLinkInputsOver p n k)
     (hQc : NewFlowOfLinkInputsOver p n k) (hM : Monomialization.MonomializationInputs p (n + r) F)
-    (hin : OneBlowup.OneBlowupInputs.{u} p) : ResolutionConclusionsOver n k := by
-  have : CharP k p := charP_of_injective_algebraMap (algebraMap F k).injective p
-  have : Algebra.EssFiniteType F (⊤ : IntermediateField F k) :=
-    IntermediateField.essFiniteType_iff.mpr hk
-  have : Algebra.EssFiniteType F k :=
-    .of_surjective IntermediateField.topEquiv.toAlgHom IntermediateField.topEquiv.surjective
-  exact resolution_of_statements k
-    (isFFiniteField_of_essFiniteType (isFFiniteField_of_perfectRing F p))
-    ⟨⟨Monomialization.monomialization_of_finiteType_over_perfect F k hk hr hOX hT hM,
-      hF.shift hk hr, hC⟩, hQa, hQb, hQc, hP⟩ hin
+    (hin : OneBlowup.OneBlowupInputs.{u} p) : ResolutionConclusionsOver n k :=
+  resolution_of_finiteType_over_perfect_of_monomialization F k hk hr
+    (Monomialization.monomialization_of_perfect F hOX hT hM) hF hC hP hQa hQb hQc hin
 
 end Singularity

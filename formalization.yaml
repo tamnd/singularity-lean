@@ -69444,7 +69444,11 @@ status:
     - name: Singularity.resolution_of_finiteType_over_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F, F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_n(k) comes from Corollary 17.6.4 (Monomialization.monomialization_of_finiteType_over_perfect). Statement F_n(k) comes from Theorem 19.2.5 (ApproximateAdditiveFlowOver.shift). The inputs of Theorem 17.5.1 over F (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_essFiniteType over the perfect field F.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F, F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_n(k) comes from Corollary 17.6.4, Theorem 17.5.1 over F (Monomialization.monomialization_of_perfect) followed by the shift of Theorem 17.6.3, through resolution_of_finiteType_over_perfect_of_monomialization. Statement F_n(k) comes from Theorem 19.2.5 (ApproximateAdditiveFlowOver.shift). The inputs of Theorem 17.5.1 over F (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_essFiniteType over the perfect field F.'
+    - name: Singularity.resolution_of_finiteType_over_perfect_of_monomialization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 (map node SG0V102202), Steps 1, 3 and 4 of its proof with Step 2 as a hypothesis: for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements M_{n+r}(F) and F_{n+r}(F), C_n(k), P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_n(k) is the shift of Theorem 17.6.3 (Monomialization.monomialization_shift) and F_n(k) the shift of Theorem 19.2.5.'
     - name: Singularity.IsStrongResolutionOfPair.exists_isIso_compl
       kind: theorem
       status: proved
@@ -69773,6 +69777,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 (map node SG0V102201), the remark after it and the remark after Corollary 22.3.5: over a perfect field k of characteristic p > 0, Statements O and X in transcendence degree two, Statements F_3(k), C_3(k) and P_3(k) and a positive answer to Question 8.4.3 for k and n = 3 give conclusions (1) to (3). Statement M_3(k) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: the inputs of Theorem 17.5.1 (MonomializationInputs) and of Theorem 12.3.1 (OneBlowupInputs).'
+    - name: Singularity.resolution_of_finiteType_over_perfect_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 2 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, no hypothesis of Part IV remains, and Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_{n+r}(F) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3], in place of Theorem 17.5.1. Named input: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
+    - name: Singularity.resolution_of_finiteType_over_perfect_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 3 (map node SG0V102202): for a perfect field F of characteristic p > 0 and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree two over F, Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_3(F) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: the inputs of Theorem 17.5.1 over F (MonomializationInputs) and of Theorem 12.3.1 (OneBlowupInputs).'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
