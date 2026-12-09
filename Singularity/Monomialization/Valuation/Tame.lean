@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Valuation.Multiplicativity
-import Singularity.Monomialization.Valuation.Ramification
+import Singularity.Monomialization.Valuation.RamificationTheorem
 
 /-!
 # Tame extensions are defectless
@@ -17,7 +17,7 @@ Corollary 4.5.4 of Volume 10 of the handbook. Let `(K, v)` be henselian and `L /
 ## Main results
 
 * `Singularity.Monomialization.ramificationField_eq_top`: if `G^V = 1`, then `K^V = L`.
-* `Singularity.Monomialization.IsTame.finrank_eq`, `Singularity.Monomialization.IsTame.coprime_ramificationIndex` and `Singularity.Monomialization.IsTame.isSeparable_residueField`: Corollary 4.5.4, from the named input `RamificationTheory` of Theorem 4.5.3.
+* `Singularity.Monomialization.IsTame.finrank_eq`, `Singularity.Monomialization.IsTame.coprime_ramificationIndex` and `Singularity.Monomialization.IsTame.isSeparable_residueField`: Corollary 4.5.4, from Theorem 4.5.3 (`ramificationTheory`).
 
 ## The proof
 
@@ -63,11 +63,11 @@ theorem IsTame.ramificationIndex_mul_inertiaDegree_eq_one (hW : IsTame K W) :
   rw [h1] at hle
   exact mul_eq_one.mp (le_antisymm hle (Nat.mul_pos he hf))
 
-/-- **Corollary 4.5.4, `[L : K] = e f`.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Given the named input `RamificationTheory`, `L / K` is defectless. -/
-theorem IsTame.isDefectlessExtension [IsGalois K L] (hR : RamificationTheory.{u})
+/-- **Corollary 4.5.4, `[L : K] = e f`.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Then `L / K` is defectless. -/
+theorem IsTame.isDefectlessExtension [IsGalois K L]
     (hV : IsHenselian V) (p : ℕ) [ExpChar (ResidueField V) p] (hW : IsExtension V W) (hT : IsTame K W) :
     IsDefectlessExtension K W := by
-  obtain ⟨hd, -⟩ := hR K L V hV p W hW
+  obtain ⟨hd, -⟩ := ramificationTheory K L V hV p W hW
   obtain ⟨he, hf⟩ := hT.ramificationIndex_mul_inertiaDegree_eq_one
   have hd' : defect (ramificationField K W) W = 1 := by
     rw [defect, he, hf, ramificationField_eq_top hT, IntermediateField.finrank_top]
@@ -76,30 +76,30 @@ theorem IsTame.isDefectlessExtension [IsGalois K L] (hR : RamificationTheory.{u}
   rw [IsDefectlessExtension, defect_mul (L := ramificationField K W) K W, hd', hd'', mul_one]
 
 /-- **Corollary 4.5.4, `[L : K] = e f`**, as an equality of natural numbers. -/
-theorem IsTame.finrank_eq [IsGalois K L] (hR : RamificationTheory.{u})
+theorem IsTame.finrank_eq [IsGalois K L]
     (hV : IsHenselian V) (p : ℕ) [ExpChar (ResidueField V) p] (hW : IsExtension V W) (hT : IsTame K W) :
     Module.finrank K L = ramificationIndex K W * inertiaDegree K W := by
-  have hd := hT.isDefectlessExtension hR hV p hW
+  have hd := hT.isDefectlessExtension hV p hW
   have he := ramificationIndex_pos K W
   have hf := inertiaDegree_pos K W
   rw [IsDefectlessExtension, defect, div_eq_one_iff_eq (by positivity)] at hd
   exact_mod_cast hd
 
-/-- **Corollary 4.5.4, `e` is prime to `p`.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Given the named input `RamificationTheory`, the ramification index `e(w / v)` is prime to `p`. -/
-theorem IsTame.coprime_ramificationIndex [IsGalois K L] (hR : RamificationTheory.{u})
+/-- **Corollary 4.5.4, `e` is prime to `p`.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Then the ramification index `e(w / v)` is prime to `p`. -/
+theorem IsTame.coprime_ramificationIndex [IsGalois K L]
     (hV : IsHenselian V) (p : ℕ) [ExpChar (ResidueField V) p] (hW : IsExtension V W) (hT : IsTame K W) :
     Nat.Coprime (ramificationIndex K W) p := by
-  obtain ⟨-, -, -, -, hc, -⟩ := hR K L V hV p W hW
+  obtain ⟨-, -, -, -, hc, -⟩ := ramificationTheory K L V hV p W hW
   have htop : valueGroupImage (ramificationField K W) W = ⊤ := by
     rw [← Subgroup.index_eq_one, Subgroup.index_eq_card, ← ramificationIndex_eq_card]
     exact hT.ramificationIndex_mul_inertiaDegree_eq_one.1
   rwa [htop, Subgroup.relIndex_top_right, Subgroup.index_eq_card, ← ramificationIndex_eq_card] at hc
 
-/-- **Corollary 4.5.4, `κ_w / κ_v` is separable.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Given the named input `RamificationTheory`, the residue field `κ_w` is separable over the image `κ_v` of the residue field of `K`. -/
-theorem IsTame.isSeparable_residueField [IsGalois K L] (hR : RamificationTheory.{u})
+/-- **Corollary 4.5.4, `κ_w / κ_v` is separable.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois and tame for the extension `w` of `v`. Then the residue field `κ_w` is separable over the image `κ_v` of the residue field of `K`. -/
+theorem IsTame.isSeparable_residueField [IsGalois K L]
     (hV : IsHenselian V) (p : ℕ) [ExpChar (ResidueField V) p] (hW : IsExtension V W) (hT : IsTame K W) :
     Algebra.IsSeparable (residueImage K W) (ResidueField W) := by
-  obtain ⟨-, -, -, -, -, hs⟩ := hR K L V hV p W hW
+  obtain ⟨-, -, -, -, -, hs⟩ := ramificationTheory K L V hV p W hW
   refine ⟨fun x => hs x ?_⟩
   obtain ⟨b, rfl⟩ := residue_surjective x
   have hb : (b : L) ∈ ramificationField K W := by

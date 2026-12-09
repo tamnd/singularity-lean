@@ -19,7 +19,7 @@ Proposition 4.6.7 of Volume 10 of the handbook, for the notions of Definitions 4
 * `Singularity.Monomialization.IsHenselian.of_surjective`: if `K → L` is onto and `w` extends `v` and is henselian, then `v` is henselian.
 * `Singularity.Monomialization.IsAlgebraicallyMaximal.isHenselian`: Proposition 4.6.7(a).
 * `Singularity.Monomialization.IsDefectless.isAlgebraicallyMaximal`: Proposition 4.6.7(b).
-* `Singularity.Monomialization.isAlgebraicallyMaximal_of_charZero`: the remark after Proposition 4.6.7. A henselian field with residue field of characteristic `0` is algebraically maximal, from the named input `RamificationTheory` of Theorem 4.5.3.
+* `Singularity.Monomialization.isAlgebraicallyMaximal_of_charZero`: the remark after Proposition 4.6.7. A henselian field with residue field of characteristic `0` is algebraically maximal, from Theorem 4.5.3 (`ramificationTheory`).
 
 ## The proof
 
@@ -124,9 +124,9 @@ theorem IsDefectless.isAlgebraicallyMaximal (hV : IsDefectless V) : IsAlgebraica
   rw [IntermediateField.finrank_eq_one_iff.mp h1, IntermediateField.mem_bot] at ha
   exact ha
 
-/-- The remark after **Proposition 4.6.7**: a henselian field whose residue field has characteristic `0` is algebraically maximal, given the named input `RamificationTheory` of Theorem 4.5.3. It is defectless by Ostrowski's lemma (`isDefectless_of_charZero`), so (b) applies. -/
-theorem isAlgebraicallyMaximal_of_charZero (hR : RamificationTheory.{u}) (hV : IsHenselian V)
+/-- The remark after **Proposition 4.6.7**: a henselian field whose residue field has characteristic `0` is algebraically maximal, by Theorem 4.5.3. It is defectless by Ostrowski's lemma (`isDefectless_of_charZero`), so (b) applies. -/
+theorem isAlgebraicallyMaximal_of_charZero (hV : IsHenselian V)
     [CharZero (ResidueField V)] : IsAlgebraicallyMaximal V :=
-  (isDefectless_of_charZero hR V hV).isAlgebraicallyMaximal
+  (isDefectless_of_charZero V hV).isAlgebraicallyMaximal
 
 end Singularity.Monomialization

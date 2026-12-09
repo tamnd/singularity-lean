@@ -23,7 +23,7 @@ Theorem 4.7.3(b) and (c) and Proposition 4.7.4 of Volume 10 of the handbook, for
 
 ## The proof
 
-The proof is the book's. Two inputs of the book come from earlier sections. In (ii) ⇒ (iii) and in (c) the book shows that a degree `p` extension `K(x) / K` is immediate: `w(x - K)` has no largest element, so the extension is not defectless (Corollary 4.4.8, `exists_forall_valuation_sub_le_of_isDefectlessExtension`), and since `d` is a power of `p` (Theorem 4.4.4), `d = p` and `e = f = 1` (`isImmediate_of_defect_eq_pow`). For the purely inseparable `K(η) / K` of (b), Theorem 4.4.4 is Step 1 of its proof, which needs no input (`exists_defect_eq_pow_of_isPurelyInseparable`). For the separable `K(ϑ) / K` of (c), Theorem 4.4.4 is proved from Theorem 4.5.3, which the book cites as Appendix A.4.12, so part (c) takes the named input `RamificationTheory`.
+The proof is the book's. Two inputs of the book come from earlier sections. In (ii) ⇒ (iii) and in (c) the book shows that a degree `p` extension `K(x) / K` is immediate: `w(x - K)` has no largest element, so the extension is not defectless (Corollary 4.4.8, `exists_forall_valuation_sub_le_of_isDefectlessExtension`), and since `d` is a power of `p` (Theorem 4.4.4), `d = p` and `e = f = 1` (`isImmediate_of_defect_eq_pow`). For the purely inseparable `K(η) / K` of (b), Theorem 4.4.4 is Step 1 of its proof, which needs no input (`exists_defect_eq_pow_of_isPurelyInseparable`). For the separable `K(ϑ) / K` of (c), Theorem 4.4.4 is proved from Theorem 4.5.3, which the book cites as Appendix A.4.12, so part (c) uses `ramificationTheory`.
 
 ## Choices
 
@@ -300,8 +300,8 @@ theorem tfae [IsAlgClosed L] (h : IsArtinSchreierDefectExtension K W p ϑ) :
 
 end IsArtinSchreierDefectExtension
 
-/-- **Theorem 4.7.3(c) (Kuhlmann).** Let `v` be henselian, `K(η) / K` an immediate purely inseparable extension of degree `p` with distance `ε = dist(η, K)`, and `b ∈ K^×` with `(p - 1) v(b) + w(η) > p ε`. Let `ϑ` be a root of `T^p - T - (η / b)^p`. Then `K(ϑ) / K` is a dependent Artin-Schreier defect extension, `w(ϑ) = w(η) - v(b)`, `dist(ϑ, K) = ε - v(b)`, and `w(ϑ - η / b) > dist(ϑ, K)`. The proof uses Theorem 4.4.4 for `K(ϑ) / K`, from the named input `RamificationTheory`. -/
-theorem isDependentDefectExtension_of_pow_mem (hR : RamificationTheory.{u})
+/-- **Theorem 4.7.3(c) (Kuhlmann).** Let `v` be henselian, `K(η) / K` an immediate purely inseparable extension of degree `p` with distance `ε = dist(η, K)`, and `b ∈ K^×` with `(p - 1) v(b) + w(η) > p ε`. Let `ϑ` be a root of `T^p - T - (η / b)^p`. Then `K(ϑ) / K` is a dependent Artin-Schreier defect extension, `w(ϑ) = w(η) - v(b)`, `dist(ϑ, K) = ε - v(b)`, and `w(ϑ - η / b) > dist(ϑ, K)`. The proof uses Theorem 4.4.4 for `K(ϑ) / K`, from Theorem 4.5.3 (`ramificationTheory`). -/
+theorem isDependentDefectExtension_of_pow_mem
     (hV : IsHenselian (W.comap (algebraMap K L))) {η : L} (hη : η ^ p ∈ Set.range (algebraMap K L))
     (hfin : Module.finrank K (IntermediateField.adjoin K {η}) = p)
     (himm : IsImmediate K (W.comap (algebraMap (IntermediateField.adjoin K {η}) L))) {b : K}
@@ -415,7 +415,7 @@ theorem isDependentDefectExtension_of_pow_mem (hR : RamificationTheory.{u})
     exact mul_mem (IntermediateField.algebraMap_mem _ _)
       (IntermediateField.mem_adjoin_simple_self K η)
   have himmϑ := isImmediate_of_defect_eq_pow hp1 hfinϑ
-    (exists_defect_eq_pow_of_isHenselian hR _ hV p _ hext)
+    (exists_defect_eq_pow_of_isHenselian _ hV p _ hext)
     (IntermediateField.mem_adjoin_simple_self K ϑ) hϑK fun c₀ => by
       obtain ⟨c', hc'⟩ := exists_hullVal_sub_lt_of_isImmediate himm hζF hζK c₀
       exact ⟨c', by rwa [(hstar c₀).2, (hstar c').2]⟩
