@@ -18,7 +18,7 @@ The proof of the book uses only the following facts about the fields, and the Le
 * each `c ∈ K` is close to some `c' ∈ F m`: `w(c - c') > 0` (the book's embedding of `L^h` into the completion of `L`);
 * `ϑ^p - ϑ = (t 0)⁻¹`.
 
-Parts (a) and (b) are proved from these hypotheses alone, and the distance in (b) needs `Γ̃` archimedean (the book's `Γ̃ = ℚ`). Parts (c) and (d) also take `v` henselian on `K` and the named input `RamificationTheory` (Theorem 4.5.3, cited in the book as Appendix A.4.12), for Theorem 4.4.4. The construction of `L`, of its henselization and of its embedding into the completion is not formalized, so the hypotheses are not checked for the fields of the book.
+Parts (a) and (b) are proved from these hypotheses alone, and the distance in (b) needs `Γ̃` archimedean (the book's `Γ̃ = ℚ`). Parts (c) and (d) also take `v` henselian on `K` and the named input `RamificationTheory` (Theorem 4.5.3, cited in the book as Appendix A.4.12), for Theorem 4.4.4. The fields of the book satisfy these hypotheses: `Valuation/PerfectHullExample.lean` constructs `L`, its henselization and the roots `x^{1/p^m}` inside the algebraic closure of `k(x)` and proves `IsE3Datum` for them, with the density of the henselization in place of the embedding into the completion.
 
 ## Main results
 
