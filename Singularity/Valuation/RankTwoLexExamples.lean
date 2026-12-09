@@ -65,10 +65,13 @@ the degree valuation, for which `z^2 - x` has the odd value `1`.
 
 ## What is not proved
 
-The file does not prove that the ring of `ord_x` is the localization of `𝒪_v` at its middle
-prime, that `R_A / (x) = k[y]_(y)` and `(R_A)_(x) = 𝒪_w` as rings, or the statements about
-`R_𝔭` and `R' / (z_1)` in Example 13.5.6. Steps (2) to (4) of Example 13.4.7 (the Hensel root
-`θ`, the Gauss formula on `k(θ, x)` and `K^h = K_0^h`) are not formalized.
+This file does not prove the ring statements below; they are in other files.
+
+* The ring of `ord_x` is the localization of `𝒪_v` at its middle prime, `R_A / (x) = k[y]_(y)`
+  and `(R_A)_(x) = 𝒪_w`, and the statements about `R_𝔭` and `R' / (z_1)` in Example 13.5.6:
+  `Singularity.Valuation.RankTwoLexRings`.
+* Steps (2) to (4) of Example 13.4.7 (the Hensel root `θ`, the Gauss formula on `k(θ, x)` and
+  `K^h = K_0^h`): `Singularity.Valuation.RankTwoLexHensel`.
 -/
 
 open MvPolynomial

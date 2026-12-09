@@ -20118,6 +20118,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook. z^2 - x is not a square in k(x, z), since its degree valuation is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.residueFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The residue field of ord_x is k(T), with the residue of y mapped to T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.isLocalization_wCentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. If k[x, y] is contained in a subring T of the ring of ord_x, then the ring of ord_x is the localization of T at the centre of ord_x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.quotientWCentreEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. If k[y]_(y) is contained in T and T is contained in the ring of v, then T modulo the centre of ord_x is k[y]_(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.isLocalization_vRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The ring of ord_x is the localization of the ring of v at the centre of ord_x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.vRing_quotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The ring of v modulo the centre of ord_x is k[y]_(y), the ring of ord_y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.wCentre_vRing_lt_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The centre of ord_x on the ring of v is strictly smaller than the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.centreRing_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. For a k-subalgebra A of the ring of v containing k[x, y], the ring of ord_x is a localization of the local ring of A at the centre of v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.wCentre_centreRing_polyRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 13.5.5 and 13.5.6 of the handbook. For A = k[x / y^e, y], the centre of ord_x on R_A is the principal ideal (x / y^e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.polyRing_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 13.5.5 and 13.5.6 of the handbook. For A = k[x / y^e, y], the localization of R_A at (x / y^e) is the ring of ord_x. For e = 1 this is R''_(z_1) in Example 13.5.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.polyRing_quotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 13.5.5 and 13.5.6 of the handbook. For A = k[x / y^e, y], R_A / (x / y^e) is k[y]_(y). For e = 1 this is R'' / (z_1) in Example 13.5.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.cone_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook. For the cone k[z^2 / y, y, z], R_p is the ring of ord_x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.cone_quotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook. For the cone k[z^2 / y, y, z], R / p is k[y]_(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.algebraicIndependent_ex_ez
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook. x = t and z = zeta are algebraically independent over k in the Hahn series field when zeta is transcendental. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.exists_sq_eq_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook. If u and a lie in L^h, |u| = 1, |u^2 - a| < 1 and |2| = 1, then a has a square root in L^h near u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.exists_henselRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2). There is theta in K^h with theta^2 = z^2 - x and |theta - z| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.not_mem_fieldK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2). A square root of z^2 - x does not lie in K = k(x, z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.absVal_eq_one_of_mem_adjoin_theta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (3). The field k(theta) is trivially valued. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.absVal_aeval_eq_pow_natTrailingDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (3). The Gauss formula in one variable over a trivially valued subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.absVal_aeval_ex
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (3). The Gauss formula on K_0 = k(theta, x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.ez_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (4). z lies in K_0^h, as the Hensel root of X^2 - theta^2 - x near theta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.henselizationIn_fieldK_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (4). K^h = K_0^h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.example_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, steps (2) to (4) together. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_coarsening_and_inv_mem_iff
       kind: theorem
       status: proved
