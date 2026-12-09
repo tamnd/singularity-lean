@@ -74430,6 +74430,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook: the homeomorphism centerHomeomorph is the map c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.algebraMap_stalk_toStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a domain R, the map from R to the stalk of Spec R at p followed by the map to the function field is the map from R to the function field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isCenter_spec_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a domain R and a valuation ring V of the function field of Spec R, the point p is a centre of V if and only if R lies in V and p is the prime m_V meet R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.specFunctionFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a fraction field K of the domain R, the isomorphism over R from the function field of Spec R to K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_comap_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a ring isomorphism e onto a field with a valuation ring W, v(x) < 1 on the valuation ring e^{-1}(W) if and only if v(e x) < 1 on W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isCenter_spec_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a fraction field K of the domain R and a valuation ring V of K, the point p of Spec R is a centre of V if and only if R lies in V and p is the prime m_V meet R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isCenter_spec_iff_valuationCenter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for a k-subalgebra A of K with fraction field K, such as an affine model, the point p of Spec A is a centre of the valuation ring V if and only if A lies in V and p is the prime valuationCenter V A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.range_stalk_eq_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for A in K with fraction field K and p the centre of V on Spec A, the stalk of Spec A at p maps onto the local ring centerLocalRing V A of the Zariski-Samuel model at the centre. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
       kind: theorem
       status: proved
