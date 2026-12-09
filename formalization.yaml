@@ -1100,11 +1100,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 14.1.8 of the handbook: dist(y, k(x)^alg) = 0, every epsilon > 0 has some c algebraic over k(x) with |y - c| < epsilon. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.laurentEmbedding
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7 of the handbook: the embedding of k((x)) into Omega with x mapped to t.'
     - name: Singularity.Monomialization.laurentField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7 of the handbook: the subfield k((x)) of Omega.'
     - name: Singularity.Monomialization.valueSet_eq_range_zpow
@@ -1336,11 +1336,11 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: if theta(h) = h + c t with c nonzero and w extends v, the extension has radius at most 1/|c|.'
     - name: Singularity.CorankOne.invXPow
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. The element x^{-n} of K = k(x)(y).'
     - name: Singularity.CorankOne.asElement
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.3: the element h = y / x^{p + 1} of K = k(x)(y).'
     - name: Singularity.CorankOne.translate_asElement
@@ -1464,7 +1464,7 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the polynomial T is a p-polynomial. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pPolynomials
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the additive group of the p-polynomials, the underlying group of the ring K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_pPolynomials
@@ -1488,7 +1488,7 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the unit of K{tau} is T. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pPolynomials.tau
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the element tau = T^p of K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pPolynomials.coe_tau
@@ -1496,7 +1496,7 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: tau is T^p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pPolynomials.const
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the constants a T of K{tau}, a ring homomorphism from K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pPolynomials.coe_tau_pow
@@ -1508,27 +1508,27 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.1 of the handbook: the rule tau a = a^p tau in K{tau}. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: an additive power series converges on the closed disc D(0, r) if its terms |a_i| r^(p^i) tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOnOpen
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: convergence on the open disc D^-(0, R). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.radius
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the radius function, the supremum of the terms |a_i| r^(p^i). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.partialSum
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the partial sums of S(z). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.HasValue
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the partial sums of S(z) tend to a given value. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.eval
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Definition 5.4.3 of the handbook: the value S(z), the limit of the partial sums. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.mono
@@ -1980,7 +1980,7 @@ status:
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.4(c) of the handbook: if the linear term dominates on D(0, r), then A is a bijection from D(0, r) onto D(0, |a_0| r). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.truncation
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.5 of the handbook, Step 2: the truncation A_M of an additive power series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.coeff_truncation
@@ -5244,7 +5244,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the maps of local rings of a flat morphism are injective.'
     - name: Singularity.stalkEquivLocalization
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the local ring of an affine scheme Y at a prime p of Γ(Y, ⊤) is the localization at p.'
     - name: Singularity.isOpenImmersion_affineSpace_map
@@ -5288,7 +5288,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the preimage in X × 𝔸^S of a nonempty open set is nonempty.'
     - name: Singularity.affineSpaceSections
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the map B[t] → Γ(X × 𝔸^S, U × 𝔸^S) for an open set U of X with B = Γ(X, U).'
     - name: Singularity.bijective_affineSpaceSections
@@ -5296,11 +5296,11 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the sections of X × 𝔸^S over U × 𝔸^S are the polynomials B[t] for U = Spec B affine.'
     - name: Singularity.affineSpaceFieldMap
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the map ι : K → K'' from the function field of X to the function field of X × 𝔸^S.'
     - name: Singularity.affineSpaceVar
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the coordinate t_v of X × 𝔸^S in its function field.'
     - name: Singularity.affineSpaceFieldMap_comp_algebraMap
@@ -5340,7 +5340,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: Laurent monomials in the t_v are linearly independent over ι K.'
     - name: Singularity.LinkFrame.cubeWeight
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the weight (ℓ, a) part K_ℓ t^a of K_S for the torus T × 𝔾_m^S.'
     - name: Singularity.LinkFrame.mem_cubeWeight
@@ -5368,7 +5368,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: in K_S, the section of X_S over U × 𝔸^S given by P ∈ B[t] is P(t) with the coefficients read in K.'
     - name: Singularity.LinkFrame.cubeStableOpen
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.7: the torus stable affine open set U_x × 𝔸^S of X_S at a point over x.'
     - name: Singularity.LinkFrame.mem_cubeStableOpen
@@ -7696,7 +7696,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Second half of Theorem 6.5.3(3) for all fans: along a star sequence of a fan F, each fan is a fan that subdivides F, is projective over F and keeps the regular cones of F.'
     - name: Singularity.Toric.coneDim
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. The dimension of a cone, the dimension of its linear span.'
     - name: Singularity.Toric.coneDim_le
@@ -7728,11 +7728,11 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Adding to a simplicial cone a vector outside its span gives a simplicial cone.'
     - name: Singularity.Toric.nsKey
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. The key of a cone: 0 for a simplicial cone, and r + 1 minus its dimension otherwise.'
     - name: Singularity.Toric.fanKey
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. The multiset of the keys of the cones of a finite set of cones.'
     - name: Singularity.Toric.nsKey_sup_lt
@@ -7876,7 +7876,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 6.2.6 of Volume 10 stated for integralClosurePow I 1, through isIntegralOverIdeal_iff_mem_integralClosurePow. Uses A.1.16 (exists_dominating_isDiscreteValuationRing).'
     - name: Singularity.Algebra.integralClosurePowSubmodule
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. The submodule of the integral closure of the Rees algebra A[It] in A[t] of the polynomials whose coefficient of degree k is integral over I^k.'
     - name: Singularity.Algebra.mem_integralClosurePowSubmodule
@@ -7996,7 +7996,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. For n nonzero the integral closure of I^n has the radical of I.'
     - name: Singularity.integralClosurePowSheaf
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 6.2.1 of the handbook. The integral closure of the power J^d of an ideal sheaf, given on affine opens.'
     - name: Singularity.integralClosurePowSheaf_ideal
@@ -8048,7 +8048,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. The inverse image of a nonempty open set of an integral scheme under the morphism from the spectrum of the function field is the whole spectrum.'
     - name: Singularity.functionFieldAlgEquiv
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The function field of an integral scheme and the sections over the inverse image of a nonempty open set U in the spectrum of the function field are isomorphic as algebras over the sections over U.'
     - name: Singularity.isNormalization_fromNormalization
@@ -9877,7 +9877,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Used in Definition 6.2.3 of Volume 10: a generization of y is determined by the inverse image in the local ring at y of its maximal ideal, through Spec of the local ring at y.'
     - name: Singularity.IsReesPoint
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10: the points of V(I O_Y) with no other generization in V(I O_Y), the generic points of its components. The Rees valuations are the valuations of the local rings there.'
     - name: Singularity.mem_support_iff_pullbackIdealAt_le
@@ -10213,7 +10213,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5 of Volume 10 for a model of a pair: the restriction map of normalized links is a bijection.'
     - name: Singularity.IsModel.comapHomeomorph
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(3) of Volume 10 for a model of a pair with X quasi-compact and locally Noetherian: the restriction map of normalized links is a homeomorphism.'
     - name: Singularity.IsModel.comapHomeomorph_apply
@@ -10237,7 +10237,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map is open at the points of Y^beth with nonzero norm of pi O_Y, by compactness of Y^beth.'
     - name: Singularity.BethPoint.comapRestrict
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map from the points of Y^beth off V(pi O_Y) to the points of X^beth off V(pi).'
     - name: Singularity.BethPoint.coe_comapRestrict
@@ -10257,7 +10257,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proof of Theorem 7.3.5(1) of Volume 10: the restriction map off V(pi) is open.'
     - name: Singularity.BethPoint.comapHomeomorph
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the restriction map is a homeomorphism from Y^beth minus V(pi O_Y)^an onto X^beth minus V(pi)^an.'
     - name: Singularity.BethPoint.coe_comapHomeomorph_apply
@@ -10265,7 +10265,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10: the homeomorphism is the restriction map.'
     - name: Singularity.IsModel.bethHomeomorph
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 7.3.5(1) of Volume 10 for a model of a pair: Y^beth minus V(pi O_Y)^an is homeomorphic to X^beth minus V(pi)^an.'
     - name: Singularity.BethPoint.rpowPos_centre
@@ -10285,7 +10285,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.6(1) of Volume 10: the action of the positive reals on X^beth by powers is continuous.'
     - name: Singularity.BethPoint.band
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The set B of Proposition 7.3.6(2) of Volume 10: the points w of X^beth with 0 < |pi|_w < 1.'
     - name: Singularity.BethPoint.mem_band_iff
@@ -10297,7 +10297,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: B is stable under the action.'
     - name: Singularity.BethPoint.linkExponent
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The exponent t(w) = -1 / log |pi|_w of Proposition 7.3.6(3) of Volume 10.'
     - name: Singularity.BethPoint.linkExponent_pos
@@ -10313,7 +10313,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.3.6(3) of Volume 10: the link meets the orbit of each point of B in exactly one point.'
     - name: Singularity.BethPoint.linkRetraction
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The retraction r(w) = w^t(w) of B onto the link of Proposition 7.3.6(3) of Volume 10.'
     - name: Singularity.BethPoint.linkRetraction_toBethPoint_eq
@@ -11309,7 +11309,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Corollary 7.4.3(2): on a quasi-compact locally Noetherian scheme the topology of the normalized link is the coarsest topology for which the norms of the ideal sheaves J with V(J) contained in V(pi) are continuous.'
     - name: Singularity.stalkToResidueField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The map from the local ring at x to the residue field of a generization of x, used in Proposition 7.1.5(1) of Volume 10.'
     - name: Singularity.stalkToResidueField_germ
@@ -11329,7 +11329,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proof of Proposition 7.1.5(1) of Volume 10: the map on stalks of Spec of the residue field at xi to X sends a germ to the value at xi.'
     - name: Singularity.AnPoint.IsCentre
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The three conditions of Proposition 7.1.5(1) of Volume 10 for x to be the centre of a point w of X^an.'
     - name: Singularity.AnPoint.absValue_lt_one_iff
@@ -11377,7 +11377,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. For X separated, the centre of the point of X^an of a point of X^beth is its centre.'
     - name: Singularity.AnPoint.stalkSeminorm
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The seminorm of a point of X^an on the local ring at a specialization of its point.'
     - name: Singularity.AnPoint.stalkSeminorm_apply
@@ -11385,7 +11385,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Unfolds AnPoint.stalkSeminorm.'
     - name: Singularity.AnPoint.toBethPoint
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The pair of Proposition 7.1.5(4) of Volume 10 for a point of X^an and a point satisfying the conditions of 7.1.5(1).'
     - name: Singularity.AnPoint.toBethPoint_centre
@@ -11405,7 +11405,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Injectivity in Proposition 7.1.5(4) of Volume 10.'
     - name: Singularity.AnPoint.bethEquiv
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.1.5(4) of Volume 10: for X separated, the bijection from X^beth onto the pairs of a point and a bounded seminorm on its local ring.'
     - name: Singularity.AnPoint.bethEquiv_centre
@@ -11485,7 +11485,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 7.2.5 of Volume 10, maximality of monomial points, with the monomial seminorm computed in the ring itself. This is the statement of the book when all weights are positive; for zero weights the book also uses I_t meet R = I_t^R from Theorem 7.2.3(1); that form is apply_le_monomialNorm_algebraMap in Singularity/Link/MonomialUnique.lean.'
     - name: Singularity.rpowAbsValue
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The absolute value x to |x|^s for an ultrametric absolute value and s > 0, used for the action of Proposition 7.3.6 of Volume 10.'
     - name: Singularity.rpowAbsValue_apply
@@ -11497,7 +11497,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. x to |x|^s is ultrametric.'
     - name: Singularity.AnPoint.rpowPos
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. The point w^t of X^an before Proposition 7.3.6 of Volume 10.'
     - name: Singularity.AnPoint.rpowPos_point
@@ -23038,11 +23038,11 @@ status:
       status: proved
       note: 'Volume 4, Example 2.3.11, part 3 of the handbook, the order of z along E_0. On the strict transform, z y_1 (1 + y_1) = -z_1^3.'
     - name: Singularity.DFourOneIdeal.maxIdeal
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal m = (x, y, z). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.idealJ
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal J = (z^2) + z m^2 + m^4 of Step 8. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.idealJ_le
@@ -23138,7 +23138,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 8 on the scheme X_1 = Bl_m Spec A, for a Noetherian ring A with z^2 + x^3 + y^3 = 0: the ideal sheaf I_Q (idealQ) satisfies J O_{X_1} = (m O_{X_1})^3 I_Q. It is glued from the three charts with exists_eq_pow_mul_of_charts. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.idealQ
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal sheaf I_Q on X_1 = Bl_m Spec A with J O_{X_1} = (m O_{X_1})^3 I_Q. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.comap_idealQ_chartX
@@ -63847,19 +63847,19 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook, proof: a function on a set of integral forms that is closed under addition, contains l_0 and contains d + N l_0 for every form d and large N, if additive, agrees there with l |-> l(a) for some integral vector a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.monoIdeal
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the ideal of R generated by the monomials e^a with a in a set S of exponents. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.formSet
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the set of exponents a of the monoid with l(a) at least t, for an integral linear form l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.formIdeal
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the ideal I_t of R generated by the monomials e^a with l(a) at least t, for an integral linear form l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.boundaryIdeal
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the ideal I_Q of R generated by the monomials e^a with a nonzero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.mono_mem_monoIdeal
@@ -63975,7 +63975,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: a nonzero g lies in I_t but not in I_(t+1) for some t. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.level
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the valuation v_l(g), the largest t with g in I_t, for l positive on Q minus 0, and 0 for g = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.level_nonneg
@@ -67075,11 +67075,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality for function fields: the residue field of an Abhyankar valuation is finitely generated over k, from Corollary 2.2.4 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.unitsValuation
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook, a step: the value map from the units of L onto the value group of w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.valueGroupImage
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.4.1 of the handbook, a step: the image of the value group of K in the value group of w. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.unitsValuation_surjective
@@ -67191,11 +67191,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: a unit of L is a unit of the restriction of u to L if and only if its image is a unit of u. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.comapRingHom
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the inclusion of the valuation ring of the restriction of u to L into the valuation ring of u. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.residueMap
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.4.5 of the handbook, a step: the map of residue fields from the restriction of u to L to u. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.image_residueMap
@@ -67243,7 +67243,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, a step: an algebraic extension of a henselian field is henselian, by Proposition 4.4.5. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ramificationGroup
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification group of w over K, the automorphisms with w(sigma a - a) > w(a) for all nonzero a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_ramificationGroup_iff
@@ -67251,11 +67251,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: membership in the ramification group, unfolded. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ramificationField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification field, the fixed field of the ramification group. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.inertiaGroup
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia group, the elements of the decomposition group acting trivially on the residue field, as automorphisms of the extension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.inertiaGroup_le_decompositionSubgroup
@@ -67271,11 +67271,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the ramification group lies in the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.decompositionField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the decomposition field, the fixed field of the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.inertiaField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia field, the fixed field of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.decompositionField_le_inertiaField
@@ -68127,7 +68127,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the differentials dz of the coordinates of a regular local chart are linearly independent over R, by the partial derivatives of L along the separating transcendence basis z.'
     - name: Singularity.Monomialization.IsRegularLocalChart.basisD
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the basis dz of the module of Kähler differentials of the ring of a regular local chart over k.'
     - name: Singularity.Monomialization.IsRegularLocalChart.basisD_apply
@@ -68139,11 +68139,11 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: the module of Kähler differentials of the ring of a regular local chart over k is free.'
     - name: Singularity.Monomialization.IsRegularLocalChart.coordIn
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the coordinate z_m of a regular local chart of L, as an element of L.'
     - name: Singularity.Monomialization.IsRegularLocalChart.normalizerIn
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the normalizer nu_m of a regular local chart of L (x_m for a monomial coordinate, 1 otherwise), as an element of L.'
     - name: Singularity.Monomialization.IsRegularLocalChart.coe_coordIn
@@ -68175,7 +68175,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.3(a) of the handbook: L is separable over k(z), in the form used by the partial derivatives.'
     - name: Singularity.Monomialization.IsRegularLocalChart.partialCoord
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the partial derivative along the coordinate z_j of a regular local chart, a k-derivation of L (Lemma 17.1.2).'
     - name: Singularity.Monomialization.IsRegularLocalChart.partialCoord_coordIn
@@ -68183,7 +68183,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the partial derivative along z_j sends z_i to delta_ij.'
     - name: Singularity.Monomialization.IsRegularLocalChart.logDual
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 13.3.6 of the handbook: the log-dual derivation d_j = nu_j times the partial derivative along z_j.'
     - name: Singularity.Monomialization.IsRegularLocalChart.logDual_apply
@@ -73599,7 +73599,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: for affine open sets U in V of any scheme, the restriction of the blowup over V to U is the blowup over U (a pullback square).'
     - name: Singularity.universalBlowupGlueData
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: the relative gluing datum of the blowups over the affine open sets of any scheme.'
     - name: Singularity.isUniversalBlowupOver_universalBlowupGlueData_restrict
@@ -73611,7 +73611,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: the blowups over the affine open sets of any scheme glue to the blowup, with the universal property for all schemes.'
     - name: Singularity.schemeUniversalBlowup
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 6.1.1 of the handbook for any scheme: the blowup of X along an ideal sheaf D of finite type, glued from Proj of the Rees algebras of D(U) over the affine open sets U.'
     - name: Singularity.isUniversalBlowup_schemeUniversalBlowupTo
@@ -75497,7 +75497,31 @@ status:
     - name: Singularity.IsRingPBasis.minorIdeal_absoluteJacobianMatrix_map
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.3.7 of the handbook, the first statement in terms of minors. The ideals of minors of the absolute Jacobian matrix over k prime are generated by those over k. The Fitting ideal form and the statement on Sing are not in Lean.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.3.7 of the handbook, the first statement in terms of minors. The ideals of minors of the absolute Jacobian matrix over k prime are generated by those over k. The Fitting ideal form is not in Lean. The statement on Sing is Singularity.IsRingPBasis.compl_regularLocus_baseChange.'
+    - name: Singularity.quotientMapBaseChange
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook: the ring map A = k[T]/I to A' = k'[T]/I k'[T].'
+    - name: Singularity.quotientMapBaseChange_comp_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook: the map A to A' is induced by k[T] to k'[T]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.absoluteJacobianIdeal_baseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook, the Jacobian ideal: Let the p-basis b' of k' extend the p-basis b of k, let I = (g_1, ..., g_r) be a prime of k[T] such that I k'[T] is prime, and let A = k[T]/I and A' = k'[T]/I k'[T] both have dimension n. Then Jac(A') = Jac(A) A', with the Jacobian ideals taken to be ideals of minors. The Fitting ideal form is not in Lean, since Mathlib has no Fitting ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.compl_regularLocus_baseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook, the singular locus: Let the p-basis b' of k' extend the p-basis b of k, let I = (g_1, ..., g_r) be a prime of k[T] such that I k'[T] is prime, and let A = k[T]/I and A' = k'[T]/I k'[T] both have dimension n. Then Sing(Spec A') is the preimage of Sing(Spec A). The proof uses Step 5 of Theorem 3.3.6 in place of the dimension formula for flat local homomorphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.regularLocus_baseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook, the regular locus: Let the p-basis b' of k' extend the p-basis b of k, let I = (g_1, ..., g_r) be a prime of k[T] such that I k'[T] is prime, and let A = k[T]/I and A' = k'[T]/I k'[T] both have dimension n. Then the regular locus of Spec A' is the preimage of that of Spec A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.mem_regularLocus_baseChange_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook, pointwise: Let the p-basis b' of k' extend the p-basis b of k, let I = (g_1, ..., g_r) be a prime of k[T] such that I k'[T] is prime, and let A = k[T]/I and A' = k'[T]/I k'[T] both have dimension n. For a prime q' of A' with preimage q in A, A'_q' is regular if and only if A_q is regular. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isMaximal_span_groundPoly
       kind: instance
       status: proved

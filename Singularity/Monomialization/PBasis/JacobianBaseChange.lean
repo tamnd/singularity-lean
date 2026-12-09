@@ -17,7 +17,7 @@ The proofs follow the handbook. Write `f ∈ k` as `∑_c g_c^p b^c`. Its image 
 
 ## What is not proved
 
-The book identifies the ideal of `(q - n) × (q - n)` minors of the absolute Jacobian matrix with the Fitting ideal `Fitt_{n+δ}(Ω_A)`, by Step 2 of the proof of Theorem 3.3.6. Mathlib has no Fitting ideals, so the equality `Fitt_{n+δ'}(Ω_{A'}) = Fitt_{n+δ}(Ω_A) A'` is proved here only for the ideals of minors. The second part of the proposition, that `Sing(X_{k'})` is the preimage of `Sing(X)`, needs the full Jacobian criterion of Theorem 3.3.6 and the dimension formula for flat local homomorphisms, and is not proved.
+The book identifies the ideal of `(q - n) × (q - n)` minors of the absolute Jacobian matrix with the Fitting ideal `Fitt_{n+δ}(Ω_A)`, by Step 2 of the proof of Theorem 3.3.6. Mathlib has no Fitting ideals, so the equality `Fitt_{n+δ'}(Ω_{A'}) = Fitt_{n+δ}(Ω_A) A'` is proved here only for the ideals of minors. The equality `Jac(A') = Jac(A) A'` for the ideals of minors and the claim that `Sing(X_{k'})` is the preimage of `Sing(X)` are in `Singularity/Monomialization/PBasis/JacobianSingularBaseChange.lean`.
 -/
 
 namespace Singularity
