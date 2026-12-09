@@ -8,6 +8,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.126 - 2026-12-10
+
+The G-ring part of Theorem 3.4.5: F-finite Noetherian rings are G-rings and quasi-excellent. Also the first step of the universally catenary part and the delta invariants of curve branches.
+
+### Added
+- Theorem 3.4.5, G-ring part: F-finite Noetherian rings are G-rings and quasi-excellent (isGRing_of_isFFinite, isQuasiExcellent_of_isFFinite, #2827), from regular fibres of a bijective relative Frobenius (isRegularAlgebra_of_bijective, #2825).
+- Theorem 3.4.5, universally catenary part, first step: the p-degree of residue fields grows by one along a covering of primes (#2826).
+- Embedded resolution of curves, step (e): the delta invariants of the singular branches and their finiteness over a field (#2828).
+
 ## 0.11.125 - 2026-12-10
 
 Phase B of Theorem 6.2.4 advances: polynomial rings over Japanese domains are Japanese, and the Nagata property passes to finite algebras, quotients and localizations. Also the projective line, the D4 chart comparison along the exceptional curve, the invariant mu of a curve germ and the main step of the G-ring part of Theorem 3.4.5.
