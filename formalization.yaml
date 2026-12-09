@@ -63933,6 +63933,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, last claim: if K/k is separable and K is F-finite, a finite p-basis of k extends to a p-basis of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.preservesPIndep_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, the core of (iii) implies (i): for B finite and p-independent in k and in K, a finite subset of the span of the p-monomials of B over k^p that is linearly independent over k^p stays linearly independent over K^p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependentSet.image_of_preservesPIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, (i) implies (iv) for any p-independent set: if K/k is separable, every p-independent subset of k, finite or not, stays p-independent in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.preservesPIndep_of_isPBasisSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, (iii) implies (i) for any p-basis: if one p-basis of k, finite or not, is p-independent in K, then K/k is separable in the sense of Definition 3.2.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.macLane_tfae_set
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook for any field k: K/k is separable, some p-basis of k is p-independent in K, and every p-basis of k is p-independent in K are equivalent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isPBasisSet_superset_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.7 of the handbook, last claim for any field: if K/k is separable, every p-independent subset of k, in particular every p-basis, extends to a p-basis of K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.rank_subring_congr
       kind: theorem
       status: proved

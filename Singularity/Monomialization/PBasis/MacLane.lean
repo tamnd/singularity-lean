@@ -22,6 +22,7 @@ A subset `B` of `k` is `p`-independent in `K` when its image `B.image (algebraMa
 * `Singularity.isPIndependent_image_iff`: `B` is `p`-independent in `K` if and only if the images of the `p`-monomials of `B` are linearly independent over `K^p`.
 * `Singularity.IsPIndependent.image_of_preservesPIndep`: if `K / k` is separable, every `p`-independent finite subset of `k` stays `p`-independent in `K`.
 * `Singularity.IsPIndependent.of_image`: a finite subset of `k` whose image is `p`-independent in `K` is `p`-independent in `k`.
+* `Singularity.preservesPIndep_of_mem_span`: the core of (iii) ⇒ (i). Let `B ⊆ k` be finite and `p`-independent, with image `p`-independent in `K`. A finite subset of the span of the `p`-monomials of `B` over `k^p` that is independent over `k^p` stays independent over `K^p`.
 * `Singularity.preservesPIndep_of_isPBasis`: if one finite `p`-basis of `k` is `p`-independent in `K`, then `K / k` is separable.
 * `Singularity.preservesPIndep_iff_isTranscendentalSeparable`: Definition 3.2.2 agrees with `Algebra.IsTranscendentalSeparable`, by the criterion of Mac Lane in `Singularity/Algebra/MacLaneCriterion.lean` and in Mathlib (Stacks, Tag 030W).
 * `Singularity.preservesPIndep_of_algebraicIndependent`, `Singularity.isTranscendentalSeparable_of_algebraicIndependent` and `Singularity.isTranscendentalSeparable_of_isSeparablyGenerated`: Corollary 3.2.10, a separably generated extension is separable.
@@ -35,7 +36,7 @@ Let `B` be a `p`-basis of `k` with `p`-monomials `b^α`, and let `S ⊆ k` be fi
 
 ## What is not here
 
-Infinite `p`-bases are not in Lean, so conditions (iii) and (iv) of Theorem 3.2.7 are only for a field `k` with a finite `p`-basis.
+Conditions (iii) and (iv) of Theorem 3.2.7 are here only for a field `k` with a finite `p`-basis. For any `p`-basis they are in `Singularity/Monomialization/PBasis/MacLaneInfinite.lean`.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
@@ -112,33 +113,45 @@ theorem IsPIndependent.of_image [CharP k p] [CharP K p] [DecidableEq K] {B : Fin
     simpa [← hy α, frobenius_def, hp.out.ne_zero] using congrArg Subtype.val h
   · simpa [Subring.smul_def, frobenius_def, ← hy] using congrArg (algebraMap k K) hg
 
-/-- **One `p`-basis that stays `p`-independent gives separability** (Theorem 3.2.7, (iii) ⇒ (i)). If a finite `p`-basis `B` of `k` is `p`-independent in `K`, then `K / k` is separable in the sense of Definition 3.2.2. -/
-theorem preservesPIndep_of_isPBasis [CharP k p] [CharP K p] [DecidableEq K] {B : Finset k}
-    (hB : IsPBasis (⊥ : Subfield k) p B)
-    (hK : IsPIndependent (⊥ : Subfield K) p (B.image (algebraMap k K))) :
-    PreservesPIndep p k K := by
+/-- The proof of Theorem 3.2.7, (iii) ⇒ (i), for one finite set. Let `B ⊆ k` be finite and
+`p`-independent, with image `p`-independent in `K`. A finite subset `S` of the span of the
+`p`-monomials of `B` over `k^p` that is linearly independent over `k^p` stays linearly independent
+over `K^p`. -/
+theorem preservesPIndep_of_mem_span [CharP k p] [CharP K p] [DecidableEq K] {B : Finset k}
+    (hB : IsPIndependent (⊥ : Subfield k) p B)
+    (hK : IsPIndependent (⊥ : Subfield K) p (B.image (algebraMap k K))) {S : Finset k}
+    (hSB : ∀ s ∈ S, s ∈ Submodule.span (pSubring (K := k) (⊥ : Subfield k) p)
+      (Set.range (pMonomial (p := p) B)))
+    (hS : ∀ a : k → k, ∑ b ∈ S, a b ^ p * b = 0 → ∀ b ∈ S, a b = 0) (y : k → K)
+    (hy : ∑ b ∈ S, y b ^ p * algebraMap k K b = 0) : ∀ b ∈ S, y b = 0 := by
   classical
   rw [isPIndependent_image_iff, Fintype.linearIndependent_iff] at hK
   set M := pMonomial (p := p) B
   set f := algebraMap k K
-  let bB := Basis.mk hB.1 hB.2
-  have hc : ∀ (s : k) (α : B → Fin p), ∃ a : k, a ^ p = bB.repr s α := fun s α => by
-    obtain ⟨a, ha⟩ := (SetLike.ext_iff.mp (pSubring_bot p (K := k)) _).mp (bB.repr s α).2
+  let bB := Basis.span hB
+  let c : k → (B → Fin p) → pSubring (K := k) (⊥ : Subfield k) p := fun s α =>
+    if hs : s ∈ Submodule.span (pSubring (K := k) (⊥ : Subfield k) p) (Set.range M) then
+      bB.repr ⟨s, hs⟩ α else 0
+  have hc : ∀ (s : k) (α : B → Fin p), ∃ a : k, a ^ p = c s α := fun s α => by
+    obtain ⟨a, ha⟩ := (SetLike.ext_iff.mp (pSubring_bot p (K := k)) _).mp (c s α).2
     exact ⟨a, ha⟩
   choose a ha using hc
-  have hexp : ∀ s : k, s = ∑ α, a s α ^ p * M α := fun s => by
-    refine (bB.sum_repr s).symm.trans (Finset.sum_congr rfl fun α _ => ?_)
-    rw [Basis.mk_apply, Subring.smul_def, smul_eq_mul, ha]
-  have hk := Fintype.linearIndependent_iff.mp hB.1
-  intro S hS y hy s hs
+  have hexp : ∀ s ∈ S, s = ∑ α, a s α ^ p * M α := fun s hs => by
+    have h := congrArg Subtype.val (bB.sum_repr ⟨s, hSB s hs⟩)
+    rw [Submodule.coe_sum] at h
+    refine h.symm.trans (Finset.sum_congr rfl fun α _ => ?_)
+    have hbB : (bB α : k) = M α := congrArg Subtype.val (Basis.span_apply hB α)
+    rw [Submodule.coe_smul, hbB, Subring.smul_def, smul_eq_mul, ha]
+    simp [c, hSB s hs]
+  intro s hs
   -- the relation over `K` gives the relations `∑_s y_s a_{s,α} = 0`
   have hrel : ∀ α, ∑ t ∈ S, y t * f (a t α) = 0 := by
     have h2 : ∑ α, (∑ t ∈ S, y t * f (a t α)) ^ p * f (M α) = 0 := by
       refine Eq.trans ?_ hy
       simp_rw [sum_pow_char, mul_pow, Finset.sum_mul]
       rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun t _ => ?_
-      rw [show algebraMap k K t = f (∑ α, a t α ^ p * M α) from congrArg f (hexp t)]
+      refine Finset.sum_congr rfl fun t ht => ?_
+      rw [show algebraMap k K t = f (∑ α, a t α ^ p * M α) from congrArg f (hexp t ht)]
       simp [map_sum, Finset.mul_sum, mul_assoc]
     intro α
     have := hK (fun β => ⟨(∑ t ∈ S, y t * f (a t β)) ^ p, ⟨_, rfl⟩⟩)
@@ -155,7 +168,7 @@ theorem preservesPIndep_of_isPBasis [CharP k p] [CharP K p] [DecidableEq K] {B :
     rw [← Finset.sum_coe_sort]
     simp only [Finset.coe_mem, dite_true]
     calc ∑ u : S, l u ^ p * (u : k) = ∑ u : S, l u ^ p * ∑ α, a u α ^ p * M α :=
-          Finset.sum_congr rfl fun u _ => by rw [← hexp]
+          Finset.sum_congr rfl fun u _ => by rw [← hexp u u.2]
       _ = ∑ α, (∑ u : S, l u * a u α) ^ p * M α := by
           simp_rw [sum_pow_char, mul_pow, Finset.sum_mul, Finset.mul_sum]
           rw [Finset.sum_comm]
@@ -163,9 +176,17 @@ theorem preservesPIndep_of_isPBasis [CharP k p] [CharP K p] [DecidableEq K] {B :
       _ = 0 := Finset.sum_eq_zero fun α _ => by rw [hl' α, zero_pow hp.out.ne_zero, zero_mul]
   -- so they stay linearly independent over `K`
   have hvK := (linearIndependent_algebraMap_comp_iff (S := K)).mpr hv
-  have := Fintype.linearIndependent_iff.mp hvK (fun t => y t) (funext fun α => by
+  exact Fintype.linearIndependent_iff.mp hvK (fun t => y t) (funext fun α => by
     simpa [← Finset.sum_coe_sort S] using hrel α) ⟨s, hs⟩
-  exact this
+
+/-- **One `p`-basis that stays `p`-independent gives separability** (Theorem 3.2.7, (iii) ⇒ (i)).
+If a finite `p`-basis `B` of `k` is `p`-independent in `K`, then `K / k` is separable in the sense
+of Definition 3.2.2. -/
+theorem preservesPIndep_of_isPBasis [CharP k p] [CharP K p] [DecidableEq K] {B : Finset k}
+    (hB : IsPBasis (⊥ : Subfield k) p B)
+    (hK : IsPIndependent (⊥ : Subfield K) p (B.image (algebraMap k K))) :
+    PreservesPIndep p k K := fun _ hS y hy =>
+  preservesPIndep_of_mem_span hB.1 hK (fun _ _ => hB.2 Submodule.mem_top) hS y hy
 
 /-- **Definition 3.2.2 is separability in the sense of Mathlib.** The extension `K / k` keeps the linear independence over the `p`-th powers if and only if each finitely generated subextension has a separating transcendence basis. This is the criterion of Mac Lane (Stacks, Tag 030W): one direction is in `Singularity/Algebra/MacLaneCriterion.lean`, the other in Mathlib. -/
 theorem preservesPIndep_iff_isTranscendentalSeparable [CharP k p] :
