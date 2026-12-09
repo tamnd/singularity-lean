@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Large
 import Singularity.Monomialization.Valuation.KaplanskyExtension
+import Singularity.Monomialization.Valuation.KaplanskyUnique
 
 /-!
 # The model is large: Step 4 of Theorem 5.2.5(b)
@@ -23,11 +24,7 @@ Step 4 of the proof of Theorem 5.2.5(b) of Volume 10 of the handbook, which Prop
 
 The field `R` of the first three results is any field with a ring map into `Ω`, given as an algebra, so that the two embeddings of `E` are two algebra structures on `Ω`. Its values and residues are those of the map, which need not fix `k`.
 
-Characteristic `p` is the standing convention: Kaplansky's theorem is stated for fields of characteristic `p` (`Monomialization.KaplanskyUniqueness`), and the hypothesis is `CharP κ p`. The book derives hypothesis A from `F₅` being algebraically closed. Here it is derived from what Step 4 already uses: the value group of `E` is `ℝ`, which is divisible, and its residue field is `κ`, which is algebraically closed.
-
-## Named inputs
-
-* `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4.
+Characteristic `p` is the standing convention: Kaplansky's theorem is stated for fields of characteristic `p` (`Monomialization.kaplanskyUniqueness`), and the hypothesis is `CharP κ p`. The book derives hypothesis A from `F₅` being algebraically closed. Here it is derived from what Step 4 already uses: the value group of `E` is `ℝ`, which is divisible, and its residue field is `κ`, which is algebraically closed.
 -/
 
 open NNReal Polynomial IsLocalRing
@@ -153,8 +150,8 @@ theorem isMaximalImmediateExtension_absVal
 
 variable {k : Type u} [Field k] [Algebra k κ]
 
-/-- **Step 4 of the proof of Theorem 5.2.5(b)** (Volume 10, Kaplansky's theorem), under Kaplansky's uniqueness theorem (Theorem 5.2.4, Appendix A.4.15), which is the named input `Monomialization.KaplanskyUniqueness`. Let `κ` be algebraically closed of characteristic `p`, the standing convention, and `E` a subfield of `Ω` with value group `ℝ` and residue field `κ`: every non-zero `x ∈ Ω` has `a ∈ E` with `|a| = |x|`, and every `c ∈ κ` is the residue of some `e ∈ E` with `|e| ≤ 1`. Let `σ : E → Ω` be an isometric embedding, which need not fix `k`, whose image also has residue field `κ`. Then there is an isometric automorphism `g` of `Ω` with `g|_E = σ`. -/
-theorem exists_isIsometric_of_kaplanskyUniqueness (hK : KaplanskyUniqueness.{u}) {p : ℕ}
+/-- **Step 4 of the proof of Theorem 5.2.5(b)** (Volume 10, Kaplansky's theorem), from Kaplansky's uniqueness theorem (Theorem 5.2.4, Appendix A.4.15), which is proved (`Monomialization.kaplanskyUniqueness`). Let `κ` be algebraically closed of characteristic `p`, the standing convention, and `E` a subfield of `Ω` with value group `ℝ` and residue field `κ`: every non-zero `x ∈ Ω` has `a ∈ E` with `|a| = |x|`, and every `c ∈ κ` is the residue of some `e ∈ E` with `|e| ≤ 1`. Let `σ : E → Ω` be an isometric embedding, which need not fix `k`, whose image also has residue field `κ`. Then there is an isometric automorphism `g` of `Ω` with `g|_E = σ`. -/
+theorem exists_isIsometric_of_kaplanskyUniqueness {p : ℕ}
     [Fact p.Prime] [CharP κ p] [IsAlgClosed κ] {E : IntermediateField k (HahnSeries ℝ κ)}
     (hval : ∀ x : HahnSeries ℝ κ, x ≠ 0 → ∃ a : E, absVal (a : HahnSeries ℝ κ) = absVal x)
     (hres : ∀ c : κ, ∃ e : E, absVal (e : HahnSeries ℝ κ) ≤ 1 ∧ residue (e : HahnSeries ℝ κ) = c)
@@ -177,7 +174,7 @@ theorem exists_isIsometric_of_kaplanskyUniqueness (hK : KaplanskyUniqueness.{u})
     rw [← hV]
     exact isMaximalImmediateExtension_absVal (R := E)
       (fun x hx => (hval x hx).imp fun a ha => (hσ a).trans ha) hres'
-  have key := hK E p _ (satisfiesHypothesisA_comap (R := E) hval hres)
+  have key := kaplanskyUniqueness E p _ (satisfiesHypothesisA_comap (R := E) hval hres)
   obtain ⟨g, hg⟩ := @key (HahnSeries ℝ κ) (HahnSeries ℝ κ) _ _ _ σ.toAlgebra _ _ h₁ h₂
   have hW : ∀ y, absVal (g y) ≤ 1 ↔ absVal y ≤ 1 := fun y => by
     have h := SetLike.ext_iff.1 hg y

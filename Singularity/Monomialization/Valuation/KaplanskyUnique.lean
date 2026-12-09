@@ -14,6 +14,7 @@ Appendix A.4.15 of Volume 10 of the handbook [Kap42, Theorem 5], the first state
 * `Singularity.Monomialization.IsValuedLift`: an embedding over `E` of an intermediate field of `M₁ / E` into `M₂` that pulls `w₂` back to `w₁`.
 * `Singularity.Monomialization.exists_isValuedLift_top`: Step 4, Zorn's lemma. There is such an embedding of all of `M₁`.
 * `Singularity.Monomialization.kaplanskyUniqueness`: Step 5, the theorem `KaplanskyUniqueness`.
+* `Singularity.Monomialization.exists_algHom_of_isImmediate`: Theorem 5.2.4, second statement, from the first statement and Corollary 4.6.5(c).
 
 ## The proof
 
@@ -125,5 +126,31 @@ theorem kaplanskyUniqueness : KaplanskyUniqueness.{u} := by
   exact hφ x
 
 end Lift
+
+section Embedding
+
+variable {E : Type u} [Field E]
+
+/-- **Theorem 5.2.4, second statement**, from Kaplansky's uniqueness theorem (the first statement, `kaplanskyUniqueness`) and Corollary 4.6.5(c). Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A. Then every immediate extension `(L, w)` of `E` embeds over `E`, as a valued field, into every maximal immediate extension `(M, u)` of `E`: there is `φ : L → M` over `E` with `u ∘ φ` having valuation ring that of `w`. As in the book, `L` has a maximal immediate extension `M'` by Corollary 4.6.5(c), `M' / E` is immediate and maximal, and uniqueness gives an isomorphism `M' → M` over `E`, whose restriction to `L` is `φ`. -/
+theorem exists_algHom_of_isImmediate {p : ℕ} [Fact p.Prime] [CharP E p] {V : ValuationSubring E}
+    (hA : SatisfiesHypothesisA V p)
+    {L M : Type u} [Field L] [Algebra E L] [Field M] [Algebra E M] {W : ValuationSubring L}
+    {W' : ValuationSubring M} (hW : IsExtension V W) (hiW : IsImmediate E W)
+    (hW' : IsMaximalImmediateExtension V W') :
+    ∃ φ : L →ₐ[E] M, W'.comap (φ : L →+* M) = W := by
+  obtain ⟨N, _, _, U, hU, hiU, hmU⟩ := exists_isMaximalImmediateExtension W
+  have hU' : U.comap (algebraMap L N) = W := hU
+  let _ : Algebra E N := ((algebraMap L N).comp (algebraMap E L)).toAlgebra
+  have : IsScalarTower E L N := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have hextN : IsExtension V U := by
+    rw [IsExtension, IsScalarTower.algebraMap_eq E L N, ← ValuationSubring.comap_comap, hU']
+    exact hW
+  obtain ⟨σ, hσ⟩ := kaplanskyUniqueness E p V hA N M U W' ⟨hextN, hiW.trans hU hiU, hmU⟩ hW'
+  refine ⟨σ.toAlgHom.comp (IsScalarTower.toAlgHom E L N), ?_⟩
+  ext x
+  exact (Iff.of_eq (congrArg (fun S => algebraMap L N x ∈ S) hσ)).trans
+    (Iff.of_eq (congrArg (fun S => x ∈ S) hU'))
+
+end Embedding
 
 end Singularity.Monomialization

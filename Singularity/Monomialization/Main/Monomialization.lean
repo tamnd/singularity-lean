@@ -18,7 +18,7 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 
 ## Main definitions
 
-* `MonomializationInputs p n k`: the results of Chapters 13, 14 and 17 that the proof of Theorem 17.5.1 uses and the main line does not prove yet.
+* `MonomializationInputs p n k`: the result of Chapter 13 that the proof of Theorem 17.5.1 uses and the main line does not prove yet.
 
 ## Main results
 
@@ -37,7 +37,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the input of Corollary 17.4.2 (`lm_of_statements`), which is Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`), then Kaplansky's uniqueness theorem [Kap42, Theorem 5] (`KaplanskyUniqueness`), which the book cites in Appendix A.4.15 and Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) uses. Krull's bound on immediate extensions [Kru32], Appendix A.4.14, which Proposition 14.1.1(b) also uses, is proved (`exists_forall_isImmediate_mk_le`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
+The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the input of Corollary 17.4.2 (`lm_of_statements`), which is Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) is proved: it uses Kaplansky's uniqueness theorem [Kap42, Theorem 5], Appendix A.4.15, which is proved (`kaplanskyUniqueness` of `Valuation/KaplanskyUnique.lean`), and Krull's bound on immediate extensions [Kru32], Appendix A.4.14, which is proved (`exists_forall_isImmediate_mk_le`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
 -/
 
 open NNReal
@@ -48,14 +48,12 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorem 13.4.3, which gives Corollary 17.4.2, then Kaplansky's uniqueness theorem, which gives Proposition 14.1.1(b). -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorem 13.4.3, which gives Corollary 17.4.2. Kaplansky's uniqueness theorem, which gives Proposition 14.1.1(b), is proved (`kaplanskyUniqueness`). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.3 in every big field, Appendix A.4.17 [Kuh10, Theorem 1.1], which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
   generalizedStability :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → GeneralizedStability k κ
-  /-- Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], used by Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings`). -/
-  kaplanskyUniqueness : KaplanskyUniqueness.{u}
 
 /-- A field `κ` as in Proposition 14.1.1 exists: the algebraic closure of the field of rational functions `k(x_1, x_2, ...)` in countably many variables is algebraically closed and of infinite transcendence degree over `k`. -/
 theorem exists_isBigFieldConstants (k : Type u) [Field k] :
@@ -137,14 +135,14 @@ theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field
   have := hκ.1
   have : ExpChar k p := ExpChar.prime Fact.out
   exact ⟨κ, inferInstance, inferInstance,
-    hκ.hasIsometricEmbeddings h.kaplanskyUniqueness p,
+    hκ.hasIsometricEmbeddings p,
     lm_of_statements (Fact.out : p.Prime).two_le
       (h.generalizedStability κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
 
 /-- **Theorem 17.5.1**, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds in the form of the book: every `ψ ∈ Ψ` is a unit times a Laurent monomial in `rr(V)` members of a regular system of parameters.
 
-The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationRatRankOver_of_lmInDim`) gives `M_n(k)`. The results that the book cites, Theorem 13.4.3 and the theorem of Kaplansky, are the hypothesis `h`. -/
+The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationRatRankOver_of_lmInDim`) gives `M_n(k)`. The result that the book cites and the main line does not prove yet, Theorem 13.4.3, is the hypothesis `h`. -/
 theorem monomializationRatRank_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)

@@ -8,7 +8,7 @@ import Singularity.Charts.HahnField
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.Representatives
 import Singularity.Charts.ValueSection
-import Singularity.Monomialization.Valuation.MaximalImmediate
+import Singularity.Monomialization.Valuation.KaplanskyUnique
 
 /-!
 # The embedding into the Hahn field
@@ -26,7 +26,7 @@ Step 4 of the proof of Theorem 5.2.5(a) in Volume 10 of the handbook. Let `L` be
 
 ## The proof
 
-As in the book. Step 3 (`Charts.exists_valueSection`) gives a section `s : Γ → L^×` of the valuation. The group algebra `F[Γ]` maps to `L` by `t^γ ↦ s(γ)` and to `F((t^Γ))` by `t^γ ↦ t^γ`. Both maps take `a ≠ 0` to an element of value `e^{-γ_0}`, where `γ_0` is the least exponent of `a`, so they extend to the fraction field `E` of `F[Γ]` and give it one valuation. The extension `L / E` is immediate: every `y ≠ 0` is `c s(γ)` modulo elements of smaller value, for some `c ∈ F` and `γ ∈ Γ`. The extension `F((t^Γ)) / E` is immediate for the same reason, and `F((t^Γ))` is maximally complete (Theorem 5.1.5(a), `Singularity.HahnField.isMaximallyComplete`). The field `E` satisfies hypothesis A: `Γ` is divisible and the residue field `F` is algebraically closed. Kaplansky's Theorem 5.2.4 (`Singularity.Monomialization.KaplanskyUniqueness`) embeds `L` into `F((t^Γ))` over `E` as a valued field. The two values agree on `E`, which has the whole value group `Γ`, so the embedding keeps the real values. Composing with `F((t^Γ)) ⊆ F((t^ℝ))` gives `φ`.
+As in the book. Step 3 (`Charts.exists_valueSection`) gives a section `s : Γ → L^×` of the valuation. The group algebra `F[Γ]` maps to `L` by `t^γ ↦ s(γ)` and to `F((t^Γ))` by `t^γ ↦ t^γ`. Both maps take `a ≠ 0` to an element of value `e^{-γ_0}`, where `γ_0` is the least exponent of `a`, so they extend to the fraction field `E` of `F[Γ]` and give it one valuation. The extension `L / E` is immediate: every `y ≠ 0` is `c s(γ)` modulo elements of smaller value, for some `c ∈ F` and `γ ∈ Γ`. The extension `F((t^Γ)) / E` is immediate for the same reason, and `F((t^Γ))` is maximally complete (Theorem 5.1.5(a), `Singularity.HahnField.isMaximallyComplete`). The field `E` satisfies hypothesis A: `Γ` is divisible and the residue field `F` is algebraically closed. Kaplansky's Theorem 5.2.4 (`Singularity.Monomialization.exists_algHom_of_isImmediate`, from `Singularity.Monomialization.kaplanskyUniqueness`) embeds `L` into `F((t^Γ))` over `E` as a valued field. The two values agree on `E`, which has the whole value group `Γ`, so the embedding keeps the real values. Composing with `F((t^Γ)) ⊆ F((t^ℝ))` gives `φ`.
 -/
 
 open NNReal Polynomial
@@ -216,8 +216,8 @@ theorem exists_pow_add_sum_eq_zero {R : Type*} [Field R] [IsAlgClosed R] {p n : 
   refine ⟨x, ?_⟩
   simpa [Q, eval_finsetSum, add_assoc] using hx
 
-/-- **Theorem 5.2.5(a), Step 4**, the embedding into the Hahn field. Let `L` be an algebraically closed field of characteristic `p` with a real valuation `w`, and `F ⊆ L` an algebraically closed field of representatives: `w = 1` on `F^×`, and every `y` with `w(y) ≤ 1` has `c ∈ F` with `w(y - c) < 1`. Given Kaplansky's Theorem 5.2.4, the named input `KaplanskyUniqueness`, there is an embedding `φ : L → F((t^ℝ))` over `F` with `|φ(y)| = w(y)` for all `y`. -/
-theorem exists_absVal_eq_of_representatives (hK : Monomialization.KaplanskyUniqueness.{u})
+/-- **Theorem 5.2.5(a), Step 4**, the embedding into the Hahn field. Let `L` be an algebraically closed field of characteristic `p` with a real valuation `w`, and `F ⊆ L` an algebraically closed field of representatives: `w = 1` on `F^×`, and every `y` with `w(y) ≤ 1` has `c ∈ F` with `w(y - c) < 1`. By Kaplansky's Theorem 5.2.4 (`Monomialization.kaplanskyUniqueness`), there is an embedding `φ : L → F((t^ℝ))` over `F` with `|φ(y)| = w(y)` for all `y`. -/
+theorem exists_absVal_eq_of_representatives
     (p : ℕ) [Fact p.Prime] [CharP F p] [IsAlgClosed L] [IsAlgClosed F]
     (hF1 : ∀ c : F, c ≠ 0 → w (algebraMap F L c) = 1)
     (hF2 : ∀ y, w y ≤ 1 → ∃ c : F, w (y - algebraMap F L c) < 1) :
@@ -330,7 +330,7 @@ theorem exists_absVal_eq_of_representatives (hK : Monomialization.KaplanskyUniqu
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, ← map_pow, ← hx]
     exact (v.isEquiv_valuation_valuationSubring.eq_iff).1 hvy
   have : CharP E p := charP_of_injective_algebraMap (algebraMap F E).injective p
-  obtain ⟨φ, hφ⟩ := hK.exists_algHom hA hext himm ⟨hext', himm', hmax⟩
+  obtain ⟨φ, hφ⟩ := Monomialization.exists_algHom_of_isImmediate hA hext himm ⟨hext', himm', hmax⟩
   have hφv : ∀ y, hahnVal Γ F (φ y) = w y := fun y => by
     rcases eq_or_ne y 0 with rfl | hy
     · simp
