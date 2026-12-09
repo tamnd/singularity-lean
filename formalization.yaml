@@ -68793,6 +68793,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H9) of the handbook, continuity of roots, for a field K with a valuation to the nonnegative reals: for g, h monic of degree m >= 1 with h split and g(alpha) = 0, h has a root beta with |beta - alpha|^m at most the Gauss norm of g - h times max(1, |alpha|)^m.'
+    - name: Singularity.Monomialization.gaussNorm_C_mul_X_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Proposition 14.1.4 (H7) of the handbook: the Gauss norm of c Y is at most |c|.'
+    - name: Singularity.Monomialization.exists_isSeparable_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H7) of the handbook (map node SG0V101404), density: if the absolute value is nontrivial on F, the elements of an algebraically closed field K separable over F are dense in those algebraic over F. Proved as in the book, from (H9) applied to g + c^N Y.'
     - name: Singularity.Monomialization.mem_of_absVal_sub_lt
       kind: theorem
       status: proved
