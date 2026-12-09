@@ -210,6 +210,7 @@ import Singularity.Link.ToricSupportNormalFan
 import Singularity.Link.ToricResolutionBlowup
 import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricResolutionProjective
+import Singularity.Link.ToricSubdivisionProjective
 import Singularity.Link.ToricResolutionSnc
 import Singularity.Link.ToricResolutionModel
 import Singularity.Link.Divisorial

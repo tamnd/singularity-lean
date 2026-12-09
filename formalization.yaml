@@ -7991,6 +7991,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the projectivity of the toric morphism: assuming Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism from the last fan of a star sequence to X_Sigma is the blowup along an ideal sheaf whose support misses the regular locus, and it is projective.'
+    - name: Singularity.Fan.isNowhereDense_support_of_disjoint_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10, Section 6.5 of the handbook, toric morphisms of projective subdivisions are projective, for the sequences of star subdivisions that the book builds (Theorem 6.5.3(1) and (2), Corollary 6.5.4(2) and Proposition 6.1.4(1)): an ideal sheaf on X_Sigma whose support misses the torus U_0 has nowhere dense support.'
+    - name: Singularity.Fan.exists_isBlowup_of_starSubdivisions
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10, Section 6.5 of the handbook, toric morphisms of projective subdivisions are projective, for the sequences of star subdivisions that the book builds (Theorem 6.5.3(1) and (2), Corollary 6.5.4(2) and Proposition 6.1.4(1)): assuming Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism of any sequence of star subdivisions at primitive vectors of the support is the blowup of X_Sigma along one ideal sheaf.'
+    - name: Singularity.Fan.isLocallyProjective_of_starSubdivisions
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10, Section 6.5 of the handbook, toric morphisms of projective subdivisions are projective, for the sequences of star subdivisions that the book builds (Theorem 6.5.3(1) and (2), Corollary 6.5.4(2) and Proposition 6.1.4(1)): under the same hypothesis, the toric morphism of any sequence of star subdivisions is projective.'
     - name: Singularity.Fan.isSncDivisor_boundary
       kind: theorem
       status: proved
