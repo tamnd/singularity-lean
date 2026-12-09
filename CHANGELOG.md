@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.121 - 2026-12-10
+
+This release proves Theorem 4.5.3(c) and (d), the defect bound towards Theorem 4.3.3 over any field of characteristic p, and adds steps towards Proposition 2.5.2(c), Theorem 6.2.4 and embedded resolution of curves.
+
+### Added
+
+- Theorem 4.5.3(c) and (d): the inertia field and the ramification field (#2792).
+- Theorem 4.3.3 over any field of characteristic p, step 1: the defect bound (#2793).
+- Proposition 2.5.2(c), the D4 blowup: the charts s and x agree along F_j (#2794).
+- Embedded resolution of curves, step (c): the branches of a curve germ under a point blowup (#2797).
+- Appendix A.1.19: a local G-domain with a Nagata completion is Japanese (#2798).
+
+### Changed
+
+- Keep one copy of boundaryMultiplicity_eq_of_specializes (#2795).
+
 ## 0.11.120 - 2026-12-10
 
 This release proves Theorem 4.3.2 in full, including the case of equality of the local form, and adds steps towards Proposition 7.6.5(3), Proposition 6.1.9, Theorem 6.2.4 and Proposition 1.3.3(4).
