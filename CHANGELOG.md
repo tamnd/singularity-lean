@@ -13,6 +13,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.135 - 2026-12-10
+
+Steps 3 and 4 of the Cohen-Macaulay part of Theorem 6.3.5(1) in characteristic p, the face chart of Kato's chart theorem, and the first steps of Kato row 3 on complexes of toric monoids and strata.
+
+### Added
+- Theorem 6.3.5(1), Cohen-Macaulay part, step 3: colon capturing, and retracts of polynomial rings have Cohen-Macaulay localizations in characteristic p (#2874).
+- Theorem 6.3.5(1), Cohen-Macaulay part, step 4: K[Q x N^c] for a pointed toric monoid Q is Cohen-Macaulay at the monomial ideal in characteristic p (#2877).
+- Appendix A.3.2, step 3: a log chart along a face of a toric monoid (IsFaceChart, LogChart.ofFace, #2875).
+- Theorem 12.1.3, Kato row 3: finite complexes of toric monoids (ConeComplex, HasRegularExponents, HasRegularSupport, #2876), stratum ideals of a log chart are prime with finitely many faces (#2878), and a further cone complex step (#2879).
+
+### Changed
+- Records for Algebra.isRegularLocalRing_localization (#2875).
+
 ## 0.11.134 - 2026-12-10
 
 Theorem 4.3.3 (Knaf and Kuhlmann: Abhyankar valuations admit local uniformization) is proved in every characteristic. Also the openness step of Kato's chart theorem in characteristic p.
