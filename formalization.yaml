@@ -9968,6 +9968,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point of the exceptional divisor E lies off the strict transform of some component through the stratum.'
+    - name: Singularity.LinkPoint.mem_stratumCell_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): for an snc pair over a field with X a Noetherian space, the cell of a stratum is the set of points of the skeleton whose centre is a generization of its generic point.'
+    - name: Singularity.LinkPoint.specializes_of_mem_stratumCell
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point of the cell of a stratum is centred on a generization of its generic point.'
+    - name: Singularity.IsLocalEquations.exists_pos_mem_stratumSimplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): positive weights c_i on the components through a stratum, divided by s, the sum of the m_i c_i, lie in the simplex of the stratum.'
+    - name: Singularity.IsBlowup.comap_mem_stratumCell
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the restriction of a point of the cell of a stratum of the blowup lies in the cell of the image stratum.'
+    - name: Singularity.IsBlowup.exists_mem_stratumCell_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point u of the cell of the image of a stratum of the blowup, whose weights come by the weight formula from nonnegative weights on the components through the stratum of the blowup, is the restriction of a point of its cell.'
+    - name: Singularity.IsBlowup.exists_lift_of_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the monomial point with positive weights at a stratum of X is the restriction of a point of the link of the blowup centred at the generic point of a stratum over it.'
+    - name: Singularity.IsBlowup.stratumCell_exceptional
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(3) (node SG0V100712), proved for X Noetherian: for a stratum S2 contained in the blown up stratum S and a component D0 through S, there is a stratum of the blowup over S2 whose components are E and the strict transforms of the components through S2 other than D0, and its cell is the cone of the points of the cell of S2 whose weight along D0 is the least of the weights along the components through S.'
+    - name: Singularity.IsBlowup.stratumCell_strictTransform
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(3) (node SG0V100712), proved for X Noetherian: for a stratum S2 not contained in the blown up stratum S, there is a stratum of the blowup over S2 whose components are the strict transforms of the components through S2, with the same cell.'
     - name: Singularity.componentsThrough_eq_of_isGenericPoint
       kind: theorem
       status: proved
@@ -9983,7 +10015,7 @@ status:
     - name: Singularity.stratumBlowupSubdivides
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5 (node SG0V100712), in full: the statement Singularity.StratumBlowupSubdivides holds. Parts (1), (2) and (3) are proved for X Noetherian, and X separated of finite type over a field is Noetherian.'
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5 (node SG0V100712), in full: the statement Singularity.StratumBlowupSubdivides holds. Parts (1), (2) and (3), including the weight formula and the star subdivision of the cells, are proved for X Noetherian, and X separated of finite type over a field is Noetherian.'
     - name: Singularity.eraseVarsQuotient
       kind: definition
       status: proved
@@ -13432,10 +13464,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 for normalized blowups, the full statement: for a pair (X, pi) and J with V(J) contained in V(pi), the normalized blowup along J is a model, the restriction map of links is a homeomorphism, p(red_W(w)) = red_X(w), and |I O_W|_w = |I|_w for every ideal sheaf I on X. The pair condition gives the regularity of X off V(pi) that the normalization needs; X need not be integral.'
+    - name: Singularity.stratumCell
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(3) (node SG0V100712): the cell of the stratum with generic point eta, the monomial points at eta with weights in the simplex of the stratum.'
     - name: Singularity.StratumBlowupSubdivides
       kind: statement
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. This is a definition of a proposition, without the star subdivision of the cells. Proved as Singularity.stratumBlowupSubdivides in Singularity/Link/SubdivisionProof.lean.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. Under the identification of links, the weights satisfy alpha_D(rho(v)) = alpha_{D2}(v) + [D through S] alpha_E(v) for the strict transform D2 of D, and W gives the star subdivision of the cells through S: the cones C_{i0} over the strata in S and the cells of the strata not in S are cells of W. This is a definition of a proposition. Proved as Singularity.stratumBlowupSubdivides in Singularity/Link/SubdivisionProof.lean.'
     - name: Singularity.BethPoint.idealNorm_le_of_isIntegralOverIdeal
       kind: theorem
       status: proved
