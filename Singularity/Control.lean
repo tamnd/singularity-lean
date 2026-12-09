@@ -17,6 +17,7 @@ import Singularity.Control.Lifting
 import Singularity.Control.LogBlowupChart
 import Singularity.Control.LogBlowupChartTensor
 import Singularity.Control.LogBlowupChartFace
+import Singularity.Control.LogBlowupChartRegular
 import Singularity.Control.LogCompletionFlat
 import Singularity.Control.LogPBasis
 import Singularity.Control.LogPBasisStalk
