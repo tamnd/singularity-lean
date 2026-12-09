@@ -49,9 +49,9 @@ theorem isReduced_of_isPullback_specOfSubfield (hred : ReducedBaseChangeSeparabl
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p] {K₀ : Subfield K} {f₀ : X₀ ⟶ Spec (.of K₀)}
 
-/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendices A.6.3 and A.6.4 are the hypotheses `hreg`, `hred` and `hdim`. -/
+/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendices A.6.3 and A.6.4 are the hypotheses `hreg` and `hred`, and `krullDimBaseChangeField_holds`. -/
 theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.{u})
-    (hred : ReducedBaseChangeSeparable.{u}) (hdim : KrullDimBaseChangeField.{u})
+    (hred : ReducedBaseChangeSeparable.{u})
     (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀] (hq : IsPullback q f f₀ (specOfSubfield K₀)) :
     IsVariety X f ∧ topologicalKrullDim X = topologicalKrullDim X₀ ∧
       (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ := by
@@ -61,7 +61,7 @@ theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.
   refine ⟨⟨isReduced_of_isPullback_specOfSubfield hred hq, MorphismProperty.of_isPullback hq ‹_›,
     MorphismProperty.of_isPullback hq (IsVariety.quasiCompact (f := f₀)),
     MorphismProperty.of_isPullback hq (IsVariety.separated (f := f₀))⟩,
-    (topologicalKrullDim_eq_of_isPullback hdim hq).symm,
+    (topologicalKrullDim_eq_of_isPullback hq).symm,
     (hreg K K₀ X₀ X f₀ f q (LocallyOfFiniteType.isLocallyNoetherian f₀) hq).1⟩
 
 /-- **Separable descent of resolutions** (Theorem 23.1.4(2)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. If `J₀` is a strong resolution of `X₀` with blowup `π₀ : W₀ ⟶ X₀`, then `J = J₀ 𝒪_X` is a strong resolution of `X`, with blowup the base change `W₀ ×_{X₀} X ⟶ X` of `π₀`. The field `K₀` need not be finitely generated, and `K / K₀` need not be algebraic. Appendices A.6.3 and A.6.5 are the hypotheses `hreg` and `hbl`. -/

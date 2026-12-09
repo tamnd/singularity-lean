@@ -44,9 +44,8 @@ def FFiniteToAllFieldsInDim (p n : ℕ) [Fact p.Prime] : Prop :=
 
 variable {p n : ℕ} [Fact p.Prime]
 
-/-- Theorem 23.2.2(a) for integral varieties. If every integral variety of dimension at most `n` over an F-finite field of characteristic `p` has a strong resolution, then so does every integral variety of dimension at most `n` over a field `K` of characteristic `p` of class (FU). Appendices A.6.1 and A.6.4, used for Proposition 23.1.3, are the hypotheses `hmod` and `hdim`, and Appendices A.6.3 and A.6.5, used for Theorem 23.1.4, are the hypotheses `hreg` and `hbl`. -/
+/-- Theorem 23.2.2(a) for integral varieties. If every integral variety of dimension at most `n` over an F-finite field of characteristic `p` has a strong resolution, then so does every integral variety of dimension at most `n` over a field `K` of characteristic `p` of class (FU). Appendix A.6.1, used for Proposition 23.1.3, is the hypothesis `hmod` (Appendix A.6.4 is `krullDimBaseChangeField_holds`), and Appendices A.6.3 and A.6.5, used for Theorem 23.1.4, are the hypotheses `hreg` and `hbl`. -/
 theorem integralStrongResolution_of_FU (hmod : SchemeOverFilteredUnion.{u})
-    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u})
     (h : IntegralStrongResolutionFFiniteInDim.{u} p n) {K : Type u} [Field K] [CharP K p]
     (hK : IsFU p K) (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [IsVariety X f] [IsIntegral X]
@@ -55,7 +54,7 @@ theorem integralStrongResolution_of_FU (hmod : SchemeOverFilteredUnion.{u})
   obtain ⟨S, hS⟩ := exists_model_over_subfield hmod X f
   obtain ⟨K₀, hSK₀, hF, hK₀⟩ := hK S
   obtain ⟨X₀, f₀, q, _, _, hq⟩ := hS K₀ hSK₀
-  obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hdim hq
+  obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hq
   have : Surjective q :=
     MorphismProperty.of_isPullback hq.flip (specOfSubfield_faithfullyFlat K₀).1.1
   have : IrreducibleSpace X₀ := q.surjective.irreducibleSpace q.continuous
@@ -65,25 +64,23 @@ theorem integralStrongResolution_of_FU (hmod : SchemeOverFilteredUnion.{u})
   exact ⟨_, _, _, strongResolution_baseChange_of_separable hreg hbl hK₀ hq hJ₀
     (IsPullback.of_hasPullback π₀ q)⟩
 
-/-- **The field `allFields` over the fields of class (FU)** holds, from Theorem 23.2.2(a) and the reduction to integral varieties. The hypotheses `hmod`, `hdim`, `hreg` and `hbl` are those of `integralStrongResolution_of_FU`. -/
+/-- **The field `allFields` over the fields of class (FU)** holds, from Theorem 23.2.2(a) and the reduction to integral varieties. The hypotheses `hmod`, `hreg` and `hbl` are those of `integralStrongResolution_of_FU`. -/
 theorem fFiniteToAllFieldsInDim (hmod : SchemeOverFilteredUnion.{u})
-    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u}) :
     FFiniteToAllFieldsInDim.{u} p n := fun h K _ _ hK X f _ hX =>
   Reduction.resolution_of_integralResolution (fun Y g _ _ hY => by
-    obtain ⟨W, π, J, hπ⟩ := integralStrongResolution_of_FU hmod hdim hreg hbl h hK Y g hY
+    obtain ⟨W, π, J, hπ⟩ := integralStrongResolution_of_FU hmod hreg hbl h hK Y g hY
     have : IsNoetherian Y := Reduction.isNoetherian_of_isVariety g
     exact ⟨W, π, hπ.isResolution⟩) X f hX
 
-/-- **Resolution over the fields of class (FU) from four fields of `PatchedKernelsInDim`.** The inputs at the link (the fields `monomialization`, `flows` and `charts`) and the field `linkPatching` give a resolution of each variety of dimension at most `n` over each field of characteristic `p` of class (FU). The field `allFields` is not used. The hypotheses `hmod`, `hdim`, `hreg` and `hbl` are those of `integralStrongResolution_of_FU`. -/
+/-- **Resolution over the fields of class (FU) from four fields of `PatchedKernelsInDim`.** The inputs at the link (the fields `monomialization`, `flows` and `charts`) and the field `linkPatching` give a resolution of each variety of dimension at most `n` over each field of characteristic `p` of class (FU). The field `allFields` is not used. The hypotheses `hmod`, `hreg` and `hbl` are those of `integralStrongResolution_of_FU`. -/
 theorem resolution_of_FU_of_linkInputs (hmod : SchemeOverFilteredUnion.{u})
-    (hdim : KrullDimBaseChangeField.{u})
     (hreg : SeparableGeometricallyRegular.{u}) (hbl : BlowupFlatBaseChange.{u})
     (hin : LinkInputsFFinite.{u} p n)
     (hlink : LinkInputsFFinite.{u} p n → IntegralStrongResolutionFFiniteInDim.{u} p n)
     {K : Type u} [Field K] [CharP K p] (hK : IsFU p K) (X : Scheme.{u})
     (f : X ⟶ Spec (.of K)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π :=
-  fFiniteToAllFieldsInDim hmod hdim hreg hbl (hlink hin) K hK X f hX
+  fFiniteToAllFieldsInDim hmod hreg hbl (hlink hin) K hK X f hX
 
 end Singularity
