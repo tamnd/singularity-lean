@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.89 - 2026-12-09
+
+This release completes Proposition 14.1.4 with the henselization claim of (H6), proves Corollary 14.4.2 with both conclusions, the converse of Proposition 6.4.4(4), Proposition 19.3.3, the minors form of Theorem 3.3.6, steps 1 to 4 of Example 16.6.5 and Step 1 of Example 20.4.6.
+
+### Added
+- Proposition 14.1.4 (H6), the henselization claim: if the coefficients of the G_i and a lie in l, the Newton zero lies in l^h (`newton_mem_henselizationIn`, `exists_newton_limit`, `isSeparable_of_det_ne_zero`, `Induction/NewtonHenselization.lean`). With this every item of Proposition 14.1.4 is in Lean (#2423).
+- Corollary 14.4.2 with both conclusions: LM_m(Omega) for 1 ≤ m ≤ n, and LM for every function field of transcendence degree at most n through an isometric embedding into Omega, from Theorem 13.4.3 and Proposition 14.1.1(b) as named inputs (`lm_and_exists_hasLM_of_oneVariable_terminal`) (#2418).
+- Proposition 6.4.4(4), the converse: if k[S_sigma] is a regular ring then sigma is regular (`isRegular_of_isRegularRing`, `isRegularRing_toricRing_iff`, `Scheme/ToricRegular.lean`) (#2422).
+- Proposition 19.3.3(b) and the flow conditions of 19.3.3(c) (`IsAbsolutePBasis.exists_isNearOrthogonalPBasis`, `IsNearOrthogonalPBasis.isApproximateAdditiveFlow_iff`). Proposition 19.3.3 is proved (#2421).
+- Theorem 3.3.6 in minors form: V(Jac(A)) = Sing(Spec A) for A = k[T]/I with I prime, where Jac(A) is the ideal of the ht I minors of the Jacobian matrix (`IsRingPBasis.zeroLocus_absoluteJacobianIdeal`). The identification with a Fitting ideal is not in Lean, since Mathlib has no Fitting ideals (#2414).
+- Example 16.6.5, steps 1 to 4: the state, the potential and the Krasner pair, with the facts of Example 16.1.5 as hypotheses (`OneVariable/InsideDefectState.lean`) (#2419).
+- Example 20.4.6, Step 1: the levels and clause (3a) at the corank one point (`Charts/Examples/CorankOneLevels.lean`) (#2424).
+
+### Changed
+- The statement hash manifest is refreshed for `Statements/StableChart.lean` and `Statements/LinkPatching.lean` (#2420).
+
 ## 0.11.88 - 2026-12-09
 
 This release proves Theorem 7.2.3(1) in the localization, which completes Section 7.2, Proposition 1.3.3(2) at every point, Proposition 11.2.3(2) for a general integral closed subset, Lemma 20.3.7 and Example 20.1.10(2) and (3), and removes four named inputs that are proved.
