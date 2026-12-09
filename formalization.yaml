@@ -72454,10 +72454,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 17.6.2(a) of the handbook, all six forms: for a field K of characteristic p with a nontrivial valuation of rank one and a finite p-basis B over a perfect subfield, (i) the bound C max |c_α^p B^α| ≤ |∑ c_α^p B^α|, (ii) [K̂ : K̂^p] = [K : K^p], (iii) linear independence of the p-monomials over K̂^p, (iv) K̂/K separable, (v) bounded partial derivatives and (vi) absolute thickness are equivalent. Part (b) is Singularity.Monomialization.Curve.isAbsolutelyThick_of_trdeg_eq_one.'
+    - name: Singularity.Monomialization.exists_centerLocalRing_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Theorem 17.6.3 of the handbook, Steps 1 to 5, for any property P of the local ring at the center: for fields F, k, K with k finitely generated over F, a valuation ring V of K containing k and an affine model A of K/k in V, an affine model B0 of K/F in V containing F[c, a] whose local ring at the center has P gives an affine model B = k[B0] of K/k in V containing A with the same local ring.'
+    - name: Singularity.Monomialization.monomializationRatRank_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.6.3 of the handbook in the form of the book, the shift for Statement M: for a field k finitely generated over a field F with trdeg_F k = e, M_{n+e}(F) gives M_n(k), both with a monomial in rr(V) members of a regular system of parameters (RankOneMonomializationRatRankOver). The book asks that F be perfect; the proof does not use it.'
     - name: Singularity.Monomialization.monomialization_shift
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.6.3 of the handbook, the shift for Statement M: for a field k finitely generated over a field F with trdeg_F k = e, M_{n+e}(F) gives M_n(k). The book asks that F be perfect; the proof does not use it.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.6.3 of the handbook for the weaker form RankOneMonomializationOver of Statement M: for a field k finitely generated over a field F with trdeg_F k = e, M_{n+e}(F) gives M_n(k), from exists_centerLocalRing_shift.'
     - name: Singularity.Monomialization.monomialization_of_finiteType_over_perfect
       kind: theorem
       status: proved
