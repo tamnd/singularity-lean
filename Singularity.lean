@@ -305,6 +305,7 @@ import Singularity.Scheme.BlowupStratumChart
 import Singularity.Scheme.BlowupStratumRegular
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricMonomialIdeal
+import Singularity.Scheme.ToricOrbitIdeal
 import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
