@@ -10127,7 +10127,7 @@ status:
     - name: Singularity.Toric.idealChartEquivMonoidAlgebra
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: if all powers of I are integrally closed, the chart A[S_sigma][I/chi^(a_j)] of the blowup is A[S_tau_j]. The gluing into Bl_I U_sigma = X_Sigma_I (Step 3) is not formalized.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: if all powers of I are integrally closed, the chart A[S_sigma][I/chi^(a_j)] of the blowup is A[S_tau_j]. The gluing into Bl_I U_sigma = X_Sigma_I (Step 3) is Singularity.Toric.blowupMonomialIdealIso.'
     - name: Singularity.Toric.monoidIncl_idealChartEquivMonoidAlgebra
       kind: theorem
       status: proved
@@ -10183,7 +10183,47 @@ status:
     - name: Singularity.Toric.integralClosureEquivMonoidAlgebra
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2, with Proposition 6.2.9(1): the normalization of the chart A[S_sigma][I/chi^(a_j)], its integral closure in the localization, is isomorphic to A[S_tau_j]. Step 3, the gluing into X_Sigma_I, is not formalized.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2, with Proposition 6.2.9(1): the normalization of the chart A[S_sigma][I/chi^(a_j)], its integral closure in the localization, is isomorphic to A[S_tau_j]. Step 3, the gluing into X_Sigma_I, is Singularity.Toric.blowupMonomialIdealIso.'
+    - name: Singularity.Toric.monomialIdealFan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the fan Sigma_I of the faces of the cones tau_j of a monomial ideal I of k[S_sigma].'
+    - name: Singularity.Toric.blowupChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: if all powers of I are integrally closed, the degree 0 part S_(chi^(a_j) t) of the localization of the Rees algebra is k[S_tau_j].'
+    - name: Singularity.Toric.blowupOverlapEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: on the overlap of two charts, S_(chi^(a_i) t chi^(a_j) t) is k[S_(tau_i meet tau_j)], since tau_i meet tau_j is the face of tau_i cut out by a_j - a_i.'
+    - name: Singularity.Toric.blowupToToric
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the morphism from the blowup of U_sigma along I to X_Sigma_I, glued from the charts D_+(chi^(a_j) t) = U_tau_j.'
+    - name: Singularity.Toric.toricToBlowup
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the morphism from X_Sigma_I to the blowup of U_sigma along I, from the charts U_rho -> U_tau_c = D_+(chi^(a_c) t).'
+    - name: Singularity.Toric.blowupMonomialIdealIso
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: if all powers of the monomial ideal I of k[S_sigma] are integrally closed, the blowup of U_sigma along I is isomorphic to X_Sigma_I.'
+    - name: Singularity.Toric.blowupSchemeChartι_blowupMonomialIdealIso_hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: under the isomorphism, the chart Spec k[S_sigma][I/chi^(a_j)] of the blowup is the chart U_tau_j of X_Sigma_I, by the isomorphism of Step 2.'
+    - name: Singularity.Toric.ι_blowupMonomialIdealIso_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: under the inverse isomorphism, the chart U_tau_j of X_Sigma_I is the chart Spec k[S_sigma][I/chi^(a_j)] of the blowup.'
+    - name: Singularity.Toric.blowupMonomialIdealIso_hom_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the isomorphism is over U_sigma: the structure map of the blowup is the toric morphism X_Sigma_I -> U_sigma.'
+    - name: Singularity.Toric.blowupMonomialIdealIso_inv_blowupSchemeToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the toric morphism X_Sigma_I -> U_sigma is the structure map of the blowup.'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved
