@@ -538,7 +538,7 @@ sections: `π R` lies in the radical of every element of `S`. Then the stable id
 This is Lemma 9.3.1(i) (`controlsAt_of_pullbackIdealAt_eq_span`),
 read in `𝒪_{Y,y₀} ≅ R`, for `X` of finite type over an F-finite field of characteristic `p`. -/
 theorem exists_isStable_controlsAt_chartRing {p : ℕ} [Fact p.Prime]
-    (hK : KatoBoundarySections.{u}) [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
+    [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
     (w : A.Link) (hw : w.IsValuative) (U : A.X.affineOpens) (hU : w.centre ∈ U.1) {q : ℕ}
     (g : Γ(A.X, U.1)) (hg : g ≠ 0) (f : Fin q → Γ(A.X, U.1))
     (hfg : ∀ l, w.seminorm (A.X.presheaf.germ U.1 w.centre hU (f l)) ≤
@@ -577,7 +577,7 @@ theorem exists_isStable_controlsAt_chartRing {p : ℕ} [Fact p.Prime]
       rw [← map_pullbackIdealAt_eq ρ D hy₀ (e : _ →+* _) _ he]
       exact (Ideal.map_of_equiv e).symm
   obtain ⟨C⟩ := hLR
-  refine controlsAt_of_pullbackIdealAt_eq_span hK k hk A.toBase hρ hl
+  refine controlsAt_of_pullbackIdealAt_eq_span k hk A.toBase hρ hl
     ⟨C.mapEquiv e.symm (hback _).symm⟩ (S := e.symm '' S) ?_ ?_
   · simp only [hback, hJ, Ideal.map_span, RingEquiv.coe_toRingHom]
   · rintro _ ⟨s, hs, rfl⟩

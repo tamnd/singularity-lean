@@ -48,8 +48,8 @@ end Local
 
 variable {p : ℕ} {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {P : Ideal R}
 
-/-- Proposition 9.2.2(2) of Volume 10 of the handbook on one local ring: the Gauss value `|f|_η = max_α |∂^(α) f|_v` does not depend on the log chart, the lifts of a `p`-basis or the log Taylor map. For two log charts of a Noetherian local ring `R` of characteristic `p` for the same ideal `P`, lifts `b₁`, `b₂` of `p`-bases and log Taylor maps `τ₁`, `τ₂`, if `R` has the lifting property for both data and the boundary sections of `R` are as in Lemma 9.1.8, then `Tc_{τ₁}(f R) = Tc_{τ₂}(f R)` by Lemma 9.1.6(1), and both Gauss values are the value of this ideal (`gaussValue_eq_seminormIdeal`). -/
-theorem gaussValue_eq_of_isLogTaylorMap (hK : KatoBoundarySections.{u}) {C₁ C₂ : LogChart R P}
+/-- Proposition 9.2.2(2) of Volume 10 of the handbook on one local ring: the Gauss value `|f|_η = max_α |∂^(α) f|_v` does not depend on the log chart, the lifts of a `p`-basis or the log Taylor map. For two log charts of a Noetherian local ring `R` of characteristic `p` for the same ideal `P`, lifts `b₁`, `b₂` of `p`-bases and log Taylor maps `τ₁`, `τ₂`, if `R` has the lifting property for both data, then `Tc_{τ₁}(f R) = Tc_{τ₂}(f R)` by Lemma 9.1.6(1), and both Gauss values are the value of this ideal (`gaussValue_eq_seminormIdeal`). -/
+theorem gaussValue_eq_of_isLogTaylorMap [Fact p.Prime] {C₁ C₂ : LogChart R P}
     {s₁ s₂ : ℕ} {b₁ : Fin s₁ → R} {b₂ : Fin s₂ → R}
     {τ₁ : R →+* MvPowerSeries (Fin C₁.rank ⊕ Fin C₁.dim ⊕ Fin s₁) R}
     {τ₂ : R →+* MvPowerSeries (Fin C₂.rank ⊕ Fin C₂.dim ⊕ Fin s₂) R}
@@ -57,7 +57,7 @@ theorem gaussValue_eq_of_isLogTaylorMap (hK : KatoBoundarySections.{u}) {C₁ C�
     (hτ₁ : IsLogTaylorMap C₁ b₁ τ₁) (hτ₂ : IsLogTaylorMap C₂ b₂ τ₂) {v : MulRingSeminorm R}
     (hv : ∀ f, v f ≤ 1) (f : R) : gaussValue v τ₁ f = gaussValue v τ₂ f :=
   gaussValue_eq_of_taylorCoeffIdeal_eq hv hτ₁.constantCoeff_eq hτ₂.constantCoeff_eq f
-    (taylorCoeffIdeal_eq_of_isLogTaylorMap hK hL₁ hL₂ hp hτ₁ hτ₂ _)
+    (taylorCoeffIdeal_eq_of_isLogTaylorMap hL₁ hL₂ hp hτ₁ hτ₂ _)
 
 namespace GaussChoice
 
@@ -65,14 +65,14 @@ variable {X : Scheme.{u}}
 
 /-- Proposition 9.2.2(2) of Volume 10 of the handbook: the Gauss point `η_I(w)` does not depend on the choices. Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, `I` admissible for `π` and `w` a point of `L(X, π)`. Any two choices of a normalized blowup along `I`, a point over `w`, a log chart, lifts of an absolute `p`-basis and a log Taylor map give the same point of `X^beth`. The values `|J|_η` of the two points agree for every ideal sheaf `J` (`norm_taylorCoeffIdeal_eq_of_liesOver`), and ideal sheaves separate the points of `X^beth` (`BethPoint.eq_of_idealNorm_eq`). -/
 theorem gaussBeth_eq [Fact p.Prime] [IsIntegral X] [IsLocallyNoetherian X]
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) (hK : KatoBoundarySections.{u})
+    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h] {π I : X.IdealSheafData}
     (hπ : IsNowhereDense (π.support : Set X)) (hI : IsAdmissible π I) {w : LinkPoint X π}
     (c₁ c₂ : GaussChoice p π I w.toBethPoint) : c₁.gaussBeth = c₂.gaussBeth :=
   BethPoint.eq_of_idealNorm_eq fun J => by
     rw [c₁.idealNorm_gaussBeth, c₂.idealNorm_gaussBeth]
-    exact norm_taylorCoeffIdeal_eq_of_liesOver hX hK k hk h hπ hI c₁.isNormalizedBlowup
+    exact norm_taylorCoeffIdeal_eq_of_liesOver hX k hk h hπ hI c₁.isNormalizedBlowup
       c₂.isNormalizedBlowup c₁.liesOver c₂.liesOver c₁.chart c₁.isAbsolutePBasis
       c₁.isLogTaylorMap c₂.chart c₂.isAbsolutePBasis c₂.isLogTaylorMap J
 

@@ -91,7 +91,7 @@ variable {p : ℕ} {R' : Type u} [CommRing R'] [IsLocalRing R'] {P' : Ideal R'}
   {τ' : R' →+* MvPowerSeries (Fin C'.rank ⊕ Fin C'.dim ⊕ Fin s') R'}
 
 /-- Lemma 9.3.6 for Taylor data on the source. Let `B` have the lifting property for the data `D` with Taylor map `τ`, and let `φ : B → R'` be a ring map to a Noetherian local ring with a log chart `C'` for `P'`, lifts `b'` and a log Taylor map `τ'`, such that `P' ⊆ √(φ(e^a) R')` for every `a`. Then `Tc_{R'}(φ(J) R') ⊆ φ(Tc_τ(J)) R'`. -/
-theorem taylorCoeffIdeal_map_le [IsNoetherianRing R'] (hK : KatoBoundarySections.{u})
+theorem taylorCoeffIdeal_map_le [Fact p.Prime] [IsNoetherianRing R']
     {B : Type u} [CommRing B] {D : TaylorData B} {τ : B →+* MvPowerSeries D.Vars B}
     (hL : D.HasLifting p) (hp : (p : B) = 0) (hτ : D.IsTaylorMap τ)
     (hτ' : IsLogTaylorMap C' b' τ') (φ : B →+* R')
@@ -101,7 +101,7 @@ theorem taylorCoeffIdeal_map_le [IsNoetherianRing R'] (hK : KatoBoundarySections
     (fun a => φ (D.mono a)) (by simp only [D.mono_zero, map_one])
     (fun a a' => by simp only [D.mono_add, map_mul]) fun a => by
       obtain ⟨v, c, hvc⟩ :=
-        C'.exists_eq_unit_mul_mono hK (C'.ne_zero_of_le_radical (hφ a)) (hφ a)
+        C'.exists_eq_unit_mul_mono (by rw [← map_natCast φ, hp, map_zero]) (hφ a)
       exact ⟨v, C'.mono c, C'.mono_mem c, hvc,
         ⟨monoUnit Sum.inl (c : Fin C'.rank → ℤ), monoUnit_mem_oneUnits _ _⟩, hτ'.map_mono_eq c⟩
   rw [Ideal.map, taylorCoeffIdeal_eq_span_generators, Ideal.span_le]
@@ -263,7 +263,7 @@ theorem finite_frobeniusPushforward_sections {p : ℕ} [Fact p.Prime] (k : Type 
 
 /-- The local form of Proposition 9.3.5(1). Let `W` be a normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π ≠ 0` an ideal sheaf on `W` and `z` a log regular point. There are an affine neighbourhood `V` of `z` and an ideal `I` of `Γ(W, V)` such that at every `v ∈ V` the germs of `I` generate the Taylor coefficient ideal `Tc_τ(J_v)`, for every log chart at `v`, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map. -/
 theorem exists_affineOpen_taylorCoeffIdeal {p : ℕ} [Fact p.Prime] (hCN : KatoChartNear.{u} p)
-    (hK : KatoBoundarySections.{u}) (k : Type u) [Field k] [CharP k p]
+    (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
     (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
     (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData} (hπ : π ≠ ⊥)
@@ -378,11 +378,11 @@ theorem exists_affineOpen_taylorCoeffIdeal {p : ℕ} [Fact p.Prime] (hCN : KatoC
   exact le_antisymm
     (TaylorData.map_taylorCoeffIdeal_le hτB (hW₂a.primeIdealOf ⟨v, hv⟩).asIdeal.primeCompl hLv
       (natCast_eq_zero_stalk k f v) hτ' hm _)
-    (TaylorData.taylorCoeffIdeal_map_le hK hL₂ hpB hτB hτ' _ hφ _)
+    (TaylorData.taylorCoeffIdeal_map_le hL₂ hpB hτB hτ' _ hφ _)
 
 /-- Proposition 9.3.5(1) for a scheme that is log regular everywhere. Let `W` be a Noetherian normal scheme of finite type over an F-finite field `k` of characteristic `p`, log regular for `π` at every point. For every ideal sheaf `J` there is an ideal sheaf on `W` whose stalk at every point is the Taylor coefficient ideal of `J`, for every log chart, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map. The local ideals of `exists_affineOpen_taylorCoeffIdeal` glue by `exists_stalkIdeal_eq`. -/
 theorem exists_taylorIdeal_of_forall_isLogRegularAt {p : ℕ} [Fact p.Prime]
-    (hCN : KatoChartNear.{u} p) (hK : KatoBoundarySections.{u})
+    (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) [IsNoetherian W]
     (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
     (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
@@ -410,7 +410,7 @@ theorem exists_taylorIdeal_of_forall_isLogRegularAt {p : ℕ} [Fact p.Prime]
     obtain ⟨τ, hτ, -⟩ := existsUnique_isLogTaylorMap_stalk k hk f z C b hb
     exact ⟨C, n, b, hb, τ, hτ⟩
   choose V hzV I hI using fun z =>
-    exists_affineOpen_taylorCoeffIdeal hCN hK k hk f hd hn hπ J (hreg z)
+    exists_affineOpen_taylorCoeffIdeal hCN k hk f hd hn hπ J (hreg z)
   obtain ⟨T, hT⟩ := exists_stalkIdeal_eq
     (fun z => (I z).map (W.presheaf.germ (V z).1 z (hzV z)).hom) fun z =>
       ⟨V z, hzV z, I z, fun v hv => by
@@ -418,9 +418,9 @@ theorem exists_taylorIdeal_of_forall_isLogRegularAt {p : ℕ} [Fact p.Prime]
         rw [hI z v hv C n b hb τ hτ, hI v v (hzV v) C n b hb τ hτ]⟩
   exact ⟨T, fun z C n b hb τ hτ => (hT z).trans (hI z z (hzV z) C n b hb τ hτ)⟩
 
-/-- Proposition 9.3.5(1) of Volume 10 of the handbook. Let `Z` be a Noetherian normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf on `Z` and `U` the log regular locus of `Z` for `π`, which is open (Proposition 9.1.2(a)). For every ideal sheaf `J` there is an ideal sheaf `𝔗` on `U` with `𝔗_z = Tc_{𝒪_{Z,z}}(J)` for every `z ∈ U`, where the Taylor coefficient ideal is computed with any log chart, any lifts of an absolute `p`-basis of the residue field and any log Taylor map. The inputs are Appendix A.3.2 (`KatoChartNear`) and Lemma 9.1.8 (`KatoBoundarySections`); Step 2 of the proof of Theorem 9.1.4 is `LogChart.isLogPBasis_stalk`. -/
+/-- Proposition 9.3.5(1) of Volume 10 of the handbook. Let `Z` be a Noetherian normal scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf on `Z` and `U` the log regular locus of `Z` for `π`, which is open (Proposition 9.1.2(a)). For every ideal sheaf `J` there is an ideal sheaf `𝔗` on `U` with `𝔗_z = Tc_{𝒪_{Z,z}}(J)` for every `z ∈ U`, where the Taylor coefficient ideal is computed with any log chart, any lifts of an absolute `p`-basis of the residue field and any log Taylor map. The input is Appendix A.3.2 (`KatoChartNear`). Step 2 of the proof of Theorem 9.1.4 is `LogChart.isLogPBasis_stalk`, and Lemma 9.1.8 is proved in characteristic `p` (`LogChart.exists_eq_unit_mul_mono`). -/
 theorem exists_taylorIdeal_logRegularLocus {p : ℕ} [Fact p.Prime] (hCN : KatoChartNear.{u} p)
-    (hK : KatoBoundarySections.{u}) (k : Type u) [Field k] [CharP k p]
+    (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) {Z : Scheme.{u}} [IsNoetherian Z] (f : Z ⟶ Spec (.of k))
     [LocallyOfFiniteType f] (hd : ∀ x : Z, IsDomain (Z.presheaf.stalk x))
     (hn : ∀ x : Z, IsIntegrallyClosed (Z.presheaf.stalk x)) (π J : Z.IdealSheafData) :
@@ -455,11 +455,11 @@ theorem exists_taylorIdeal_logRegularLocus {p : ℕ} [Fact p.Prime] (hCN : KatoC
   have hreg : ∀ v : U.toScheme, IsLogRegularAt (π.comap U.ι) v := fun v => by
     obtain ⟨C⟩ : Nonempty (LogChart (Z.presheaf.stalk (U.ι v)) (stalkIdeal π (U.ι v))) := v.2
     exact ⟨C.mapEquiv (e v) (stalkIdeal_comap π U.ι v).symm⟩
-  exact exists_taylorIdeal_of_forall_isLogRegularAt hCN hK k hk (U.ι ≫ f) hd' hn' _ _ hreg
+  exact exists_taylorIdeal_of_forall_isLogRegularAt hCN k hk (U.ι ≫ f) hd' hn' _ _ hreg
 
 /-- Proposition 9.3.5(1) of Volume 10 of the handbook with the extension `𝔗₀` from the proof of Proposition 9.3.5(2), `TaylorIdealSheaf p π s J`, for a Noetherian scheme `X` of finite type over an F-finite field `k` of characteristic `p`. A normalized blowup `g : Z ⟶ X` is proper, so `Z` is again Noetherian and of finite type over `k`, and its local rings are integrally closed domains. Proposition 9.3.5(1) on `Z` (`exists_taylorIdeal_logRegularLocus`) gives the Taylor ideal on the log regular locus, and `taylorIdealSheaf_of_locus` extends it. -/
 theorem taylorIdealSheaf_of_finiteType {X : Scheme.{u}} [IsNoetherian X] {p : ℕ} [Fact p.Prime]
-    (hCN : KatoChartNear.{u} p) (hK : KatoBoundarySections.{u})
+    (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] (π s J : X.IdealSheafData) : TaylorIdealSheaf p π s J := by
   refine taylorIdealSheaf_of_locus fun Z g hg => ?_
@@ -467,7 +467,7 @@ theorem taylorIdealSheaf_of_finiteType {X : Scheme.{u}} [IsNoetherian X] {p : �
   have := hg.isProper
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace g
   have : IsNoetherian Z := {}
-  obtain ⟨U, hU, T, hT⟩ := exists_taylorIdeal_logRegularLocus hCN hK k hk (g ≫ h)
+  obtain ⟨U, hU, T, hT⟩ := exists_taylorIdeal_logRegularLocus hCN k hk (g ≫ h)
     (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (J.comap g)
   have hq : ∀ (I : X.IdealSheafData) (z : U.toScheme),
       stalkIdeal ((I.comap g).comap U.ι) z = pullbackIdealAt (U.ι ≫ g) I z := fun I z =>
@@ -477,16 +477,16 @@ theorem taylorIdealSheaf_of_finiteType {X : Scheme.{u}} [IsNoetherian X] {p : �
   rw [← hq π z, ← hq J z]
   exact hT z
 
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Proposition 6.2.10(1), there is an admissible ideal `s'` such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. Proposition 9.3.5(1) is proved here from Appendix A.3.2 (`KatoChartNear`) and Lemma 9.1.8 (`KatoBoundarySections`). -/
+/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Proposition 6.2.10(1), there is an admissible ideal `s'` such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. Proposition 9.3.5(1) is proved here from Appendix A.3.2 (`KatoChartNear`) and Lemma 9.1.8, which is proved in characteristic `p`. -/
 theorem exists_isStepAt_of_finiteType {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hC : NormalizedBlowupComposition X)
-    (hCN : KatoChartNear.{u} p) (hK : KatoBoundarySections.{u})
+    (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
       IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint :=
-  exists_isStepAt hnormal hπ hs hJ hC (taylorIdealSheaf_of_finiteType hCN hK k hk h π s J)
+  exists_isStepAt hnormal hπ hs hJ hC (taylorIdealSheaf_of_finiteType hCN k hk h π s J)
 
 end Singularity

@@ -27,6 +27,7 @@ The hypothesis `LogChart.HasLogLifting p C b` is the lifting property of the rin
 * `IsLogTaylorMap.map_mono_eq`: `τ(e^a) = e^a ∏ (1 + X_i)^(a_i)`, with negative exponents allowed.
 * `LogChart.existsUnique_isLogTaylorMap`: Theorem 9.1.4, Step 4, from the lifting property.
 * `natCast_eq_zero_stalk`: `p = 0` in the local rings of a scheme over a field of characteristic `p`.
+* `natCast_stalk_eq_zero_of_hom`: `p = 0` in the local rings of a scheme over `X` when it holds on `X`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPowerSeries
@@ -176,5 +177,10 @@ theorem natCast_eq_zero_stalk {p : ℕ} (k : Type u) [Field k] [CharP k p] {W : 
   let φ : k →+* W.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ x trivial).hom
   rw [← map_natCast φ, CharP.cast_eq_zero, map_zero]
+
+/-- `p = 0` in the local rings of `Y` when it holds in the local rings of `X` and `Y` maps to `X`. -/
+theorem natCast_stalk_eq_zero_of_hom {X Y : Scheme.{u}} (f : Y ⟶ X) {p : ℕ}
+    (hp : ∀ x : X, (p : X.presheaf.stalk x) = 0) (y : Y) : (p : Y.presheaf.stalk y) = 0 := by
+  rw [← map_natCast (f.stalkMap y).hom, hp, map_zero]
 
 end Singularity
