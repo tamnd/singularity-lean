@@ -71463,7 +71463,7 @@ status:
     - name: Singularity.Monomialization.isCaseWIn_defectExample
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4: given facts 2 and 3 of Example 16.1.2, the Krasner pair is in case W-in.'
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4: given fact 2 of Example 16.1.2, and fact 3 (kuhlmannBaseHenselization) for Omega algebraically closed, the Krasner pair is in case W-in.'
     - name: Singularity.Monomialization.absVal_pow_le_of_one_le_order
       kind: theorem
       status: proved
