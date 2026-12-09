@@ -83157,6 +83157,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook, with the W of (a): for k perfect, the big field algebraically closed and K a finitely generated subfield of corank 0, there are W_1, ..., W_s in K with |W_l| = 1, s = s(K), and θ in K^h with |θ| ≤ 1, such that the absolute value is trivial on κ₀ = k(W, θ) and κ₀ has the residue field of K.'
+    - name: Singularity.Monomialization.exists_finset_isTranscendenceBasis_and_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook, the separating transcendence basis: a separably generated field extension of finite type has a finite transcendence basis over which it is separable.'
+    - name: Singularity.Monomialization.exists_trivial_residueField_eq_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(b) of the handbook over any field k, toward Theorem 4.3.3 (Knaf and Kuhlmann): for the big field algebraically closed and K a finitely generated subfield of corank 0 whose residue field is separably generated over k, there are W in K with |W_l| = 1 and θ in K^h with |θ| ≤ 1 such that κ₀ = k(W, θ) is trivially valued with the residue field of K.'
     - name: Singularity.Monomialization.IsNormalForm
       kind: definition
       status: proved
@@ -83165,6 +83173,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) and (b) of the handbook: for k perfect and the big field algebraically closed, a finitely generated subfield of corank 0 has a normal form, with κ₀ = k(W, θ) as in the book.'
+    - name: Singularity.Monomialization.exists_isNormalForm_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.4.2(a) and (b) of the handbook over any field k, toward Theorem 4.3.3 (Knaf and Kuhlmann): a finitely generated subfield of corank 0 whose residue field is separably generated over k has a normal form.'
     - name: Singularity.Monomialization.mem_adjoin_insert_iff
       kind: theorem
       status: proved
@@ -83445,6 +83457,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook, Abhyankar valuations have LM: for k perfect and the big field algebraically closed, every function field in the big field of corank 0 has LM, with Theorem 13.3.7 (henselizationInvariance) and no named input.'
+    - name: Singularity.Monomialization.fieldRange_residueAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: the residue map of a trivially valued field has image its residue field.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook: a trivially valued field is isomorphic over k to its residue field, so it is separably generated over k if its residue field is.'
+    - name: Singularity.Monomialization.hasLM_of_trivial_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.9 of the handbook over any field k: a trivially valued subfield, finitely generated and separably generated over k, has LM.'
+    - name: Singularity.Monomialization.hasLM_gaussTower_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Steps 1 to 3 of the proof of Theorem 13.4.5 of the handbook over any field k: for F trivially valued, finitely generated and separably generated over k, the tower F(x_0, ..., x_{n-1}) is finitely generated over k and has LM.'
+    - name: Singularity.Monomialization.lm_of_corank_eq_zero_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.4.5 of the handbook over any field k, toward Theorem 4.3.3 (Knaf and Kuhlmann): for the big field algebraically closed, every function field in the big field of corank 0 whose residue field is separably generated over k has LM. The book takes k perfect, and uses it only for separating transcendence bases.'
     - name: Singularity.Monomialization.exists_rank_of_ne_top
       kind: theorem
       status: proved

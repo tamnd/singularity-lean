@@ -18,6 +18,7 @@ The proof is the book's. Let `K` have corank `0`, and let `κ₀` and `x₁, …
 
 * `hasLM_gaussTower`: Step 3, the field `K_0 = κ₀(x₁, …, x_r)` has LM.
 * `lm_of_corank_eq_zero`: Theorem 13.4.5.
+* `lm_of_corank_eq_zero_of_isSeparablyGenerated`: Theorem 13.4.5 over any field `k`, for `K` whose residue field is separably generated over `k`. The book uses perfectness of `k` only for separating transcendence bases of the residue field of `K` and of `κ₀`, and these fields are isomorphic.
 
 ## Inputs
 
@@ -33,24 +34,71 @@ open Charts
 variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ]
   {F K : IntermediateField k (HahnSeries ℝ κ)}
 
-/-- Step 3 of the proof of Theorem 13.4.5: let `F` be trivially valued and finitely generated over `k`, with `k` perfect, and let the orders of `x₀, …, x_{r-1}` be independent over `ℤ`. Then for `n ≤ r` the field `F_n = F(x₀, …, x_{n-1})` is finitely generated over `k` and has LM. -/
-theorem hasLM_gaussTower [PerfectField k] (hFG : F.FG) (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1)
-    {x : ℕ → HahnSeries ℝ κ} {r : ℕ} (hx : LinearIndependent ℤ fun i : Fin r => (x i).order)
-    {n : ℕ} (hn : n ≤ r) : HasLM (gaussTower F x n) ∧ (gaussTower F x n).FG := by
+/-- The residue map of a trivially valued field `F` has image the residue field of `F`. -/
+theorem fieldRange_residueAlgHom (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1) :
+    (residueAlgHom hF).fieldRange = residueField F := by
+  ext a
+  constructor
+  · intro ha
+    obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 ha
+    exact mem_residueField f.2 (absVal_le_one_of_trivial hF f.2)
+  · intro ha
+    obtain ⟨f, ⟨hf, -⟩, rfl⟩ := mem_residueField_iff.1 ha
+    exact AlgHom.mem_fieldRange.2 ⟨⟨f, hf⟩, rfl⟩
+
+/-- A trivially valued field `F` is isomorphic over `k` to its residue field by the residue map (Proposition 13.1.9), so it is separably generated over `k` if its residue field is. -/
+theorem isSeparablyGenerated_of_trivial (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1)
+    [Algebra.IsSeparablyGenerated k (residueField F)] : Algebra.IsSeparablyGenerated k F :=
+  ((AlgEquiv.ofInjectiveField (residueAlgHom hF)).trans
+    (IntermediateField.equivOfEq (fieldRange_residueAlgHom hF))).symm.isSeparablyGenerated
+
+/-- Proposition 13.1.9 of Volume 10 over any field `k`: a trivially valued subfield `F`, finitely generated and separably generated over `k`, has LM. A finite separating transcendence basis of `F` gives the chart (`hasLM_of_isTranscendenceBasis`). Over a perfect `k` this is Proposition 20.4.2 (`Singularity.Charts.hasLM_of_trivial`). -/
+theorem hasLM_of_trivial_of_isSeparablyGenerated [Algebra.IsSeparablyGenerated k F]
+    (hFG : F.FG) (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1) : HasLM F := by
+  have := IntermediateField.essFiniteType_iff.2 hFG
+  obtain ⟨t, ht, hsep⟩ := exists_finset_isTranscendenceBasis_and_isSeparable k F
+  have hrange : Set.range (Subtype.val ∘ t.equivFin.symm) = (t : Set F) := by
+    ext x
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact (t.equivFin.symm i).2
+    · intro hx
+      exact ⟨t.equivFin ⟨x, hx⟩, by simp⟩
+  exact hasLM_of_isTranscendenceBasis hF (ht.comp_equiv t.equivFin.symm) (by rwa [hrange])
+
+/-- Step 3 of the proof of Theorem 13.4.5 over any field `k`: let `F` be trivially valued, finitely generated and separably generated over `k`, and let the orders of `x₀, …, x_{r-1}` be independent over `ℤ`. Then for `n ≤ r` the field `F_n = F(x₀, …, x_{n-1})` is finitely generated over `k` and has LM. -/
+theorem hasLM_gaussTower_of_isSeparablyGenerated [Algebra.IsSeparablyGenerated k F] (hFG : F.FG)
+    (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1) {x : ℕ → HahnSeries ℝ κ} {r : ℕ}
+    (hx : LinearIndependent ℤ fun i : Fin r => (x i).order) {n : ℕ} (hn : n ≤ r) :
+    HasLM (gaussTower F x n) ∧ (gaussTower F x n).FG := by
   induction n with
-  | zero => exact ⟨Charts.hasLM_of_trivial hFG hF, hFG⟩
+  | zero => exact ⟨hasLM_of_trivial_of_isSeparablyGenerated (F := F) hFG hF, hFG⟩
   | succ n ih =>
     obtain ⟨hLM, hfg⟩ := ih (by omega)
     rw [gaussTower_succ]
     exact ⟨hasLM_adjoinOne_of_isGaussTuple hLM hfg (isGaussTuple_gaussTower hF hx (by omega))
       (ne_zero_of_linearIndependent_order hx (by omega)), fg_adjoinOne hfg _⟩
 
-/-- **Theorem 13.4.5**, Abhyankar valuations have LM: for `k` perfect and `Ω` algebraically closed, every function field in `Ω` of corank `0` has LM. Corollary 13.4.4 uses Theorem 13.4.3 in the case that is proved (`mem_henselizationIn_gaussTower`), and Theorem 13.3.7 is `henselizationInvariance`. -/
-theorem lm_of_corank_eq_zero [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
-    (hK : IsFunctionFieldIn K) (h0 : corank K = 0) : HasLM K := by
-  obtain ⟨κ₀, x, h⟩ := exists_isNormalForm hK.1 h0
+/-- Step 3 of the proof of Theorem 13.4.5: let `F` be trivially valued and finitely generated over `k`, with `k` perfect, and let the orders of `x₀, …, x_{r-1}` be independent over `ℤ`. Then for `n ≤ r` the field `F_n = F(x₀, …, x_{n-1})` is finitely generated over `k` and has LM. -/
+theorem hasLM_gaussTower [PerfectField k] (hFG : F.FG) (hF : ∀ c ∈ F, c ≠ 0 → absVal c = 1)
+    {x : ℕ → HahnSeries ℝ κ} {r : ℕ} (hx : LinearIndependent ℤ fun i : Fin r => (x i).order)
+    {n : ℕ} (hn : n ≤ r) : HasLM (gaussTower F x n) ∧ (gaussTower F x n).FG := by
+  have := IntermediateField.essFiniteType_iff.2 hFG
+  exact hasLM_gaussTower_of_isSeparablyGenerated hFG hF hx hn
+
+/-- **Theorem 13.4.5** over any field `k`, for a residue field separably generated over `k`: for `Ω` algebraically closed, every function field `K` in `Ω` of corank `0` whose residue field is separably generated over `k` has LM. The book takes `k` perfect. The field `κ₀` of the normal form is isomorphic to the residue field of `K` (`isSeparablyGenerated_of_trivial`), so it is separably generated over `k` and has LM (`hasLM_of_trivial_of_isSeparablyGenerated`). -/
+theorem lm_of_corank_eq_zero_of_isSeparablyGenerated [IsAlgClosed (HahnSeries ℝ κ)]
+    [Algebra.IsSeparablyGenerated k (residueField K)] (hK : IsFunctionFieldIn K)
+    (h0 : corank K = 0) : HasLM K := by
+  obtain ⟨κ₀, x, h⟩ := exists_isNormalForm_of_isSeparablyGenerated hK.1 h0
   have heq := h.henselizationIn_gaussTower_eq hK.1 h0
-  obtain ⟨hLM, hK₀⟩ := hasLM_gaussTower h.fg h.absVal_eq_one h.linearIndependent le_rfl
+  -- `κ₀` is isomorphic to its residue field `κ_K`, so it is separably generated over `k`.
+  have : Algebra.IsSeparablyGenerated k (residueField κ₀) := by
+    rw [h.residueField_eq]
+    infer_instance
+  have := isSeparablyGenerated_of_trivial h.absVal_eq_one
+  obtain ⟨hLM, hK₀⟩ :=
+    hasLM_gaussTower_of_isSeparablyGenerated h.fg h.absVal_eq_one h.linearIndependent le_rfl
   -- `K_0` has the value group of `K`, so its absolute value is not trivial.
   have hval := h.valueGroup_gaussTower
   obtain ⟨f, hf, hf0, hf1⟩ := hK.2
@@ -59,5 +107,12 @@ theorem lm_of_corank_eq_zero [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
   refine henselizationInvariance k κ _ K ⟨hK₀, g, hg, (Valuation.ne_zero_iff _).2 hg0, fun h => hf1 ?_⟩ hK
     (by rw [henselization_eq_henselizationIn, henselization_eq_henselizationIn, heq]) hLM
   rw [absVal_of_ne_zero hf0', ← hgf, ← absVal_of_ne_zero hg0, h]
+
+/-- **Theorem 13.4.5**, Abhyankar valuations have LM: for `k` perfect and `Ω` algebraically closed, every function field in `Ω` of corank `0` has LM. Corollary 13.4.4 uses Theorem 13.4.3 in the case that is proved (`mem_henselizationIn_gaussTower`), and Theorem 13.3.7 is `henselizationInvariance`. The residue field of `K` is finitely generated over the perfect field `k`, so it is separably generated, and this is `lm_of_corank_eq_zero_of_isSeparablyGenerated`. -/
+theorem lm_of_corank_eq_zero [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
+    (hK : IsFunctionFieldIn K) (h0 : corank K = 0) : HasLM K := by
+  have : Algebra.EssFiniteType k (residueField K) :=
+    IntermediateField.essFiniteType_iff.2 (fg_residueField hK.1 h0)
+  exact lm_of_corank_eq_zero_of_isSeparablyGenerated hK h0
 
 end Singularity.Monomialization
