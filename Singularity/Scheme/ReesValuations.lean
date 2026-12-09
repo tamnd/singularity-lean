@@ -114,18 +114,19 @@ theorem IsNormalizedBlowup.mem_pullbackIdealAt_pow_of_forall_isReesPoint
   exact Ideal.mem_span_singleton'.2 ⟨s' * r, by linear_combination -hs'⟩
 
 /-- **Theorem 6.2.8(1)** of Volume 10, at the stalks. Let `X` be an integral locally Noetherian
-scheme with integrally closed local rings, `I` an ideal sheaf with nowhere dense support and
+scheme, `I` an ideal sheaf with nowhere dense support and
 `ρ : Y ⟶ X` the normalized blowup along `I`. For `f` in `𝒪_{X,x}` and `n ≥ 0`, `f` is integral
 over `I_x^n` if and only if for every Rees point `η` of `I` with `ρ(η)` a generization of `x`, the
 image of `f` in `𝒪_{Y,η}` lies in `(I 𝒪_{Y,η})^n`. Since `𝒪_{Y,η}` is a discrete valuation ring
 (`IsReesPoint.isDiscreteValuationRing`) with valuation the Rees valuation `v_η`, this says
 `v_η(f) ≥ n v_η(I)`.
 
-The book states the theorem for a quasi-excellent Noetherian domain. Here the local rings of `X`
-are assumed integrally closed, so that `ρ` is an isomorphism over the complement of the support
-of `I` (`IsNormalizedBlowup.isIso_restrict_supportCompl`) and the valuative criterion applies. -/
+The book states the theorem for a quasi-excellent Noetherian domain `A`, which is used only so that
+the normalized blowup is Noetherian and proper (Theorem 6.2.4). Here these are part of the
+definition of a normalized blowup, so `X` need not be normal or quasi-excellent. The map `ρ` is an
+isomorphism over a nonempty open set (`IsNormalizedBlowup.exists_isIso_restrict`), so the
+valuative criterion applies. -/
 theorem IsNormalizedBlowup.isIntegralOverIdeal_pow_iff [IsIntegral X] [IsLocallyNoetherian X]
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
     (hI : IsNowhereDense (I.support : Set X)) (hρ : IsNormalizedBlowup ρ I) (x : X) (n : ℕ)
     (f : X.presheaf.stalk x) :
     IsIntegralOverIdeal (stalkIdeal I x ^ n) f ↔
@@ -168,15 +169,14 @@ theorem IsNormalizedBlowup.isIntegralOverIdeal_pow_iff [IsIntegral X] [IsLocally
   rw [isIntegralOverIdeal_iff_forall_valuationSubring (K := X.functionField)]
   intro O hO hloc
   have := hρ.isProper
-  have := hρ.isIso_restrict_supportCompl hX
-  have hU : ((supportCompl I : X.Opens) : Set X).Nonempty :=
+  obtain ⟨U, -, hU, hUiso⟩ := hρ.exists_isIso_restrict
     (interior_eq_empty_iff_dense_compl.1 (I.support.isClosed.isNowhereDense_iff.1 hI)).nonempty
   let φ : X.presheaf.stalk x ⟶ CommRingCat.of O :=
     CommRingCat.ofHom ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict O.toSubring hO)
   have hφloc : IsLocalHom φ.hom := hloc
   let g : Spec (.of O) ⟶ X := Spec.map φ ≫ X.fromSpecStalk x
-  have hη : genericPoint X ∈ supportCompl I :=
-    ((genericPoint_spec X).mem_open_set_iff (supportCompl I).2).2 (by simpa using hU)
+  have hη : genericPoint X ∈ U :=
+    ((genericPoint_spec X).mem_open_set_iff U.2).2 (by simpa using hU)
   have hs : genericPoint X ⤳ x := (genericPoint_spec X).specializes (Set.mem_univ x)
   have hφ : φ ≫ CommRingCat.ofHom (algebraMap O X.functionField) =
       X.presheaf.stalkSpecializes hs := by
@@ -185,13 +185,13 @@ theorem IsNormalizedBlowup.isIntegralOverIdeal_pow_iff [IsIntegral X] [IsLocally
   have hgen : Spec.map (CommRingCat.ofHom (algebraMap O X.functionField)) ≫ g =
       X.fromSpecStalk (genericPoint X) := by
     rw [← Spec.map_comp_assoc, hφ, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-  obtain ⟨l, hl⟩ := exists_valuationSubring_lift ρ (U := supportCompl I) O g (by
+  obtain ⟨l, hl⟩ := exists_valuationSubring_lift ρ (U := U) O g (by
     rw [hgen]
     rintro _ ⟨t, rfl⟩
     have ht : X.fromSpecStalk (genericPoint X) t ∈ Set.range (X.fromSpecStalk (genericPoint X)) :=
       Set.mem_range_self t
     rw [Scheme.range_fromSpecStalk] at ht
-    exact ht.mem_open (supportCompl I).2 hη)
+    exact ht.mem_open U.2 hη)
   obtain ⟨h₁, h₂⟩ := SpecToEquivOfLocalRing_eq_iff.1
     ((SpecToEquivOfLocalRing X (.of O)).right_inv ⟨x, φ, hφloc⟩).symm
   have key : ∀ g' : Spec (.of O) ⟶ X, l ≫ ρ = g' →
