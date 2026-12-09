@@ -603,6 +603,7 @@ import Singularity.Valuation.LexConvexSubgroup
 import Singularity.Valuation.RankTwoLex
 import Singularity.Valuation.RankTwoLexExamples
 import Singularity.Valuation.RankTwoLexHensel
+import Singularity.Valuation.RankTwoLexHenselSeries
 import Singularity.Valuation.RankTwoLexRings
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.FundamentalInequalityOverring

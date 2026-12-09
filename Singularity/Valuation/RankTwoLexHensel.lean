@@ -37,8 +37,9 @@ The Hensel roots come from `exists_root_henselizationIn`, through the general st
 `SquareRootExample.exists_sq_eq_near`: if `u, a ∈ L^h`, `|u| = 1`, `|u^2 - a| < 1` and
 `|2| = 1`, then `a` has a square root `ρ ∈ L^h` with `|ρ - u| < 1`. The results assume that `Ω`
 is algebraically closed, as the henselization of Chapter 13 does. The explicit binomial series
-for `θ` and step (5), the charts, are not formalized here. The chart `(k[x, z]_(x); x; ∅; z)` of
-step (5) is described in `Singularity.Valuation.RankTwoLexExamples`.
+for `θ` is in `Singularity.Valuation.RankTwoLexHenselSeries`. Step (5), the charts, is not
+formalized here. The chart `(k[x, z]_(x); x; ∅; z)` of step (5) is described in
+`Singularity.Valuation.RankTwoLexExamples`.
 -/
 
 open Polynomial Singularity.Charts

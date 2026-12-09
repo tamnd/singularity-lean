@@ -20910,6 +20910,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, steps (2) to (4) together. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.catalanSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the generating series c(t) of the Catalan numbers.'
+    - name: Singularity.Monomialization.SquareRootExample.catalanSeries_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): c = 1 + t c^2, from the Catalan recursion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.sqrtOneSub
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the binomial series of (1 - t)^(1/2), written as 1 - (t / 2) c(t / 4) with the Catalan series c.'
+    - name: Singularity.Monomialization.SquareRootExample.sqrtOneSub_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the square of the binomial series of (1 - t)^(1/2) is 1 - t when 2 is invertible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.coeff_zero_sqrtOneSub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the constant term of the binomial series of (1 - t)^(1/2) is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.coeff_succ_sqrtOneSub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the coefficient of t^(n + 1) in the binomial series of (1 - t)^(1/2) is -C_n / 2^(2n + 1), with C_n the n-th Catalan number. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.coeff_sqrtOneSub_first
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the coefficients of t, t^2 and t^3 in the binomial series of (1 - t)^(1/2) are -1/2, -1/8 and -1/16. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.binomialTheta
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the Hahn series theta = z (1 - x / z^2)^(1/2), with x = t and z = zeta.'
+    - name: Singularity.Monomialization.SquareRootExample.coeff_binomialTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the coefficient of t^n in theta is the n-th binomial coefficient times zeta^(1 - 2n). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.coeff_binomialTheta_first
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): theta = z - x / (2z) - x^2 / (8z^3) - x^3 / (16z^5) - ..., the first four coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.binomialTheta_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): theta^2 = z^2 - x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.exists_order_ofPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, a step: the order of a nonzero power series in t, seen as a Hahn series, is a natural number n with nonzero coefficient of t^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.absVal_ofPowerSeries_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, a step: a power series in t with no constant term has absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.absVal_binomialTheta_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): |theta - z| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.eq_binomialTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): theta is the only square root of z^2 - x near z when zeta is nonzero and 2 is invertible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.binomialTheta_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, step (2): the binomial series theta lies in the henselization K^h of K = k(x, z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SquareRootExample.binomialTheta_example_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.4.7 of the handbook, steps (2) to (4) with theta the binomial series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_coarsening_and_inv_mem_iff
       kind: theorem
       status: proved
