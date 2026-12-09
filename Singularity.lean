@@ -431,6 +431,7 @@ import Singularity.Algebra.NagataCriterion
 import Singularity.Algebra.NagataReduced
 import Singularity.Algebra.JapaneseComplete
 import Singularity.Algebra.JapaneseRegularCompletion
+import Singularity.Algebra.TateNagata
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
