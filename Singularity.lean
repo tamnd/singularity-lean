@@ -162,6 +162,7 @@ import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricResolutionProjective
 import Singularity.Link.ToricSubdivisionProjective
 import Singularity.Link.ToricResolutionSnc
+import Singularity.Link.ToricRegularSubdivision
 import Singularity.Link.ToricResolutionModel
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
