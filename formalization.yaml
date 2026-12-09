@@ -6369,15 +6369,15 @@ status:
     - name: Singularity.oneBlowup_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.5.2, first part: Statements M, F and C with parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 give OB_n(k) for every F-finite field k of characteristic p.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2, first part, over the F-finite field k of characteristic p: Statements M_n(k), F_n(k) and C_n(k) with parts (a), (b) and (c) of Question 8.4.3 for k, Statement P_n(k) and the inputs of Theorem 12.3.1 give OB_n(k). As in the book, the statements are assumed for k alone: Theorem 11.2.4 and Theorem 12.3.1 are used over k.'
     - name: Singularity.exists_isStrongResolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.5.2 (map node SG0V10080P), second part, in the form of the book: under the same hypotheses, for every variety X of dimension at most n over an F-finite field of characteristic p, Sing X is closed and nowhere dense and there is an ideal sheaf J with V(J) = Sing X whose blowup is a strong resolution and a resolution of X, by Corollary 8.1.6 (OneBlowupInDim.exists_resolution). The openness of regular loci is proved, so it is no longer a hypothesis.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2 (map node SG0V10080P), second part, in the form of the book: under the same hypotheses for the field k alone, for every variety X over k of dimension at most n, Sing X is closed and nowhere dense and there is an ideal sheaf J with V(J) = Sing X whose blowup is a strong resolution and a resolution of X, by Corollary 8.1.6 (OneBlowupInDim.exists_resolution). The openness of regular loci is proved, so it is no longer a hypothesis.'
     - name: Singularity.linkPatchingInDim_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 give LinkPatchingInDim.'
+      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2 at each F-finite field: parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 over every F-finite field of characteristic p give LinkPatchingInDim.'
     - name: Singularity.BethPoint.norm_le_one
       kind: theorem
       status: proved
