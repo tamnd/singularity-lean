@@ -77072,3 +77072,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the chart of the cone spanned by (3, 2) and (0, 1), the cone over the twisted cubic, is not regular. The identification of the normalized blowup of (x^2, y^3) with this toric surface is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.toricNorm_eq_one_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: a function on the chart of the cone spanned by (3, 2) and (0, 1) that is a unit at the vertex has value 1 at every monomial seminorm of the cone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.notMem_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: if a monomial weight n of the cone spanned by (3, 2) and (0, 1) has n(a) < n(b), then the monomial of b does not divide the monomial of a in the local ring at the vertex. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_xy_ne_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (b): the ideal (x, y) is not principal in the local ring at the vertex of the chart of the cone spanned by (3, 2) and (0, 1). That (x, y) is controlled there is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
