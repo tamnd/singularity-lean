@@ -8503,6 +8503,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The inverse image of J O_Y along q is invertible if and only if the inverse image of J along q then p is.'
+    - name: Singularity.isInvertibleInverseImage_comp_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, fact (a), for arbitrary schemes: if q has an invertible inverse image of K and is an isomorphism off the support of K, then q preserves invertible inverse images. No Noetherian hypothesis.'
     - name: Singularity.IsBlowup.isInvertibleInverseImage_comp
       kind: theorem
       status: proved
@@ -72517,6 +72521,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(3) of the handbook for any scheme: if the support of the centre is nowhere dense, the blowup is birational over X, in the sense of Scheme.BirationalOver. The book asks also that X is reduced; this is not needed.'
+    - name: Singularity.IsUniversalBlowup.isInvertibleInverseImage_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, fact (a), for any scheme: the inverse image of an invertible ideal under a blowup is invertible.'
+    - name: Singularity.IsUniversalBlowup.of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Lemma 12.2.5 of Volume 10 for any scheme: if the inverse image of c under the blowup along d is invertible, it is also the blowup along c d.'
+    - name: Singularity.IsUniversalBlowup.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.6 of the handbook for any scheme: if p is the blowup along I and q the blowup along J O_{X1}, then q then p is the blowup along I J.'
+    - name: Singularity.IsUniversalBlowup.exists_iso_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.6 of the handbook for any scheme, as an isomorphism over X: Bl_{IJ} X is isomorphic to Bl_{J O_{X1}} X1.'
+    - name: Singularity.isUniversalBlowup_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, non-example after Definition 6.1.1 of the handbook, for any scheme: the identity is the blowup along an invertible ideal sheaf.'
+    - name: Singularity.IsUniversalBlowup.mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.6 of the handbook for any scheme, invertible factor: Bl_{LK} X = Bl_K X for L invertible.'
+    - name: Singularity.IsUniversalBlowup.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.6 of the handbook for any scheme, powers: Bl_{J^n} X = Bl_J X for n at least 1.'
     - name: Singularity.FiniteCompProjOver
       kind: statement
       status: open
