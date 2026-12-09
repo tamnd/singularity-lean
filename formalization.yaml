@@ -3295,10 +3295,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M0, issue #1438. The ring automorphism g of Ω is near the identity on k (Definition 20.3.6): |g(c) - c| ≤ ϑ for some ϑ < 1 and all c ∈ k.'
+    - name: Singularity.Charts.map_algebraMap_eq_of_nearIdentity
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Lemma 20.3.7(a) (map node SG0V10200P): over a perfect field k of characteristic p, a ring map sigma from a k-algebra R, for instance a subfield F of Ω containing k, to Ω with |sigma(c) - c| <= theta < 1 for all c in k fixes k. For c = d^(p^e), |sigma(c) - c| = |sigma(d) - d|^(p^e). The book asks sigma to be an isometric embedding; the proof does not use this.'
     - name: Singularity.Charts.fixesGround_iff_isNearIdentityOn
       kind: theorem
       status: proved
-      note: 'Milestone M0, issue #1438. Over a perfect field k of characteristic p, a ring automorphism of Ω is near the identity on k exactly when it fixes k (Lemma 20.3.7). For c = d^(p^e) one has |g(c) - c| = |g(d) - d|^(p^e) ≤ ϑ^(p^e), which tends to 0. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M0, issue #1438. Over a perfect field k of characteristic p, a ring automorphism of Ω is near the identity on k exactly when it fixes k (Lemma 20.3.7(a) for F = Ω, map node SG0V10200P), from Singularity.Charts.map_algebraMap_eq_of_nearIdentity. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Datum
       kind: structure
       status: proved
@@ -66349,7 +66353,7 @@ status:
     - name: Singularity.map_eq_C_of_perfectRing
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.5(d) of the handbook: a ring map from K to K[[T]] with constant term the identity fixes each element of a perfect subfield. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433, generalized in milestone M4, issue #1434. Volume 10, Theorem 3.3.5(d) and Lemma 20.3.7(b) (map node SG0V10200P): a ring map theta from D to D-prime[[T]] with constant term i agrees with i on the image of a perfect ring k. For D = D-prime = K a field, a ring map from K to K[[T]] with constant term the identity fixes each element of a perfect subfield. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.valuationRank
       kind: definition
       status: proved

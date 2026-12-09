@@ -20,7 +20,7 @@ This file proves Lemma 3.2.11 and Theorem 3.3.5(a), (c) and (d) of Volume 10 of 
 * `Singularity.IsRingPBasis.ringHomEquiv`: the same statement as a bijection `θ ↦ (θ (x i))_i`.
 * `Singularity.IsRingPBasis.taylor`: the absolute Taylor map `T_B : K → K[[X_b]]` of Definition 3.3.2, the case `P b = b + X_b`. It is characterized by `taylor_constantCoeff`, `taylor_coord` and `eq_taylor` (Theorem 3.3.5(a)).
 * `Singularity.IsRingPBasis.coeff_single_taylor`: the coefficient of `X_b` in `T_B f` is `∂_b f` (Theorem 3.3.5(a)).
-* `Singularity.map_eq_C_of_perfectRing`: a ring map `θ : K → K[[T]]` with constant term the identity fixes each element of a perfect subfield (Theorem 3.3.5(d)).
+* `Singularity.map_eq_C_of_perfectRing`: a ring map `θ : D → D'[[T]]` with constant term `i : D → D'` agrees with `i` on the image of a perfect ring `k` (Theorem 3.3.5(d) for `D = D' = K`, and Lemma 20.3.7(b)).
 
 ## The proof
 
@@ -404,18 +404,17 @@ theorem IsRingPBasis.coeff_single_taylor (hx : IsRingPBasis p x) (i : ι) (f : K
   exact h
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **Theorem 3.3.5(d).** A ring map `θ : K → K[[T]]` with constant term the identity fixes each element of a perfect subfield `k`, so it is `k`-linear. -/
-theorem map_eq_C_of_perfectRing (θ : K →+* MvPowerSeries σ K)
-    (hθ : ∀ f, constantCoeff (θ f) = f) (k : Subfield K) [PerfectRing k p] {c : K} (hc : c ∈ k) :
-    θ c = C c := by
-  have : CharP (MvPowerSeries σ K) p := charP_of_injective_ringHom (C : K →+* _).injective p
+/-- **Theorem 3.3.5(d)** and **Lemma 20.3.7(b).** Let `i : D → D'` be a ring map to a ring of characteristic `p`, and `θ : D → D'[[T]]` a ring map with constant term `i`. Then `θ` agrees with `i` on the image of every perfect ring `k`: `θ (j c) = i (j c)` for a ring map `j : k → D`. For `D = D' = K` a field and `k` a subfield, a ring map `K → K[[T]]` with constant term the identity fixes `k`, so it is `k`-linear. Write `c = d^{p^e}`: then `θ c - c = (θ d - d)^{p^e}` has order at least `p^e`. -/
+theorem map_eq_C_of_perfectRing {D D' k : Type*} [CommRing D] [CommRing D'] [CharP D' p]
+    [CommRing k] [ExpChar k p] [PerfectRing k p] (i : D →+* D') (θ : D →+* MvPowerSeries σ D')
+    (hθ : ∀ f, constantCoeff (θ f) = i f) (j : k →+* D) (c : k) : θ (j c) = C (i (j c)) := by
+  have : CharP (MvPowerSeries σ D') p := charP_of_injective_ringHom (C_injective (σ := σ) (R := D')) p
   refine sub_eq_zero.mp (eq_zero_of_forall_mem_orderIdeal fun e => ?_)
-  obtain ⟨d, hd⟩ := (iterateFrobeniusEquiv k p e).surjective ⟨c, hc⟩
-  rw [iterateFrobeniusEquiv_apply] at hd
-  have hd' : (d : K) ^ p ^ e = c := congrArg Subtype.val hd
-  have h1 : θ d - C (d : K) ∈ orderIdeal σ K 1 := by
+  obtain ⟨d, rfl⟩ := (iterateFrobeniusEquiv k p e).surjective c
+  have h1 : θ (j d) - C (i (j d)) ∈ orderIdeal σ D' 1 := by
     rw [mem_orderIdeal_one, map_sub, hθ, constantCoeff_C, sub_self]
-  rw [← hd', map_pow, map_pow, ← sub_pow_char_pow]
+  rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def, map_pow, map_pow, map_pow, map_pow,
+    ← sub_pow_char_pow]
   exact orderIdeal_anti (by simpa using (Nat.lt_pow_self hp.out.one_lt).le)
     (pow_mem_orderIdeal h1 (p ^ e))
 
