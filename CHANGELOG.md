@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.97 - 2026-12-09
+
+This release completes Example 9.3.9 and Example 16.1.4, adds the first steps of Example 2.5.1 (one blowup resolves z^2 + x^3 + y^3 in characteristic 2), glues the scheme of a Zariski-Samuel proper model for Proposition 4.2.5, and adds steps of Examples 9.3.4, 16.5.5 and 17.2.5.
+
+### Added
+- Example 2.5.1, Step 1: z^2 + x^3 + y^3 is irreducible over any field of characteristic 2, without assuming the field perfect (#2515)
+- Example 2.5.1, Steps 3 and 4: the link of z^2 + x^3 + y^3, the sets U_j and C, and the chart 1 centres (#2518)
+- Example 2.5.1, Steps 2 and 6: the orders along E_red and F_j (#2521)
+- Proposition 4.2.5: the scheme of a Zariski-Samuel proper model is proper (#2519)
+- Example 9.3.4: the quadric cone chart is not log regular at its vertex, its two centres, and the log regular ring at (x, y) (#2509)
+- Example 9.3.9, steps (a), (b) and (c): the charts of the step on (x^2, y^3), (x, y) not principal at the order 3 point, and the second step into regular cones (#2512, #2514, #2516)
+- Example 16.1.4, the dependent row: psi is irreducible over l^h and no root is reached in degree less than p (#2520)
+- Example 16.5.5, steps 3 and 4: the Frobenius barycentre and the count pot = p (#2517)
+- Example 17.2.5: the derivation d/dy is unbounded and k(x, f) has no bounded derivations, for any field k (#2513)
+
 ## 0.11.96 - 2026-12-09
 
 This release states and proves all three claims of Theorem 24.3.1, the toric resolution, on named hypotheses for Propositions 6.4.4(6) and (7) and Corollary 6.5.4(2). It proves the conjugation theorem, so its named input is removed, and completes Examples 17.2.5, 17.2.6 and Worked example 20.4.6. It also adds steps of Theorem 7.5.3(1), Proposition 6.4.6 and Examples 16.1.2 and 16.6.5.
