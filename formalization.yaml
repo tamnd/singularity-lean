@@ -6198,6 +6198,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The singular locus of a reduced scheme has empty interior, through the generic points of the irreducible components, where the local rings are fields.'
+    - name: Singularity.OneBlowupInDim.exists_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 8.1.6 of Volume 10 (map node SG0V100806) in the form of the book: OB_n(k) gives, for every variety X over k of dimension at most n, that Sing X is closed and nowhere dense, and an ideal sheaf J with V(J) = Sing X whose blowup is a strong resolution and a resolution of X. The openness of the regular locus is proved (regularLocus_isOpen_of_field), so there is no named hypothesis.'
     - name: Singularity.OneBlowupMonomialInDim.exists_isStrongResolution
       kind: theorem
       status: proved
