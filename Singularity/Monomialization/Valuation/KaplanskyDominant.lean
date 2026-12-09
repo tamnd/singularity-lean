@@ -16,7 +16,7 @@ Valuations are multiplicative, as in `Singularity/Valuation/Kaplansky`, and the 
 ## Main results
 
 * `Singularity.Monomialization.exists_eventually_dominant_hasseDeriv`: Lemma 1. For `f` whose Hasse derivatives of order at least `1` have eventually constant values, one term `β_h * γ_ρ ^ h` of the Taylor expansion eventually dominates, and it is the value of `f(a_{ρ+1}) - f(a_ρ)`.
-* `Singularity.Monomialization.eventually_forall_mul_gap_pow_lt`: if moreover `v(f(a_ρ))` is eventually constant and nonzero, every term `β_j * γ_ρ ^ j` with `j ≥ 1` is eventually below it.
+* `Singularity.Monomialization.eventually_forall_mul_gap_pow_lt`: if moreover `v(f(a_ρ))` is eventually constant, every term `β_j * γ_ρ ^ j` with `j ≥ 1` is eventually below it.
 * `Singularity.Monomialization.valuation_aeval_sub_aeval_lt`: Lemma 2. For `g ≠ 0` of degree less than `d` and two limits `x, y` of `(a_ρ)` in an extension, `w(g(x) - g(y))` is below the eventual value of `v(g(a_ρ))`.
 * `Singularity.Monomialization.eventually_mul_gap_pow_lt_of_not_dvd`: the comparison of the proof of Lemma 3(a). For `i = p^e m` with `p ∤ m` and `m ≥ 2` and `q_[i] ≠ 0`, the polynomial `q_[p^e]` is nonzero and `β_i * γ_ρ ^ (i - p^e) < β_{p^e}` eventually.
 * `Singularity.Monomialization.exists_dominant_pow`: Lemma 3(a), Kaplansky's Lemma 9. The dominant index of `q` is a power of `p`.
@@ -115,9 +115,9 @@ theorem exists_eventually_dominant_hasseDeriv (ha : Kaplansky.IsPseudoCauchy v a
   rw [hβn k hk, hβn h hhd, hg]
   exact hn k hk hne
 
-/-- **The terms are below the value.** Let `(a_ρ)` be pseudo-Cauchy, and let `f` and its Hasse derivatives of order at least `1` have eventually constant values along `(a_ρ)`, with `β = v(f(a_ρ)) ≠ 0` eventually. Then eventually `β_j * γ_ρ ^ j < β` for every `1 ≤ j ≤ deg f`. In additive notation, every term of order at least `1` of the Taylor expansion is eventually above the value of `f`. -/
+/-- **The terms are below the value.** Let `(a_ρ)` be pseudo-Cauchy, and let `f` and its Hasse derivatives of order at least `1` have eventually constant values along `(a_ρ)`, with `β = v(f(a_ρ))` eventually. Then eventually `β_j * γ_ρ ^ j < β` for every `1 ≤ j ≤ deg f`. In additive notation, every term of order at least `1` of the Taylor expansion is eventually above the value of `f`. -/
 theorem eventually_forall_mul_gap_pow_lt (ha : Kaplansky.IsPseudoCauchy v a) {f : K[X]}
-    (hH : HasseConst v a f) (hf : ValEventuallyConst v a f) (hne : evalVal v a f ≠ 0) :
+    (hH : HasseConst v a f) (hf : ValEventuallyConst v a f) :
     ∀ᶠ n in atTop, ∀ j ∈ Finset.Icc 1 f.natDegree,
       evalVal v a (hasseDeriv j f) * gap v a n ^ j < evalVal v a f := by
   rcases Nat.eq_zero_or_pos f.natDegree with h0 | hpos
@@ -159,7 +159,6 @@ theorem eventually_mul_gap_pow_lt_of_not_dvd (p : ℕ) [hp : Fact p.Prime] [Char
   have hgdeg : (hasseDeriv (p ^ e) q).natDegree < q.natDegree :=
     (natDegree_hasseDeriv_le q (p ^ e)).trans_lt (by omega)
   have hgc := hq.valEventuallyConst_of_lt _ hgdeg
-  have hgv : evalVal v a (hasseDeriv (p ^ e) q) ≠ 0 := fun h => hg0 ((ha.evalVal_eq_zero_iff hgc).1 h)
   have hjI : p ^ e * m - p ^ e ∈ Finset.Icc 1 (hasseDeriv (p ^ e) q).natDegree := by
     refine Finset.mem_Icc.2 ⟨by omega, ?_⟩
     by_contra hgt
@@ -174,7 +173,7 @@ theorem eventually_mul_gap_pow_lt_of_not_dvd (p : ℕ) [hp : Fact p.Prime] [Char
     rw [hcomp, evalVal_mul (valEventuallyConst_C _) hic, evalVal_C,
       valuation_natCast_eq_one_of_ne_zero v p hC, one_mul]
   refine ⟨hg0, ?_⟩
-  filter_upwards [eventually_forall_mul_gap_pow_lt ha (hq.hasseConst_of_lt hgdeg) hgc hgv] with n hn
+  filter_upwards [eventually_forall_mul_gap_pow_lt ha (hq.hasseConst_of_lt hgdeg) hgc] with n hn
   rw [← heq]
   exact hn _ hjI
 
