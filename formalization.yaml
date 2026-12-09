@@ -68609,6 +68609,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residual count pot(l, U, psi) = p mult(1 - Z), which is p times 1.'
+    - name: Singularity.Monomialization.notMem_disc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: an element of F is not in the disc B_F(U).'
+    - name: Singularity.Monomialization.pot_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the zero of Y - c lies in F, so pot(F, U, Y - c) = 0.'
+    - name: Singularity.Monomialization.algebraicIndependent_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: x and U are algebraically independent over k.'
+    - name: Singularity.Monomialization.transcendental_x_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: x is transcendental over l = k(U).'
+    - name: Singularity.Monomialization.transcendental_div_sub_one_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: zeta - 1 = U^p / x - 1 is transcendental over k(U), since x = U^p / zeta.'
+    - name: Singularity.Monomialization.isState_div_sub_one_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the new state (k(U), zeta - 1).'
+    - name: Singularity.Monomialization.pot_div_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the new potential pot(k(U), zeta, Z - 1) = 0.'
     - name: Singularity.Monomialization.pow_eq_pow_sub_one_mul_of_prime
       kind: theorem
       status: proved
