@@ -7778,7 +7778,15 @@ status:
     - name: Singularity.isNowhereDense_support_of_isInvertibleInverseImage_id
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. An invertible ideal sheaf on an integral scheme has nowhere dense support.'
+      note: 'Milestone M1, issue #1431. An invertible ideal sheaf has nowhere dense support.'
+    - name: Singularity.isNowhereDense_preimage_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The preimage of a nowhere dense closed set in an open subscheme is nowhere dense.'
+    - name: Singularity.IsBlowup.isDomain_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The local rings of a blowup of a locally Noetherian scheme with domain local rings, such as a normal one, along an ideal sheaf with nowhere dense support are domains. Used for Proposition 6.2.5(3) of Volume 10.'
     - name: Singularity.isNormalizedBlowup_id
       kind: theorem
       status: proved
@@ -7786,7 +7794,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.mul_left
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): on an integral normal locally Noetherian scheme, the normalized blowup along K is the normalized blowup along L K for invertible L.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3): on a normal locally Noetherian scheme, indeed one whose local rings are domains, the normalized blowup along K is the normalized blowup along L K for invertible L.'
     - name: Singularity.IsIntegralOverIdeal
       kind: definition
       status: proved
