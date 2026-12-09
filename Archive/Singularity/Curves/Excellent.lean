@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Curves.Resolution
+import Singularity.Algebra.NagataPermanence
 import Singularity.Statements.Excellent
 
 /-!
@@ -16,7 +17,6 @@ A scheme is excellent if it has an open cover by spectra of excellent rings (Def
 
 ## Main results
 
-* `Singularity.Algebra.IsNagataRing.of_surjective`: a quotient of a Nagata ring is a Nagata ring.
 * `Singularity.Algebra.IsNagataRing.finite_integralClosure`: a Nagata domain has a finite normalization.
 * `Singularity.Curves.isFinite_normalizationHom_of_isNagataRing`: the normalization of an integral scheme covered by spectra of Nagata rings is finite.
 * `Singularity.Curves.hasFiniteNormalization_of_isNagataRing`: the normalization of a reduced Noetherian scheme covered by spectra of Nagata rings is finite.
@@ -42,14 +42,6 @@ namespace Algebra
 theorem IsJapanese.finite_integralClosure {A : Type u} [CommRing A] [IsDomain A]
     (h : IsJapanese A) : Module.Finite A (integralClosure A (FractionRing A)) :=
   h (FractionRing A)
-
-/-- A quotient of a Nagata ring is a Nagata ring. -/
-theorem IsNagataRing.of_surjective {A B : Type u} [CommRing A] [CommRing B] (h : IsNagataRing A)
-    (f : A →+* B) (hf : Function.Surjective f) : IsNagataRing B := by
-  have := h.1
-  refine ⟨isNoetherianRing_of_surjective A B f hf, fun D _ _ _ hD => ?_⟩
-  let : Algebra A D := ((algebraMap B D).comp f).toAlgebra
-  exact h.2 D (hD.comp hf)
 
 /-- A Nagata domain has a finite normalization: its integral closure in its field of fractions is a finite module. -/
 theorem IsNagataRing.finite_integralClosure {A : Type u} [CommRing A] [IsDomain A]

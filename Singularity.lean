@@ -438,6 +438,7 @@ import Singularity.Algebra.NagataQuasiExcellent
 import Singularity.Algebra.JapaneseCompleteCharP
 import Singularity.Algebra.CompleteNagataCharP
 import Singularity.Algebra.JapanesePolynomial
+import Singularity.Algebra.NagataPermanence
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
