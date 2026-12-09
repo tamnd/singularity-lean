@@ -213,6 +213,7 @@ import Singularity.Algebra.IntegralClosurePow
 import Singularity.Algebra.IntegralClosureValuation
 import Singularity.Algebra.IntegralClosureRees
 import Singularity.Algebra.IntegralClosureChart
+import Singularity.Algebra.NormalizedChart
 import Singularity.Algebra.IntegralClosureInvertible
 import Singularity.Scheme.IntegralClosureIdealSheaf
 import Singularity.Scheme.NormalizedBlowupIntegralClosure

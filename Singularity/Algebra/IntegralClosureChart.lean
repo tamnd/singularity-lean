@@ -17,6 +17,7 @@ The proof is the following. The elements of `A[L/f]` are the fractions `c / f ^ 
 ## Main results
 
 * `Singularity.Algebra.isIntegrallyClosed_of_subalgebra`: a subalgebra `B` of an integrally closed domain `T` is integrally closed if each element of `T` is a fraction of `B` and each element of `T` integral over `B` is in `B`.
+* `Singularity.Algebra.exists_mem_integralClosurePow_of_isIntegral`: an element of `A_f` integral over `A[L/f]` is `y / f ^ r` with `y` integral over `L ^ r`.
 * `Singularity.Algebra.mem_idealChart_of_isIntegral`: an element of `A_f` integral over `A[L/f]` is in `A[L/f]`.
 * `Singularity.Algebra.isIntegrallyClosed_idealChart`: the chart `A[L/f]` is integrally closed.
 -/
@@ -122,10 +123,14 @@ theorem exists_mul_pow_eq_of_mem_idealChart (hf : f ∈ L) {b : Localization.Awa
     rw [map_mul, ← h₁, ← h₂, pow_add]
     ring
 
-/-- Let `A` be a domain, `L` an ideal whose powers are integrally closed and `f ∈ L` nonzero. An element of `A_f` integral over the chart `A[L/f]` lies in the chart (Volume 10, Proposition 6.2.9, Step 4 of the handbook). -/
-theorem mem_idealChart_of_isIntegral [IsDomain A]
-    (hL : ∀ k, integralClosurePow L k ≤ L ^ k) (hf : f ∈ L) (hf0 : f ≠ 0)
-    {x : Localization.Away f} (hx : IsIntegral (idealChart L f) x) : x ∈ idealChart L f := by
+/-- Let `A` be a domain and `f ∈ L` nonzero. An element `x` of `A_f` integral over the chart
+`A[L/f]` is `y / f ^ r` for some `r` and some `y` integral over `L ^ r` (Volume 10, Proposition
+6.2.9, Step 1 of the handbook). For `r` large, `y = f ^ r x` lies in `A`, and multiplying the
+equation of `x` by `f ^ (r N)` gives an equation of `y` over the powers of `L`. -/
+theorem exists_mem_integralClosurePow_of_isIntegral [IsDomain A] (hf : f ∈ L) (hf0 : f ≠ 0)
+    {x : Localization.Away f} (hx : IsIntegral (idealChart L f) x) :
+    ∃ r : ℕ, ∃ y ∈ integralClosurePow L r,
+      x = algebraMap A (Localization.Away f) y * IsLocalization.Away.invSelf f ^ r := by
   have hinj : Function.Injective (algebraMap A (Localization.Away f)) :=
     IsLocalization.injective (Localization.Away f)
       (powers_le_nonZeroDivisors_of_noZeroDivisors hf0)
@@ -170,11 +175,15 @@ theorem mem_idealChart_of_isIntegral [IsDomain A]
         ring
       rw [Finset.sum_congr rfl hsum, ← Finset.mul_sum, mul_pow, ← pow_mul, mul_comm (x ^ N),
         ← mul_add, hd, mul_zero]
-  have hmem := mem_idealChart_of_mem_pow (f := f) (hL r hyr)
-  have hx' : x = algebraMap A (Localization.Away f) y * IsLocalization.Away.invSelf f ^ r := by
-    rw [hy, mul_assoc, ← mul_pow, IsLocalization.Away.mul_invSelf, one_pow, mul_one]
-  rw [hx']
-  exact hmem
+  refine ⟨r, y, hyr, ?_⟩
+  rw [hy, mul_assoc, ← mul_pow, IsLocalization.Away.mul_invSelf, one_pow, mul_one]
+
+/-- Let `A` be a domain, `L` an ideal whose powers are integrally closed and `f ∈ L` nonzero. An element of `A_f` integral over the chart `A[L/f]` lies in the chart (Volume 10, Proposition 6.2.9, Step 4 of the handbook). -/
+theorem mem_idealChart_of_isIntegral [IsDomain A]
+    (hL : ∀ k, integralClosurePow L k ≤ L ^ k) (hf : f ∈ L) (hf0 : f ≠ 0)
+    {x : Localization.Away f} (hx : IsIntegral (idealChart L f) x) : x ∈ idealChart L f := by
+  obtain ⟨r, y, hyr, rfl⟩ := exists_mem_integralClosurePow_of_isIntegral hf hf0 hx
+  exact mem_idealChart_of_mem_pow (hL r hyr)
 
 /-- **Normality of the charts** (Volume 10, Proposition 6.2.9, Step 4 of the handbook). Let `A` be an integrally closed domain and let `L` be an ideal of `A` whose powers are integrally closed: the integral closure of `L ^ k` is contained in `L ^ k` for each `k`. For `f ∈ L` with `f ≠ 0`, the chart `A[L/f]` of the blowup along `L` is integrally closed. -/
 theorem isIntegrallyClosed_idealChart [IsDomain A] [IsIntegrallyClosed A]
