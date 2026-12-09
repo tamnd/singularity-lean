@@ -34,6 +34,7 @@ import Singularity.Surface.Examples.DFourOneIdealSncCover
 import Singularity.Surface.Examples.DFourOneIdealResolution
 import Singularity.Surface.Examples.DFourOneIdealRegularLocus
 import Singularity.Surface.Examples.DFourOneIdealLogRegular
+import Singularity.Surface.Examples.DFourOneLinkLogRegular
 
 /-!
 # The worked examples of surfaces
@@ -74,4 +75,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealResolution`: one blowup along `𝔪 J` is a strong resolution of `z^2 + x^3 + y^3 = 0` in characteristic 2, with all claims of Proposition 2.5.2 together (Volume 10, Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIdealRegularLocus`: the blowup of `z^2 + x^3 + y^3 = 0` at the origin is regular exactly away from the three points `q_j` in characteristic 2 (Volume 10, Example 2.5.1, Step 2).
 * `Singularity.Surface.Examples.DFourOneIdealLogRegular`: the blowup of `z^2 + x^3 + y^3 = 0` at the origin is log regular for `𝔪` away from the three points `q_j` in characteristic 2 (Volume 10, Example 2.5.1, Step 5).
+* `Singularity.Surface.Examples.DFourOneLinkLogRegular`: the blowup of `z^2 + x^3 + y^3 = 0` at the origin is log regular for `𝔪` at the centre of every point of the closed set `C` of the link in characteristic 2 (Volume 10, Example 2.5.1, Step 5).
 -/

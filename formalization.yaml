@@ -25967,6 +25967,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Step 5 of the handbook (map node SG0V100207): Step 5: in characteristic 2 with ω^2 + ω + 1 = 0, the blowup X_1 of Spec A along m is log regular for m O_{X_1} at every point outside the support of I_Q, that is away from q_0, q_1, q_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.blowupSchemeChartι_mem_basicOpen_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): the image of p under the chart Spec A[I/a] ⟶ Bl_I A lies in the basic open set of the section r of A[I/a] exactly when p lies in the basic open set of r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.chartIdealOf_blowupSchemeChartι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): the prime ideal of A[I/a] of the image of p under the chart Spec A[I/a] ⟶ Bl_I A is p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isCubicPresentation_coordRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): k[x, y, z]/(z^2 + x^3 + y^3) with its coordinates is a cubic presentation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.cubic_coordRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): z^2 + x^3 + y^3 = 0 in k[x, y, z]/(z^2 + x^3 + y^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_add_pow_mem_of_one_add_pow_three_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): if ω^2 + ω + 1 = 0 and a prime ideal contains 1 + y^3, then it contains y + ω^j for some j, since 1 + y^3 = (y + 1)(y + ω)(y + ω^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.mem_chartOpenX_of_mem_support_idealQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): a point of the blowup X_1 in the support of I_Q lies on the chart of x: I_Q is the unit ideal on the chart of z, and on the chart of y the element 1 + x_2^3 vanishes, so x_2 = x/y does not. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eq_pointQ_of_mem_support_idealQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): in characteristic 2 with ω^2 + ω + 1 = 0, every point of X_1 in the support of I_Q is one of q_0, q_1, q_2: on the chart of x a prime containing (x, z_1, 1 + y_1^3) contains y_1 + ω^j for some j, so it is the maximal ideal Q_j of q_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isLogRegularAt_reduction_of_mem_linkC
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): Step 5: in characteristic 2 with ω^2 + ω + 1 = 0, the blowup X_1 of Spec A along m is log regular for m O_{X_1} at the centre of every point of C = L(X, m) minus (U_0 ∪ U_1 ∪ U_2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
