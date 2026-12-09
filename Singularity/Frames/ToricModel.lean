@@ -97,7 +97,7 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_toric {p : ℕ} {k : Type u} [F
     (fun y hy => (mem_support_comap p₁ D y).1 (hIπ hy)) hg
   obtain ⟨K, hK, hKD⟩ := hK₁.exists_comp_of_support_subset f hY hF hDn hK₁D
     (fun y hy => (mem_support_comap p₁ D (g y)).1 (hI'π hy)) hg'
-  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
+  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf (.of_field f) hY (hDn.mono hKD)
   have := hp₁.isLocallyNoetherian
   have hdom : ∀ w, IsDomain (W.presheaf.stalk w) := fun w => by
     have := hW w

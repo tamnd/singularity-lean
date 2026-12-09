@@ -85,7 +85,7 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p
     (fun y hy => (mem_support_comap p₁ D y).1 (hI hy)) hg₀
     (fun y hy => (mem_support_comap p₁ D (g₀ y)).1 (hTD hy)) hρ
     (fun y hy => (mem_support_comap p₁ D (g₀ (ρ y))).1 (hI'D hy)) hg'
-  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
+  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf (.of_field f) hY (hDn.mono hKD)
   have := hp₁.isLocallyNoetherian
   refine ⟨W, g' ≫ ρ ≫ g₀ ≫ p₁, integralClosurePowSheaf K e, (hbl e le_rfl).1, ?_, hW,
     ⟨E, ?_, hsnc⟩, hK.preservesGenericPoints.isInvertibleInverseImage_of_comp

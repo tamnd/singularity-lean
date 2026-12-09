@@ -164,7 +164,7 @@ theorem exists_isBlowup_of_isNormalizedBlowup (Fs : ℕ → Fan r)
       have hiso : IsIso (subdivisionMorphism k (subdivision_zero Fs hsub i) ∣_ U) :=
         isIso_morphismRestrict_regular k _ (hreg i hin.le)
       rw [hcomp]
-      exact (ih hin.le).comp_isNormalizedBlowup ((Fs i).toSpec k)
+      exact (ih hin.le).comp_isNormalizedBlowup (.of_field ((Fs i).toSpec k))
         ((Fs i).isIntegrallyClosed_stalk k)
         (isNowhereDense_support k (Fs i) (hv i hin) (hIσ i hin))
         (image_subset_compl_regularLocus _ U hU hdisj) (hI i hin)

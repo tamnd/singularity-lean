@@ -15,7 +15,7 @@ import Singularity.Surface.Blowup.ChartCover
 
 Handbook: Volume 10, Proposition 6.2.9(3).
 
-Let `X` be an integral Noetherian scheme, locally of finite type over a field, whose local rings are integrally closed, and let `J` be an ideal sheaf whose support is nowhere dense. For `d` large the normalized blowup `ρ : Y ⟶ X` along `J` is the blowup along the integral closure `L` of `J ^ d`, and the inverse image of `L` on `Y` is the `d`-th power of the inverse image of `J` (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`).
+Let `X` be an integral Noetherian scheme whose local rings are integrally closed, and let `J` be an ideal sheaf whose support is nowhere dense. Suppose that `X` has universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`). This holds when `X` is locally of finite type over a field, and when `X` is quasi-excellent by Theorem 6.2.4, which the book cites and which is the named statement `FiniteNormalizationOverQuasiExcellent`. For `d` large the normalized blowup `ρ : Y ⟶ X` along `J` is the blowup along the integral closure `L` of `J ^ d`, and the inverse image of `L` on `Y` is the `d`-th power of the inverse image of `J` (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`, and `IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent` for a quasi-excellent `X`).
 
 The proof follows the handbook.
 
@@ -29,6 +29,7 @@ The proof follows the handbook.
 * `Singularity.isIntegrallyClosed_stalk_of_isOpenImmersion`: an open immersion from the spectrum of an integrally closed domain has integrally closed local rings in its image.
 * `Singularity.IsBlowup.isIntegrallyClosed_stalk_integralClosurePowSheaf`: Step 4.
 * `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`: Proposition 6.2.9(3).
+* `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent`: Proposition 6.2.9(3) for a quasi-excellent scheme, given Theorem 6.2.4.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -93,15 +94,15 @@ theorem IsBlowup.isIntegrallyClosed_stalk_integralClosurePowSheaf [IsIntegral X]
   rw [← hjP]
   exact isIntegrallyClosed_stalk_of_isOpenImmersion _ P
 
-/-- **Proposition 6.2.9(3) of Volume 10.** Let `X` be an integral Noetherian scheme, locally of finite type over a field `k`, whose local rings are integrally closed, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. There is `e ≥ 1` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`, and the inverse image of this ideal sheaf on `Y` is the `d`-th power of the inverse image of `J`. -/
-theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf {k : Type u} [Field k]
-    [IsIntegral X] [IsNoetherian X] (s : X ⟶ Spec (.of k)) [LocallyOfFiniteType s]
+/-- **Proposition 6.2.9(3) of Volume 10.** Let `X` be an integral Noetherian scheme with universally finite normalizations locally, for example locally of finite type over a field (`LocallyUniversallyFiniteNormalization.of_field`), whose local rings are integrally closed, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. There is `e ≥ 1` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`, and the inverse image of this ideal sheaf on `Y` is the `d`-th power of the inverse image of `J`. -/
+theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf [IsIntegral X]
+    [IsNoetherian X] (hN : LocallyUniversallyFiniteNormalization X)
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
     (hJ : IsNowhereDense (J.support : Set X)) {Y : Scheme.{u}} {ρ : Y ⟶ X}
     (hρ : IsNormalizedBlowup ρ J) :
     ∃ e, 0 < e ∧ ∀ d ≥ e, IsBlowup ρ (integralClosurePowSheaf J d) ∧
       (integralClosurePowSheaf J d).comap ρ = J.comap ρ ^ d := by
-  obtain ⟨e, he1, he⟩ := exists_integralClosurePow_succ_eq_of_isNowhereDense s hJ
+  obtain ⟨e, he1, he⟩ := exists_integralClosurePow_succ_eq_of_isNowhereDense hN hJ
   refine ⟨e, he1, fun d hd => ?_⟩
   have hd0 : d ≠ 0 := by omega
   have hY := hρ.isLocallyNoetherian
@@ -155,5 +156,16 @@ theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf {k : Type u} 
         Ideal.span_singleton_pow]
     exact le_antisymm (le_of_stalkIdeal_le fun y => (key y).le)
       (le_of_stalkIdeal_le fun y => (key y).ge)
+
+/-- **Proposition 6.2.9(3) of Volume 10** for a quasi-excellent scheme. Let `X` be an integral Noetherian scheme covered by affine opens with quasi-excellent rings of sections, whose local rings are integrally closed, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. Given Theorem 6.2.4 (`FiniteNormalizationOverQuasiExcellent`), there is `e ≥ 1` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`, and the inverse image of this ideal sheaf on `Y` is the `d`-th power of the inverse image of `J`. -/
+theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent
+    [IsIntegral X] [IsNoetherian X] (h624 : FiniteNormalizationOverQuasiExcellent.{u})
+    (hQE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ Algebra.IsQuasiExcellent Γ(X, U))
+    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
+    (hJ : IsNowhereDense (J.support : Set X)) {Y : Scheme.{u}} {ρ : Y ⟶ X}
+    (hρ : IsNormalizedBlowup ρ J) :
+    ∃ e, 0 < e ∧ ∀ d ≥ e, IsBlowup ρ (integralClosurePowSheaf J d) ∧
+      (integralClosurePowSheaf J d).comap ρ = J.comap ρ ^ d :=
+  hρ.exists_isBlowup_integralClosurePowSheaf (.of_isQuasiExcellent h624 hQE) hX hJ
 
 end Singularity

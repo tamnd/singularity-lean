@@ -325,6 +325,7 @@ import Singularity.Scheme.NormalizedBlowupLocal
 import Singularity.Scheme.NormalizedBlowupValuations
 import Singularity.Scheme.NormalizedBlowupComposite
 import Singularity.Scheme.FiniteBirationalBlowup
+import Singularity.Scheme.FiniteNormalization
 import Singularity.Scheme.NormalizationIsBlowup
 import Singularity.Scheme.NormalizedBlowupCompositeExists
 import Singularity.Scheme.ReesPoints

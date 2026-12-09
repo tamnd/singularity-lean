@@ -34,7 +34,7 @@ theorem normalizedBlowupComposition {k : Type u} [Field k] [IsIntegral X] [IsNoe
       (∀ z : Z, pullbackIdealAt g J'' z = pullbackIdealAt g J z ^ d * stalkIdeal J' z) ∧
       (J''.support : Set X) ⊆ (J.support : Set X) ∪ g '' (J'.support : Set Z) := by
   intro J hJ Z g hg J' _
-  obtain ⟨e, he, h⟩ := hg.exists_isBlowup_integralClosurePowSheaf s hX hJ
+  obtain ⟨e, he, h⟩ := hg.exists_isBlowup_integralClosurePowSheaf (.of_field s) hX hJ
   obtain ⟨hbl, hL⟩ := h e le_rfl
   have := hg.isProper
   obtain ⟨d₀, hd₀⟩ := hbl.exists_comap_compositeIdeal_eq_of_comap_eq_pow J he hL J'
