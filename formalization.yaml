@@ -70597,6 +70597,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, proof of Proposition 3.6.4 (a) of the handbook. Every element of K(theta) is a sum of c_j theta^j with j < p.'
+    - name: Singularity.expRatHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. The homomorphism from Multiplicative Q to the nonnegative reals sending q to e^q.'
+    - name: Singularity.coe_lift_expRatHom_exp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. The extension of expRatHom to Q with zero sends exp q to e^q.'
+    - name: Singularity.strictMono_lift_expRatHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. The map from Q with zero to the nonnegative reals sending exp q to e^q is strictly monotone.'
+    - name: Singularity.expRatEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. The order embedding of Q with zero into the nonnegative reals.'
+    - name: Singularity.strictMono_expRatEmbedding
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. The embedding expRatEmbedding is strictly monotone.'
+    - name: Singularity.exists_valuation_comp_eq_of_strictMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. A valuation with values in the image of a strictly monotone homomorphism comes from a valuation with values in its source.'
+    - name: Singularity.exists_valuation_rat_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 of the handbook. A valuation with values in Q with zero extends to every algebraic extension with values in Q with zero.'
     - name: Singularity.minpoly_artinSchreier_of_valuation
       kind: theorem
       status: proved
@@ -70621,6 +70649,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. Every element of K(theta) of value at most 1 is congruent modulo the maximal ideal to an element of K, so f = 1.'
+    - name: Singularity.exists_valuation_adjoin_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.4 (a) of the handbook. The valuation v extends to K(theta) with values in Q with zero, and for this extension w(theta) = exp(m/p), the value group is (1/p)Z, e = p and f = 1.'
     - name: Singularity.exists_valuation_sub_artinSchreier_lt_of_perfect
       kind: theorem
       status: proved

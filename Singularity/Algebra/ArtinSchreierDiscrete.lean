@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.GroupWithZero.Canonical
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Singularity.Algebra.ArtinSchreierGalois
+import Singularity.Charts.RealExtension
 import Singularity.Valuation.ArtinSchreierValue
 
 /-!
@@ -15,10 +16,10 @@ Let `p` be a prime and let `K` be a field of characteristic `p` with a discrete 
 
 Valuations are written multiplicatively with values in `ℚᵐ⁰`, so the additive value `n` of the handbook is `exp (-n)` here. The valuation `v` is discrete: every nonzero value is `exp n` for an integer `n`, and a uniformizer `π` has `v π = exp (-1)`.
 
-1. Part (a). Let `v a = exp m` with `m > 0` not divisible by `p`, so `a` has a pole of order `m` prime to `p`, and let `θ^p - θ = a` in a field `L` with a valuation `w` extending `v`. Then `X^p - X - a` is irreducible and `[K(θ) : K] = p` (`irreducible_artinSchreierPoly_of_valuation`, `finrank_adjoin_artinSchreier_of_valuation`), `w θ = exp (m / p)` (`valuation_artinSchreier_root`), every nonzero element of `K(θ)` has value `exp (n / p)` for an integer `n` (`exists_valuation_eq_of_mem_adjoin_artinSchreier`), some element of `K(θ)` has value `exp (-1 / p)` (`exists_valuation_eq_inv_of_adjoin_artinSchreier`), and every element of `K(θ)` of value at most `1` is congruent modulo the maximal ideal to an element of `K` of value at most `1` (`exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier`). So the value group of `K(θ)` is `(1/p)ℤ`, `e = p` and `f = 1`.
+1. Part (a). Let `v a = exp m` with `m > 0` not divisible by `p`, so `a` has a pole of order `m` prime to `p`, and let `θ^p - θ = a` in a field `L`. Then `X^p - X - a` is irreducible and `[K(θ) : K] = p` (`irreducible_artinSchreierPoly_of_valuation`, `finrank_adjoin_artinSchreier_of_valuation`). The valuation `v` extends to a valuation `w` of `K(θ)` with values in `ℚᵐ⁰` (`exists_valuation_rat_extension`, for every algebraic extension). For every valuation `w` extending `v`, `w θ = exp (m / p)` (`valuation_artinSchreier_root`), every nonzero element of `K(θ)` has value `exp (n / p)` for an integer `n` (`exists_valuation_eq_of_mem_adjoin_artinSchreier`), some element of `K(θ)` has value `exp (-1 / p)` (`exists_valuation_eq_inv_of_adjoin_artinSchreier`), and every element of `K(θ)` of value at most `1` is congruent modulo the maximal ideal to an element of `K` of value at most `1` (`exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier`). So the value group of `K(θ)` is `(1/p)ℤ`, `e = p` and `f = 1`. The theorem `exists_valuation_adjoin_artinSchreier` collects these facts for the extension of `v` to `K(θ)` that exists.
 2. Part (b). If the residue field of `v` is perfect, every `a ∈ K` is congruent modulo `℘(K)` to an element of value at most `1` or of value `exp m` with `m > 0` prime to `p` (`exists_artinSchreier_reduction`).
 
-The proofs follow the handbook. For (a), write an element of `K(θ)` as `∑ c_j θ^j` with `j < p`. The nonzero terms have values `exp (n_j + j m / p)` with distinct classes modulo `ℤ`, so the value of the sum is the largest of them (`exists_valuation_sum_artinSchreier`). The handbook uses `θ^(-rj)` for the same argument; the powers `θ^j` give the same classes. For (b), one step replaces `a` by `a - ℘(c π^(-m'))` when `v a = exp (p m')`, which lowers the value (`exists_valuation_sub_artinSchreier_lt_of_perfect`), and induction on the value finishes the proof.
+The proofs follow the handbook. A root `c ∈ K` of `X^p - X - a` would have `v c > 1` and `v a = v c ^ p`, whose exponent is divisible by `p`, so the polynomial is irreducible. The extension of `v` comes from the real extension of `Charts.exists_comap_eq_of_isAlgebraic`: each of its values has a power in the value group of `v`, so it is `e^q` with `q` rational. For the values in (a), write an element of `K(θ)` as `∑ c_j θ^j` with `j < p`. The nonzero terms have values `exp (n_j + j m / p)` with distinct classes modulo `ℤ`, so the value of the sum is the largest of them (`exists_valuation_sum_artinSchreier`). The handbook uses `θ^(-rj)` for the same argument; the powers `θ^j` give the same classes. For (b), one step replaces `a` by `a - ℘(c π^(-m'))` when `v a = exp (p m')`, which lowers the value (`exists_valuation_sub_artinSchreier_lt_of_perfect`), and induction on the value finishes the proof.
 -/
 
 open Polynomial IntermediateField Module WithZero
@@ -26,6 +27,84 @@ open Polynomial IntermediateField Module WithZero
 namespace Singularity
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
+
+section Extension
+
+open NNReal
+
+/-- The homomorphism `Multiplicative ℚ → ℝ≥0` sending `q` to `e^q`. -/
+noncomputable def expRatHom : Multiplicative ℚ →* ℝ≥0 where
+  toFun q := ⟨Real.exp (Multiplicative.toAdd q : ℚ), (Real.exp_pos _).le⟩
+  map_one' := NNReal.eq (by simp only [toAdd_one, Rat.cast_zero, Real.exp_zero]; rfl)
+  map_mul' x y := NNReal.eq (by simp only [toAdd_mul, Rat.cast_add, Real.exp_add]; rfl)
+
+/-- The extension of `expRatHom` to `ℚᵐ⁰` sends `exp q` to `e^q`. -/
+theorem coe_lift_expRatHom_exp (q : ℚ) :
+    ((WithZero.lift' expRatHom (exp q) : ℝ≥0) : ℝ) = Real.exp (q : ℝ) :=
+  rfl
+
+/-- The map `ℚᵐ⁰ → ℝ≥0` sending `exp q` to `e^q` and `0` to `0` is strictly monotone. -/
+theorem strictMono_lift_expRatHom : StrictMono (WithZero.lift' expRatHom) := by
+  intro x y hxy
+  have hy : y ≠ 0 := (zero_le.trans_lt hxy).ne'
+  rw [← exp_log hy]
+  rcases eq_or_ne x 0 with rfl | hx
+  · rw [map_zero, ← NNReal.coe_lt_coe, coe_lift_expRatHom_exp, NNReal.coe_zero]
+    exact Real.exp_pos _
+  · rw [← exp_log hx, ← exp_log hy, exp_lt_exp] at hxy
+    rw [← exp_log hx, ← NNReal.coe_lt_coe, coe_lift_expRatHom_exp, coe_lift_expRatHom_exp,
+      Real.exp_lt_exp]
+    exact_mod_cast hxy
+
+/-- The order embedding `ℚᵐ⁰ → ℝ≥0` sending `exp q` to `e^q`. -/
+noncomputable def expRatEmbedding : ℚᵐ⁰ →*₀o ℝ≥0 :=
+  { WithZero.lift' expRatHom with monotone' := strictMono_lift_expRatHom.monotone }
+
+/-- The embedding `expRatEmbedding` is strictly monotone. -/
+theorem strictMono_expRatEmbedding : StrictMono expRatEmbedding :=
+  strictMono_lift_expRatHom
+
+/-- A valuation whose values lie in the image of a strictly monotone homomorphism `g` comes from a valuation with values in the source of `g`. -/
+theorem exists_valuation_comp_eq_of_strictMono {R Γ₀ Γ'₀ : Type*} [Ring R]
+    [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ'₀] (g : Γ₀ →*₀o Γ'₀)
+    (hg : StrictMono g) (w' : Valuation R Γ'₀) (h : ∀ x, w' x ∈ Set.range g) :
+    ∃ w : Valuation R Γ₀, ∀ x, g (w x) = w' x := by
+  choose f hf using h
+  refine ⟨{ toFun := f
+            map_zero' := hg.injective ?_
+            map_one' := hg.injective ?_
+            map_mul' := fun x y => hg.injective ?_
+            map_add_le_max' := fun x y => hg.le_iff_le.mp ?_ }, hf⟩
+  · rw [hf, map_zero, map_zero]
+  · rw [hf, map_one, map_one]
+  · rw [hf, map_mul w', map_mul g, hf, hf]
+  · rw [hf, hg.monotone.map_max, hf, hf]
+    exact w'.map_add x y
+
+variable (L) in
+/-- A valuation of `K` with values in `ℚᵐ⁰` extends to a valuation with values in `ℚᵐ⁰` of every algebraic extension `L` of `K`. The proof extends `v` to a real valuation (`Charts.exists_comap_eq_of_isAlgebraic`); each of its values has a power in the value group of `v` (`Charts.exists_pow_valuation_eq_of_isAlgebraic`), so it is `e^q` with `q` rational. -/
+theorem exists_valuation_rat_extension (v : Valuation K ℚᵐ⁰) [Algebra.IsAlgebraic K L] :
+    ∃ w : Valuation L ℚᵐ⁰, ∀ c : K, w (algebraMap K L c) = v c := by
+  obtain ⟨w', hw'⟩ := Charts.exists_comap_eq_of_isAlgebraic (K := K) L (v.map expRatEmbedding)
+  have hc : ∀ c : K, w' (algebraMap K L c) = expRatEmbedding (v c) := fun c => by
+    rw [← Valuation.comap_apply, hw', Valuation.map_apply]
+  have hrange : ∀ x : L, w' x ∈ Set.range expRatEmbedding := by
+    intro x
+    rcases eq_or_ne x 0 with rfl | hx0
+    · exact ⟨0, by rw [map_zero, map_zero]⟩
+    obtain ⟨n, hn, c, hc0, h⟩ := Charts.exists_pow_valuation_eq_of_isAlgebraic w'
+      (Algebra.IsAlgebraic.isAlgebraic (R := K) x) hx0
+    have hvc : v c ≠ 0 := (Valuation.ne_zero_iff v).mpr hc0
+    rw [map_pow, hc] at h
+    have hn' : (n : ℚ) ≠ 0 := by exact_mod_cast hn.ne'
+    refine ⟨exp (log (v c) / n), (pow_left_inj₀ (by simp) (by simp) hn.ne').mp ?_⟩
+    rw [h, ← map_pow, ← exp_nsmul, nsmul_eq_mul,
+      show (n : ℚ) * (log (v c) / n) = log (v c) by field_simp, exp_log hvc]
+  obtain ⟨w, hw⟩ := exists_valuation_comp_eq_of_strictMono expRatEmbedding
+    strictMono_expRatEmbedding w' hrange
+  exact ⟨w, fun c => strictMono_expRatEmbedding.injective (by rw [hw, hc])⟩
+
+end Extension
 
 section Ramification
 
@@ -160,41 +239,34 @@ theorem exists_sum_of_mem_adjoin_artinSchreier {a : K} {θ : L}
   rw [← aeval_modByMonic_eq_self_of_root hroot, aeval_eq_sum_range' hdeg]
   simp only [Algebra.smul_def]
 
-/-- If `v a = exp m` with `m > 0` prime to `p`, then `X^p - X - a` is the minimal polynomial of each of its roots `θ` (Volume 10, Proposition 3.6.4 (a) of the handbook). -/
-theorem minpoly_artinSchreier_of_valuation {v : Valuation K ℚᵐ⁰} {w : Valuation L ℚᵐ⁰}
-    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) (hw : ∀ c : K, w (algebraMap K L c) = v c)
-    {a : K} {m : ℤ} (hm : 0 < m) (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
-    (hθ : θ ^ p - θ - algebraMap K L a = 0) : minpoly K θ = artinSchreierPoly p a := by
-  have hint := artinSchreier_isIntegral p hθ
-  have hroot : aeval θ (artinSchreierPoly p a) = 0 := by rw [aeval_artinSchreierPoly, hθ]
-  have hmon := artinSchreierPoly_monic p a
-  refine (eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hmon
-    (minpoly.dvd K θ hroot) ?_).symm
-  rw [artinSchreierPoly_natDegree]
-  by_contra hlt
-  push Not at hlt
-  have h0 := minpoly.aeval K θ
-  rw [aeval_eq_sum_range' hlt] at h0
-  simp only [Algebra.smul_def] at h0
-  obtain ⟨i, -, -, hval, hne, -⟩ := exists_valuation_sum_artinSchreier p hv hw hm hpm hva hθ
-    (minpoly K θ).coeff ⟨_, hlt, by rw [(minpoly.monic hint).coeff_natDegree]; exact one_ne_zero⟩
-  rw [h0, map_zero] at hval
-  exact hne hval.symm
+/-- If `v a = exp m` with `m > 0` prime to `p`, then `X^p - X - a` is irreducible (Volume 10, Proposition 3.6.4 (a) of the handbook). A root `c ∈ K` would have `v c > 1`, since `v (c^p - c) > 1`, and then `v a = v c ^ p` has an exponent divisible by `p`. -/
+theorem irreducible_artinSchreierPoly_of_valuation {v : Valuation K ℚᵐ⁰}
+    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) {a : K} {m : ℤ} (hm : 0 < m)
+    (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) : Irreducible (artinSchreierPoly p a) := by
+  refine artinSchreierPoly_irreducible p fun x hx => ?_
+  have hx' : x ^ p - x - algebraMap K K a = 0 := by simpa using hx
+  have hroot := valuation_artinSchreier_root (L := K) (w := v) p (fun c => by simp) hm hva hx'
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hroot
+    exact exp_ne_zero hroot.symm
+  obtain ⟨n, hn⟩ := hv x hx0
+  rw [hn, exp_inj, eq_div_iff (by exact_mod_cast hp.out.ne_zero)] at hroot
+  exact hpm ⟨n, by exact_mod_cast (by linarith : (m : ℚ) = p * n)⟩
 
-/-- If `v a = exp m` with `m > 0` prime to `p`, then `X^p - X - a` is irreducible (Volume 10, Proposition 3.6.4 (a) of the handbook). -/
-theorem irreducible_artinSchreierPoly_of_valuation {v : Valuation K ℚᵐ⁰} {w : Valuation L ℚᵐ⁰}
-    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) (hw : ∀ c : K, w (algebraMap K L c) = v c)
-    {a : K} {m : ℤ} (hm : 0 < m) (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
-    (hθ : θ ^ p - θ - algebraMap K L a = 0) : Irreducible (artinSchreierPoly p a) := by
-  rw [← minpoly_artinSchreier_of_valuation p hv hw hm hpm hva hθ]
-  exact minpoly.irreducible (artinSchreier_isIntegral p hθ)
+/-- If `v a = exp m` with `m > 0` prime to `p`, then `X^p - X - a` is the minimal polynomial of each of its roots `θ` (Volume 10, Proposition 3.6.4 (a) of the handbook). -/
+theorem minpoly_artinSchreier_of_valuation {v : Valuation K ℚᵐ⁰}
+    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) {a : K} {m : ℤ} (hm : 0 < m)
+    (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
+    (hθ : θ ^ p - θ - algebraMap K L a = 0) : minpoly K θ = artinSchreierPoly p a :=
+  minpoly_artinSchreier p hθ (irreducible_artinSchreierPoly_of_valuation p hv hm hpm hva)
 
 /-- If `v a = exp m` with `m > 0` prime to `p`, then `[K(θ) : K] = p` (Volume 10, Proposition 3.6.4 (a) of the handbook). -/
-theorem finrank_adjoin_artinSchreier_of_valuation {v : Valuation K ℚᵐ⁰} {w : Valuation L ℚᵐ⁰}
-    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) (hw : ∀ c : K, w (algebraMap K L c) = v c)
-    {a : K} {m : ℤ} (hm : 0 < m) (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
+theorem finrank_adjoin_artinSchreier_of_valuation {v : Valuation K ℚᵐ⁰}
+    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) {a : K} {m : ℤ} (hm : 0 < m)
+    (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
     (hθ : θ ^ p - θ - algebraMap K L a = 0) : finrank K K⟮θ⟯ = p :=
-  finrank_adjoin_artinSchreier p hθ (irreducible_artinSchreierPoly_of_valuation p hv hw hm hpm hva hθ)
+  finrank_adjoin_artinSchreier p hθ (irreducible_artinSchreierPoly_of_valuation p hv hm hpm hva)
 
 /-- If `v a = exp m` with `m > 0` prime to `p`, every nonzero element of `K(θ)` has value `exp (n / p)` for an integer `n`, so the value group of `K(θ)` lies in `(1/p)ℤ` (Volume 10, Proposition 3.6.4 (a) of the handbook). -/
 theorem exists_valuation_eq_of_mem_adjoin_artinSchreier {v : Valuation K ℚᵐ⁰}
@@ -273,6 +345,41 @@ theorem exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier {v : Valuation K
     obtain ⟨n, hn⟩ := valuation_term_artinSchreier p hv hw hm hva hθ hcj j
     rw [hn, exp_eq_one] at he
     exact hpm (dvd_of_add_mul_div_eq p hp.out hj0 hjp he)
+
+/-- Proposition 3.6.4 (a) of Volume 10 of the handbook for the extension of `v` that exists. If `v a = exp m` with `m > 0` prime to `p` and `θ^p - θ = a`, then `v` extends to a valuation `w` of `K(θ)` with values in `ℚᵐ⁰` (`exists_valuation_rat_extension`). For it, `w θ = exp (m / p)`, every nonzero value is `exp (n / p)` for an integer `n`, the value `exp (-1 / p)` occurs when `v` has a uniformizer, so `e = p`, and every element of value at most `1` is congruent modulo the maximal ideal to an element of `K`, so `f = 1`. The theorems above show the same for every extension of `v`. -/
+theorem exists_valuation_adjoin_artinSchreier {v : Valuation K ℚᵐ⁰}
+    (hv : ∀ c : K, c ≠ 0 → ∃ n : ℤ, v c = exp (n : ℚ)) {a : K} {m : ℤ} (hm : 0 < m)
+    (hpm : ¬ (p : ℤ) ∣ m) (hva : v a = exp (m : ℚ)) {θ : L}
+    (hθ : θ ^ p - θ - algebraMap K L a = 0) :
+    ∃ w : Valuation K⟮θ⟯ ℚᵐ⁰, (∀ c : K, w (algebraMap K K⟮θ⟯ c) = v c) ∧
+      w (AdjoinSimple.gen K θ) = exp ((m : ℚ) / p) ∧
+      (∀ x : K⟮θ⟯, x ≠ 0 → ∃ n : ℤ, w x = exp ((n : ℚ) / p)) ∧
+      (∀ π : K, v π = exp (-1) → ∃ x : K⟮θ⟯, w x = exp (-(1 / (p : ℚ)))) ∧
+      ∀ x : K⟮θ⟯, w x ≤ 1 → ∃ c : K, v c ≤ 1 ∧ w (x - algebraMap K K⟮θ⟯ c) < 1 := by
+  have hint := artinSchreier_isIntegral p hθ
+  have := adjoin.finiteDimensional hint
+  obtain ⟨w, hw⟩ := exists_valuation_rat_extension K⟮θ⟯ v
+  have hθ' : AdjoinSimple.gen K θ ^ p - AdjoinSimple.gen K θ - algebraMap K K⟮θ⟯ a = 0 :=
+    (algebraMap K⟮θ⟯ L).injective (by
+      simp only [map_sub, map_pow, AdjoinSimple.algebraMap_gen, ← IsScalarTower.algebraMap_apply,
+        map_zero]
+      exact hθ)
+  have hmem : ∀ x : K⟮θ⟯, x ∈ K⟮AdjoinSimple.gen K θ⟯ := fun x => by
+    obtain ⟨c, hc⟩ := exists_sum_of_mem_adjoin_artinSchreier p hθ x.2
+    have hx : x = ∑ j ∈ Finset.range p, algebraMap K K⟮θ⟯ (c j) * AdjoinSimple.gen K θ ^ j :=
+      (algebraMap K⟮θ⟯ L).injective (by
+        simp only [map_sum, map_mul, map_pow, AdjoinSimple.algebraMap_gen,
+          ← IsScalarTower.algebraMap_apply]
+        exact hc)
+    rw [hx]
+    exact sum_mem fun j _ => mul_mem (IntermediateField.algebraMap_mem _ _)
+      (pow_mem (mem_adjoin_simple_self K _) _)
+  refine ⟨w, hw, valuation_artinSchreier_root p hw hm hva hθ',
+    fun x hx0 => exists_valuation_eq_of_mem_adjoin_artinSchreier p hv hw hm hpm hva hθ' (hmem x) hx0,
+    fun π hπ => ?_, fun x hx1 =>
+      exists_valuation_sub_lt_one_of_mem_adjoin_artinSchreier p hv hw hm hpm hva hθ' (hmem x) hx1⟩
+  obtain ⟨x, -, hx⟩ := exists_valuation_eq_inv_of_adjoin_artinSchreier p hw hm hpm hva hθ' hπ
+  exact ⟨x, hx⟩
 
 end Ramification
 
