@@ -65820,7 +65820,7 @@ status:
     - name: Singularity.Monomialization.IsE3Datum
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the facts about the perfect hull of k(x), its subfields k(x^(1/p^m)), its henselization and the root theta of T^p - T - 1/x that the proof uses, as hypotheses. The construction of these fields is not formalized.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the facts about the perfect hull of k(x), its subfields k(x^(1/p^m)), its henselization and the root theta of T^p - T - 1/x that the proof uses, as hypotheses. The fields of the book satisfy them (isE3Datum in Valuation/PerfectHullExample.lean).'
     - name: Singularity.Monomialization.e3PartialSum
       kind: definition
       status: proved
@@ -65897,6 +65897,110 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook: L^h(theta)/L^h is an independent Artin-Schreier defect extension, with distance 0^-. The proof takes the named input RamificationTheory through Proposition 4.7.5(c). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_of_comap_eq_of_henselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.7.5(c) of the handbook: for Omega algebraically closed and W with W ∩ E a henselian local ring, an element of W integral over E lies in each valuation ring W'' of Omega with W'' ∩ E = W ∩ E, since its conjugates have its value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isHenselian_of_henselianLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Section 4.4 and Proposition 4.7.5(c) of the handbook: for Omega algebraically closed, a subfield E whose valuation ring W ∩ E is a henselian local ring is henselian in the sense of the book, each algebraic extension has a unique extension of the valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.archimedean_valueHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(b) of the handbook: the divisible hull of the value group is archimedean if the value group is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_pow_valuation_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the value group of a valuation with real values is archimedean. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_aeval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.7.5 of the handbook: for w trivial on k and 0 < w(y) < 1, a nonzero polynomial f over k has w(f(y)) = n w(y), with n the order of f at 0, in multiplicative form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.hullVal_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 4.7.5 of the handbook: for w trivial on k and 0 < w(y) < 1, a nonzero polynomial f over k has f(y) nonzero and w(f(y)) = n w(y), with n the order of f at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3Root
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the roots x^(1/p^m) of x in an algebraically closed field, each a p-th root of the one before.'
+    - name: Singularity.Monomialization.e3Root_succ_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: (x^(1/p^(m+1)))^p = x^(1/p^m). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3Root_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: (x^(1/p^m))^(p^m) = x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3Field
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the field k(x^(1/p^m)).'
+    - name: Singularity.Monomialization.e3Field_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the fields k(x^(1/p^m)) increase with m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3Union
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the field L, the union of the k(x^(1/p^m)), the perfect hull of k(x) for k perfect.'
+    - name: Singularity.Monomialization.e3Root_mem_e3Union
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: x^(1/p^m) lies in L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_mem_e3Field
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: each element of L lies in some k(x^(1/p^m)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3Hens
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the henselization L^h of L in Omega.'
+    - name: Singularity.Monomialization.e3RootH
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: x^(1/p^m) as an element of L^h.'
+    - name: Singularity.Monomialization.e3Subfield
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: k(x^(1/p^m)) as a subfield of L^h.'
+    - name: Singularity.Monomialization.e3Root_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: x^(1/p^m) is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_e3Root_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: w(x^(1/p^m)) > 0, in multiplicative form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isE3Datum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the fields of the book, L^h, the x^(1/p^m) and the k(x^(1/p^m)), satisfy the hypotheses IsE3Datum, for w trivial on k with archimedean values and w(x) > 0. The closeness of each element of L^h to L comes from the density of the henselization (Target T1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3_distanceCut_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(b) of the handbook for the fields of the book: dist(theta, L^h) = 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3_isArtinSchreierDefectExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook for the fields of the book: L^h(theta)/L^h is an Artin-Schreier defect extension with d = p. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.e3_isIndependentDefectExtension
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook for the fields of the book: L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_pow_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: T^p - T - a has a root in an algebraically closed field of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_e3Valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5 of the handbook: the algebraic closure of k(x) has a valuation ring extending the x-adic valuation, trivial on k, with w(x) > 0 and archimedean values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_e3
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) to (d) of the handbook for the fields of the book: for the algebraic closure of k(x) with the valuation of exists_e3Valuation, L^h and theta with theta^p - theta = 1/x satisfy IsE3Datum, dist(theta, L^h) = 0^-, d = p, and L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved
