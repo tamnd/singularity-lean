@@ -23587,6 +23587,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are in DFourOneIdealBlowup.lean, where W = Bl_{I_Q} X_1 is proved and the rest is open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.cube_add_cube_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): x^3 + y^3 = (x + y)(x + w y)(x + w^2 y) when w^2 + w + 1 = 0, in every commutative ring.'
+    - name: Singularity.DFourOneIdeal.irreducible_X_sq_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 1, over a domain with 2 = 0, Z^2 + c is irreducible when c is not a square.'
+    - name: Singularity.DFourOneIdeal.two_eq_zero_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): in characteristic 2, 2 = 0 in a polynomial ring.'
+    - name: Singularity.DFourOneIdeal.sq_ne_cube_add_cube
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 1, in characteristic 2, x^3 + y^3 is not a square in k[x, y], since the derivative along x of a square is 0 and that of x^3 + y^3 is x^2. This replaces the book''s argument with squares of a perfect field.'
+    - name: Singularity.DFourOneIdeal.irreducible_f
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 1, f = z^2 + x^3 + y^3 is irreducible in k[x, y, z] for every field k of characteristic 2.'
+    - name: Singularity.DFourOneIdeal.isDomain_quotient_f
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 1, the coordinate ring k[x, y, z]/(f) is a domain, so X is integral.'
     - name: Singularity.DFourOneIdeal.map_maxIdeal
       kind: theorem
       status: proved
