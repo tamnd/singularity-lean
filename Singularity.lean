@@ -754,6 +754,7 @@ import Singularity.Algebra.CoefficientFieldLift
 import Singularity.Algebra.CoefficientFieldChange
 import Singularity.Algebra.FFiniteCompletion
 import Singularity.Algebra.FFiniteRegularLocus
+import Singularity.Algebra.FFiniteNagata
 import Singularity.Algebra.CoefficientFieldPerfect
 import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.CohenStructure
