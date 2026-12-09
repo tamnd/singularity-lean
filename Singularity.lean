@@ -336,6 +336,7 @@ import Singularity.Scheme.LogRegularNormal
 import Singularity.Scheme.BlowupStratumChart
 import Singularity.Scheme.BlowupStratumRegular
 import Singularity.Scheme.ToricAffine
+import Singularity.Scheme.ToricBlowupChart
 import Singularity.Scheme.ToricDual
 import Singularity.Scheme.ToricMonomialIdeal
 import Singularity.Scheme.ToricMonomialIdealPow
