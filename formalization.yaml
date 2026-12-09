@@ -7678,7 +7678,7 @@ status:
     - name: Singularity.toric_resolution_regular
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the fan and the first claim on the toric varieties: every fan Sigma has a regular fan Sigma' that subdivides Sigma, is projective over Sigma and contains every regular cone of Sigma, and X_Sigma' is regular. That the toric morphism is projective, an isomorphism over the regular locus of X_Sigma, and that the complement of the torus is an snc divisor, is not formalized.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the fan and the first claim on the toric varieties: every fan Sigma has a regular fan Sigma'' that subdivides Sigma, is projective over Sigma and contains every regular cone of Sigma, and X_Sigma'' is regular. That the toric morphism is projective, an isomorphism over the regular locus of X_Sigma, and that the complement of the torus is an snc divisor, is not formalized.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
