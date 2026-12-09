@@ -21,7 +21,7 @@ A coefficient field is `Singularity.Algebra.IsCoefficientField` (Volume 1, Defin
 
 ## What is not here
 
-The book allows an infinite `p`-basis; here it is finite. The book also assumes `A` Noetherian, which the proof does not use. Part (c), the perfect case, is `Singularity.Algebra.IsCoefficientField.eq` together with `Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing`. Part (d), the automorphism of `A` that moves one coefficient field to another, is not proved.
+The book allows an infinite `p`-basis; here it is finite. The book also assumes `A` Noetherian, which the proof does not use. Part (c), the perfect case, is `Singularity.Algebra.IsCoefficientField.eq` together with `Singularity.Algebra.exists_ringHom_residue_section_of_perfectRing`. Part (d), the automorphism of a complete regular local ring that moves one coefficient field to another, is `Singularity.Algebra.exists_ringEquiv_coefficientField_change` in `Singularity/Algebra/CoefficientFieldChange.lean`.
 -/
 
 namespace Singularity.Algebra
