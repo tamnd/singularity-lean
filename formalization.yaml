@@ -87513,3 +87513,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): for a ring R with an R-linear retraction K[x_1, ..., x_n] -> R over a field K of characteristic p, if c is nonzero and c u^q lies in I^[q] for all q = p^e, then u lies in I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_nhds_of_isConstructible_of_forall_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: EGA IV 1.10.1 for the spectrum of a ring: a constructible set E that contains every generization of a point x is a neighbourhood of x. The complement of E is the image of Spec S for a ring map R to S, so its closure is V of the kernel, and each point of that closed set specializes from a point of the image. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_image_regularLocus_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: a prime p containing the ideal I lies in the image of the regular locus of A / I exactly when the local ring (A / I) at p is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_image_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for A of finite type over a field and an ideal I, the primes p containing I with (A / I) at p regular form a constructible set, since the regular locus of A / I is open by the J-2 property and Spec (A / I) is a closed subset of Spec A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_image_regularLocus_inter_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for A of finite type over a field, an ideal I and f in A, the primes p containing I with f not in p and (A / I) at p regular form a constructible set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.height_map_mk_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for ideals I in q in p of a ring with q and p prime, the height of p / q in A / q is at most the height of p / I in A / I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_mem_minimalPrimes_height_map_mk_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: in a Noetherian ring, for an ideal I in a prime p, some minimal prime q of I inside p has height of p / I equal to height of p / q; so the height of p / I is the largest height of p / q over the minimal primes q of I inside p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_setOf_height_eq_height_map_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a domain A of finite type over a field, an ideal I and a natural number r, the primes p containing I with height p = height (p / I) + r form a constructible set. By the dimension formula height p + dim A / p = dim A, the condition only depends on which minimal primes of I lie in p. The axioms are propext, Classical.choice and Quot.sound.'
