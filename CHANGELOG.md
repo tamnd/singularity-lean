@@ -4,6 +4,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.124 - 2026-12-10
+
+Appendix A.1.19 is proved in characteristic p: quasi-excellent rings of characteristic p are Nagata rings. Theorem 4.3.3 is proved in rank one over any field of characteristic p, and Example 7.5.6 is complete at every closed point.
+
+### Added
+- Appendix A.1.19 in characteristic p: complete Noetherian local domains of characteristic p are Japanese (#2814), so quasi-excellent rings of characteristic p are Nagata rings (IsQuasiExcellent.isNagataRing_of_charP, #2816).
+- Theorem 4.3.3 in rank one over any field of characteristic p whose residue field is separably generated; the perfect field versions are now corollaries (#2813).
+- Example 7.5.6(7) at the endpoint w_0, so parts (6) and (7) hold at every closed point (#2815).
+
 ## 0.11.123 - 2026-12-10
 
 Proposition 6.1.9 and Proposition 7.6.5 of Volume 10 are proved, with a step towards Goward's theorem and a step towards the Nagata finiteness theorem.
