@@ -348,6 +348,7 @@ import Singularity.Scheme.FiniteNormalization
 import Singularity.Scheme.NormalizationIsBlowup
 import Singularity.Scheme.NormalizedBlowupCompositeExists
 import Singularity.Scheme.NormalizedBlowupCompositeNormal
+import Singularity.Scheme.NormalizedBlowupIntegralClosureNormal
 import Singularity.Scheme.ReesPoints
 import Singularity.Algebra.HeightOneColon
 import Singularity.Scheme.ReesValuations
