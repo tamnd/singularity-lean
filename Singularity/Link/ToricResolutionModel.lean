@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Link.Models
 import Singularity.Link.ToricLink
+import Singularity.Link.ToricProper
 import Singularity.Link.ToricSubdivisionIso
 import Singularity.Link.ToricVarietyNormal
 import Singularity.Scheme.ToricNormalFan
@@ -15,7 +16,7 @@ Step 1 of the proof of Proposition 7.5.4(3) of Volume 10 (`Singularity.ToricReso
 
 ## The proof
 
-The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Singularity.Toric.isFan_faces`). The chart `U_σ → X_{Σ_σ}` is an isomorphism, since every face of `σ` lies in `σ`. Through it, `p` is the toric morphism `f : X_Σ → X_{Σ_σ}` of Section 6.4 (`Singularity.Fan.toricMorphism_comp_ι`). Since `m_0` is in the interior of `σ^∨`, `σ ∩ m_0^⊥ = 0`, so `D(χ^{m_0})` is the image of the torus `U_0 → U_σ`. By Corollary 6.5.4(1) (`Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`), `f^{-1}(U_0)` is the torus of `X_Σ` and `f` is an isomorphism over `U_0`. The torus of `X_Σ` meets every chart `U_τ` in a nonempty open set and `U_τ` is irreducible, so the torus is dense. The charts are spectra of domains, so `X_Σ` is reduced.
+The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Singularity.Toric.isFan_faces`). The chart `U_σ → X_{Σ_σ}` is an isomorphism, since every face of `σ` lies in `σ`. Through it, `p` is the toric morphism `f : X_Σ → X_{Σ_σ}` of Section 6.4 (`Singularity.Fan.toricMorphism_comp_ι`). Since `m_0` is in the interior of `σ^∨`, `σ ∩ m_0^⊥ = 0`, so `D(χ^{m_0})` is the image of the torus `U_0 → U_σ`. By Corollary 6.5.4(1) (`Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`), `f^{-1}(U_0)` is the torus of `X_Σ` and `f` is an isomorphism over `U_0`. The torus of `X_Σ` is dense (`Singularity.Fan.dense_opensRange_ι_bot`). The charts are spectra of domains, so `X_Σ` is reduced.
 
 ## Main results
 
@@ -25,7 +26,6 @@ The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Sin
 * `Singularity.Fan.toricMorphism_comp_ι`: `p` followed by this chart is the toric morphism of the subdivision.
 * `Singularity.Fan.isIso_restrict_toricMorphism`: `p` is an isomorphism over `D(χ^{m_0})`.
 * `Singularity.Fan.preimage_supportCompl_toricBoundary`: `p^{-1}(D(χ^{m_0}))` is the torus of `X_Σ`.
-* `Singularity.Fan.dense_opensRange_ι_bot`: the torus is dense in `X_Σ`.
 * `Singularity.Fan.isModel_toricMorphism`: if `p` is proper, it is a model of `(U_σ, π)`.
 -/
 
@@ -172,26 +172,6 @@ namespace Fan
 open Toric
 
 variable {r : ℕ} (F : Fan r) (k : Type u) [Field k]
-
-/-- The torus `U_0` of `X_Σ` is dense, if `Σ` has a cone: it meets every chart `U_τ`, and `U_τ` is
-irreducible. -/
-theorem dense_opensRange_ι_bot {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F.cones) :
-    Dense ((F.ι k ⟨⊥, F.bot_mem hτ⟩).opensRange : Set (F.toricVariety k)) := by
-  rw [dense_iff_inter_open]
-  rintro W hW ⟨x, hx⟩
-  obtain ⟨ρ, y₀, hy₀⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F.diagram k) x
-  obtain ⟨y, rfl⟩ : ∃ y : toricScheme k (ρ : PointedCone ℝ (Fin r → ℝ)), F.ι k ρ y = x :=
-    ⟨y₀, hy₀⟩
-  have hle : (⟨⊥, F.bot_mem hτ⟩ : F.cones) ≤ ρ :=
-    show (⊥ : PointedCone ℝ (Fin r → ℝ)) ≤ ρ from bot_le
-  obtain ⟨z₀⟩ : Nonempty (toricScheme k (⊥ : PointedCone ℝ (Fin r → ℝ))) :=
-    PrimeSpectrum.nonempty_iff_nontrivial.2 inferInstance
-  obtain ⟨z, hzW, hzT⟩ := nonempty_preirreducible_inter (hW.preimage (F.ι k ρ).continuous)
-    ((F.ι k ⟨⊥, F.bot_mem hτ⟩).opensRange.isOpen.preimage (F.ι k ρ).continuous) ⟨y, hx⟩
-    ⟨Spec.map (CommRingCat.ofHom (faceHom k hle).toRingHom) z₀, by
-      rw [Set.mem_preimage, ← Scheme.Hom.comp_apply, F.faceHom_comp_ι k hle]
-      exact ⟨z₀, rfl⟩⟩
-  exact ⟨F.ι k ρ z, hzW, hzT⟩
 
 variable {F} {σ : PointedCone ℝ (Fin r → ℝ)}
 
