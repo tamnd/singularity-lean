@@ -8147,6 +8147,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause: if p^# is onto on an affine open set U, it maps K_d(U) onto the sections of J^d J1 over the preimage of U, that is K_d = p_*(J^d J1).'
+    - name: Singularity.map_compositeIdeal_ideal_of_isIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, last clause, with the hypothesis of the book: if O_X -> p_* O_X1 is an isomorphism, then K_d = p_*(J^d J1) on every affine open set. The surjectivity of p^# is derived, not assumed.'
     - name: Singularity.BlowupChartData.exists_pow_mul_eq_app
       kind: theorem
       status: proved

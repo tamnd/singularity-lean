@@ -12,7 +12,7 @@ import Singularity.Scheme.NormalizedBlowupIso
 
 Let `p : X₁ ⟶ X` be the blowup of `X` along `J`, let `J'` be an ideal sheaf on `X₁` and let `K_d` be the ideal of Proposition 6.1.7 of Volume 10 (`Singularity.compositeIdeal`), the kernel of `𝒪_X → p_*(𝒪_{X₁} / J^d J')`. The last clause of Proposition 6.1.7 says: if `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism, for instance if `X` is normal and integral and `J ≠ 0`, then `K_d = p_*(J^d J')`.
 
-The first half is formal. For every quasi-compact `p` and every affine open set `U` of `X`, the ideal `K_d(U)` is the inverse image under `p^# : Γ(X, U) → Γ(X₁, p⁻¹ U)` of the sections of `J^d J'` over `p⁻¹ U` (`Singularity.ideal_map_eq_comap_idealSections`). If `p^#` is onto, it maps `K_d(U)` onto these sections (`Singularity.map_compositeIdeal_ideal`).
+The first half is formal. For every quasi-compact `p` and every affine open set `U` of `X`, the ideal `K_d(U)` is the inverse image under `p^# : Γ(X, U) → Γ(X₁, p⁻¹ U)` of the sections of `J^d J'` over `p⁻¹ U` (`Singularity.ideal_map_eq_comap_idealSections`). If `p^#` is onto, it maps `K_d(U)` onto these sections (`Singularity.map_compositeIdeal_ideal`). This holds when `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism, which is the hypothesis of the book (`Singularity.map_compositeIdeal_ideal_of_isIso`).
 
 The second half is the statement in brackets. The book leaves it to the reader; here is the proof. Let `U = Spec A` be a nonempty affine open set with `J(U) = (g_1, ..., g_m)`, let `B = Γ(X₁, p⁻¹ U)` and let `ρ = p^# : A → B`.
 
@@ -25,6 +25,7 @@ The second half is the statement in brackets. The book leaves it to the reader; 
 * `Singularity.idealSections`: the sections of an ideal sheaf over an open set.
 * `Singularity.ideal_map_eq_comap_idealSections`: `(p_* 𝔍)(U)` is the inverse image of the sections of `𝔍` over `p⁻¹ U`.
 * `Singularity.map_compositeIdeal_ideal`: Proposition 6.1.7, last clause: if `p^#` is onto on `U`, then `p^#` maps `K_d(U)` onto the sections of `J^d J'` over `p⁻¹ U`.
+* `Singularity.map_compositeIdeal_ideal_of_isIso`: Proposition 6.1.7, last clause: if `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism, then `K_d = p_*(J^d J')`.
 * `Singularity.BlowupChartData.exists_pow_mul_eq_app`, `Singularity.BlowupChartData.isIntegral_app`: steps 1 and 2.
 * `Singularity.isNowhereDense_support_of_ne_bot`: a nonzero ideal sheaf on an integral scheme has nowhere dense support.
 * `Singularity.IsBlowup.bijective_app`: `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism on affine open sets, for `X` normal, integral and locally Noetherian and `J ≠ 0`.
@@ -82,6 +83,16 @@ theorem map_compositeIdeal_ideal (J : X.IdealSheafData) (J' : Y.IdealSheafData) 
     ((compositeIdeal p J J' d).ideal U).map (p.app U.1).hom =
       idealSections (J.comap p ^ d * J') (p ⁻¹ᵁ U.1) := by
   rw [compositeIdeal, ideal_map_eq_comap_idealSections, Ideal.map_comap_of_surjective _ hU]
+
+/-- **Proposition 6.1.7** of Volume 10, last clause, with the hypothesis of the book. If
+`𝒪_X → p_* 𝒪_{X₁}` is an isomorphism, then on every affine open set `U` of `X` the map `p^#` maps
+`K_d(U)` onto the sections of `J^d J'` over `p⁻¹ U`: `K_d = p_*(J^d J')`. -/
+theorem map_compositeIdeal_ideal_of_isIso [IsIso p.c] (J : X.IdealSheafData)
+    (J' : Y.IdealSheafData) (d : ℕ) (U : X.affineOpens) :
+    ((compositeIdeal p J J' d).ideal U).map (p.app U.1).hom =
+      idealSections (J.comap p ^ d * J') (p ⁻¹ᵁ U.1) := by
+  have : IsIso (p.app U.1) := NatIso.isIso_app_of_isIso p.c _
+  exact map_compositeIdeal_ideal p J J' d U (ConcreteCategory.bijective_of_isIso (p.app U.1)).2
 
 end Sections
 
