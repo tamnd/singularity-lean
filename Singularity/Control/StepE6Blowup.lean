@@ -25,9 +25,7 @@ Let `k` be a field and `J = (x², y³)` in `k[x, y]`. The step of Example 9.3.9 
 * `Singularity.StepE6.isNormalizedBlowup_idealJ`: the blowup of `A²` along `(x², x y², y³)` is the normalized blowup along `(x², y³)`.
 * `Singularity.StepE6.xChartEquiv`, `Singularity.StepE6.yChartEquiv`: its charts at `x²` and `y³` are `k[S_{σ₂}]` and `k[S_{σ₁}]`.
 
-## What is not proved
-
-That `(x, y)` is controlled at the point `P₂` of order `3`, the vertex of `U_{σ₂}`, needs the control relation of Definition 9.3.2 at a point of `Λ_X` centred at `P₂`.
+That `(x, y)` is controlled at the point `P₂` of order `3`, the vertex of `U_{σ₂}`, is `Singularity.StepE6.controlsAt_idealXY`, in `Control/StepE6Control.lean`.
 -/
 
 open AlgebraicGeometry CategoryTheory

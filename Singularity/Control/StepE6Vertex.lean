@@ -14,9 +14,7 @@ This file proves the second part of Example 9.3.9 of Volume 10 of the handbook, 
 * `StepE6.vertexIdeal`, `StepE6.mem_vertexIdeal_iff`, `StepE6.VertexRing`: the vertex `P₂` and its local ring.
 * `StepE6.span_xy_ne_span_singleton`: `(x, y)` is not principal at `P₂`.
 
-## What is not proved
-
-That `(x, y)` is controlled at `P₂` is not formalized.
+That `(x, y)` is nevertheless controlled at `P₂` is `Singularity.StepE6.controlsAt_idealXY`, in `Control/StepE6Control.lean`.
 -/
 
 open IsLocalRing
