@@ -25562,6 +25562,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the ideal sheaf m O_W is the invertible ideal of the divisor 2 E + F_0 + F_1 + F_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.boundaryComponents_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the components of the boundary, the support of m O_W, are the closures E, F_0, F_1 and F_2 of the generic points of E and F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.componentE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the component E of the boundary of the blowup W of Spec A along m J, the closure of its generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.componentF
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the component F_i of the boundary of the blowup W of Spec A along m J, the closure of its generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.coe_componentE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the component E of the boundary of W is the closure of its generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.coe_componentF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the component F_i of the boundary of W is the closure of its generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eq_componentE_or_exists_eq_componentF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): every component of the boundary of W is E or some F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.componentE_ne_componentF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the components E and F_i of the boundary of W are different. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.componentF_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the components F_0, F_1 and F_2 of the boundary of W are different. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.boundaryDualGraph_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the dual graph of the boundary of W is the star with center E: E is joined to each F_i and there are no other edges. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isTree_boundaryDualGraph_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the dual graph of the boundary of W is a tree. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
