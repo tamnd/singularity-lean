@@ -23,6 +23,7 @@ import Singularity.Surface.Examples.DFourOneOrders
 import Singularity.Surface.Examples.DFourOneDivisorial
 import Singularity.Surface.Examples.DFourOneIdealCharts
 import Singularity.Surface.Examples.DFourOneIdealRegular
+import Singularity.Surface.Examples.DFourOneIdealLocal
 
 /-!
 # The worked examples of surfaces
@@ -52,4 +53,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneDivisorial`: the valuations `ord_{E_red}` and `ord_{F_j}` for `z^2 + x^3 + y^3` in characteristic `2`, built as pullbacks of the order of a power series, with the values of `x`, `y`, `z` and the linear forms `y + ω^j x` (Volume 10, Example 2.5.1, Steps 2, 3 and 6).
 * `Singularity.Surface.Examples.DFourOneIdealCharts`: the charts of the blowup of `X_1` along `I_Q` are regular rings in characteristic `2` (Volume 10, Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIdealRegular`: the blowup `W` of `X` along `𝔪 J` is regular in characteristic `2` (Volume 10, Proposition 2.5.2(b)).
+* `Singularity.Surface.Examples.DFourOneIdealLocal`: the open charts of the blowup `W` of `X` along `𝔪 J` by explicit rings over `X`, and the stalks of an ideal sheaf pulled back from `X` in such a chart (Volume 10, Proposition 2.5.2).
 -/

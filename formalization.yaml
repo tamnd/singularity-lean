@@ -24750,6 +24750,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2(b): for A = k[x, y, z]/(z^2 + x^3 + y^3) with k a field of characteristic 2, the blowup W of Spec A along m J is regular. isRegularScheme_of_isBlowup_cubicRing is the case of the quotient ring itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.map_stalkIdeal_comap_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): if j : Spec C to W is a map over Spec phi for w : W to Spec R, then the stalk of the ideal sheaf I O_W at j p, carried to C_p by the stalk map of j, is I C_p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_openImmersion_idealChart_of_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a blowup q : Z to X along D is covered, over an open immersion Spec B to X with B Noetherian and D restricted to Spec B the ideal sheaf of Q = (g_1, ..., g_n), by open immersions Spec B[Q/g_i] to Z over Spec B, one through each point over Spec B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_openImmersion_idealChart_of_isBlowup_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): in the same setting, for g in Q there is an open immersion Spec B[Q/g] to Z over Spec B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsOpenChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): an open chart of a scheme W over Spec R: an open immersion j : Spec C to W with j followed by w equal to Spec phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsOpenChart.ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): an open chart Spec C to W over Spec phi gives an open chart Spec T to W over Spec (e phi) for a ring isomorphism e from C to T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsOpenChartAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): an open chart of a scheme W over Spec R through a point P: an open immersion j : Spec C to W with P in its image and j followed by w equal to Spec phi. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsOpenChartAt.ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): an open chart Spec C to W through P over Spec phi gives an open chart Spec T to W through P over Spec (e phi) for a ring isomorphism e from C to T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.map_maxIdeal_eq_span_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): if psi b and psi c are multiples of psi a, then the image of (a, b, c) under psi is the principal ideal (psi a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_isOpenChartAt_of_mem_chartOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a point of W over the chart Spec A[m/a] of X_1, where I_Q = (g_1, ..., g_n) on that chart, lies on an open chart Spec A[m/a][I_Q/g_i] to W over X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isOpenChart_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for g in I_Q on the chart Spec A[m/a] of X_1, there is an open chart Spec A[m/a][I_Q/g] to W over X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.span_range_chartQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ideal Q of the chart A[M/x] is generated by x, z_1 and 1 + y_1^3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isOpenChartAt_cases
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a point of W on one of the charts B[Q/g_i] for the three generators of Q lies on B[Q/x], B[Q/z_1] or B[Q/s]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isOpenChartAt_models
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): each point of W over the chart A[M/a] of X_1, for (a, b) equal to (x, y) or (y, x), lies on an open chart Spec C to W over X with C equal to k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3), k[Y, W, 1/W] or k[Y, R], with explicit images of a, b and z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isOpenChart_s_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the chart B[Q/s] of W over B = A[M/a] is an open chart Spec k[Y, R] to W with a going to -(1 + Y^3) R^2, b to a Y and z to a (1 + Y^3) R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_isOpenChart_s
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the blowup W of Spec A along m J has open charts Spec k[Y, R] to W over X with (a, b, z) going to (-(1 + Y^3) R^2, a Y, a (1 + Y^3) R), for (a, b) = (x, y) and for (a, b) = (y, x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_isOpenChartAt_of_isBlowup_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): every point of the blowup W of Spec A along m J lies on an open chart Spec C to W over X, where C is k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3), k[Y, W, 1/W], k[Y, R] or k[X, Y, 1/(X^3 + Y^3)], and the map from A to C is explicit. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
