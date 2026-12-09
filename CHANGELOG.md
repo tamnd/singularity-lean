@@ -4,6 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.106 - 2026-12-09
+
+This release completes Proposition 4.2.5 on the main line, proves Corollary 25.1.2(a) with a projective model, Proposition 6.4.6(3) in full, Theorem 4.3.2 and Proposition 1.3.3 in the form of the book, and Example 9.3.4(b). It also starts Propositions 7.5.4(3) and 7.6.5, adds the chart and component lemmas for Proposition 2.5.2(c),(d), the push forward form of Proposition 6.2.10, and Matsumura 23.7(ii) for Appendix A.6.3.
+
+### Added
+- Corollary 25.1.2(a) with a projective model: the closure of an affine model and its resolution, with no Nagata or toric input (#2612)
+- Proposition 6.4.6(3), second claim: Bl_I A^2 = X_Sigma_I for an integrally closed monomial ideal (#2613)
+- Theorem 4.3.2 in the form of the book: the function field form with its case of equality, and the local form with A.4.3 as a named input (#2611)
+- Definition 1.3.2 and Proposition 1.3.3 in the form of the book, with part (4) as a named cited input (#2616)
+- Example 9.3.4(b): the blowup of A^2 along (x, y^2) is the normalized blowup, with the quadric cone chart (#2614)
+- Proposition 6.2.10: J''_d is the push forward of J^d J' (#2621)
+- Proposition 7.5.4(3), piece A: the toric resolution is an snc pair (#2620)
+- Proposition 7.6.5: regular parameters on the chart of the blowup of a stratum (#2617)
+- Proposition 2.5.2: chart ring isomorphisms (#2610), open charts and stalks (#2619) of W, and the boundary components as closures of finitely many incomparable points (#2615)
+- Regularity ascends along flat local maps with regular closed fibre, Matsumura 23.7(ii), for Appendix A.6.3 (#2618)
+
+### Changed
+- ProperModelOfScheme.lean and its chart files join the main line, completing Proposition 4.2.5 (#2622)
+
 ## 0.11.105 - 2026-12-09
 
 This release completes Proposition 4.2.5 with the identity on the function field, proves the gluing step of Proposition 6.4.6(2), adds the inertia character and the p-group part of Theorem 4.5.3 in any characteristic, and proves that elements with a regular quotient of the right dimension extend to a regular system of parameters.
