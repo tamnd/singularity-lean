@@ -4379,6 +4379,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.4.7(b) (SG0V10200V): Step 1. If C is a monomial chart of L with c = 0, every f ∈ L with |f| ≤ 1 has |f - g| < 1 for some g ∈ R, so κ(R) = κ_L.'
+    - name: Singularity.Charts.CorankOneSolution.datum
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3: the tuple of Statement C at the corank one point, K_0 = K = k(x, y), j = 0, N = 1, q = 0, m = 1 with the translation alpha of K along y for the chart (k[x, y]_(x, y); x; y; ), its cap, gamma, A = k[x, y] and Psi = {x}.'
+    - name: Singularity.Charts.CorankOneSolution.isGaussTuple_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3: a Gauss element u of radius c over F(a) is a Gauss element of radius |u| over F.'
+    - name: Singularity.Charts.CorankOneSolution.seriesCoeff_eq_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3: if beta : M -> M[[X]] extends alpha : L -> L[[X]] along L <= M, the coefficients of beta and alpha agree on L (clause (3) of Definition 21.1.2 for the extension alpha'').'
+    - name: Singularity.Charts.CorankOneSolution.exists_isSolution_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3: for k F-finite, Omega large, a Gauss element u over K(a) of radius c with irrational positive order, and c satisfying clause (3a), a monomial chart C of K(u) with monomial denominators over k[x, y, u], adapted monomials x and u, stable torus flows of u and clauses (3b) and (3c) for the translation rescaled by u gives a solution with d = 1, new variable u, chart C, the torus flow of u over K (Lemma 21.1.7(c)) and the extension of alpha to K(u) that fixes u (Lemma 20.1.8(b)). Hypotheses (H1) and (H2) of the tuple are not decided, as in the book.'
+    - name: Singularity.Charts.CorankOneSolution.exists_isSolution_levelZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3 at level 0, for 0 < ord u < ord y: the chart C of Step 4 of Worked example 20.4.6 gives a solution of the tuple.'
+    - name: Singularity.Charts.CorankOneSolution.exists_isSolution_levelOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Example 21.2.3 at level 1, for ord y = (l - 1) / l < ord u with ord u - ord y < ord (epsilon - 1): the chart C of level 1 of Worked example 20.4.6 gives a solution of the tuple.'
     - name: Singularity.Charts.localRing_eq_of_le
       kind: theorem
       status: proved
