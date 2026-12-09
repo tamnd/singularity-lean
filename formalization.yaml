@@ -7951,6 +7951,30 @@ status:
       kind: lemma
       status: proved
       note: 'Milestone M2, issue #1432. In a fan, every point of a cone that contains v lies in a new cone of the star subdivision at v.'
+    - name: Singularity.Toric.IsFacet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y): a facet of a cone, a face of dimension one less than the cone.'
+    - name: Singularity.Toric.coneDim_lt_of_isFace
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y), step: a face that misses a point of the cone has smaller dimension than the cone.'
+    - name: Singularity.Toric.exists_isFace_coneDim_lt
+      kind: lemma
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y), step: a face G of a rational polyhedral cone with dim G at most dim sigma - 2 that misses x lies in a face of larger dimension that misses x.'
+    - name: Singularity.Toric.exists_isFacet_of_isFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y), the part of (C3) used in the proof: a face tau of a rational polyhedral cone sigma and a point x of sigma outside tau give a facet of sigma that contains tau and not x.'
+    - name: Singularity.Toric.setOf_starSubdivision_le_of_mem_eq_facets
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y), second claim in the facet form of the book: for a cone sigma of the fan containing v, the cones of the star subdivision inside sigma are the faces of the cones <G, v>, G a facet of sigma with v not in G.'
+    - name: Singularity.Toric.starHeight_eq_div_of_isFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 6.4.5(1) (node SG0V10060Y), second claim, the support function: on <tau, v> for a face tau = sigma cap n perp with v not in tau, phi_v is the linear form n / n(v); for a facet G this is m_G = n_G / n_G(v).'
     - name: Singularity.starSubdivisionIsFan
       kind: theorem
       status: proved

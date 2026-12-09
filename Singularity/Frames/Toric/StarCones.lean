@@ -17,9 +17,9 @@ This file proves the second claim of Theorem 6.4.5(1) of Volume 10. Let `F` be a
 
 A cone `ρ ∈ F` inside `σ ∈ F` is the face `ρ ∩ σ` of `σ`, by the intersection axiom of a fan. A cone `⟨τ, v⟩` inside `σ` has `τ ⊆ σ` and `v ∈ σ`, so it does not occur when `v ∉ σ`, and otherwise `τ` is a face of `σ`. Conversely a face of `σ` is a cone of `F`, as `F` is closed under faces, and it lies in `σ`. The linear form is the form of `exists_height_functional_of_isFan`. Its value `a = g(v)` is `φ_v(v)`, and `a ≥ 1` since `v - v = 0 ∈ σ`. As `v - a v ∈ σ`, we get `a (1 - a) = g(v - a v) ≥ φ_v(v - a v) ≥ 0`, so `a = 1`.
 
-## What is not formalized
+## The facet form
 
-The book states the case `v ∈ σ` with the facets of `σ`: the cones are the faces of the cones `⟨F, v⟩` for the facets `F ∌ v`, and `φ_v` is `m_F = n_F / n_F(v)` on `⟨F, v⟩`. The library has no notion of facet, so this file states the equivalent description by faces from Step 3 of the proof, and gives a linear form on `⟨τ, v⟩` for every face `τ ∌ v`, a facet or not.
+The book states the case `v ∈ σ` with the facets of `σ`: the cones are the faces of the cones `⟨F, v⟩` for the facets `F ∌ v`, and `φ_v` is `m_F = n_F / n_F(v)` on `⟨F, v⟩`. This file states the equivalent description by faces from Step 3 of the proof, and gives a linear form on `⟨τ, v⟩` for every face `τ ∌ v`, a facet or not. The facet form is derived from it in `Singularity/Frames/Toric/StarFacets.lean` (`Toric.setOf_starSubdivision_le_of_mem_eq_facets`, `Toric.starHeight_eq_div_of_isFace`).
 
 ## Main results
 
