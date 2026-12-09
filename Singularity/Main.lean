@@ -200,6 +200,7 @@ import Singularity.Flows.Leading
 import Singularity.Flows.Thick
 import Singularity.Flows.Bridge
 import Singularity.Flows.Divisorial
+import Singularity.Flows.DivisorialFFinite
 import Singularity.Flows.ThickCompletion
 import Singularity.Flows.ArtinSchreier
 import Singularity.Flows.ArtinSchreierRadius
