@@ -16,6 +16,7 @@ import Singularity.Surface.Embedded.BranchDeltaChart
 import Singularity.Surface.Embedded.GermMeasure
 import Singularity.Surface.Embedded.BranchDeltas
 import Singularity.Surface.Embedded.ResolutionStep
+import Singularity.Surface.Embedded.Resolution
 
 /-!
 # The embedded resolution of a curve on a regular surface
@@ -38,4 +39,5 @@ This module collects the files on the embedded resolution of curves on regular s
 * `Singularity.Surface.Embedded.GermMeasure`: the invariant `μ` of a curve germ on a regular local ring of dimension 2, the least `μ` of a germ of the curve (Theorem 3.1.8, part 2, Steps 3 and 4): it goes down at each point of the exceptional curve of the blowup of a point where the curve is not snc, and a curve germ with regular branches has one.
 * `Singularity.Surface.Embedded.BranchDeltas`: the multiset of the delta invariants of the singular branches of a curve germ (Theorem 3.1.8, part 1, Steps 1 and 2): each element at a point of the exceptional curve is less than some element below, and on a surface over a field the delta invariants are finite, since a domain essentially of finite type over a field has a finite normalization.
 * `Singularity.Surface.Embedded.ResolutionStep`: one step of the embedded resolution of curves on a regular surface. The measure of a curve, the multiset of the pairs of invariants (the multiset of the delta invariants of the singular branches, and the invariant mu) at the points where the curve is not snc, goes down in a well-founded order under the blowup of such a point.
+* `Singularity.Surface.Embedded.Resolution`: embedded resolution of curves on regular surfaces over a field (`embeddedResolutionOfCurves`, [CJS20, Theorem 0.3], Appendix A.7.2(a) of Volume 10), by induction on the measure: blow up a bad point until there is none.
 -/
