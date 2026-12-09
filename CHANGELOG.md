@@ -14,7 +14,6 @@ This release proves Corollary 11.1.12 in full, one more claim of Lemma 12.2.1, s
 - Example 13.4.7, steps (2) to (4): the Hensel root θ of θ^2 = z^2 - x is not in K, k(θ) is trivially valued, and K^h = K_0^h (`exists_henselRoot`, `exists_sq_eq_near`, `absVal_aeval_eq_pow_natTrailingDegree`, `henselizationIn_fieldK_eq`, `Valuation/RankTwoLexHensel.lean`). The rings of Examples 13.5.5 and 13.5.6, including the ring of ord_x as a localization of the ring of v, R'_(z_1), R'/(z_1), R_p and R/p, are in `Valuation/RankTwoLexRings.lean` (#2316).
 - Proposition 6.3.7, Steps 1 and 2 for a stratum of any codimension: the chart of the blowup is R[T]/(a T_j - b_j), B/aB is a polynomial ring over R/I, and the chart is regular when a, b_0, ..., b_{n-1} are part of a regular system of parameters (`ker_stratumChartAeval`, `stratumChartQuotientEquiv`, `isRegularRing_idealChart_stratum`, `Scheme/BlowupStratumRegular.lean`). The snc conclusion, the statements on schemes and the cited part 4 are not in Lean (#2317).
 
-
 ## 0.11.72 - 2026-12-09
 
 This release proves Theorem 6.2.8(1) over any integral locally Noetherian scheme, Proposition 6.2.10(2), Proposition 3.4.2(e), and steps 1 to 3 of Example 16.5.5.
