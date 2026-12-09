@@ -4,6 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.110 - 2026-12-10
+
+This release proves Corollary 6.5.4(2) and Theorem 24.3.1 with no hypothesis, proves Theorem 6.2.8(2) so that the cited statement ReesValuationsMinimal is no longer needed, and gives Proposition 4.2.5 in the form of the book. It also completes Proposition 2.5.2(d) and the dual graph of Example 2.5.1, completes Sections 16.1 to 16.4, adds the ring part of Appendix A.6.3, and generalizes Proposition 6.4.4 to any commutative base ring.
+
+### Added
+- Corollary 6.5.4(2) and Theorem 24.3.1 with no hypothesis: a star subdivision is a normalized blowup (#2652)
+- Theorem 6.2.8 in the form of the book (#2648), and part (2): no Rees valuation can be omitted, which proves the cited statement ReesValuationsMinimal (#2661)
+- Proposition 4.2.5: the limit over all proper models of K/k as schemes (#2646)
+- Proposition 6.1.9 over an affine base: a projective birational morphism to Spec B for a Noetherian domain B is a blowup (#2650)
+- Proposition 6.2.10 for a normal Noetherian scheme that is not integral (#2647)
+- Proposition 2.5.2(c) and (d): the support of m O_W and the intersections of the components (#2649), the orders 2 and 1 along E and F_i (#2656), m O_W is the ideal of 2E + F_0 + F_1 + F_2 (#2664), and the dual graph of the boundary is the star with center E (#2667)
+- Proposition 7.5.4(3): the components of the boundary and their multiplicities (#2654)
+- Proposition 7.6.5: the blowup of a stratum of an snc pair is regular (#2653), and its boundary is invertible (#2663)
+- Proposition 6.3.7, Step 3: the snc divisor at the primes over the centre (#2660)
+- Lemma 8.1.2(1): the parameters at every point of the one open set U, so all of part (1) is one statement (#2655)
+- Appendix A.6.3, ring part: formally smooth local rings over a field are regular and regularity ascends along formally smooth flat maps (#2659), and a separable base change keeps regular local rings and extends regular systems of parameters (#2662)
+- Example 16.1.4: the dependent row for the series of Example 16.1.5 (#2657); Remark 16.2.2: the pseudo-limit claim (#2658); Figure 16.3.1: the worked example of the q-adic count (#2665). Sections 16.1 to 16.4 are now complete in Lean.
+
+### Changed
+- Proposition 6.4.4: toric rings, charts, X_Sigma, orbit ideals and orbit ideal sheaves are now over any commutative ring (#2666)
+
 ## 0.11.109 - 2026-12-10
 
 This release proves the special case of Theorem 13.4.3 that Corollary 13.4.4 uses, completes Example 16.1.5, and proves Lemma 8.1.2(1) and Proposition 8.2.2 in the form of the book. It also adds the algebra of Step 3 of Proposition 6.3.7, three local steps toward the scheme statements of Proposition 7.6.5, the invertibility of m O_W in Proposition 2.5.2, and the restriction of J''_d to open sets for Proposition 6.2.10.
