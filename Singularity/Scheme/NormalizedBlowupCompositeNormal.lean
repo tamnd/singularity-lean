@@ -15,6 +15,7 @@ The statements glue from the integral case as follows.
 1. `𝒪_X → g_* 𝒪_Z` is an isomorphism, since it is one over each `V` and this is local on `X` (`isIso_c_of_iSup_eq_top`).
 2. The ideal `J''_d = g_*((J 𝒪_Z)^d J')` commutes with restriction to `V` (`comap_ι_compositeIdeal`), so `J''_d 𝒪_Z = (J 𝒪_Z)^d J'` holds over each `g⁻¹ V` for `d` large, hence on `Z` for `d` beyond the largest of finitely many bounds (`ext_of_comap_eq`).
 3. Normalized blowups are local on the target (`isNormalizedBlowup_of_iSup_eq_top`), which gives parts 3 and 4.
+4. Part 2 is a statement about the valuations of the function field of an integral open set `V`, and the integral case applies to the restriction of `g` over `V`.
 
 ## Main results
 
@@ -22,6 +23,7 @@ The statements glue from the integral case as follows.
 * `Singularity.exists_finset_isIntegral_open`: a Noetherian scheme whose local rings are domains is covered by finitely many integral open sets.
 * `Singularity.IsNormalizedBlowup.isIso_c_of_isDomain`: the first claim of Proposition 6.2.10, `g_* 𝒪_Z = 𝒪_X`.
 * `Singularity.IsNormalizedBlowup.map_compositeIdeal_ideal_of_isDomain`: the ideal `J''_d` is the push forward `g_*((J 𝒪_Z)^d J')`.
+* `Singularity.IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul_of_isIntegral_open`: part 2 of Proposition 6.2.10, at a valuation of the function field of an integral open set.
 * `Singularity.IsNormalizedBlowup.comp_of_comap_eq_of_isDomain`: part 3 of Proposition 6.2.10.
 * `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isDomain`: parts 1 and 4 of Proposition 6.2.10 for `X` with universally finite normalizations locally.
 * `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent`: Proposition 6.2.10 for quasi-excellent `X`, given Theorem 6.2.4.
@@ -119,6 +121,38 @@ theorem IsNormalizedBlowup.map_compositeIdeal_ideal_of_isDomain [IsNoetherian X]
   have := hg.isProper
   have := hg.isIso_c_of_isDomain hN hD hX hJ
   exact map_compositeIdeal_ideal_of_isIso g J J' d U
+
+/-- **Proposition 6.2.10(2)** of Volume 10 for a scheme that need not be integral. Let `X` be a locally Noetherian scheme whose local rings are integrally closed, `g : Z ⟶ X` the normalized blowup along an ideal sheaf `J` with nowhere dense support, and `J'` an ideal sheaf on `Z`. Let `J''` be an ideal sheaf on `X` with `J'' 𝒪_{Z,z} = (J 𝒪_{Z,z})^d J'_z` at every point `z` of `Z`, as in part 1. Let `V` be an integral open set of `X`, for instance one of the integral open sets that cover `X` when its local rings are domains (`exists_isIntegral_open_of_isDomain`), and let `O` be a valuation ring of the function field of `V` that dominates a point `x` of `V`. Then there is a point `z` of `g⁻¹ V` over `x` and a local map `ψ : 𝒪_{Z,z} ⟶ O` with `J''_x O = (J_x O)^d (J'_z O)`, that is, `v(J'') = d v(J) + v(J')` for the valuation `v` of `O`. The restriction of `g` over `V` is the normalized blowup of `V` along the inverse image of `J`, the equality of part 1 restricts to it, and the integral case (`IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul`) applies there. -/
+theorem IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul_of_isIntegral_open
+    [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
+    {J : X.IdealSheafData} (hJ : IsNowhereDense (J.support : Set X)) {g : Z ⟶ X}
+    (hg : IsNormalizedBlowup g J) {J' : Z.IdealSheafData} {J'' : X.IdealSheafData} {d : ℕ}
+    (h : ∀ z, pullbackIdealAt g J'' z = pullbackIdealAt g J z ^ d * stalkIdeal J' z)
+    (V : X.Opens) [IsIntegral V] (x : V.toScheme) (O : ValuationSubring V.toScheme.functionField)
+    (hO : ∀ r, algebraMap (V.toScheme.presheaf.stalk x) V.toScheme.functionField r ∈ O)
+    (hloc : IsLocalHom ((algebraMap (V.toScheme.presheaf.stalk x)
+      V.toScheme.functionField).codRestrict O.toSubring hO)) :
+    ∃ (z : (g ⁻¹ᵁ V).toScheme) (ψ : (g ⁻¹ᵁ V).toScheme.presheaf.stalk z ⟶ CommRingCat.of O),
+      (g ∣_ V) z = x ∧ IsLocalHom ψ.hom ∧
+      (stalkIdeal J'' (V.ι x)).map (((algebraMap (V.toScheme.presheaf.stalk x)
+          V.toScheme.functionField).codRestrict O.toSubring hO).comp (V.ι.stalkMap x).hom) =
+        (stalkIdeal J (V.ι x)).map (((algebraMap (V.toScheme.presheaf.stalk x)
+            V.toScheme.functionField).codRestrict O.toSubring hO).comp (V.ι.stalkMap x).hom) ^ d *
+          (stalkIdeal J' ((g ⁻¹ᵁ V).ι z)).map (ψ.hom.comp ((g ⁻¹ᵁ V).ι.stalkMap z).hom) := by
+  have hc := comap_eq_of_pullbackIdealAt_eq h
+  have hcV : (J''.comap V.ι).comap (g ∣_ V) =
+      (J.comap V.ι).comap (g ∣_ V) ^ d * J'.comap (g ⁻¹ᵁ V).ι := by
+    rw [← Scheme.IdealSheafData.comap_comp J'', ← Scheme.IdealSheafData.comap_comp J,
+      morphismRestrict_ι, Scheme.IdealSheafData.comap_comp J'', hc, idealSheaf_comap_mul,
+      idealSheaf_comap_pow, ← Scheme.IdealSheafData.comap_comp J]
+  have hXV : ∀ v : V.toScheme, IsIntegrallyClosed (V.toScheme.presheaf.stalk v) := fun v => by
+    have := hX (V.ι v)
+    exact IsIntegrallyClosed.of_equiv (asIso (V.ι.stalkMap v)).commRingCatIsoToRingEquiv
+  obtain ⟨z, ψ, hz, hψ, he⟩ := (hg.morphismRestrict V).exists_map_stalkIdeal_eq_pow_mul hXV
+    (isNowhereDense_support_comap_ι hJ V) (pullbackIdealAt_eq_of_comap_eq hcV) x O hO hloc
+  refine ⟨z, ψ, hz, hψ, ?_⟩
+  simp only [stalkIdeal_comap, pullbackIdealAt, Ideal.map_map] at he
+  exact he
 
 /-- **Proposition 6.2.10(3)** of Volume 10 for a scheme that need not be integral. Let `X` be a Noetherian scheme whose local rings are integrally closed domains, with universally finite normalizations locally, `p : X₁ ⟶ X` the normalized blowup along `J` with nowhere dense support, and `J'` an ideal sheaf on `X₁` with nowhere dense support. Let `J''` be an ideal sheaf on `X` with `J'' 𝒪_{X₁} = (J 𝒪_{X₁})^d J'` and `V(J'') ⊆ V(J) ∪ p(V(J'))`. Then for a normalized blowup `q : X₂ ⟶ X₁` along `J'`, the composite `q ≫ p` is the normalized blowup along `J J''`. Over each integral open set this is `IsNormalizedBlowup.comp_of_comap_eq`, and normalized blowups are local on the target. -/
 theorem IsNormalizedBlowup.comp_of_comap_eq_of_isDomain {X₁ X₂ : Scheme.{u}} [IsNoetherian X]
