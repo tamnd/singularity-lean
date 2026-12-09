@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.CenterAlong
 import Singularity.Valuation.DecompositionField
+import Singularity.Surface.Blowup.IdealChart
 
 /-!
 # Centres under blowups
@@ -22,6 +23,8 @@ A centre of a valuation ring `V` on an integral scheme is `Singularity.Scheme.Is
 
 Part (b) is stated in `K`. Let `A` be a `k`-subalgebra of `K` contained in `V`, and let `g : ι → A` be a finite family. The chart `blowupChart A g i` is the subring `A[g_1/g_i, ..., g_m/g_i]` of `K`. It is contained in `V` if and only if `v(g_i) ≤ v(g_j)` for each `j`, in the additive notation of the book (`blowupChart_le_iff`). There is always such an index `i` with `g_i ≠ 0`, when some `g_j` is not zero (`exists_blowupChart_le`). Then the centre of `V` on the chart is the prime `m_V ∩ A[J/g_i]` (`Singularity.valuationCenter`), and the local ring `Singularity.centerLocalRing` at it is the localization of the chart (`mem_centerLocalRing_iff`, for any `B ⊆ V`).
 
+The blowup of `Spec A` along `J = (g_1, ..., g_m)` is `Singularity.Algebra.blowupScheme`, with the charts `Spec A[J/g_i]` of `Singularity.Algebra.blowupSchemeChartι`, where `A[J/g_i]` is the subring `Singularity.idealChart` of the localization `A_{g_i}`. For `g_i ≠ 0` the map `chartToField` from `A_{g_i}` to `K` is injective, and it maps `A[J/g_i]` onto `blowupChart A g i` (`map_idealChart_eq_blowupChart`). So the coordinate ring of the chart of the blowup scheme is the subring `A[g_1/g_i, ..., g_m/g_i]` of `K` (`idealChartEquiv`), and the chart criterion holds for it in that form (`chartToField_mem_iff`).
+
 ## Main results
 
 * `Singularity.Monomialization.functionFieldMap`: the map of function fields of a dominant morphism.
@@ -32,10 +35,14 @@ Part (b) is stated in `K`. Let `A` be a `k`-subalgebra of `K` contained in `V`, 
 * `Singularity.Monomialization.blowupChart_le_iff`: **Proposition 4.2.4(b)**, the chart criterion.
 * `Singularity.Monomialization.exists_blowupChart_le`: some chart contains the centre.
 * `Singularity.Monomialization.mem_centerLocalRing_iff`: the local ring at the centre is the localization at `m_V ∩ B`.
+* `Singularity.Monomialization.chartToField`: the map `A_{g_i} → K`.
+* `Singularity.Monomialization.map_idealChart_eq_blowupChart`: the chart `A[J/g_i]` of the blowup scheme maps onto `A[g_1/g_i, ..., g_m/g_i]`.
+* `Singularity.Monomialization.idealChartEquiv`: the ring isomorphism of the two charts.
+* `Singularity.Monomialization.chartToField_mem_iff`: **Proposition 4.2.4(b)** on the chart of the blowup scheme.
 
 ## What is not proved
 
-Part (b) is proved for the charts as subrings of `K`. The blowup of `Spec A` is `Singularity.Algebra.blowupScheme`, with the charts `Spec A[J/g_i]` of `Singularity.Algebra.blowupSchemeChartι`, where `A[J/g_i]` is the subring `Singularity.idealChart` of the localization `A_{g_i}`. We do not identify the function field of this scheme with `K`, and we do not identify `Singularity.idealChart` with the subring `blowupChart A g i` of `K`.
+Part (b) is proved for the affine charts, and the chart `Singularity.idealChart` of the blowup scheme is identified with the subring `blowupChart A g i` of `K`. We do not identify the function field of `Singularity.Algebra.blowupScheme` with `K`, and we do not state the centre of `V` as a point of that scheme in the sense of `Singularity.Scheme.IsCenter`.
 -/
 
 open CategoryTheory AlgebraicGeometry IsLocalRing Singularity.Scheme
@@ -183,6 +190,109 @@ theorem mem_centerLocalRing_iff (V : ValuationSubring K) (B : Subalgebra k K)
     exact ⟨⟨a, ha⟩, ⟨s, hs⟩, ⟨hs0, hsV⟩, rfl⟩
   · rintro ⟨a, s, ⟨hs0, hsV⟩, rfl⟩
     exact ⟨a, a.2, s, s.2, hs0, hsV, rfl⟩
+
+/-! ### The chart of the blowup scheme -/
+
+/-- The map `A_{g_i} → K` that sends `a / g_i^n` to the fraction `a / g_i^n` of `K`, for `g_i ≠ 0`. -/
+noncomputable def chartToField {A : Subalgebra k K} (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0) :
+    Localization.Away (g i) →+* K :=
+  IsLocalization.Away.lift (g i) (g := algebraMap A K) (isUnit_iff_ne_zero.2 hi)
+
+theorem chartToField_algebraMap {A : Subalgebra k K} (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0)
+    (a : A) : chartToField g hi (algebraMap A _ a) = a :=
+  IsLocalization.Away.lift_eq _ _ a
+
+theorem chartToField_invSelf {A : Subalgebra k K} (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0) :
+    chartToField g hi (IsLocalization.Away.invSelf (g i)) = (g i : K)⁻¹ := by
+  have h := congrArg (chartToField g hi) (IsLocalization.Away.mul_invSelf (S := Localization.Away (g i)) (g i))
+  rw [map_mul, chartToField_algebraMap, map_one] at h
+  exact eq_inv_of_mul_eq_one_right h
+
+theorem chartToField_injective {A : Subalgebra k K} (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0) :
+    Function.Injective (chartToField g hi) :=
+  (IsLocalization.lift_injective_iff _).2 fun x y =>
+    ⟨fun h => (chartToField_algebraMap g hi x).symm.trans
+      ((congrArg _ h).trans (chartToField_algebraMap g hi y)), fun h => by rw [Subtype.ext h]⟩
+
+/-- For `a` in the ideal `J = (g_1, ..., g_m)` of `A`, the fraction `a / g_i` is in the chart `A[g_1/g_i, ..., g_m/g_i]`. -/
+theorem div_mem_blowupChart_of_mem_span {A : Subalgebra k K} (g : ι → A) (i : ι) {a : A}
+    (ha : a ∈ Ideal.span (Set.range g)) : (a : K) / g i ∈ blowupChart A g i := by
+  induction ha using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨j, rfl⟩ := hx
+    exact div_mem_blowupChart A g i j
+  | zero => simp
+  | add x y _ _ hx hy =>
+    rw [Subalgebra.coe_add, add_div]
+    exact add_mem hx hy
+  | smul c x _ hx =>
+    rw [smul_eq_mul, Subalgebra.coe_mul, mul_div_assoc]
+    exact mul_mem (le_blowupChart A g i c.2) hx
+
+/-- **The affine charts of the blowup scheme.** Let `J = (g_1, ..., g_m)` be an ideal of `A ⊆ K`, and let `g_i ≠ 0`. The map `A_{g_i} → K` sends the chart `A[J/g_i]` of the blowup scheme (`Singularity.idealChart`) onto the subring `A[g_1/g_i, ..., g_m/g_i]` of `K`. -/
+theorem map_idealChart_eq_blowupChart {A : Subalgebra k K} (g : ι → A) {i : ι}
+    (hi : (g i : K) ≠ 0) :
+    (idealChart (Ideal.span (Set.range g)) (g i)).toSubring.map (chartToField g hi) =
+      (blowupChart A g i).toSubring := by
+  apply le_antisymm
+  · rw [Subring.map_le_iff_le_comap]
+    let T : Subalgebra A (Localization.Away (g i)) :=
+      { (blowupChart A g i).toSubring.comap (chartToField g hi) with
+        algebraMap_mem' := fun a => by
+          show chartToField g hi (algebraMap A _ a) ∈ blowupChart A g i
+          rw [chartToField_algebraMap]
+          exact le_blowupChart A g i a.2 }
+    have hT : idealChart (Ideal.span (Set.range g)) (g i) ≤ T := by
+      refine Algebra.adjoin_le ?_
+      rintro _ ⟨a, ha, rfl⟩
+      show chartToField g hi (algebraMap A _ a * IsLocalization.Away.invSelf (g i)) ∈
+        blowupChart A g i
+      rw [map_mul, chartToField_algebraMap, chartToField_invSelf, ← div_eq_mul_inv]
+      exact div_mem_blowupChart_of_mem_span g i ha
+    exact fun x hx => hT hx
+  · let U : Subalgebra k K :=
+      { (idealChart (Ideal.span (Set.range g)) (g i)).toSubring.map (chartToField g hi) with
+        algebraMap_mem' := fun r => Subring.mem_map.2
+          ⟨algebraMap A _ (algebraMap k A r), Subalgebra.algebraMap_mem _ _,
+            chartToField_algebraMap g hi _⟩ }
+    have hU : blowupChart A g i ≤ U := by
+      refine sup_le (fun a ha => Subring.mem_map.2
+        ⟨algebraMap A _ ⟨a, ha⟩, Subalgebra.algebraMap_mem _ _, chartToField_algebraMap g hi _⟩)
+        (Algebra.adjoin_le ?_)
+      rintro _ ⟨j, rfl⟩
+      refine Subring.mem_map.2 ⟨_, div_mem_idealChart (Ideal.subset_span ⟨j, rfl⟩), ?_⟩
+      rw [map_mul, chartToField_algebraMap, chartToField_invSelf, ← div_eq_mul_inv]
+    exact fun z hz => hU hz
+
+/-- The ring isomorphism from the chart `A[J/g_i]` of the blowup scheme to the subring `A[g_1/g_i, ..., g_m/g_i]` of `K`, for `g_i ≠ 0`. -/
+noncomputable def idealChartEquiv {A : Subalgebra k K} (g : ι → A) {i : ι}
+    (hi : (g i : K) ≠ 0) :
+    idealChart (Ideal.span (Set.range g)) (g i) ≃+* blowupChart A g i :=
+  (Subring.equivMapOfInjective _ _ (chartToField_injective g hi)).trans
+    (RingEquiv.subringCongr (map_idealChart_eq_blowupChart g hi))
+
+theorem coe_idealChartEquiv {A : Subalgebra k K} (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0)
+    (x : idealChart (Ideal.span (Set.range g)) (g i)) :
+    (idealChartEquiv g hi x : K) = chartToField g hi x :=
+  rfl
+
+/-- **Proposition 4.2.4(b) on the chart of the blowup scheme.** Let `A ⊆ V`, and let `g_i ≠ 0`. The chart `A[J/g_i]` of the blowup scheme maps into `V` under `A_{g_i} → K` if and only if `v(g_i) = min_j v(g_j)`. -/
+theorem chartToField_mem_iff {V : ValuationSubring K} {A : Subalgebra k K}
+    (hA : ∀ a ∈ A, a ∈ V) (g : ι → A) {i : ι} (hi : (g i : K) ≠ 0) :
+    (∀ x ∈ idealChart (Ideal.span (Set.range g)) (g i), chartToField g hi x ∈ V) ↔
+      ∀ j, V.valuation (g j : K) ≤ V.valuation (g i : K) := by
+  rw [← blowupChart_le_iff hA g hi]
+  constructor
+  · intro h z hz
+    have hz' : z ∈ (blowupChart A g i).toSubring := hz
+    rw [← map_idealChart_eq_blowupChart g hi] at hz'
+    obtain ⟨x, hx, rfl⟩ := Subring.mem_map.1 hz'
+    exact h x hx
+  · intro h x hx
+    have hx' : chartToField g hi x ∈ (blowupChart A g i).toSubring := by
+      rw [← map_idealChart_eq_blowupChart g hi]
+      exact Subring.mem_map.2 ⟨x, hx, rfl⟩
+    exact h _ hx'
 
 end Chart
 

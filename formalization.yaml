@@ -73913,7 +73913,7 @@ status:
     - name: Singularity.Monomialization.blowupChart_le_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring and g_i not zero, the chart A[J/g_i] lies in the valuation ring if and only if v(g_i) = min_j v(g_j). The identification of the blowup scheme with these charts in K is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring and g_i not zero, the chart A[J/g_i] lies in the valuation ring if and only if v(g_i) = min_j v(g_j). The chart of the blowup scheme maps onto this chart in map_idealChart_eq_blowupChart; the function field of the blowup scheme is not identified with K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_blowupChart_le
       kind: theorem
       status: proved
@@ -73930,6 +73930,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for B in the valuation ring, such as a chart A[J/g_i] that contains the centre, the local ring at the centre is the set of the fractions a/s with a and s in B and s outside m_v meet B, the localization of B at the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chartToField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for g_i not zero in A inside K, the map from the localization A_{g_i} to K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chartToField_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the map A_{g_i} to K is the inclusion on A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chartToField_invSelf
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the map A_{g_i} to K sends the inverse of g_i to the inverse of g_i in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chartToField_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the map A_{g_i} to K is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.div_mem_blowupChart_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for a in the ideal J = (g_1, ..., g_m), the fraction a/g_i lies in the chart A[g_1/g_i, ..., g_m/g_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.map_idealChart_eq_blowupChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the chart A[J/g_i] of the blowup scheme, a subring of A_{g_i}, maps onto the subring A[g_1/g_i, ..., g_m/g_i] of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.idealChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the ring isomorphism from the chart A[J/g_i] of the blowup scheme to the subring A[g_1/g_i, ..., g_m/g_i] of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.coe_idealChartEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: the isomorphism of charts is the map A_{g_i} to K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.chartToField_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook: for A in the valuation ring and g_i not zero, the chart A[J/g_i] of the blowup scheme maps into the valuation ring if and only if v(g_i) = min_j v(g_j). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.pointSubalgebra
       kind: definition
       status: proved
