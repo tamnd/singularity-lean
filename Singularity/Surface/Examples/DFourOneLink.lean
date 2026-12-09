@@ -26,7 +26,7 @@ Step 4 looks at chart 1 of `X_1 = Bl_𝔪 X`, with `y = x y_1` and `z = x z_1`. 
 
 ## What is not proved
 
-The sets are formed in the link `L(X, π)` of the scheme `X = Spec A` in `Singularity.Surface.Examples.DFourOneLinkTopology`, which proves that `U_j` is open and `C` is closed. The centres of Step 4 are not formed on the scheme `X_1`.
+The sets are formed in the link `L(X, π)` of the scheme `X = Spec A` in `Singularity.Surface.Examples.DFourOneLinkTopology`, which proves that `U_j` is open and `C` is closed. The centres `q_j` of Step 4 are formed on the scheme `X_1` in `Singularity.Surface.Examples.DFourOneLinkCentre`, which proves that the reduction of `w` on `X_1` is `q_j` exactly when `w ∈ U_j`.
 -/
 
 namespace Singularity.DFourOneIdeal
