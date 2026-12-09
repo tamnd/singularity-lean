@@ -10951,15 +10951,59 @@ status:
     - name: Singularity.LinkPoint.exists_isMonomialAt_of_isStratumPoint
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3 (1), existence of Phi_S(alpha): at the generic point of a stratum S of an snc pair whose local ring contains a field, for local equations z_i of the components through S and every alpha in Delta_S, some point of the link is the monomial point with weights alpha in the z_i. That the map Phi_S is a closed embedding is not proved yet.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3 (1), existence of Phi_S(alpha): at the generic point of a stratum S of an snc pair whose local ring contains a field, for local equations z_i of the components through S and every alpha in Delta_S, some point of the link is the monomial point with weights alpha in the z_i. That the map Phi_S is a closed embedding is LinkPoint.exists_isClosedEmbedding_stratumSimplex.'
     - name: Singularity.LinkPoint.exists_isMonomialAt_of_isStratumPoint_of_hom
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3 (1), existence of Phi_S(alpha), for X over a field k: the local rings of X are k-algebras through the structure morphism.'
+    - name: Singularity.monomialNorm_apply_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): for a regular system of parameters with a power series expansion, the monomial norm of the parameter z_i is exp(-alpha_i).'
+    - name: Singularity.continuousOn_monomialNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): for a fixed f the monomial norm of f is continuous in the weights alpha at least 0. By Dickson lemma the expansion of f has finitely many minimal exponents, so the least weight is a minimum of finitely many linear functions of alpha.'
+    - name: Singularity.continuousOn_iSup_monomialNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): the monomial norm of an ideal, the supremum over its elements, is continuous in the weights alpha at least 0, as the maximum over finitely many generators.'
+    - name: Singularity.BethPoint.idealNorm_eq_seminormIdeal_comapSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5: the norm of an ideal sheaf J at a point of the Berkovich space whose centre is a generization of x is the norm of the stalk of J at x for the seminorm read on the local ring at x.'
+    - name: Singularity.BethPoint.IsMonomialAt.idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5: the norm of an ideal sheaf J at a monomial point with weights alpha is the monomial norm of the stalk of J.'
+    - name: Singularity.BethPoint.IsMonomialAt.monomialNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5: a point that is the monomial point for two weight vectors in the same z_i gives the same monomial norms.'
+    - name: Singularity.BethPoint.IsMonomialAt.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, uniqueness of the monomial point: two points of the Berkovich space that are the monomial point with the same weights in the same z_i are equal, by Theorem 7.3.7.'
+    - name: Singularity.LinkPoint.eq_of_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3 (1), uniqueness of Phi_S(alpha): two points of the link that are the monomial point with the same weights in the same z_i are equal.'
+    - name: Singularity.IsLocalEquations.one_le_boundaryMultiplicity
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5: the multiplicity of pi along a component of the boundary of an snc pair through x is at least 1. The proof uses Krull intersection theorem.'
+    - name: Singularity.IsLocalEquations.isCompact_stratumSimplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): the simplex Delta_S is compact, since all multiplicities are at least 1.'
+    - name: Singularity.LinkPoint.exists_isClosedEmbedding_stratumSimplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3 (1), the cells: for an snc pair over a field k, the generic point of a stratum S and local equations z_i of the components through S, there is a map Phi_S from Delta_S to the link with Phi_S(alpha) the monomial point with weights alpha in the z_i, and it is a closed embedding. It is continuous, injective, and the simplex is compact while the link is Hausdorff.'
     - name: Singularity.SncLinkTheorem
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The points Phi_S(alpha) of the link exist at every stratum (LinkPoint.exists_isMonomialAt_of_isStratumPoint_of_hom in Singularity/Link/StratumPoint.lean).'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The cells Phi_S are closed embeddings (LinkPoint.exists_isClosedEmbedding_stratumSimplex in Singularity/Link/StratumCell.lean). Still missing: the partition of the skeleton by the open cells, its closedness, and the retraction.'
     - name: Singularity.SncLinkDeformationRetract
       kind: statement
       status: known
