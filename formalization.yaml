@@ -20826,6 +20826,74 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook. For the cone k[z^2 / y, y, z], R / p is k[y]_(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneMap
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the substitution X0 to z^2 / y, X1 to y, X2 to z from k[X0, X1, X2] to K, whose range is the ring k[z^2 / y, y, z] of the cone.'
+    - name: Singularity.RankTwo.range_coneMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the range of the substitution is the ring of the cone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneRel
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the equation X0 X1 - X2^2 of the cone.'
+    - name: Singularity.RankTwo.coneMap_coneRel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the substitution kills X0 X1 - X2^2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneMap_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: on polynomials in X1 and X2 the substitution is the inclusion of k[y, z] in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.exists_coneRel_dvd_sub_rename
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: modulo X0 X1 - X2^2, some X1^n P is a polynomial in X1 and X2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.killY
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: the substitution X1 to 0 in k[X0, X1, X2].'
+    - name: Singularity.RankTwo.X_one_dvd_sub_killY
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: X1 divides P minus P at X1 = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneRel_dvd_of_dvd_X_one_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: if X0 X1 - X2^2 divides X1 G, it divides G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneRel_dvd_of_dvd_X_one_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: if X0 X1 - X2^2 divides X1^n G, it divides G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.ker_coneMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the kernel of the substitution is the ideal (X0 X1 - X2^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the presentation k[x, y, z] / (x y - z^2) = k[z^2 / y, y, z] as an isomorphism of k-algebras.'
+    - name: Singularity.RankTwo.coneEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the presentation sends the class of P to its value at x = z^2 / y, y, z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.x_sq_div_y_mem_coneRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: z^2 / y lies in the ring of the cone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.coneRes
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: the substitution X0 to 0, X1 to y, X2 to 0 from k[X0, X1, X2] to k[y].'
+    - name: Singularity.RankTwo.exists_eq_coneRes_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook, a step: every P is P(0, y, 0) plus X0 A plus X2 B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.wCentre_centreRing_coneRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook: the centre of w = ord_x on the local ring R of the cone at the centre of v is the ideal (x, z), generated by z^2 / y and z. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.SquareRootExample.algebraicIndependent_ex_ez
       kind: theorem
       status: proved

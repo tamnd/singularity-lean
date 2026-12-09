@@ -604,6 +604,7 @@ import Singularity.Valuation.RankTwoLex
 import Singularity.Valuation.RankTwoLexExamples
 import Singularity.Valuation.RankTwoLexHensel
 import Singularity.Valuation.RankTwoLexRings
+import Singularity.Valuation.RankTwoLexCone
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.FundamentalInequalityOverring
 import Singularity.Valuation.InftyPlace
