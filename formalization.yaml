@@ -11824,6 +11824,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 2.5.2(c) of Volume 10, the dual graph of the boundary of an ideal sheaf: the vertices are the components of the support, and two different components are joined by an edge when they meet.'
+    - name: Singularity.boundaryDualGraph_adj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2(c) of the handbook (map node SG0V100207): two components of the boundary are adjacent in its dual graph exactly when they are different and meet. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPrimeDivisorPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207): a point eta of a scheme is the generic point of a prime divisor when its local ring has dimension one.'
+    - name: Singularity.ordAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207): the order ord_E(I) of an ideal sheaf I along the prime divisor E with generic point eta, the order of the stalk of I at eta.'
     - name: Singularity.ordAt_eq_zero_of_notMem_support
       kind: theorem
       status: proved
@@ -27107,6 +27119,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced exceptional curve E of W is isomorphic to the projective line over k and is a regular scheme. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.fLineS_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrization k[Y, R] -> k[t] of the line of F_j in the chart s is surjective, so its Spec is a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.fLineX_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrization of the line of F_j in the chart x, from the coordinate ring of the chart to k[u], is surjective, so its Spec is a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.ker_fLineX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the kernel of the parametrization of the line of F_j in the chart x is the ideal of that line. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.apply_not_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): a point of the chart x on the line X_2 = 0 does not lie on the chart s, since otherwise X_2 would be a unit in the local ring of that point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.fLine_apply_eq_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): if a point of the line of F_j in the chart s and a point b of the line of F_j in the chart x have the same image in W, then b is not the point u = 0, the separation condition for the morphism from the projective line to be a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.isPreimmersion_fLineS
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line of F_j in a chart s is a preimmersion into W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.isPreimmersion_fLineX
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line of F_j in a chart x is a preimmersion into W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.fLineS_comp_structure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line of F_j in a chart s, followed by the blowup and the structure map Spec A -> Spec k, is the structure map of Spec k[t]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.fLineX_comp_structure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line of F_j in a chart x, followed by the blowup and the structure map Spec A -> Spec k, is the structure map of Spec k[u]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_isXChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the blowup W has a chart x, an open chart on the chart of x of the blowup of m followed by the chart of X_1 of the blowup of I_Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.fLift
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the morphism from the projective line over k to W glued from the lines of F_j in the charts s and x, parametrized by t and by u = 1/t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isClosedImmersion_fLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the morphism from the projective line to W glued from the two lines of F_j is a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.range_fLift_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the image of the morphism from the projective line to W glued from the two lines of F_j lies in the closure of the generic point eta_F of F_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.range_fLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the image of the closed immersion from the projective line to W glued from the two lines of F_j is the closure of the generic point eta_F of F_j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.fReduced
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced curve F_j of W, the vanishing ideal sheaf of the closure of eta_F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.ker_fLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the kernel of the closed immersion from the projective line to W onto F_j is the ideal sheaf of the reduced curve F_j, since the projective line is reduced. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.nonempty_iso_fReduced_and_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced curve F_j of W is isomorphic to the projective line over k and is a regular scheme. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
