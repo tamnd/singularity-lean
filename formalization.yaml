@@ -66100,6 +66100,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: two ideal sheaves with the same restrictions to the members of an open cover are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.IsCompatibleFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook, ideal sheaves on the toric variety X_Sigma: a family of ideals I_sigma of k[S_sigma], one for each cone of the fan, is compatible if I_sigma k[S_tau] = I_tau whenever tau is a face of sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.idealSheaf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook, ideal sheaves on the toric variety X_Sigma: the ideal sheaf on X_Sigma glued from a family of ideals I_sigma of k[S_sigma] along the charts U_sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.quasiCompact_ι
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook: the chart U_sigma of the toric variety X_Sigma is a quasi-compact open subscheme. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.comap_pullback_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook, ideal sheaves on the toric variety X_Sigma: the ideal sheaves of a compatible family agree on the overlaps U_sigma x U_sigma'' of the charts. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.comap_ι_idealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook, ideal sheaves on the toric variety X_Sigma: the restriction of the ideal sheaf glued from a compatible family I_sigma to every chart U_sigma is the ideal sheaf of I_sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.eq_idealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Section 6.4 of the handbook, ideal sheaves on the toric variety X_Sigma: an ideal sheaf whose restriction to every chart U_sigma is the ideal sheaf of I_sigma is the glued ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.support_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4(5) of the handbook: the support of the ideal sheaf of an ideal J on Spec R is the zero locus of J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.isCompatibleFamily_orbitIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4(5) of the handbook, first sentence: the ideals I_{tau,sigma} of the cones sigma of the fan form a compatible family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.orbitIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4(5) of the handbook, first sentence: the ideal sheaf I_tau on X_Sigma glued from the ideals I_{tau,sigma}; its support is V(tau). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.comap_ι_orbitIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4(5) of the handbook, first sentence: the restriction of I_tau to the chart U_sigma is the ideal sheaf of I_{tau,sigma}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.exists_orbitCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4(5) of the handbook, last sentence: every point x of X_Sigma has a smallest cone tau_x of the fan with x in U_{tau_x}, and x lies in V(tau_x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.specIdealSheaf_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) of the handbook: the ideal sheaf of the unit ideal on Spec R is the unit ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.exists_supportIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) of the handbook, the ideal I'': for a fan Sigma'' subdividing Sigma with a support function phi there is d >= 1 such that the ideals I''_sigma of d phi glue to an ideal sheaf on X_Sigma with restriction I''_sigma to every chart U_sigma, which is the unit ideal on U_sigma when phi = 0 on sigma. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.le_of_map_stalkMap_le
       kind: theorem
       status: proved
