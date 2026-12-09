@@ -30,8 +30,8 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.exists_cutoff`: Lemma 10.3.2.
 * `PatchingSystem.exists_collar`, `PatchingSystem.exists_collarFn`: Lemma 10.3.4.
 * `PatchingSystem.glue_interior`, `PatchingSystem.glue_interior_of`, `PatchingSystem.glue_collar`: Lemma 10.3.5.
-* `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6.
-* `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2.
+* `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6, from P2 (`PatchingSystem.SliceGluingProperty`) alone.
+* `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2, from P1 and P2 alone.
 * `PatchingSystem.sphereFilling_of_pointFilling`, `Patching.sphereFillingOfPointFilling`: Proposition 10.4.3.
 * `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.

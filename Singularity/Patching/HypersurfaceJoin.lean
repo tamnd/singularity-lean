@@ -10,7 +10,7 @@ import Singularity.Patching.Four
 /-!
 # Spheres give joins
 
-This file proves Proposition 10.4.2 of Volume 10 of the handbook: P1, P2 and `Sph(i, k + 1)` imply `Hyp(i, k)`. The proof fills a sphere over a generic level `K ∩ {ψ = c}`, thickens the filling to a band `|ψ - c| ≤ d`, pulls it back to `L_{[i]}` along the graph of a PL function of `ψ` by slicing (Lemma 10.3.6), and glues the result to the two given models.
+This file proves Proposition 10.4.2 of Volume 10 of the handbook: P1 and P2 alone, with `Sph(i, k + 1)`, imply `Hyp(i, k)`. The proof fills a sphere over a generic level `K ∩ {ψ = c}`, thickens the filling to a band `|ψ - c| ≤ d`, pulls it back to `L_{[i]}` along the graph of a PL function of `ψ` by slicing (Lemma 10.3.6), and glues the result to the two given models.
 
 ## Main results
 
@@ -40,7 +40,7 @@ theorem insert_cube_cubeVars (i : ℕ) : insert (Var.cube i) (cubeVars i) = cube
 
 namespace PatchingSystem
 
-variable {G : PatchingSystem.{u, v}} {S T : Finset Var} {D : ℕ}
+variable {G : PatchingSystem.{u, v}} {S T : Finset Var}
 
 open PLFun
 
@@ -113,8 +113,8 @@ theorem mem_interior_mt_res (h : S ⊆ T) {s t : G.M S} {z : G.L T}
   mem_interior_of_proj h (preimage_mt_subset h s t) hz
 
 /-- Proposition 10.4.2: P1, P2 and `Sph(i, k + 1)` imply `Hyp(i, k)`. -/
-theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
-    (hS : G.SphereFilling i (k + 1)) : G.HypersurfaceJoin i k := by
+theorem hypersurfaceJoin_of_sphereFilling (hglue : G.GluingProperty)
+    (hslice : G.SliceGluingProperty) {i k : ℕ} (hS : G.SphereFilling i (k + 1)) : G.HypersurfaceJoin i k := by
   intro K hK hKk B ψ x y hxy lam hlam s t hs ht hst
   set Λ := G.weight lam ψ with hΛdef
   have hΛ : Λ ∈ G.Φ ∅ := weight_mem hlam ψ
@@ -156,7 +156,7 @@ theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
   have hbd_t : ∀ z ∈ G.boxBoundary (i + 1) (K ∩ {z | ψ.eval z = c}) B,
       z ∈ interior (G.Vis (G.res hh t) (fun z => Λ (G.base z))) := fun z hz =>
     ht' z (boxSet_mono (hKcs_sub') B ((mem_boxSet_succ hh).1 hz.1).1)
-  obtain ⟨g₀, hg₀s, hg₀t⟩ := glue_interior hG (K := G.boxBoundary (i + 1)
+  obtain ⟨g₀, hg₀s, hg₀t⟩ := glue_interior_of hglue (K := G.boxBoundary (i + 1)
       (K ∩ {z | ψ.eval z = c}) B) ℓ hb₁c₁ (s := G.res hh s) (t := G.res hh t)
     (fun z hz => hℓu.interior_val_subset _ (interior_vis_subset_val _ hΛi' (hbd_s z hz.1)))
     (fun z hz => hℓu.interior_val_subset _ (interior_vis_subset_val _ hΛi' (hbd_t z hz.1)))
@@ -279,7 +279,7 @@ theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
   have hm'eval : ∀ w, m'.eval w = m.eval (G.base w) := fun w => rfl
   have hm'dom : m'.IsDominated (fun z => Λ (G.base z)) := hmdom.comp (Finset.empty_subset _)
   -- Step 4: pull the cobordism back along the graph of `m`.
-  obtain ⟨q, -, hq⟩ := slice_one hG (cube_not_mem_cubeVars i) hh (insert_cube_cubeVars i) hΛi m'
+  obtain ⟨q, -, hq⟩ := slice_one hslice (cube_not_mem_cubeVars i) hh (insert_cube_cubeVars i) hΛi m'
     hm'dom Ξ s t
   have hfun : (fun z => Λ (G.base (G.proj hh z))) = fun z => Λ (G.base z) :=
     funext fun z => by rw [base_proj]
@@ -361,7 +361,7 @@ theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
   have hmemKd : ∀ w ∈ G.boxSet i (K ∩ {z | c - d ≤ ψ.eval z}) B, ψ.eval (G.base w) ≤ c + d →
       w ∈ G.boxSet i (K ∩ {z | c - d ≤ ψ.eval z ∧ ψ.eval z ≤ c + d}) B :=
     fun w hw h => ⟨⟨hw.1.1, hw.1.2, h⟩, hw.2⟩
-  obtain ⟨r₁, hr₁q, hr₁t⟩ := glue_interior hG (K := G.boxSet i (K ∩ {z | c - d ≤ ψ.eval z}) B) Ψ
+  obtain ⟨r₁, hr₁q, hr₁t⟩ := glue_interior_of hglue (K := G.boxSet i (K ∩ {z | c - d ≤ ψ.eval z}) B) Ψ
     (show c + d / 2 < c + d by linarith) (s := q) (t := t)
     (fun w hw => hΨvis q w (hQ1 w (hmemKd w hw.1 hw.2)))
     (fun w hw => hΨvis t w (ht ⟨⟨hw.1.1.1, show x ≤ ψ.eval (G.base w) by
@@ -375,7 +375,7 @@ theorem hypersurfaceJoin_of_sphereFilling (hG : G.Hypotheses D) {i k : ℕ}
     · exact mem_interior_vis_of_mt hΛi (hr₁t ⟨hw, show c + d / 2 ≤ Ψ.eval w by
         rw [hΨeval]; linarith⟩) (ht ⟨⟨hw.1.1, show x ≤ ψ.eval (G.base w) by
           linarith [show c - d ≤ ψ.eval (G.base w) from hw.1.2]⟩, hw.2⟩)
-  obtain ⟨r, hrs, hrr₁⟩ := glue_interior hG (K := G.boxSet i (K ∩ {z | x ≤ ψ.eval z}) B) Ψ
+  obtain ⟨r, hrs, hrr₁⟩ := glue_interior_of hglue (K := G.boxSet i (K ∩ {z | x ≤ ψ.eval z}) B) Ψ
     (show c - d < c - d / 2 by linarith) (s := s) (t := r₁)
     (fun w hw => hΨvis s w (hs ⟨⟨hw.1.1.1, show ψ.eval (G.base w) ≤ y by
       linarith [show ψ.eval (G.base w) ≤ c - d / 2 from hw.2]⟩, hw.1.2⟩))
@@ -425,9 +425,9 @@ end PatchingSystem
 
 open PatchingSystem
 
-/-- Proposition 10.4.2 holds: `Sph(i, k + 1)` implies `Hyp(i, k)`. -/
+/-- Proposition 10.4.2 holds: for a patching system with P1 and P2, `Sph(i, k + 1)` implies `Hyp(i, k)`. -/
 theorem hypersurfaceJoinOfSphereFilling : HypersurfaceJoinOfSphereFilling.{u, v} :=
-  fun _ _ hG _ _ hS => hypersurfaceJoin_of_sphereFilling hG hS
+  fun _ hglue hslice _ _ hS => hypersurfaceJoin_of_sphereFilling hglue hslice hS
 
 end Patching
 

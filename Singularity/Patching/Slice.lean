@@ -13,6 +13,8 @@ This file proves Lemma 10.3.6 of Volume 10 of the handbook, the slicing lemma. A
 
 * `PatchingSystem.sliceSet`: the slice over a point `w ∈ L_S`, the points of `L_T` over `w` where the coordinates `ℓ_u`, `u ∈ V`, take prescribed values.
 
+* `PatchingSystem.SliceGluingProperty`: the slice gluing hypothesis P2 on its own.
+
 ## Main results
 
 * `PatchingSystem.isOpen_sliceSet_subset`: Lemma 10.3.6(a), the points whose slices lie in an open set form an open set.
@@ -31,9 +33,26 @@ namespace Patching
 
 namespace PatchingSystem
 
-variable {G : PatchingSystem.{u, v}} {S T : Finset Var} {D : ℕ}
+variable {G : PatchingSystem.{u, v}} {S T : Finset Var}
 
 open PLFun
+
+variable (G) in
+/-- The slice gluing hypothesis P2 on its own: a model on `L_{S ⊔ {v}}` gives a model on `L_S` along the slices `ℓ_v = α - β`. It is the field `sliceGluing` of `Hypotheses`. -/
+def SliceGluingProperty : Prop :=
+  ∀ {S : Finset Var} (v : Var), v ∉ S → ∀ (α β f : G.L S → ℝ), α ∈ G.Φ S →
+    β ∈ G.Φ S → f ∈ G.Φ S → ∀ (Ξ : G.M (insert v S)) (s₁ s₂ : G.M S),
+    ∃ r : G.M S, ∀ w : G.L S, -v.bound < α w - β w → α w - β w < 0 →
+      {u | G.proj (Finset.subset_insert v S) u = w ∧
+          G.coord (insert v S) v u = α w - β w} ⊆
+        G.Vis Ξ (fun u => α (G.proj (Finset.subset_insert v S) u)) ∩
+          G.Vis Ξ (fun u => β (G.proj (Finset.subset_insert v S) u)) ∩
+          G.Vis Ξ (fun u => f (G.proj (Finset.subset_insert v S) u)) →
+      w ∈ G.Vis r f ∧ ∀ s ∈ ({s₁, s₂} : Set (G.M S)), w ∈ G.Vis s α → w ∈ G.Vis s β →
+        {u | G.proj (Finset.subset_insert v S) u = w ∧
+            G.coord (insert v S) v u = α w - β w} ⊆
+          G.Mt Ξ (G.res (Finset.subset_insert v S) s) →
+        w ∈ G.Mt r s
 
 /-- The slice over `w ∈ L_S`: the points `z ∈ L_T` over `w` with `ℓ_y(z) = g y w` for `y ∈ V`. -/
 def sliceSet (h : S ⊆ T) (V : Finset Var) (g : Var → G.L S → ℝ) (w : G.L S) : Set (G.L T) :=
@@ -95,7 +114,7 @@ theorem isOpen_bounds (V : Finset Var) (m : Var → G.PLFun S) :
       (isOpen_lt (m u).continuous_eval continuous_const)
 
 /-- Lemma 10.3.6 for one variable `v`, `T = S ∪ {v}`, with two models `s₁`, `s₂`. Slicing `Ξ` along `ℓ_v = m`, with `m` dominated by `λ`, gives `r` that sees `λ` at each `w` with `-N_v < m(w) < 0` whose slice `Ξ` sees `λ` on, and matches each `s_j` that sees `m` at `w` if `Ξ` matches `s_j` on the slice. The second part is the same statement for interiors. -/
-theorem slice_one (hG : G.Hypotheses D) {v : Var} (hv : v ∉ S) (h : S ⊆ T) (hT : insert v S = T)
+theorem slice_one (hslice : G.SliceGluingProperty) {v : Var} (hv : v ∉ S) (h : S ⊆ T) (hT : insert v S = T)
     {lam : G.L S → ℝ} (hlam : lam ∈ G.Φ S) (m : G.PLFun S) (hm : m.IsDominated lam)
     (Ξ : G.M T) (s₁ s₂ : G.M S) :
     ∃ r : G.M S,
@@ -114,7 +133,7 @@ theorem slice_one (hG : G.Hypotheses D) {v : Var} (hv : v ∉ S) (h : S ⊆ T) (
       w ∈ G.Vis r lam ∧ ∀ s ∈ ({s₁, s₂} : Set (G.M S)), w ∈ G.VisPL s m →
         G.sliceSet h {v} (fun _ => m.eval) w ⊆ G.Mt Ξ (G.res h s) → w ∈ G.Mt r s := by
     subst hT
-    obtain ⟨r, hr⟩ := hG.sliceGluing v hv m.pos m.neg lam m.pos_mem m.neg_mem hlam Ξ s₁ s₂
+    obtain ⟨r, hr⟩ := hslice v hv m.pos m.neg lam m.pos_mem m.neg_mem hlam Ξ s₁ s₂
     refine ⟨r, fun w hw₁ hw₂ hΓ => ?_⟩
     have hsub : ∀ z, G.proj (Finset.subset_insert v S) z = w →
         G.coord (insert v S) v z = m.pos w - m.neg w →
@@ -146,7 +165,7 @@ theorem slice_one (hG : G.Hypotheses D) {v : Var} (hv : v ∉ S) (h : S ⊆ T) (
     hsm⟩, hsl⟩
 
 /-- The plain part of Lemma 10.3.6, by induction on the number `n` of variables in `T \ S`. -/
-theorem slice_aux (hG : G.Hypotheses D) {lam : G.L S → ℝ} (hlam : lam ∈ G.Φ S)
+theorem slice_aux (hslice : G.SliceGluingProperty) {lam : G.L S → ℝ} (hlam : lam ∈ G.Φ S)
     (m : Var → G.PLFun S) (s : G.M S) :
     ∀ (n : ℕ) (T : Finset Var) (h : S ⊆ T), (T \ S).card = n →
       (∀ u ∈ T \ S, (m u).IsDominated lam) → ∀ Z₀ : G.M T,
@@ -187,7 +206,7 @@ theorem slice_aux (hG : G.Hypotheses D) {lam : G.L S → ℝ} (hlam : lam ∈ G.
     have hsub' : T.erase v \ S ⊆ T \ S := by
       rw [hsd]
       exact Finset.erase_subset v _
-    obtain ⟨Z₁, hZ₁, -⟩ := slice_one hG (Finset.notMem_erase v T) h₁ (Finset.insert_erase hv'.1)
+    obtain ⟨Z₁, hZ₁, -⟩ := slice_one hslice (Finset.notMem_erase v T) h₁ (Finset.insert_erase hv'.1)
       (G.comp_mem h' hlam) (PLFun.comp h' (m v)) ((hm v hv).comp h') Z₀ (G.res h' s)
       (G.res h' s)
     obtain ⟨Z, hZ⟩ := ih (T.erase v) h' hn' (fun u hu => hm u (hsub' hu)) Z₁
@@ -238,7 +257,7 @@ theorem slice_aux (hG : G.Hypotheses D) {lam : G.L S → ℝ} (hlam : lam ∈ G.
       (by rw [hx'.1]; exact G.vis_subset_val s hlam hs))
 
 /-- Lemma 10.3.6, slicing. Let `S ⊆ T`, `λ ∈ Φ_S`, `m_u` PL functions on `L_S` dominated by `λ` for `u ∈ T \ S`, `Z₀ ∈ M_T` and `s ∈ M_S`. There is `Z ∈ M_S` such that, at each `w` with `-N_u < m_u(w) < 0` for all `u ∈ T \ S`: if `Z₀` sees `λ` on the slice `Γ_w` over `w` where `ℓ_u = m_u(w)`, then `Z` sees `λ` at `w`; if moreover `s` sees `λ` at `w` and `Z₀` matches `s` on `Γ_w`, then `Z` matches `s` at `w`. The second part is the same statement for interiors. -/
-theorem slice (hG : G.Hypotheses D) (h : S ⊆ T) {lam : G.L S → ℝ} (hlam : lam ∈ G.Φ S)
+theorem slice (hslice : G.SliceGluingProperty) (h : S ⊆ T) {lam : G.L S → ℝ} (hlam : lam ∈ G.Φ S)
     (m : Var → G.PLFun S) (hm : ∀ u ∈ T \ S, (m u).IsDominated lam) (Z₀ : G.M T) (s : G.M S) :
     ∃ Z : G.M S,
       (∀ w, (∀ u ∈ T \ S, -u.bound < (m u).eval w ∧ (m u).eval w < 0) →
@@ -252,7 +271,7 @@ theorem slice (hG : G.Hypotheses D) (h : S ⊆ T) {lam : G.L S → ℝ} (hlam : 
         w ∈ interior (G.Vis Z lam) ∧ (w ∈ interior (G.Vis s lam) →
           G.sliceSet h (T \ S) (fun u => (m u).eval) w ⊆ interior (G.Mt Z₀ (G.res h s)) →
           w ∈ interior (G.Mt Z s))) := by
-  obtain ⟨Z, hZ⟩ := slice_aux hG hlam m s _ T h rfl hm Z₀
+  obtain ⟨Z, hZ⟩ := slice_aux hslice hlam m s _ T h rfl hm Z₀
   refine ⟨Z, hZ, fun w hb hΓ => ?_⟩
   have hV : T \ S ⊆ T := Finset.sdiff_subset
   have hg : ∀ y ∈ T \ S, Continuous ((fun u => (m u).eval) y) :=
@@ -268,7 +287,7 @@ theorem slice (hG : G.Hypotheses D) (h : S ⊆ T) {lam : G.L S → ℝ} (hlam : 
     ⟨⟨⟨hb, hΓ⟩, hs⟩, hΓs⟩
 
 /-- Lemma 10.3.6(b), the interior form of slicing. Let `K ⊆ L_S` be a set where `-N_u < m_u < 0` for `u ∈ T \ S` and whose slices lie in the interior of `Vis_{Z₀}(λ)`, and let `C ⊆ K` be a set inside the interior of `Vis_s(λ)` whose slices lie in the interior of `Mt(Z₀, s|_T)`. Then some `Z ∈ M_S` sees `λ` on a neighbourhood of `K` and matches `s` on a neighbourhood of `C`. -/
-theorem slice_interior (hG : G.Hypotheses D) (h : S ⊆ T) {lam : G.L S → ℝ}
+theorem slice_interior (hslice : G.SliceGluingProperty) (h : S ⊆ T) {lam : G.L S → ℝ}
     (hlam : lam ∈ G.Φ S) (m : Var → G.PLFun S) (hm : ∀ u ∈ T \ S, (m u).IsDominated lam)
     (Z₀ : G.M T) (s : G.M S) {K C : Set (G.L S)} (hCK : C ⊆ K)
     (hK : ∀ w ∈ K, ∀ u ∈ T \ S, -u.bound < (m u).eval w ∧ (m u).eval w < 0)
@@ -278,7 +297,7 @@ theorem slice_interior (hG : G.Hypotheses D) (h : S ⊆ T) {lam : G.L S → ℝ}
     (hCΓ : ∀ w ∈ C, G.sliceSet h (T \ S) (fun u => (m u).eval) w ⊆
       interior (G.Mt Z₀ (G.res h s))) :
     ∃ Z : G.M S, K ⊆ interior (G.Vis Z lam) ∧ C ⊆ interior (G.Mt Z s) := by
-  obtain ⟨Z, -, hZ⟩ := slice hG h hlam m hm Z₀ s
+  obtain ⟨Z, -, hZ⟩ := slice hslice h hlam m hm Z₀ s
   exact ⟨Z, fun w hw => (hZ w (hK w hw) (hKΓ w hw)).1,
     fun w hw => (hZ w (hK w (hCK hw)) (hKΓ w (hCK hw))).2 (hC hw) (hCΓ w hw)⟩
 

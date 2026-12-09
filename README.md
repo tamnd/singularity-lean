@@ -1656,8 +1656,8 @@ The map of the project, the milestones and the site are in [tamnd/singularity](h
 | `Singularity/Patching/Cutoff.lean` | Lemma 10.3.2, the cutoff function `exists_cutoff` |
 | `Singularity/Patching/Collar.lean` | Lemma 10.3.4, the collar of a box `exists_collar` and `exists_collarFn`, and the box sets and their boundaries |
 | `Singularity/Patching/Glue.lean` | Lemma 10.3.5, gluing two models along an overlap (`glue_interior`, `glue_collar`), and (a) from P1 alone (`glue_interior_of`) |
-| `Singularity/Patching/Slice.lean` | Lemma 10.3.6, slicing: a model on a larger set of variables gives one on a smaller set along the graphs of PL functions (`slice_one`, `slice`, `slice_interior`) |
-| `Singularity/Patching/HypersurfaceJoin.lean` | Proposition 10.4.2, spheres give joins: `Sph(i, k + 1)` implies `Hyp(i, k)` (`hypersurfaceJoin_of_sphereFilling`, `hypersurfaceJoinOfSphereFilling`) |
+| `Singularity/Patching/Slice.lean` | Lemma 10.3.6, slicing: a model on a larger set of variables gives one on a smaller set along the graphs of PL functions, from P2 alone (`SliceGluingProperty`, `slice_one`, `slice`, `slice_interior`) |
+| `Singularity/Patching/HypersurfaceJoin.lean` | Proposition 10.4.2, spheres give joins: under P1 and P2 alone, `Sph(i, k + 1)` implies `Hyp(i, k)` (`hypersurfaceJoin_of_sphereFilling`, `hypersurfaceJoinOfSphereFilling`) |
 | `Singularity/Patching/PointFilling.lean` | Proposition 10.4.4, filling near a level fibre: `Pt(i, k)` holds whenever `i + 1 ≤ k` (`pointFilling`, `pointFillingHolds`) |
 | `Singularity/Patching/SphereFilling.lean` | Proposition 10.4.3, point fillings and joins give spheres: `Pt(i, k)` and `Hyp(i + 1, k)` imply `Sph(i, k)` (`sphereFilling_of_pointFilling`, `sphereFillingOfPointFilling`) |
 | `Singularity/Patching/Four.lean` | Definition 10.4.1, the statements `SphereFilling`, `HypersurfaceJoin`, `PointFilling` and `GlobalModels`, the vacuous case of `SphereFilling`, and the statements of Propositions 10.4.2, 10.4.3 and 10.4.4 as named hypotheses |
