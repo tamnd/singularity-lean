@@ -67864,6 +67864,38 @@ status:
       kind: statement
       status: open
       note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 4, of the handbook (Volume 9, Example 14.27.3, part 5): eta is not in the henselization E_0^h, E_0^h(eta)/E_0^h is purely inseparable, immediate and of degree p, nu(eta - c) < 0 for every c in E_0^h, and sup nu(eta - E_0^h) = 0. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.LaurentExample.powerSeries_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 of the handbook, a step of the proof: a power series g over F_p is the sum over i < p of X^i g_i^p, where g_i collects the terms of g with exponent i modulo p.'
+    - name: Singularity.Monomialization.LaurentExample.isFFiniteField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 of the handbook: the field F_p((t)) is F-finite, since the series t^j with 0 <= j < 2p span it over its subfield of p-th powers.'
+    - name: Singularity.Monomialization.LaurentExample.pow_dvd_order_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 and Exercise 17.8.15 of the handbook, a step of the proof: the order of a nonzero element of a perfect subfield of F_p((t)) is divisible by p^m for every m.'
+    - name: Singularity.Monomialization.LaurentExample.eq_C_coeff_zero_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 and Exercise 17.8.15 of the handbook: every element of a perfect subfield of F_p((t)) is a constant, so the subfield lies in F_p.'
+    - name: Singularity.Monomialization.LaurentExample.uncountable
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 and Exercise 17.8.15 of the handbook, a step of the proof: the field F_p((t)) is uncountable.'
+    - name: Singularity.Monomialization.LaurentExample.not_isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 and Exercise 17.8.15 of the handbook: the field F_p((t)) is not finitely generated over any perfect subfield, since a perfect subfield is countable, a field finitely generated over a countable field is countable, and F_p((t)) is not.'
+    - name: Singularity.Monomialization.LaurentExample.isFFiniteField_and_not_isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 of the handbook: F_p((t)) satisfies the hypotheses of Question 25.2.4 (QuestionMonomializationFFinite), so the question is not vacuous.'
+    - name: Singularity.Monomialization.LaurentExample.monomializationRatRank_of_question
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 of the handbook: Question 25.2.4 gives Statement M_n(F_p((t))) in the form of the book (RankOneMonomializationRatRankOver).'
     - name: Singularity.Monomialization.IsE3Datum
       kind: definition
       status: proved
