@@ -9555,7 +9555,7 @@ status:
     - name: Singularity.KatoLogRegularLocusOpen
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 2, and item A.3.1(b) of Appendix A, in characteristic p: for a scheme of finite type over an F-finite field and an ideal sheaf on it, the log regular locus is open. This is cited, and the book finds no numbered source for it. The package does not prove it. For normal schemes it also follows from the named hypothesis KatoChartNear (isOpen_logRegularLocus). This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 2, and item A.3.1(b) of Appendix A, in characteristic p: for a scheme of finite type over an F-finite field and an ideal sheaf on it, the log regular locus is open. This is cited, and the book finds no numbered source for it. The package does not prove it. For normal schemes it also follows from the named hypothesis KatoChartNear (isOpen_logRegularLocus), and for all schemes of finite type over k it follows from KatoChartNear p (katoLogRegularLocusOpen_of_katoChartNear). This is a definition of a proposition.'
     - name: Singularity.mem_span_C_mul_X_sub_C_of_C_mul_mem
       kind: theorem
       status: proved
@@ -87969,3 +87969,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: a regular integral support function on a complex of toric monoids gives compatible exponents with regular normal fans: the generators q^t of the complete monoid ideals {m in M_t : m >= min_i l^t_i on sigma_t}.'
+    - name: Singularity.logRegularLocus_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: the log regular locus of the zero ideal sheaf is empty, since a log chart forces a nonzero ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegularAt_comap_ι_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: a point of an open set U is log regular for the pullback of an ideal sheaf to U if and only if it is log regular for the ideal sheaf; charts move along the isomorphism of local rings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_notMem_isDomain_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: if A is Noetherian and A_p is a domain, then A_t is a domain for some t outside p; t kills the finitely generated kernel of A -> A_p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_notMem_forall_isDomain_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: the normal domain locus of a Noetherian ring with universally finite normalizations is open: if A_p is an integrally closed domain, some t outside p makes A_q an integrally closed domain for every prime q not containing t, by the conductor criterion on a domain A_t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isDomain_isIntegrallyClosed_stalk_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: the local ring of a scheme at a point of an affine open set V is an integrally closed domain if and only if the localization of the ring of sections of V at the prime of the point is one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isAffineOpen_forall_isDomain_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: on a scheme locally of finite type over a field, a point whose local ring is an integrally closed domain has an affine open neighbourhood on which every local ring is an integrally closed domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.katoLogRegularLocusOpen_of_katoChartNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(2) of the handbook (node SG0V10060Q), item A.3.1(b) of Appendix A, for schemes of finite type over a field of characteristic p: Appendix A.3.2 for the schemes of finite type over k with normal local rings (the named hypothesis KatoChartNear p) gives the openness of the log regular locus for every scheme of finite type over an F-finite field of characteristic p and every ideal sheaf (KatoLogRegularLocusOpen p). A log regular point has a normal domain local ring, so an affine neighbourhood with normal local rings, and KatoChartNear applies there to the nonzero pullback of the ideal sheaf. The axioms are propext, Classical.choice and Quot.sound.'
