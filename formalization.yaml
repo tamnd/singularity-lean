@@ -4363,6 +4363,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: a solution of the tuple of Example 21.2.3 at the corank one point with cap(alpha) > |x| and c distinct from |x| has c > |x| = r(alpha).'
+    - name: Singularity.Charts.CorankOneSolution.absVal_x_lt_min
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1 (item 1): if cap(alpha) > |x| and gamma > 1, then c_max = min(cap(alpha), gamma |x|) > |x|.'
+    - name: Singularity.Charts.CorankOneSolution.ne_absVal_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: a radius c with -log c irrational is not |x| = e^(-1).'
+    - name: Singularity.Charts.CorankOneSolution.coe_ne_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: for the tuple of Example 21.2.3 at the corank one point, a radius c with -log c irrational is not the radius r(alpha) = |x|.'
+    - name: Singularity.Charts.CorankOneSolution.exists_isGaussTuple_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: for a large kappa, a Gauss element u of radius c > 0 over K(a), K = k(x, y), exists by Proposition 20.2.4(b), and its order is -log c.'
+    - name: Singularity.Charts.CorankOneSolution.exists_isGaussTuple_irrational
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: for a large kappa and 0 < c < 1 with -log c irrational, a Gauss element u of radius c over K(a) exists with 0 < ord(u) and ord(u) irrational.'
+    - name: Singularity.Charts.CorankOneSolution.ratRank_residueTrdeg_corank_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1, by Lemma 20.2.9(a): for K = k(x, y) with y of rational exponents and coefficients in k, transcendental over k[x], and a Gauss element u over K(a) of irrational order, rr(K(u)) = 2, s(K(u)) = 0 and cork(K(u)) = 1.'
+    - name: Singularity.Charts.CorankOneSolution.ratRank_residueTrdeg_corank_adjoinOne_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: at the corank one point of Example 18.3.9, a Gauss element u over K(a) of irrational order gives rr(K(u)) = 2, s(K(u)) = 0 and cork(K(u)) = 1.'
     - name: Singularity.Charts.CorankOnePoint.ratRank_adjoin_eq_one
       kind: theorem
       status: proved
