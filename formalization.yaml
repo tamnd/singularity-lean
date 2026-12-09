@@ -25534,6 +25534,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the order of m O_W along each component F_i is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_of_specializes_of_isPrimeDivisorPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): two generic points of prime divisors of a scheme related by specialization are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.divisorD
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): the divisor 2 E + F_0 + F_1 + F_2 of the blowup W of Spec A along m J, as a finitely supported function on the points of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.divisorD_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): the value of the divisor 2 E + F_0 + F_1 + F_2 at a point of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.divisorD_etaE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): the divisor 2 E + F_0 + F_1 + F_2 has coefficient 2 at the generic point of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.divisorD_etaF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): the divisor 2 E + F_0 + F_1 + F_2 has coefficient 1 at the generic point of each F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.divisorD_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): the divisor 2 E + F_0 + F_1 + F_2 is zero at a point other than the generic points of E and F_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isIdealOfDivisor_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(d) of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the ideal sheaf m O_W is the invertible ideal of the divisor 2 E + F_0 + F_1 + F_2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
