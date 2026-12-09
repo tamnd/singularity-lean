@@ -34,6 +34,8 @@ The proof has five steps.
 * `resolutionInDim_one`: `ResolutionInDim p 1` for each `p`. The reduction to integral varieties is `Singularity.Reduction.reductionToIntegral`, so this theorem takes no hypothesis.
 * `exists_resolution_of_dim_le_one`: a reduced Noetherian scheme of finite type over a field, of
   dimension at most 1, has a resolution. It need not be separated, so it need not be a variety.
+* `isResolution_normalizationHom_of_isFinite`: the normalization of a locally Noetherian integral scheme of dimension at most 1 is a resolution if it is finite. This is Theorem 1.1.6 of Volume 10 for an integral scheme with a finite normalization. The field `k` enters only through the finiteness of the normalization (`isFinite_normalizationHom`) and through local Noetherianity.
+* `exists_resolution_of_hasFiniteNormalization`: a reduced Noetherian scheme of dimension at most 1 whose normalization is finite (`HasFiniteNormalization`) has a resolution. The excellent case is in `Singularity/Curves/Excellent.lean`.
 -/
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -143,9 +145,10 @@ lemma finite_integralClosure_sections [LocallyOfFiniteType f] (U : X.Opens) (hU 
   have := isFractionRing_genericHom X U hU
   exact Singularity.Algebra.finite_integralClosure_of_isFractionRing k Γ(X, U) _
 
-/-- The normalization of an integral variety is a finite morphism. -/
-lemma isFinite_normalizationHom [LocallyOfFiniteType f] : IsFinite (normalizationHom X) := by
-  refine ⟨fun U hU => ?_⟩
+/-- Let `U` be an affine open of `X`. If `U` is nonempty, assume that the integral closure of `Γ(X, U)` in its field of fractions is a finite `Γ(X, U)`-module. Then the map of sections of the normalization over `U` is finite. -/
+lemma finite_app_normalizationHom (U : X.Opens) (hU : IsAffineOpen U)
+    (h : Nonempty U → Module.Finite Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U)))) :
+    ((normalizationHom X).app U).hom.Finite := by
   rcases isEmpty_or_nonempty U with hU0 | hU0
   · have hU' : U = ⊥ := by
       ext x
@@ -157,10 +160,56 @@ lemma isFinite_normalizationHom [LocallyOfFiniteType f] : IsFinite (normalizatio
     exact RingHom.Finite.of_surjective _ fun y => ⟨0, Subsingleton.elim _ _⟩
   · rw [Scheme.Hom.fromNormalization_app _ hU]
     let := ((genericHom X).app U).hom.toAlgebra
-    have := finite_integralClosure_sections X f U hU
+    have := isFractionRing_genericHom X U hU
+    have := h hU0
+    let e : FractionRing Γ(X, U) ≃ₐ[Γ(X, U)] Γ(Spec X.functionField, genericHom X ⁻¹ᵁ U) :=
+      IsLocalization.algEquiv (nonZeroDivisors _) _ _
+    have : Module.Finite Γ(X, U)
+        (integralClosure Γ(X, U) Γ(Spec X.functionField, genericHom X ⁻¹ᵁ U)) :=
+      Module.Finite.equiv e.mapIntegralClosure.toLinearEquiv
     have h' : ((genericHom X).normalizationObjIso hU).inv.hom.Finite :=
       RingHom.Finite.of_surjective _ (ConcreteCategory.bijective_of_isIso _).2
     exact RingHom.Finite.comp h' (RingHom.finite_algebraMap.mpr this)
+
+/-- If the normalization of `X` is finite, then the integral closure of `Γ(X, U)` in its field of fractions is a finite `Γ(X, U)`-module for each nonempty affine open `U`. -/
+lemma finite_integralClosure_of_isFinite (hν : IsFinite (normalizationHom X)) (U : X.Opens)
+    (hU : IsAffineOpen U) [Nonempty U] :
+    Module.Finite Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U))) := by
+  have h := (normalizationHom X).finite_app U hU
+  rw [Scheme.Hom.fromNormalization_app _ hU] at h
+  have h2 := RingHom.Finite.comp (RingHom.Finite.of_surjective _
+    (ConcreteCategory.bijective_of_isIso ((genericHom X).normalizationObjIso hU).hom).2) h
+  rw [← CommRingCat.hom_comp, Category.assoc, Iso.inv_hom_id, Category.comp_id] at h2
+  let := ((genericHom X).app U).hom.toAlgebra
+  have := isFractionRing_genericHom X U hU
+  have := RingHom.finite_algebraMap.mp h2
+  let e : FractionRing Γ(X, U) ≃ₐ[Γ(X, U)] Γ(Spec X.functionField, genericHom X ⁻¹ᵁ U) :=
+    IsLocalization.algEquiv (nonZeroDivisors _) _ _
+  exact Module.Finite.equiv e.symm.mapIntegralClosure.toLinearEquiv
+
+set_option backward.isDefEq.respectTransparency.types false in
+/-- Let `X` be covered by affine opens `U i` such that, for each nonempty `U i`, the integral closure of `Γ(X, U i)` in its field of fractions is a finite `Γ(X, U i)`-module. Then the normalization of `X` is finite. -/
+lemma isFinite_normalizationHom_of_iSup_eq_top {ι : Type*} (U : ι → X.affineOpens)
+    (hU : ⨆ i, (U i : X.Opens) = ⊤)
+    (h : ∀ i, Nonempty (U i : X.Opens) →
+      Module.Finite Γ(X, U i) (integralClosure Γ(X, U i) (FractionRing Γ(X, U i)))) :
+    IsFinite (normalizationHom X) := by
+  refine HasAffineProperty.of_iSup_eq_top (P := @IsFinite)
+    (Q := fun X _ f _ ↦ IsAffine X ∧ RingHom.Finite (f.appTop).hom) U hU fun i => ?_
+  refine ⟨(U i).2.preimage (normalizationHom X), ?_⟩
+  have key : ∀ V, V = (U i : X.Opens) → ((normalizationHom X).app V).hom.Finite := by
+    rintro _ rfl
+    exact finite_app_normalizationHom X _ (U i).2 (h i)
+  rw [morphismRestrict_appTop]
+  exact (RingHom.finite_respectsIso.cancel_right_isIso _ _).mpr
+    (key _ (Scheme.Opens.ι_image_top _))
+
+/-- The normalization of an integral variety is a finite morphism. -/
+lemma isFinite_normalizationHom [LocallyOfFiniteType f] : IsFinite (normalizationHom X) := by
+  refine ⟨fun U hU => finite_app_normalizationHom X U hU fun _ => ?_⟩
+  let := sectionAlgebra X f U
+  have := finiteType_sectionAlgebra X f U hU
+  exact Singularity.Algebra.finite_integralClosure_of_isFractionRing k Γ(X, U) _
 
 /-- Over an affine open `V` such that `Γ(X, V)` is integrally closed, the normalization is an isomorphism. -/
 lemma isIso_normalizationHom_restrict (V : X.Opens) (hV : IsAffineOpen V) [Nonempty V]
@@ -195,10 +244,10 @@ lemma isIntegrallyClosed_of_isRegularLocalRing {R : Type u} [CommRing R] [IsRegu
 
 section RegularLocus
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k))
+variable {X : Scheme.{u}} [IsIntegral X]
 
-/-- A regular point of an integral curve has an affine neighbourhood with an integrally closed ring of sections. -/
-lemma exists_isIntegrallyClosed_of_mem_regularLocus [LocallyOfFiniteType f]
+/-- A regular point of an integral scheme of dimension at most 1 with a finite normalization has an affine neighbourhood with an integrally closed ring of sections. -/
+lemma exists_isIntegrallyClosed_of_mem_regularLocus (hν : IsFinite (normalizationHom X))
     (hX : topologicalKrullDim X ≤ 1) {x : X} (hx : x ∈ regularLocus X) :
     ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ IsIntegrallyClosed Γ(X, V) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
@@ -207,10 +256,12 @@ lemma exists_isIntegrallyClosed_of_mem_regularLocus [LocallyOfFiniteType f]
   have : IsRegularLocalRing (X.presheaf.stalk x) := hx
   have : IsIntegrallyClosed (X.presheaf.stalk (⟨x, hxU⟩ : U)) :=
     isIntegrallyClosed_of_isRegularLocalRing ((ringKrullDim_stalk_le_topologicalKrullDim x).trans hX)
-  let := sectionAlgebra X f U
-  have := finiteType_sectionAlgebra X f U hU
   have := functionField_isFractionRing_of_isAffineOpen X U hU
-  have := Singularity.Algebra.finite_integralClosure_of_isFractionRing k Γ(X, U) X.functionField
+  have := finite_integralClosure_of_isFinite X hν U hU
+  let e : FractionRing Γ(X, U) ≃ₐ[Γ(X, U)] X.functionField :=
+    IsLocalization.algEquiv (nonZeroDivisors _) _ _
+  have : Module.Finite Γ(X, U) (integralClosure Γ(X, U) X.functionField) :=
+    Module.Finite.equiv e.mapIntegralClosure.toLinearEquiv
   let := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
   have := hU.isLocalization_stalk ⟨x, hxU⟩
   have := functionField_isScalarTower X U ⟨x, hxU⟩
@@ -233,12 +284,11 @@ lemma exists_isIntegrallyClosed_of_mem_regularLocus [LocallyOfFiniteType f]
   exact ⟨_, hU.basicOpen s, hxV,
     Singularity.Algebra.isIntegrallyClosed_of_isLocalization_away s hsK _⟩
 
-/-- A point with an affine neighbourhood whose ring of sections is integrally closed is a regular point. -/
-lemma mem_regularLocus_of_isIntegrallyClosed [LocallyOfFiniteType f]
+/-- In a locally Noetherian integral scheme of dimension at most 1, a point with an affine neighbourhood whose ring of sections is integrally closed is a regular point. -/
+lemma mem_regularLocus_of_isIntegrallyClosed [IsLocallyNoetherian X]
     (hX : topologicalKrullDim X ≤ 1) {V : X.Opens} (hV : IsAffineOpen V)
     [IsIntegrallyClosed Γ(X, V)] {x : X} (hxV : x ∈ V) : x ∈ regularLocus X := by
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
-  have := LocallyOfFiniteType.isLocallyNoetherian f
   let := X.presheaf.algebra_section_stalk ⟨x, hxV⟩
   have := hV.isLocalization_stalk ⟨x, hxV⟩
   have : IsIntegrallyClosed (X.presheaf.stalk (⟨x, hxV⟩ : V)) :=
@@ -252,7 +302,7 @@ end RegularLocus
 
 section Resolution
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k))
+variable {X : Scheme.{u}} [IsIntegral X]
 
 variable (X) in
 /-- The affine opens of `X` that are nonempty and have an integrally closed ring of sections. -/
@@ -264,17 +314,17 @@ variable (X) in
 noncomputable def normalLocus : X.Opens :=
   ⨆ V : NormalOpen X, V.1
 
-/-- For an integral curve, the open set `normalLocus X` is the regular locus. -/
-lemma coe_normalLocus [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+/-- For a locally Noetherian integral scheme of dimension at most 1 with a finite normalization, the open set `normalLocus X` is the regular locus. -/
+lemma coe_normalLocus [IsLocallyNoetherian X] (hν : IsFinite (normalizationHom X)) (hX : topologicalKrullDim X ≤ 1) :
     (normalLocus X : Set X) = regularLocus X := by
   ext x
   change x ∈ normalLocus X ↔ _
   rw [normalLocus, Opens.mem_iSup]
   constructor
   · rintro ⟨⟨V, hV, _, _⟩, hxV⟩
-    exact mem_regularLocus_of_isIntegrallyClosed f hX hV hxV
+    exact mem_regularLocus_of_isIntegrallyClosed hX hV hxV
   · intro hx
-    obtain ⟨V, hV, hxV, hVc⟩ := exists_isIntegrallyClosed_of_mem_regularLocus f hX hx
+    obtain ⟨V, hV, hxV, hVc⟩ := exists_isIntegrallyClosed_of_mem_regularLocus hν hX hx
     exact ⟨⟨V, hV, ⟨⟨x, hxV⟩⟩, hVc⟩, hxV⟩
 
 variable (X) in
@@ -293,18 +343,19 @@ lemma isIso_normalizationHom_restrict_normalLocus :
   · rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
       inf_eq_right.mpr hVW]
 
-/-- The normalization of an integral curve is regular. -/
-lemma isRegularScheme_normalization [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+/-- The normalization of a locally Noetherian integral scheme of dimension at most 1 is regular if it is finite. -/
+lemma isRegularScheme_normalization [IsLocallyNoetherian X] (hν : IsFinite (normalizationHom X))
+    (hX : topologicalKrullDim X ≤ 1) :
     IsRegularScheme (genericHom X).normalization := fun y => by
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (normalizationHom X y)) isOpen_univ
   have : Nonempty U := ⟨⟨_, hyU⟩⟩
   let := ((genericHom X).app U).hom.toAlgebra
-  let := sectionAlgebra X f U
-  have := finiteType_sectionAlgebra X f U hU
   have := isFractionRing_genericHom X U hU
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have := dimensionLEOne_of_ringKrullDim_le (ringKrullDim_sections_le X hX U hU)
-  have hD := isDedekindDomain_integralClosure k Γ(X, U)
+  have := finite_integralClosure_of_isFinite X hν U hU
+  have hD := isDedekindDomain_integralClosure_of_finite Γ(X, U)
   let e : FractionRing Γ(X, U) ≃ₐ[Γ(X, U)] Γ(Spec X.functionField, genericHom X ⁻¹ᵁ U) :=
     IsLocalization.algEquiv (nonZeroDivisors _) _ _
   have : IsRegularRing (integralClosure Γ(X, U) Γ(Spec X.functionField, genericHom X ⁻¹ᵁ U)) :=
@@ -320,16 +371,15 @@ lemma isRegularScheme_normalization [LocallyOfFiniteType f] (hX : topologicalKru
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv P.primeCompl (Localization.AtPrime P) _).toRingEquiv
 
-/-- The normalization of an integral curve over a field is a resolution of singularities. -/
-theorem isResolution_normalizationHom [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+/-- **Resolution of curves** (Theorem 1.1.6 of Volume 10, node SG0V100102, for an integral scheme). Let `X` be a locally Noetherian integral scheme of dimension at most 1 whose normalization is finite. Then the normalization is a resolution of singularities: its source is regular, it is proper, it is an isomorphism over the regular locus, and the preimage of the regular locus is dense. -/
+theorem isResolution_normalizationHom_of_isFinite [IsLocallyNoetherian X]
+    (hν : IsFinite (normalizationHom X)) (hX : topologicalKrullDim X ≤ 1) :
     IsResolution (normalizationHom X) where
-  regular := isRegularScheme_normalization f hX
-  proper := by
-    have := isFinite_normalizationHom X f
-    infer_instance
-  isIso_over := ⟨normalLocus X, coe_normalLocus f hX, isIso_normalizationHom_restrict_normalLocus X⟩
+  regular := isRegularScheme_normalization hν hX
+  proper := inferInstance
+  isIso_over := ⟨normalLocus X, coe_normalLocus hν hX, isIso_normalizationHom_restrict_normalLocus X⟩
   dense := by
-    rw [← coe_normalLocus f hX]
+    rw [← coe_normalLocus hν hX]
     refine ((normalLocus X).2.preimage (normalizationHom X).continuous).dense ?_
     refine ⟨(genericHom X).toNormalization (IsLocalRing.closedPoint X.functionField), ?_⟩
     have h : normalizationHom X ((genericHom X).toNormalization
@@ -338,8 +388,15 @@ theorem isResolution_normalizationHom [LocallyOfFiniteType f] (hX : topologicalK
       rw [Scheme.Hom.toNormalization_fromNormalization]
       exact Scheme.fromSpecStalk_closedPoint
     change normalizationHom X _ ∈ (normalLocus X : Set X)
-    rw [h, coe_normalLocus f hX]
+    rw [h, coe_normalLocus hν hX]
     exact isRegularLocalRing_of_isField (Field.toIsField X.functionField)
+
+/-- The normalization of an integral curve over a field is a resolution of singularities. -/
+theorem isResolution_normalizationHom {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] (hX : topologicalKrullDim X ≤ 1) :
+    IsResolution (normalizationHom X) :=
+  have := LocallyOfFiniteType.isLocallyNoetherian f
+  isResolution_normalizationHom_of_isFinite (isFinite_normalizationHom X f) hX
 
 end Resolution
 
@@ -357,6 +414,32 @@ theorem exists_resolution_of_dim_le_one [IsReduced X] [IsNoetherian X] (f : X �
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
   refine Reduction.resolution_of_componentResolution fun Z hZ => ?_
   exact ⟨_, normalizationHom _, isResolution_normalizationHom (X.irreducibleComponentι Z hZ ≫ f)
+    (((X.irreducibleComponentι Z hZ).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX)⟩
+
+/-- A closed subscheme of a locally Noetherian scheme is locally Noetherian. -/
+lemma isLocallyNoetherian_of_isClosedImmersion {Z Y : Scheme.{u}} (ι : Z ⟶ Y) [IsClosedImmersion ι]
+    [IsLocallyNoetherian Y] : IsLocallyNoetherian Z := by
+  refine isLocallyNoetherian_of_affine_cover
+    (S := fun W : Y.affineOpens => (⟨ι ⁻¹ᵁ W, W.2.preimage ι⟩ : Z.affineOpens)) ?_ fun W => ?_
+  · change ⨆ W : Y.affineOpens, ι ⁻¹ᵁ (W : Y.Opens) = ⊤
+    rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top Y]
+    rfl
+  · have := IsLocallyNoetherian.component_noetherian W
+    exact isNoetherianRing_of_surjective _ _ (ι.app W).hom (ι.app_surjective W W.2)
+
+variable (X) in
+/-- The normalization of the reduced Noetherian scheme `X` is finite: for each irreducible component `Z` of `X`, with its reduced structure, the normalization of `Z` is a finite morphism. The normalization of `X` is the disjoint union of these normalizations, so it is finite exactly when each of them is. -/
+def HasFiniteNormalization [IsNoetherian X] [IsReduced X] : Prop :=
+  ∀ (Z : Set X) (hZ : Z ∈ irreducibleComponents X),
+    IsFinite (normalizationHom (X.irreducibleComponent Z hZ))
+
+/-- **Resolution of curves with a finite normalization** (Theorem 1.1.6 of Volume 10, node SG0V100102). Let `X` be a reduced Noetherian scheme of dimension at most 1 whose normalization is finite. Then `X` has a resolution: the disjoint union of the normalizations of the irreducible components. The scheme `X` need not be separated. -/
+theorem exists_resolution_of_hasFiniteNormalization [IsReduced X] [IsNoetherian X]
+    (hν : HasFiniteNormalization X) (hX : topologicalKrullDim X ≤ 1) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
+  refine Reduction.resolution_of_componentResolution fun Z hZ => ?_
+  have := isLocallyNoetherian_of_isClosedImmersion (X.irreducibleComponentι Z hZ)
+  exact ⟨_, normalizationHom _, isResolution_normalizationHom_of_isFinite (hν Z hZ)
     (((X.irreducibleComponentι Z hZ).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX)⟩
 
 end NonSeparated

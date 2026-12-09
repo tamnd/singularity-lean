@@ -34,6 +34,7 @@ import Singularity.Statements.Toric
 import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatching
+import Singularity.Statements.Excellent
 import Singularity.Scheme.OneBlowup
 import Singularity.Scheme.NormalizedBlowupIso
 import Singularity.Scheme.NowhereDenseImage

@@ -14,7 +14,7 @@ Let `k` be a field and let `A` be a domain that is a finitely generated `k`-alge
 
 The proof has three parts.
 
-1. `Ã` is a finite `A`-module (`finite_integralClosure`), and `A` is Noetherian, so `Ã` is Noetherian.
+1. `Ã` is a finite `A`-module (`finite_integralClosure`), and `A` is Noetherian, so `Ã` is Noetherian. The other two parts hold for each Noetherian domain of dimension at most 1 with a finite normalization (`isDedekindDomain_integralClosure_of_finite`).
 2. `Ã` is integrally closed, because it is the integral closure of `A` in `Frac A`.
 3. `Ã` is integral over `A`, so it has dimension at most 1.
 
@@ -27,12 +27,11 @@ namespace Singularity.Curves
 
 open Singularity.Algebra
 
-/-- Let `A` be a domain that is a finitely generated algebra of dimension at most 1 over a field. Then the normalization of `A` is a Dedekind domain. -/
-theorem isDedekindDomain_integralClosure (k A : Type u) [Field k] [CommRing A] [IsDomain A]
-    [Algebra k A] [Algebra.FiniteType k A] [Ring.DimensionLEOne A] :
+/-- Let `A` be a Noetherian domain of dimension at most 1 whose normalization is a finite `A`-module. Then the normalization of `A` is a Dedekind domain. This is Step 2 of the proof of Theorem 1.1.6 of Volume 10 of the handbook. -/
+theorem isDedekindDomain_integralClosure_of_finite (A : Type u) [CommRing A] [IsDomain A]
+    [IsNoetherianRing A] [Ring.DimensionLEOne A]
+    [Module.Finite A (integralClosure A (FractionRing A))] :
     IsDedekindDomain (integralClosure A (FractionRing A)) := by
-  have : Module.Finite A (integralClosure A (FractionRing A)) := finite_integralClosure k A
-  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have : IsNoetherianRing (integralClosure A (FractionRing A)) :=
     IsNoetherianRing.of_finite A (integralClosure A (FractionRing A))
   have : IsIntegrallyClosed (integralClosure A (FractionRing A)) :=
@@ -42,6 +41,14 @@ theorem isDedekindDomain_integralClosure (k A : Type u) [Field k] [CommRing A] [
       ⟨inferInstance, inferInstance,
         fun hx => (isIntegrallyClosed_iff (FractionRing _)).mp inferInstance hx⟩
   infer_instance
+
+/-- Let `A` be a domain that is a finitely generated algebra of dimension at most 1 over a field. Then the normalization of `A` is a Dedekind domain. -/
+theorem isDedekindDomain_integralClosure (k A : Type u) [Field k] [CommRing A] [IsDomain A]
+    [Algebra k A] [Algebra.FiniteType k A] [Ring.DimensionLEOne A] :
+    IsDedekindDomain (integralClosure A (FractionRing A)) := by
+  have : Module.Finite A (integralClosure A (FractionRing A)) := finite_integralClosure k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  exact isDedekindDomain_integralClosure_of_finite A
 
 /-- Let `A` be a domain that is a finitely generated algebra of dimension at most 1 over a field. Then the normalization of `A` is a regular ring: its localization at each prime ideal is a regular local ring. -/
 theorem isRegularRing_integralClosure (k A : Type u) [Field k] [CommRing A] [IsDomain A]
