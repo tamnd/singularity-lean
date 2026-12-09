@@ -82105,6 +82105,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, a step of the Frobenius of the completion: for a Noetherian ring R of characteristic p and an ideal I, the I-adic completion of the R-module F_*R is the I-adic completion of R, since the filtration by the I^n F_*R is cofinal with the I-adic filtration. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pDegree_congr_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: isomorphic fields of characteristic p have the same p-degree, from Theorem 3.2.4 (pDegree_eq_of_finite). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pDegree_residueField_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: equal primes have residue fields of the same p-degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pDegree_eq_pDegree_residueField_add_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: for an F-finite regular local ring of characteristic p and dimension N, the p-degree of the field of fractions is that of the residue field plus N. A regular system of parameters and a lifted p-basis of the residue field form a p-basis of the ring by Theorem 3.4.4 (isRingPBasis_sumElim_of_isFFinite). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pDegree_eq_pDegree_residueField_add_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: for an F-finite Noetherian local domain of characteristic p and dimension 1, the p-degree of the field of fractions is that of the residue field plus 1. The normalization is finite (finite_integralClosure_of_isFFinite), its localization at a maximal ideal is a discrete valuation ring with the same field of fractions, and its residue field is finite over that of the ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pDegree_residueField_eq_add_one_of_covBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), the universally catenary part [Kunz76, Proposition 2.3]: if the prime Q covers the prime P in an F-finite Noetherian ring of characteristic p, then the p-degree of the residue field at P is that at Q plus 1. The localization of A/P at the image of Q is a local domain of dimension 1 whose field of fractions is the residue field at P and whose residue field is that at Q. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: known
