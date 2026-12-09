@@ -105,7 +105,8 @@ theorem isSeparable_of_det_ne_zero {m : ℕ} {θ : Fin m → E}
   have hA : A.det ≠ 0 := by
     intro h0
     apply hJ
-    have h1 : (A.map (algebraMap L E)).det = 0 := by rw [← RingHom.map_det, h0, map_zero]
+    have h1 : (A.map (algebraMap L E)).det = 0 :=
+      (RingHom.map_det (algebraMap L E) A).symm.trans (by rw [h0, map_zero])
     have h2 : A.map (algebraMap L E) = Matrix.of fun i j => aeval θ (pderiv j (P i)) :=
       Matrix.ext fun i k => hval _
     rwa [h2] at h1
