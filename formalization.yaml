@@ -8055,6 +8055,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 7, for regular cones, used in Theorem 24.3.1 of the handbook (map node SG0000001T): at a point of the chart U_sigma of a regular cone sigma, the local ring of X_Sigma has a log chart for the boundary with a free monoid.'
+    - name: Singularity.Fan.exists_logChart_boundary_orbitCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, over a field, for any fan: at a point x of X_Sigma, the local ring has a log chart for the boundary whose monoid has rank r - rank L = dim tau_x, where tau_x is the smallest cone whose chart contains x and L is the lattice of tau_x perp. The cone tau_x need not be regular.'
+    - name: Singularity.Toric.exists_logChart_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, in k[S_tau]: at a prime p containing I_tau, the monoid Q = S_tau / L of rank r - rank L with q -> chi^q is a log chart of k[S_tau]_p for any ideal with the radical of (chi^(m_0)), m_0 interior to the dual cone.'
+    - name: Singularity.Toric.exists_splitting
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: a saturated sublattice L of Z^r has a complement, Z^r = L + Z^d with d + rank L = r.'
+    - name: Singularity.exists_param_of_isRegularLocalRing_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: if R / J is regular local, the maximal ideal of R is J + (y_1, ..., y_c) with c = dim R / J.'
     - name: Singularity.Fan.preimage_ι_torus
       kind: theorem
       status: proved

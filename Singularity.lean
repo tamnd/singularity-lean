@@ -164,6 +164,7 @@ import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricResolutionProjective
 import Singularity.Link.ToricSubdivisionProjective
 import Singularity.Link.ToricResolutionSnc
+import Singularity.Link.ToricLogChart
 import Singularity.Link.ToricRegularSubdivision
 import Singularity.Link.ToricResolutionModel
 import Singularity.Link.Divisorial
@@ -363,6 +364,7 @@ import Singularity.Scheme.ToricOrbitIdeal
 import Singularity.Scheme.ToricRegular
 import Singularity.Scheme.ToricRegularOrbit
 import Singularity.Scheme.ToricSncChart
+import Singularity.Scheme.ToricLogChart
 import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
