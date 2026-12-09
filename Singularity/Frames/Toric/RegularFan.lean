@@ -25,6 +25,7 @@ Passing to `F^*(v)` removes `τ`. The new cones are `⟨τ', v⟩` for a face `�
 * `Toric.fanKey_lt`: a star subdivision at a cone of least dimension among those that are not simplicial lowers the measure.
 * `IsStarSequence.exists_isRegularFan_of_isFan`: a fan has a star sequence ending in a regular fan.
 * `regularSubdivisionExists`: Theorem 6.5.3(3).
+* `toric_resolution`: the combinatorial part of Theorem 24.3.1 of Volume 10. Every fan `F` has a regular fan that subdivides `F`, is projective over `F` and contains every regular cone of `F`. The rest of Theorem 24.3.1, on the toric varieties of the two fans, is not formalized: Mathlib has no toric varieties.
 -/
 
 open scoped Matrix
@@ -326,5 +327,13 @@ theorem IsStarSequence.exists_isRegularFan_of_isFan {r : ℕ} {F : Set (PointedC
 /-- Theorem 6.5.3(3) of Volume 10: a fan `F` has a sequence of star subdivisions at primitive vectors in the relative interiors of cones that are not regular, ending in a regular fan. Along every such sequence each fan is a fan that subdivides `F` and is projective over `F`, and every regular cone of `F` is a cone of it. -/
 theorem regularSubdivisionExists : RegularSubdivisionExists := fun _ _ hF =>
   ⟨IsStarSequence.exists_isRegularFan_of_isFan hF, fun _ _ _ h => IsStarSequence.fan hF h⟩
+
+/-- **Toric resolution, the combinatorial part** (Theorem 24.3.1 of Volume 10). Every fan `F` has a fan `F'` that subdivides `F`, is projective over `F`, consists of regular cones and contains every regular cone of `F`. The fan `F'` is the last fan of a star sequence of `F` that ends in a regular fan (`regularSubdivisionExists`). The statement on the toric varieties of `F` and `F'` is not formalized here. -/
+theorem toric_resolution {r : ℕ} {F : Set (PointedCone ℝ (Fin r → ℝ))} (hF : IsFan F) :
+    ∃ F' : Set (PointedCone ℝ (Fin r → ℝ)), IsFan F' ∧ IsRegularFan F' ∧ Subdivides F' F ∧
+      IsProjectiveOver F' F ∧ ∀ σ ∈ F, Toric.IsRegular σ → σ ∈ F' := by
+  obtain ⟨n, Fs, v, hs, hreg⟩ := IsStarSequence.exists_isRegularFan_of_isFan hF
+  obtain ⟨h1, h2, h3, h4⟩ := IsStarSequence.fan hF hs n le_rfl
+  exact ⟨Fs n, h1, hreg, h2, h3, h4⟩
 
 end Singularity
