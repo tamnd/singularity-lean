@@ -29,7 +29,7 @@ The book takes `k` algebraically closed and `f ∈ x k[[x]]` transcendental over
 
 ## What is not proved
 
-The degree `p` of `x^{1/p}` over `l^h`, the root degree sum `rds(l, ψ) = p^2` and the measure `μ(l, U, ψ) = (2p, p^2)` are not proved, nor are the consequences drawn from Proposition 15.3.7 and Corollary 16.3.3 at the end of the example.
+The degree `p` of `x^{1/p}` over `l^h`, the root degree sum `rds(l, ψ) = p^2`, the measure `μ(l, U, ψ) = (2p, p^2)` and the consequences drawn from Proposition 15.3.7 at the end of the example are in `OneVariable/RootExampleMeasure.lean`.
 -/
 
 open NNReal HahnSeries
