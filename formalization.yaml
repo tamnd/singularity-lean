@@ -66065,6 +66065,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.2.10 of the handbook (map node SG0V10230D): for a regular map from an F-finite ring A to a field K, the kernel q is a minimal prime, the map factors through kappa(q), and its image is F-finite and separably placed in K. The book assumes A Noetherian, which the proof does not use. The last assertion, on schemes, is not stated.'
+    - name: Singularity.isPullback_baseChange_of_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Used for Volume 10, Proposition 23.2.10 of the handbook: for ring maps A -> kappa -> K and a scheme X over A, X x_A K is the base change of X x_A kappa along kappa -> K, as a pullback square.'
+    - name: Singularity.regularMap_baseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Volume 10, Proposition 23.2.10 of the handbook (map node SG0V10230D), with its last assertion: for a regular map from an F-finite ring A to a field K, the kernel q is a minimal prime, the map factors through kappa(q) with F-finite separably placed image, and every scheme X x_A K is the base change of X x_A kappa(q) along kappa(q) -> K. The book assumes A Noetherian, which the proof does not use.'
     - name: Singularity.InfLaurent.a
       kind: definition
       status: proved
