@@ -2159,6 +2159,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.7: over a perfect field k the monomial valuation of k(x, y) with v(x) = 1 and v(y) = sqrt 2 is thick, by form (i) of Proposition 17.6.2(a) with C = 1.'
+    - name: Singularity.CorankOne.addMonoidHom_eq_of_leibniz
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 3.3.4(a) as used in Example 18.4.8: two additive maps with the Leibniz rule along a ring map that agree on a finite p-basis are equal.'
+    - name: Singularity.CorankOne.pointValuation_pBasisPartial_y_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: for the corank one point, |d_y g| <= |x|^(-1) |g|, by Step 3 of Example 18.3.9.'
+    - name: Singularity.CorankOne.pointValuation_pBasisPartial_const_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: for b in a p-basis of k, the derivation d_b acts on the coefficients of the Hahn series, so |d_b g| <= |g|.'
+    - name: Singularity.CorankOne.pointValuation_pBasisPartial_x_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: d_x is bounded, through the Euler operator on series with exponents in Z_(p). The book constants for d_x are not tracked.'
+    - name: Singularity.CorankOne.isAbsolutelyThick_pointValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: over an F-finite field k the corank one point of Example 18.3.9 is thick.'
     - name: Singularity.CorankOne.map_mem_of_ratFunc
       kind: theorem
       status: proved

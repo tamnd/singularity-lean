@@ -217,6 +217,7 @@ import Singularity.Flows.FrobeniusExtension
 import Singularity.Flows.ArtinSchreierDrop
 import Singularity.Flows.ArcPoint
 import Singularity.Flows.MonomialPoint
+import Singularity.Flows.CorankOneThick
 import Singularity.Flows.Questions
 import Singularity.Flows.Known
 import Singularity.Charts.Large
