@@ -11,7 +11,9 @@ import Singularity.Scheme.IdealComap
 /-!
 # Regular stalk maps and the scheme form of Appendix A.6.3
 
-This file reduces the scheme form of Appendix A.6.3 of the handbook (`Singularity.SeparableGeometricallyRegular`) to a statement about local rings. A local homomorphism `φ : R → S` of local rings satisfies `RegularParametersAscend φ` if `R` is regular exactly when `S` is, and the image of a regular system of parameters of `R` has as many elements and extends to a regular system of parameters of `S`. If each stalk map of a morphism of schemes `q : X ⟶ Y` has this property, then `q` preserves the singular locus, `Sing X = q⁻¹(Sing Y)`, and the inverse image of a divisor with simple normal crossings has simple normal crossings. For a base change `X = X₀ ×_E K` along a field extension, with `X₀` locally of finite type over `E`, the stalk map of the projection at a point is the map `A_P → (A ⊗_E K)_Q` of an affine chart. So the property of these maps of local rings gives the scheme form of Appendix A.6.3.
+This file reduces the scheme form of Appendix A.6.3 of the handbook (`Singularity.SeparableGeometricallyRegular`) to a statement about local rings. A local homomorphism `φ : R → S` of local rings satisfies `RegularParametersAscend φ` if `R` is regular exactly when `S` is, and the image of a regular system of parameters of `R` has as many elements and extends to a regular system of parameters of `S`. If each stalk map of a morphism of schemes `q : X ⟶ Y` has this property, then `q` preserves the singular locus, `Sing X = q⁻¹(Sing Y)`, and the inverse image of a divisor with simple normal crossings has simple normal crossings. For a base change `X = X₀ ×_E K` along a field extension, the stalk map of the projection at a point is the map `A_P → (A ⊗_E K)_Q` of an affine chart. So the property of these maps of local rings gives the scheme form of Appendix A.6.3. It is proved for `X₀` and `X` locally Noetherian, and so for `X₀` locally of finite type over `E`.
+
+The hypothesis that `X` is locally Noetherian is needed. Let `K₀ ⊆ K` be fields with `K` purely transcendental over `K₀` of infinite transcendence degree, and let `X₀ = Spec K`, which is regular. The local ring of `K ⊗_{K₀} K` at the kernel of the multiplication map is not Noetherian, so `X₀ ×_{K₀} K` has a point that is not regular in the sense of Mathlib, which asks for a Noetherian local ring.
 
 ## Main definitions
 
@@ -20,10 +22,11 @@ This file reduces the scheme form of Appendix A.6.3 of the handbook (`Singularit
 ## Main results
 
 * `Singularity.regularParametersAscend_respectsIso`: the property respects isomorphisms.
-* `Singularity.regularParametersAscend_localRingHom_tensorProduct`: for a separable field extension `K / K₀` and a `K₀`-algebra `A` essentially of finite type, the maps `A_P → (A ⊗_{K₀} K)_Q` have the property (from `Singularity/Algebra/SeparableRegular.lean`).
+* `Singularity.regularParametersAscend_localRingHom_tensorProduct`: for a separable field extension `K / K₀` and a Noetherian `K₀`-algebra `A` with `A ⊗_{K₀} K` Noetherian, the maps `A_P → (A ⊗_{K₀} K)_Q` have the property (from `Singularity/Algebra/SeparableRegular.lean`).
 * `Singularity.regularLocus_compl_eq_preimage_of_regularParametersAscend` and `Singularity.isSncDivisor_comap_of_regularParametersAscend`: the consequences for a morphism of schemes whose stalk maps have the property.
 * `Singularity.exists_iso_preimage_affineOpen_comp`: the chart `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` of a base change, compatible with the projection.
-* `Singularity.regularParametersAscend_stalkMap_of_isPullback`: the stalk maps of the projection `X₀ ×_E K ⟶ X₀` have the property if the maps `A_P → (A ⊗_E K)_Q` of finitely generated `E`-algebras `A` have it.
+* `Singularity.regularParametersAscend_stalkMap_of_isPullback`: for `X₀` and `X₀ ×_E K` locally Noetherian, the stalk maps of the projection `X₀ ×_E K ⟶ X₀` have the property if the maps `A_P → (A ⊗_E K)_Q` have it for every Noetherian `E`-algebra `A` with `A ⊗_E K` Noetherian.
+* `Singularity.separableGeometricallyRegular_of_isLocallyNoetherian`: Appendix A.6.3 for locally Noetherian schemes `X₀` and `X₀ ×_{K₀} K`.
 * `Singularity.separableGeometricallyRegular_of_locallyOfFiniteType`: Appendix A.6.3 for a scheme `X₀` locally of finite type over `K₀`.
 * `Singularity.separableGeometricallyRegular_holds`: `Singularity.SeparableGeometricallyRegular` holds.
 -/
@@ -79,16 +82,15 @@ theorem regularParametersAscend_respectsIso : RingHom.RespectsIso @RegularParame
     · rwa [himg]
     · rwa [himg]
 
-/-- **Separable base change carries regular systems of parameters** (the ring part of Appendix A.6.3 of the handbook, in the form used here). Let `K / K₀` be a separable field extension, let `A` be a `K₀`-algebra essentially of finite type, let `Q` be a prime of `A ⊗_{K₀} K` and let `P` be the prime of `A` under it. Then the map `A_P → (A ⊗_{K₀} K)_Q` carries regular systems of parameters: this is `Singularity.Algebra.isRegularLocalRing_localization_tensorProduct_iff` with `Singularity.Algebra.exists_isRegularSystemOfParameters_tensorProduct`. -/
+/-- **Separable base change carries regular systems of parameters** (the ring part of Appendix A.6.3 of the handbook, in the form used here). Let `K / K₀` be a separable field extension, let `A` be a Noetherian `K₀`-algebra such that `A ⊗_{K₀} K` is Noetherian, let `Q` be a prime of `A ⊗_{K₀} K` and let `P` be the prime of `A` under it. Then the map `A_P → (A ⊗_{K₀} K)_Q` carries regular systems of parameters: this is `Singularity.Algebra.isRegularLocalRing_localization_tensorProduct_iff` with `Singularity.Algebra.exists_isRegularSystemOfParameters_tensorProduct`. -/
 theorem regularParametersAscend_localRingHom_tensorProduct {K₀ K A : Type u} [Field K₀] [Field K]
     [Algebra K₀ K] [CommRing A] [Algebra K₀ A] [Algebra.IsTranscendentalSeparable K₀ K]
-    [Algebra.EssFiniteType K₀ A] (Q : Ideal (A ⊗[K₀] K)) [Q.IsPrime] :
+    [IsNoetherianRing A] [IsNoetherianRing (A ⊗[K₀] K)] (Q : Ideal (A ⊗[K₀] K)) [Q.IsPrime] :
     RegularParametersAscend (Localization.localRingHom (Q.comap (algebraMap A (A ⊗[K₀] K))) Q
       (algebraMap A (A ⊗[K₀] K)) rfl) := by
   intro _ _
   refine ⟨Singularity.Algebra.isRegularLocalRing_localization_tensorProduct_iff Q,
     fun s hs => ?_⟩
-  have : IsNoetherianRing A := Algebra.EssFiniteType.isNoetherianRing K₀ A
   have : IsNoetherianRing (Localization.AtPrime (Q.comap (algebraMap A (A ⊗[K₀] K)))) :=
     IsLocalization.isNoetherianRing (Q.comap (algebraMap A (A ⊗[K₀] K))).primeCompl _
       inferInstance
@@ -129,10 +131,10 @@ section BaseChange
 variable {K : Type u} [Field K] {E : Subfield K} {X X₀ : Scheme.{u}}
   {f : X ⟶ Spec (.of K)} {f₀ : X₀ ⟶ Spec (.of E)} {q : X ⟶ X₀}
 
-/-- Let `X₀` be a scheme locally of finite type over a subfield `E ⊆ K`, let `X = X₀ ×_E K` and let `q : X ⟶ X₀` be the projection. For an affine open `V` of `X₀`, the ring `Γ(V)` is a finitely generated `E`-algebra, and there is an isomorphism `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` under which the restriction of `q` is the map induced by `Γ(V) → Γ(V) ⊗_E K`. This refines `exists_iso_preimage_affineOpen`. -/
-theorem exists_iso_preimage_affineOpen_comp [LocallyOfFiniteType f₀]
+/-- Let `X₀` be a scheme over a subfield `E ⊆ K`, let `X = X₀ ×_E K` and let `q : X ⟶ X₀` be the projection. For an affine open `V` of `X₀`, the ring `Γ(V)` is an `E`-algebra, and there is an isomorphism `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` under which the restriction of `q` is the map induced by `Γ(V) → Γ(V) ⊗_E K`. If `X₀` is locally of finite type over `E`, then `Γ(V)` is a finitely generated `E`-algebra. This refines `exists_iso_preimage_affineOpen`. -/
+theorem exists_iso_preimage_affineOpen_comp
     (hq : IsPullback q f f₀ (specOfSubfield E)) {V : X₀.Opens} (hV : IsAffineOpen V) :
-    ∃ _ : Algebra E Γ(X₀, V), Algebra.FiniteType E Γ(X₀, V) ∧
+    ∃ _ : Algebra E Γ(X₀, V), (LocallyOfFiniteType f₀ → Algebra.FiniteType E Γ(X₀, V)) ∧
       ∃ e : (q ⁻¹ᵁ V : Scheme.{u}) ≅ Spec (.of (Γ(X₀, V) ⊗[E] K)),
         e.hom ≫ Spec.map (CommRingCat.ofHom (S := Γ(X₀, V) ⊗[E] K)
           Algebra.TensorProduct.includeLeftRingHom) = q ∣_ V ≫ hV.isoSpec.hom := by
@@ -148,16 +150,16 @@ theorem exists_iso_preimage_affineOpen_comp [LocallyOfFiniteType f₀]
       (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simpa using hφ) (by simp)
   have h₂ := isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct E Γ(X₀, V) K)
-  exact ⟨this, RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f₀
+  exact ⟨this, fun _ => RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f₀
       ‹_› ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top)
       (.of_surjective _ (Scheme.ΓSpecIso _).symm.commRingCatIsoToRingEquiv.surjective),
     h₁.isoIsPullback _ _ h₂, h₁.isoIsPullback_hom_fst _ _ h₂⟩
 
-/-- Let `X₀` be a scheme locally of finite type over a subfield `E ⊆ K`, let `X = X₀ ×_E K` and let `q : X ⟶ X₀` be the projection. Suppose that for each finitely generated `E`-algebra `A` and each prime `Q` of `A ⊗_E K`, the map `A_P → (A ⊗_E K)_Q`, with `P` the prime under `Q`, carries regular systems of parameters. Then each stalk map of `q` carries regular systems of parameters. On an affine chart `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` the stalk map of `q` is such a map (`Scheme.arrowStalkMapSpecIso`). -/
-theorem regularParametersAscend_stalkMap_of_isPullback [LocallyOfFiniteType f₀]
-    (hq : IsPullback q f f₀ (specOfSubfield E))
-    (hring : ∀ (A : Type u) [CommRing A] [Algebra E A] [Algebra.FiniteType E A]
-      (Q : Ideal (A ⊗[E] K)) [Q.IsPrime],
+/-- Let `X₀` be a scheme over a subfield `E ⊆ K`, let `X = X₀ ×_E K` and let `q : X ⟶ X₀` be the projection, with `X₀` and `X` locally Noetherian. Suppose that for each Noetherian `E`-algebra `A` with `A ⊗_E K` Noetherian and each prime `Q` of `A ⊗_E K`, the map `A_P → (A ⊗_E K)_Q`, with `P` the prime under `Q`, carries regular systems of parameters. Then each stalk map of `q` carries regular systems of parameters. On an affine chart `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` the stalk map of `q` is such a map (`Scheme.arrowStalkMapSpecIso`). -/
+theorem regularParametersAscend_stalkMap_of_isPullback [IsLocallyNoetherian X₀]
+    [IsLocallyNoetherian X] (hq : IsPullback q f f₀ (specOfSubfield E))
+    (hring : ∀ (A : Type u) [CommRing A] [Algebra E A] [IsNoetherianRing A]
+      [IsNoetherianRing (A ⊗[E] K)] (Q : Ideal (A ⊗[E] K)) [Q.IsPrime],
         RegularParametersAscend (R := Localization.AtPrime (Q.comap (algebraMap A (A ⊗[E] K))))
           (S := Localization.AtPrime Q)
           (Localization.localRingHom (Q.comap (algebraMap A (A ⊗[E] K))) Q
@@ -167,6 +169,11 @@ theorem regularParametersAscend_stalkMap_of_isPullback [LocallyOfFiniteType f₀
   obtain ⟨⟨V, hVa⟩, hV⟩ := exists_affineOpens_mem (q x)
   have hVa : IsAffineOpen V := hVa
   obtain ⟨_, _, e, he⟩ := exists_iso_preimage_affineOpen_comp hq hVa
+  have : IsNoetherianRing Γ(X₀, V) := IsLocallyNoetherian.component_noetherian ⟨V, hVa⟩
+  have : IsLocallyNoetherian (Spec (.of (Γ(X₀, V) ⊗[E] K))) :=
+    isLocallyNoetherian_of_isOpenImmersion e.inv
+  have : IsNoetherianRing (Γ(X₀, V) ⊗[E] K) :=
+    isLocallyNoetherian_Spec.mp this
   let x' : (q ⁻¹ᵁ V : Scheme.{u}) := ⟨x, hV⟩
   refine (hP.arrow_mk_iso_iff (morphismRestrictStalkMap q V x')).1 ?_
   have key : RegularParametersAscend ((q ∣_ V ≫ hVa.isoSpec.hom).stalkMap x').hom := by
@@ -181,16 +188,28 @@ theorem regularParametersAscend_stalkMap_of_isPullback [LocallyOfFiniteType f₀
   exact (hP.cancel_left_isIso (hVa.isoSpec.hom.stalkMap ((q ∣_ V) x'))
     ((q ∣_ V).stalkMap x')).1 key
 
-/-- **Separable extensions are geometrically regular** (Appendix A.6.3 of the handbook, the scheme form `Singularity.SeparableGeometricallyRegular`, for `X₀` locally of finite type). Let `K₀ ⊆ K` be fields with `K / K₀` separable, let `X₀` be a scheme locally of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `Sing X = q⁻¹(Sing X₀)`, and the inverse image `D 𝒪_X` of a divisor `D` with simple normal crossings on `X₀` has simple normal crossings. -/
+/-- **Separable extensions are geometrically regular** (Appendix A.6.3 of the handbook, the consequence for locally Noetherian schemes). Let `K₀ ⊆ K` be fields with `K / K₀` separable, let `X₀` be a scheme over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection, with `X₀` and `X` locally Noetherian. Then `Sing X = q⁻¹(Sing X₀)`, and the inverse image `D 𝒪_X` of a divisor `D` with simple normal crossings on `X₀` has simple normal crossings. The hypothesis that `X` is locally Noetherian is needed, see the module docstring; it holds when `X₀` is locally of finite type over `K₀` (`separableGeometricallyRegular_of_locallyOfFiniteType`). -/
+theorem separableGeometricallyRegular_of_isLocallyNoetherian
+    [Algebra.IsTranscendentalSeparable E K] [IsLocallyNoetherian X₀] [IsLocallyNoetherian X]
+    (hq : IsPullback q f f₀ (specOfSubfield E)) :
+    (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ ∧
+      ∀ D : X₀.IdealSheafData, IsSncDivisor D → IsSncDivisor (D.comap q) := by
+  have h := regularParametersAscend_stalkMap_of_isPullback hq
+    fun A _ _ _ _ Q _ => regularParametersAscend_localRingHom_tensorProduct Q
+  exact ⟨regularLocus_compl_eq_preimage_of_regularParametersAscend q h,
+    fun _ hD => isSncDivisor_comap_of_regularParametersAscend q h hD⟩
+
+/-- **Separable extensions are geometrically regular** (Appendix A.6.3 of the handbook, the scheme form `Singularity.SeparableGeometricallyRegular`, for `X₀` locally of finite type). Let `K₀ ⊆ K` be fields with `K / K₀` separable, let `X₀` be a scheme locally of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `Sing X = q⁻¹(Sing X₀)`, and the inverse image `D 𝒪_X` of a divisor `D` with simple normal crossings on `X₀` has simple normal crossings. Both `X₀` and `X` are locally of finite type over a field, so they are locally Noetherian, and this is `separableGeometricallyRegular_of_isLocallyNoetherian`. -/
 theorem separableGeometricallyRegular_of_locallyOfFiniteType
     [Algebra.IsTranscendentalSeparable E K] [LocallyOfFiniteType f₀]
     (hq : IsPullback q f f₀ (specOfSubfield E)) :
     (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ ∧
       ∀ D : X₀.IdealSheafData, IsSncDivisor D → IsSncDivisor (D.comap q) := by
-  have h := regularParametersAscend_stalkMap_of_isPullback hq
-    fun A _ _ _ Q _ => regularParametersAscend_localRingHom_tensorProduct Q
-  exact ⟨regularLocus_compl_eq_preimage_of_regularParametersAscend q h,
-    fun _ hD => isSncDivisor_comap_of_regularParametersAscend q h hD⟩
+  have : LocallyOfFiniteType f :=
+    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hq ‹_›
+  have : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian f₀
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  exact separableGeometricallyRegular_of_isLocallyNoetherian hq
 
 end BaseChange
 
