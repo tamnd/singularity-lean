@@ -71420,7 +71420,11 @@ status:
     - name: Singularity.Monomialization.natCast_le_ringKrullDim_of_pow_le_length
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: if the length of R/m^(cn) is at least (n + 1)^k for all n >= 1, then k <= dim R, by the degree of the Hilbert-Samuel polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: if the length of R/m^(c(n + 1)) is at least (n + 2)^k for all large n, then k <= dim R, by the degree of the Hilbert-Samuel polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_forall_card_mul_pow_le_length
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: the count of Case B with multipliers, for M values in distinct cosets of the subgroup of r independent values and m residues linearly independent over the polynomials in s algebraically independent residues, the length of R/m^(c(n + 1)) is at least M m (n + 2)^(r + s) for all large n, with c independent of the multipliers. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.natCast_add_le_ringKrullDim_of_forall_exists
       kind: theorem
       status: proved
@@ -71445,6 +71449,18 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, as a named input. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.eval_le_sum_abs_coeff_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of the case of equality of the local form: a rational polynomial of degree at most d is bounded at x >= 1 by the sum of the absolute values of its coefficients times x^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_forall_le_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of the case of equality of the local form: if dim R <= d, then M is bounded whenever the length of R/m^(c(n + 1)) is at least M (n + 2)^d for all large n, by the Hilbert-Samuel polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_valueGroup_and_fg_residueField_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1] in Case B of Step 3: if each nonzero z in R has v(m^N) > v(z) for some N, dim R <= d and the rank of the value group over Z plus trdeg of the residue field over R/m is d, then the value group is finitely generated and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsAbhyankarValuation.exists_basis_valueGroup
       kind: theorem
       status: proved
