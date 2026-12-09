@@ -57,9 +57,8 @@ theorem notMem_sq [IsNoetherianRing R] (hs : IsRegularSystemOfParameters s) {x :
   omega
 
 /-- A ring isomorphism carries a regular system of parameters to a regular system of parameters. -/
-theorem map_ringEquiv {T : Type*} [CommRing T] [IsLocalRing T] (e : R ≃+* T)
+theorem map_ringEquiv {T : Type*} [CommRing T] [IsLocalRing T] [DecidableEq T] (e : R ≃+* T)
     (hs : IsRegularSystemOfParameters s) : IsRegularSystemOfParameters (s.image e) := by
-  classical
   refine ⟨?_, ?_⟩
   · rw [Finset.coe_image, ← Ideal.map_span, hs.1, IsLocalRing.map_ringEquiv_maximalIdeal]
   · rw [Finset.card_image_of_injective _ e.injective, hs.2, ringKrullDim_eq_of_ringEquiv e]

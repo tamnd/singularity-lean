@@ -125,7 +125,7 @@ theorem exists_monomial_of_isIso_over {k K : Type u} [Field k] [Field K] [Algebr
     hg (zero_dvd_iff.1 ((show x = 0 from Subtype.ext (by rw [← hι x, h0, map_zero]; rfl)) ▸ hx))
   have hRreg : IsRegularLocalRing R := .of_ringEquiv e
   refine ⟨B, R, hAB, hB, hBV, hR, hRreg, s.map e.toEquiv.toEmbedding,
-    by rw [Finset.map_eq_image]; exact hs.map_ringEquiv e, fun ψ hψ => ?_⟩
+    by classical; rw [Finset.map_eq_image]; exact hs.map_ringEquiv e, fun ψ hψ => ?_⟩
   obtain ⟨a, b, ha, hb, rfl⟩ := hΨ ψ hψ
   obtain ⟨v, fa, hfa⟩ := hs.exists_eq_unit_mul_prod_pow subset_rfl (hι0 a ha) ((map_dvd ι ha).trans hdvd)
   obtain ⟨v', fb, hfb⟩ := hs.exists_eq_unit_mul_prod_pow subset_rfl (hι0 b hb) ((map_dvd ι hb).trans hdvd)
