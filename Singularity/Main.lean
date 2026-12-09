@@ -253,6 +253,7 @@ import Singularity.Link.Divisorial
 import Singularity.Link.DivisorialVertex
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
+import Singularity.Link.SubdivisionProof
 import Singularity.Link.IntegralClosure
 import Singularity.Link.AnalytificationTopology
 import Singularity.Link.RankOne
