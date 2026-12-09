@@ -243,6 +243,9 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
       have hspan : span ((insert a S : Finset A) : Set A) = span (S : Set A) ⊔ span {a} := by
         rw [Finset.coe_insert, Ideal.span_insert, sup_comm]
       rw [ringKrullDim_eq_of_ringEquiv e, hdim, ← hspan] at hsucc
+      have hSq' : span ((insert a S : Finset A) : Set A) ≤ q := span_le.mpr fun b hb =>
+        hTq b (hST (Finset.mem_coe.mp hb))
+      have := isLocalRing_localization_quotient q hSq'
       obtain ⟨m, hm⟩ := exists_ringKrullDim_eq_natCast
         (Localization.AtPrime q ⧸ (span ((insert a S : Finset A) : Set A)).map ψ)
       rw [hm] at hsucc
