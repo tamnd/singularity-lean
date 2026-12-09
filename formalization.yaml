@@ -82257,10 +82257,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, the quasi-excellent part [Kunz76, Theorem 2.5]: an F-finite Noetherian ring of characteristic p is quasi-excellent, from the G-ring part and the J-2 part. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isUniversallyCatenary_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, the universally catenary part [Kunz76, Proposition 2.3]: an F-finite Noetherian ring of characteristic p is universally catenary. A finitely generated algebra over it is Noetherian and F-finite, hence catenary by isCatenary_of_isFFinite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]: an F-finite Noetherian ring of characteristic p is excellent, from the quasi-excellent part and the universally catenary part. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.kunzExcellence
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook and Appendix A.1.2: the named input KunzExcellence p holds, so the excellence theorem of Kunz [Kunz76, Theorem 2.5] is proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook and Appendix A.1.2, the excellence theorem of Kunz [Kunz76, Theorem 2.5], as a named input: every F-finite Noetherian ring of characteristic p is excellent. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook and Appendix A.1.2, the excellence theorem of Kunz [Kunz76, Theorem 2.5]: every F-finite Noetherian ring of characteristic p is excellent. Proved as Singularity.Algebra.kunzExcellence. This is a definition of a proposition.'
     - name: Singularity.IsRingPBasis.formallySmooth
       kind: theorem
       status: proved
