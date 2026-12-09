@@ -923,6 +923,7 @@ import Singularity.Scheme.ProjBlowupLocal
 import Singularity.Scheme.UniversalBlowupCover
 import Singularity.Scheme.ProjBlowupGlobal
 import Singularity.Scheme.ProjBlowupIdeal
+import Singularity.Scheme.ProjectiveClosure
 import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T1Assembly

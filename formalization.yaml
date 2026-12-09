@@ -76591,6 +76591,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem (Appendix A.2.7) replaces the projective closure. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+    - name: Singularity.ResolutionConclusionsOver.regularProjectiveModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over any field k: a function field K/k with trdeg <= n has an integral regular model W, Proj over k, smooth over k if k is perfect. The proof of the book: the closure of an affine model in a projective space and its strong resolution, a blowup, which is Proj over k.'
+    - name: Singularity.smoothProjectiveModel_of_statements
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth projective model, an integral scheme smooth over k and Proj over k (IsProjOver) with function field K. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis. No compactification theorem is used.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved
@@ -77431,6 +77439,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the ideal sheaf of the resolution has the chart form, for Corollary 25.1.2(a) with a projective model (Hartshorne II.5.15 and II.7.10(b)): if g from X to Spec R is Proj over R and f is the blowup of X along an ideal sheaf of finite type, then f followed by g is Proj over R (Hartshorne II.7.10(b) and Exercise II.4.9).'
+    - name: Singularity.projBotPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: the zero ideal of a graded domain with a nonzero element of positive degree, as a point of Proj.'
+    - name: Singularity.irreducibleSpace_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: Proj of a graded domain with a nonzero element of positive degree is irreducible, as the closure of the zero ideal.'
+    - name: Singularity.isReduced_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: Proj of a graded domain is reduced.'
+    - name: Singularity.isIntegral_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: Proj of a graded domain with a nonzero element of positive degree is integral.'
+    - name: Singularity.homogenizingPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: the point (1, a_1, ..., a_m).'
+    - name: Singularity.homogenizeMap
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: the map from k[X_0, ..., X_m] to A[T] sending X_0 to T and X_i to a_i T.'
+    - name: Singularity.homogenizeMap_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: a homogeneous polynomial p of degree d goes to p(1, a) T^d.'
+    - name: Singularity.eval_one_homogenizeMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: at T = 1 the map is the evaluation at (1, a).'
+    - name: Singularity.isHomogeneous_ker_homogenizeMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: the kernel of the map is a homogeneous ideal.'
+    - name: Singularity.exists_mem_ker_homogenizeMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: if q(1, a) = 0, then q is the dehomogenization at X_0 of an element of the kernel.'
+    - name: Singularity.exists_isProjOver_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the projective closure of an affine variety, for Corollary 25.1.2(a) with a projective model: for a domain A of finite type over k there is an integral scheme X, Proj over k, with a dense open immersion of Spec A into X over k.'
     - name: Singularity.IsFiniteTypeIdeal
       kind: definition
       status: proved

@@ -4,12 +4,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.Corollaries
 import Singularity.Scheme.BlowupVariety
+import Singularity.Scheme.ProjBlowupIdeal
+import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.SmoothRegular
 
 /-!
 # A regular compactification
 
-This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2, smooth proper models and the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, is a cited input.
+This file proves Corollary 25.1.1 of Volume 10, the regular compactification, and Corollary 25.1.2, smooth projective models and the smooth compactification over perfect fields, under the hypotheses of Theorem 22.1.1. Nagata's compactification theorem [Con07, Theorem 4.1], Appendix A.2.7 of the book, is a cited input of Corollaries 25.1.1 and 25.1.2(b).
 
 Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem gives an open immersion `ι : U ⟶ Ū` with `Ū` proper over `k`. The scheme-theoretic image `Z` of `ι` is the closure of `U` with its reduced structure, and `U` is a dense open subscheme of `Z` (`Scheme.Hom.toImage`). So `Z` is a variety, proper over `k`, of the dimension of `U` (`topologicalKrullDim_le_of_dense`), and the complement `E` of `U` is closed, nowhere dense and contains the singular locus of `Z`. Conclusion (1) of Theorem 22.1.1 gives a strong resolution `σ : W ⟶ Z` of the pair `(Z, E)`. It is an isomorphism over `U`, the preimage of `U` is dense, and the preimage of `E` is an snc divisor.
 
@@ -22,13 +24,14 @@ Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem 
 * `isReduced_image`: the scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced.
 * `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`: Corollary 25.1.1.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b).
-* `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`: Corollary 25.1.2(a), with a proper model.
+* `ResolutionConclusionsOver.regularProjectiveModel`, `smoothProjectiveModel_of_statements`: Corollary 25.1.2(a).
+* `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`: Corollary 25.1.2(a) with a proper model, by Corollary 25.1.1.
 
 ## The choices
 
 The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 are a named hypothesis.
 
-Corollary 25.1.2(a) asks for a projective model of a function field. Mathlib has no projective morphisms, so the model is proper over `k`, as in `Statements/Fundamental.lean`, and the proof compactifies the regular locus of an affine model by Corollary 25.1.1 in place of taking a closure in a projective space.
+Corollary 25.1.2(a) asks for a projective model of a function field. Mathlib has no projective morphisms, and a projective model is a scheme `Proj` over `k` of a graded `k`-algebra generated in degree `1` by finitely many elements (`IsProjOver`). As in the book, the proof takes the closure of an affine model in a projective space (`exists_isProjOver_isOpenImmersion`) and the strong resolution of conclusion (2) of Theorem 22.1.1, a blowup, which is `Proj` over `k` (`IsUniversalBlowup.isProjOver_comp`). The earlier form with a proper model (`smoothProperModel_of_statements`) compactifies the regular locus of an affine model by Corollary 25.1.1 instead.
 
 ## References
 
@@ -271,6 +274,91 @@ theorem smoothProperModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) 
       Nonempty (W.functionField ≃ₐ[k] K) := by
   obtain ⟨W, g, hi, hg, -, hsm, he⟩ :=
     (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProperModel hN
+      hK htr
+  exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
+
+/-- Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over `k`, in a form over any field. Let `K/k` be a function field with `trdeg_k K ≤ n`. Then there is an integral regular scheme `W`, `Proj` over `k` (`IsProjOver`), with function field `K`, and `W` is smooth over `k` if `k` is perfect.
+
+This is the proof of the book. Let `A` be an affine model of `K` and `X` the closure of `Spec A` in a projective space (`exists_isProjOver_isOpenImmersion`). It is integral and `Proj` over `k`, and contains `Spec A` as a dense open subscheme, so `dim X ≤ trdeg_k K` (`topologicalKrullDim_le_of_dense`). Conclusion (2) gives a strong resolution `σ : W = Bl_J X ⟶ X` of `X`, an isomorphism over the regular locus `U` of `X`, with `σ⁻¹(U)` dense. The blowup of a scheme `Proj` over `k` along an ideal of finite type is `Proj` over `k` (`IsUniversalBlowup.isProjOver_comp`). The scheme `W` is regular, so reduced, and irreducible as the closure of `σ⁻¹(U) ≅ U`, so it is integral. The open immersions `σ⁻¹(U) ⟶ W`, `σ⁻¹(U) ≅ U ⟶ X` and `Spec A ⟶ X` identify the function fields of `W`, `X` and `Spec A` with `K`. -/
+theorem ResolutionConclusionsOver.regularProjectiveModel {n : ℕ} {k : Type u} [Field k]
+    (h : ResolutionConclusionsOver n k) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), IsProjOver g ∧
+      IsRegularScheme W ∧ (PerfectField k → Smooth g) ∧
+        letI := functionFieldAlgebra g
+        Nonempty (W.functionField ≃ₐ[k] K) := by
+  obtain ⟨A, hfg, hfr⟩ := hK.exists_isAffineModel
+  have hft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).mp hfg
+  have hA : topologicalKrullDim (Spec (.of A)) ≤ n := by
+    rw [show topologicalKrullDim (Spec (.of A)) = ringKrullDim A from
+      PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A, ringKrullDim_eq_toENat_trdeg k A,
+      ← trdeg_eq_of_isFractionRing k A K]
+    exact WithBot.coe_le_coe.mpr (Cardinal.toENat_le_natCast.mpr htr)
+  -- The closure `X` of `Spec A` in a projective space.
+  obtain ⟨X, gX, j, hp, _, _, hd, hjg⟩ := exists_isProjOver_isOpenImmersion k A
+  have := hp.isProper
+  have : IsVariety X gX := ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
+  have := Reduction.isNoetherian_of_isVariety gX
+  have hdim : topologicalKrullDim X ≤ n := by
+    refine (topologicalKrullDim_le_of_dense gX j.isOpenEmbedding.isOpen_range hd).trans ?_
+    rwa [← IsHomeomorph.topologicalKrullDim_eq _
+      j.isOpenEmbedding.isEmbedding.toHomeomorph.isHomeomorph]
+  -- The strong resolution `σ : W ⟶ X`, `Proj` over `k`.
+  obtain ⟨W, σ, J, -, hJ, hres⟩ := h.resolution X gX hdim
+  have hWp : IsProjOver (σ ≫ gX) :=
+    hJ.isBlowup.isUniversalBlowup.isProjOver_comp hp (isFiniteTypeIdeal_of_isLocallyNoetherian J)
+  have := hJ.proper
+  -- `W` is integral: the closure of `σ⁻¹(U) ≅ U`, with `U` the regular locus of `X`.
+  obtain ⟨U, hU, _⟩ := hres.isIso_over
+  have : Nonempty U := by
+    have hr := interior_compl_regularLocus_of_isReduced X
+    rw [interior_eq_empty_iff_dense_compl, compl_compl, ← hU] at hr
+    obtain ⟨x, hx⟩ := hr.nonempty
+    exact ⟨⟨x, hx⟩⟩
+  have : Nonempty (σ ⁻¹ᵁ U) := by
+    obtain ⟨x⟩ := ‹Nonempty U›
+    exact ⟨inv (σ ∣_ U) x⟩
+  have : IsIntegral (σ ⁻¹ᵁ U) := isIntegral_of_isOpenImmersion (σ ∣_ U ≫ U.ι)
+  have : IsIntegral W := by
+    have := isReduced_of_isRegularScheme hJ.regular
+    have hr : Set.range (σ ⁻¹ᵁ U).ι = σ.base ⁻¹' regularLocus X := by
+      rw [Scheme.Opens.range_ι, ← hU]
+      rfl
+    have hdW : Dense (Set.range (σ ⁻¹ᵁ U).ι) := by
+      rw [hr]
+      exact hres.dense
+    have : IrreducibleSpace W := by
+      rw [irreducibleSpace_def, Set.top_eq_univ, ← hdW.closure_eq, ← Set.image_univ]
+      exact ((IrreducibleSpace.isIrreducible_univ (σ ⁻¹ᵁ U)).image _
+        (σ ⁻¹ᵁ U).ι.continuous.continuousOn).closure
+    exact isIntegral_of_irreducibleSpace_of_isReduced W
+  -- The function fields of `W`, `X` and `Spec A`.
+  let f : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
+  let _ := functionFieldAlgebra f
+  let _ := functionFieldAlgebra gX
+  let _ := functionFieldAlgebra (σ ≫ gX)
+  let _ := functionFieldAlgebra ((σ ⁻¹ᵁ U).ι ≫ σ ≫ gX)
+  obtain ⟨e₁⟩ := nonempty_functionField_algEquiv (σ ⁻¹ᵁ U).ι _ (σ ≫ gX) rfl
+  obtain ⟨e₂⟩ := nonempty_functionField_algEquiv (σ ∣_ U ≫ U.ι) ((σ ⁻¹ᵁ U).ι ≫ σ ≫ gX) gX
+    (by rw [Category.assoc, morphismRestrict_ι_assoc])
+  obtain ⟨e₃⟩ := nonempty_functionField_algEquiv j f gX hjg
+  obtain ⟨e₄⟩ := nonempty_functionField_Spec_algEquiv A
+  exact ⟨W, σ ≫ gX, inferInstance, hWp, hJ.regular,
+    fun _ => smooth_of_regularLocus_eq_univ W _ ((regularLocus_eq_univ_iff W).2 hJ.regular),
+    ⟨e₁.trans (e₂.symm.trans (e₃.trans e₄))⟩⟩
+
+/-- Corollary 25.1.2(a), smooth projective models of function fields over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every function field `K/k` with `trdeg_k K ≤ n` has a smooth projective model: an integral scheme `W`, smooth and projective over `k`, with function field `K`.
+
+Projective over `k` is `IsProjOver`: `W` is `Proj` of a graded `k`-algebra generated in degree `1` by finitely many elements, a closed subscheme of a projective space over `k`. The function field `K(W)` is a `k`-algebra through `g` (`functionFieldAlgebra`). As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis, and `k` is F-finite since it is perfect (`isFFiniteField_of_perfectRing`). The proof takes a closure in a projective space, so it uses no compactification theorem. -/
+theorem smoothProjectiveModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    (hin : OneBlowup.OneBlowupInputs.{u} p) {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProjOver g ∧
+      letI := functionFieldAlgebra g
+      Nonempty (W.functionField ≃ₐ[k] K) := by
+  obtain ⟨W, g, hi, hg, -, hsm, he⟩ :=
+    (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProjectiveModel
       hK htr
   exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
 
