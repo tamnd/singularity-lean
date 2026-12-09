@@ -47,10 +47,10 @@ theorem exists_forall_isRegularSystemOfParameters_of_isSncAt {k : Type u} [Field
     ∃ V : W.affineOpens, ∃ z : Finset Γ(W, V.1), (∀ a ∈ z, x ∉ W.basicOpen a) ∧
       ∃ U : W.Opens, x ∈ U ∧ ∃ hUV : U ≤ V.1, ∀ (y : W) (hy : y ∈ U),
         stalkIdeal D y = span {(W.presheaf.germ V.1 y (hUV hy)).hom
-          (∏ a ∈ z.filter (y ∉ W.basicOpen ·), a)} ∧
-        Set.InjOn (W.presheaf.germ V.1 y (hUV hy)).hom (z.filter (y ∉ W.basicOpen ·)) ∧
+          (∏ a ∈ z.filter (fun a => y ∉ W.basicOpen a), a)} ∧
+        Set.InjOn (W.presheaf.germ V.1 y (hUV hy)).hom (z.filter (fun a => y ∉ W.basicOpen a)) ∧
         ∃ s : Finset (W.presheaf.stalk y), IsRegularSystemOfParameters s ∧
-          (z.filter (y ∉ W.basicOpen ·)).image (W.presheaf.germ V.1 y (hUV hy)).hom ⊆ s := by
+          (z.filter (fun a => y ∉ W.basicOpen a)).image (W.presheaf.germ V.1 y (hUV hy)).hom ⊆ s := by
   obtain ⟨s, hs, t, hts, hDx⟩ := hx
   obtain ⟨V, hxV, -, w, hw⟩ := exists_affineOpen_germ_eq (O := ⊤) (z := x) trivial
     (fun i : t => (i : W.presheaf.stalk x))
@@ -104,7 +104,7 @@ theorem exists_forall_isRegularSystemOfParameters_of_isSncAt {k : Type u} [Field
   let _ := W.presheaf.algebra_section_stalk ⟨y, hyV⟩
   have := V.2.isLocalization_stalk ⟨y, hyV⟩
   set gy := (W.presheaf.germ V.1 y hyV).hom
-  have hfil : z.filter (· ∈ q) = z.filter (y ∉ W.basicOpen ·) :=
+  have hfil : z.filter (· ∈ q) = z.filter (fun a => y ∉ W.basicOpen a) :=
     Finset.filter_congr fun a _ => by rw [mem_basicOpen_iff_notMem_primeIdealOf V.2 hyV, not_not]
   have h₁ := hg₁q q (W.presheaf.stalk y) fun h' => hq (q.mul_mem_right g₂ h')
   have h₂ := hg₂q q (W.presheaf.stalk y) fun h' => hq (q.mul_mem_left g₁ h')
@@ -118,7 +118,7 @@ theorem exists_forall_isRegularSystemOfParameters_of_isSncAt {k : Type u} [Field
   rw [stalkIdeal_eq_map_germ D V hyV]
   change (D.ideal V).map gy = _
   rw [h₁, Ideal.map_span, Set.image_singleton,
-    ← Finset.prod_filter_mul_prod_filter_not z (y ∉ W.basicOpen ·), map_mul,
+    ← Finset.prod_filter_mul_prod_filter_not z (fun a => y ∉ W.basicOpen a), map_mul,
     Ideal.span_singleton_mul_right_unit hunit]
 
 /-- **Lemma 8.1.2(1), openness.** Let `W` be a scheme locally of finite type over a field. An ideal sheaf `D` on `W` that is snc at a point `x` is snc at every point of a neighbourhood of `x`. -/
