@@ -9666,7 +9666,7 @@ status:
     - name: Singularity.monomialSeminorm
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (2): |.|_alpha is a multiplicative seminorm on S = R_{p_alpha}, ultrametric, with kernel zero and values at most 1. The hypothesis of the book that z is a regular system of parameters of a regular local ring containing k enters through HasPowerSeriesExpansion, which exists_hasPowerSeriesExpansion proves from it. Part (3), the value group, is setOf_neg_log_monomialAbsoluteValue_eq_closure; part (4), the residue field, is not formalized.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (2): |.|_alpha is a multiplicative seminorm on S = R_{p_alpha}, ultrametric, with kernel zero and values at most 1. The hypothesis of the book that z is a regular system of parameters of a regular local ring containing k enters through HasPowerSeriesExpansion, which exists_hasPowerSeriesExpansion proves from it. Part (3), the value group, is setOf_neg_log_monomialAbsoluteValue_eq_closure; part (4), the residue field, is isTranscendenceBasis_weightLatticeResidue.'
     - name: Singularity.monomialSeminorm_lt_one_iff
       kind: theorem
       status: proved
@@ -9714,7 +9714,151 @@ status:
     - name: Singularity.span_rat_setOf_neg_log_monomialAbsoluteValue
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (3), the rational rank: the value group of v_alpha spans the sum of the Q alpha_i over Q, so its rational rank is the dimension of that sum. Part (4), the residue field, is not formalized.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (3), the rational rank: the value group of v_alpha spans the sum of the Q alpha_i over Q, so its rational rank is the dimension of that sum. Part (4), the residue field, is isTranscendenceBasis_weightLatticeResidue.'
+    - name: Singularity.latticeWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the weight <alpha, gamma> = sum over P of gamma_i alpha_i of an integer vector gamma in Z^P, where P is the set of i with alpha_i > 0.'
+    - name: Singularity.latticeWeight_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the formula for the weight of gamma in Z^P.'
+    - name: Singularity.weightLattice
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the lattice Lambda of gamma in Z^P with <alpha, gamma> = 0 of Step 6 of the proof.'
+    - name: Singularity.mem_weightLattice
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): gamma lies in Lambda exactly when its weight is 0.'
+    - name: Singularity.finrank_weightLattice_add_finrank_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the rank of Lambda plus the dimension of the sum of the Q alpha_i is the number of i with alpha_i > 0, since Q tensor Lambda is the kernel of q maps to sum q_i alpha_i on Q^P.'
+    - name: Singularity.eq_zero_of_exponentWeight_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): a monomial of weight 0 involves only the variables z_i with alpha_i = 0.'
+    - name: Singularity.sum_subtype_eq_exponentWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the weight of a monomial only involves the variables z_i with alpha_i > 0.'
+    - name: Singularity.isMinWeight_sum_mul_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): for distinct exponents eta_t supported on P, all of weight m, and r_t outside p_alpha, m is the least weight of a monomial of the expansion of sum r_t z^{eta_t} in K[[z]].'
+    - name: Singularity.mem_monomialIdeal_of_monomialSeminorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): an element f of S with |f|_alpha at most exp(-t) lies in the ideal I_t of Definition 7.2.1.'
+    - name: Singularity.algebraMap_algebraMap_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the image of z_i in the fraction field of S is nonzero.'
+    - name: Singularity.weightMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the Laurent monomial z^gamma = product over P of z_i^{gamma_i} in the fraction field, for gamma in Z^P.'
+    - name: Singularity.weightMonomial_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): z^0 = 1.'
+    - name: Singularity.weightMonomial_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): z^{gamma + gamma''} = z^gamma z^{gamma''}.'
+    - name: Singularity.weightMonomial_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): z^{gamma - gamma''} = z^gamma / z^{gamma''}.'
+    - name: Singularity.monomialAbsoluteValue_weightMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): |z^gamma|_alpha = exp(-<alpha, gamma>).'
+    - name: Singularity.monomialValuationSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the valuation ring O_v of the monomial valuation v_alpha in the fraction field of S.'
+    - name: Singularity.mem_monomialValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): w lies in O_v exactly when |w|_alpha is at most 1.'
+    - name: Singularity.mem_maximalIdeal_monomialValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): y lies in the maximal ideal of O_v exactly when |y|_alpha < 1.'
+    - name: Singularity.weightMonomial_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): a Laurent monomial of weight at least 0 lies in O_v.'
+    - name: Singularity.toMonomialValuationSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the inclusion of S in O_v.'
+    - name: Singularity.coe_toMonomialValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the inclusion of S in O_v is the map to the fraction field.'
+    - name: Singularity.algebraMap_residue_monomialValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the residue field of O_v is an extension of kappa(p_alpha), through the residue of the inclusion of S in O_v.'
+    - name: Singularity.weightLatticeResidue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the residue Z^gamma in the residue field of v_alpha of the Laurent monomial z^gamma, for gamma in Lambda.'
+    - name: Singularity.weightLatticeResidue_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): Z^0 = 1.'
+    - name: Singularity.weightLatticeResidue_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): Z^{gamma + gamma''} = Z^gamma Z^{gamma''}.'
+    - name: Singularity.weightLatticeResidue_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): Z^{-gamma} is the inverse of Z^gamma.'
+    - name: Singularity.residue_weightMonomial_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): for gamma in Z^P of weight at least 0, the residue of z^gamma is Z^gamma if the weight is 0 and 0 otherwise.'
+    - name: Singularity.exists_residue_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): for f in I_t with t = <alpha, delta>, the quotient f / z^delta lies in O_v and its residue lies in kappa(p_alpha)(Z^gamma : gamma in Lambda).'
+    - name: Singularity.adjoin_range_weightLatticeResidue_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): generation: the residue field of v_alpha is generated over kappa(p_alpha) by the Z^gamma with gamma in Lambda.'
+    - name: Singularity.adjoin_weightLatticeResidue_basis_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): generation: the residues of a basis of Lambda generate the residue field of v_alpha over kappa(p_alpha).'
+    - name: Singularity.monomialAbsoluteValue_sum_weightMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): for distinct gamma in Lambda and units c_gamma of S, |sum c_gamma z^gamma|_alpha = 1.'
+    - name: Singularity.linearIndependent_weightLatticeResidue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): independence: the Z^gamma with gamma in Lambda are linearly independent over kappa(p_alpha).'
+    - name: Singularity.algebraicIndependent_weightLatticeResidue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): independence: the residues of a basis of Lambda are algebraically independent over kappa(p_alpha).'
+    - name: Singularity.isTranscendenceBasis_weightLatticeResidue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the residues of a basis of Lambda form a transcendence basis of the residue field of v_alpha over kappa(p_alpha) that generates it, so the residue field is purely transcendental over kappa(p_alpha).'
+    - name: Singularity.trdeg_residueField_monomialValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the transcendence degree of the residue field of v_alpha over kappa(p_alpha) is the rank of Lambda.'
+    - name: Singularity.trdeg_add_finrank_span_value_group
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.2.3 (4): the transcendence degree of the residue field plus the rational rank of the value group is the number of i with alpha_i > 0. The book writes e = dim S, which is that number; the identification is not formalized, so the count is stated with it.'
     - name: Singularity.IsSncPair
       kind: definition
       status: proved
