@@ -79660,6 +79660,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map of the scheme of the proper model to X is the identity on K, in the form T8ModelSchemeData.IsKMap. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a proper model of K/k, an integral scheme X proper over k with an isomorphism of its function field with K over k. The schemes, k and K lie in one universe, since the Target T8 files on which exists_iso_properModel rests take them so; relaxing this would need universe lifts of schemes and fields that these files do not provide.'
+    - name: Singularity.Monomialization.SchemeModel.values
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the value in K of an element of a stalk of a proper model.'
+    - name: Singularity.Monomialization.SchemeModel.IsKHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the transition morphisms, the morphisms over Spec k that are the identity in K on all stalks (Y >= X in the book).'
+    - name: Singularity.Monomialization.SchemeModel.limit
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the inverse limit of the underlying spaces of all proper models, the families of points compatible with every transition morphism.'
+    - name: Singularity.Monomialization.SchemeModel.dominates_comp_ringEquiv_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): domination by V does not change under an isomorphism of the source ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.dominates_apply_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a morphism that is the identity in K on stalks preserves domination, since its maps of stalks are local. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.dominates_of_dominates_apply_of_isKMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): an isomorphism that is the identity in K on stalks reflects domination. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.exists_mem_charts
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a proper model of Zariski and Samuel has a chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isCompatible_toSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the structure map of the scheme of a proper model of Zariski and Samuel is compatible with k, for the isomorphism of its function field with K through any chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.toSchemeModel
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the scheme of a proper model of Zariski and Samuel is a proper model of K/k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.toSchemeModel_values
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the values in K of the stalks of the scheme of a model of Zariski and Samuel are those of the gluing of Target T8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isKHom_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): for A <= B, the morphism of the schemes is a transition morphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.toSchemeModel_dominates_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): V dominates the local ring of a point of the scheme of a model of Zariski and Samuel exactly at the centre of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.exists_isKHom_toSchemeModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): every proper model receives a transition isomorphism from the scheme of a model of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.existsUnique_dominates
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a valuation of K/k has exactly one centre on a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.center
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the centre of V on a proper model, the point whose local ring V dominates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.dominates_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): V dominates the local ring of its centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.eq_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a point whose local ring V dominates is the centre of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.IsKHom.apply_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the transition morphisms send centres to centres. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.toSchemeModel_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): on the scheme of a model of Zariski and Samuel, the centre is ProperModel.center. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.center_mem_limit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the family of the centres of V lies in the inverse limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.continuous_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): for a function field K/k, the map V to the centre of V on a proper model is continuous on ZR(K/k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.restrict_mem_schemeLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): a family in the inverse limit over all proper models restricts to a family in the inverse limit over the schemes of the models of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.schemeModelCenterHomeomorph
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): Proposition 4.2.5 in the form of the book: for a function field K/k, the map c sending V to the family of its centres is a homeomorphism from ZR(K/k) onto the inverse limit of the underlying spaces of all proper models of K/k. The one-universe restriction on X, k and K stays (see SchemeModel). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.coe_schemeModelCenterHomeomorph_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the homeomorphism schemeModelCenterHomeomorph sends V to the family of its centres. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
