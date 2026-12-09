@@ -31,7 +31,7 @@ For the regularity statement, the absolute derivations are derivations of the re
 
 ## What is not proved
 
-The bound `rank J(q) ≤ ht(I P_Q)` and its equality case are in `Singularity/Monomialization/PBasis/JacobianRank.lean`. The description of `Jac(A)` as the Fitting ideal `Fitt_{n+δ}(Ω_A)` and `V(Jac(A)) = Sing(Spec A)` are not proved, since Mathlib has no Fitting ideals. The regularity statement here uses one `r × r` minor for `r` equations, so it is the case of a complete intersection at the point. The book takes minors of size `ht(I P_Q)` for any number of equations.
+The bound `rank J(q) ≤ ht(I P_Q)` and its equality case are in `Singularity/Monomialization/PBasis/JacobianRank.lean`. The equality `V(Jac(A)) = Sing(Spec A)`, with `Jac(A)` the ideal of minors, is in `Singularity/Monomialization/PBasis/JacobianIdeal.lean`. The description of `Jac(A)` as the Fitting ideal `Fitt_{n+δ}(Ω_A)` is not proved, since Mathlib has no Fitting ideals. The regularity statement here uses one `r × r` minor for `r` equations, so it is the case of a complete intersection at the point. The book takes minors of size `ht(I P_Q)` for any number of equations.
 -/
 
 namespace Singularity
