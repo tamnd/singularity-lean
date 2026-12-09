@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.AllFields.BlowupBaseChange
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.SeparablyPlaced
@@ -19,7 +20,7 @@ Theorem 23.1.4 of Volume 10 of the handbook. A strong resolution over a subfield
 
 ## The proof
 
-The proof follows the book, with the cited results of Appendix A.6 as hypotheses: `SeparableGeometricallyRegular` (A.6.3), `ReducedBaseChangeSeparable` and `KrullDimBaseChangeField` (A.6.4) and `BlowupFlatBaseChange` (A.6.5), all in `Singularity/AllFields/BaseChange.lean`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
+The proof follows the book, with the cited results `SeparableGeometricallyRegular` (A.6.3) and `ReducedBaseChangeSeparable` (A.6.4) of Appendix A.6 as hypotheses, both in `Singularity/AllFields/BaseChange.lean`. The dimension claim of A.6.4 is `krullDimBaseChangeField_holds` and A.6.5 is `blowupFlatBaseChange_holds`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
 
 ## The choices
 
@@ -64,9 +65,9 @@ theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.
     (topologicalKrullDim_eq_of_isPullback hq).symm,
     (hreg K K₀ X₀ X f₀ f q (LocallyOfFiniteType.isLocallyNoetherian f₀) hq).1⟩
 
-/-- **Separable descent of resolutions** (Theorem 23.1.4(2)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. If `J₀` is a strong resolution of `X₀` with blowup `π₀ : W₀ ⟶ X₀`, then `J = J₀ 𝒪_X` is a strong resolution of `X`, with blowup the base change `W₀ ×_{X₀} X ⟶ X` of `π₀`. The field `K₀` need not be finitely generated, and `K / K₀` need not be algebraic. Appendices A.6.3 and A.6.5 are the hypotheses `hreg` and `hbl`. -/
+/-- **Separable descent of resolutions** (Theorem 23.1.4(2)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. If `J₀` is a strong resolution of `X₀` with blowup `π₀ : W₀ ⟶ X₀`, then `J = J₀ 𝒪_X` is a strong resolution of `X`, with blowup the base change `W₀ ×_{X₀} X ⟶ X` of `π₀`. The field `K₀` need not be finitely generated, and `K / K₀` need not be algebraic. Appendix A.6.3 is the hypothesis `hreg`, and Appendix A.6.5 is `blowupFlatBaseChange_holds`. -/
 theorem strongResolution_baseChange_of_separable (hreg : SeparableGeometricallyRegular.{u})
-    (hbl : BlowupFlatBaseChange.{u}) (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀]
+    (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀]
     (hq : IsPullback q f f₀ (specOfSubfield K₀)) {W₀ W : Scheme.{u}} {π₀ : W₀ ⟶ X₀}
     {J₀ : X₀.IdealSheafData} (hJ₀ : IsStrongResolution π₀ J₀) {π : W ⟶ X} {q' : W ⟶ W₀}
     (hq' : IsPullback q' π π₀ q) : IsStrongResolution π (J₀.comap q) := by
@@ -78,7 +79,8 @@ theorem strongResolution_baseChange_of_separable (hreg : SeparableGeometricallyR
   have hX := hreg K K₀ X₀ X f₀ f q ‹_› hq
   have hW := hreg K K₀ W₀ W (π₀ ≫ f₀) (π ≫ f) q' ‹_› (hq'.paste_vert hq)
   obtain ⟨E₀, hE₀, hsnc⟩ := hJ₀.snc
-  refine ⟨hbl X₀ X W₀ W q π₀ π q' J₀ ‹_› (LocallyOfFiniteType.isLocallyNoetherian f)
+  refine ⟨blowupFlatBaseChange_holds X₀ X W₀ W q π₀ π q' J₀ ‹_›
+    (LocallyOfFiniteType.isLocallyNoetherian f)
     (MorphismProperty.of_isPullback hq.flip (specOfSubfield_faithfullyFlat K₀).1.2) hJ₀.isBlowup
     hq', ?_, ?_, MorphismProperty.of_isPullback hq' hJ₀.proper, E₀.comap q', ?_, hW.2 E₀ hsnc⟩
   · simpa [hX.1] using Set.preimage_mono (f := q.base) hJ₀.support_subset
