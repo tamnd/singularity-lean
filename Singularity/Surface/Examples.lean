@@ -31,6 +31,7 @@ import Singularity.Surface.Examples.DFourOneIdealDivisor
 import Singularity.Surface.Examples.DFourOneIdealDualGraph
 import Singularity.Surface.Examples.DFourOneIdealSnc
 import Singularity.Surface.Examples.DFourOneIdealSncCover
+import Singularity.Surface.Examples.DFourOneIdealResolution
 
 /-!
 # The worked examples of surfaces
@@ -68,4 +69,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealDualGraph`: the components of the boundary of `W` are `Ẽ`, `F_0`, `F_1`, `F_2`, and its dual graph is the star with center `Ẽ` (Volume 10, Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIdealSnc`: the boundary of a regular `W` is snc at the points of the charts `Spec k[Y, R]` (Volume 10, Proposition 2.5.2(c)).
 * `Singularity.Surface.Examples.DFourOneIdealSncCover`: the reduced boundary `Ẽ + F_0 + F_1 + F_2` of `W` is an snc divisor (Volume 10, Proposition 2.5.2(c)).
+* `Singularity.Surface.Examples.DFourOneIdealResolution`: one blowup along `𝔪 J` is a strong resolution of `z^2 + x^3 + y^3 = 0` in characteristic 2, with all claims of Proposition 2.5.2 together (Volume 10, Proposition 2.5.2).
 -/
