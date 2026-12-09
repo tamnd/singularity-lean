@@ -187,7 +187,7 @@ theorem exists_pow_mul_absVal_lt_one (hlT : IsTerminalPair K l T) {c : HahnSerie
   have hT : 0 < absVal T := pos_iff_ne_zero.2 ((map_ne_zero _).2 hT0)
   obtain ⟨N₀, hN₀⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hT) hc1
   refine ⟨N₀, fun N hN => ?_⟩
-  have h := (pow_le_pow_of_le_one (zero_le _) hc1.le hN).trans_lt hN₀
+  have h := (pow_le_pow_of_le_one zero_le hc1.le hN).trans_lt hN₀
   exact (mul_lt_mul_of_pos_right h hT).trans_eq (inv_mul_cancel₀ hT.ne')
 
 /-- **Lemma 14.2.4**: let `(l, T)` be a terminal pair for `K`, `c ∈ l` nonzero and `N` an integer with `|c|^N |T| < 1`. Then `U = c^N T` has `|U| < 1` and `l(U) = l(T)`, and `(l, U)` is a terminal pair for `K`. The book takes `0 < |c| < 1`; the proof uses only `c ≠ 0`. -/
