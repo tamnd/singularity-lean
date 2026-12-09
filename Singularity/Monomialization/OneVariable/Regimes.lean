@@ -1,0 +1,155 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Monomialization.OneVariable.Independent
+import Singularity.Monomialization.OneVariable.InsideDefectState
+
+/-!
+# The three regimes of an Artin-Schreier packet
+
+Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schreier packet of `p` roots of a polynomial `ψ` can take three positions relative to the disc `B_l(U)` of a state `(l, U)` with `δ = dist(U, l)`, and the three positions lead to three different cases of Definition 15.4.3.
+
+* The ramified regime, Example 16.5.5: `δ` is attained at `0`, `δ ∉ |l^×|`, so `B_l(U)` is the open disc `D^-(U, δ)`; all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(x^{p-1}, 1)` is a Krasner pair of level `1` in case W-out.
+* The independent regime, Proposition 16.1.3: `δ` is not attained, so `B_E(U)` is the closed disc `D(U, δ)`; the root `gϑ` of `ψ` lies in `D^-(U, δ)` and the other `p - 1` roots on the sphere `|z - U| = δ`, `pot(E, U, ψ) = p`, Krasner approximation finds a Krasner pair, and every Krasner pair has level `0`, so the state is in case T.
+* The dependent regime, Example 16.6.5: `δ` is not attained, so `B_l(U)` is the closed disc `D(U, δ)`; all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, `(u^{p-1}, 1)` is a Krasner pair of level `1`, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, and the pair is in case W-in.
+
+## Main results
+
+* `ramifiedRegime_artinSchreierExample`: the first row of Figure 16.1.1.
+* `independentRegime`: the second row of Figure 16.1.1.
+* `dependentRegime_defectExample`: the third row of Figure 16.1.1.
+
+## Choices
+
+Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, uses facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
+
+## What is not proved
+
+In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. In the remarks after the figure, that the ramified extensions have no defect (the extensions of degree `p` of `l^h` in Example 16.5.5, step 2) and that `l(U) / l` is immediate in the dependent row (Example 16.6.5, step 4). Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
+-/
+
+open NNReal HahnSeries Polynomial
+
+universe u
+
+namespace Singularity.Monomialization
+
+open Charts Charts.CorankOnePoint KuhlmannBase
+
+/- The `k`-algebra structure on `Ω` coming from `k → κ`, as in `Examples/KuhlmannBase.lean`. -/
+attribute [local instance 2000] HahnSeries.instAlgebra
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ] {p : ℕ}
+
+section Ramified
+
+variable [hp : Fact p.Prime] [CharP κ p] {x U f : HahnSeries ℝ κ}
+
+open scoped Classical in
+/-- **Example 16.1.4 of Volume 10, the ramified regime** (first row of Figure 16.1.1, Example 16.5.5). For `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`: the distance `δ` is attained at `0` and `δ ∉ |l^×|`, the disc `B_l(U)` is the open disc `D^-(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(x^{p-1}, 1)` is a Krasner pair of level `1` in case W-out. -/
+theorem ramifiedRegime_artinSchreierExample (hx : x = single 1 1)
+    (hU : U = x * artinSchreierRoot κ p + x * f) (hf : 0 < f.order) (hfk : f ∈ ratSeries k κ)
+    (hft : Transcendental (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) f) :
+    absVal (U - 0) = distance (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U ∧
+      distance (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U ∉
+        valueSet (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) ∧
+      disc (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U =
+        {z | absVal (U - z) < distance (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U} ∧
+      (∀ z ∈ (X ^ p - (Polynomial.C (x ^ (p - 1)) * X + Polynomial.C (x ^ (p - 1)))).roots,
+        absVal (U - z) < distance (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U) ∧
+      pot (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U
+        (X ^ p - (Polynomial.C ⟨x ^ (p - 1), pow_mem mem_adjoinOne_self _⟩ * X +
+          Polynomial.C ⟨x ^ (p - 1), pow_mem mem_adjoinOne_self _⟩)) = p ∧
+      IsKrasnerPair p (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U (x ^ (p - 1)) 1 ∧
+      IsCaseWOut (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) U (x ^ (p - 1)) 1 := by
+  have hδ := distance_artinSchreierExample (k := k) hx hU hf
+  have hxU := absVal_x_lt_artinSchreierExample hx hU hf
+  refine ⟨by rw [sub_zero, hδ], distance_not_mem_valueSet_artinSchreierExample hx hU hf,
+    disc_eq_of_attained ⟨0, zero_mem _, by rw [sub_zero, hδ]⟩, fun z hz => ?_,
+    pot_artinSchreierExample hx hU hf, isKrasnerPair_artinSchreierExample hx hU hf hfk hft,
+    isCaseWOut_artinSchreierExample hx hU hf⟩
+  rw [roots_artinSchreierExample hx] at hz
+  obtain ⟨n, -, rfl⟩ := Multiset.mem_map.1 hz
+  refine lt_of_le_of_lt ?_ (hδ ▸ hxU)
+  rw [sub_mul_add_eq_mul_sub hU, map_mul]
+  refine mul_le_of_le_one_right zero_le ((absVal.map_sub _ _).trans
+    (max_le (absVal_lt_one_of_order_pos hf).le ?_))
+  rw [← map_natCast HahnSeries.C n]
+  exact absVal_C_le_one _
+
+end Ramified
+
+section Independent
+
+variable [IsAlgClosed (HahnSeries ℝ κ)] [Fact p.Prime] [CharP k p]
+  {E : IntermediateField k (HahnSeries ℝ κ)} {U ϑ : HahnSeries ℝ κ} {g β : E}
+
+/-- **Example 16.1.4 of Volume 10, the independent regime** (second row of Figure 16.1.1, Proposition 16.1.3). Let `(E, U)` be a state, let `ϑ^p - ϑ = β ∈ E` with `E^h(ϑ) / E^h` an independent Artin-Schreier defect extension, let `g ∈ E^×` have `|U - gϑ| < |g|`, and put `ψ = Y^p - g^{p-1} Y - g^p β`. Then `δ` is not attained and `B_E(U)` is the closed disc `D(U, δ)`, the root `gϑ` of `ψ` lies in `D^-(U, δ)` and the other `p - 1` roots `g(ϑ + n)` on the sphere `|z - U| = δ`, `pot(E, U, ψ) = p`, Krasner approximation gives a Krasner pair, and every Krasner pair `(a, j)` has level `j = 0`, so it is in case T, with `E^h(a) = E^h(ϑ)`. -/
+theorem independentRegime (hϑ : IsIndependentDefect p (henselizationIn E) ϑ)
+    (hβ : ϑ ^ p - ϑ = β) (hg0 : g ≠ 0)
+    (hU : absVal (U - (g : HahnSeries ℝ κ) * ϑ) < absVal (g : HahnSeries ℝ κ)) (hE : IsState E U) :
+    (∀ c ∈ E, absVal (U - c) ≠ distance E U) ∧
+      disc E U = {z | absVal (U - z) ≤ distance E U} ∧
+      absVal (U - (g : HahnSeries ℝ κ) * ϑ) < distance E U ∧
+      (∀ n : ℕ, 0 < n → n < p →
+        absVal (U - (g : HahnSeries ℝ κ) * (ϑ + (n : HahnSeries ℝ κ))) = distance E U) ∧
+      pot E U (X ^ p - (Polynomial.C (g ^ (p - 1)) * X + Polynomial.C (g ^ p * β))) = p ∧
+      (∃ a, IsKrasnerPair p E U a 0) ∧
+      ∀ a j, IsKrasnerPair p E U a j →
+        IsCaseT j ∧ adjoinOne (henselizationIn E) a = adjoinOne (henselizationIn E) ϑ := by
+  obtain ⟨hd, hna, -, hdisc⟩ := isIndependentDefect_disc hϑ hg0 hU hE
+  obtain ⟨-, hsph, hpot⟩ := isIndependentDefect_roots hϑ hβ hg0 hU hE
+  exact ⟨hna, hdisc, hd ▸ hU, fun n hn0 hnp => (hsph n hn0 hnp).trans hd.symm, hpot,
+    exists_isKrasnerPair_of_isIndependentDefect hϑ hβ hg0 hU hE,
+    fun _ _ hK => hK.of_isIndependentDefect hϑ hβ hg0 hU⟩
+
+end Independent
+
+section Dependent
+
+variable [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP κ p] [IsAlgClosed (HahnSeries ℝ κ)]
+  {u s χ U : HahnSeries ℝ κ}
+
+open scoped Classical in
+/-- **Example 16.1.4 of Volume 10, the dependent regime** (third row of Figure 16.1.1, Example 16.6.5). For `u = t`, `l = E_0`, `s` as in Example 16.1.5, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(u^{p-1}, 1)` is a Krasner pair of level `1`. Given facts 2 and 3 of Example 16.1.2, every value `|U - c|` with `c ∈ l` lies in `|l^×|` and the pair is in case W-in. -/
+theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
+    (hH : KuhlmannBaseHenselization k κ p) (hu : u = single 1 1) (hs : s ^ p = u⁻¹ + u * s)
+    (hso : s.order = -(p : ℝ)⁻¹) (hsH : s ∈ kuhlmannH k κ p)
+    (hsc : ∀ c ∈ henselizationIn (kuhlmannBase k κ p), 1 < absVal (s - c))
+    (hsd : distance (henselizationIn (kuhlmannBase k κ p)) s = 1) (hU : U = u * (s + χ))
+    (hχ : 1 ≤ χ.order) (hχH : χ ∈ kuhlmannH k κ p)
+    (hχt : Transcendental (kuhlmannBase k κ p) χ) :
+    distance (kuhlmannBase k κ p) U = absVal u ∧
+      (∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ≠ distance (kuhlmannBase k κ p) U) ∧
+      disc (kuhlmannBase k κ p) U = {z | absVal (U - z) ≤ distance (kuhlmannBase k κ p) U} ∧
+      (∀ z ∈ (X ^ p - (Polynomial.C (u ^ p) * X + Polynomial.C (u ^ (p - 1)))).roots,
+        absVal (U - z) < distance (kuhlmannBase k κ p) U) ∧
+      pot (kuhlmannBase k κ p) U (defectExamplePoly k κ p) = p ∧
+      IsKrasnerPair p (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 ∧
+      (∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ∈ valueSet (kuhlmannBase k κ p)) ∧
+      IsCaseWIn (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 := by
+  have hχ0 : 0 < χ.order := lt_of_lt_of_le one_pos hχ
+  have hδ := distance_defectExample hu hsc hsd hU hχ0
+  have hlt := absVal_lt_absVal_sub_defectExample hu hsc hU hχ0
+  have hna : ∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ≠ distance (kuhlmannBase k κ p) U :=
+    fun c hc => by
+      rw [hδ]
+      exact (hlt c hc).ne'
+  have hW := isCaseWIn_defectExample hI hH hu hsH hsc hU hχ0 hχH
+  have hl : adjoinOne (kuhlmannBase k κ p) (u ^ (p - 1)) = kuhlmannBase k κ p :=
+    le_antisymm (adjoinOne_le le_rfl (pow_mem (hu ▸ single_one_mem_kuhlmannBase) _))
+      (le_adjoinOne _ _)
+  refine ⟨hδ, hna, disc_eq_of_not_attained hna, fun z hz => ?_, pot_defectExample hu hs hsc hU hχ0,
+    isKrasnerPair_defectExample hu hs hso hsH hsc hsd hU hχ hχH hχt,
+    fun c hc => ?_, hW⟩
+  · rw [roots_defectExample hu hs rfl] at hz
+    obtain ⟨n, -, rfl⟩ := Multiset.mem_map.1 hz
+    rw [hδ]
+    exact absVal_sub_root_lt_defectExample hu hU rfl hχ0 n
+  · have h := hW.2 c (by rw [hl]; exact hc)
+    rwa [hl] at h
+
+end Dependent
+
+end Singularity.Monomialization
