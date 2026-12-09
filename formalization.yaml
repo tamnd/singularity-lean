@@ -72969,6 +72969,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (e), last claim: if cork(v) > 0, no p-basis of K is orthogonal.'
+    - name: Singularity.IsNearOrthogonalPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C): a finite p-basis tau of K is c-near-orthogonal if every component a_I^p tau^I of every g = sum_I a_I^p tau^I has |a_I^p tau^I| <= c |g|.'
+    - name: Singularity.isNearOrthogonalPBasis_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C): a p-basis is 1-near-orthogonal if and only if it is orthogonal.'
+    - name: Singularity.IsAbsolutePBasis.isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C): a finite p-basis of the field K is a p-basis of the ring K, so it has a Taylor map.'
+    - name: Singularity.valuation_coeff_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), proof of (a): the ultrametric bound for a weighted coefficient of a product of power series.'
+    - name: Singularity.valuation_coeff_mul_prod_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), proof of (a): the weighted bound |F_J w^J| <= a for all J is multiplicative.'
+    - name: Singularity.valuation_coeff_pow_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), proof of (a): the weighted bound for a power, |(F^n)_J w^J| <= a^n.'
+    - name: Singularity.coeff_pow_char_eq_zero_or
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), proof of (a): in characteristic p the coefficient of X^I in F^p is 0 unless I = p J, and then it is (F_J)^p.'
+    - name: Singularity.valuation_coeff_mul_prod_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (a) for any ring map phi from K to K[[X]] with constant term the identity and weights w with |phi(tau_i)_J w^J| <= |tau_i|: |phi(g)_I w^I| <= c^(2|I| - 1) |g| for I != 0.'
+    - name: Singularity.IsNearOrthogonalPBasis.taylor_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (a): |D^(I) g| |tau|^I <= c^(2|I| - 1) |g| for the Taylor map of a c-near-orthogonal p-basis and I != 0.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_coeff_translation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c): the translation along b = tau_i with step lambda has |theta_m g| |b / lambda|^m <= c^(2m - 1) |g| for m >= 1.'
+    - name: Singularity.IsNearOrthogonalPBasis.isIsometricAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c): the translation satisfies the condition of Definition 18.3.2 at every Lambda with c^2 |lambda| Lambda <= |b|.'
+    - name: Singularity.IsNearOrthogonalPBasis.le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c), lower bound: the translation along b = tau_i with step lambda has radius at least |b| / (c^2 |lambda|).'
+    - name: Singularity.HasseSchmidtMap.radius_le_of_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c), upper bound: a Hasse-Schmidt map with theta(b) = b + lambda t has radius at most |b| / |lambda|.'
     - name: Singularity.RatFuncTranslation.exists_le_valuation_coeff_taylor
       kind: theorem
       status: proved
