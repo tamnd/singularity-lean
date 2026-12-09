@@ -86689,3 +86689,63 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the criterion of Nagata over a Noetherian integrally closed domain: a flat algebra C is reduced when only 0 is divisible by every power of x and C / p C is reduced for each minimal prime p over x S.'
+    - name: Singularity.Fan.exists_chartValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: if the centre of a point w of the link of a toric resolution is the point y of the chart U_tau, then h to |h|_w is a multiplicative function on k[S_tau] with values in [0, 1], less than 1 exactly on the prime y, extending the values of w on the functions of U_sigma.'
+    - name: Singularity.CrossingBlowup.mem_monoid_coneLeft
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: a character m with m_1 + m_2 >= 0 and m_2 >= 0 lies in S_tau for the cone of the chart (x, y_1).'
+    - name: Singularity.CrossingBlowup.chartX
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the coordinate x of the chart (x, y_1) of Bl_0 A^2.'
+    - name: Singularity.CrossingBlowup.chartY
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the coordinate y_1 = y/x of the chart (x, y_1) of Bl_0 A^2.'
+    - name: Singularity.CrossingBlowup.charY
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the character y of A^2.'
+    - name: Singularity.CrossingBlowup.coneLeft_le_quadrant
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the cone of the chart (x, y_1) lies in the quadrant.'
+    - name: Singularity.CrossingBlowup.faceHom_charX
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on the chart (x, y_1) the function x is x.'
+    - name: Singularity.CrossingBlowup.faceHom_charY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on the chart (x, y_1) the function y is x y_1.'
+    - name: Singularity.CrossingBlowup.faceHom_charXY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on the chart (x, y_1) the function xy is x (x y_1).'
+    - name: Singularity.CrossingBlowup.orthantAlgEquiv_charX
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the character x of A^2 is the variable x of k[x, y].'
+    - name: Singularity.CrossingBlowup.orthantAlgEquiv_charY
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: the character y of A^2 is the variable y of k[x, y].'
+    - name: Singularity.CrossingBlowup.aeval_homogenize_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: t^N h(s) = H(t s, t) for the homogenization H of h in degree N >= deg h.'
+    - name: Singularity.CrossingBlowup.faceHom_fibreForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on the chart (x, y_1) the form G_g = x^N g(y/x) of Example 7.5.6(6) at a = 1/2 is x^N g(y_1).'
+    - name: Singularity.CrossingBlowup.coeff_zero_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: a monic irreducible g other than v has g(0) nonzero.'
+    - name: Singularity.CrossingBlowup.tube_closedPoint_blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on Bl_0 A^2 with pi = (xy), a point w of the link is centred at the closed point q = {x = 0, g(y_1) = 0} of E, for g monic irreducible other than v, exactly when |x|_w = e^(-1/2) and |G_g|_w < e^(-N/2), the open set B_q of Example 7.5.6(6) for a = 1/2.'
