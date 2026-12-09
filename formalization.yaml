@@ -79252,7 +79252,7 @@ status:
     - name: Singularity.SeparableGeometricallyRegular
       kind: statement
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook (Stacks Tags 0322, 07BZ, 07EQ, 0381 and 0382, with Appendix A.1.9), the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The handbook states it for X_0 locally Noetherian; Section 23.1 uses it for schemes of finite type. Used for Theorem 23.1.4, proved as separableGeometricallyRegular_holds. This is a definition of a proposition.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook (Stacks Tags 0322, 07BZ, 07EQ, 0381 and 0382, with Appendix A.1.9), the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The handbook states it for X_0 locally Noetherian; Section 23.1 uses it for schemes of finite type. The locally Noetherian form, with X also locally Noetherian, is separableGeometricallyRegular_of_isLocallyNoetherian. Used for Theorem 23.1.4, proved as separableGeometricallyRegular_holds. This is a definition of a proposition.'
     - name: Singularity.Algebra.formallySmooth_of_isSeparablyGenerated
       kind: theorem
       status: proved
@@ -79276,11 +79276,11 @@ status:
     - name: Singularity.Algebra.exists_isRegularSystemOfParameters_tensorProduct
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A with A_P regular, the image of a regular system of parameters of A_P is part of a regular system of parameters of (A tensor_(K_0) K)_Q. Proved through a finitely generated subextension E chosen from the generators of Q, by formally smooth ascent (exists_isRegularSystemOfParameters_of_formallySmooth) and flat base change to K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A Noetherian with A tensor_(K_0) K Noetherian (for instance A essentially of finite type over K_0) and a prime Q of A tensor_(K_0) K over the prime P of A with A_P regular, the image of a regular system of parameters of A_P is part of a regular system of parameters of (A tensor_(K_0) K)_Q. Proved through a finitely generated subextension E chosen from the generators of Q, by formally smooth ascent (exists_isRegularSystemOfParameters_of_formallySmooth) and flat base change to K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isRegularLocalRing_localization_tensorProduct_iff
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A, A_P is regular if and only if (A tensor_(K_0) K)_Q is regular. Proved from exists_isRegularSystemOfParameters_tensorProduct and flat descent. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A Noetherian with A tensor_(K_0) K Noetherian (for instance A essentially of finite type over K_0) and a prime Q of A tensor_(K_0) K over the prime P of A, A_P is regular if and only if (A tensor_(K_0) K)_Q is regular. Proved from exists_isRegularSystemOfParameters_tensorProduct and flat descent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.RegularParametersAscend
       kind: definition
       status: proved
@@ -79296,7 +79296,7 @@ status:
     - name: Singularity.regularParametersAscend_localRingHom_tensorProduct
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part in the form used for schemes: for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A, the map A_P -> (A tensor_(K_0) K)_Q carries regular systems of parameters. Proved from isRegularLocalRing_localization_tensorProduct_iff and exists_isRegularSystemOfParameters_tensorProduct. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part in the form used for schemes: for K / K_0 separable, A Noetherian with A tensor_(K_0) K Noetherian and a prime Q of A tensor_(K_0) K over the prime P of A, the map A_P -> (A tensor_(K_0) K)_Q carries regular systems of parameters. Proved from isRegularLocalRing_localization_tensorProduct_iff and exists_isRegularSystemOfParameters_tensorProduct. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.regularLocus_compl_eq_preimage_of_regularParametersAscend
       kind: theorem
       status: proved
@@ -79308,15 +79308,19 @@ status:
     - name: Singularity.exists_iso_preimage_affineOpen_comp
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K with X_0 locally of finite type over E and an affine open V of X_0, the isomorphism q^(-1)(V) = Spec (Gamma(V) tensor_E K) carries the restriction of q to the map induced by Gamma(V) -> Gamma(V) tensor_E K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K and an affine open V of X_0, the isomorphism q^(-1)(V) = Spec (Gamma(V) tensor_E K) carries the restriction of q to the map induced by Gamma(V) -> Gamma(V) tensor_E K, and Gamma(V) is a finitely generated E-algebra if X_0 is locally of finite type over E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.regularParametersAscend_stalkMap_of_isPullback
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K with X_0 locally of finite type over E, the stalk maps of the projection q carry regular systems of parameters if the maps A_P -> (A tensor_E K)_Q of finitely generated E-algebras A do, by an affine chart and Scheme.arrowStalkMapSpecIso. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K with X_0 and X locally Noetherian, the stalk maps of the projection q carry regular systems of parameters if the maps A_P -> (A tensor_E K)_Q do for Noetherian E-algebras A with A tensor_E K Noetherian, by an affine chart and Scheme.arrowStalkMapSpecIso. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.separableGeometricallyRegular_of_isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for locally Noetherian schemes: for K / K_0 separable and X_0 and X = X_0 x_(K_0) K locally Noetherian, Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The hypothesis that X is locally Noetherian is needed: for K purely transcendental of infinite transcendence degree over K_0 and X_0 = Spec K, the local ring of K tensor_(K_0) K at the diagonal prime is not Noetherian. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.separableGeometricallyRegular_of_locallyOfFiniteType
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. Both X_0 and X are locally Noetherian, so this is separableGeometricallyRegular_of_isLocallyNoetherian. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.separableGeometricallyRegular_holds
       kind: theorem
       status: proved
