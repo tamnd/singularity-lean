@@ -9,6 +9,7 @@ import Singularity.Reduction.SncOpen
 import Singularity.Scheme.FiniteBirationalBlowup
 import Singularity.Scheme.FiniteNormalization
 import Singularity.Scheme.IdealComap
+import Singularity.Scheme.LogRegularNormal
 import Singularity.Statements.Embedded
 
 /-!
