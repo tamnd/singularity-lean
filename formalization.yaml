@@ -17050,7 +17050,7 @@ status:
     - name: Singularity.isRegularLocalRing_maximalContact
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C): over a field with finitely many variables, the local ring of V(g) at a closed point where g vanishes and h does not is regular, since g is not in M^2. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C): over a field with finitely many variables, the local ring of V(g) at every point of H, closed or not, that is at every prime where g vanishes and h does not, is regular: the polynomial ring is a regular ring (Mathlib), and g is not in the square of the maximal ideal of the local ring, since its z-derivative h is not in the prime. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
