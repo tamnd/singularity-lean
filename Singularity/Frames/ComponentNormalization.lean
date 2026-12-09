@@ -17,6 +17,7 @@ Let `X` be a variety over a field `k`, possibly reducible, with irreducible comp
 
 ## Main results
 
+* `Singularity.isNormalization_sigmaDesc`: the disjoint union of normalizations of the irreducible components of a reduced Noetherian scheme is a normalization.
 * `Singularity.exists_isNormalization_sigmaDesc`: a variety has a normalization, the disjoint union of normalizations of its irreducible components.
 * `Singularity.IsNormalization.componentVariety`: a normalization of an irreducible component is a variety of no larger dimension, on which a boundary with empty interior has nowhere dense inverse image.
 -/
@@ -31,27 +32,16 @@ namespace Singularity
 variable {X : Scheme.{u}}
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The normalization of a variety. Let `X` be a variety over `k`. Then each irreducible component `X_Z` of `X`, with the reduced structure, has a normalization `ν_Z : Y_Z ⟶ X_Z`, and the map from the disjoint union of the `Y_Z` to `X` that is `ν_Z` followed by the inclusion of `X_Z` on each `Y_Z` is a normalization of `X`. -/
-theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
-    [IsVariety X f] [IsNoetherian X] :
-    ∃ (Y : irreducibleComponents X → Scheme.{u})
-      (ν : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2),
-      (∀ Z, IsNormalization (ν Z)) ∧
-        IsNormalization (Sigma.desc fun Z => ν Z ≫ X.irreducibleComponentι Z.1 Z.2) := by
-  have := IsVariety.reduced (f := f)
-  have := IsVariety.finiteType (f := f)
-  have := IsVariety.quasiCompact (f := f)
-  have := IsVariety.separated (f := f)
+/-- The normalization of a reduced Noetherian scheme. Let `X` be a reduced Noetherian scheme, and for each irreducible component `X_Z` of `X`, with the reduced structure, let `ν_Z : Y_Z ⟶ X_Z` be a normalization. Then the map from the disjoint union of the `Y_Z` to `X` that is `ν_Z` followed by the inclusion of `X_Z` on each `Y_Z` is a normalization of `X`. -/
+theorem isNormalization_sigmaDesc [IsReduced X] [IsNoetherian X]
+    {Y : irreducibleComponents X → Scheme.{u}}
+    (ν : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2)
+    (hν : ∀ Z, IsNormalization (ν Z)) :
+    IsNormalization (Sigma.desc fun Z => ν Z ≫ X.irreducibleComponentι Z.1 Z.2) := by
   let σ := (irreducibleComponents X : Set (Set X))
   have : Finite σ := NoetherianSpace.finite_irreducibleComponents.to_subtype
   let j : ∀ Z : σ, X.irreducibleComponent Z.1 Z.2 ⟶ X := fun Z =>
     X.irreducibleComponentι Z.1 Z.2
-  have hex : ∀ Z : σ, ∃ (Y : Scheme.{u}) (ν : Y ⟶ X.irreducibleComponent Z.1 Z.2),
-      IsNormalization ν := fun Z => by
-    have := quasiSeparatedSpace_of_quasiSeparated (j Z ≫ f)
-    exact exists_isNormalization_of_locallyOfFiniteType (j Z ≫ f)
-  choose Y ν hν using hex
-  refine ⟨Y, ν, hν, ?_⟩
   let g : ∀ Z : σ, Y Z ⟶ X := fun Z => ν Z ≫ j Z
   have : ∀ Z, IsFinite (ν Z) := fun Z => (hν Z).isFinite
   refine ⟨fun y => ?_, fun y => ?_, ?_, ?_⟩
@@ -62,10 +52,10 @@ theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec 
   · obtain ⟨Z, y, rfl⟩ := exists_sigmaι_eq y
     have := (hν Z).isIntegrallyClosed y
     exact IsIntegrallyClosed.of_equiv (asIso ((Sigma.ι Y Z).stalkMap y)).commRingCatIsoToRingEquiv.symm
-  · have : LocallyOfFiniteType (Sigma.desc fun Z => g Z ≫ f) :=
+  · have : LocallyOfFiniteType (Sigma.desc g) :=
       IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFiniteType) fun Z => inferInstance
     have : IsLocallyNoetherian (∐ Y : Scheme.{u}) :=
-      LocallyOfFiniteType.isLocallyNoetherian (Sigma.desc fun Z => g Z ≫ f)
+      LocallyOfFiniteType.isLocallyNoetherian (Sigma.desc g)
     have : IsProper (Sigma.desc g) := isProper_sigmaDesc g
     have : LocallyQuasiFinite (Sigma.desc g) :=
       IsZariskiLocalAtSource.sigmaDesc (P := @LocallyQuasiFinite) fun Z => inferInstance
@@ -109,6 +99,24 @@ theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec 
     refine hy.2 ⟨Z'.1, ⟨Z'.2, fun h => hne (Subtype.ext h)⟩, ?_⟩
     have : j Z' (ν Z' y) ∈ Set.range (j Z') := ⟨_, rfl⟩
     rwa [range_irreducibleComponentι] at this
+
+/-- The normalization of a variety. Let `X` be a variety over `k`. Then each irreducible component `X_Z` of `X`, with the reduced structure, has a normalization `ν_Z : Y_Z ⟶ X_Z`, and the map from the disjoint union of the `Y_Z` to `X` that is `ν_Z` followed by the inclusion of `X_Z` on each `Y_Z` is a normalization of `X` (`isNormalization_sigmaDesc`). -/
+theorem exists_isNormalization_sigmaDesc {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+    [IsVariety X f] [IsNoetherian X] :
+    ∃ (Y : irreducibleComponents X → Scheme.{u})
+      (ν : ∀ Z : irreducibleComponents X, Y Z ⟶ X.irreducibleComponent Z.1 Z.2),
+      (∀ Z, IsNormalization (ν Z)) ∧
+        IsNormalization (Sigma.desc fun Z => ν Z ≫ X.irreducibleComponentι Z.1 Z.2) := by
+  have := IsVariety.reduced (f := f)
+  have := IsVariety.finiteType (f := f)
+  have := IsVariety.quasiCompact (f := f)
+  have := IsVariety.separated (f := f)
+  have hex : ∀ Z : irreducibleComponents X, ∃ (Y : Scheme.{u})
+      (ν : Y ⟶ X.irreducibleComponent Z.1 Z.2), IsNormalization ν := fun Z => by
+    have := quasiSeparatedSpace_of_quasiSeparated (X.irreducibleComponentι Z.1 Z.2 ≫ f)
+    exact exists_isNormalization_of_locallyOfFiniteType (X.irreducibleComponentι Z.1 Z.2 ≫ f)
+  choose Y ν hν using hex
+  exact ⟨Y, ν, hν, isNormalization_sigmaDesc ν hν⟩
 
 /-- A component of the normalization of a variety. Let `X` be a variety over `k`, `ν : Y ⟶ X_Z` a normalization of an irreducible component `X_Z` of `X`, and `B` an ideal sheaf on `X` whose support has empty interior. Then `Y` is a variety over `k` of dimension at most that of `X`, and the inverse image of `B` on `Y` has nowhere dense support, since a point of `X_Z` off the other components and off `B` lifts to `Y`. -/
 theorem IsNormalization.componentVariety {k : Type u} [Field k] (f : X ⟶ Spec (.of k))

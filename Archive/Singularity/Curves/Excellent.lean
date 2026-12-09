@@ -21,7 +21,8 @@ A scheme is excellent if it has an open cover by spectra of excellent rings (Def
 * `Singularity.Curves.isFinite_normalizationHom_of_isNagataRing`: the normalization of an integral scheme covered by spectra of Nagata rings is finite.
 * `Singularity.Curves.hasFiniteNormalization_of_isNagataRing`: the normalization of a reduced Noetherian scheme covered by spectra of Nagata rings is finite.
 * `Singularity.Curves.isResolution_normalizationHom_of_isExcellent`: Theorem 1.1.6 for an integral excellent scheme: the normalization is finite and is a resolution.
-* `Singularity.Curves.exists_resolution_of_isExcellent`: Theorem 1.1.6 for a reduced excellent Noetherian scheme: the disjoint union of the normalizations of the irreducible components is finite and is a resolution.
+* `Singularity.Curves.exists_resolution_of_isExcellent`: Theorem 1.1.6 for a reduced excellent Noetherian scheme: the normalization is finite and `X` has a resolution.
+* `Singularity.Curves.isResolution_reducedNormalizationHom_of_isExcellent`: Theorem 1.1.6 in the form of the book: the normalization `ν` of a reduced excellent Noetherian scheme of dimension at most 1, the disjoint union of the normalizations of the irreducible components, is finite, is a normalization, and is a resolution.
 
 ## References
 
@@ -102,6 +103,19 @@ theorem exists_resolution_of_isExcellent (hN : excellent_isNagataRing.{u}) {X : 
     obtain ⟨W, hW, hxW, he⟩ := h x
     exact ⟨W, hW, hxW, hN _ he⟩
   exact ⟨hν, exists_resolution_of_hasFiniteNormalization hν hX⟩
+
+/-- **Resolution of curves** (Theorem 1.1.6 of Volume 10, node SG0V100102), in the form of the book, under the cited result that an excellent ring is a Nagata ring (Appendix A.1.19). Let `X` be a reduced Noetherian scheme of dimension at most 1 such that each point has an affine open neighbourhood whose ring of sections is excellent, and let `ν : X~ ⟶ X` be its normalization, the disjoint union of the normalizations of the irreducible components (`reducedNormalizationHom`). Then `ν` is finite, and it is a resolution: `X~` is regular, `ν` is proper, `ν` is an isomorphism over `Reg X`, and the preimage of `Reg X` is dense in `X~`. Moreover `ν` is a normalization in the sense of `IsNormalization`. The scheme `X` need not be separated or irreducible. -/
+theorem isResolution_reducedNormalizationHom_of_isExcellent (hN : excellent_isNagataRing.{u})
+    {X : Scheme.{u}} [IsReduced X] [IsNoetherian X]
+    (h : ∀ x : X, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ IsExcellent Γ(X, W))
+    (hX : topologicalKrullDim X ≤ 1) :
+    IsFinite (reducedNormalizationHom X) ∧ IsNormalization (reducedNormalizationHom X) ∧
+      IsResolution (reducedNormalizationHom X) := by
+  have hν : HasFiniteNormalization X := hasFiniteNormalization_of_isNagataRing fun x => by
+    obtain ⟨W, hW, hxW, he⟩ := h x
+    exact ⟨W, hW, hxW, hN _ he⟩
+  have hn := isNormalization_reducedNormalizationHom hν
+  exact ⟨hn.isFinite, hn, isResolution_reducedNormalizationHom_of_hasFiniteNormalization hν hX⟩
 
 end Curves
 

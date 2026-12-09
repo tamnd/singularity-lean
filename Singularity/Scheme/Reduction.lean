@@ -24,8 +24,10 @@ Let `X` be a variety over `k`, and let `X_1, ..., X_r` be the irreducible compon
 * `isProper_sigmaDesc`: a finite disjoint union of proper maps to one scheme is proper, if the source is quasi-separated.
 * `isIso_restrict_iSup`: isomorphisms over open sets glue.
 * `isIso_sigmaDesc_restrict_iSup`: isomorphisms over the disjoint open sets `V i` glue to an isomorphism of a disjoint union.
+* `isResolution_sigmaDesc_of_componentResolution`: the disjoint union of resolutions of the
+  irreducible components of a reduced Noetherian scheme is a resolution. No separatedness is needed.
 * `resolution_of_componentResolution`: a reduced Noetherian scheme has a resolution if each of
-  its irreducible components has one. No separatedness is needed.
+  its irreducible components has one.
 * `resolution_of_integralResolution`: the reduction over one field `k`.
 * `reductionToIntegral`: the proof of `ReductionToIntegral`.
 -/
@@ -313,19 +315,16 @@ lemma isIso_comp_irreducibleComponentι_restrict [IsReduced X] {Z : Set X}
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₂ h₁
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **The reduction to irreducible components.** Let `X` be a reduced Noetherian scheme, and let
-each irreducible component of `X`, with the reduced structure, have a resolution. Let `Y` be the
-disjoint union of these resolutions. Then the map `Y ⟶ X` is a resolution of `X`. The scheme `X`
-need not be separated: the disjoint union is quasi-separated because it is locally Noetherian. -/
-theorem resolution_of_componentResolution [IsReduced X]
-    (hres : ∀ (Z : Set X) (hZ : Z ∈ irreducibleComponents X),
-      ∃ (Y : Scheme.{u}) (π : Y ⟶ X.irreducibleComponent Z hZ), IsResolution π) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
+/-- **The disjoint union of resolutions of the components.** Let `X` be a reduced Noetherian scheme, and for each irreducible component `Z` of `X`, with the reduced structure, let `πc Z : Yc Z ⟶ Z` be a resolution. Let `Y` be the disjoint union of the `Yc Z`. Then the map `Y ⟶ X` that is `πc Z` followed by the inclusion of `Z` on each `Yc Z` is a resolution of `X`. The scheme `X` need not be separated: the disjoint union is quasi-separated because it is locally Noetherian. -/
+theorem isResolution_sigmaDesc_of_componentResolution [IsReduced X]
+    {Yc : irreducibleComponents X → Scheme.{u}}
+    (πc : ∀ Z : irreducibleComponents X, Yc Z ⟶ X.irreducibleComponent Z.1 Z.2)
+    (hπ : ∀ Z, IsResolution (πc Z)) :
+    IsResolution (Sigma.desc fun Z => πc Z ≫ X.irreducibleComponentι Z.1 Z.2) := by
   let σ := (irreducibleComponents X : Set (Set X))
   have : Finite σ := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
   let Xc : σ → Scheme.{u} := fun Z => X.irreducibleComponent Z.1 Z.2
   let j : ∀ Z : σ, Xc Z ⟶ X := fun Z => X.irreducibleComponentι Z.1 Z.2
-  choose Yc πc hπ using fun Z : σ => hres Z.1 Z.2
   have : ∀ Z, IsProper (πc Z) := fun Z => (hπ Z).proper
   let π : (∐ Yc : Scheme.{u}) ⟶ X := Sigma.desc fun Z => πc Z ≫ j Z
   have hπapp : ∀ Z (y : Yc Z), π (Sigma.ι Yc Z y) = j Z (πc Z y) := fun Z y => by
@@ -378,7 +377,8 @@ theorem resolution_of_componentResolution [IsReduced X]
       have hreg : x' ∈ UZ Z := (hmemU Z x').mpr hxO
       rw [← SetLike.mem_coe, hUZ Z] at hreg
       exact (hstalk Z x' hxW).mpr hreg
-  refine ⟨∐ Yc, π, ⟨?_, ?_, ?_, ?_⟩⟩
+  show IsResolution π
+  refine ⟨?_, ?_, ?_, ?_⟩
   · -- `Y` is regular.
     intro y
     obtain ⟨Z, y', rfl⟩ := exists_sigmaι_eq y
@@ -423,6 +423,17 @@ theorem resolution_of_componentResolution [IsReduced X]
     show π (Sigma.ι Yc Z u.1) ∈ regularLocus X
     rw [hπapp, hR]
     exact ⟨Z, (hmemU Z _).mp hU', hxW⟩
+
+/-- **The reduction to irreducible components.** Let `X` be a reduced Noetherian scheme, and let
+each irreducible component of `X`, with the reduced structure, have a resolution. Let `Y` be the
+disjoint union of these resolutions. Then the map `Y ⟶ X` is a resolution of `X`
+(`isResolution_sigmaDesc_of_componentResolution`). The scheme `X` need not be separated. -/
+theorem resolution_of_componentResolution [IsReduced X]
+    (hres : ∀ (Z : Set X) (hZ : Z ∈ irreducibleComponents X),
+      ∃ (Y : Scheme.{u}) (π : Y ⟶ X.irreducibleComponent Z hZ), IsResolution π) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
+  choose Yc πc hπ using fun Z : irreducibleComponents X => hres Z.1 Z.2
+  exact ⟨_, _, isResolution_sigmaDesc_of_componentResolution πc hπ⟩
 
 /-- **The reduction to integral varieties.** Let `X` be a variety over `k`. Resolve each
 irreducible component of `X`, and let `Y` be the disjoint union of the resolutions. Then the map
