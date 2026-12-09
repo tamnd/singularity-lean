@@ -75721,6 +75721,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13 with no hypothesis on chi: for p = 2, Omega algebraically closed, the series s of Example 16.1.5, chi = chiDefect and U = u(s + chi), the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U.'
+    - name: Singularity.Monomialization.kuhlmannChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the chart (k[u, w]_(u, w); u; w; ) of E_0 = k(u, w), with the monomial coordinate u = t, the non-monomial coordinate w and no residue coordinates.'
+    - name: Singularity.Monomialization.kuhlmannChartU
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the index of the monomial coordinate u of the chart of E_0.'
+    - name: Singularity.Monomialization.kuhlmannChartW
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the index of the non-monomial coordinate w of the chart of E_0.'
+    - name: Singularity.Monomialization.kuhlmannChart_idx
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the coordinates of the chart of E_0 are u and w.'
+    - name: Singularity.Monomialization.isMonomialChart_kuhlmannChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: for Omega algebraically closed, the chart (k[u, w]_(u, w); u; w; ) is a monomial chart of E_0, so a regular local chart.'
+    - name: Singularity.Monomialization.defectApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the normalized approximant u^(p-1) w^(-p) at (c, b) = (0, w), as an element of E_0.'
+    - name: Singularity.Monomialization.absVal_defectApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the normalized approximant u^(p-1) w^(-p) has absolute value 1.'
+    - name: Singularity.Monomialization.defectApprox_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the normalized approximant is u^(p-1) / w^p in the coordinates of a regular local chart (R; u; w; ) of E_0.'
+    - name: Singularity.Monomialization.logDual_pow_kuhlmannChartW
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the log-dual derivations u d/du and d/dw of a regular local chart (R; u; w; ) of E_0 kill w^p, in characteristic p.'
+    - name: Singularity.Monomialization.logDual_defectApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: each log-dual derivation d of a regular local chart (R; u; w; ) of E_0 has d(u^(p-1) w^(-p)) = d(u^(p-1)) / w^p.'
+    - name: Singularity.Monomialization.logDual_u_defectApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the log derivation u d/du in the monomial coordinate u sends the normalized approximant a to (p - 1) a = -a.'
+    - name: Singularity.Monomialization.logDual_w_defectApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: the derivation d/dw kills the normalized approximant u^(p-1) w^(-p).'
+    - name: Singularity.Monomialization.isExchangeDirection_defectApprox_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: in a regular local chart (R; u; w; ) of E_0, u is the only exchange direction of the normalized approximant (Definition 16.6.2(a)).'
+    - name: Singularity.Monomialization.isExchangeDirection_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: the exchange direction of step 7: for Omega algebraically closed, in the monomial chart (k[u, w]_(u, w); u; w; ) of E_0, the normalized approximant u^(p-1) w^(-p) has the exchange direction u and no other.'
     - name: Singularity.Monomialization.exists_finset_linearIndependent_restrict
       kind: theorem
       status: proved
