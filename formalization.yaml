@@ -23611,6 +23611,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 1, the coordinate ring k[x, y, z]/(f) is a domain, so X is integral.'
+    - name: Singularity.DFourOneIdeal.seminorm_add_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the strict ultrametric inequality v(a + b) = v(b) when v(a) < v(b), for a multiplicative seminorm bounded by 1.'
+    - name: Singularity.DFourOneIdeal.seminorm_sub_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the ultrametric inequality for a difference.'
+    - name: Singularity.DFourOneIdeal.seminorm_eq_one_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a multiplicative seminorm bounded by 1 has value 1 at an element with an inverse.'
+    - name: Singularity.DFourOneIdeal.seminorm_omega
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, a cube root of unity w has |w| = 1.'
+    - name: Singularity.DFourOneIdeal.seminorm_pow_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, in characteristic 2 the differences w^i - w^j of distinct cube roots of unity are units, so |w^i - w^j| = 1.'
+    - name: Singularity.DFourOneIdeal.exp_neg_one_pow_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (e^{-1})^3 = e^{-3}.'
+    - name: Singularity.DFourOneIdeal.exp_neg_three_half_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (e^{-3/2})^2 = e^{-3}.'
+    - name: Singularity.DFourOneIdeal.max_eq_and_le_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, at a point of the link with max(|x|, |y|, |z|) = e^{-1}, max(|x|, |y|) = e^{-1} and |z| <= e^{-3/2}. The statement is for a seminorm bounded by 1 on a ring with z^2 = x^3 + y^3; the link of the scheme X is not formed.'
+    - name: Singularity.DFourOneIdeal.seminorm_le_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, on the link each linear form y + w^j x has norm at most e^{-1}.'
+    - name: Singularity.DFourOneIdeal.eq_of_lt_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, on U_j = {|y + w^j x| < e^{-1}}, |x| = |y| = e^{-1}.'
+    - name: Singularity.DFourOneIdeal.not_lt_and_lt_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, the sets U_0, U_1 and U_2 are pairwise disjoint. That U_j is open is not proved.'
+    - name: Singularity.DFourOneIdeal.mul_mul_eq_pow_three_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): three numbers in [0, e] have product e^3 only if all three are e.'
+    - name: Singularity.DFourOneIdeal.seminorm_cube_add_cube_iff_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, |x^3 + y^3| = e^{-3} if and only if |z| = e^{-3/2}.'
+    - name: Singularity.DFourOneIdeal.forall_not_lt_iff_of_link
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, the complement C of U_0, U_1 and U_2 in the link is {|z| = e^{-3/2}}. That C is closed is not proved.'
+    - name: Singularity.DFourOneIdeal.lt_one_iff_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on chart 1 of Bl_m X with y = x y_1, a point with |x| = e^{-1} has |y + w^j x| < e^{-1} if and only if |y_1 + w^j| < 1, so its centre is q_j exactly when it lies in U_j. The centre on the scheme X_1 is not formed.'
+    - name: Singularity.DFourOneIdeal.le_of_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 4, on chart 1 with z = x z_1, a point of the link with |x| = e^{-1} has |z_1| <= e^{-1/2}.'
     - name: Singularity.DFourOneIdeal.map_maxIdeal
       kind: theorem
       status: proved
