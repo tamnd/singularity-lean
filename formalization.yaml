@@ -22964,6 +22964,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 1: along a flat local homomorphism R -> T of Noetherian local rings with m_R T = m_T, R is Cohen-Macaulay if and only if T is (Matsumura, Corollary of Theorem 23.3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_span_X_pow_of_mul_X_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): in a polynomial ring, if g x_i^q lies in the ideal of the x_j^q with j in S and i is not in S, then so does g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_smul_span_of_smul_mem_smul_span
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): for a linearly independent family v and a nonzerodivisor a modulo J, if x is in span v and a x is in J span v, then x is in J span v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_ne_zero_smul_mem_span_linearIndepOn
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): a finite module M over a domain A has a linearly independent subset s and c nonzero with c M contained in span s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_forall_mul_pow_mem_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): colon capturing: for R finite over A = K[y_1, ..., y_d] in characteristic p with theta_i the image of y_i, some nonzero c in A has c u^q in (theta_j : j < i)^[q] for all q = p^e whenever u theta_i is in (theta_j : j < i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isWeaklyRegular_ofFn_of_forall_mul_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): if R contains A = K[y_1, ..., y_d], is finite over it, and c u^q in I^[q] for all q forces u in I (c nonzero), then theta_1, ..., theta_d is a weakly regular sequence on R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isCohenMacaulayLocalRing_localization_of_forall_mul_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): under the same hypotheses with K a field and R Noetherian, R localized at a maximal ideal containing the theta_i is a Cohen-Macaulay local ring (dim R = d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isCohenMacaulayLocalRing_localization_of_retraction
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 3 (characteristic p): if R is a Noetherian domain over a field K of characteristic p with an R-linear retraction from a polynomial ring over K, and g : K[y_1, ..., y_d] -> R is injective and finite, then R localized at a maximal ideal containing the g(y_i) is a Cohen-Macaulay local ring (Hochster and Roberts, Hochster and Huneke). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isUniversallyCatenary_of_isDedekindDomain
       kind: theorem
       status: proved
