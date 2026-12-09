@@ -15,6 +15,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.137 - 2026-12-10
+
+Log regular local rings of characteristic p are Cohen-Macaulay, closing the Cohen-Macaulay part of Theorem 6.3.5(1) in characteristic p. Theorem 6.2.4 in characteristic p is reduced to Step 5 of Stacks 0334, and Kato row 3 gains star subdivisions and the log fan data.
+
+### Added
+
+- `FiniteNormalizationCharP`: quasi-excellent rings and schemes of characteristic p have finite normalizations, with Propositions 6.2.9(3) and 6.2.10 in that setting, given NagataBirationalN1 p (#2886).
+- `MonoidAlgebraCohenMacaulay`: log regular local rings of characteristic p are Cohen-Macaulay normal domains with no cited input, for Theorem 6.3.5(1) and Proposition 9.1.2(b) (#2890).
+- `ConeComplexStar`: subdivisions of cone complexes and star subdivisions, `exists_starFan`, Kato row 3 step R3-3 (#2891).
+- `LogConeComplex`: `LogFanData`, the cone complex data of the toric step for log regular schemes of finite type over an F-finite field of characteristic p, Kato row 3 step R3-4 (#2892).
+
+### Changed
+
+- `ModelLogLifting` and `TaylorData.HasLifting` are recorded as properties, proved where they hold, in place of cited statements (#2889).
+
 ## 0.11.136 - 2026-12-10
 
 Kato row 3 reaches its first resolution step, Nagata Step 5 covers the local birational case, and Theorem 6.3.5(2) and Proposition 9.1.2(c) now hold in characteristic p from the named chart input.
