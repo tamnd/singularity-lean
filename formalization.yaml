@@ -75329,6 +75329,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: the exchange point w_0: exactly one root w_0 of Y^(p-1) = U^p has nu(u - w_0) = 3 - 1/p, the others have nu(u - Y_0) = 1, and the zero tau_0 of step 10 has nu(tau_0 - w_0) = 3 - 1/p. Assumes the facts on s of Example 16.1.5, nu(chi) >= 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.isSeparable_root_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: every zero of psi prime = Phi_u is separable over every intermediate field containing U, for U nonzero. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.mem_henselizationIn_root_exchangePoint_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: Krasner lemma at an exchange point: for a root Y_0 of Y^(p-1) = U^p, the zero tau of psi prime with |Y_0 - tau| < |u| lies in the henselization of k(U, Y_0). Assumes nu(s) = -1/p, nu(chi) > 0 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.mem_henselizationIn_adjoin_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2 the zero tau_0 of psi prime with |u - tau_0| < |u| lies in the henselization of k(U). Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.pot_defectExchangePoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2, pot(F, u, psi prime) = 0 for every intermediate field F containing U. Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.pot_adjoin_defectExchangePoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2, pot(l prime, u, psi prime) = 0 for l prime = k(w, U). Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.fst_measure_defectExchangePoly_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13: for p = 2, the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U. Assumes the facts on s of Example 16.1.5, nu(chi) at least 2 and Omega algebraically closed.'
     - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
       kind: theorem
       status: proved

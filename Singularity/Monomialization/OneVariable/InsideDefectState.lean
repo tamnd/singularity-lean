@@ -36,7 +36,7 @@ The book takes `k` algebraically closed, `s` the series of Example 16.1.5 and `�
 
 ## What is not proved
 
-The exchange direction of step 7 and step 13. The identities of the example are in `OneVariable/InsideDefect.lean`, steps 5 and 6 are in `OneVariable/InsideDefectCount.lean`, the values of step 7 are in `OneVariable/InsideDefectNormalize.lean`, the exchanged field and the state of step 8 are in `OneVariable/InsideDefectExchanged.lean`, steps 10 and 11 are in `OneVariable/InsideDefectRoots.lean`, step 12 is in `OneVariable/InsideDefectExchangePoint.lean`, and the irreducibility of `ψ` over `l^h`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)` of step 3 are in `OneVariable/InsideDefectIrreducible.lean`.
+The exchange direction of step 7, and step 13 for `p ≥ 3`, which the book leaves open. The identities of the example are in `OneVariable/InsideDefect.lean`, steps 5 and 6 are in `OneVariable/InsideDefectCount.lean`, the values of step 7 are in `OneVariable/InsideDefectNormalize.lean`, the exchanged field and the state of step 8 are in `OneVariable/InsideDefectExchanged.lean`, steps 10 and 11 are in `OneVariable/InsideDefectRoots.lean`, step 12 is in `OneVariable/InsideDefectExchangePoint.lean`, step 13 for `p = 2` is in `OneVariable/InsideDefectHenselization.lean`, and the irreducibility of `ψ` over `l^h`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)` of step 3 are in `OneVariable/InsideDefectIrreducible.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
