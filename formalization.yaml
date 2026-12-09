@@ -67193,6 +67193,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.4 of the handbook: for a terminal pair (l, T) for K, a nonzero c in l and an integer N with |c|^N |T| < 1, U = c^N T has |U| < 1 and l(U) = l(T), and (l, U) is a terminal pair for K.'
+    - name: Singularity.Monomialization.valueGroup_le_of_subset_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: if every element of F lies in the henselization of G, then the value group of F lies in that of G; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.residueField_le_of_subset_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: if every element of F lies in the henselization of G, then the residue field of F lies in that of G; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.subset_henselization_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: a subfield lies in every henselization equal to its own; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.valueGroup_eq_of_henselization_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: subfields of the big field with the same henselization have the same value group; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.residueField_eq_of_henselization_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: subfields of the big field with the same henselization have the same residue field; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.ratRank_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the henselization K^h has the rational rank of K; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.residueTrdeg_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the henselization K^h has the residue transcendence degree of K; used in the proof of Lemma 14.2.3 of the handbook.'
+    - name: Singularity.Monomialization.IsTerminalPair.isFunctionFieldIn_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T), l(T) is a function field in the big field.'
+    - name: Singularity.Monomialization.IsTerminalPair.trdeg_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T) for K, trdeg_k l(T) = trdeg_k K.'
+    - name: Singularity.Monomialization.IsTerminalPair.valueGroup_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T) for K, the value group of l(T) is that of K.'
+    - name: Singularity.Monomialization.IsTerminalPair.residueField_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T) for K, the residue field of l(T) is that of K.'
+    - name: Singularity.Monomialization.IsTerminalPair.invariants
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 14.2.3 of the handbook: for a terminal pair (l, T) for K, with the big field algebraically closed, T is transcendental over l, l(T) is a function field with trdeg_k l(T) = trdeg_k K, |l(T)^x| = |K^x| = |(K^h)^x| and the residue fields of l(T), K and K^h agree, so l, l(T), K and K^h have the same rational rank and residue transcendence degree.'
     - name: Singularity.Monomialization.IsTerminalPair.exists_isState
       kind: theorem
       status: proved
