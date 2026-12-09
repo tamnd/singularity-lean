@@ -23,6 +23,7 @@ The structure is constructed (`GaussPointOnLink.ofFiniteType`) for an integral n
 
 * `ControlsAt.isGoodAt`: an ideal that controls some ideal at a point is good there.
 * `isGoodAt_iff_isLogRegular`: Proposition 9.2.5(4), `I` is good at `w` if and only if the centre of `w` on `X_I` is log regular.
+* `LinkFrame.HasGlobalR.exists_isLogRegular`: Corollary 11.1.12, the clause on log regularity: with global property (R), some stable `I` makes the centre on `X_I` of every point of the link log regular.
 * `GaussPointOnLink.idealNorm_le`: Proposition 9.2.2(4), `|J|_w ≤ |J|_η`.
 * `GaussPointOnLink.centre_point_specializes`: Proposition 9.2.2(3), the centre of `η` is a generization of the centre of `w`.
 * `GaussPointOnLink.controlsAt_iff_of_isGoodAt`, `GaussPointOnLink.controlsAt_iff_exists`: Proposition 9.2.4, `I ▷_w J` if and only if `I` is good at `w` and `|J|_η = |J|_w`.
@@ -66,6 +67,17 @@ theorem isGoodAt_iff_isLogRegular {p : ℕ} [Fact p.Prime] (k : Type u)
     refine ⟨Y, f, hf, w', hw', C, n, b, hb, τ, hτ, (w'.norm_le_one _).trans (w'.one_le_norm ?_)⟩
     rw [pullbackIdealAt, stalkIdeal_top, Ideal.map_top]
     trivial
+
+/-- **Corollary 11.1.12** of Volume 10 of the handbook, the clause on log regularity. Let `A` be a link frame over an F-finite field of characteristic `p` with global property (R). Then some stable ideal `I` makes the centre on `X_I` of every point `w` of the link `L(A)` log regular for `π`. The absolute form `LinkFrame.HasGlobalR.exists_controls_univ` with `J = 𝒪` gives a stable `I` that is good at every `w`, and goodness is log regularity of the centre by Proposition 9.2.5(4) (`isGoodAt_iff_isLogRegular`). -/
+theorem LinkFrame.HasGlobalR.exists_isLogRegular {p : ℕ} [Fact p.Prime] {k : Type u} [Field k]
+    [CharP k p] (hk : IsFFiniteField k p) {A : LinkFrame k} (h : A.HasGlobalR p) :
+    ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ∀ w : A.Link, ∃ (Y : Scheme.{u}) (f : Y ⟶ A.X)
+      (_ : IsNormalizedBlowup f I) (w' : BethPoint Y), w'.LiesOver f w.toBethPoint ∧
+        IsLogRegular (Y.presheaf.stalk w'.centre) (pullbackIdealAt f A.boundary w'.centre) := by
+  have : LocallyOfFiniteType A.toBase := IsVariety.finiteType
+  have : QuasiCompact A.toBase := IsVariety.quasiCompact
+  obtain ⟨I, hI, hgood⟩ := h.exists_controls_univ A.isStable_top
+  exact ⟨I, hI, fun w => (isGoodAt_iff_isLogRegular k hk A.toBase).mp (hgood w)⟩
 
 /-- The Gauss point of Section 9.2 of Volume 10 of the handbook for the pair `(X, π)`: for an admissible ideal sheaf `I` that is good at a point `w` of the link `L(X, π)`, a point `η_I(w)` of `L(X, π)` with the properties of Propositions 9.2.2(3) for boundary sections and for centres, 9.2.2(4) and 9.2.5(5) for `I`. The field for Proposition 9.2.2(4) holds for every choice of data, so the point does not depend on any choices, which is Proposition 9.2.2(2). Proposition 9.2.4 and the rest of Proposition 9.2.5 are theorems below. The book proves these from Lemma 9.1.6(1), Lemma 9.1.8 and the computation of Taylor coefficients of boundary sections, and `GaussPointOnLink.ofFiniteType` constructs the structure in the same way. -/
 structure GaussPointOnLink (p : ℕ) (π : X.IdealSheafData) where
