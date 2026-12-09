@@ -26,10 +26,10 @@ namespace Singularity
 
 variable {X : Scheme.{u}}
 
-/-- Proposition 9.2.2(2) of Volume 10 of the handbook: the value `|Tc_R(J R)|_w'` that defines the Gauss point does not depend on the choices. Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense and `I` admissible for `π`. For two normalized blowups `f₁`, `f₂` along `I`, points `w₁`, `w₂` over a point `w` of `L(X, π)`, and log charts, lifts of an absolute `p`-basis and log Taylor maps at their centres, `|Tc_{R₁}(J R₁)|_{w₁} = |Tc_{R₂}(J R₂)|_{w₂}`. The normalized blowups are isomorphic over `X` (`IsNormalizedBlowup.exists_iso`), the isomorphism maps `w₁` to `w₂` (`LinkPoint.comap_injective`), and on the local ring at the centre of `w₁` the Taylor coefficient ideals agree by Lemma 9.1.6(1) (`taylorCoeffIdeal_eq_of_isLogTaylorMap`), with the lifting property of Theorem 9.1.4 (`hasLogLifting_comap`) and Kato's theorem `KatoBoundarySections`. -/
+/-- Proposition 9.2.2(2) of Volume 10 of the handbook: the value `|Tc_R(J R)|_w'` that defines the Gauss point does not depend on the choices. Let `X` be an integral normal locally Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense and `I` admissible for `π`. For two normalized blowups `f₁`, `f₂` along `I`, points `w₁`, `w₂` over a point `w` of `L(X, π)`, and log charts, lifts of an absolute `p`-basis and log Taylor maps at their centres, `|Tc_{R₁}(J R₁)|_{w₁} = |Tc_{R₂}(J R₂)|_{w₂}`. The normalized blowups are isomorphic over `X` (`IsNormalizedBlowup.exists_iso`), the isomorphism maps `w₁` to `w₂` (`LinkPoint.comap_injective`), and on the local ring at the centre of `w₁` the Taylor coefficient ideals agree by Lemma 9.1.6(1) (`taylorCoeffIdeal_eq_of_isLogTaylorMap`), with the lifting property of Theorem 9.1.4 (`hasLogLifting_comap`) and Lemma 9.1.8, which is proved in characteristic `p`. -/
 theorem norm_taylorCoeffIdeal_eq_of_liesOver {p : ℕ} [Fact p.Prime] [IsIntegral X]
     [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
-    (hK : KatoBoundarySections.{u}) (k : Type u) [Field k] [CharP k p]
+    (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     {π I : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X)) (hI : IsAdmissible π I)
     {w : LinkPoint X π} {Y₁ Y₂ : Scheme.{u}} {f₁ : Y₁ ⟶ X} {f₂ : Y₂ ⟶ X}
@@ -80,7 +80,7 @@ theorem norm_taylorCoeffIdeal_eq_of_liesOver {p : ℕ} [Fact p.Prime] [IsIntegra
   have hp : (p : Y₁.presheaf.stalk w₁.centre) = 0 := natCast_eq_zero_stalk k (f₁ ≫ h) w₁.centre
   calc w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre))
       = w₁.norm (taylorCoeffIdeal (taylorMapEquiv ψ τ₂) (pullbackIdealAt f₁ J w₁.centre)) := by
-        rw [taylorCoeffIdeal_eq_of_isLogTaylorMap hK hL₁ hL₂ hp hτ₁ (hτ₂.mapEquiv ψ (hmap π))]
+        rw [taylorCoeffIdeal_eq_of_isLogTaylorMap hL₁ hL₂ hp hτ₁ (hτ₂.mapEquiv ψ (hmap π))]
         rfl
     _ = w₁.norm ((taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J (e.hom w₁.centre))).map ψ) := by
         rw [← hmap J]

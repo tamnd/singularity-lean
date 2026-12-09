@@ -168,7 +168,7 @@ its normalized blowup `ρ : Y ⟶ X` and the centre `y₀` of the lift of `w` to
 controls `J` at every point of the tube of `y₀`. The point `y₀` is closed when the residue field
 of `|·|_w` is algebraic over `k`. -/
 theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
-    (hK : KatoBoundarySections.{u}) [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
+    [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial)
     (w : A.Link) (hw : w.IsValuative)
     (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
     (J : A.X.IdealSheafData) :
@@ -416,7 +416,7 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
     rw [hπR]
     exact hrad o (hadapt _ (hΨ o (Finset.mem_insert_of_mem ho) ho0)).1 ho0'
   obtain ⟨I, hIs, -, Y, ρ, y₀, hρ, hw₀, hc, e, he⟩ :=
-    A.exists_isStable_controlsAt_chartRing hK hk hA w hw U hU g hg f hfg hπ N hR hN' hLR J S hJ hS
+    A.exists_isStable_controlsAt_chartRing hk hA w hw U hU g hg f hfg hπ N hR hN' hLR J S hJ hS
   refine ⟨I, hIs, Y, ρ, y₀, hρ, fun halg => ?_, hw₀, hc⟩
   -- part 2: `y₀` is closed
   have : IsProper ρ := hρ.isProper
@@ -439,43 +439,43 @@ theorem exists_isStable_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
 
 /-- **Proposition 8.4.8**, part 1, in the form `HasChartsAt`: local monomialization at a
 valuative point `w` of the link of a trivial frame gives charts at `w`. -/
-theorem hasChartsAt_of_hasLM {p : ℕ} [Fact p.Prime] (hK : KatoBoundarySections.{u}) [CharP k p]
+theorem hasChartsAt_of_hasLM {p : ℕ} [Fact p.Prime] [CharP k p]
     (hk : IsFFiniteField k p) (hA : A.IsTrivial) (w : A.Link) (hw : w.IsValuative)
     (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw)) :
     A.HasChartsAt p w := fun J _ => by
   obtain ⟨I, hI, Y, ρ, y₀, hρ, -, hw₀, hc⟩ :=
-    A.exists_isStable_controlsAt_of_hasLM hK hk hA w hw hLM J
+    A.exists_isStable_controlsAt_of_hasLM hk hA w hw hLM J
   exact ⟨I, hI, Y, ρ, y₀, hρ, hw₀, hc⟩
 
 /-- **Proposition 8.4.8**, part 1: under local monomialization at a valuative point `w` of the
 link of a trivial frame, every stable ideal `J` has a stable ideal `I` with `I ▷_w J`. -/
-theorem exists_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime] (hK : KatoBoundarySections.{u})
+theorem exists_controlsAt_of_hasLM {p : ℕ} [Fact p.Prime]
     [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial) (w : A.Link) (hw : w.IsValuative)
     (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
     {J : A.X.IdealSheafData} (hJ : A.IsStable J) :
     ∃ I : A.X.IdealSheafData, A.IsStable I ∧ ControlsAt p A.boundary I J w.toBethPoint :=
-  A.exists_controlsAt_of_hasChartsAt (A.hasChartsAt_of_hasLM hK hk hA w hw hLM) hJ
+  A.exists_controlsAt_of_hasChartsAt (A.hasChartsAt_of_hasLM hk hA w hw hLM) hJ
 
 /-- Local monomialization at a valuative point `w` whose residue field is algebraic over `k`
 gives charts at `w` with closed centres. -/
-theorem hasClosedChartsAt_of_hasLM {p : ℕ} [Fact p.Prime] (hK : KatoBoundarySections.{u})
+theorem hasClosedChartsAt_of_hasLM {p : ℕ} [Fact p.Prime]
     [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial) (w : A.Link) (hw : w.IsValuative)
     (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
     (halg : letI := A.algebraFunctionField; Algebra.IsAlgebraic k (A.absValue w hw).ResidueField) :
     A.HasClosedChartsAt p w := fun J _ => by
   obtain ⟨I, hI, Y, ρ, y₀, hρ, hcl, hw₀, hc⟩ :=
-    A.exists_isStable_controlsAt_of_hasLM hK hk hA w hw hLM J
+    A.exists_isStable_controlsAt_of_hasLM hk hA w hw hLM J
   exact ⟨I, hI, Y, ρ, y₀, hρ, hcl halg, hw₀, hc⟩
 
 /-- **Proposition 8.4.8**, part 2: under local monomialization at a valuative point `w` of the
 link of a trivial frame whose residue field is algebraic over `k`, clause (R1) of property (R)
 holds at `w`. -/
-theorem chartNearFibreAt_of_hasLM {p : ℕ} [Fact p.Prime] (hK : KatoBoundarySections.{u})
+theorem chartNearFibreAt_of_hasLM {p : ℕ} [Fact p.Prime]
     [CharP k p] (hk : IsFFiniteField k p) (hA : A.IsTrivial) (w : A.Link) (hw : w.IsValuative)
     (hLM : letI := A.algebraFunctionField; Charts.ValuedField.HasLM (A.absValue w hw))
     (halg : letI := A.algebraFunctionField; Algebra.IsAlgebraic k (A.absValue w hw).ResidueField) :
     A.ChartNearFibreAt p w :=
-  A.chartNearFibreAt_of_hasClosedChartsAt hA (A.hasClosedChartsAt_of_hasLM hK hk hA w hw hLM halg)
+  A.chartNearFibreAt_of_hasClosedChartsAt hA (A.hasClosedChartsAt_of_hasLM hk hA w hw hLM halg)
 
 end LinkFrame
 
