@@ -4,12 +4,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.PBasis.Infinite
 import Singularity.Monomialization.PBasis.MacLane
+import Singularity.Algebra.PBasisSeparable
 
 /-!
 # The criterion of Mac Lane for any field
 
 This file proves Theorem 3.2.7 of Volume 10 of the handbook, conditions (i), (iii) and (iv) and the
-last claim, for a field `k` of characteristic `p` with any `p`-basis, finite or not. Let `K / k` be
+last claim, and Lemma 3.2.6, for a field `k` of characteristic `p` with any `p`-basis, finite or
+not. Let `K / k` be
 an extension of fields. A `p`-basis of `k` is a set `B` with `Singularity.IsPBasisSet ⊥ p B`, and it
 is `p`-independent in `K` when its image is `p`-independent over the prime field of `K`.
 
@@ -22,6 +24,8 @@ is `p`-independent in `K` when its image is `p`-independent over the prime field
 * `Singularity.macLane_tfae_set`: Theorem 3.2.7, conditions (i), (iii) and (iv) are equivalent.
 * `Singularity.exists_isPBasisSet_superset_image`: Theorem 3.2.7, last claim: if `K / k` is
   separable, every `p`-basis of `k` extends to a `p`-basis of `K`.
+* `Singularity.IsPBasisSet.image_of_isSeparable`: Lemma 3.2.6 for any `p`-basis: if `L / M` is
+  separable algebraic, every `p`-basis of `M` is a `p`-basis of `L`.
 
 ## The proof
 
@@ -30,6 +34,9 @@ each element of `S` lies in `k^p(T)` for a finite `T ⊆ B`, so `S` lies in the 
 `p`-monomials of a finite `U ⊆ B`. The argument for a finite `p`-basis
 (`Singularity.preservesPIndep_of_mem_span`) applies to `U`. The last claim is Theorem 3.2.3(a) in
 `K` (`Singularity.IsPIndependentSet.exists_isPBasisSet_superset`).
+
+For Lemma 3.2.6, the image of `B` is `p`-independent by (i) ⇒ (iv). It generates `L` over `L^p`,
+because `M = M^p(B)` and `L = L^p(M)` (`Singularity.Algebra.pSubring_eq_top_of_isSeparable`).
 -/
 
 open Singularity.Algebra Singularity.Algebra.MacLaneCriterion
@@ -99,5 +106,48 @@ theorem exists_isPBasisSet_superset_image [CharP k p] [Algebra.IsTranscendentalS
   exact (IsPIndependentSet.image_of_preservesPIndep
     (preservesPIndep_iff_isTranscendentalSeparable.mpr inferInstance)
     hB).exists_isPBasisSet_superset
+
+section Separable
+
+variable {M L : Type*} [Field M] [Field L] [Algebra M L]
+
+/-- **Lemma 3.2.6** for any `p`-basis. Let `L / M` be separable algebraic. Then every `p`-basis
+of `M`, finite or not, is a `p`-basis of `L`. -/
+theorem IsPBasisSet.image_of_isSeparable [CharP L p] [Algebra.IsSeparable M L] {B : Set M}
+    (hB : IsPBasisSet (⊥ : Subfield M) p B) :
+    IsPBasisSet (⊥ : Subfield L) p (algebraMap M L '' B) := by
+  have : CharP M p := (Algebra.charP_iff M L p).mpr inferInstance
+  refine ⟨IsPIndependentSet.image_of_preservesPIndep
+    (preservesPIndep_iff_isTranscendentalSeparable.mpr inferInstance) hB.1, ?_⟩
+  set F := IntermediateField.adjoin (pSubring (K := L) (⊥ : Subfield L) p) (algebraMap M L '' B)
+  have hp : pSubring (K := M) (⊥ : Subfield M) p ≤
+      (F.toSubfield.comap (algebraMap M L)).toSubring := by
+    refine Subring.closure_le.mpr ?_
+    rintro _ (⟨c, rfl⟩ | ⟨a, rfl⟩)
+    · exact (bot_le : ⊥ ≤ F.toSubfield.comap (algebraMap M L)) c.2
+    · change algebraMap M L (a ^ p) ∈ F
+      rw [map_pow]
+      exact F.algebraMap_mem ⟨_, pow_mem_pSubring _⟩
+  have hM : ∀ m : M, algebraMap M L m ∈ F := by
+    intro m
+    have hm : m ∈ IntermediateField.adjoin (pSubring (K := M) (⊥ : Subfield M) p) B := by
+      rw [hB.2]
+      exact IntermediateField.mem_top
+    rw [← IntermediateField.mem_toSubfield, IntermediateField.adjoin_toSubfield] at hm
+    refine (Subfield.closure_le (t := F.toSubfield.comap (algebraMap M L))).mpr
+      (Set.union_subset ?_ fun b hb => ?_) hm
+    · rintro _ ⟨c, rfl⟩
+      exact hp c.2
+    · exact IntermediateField.subset_adjoin _ _ (Set.mem_image_of_mem _ hb)
+  refine eq_top_iff.mpr fun x _ => ?_
+  have hx : x ∈ pSubring (K := L) M p := by
+    rw [pSubring_eq_top_of_isSeparable M L]
+    exact Subring.mem_top x
+  refine (Subring.closure_le (t := F.toSubalgebra.toSubring)).mpr ?_ hx
+  rintro _ (⟨m, rfl⟩ | ⟨a, rfl⟩)
+  · exact hM m
+  · exact F.algebraMap_mem ⟨a ^ p, pow_mem_pSubring a⟩
+
+end Separable
 
 end Singularity
