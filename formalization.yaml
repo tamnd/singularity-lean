@@ -9792,6 +9792,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (1): the exceptional set E of the blowup of an snc pair along a stratum is a component of the boundary of the inverse image of the boundary.'
+    - name: Singularity.setOf_maximal_isIrreducible_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the components: for a continuous map f that restricts to a homeomorphism away from a closed set S with inverse image E, and a closed set A, if E is a maximal irreducible subset of the inverse image of A and no maximal irreducible subset of A lies in S, then the maximal irreducible subsets of the inverse image of A are E and the closures of the inverse images of the maximal irreducible subsets D of A minus E.'
+    - name: Singularity.not_subset_closure_of_mem_boundaryComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the components: no component of the boundary lies in the closure of the generic point of a stratum with at least two components through it.'
+    - name: Singularity.IsBlowup.boundaryComponents_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (1): on the blowup of an snc pair along a stratum with at least two components through it, the components of the boundary are the exceptional set E and the strict transforms of the components D, the closures of the inverse image of D minus E.'
+    - name: Singularity.IsBlowup.stratumBlowup_part_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(1) (node SG0V100712), proved for X locally Noetherian: the blowup of an snc pair along a stratum with at least two components through it is an snc pair, E is a component of its boundary, the other components are the strict transforms of the components D, and at their generic points m_E is the sum of the m_D over the components through the stratum and the multiplicity along the strict transform of D is m_D.'
     - name: Singularity.eraseVarsQuotient
       kind: definition
       status: proved

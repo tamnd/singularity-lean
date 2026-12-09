@@ -148,6 +148,7 @@ import Singularity.Link.StratumBlowupSnc
 import Singularity.Link.StratumBlowupStrict
 import Singularity.Link.StratumBlowupExceptional
 import Singularity.Link.StratumBlowupIrreducible
+import Singularity.Link.StratumBlowupComponents
 import Singularity.Link.SkeletonClosed
 import Singularity.Link.SkeletonRetraction
 import Singularity.Link.RetractionBound
