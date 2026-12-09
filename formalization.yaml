@@ -70657,6 +70657,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: the ring R = k[x1, zeta_2] localized at (x1, zeta_2 + f_m), with monomial coordinate x1 and corank coordinate zeta_2 + f_m, is a monomial chart of l(U).'
+    - name: Singularity.Monomialization.mul_sub_one_add_sub_one_of_prime
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: p (p - 1) + (p - 1) = p^2 - 1 for a prime p, used in Example 16.5.5 of the handbook.'
+    - name: Singularity.Monomialization.isUnitIn_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: zeta_2, 1 - x1^(p-1), zeta and Z_0 + x1^(p(m+1) - (p-1)) zeta_2 are units of R.'
+    - name: Singularity.Monomialization.secondCoord_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: the monomial multiplier of zeta_2: zeta_2 x^(p-1) x^N (U^(p-1) - x^(p-1)) = (U^p (U^(p-1) - x^(p-1)) - x^(p-1) U^(p-1)) U^N.'
+    - name: Singularity.Monomialization.isResolvingChart_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: the chart of R is a resolving chart for (l, U, psi; k[x], {x}) (Definition 15.2.1): monomial denominators over k[x, U], x an adapted monomial, psi(U) a monomial, and condition (iv) with beta = x1^(p-1).'
+    - name: Singularity.Monomialization.exists_isUnitIn_pow_sub_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: U^p - x^(p-1) = x1^(p^2 - 1) r with r a unit of R and |x1^(p^2 - 1)| < |x^(p-1)| = delta^p.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved

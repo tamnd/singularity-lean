@@ -36,7 +36,7 @@ As in `OneVariable/OutsideArtinSchreierState.lean`, `k` is any subfield of `κ` 
 
 ## What is not proved
 
-The ring `R = k[x', ζ_2]_{(x', ζ_2 + f_m)}` of step 9, with the residue `-f_m` of `ζ_2` and the monomial chart of `l(U)` it carries, is in `OneVariable/OutsideArtinSchreierChart.lean`; the resolving chart is not formalized.
+The ring `R = k[x', ζ_2]_{(x', ζ_2 + f_m)}` of step 9, with the residue `-f_m` of `ζ_2` and the monomial chart of `l(U)` it carries, is in `OneVariable/OutsideArtinSchreierChart.lean`, and the resolving chart in `OneVariable/OutsideArtinSchreierResolving.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
