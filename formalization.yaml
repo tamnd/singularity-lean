@@ -7675,6 +7675,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the combinatorial part: every fan F has a regular fan that subdivides F, is projective over F and contains every regular cone of F. The statement on the toric varieties is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularScheme_spec_iff_isRegularRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, step of Theorem 24.3.1 of the handbook (map node SG0000001T): for a Noetherian ring R, Spec R is a regular scheme if and only if R is a regular ring.'
+    - name: Singularity.Toric.isRegularScheme_toricScheme_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 6.4.4(4) for the scheme, used in Theorem 24.3.1 (map node SG0000001T): for a cone sigma, U_sigma = Spec k[S_sigma] is regular if and only if sigma is regular.'
+    - name: Singularity.Fan.isRegularLocalRing_stalk_ι_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, step of Theorem 24.3.1 of the handbook (map node SG0000001T): the local ring of X_Sigma at a point of the chart U_sigma is regular if and only if that of U_sigma is.'
+    - name: Singularity.Fan.range_ι_subset_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, step of Theorem 24.3.1 of the handbook (map node SG0000001T): the chart U_sigma of a regular cone sigma lies in the regular locus of X_Sigma.'
+    - name: Singularity.Fan.isRegularScheme_toricVariety_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, step of Theorem 24.3.1 of the handbook (map node SG0000001T): the toric variety X_Sigma of a fan is regular if and only if every cone of Sigma is regular.'
+    - name: Singularity.toric_resolution_regular
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the fan and the first claim on the toric varieties: every fan Sigma has a regular fan Sigma'' that subdivides Sigma, is projective over Sigma and contains every regular cone of Sigma, and X_Sigma'' is regular. That the toric morphism is projective, an isomorphism over the regular locus of X_Sigma, and that the complement of the torus is an snc divisor, is not formalized.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
