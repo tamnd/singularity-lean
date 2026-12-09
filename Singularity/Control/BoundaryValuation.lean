@@ -231,8 +231,10 @@ theorem level_nonneg (g : R) : 0 ≤ C.level ℓ g := by
   unfold level
   split_ifs <;> simp
 
-/-- `R / I_Q` is a regular local ring with regular system of parameters the images of the `y_l`, so it is a domain. -/
-theorem isDomain_quotient_boundaryIdeal [IsNoetherianRing R] : IsDomain (R ⧸ C.boundaryIdeal) := by
+variable (C) in
+/-- **`R / I_Q` is a regular local ring**, with regular system of parameters the images of the `y_l`. -/
+theorem isRegularLocalRing_quotient_boundaryIdeal [IsNoetherianRing R] :
+    IsRegularLocalRing (R ⧸ C.boundaryIdeal) := by
   have : Nontrivial (R ⧸ C.boundaryIdeal) := Ideal.Quotient.nontrivial_iff.mpr
     (ne_top_of_le_ne_top (maximalIdeal.isMaximal R).ne_top boundaryIdeal_le_maximalIdeal)
   have : IsLocalRing (R ⧸ C.boundaryIdeal) :=
@@ -250,11 +252,14 @@ theorem isDomain_quotient_boundaryIdeal [IsNoetherianRing R] : IsDomain (R ⧸ C
     classical
     rw [← Set.image_univ, ← Finset.coe_univ, ← Finset.coe_image, Set.ncard_coe_finset]
     exact Finset.card_image_le.trans_eq (Finset.card_fin _)
-  have : IsRegularLocalRing (R ⧸ C.boundaryIdeal) := by
-    refine IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ ?_
-    rw [hmax, hdim]
-    exact_mod_cast (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range _)).trans hcard
-  exact Algebra.isDomain_of_isRegularLocalRing _
+  refine IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ ?_
+  rw [hmax, hdim]
+  exact_mod_cast (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range _)).trans hcard
+
+/-- `R / I_Q` is a regular local ring, so it is a domain. -/
+theorem isDomain_quotient_boundaryIdeal [IsNoetherianRing R] : IsDomain (R ⧸ C.boundaryIdeal) :=
+  have := C.isRegularLocalRing_quotient_boundaryIdeal
+  Algebra.isDomain_of_isRegularLocalRing _
 
 section CharP
 

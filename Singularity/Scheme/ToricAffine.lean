@@ -305,9 +305,11 @@ noncomputable def regularAlgEquiv (b : Module.Basis (Fin r) ℤ (Fin r → ℤ))
 
 end RegularAlg
 
-variable (k : Type u) [Field k]
+section RegularRing
 
-/-- **Proposition 6.4.4(4)** over `k`: `k[ℕ^t × ℤ^{r - t}]` is a regular ring. It is the localization of the polynomial ring `k[S_{σ₀}] = k[x_1, ..., x_r]`, `σ₀` the positive orthant, at `∏_{j ∉ t} x_j`, by part 2 for the face `⟨e_i : i ∈ t⟩ = σ₀ ∩ m^⊥`, `m = ∑_{j ∉ t} e_j^*`. -/
+variable (k : Type u) [CommRing k] [IsRegularRing k]
+
+/-- **Proposition 6.4.4(4)** over a regular ring `k`: `k[ℕ^t × ℤ^{r - t}]` is a regular ring. It is the localization of the polynomial ring `k[S_{σ₀}] = k[x_1, ..., x_r]`, `σ₀` the positive orthant, at `∏_{j ∉ t} x_j`, by part 2 for the face `⟨e_i : i ∈ t⟩ = σ₀ ∩ m^⊥`, `m = ∑_{j ∉ t} e_j^*`. -/
 theorem isRegularRing_coordMonoid (t : Finset (Fin r)) :
     IsRegularRing (AddMonoidAlgebra k (coordMonoid t)) := by
   classical
@@ -356,6 +358,10 @@ theorem isRegularRing_coordMonoid (t : Finset (Fin r)) :
       (Submonoid.powers (AddMonoidAlgebra.single (⟨e, heσ⟩ : monoid σ₀) (1 : k)))
   exact IsRegularRing.of_ringEquiv
     (AddMonoidAlgebra.domCongr k k (AddEquiv.addSubmonoidCongr (monoid_cone_basisVec t))).toRingEquiv
+
+end RegularRing
+
+variable (k : Type u) [Field k]
 
 /-- **Proposition 6.4.4(4)** over `k`: for `σ` regular, `k[S_σ]` is a regular ring. -/
 theorem IsRegular.isRegularRing_toricRing {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsRegular σ) :
