@@ -11540,10 +11540,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (3): the norm of every ideal sheaf at w is at most its norm at r(w).'
+    - name: Singularity.IsStratumPoint.eq_of_specializes_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (2): two generic points of strata with the same components that are generizations of the same point are equal.'
+    - name: Singularity.IsStratumPoint.eq_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (2): two generic points of strata with the same components, one a generization of the other, are equal.'
+    - name: Singularity.LinkPoint.componentWeight_eq_of_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (2): the coordinates of the monomial point Phi_S(alpha) along the components through S are the weights alpha_i.'
+    - name: Singularity.LinkPoint.IsRetraction.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (2): the retraction is a function, the image r(w) of a point w is unique.'
+    - name: Singularity.LinkPoint.IsRetraction.eq_of_mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (2): the retraction is the identity on the skeleton.'
     - name: Singularity.SncLinkTheorem
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The cells Phi_S are closed embeddings (LinkPoint.exists_isClosedEmbedding_stratumSimplex in Singularity/Link/StratumCell.lean). The open cells partition the skeleton (LinkPoint.eq_of_isMonomialAt_of_isStratumPoint in Singularity/Link/SkeletonDisjoint.lean and LinkPoint.existsUnique_of_mem_skeleton in Singularity/Link/SkeletonCover.lean). A monomial point at a stratum is a monomial point with positive weights at its centre, the generic point of a face (BethPoint.IsMonomialAt.isMonomialAt_centre in Singularity/Link/SkeletonFace.lean). The skeleton is closed (LinkPoint.isClosed_skeleton in Singularity/Link/SkeletonClosed.lean). The retraction r(w) exists (LinkPoint.exists_isRetraction in Singularity/Link/SkeletonRetraction.lean) and keeps the coordinates along the components of the boundary (LinkPoint.IsRetraction.componentWeight_eq). Still missing: the continuity of r, r(u) = u on the skeleton, and the fibre statement. The retraction increases seminorms (LinkPoint.IsRetraction.exists_specializes_le and LinkPoint.IsRetraction.idealNorm_le in Singularity/Link/RetractionBound.lean).'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. This is a definition of a proposition. The package does not prove it yet: the book derives it from Theorem 7.2.3, whose parts (1) and (2) are proved in Singularity/Link/MonomialValuation.lean. The cells Phi_S are closed embeddings (LinkPoint.exists_isClosedEmbedding_stratumSimplex in Singularity/Link/StratumCell.lean). The open cells partition the skeleton (LinkPoint.eq_of_isMonomialAt_of_isStratumPoint in Singularity/Link/SkeletonDisjoint.lean and LinkPoint.existsUnique_of_mem_skeleton in Singularity/Link/SkeletonCover.lean). A monomial point at a stratum is a monomial point with positive weights at its centre, the generic point of a face (BethPoint.IsMonomialAt.isMonomialAt_centre in Singularity/Link/SkeletonFace.lean). The skeleton is closed (LinkPoint.isClosed_skeleton in Singularity/Link/SkeletonClosed.lean). The retraction r(w) exists (LinkPoint.exists_isRetraction in Singularity/Link/SkeletonRetraction.lean) and keeps the coordinates along the components of the boundary (LinkPoint.IsRetraction.componentWeight_eq). The retraction is a function (LinkPoint.IsRetraction.unique) and is the identity on the skeleton (LinkPoint.IsRetraction.eq_of_mem_skeleton), both in Singularity/Link/RetractionSkeleton.lean. Still missing: the continuity of r and the fibre statement. The retraction increases seminorms (LinkPoint.IsRetraction.exists_specializes_le and LinkPoint.IsRetraction.idealNorm_le in Singularity/Link/RetractionBound.lean).'
     - name: Singularity.SncLinkDeformationRetract
       kind: statement
       status: known
