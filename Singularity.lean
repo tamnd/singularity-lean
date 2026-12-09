@@ -778,6 +778,7 @@ import Singularity.Algebra.FrobeniusCompletion
 import Singularity.Algebra.FFiniteRegularLocus
 import Singularity.Algebra.FFiniteNagata
 import Singularity.Algebra.FFiniteCatenary
+import Singularity.Algebra.FFiniteGRing
 import Singularity.Algebra.CoefficientFieldPerfect
 import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.CohenStructure
