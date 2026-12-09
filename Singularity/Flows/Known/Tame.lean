@@ -22,7 +22,7 @@ Suppose that every root `α` of every nonzero `P^φ` has `|y - α| > ρ`, which 
 
 The book's Step 5. Let `μ` be the least distance `|y - α|` over the roots `α` of `P`, and `S` the roots at distance `μ`, with `m = |S|`. Write `P(y + t) = a B(t) A(t)` with `B = ∏_{α ∈ S} ((y - α) + t)` and `A` the product over the other roots. Then `B` is monic of degree `m` with `|B_i| μ^i ≤ μ^m`, and `A` is dominated at some `c > μ`. In the coefficient `∑_{i ≤ m} B_i A_{m - i}` of `t^m` in `B A`, the term `B_m A_0 = A_0` is strictly larger than the others, so `|D_m P(y)| = |a| |A_0|`, while `|P(y)| = |a| |A_0| μ^m`.
 
-The book proves the theorem for every finite separable extension `K` of `M(y)` inside the closure of `C(y)`. Steps 1 and 2 of that proof, the extension of the translation to the closure, are in `Known/TameClosure.lean`. Step 3, the restriction to `K` through a `p`-basis, is not in Lean yet.
+The book proves the theorem for every finite separable extension `K` of `M(y)` inside the closure of `C(y)`. Steps 1 and 2 of that proof, the extension of the translation to the closure, are in `Known/TameClosure.lean`. Steps 3 to 5, the restriction to `K` through a `p`-basis, are in `Known/TameRestrict.lean`.
 -/
 
 open Polynomial NNReal Singularity.Algebra
