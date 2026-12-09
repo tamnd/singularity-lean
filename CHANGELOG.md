@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.81 - 2026-12-09
+
+This release proves Proposition 12.2.6 in the form of the book and Theorem 3.2.3(c) for every p-basis, states Corollary 8.5.2 with the statements for the field k alone, and proves the bound r(α) ≤ c of Worked example 20.4.6, Step 1.
+
+### Added
+- Proposition 12.2.6 in the form of the book, with no named hypotheses (`OneBlowup.exists_isStrongResolutionOfPair_of_isNormalizedBlowup`, `Frames/NormalizedDescent.lean`). The file also proves the local form of Lemma 12.2.2 on a Noetherian scheme whose local rings are domains, the blowup property on an open cover (`isBlowup_of_iSup_eq_top`) and the restriction of integral closures of powers (`comap_integralClosurePowSheaf`) (#2357).
+- Theorem 3.2.3(c) for every e and every p-basis: the p^e-monomials are linearly independent over K^(p^e), K = K^(p^e)[B], and [K : K^(p^e)] = p^(e |B|) for a finite p-basis (`IsPIndependent.linearIndependent_iterateFrobenius`, `IsPBasisSet.adjoin_iterateFrobenius_eq_top`, `IsPBasis.finrank_iterateFrobenius_range_eq`, `PBasis/FrobeniusPower.lean`) (#2361).
+- Remark 21.1.6(a) and the bound r(α) ≤ c of Worked example 20.4.6, Step 1 (`forall_lt_mul_iff`, `c_le_mul_radius`, `le_c_of_lt_cap`, `radius_le_c`, `Charts/Rescaled.lean`) (#2360).
+
+### Changed
+- Corollary 8.5.2 takes the statements for the field k alone: `LinkInputsOver p k n` (M_n(k), F_n(k), C_n(k)), the three parts of Question 8.4.3 for k and `FramePatchingOver p n k` (P_n(k)). The proof uses Theorems 11.2.4 and 12.3.1 over k only. `linkPatchingInDim_of_statements` keeps the form over all fields (#2356).
+
 ## 0.11.80 - 2026-12-09
 
 This release proves Lemma 9.1.8 in characteristic p and deletes the named input `KatoBoundarySections`. It also proves the dimension claim of Appendix A.6.4, Example 21.2.3, step 7 of Example 16.5.5 and the hypotheses of Theorem 19.2.6 in Example 19.2.7, and it removes the last `import Mathlib` workarounds.
