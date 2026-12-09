@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.112 - 2026-12-10
+
+This release proves Theorem 4.5.3, the main theorem of ramification theory, so the cited statement RamificationTheory is no longer needed anywhere. It also proves Proposition 7.5.4(3) on the links of toric pairs, completes Proposition 4.2.5 with the directed system of proper models, puts all claims of Proposition 2.5.2 into one theorem, and proves Theorem 6.4.5(3) over a field.
+
+### Added
+- Theorem 4.5.3, the main theorem of ramification theory (#2700), from the bounds (G^T : G^V) at most e(K^V/K) (#2689) and (G^Z : G^T) at most the separable degree of the residue extension (#2698)
+- Proposition 7.5.4(3): the links of toric pairs through a regular subdivision (#2703), from the monomial points of the strata (#2688), the cells and the skeleton (#2690) and the retraction (#2694)
+- Proposition 4.2.5: the proper models of K/k as schemes form a directed system (#2699)
+- Proposition 2.5.2: one blowup resolves the D4 surface in characteristic 2, all claims together (#2695)
+- Theorem 6.4.5(3): the star subdivision at the sum of the rays of a cone is the blowup of its orbit ideal (#2696)
+- Proposition 6.2.9 for a Noetherian scheme whose local rings are integrally closed domains, and parts 1 and 2 globally (#2692)
+- Theorem 6.3.5(1) in characteristic p, the domain part: a log regular local ring is a domain (#2691)
+- Example 16.6.5, step 12: the exchange point (#2693), and step 13 for p = 2: the new potential is 0 (#2701)
+
+### Changed
+- Corollaries 4.5.4 and 4.5.5, Theorem 4.4.4, the remark after 4.6.7, and Theorems 4.7.3(c) and 4.7.5(c), (d) no longer take the hypothesis RamificationTheory (#2702)
+- A name clash between two toric files is fixed (#2697)
+
 ## 0.11.111 - 2026-12-10
 
 This release proves Appendix A.6.3 for schemes locally of finite type, which removes the hypothesis hreg from the theorems over all fields. It also gives Proposition 6.3.7(1) to (3) for schemes, completes Proposition 2.5.2(c), proves Lemma 11.1.2 in the form of the book, proves Proposition 6.4.6(2) over a Noetherian integrally closed domain, adds most of Proposition 7.6.5 and the first part of Theorem 4.5.3, and cuts the last imports of the archive from the library.
@@ -16,6 +34,7 @@ This release proves Appendix A.6.3 for schemes locally of finite type, which rem
 - Proposition 6.4.6(2) over a Noetherian integrally closed domain (#2675)
 - Proposition 7.6.5: the blowup of a stratum of an snc pair is an snc pair (#2669), the multiplicities of the strict transforms (#2672), and the multiplicity of the exceptional divisor (#2681)
 - Proposition 7.5.4(3): the strata of the toric resolution correspond to the nonzero cones of the fan (#2685)
+- Proposition 7.5.4(3): monomial seminorms on a regular toric chart equal toric seminorms (#2686)
 - Theorem 4.5.3: over the ramification field the value group grows by a p-group and the residue field grows purely inseparably (#2682)
 - Example 9.3.9: control of (x, y) at the point P2 (#2671)
 - Example 16.6.5, step 7: the values of the normalization (#2673), and step 8: the exchanged field and the new state (#2680)
