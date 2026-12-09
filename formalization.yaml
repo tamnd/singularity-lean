@@ -71421,10 +71421,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: if the separable degree of the residue field of F over that of K is the inertia degree, then the residue field of F is separable over that of K.'
+    - name: Singularity.Monomialization.relIndex_valueGroupImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory: for an intermediate field F of L/K finite, the index of the value group of K in the value group of F, inside the value group of w, is the ramification index of the restriction of w to F over K.'
+    - name: Singularity.Monomialization.ramificationTheory
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. This proves the statement RamificationTheory [EP, Theorems 5.2.7, 5.2.9 and 5.3.3].'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollaries 4.5.4 and 4.5.5 use: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollaries 4.5.4 and 4.5.5 use: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. Proved as Singularity.Monomialization.ramificationTheory. This is a definition of a proposition.'
     - name: Singularity.Monomialization.IsTame
       kind: definition
       status: proved
