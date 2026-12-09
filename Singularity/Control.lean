@@ -20,6 +20,7 @@ import Singularity.Control.LogBlowupChartFace
 import Singularity.Control.LogBlowupChartRegular
 import Singularity.Control.LogBlowupChartAt
 import Singularity.Control.LogChartFace
+import Singularity.Control.LogChartFaceQuot
 import Singularity.Control.LogChartSpread
 import Singularity.Control.LogChartFlat
 import Singularity.Control.LogChartStratum
