@@ -24,12 +24,14 @@ Corollary 17.6.4 says that over a field `k` finitely generated over a perfect fi
 * `isAbsolutelyThick_tfae`: Proposition 17.6.2(a), forms (i), (v) and (vi), for any valuation `v : K → ℝ≥0`.
 * `exists_repr_le_iff`: the coordinate shape and the book's shape of form (i) agree.
 * `isAbsolutelyThick_tfae_completion`: Proposition 17.6.2(a), the six forms.
-* `monomialization_shift`: Theorem 17.6.3.
+* `exists_centerLocalRing_shift`: the proof of Theorem 17.6.3, for any property of the local ring at the center.
+* `monomializationRatRank_shift`: Theorem 17.6.3, for Statement M in the form of the book.
+* `monomialization_shift`: Theorem 17.6.3, for the weaker form `RankOneMonomializationOver`.
 * `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4.
 
 ## The choices
 
-The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, so `monomialization_shift` holds for every field `F`. Corollary 17.6.4 keeps the inputs of Theorem 17.5.1 over `F` (`MonomializationInputs`) as a hypothesis.
+The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, so `monomializationRatRank_shift` holds for every field `F`. The shift keeps the valuation ring `V` and the local ring at its center, so it holds for any property of that local ring (`exists_centerLocalRing_shift`), in particular for the book's form of Statement M and for the weaker form `RankOneMonomializationOver`. Corollary 17.6.4 keeps the inputs of Theorem 17.5.1 over `F` (`MonomializationInputs`) as a hypothesis.
 
 In Proposition 17.6.2(a), form (iii) is the linear independence of the `p`-monomials over `K̂^p`. It is the injectivity of `K ⊗_{K^p} K̂^p → K̂`, since the `p`-monomials are a basis of `K` over `K^p`. Form (iv) is `PreservesPIndep p K K̂`, the separability of Definition 3.2.2 in the form of Mac Lane's criterion. Form (ii) uses `Module.finrank`, which is `0` for an infinite degree. That case does not arise, since the `p`-monomials span `K̂` over `K̂^p`.
 
@@ -40,14 +42,19 @@ universe u
 
 namespace Singularity.Monomialization
 
-/-- Theorem 17.6.3, the shift for Statement M. Let `F` be a field, `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`, and `n ≥ 0`. If `M_{n+e}(F)` holds, then `M_n(k)` holds. The book asks that `F` be perfect; the proof does not use it. -/
-theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {e n : ℕ}
-    (hk : IsFunctionField F k) (he : Algebra.trdeg F k = e)
-    (hM : RankOneMonomializationOver F (n + e)) : RankOneMonomializationOver k n := by
+/-- The proof of Theorem 17.6.3, for any property `P` of the local ring at the center. Let `F ⊆ k ⊆ K` be fields with `k` finitely generated over `F`, `V` a valuation ring of `K` that contains `k`, and `A ⊆ V` an affine model of `K/k`. Assume that for every affine model `A₀ ⊆ V` of `K/F` there is an affine model `B₀ ⊇ A₀` of `K/F` in `V` whose local ring `R` at the center of `V` has the property `P`. Then there is an affine model `B ⊇ A` of `K/k` in `V` with the same property, if `trdeg_F k = e`, `trdeg_k K ≤ n` and the hypothesis is asked only when `trdeg_F K ≤ n + e`. The book's Steps 1 to 5: `A₀ = F[c, a]` for generators `c` of `k` over `F` and `a` of `A` over `k`, and `B = k[B₀]` has the same local ring at the center of `V` as `B₀`. -/
+theorem exists_centerLocalRing_shift (F k K : Type u) [Field F] [Field k] [Field K]
+    [Algebra F k] [Algebra k K] [Algebra F K] [IsScalarTower F k K] {e n : ℕ}
+    (hk : IsFunctionField F k) (he : Algebra.trdeg F k = e) (hn : Algebra.trdeg k K ≤ n)
+    (V : ValuationSubring K) (hkV : ∀ c : k, algebraMap k K c ∈ V) (A : Subalgebra k K)
+    (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (P : Subring K → Prop)
+    (hM : IsFunctionField F K → Algebra.trdeg F K ≤ ((n + e : ℕ) : Cardinal) →
+      ∀ A₀ : Subalgebra F K, IsAffineModel A₀ → (∀ a ∈ A₀, a ∈ V) →
+      ∃ (B₀ : Subalgebra F K) (R : Subring K), A₀ ≤ B₀ ∧ IsAffineModel B₀ ∧
+        (∀ b ∈ B₀, b ∈ V) ∧ (R : Set K) = centerLocalRing V B₀ ∧ P R) :
+    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧ (∀ b ∈ B, b ∈ V) ∧
+      (R : Set K) = centerLocalRing V B ∧ P R := by
   classical
-  intro K _ _ hK hn V hV hkV A hA hAV Ψ hΨ
-  let : Algebra F K := ((algebraMap k K).comp (algebraMap F k)).toAlgebra
-  have : IsScalarTower F k K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨tc, htc⟩ := hk
   obtain ⟨ta, hta⟩ := hA.1
   let f : k →ₐ[F] K := IsScalarTower.toAlgHom F k K
@@ -101,7 +108,9 @@ theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {
     rw [← trdeg_add_eq (R := F) (S := k) (A := K), he, Nat.cast_add,
       add_comm (n : Cardinal)]
     exact add_le_add_right hn _
-  have hFV : ∀ c : F, algebraMap F K c ∈ V := fun c => hkV (algebraMap F k c)
+  have hFV : ∀ c : F, algebraMap F K c ∈ V := fun c => by
+    rw [IsScalarTower.algebraMap_apply F k K]
+    exact hkV _
   have hA₀ : IsAffineModel A₀ := by
     refine ⟨⟨St, rfl⟩, ?_⟩
     have : FaithfulSMul A₀ K :=
@@ -118,8 +127,8 @@ theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {
         exact hkV c
       · exact hAV x (hta ▸ Algebra.subset_adjoin hx)
     exact fun a ha => hle ha
-  -- Step 3: Statement `M_{n+e}(F)`.
-  obtain ⟨B₀, R, hAB₀, hB₀, hB₀V, hR, hreg⟩ := hM K hFK htr V hV hFV A₀ hA₀ hA₀V Ψ hΨ
+  -- Step 3: the hypothesis, which is Statement `M_{n+e}(F)` in the applications.
+  obtain ⟨B₀, R, hAB₀, hB₀, hB₀V, hR, hreg⟩ := hM hFK htr A₀ hA₀ hA₀V
   -- Steps 4 and 5: the affine model `B = k[B₀]` has the same local ring at the center of `V`.
   let B : Subalgebra k K := Algebra.adjoin k (B₀ : Set K)
   have hB₀B : ∀ x ∈ B₀, x ∈ B := fun x hx => Algebra.subset_adjoin hx
@@ -169,6 +178,26 @@ theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {
     have hle : B ≤ W := Algebra.adjoin_le fun x hx => hB₀V x hx
     exact fun b hb => hle hb
   exact ⟨B, R, hAB, hB, hBV, hR.trans hcenter.symm, hreg⟩
+
+/-- **Theorem 17.6.3**, the shift for Statement M, in the form of the book. Let `F` be a field, `k ⊇ F` a field finitely generated over `F` with `trdeg_F k = e`, and `n ≥ 0`. If `M_{n+e}(F)` holds, then `M_n(k)` holds; in both, the elements of `Ψ` are units times Laurent monomials in `rr(V)` members of a regular system of parameters. The valuation ring `V` and the local ring at its center do not change, so neither does `rr(V)`. The book asks that `F` be perfect; the proof does not use it. -/
+theorem monomializationRatRank_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {e n : ℕ}
+    (hk : IsFunctionField F k) (he : Algebra.trdeg F k = e)
+    (hM : RankOneMonomializationRatRankOver F (n + e)) : RankOneMonomializationRatRankOver k n := by
+  intro K _ _ _ hn V hV hkV A hA hAV Ψ hΨ
+  let : Algebra F K := ((algebraMap k K).comp (algebraMap F k)).toAlgebra
+  have : IsScalarTower F k K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact exists_centerLocalRing_shift F k K hk he hn V hkV A hA hAV _ fun hFK htr A₀ hA₀ hA₀V =>
+    hM K hFK htr V hV (fun c => hkV (algebraMap F k c)) A₀ hA₀ hA₀V Ψ hΨ
+
+/-- Theorem 17.6.3 for the weaker form `RankOneMonomializationOver` of Statement M, with a monomial in all members of the regular system of parameters. -/
+theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {e n : ℕ}
+    (hk : IsFunctionField F k) (he : Algebra.trdeg F k = e)
+    (hM : RankOneMonomializationOver F (n + e)) : RankOneMonomializationOver k n := by
+  intro K _ _ _ hn V hV hkV A hA hAV Ψ hΨ
+  let : Algebra F K := ((algebraMap k K).comp (algebraMap F k)).toAlgebra
+  have : IsScalarTower F k K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact exists_centerLocalRing_shift F k K hk he hn V hkV A hA hAV _ fun hFK htr A₀ hA₀ hA₀V =>
+    hM K hFK htr V hV (fun c => hkV (algebraMap F k c)) A₀ hA₀ hA₀V Ψ hΨ
 
 /-- Corollary 17.6.4, Statement M over a field finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r`, and let `n ≥ 0`. If Statements O and X hold over `F` in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}` holds over `F`, then `M_n(k)` holds. The inputs of Theorem 17.5.1 over `F` (`h`) are a hypothesis. -/
 theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k : Type u)
