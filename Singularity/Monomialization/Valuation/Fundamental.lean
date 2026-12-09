@@ -2,8 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Singularity.Monomialization.Valuation.Extension
 import Singularity.Valuation.Extension.FundamentalInequalityGeneral
 
@@ -21,11 +19,8 @@ The inequality is Theorem 3.1.2 of Volume 3, `Singularity.ValuationSubring.sum_c
 * `Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank_of_injective`: `∑ e_i f_i ≤ [L : K]` for a finite family of distinct extensions.
 * `Singularity.Monomialization.finite_setOf_isExtension` and `Singularity.Monomialization.ncard_setOf_isExtension_le`: `v` has at most `[L : K]` extensions to `L`.
 * `Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_le_finrank`: Theorem 4.4.3, `∑ e_i f_i ≤ [L : K]` over all the extensions of `v`.
-* `Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable`: the case of equality for `v` discrete of rank one and `L / K` separable, from the named input below.
 
-## Named inputs
-
-* `Singularity.Monomialization.FundamentalEquality`: the case of equality of Theorem 4.4.3, Appendix A.4.5 [Ser79, Chapter I, Section 4, Propositions 8 and 10]. If `O_v` is a discrete valuation ring and the integral closure of `O_v` in `L` is a finite `O_v`-module, then `∑ e_i f_i = [L : K]`.
+The case of equality for `v` discrete of rank one is in `Singularity.Monomialization.Valuation.FundamentalEquality`.
 -/
 
 open IsLocalRing
@@ -169,27 +164,5 @@ theorem sum_ramificationIndex_mul_inertiaDegree_le_finrank (V : ValuationSubring
     fun W => hfin.mem_toFinset.mp W.2
 
 end Index
-
-section Equality
-
-/-- **Theorem 4.4.3, the case of equality**, Appendix A.4.5 [Ser79, Chapter I, Section 4, Propositions 8 and 10]. Let `L / K` be finite, let `O_v` be a discrete valuation ring of `K`, and let the integral closure of `O_v` in `L` be a finite `O_v`-module. Then `∑ e(w_i / v) f(w_i / v) = [L : K]`, the sum over the extensions `w_i` of `v` to `L`. The book cites it. This is a definition of a proposition. -/
-def FundamentalEquality : Prop :=
-  ∀ (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
-    (V : ValuationSubring K) [IsDiscreteValuationRing V] [Algebra V L] [IsScalarTower V K L],
-    Module.Finite V (integralClosure V L) →
-      ∑ W ∈ (finite_setOf_isExtension (L := L) V).toFinset,
-        ramificationIndex K W * inertiaDegree K W = Module.finrank K L
-
-variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
-
-/-- **Theorem 4.4.3, the case of equality for separable extensions.** Let `O_v` be a discrete valuation ring of `K` and `L / K` finite and separable. Given the named input `FundamentalEquality`, `∑ e(w_i / v) f(w_i / v) = [L : K]`. The integral closure of `O_v` in `L` is a finite `O_v`-module by Mathlib (`IsIntegralClosure.finite`). -/
-theorem sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable
-    (h : FundamentalEquality.{u, v}) [Algebra.IsSeparable K L] (V : ValuationSubring K)
-    [IsDiscreteValuationRing V] [Algebra V L] [IsScalarTower V K L] :
-    ∑ W ∈ (finite_setOf_isExtension (L := L) V).toFinset,
-      ramificationIndex K W * inertiaDegree K W = Module.finrank K L :=
-  h K L V (IsIntegralClosure.finite V K L (integralClosure V L))
-
-end Equality
 
 end Singularity.Monomialization
