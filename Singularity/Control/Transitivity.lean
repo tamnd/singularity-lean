@@ -7,23 +7,21 @@ import Singularity.Control.GaussPoint
 /-!
 # Transitivity of control
 
-This file proves Proposition 9.3.7 of Volume 10 of the handbook: if `t ▷_w s` and `s ▷_w J`, then `t ▷_w J`.
+This file sets up Proposition 9.3.7 of Volume 10 of the handbook: if `t ▷_w s` and `s ▷_w J`, then `t ▷_w J`.
 
-The book proves it in two steps. The first is the remark after Proposition 9.3.7: if `t ▷_w s` and the local ring of the centre of `w` on `X_s` is log regular, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w` for every coherent ideal `J` on `X`. Its proof uses the step (Proposition 9.3.5) to replace `t` by a log refinement `t'` on which `s` is principal at the centre, the factorization of `X_{t'} → X` through `X_s` near the centre (Proposition 6.2.5(2)), the invariance of Taylor values under log refinements (Proposition 9.3.3), and the transfer of Taylor coefficients along the inclusion of local rings (Lemma 9.3.6). These rest on the existence of log Taylor maps and their lifting property (Theorem 9.1.4) and on the normalized blowups of Chapter 6, which the package does not prove yet, so this file takes the remark as a named hypothesis, `TaylorValueTransfer`, with the statement of the book. The file `Singularity.Control.ValueTransfer` proves it for an integral normal scheme of finite type over an F-finite field, from inputs of the level of Theorem 9.1.4, Kato's Proposition 9.1.2(c) and the normalized blowups of Chapter 6.
+The book proves it in two steps. The first is the remark after Proposition 9.3.7: if `t ▷_w s` and the local ring of the centre of `w` on `X_s` is log regular, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w` for every coherent ideal `J` on `X`. Its proof uses the step (Proposition 9.3.5) to replace `t` by a log refinement `t'` on which `s` is principal at the centre, the factorization of `X_{t'} → X` through `X_s` near the centre (Proposition 6.2.5(2)), the invariance of Taylor values under log refinements (Proposition 9.3.3), and the transfer of Taylor coefficients along the inclusion of local rings (Lemma 9.3.6). The file `Singularity.Control.ValueTransfer` proves the remark (`taylorValueTransfer`) for an integral normal Noetherian scheme of finite type over an F-finite field of characteristic `p`, from Kato's result `KatoLogRefinement` and Appendix A.3.2 as `KatoChartNear p`, and with it Proposition 9.3.7 (`controlsAt_trans_of_finiteType`). This file gives the language of the remark: admissible ideals and the bound `TaylorValueLE` on a model.
 
-The second step is the chain `|Tc_t(J)|_w ≤ |Tc_s(J)|_w ≤ |J|_w`, which this file proves. It needs that the value of `J` at a point over `w` on any model is the value of `J` at `w` (`BethPoint.LiesOver.norm_pullbackIdealAt`).
+The second step is the chain `|Tc_t(J)|_w ≤ |Tc_s(J)|_w ≤ |J|_w`, which reads control as a bound on Taylor values (`controls_iff_taylorValueLE`). It needs that the value of `J` at a point over `w` on any model is the value of `J` at `w` (`BethPoint.LiesOver.norm_pullbackIdealAt`).
 
 ## Main definitions
 
 * `IsAdmissible π J`: `V(J) ⊆ V(π)`, the admissible ideals of Section 9.2.
 * `TaylorValueLE p f π J w c`: at a point over `w` on the model `f`, with a log chart, a lift of a `p`-basis and a log Taylor map, `|Tc(J)| ≤ c`.
-* `TaylorValueTransfer p π`: the remark after Proposition 9.3.7, as a named hypothesis.
 
 ## Main results
 
 * `BethPoint.LiesOver.norm_pullbackIdealAt`: `|J 𝒪_Y|_w' = |J|_w` for `w'` over `w`.
 * `controls_iff_taylorValueLE`: `f` controls `J` at `w` exactly when `|Tc(J)| ≤ |J|_w` at some point over `w`.
-* `controlsAt_trans`: Proposition 9.3.7.
 -/
 
 open AlgebraicGeometry IsLocalRing
@@ -77,27 +75,5 @@ theorem controls_iff_taylorValueLE {p : ℕ} (f : Y ⟶ X) (π J : X.IdealSheafD
     (w : BethPoint X) : Controls p f π J w ↔ TaylorValueLE p f π J w (w.idealNorm J) := by
   refine exists_congr fun w' => and_congr_right fun hw => ?_
   rw [hw.norm_pullbackIdealAt J]
-
-variable (p : ℕ) (π : X.IdealSheafData)
-
-/-- The remark after Proposition 9.3.7 of the handbook, taken as a named hypothesis for the pair `(X, π)`: let `t`, `s` and `J` be admissible and `w` a point of the link `L(X, π)`. If `t ▷_w s` and the local ring of the centre of `w` on `X_s` is log regular, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w`. Here `|Tc_s(J)|_w ≤ c` is `TaylorValueLE p f_s π J w c` for a normalized blowup `f_s` of `s`, and the conclusion is the same bound on a normalized blowup of `t`. The book proves it from the step (Proposition 9.3.5), Proposition 6.2.5(2), Proposition 9.3.3 and Lemma 9.3.6. -/
-def TaylorValueTransfer : Prop :=
-  ∀ (t s J : X.IdealSheafData) (w : LinkPoint X π), IsAdmissible π t → IsAdmissible π s →
-    IsAdmissible π J → ControlsAt p π t s w.toBethPoint →
-    ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∀ c : ℝ,
-      TaylorValueLE p g π J w.toBethPoint c →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsNormalizedBlowup f t ∧ TaylorValueLE p f π J w.toBethPoint c
-
-variable {p π}
-
-/-- Proposition 9.3.7 (transitivity of control): if `t ▷_w s` and `s ▷_w J`, then `t ▷_w J`, given the remark after it, `TaylorValueTransfer`, for the pair `(X, π)`. -/
-theorem controlsAt_trans (hT : TaylorValueTransfer p π) {t s J : X.IdealSheafData}
-    (ht : IsAdmissible π t) (hs : IsAdmissible π s) (hJ : IsAdmissible π J) {w : LinkPoint X π}
-    (hts : ControlsAt p π t s w.toBethPoint) (hsJ : ControlsAt p π s J w.toBethPoint) :
-    ControlsAt p π t J w.toBethPoint := by
-  obtain ⟨Z, g, hg, hc⟩ := hsJ
-  rw [controls_iff_taylorValueLE] at hc
-  obtain ⟨Y, f, hf, hc'⟩ := hT t s J w ht hs hJ hts Z g hg _ hc
-  exact ⟨Y, f, hf, (controls_iff_taylorValueLE f π J _).mpr hc'⟩
 
 end Singularity

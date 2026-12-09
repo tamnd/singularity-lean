@@ -5579,14 +5579,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. (V5) of Definition 10.1.2 for G(A): if I sees f at p_ST(z), then I O_(X_T) sees p_ST^* f at z. It follows from CubeControlBaseChange, the base change of control between cube frames, for any choice of Gauss points GaussPointOnLink.'
+    - name: Singularity.LinkFrame.CubeFrame.controlsAt_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, on a cube (X_S, π_S) of a link frame over an F-finite field of characteristic p, from controlsAt_trans_of_finiteType: X_S is an integral normal variety and π_S is invertible. The inputs are KatoLogRefinement and KatoChartNear, which the book cites. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.framePatchingSystemOf
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame for any choice of Gauss points GaussPointOnLink, given the named input TaylorValueTransfer for each cube and the base change of control between cube frames, CubeControlBaseChange, which gives (V5).'
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame over an F-finite field of characteristic p for any choice of Gauss points GaussPointOnLink, given the base change of control between cube frames, CubeControlBaseChange, which gives (V5). (V3) is Proposition 9.3.7 on each cube (CubeFrame.controlsAt_trans), from the cited inputs KatoLogRefinement and KatoChartNear.'
     - name: Singularity.LinkFrame.frameSystemOf
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of LinkFrame.framePatchingSystemOf is a LinkFrame.FrameSystem, identified with the link of A at the level of the empty set through the isomorphism X_0 = X of the cube frame for no variables, for any choice of Gauss points, given TaylorValueTransfer for each cube and CubeControlBaseChange.'
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of LinkFrame.framePatchingSystemOf is a LinkFrame.FrameSystem, identified with the link of A at the level of the empty set through the isomorphism X_0 = X of the cube frame for no variables, for any choice of Gauss points over an F-finite field of characteristic p, given KatoLogRefinement, KatoChartNear and CubeControlBaseChange.'
     - name: Singularity.LinkFrame.frameGaussPoints
       kind: definition
       status: proved
@@ -5594,7 +5598,7 @@ status:
     - name: Singularity.LinkFrame.framePatchingSystem
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame over an F-finite field with the Gauss points frameGaussPoints, given the named input TaylorValueTransfer for each cube and the base change of control between cube frames, CubeControlBaseChange, which gives (V5).'
+      note: 'Milestone M2, issue #1432. Definition 11.3.1 and Proposition 11.3.2: the patching system G(A) of a link frame over an F-finite field with the Gauss points frameGaussPoints, given the cited inputs KatoLogRefinement and KatoChartNear, which give Proposition 9.3.7 on each cube, and the base change of control between cube frames, CubeControlBaseChange, which gives (V5).'
     - name: Singularity.BethPoint.NormLE.comap
       kind: theorem
       status: proved
@@ -62789,14 +62793,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.2.3 of the handbook: control of J at w is the bound of the value of Tc(J) by the value of J at w. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.TaylorValueTransfer
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook: if t controls s at w and the centre of w on the model of s is log regular, then the value of Tc_t(J) is at most the value of Tc_s(J). The book proves it from Propositions 9.3.5, 6.2.5(2) and 9.3.3 and Lemma 9.3.6. The package does not prove it yet, and the main line takes it as a named hypothesis. This is a definition of a proposition.'
-    - name: Singularity.controlsAt_trans
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.7 of the handbook, transitivity of control, given the remark after it, TaylorValueTransfer, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ControlsAt.isGoodAt
       kind: theorem
       status: proved
@@ -64200,7 +64196,7 @@ status:
     - name: Singularity.norm_taylorCoeffIdeal_le_of_controlsAt
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook for given data: if t controls s at w with t, s and J admissible, the value of Tc(J) at a point over w on a normalized blowup along t is at most that on a normalized blowup along s, by TaylorValueTransfer and Proposition 9.2.2(2). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook for given data: if t controls s at w with t and s admissible, the value of Tc(J) at a point over w on a normalized blowup along t is at most that on a normalized blowup along s, by taylorValueTransfer (from KatoLogRefinement and KatoChartNear) and Proposition 9.2.2(2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isLogRefinement_step_prod
       kind: theorem
       status: proved
@@ -64268,7 +64264,7 @@ status:
     - name: Singularity.taylorValueTransfer
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook, TaylorValueTransfer, for an integral normal Noetherian scheme of finite type over an F-finite field, from Theorem 6.2.4 (exists_isNormalizedBlowup), KatoLogRefinement and KatoChartNear, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the remark after Proposition 9.3.7 of the handbook: if t controls s at w, the value of Tc_t(J) at w is at most that of Tc_s(J), for an integral normal Noetherian scheme of finite type over an F-finite field, from Theorem 6.2.4 (exists_isNormalizedBlowup), KatoLogRefinement and KatoChartNear, through two normalized blowups over the model of t, Proposition 9.3.3 twice and Lemma 9.3.6. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.controlsAt_trans_of_finiteType
       kind: theorem
       status: proved

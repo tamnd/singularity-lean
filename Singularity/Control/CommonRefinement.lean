@@ -149,14 +149,15 @@ def TaylorValueEq (p : ℕ) (π I I' J : X.IdealSheafData) (w : BethPoint X) : P
         w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre)) =
           w₂.norm (taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J w₂.centre))
 
-/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook for given data: if `t ▷_w s` with `t`, `s` and `J` admissible, then `|Tc_{R₁}(J R₁)|_{w₁} ≤ |Tc_{R₂}(J R₂)|_{w₂}` for any normalized blowups along `t` and `s`, points over `w` and data at their centres. `TaylorValueTransfer` gives the bound at some point over `w` on some normalized blowup along `t`, and the value there does not depend on the choices (Proposition 9.2.2(2), `norm_taylorCoeffIdeal_eq_of_liesOver`). -/
+/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook for given data: if `t ▷_w s` with `t` and `s` admissible, then `|Tc_{R₁}(J R₁)|_{w₁} ≤ |Tc_{R₂}(J R₂)|_{w₂}` for any normalized blowups along `t` and `s`, points over `w` and data at their centres. The remark itself (`taylorValueTransfer`, from `KatoLogRefinement` and `KatoChartNear p`) gives the bound at some point over `w` on some normalized blowup along `t`, and the value there does not depend on the choices (Proposition 9.2.2(2), `norm_taylorCoeffIdeal_eq_of_liesOver`). -/
 theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsIntegral X]
-    [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
+    [IsNoetherian X]
+    (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hT : TaylorValueTransfer p π) {t s J : X.IdealSheafData} (ht : IsAdmissible π t)
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) {w : LinkPoint X π}
+    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) {t s J : X.IdealSheafData}
+    (ht : IsAdmissible π t) (hs : IsAdmissible π s) {w : LinkPoint X π}
     (hts : ControlsAt p π t s w.toBethPoint) {Y₁ Y₂ : Scheme.{u}} {f₁ : Y₁ ⟶ X} {f₂ : Y₂ ⟶ X}
     (hf₁ : IsNormalizedBlowup f₁ t) (hf₂ : IsNormalizedBlowup f₂ s) {w₁ : BethPoint Y₁}
     {w₂ : BethPoint Y₂} (hw₁ : w₁.LiesOver f₁ w.toBethPoint) (hw₂ : w₂.LiesOver f₂ w.toBethPoint)
@@ -177,9 +178,10 @@ theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsInteg
     w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre)) ≤
       w₂.norm (taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J w₂.centre)) := by
   obtain ⟨Y, f, hf, w', hw', C', n', b', hb', τ', hτ', hle⟩ :=
-    hT t s J w ht hs hJ hts Y₂ f₂ hf₂ _ ⟨w₂, hw₂, C₂, n₂, b₂, hb₂, τ₂, hτ₂, le_rfl⟩
-  rw [norm_taylorCoeffIdeal_eq_of_liesOver hX k hk h hπ ht hf₁ hf hw₁ hw' C₁ hb₁ hτ₁ C' hb' hτ'
-    J]
+    taylorValueTransfer hnormal hπ k hk h hR hCN ht hs hts hf₂
+      ⟨w₂, hw₂, C₂, n₂, b₂, hb₂, τ₂, hτ₂, le_rfl⟩
+  rw [norm_taylorCoeffIdeal_eq_of_liesOver (fun x => (hnormal x).2) k hk h hπ ht hf₁ hf hw₁ hw'
+    C₁ hb₁ hτ₁ C' hb' hτ' J]
   exact hle
 
 /-- The step along a finite family, from the proof of Proposition 9.3.8 of Volume 10 of the handbook. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, `s` an admissible ideal sheaf and `J_m` finitely many admissible ideal sheaves. There is an admissible log refinement `s'` of `s` such that every normalized blowup along `s'` has the property `IsStepAt` for `s` and each `J_m` at every point of the link.
@@ -442,9 +444,8 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
     exists_isLogRefinement_step_prod hnormal hπ (hs l) s hs hCN k hk h
   refine ⟨s', hadm, hlog, fun w l m hlm => ?_⟩
   obtain ⟨hlm₁, hlm₂⟩ := hlm
-  have hT := taylorValueTransfer hnormal hπ k hk h hR hCN
   have hll : ControlsAt p π (s l) (s l) w.toBethPoint :=
-    controlsAt_trans hT (hs l) (hs m) (hs l) hlm₁ hlm₂
+    controlsAt_trans_of_finiteType hnormal hπ k hk h hR hCN (hs l) (hs m) hlm₁ hlm₂
   have hl'm : ControlsAt p π (s' l) (s m) w.toBethPoint :=
     controlsAt_of_isLogRefinement k hk h hX hR (hs l) (hadm l) (hlog l) hlm₁
   have hm'l : ControlsAt p π (s' m) (s l) w.toBethPoint :=
@@ -454,12 +455,12 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
   -- `|Tc_{s_l}(J)|_w = |Tc_{s_m}(J)|_w` for admissible `J`.
   have key : ∀ J : X.IdealSheafData, IsAdmissible π J →
       wl.norm (taylorCoeffIdeal τl (pullbackIdealAt gl J wl.centre)) =
-        wm.norm (taylorCoeffIdeal τm (pullbackIdealAt gm J wm.centre)) := fun J hJ =>
+        wm.norm (taylorCoeffIdeal τm (pullbackIdealAt gm J wm.centre)) := fun J _ =>
     le_antisymm
-      (norm_taylorCoeffIdeal_le_of_controlsAt hX k hk h hπ hT (hs l) (hs m) hJ hlm₁ hgl hgm
-        hwl hwm Cl hbl hτl Cm hbm hτm)
-      (norm_taylorCoeffIdeal_le_of_controlsAt hX k hk h hπ hT (hs m) (hs l) hJ hlm₂ hgm hgl
-        hwm hwl Cm hbm hτm Cl hbl hτl)
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hR hCN (hs l) (hs m) hlm₁ hgl
+        hgm hwl hwm Cl hbl hτl Cm hbm hτm)
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hR hCN (hs m) (hs l) hlm₂ hgm
+        hgl hwm hwl Cm hbm hτm Cl hbl hτl)
   refine ⟨fun Y f hf w' hw' => ?_, fun J hJ => ?_, fun G => ?_⟩
   · -- (a) The centre is log regular, `s_l` and `s_m` are generated by boundary sections, and
     -- `f` factors near the centre through the normalized blowups along `s_l` and `s_m`.
