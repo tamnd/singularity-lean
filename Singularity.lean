@@ -155,6 +155,7 @@ import Singularity.Link.ToricVarietyNormal
 import Singularity.Link.ToricSubdivisionIso
 import Singularity.Link.ToricSeparated
 import Singularity.Link.ToricProper
+import Singularity.Link.ToricIdealSheaf
 import Singularity.Link.ToricResolutionBlowup
 import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricResolutionProjective
