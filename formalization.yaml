@@ -76000,6 +76000,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.3.7 of the handbook, the Jacobian ideal: Let the p-basis b'' of k'' extend the p-basis b of k, let I = (g_1, ..., g_r) be a prime of k[T] such that I k''[T] is prime, and let A = k[T]/I and A'' = k''[T]/I k''[T] both have dimension n. Then Jac(A'') = Jac(A) A'', with the Jacobian ideals taken to be ideals of minors. The Fitting ideal form is Singularity.IsRingPBasis.fittingIdeal_kaehlerDifferential_baseChange_add_card. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isAbsolutePBasis_iff_isPBasisSet_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), proof of the first line: an injective finite family of a field of characteristic p is a p-basis if and only if its range is a p-basis in the sense of Definition 3.2.1.'
+    - name: Singularity.IsRingPBasis.isAbsolutePBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), proof of the first line: a finite p-basis of the ring k is a p-basis of the field k.'
+    - name: Singularity.IsRingPBasis.exists_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), first line of the proof, from Theorem 3.2.7: for K over k separable with K F-finite, a finite p-basis b of k extends to a finite p-basis of K indexed by the disjoint union of the index of b and a new finite type.'
+    - name: Singularity.IsRingPBasis.fittingIdeal_kaehlerDifferential_baseChange_of_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), as stated in the book: for K over k separable with K F-finite and k with a finite p-basis, Fitt_{n + pdeg K} of the Kaehler differentials of A_K = K[T]/I K[T] is the extension of Fitt_{n + pdeg k} of the Kaehler differentials of A = k[T]/I, for every n.'
+    - name: Singularity.IsRingPBasis.compl_regularLocus_baseChange_of_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), the singular locus as stated in the book: for K over k separable with K F-finite, k with a finite p-basis, and Spec A and Spec A_K integral of dimension n, Sing(Spec A_K) is the preimage of Sing(Spec A).'
     - name: Singularity.IsRingPBasis.fittingIdeal_kaehlerDifferential_baseChange
       kind: theorem
       status: proved

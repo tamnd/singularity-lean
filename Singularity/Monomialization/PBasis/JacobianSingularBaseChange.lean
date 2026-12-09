@@ -28,7 +28,7 @@ The book argues pointwise, with the dimension formula for flat local homomorphis
 
 ## What is not proved
 
-That `dim A' = dim A` and that `I k'[T]` is prime are hypotheses, as in the book. That a separable `k'` has a `p`-basis extending that of `k` (Theorem 3.2.7) is a hypothesis.
+That `dim A' = dim A` and that `I k'[T]` is prime are hypotheses, as in the book. That a separable `k'` has a `p`-basis extending that of `k` (Theorem 3.2.7) is a hypothesis here; `Singularity/Monomialization/PBasis/JacobianSeparableBaseChange.lean` removes it for `k'` F-finite.
 -/
 
 open Ideal MvPolynomial
