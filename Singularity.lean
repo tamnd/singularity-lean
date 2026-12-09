@@ -143,6 +143,7 @@ import Singularity.Link.SkeletonDisjoint
 import Singularity.Link.SkeletonFace
 import Singularity.Link.SkeletonCover
 import Singularity.Link.StratumBlowupRegular
+import Singularity.Scheme.PointBlowupRegular
 import Singularity.Link.StratumBlowupInvertible
 import Singularity.Link.StratumBlowupSnc
 import Singularity.Link.StratumBlowupStrict
