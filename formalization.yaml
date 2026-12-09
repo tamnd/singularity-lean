@@ -85569,3 +85569,51 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on Bl_0 A^2 with pi = (xy), a point w with a = -log |x|_w is centred at the origin of the chart (x, y_1) exactly when 0 < a < 1/2, at the origin of the other chart exactly when 1/2 < a < 1, on the orbit of the ray through (1, 1) exactly when a = 1/2, and at the generic point of E exactly when w = w_{1/2}.'
+    - name: Singularity.Algebra.eq_zero_of_forall_pow_dvd_of_isHausdorff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in a ring separated for the x-adic topology, an element divisible by every power of x is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_pow_eq_algebraMap_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: for a normal domain R with field of fractions K and an extension M of K in which each q-th power lies in K, the q-th power of each element of M integral over R lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_span_singleton_iff_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, with y integral over R and y^q = x, an integral element f with f^q = r is a multiple of y in the integral closure S if and only if r is a multiple of x in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isPrime_span_singleton_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, if xR is prime then yS is a prime ideal of S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.liesOver_span_singleton_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, if xR is prime then yS lies over xR. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pow_dvd_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, if elements of S have images in S/yS linearly independent over R/xR, then the coefficients of each relation among them over R are divisible by every power of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.linearIndependent_of_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, with R separated for the x-adic topology, elements of S whose images in S/yS are linearly independent over R/xR are linearly independent over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.finiteDimensional_fractionRing_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in the same setting, with M finite over K, the field of fractions of S/yS is finite over that of R/xR. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.finite_quotient_of_isJapanese
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: if R/xR is Japanese and the field of fractions of S/yS is finite over that of R/xR, then S/yS is a finite R-module. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.finite_integralClosure_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: for a Noetherian normal domain R, complete for the x-adic topology with R/xR a Japanese domain, and a finite extension M of K in which each q-th power lies in K and x has a q-th root, the integral closure of R in M is a finite R-module, by the complete Nakayama lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.finite_integralClosure_of_isAdicComplete_of_isPurelyInseparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: in characteristic p, under the same hypotheses on R and x, the integral closure of R in each finite purely inseparable extension of K is a finite R-module. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_span_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: Tate''s lemma in characteristic p: a Noetherian normal domain R of characteristic p, complete for the x-adic topology for some nonzero x with R/xR a Japanese domain, is Japanese. The axioms are propext, Classical.choice and Quot.sound.'
