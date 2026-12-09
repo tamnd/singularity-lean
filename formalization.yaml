@@ -77956,3 +77956,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 4: pot(l, U, psi) = p m(psi, x^(p-1), r).'
+    - name: Singularity.Monomialization.exists_order_eq_intCast_of_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: for x = t and Omega algebraically closed, the nonzero elements of the henselization of l = k(x) have integer order, by (H1) of Proposition 13.3.2.'
+    - name: Singularity.Monomialization.absVal_root_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: each zero x(tau + n) of psi has absolute value |x^(1 - 1/p)|.'
+    - name: Singularity.Monomialization.natDegree_minpoly_root_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: every zero of psi = Y^p - x^(p-1) Y - x^(p-1) has degree p over l^h.'
+    - name: Singularity.Monomialization.minpoly_root_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: psi is the minimal polynomial over l^h of each of its zeros.'
+    - name: Singularity.Monomialization.irreducible_artinSchreierExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: psi is irreducible over l^h.'
+    - name: Singularity.Monomialization.rootDegreeSum_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: rds(l, psi) = p^2.'
+    - name: Singularity.Monomialization.measure_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: mu(l, U, psi) = (2p, p^2).'
