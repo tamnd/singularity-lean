@@ -97,6 +97,7 @@ import Singularity.Frames.Toric
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
+import Singularity.Scheme.RegularSystemExtension
 import Singularity.Scheme.StalkFiniteType
 import Singularity.Scheme.LocallyPrincipal
 import Singularity.Scheme.LiftGlue

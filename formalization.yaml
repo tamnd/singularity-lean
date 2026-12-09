@@ -21667,6 +21667,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Corollary 1.2.7 of the handbook. The quotient of a regular local ring by the first i elements of a regular system of parameters is regular of dimension d - i.'
+    - name: Singularity.exists_finset_maximalIdeal_eq_sup_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the snc claim, and the converse of Volume 1, Corollary 1.2.7: if R/I is a Noetherian local ring, then the maximal ideal of R is I + (t) for a finite set t with at most as many elements as the maximal ideal of R/I needs generators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isRegularSystemOfParameters_range_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the snc claim, and the converse of Volume 1, Corollary 1.2.7: in a regular local ring R, if R/(g_1, ..., g_m) is regular of dimension dim R - m, then the g_i are distinct members of a regular system of parameters ([Mat89, Theorem 14.2], Stacks tag 00NQ). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isRegularSystemOfParameters_localization_range_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the snc claim, and the converse of Volume 1, Corollary 1.2.7: the form at a prime p with A_p regular: if A_p/(g) A_p is regular of dimension dim A_p - m, then the images of the g_i in A_p are distinct members of a regular system of parameters. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isRegularSystemOfParameters_localization_quotient_range_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the snc claim, and the converse of Volume 1, Corollary 1.2.7: the form at a prime p with A_p regular and g_i in p, with the hypothesis on the localization of A/(g) at p: if it is regular of dimension dim A_p - m, then the images of the g_i in A_p are distinct members of a regular system of parameters. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.exists_isField_subring_iff_ringChar_eq
       kind: theorem
       status: proved

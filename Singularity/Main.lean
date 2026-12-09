@@ -149,6 +149,7 @@ import Singularity.Reduction.OneBlowupResolution
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted
 import Singularity.Scheme.StalkIdeal
+import Singularity.Scheme.RegularSystemExtension
 import Singularity.Scheme.LocallyPrincipal
 import Singularity.Scheme.LiftGlue
 import Singularity.Scheme.IdealComap
