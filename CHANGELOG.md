@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.77 - 2026-12-09
+
+This release proves Theorem 7.2.3(4), Lemma 8.2.4(3) under the book's hypothesis, and the resolving chart of Example 16.5.4, which completes that example.
+
+### Added
+- Example 16.5.4, the resolving chart: the chart of #2326 is a resolving chart for (l, U, ψ; k[x], {x}), with x' = U, ζ_2 and 1 + U^N ζ_2 units, and U^p - x = U^{p+N} r with r a unit and |U^{p+N}| < |x| (`isResolvingChart_rootExample`, `exists_isUnitIn_pow_sub_rootExample`, `OneVariable/OutsideRootResolving.lean`). This completes Example 16.5.4 (#2335).
+- Theorem 7.2.3(4): the residues of the Laurent monomials z^γ with ⟨α, γ⟩ = 0 form a transcendence basis of the residue field of v_α over κ(𝔭_α), so its transcendence degree is #P - dim_ℚ ∑ ℚ α_i (`isTranscendenceBasis_weightLatticeResidue`, `trdeg_residueField_monomialValuationSubring`, `trdeg_add_finrank_span_value_group`, `Link/MonomialResidueField.lean`). The identification dim S = #P is not formalized (#2336).
+- Lemma 8.2.4(3) under the book's hypothesis π ≠ 0: `IsBoundaryPair.exists_linkPoint_centre` no longer assumes that π O_W is invertible, and normalizes the seminorm by `linkRetraction` (Proposition 7.3.6(3)) (`Reduction/LinkCentreBlowup.lean`). The invertible form `exists_linkPoint_centre` stays for 12.1.2 and 12.3.2 (#2334).
+
+### Changed
+- `AllFields/Witness.lean` now says that Theorem 23.3.3 is proved in `OutsideFU.lean` and Proposition 25.2.5 in `PowerSeriesHull.lean` (#2336).
+
 ## 0.11.76 - 2026-12-09
 
 This release completes Lemma 12.2.1 and Example 9.4.6, proves Lemma 12.2.4 for a reduced scheme, and proves Proposition 18.4.5 over an F-finite field.
