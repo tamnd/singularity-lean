@@ -69054,10 +69054,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): one Newton step from |G(b)| <= eta < |J(b)|^2 moves by h with |J(b)| |h| <= eta, keeps |J| and lands at a point with |G| <= |h|^2.'
+    - name: Singularity.Monomialization.exists_newton_limit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): the Newton iterates from a converge to a common zero theta with |J(a)| |theta - a| <= |G(a)|.'
     - name: Singularity.Monomialization.exists_newton
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): existence: if |a| <= 1 and |G(a)| < |J(a)|^2 there is a common zero theta with |J(a)| |theta - a| <= |G(a)|. The second half of (H6), theta in the henselization, is not proved.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): existence: if |a| <= 1 and |G(a)| < |J(a)|^2 there is a common zero theta with |J(a)| |theta - a| <= |G(a)|. The second half of (H6), theta in the henselization, is newton_mem_henselizationIn.'
     - name: Singularity.Monomialization.newton_unique
       kind: theorem
       status: proved
@@ -69066,6 +69070,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Newton''s lemma in the big field Omega = kappa((t^R)): there is exactly one common zero theta with |theta - a| < |J(a)|.'
+    - name: Singularity.Monomialization.derivation_aeval_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, the chain rule D(P(x)) = sum_j dP/dX_j(x) D x_j for a derivation D, used to show that the Newton zero is separable.'
+    - name: Singularity.Monomialization.det_smul_eq_zero_of_forall_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Cramer''s rule for vectors in a module: if sum_k A_ik w_k = 0 for all i, then det A w_j = 0.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, a derivation of F(theta_1, ..., theta_m) over F that kills every theta_j is 0.'
+    - name: Singularity.Monomialization.isSeparable_of_det_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, a common zero theta of P_1, ..., P_m over F with nonzero Jacobian determinant has every theta_j separable algebraic over F, since the module of differentials of F(theta) over F is 0.'
+    - name: Singularity.Monomialization.exists_map_eq_of_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, a polynomial over the ring {|a| <= 1} of Omega whose coefficients lie in a subfield l comes from a polynomial over l.'
+    - name: Singularity.Monomialization.aeval_eq_evalInt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, a polynomial over l and a polynomial over {|a| <= 1} with the same image over Omega take the same values.'
+    - name: Singularity.Monomialization.newtonStep_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, if the coefficients of the G_i lie in l, a Newton step maps l^m to l^m.'
+    - name: Singularity.Monomialization.newton_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, the henselization: if the coefficients of the G_i and the a_j lie in l, the common zero theta with |theta - a| < |J(a)| has every theta_j in the henselization l^h, from (H1).'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
