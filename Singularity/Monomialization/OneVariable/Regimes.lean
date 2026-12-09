@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Examples.KuhlmannInvariants
 import Singularity.Monomialization.OneVariable.Independent
 import Singularity.Monomialization.OneVariable.InsideDefectIrreducible
 import Singularity.Monomialization.OneVariable.InsideDefectState
@@ -26,7 +27,7 @@ Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schrei
 
 ## Choices
 
-Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, and the immediacy of `l(U) / l` use facts 2 and 3 of Example 16.1.2: fact 2 is the hypothesis `KuhlmannBaseInvariants`, and fact 3 is `kuhlmannBaseHenselization`, since `Ω` is algebraically closed. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
+Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, and the immediacy of `l(U) / l` use facts 2 and 3 of Example 16.1.2: fact 2 is `kuhlmannBaseInvariants` and fact 3 is `kuhlmannBaseHenselization`, since `Ω` is algebraically closed. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
 
 In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h` is the irreducibility of `ψ` over `l^h`, `irreducible_defectExamplePoly` of `OneVariable/InsideDefectIrreducible.lean`. As there, the input the book takes from Example 16.1.5, step 3, that `s` has degree `p` over `l^h`, is a hypothesis. Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
 
@@ -185,10 +186,49 @@ section Dependent
 variable [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP κ p] [IsAlgClosed (HahnSeries ℝ κ)]
   {u s χ U : HahnSeries ℝ κ}
 
+omit [CharP κ p] in
+/-- **Example 16.6.5 of Volume 10, step 4, the case.** Let `Ω` be algebraically closed, so that `E_0^h ⊆ H` (fact 3 of Example 16.1.2, `kuhlmannBaseHenselization`). The value group of `E_0` is `ℤ[1/p]` (fact 2, `valueGroup_kuhlmannBase`), so the Krasner pair `(u^{p-1}, 1)` is in case W-in: for `c ∈ l(u^{p-1}) = l`, `U - c` is a non-zero element of `H`, so its order lies in `ℤ[1/p]` and `|U - c| ∈ |l^×|`. -/
+theorem isCaseWIn_defectExample (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
+    (hsc : ∀ c ∈ henselizationIn (kuhlmannBase k κ p), 1 < absVal (s - c))
+    (hU : U = u * (s + χ)) (hχ : 0 < χ.order) (hχH : χ ∈ kuhlmannH k κ p) :
+    IsCaseWIn (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 := by
+  have ha : u ^ (p - 1) ∈ kuhlmannBase k κ p := pow_mem (hu ▸ single_one_mem_kuhlmannBase) _
+  refine ⟨le_rfl, fun c hc => ?_⟩
+  rw [le_antisymm (adjoinOne_le le_rfl ha) (le_adjoinOne _ _)] at hc ⊢
+  have hne : U - c ≠ 0 := fun h => by
+    have := absVal_lt_absVal_sub_defectExample hu hsc hU hχ c hc
+    rw [h, map_zero] at this
+    exact zero_le.not_gt this
+  have hUH : U ∈ kuhlmannH k κ p := by
+    rw [hU, hu]
+    exact mul_mem_kuhlmannH single_one_mem_kuhlmannH (add_mem_kuhlmannH hsH hχH)
+  have hD := sub_mem_kuhlmannH hUH
+    (kuhlmannBaseHenselization (k := k) (κ := κ) (p := p) (le_henselizationIn _ hc))
+  generalize U - c = D at hne hD ⊢
+  obtain ⟨h, hh, rfl⟩ := hD
+  have hc0 := mt coeff_order_eq_zero.1 hne
+  rw [coeff_mapCoeff] at hc0
+  have hm := hh ((mem_support _ _).2 fun h0 => hc0 (by rw [h0, map_zero]))
+  rw [← valueGroup_kuhlmannBase (k := k) (κ := κ), SetLike.mem_coe, mem_valueGroup] at hm
+  obtain ⟨f, hf, hf0, hfo⟩ := hm
+  exact ⟨f, hf, hf0, by rw [absVal_of_ne_zero hf0, absVal_of_ne_zero hne, hfo]⟩
+
+omit [CharP κ p] in
+/-- **Example 16.6.5 of Volume 10, step 4, immediacy.** Let `Ω` be algebraically closed, so that `E_0^h ⊆ H` (fact 3 of Example 16.1.2, `kuhlmannBaseHenselization`), and the value group of `E_0` is `ℤ[1/p]` (fact 2, `valueGroup_kuhlmannBase`). Then `l(U) / l` is immediate for `l = E_0` and `U = u(s + χ)`. Indeed `l(U) ⊆ H`, since `l ⊆ H` and `U ∈ H`, and a simple extension inside `H` of a subfield of `H` with value group `ℤ[1/p]` is immediate (`isImmediate_adjoin_of_subset_kuhlmannH`). -/
+theorem isImmediate_defectExample (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
+    (hU : U = u * (s + χ)) (hχH : χ ∈ kuhlmannH k κ p) :
+    IsImmediate (kuhlmannBase k κ p) (absVal.valuationSubring.comap
+      (IntermediateField.adjoin (kuhlmannBase k κ p) {U}).val.toRingHom) := by
+  have hUH : U ∈ kuhlmannH k κ p := by
+    rw [hU, hu]
+    exact mul_mem_kuhlmannH single_one_mem_kuhlmannH (add_mem_kuhlmannH hsH hχH)
+  exact isImmediate_adjoin_of_subset_kuhlmannH
+    (fun c hc => kuhlmannBaseHenselization (k := k) (κ := κ) (p := p) (le_henselizationIn _ hc))
+    valueGroup_kuhlmannBase hUH
+
 open scoped Classical in
-/-- **Example 16.1.4 of Volume 10, the dependent regime** (third row of Figure 16.1.1, Example 16.6.5). For `u = t`, `l = E_0`, `s` as in Example 16.1.5, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(u^{p-1}, 1)` is a Krasner pair of level `1`. Given fact 2 of Example 16.1.2, and fact 3, which holds since `Ω` is algebraically closed, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, the pair is in case W-in, and `l(U) / l` is immediate, as the remark after the figure says. -/
-theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
-    (hu : u = single 1 1) (hs : s ^ p = u⁻¹ + u * s)
+/-- **Example 16.1.4 of Volume 10, the dependent regime** (third row of Figure 16.1.1, Example 16.6.5). For `u = t`, `l = E_0`, `s` as in Example 16.1.5, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(u^{p-1}, 1)` is a Krasner pair of level `1`. By facts 2 and 3 of Example 16.1.2 (`valueGroup_kuhlmannBase` and `kuhlmannBaseHenselization`, as `Ω` is algebraically closed), every value `|U - c|` with `c ∈ l` lies in `|l^×|`, the pair is in case W-in, and `l(U) / l` is immediate, as the remark after the figure says. -/
+theorem dependentRegime_defectExample (hu : u = single 1 1) (hs : s ^ p = u⁻¹ + u * s)
     (hso : s.order = -(p : ℝ)⁻¹) (hsH : s ∈ kuhlmannH k κ p)
     (hsc : ∀ c ∈ henselizationIn (kuhlmannBase k κ p), 1 < absVal (s - c))
     (hsd : distance (henselizationIn (kuhlmannBase k κ p)) s = 1) (hU : U = u * (s + χ))
@@ -212,13 +252,13 @@ theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
     fun c hc => by
       rw [hδ]
       exact (hlt c hc).ne'
-  have hW := isCaseWIn_defectExample hI hu hsH hsc hU hχ0 hχH
+  have hW := isCaseWIn_defectExample hu hsH hsc hU hχ0 hχH
   have hl : adjoinOne (kuhlmannBase k κ p) (u ^ (p - 1)) = kuhlmannBase k κ p :=
     le_antisymm (adjoinOne_le le_rfl (pow_mem (hu ▸ single_one_mem_kuhlmannBase) _))
       (le_adjoinOne _ _)
   refine ⟨hδ, hna, disc_eq_of_not_attained hna, fun z hz => ?_, pot_defectExample hu hs hsc hU hχ0,
     isKrasnerPair_defectExample hu hs hso hsH hsc hsd hU hχ hχH hχt,
-    fun c hc => ?_, hW, isImmediate_defectExample hI hu hsH hU hχH⟩
+    fun c hc => ?_, hW, isImmediate_defectExample hu hsH hU hχH⟩
   · rw [roots_defectExample hu hs rfl] at hz
     obtain ⟨n, -, rfl⟩ := Multiset.mem_map.1 hz
     rw [hδ]
