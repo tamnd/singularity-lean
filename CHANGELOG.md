@@ -10,6 +10,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.132 - 2026-12-10
+
+Each curve F_j of the D4 example is a regular projective line, which completes Proposition 2.5.2(c). Also the isometric embedding of Abhyankar function fields in every characteristic, the first step of the Cohen-Macaulay part of A.3.1(a), and the spreading step of Kato's chart theorem.
+
+### Added
+- Proposition 2.5.2(c): each curve F_j of the D4 example is isomorphic to the projective line and is regular (nonempty_iso_fReduced_and_isRegularScheme, #2857).
+- Theorem 5.2.5(a) for Abhyankar function fields in every characteristic, without Kaplansky's theorem (#2862).
+- Theorem 6.3.5(1), Cohen-Macaulay part, step 1: along a flat local map with m_R T = m_T, dim T = dim R and the Cohen-Macaulay property go both ways (#2859).
+- Appendix A.3.2, spreading step: a log chart at x spreads to an affine neighbourhood with the radical condition (LogChart.exists_spread, LogChart.exists_spread_radical, LogChart.exists_spread_integral, #2858).
+
+### Changed
+- Records for IsPrimeDivisorPoint, ordAt and boundaryDualGraph_adj (#2857).
+
 ## 0.11.131 - 2026-12-10
 
 Embedded resolution of curves on regular surfaces over a field (Appendix A.7.2(a)) is proved. Also a Nagata step towards Theorem 6.2.4 and the regularity of the completion of a graded monoid algebra for Kato's chart theorem.
