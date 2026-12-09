@@ -25,6 +25,7 @@ This file reduces the scheme form of Appendix A.6.3 of the handbook (`Singularit
 * `Singularity.exists_iso_preimage_affineOpen_comp`: the chart `q⁻¹(V) ≅ Spec (Γ(V) ⊗_E K)` of a base change, compatible with the projection.
 * `Singularity.regularParametersAscend_stalkMap_of_isPullback`: the stalk maps of the projection `X₀ ×_E K ⟶ X₀` have the property if the maps `A_P → (A ⊗_E K)_Q` of finitely generated `E`-algebras `A` have it.
 * `Singularity.separableGeometricallyRegular_of_locallyOfFiniteType`: Appendix A.6.3 for a scheme `X₀` locally of finite type over `K₀`.
+* `Singularity.separableGeometricallyRegular_holds`: `Singularity.SeparableGeometricallyRegular` holds.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits IsLocalRing TensorProduct Classical
@@ -192,5 +193,9 @@ theorem separableGeometricallyRegular_of_locallyOfFiniteType
     fun _ hD => isSncDivisor_comap_of_regularParametersAscend q h hD⟩
 
 end BaseChange
+
+/-- **Separable extensions are geometrically regular** (Appendix A.6.3 of the handbook, the consequence for schemes): `SeparableGeometricallyRegular` holds, by `separableGeometricallyRegular_of_locallyOfFiniteType`. -/
+theorem separableGeometricallyRegular_holds : SeparableGeometricallyRegular.{u} :=
+  fun _ _ _ _ _ _ _ _ _ _ hq => separableGeometricallyRegular_of_locallyOfFiniteType hq
 
 end Singularity

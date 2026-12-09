@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.AllFields.BlowupBaseChange
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.ReducedBaseChange
+import Singularity.AllFields.RegularStalkMap
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.SeparablyPlaced
 
@@ -21,7 +22,7 @@ Theorem 23.1.4 of Volume 10 of the handbook. A strong resolution over a subfield
 
 ## The proof
 
-The proof follows the book, with the cited result `SeparableGeometricallyRegular` (A.6.3) of Appendix A.6 as a hypothesis, in `Singularity/AllFields/BaseChange.lean`. Appendix A.6.4 is proved, as `reducedBaseChangeSeparable_holds` for the reducedness and `krullDimBaseChangeField_holds` for the dimension, and A.6.5 is `blowupFlatBaseChange_holds`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
+The proof follows the book. Appendix A.6.3 is proved for schemes locally of finite type, as `separableGeometricallyRegular_of_locallyOfFiniteType` in `Singularity/AllFields/RegularStalkMap.lean`. Appendix A.6.4 is proved, as `reducedBaseChangeSeparable_holds` for the reducedness and `krullDimBaseChangeField_holds` for the dimension, and A.6.5 is `blowupFlatBaseChange_holds`. Appendix A.6.3 gives Steps 1, 2, 4 and 5 of the book: the singular locus of a base change is the preimage of the singular locus, and the snc condition is preserved. Applied to `W₀`, the first claim shows that `W` is regular. The reducedness of `X` is A.6.4 on the affine cover `q⁻¹(V) = Spec (Γ(V) ⊗_{K₀} K)` of `X`.
 
 ## The choices
 
@@ -51,9 +52,9 @@ theorem isReduced_of_isPullback_specOfSubfield
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p] {K₀ : Subfield K} {f₀ : X₀ ⟶ Spec (.of K₀)}
 
-/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendix A.6.3 is the hypothesis `hreg`, and Appendix A.6.4 is `reducedBaseChangeSeparable_holds` and `krullDimBaseChangeField_holds`. -/
-theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.{u})
-    (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀] (hq : IsPullback q f f₀ (specOfSubfield K₀)) :
+/-- **Separable descent of resolutions** (Theorem 23.1.4(1)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. Then `X` is reduced, separated and of finite type over `K`, `dim X = dim X₀`, and `Sing X = q⁻¹(Sing X₀)`. Appendix A.6.3 is `separableGeometricallyRegular_of_locallyOfFiniteType`, and Appendix A.6.4 is `reducedBaseChangeSeparable_holds` and `krullDimBaseChangeField_holds`. -/
+theorem isVariety_baseChange_of_separable (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀]
+    (hq : IsPullback q f f₀ (specOfSubfield K₀)) :
     IsVariety X f ∧ topologicalKrullDim X = topologicalKrullDim X₀ ∧
       (regularLocus X)ᶜ = q.base ⁻¹' (regularLocus X₀)ᶜ := by
   have := (isSeparablyPlaced_iff_isTranscendentalSeparable K₀).1 hK₀
@@ -63,11 +64,10 @@ theorem isVariety_baseChange_of_separable (hreg : SeparableGeometricallyRegular.
     MorphismProperty.of_isPullback hq (IsVariety.quasiCompact (f := f₀)),
     MorphismProperty.of_isPullback hq (IsVariety.separated (f := f₀))⟩,
     (topologicalKrullDim_eq_of_isPullback hq).symm,
-    (hreg K K₀ X₀ X f₀ f q (LocallyOfFiniteType.isLocallyNoetherian f₀) hq).1⟩
+    (separableGeometricallyRegular_of_locallyOfFiniteType hq).1⟩
 
-/-- **Separable descent of resolutions** (Theorem 23.1.4(2)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. If `J₀` is a strong resolution of `X₀` with blowup `π₀ : W₀ ⟶ X₀`, then `J = J₀ 𝒪_X` is a strong resolution of `X`, with blowup the base change `W₀ ×_{X₀} X ⟶ X` of `π₀`. The field `K₀` need not be finitely generated, and `K / K₀` need not be algebraic. Appendix A.6.3 is the hypothesis `hreg`, and Appendix A.6.5 is `blowupFlatBaseChange_holds`. -/
-theorem strongResolution_baseChange_of_separable (hreg : SeparableGeometricallyRegular.{u})
-    (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀]
+/-- **Separable descent of resolutions** (Theorem 23.1.4(2)). Let `K₀ ⊆ K` be fields of characteristic `p` with `K / K₀` separable, let `X₀` be a reduced separated scheme of finite type over `K₀`, let `X = X₀ ×_{K₀} K` and let `q : X ⟶ X₀` be the projection. If `J₀` is a strong resolution of `X₀` with blowup `π₀ : W₀ ⟶ X₀`, then `J = J₀ 𝒪_X` is a strong resolution of `X`, with blowup the base change `W₀ ×_{X₀} X ⟶ X` of `π₀`. The field `K₀` need not be finitely generated, and `K / K₀` need not be algebraic. Appendix A.6.3 is `separableGeometricallyRegular_of_locallyOfFiniteType`, and Appendix A.6.5 is `blowupFlatBaseChange_holds`. -/
+theorem strongResolution_baseChange_of_separable (hK₀ : IsSeparablyPlaced p K₀) [IsVariety X₀ f₀]
     (hq : IsPullback q f f₀ (specOfSubfield K₀)) {W₀ W : Scheme.{u}} {π₀ : W₀ ⟶ X₀}
     {J₀ : X₀.IdealSheafData} (hJ₀ : IsStrongResolution π₀ J₀) {π : W ⟶ X} {q' : W ⟶ W₀}
     (hq' : IsPullback q' π π₀ q) : IsStrongResolution π (J₀.comap q) := by
@@ -76,8 +76,10 @@ theorem strongResolution_baseChange_of_separable (hreg : SeparableGeometricallyR
   have : LocallyOfFiniteType f := MorphismProperty.of_isPullback hq this
   have := LocallyOfFiniteType.isLocallyNoetherian f₀
   have := hJ₀.isBlowup.locallyNoetherian
-  have hX := hreg K K₀ X₀ X f₀ f q ‹_› hq
-  have hW := hreg K K₀ W₀ W (π₀ ≫ f₀) (π ≫ f) q' ‹_› (hq'.paste_vert hq)
+  have : IsProper π₀ := hJ₀.proper
+  have hX := separableGeometricallyRegular_of_locallyOfFiniteType hq
+  have hW := separableGeometricallyRegular_of_locallyOfFiniteType (f₀ := π₀ ≫ f₀) (f := π ≫ f)
+    (hq'.paste_vert hq)
   obtain ⟨E₀, hE₀, hsnc⟩ := hJ₀.snc
   refine ⟨blowupFlatBaseChange_holds X₀ X W₀ W q π₀ π q' J₀ ‹_›
     (LocallyOfFiniteType.isLocallyNoetherian f)

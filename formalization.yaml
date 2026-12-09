@@ -70071,7 +70071,7 @@ status:
     - name: Singularity.resolution_of_FU
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): if K is in class (FU) and Res_n(k) holds for every F-finite subfield k of K with K/k separable, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited result SeparableGeometricallyRegular of Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): if K is in class (FU) and Res_n(k) holds for every F-finite subfield k of K with K/k separable, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are proved from Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.3 proved as separableGeometricallyRegular_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds.'
     - name: Singularity.resolution_of_FU_of_statements
       kind: theorem
       status: proved
@@ -70083,15 +70083,15 @@ status:
     - name: Singularity.integralStrongResolution_of_FU
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook for integral varieties (map node SG0V10010P): strong resolution of integral varieties over F-finite fields gives strong resolution of integral varieties over each field of class (FU), from the cited Appendix A.6.3, with A.6.1, A.6.2, A.6.4 and A.6.5 proved. The model over the F-finite subfield is integral, because the projection to it is surjective. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook for integral varieties (map node SG0V10010P): strong resolution of integral varieties over F-finite fields gives strong resolution of integral varieties over each field of class (FU), from Appendix A.6, with A.6.1 to A.6.5 proved. The model over the F-finite subfield is integral, because the projection to it is surjective. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.fFiniteToAllFieldsInDim
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): FFiniteToAllFieldsInDim p n holds, from the cited Appendix A.6.3, with A.6.1, A.6.2, A.6.4 and A.6.5 proved and the reduction to integral varieties. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): FFiniteToAllFieldsInDim p n holds, from Appendix A.6, with A.6.1 to A.6.5 proved and the reduction to integral varieties. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.resolution_of_FU_of_linkInputs
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): the inputs at the link and the field linkPatching of PatchedKernelsInDim give a resolution of each variety of dimension at most n over each field of characteristic p of class (FU), from the cited Appendix A.6.3, with A.6.1, A.6.2, A.6.4 and A.6.5 proved and without the field allFields. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.2.2(a) of the handbook (map node SG0V10010P): the inputs at the link and the field linkPatching of PatchedKernelsInDim give a resolution of each variety of dimension at most n over each field of characteristic p of class (FU), from Appendix A.6, with A.6.1 to A.6.5 proved and without the field allFields. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isFFiniteField_top_iff
       kind: theorem
       status: proved
@@ -70231,7 +70231,7 @@ status:
     - name: Singularity.resolution_of_sepHull
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(b) of the handbook (map node SG0V10230F): if Res_n(C_K(S)) holds for every finite S in K, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited result SeparableGeometricallyRegular of Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(b) of the handbook (map node SG0V10230F): if Res_n(C_K(S)) holds for every finite S in K, then Res_n(K) holds. Proposition 23.1.3 and Theorem 23.1.4 are proved from Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.3 proved as separableGeometricallyRegular_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isFU_iff_isFFiniteField_of_isOwnHull
       kind: theorem
       status: proved
@@ -70239,11 +70239,11 @@ status:
     - name: Singularity.resolution_of_ownHull
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(d) of the handbook (map node SG0V10230F): if Res_n(E) holds for every own-hull field E of characteristic p, then Res_n(K) holds for every field K of characteristic p. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited result SeparableGeometricallyRegular of Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.3.2(d) of the handbook (map node SG0V10230F): if Res_n(E) holds for every own-hull field E of characteristic p, then Res_n(K) holds for every field K of characteristic p. Proposition 23.1.3 and Theorem 23.1.4 are proved from Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.3 proved as separableGeometricallyRegular_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.resolution_iff_ownHull_infinite
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.7 of the handbook (map node SG0V10230J), without its last sentence: if Res_n(k) holds for every F-finite field k of characteristic p, then Res_n(K) holds for every field K of characteristic p if and only if it holds for every own-hull field K of characteristic p with [K : K^p] infinite. Proposition 23.1.3 and Theorem 23.1.4 are proved from the cited result SeparableGeometricallyRegular of Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.3.7 of the handbook (map node SG0V10230J), without its last sentence: if Res_n(k) holds for every F-finite field k of characteristic p, then Res_n(K) holds for every field K of characteristic p if and only if it holds for every own-hull field K of characteristic p with [K : K^p] infinite. Proposition 23.1.3 and Theorem 23.1.4 are proved from Appendix A.6, with Appendix A.6.1 proved for separated schemes as schemeOverFilteredUnion_of_isSeparated, Appendix A.6.2 proved as fpqcDescentSeparated_holds, Appendix A.6.3 proved as separableGeometricallyRegular_holds, Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds and Appendix A.6.5 proved as blowupFlatBaseChange_holds. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.InfRatFun
       kind: definition
       status: proved
@@ -78030,8 +78030,8 @@ status:
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 23.1.3 of the handbook (map node SG0V102303), models: a model X_E of finite type over a subfield E of a reduced separated scheme X of finite type over K is reduced and separated, and dim X_E = dim X. Proved from krullDimBaseChangeField_holds (Appendix A.6.4) and fpqcDescentSeparated_holds (Appendix A.6.2).'
     - name: Singularity.SeparableGeometricallyRegular
       kind: statement
-      status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook (Stacks Tags 0322, 07BZ, 07EQ, 0381 and 0382, with Appendix A.1.9), the consequence for schemes: for K / K_0 separable and X_0 locally Noetherian over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. A cited result, used for Theorem 23.1.4. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook (Stacks Tags 0322, 07BZ, 07EQ, 0381 and 0382, with Appendix A.1.9), the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The handbook states it for X_0 locally Noetherian; Section 23.1 uses it for schemes of finite type. Used for Theorem 23.1.4, proved as separableGeometricallyRegular_holds. This is a definition of a proposition.'
     - name: Singularity.Algebra.formallySmooth_of_isSeparablyGenerated
       kind: theorem
       status: proved
@@ -78096,6 +78096,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.separableGeometricallyRegular_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: SeparableGeometricallyRegular holds, by separableGeometricallyRegular_of_locallyOfFiniteType. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ReducedBaseChangeSeparable
       kind: statement
       status: proved
@@ -78151,11 +78155,11 @@ status:
     - name: Singularity.isVariety_baseChange_of_separable
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.1.4(1) of the handbook (map node SG0V102304): for K / K_0 separable and X_0 reduced, separated and of finite type over K_0, X = X_0 x_(K_0) K is reduced, separated and of finite type over K, dim X = dim X_0 and Sing X = q^(-1)(Sing X_0). Proved from the cited result SeparableGeometricallyRegular (Appendix A.6.3), with Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.1.4(1) of the handbook (map node SG0V102304): for K / K_0 separable and X_0 reduced, separated and of finite type over K_0, X = X_0 x_(K_0) K is reduced, separated and of finite type over K, dim X = dim X_0 and Sing X = q^(-1)(Sing X_0). Proved from separableGeometricallyRegular_of_locallyOfFiniteType (Appendix A.6.3), with Appendix A.6.4 proved as reducedBaseChangeSeparable_holds and krullDimBaseChangeField_holds.'
     - name: Singularity.strongResolution_baseChange_of_separable
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.1.4(2) of the handbook (map node SG0V102304): for K / K_0 separable, the base change along q of a strong resolution of X_0 is a strong resolution of X = X_0 x_(K_0) K. Proved from the cited result SeparableGeometricallyRegular (Appendix A.6.3) and blowupFlatBaseChange_holds (Appendix A.6.5).'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 23.1.4(2) of the handbook (map node SG0V102304): for K / K_0 separable, the base change along q of a strong resolution of X_0 is a strong resolution of X = X_0 x_(K_0) K. Proved from separableGeometricallyRegular_of_locallyOfFiniteType (Appendix A.6.3) and blowupFlatBaseChange_holds (Appendix A.6.5).'
     - name: Singularity.quotientGrading
       kind: definition
       status: proved
