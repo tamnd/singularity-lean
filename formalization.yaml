@@ -87145,3 +87145,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: on the second model, in the chart (y_1, x_2), w_E3 has |y_1| = |x_2| = e^(-1/2), so it is centred at the origin of the chart.'
+    - name: Singularity.Algebra.exists_adicCompletionRingEquiv_of_map_degIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: for a field K, a graded finitely generated monoid M embedded in Z^n and a map theta from K[M] to a Noetherian local ring T as in Theorem 9.1.4, Step 1, the completion of K[M] localized at the ideal of positive degree monomials is isomorphic to the completion of T, compatibly with the maps from K[M].'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_of_isRegularAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: for a Noetherian regular A-algebra B and a prime P of B over p, B_P is regular when A_p is, by flat ascent: the closed fibre of A_p to B_P is a local ring of the geometrically regular fibre.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_adicCompletion_of_isGRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: for a Noetherian G-ring A, a prime n of A and a prime P of the completion of A_n, the completion is regular at P when A is regular at the contraction of P.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_adicCompletion_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: the case of isRegularLocalRing_localization_adicCompletion_of_isGRing for a Noetherian F-finite ring of characteristic p.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: under the hypotheses of Theorem 9.1.4, Step 1, with K[M] a G-ring, the completion of T is regular at each prime P whose contraction p to K[M] has K[M]_p regular.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_of_map_degIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: the case of isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing for an F-finite field K of characteristic p.'
