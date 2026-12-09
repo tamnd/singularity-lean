@@ -145,7 +145,7 @@ theorem isModel_of_hasLocalRingsIn {W X : Set (Subalgebra k K)} (hX : IsModel k 
   refine ⟨hne, hfin, haff, fun D hD D' hD' V hDV hD'V => ?_⟩
   obtain ⟨C, hC, hCV, hDC⟩ := hWX D hD V hDV
   obtain ⟨C', hC', hC'V, hD'C'⟩ := hWX D' hD' V hD'V
-  calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+  calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
     _ = centerLocalRing V C := hDC
     _ = centerLocalRing V C' := centerLocalRing_eq_of_isModel hX hC hC' hCV hC'V
     _ = centerLocalRing V D' := hD'C'.symm
@@ -198,7 +198,7 @@ theorem isIdealSheaf_glueIdeal {U X X₀ : Set (Subalgebra k K)} {F : Finset K} 
       have hloc : centerLocalRing V D = centerLocalRing V D' :=
         hDC.trans (centerLocalRing_eq_of_hasLocalRingsIn hX hX₀X hC hD'0 hCV hD'V)
       have hgD' : g ∈ centerLocalRing V D' :=
-        hloc ▸ Fidelity.centerLocalRing_subset V D (hJU D hDU hg)
+        hloc ▸ Monomialization.subset_centerLocalRing V D (hJU D hDU hg)
       have h := mul_mem_spanAt hgD' (mem_spanAt_of_mem (Finset.mem_singleton_self (1 : K)))
       rwa [mul_one] at h
     · rw [glueIdeal_of_not_mem hDU, Finset.mem_singleton] at hg
@@ -293,8 +293,8 @@ theorem centerLocalRing_sup_eq {V : ValuationSubring K} {C D : Subalgebra k K}
     intro C D h
     refine centerLocalRing_subset_of_subset (sup_subset_centerLocalRing ?_ ?_)
     · exact fun x hx =>
-        centerLocalRing_mono V le_sup_left (h (Fidelity.centerLocalRing_subset V C hx))
-    · exact fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right hx)
+        centerLocalRing_mono V le_sup_left (h (Monomialization.subset_centerLocalRing V C hx))
+    · exact fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right hx)
   exact (key h.le).antisymm (key h.ge)
 
 /-- **Over `U`, the blowup of `X` along `J'` is the blowup of `U` along `J`.** Let `U` have its local rings in `X`, let `J` be an ideal sheaf on `U`, and let `J'` be an ideal sheaf on `X` that generates the same ideal as `J` at each center on `U`. Then the blowup of `U` along `J` has its local rings in the blowup of `X` along `J'`.
@@ -354,12 +354,12 @@ theorem centerLocalRing_blowupModel_eq_of_one_mem {X : Set (Subalgebra k K)} (hX
     ⟨1, C.one_mem, g, hJ'C C hC hg, hg0, hginv, (one_div g).symm⟩
   have hsub : ((C ⊔ projectiveChart k (J' C) g : Subalgebra k K) : Set K) ⊆
       centerLocalRing V C := by
-    refine sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V C) ?_
+    refine sup_subset_centerLocalRing (Monomialization.subset_centerLocalRing V C) ?_
     have hle : projectiveChart k (J' C) g ≤ centerLocalSubalgebra V C := by
       refine Algebra.adjoin_le ?_
       rintro _ ⟨x, hx, rfl⟩
       have hx' : x * g⁻¹ ∈ centerLocalSubalgebra V C :=
-        (centerLocalSubalgebra V C).mul_mem (Fidelity.centerLocalRing_subset V C (hJ'C C hC hx))
+        (centerLocalSubalgebra V C).mul_mem (Monomialization.subset_centerLocalRing V C (hJ'C C hC hx))
           hgC
       rwa [← div_eq_mul_inv] at hx'
     exact hle

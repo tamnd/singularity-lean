@@ -84,7 +84,7 @@ private theorem subset_centerLocalRing_of_hasLocalRingsIn {Y W : Set (Subalgebra
   obtain ⟨C, hC, hCE⟩ := hWY E hE
   have hCμ : ∀ c : C, (c : K) ∈ μ := fun c => hEμ ⟨c, hCE c.2⟩
   obtain ⟨C₁, hC₁, hC₁μ, hAC₁⟩ := hAY A rfl μ hAμ
-  calc (A : Set K) ⊆ centerLocalRing μ A := Fidelity.centerLocalRing_subset μ A
+  calc (A : Set K) ⊆ centerLocalRing μ A := Monomialization.subset_centerLocalRing μ A
     _ = centerLocalRing μ C₁ := hAC₁
     _ = centerLocalRing μ C := centerLocalRing_eq_of_isModel hY hC₁ hC hC₁μ hCμ
     _ ⊆ centerLocalRing μ E := centerLocalRing_mono μ hCE

@@ -244,7 +244,7 @@ theorem fundamentalOnProjective_iff_simultaneousOn {M₀ M₁ : Set (Subalgebra 
 
 /-- `Sim(∅)` holds: take `W = M`. -/
 theorem simultaneous_empty : Simultaneous k (∅ : Set (ValuationSubring K)) := fun M hM =>
-  ⟨M, hM, Fidelity.modelDominates_refl M, fun V hV => by simp at hV⟩
+  ⟨M, hM, modelDominates_refl M, fun V hV => by simp at hV⟩
 
 /-- `Sim(N₀)` gives `Sim` for each smaller set. -/
 theorem Simultaneous.mono {N₀ N₁ : Set (ValuationSubring K)} (h : Simultaneous k N₁)
@@ -315,7 +315,7 @@ theorem fundamentalOnProjective_of_hasSimultaneousLocalUniformization
 theorem exists_isAffineModel_subset (hK : IsFunctionField k K) {V : ValuationSubring K}
     (hV : ∀ c : k, algebraMap k K c ∈ V) (s : Finset K) (hs : ∀ x ∈ s, x ∈ V) :
     ∃ B : Subalgebra k K, IsAffineModel B ∧ (∀ b : B, (b : K) ∈ V) ∧ (s : Set K) ⊆ B := by
-  obtain ⟨A₀, -, hA₀, -, -⟩ := Fidelity.hasLocalUniformization_top hK ∅ (by simp)
+  obtain ⟨A₀, -, hA₀, -, -⟩ := hasLocalUniformization_top hK ∅ (by simp)
   obtain ⟨T, -, hX, hXc, -⟩ := exists_complete_of_finite_proj (M := (∅ : Set (Subalgebra k K)))
     Set.finite_empty (by simp) hA₀
   obtain ⟨C, hC, hCV⟩ := hXc V hV
@@ -334,7 +334,7 @@ theorem exists_isProjectiveNormalModel_above (hK : IsFunctionField k K)
     ∃ M : Set (Subalgebra k K), IsProjectiveNormalModel k M ∧ ∀ V ∈ N₀,
       (∀ b : B V, (b : K) ∈ V) → ∀ W : Set (Subalgebra k K), ModelDominates W M →
         ∀ C ∈ W, (∀ c : C, (c : K) ∈ V) → (B V : Set K) ⊆ centerLocalRing V C := by
-  obtain ⟨A₀, -, hA₀, -, -⟩ := Fidelity.hasLocalUniformization_top hK ∅ (by simp)
+  obtain ⟨A₀, -, hA₀, -, -⟩ := hasLocalUniformization_top hK ∅ (by simp)
   obtain ⟨T, h1, hX, hXc, hsub⟩ := exists_complete_of_finite_proj (hN₀.image B)
     (by rintro _ ⟨V, hV, rfl⟩; exact hB V hV) hA₀
   refine ⟨normalization (projModel k T), ⟨isCompleteNormalModel_normalization hX hXc, T,
@@ -414,7 +414,7 @@ theorem hasSimultaneousLocalUniformization_singleton_iff {V : ValuationSubring K
     obtain ⟨A, hAV, hA, hSA, hreg⟩ := h (S V) (hS V (Set.mem_singleton V))
     refine ⟨A, hA, fun U hU => ?_⟩
     rw [Set.mem_singleton_iff.mp hU]
-    exact ⟨hAV, hSA.trans (Fidelity.centerLocalRing_subset V A), hreg⟩
+    exact ⟨hAV, hSA.trans (Monomialization.subset_centerLocalRing V A), hreg⟩
 
 /-- A valuation with local uniformization has `Sim({V})`. -/
 theorem simultaneous_singleton_of_hasLocalUniformization {V : ValuationSubring K}
@@ -755,7 +755,7 @@ theorem regularPreservingLUOn_iff {V : ValuationSubring K} {M : Set (Subalgebra 
         FundamentalOnProjective M M₁ (insert V {U | HasRegularCenterOn U M}) := by
   constructor
   · rintro ⟨W, hW, hWM, hVW, hregW⟩
-    refine ⟨W, hW, hVW, W, hW, hWM, Fidelity.modelDominates_refl W, fun U hU _ => ?_⟩
+    refine ⟨W, hW, hVW, W, hW, hWM, modelDominates_refl W, fun U hU _ => ?_⟩
     rcases hU with hU | hU
     · rw [hU]
       exact hVW

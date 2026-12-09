@@ -167,7 +167,7 @@ theorem projectiveChart_le_centerLocalSubalgebra {V : ValuationSubring K} {C : S
     projectiveChart k S' g' ≤ centerLocalSubalgebra V (C ⊔ projectiveChart k S g) := by
   have hug : u * g ≠ 0 := mul_ne_zero hu hg0
   have hO : ∀ s ∈ S, s / g ∈ centerLocalRing V (C ⊔ projectiveChart k S g) := fun s hs =>
-    Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hs g))
+    Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hs g))
   have hdiv : ∀ x ∈ spanAt V C S',
       x / (u * g) ∈ centerLocalRing V (C ⊔ projectiveChart k S g) := by
     intro x hx
@@ -182,7 +182,7 @@ theorem projectiveChart_le_centerLocalSubalgebra {V : ValuationSubring K} {C : S
       exact Set.smul_mem_smul_set (mem_spanAt_of_mem hg)
     exact centerLocalRing_subset_valuationSubring hD'V
       (div_mem_centerLocalRing_of_mem_spanAt le_sup_left hmem fun s hs =>
-        Fidelity.centerLocalRing_subset V _
+        Monomialization.subset_centerLocalRing V _
           (Algebra.mem_sup_right (div_mem_projectiveChart hs g')))
   refine Algebra.adjoin_le ?_
   rintro _ ⟨h, hh, rfl⟩
@@ -205,7 +205,7 @@ theorem centerLocalRing_sup_projectiveChart_eq {V : ValuationSubring K} {C : Sub
         centerLocalRing V (C ⊔ projectiveChart k S g) := by
     intro S S' g g' u hg hg0 hg' hg'0 hmin' hu hspan
     refine centerLocalRing_subset_of_subset (sup_subset_centerLocalRing ?_ ?_)
-    · exact fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)
+    · exact fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)
     · exact projectiveChart_le_centerLocalSubalgebra hCV hg hg0 hg' hg'0 hmin' hu hspan
   exact (key hg' hg'0 hg hg0 hmin (inv_ne_zero hu) hspan').antisymm
     (key hg hg0 hg' hg'0 hmin' hu hspan)
@@ -250,7 +250,7 @@ theorem modelDominates_of_localRings {Y W : Set (Subalgebra k K)}
   obtain ⟨C, hC, -, heq⟩ := h D hD V hDV
   refine ⟨C, hC, fun c hc => ?_⟩
   rw [heq]
-  exact Fidelity.centerLocalRing_subset V C hc
+  exact Monomialization.subset_centerLocalRing V C hc
 
 /-- **Step B2, the form with domination.** Under the hypotheses of `hasLocalRingsIn_blowupModel_and`, the two blowups dominate each other: they are the same model up to the identity of `K`. -/
 theorem modelDominates_blowupModel_and {X : Set (Subalgebra k K)}

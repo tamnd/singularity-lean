@@ -226,7 +226,7 @@ theorem centerSpecializes_iff {X : Set (Subalgebra k K)} (hX : IsModel k X)
       exact hsub
     have hCν : ∀ c : C, (c : K) ∈ ν := fun c =>
       centerLocalRing_subset_valuationSubring hC'ν
-        (hsub' (Fidelity.centerLocalRing_subset V C c.2))
+        (hsub' (Monomialization.subset_centerLocalRing V C c.2))
     refine ⟨hCν, le_of_centerLocalRing_subset hCV hCν ?_⟩
     rw [centerLocalRing_eq_of_isModel hX hC hC' hCν hC'ν]
     exact hsub'
@@ -394,7 +394,7 @@ theorem exists_complementModel {U X : Set (Subalgebra k K)} {F : Finset K} (hX :
   · intro D hD D' hD' V hDV hD'V
     obtain ⟨C, hC, hCV, hDC⟩ := hloc D hD V hDV
     obtain ⟨C', hC', hC'V, hD'C'⟩ := hloc D' hD' V hD'V
-    calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+    calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
       _ = centerLocalRing V C := hDC
       _ = centerLocalRing V C' := centerLocalRing_eq_of_isModel hX hC hC' hCV hC'V
       _ = centerLocalRing V D' := hD'C'.symm
@@ -461,7 +461,7 @@ theorem isModel_glue {U X W X₀ : Set (Subalgebra k K)} {F : Finset K} (hX : Is
       exact hW.2.2.2 A hA1 A' hA'1 V hAV hA'V
     · obtain ⟨D, hD, hDV, hAD⟩ := key hn hA hAV
       obtain ⟨D', hD', hD'V, hA'D'⟩ := key hn hA' hA'V
-      calc (A : Set K) ⊆ centerLocalRing V A := Fidelity.centerLocalRing_subset V A
+      calc (A : Set K) ⊆ centerLocalRing V A := Monomialization.subset_centerLocalRing V A
         _ = centerLocalRing V D := hAD
         _ = centerLocalRing V D' := centerLocalRing_eq_of_isModel hX hD hD' hDV hD'V
         _ = centerLocalRing V A' := hA'D'.symm
@@ -474,12 +474,12 @@ theorem isModel_glue {U X W X₀ : Set (Subalgebra k K)} {F : Finset K} (hX : Is
         centerLocalRing_subset_valuationSubring hAV (hBA b.2)
       obtain ⟨D, hD, -, hBD⟩ := hUX B hB V hBV
       refine ⟨D, hD, ?_⟩
-      calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+      calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
         _ = centerLocalRing V B := hBD.symm
         _ ⊆ centerLocalRing V A := centerLocalRing_subset_of_subset hBA
     · obtain ⟨D, hD, -, hAD⟩ := hX₀X A hA V hAV
       refine ⟨D, hD, ?_⟩
-      calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+      calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
         _ = centerLocalRing V A := hAD.symm
   · intro V hn C hC D hD hCV hDV
     obtain ⟨D₁, hD₁, hD₁V, hCD₁⟩ := key hn hC hCV

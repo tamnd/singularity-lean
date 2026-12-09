@@ -175,7 +175,7 @@ theorem isPrincipalAtCenter_twistIdeal_of_mem [DecidableEq K] {J : Subalgebra k 
   refine ⟨1, Finset.mem_insert_self _ _, one_ne_zero, fun x hx => ?_⟩
   rw [div_one]
   rcases Finset.mem_insert.mp hx with rfl | hx
-  · exact Fidelity.centerLocalRing_subset V C C.one_mem
+  · exact Monomialization.subset_centerLocalRing V C C.one_mem
   · obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_mul.mp hx
     exact h b hb a ha
 
@@ -190,7 +190,7 @@ theorem exists_isPrincipalAtCenter_twistIdeal [DecidableEq K] {X₀ : Set (Subal
       ∀ V : ValuationSubring K, ∀ C ∈ X₀, IsPrincipalAtCenter V C (twistIdeal J N S C) := by
   obtain ⟨N, hN⟩ := exists_pow_mul_mem hX₀ hJ hJC hS
   exact ⟨N, hN, fun V C hC => isPrincipalAtCenter_twistIdeal_of_mem fun s hs g hg =>
-    Fidelity.centerLocalRing_subset V C (hN C hC s hs g hg)⟩
+    Monomialization.subset_centerLocalRing V C (hN C hC s hs g hg)⟩
 
 /-- Off the zero locus of `J`, the twisted ideal and `insert 1 S` generate the same ideal at the center. Let `V` contain `C`, let `J C ⊆ C`, and let `g₀ ∈ J C` be a unit of `V`. Then `u = g₀ ^ N` is a unit of the local ring of `C` at the center of `V`. Each `s ∈ S` is `u⁻¹ (u s)` with `u s` in the twisted ideal, and each element of `J C ^ N` is in `C`. -/
 theorem spanAt_twistIdeal_of_exists_unit [DecidableEq K] {J : Subalgebra k K → Finset K}
@@ -218,7 +218,7 @@ theorem spanAt_twistIdeal_of_exists_unit [DecidableEq K] {J : Subalgebra k K →
   · rcases Finset.mem_insert.mp hx with rfl | hx
     · exact mem_spanAt_of_mem (Finset.mem_insert_self _ _)
     · obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_mul.mp hx
-      exact mul_mem_spanAt (Fidelity.centerLocalRing_subset V C (exists_mem_pow_span hJC N ha).1)
+      exact mul_mem_spanAt (Monomialization.subset_centerLocalRing V C (exists_mem_pow_span hJC N ha).1)
         (mem_spanAt_of_mem (Finset.mem_insert_of_mem hb))
   · rcases Finset.mem_insert.mp hx with rfl | hx
     · exact mem_spanAt_of_mem (Finset.mem_insert_self _ _)

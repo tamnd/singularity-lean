@@ -142,7 +142,7 @@ theorem hasLocalUniformization_of_ringKrullDim_eq_one_imp
         exact eq_inv_of_mul_eq_one_right hy'
       exact this ▸ y.2
     subst htop
-    exact Fidelity.hasLocalUniformization_top hK
+    exact hasLocalUniformization_top hK
   · exact h1 (by simp [hj])
   · refine hasLocalUniformization_of_two_le_ringKrullDim hlow hK htr V ?_
     rw [hj]

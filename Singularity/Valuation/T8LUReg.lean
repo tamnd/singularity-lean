@@ -124,7 +124,7 @@ theorem regularPreservingLUOn_of_hasLUIsoOn {V : ValuationSubring K}
     {M : Set (Subalgebra k K)} (hM : IsProjectiveNormalModel k M) (h : HasLUIsoOn V M) :
     RegularPreservingLUOn V M := by
   by_cases hVM : HasRegularCenterOn V M
-  · exact ⟨M, hM, Fidelity.modelDominates_refl M, hVM, fun U hU => hU⟩
+  · exact ⟨M, hM, modelDominates_refl M, hVM, fun U hU => hU⟩
   · obtain ⟨W, hW, hWM, hVW, hiso⟩ := h
     refine ⟨W, hW, hWM, hVW, fun U hU => ?_⟩
     obtain ⟨C, hC, hCU, hreg⟩ := hU

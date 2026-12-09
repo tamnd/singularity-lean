@@ -142,7 +142,7 @@ theorem quasiDominates_complementModel {X Y Y₀ : Set (Subalgebra k K)} (hX : I
     exact hY₀ V ⟨D, hD, hDV⟩
       ⟨V, ⟨⟨C, hC, hCV⟩, hn⟩, centerSpecializes_self ⟨C₂, hC₂, hC₂V⟩⟩
   obtain ⟨C₁, hC₁, hC₁V, hAC₁⟩ := hAY A rfl V hAV
-  calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+  calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
     _ = centerLocalRing V C₂ := hDC₂
     _ = centerLocalRing V C₁ := centerLocalRing_eq_of_isModel hY hC₂ hC₁ hC₂V hC₁V
     _ = centerLocalRing V A := hAC₁.symm

@@ -66,7 +66,7 @@ def centerLocalSubalgebra (V : ValuationSubring K) (B : Subalgebra k K) : Subalg
     · rw [mul_inv]
       exact mul_mem hsV htV
     · rw [div_mul_div_comm]
-  one_mem' := Fidelity.centerLocalRing_subset V B B.one_mem
+  one_mem' := Monomialization.subset_centerLocalRing V B B.one_mem
   add_mem' := by
     rintro _ _ ⟨a, ha, s, hs, hs0, hsV, rfl⟩ ⟨b, hb, t, ht, ht0, htV, rfl⟩
     refine ⟨a * t + s * b, B.add_mem (B.mul_mem ha ht) (B.mul_mem hs hb), s * t,
@@ -74,8 +74,8 @@ def centerLocalSubalgebra (V : ValuationSubring K) (B : Subalgebra k K) : Subalg
     · rw [mul_inv]
       exact mul_mem hsV htV
     · rw [div_add_div _ _ hs0 ht0]
-  zero_mem' := Fidelity.centerLocalRing_subset V B B.zero_mem
-  algebraMap_mem' c := Fidelity.centerLocalRing_subset V B (B.algebraMap_mem c)
+  zero_mem' := Monomialization.subset_centerLocalRing V B B.zero_mem
+  algebraMap_mem' c := Monomialization.subset_centerLocalRing V B (B.algebraMap_mem c)
 
 @[simp]
 theorem coe_centerLocalSubalgebra (V : ValuationSubring K) (B : Subalgebra k K) :
@@ -154,14 +154,14 @@ theorem modelDominates_join_left (X₁ X₂ : Set (Subalgebra k K)) :
     ModelDominates (join X₁ X₂) X₁ := by
   rintro _ ⟨A₁, hA₁, A₂, hA₂, rfl⟩ V -
   exact ⟨A₁, hA₁, fun a ha =>
-    Fidelity.centerLocalRing_subset V (A₁ ⊔ A₂) (le_sup_left (a := A₁) (b := A₂) ha)⟩
+    Monomialization.subset_centerLocalRing V (A₁ ⊔ A₂) (le_sup_left (a := A₁) (b := A₂) ha)⟩
 
 /-- The join dominates `X₂`: the chart `A₁ ⊔ A₂` contains the chart `A₂`. This is the second projection. -/
 theorem modelDominates_join_right (X₁ X₂ : Set (Subalgebra k K)) :
     ModelDominates (join X₁ X₂) X₂ := by
   rintro _ ⟨A₁, hA₁, A₂, hA₂, rfl⟩ V -
   exact ⟨A₂, hA₂, fun a ha =>
-    Fidelity.centerLocalRing_subset V (A₁ ⊔ A₂) (le_sup_right (a := A₁) (b := A₂) ha)⟩
+    Monomialization.subset_centerLocalRing V (A₁ ⊔ A₂) (le_sup_right (a := A₁) (b := A₂) ha)⟩
 
 /-- A valuation has a center on the join if and only if it has a center on `X₁` and a center on `X₂`. -/
 theorem hasCenterOn_join_iff {X₁ X₂ : Set (Subalgebra k K)} {V : ValuationSubring K} :

@@ -68,7 +68,7 @@ theorem subset_centerLocalRing_sup_projectiveChart [DecidableEq K] {V : Valuatio
     ∀ s ∈ S, s ∈ centerLocalRing V (C ⊔ projectiveChart k T h) := by
   have hCV : ∀ c : C, (c : K) ∈ V := fun c => hDV ⟨c, Algebra.mem_sup_left c.2⟩
   have hO : ∀ x ∈ T, x / h ∈ centerLocalRing V (C ⊔ projectiveChart k T h) := fun x hx =>
-    Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hx h))
+    Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hx h))
   have hdiv : ∀ x ∈ insert 1 S, x / h ∈ centerLocalRing V (C ⊔ projectiveChart k T h) :=
     fun x hx => div_mem_centerLocalRing_of_mem_spanAt le_sup_left
       (heq ▸ mem_spanAt_of_mem hx) hO
@@ -191,15 +191,15 @@ private theorem exists_twistIdeal [DecidableEq K] {X₁ U : Set (Subalgebra k K)
     obtain ⟨C', hC', hC'V, hDC'⟩ := hUX₁ D hD V hDV
     have hEC : centerLocalRing V (D ⊔ C) ⊆ centerLocalRing V C := by
       refine centerLocalRing_subset_of_subset
-        (sup_subset_centerLocalRing ?_ (Fidelity.centerLocalRing_subset V C))
+        (sup_subset_centerLocalRing ?_ (Monomialization.subset_centerLocalRing V C))
       rw [← centerLocalRing_eq_of_isModel hX₁ hC' hC hC'V hCV, ← hDC']
-      exact Fidelity.centerLocalRing_subset V D
+      exact Monomialization.subset_centerLocalRing V D
     refine mul_mem_centerLocalRing_of_pow_mul_mem (I' := J C₀) (fun x hx => ?_)
       (fun g' hg' => ?_) g hg
     · exact spanAt_subset ((centerLocalRing_mono V hC₀E).trans hEC)
         (fun _ hy => mem_spanAt_of_mem hy) (hJ.2 V C hC C₀ hC₀ hCV hC₀V x hx)
     · have hg's : g' * s ∈ D ⊔ C := hN _ hE s hs g' (by rw [heq]; exact hg')
-      exact hEC (Fidelity.centerLocalRing_subset V _ hg's)
+      exact hEC (Monomialization.subset_centerLocalRing V _ hg's)
   · -- Off the closure of the bad locus, the twisted ideal is `insert 1 S`.
     intro V hV C hC hCV
     refine spanAt_twistIdeal_of_not_isInZeroLocus hJC N S (fun hVZ => hV ?_) hC hCV

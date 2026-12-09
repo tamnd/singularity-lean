@@ -79,7 +79,7 @@ theorem mem_centerLocalRing_of_isIntegral {V : ValuationSubring K} {B : Subalgeb
       exact q.zero_mem), ?_⟩
     exact le_antisymm ((V.valuation_le_one_iff _).mpr (h _))
       (not_lt.mp ((hmemq _).not.mp (Ideal.mem_primeCompl_iff.mp ha)))
-  have hBT : ∀ a : B, (a : K) ∈ T := fun a => Fidelity.centerLocalRing_subset V B a.2
+  have hBT : ∀ a : B, (a : K) ∈ T := fun a => Monomialization.subset_centerLocalRing V B a.2
   let j : B →+* T := (B.val : B →+* K).codRestrict T hBT
   let _ : Algebra B T := j.toAlgebra
   have _ : IsScalarTower B T K := IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -177,9 +177,9 @@ theorem isProjectiveNormal_normalization_projModel {T : Finset K} (h1 : (1 : K) 
     IsProjectiveNormal k (normalization (projModel k T)) T := by
   refine ⟨h1, fun V => ⟨?_, ?_⟩⟩
   · rintro _ ⟨C, hC, rfl⟩ -
-    exact ⟨C, hC, fun x hx => Fidelity.centerLocalRing_subset V _ (le_normalizationChart C hx)⟩
+    exact ⟨C, hC, fun x hx => Monomialization.subset_centerLocalRing V _ (le_normalizationChart C hx)⟩
   · rintro C hC -
-    exact ⟨C, hC, fun x hx => Fidelity.centerLocalRing_subset V C hx⟩
+    exact ⟨C, hC, fun x hx => Monomialization.subset_centerLocalRing V C hx⟩
 
 /-- **The normalization of the join of two projective models is projective.** If `Y` is projective normal for `T` and `Z` is projective normal for `T'`, then the normalization of the join of `Y` and `Z` is projective normal for `T T'`. The proof uses only the two clauses of `IsProjectiveNormal`, so `Y` and `Z` need not be normal. -/
 theorem isProjectiveNormal_normalization_join [DecidableEq K] {Y Z : Set (Subalgebra k K)}

@@ -12505,8 +12505,7 @@ status:
       kind: statement
       status: open
       note: Local uniformization in transcendence degree at most 4 gives resolution in dimension 4 (node SG0000001J).
-    - name: Singularity.Fidelity.hasLocalUniformization_top
-      archive: true
+    - name: Singularity.hasLocalUniformization_top
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.algebraMap_mem_of_hasLocalUniformization

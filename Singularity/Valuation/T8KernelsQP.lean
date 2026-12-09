@@ -213,7 +213,7 @@ theorem fundamentalOn_of_weakPatchingConditionProjective (hR : RemovalStepProjec
       centerLocalRing_subset_valuationSubring hCV (hDC d.2)
     obtain ⟨B, hB, hBV⟩ := h₄.2.2.1 V (algebraMap_mem_of_hasCenterOn ⟨C, hC, hCV⟩)
     refine ⟨B, hB, ?_⟩
-    calc (B : Set K) ⊆ centerLocalRing V B := Fidelity.centerLocalRing_subset V B
+    calc (B : Set K) ⊆ centerLocalRing V B := Monomialization.subset_centerLocalRing V B
       _ = centerLocalRing V D := hiso B hB D hD hBV hDV
       _ ⊆ centerLocalRing V C := centerLocalRing_subset_of_subset hDC
 
@@ -265,7 +265,7 @@ theorem exists_regularOn_finset_proj (hF : FundamentalPairProjective k K)
   classical
   induction t using Finset.induction_on with
   | empty =>
-    refine ⟨M₀, h₀, h₀p, Fidelity.modelDominates_refl M₀, fun V hV => ?_⟩
+    refine ⟨M₀, h₀, h₀p, modelDominates_refl M₀, fun V hV => ?_⟩
     rcases hV with hV | ⟨B, hB, -⟩
     · exact hV
     · simp at hB

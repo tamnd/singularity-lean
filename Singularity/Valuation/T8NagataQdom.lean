@@ -107,7 +107,7 @@ theorem quasiDominates_of_hasLocalRingsIn {X M : Set (Subalgebra k K)} (hM : IsM
   intro V D hD A hA hDV hAV
   obtain ⟨C, hC, hCV, hDC⟩ := hXM D hD V hDV
   rw [← centerLocalRing_eq_of_isModel hM hC hA hCV hAV, ← hDC]
-  exact Fidelity.centerLocalRing_subset V D
+  exact Monomialization.subset_centerLocalRing V D
 
 /-! ### Gluing and the union trick -/
 

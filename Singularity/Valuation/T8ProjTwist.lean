@@ -138,7 +138,7 @@ theorem exists_isScaledAtCenters_const {T : Finset K} (h1 : (1 : K) ∈ T)
         field_simp
       rw [heq]
       exact mul_mem_spanAt_of_mem_submoduleSpan (hm s t g hs hs0 ht ht0 hg)
-        (Fidelity.centerLocalRing_subset V _ (pow_mem (div_mem_projectiveChart ht s) _))
+        (Monomialization.subset_centerLocalRing V _ (pow_mem (div_mem_projectiveChart ht s) _))
     · refine mem_spanAt_of_mem (Finset.mem_image.mpr ⟨s ^ N * y, hmemT₂' s hs hs0 y hy, ?_⟩)
       rw [mul_assoc]
 

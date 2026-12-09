@@ -95,7 +95,7 @@ theorem fundamentalOn_of_weakPatchingCondition' (hR : RemovalStep k K)
       centerLocalRing_subset_valuationSubring hCV (hDC d.2)
     obtain ⟨B, hB, hBV⟩ := h₄.2.2.1 V (algebraMap_mem_of_hasCenterOn ⟨C, hC, hCV⟩)
     refine ⟨B, hB, ?_⟩
-    calc (B : Set K) ⊆ centerLocalRing V B := Fidelity.centerLocalRing_subset V B
+    calc (B : Set K) ⊆ centerLocalRing V B := Monomialization.subset_centerLocalRing V B
       _ = centerLocalRing V D := hiso B hB D hD hBV hDV
       _ ⊆ centerLocalRing V C := centerLocalRing_subset_of_subset hDC
 

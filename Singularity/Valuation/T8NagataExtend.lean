@@ -56,7 +56,7 @@ theorem mul_mem_spanAt_of_mem_submoduleSpan {x a : K} (hx : x ∈ Submodule.span
     (ha : a ∈ centerLocalRing V C) : a * x ∈ spanAt V C S := by
   obtain ⟨f, -, rfl⟩ := Submodule.mem_span_finset.mp hx
   refine ⟨fun s => a * (f s : K), fun s _ => ?_, ?_⟩
-  · exact (centerLocalSubalgebra V C).mul_mem ha (Fidelity.centerLocalRing_subset V C (f s).2)
+  · exact (centerLocalSubalgebra V C).mul_mem ha (Monomialization.subset_centerLocalRing V C (f s).2)
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
     change a * ((f s : K) * s) = a * (f s : K) * s
@@ -190,7 +190,7 @@ theorem exists_pow_mul_mem_spanAt {C D : Subalgebra k K} {T : Finset K} {a s : K
     rwa [SubmonoidClass.coe_pow] at h'
   obtain ⟨f, -, hf⟩ := Submodule.mem_span_finset.mp hNM
   refine ⟨fun t => (f t : K), fun t _ => ?_, ?_⟩
-  · exact sup_subset_centerLocalRing (hCD V hCV hDV) (Fidelity.centerLocalRing_subset V D) (f t).2
+  · exact sup_subset_centerLocalRing (hCD V hCV hDV) (Monomialization.subset_centerLocalRing V D) (f t).2
   · rw [← hf]
     rfl
 
@@ -227,10 +227,10 @@ theorem exists_extension_idealSheaf_of_bound {X W : Set (Subalgebra k K)} (hX : 
     fun V C hC D hD hCV hDV => centerLocalRing_eq_of_hasLocalRingsIn hX hWX hC hD hCV hDV
   have hCD : ∀ V : ValuationSubring K, ∀ C ∈ X, ∀ D ∈ W, (∀ c : C, (c : K) ∈ V) →
       (∀ d : D, (d : K) ∈ V) → (C : Set K) ⊆ centerLocalRing V D := fun V C hC D hD hCV hDV =>
-    (hloc V C hC D hD hCV hDV) ▸ Fidelity.centerLocalRing_subset V C
+    (hloc V C hC D hD hCV hDV) ▸ Monomialization.subset_centerLocalRing V C
   have hDC : ∀ V : ValuationSubring K, ∀ C ∈ X, ∀ D ∈ W, (∀ c : C, (c : K) ∈ V) →
       (∀ d : D, (d : K) ∈ V) → (D : Set K) ⊆ centerLocalRing V C := fun V C hC D hD hCV hDV =>
-    (hloc V C hC D hD hCV hDV) ▸ Fidelity.centerLocalRing_subset V D
+    (hloc V C hC D hD hCV hDV) ▸ Monomialization.subset_centerLocalRing V D
   have hIc : ∀ V : ValuationSubring K, ∀ D ∈ W, ∀ D' ∈ W, (∀ d : D, (d : K) ∈ V) →
       (∀ d : D', (d : K) ∈ V) → ∀ a ∈ spanAt V D (I D), a ∈ spanAt V D' (I D') :=
     fun V D hD D' hD' hDV hD'V a ha =>
@@ -310,7 +310,7 @@ theorem exists_extension_idealSheaf_of_bound {X W : Set (Subalgebra k K)} (hX : 
     have hCC' : (C : Set K) ⊆ centerLocalRing V C' := hX.2.2.2 C hC C' hC' V hCV hC'V
     have hxB' : x ∈ spanAt V C' B := by
       have h1 := mul_mem_spanAt_of_mem_submoduleSpan (V := V) hxB
-        (Fidelity.centerLocalRing_subset V C C.one_mem)
+        (Monomialization.subset_centerLocalRing V C C.one_mem)
       rw [one_mul] at h1
       exact spanAt_subset (centerLocalRing_subset_of_subset hCC')
         (fun b hb => mem_spanAt_of_mem hb) h1
@@ -331,7 +331,7 @@ theorem exists_extension_idealSheaf {X W : Set (Subalgebra k K)} (hX : IsModel k
     fun V C hC D hD hCV hDV g hg => by
       have hgC : g ∈ centerLocalRing V C := by
         rw [centerLocalRing_eq_of_hasLocalRingsIn hX hWX hC hD hCV hDV]
-        exact Fidelity.centerLocalRing_subset V D (hIC D hD hg)
+        exact Monomialization.subset_centerLocalRing V D (hIC D hD hg)
       have h := mul_mem_spanAt hgC (mem_spanAt_of_mem (Finset.mem_singleton_self (1 : K)))
       rwa [mul_one] at h
   refine ⟨J, hJ, fun C hC x hx => ?_, hJeq⟩
@@ -386,7 +386,7 @@ theorem isPrincipalAtCenter_of_spanAt_eq {V : ValuationSubring K} {C D : Subalge
     rintro rfl
     exact hq0 (zero_div f)
   have hfs₀ : f / s₀ ∈ centerLocalRing V C := by
-    have h1 := div_mem_centerLocalRing (Fidelity.centerLocalRing_subset V C C.one_mem)
+    have h1 := div_mem_centerLocalRing (Monomialization.subset_centerLocalRing V C C.one_mem)
       (hSf s₀ hs₀) hq0 hqinv
     rwa [one_div_div] at h1
   refine ⟨s₀, hs₀, hs₀0, fun s hs => ?_⟩

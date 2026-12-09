@@ -93,7 +93,7 @@ private theorem spanAt_mono_closed {V : ValuationSubring K} {C : Subalgebra k K}
   · dsimp only
     split_ifs with hx
     · exact hc x hx
-    · exact Fidelity.centerLocalRing_subset V C C.zero_mem
+    · exact Monomialization.subset_centerLocalRing V C C.zero_mem
   · rw [← Finset.sum_subset h (f := fun x => (if x ∈ S then c x else 0) * x)
       fun x _ hx => by simp [hx]]
     exact Finset.sum_congr rfl fun x hx => by simp [hx]
@@ -134,7 +134,7 @@ theorem centerSpecializes_iff_valuation {X : Set (Subalgebra k K)} (hX : IsModel
       exact hsub
     have hCμ : ∀ c : C, (c : K) ∈ μ := fun c =>
       centerLocalRing_subset_valuationSubring hC'μ
-        (hsub' (Fidelity.centerLocalRing_subset V C c.2))
+        (hsub' (Monomialization.subset_centerLocalRing V C c.2))
     refine ⟨hCμ, fun x hx hxμ => ?_⟩
     by_contra hxV
     obtain ⟨hx0, hxinv⟩ := ne_zero_and_inv_mem_of_not_lt (hCV ⟨x, hx⟩) hxV
@@ -159,7 +159,7 @@ theorem isInClosure_of_modelDominates {X X' : Set (Subalgebra k K)}
   refine ⟨μ, hPμ, A, hA, A, hA, hAV, hAμ, ?_⟩
   rintro _ ⟨a, ha, s, hs, hs0, hsV, rfl⟩
   have hs1 : 1 / s ∈ centerLocalRing V C₁ :=
-    div_mem_centerLocalRing (Fidelity.centerLocalRing_subset V C₁ C₁.one_mem) (hAC₁ hs) hs0 hsV
+    div_mem_centerLocalRing (Monomialization.subset_centerLocalRing V C₁ C₁.one_mem) (hAC₁ hs) hs0 hsV
   have hsμ : s⁻¹ ∈ μ := by
     rw [← one_div]
     exact centerLocalRing_subset_valuationSubring hC'μ (hsub hs1)
@@ -201,7 +201,7 @@ theorem mul_mem_spanAt_of_mem_span [DecidableEq K] {V : ValuationSubring K}
   refine ⟨fun z => if h : z ∈ C then u * (f ⟨z, h⟩ : K) else 0, fun z hz => ?_, ?_⟩
   · obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hz
     rw [hc t]
-    exact (centerLocalSubalgebra V C).mul_mem hu (Fidelity.centerLocalRing_subset V C (f _).2)
+    exact (centerLocalSubalgebra V C).mul_mem hu (Monomialization.subset_centerLocalRing V C (f _).2)
   · rw [Finset.sum_image fun a _ b _ h => Subtype.ext h, ← hf,
       AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun t _ => ?_
@@ -423,7 +423,7 @@ theorem exists_complementModel_zeroLocus {X : Set (Subalgebra k K)}
   · intro D hD D' hD' V hDV hD'V
     obtain ⟨C, hC, hCV, hDC⟩ := hloc D hD V hDV
     obtain ⟨C', hC', hC'V, hD'C'⟩ := hloc D' hD' V hD'V
-    calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+    calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
       _ = centerLocalRing V C := hDC
       _ = centerLocalRing V C' := centerLocalRing_eq_of_isModel hX hC hC' hCV hC'V
       _ = centerLocalRing V D' := hD'C'.symm

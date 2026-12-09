@@ -177,7 +177,7 @@ theorem centerLocalRing_normalizationChart_eq {V : ValuationSubring K} {E B : Su
   refine (centerLocalRing_subset_of_subset
     (normalizationChart_subset_centerLocalRing hBf hT ?_)).antisymm ?_
   · rw [← h]
-    exact Fidelity.centerLocalRing_subset V E
+    exact Monomialization.subset_centerLocalRing V E
   · rw [← h]
     exact centerLocalRing_mono V (le_normalizationChart E)
 
@@ -219,7 +219,7 @@ theorem weakPrincipalizationProjBridge_of_regularLocalUFD (hR : RegularLocalUFD 
     obtain ⟨C, hC, t, ht, ht0, rfl⟩ := hE
     refine ⟨t, ht, ht0, fun g hg => ?_⟩
     rw [hiso D hD hDV hprin, ← hloc _ ⟨C, hC, t, ht, ht0, rfl⟩ hEV]
-    exact Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hg t))
+    exact Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hg t))
   -- Step 4: Lemma 12.7.7.
   obtain ⟨J', ⟨hJ', -⟩, -, hJ'eq, hJ'out⟩ :=
     lemmaSeven_blowupModel hY hU hUY hJ (fun D hD x hx => hJU D hD x hx) hJN
@@ -266,7 +266,7 @@ theorem weakPrincipalizationProjBridge_of_regularLocalUFD (hR : RegularLocalUFD 
     refine ⟨A, hA, fun a ha => ?_⟩
     have h : a ∈ centerLocalRing V C := by
       rw [hCA]
-      exact Fidelity.centerLocalRing_subset V A ha
+      exact Monomialization.subset_centerLocalRing V A ha
     exact centerLocalRing_mono V ((le_sup_left : C ≤ C ⊔ _).trans (le_normalizationChart _)) h
   · -- Regular centers over `U`, and `F` is principal there.
     intro V hV
