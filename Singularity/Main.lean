@@ -265,6 +265,7 @@ import Singularity.Charts.GaussFlow
 import Singularity.Charts.Rescaled
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
+import Singularity.Charts.Neumann
 import Singularity.Charts.HahnComplete
 import Singularity.Charts.HahnSubgroup
 import Singularity.Charts.HahnPerfect
