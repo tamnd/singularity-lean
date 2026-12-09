@@ -84233,3 +84233,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof, the scheme part: for the normalized blowup of an integral Noetherian scheme W with universally finite normalizations locally and normal local rings, along an ideal sheaf with nowhere dense support, and z_i generating the ideal at x in R, the map R to S to the local ring of a point over x is injective, z_j w_i = z_i in S for some j, S is birational over R, and each element of S is e/u with u a unit and e, u integral over R[w_i]. The proof uses Proposition 6.2.9(3) and the charts of the blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CrossingBlowup.hull_one_one_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (1) after Definition 7.6.1, auxiliary: the ray through (1, 1) is a cone of the star subdivision of the quadrant at (1, 1), the fan of Bl_0 A^2.'
+    - name: Singularity.CrossingBlowup.divisorialPoint_blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (1) after Definition 7.6.1 and Example 7.6.7(1): on W = Bl_0 A^2 with pi = (xy), the exceptional line E is the only component through its stratum point, m_E = ord_E(xy) = 2, and the divisorial point w_E exists and is the point w_(1/2) of E6.'
