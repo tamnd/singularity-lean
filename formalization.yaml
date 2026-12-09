@@ -77756,6 +77756,34 @@ status:
       kind: statement
       status: known
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook (Stacks Tags 0322, 07BZ, 07EQ, 0381 and 0382, with Appendix A.1.9), the consequence for schemes: for K / K_0 separable and X_0 locally Noetherian over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. A cited result, used for Theorem 23.1.4. This is a definition of a proposition.'
+    - name: Singularity.Algebra.formallySmooth_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part: a separably generated field extension is formally smooth. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.ringKrullDim_eq_of_map_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part: a flat local homomorphism R -> S of Noetherian local rings with m_R S = m_S keeps the dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNoetherianRing_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part: A tensor_(K_0) K is Noetherian for a K_0-algebra A essentially of finite type and a field K over K_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_fg_subset_range_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part: a finite subset of A tensor_(K_0) K comes from A tensor_(K_0) E for a finitely generated subextension E of K / K_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isRegularSystemOfParameters_tensorProduct_of_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part: the main step of exists_isRegularSystemOfParameters_tensorProduct, for a field E formally smooth and essentially of finite type over K_0 with a K_0-embedding into K such that the generators of Q come from A tensor_(K_0) E. Proved from exists_isRegularSystemOfParameters_of_formallySmooth. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isRegularSystemOfParameters_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A with A_P regular, the image of a regular system of parameters of A_P is part of a regular system of parameters of (A tensor_(K_0) K)_Q. Proved through a finitely generated subextension E chosen from the generators of Q, by formally smooth ascent (exists_isRegularSystemOfParameters_of_formallySmooth) and flat base change to K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_localization_tensorProduct_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A, A_P is regular if and only if (A tensor_(K_0) K)_Q is regular. Proved from exists_isRegularSystemOfParameters_tensorProduct and flat descent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ReducedBaseChangeSeparable
       kind: statement
       status: proved
