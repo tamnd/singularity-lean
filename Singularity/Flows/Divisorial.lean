@@ -18,7 +18,7 @@ This file proves the proposition in the big field `Ω = HahnSeries ℝ κ` of Pa
 subfield `L` of `Ω` finitely generated over a perfect field `k` of characteristic `p`, with the
 absolute value of `Ω`. The handbook states it over an F-finite field `k` for an abstract
 valuation, and proves thickness through Cohen's structure theorem for the completion; that
-general form is not formalized.
+general form is in `Singularity.Flows.DivisorialFFinite`, by a reduction to Proposition 17.6.2(b).
 
 The proof is the first paragraph of the proof in the handbook. Since `|·|` is nontrivial on `L`,
 `rr(L) ≥ 1`, and Abhyankar's inequality `rr(L) + s(L) ≤ n` gives `rr(L) = 1`, so the corank

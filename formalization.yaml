@@ -758,19 +758,43 @@ status:
     - name: Singularity.Monomialization.ratRank_eq_one_of_residueTrdeg_add_one_eq
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. The rank: rr(L) = 1 and the corank of L is 0, by Abhyankar inequality.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion; that form is proved in Singularity/Flows/DivisorialFFinite.lean by a reduction to Proposition 17.6.2(b). The rank: rr(L) = 1 and the corank of L is 0, by Abhyankar inequality.'
     - name: Singularity.Monomialization.exists_absVal_zpow_of_residueTrdeg_add_one_eq
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Discreteness: the absolute value of L is discrete of rank one, from the basis of the value group of a subfield of corank 0.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion; that form is proved in Singularity/Flows/DivisorialFFinite.lean by a reduction to Proposition 17.6.2(b). Discreteness: the absolute value of L is discrete of rank one, from the basis of the value group of a subfield of corank 0.'
     - name: Singularity.Monomialization.isThickValuation_of_residueTrdeg_add_one_eq
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Thickness: the valuation of L is thick for every finite p-basis, from discreteness and Proposition 16.4.3 (isThickValuation_iff_residueTrdeg_add_one_eq).'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion; that form is proved in Singularity/Flows/DivisorialFFinite.lean by a reduction to Proposition 17.6.2(b). Thickness: the valuation of L is thick for every finite p-basis, from discreteness and Proposition 16.4.3 (isThickValuation_iff_residueTrdeg_add_one_eq).'
     - name: Singularity.Monomialization.hasBoundedDerivations_of_residueTrdeg_add_one_eq
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion, which is not formalized. Thickness in the form of bounded derivations, from Theorem 16.4.2 (isThick_iff_isThickValuation) and a separating transcendence basis.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (divisorial valuations are thick), in one big field over a perfect field k, for a finitely generated subfield L of Omega with a nontrivial absolute value and s(L) + 1 = trdeg_k L. The handbook states it over an F-finite field for an abstract valuation, with a proof through the Cohen structure of the completion; that form is proved in Singularity/Flows/DivisorialFFinite.lean by a reduction to Proposition 17.6.2(b). Thickness in the form of bounded derivations, from Theorem 16.4.2 (isThick_iff_isThickValuation) and a separating transcendence basis.'
+    - name: Singularity.Monomialization.Divisorial.valuation_aeval_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), proof: if y_1, ..., y_m lie in the valuation ring and their residues are algebraically independent over k, then |f(y)| = 1 for every nonzero polynomial f over k.'
+    - name: Singularity.Monomialization.Divisorial.algebraicIndependent_of_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), proof: lifts of algebraically independent residues are algebraically independent over k.'
+    - name: Singularity.Monomialization.Divisorial.isTrivialOn_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), proof: the valuation is trivial on the subfield k(y) generated by lifts of algebraically independent residues.'
+    - name: Singularity.Monomialization.Divisorial.exists_trdeg_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), proof: if s(v) + 1 = trdeg_k K, there is a subfield E containing k with v trivial on E, E F-finite, K a function field over E and trdeg_E K = 1.'
+    - name: Singularity.Monomialization.Divisorial.exists_uniformizer_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K): over an F-finite field k, a nontrivial valuation of a function field K, trivial on k, with s(v) + 1 = trdeg_k K is discrete: every value is an integer power of the value of a uniformizer.'
+    - name: Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K): over an F-finite field k, a nontrivial valuation of a function field K, trivial on k, with s(v) + 1 = trdeg_k K is absolutely thick, through Proposition 17.6.2(b) over a subfield E with trdeg_E K = 1.'
     - name: Singularity.completionRange
       kind: definition
       status: proved
