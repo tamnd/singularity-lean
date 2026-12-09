@@ -13,24 +13,26 @@ import Mathlib.RingTheory.Flat.Localization
 
 Let `K` be a field and `M` a finitely generated commutative monoid with a grading `deg : M → ℕ` that vanishes only at `0`, and with an embedding `M → ℤ^ι`, `ι` finite. Let `𝔫` be the ideal of `K[M]` spanned by the monomials of positive degree. This file proves that a ring map `θ : K[M] → T` to a Noetherian local ring `T` is flat when `θ(𝔫) T = m_T`, the residue field of `T` is the image of `K[M]`, and `dim T ≥ |ι|`.
 
-This is Step 1 of the proof of Theorem 9.1.4 of Volume 10 of the handbook, for `M = Q ⊕ ℕ^c`, `T = R̂` and `θ` the map `κ[Q ⊕ ℕ^c] → R̂` given by a coefficient field and the log chart. The map from the localization `S` of `K[M]` at `𝔫` to `T` gives a surjection `Ŝ → T̂` of the completions. The ring `Ŝ` is a domain and `dim Ŝ = dim S ≤ |ι| ≤ dim T = dim T̂`, so this surjection is injective. So `T` is flat over `S`, and `S` is flat over `K[M]`.
+This is Step 1 of the proof of Theorem 9.1.4 of Volume 10 of the handbook, for `M = Q ⊕ ℕ^c`, `T = R̂` and `θ` the map `κ[Q ⊕ ℕ^c] → R̂` given by a coefficient field and the log chart. The map from the localization `S` of `K[M]` at `𝔫` to `T` gives a surjection `Ŝ → T̂` of the completions. The ring `Ŝ` is a domain and `dim Ŝ = dim S ≤ |ι| ≤ dim T = dim T̂`, so this surjection is injective. So `T` is flat over `S`, and `S` is flat over `K[M]`. The bijection `Ŝ ≅ T̂` also shows that `T̂` is a domain, which gives the domain part of Theorem 6.3.5(1) in characteristic `p`.
 
 ## Main results
 
 * `flat_of_map_degIdeal_eq`: `θ : K[M] → T` is flat.
+* `flat_and_isDomain_of_map_degIdeal_eq`: moreover `T̂` is a domain.
 -/
 
 open IsLocalRing AddMonoidAlgebra
 
 namespace Singularity.Algebra
 
-/-- **A local ring with the residue field and the maximal ideal of a graded monoid algebra is flat over it.** Let `K` be a field and `M` a finitely generated commutative monoid with a grading `deg` that vanishes only at `0` and an embedding `φ : M → ℤ^ι`, `ι` finite. Let `θ : K[M] → T` be a ring map to a Noetherian local ring with `θ(𝔫) T = m_T`, where `𝔫` is spanned by the monomials of positive degree, such that each element of `T` is congruent modulo `m_T` to an element of the image of `θ`, and with `|ι| ≤ dim T`. Then `T` is flat over `K[M]`. -/
-theorem flat_of_map_degIdeal_eq {K M ι T : Type*} [Field K] [AddCommMonoid M] [AddMonoid.FG M]
+/-- **A local ring with the residue field and the maximal ideal of a graded monoid algebra is flat over it, and its completion is a domain.** Let `K` be a field and `M` a finitely generated commutative monoid with a grading `deg` that vanishes only at `0` and an embedding `φ : M → ℤ^ι`, `ι` finite. Let `θ : K[M] → T` be a ring map to a Noetherian local ring with `θ(𝔫) T = m_T`, where `𝔫` is spanned by the monomials of positive degree, such that each element of `T` is congruent modulo `m_T` to an element of the image of `θ`, and with `|ι| ≤ dim T`. Then `T` is flat over `K[M]`, and `T̂` is a domain: it is isomorphic to the completion of `K[M]` at `𝔫`. -/
+theorem flat_and_isDomain_of_map_degIdeal_eq {K M ι T : Type*} [Field K] [AddCommMonoid M] [AddMonoid.FG M]
     [Fintype ι] (deg : M →+ ℕ) (hdeg : ∀ m, deg m = 0 → m = 0) (φ : M →+ (ι → ℤ))
     (hφ : Function.Injective φ) [CommRing T] [IsLocalRing T] [IsNoetherianRing T]
     (θ : AddMonoidAlgebra K M →+* T) (hmap : (degIdeal deg 1).map θ = maximalIdeal T)
     (hres : ∀ t : T, ∃ x, t - θ x ∈ maximalIdeal T)
-    (hdim : (Fintype.card ι : WithBot ℕ∞) ≤ ringKrullDim T) : θ.Flat := by
+    (hdim : (Fintype.card ι : WithBot ℕ∞) ≤ ringKrullDim T) :
+    θ.Flat ∧ IsDomain (AdicCompletion (maximalIdeal T) T) := by
   classical
   have := isDomain_addMonoidAlgebra_of_injective K φ hφ
   have := isMaximal_degIdeal_one (K := K) deg hdeg
@@ -69,8 +71,19 @@ theorem flat_of_map_degIdeal_eq {K M ι T : Type*} [Field K] [AddCommMonoid M] [
     · rw [ringKrullDim_adicCompletion S, ringKrullDim_adicCompletion T]
       exact hdS.trans hdim
   have hflat : Module.Flat S T := flat_of_completionMap_bijective hmapS ⟨hinj, hsurj⟩
+  let e := AlgEquiv.ofBijective (completionMap hmapS) ⟨hinj, hsurj⟩
+  refine ⟨?_, Function.Injective.isDomain e.symm.toRingHom e.symm.injective⟩
   rw [← hcomp]
   exact RingHom.Flat.comp (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat S 𝔫.primeCompl))
     (RingHom.flat_algebraMap_iff.mpr hflat)
+
+/-- **A local ring with the residue field and the maximal ideal of a graded monoid algebra is flat over it**, under the hypotheses of `flat_and_isDomain_of_map_degIdeal_eq`. -/
+theorem flat_of_map_degIdeal_eq {K M ι T : Type*} [Field K] [AddCommMonoid M] [AddMonoid.FG M]
+    [Fintype ι] (deg : M →+ ℕ) (hdeg : ∀ m, deg m = 0 → m = 0) (φ : M →+ (ι → ℤ))
+    (hφ : Function.Injective φ) [CommRing T] [IsLocalRing T] [IsNoetherianRing T]
+    (θ : AddMonoidAlgebra K M →+* T) (hmap : (degIdeal deg 1).map θ = maximalIdeal T)
+    (hres : ∀ t : T, ∃ x, t - θ x ∈ maximalIdeal T)
+    (hdim : (Fintype.card ι : WithBot ℕ∞) ≤ ringKrullDim T) : θ.Flat :=
+  (flat_and_isDomain_of_map_degIdeal_eq deg hdeg φ hφ θ hmap hres hdim).1
 
 end Singularity.Algebra
