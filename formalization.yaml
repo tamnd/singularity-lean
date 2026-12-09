@@ -11967,7 +11967,23 @@ status:
     - name: Singularity.Fan.isModel_toricMorphism
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), step 1: for a cone sigma, m_0 in the interior of the dual cone and a fan Sigma with a cone, whose cones lie in sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})) if it is proper: X_Sigma is reduced, p is an isomorphism over D(chi^{m_0}), and the preimage of D(chi^{m_0}) is the torus of X_Sigma, which is dense. Properness of p, part of Theorem 6.4.5(2), is a hypothesis.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), step 1: for a cone sigma, m_0 in the interior of the dual cone and a fan Sigma with a cone, whose cones lie in sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})) when its cones cover sigma: p is proper by Theorem 6.4.5(2) (isProper_toricMorphism), X_Sigma is reduced, p is an isomorphism over D(chi^{m_0}), and the preimage of D(chi^{m_0}) is the torus of X_Sigma, which is dense.'
+    - name: Singularity.Fan.coe_support_comap_toricBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), the snc pair: for a cone sigma, m_0 in the interior of the dual cone and a fan Sigma with a cone, whose cones lie in sigma, the support of pi O_{X_Sigma} is the complement of the torus of X_Sigma, since the preimage of D(chi^{m_0}) is the torus.'
+    - name: Singularity.Fan.vanishingIdeal_support_comap_toricBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), the snc pair: the reduced ideal sheaf of the support of pi O_{X_Sigma} is the boundary of X_Sigma, the ideal sheaf of the complement of the torus.'
+    - name: Singularity.Fan.isInvertibleInverseImage_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), the snc pair: pi O_{X_Sigma} is invertible. It is generated at each point by the germ of the pullback of chi^{m_0}, which is not zero since it is a unit on the torus, and X_Sigma is integral.'
+    - name: Singularity.Fan.isSncPair_comap_toricBoundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), the snc pair: for a regular fan Sigma with a cone, whose cones lie in sigma, (X_Sigma, pi O_{X_Sigma}) is an snc pair. X_Sigma is regular by Proposition 6.4.4(6), pi O_{X_Sigma} is invertible, and its support is the boundary of X_Sigma, an snc divisor by Theorem 24.3.1.'
     - name: Singularity.Toric.fg_monoid
       kind: theorem
       status: proved

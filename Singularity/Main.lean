@@ -221,6 +221,7 @@ import Singularity.Link.ToricResolutionSnc
 import Singularity.Link.ToricLogChart
 import Singularity.Link.ToricRegularSubdivision
 import Singularity.Link.ToricResolutionModel
+import Singularity.Link.ToricResolutionPair
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
