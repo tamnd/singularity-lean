@@ -80841,6 +80841,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the limit over all proper models of K/k as schemes (through exists_iso_properModel): the homeomorphism schemeModelCenterHomeomorph sends V to the family of its centres. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.isKHom_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the identity of a proper model is a transition morphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.IsKHom.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the transition morphisms compose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.exists_center_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: each point of a proper model is the centre of a valuation of K/k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.IsKHom.ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: there is at most one transition morphism from one proper model to another: two of them agree on points and on the spectrum of the stalk at the generic point, which is dense, and the target is separated over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.instPreorder
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the order of the book on the proper models of K/k: M <= N when there is a k-morphism from N to M that induces the identity of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.le_def
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: M <= N if and only if there is a transition morphism from N to M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.map
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the transition morphism of M <= N, the only transition morphism from N to M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.isKHom_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the morphism map of M <= N is a transition morphism. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.IsKHom.eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: a transition morphism is the morphism map of the relation it gives. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.map_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the transition morphisms form an inverse system: the morphism from P to N followed by the morphism from N to M is the morphism from P to M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.map_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the transition morphism of M <= M is the identity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.exists_ge_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: any two proper models of K/k are dominated by a third, through the schemes of the models of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.instIsDirected
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: the proper models of K/k form a directed system. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: for a function field K/k there is a proper model of K/k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.SchemeModel.mem_limit_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the directed system of all proper models of K/k as schemes: a family of points lies in SchemeModel.limit if and only if it is compatible with the transition morphisms map of the directed system, so schemeModelCenterHomeomorph is a homeomorphism of ZR(K/k) onto the inverse limit of this directed system. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
