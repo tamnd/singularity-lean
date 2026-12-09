@@ -19769,6 +19769,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: after every such sequence of blowups the locus of order d of the transform lies in the strict transform of H, if the invariant holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.awayStalkEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, the local ring of Spec R_h at y is the localization of R at the prime under y, as a ring isomorphism (Spec.stalkIso and IsLocalization.localizationLocalizationAtPrimeIsoLocalization). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.awayStalkEquiv_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, awayStalkEquiv sends the germ of r in R to the image of r in R_p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_maximalIdeal_pow_iff_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, a ring isomorphism of local rings preserves the powers of the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.notMem_comap_of_spec_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, h is not in the prime of R under a point of Spec R_h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.germ_mem_maximalIdeal_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, the germ of r at a point y of Spec R_h is in the n-th power of the maximal ideal if and only if the image of r in R_p is, for the prime p under y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_support_ofIdealTop_span_singleton_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, a point y is in V(g) for a global function g if and only if the germ of g at y is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularScheme_spec_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, U = Spec k[X]_h is a regular scheme, for finitely many variables over a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLocallyNoetherian_spec_away
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, U = Spec k[X]_h is locally Noetherian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.germ_iterate_pred_pderiv_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, part (2) on U: at each point of U = Spec k[X]_h, the germ of g, the (d-1)-th derivative of f in z, is not in the square of the maximal ideal, since dg/dz = h is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_support_maximalContact_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, a point of U is in H = V(g) if and only if the germ of g there is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPrime_span_germ_iterate_pred_pderiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, at a point of H = V(g), the germ of g generates a prime ideal of the local ring of U, since the quotient is a regular local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularCodimOne_maximalContact
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, part (2) on U: H = V(g) is regular of codimension one in U = Spec k[X]_h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isMaximalContact_of_contact
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, H = V(g) satisfies all the conditions of IsMaximalContact for f at the origin except the condition on the sequences of blowups, which is the hypothesis, from parts (1) to (3) through awayStalkEquiv. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
