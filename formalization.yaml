@@ -64241,6 +64241,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Lemma 23.1.2(a) of the handbook: for fields k <= E <= K with K/k separable, E/k is separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeparablyPlaced.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1436. Volume 10, Lemma 23.1.2(b) of the handbook (map node SG0V102302): for fields k <= E <= K with E/k and K/E separable, K/k is separable. A finite subset of k linearly independent over k^p stays independent over E^p and then over K^p.'
     - name: Singularity.isSeparablyPlaced_top
       kind: theorem
       status: proved
