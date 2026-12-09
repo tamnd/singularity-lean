@@ -259,7 +259,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
       support_subset_preimage_of_pullbackIdealAt_le (hJ m) (hJT m)
   have hTN : IsNowhereDense (P.support : Set Z₀) :=
     ((hg₀.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsupp
-  obtain ⟨d, hd⟩ := normalizedBlowupComposition h hX s hsN Z₀ g₀ hg₀ P hTN
+  obtain ⟨d, hd⟩ := normalizedBlowupComposition (.of_field h) hX s hsN Z₀ g₀ hg₀ P hTN
   obtain ⟨t, ht, htsupp⟩ := hd d le_rfl
   have htadm : IsAdmissible π t := by
     intro x hx
@@ -306,7 +306,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
       ((hg.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsuppZ
     obtain ⟨Y, q, hq⟩ := exists_isNormalizedBlowup Z (g ≫ h) (P.comap e.hom) hTN'
     have hf : IsNormalizedBlowup (q ≫ g) (s * t) :=
-      hg.comp_of_comap_eq h hX hsN hTN' hteq htsupp' hq
+      hg.comp_of_comap_eq (.of_field h) hX hsN hTN' hteq htsupp' hq
     obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus hCN k hk (g ≫ h)
       (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (π.comap g)
     refine ⟨Y, q ≫ g, q, hf, rfl, U, hU, (P.comap e.hom).comap U.ι, hq.morphismRestrict U,

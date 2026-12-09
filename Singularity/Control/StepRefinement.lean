@@ -156,7 +156,7 @@ theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
   have : IsNoetherian Z := hg.isNoetherian
   obtain ⟨Y, q, hq⟩ := exists_isNormalizedBlowup Z (g ≫ h) (T₀.comap e.hom) hTN
   have hf : IsNormalizedBlowup (q ≫ g) (s * t) :=
-    hg.comp_of_comap_eq h hX hsN hTN hteq htsupp' hq
+    hg.comp_of_comap_eq (.of_field h) hX hsN hTN hteq htsupp' hq
   obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus hCN k hk (g ≫ h)
     (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (J.comap g)
   refine ⟨Y, q ≫ g, q, hf, rfl, U, hU, (T₀.comap e.hom).comap U.ι, hq.morphismRestrict U,

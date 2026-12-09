@@ -54,14 +54,9 @@ theorem IsNormalizedBlowup.mul_comap_pow [IsLocallyNoetherian X₁] {p : X₁ �
       (isInvertibleInverseImage_comap_iff.2 (hb.isInvertibleInverseImage_comp hpJ)) d
   exact ⟨B, b, ν, hb.of_mul hLb (stalkIdeal_mul _ _), hν, rfl⟩
 
-/-- **Proposition 6.2.10(3)** of Volume 10. Let `X` be an integral Noetherian scheme with
-integrally closed local rings, locally of finite type over a field `k`, `p : X₁ ⟶ X` the
-normalized blowup along an ideal sheaf `J` with nowhere dense support, and `J'` an ideal sheaf on
-`X₁` with nowhere dense support. Let `J''` be an ideal sheaf on `X` with
-`J'' 𝒪_{X₁} = (J 𝒪_{X₁})^d J'` and `V(J'') ⊆ V(J) ∪ p(V(J'))`. If `q : X₂ ⟶ X₁` is the normalized
-blowup along `J'`, then `q ≫ p` is the normalized blowup of `X` along `J J''`. -/
-theorem IsNormalizedBlowup.comp_of_comap_eq {k : Type u} [Field k] [IsIntegral X]
-    [IsNoetherian X] (s : X ⟶ Spec (.of k)) [LocallyOfFiniteType s]
+/-- **Proposition 6.2.10(3)** of Volume 10. Let `X` be an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally, for instance one locally of finite type over a field, `p : X₁ ⟶ X` the normalized blowup along an ideal sheaf `J` with nowhere dense support, and `J'` an ideal sheaf on `X₁` with nowhere dense support. Let `J''` be an ideal sheaf on `X` with `J'' 𝒪_{X₁} = (J 𝒪_{X₁})^d J'` and `V(J'') ⊆ V(J) ∪ p(V(J'))`. If `q : X₂ ⟶ X₁` is the normalized blowup along `J'`, then `q ≫ p` is the normalized blowup of `X` along `J J''`. -/
+theorem IsNormalizedBlowup.comp_of_comap_eq [IsIntegral X] [IsNoetherian X]
+    (hN : LocallyUniversallyFiniteNormalization X)
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
     (hJ : IsNowhereDense (J.support : Set X)) {p : X₁ ⟶ X} (hp : IsNormalizedBlowup p J)
     {J' : X₁.IdealSheafData} (hJ' : IsNowhereDense (J'.support : Set X₁))
@@ -75,6 +70,6 @@ theorem IsNormalizedBlowup.comp_of_comap_eq {k : Type u} [Field k] [IsIntegral X
   have hq' : IsNormalizedBlowup q (J''.comap p) := by
     rw [h]
     exact hq.mul_comap_pow (hp.isInvertibleInverseImage hJ) d
-  exact hp.comp s hJ hJ'' hq'
+  exact hp.comp hN hJ hJ'' hq'
 
 end Singularity
