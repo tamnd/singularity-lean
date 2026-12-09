@@ -30,7 +30,7 @@ As in `OneVariable/RootExampleState.lean`, `k` is any subfield of `κ` and `f` i
 
 ## What is not proved
 
-The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` and the monomial chart `C` of `l(U)` it carries are in `OneVariable/OutsideRootChart.lean`. The monomial denominators of `C` and condition (iv) of Definition 15.2.1 are not formalized.
+The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` and the monomial chart `C` of `l(U)` it carries are in `OneVariable/OutsideRootChart.lean`. That `C` is a resolving chart, with monomial denominators and condition (iv) of Definition 15.2.1, is in `OneVariable/OutsideRootResolving.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
