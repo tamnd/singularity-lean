@@ -69707,6 +69707,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field and for L/K finite Galois, the ramification field K^V is Galois over K.'
+    - name: Singularity.Monomialization.valuation_apply_eq_of_mem_decompositionSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for L/K finite, an element of the decomposition group G^Z keeps the valuation w.'
+    - name: Singularity.Monomialization.ratioHom_mem_principalUnitGroup_iff_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: sigma(z)/z is a principal unit of w if and only if w(sigma(z) - z) > w(z).'
+    - name: Singularity.Monomialization.mem_principalUnitGroup_of_pow_expChar_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: if p is the characteristic exponent of the residue field of w and x^p is a principal unit, then x is a principal unit.'
+    - name: Singularity.Monomialization.eq_one_of_pow_expChar_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: the group of maps from the units of L to the units modulo the principal units has no elements of order p, the characteristic exponent of the residue field.'
+    - name: Singularity.Monomialization.valuation_natCast_eq_one_of_residue_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: an integer with nonzero residue has value 1.'
+    - name: Singularity.Monomialization.eq_one_of_mem_ramificationGroup_of_pow_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the ramification group is a p-group: an element sigma of G^V with sigma^n = 1 and n a unit of O_w is the identity.'
+    - name: Singularity.Monomialization.isPGroup_ramificationGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the ramification group is a p-group: for L/K finite, G^V is a p-group, for p the characteristic exponent of the residue field.'
+    - name: Singularity.Monomialization.exists_finrank_ramificationField_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the ramification group is a p-group: for L/K finite, the degree of L over the ramification field K^V is a power of p.'
+    - name: Singularity.Monomialization.ratioHom_inv_mul_mem_of_mem_inertiaGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for sigma and tau in the inertia group G^T, sigma(tau z)/tau(z) and sigma(z)/z differ by a principal unit.'
+    - name: Singularity.Monomialization.inertiaCharacter
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for L/K finite, the map that sends sigma in G^T to the class of sigma(z)/z modulo the principal units is a homomorphism to a commutative group.'
+    - name: Singularity.Monomialization.inertiaCharacter_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: the value of the character at sigma and z is the class of sigma(z)/z.'
+    - name: Singularity.Monomialization.mem_ker_inertiaCharacter_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: sigma in G^T is in the kernel of the character if and only if sigma is in the ramification group G^V.'
+    - name: Singularity.Monomialization.ker_inertiaCharacter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: the kernel of the character is the ramification group G^V, as a subgroup of G^T.'
+    - name: Singularity.Monomialization.ramificationGroup_subgroupOf_normal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for L/K finite, the ramification group G^V is normal in the inertia group G^T.'
+    - name: Singularity.Monomialization.commutator_mem_ker_inertiaCharacter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: the commutators of G^T lie in the kernel of the character.'
+    - name: Singularity.Monomialization.commutator_mem_ramificationGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for L/K finite, the commutators of G^T lie in G^V, so G^T/G^V is abelian.'
+    - name: Singularity.Monomialization.coprime_relIndex_ramificationGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the character of the inertia group: for L/K finite, the index of G^V in G^T is prime to the characteristic exponent p of the residue field.'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
