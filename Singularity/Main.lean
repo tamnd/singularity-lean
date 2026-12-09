@@ -374,6 +374,7 @@ import Singularity.AllFields.PClosure
 import Singularity.AllFields.Questions
 import Singularity.AllFields.ReducedBaseChange
 import Singularity.AllFields.RegularMap
+import Singularity.AllFields.RegularStalkMap
 import Singularity.AllFields.SeparableDescent
 import Singularity.Valuation.ProperModelLimit
 import Singularity.Valuation.ProperModelOfScheme
