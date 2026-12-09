@@ -60,6 +60,7 @@ import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
 import Singularity.Control.StepE6
 import Singularity.Control.StepE6Blowup
+import Singularity.Control.StepE6Control
 import Singularity.Control.StepE6Vertex
 import Singularity.Control.StepE6Second
 
