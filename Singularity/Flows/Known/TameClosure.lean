@@ -12,7 +12,7 @@ import Singularity.Flows.Translation
 
 This file proves Steps 1 and 2 of the proof of Theorem 19.2.6 of Volume 10, in the abstract form of `Singularity.Flows.Translation`. Let `L` be a complete nonarchimedean normed field that is algebraically closed, with `|·|` its norm, let `φ : F → L` be a ring map and `y ∈ L` transcendental over `F`, and let `ρ > 0` be such that every root `α` of every nonzero `P^φ` has `|y - α| > ρ`. In the book `L = Ω̂`, `F = C` is the closure of `M̄` and this is hypothesis (b).
 
-The image of `F(Y)` in `L` is the field `F(y)`, and the translation `g(y) ↦ g(y + t)` of Example 18.3.9 satisfies `|θ_m g| ρ^m ≤ |g|`. So each `θ_m` is uniformly continuous, and the translation extends to a Hasse-Schmidt map `Θ` of the closure `E` of `F(y)` in `L`. Then `Θ` is iterative, and it satisfies (F1) and (F4) at `ρ`. Step 3 restricts `Θ` to a field `K ⊆ E` through a `p`-basis.
+The image of `F(Y)` in `L` is the field `F(y)`, and the translation `g(y) ↦ g(y + t)` of Example 18.3.9 satisfies `|θ_m g| ρ^m ≤ |g|`. So each `θ_m` is uniformly continuous, and the translation extends to a Hasse-Schmidt map `Θ` of the closure `E` of `F(y)` in `L`. Then `Θ` is iterative, and it satisfies (F1) and (F4) at `ρ`. Step 3, in `Known/TameRestrict.lean`, restricts `Θ` to a field `K ⊆ E` through a `p`-basis.
 
 ## Main definitions
 

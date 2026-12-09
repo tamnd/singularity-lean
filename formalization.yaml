@@ -72652,7 +72652,7 @@ status:
     - name: Singularity.RatFuncTranslation.tameCoordinate_isApproximateAdditiveFlow
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y): for F-finite M the translation is an approximate additive flow of radius rho. The extension to a finite separable K inside the closure of C(y) is not proved here.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for K = M(y): for F-finite M the translation is an approximate additive flow of radius rho. The extension to a finite separable K inside the closure of C(y) is tameTranslation_isApproximateAdditiveFlow.'
     - name: Singularity.RatFuncTranslation.closureField
       kind: definition
       status: proved
@@ -72680,7 +72680,7 @@ status:
     - name: Singularity.RatFuncTranslation.valuation_coeff_closureTranslation_lt
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof, (F1) on the closure E: |Theta_m g| rho^m < |g| for g not 0 and m > 0, which is (19.2.2). The restriction to a finite separable K through a p-basis, Step 3, is not proved here.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 2 of the proof, (F1) on the closure E: |Theta_m g| rho^m < |g| for g not 0 and m > 0, which is (19.2.2).'
     - name: Singularity.RatFuncTranslation.closureTranslation_tendsto
       kind: theorem
       status: proved
@@ -72993,3 +72993,67 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.5.4 of the handbook. The isomorphism sends the residue of c in k to c^p, so the residue field is k(y bar) = F_p(y bar).'
+    - name: Singularity.IsPBasisSet.ringHom_ext_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof, the uniqueness in Theorem 18.2.4: two ring maps K to S[[X_1..X_r]] whose constant terms are the same ring map K to S, and which agree on a p-basis B of K, are equal.'
+    - name: Singularity.RatFuncTranslation.closureTranslate_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: Theta fixes the elements phi(c) of the closure E.'
+    - name: Singularity.RatFuncTranslation.closureTranslate_eq_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: Theta(y) = y + t.'
+    - name: Singularity.RatFuncTranslation.basisValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: the prescribed values y + t at y and b at the other members b of the p-basis.'
+    - name: Singularity.RatFuncTranslation.tameTranslation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: for a field K inside the closure E with a p-basis B of elements y and phi(c), the Hasse-Schmidt map theta of K with theta(y) = y + t and theta(b) = b for the other b in B, by Theorem 18.2.4.'
+    - name: Singularity.RatFuncTranslation.eq_tameTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: theta is the only Hasse-Schmidt map of K with these values on the p-basis.'
+    - name: Singularity.RatFuncTranslation.derivation_tameTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: theta_1 is the derivation d/dy, 1 at y and 0 at the other members of the p-basis.'
+    - name: Singularity.RatFuncTranslation.map_tameTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: Theta restricts to theta on K, since both lift the same values on the p-basis to E[[t]].'
+    - name: Singularity.RatFuncTranslation.coe_coeff_tameTranslation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 3 of the proof: theta_m g = Theta_m g in L for g in K.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_isIterative
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 4 of the proof: theta is iterative, since Theta is.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 4 of the proof, (F1) on K: |theta_m g| rho^m < |g| for g not 0 and m > 0.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 4 of the proof, (F4) on K: |theta_m g| rho^m tends to 0.'
+    - name: Singularity.RatFuncTranslation.exists_le_tameTranslation_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), Step 5 of the proof on K: if P(y) is in K for a nonzero P with a root alpha of P^phi, some m > 0 has |P(y)| <= |theta_m P(y)| |y - alpha|^m.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for a field K inside the closure E with a p-basis of elements y and phi(c): if every root alpha of every nonzero P^phi has |y - alpha| > rho, and for every Lambda_1 > rho some nonzero P with P(y) in K has a root with |y - alpha| <= Lambda_1, then theta is an approximate flow of radius rho with c_0 = 0.'
+    - name: Singularity.RatFuncTranslation.tameTranslation_isApproximateAdditiveFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), for a field K inside the closure E with a finite p-basis of elements y and phi(c), under the hypotheses of tameTranslation_isApproximateFlow, theta is an approximate additive flow of radius rho.'
+    - name: Singularity.RatFuncTranslation.exists_pBasisSet_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 19.2.6 (map node SG0V101908), the p-basis of K: if K is separable algebraic over a subfield K_0, such as M(y), with a finite p-basis of elements y and phi(c), this is a finite p-basis of K, by Lemma 3.2.6.'
