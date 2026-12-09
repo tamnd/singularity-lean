@@ -6052,7 +6052,7 @@ status:
     - name: Singularity.OneBlowup.le_comap_conductorSheaf_iff
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205) at the level of schemes: for nu finite, the conductor ideal sheaf is the largest ideal of nu_* O contained in O_X, that is, an ideal sheaf b on the normalization lies in the conductor times O if and only if its sections over the preimage of each affine open come from X. The equality of V(e) with the non-normal locus is not formalized.'
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205) at the level of schemes: for nu finite, the conductor ideal sheaf is the largest ideal of nu_* O contained in O_X, that is, an ideal sheaf b on the normalization lies in the conductor times O if and only if its sections over the preimage of each affine open come from X. For X reduced and locally Noetherian, the equality of V(e) with the non-normal locus is Singularity.OneBlowup.mem_support_conductorSheaf_iff.'
     - name: Singularity.OneBlowup.le_comap_map_of_le_comap_conductorSheaf
       kind: theorem
       status: proved
@@ -6077,6 +6077,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 12.2.1 in the form used by Proposition 12.2.6: (B O_X~) ^ s lies in the pullback of the conductor for some s >= 1.'
+    - name: Singularity.IsNormalization.injective_app
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for the normalization nu of a reduced scheme, every map of sections from W to the preimage of W is injective.'
+    - name: Singularity.OneBlowup.exists_mul_eq_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for an integral map R to S and an injective map of S into a fraction field K of an integrally closed localization T of R at a prime P, compatible with R to K, every s in S has c s in the image of R for some c outside P.'
+    - name: Singularity.OneBlowup.isIso_restrict_basicOpen_of_mem_conductorSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for the normalization nu of a reduced scheme and a section c of the conductor ideal sheaf over an affine open, nu is an isomorphism over the basic open set D(c).'
+    - name: Singularity.OneBlowup.isDomain_and_isIntegrallyClosed_of_isIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): where the normalization is an isomorphism, the local rings of X are integrally closed domains.'
+    - name: Singularity.OneBlowup.isDomain_and_isIntegrallyClosed_of_notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for X reduced, the local ring of X at a point off the support of the conductor ideal sheaf is an integrally closed domain.'
+    - name: Singularity.OneBlowup.notMem_support_conductorSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for X reduced and locally Noetherian, a point whose local ring is an integrally closed domain lies off the support of the conductor ideal sheaf. The proof is pointwise and does not use the openness of the normal locus.'
+    - name: Singularity.OneBlowup.mem_support_conductorSheaf_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205): for X reduced and locally Noetherian, the support V(e) of the conductor ideal sheaf of the normalization is the non-normal locus: x lies in V(e) if and only if the local ring at x is not an integrally closed domain.'
 
     - name: Singularity.OneBlowup.IsPrincipalRegular
       kind: definition
