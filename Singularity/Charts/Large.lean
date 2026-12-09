@@ -18,7 +18,7 @@ This file states what it means for the model `Ω = κ((t^ℝ))` of Chapter 20 to
 
 The book defines largeness for any field `Ω ⊇ k` with a real absolute value trivial on `k`. The Lean definition is stated for the model `HahnSeries ℝ κ` with the absolute value `Charts.absVal` of `Singularity.Statements.StableChart`, the only field to which the book applies it. A subfield `F` is an intermediate field `k ⊆ F ⊆ Ω`. An isometric embedding of `F` is a ring map, not a `k`-algebra map, since the book allows embeddings that move `k`. Gauss tuples are `Charts.IsGaussTuple`, which also serves Statement C.
 
-Proposition 20.2.4 of the book says that the model is large when `κ` is algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than the cardinality of `k`. It is `Charts.isLarge_model` in `Singularity/Charts/ModelLarge.lean`, with Kaplansky's uniqueness theorem and the conjugation theorem as named inputs.
+Proposition 20.2.4 of the book says that the model is large when `κ` is algebraically closed of transcendence degree over `k` larger than `ℵ₀` and than the cardinality of `k`. It is `Charts.isLarge_model` in `Singularity/Charts/ModelLarge.lean`, with Kaplansky's uniqueness theorem as a named input.
 -/
 
 open NNReal

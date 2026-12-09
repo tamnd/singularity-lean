@@ -2703,10 +2703,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Theorem 5.1.5(a) for the field of Definition 5.2.2 with its absolute value: it is maximally complete in the sense of Definition 4.6.3.'
-    - name: Singularity.Charts.ConjugationTheorem
-      kind: statement
-      status: known
-      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8 of the handbook, the conjugation theorem [EP, Theorem 3.2.15]: two valuation rings of a normal algebraic extension L/K with the same restriction to K differ by an automorphism of L over K. The book cites it. This is a definition of a proposition, a named input for Step 1 of Theorem 5.2.5(b).'
+    - name: Singularity.Charts.exists_algEquiv_eq_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8 of the handbook, the conjugation theorem [EP, Theorem 3.2.15]: two valuation rings of a normal algebraic extension L/K with the same restriction to K differ by an automorphism of L over K. The book cites it; here it is proved through the separable closure, the Galois case and the purely inseparable top.'
+    - name: Singularity.Charts.Conjugation.center
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: the ring of elements of M that lie in every valuation ring of M whose restriction to K contains a given valuation ring O of K.'
+    - name: Singularity.Charts.Conjugation.mem_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: membership in the center ring of O.'
+    - name: Singularity.Charts.Conjugation.mem_nonunits_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: x is a nonunit of the restriction of V along f exactly when f(x) is a nonunit of V.'
+    - name: Singularity.Charts.Conjugation.exists_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: an element of a valuation ring V of an algebraic extension with restriction O is a quotient c/b with b and c in the center ring of O and b a unit of V.'
+    - name: Singularity.Charts.Conjugation.le_of_forall_mem_nonunits
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: a valuation ring V of an algebraic extension with restriction O lies in a valuation ring W over O when the maximal ideal of W meets the center ring of O inside the maximal ideal of V.'
+    - name: Singularity.Charts.Conjugation.comap_comap_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: an automorphism over K does not change the restriction of a valuation ring to K.'
+    - name: Singularity.Charts.Conjugation.exists_eq_comap_of_isGalois
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8 for a Galois extension: two valuation rings with the same restriction to K are conjugate under the Galois group, by the profinite transitivity of the Galois action on primes of the center ring.'
+    - name: Singularity.Charts.Conjugation.eq_of_comap_eq_of_isPurelyInseparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Appendix A.4.8, proof: over a purely inseparable extension a valuation ring is determined by its restriction to the base.'
     - name: Singularity.Charts.eq_of_isEquiv_of_isAlgebraic
       kind: theorem
       status: proved
@@ -2714,11 +2746,11 @@ status:
     - name: Singularity.Charts.exists_ringHom_valuation_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, extension and correction for an abstract normal extension L/K: a ring map from K to an algebraically closed valued field M that keeps a real valuation extends to L with the same property, under the conjugation theorem.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, extension and correction for an abstract normal extension L/K: a ring map from K to an algebraically closed valued field M that keeps a real valuation extends to L with the same property, by the conjugation theorem, which is proved.'
     - name: Singularity.Charts.exists_isIsometricEmbedding_algebraicClosure
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a): for kappa algebraically closed, an isometric embedding of a subfield F of the model, which need not fix k, extends to an isometric embedding of the algebraic closure of F in the model, under the conjugation theorem.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a): for kappa algebraically closed, an isometric embedding of a subfield F of the model, which need not fix k, extends to an isometric embedding of the algebraic closure of F in the model, by the conjugation theorem, which is proved.'
     - name: Singularity.Charts.gaussNorm_eq_zero_iff
       kind: lemma
       status: proved
@@ -2754,11 +2786,11 @@ status:
     - name: Singularity.Charts.distance_algebraicClosure_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 1, under the named inputs KaplanskyUniqueness and ConjugationTheorem of (I1): if every isometric automorphism fixing M moves tau by at most r, then dist(tau, algebraic closure of M) <= r.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 1, under the named input KaplanskyUniqueness of (I1): if every isometric automorphism fixing M moves tau by at most r, then dist(tau, algebraic closure of M) <= r.'
     - name: Singularity.Charts.distance_perfectClosure_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), under the named inputs KaplanskyUniqueness and ConjugationTheorem of (I1), for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and > #k, and trdeg_k M <= aleph_0: if every isometric automorphism of the model fixing M moves tau by at most r, then dist(tau, M^perf) <= r. Any r >= 0 is allowed.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), under the named input KaplanskyUniqueness of (I1), for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and > #k, and trdeg_k M <= aleph_0: if every isometric automorphism of the model fixing M moves tau by at most r, then dist(tau, M^perf) <= r. Any r >= 0 is allowed.'
     - name: Singularity.Charts.absVal_sub_le_distance_perfectClosure
       kind: theorem
       status: proved
@@ -2826,15 +2858,15 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_cardinalMk_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b) for subfields F with #F at most #k + aleph_0, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, an isometric embedding of F, which need not fix k, extends to an isometric automorphism of the model. Assembled from Steps 1 to 4.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b) for subfields F with #F at most #k + aleph_0, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, an isometric embedding of F, which need not fix k, extends to an isometric automorphism of the model. Assembled from Steps 1 to 4.'
     - name: Singularity.Charts.exists_isIsometric_of_trdeg_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
     - name: Singularity.Charts.isLarge_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8): for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
     - name: Singularity.Charts.IsLarge.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
@@ -2842,7 +2874,7 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8), for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
@@ -3434,7 +3466,7 @@ status:
     - name: Singularity.Charts.IsLarge
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, under Kaplansky uniqueness theorem (Appendix A.4.15) and the conjugation theorem (Appendix A.4.8).'
+      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved

@@ -19,8 +19,9 @@ perfect closure of `M` in `Ω`. With the converse inequality this says that `dis
 the supremum of `|g(τ) - τ|` over these automorphisms.
 
 The isometric automorphisms come from (I1), Theorem 5.2.5(b)
-(`Charts.exists_isIsometric_of_trdeg_le`), so the theorem carries the two named inputs of (I1):
-Kaplansky's uniqueness theorem and the conjugation theorem.
+(`Charts.exists_isIsometric_of_trdeg_le`), so the theorem carries the named input of (I1),
+Kaplansky's uniqueness theorem. The conjugation theorem of (I1) is proved
+(`Charts.exists_algEquiv_eq_comap`).
 
 ## Main results
 
@@ -225,12 +226,12 @@ private theorem aeval_const_eq {A : IntermediateField k (HahnSeries ℝ κ)}
       Polynomial.aeval x (MvPolynomial.uniqueAlgEquiv A Unit P) := by
   rw [MvPolynomial.aeval_def, Polynomial.aeval_def, MvPolynomial.eval₂_const_uniqueAlgEquiv]
 
-variable (hK : Monomialization.KaplanskyUniqueness.{u}) (hC : ConjugationTheorem.{u})
+variable (hK : Monomialization.KaplanskyUniqueness.{u})
   [IsAlgClosed κ] (h0 : ℵ₀ < Algebra.trdeg k κ)
   (h1 : #k < Algebra.trdeg k κ) {M : IntermediateField k (HahnSeries ℝ κ)}
   (hM : Algebra.trdeg k M ≤ ℵ₀) {τ : HahnSeries ℝ κ} {r : ℝ≥0}
 
-include hK hC h0 h1 hM
+include hK h0 h1 hM
 
 /-- **Theorem 5.3.7, Step 1.** Under the hypotheses of Theorem 5.3.7, `dist(τ, M̄) ≤ r` for the
 algebraic closure `M̄` of `M` in `Ω`. If `dist(τ, M̄) > d' > r`, then `z = t^{-log d'}` has
@@ -293,7 +294,7 @@ theorem distance_algebraicClosure_le
       change absVal (MvPolynomial.aeval (fun _ => τ + z) P) = _
       rw [aeval_const_eq, aeval_const_eq, huni]
   have hAtr : Algebra.trdeg k A ≤ ℵ₀ := (trdeg_eq_of_isAlgebraic hMA hAalg).trans_le hM
-  obtain ⟨g, hg, hgσ⟩ := exists_isIsometric_of_trdeg_le (p := p) hK hC h0 h1
+  obtain ⟨g, hg, hgσ⟩ := exists_isIsometric_of_trdeg_le (p := p) hK h0 h1
     (trdeg_adjoinTuple_le_aleph0 hAtr (fun _ : Unit => τ)) hσ₁
   have hgτ : g τ = τ + z := (hgσ _).trans (hσ₁τ ())
   have hgM : ∀ m ∈ M, g m = m := fun m hm =>
@@ -302,8 +303,8 @@ theorem distance_algebraicClosure_le
   rw [hgτ, add_sub_cancel_left, hz] at this
   exact absurd this (not_le.2 hrd')
 
-/-- **Theorem 5.3.7 (Ax, Sen and Tate in characteristic `p`)** (Volume 10), under the named inputs
-of (I1): Kaplansky's uniqueness theorem and the conjugation theorem. Let `κ` be algebraically
+/-- **Theorem 5.3.7 (Ax, Sen and Tate in characteristic `p`)** (Volume 10), under the named input
+of (I1), Kaplansky's uniqueness theorem. Let `κ` be algebraically
 closed of characteristic `p` with `trdeg_k κ > ℵ₀` and `trdeg_k κ > #k`, let `M` be a subfield of
 `Ω` with `trdeg_k M ≤ ℵ₀`, let `τ ∈ Ω` and `r ≥ 0`, and assume that `|g(τ) - τ| ≤ r` for every
 isometric automorphism `g` of `Ω` that fixes `M` pointwise. Then `dist(τ, M^perf) ≤ r`.
@@ -351,7 +352,7 @@ theorem distance_perfectClosure_le
     (trdeg_eq_of_isAlgebraic hMH fun y hy => hAalg y (hHA hy)).trans_le hM
   have hĈ : IsHenselianIn absVal (limitClosure C) :=
     isHenselianIn_of_isClosed fun z hz => limitClosure_le le_rfl hz
-  have h1' := distance_algebraicClosure_le hK hC h0 h1 hM p h
+  have h1' := distance_algebraicClosure_le hK h0 h1 hM p h
   refine le_of_forall_gt_imp_ge_of_dense fun r'' hr'' => ?_
   have hr''0 : 0 < r'' := (zero_le).trans_lt hr''
   -- Step 2: an algebraic approximation `α` of `τ`, moved by less than `r''`.
@@ -377,7 +378,7 @@ theorem distance_perfectClosure_le
     have hc' : IsConjRoot (limitClosure C) α α' := isConjRoot_of_isConjRoot_inf hAclosed hαH hc
     obtain ⟨σ, hσ, hσH, hσα⟩ := exists_isIsometricEmbedding_adjoinOne_of_isConjRoot hĈ hHC
       (isAlgebraic_of_le hHC hαH.isAlgebraic).isIntegral hc'
-    obtain ⟨g, hg, hgσ⟩ := exists_isIsometric_of_trdeg_le (p := p) hK hC h0 h1
+    obtain ⟨g, hg, hgσ⟩ := exists_isIsometric_of_trdeg_le (p := p) hK h0 h1
       (trdeg_adjoinTuple_le_aleph0 hHtr (fun _ : Unit => α)) hσ
     have hgα : g α = α' := (hgσ _).trans hσα
     have hgM : ∀ m ∈ M, g m = m := fun m hm =>
@@ -399,7 +400,7 @@ theorem distance_perfectClosure_le
   exact ((Valuation.map_add _ _ _).trans (max_le ((Valuation.map_add _ _ _).trans
     (max_le hτα.le hαb.le)) hbc.le))
 
-omit hK hC h0 h1 hM [IsAlgClosed κ] in
+omit hK h0 h1 hM [IsAlgClosed κ] in
 /-- **Theorem 5.3.7, the converse inequality.** An isometric automorphism `g` of `Ω` that fixes
 `M` fixes the perfect closure `M^perf`, since `p`-th roots are unique in characteristic `p`, so
 `|g(τ) - τ| ≤ |τ - c|` for every `c ∈ M^perf`, and `|g(τ) - τ| ≤ dist(τ, M^perf)`. -/
@@ -425,14 +426,14 @@ theorem absVal_sub_le_distance_perfectClosure (p : ℕ) [Fact p.Prime] [CharP κ
   exact (Valuation.map_add _ _ _).trans (max_le le_rfl
     ((Valuation.map_sub_swap _ c τ).trans (hg (τ - c)).symm).le)
 
-/-- **Theorem 5.3.7, the supremum** (Volume 10), under the named inputs of (I1):
+/-- **Theorem 5.3.7, the supremum** (Volume 10), under the named input of (I1):
 `dist(τ, M^perf)` is the least upper bound of `|g(τ) - τ|` over the isometric automorphisms `g`
 of `Ω` that fix `M` pointwise. -/
 theorem isLUB_distance_perfectClosure (p : ℕ) [Fact p.Prime] [CharP κ p] :
     IsLUB {s | ∃ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsIsometric g ∧ (∀ m ∈ M, g m = m) ∧
       s = absVal (g τ - τ)}
       (distance ((perfectClosure M (HahnSeries ℝ κ)).restrictScalars k) τ) := by
-  refine ⟨?_, fun r' hr' => distance_perfectClosure_le hK hC h0 h1 hM p fun g hg hgM =>
+  refine ⟨?_, fun r' hr' => distance_perfectClosure_le hK h0 h1 hM p fun g hg hgM =>
     hr' ⟨g, hg, hgM, rfl⟩⟩
   rintro _ ⟨g, hg, hgM, rfl⟩
   exact absVal_sub_le_distance_perfectClosure p hg hgM

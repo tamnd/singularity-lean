@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Charts.Conjugation
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Large
 import Singularity.Valuation.Uniformization.Cores
@@ -9,11 +10,7 @@ import Singularity.Valuation.Uniformization.Cores
 /-!
 # Extension and correction
 
-Step 1 of the proof of Theorem 5.2.5(b) in Volume 10 of the handbook, which Proposition 20.2.4(a) uses for embeddings that need not fix `k`. Let `F` be a subfield of the model `Ω = κ((t^ℝ))` with `κ` algebraically closed, and `σ : F → Ω` an isometric embedding. Since `Ω` is algebraically closed, `σ` extends to a field embedding `σ'` of the algebraic closure `F₁` of `F` in `Ω`. The absolute values `a ↦ |a|` and `a ↦ |σ'(a)|` on the normal extension `F₁ / F` agree on `F`, so by the conjugation theorem they differ by an automorphism `τ` of `F₁` over `F`, and `σ' ∘ τ⁻¹` is an isometric extension of `σ`. The book calls this extension and correction.
-
-## Main definitions
-
-* `Charts.ConjugationTheorem`: the conjugation theorem, Appendix A.4.8 [EP, Theorem 3.2.15], a named input.
+Step 1 of the proof of Theorem 5.2.5(b) in Volume 10 of the handbook, which Proposition 20.2.4(a) uses for embeddings that need not fix `k`. Let `F` be a subfield of the model `Ω = κ((t^ℝ))` with `κ` algebraically closed, and `σ : F → Ω` an isometric embedding. Since `Ω` is algebraically closed, `σ` extends to a field embedding `σ'` of the algebraic closure `F₁` of `F` in `Ω`. The absolute values `a ↦ |a|` and `a ↦ |σ'(a)|` on the normal extension `F₁ / F` agree on `F`, so by the conjugation theorem (`Charts.exists_algEquiv_eq_comap`, Appendix A.4.8) they differ by an automorphism `τ` of `F₁` over `F`, and `σ' ∘ τ⁻¹` is an isometric extension of `σ`. The book calls this extension and correction.
 
 ## Main results
 
@@ -35,12 +32,6 @@ universe u
 namespace Singularity
 
 namespace Charts
-
-/-- **The conjugation theorem**, Appendix A.4.8 of Volume 10 of the handbook [EP, Theorem 3.2.15]. Let `L / K` be a normal algebraic extension. Any two valuation rings `W₁` and `W₂` of `L` with the same restriction to `K` are conjugate: there is `g ∈ Aut(L / K)` with `W₂ = g⁻¹(W₁)`, that is, `w₂ = w₁ ∘ g` for the valuations. It is not in Mathlib, and the book cites it without proof. This is a definition of a proposition. -/
-def ConjugationTheorem : Prop :=
-  ∀ (K L : Type u) [Field K] [Field L] [Algebra K L] [Normal K L] (W₁ W₂ : ValuationSubring L),
-    W₁.comap (algebraMap K L) = W₂.comap (algebraMap K L) →
-      ∃ g : L ≃ₐ[K] L, W₂ = W₁.comap (g : L →+* L)
 
 section Abstract
 
@@ -98,9 +89,9 @@ theorem eq_of_isEquiv_of_isAlgebraic [Algebra.IsAlgebraic K L] {u₁ u₂ : Valu
     exact Valuation.ext fun x => le_antisymm (le_of_isEquiv_of_one_lt h hc (hK c).symm x)
       (le_of_isEquiv_of_one_lt h.symm (hK c ▸ hc) (hK c) x)
 
-/-- **Extension and correction** (Volume 10, Theorem 5.2.5(b), Step 1), for an abstract normal extension `L / K`. Let `M` be algebraically closed with a real valuation `v`, `w` a real valuation of `L` and `σ : K → M` a ring map with `v(σ c) = w(c)` for `c ∈ K`. Under the conjugation theorem, `σ` extends to a ring map `τ : L → M` with `v(τ x) = w(x)` for all `x ∈ L`. -/
-theorem exists_ringHom_valuation_eq (hC : ConjugationTheorem.{u}) {K L M : Type u} [Field K]
-    [Field L] [Field M] [Algebra K L] [Normal K L] [IsAlgClosed M] (σ : K →+* M)
+/-- **Extension and correction** (Volume 10, Theorem 5.2.5(b), Step 1), for an abstract normal extension `L / K`. Let `M` be algebraically closed with a real valuation `v`, `w` a real valuation of `L` and `σ : K → M` a ring map with `v(σ c) = w(c)` for `c ∈ K`. By the conjugation theorem, `σ` extends to a ring map `τ : L → M` with `v(τ x) = w(x)` for all `x ∈ L`. -/
+theorem exists_ringHom_valuation_eq {K L M : Type u} [Field K] [Field L] [Field M]
+    [Algebra K L] [Normal K L] [IsAlgClosed M] (σ : K →+* M)
     (v : Valuation M ℝ≥0) (w : Valuation L ℝ≥0)
     (hσ : ∀ c : K, v (σ c) = w (algebraMap K L c)) :
     ∃ τ : L →+* M, τ.comp (algebraMap K L) = σ ∧ ∀ x, v (τ x) = w x := by
@@ -109,7 +100,7 @@ theorem exists_ringHom_valuation_eq (hC : ConjugationTheorem.{u}) {K L M : Type 
   have hφ : ∀ c : K, φ (algebraMap K L c) = σ c := fun c => φ.commutes c
   let w' : Valuation L ℝ≥0 := v.comap (φ : L →+* M)
   have hw' : ∀ x, w' x = v (φ x) := fun _ => rfl
-  obtain ⟨g, hg⟩ := hC K L w.valuationSubring w'.valuationSubring (by
+  obtain ⟨g, hg⟩ := exists_algEquiv_eq_comap K L w.valuationSubring w'.valuationSubring (by
     ext c
     simp only [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff, hw', hφ, hσ])
   have heq : w' = w.comap (g : L →+* L) := by
@@ -134,16 +125,16 @@ theorem le_algebraicClosure_restrictScalars (F : IntermediateField k (HahnSeries
     F ≤ (algebraicClosure F (HahnSeries ℝ κ)).restrictScalars k := fun x hx =>
   (algebraicClosure F (HahnSeries ℝ κ)).algebraMap_mem (⟨x, hx⟩ : F)
 
-/-- **Extension and correction** (Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a)). Let `κ` be algebraically closed, `F` a subfield of the model `Ω = κ((t^ℝ))` and `σ : F → Ω` an isometric embedding, which need not fix `k`. Under the conjugation theorem, `σ` extends to an isometric embedding of the algebraic closure of `F` in `Ω`. -/
+/-- **Extension and correction** (Volume 10, Theorem 5.2.5(b), Step 1, and Proposition 20.2.4(a)). Let `κ` be algebraically closed, `F` a subfield of the model `Ω = κ((t^ℝ))` and `σ : F → Ω` an isometric embedding, which need not fix `k`. By the conjugation theorem, `σ` extends to an isometric embedding of the algebraic closure of `F` in `Ω`. -/
 theorem exists_isIsometricEmbedding_algebraicClosure [IsAlgClosed κ]
-    (hC : ConjugationTheorem.{u}) {F : IntermediateField k (HahnSeries ℝ κ)}
+    {F : IntermediateField k (HahnSeries ℝ κ)}
     (σ : F →+* HahnSeries ℝ κ) (hσ : IsIsometricEmbedding σ) :
     ∃ σ₁ : (algebraicClosure F (HahnSeries ℝ κ)).restrictScalars k →+* HahnSeries ℝ κ,
       IsIsometricEmbedding σ₁ ∧
         ∀ f : F, σ₁ ⟨f, le_algebraicClosure_restrictScalars F f.2⟩ = σ f := by
   have : IsAlgClosed (HahnSeries ℝ κ) := isAlgClosed_model.1
   set E := algebraicClosure F (HahnSeries ℝ κ)
-  obtain ⟨τ, hτ, hτv⟩ := exists_ringHom_valuation_eq hC σ (absVal (κ := κ))
+  obtain ⟨τ, hτ, hτv⟩ := exists_ringHom_valuation_eq σ (absVal (κ := κ))
     ((absVal (κ := κ)).comap (E.val : E →+* HahnSeries ℝ κ)) fun c => hσ c
   let e : E.restrictScalars k →+* E :=
     { toFun := fun x => ⟨x.1, x.2⟩
