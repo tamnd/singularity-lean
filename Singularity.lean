@@ -180,6 +180,7 @@ import Singularity.Link.ToricResolutionPair
 import Singularity.Link.ToricResolutionComponents
 import Singularity.Link.ToricResolutionStrata
 import Singularity.Link.ToricResolutionChart
+import Singularity.Link.ToricResolutionCells
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
