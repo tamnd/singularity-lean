@@ -34,7 +34,7 @@ An Abhyankar valuation is `Singularity.IsAbhyankarValuation` of `Statements/Loca
 
 ## What is not proved
 
-The case of higher rank over a perfect field of characteristic `p` is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP` (`Abhyankar/PerfectUniformization.lean`).
+The case of higher rank over a field of characteristic `p` is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP_of_isSeparablyGenerated` (`Abhyankar/PerfectUniformization.lean`).
 -/
 
 open NNReal IsLocalRing TensorProduct

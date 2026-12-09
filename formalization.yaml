@@ -84245,6 +84245,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 3, Lemma 2.3.2 of the handbook: for valuation rings O in W of a field, the rational rank of O is the rational rank of W plus the rational rank of the image of O in the residue field of W.'
+    - name: Singularity.Monomialization.residueFieldAlgEquivReductionOfLE
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 3, Lemma 2.3.2 of the handbook: for valuation rings O in W of L/k, the residue fields of O and of its image in the residue field of W are isomorphic over k.'
     - name: Singularity.Monomialization.trdeg_residueField_reductionOfLE
       kind: theorem
       status: proved
@@ -84265,6 +84269,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: values of elements of a subfield E that are linearly independent over Z bound the rational rank of the trace of O on E.'
+    - name: Singularity.Monomialization.residueFieldComapAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3: for a valuation ring O of F/k and a subfield E of F containing k, the map over k from the residue field of the trace of O on E to the residue field of O.'
     - name: Singularity.Monomialization.cardinalMk_le_trdeg_residueField_comap
       kind: theorem
       status: proved
@@ -84280,11 +84288,19 @@ status:
     - name: Singularity.Monomialization.AbhyankarUniformizationInDim
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 in one transcendence degree m: each Abhyankar valuation ring over k of each function field over k of transcendence degree m has local uniformization.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 in one transcendence degree m: each Abhyankar valuation ring over k, with residue field separably generated over k, of each function field E over k of transcendence degree m has local uniformization, and E is separably generated over k.'
     - name: Singularity.Monomialization.abhyankarUniformizationInDim
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p, in each transcendence degree: the induction of Theorem 13.5.2(a) kept inside Abhyankar valuations, with Remark 13.4.6 in rank one.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a field k of characteristic p, in each transcendence degree: the induction of Theorem 13.5.2(a) kept inside Abhyankar valuations with separably generated residue field, with Remark 13.4.6 in rank one; it also shows that the function field is separably generated over k.'
+    - name: Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a field k of characteristic p: every Abhyankar valuation ring of a function field over k, of any rank, whose residue field is separably generated over k has local uniformization.'
+    - name: Singularity.Monomialization.isSeparablyGenerated_of_isAbhyankarValuation_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a field k of characteristic p: a function field over k with an Abhyankar valuation ring, of any rank, whose residue field is separably generated over k is separably generated over k.'
     - name: Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP
       kind: theorem
       status: proved
