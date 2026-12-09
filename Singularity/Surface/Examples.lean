@@ -21,6 +21,8 @@ import Singularity.Surface.Examples.DFourOneLinkCentre
 import Singularity.Surface.Examples.DFourOneLinkTopology
 import Singularity.Surface.Examples.DFourOneOrders
 import Singularity.Surface.Examples.DFourOneDivisorial
+import Singularity.Surface.Examples.DFourOneIdealCharts
+import Singularity.Surface.Examples.DFourOneIdealRegular
 
 /-!
 # The worked examples of surfaces
@@ -48,4 +50,6 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneLinkTopology`: the sets `U_j` and `C` in the link `L(X, π)` of the scheme `X = Spec k[x, y, z]/(z^2 + x^3 + y^3)` in characteristic `2`, `U_j` open, `C` closed and equal to `{|z| = e^{-3/2}}`, and the divisorial points of `E_red` and `F_j` as points of `C` and `U_j` (Volume 10, Example 2.5.1, Steps 3 and 6).
 * `Singularity.Surface.Examples.DFourOneOrders`: the orders along `E_red` and `F_j` for `z^2 + x^3 + y^3` in characteristic `2`, as values of a seminorm, and the divisorial points of `E_red` in `C` and of `F_j` in `U_j` (Volume 10, Example 2.5.1, Steps 2, 3 and 6).
 * `Singularity.Surface.Examples.DFourOneDivisorial`: the valuations `ord_{E_red}` and `ord_{F_j}` for `z^2 + x^3 + y^3` in characteristic `2`, built as pullbacks of the order of a power series, with the values of `x`, `y`, `z` and the linear forms `y + ω^j x` (Volume 10, Example 2.5.1, Steps 2, 3 and 6).
+* `Singularity.Surface.Examples.DFourOneIdealCharts`: the charts of the blowup of `X_1` along `I_Q` are regular rings in characteristic `2` (Volume 10, Proposition 2.5.2).
+* `Singularity.Surface.Examples.DFourOneIdealRegular`: the blowup `W` of `X` along `𝔪 J` is regular in characteristic `2` (Volume 10, Proposition 2.5.2(b)).
 -/
