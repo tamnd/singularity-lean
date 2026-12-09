@@ -12,6 +12,8 @@ This file proves parts 2 to 5 of Lemma 11.1.2 of Volume 10 for the variety `X` o
 
 Part 1 and the directness of the sum in part 2 are the fields `LinkFrame.mul_mem_weight`, `LinkFrame.inv_mem_weight`, `LinkFrame.base_mem_weight` and `LinkFrame.independent` of a link frame (see `Singularity.Statements.Frame`).
 
+The proofs of parts 2 to 4 use only that `K_ℓ K_m ⊆ K_{ℓ+m}`, that inverses of elements of `K_ℓ` lie in `K_{-ℓ}`, and that the sum of the `K_ℓ` is direct. So they are stated for a weight family of additive subgroups `W_ℓ` of a field `L` (`IsWeightFamily`) and applied to the `K_ℓ` (`LinkFrame.isWeightFamily`). Proposition 11.2.3(2) applies them to the function field of a torus stable closed subset (`Singularity.Frames.StableClosedSubset`).
+
 ## The proof
 
 Write `K_ℓ` for the weight subgroups and `K^T = K_0`. A product of nonzero elements of `K_ℓ` and `K_m` is a nonzero element of `K_{ℓ+m}`, and the inverse of a nonzero element of `K_ℓ` lies in `K_{-ℓ}`, so the weights with `K_ℓ ≠ 0` form a subgroup (`LinkFrame.weightLattice`).
@@ -57,98 +59,138 @@ theorem sectionsToFunctionField_apply {X : Scheme.{u}} [IsIntegral X] (U : X.Ope
     (X.presheaf.germ U (genericPoint X) _).hom r
   rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
 
-namespace LinkFrame
+/-- A family of additive subgroups `W_ℓ` of a field `L`, indexed by `ℓ ∈ ℤ^r`, is a weight family if `W_ℓ W_m ⊆ W_{ℓ+m}`, the inverse of an element of `W_ℓ` lies in `W_{-ℓ}`, and `1 ∈ W_0`. The weight subgroups `K_ℓ` of a link frame form one (`LinkFrame.isWeightFamily`). -/
+structure IsWeightFamily {L : Type*} [Field L] {r : ℕ} (W : (Fin r → ℤ) → AddSubgroup L) : Prop where
+  mul_mem {ℓ m : Fin r → ℤ} {a b : L} : a ∈ W ℓ → b ∈ W m → a * b ∈ W (ℓ + m)
+  inv_mem {ℓ : Fin r → ℤ} {a : L} : a ∈ W ℓ → a⁻¹ ∈ W (-ℓ)
+  one_mem : (1 : L) ∈ W 0
 
-variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+namespace IsWeightFamily
 
-/-- The unit lies in `K_0`. -/
-theorem one_mem_weight : (1 : A.X.functionField) ∈ A.weight 0 := by
-  simpa using A.base_mem_weight 1
+variable {L : Type u} [Field L] {r : ℕ} {W : (Fin r → ℤ) → AddSubgroup L}
 
-/-- A power `a^n` of `a ∈ K_ℓ` lies in `K_{nℓ}`. -/
-theorem pow_mem_weight {ℓ : Fin A.rank → ℤ} {a : A.X.functionField} (ha : a ∈ A.weight ℓ)
-    (n : ℕ) : a ^ n ∈ A.weight ((n : ℤ) • ℓ) := by
+/-- `W_ℓ ≠ 0` if and only if `W_ℓ` has a nonzero element. -/
+theorem ne_bot_iff {ℓ : Fin r → ℤ} : W ℓ ≠ ⊥ ↔ ∃ a ∈ W ℓ, a ≠ 0 := by
+  simp [Ne, AddSubgroup.eq_bot_iff_forall]
+
+/-- Let `W` be independent and `S` an additive subgroup that is the sum of its intersections with the `W_μ`. Let `u ∈ W_λ` and let `v` lie in the sum of the `W_μ` with `μ ≠ λ`. If `u - v ∈ S`, then `u ∈ S`: the component of `u - v` in `W_λ` is `u` and lies in `S`. -/
+theorem mem_of_isGradedBy (hind : iSupIndep W) {S : AddSubgroup L} (hS : IsGradedBy W S)
+    {l : Fin r → ℤ} {u v : L} (hu : u ∈ W l) (hv : v ∈ ⨆ (μ) (_ : μ ≠ l), W μ)
+    (huv : u - v ∈ S) : u ∈ S := by
+  have hdec : ∃ s ∈ S ⊓ W l, u - v - s ∈ ⨆ (μ) (_ : μ ≠ l), W μ := by
+    rw [hS] at huv
+    refine AddSubgroup.iSup_induction (C := fun z => ∃ s ∈ S ⊓ W l, z - s ∈ ⨆ (μ) (_ : μ ≠ l), W μ)
+      _ huv (fun μ z hz => ?_) ⟨0, zero_mem _, by simp⟩ fun z z' ⟨s, hs, hzs⟩ ⟨s', hs', hzs'⟩ =>
+        ⟨s + s', add_mem hs hs', by rw [add_sub_add_comm]; exact add_mem hzs hzs'⟩
+    by_cases hμ : μ = l
+    · subst hμ
+      exact ⟨z, hz, by simp⟩
+    · exact ⟨0, zero_mem _, by
+        rw [sub_zero]
+        exact AddSubgroup.mem_iSup_of_mem μ (AddSubgroup.mem_iSup_of_mem hμ (AddSubgroup.mem_inf.1 hz).2)⟩
+  obtain ⟨s, hs, hrest⟩ := hdec
+  obtain ⟨hsS, hsW⟩ := AddSubgroup.mem_inf.1 hs
+  have h0 : u - s = 0 := AddSubgroup.mem_bot.1 ((hind l).le_bot (AddSubgroup.mem_inf.2
+    ⟨sub_mem hu hsW, by
+      rw [show u - s = u - v - s + v by abel]
+      exact add_mem hrest hv⟩))
+  rwa [sub_eq_zero.1 h0]
+
+variable (hW : IsWeightFamily W)
+include hW
+
+/-- The subfield `W_0` of `L`. -/
+def invariantField : Subfield L where
+  carrier := W 0
+  mul_mem' ha hb := by simpa using hW.mul_mem ha hb
+  one_mem' := hW.one_mem
+  add_mem' := (W 0).add_mem
+  zero_mem' := (W 0).zero_mem
+  neg_mem' := (W 0).neg_mem
+  inv_mem' _ ha := by simpa using hW.inv_mem ha
+
+/-- A power `a^n` of `a ∈ W_ℓ` lies in `W_{nℓ}`. -/
+theorem pow_mem {ℓ : Fin r → ℤ} {a : L} (ha : a ∈ W ℓ) (n : ℕ) : a ^ n ∈ W ((n : ℤ) • ℓ) := by
   induction n with
-  | zero => simpa using A.one_mem_weight
+  | zero => simpa using hW.one_mem
   | succ n ih =>
     rw [pow_succ, Nat.cast_succ, add_smul, one_smul]
-    exact A.mul_mem_weight _ _ _ _ ih ha
+    exact hW.mul_mem ih ha
 
-/-- A power `a^n` with `n ∈ ℤ` of `a ∈ K_ℓ` lies in `K_{nℓ}`. -/
-theorem zpow_mem_weight {ℓ : Fin A.rank → ℤ} {a : A.X.functionField} (ha : a ∈ A.weight ℓ)
-    (n : ℤ) : a ^ n ∈ A.weight (n • ℓ) := by
+/-- A power `a^n` with `n ∈ ℤ` of `a ∈ W_ℓ` lies in `W_{nℓ}`. -/
+theorem zpow_mem {ℓ : Fin r → ℤ} {a : L} (ha : a ∈ W ℓ) (n : ℤ) : a ^ n ∈ W (n • ℓ) := by
   cases n with
   | ofNat n =>
-    rw [Int.ofNat_eq_coe, zpow_natCast]
-    exact A.pow_mem_weight ha n
+    rw [Int.ofNat_eq_natCast, zpow_natCast]
+    exact hW.pow_mem ha n
   | negSucc n =>
-    have h := A.pow_mem_weight ha (n + 1)
+    have h := hW.pow_mem ha (n + 1)
     rw [natCast_zsmul] at h
     rw [zpow_negSucc, negSucc_zsmul]
-    exact A.inv_mem_weight _ _ h
+    exact hW.inv_mem h
 
-/-- A Laurent monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
-theorem prod_zpow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
-    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℤ) :
-    ∏ i, t i ^ e i ∈ A.weight (∑ i, e i • ℓ i) := by
+/-- A Laurent monomial `t^e` in elements `t_i ∈ W_{ℓ_i}` lies in `W_{Σ e_i ℓ_i}`. -/
+theorem prod_zpow_mem {m : ℕ} {ℓ : Fin m → Fin r → ℤ} {t : Fin m → L} (ht : ∀ i, t i ∈ W (ℓ i))
+    (e : Fin m → ℤ) : ∏ i, t i ^ e i ∈ W (∑ i, e i • ℓ i) := by
   classical
   induction (Finset.univ : Finset (Fin m)) using Finset.induction_on with
-  | empty => simpa using A.one_mem_weight
+  | empty => simpa using hW.one_mem
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.sum_insert hi]
-    exact A.mul_mem_weight _ _ _ _ (A.zpow_mem_weight (ht i) _) ih
+    exact hW.mul_mem (hW.zpow_mem (ht i) _) ih
 
-/-- A monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
-theorem prod_pow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ} {t : Fin m → A.X.functionField}
-    (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℕ) :
-    ∏ i, t i ^ e i ∈ A.weight (∑ i, (e i : ℤ) • ℓ i) := by
-  have h := A.prod_zpow_mem_weight ht fun i => (e i : ℤ)
+/-- A monomial `t^e` in elements `t_i ∈ W_{ℓ_i}` lies in `W_{Σ e_i ℓ_i}`. -/
+theorem prod_pow_mem {m : ℕ} {ℓ : Fin m → Fin r → ℤ} {t : Fin m → L} (ht : ∀ i, t i ∈ W (ℓ i))
+    (e : Fin m → ℕ) : ∏ i, t i ^ e i ∈ W (∑ i, (e i : ℤ) • ℓ i) := by
+  have h := hW.prod_zpow_mem ht fun i => (e i : ℤ)
   simp only [zpow_natCast] at h
   exact h
 
-/-- `K_ℓ ≠ 0` if and only if `K_ℓ` has a nonzero element. -/
-theorem weight_ne_bot_iff {ℓ : Fin A.rank → ℤ} :
-    A.weight ℓ ≠ ⊥ ↔ ∃ a ∈ A.weight ℓ, a ≠ 0 := by
-  simp [Ne, AddSubgroup.eq_bot_iff_forall]
+/-- Let `v` lie in the sum of the `W_μ` with `μ ≠ λ`, and `w ∈ W_N`. Then `v w` lies in the sum of the `W_μ` with `μ ≠ λ + N`. -/
+theorem mul_mem_iSup_ne {l N : Fin r → ℤ} {v w : L} (hv : v ∈ ⨆ (μ) (_ : μ ≠ l), W μ)
+    (hw : w ∈ W N) : v * w ∈ ⨆ (μ) (_ : μ ≠ l + N), W μ := by
+  refine AddSubgroup.iSup_induction (C := fun v => v * w ∈ ⨆ (μ) (_ : μ ≠ l + N), W μ) _ hv
+    (fun μ z hz => ?_) (by rw [zero_mul]; exact zero_mem _) fun z z' h h' => by
+      rw [add_mul]; exact add_mem h h'
+  by_cases hμ : μ = l
+  · rw [iSup_neg (not_not.2 hμ), AddSubgroup.mem_bot] at hz
+    rw [hz, zero_mul]
+    exact zero_mem _
+  · rw [iSup_pos hμ] at hz
+    exact AddSubgroup.mem_iSup_of_mem (μ + N) (AddSubgroup.mem_iSup_of_mem
+      (fun h => hμ (add_right_cancel h)) (hW.mul_mem hz hw))
 
-/-- Lemma 11.1.2(2): each nonzero `K_ℓ` is a line over `K^T`. If `g ∈ K_ℓ` is nonzero, the elements
-of `K_ℓ` are the `c g` with `c ∈ K^T`, since `f / g` lies in `K_{ℓ-ℓ} = K^T`. The sum of the `K_ℓ`
-is direct by the frame (`LinkFrame.independent`). -/
-theorem mem_weight_iff_exists_mul {ℓ : Fin A.rank → ℤ} {g : A.X.functionField}
-    (hg : g ∈ A.weight ℓ) (hg0 : g ≠ 0) {f : A.X.functionField} :
-    f ∈ A.weight ℓ ↔ ∃ c ∈ A.invariantField, f = c * g := by
-  refine ⟨fun hf => ⟨f * g⁻¹, ?_, (inv_mul_cancel_right₀ hg0 f).symm⟩, ?_⟩
-  · have h := A.mul_mem_weight _ _ _ _ hf (A.inv_mem_weight _ _ hg)
-    rw [add_neg_cancel] at h
-    exact h
+/-- Each nonzero `W_ℓ` is a line over a subfield `F` with underlying set `W_0`: if `g ∈ W_ℓ` is nonzero, the elements of `W_ℓ` are the `c g` with `c ∈ F`, since `f / g ∈ W_{ℓ-ℓ} = W_0`. -/
+theorem mem_iff_exists_mul {F : Subfield L} (hF : ∀ x, x ∈ F ↔ x ∈ W 0) {ℓ : Fin r → ℤ} {g : L}
+    (hg : g ∈ W ℓ) (hg0 : g ≠ 0) {f : L} : f ∈ W ℓ ↔ ∃ c ∈ F, f = c * g := by
+  refine ⟨fun hf => ⟨f * g⁻¹, (hF _).2 ?_, (inv_mul_cancel_right₀ hg0 f).symm⟩, ?_⟩
+  · simpa using hW.mul_mem hf (hW.inv_mem hg)
   · rintro ⟨c, hc, rfl⟩
-    have h := A.mul_mem_weight 0 ℓ c g hc hg
-    rw [zero_add] at h
-    exact h
+    simpa using hW.mul_mem ((hF c).1 hc) hg
 
-/-- The weight lattice `M_X` (Lemma 11.1.2(3)): the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup of `ℤ^r`. -/
-def weightLattice : AddSubgroup (Fin A.rank → ℤ) where
-  carrier := {ℓ | A.weight ℓ ≠ ⊥}
-  zero_mem' := A.weight_ne_bot_iff.2 ⟨1, A.one_mem_weight, one_ne_zero⟩
+/-- The weights `ℓ` with `W_ℓ ≠ 0` form a subgroup of `ℤ^r`. -/
+def lattice : AddSubgroup (Fin r → ℤ) where
+  carrier := {ℓ | W ℓ ≠ ⊥}
+  zero_mem' := ne_bot_iff.2 ⟨1, hW.one_mem, one_ne_zero⟩
   add_mem' {ℓ m} hℓ hm := by
-    obtain ⟨a, ha, ha0⟩ := A.weight_ne_bot_iff.1 hℓ
-    obtain ⟨b, hb, hb0⟩ := A.weight_ne_bot_iff.1 hm
-    exact A.weight_ne_bot_iff.2 ⟨_, A.mul_mem_weight _ _ _ _ ha hb, mul_ne_zero ha0 hb0⟩
+    obtain ⟨a, ha, ha0⟩ := ne_bot_iff.1 hℓ
+    obtain ⟨b, hb, hb0⟩ := ne_bot_iff.1 hm
+    exact ne_bot_iff.2 ⟨_, hW.mul_mem ha hb, mul_ne_zero ha0 hb0⟩
   neg_mem' {ℓ} hℓ := by
-    obtain ⟨a, ha, ha0⟩ := A.weight_ne_bot_iff.1 hℓ
-    exact A.weight_ne_bot_iff.2 ⟨_, A.inv_mem_weight _ _ ha, inv_ne_zero ha0⟩
+    obtain ⟨a, ha, ha0⟩ := ne_bot_iff.1 hℓ
+    exact ne_bot_iff.2 ⟨_, hW.inv_mem ha, inv_ne_zero ha0⟩
 
-/-- Lemma 11.1.2(3): the subgroup `M_X` generated by the weights `ℓ` with `K_ℓ ≠ 0` is the set of these weights. -/
-theorem mem_span_weights_iff {ℓ : Fin A.rank → ℤ} :
-    ℓ ∈ Submodule.span ℤ {ℓ : Fin A.rank → ℤ | A.weight ℓ ≠ ⊥} ↔ A.weight ℓ ≠ ⊥ := by
-  rw [show {ℓ : Fin A.rank → ℤ | A.weight ℓ ≠ ⊥} = (A.weightLattice.toIntSubmodule : Set _) from rfl,
+/-- The subgroup of `ℤ^r` generated by the weights `ℓ` with `W_ℓ ≠ 0` is the set of these weights. -/
+theorem mem_span_iff {ℓ : Fin r → ℤ} :
+    ℓ ∈ Submodule.span ℤ {ℓ : Fin r → ℤ | W ℓ ≠ ⊥} ↔ W ℓ ≠ ⊥ := by
+  rw [show {ℓ : Fin r → ℤ | W ℓ ≠ ⊥} = (hW.lattice.toIntSubmodule : Set _) from rfl,
     Submodule.span_eq]
   rfl
 
-/-- Lemma 11.1.2(3): nonzero elements `t_i ∈ K_{ℓ_i}` for linearly independent weights `ℓ_i` are algebraically independent over `K^T`. The terms of a polynomial in the `t_i` lie in distinct weight subgroups. -/
-theorem algebraicIndependent_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
-    (hℓ : LinearIndependent ℤ ℓ) {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i))
-    (ht0 : ∀ i, t i ≠ 0) : AlgebraicIndependent A.invariantField t := by
+/-- Let `W` be independent and `F` a subfield with underlying set `W_0`. Nonzero elements `t_i ∈ W_{ℓ_i}` for linearly independent weights `ℓ_i` are algebraically independent over `F`. The terms of a polynomial in the `t_i` lie in distinct `W_ℓ`. -/
+theorem algebraicIndependent (hind : iSupIndep W) {F : Subfield L} (hF : ∀ x, x ∈ F ↔ x ∈ W 0)
+    {m : ℕ} {ℓ : Fin m → Fin r → ℤ} (hℓ : LinearIndependent ℤ ℓ) {t : Fin m → L}
+    (ht : ∀ i, t i ∈ W (ℓ i)) (ht0 : ∀ i, t i ≠ 0) : AlgebraicIndependent F t := by
   rw [algebraicIndependent_iff]
   intro p hp
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq'] at hp
@@ -162,15 +204,126 @@ theorem algebraicIndependent_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank
     omega
   refine MvPolynomial.ext _ _ fun e => ?_
   by_cases he : e ∈ p.support
-  · have h := iSupIndep.eq_zero_of_sum_eq_zero A.independent hinj
+  · have h := iSupIndep.eq_zero_of_sum_eq_zero hind hinj
       (fun d _ => by
-        have := A.mul_mem_weight _ _ _ _ (p.coeff d).2 (A.prod_pow_mem_weight ht d)
+        have := hW.mul_mem ((hF _).1 (p.coeff d).2) (hW.prod_pow_mem ht d)
         rwa [zero_add] at this)
       hp he
     rcases mul_eq_zero.1 h with h | h
     · simpa using h
     · exact absurd h (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (ht0 i))
   · simpa [MvPolynomial.notMem_support_iff] using he
+
+/-- Let `F` be a subfield with underlying set `W_0` and `t_i ∈ W_{ℓ_i}` nonzero. An element of `W_{ℓ'}` with `ℓ'` in the span of the `ℓ_i` lies in `F(t_1, ..., t_m)`: it is `c t^e` with `c ∈ F` and `ℓ' = Σ e_i ℓ_i`. -/
+theorem mem_adjoin {F : Subfield L} (hF : ∀ x, x ∈ F ↔ x ∈ W 0) {m : ℕ}
+    {ℓ : Fin m → Fin r → ℤ} {t : Fin m → L} (ht : ∀ i, t i ∈ W (ℓ i)) (ht0 : ∀ i, t i ≠ 0)
+    {ℓ' : Fin r → ℤ} (hℓ' : ℓ' ∈ Submodule.span ℤ (Set.range ℓ)) {y : L} (hy : y ∈ W ℓ') :
+    y ∈ IntermediateField.adjoin F (Set.range t) := by
+  obtain ⟨e, he⟩ := (Submodule.mem_span_range_iff_exists_fun ℤ).1 hℓ'
+  have hte := hW.prod_zpow_mem ht e
+  rw [he] at hte
+  obtain ⟨c, hc, rfl⟩ := (hW.mem_iff_exists_mul hF hte
+    (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (ht0 i))).1 hy
+  exact MulMemClass.mul_mem (IntermediateField.algebraMap_mem _ (⟨c, hc⟩ : F))
+    (prod_mem fun i _ => _root_.zpow_mem (IntermediateField.subset_adjoin _ _ (Set.mem_range_self i)) _)
+
+/-- Let `W` be independent, `F` a subfield with underlying set `W_0`, and assume that every `y ∈ L` has `y s ∈ B` for a nonzero `s` in the sum `B` of the `W_ℓ`. Nonzero elements `t_i ∈ W_{ℓ_i}`, for linearly independent weights `ℓ_i` that span the weights `ℓ` with `W_ℓ ≠ 0`, form a transcendence basis of `L` over `F`. The sum `B` lies in `F(t_1, ..., t_m)` (`IsWeightFamily.mem_adjoin`), so `L = F(t_1, ..., t_m)`. -/
+theorem isTranscendenceBasis (hind : iSupIndep W) {F : Subfield L} (hF : ∀ x, x ∈ F ↔ x ∈ W 0)
+    (hfrac : ∀ y : L, ∃ s ∈ ⨆ ℓ, W ℓ, s ≠ 0 ∧ y * s ∈ ⨆ ℓ, W ℓ) {m : ℕ}
+    {ℓ : Fin m → Fin r → ℤ} (hℓ : LinearIndependent ℤ ℓ)
+    (hspan : ∀ ℓ', W ℓ' ≠ ⊥ → ℓ' ∈ Submodule.span ℤ (Set.range ℓ)) {t : Fin m → L}
+    (ht : ∀ i, t i ∈ W (ℓ i)) (ht0 : ∀ i, t i ≠ 0) : IsTranscendenceBasis F t := by
+  have hsum : ∀ y ∈ ⨆ ℓ, W ℓ, y ∈ IntermediateField.adjoin F (Set.range t) := fun y hy =>
+    AddSubgroup.iSup_induction (C := (· ∈ IntermediateField.adjoin F (Set.range t))) _ hy
+      (fun ℓ' z hz => by
+        by_cases hz0 : z = 0
+        · rw [hz0]
+          exact zero_mem _
+        exact hW.mem_adjoin hF ht ht0 (hspan ℓ' (ne_bot_iff.2 ⟨z, hz, hz0⟩)) hz)
+      (zero_mem _) fun _ _ => add_mem
+  have htop : IntermediateField.adjoin F (Set.range t) = ⊤ := eq_top_iff.2 fun y _ => by
+    obtain ⟨s, hs, hs0, hys⟩ := hfrac y
+    have h := div_mem (hsum _ hys) (hsum _ hs)
+    rwa [mul_div_cancel_right₀ y hs0] at h
+  refine (hW.algebraicIndependent hind hF hℓ ht ht0).isTranscendenceBasis_iff_isAlgebraic.2 ?_
+  rw [← IntermediateField.isAlgebraic_adjoin_iff_top, htop]
+  exact ⟨fun x => isAlgebraic_algebraMap (⟨x, trivial⟩ : (⊤ : IntermediateField F L))⟩
+
+/-- Lemma 11.1.2(4) for a weight family: let `W` be independent, `F` a subfield with underlying set `W_0` that is a `k`-algebra compatibly with `L`, and assume that every `y ∈ L` has `y s ∈ B` for a nonzero `s` in the sum `B` of the `W_ℓ`. Then `trdeg_k L = trdeg_k F + j`, where `j` is the rank of the lattice of the weights `ℓ` with `W_ℓ ≠ 0`. Nonzero `t_i ∈ W_{ℓ_i}` for a basis `ℓ_i` of the lattice form a transcendence basis of `L` over `F` (`IsWeightFamily.isTranscendenceBasis`). -/
+theorem trdeg_eq {k : Type u} [Field k] [Algebra k L] (hind : iSupIndep W) {F : Subfield L}
+    [Algebra k F] [IsScalarTower k F L] (hF : ∀ x, x ∈ F ↔ x ∈ W 0)
+    (hfrac : ∀ y : L, ∃ s ∈ ⨆ ℓ, W ℓ, s ≠ 0 ∧ y * s ∈ ⨆ ℓ, W ℓ) :
+    Algebra.trdeg k L =
+      Algebra.trdeg k F + Module.finrank ℤ (Submodule.span ℤ {ℓ : Fin r → ℤ | W ℓ ≠ ⊥}) := by
+  classical
+  set N := Submodule.span ℤ {ℓ : Fin r → ℤ | W ℓ ≠ ⊥}
+  obtain ⟨m, b⟩ := Submodule.basisOfPid (Pi.basisFun ℤ (Fin r)) N
+  have hex : ∀ i, ∃ a ∈ W (b i), a ≠ 0 := fun i => ne_bot_iff.1 (hW.mem_span_iff.1 (b i).2)
+  choose t ht ht0 using hex
+  have hℓ : LinearIndependent ℤ (fun i => (b i : Fin r → ℤ)) :=
+    b.linearIndependent.map' N.subtype (Submodule.ker_subtype N)
+  have hspan : ∀ ℓ', W ℓ' ≠ ⊥ → ℓ' ∈ Submodule.span ℤ (Set.range fun i => (b i : Fin r → ℤ)) := by
+    intro ℓ' h
+    rw [show (Set.range fun i => (b i : Fin r → ℤ)) = N.subtype '' Set.range b by
+      rw [← Set.range_comp]; rfl, Submodule.span_image, b.span_eq, Submodule.map_subtype_top]
+    exact hW.mem_span_iff.2 h
+  have htr : Algebra.trdeg F L = m := by
+    simpa using (hW.isTranscendenceBasis hind hF hfrac hℓ hspan ht ht0).lift_cardinalMk_eq_trdeg.symm
+  have : FaithfulSMul k F := (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap k F).injective
+  have : FaithfulSMul F L := (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective
+  have h := lift_trdeg_add_eq k F L
+  simp only [Cardinal.lift_id, htr] at h
+  rw [← h, Module.finrank_eq_card_basis b, Fintype.card_fin]
+
+end IsWeightFamily
+
+namespace LinkFrame
+
+variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+
+/-- The weight subgroups `K_ℓ` of a link frame form a weight family. -/
+theorem isWeightFamily : IsWeightFamily A.weight where
+  mul_mem := A.mul_mem_weight _ _ _ _
+  inv_mem := A.inv_mem_weight _ _
+  one_mem := by simpa using A.base_mem_weight 1
+
+/-- The unit lies in `K_0`. -/
+theorem one_mem_weight : (1 : A.X.functionField) ∈ A.weight 0 :=
+  A.isWeightFamily.one_mem
+
+/-- A Laurent monomial `t^e` in elements `t_i ∈ K_{ℓ_i}` lies in `K_{Σ e_i ℓ_i}`. -/
+theorem prod_zpow_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (e : Fin m → ℤ) :
+    ∏ i, t i ^ e i ∈ A.weight (∑ i, e i • ℓ i) :=
+  A.isWeightFamily.prod_zpow_mem ht e
+
+/-- `K_ℓ ≠ 0` if and only if `K_ℓ` has a nonzero element. -/
+theorem weight_ne_bot_iff {ℓ : Fin A.rank → ℤ} :
+    A.weight ℓ ≠ ⊥ ↔ ∃ a ∈ A.weight ℓ, a ≠ 0 :=
+  IsWeightFamily.ne_bot_iff
+
+/-- Lemma 11.1.2(2): each nonzero `K_ℓ` is a line over `K^T`. If `g ∈ K_ℓ` is nonzero, the elements
+of `K_ℓ` are the `c g` with `c ∈ K^T`, since `f / g` lies in `K_{ℓ-ℓ} = K^T`. The sum of the `K_ℓ`
+is direct by the frame (`LinkFrame.independent`). -/
+theorem mem_weight_iff_exists_mul {ℓ : Fin A.rank → ℤ} {g : A.X.functionField}
+    (hg : g ∈ A.weight ℓ) (hg0 : g ≠ 0) {f : A.X.functionField} :
+    f ∈ A.weight ℓ ↔ ∃ c ∈ A.invariantField, f = c * g :=
+  A.isWeightFamily.mem_iff_exists_mul (fun _ => Iff.rfl) hg hg0
+
+/-- The weight lattice `M_X` (Lemma 11.1.2(3)): the weights `ℓ` with `K_ℓ ≠ 0` form a subgroup of `ℤ^r`. -/
+noncomputable def weightLattice : AddSubgroup (Fin A.rank → ℤ) :=
+  A.isWeightFamily.lattice
+
+/-- Lemma 11.1.2(3): the subgroup `M_X` generated by the weights `ℓ` with `K_ℓ ≠ 0` is the set of these weights. -/
+theorem mem_span_weights_iff {ℓ : Fin A.rank → ℤ} :
+    ℓ ∈ Submodule.span ℤ {ℓ : Fin A.rank → ℤ | A.weight ℓ ≠ ⊥} ↔ A.weight ℓ ≠ ⊥ :=
+  A.isWeightFamily.mem_span_iff
+
+/-- Lemma 11.1.2(3): nonzero elements `t_i ∈ K_{ℓ_i}` for linearly independent weights `ℓ_i` are algebraically independent over `K^T`. The terms of a polynomial in the `t_i` lie in distinct weight subgroups. -/
+theorem algebraicIndependent_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
+    (hℓ : LinearIndependent ℤ ℓ) {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i))
+    (ht0 : ∀ i, t i ≠ 0) : AlgebraicIndependent A.invariantField t :=
+  A.isWeightFamily.algebraicIndependent A.independent (fun _ => Iff.rfl) hℓ ht ht0
 
 /-- The map `K^T[t_1^{±1}, ..., t_m^{±1}] → K` from the Laurent polynomial ring `K^T[ℤ^m]`, which sends the monomial of `e` to `t^e = ∏ t_i^{e_i}`. -/
 noncomputable def laurentMap {m : ℕ} (t : Fin m → A.X.functionField) (ht0 : ∀ i, t i ≠ 0) :
@@ -238,116 +391,52 @@ theorem range_laurentMap {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
     · rintro _ _ ⟨p, rfl⟩ ⟨q, rfl⟩
       exact ⟨p + q, map_add _ _ _⟩
 
-/-- Lemma 11.1.2(4): nonzero elements `t_i ∈ K_{ℓ_i}`, for a basis `ℓ_1, ..., ℓ_j` of the weight lattice `M_X`, form a transcendence basis of `K` over `K^T`. A nonzero `f ∈ K_ℓ` is `c t^a / t^b` with `c ∈ K^T`; a section of a torus stable affine open set is a sum of such elements; and `K` is the fraction field of this ring of sections. So every element of `K` is a quotient of two elements of `K^T[t]`. -/
-theorem isTranscendenceBasis_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
-    (hℓ : LinearIndependent ℤ ℓ)
-    (hspan : ∀ ℓ', A.weight ℓ' ≠ ⊥ → ℓ' ∈ Submodule.span ℤ (Set.range ℓ))
-    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (ht0 : ∀ i, t i ≠ 0) :
-    IsTranscendenceBasis A.invariantField t := by
-  classical
-  set S := Algebra.adjoin A.invariantField (Set.range t)
-  have hmono : ∀ e : Fin m → ℕ, ∏ i, t i ^ e i ∈ S := fun e =>
-    prod_mem fun i _ => pow_mem (Algebra.subset_adjoin (Set.mem_range_self i)) _
-  have hne : ∀ e : Fin m → ℕ, ∏ i, t i ^ e i ≠ 0 := fun e =>
-    Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (ht0 i)
-  have hhom : ∀ ℓ' f, f ∈ A.weight ℓ' → ∃ s ∈ S, s ≠ 0 ∧ f * s ∈ S := by
-    intro ℓ' f hf
-    by_cases hf0 : f = 0
-    · exact ⟨1, S.one_mem, one_ne_zero, by simp [hf0]⟩
-    obtain ⟨a, ha⟩ := Submodule.mem_span_range_iff_exists_fun ℤ |>.1
-      (hspan ℓ' (A.weight_ne_bot_iff.2 ⟨f, hf, hf0⟩))
-    let pos : Fin m → ℕ := fun i => (a i).toNat
-    let neg : Fin m → ℕ := fun i => (-a i).toNat
-    have hc := A.mul_mem_weight _ _ _ _ (A.mul_mem_weight _ _ _ _ hf (A.prod_pow_mem_weight ht neg))
-      (A.inv_mem_weight _ _ (A.prod_pow_mem_weight ht pos))
-    have e : ℓ' + ∑ i, (neg i : ℤ) • ℓ i + -∑ i, (pos i : ℤ) • ℓ i = 0 := by
-      rw [← ha, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-      refine Finset.sum_eq_zero fun i _ => ?_
-      rw [← neg_smul, ← add_smul, ← add_smul]
-      convert zero_smul ℤ (ℓ i)
-      simp only [pos, neg]
-      omega
-    rw [e] at hc
-    refine ⟨_, hmono neg, hne neg, ?_⟩
-    have : f * ∏ i, t i ^ neg i =
-        algebraMap A.invariantField A.X.functionField (⟨_, hc⟩ : A.invariantField) * ∏ i, t i ^ pos i :=
-      (inv_mul_cancel_right₀ (hne pos) _).symm
-    rw [this]
-    exact S.mul_mem (S.algebraMap_mem _) (hmono pos)
-  have hadd : ∀ y y', (∃ s ∈ S, s ≠ 0 ∧ y * s ∈ S) → (∃ s ∈ S, s ≠ 0 ∧ y' * s ∈ S) →
-      ∃ s ∈ S, s ≠ 0 ∧ (y + y') * s ∈ S := by
-    rintro y y' ⟨s, hs, hs0, hys⟩ ⟨s', hs', hs'0, hys'⟩
-    refine ⟨s * s', S.mul_mem hs hs', mul_ne_zero hs0 hs'0, ?_⟩
-    rw [show (y + y') * (s * s') = y * s * s' + y' * s' * s by ring]
-    exact S.add_mem (S.mul_mem hys hs') (S.mul_mem hys' hs)
+/-- Every `y ∈ K` has `y s ∈ B` for a nonzero `s` in the sum `B` of the `K_ℓ`. The field `K` is the fraction field of the ring of sections of the torus stable affine open set `U_x` at the generic point, and each section is a sum of homogeneous sections. -/
+theorem exists_mul_mem_iSup_weight (y : A.X.functionField) :
+    ∃ s ∈ ⨆ ℓ, A.weight ℓ, s ≠ 0 ∧ y * s ∈ ⨆ ℓ, A.weight ℓ := by
   let x := genericPoint A.X
   let U : A.X.Opens := A.stableOpen x
   have : Nonempty U := ⟨⟨x, A.mem_stableOpen x⟩⟩
   have : IsFractionRing Γ(A.X, U) A.X.functionField :=
     functionField_isFractionRing_of_isAffineOpen A.X U (A.stableOpen x).2
-  have hsec : ∀ r : Γ(A.X, U), ∃ s ∈ S, s ≠ 0 ∧
-      algebraMap Γ(A.X, U) A.X.functionField r * s ∈ S := by
-    intro r
-    have hr : sectionsToFunctionField U x (A.mem_stableOpen x) r ∈
-        (sectionsToFunctionField U x (A.mem_stableOpen x)).range.toAddSubgroup := ⟨r, rfl⟩
-    rw [A.graded x, sectionsToFunctionField_apply] at hr
-    exact AddSubgroup.iSup_induction (C := fun y => ∃ s ∈ S, s ≠ 0 ∧ y * s ∈ S) _ hr (fun ℓ' f hf => hhom ℓ' f (AddSubgroup.mem_inf.1 hf).2)
-      ⟨1, S.one_mem, one_ne_zero, by simp⟩ hadd
-  have hfrac : ∀ y : A.X.functionField, ∃ s ∈ S, s ≠ 0 ∧ y * s ∈ S := by
-    intro y
-    obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective Γ(A.X, U) y
-    have hb0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (K := A.X.functionField) hb
-    obtain ⟨s, hs, hs0, has⟩ := hsec a
-    obtain ⟨s', hs', hs'0, hbs'⟩ := hsec b
-    refine ⟨_, S.mul_mem hbs' hs, mul_ne_zero (mul_ne_zero hb0 hs'0) hs0, ?_⟩
-    rw [show algebraMap _ _ a / algebraMap _ _ b * (algebraMap _ _ b * s' * s) =
-      algebraMap _ _ a * s * s' by field_simp]
-    exact S.mul_mem has hs'
-  refine ((A.algebraicIndependent_of_mem_weight hℓ ht ht0).isTranscendenceBasis_iff_isAlgebraic).2
-    ⟨fun y => ?_⟩
-  obtain ⟨s, hs, hs0, hys⟩ := hfrac y
-  refine ⟨Polynomial.C ⟨s, hs⟩ * Polynomial.X - Polynomial.C ⟨y * s, hys⟩, fun h => hs0 ?_, ?_⟩
-  · have h1 := congrArg (fun p : Polynomial S => (p.coeff 1 : A.X.functionField)) h
-    simpa using h1
-  · simp only [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X]
-    exact sub_eq_zero.2 (mul_comm _ _)
+  have hsec : ∀ a : Γ(A.X, U), algebraMap Γ(A.X, U) A.X.functionField a ∈ ⨆ ℓ, A.weight ℓ := by
+    intro a
+    have ha : sectionsToFunctionField U x (A.mem_stableOpen x) a ∈
+        (sectionsToFunctionField U x (A.mem_stableOpen x)).range.toAddSubgroup := ⟨a, rfl⟩
+    rw [A.graded x, sectionsToFunctionField_apply] at ha
+    exact (iSup_mono fun _ => inf_le_right : (⨆ ℓ, _ ⊓ A.weight ℓ) ≤ ⨆ ℓ, A.weight ℓ) ha
+  obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective Γ(A.X, U) y
+  have hb0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (K := A.X.functionField) hb
+  exact ⟨_, hsec b, hb0, by rw [div_mul_cancel₀ _ hb0]; exact hsec a⟩
+
+/-- Lemma 11.1.2(4): nonzero elements `t_i ∈ K_{ℓ_i}`, for a basis `ℓ_1, ..., ℓ_j` of the weight lattice `M_X`, form a transcendence basis of `K` over `K^T`. A nonzero `f ∈ K_ℓ` is `c t^a / t^b` with `c ∈ K^T`; a section of a torus stable affine open set is a sum of such elements; and `K` is the fraction field of this ring of sections (`LinkFrame.exists_mul_mem_iSup_weight`). So every element of `K` lies in `K^T(t_1, ..., t_j)`. -/
+theorem isTranscendenceBasis_of_mem_weight {m : ℕ} {ℓ : Fin m → Fin A.rank → ℤ}
+    (hℓ : LinearIndependent ℤ ℓ)
+    (hspan : ∀ ℓ', A.weight ℓ' ≠ ⊥ → ℓ' ∈ Submodule.span ℤ (Set.range ℓ))
+    {t : Fin m → A.X.functionField} (ht : ∀ i, t i ∈ A.weight (ℓ i)) (ht0 : ∀ i, t i ≠ 0) :
+    IsTranscendenceBasis A.invariantField t :=
+  A.isWeightFamily.isTranscendenceBasis A.independent (fun _ => Iff.rfl)
+    A.exists_mul_mem_iSup_weight hℓ hspan ht ht0
+
+/-- `trdeg_k K = trdeg_k K^T + j(X)` (Lemma 11.1.2(4), `IsWeightFamily.trdeg_eq`). -/
+theorem trdeg_eq_trdeg_invariantField_add :
+    letI := A.algebraFunctionField
+    Algebra.trdeg k A.X.functionField = Algebra.trdeg k A.invariantField + A.j := by
+  let _ := A.algebraFunctionField
+  have : IsScalarTower k A.invariantField A.X.functionField :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact A.isWeightFamily.trdeg_eq A.independent (fun _ => Iff.rfl) A.exists_mul_mem_iSup_weight
+
+/-- The transcendence degree of `K^T` over `k` is finite, so it is `n(A)`. It is at most `trdeg_k K`, which is finite. -/
+theorem trdeg_invariantField : Algebra.trdeg k A.invariantField = A.n :=
+  (Cardinal.cast_toNat_of_lt_aleph0 ((self_le_add_right _ _).trans_lt
+    (A.trdeg_eq_trdeg_invariantField_add ▸ A.trdeg_lt_aleph0))).symm
 
 /-- Lemma 11.1.2(4): `trdeg_k K = n(X) + j(X)`. Choose a basis `ℓ_1, ..., ℓ_j` of the weight lattice and nonzero `t_i ∈ K_{ℓ_i}`. They form a transcendence basis of `K` over `K^T`, so `trdeg_{K^T} K = j`, and `trdeg_k K = trdeg_k K^T + trdeg_{K^T} K`. -/
 theorem trdeg_eq :
     letI := A.algebraFunctionField
     Algebra.trdeg k A.X.functionField = A.n + A.j := by
-  let _ := A.algebraFunctionField
-  classical
-  set N := Submodule.span ℤ {ℓ : Fin A.rank → ℤ | A.weight ℓ ≠ ⊥}
-  obtain ⟨m, b⟩ := Submodule.basisOfPid (Pi.basisFun ℤ (Fin A.rank)) N
-  have hj : A.j = m := by
-    rw [j, Module.finrank_eq_card_basis b, Fintype.card_fin]
-  have hex : ∀ i, ∃ a ∈ A.weight (b i), a ≠ 0 := fun i =>
-    A.weight_ne_bot_iff.1 (A.mem_span_weights_iff.1 (b i).2)
-  choose t ht ht0 using hex
-  have hℓ : LinearIndependent ℤ (fun i => (b i : Fin A.rank → ℤ)) :=
-    b.linearIndependent.map' N.subtype (Submodule.ker_subtype N)
-  have hspan : ∀ ℓ', A.weight ℓ' ≠ ⊥ →
-      ℓ' ∈ Submodule.span ℤ (Set.range fun i => (b i : Fin A.rank → ℤ)) := by
-    intro ℓ' h
-    rw [show (Set.range fun i => (b i : Fin A.rank → ℤ)) = N.subtype '' Set.range b by
-      rw [← Set.range_comp]; rfl, Submodule.span_image, b.span_eq, Submodule.map_subtype_top]
-    exact A.mem_span_weights_iff.2 h
-  have htr : Algebra.trdeg A.invariantField A.X.functionField = m := by
-    simpa using (A.isTranscendenceBasis_of_mem_weight hℓ hspan ht ht0).lift_cardinalMk_eq_trdeg.symm
-  have : IsScalarTower k A.invariantField A.X.functionField :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : FaithfulSMul k A.invariantField :=
-    (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b h =>
-      (algebraMap k A.X.functionField).injective (congrArg Subtype.val h)
-  have : FaithfulSMul A.invariantField A.X.functionField :=
-    (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective
-  have h := lift_trdeg_add_eq k A.invariantField A.X.functionField
-  simp only [Cardinal.lift_id, htr] at h
-  have hn : Algebra.trdeg k A.invariantField = A.n :=
-    (Cardinal.cast_toNat_of_lt_aleph0 ((self_le_add_right _ _).trans_lt
-      (h.symm ▸ A.trdeg_lt_aleph0))).symm
-  rw [← h, hn, hj]
+  rw [A.trdeg_eq_trdeg_invariantField_add, A.trdeg_invariantField]
 
 /-- Let `B` be an additive subgroup of `K` that is the sum of its intersections with the `K_ℓ`, and let `f ∈ K_ℓ` with `f b = a` for `a, b ∈ B` and `b ≠ 0`. Then `f b' = a'` for some `a' ∈ B ∩ K_{ℓ+ν}` and nonzero `b' ∈ B ∩ K_ν`. Write `a = Σ_μ a_μ` and `b = Σ_ν b_ν` with homogeneous terms in `B`. The terms `f b_{μ-ℓ} - a_μ` lie in the independent subgroups `K_μ` and sum to `f b - a = 0`, so `f b_ν = a_{ℓ+ν}` for every `ν`. Take `ν` with `b_ν ≠ 0`. -/
 theorem exists_mul_eq_of_isGradedBy {B : AddSubgroup A.X.functionField}
