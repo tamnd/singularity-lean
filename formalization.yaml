@@ -1459,6 +1459,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(b) of Ore: a split p-polynomial with nonzero linear coefficient has deg A distinct roots and is its leading coefficient times the product of T - w over its roots.'
+    - name: Singularity.IsPPolynomial.exists_submodule_eq_rootSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.4.2(b) of Ore, as stated in the handbook: the roots of a separable p-polynomial A of degree p^n in an algebraically closed field containing K form an F_p-vector space W of dimension n, and A is its leading coefficient times the product of T - w over W.'
     - name: Singularity.coeff_taylor_X_map_C
       kind: theorem
       status: proved

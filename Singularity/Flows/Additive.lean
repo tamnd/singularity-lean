@@ -3,11 +3,14 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Module.ZMod
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Data.Nat.Choose.Lucas
 import Mathlib.Data.Nat.Multiplicity
+import Mathlib.FieldTheory.Finiteness
 import Mathlib.FieldTheory.Galois.Infinite
+import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.LinearCombination
 import Singularity.Valuation.T1TieAdditive
@@ -36,6 +39,7 @@ For a finite additive subgroup `W` of a field, `P_W = ∏_{w ∈ W} (T - w)` sat
 * `Singularity.isAdditivePoly_iff_eval_add`: Theorem 5.4.2(a), over an infinite field of characteristic `p` a polynomial is additive exactly when it is additive as a function.
 * `Singularity.IsPPolynomial.separable_iff`: a `p`-polynomial is separable exactly when `a_0 ≠ 0`.
 * `Singularity.IsPPolynomial.eq_C_mul_prod_roots`: Theorem 5.4.2(b), a split `p`-polynomial with `a_1 ≠ 0` has `deg A` distinct roots and `A = a_n ∏_w (T - w)`; its roots are closed under addition (`Singularity.IsPPolynomial.add_mem_roots`).
+* `Singularity.IsPPolynomial.exists_submodule_eq_rootSet`: Theorem 5.4.2(b) as stated in the book, the roots of a separable `p`-polynomial of degree `p^n` in an algebraically closed field `Ω ⊇ K` form an `𝔽_p`-subspace `W` of `Ω` of dimension `n`, and `A = a_n ∏_{w ∈ W} (T - w)`.
 * `Singularity.isAdditivePoly_prod_X_sub_C`, `Singularity.separable_prod_X_sub_C` and `Singularity.isPPolynomial_prod_X_sub_C`: Theorem 5.4.2(c), `P_W` is a separable additive polynomial, a `p`-polynomial in characteristic `p`, and `|W|` is a power of `p`.
 * `Singularity.prod_X_sub_C_mem_lifts`: Theorem 5.4.2(c), the Galois descent: if `L / K` is Galois and `W ⊆ L` is stable under `Gal(L / K)`, then `P_W ∈ K[T]`.
 -/
@@ -380,5 +384,53 @@ theorem IsPPolynomial.eq_C_mul_prod_roots [DecidableEq F] {A : F[X]} (hA : IsPPo
   rw [Finset.prod_eq_multiset_prod, hval]
 
 end Roots
+
+section Book
+
+variable (p : ℕ) [hp : Fact p.Prime]
+
+/-- **Theorem 5.4.2(b)** of Ore, as stated in the book. Let `K` be a field of characteristic `p`, `Ω` an algebraically closed field containing `K`, and `A ∈ K[T]` a separable `p`-polynomial of degree `p^n`. Then the set of roots of `A` in `Ω` is an `𝔽_p`-vector space `W` of dimension `n`, and `A = a_n ∏_{w ∈ W} (T - w)` in `Ω[T]`, where `a_n` is the leading coefficient of `A` (Volume 10 of the handbook). The `𝔽_p`-vector space structure of `Ω` is any `ZMod p`-module structure, all of which agree. -/
+theorem IsPPolynomial.exists_submodule_eq_rootSet {K : Type*} [Field K] [CharP K p] (Ω : Type*)
+    [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Module (ZMod p) Ω] [DecidableEq Ω] {A : K[X]}
+    (hA : IsPPolynomial p A) (hsep : A.Separable) {n : ℕ} (hdeg : A.natDegree = p ^ n) :
+    ∃ W : Submodule (ZMod p) Ω, (W : Set Ω) = A.rootSet Ω ∧ Module.finrank (ZMod p) W = n ∧
+      A.map (algebraMap K Ω) =
+        C (algebraMap K Ω A.leadingCoeff) * ∏ w ∈ (A.aroots Ω).toFinset, (X - C w) := by
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap K Ω).injective p
+  set B := A.map (algebraMap K Ω) with hB
+  have hB0 : B ≠ 0 := (Polynomial.map_ne_zero_iff (algebraMap K Ω).injective).2 hsep.ne_zero
+  have hBp : IsPPolynomial p B := fun m hm =>
+    hA m ((map_ne_zero_iff _ (algebraMap K Ω).injective).1 (by rwa [hB, coeff_map] at hm))
+  have h1 : B.coeff 1 ≠ 0 := (hBp.separable_iff p).1 (hsep.map)
+  obtain ⟨hcard, hprod⟩ := hBp.eq_C_mul_prod_roots p h1 IsAlgClosed.card_roots_eq_natDegree
+  -- The roots of `B` form an additive subgroup of `Ω`.
+  have hzero : (0 : Ω) ∈ B.roots := by
+    rw [mem_roots hB0, IsRoot, ← coeff_zero_eq_eval_zero, hBp.coeff_zero p]
+  let W₀ : AddSubgroup Ω :=
+    { carrier := {x | x ∈ B.roots}
+      add_mem' := fun hx hy => hBp.add_mem_roots p hB0 hx hy
+      zero_mem' := hzero
+      neg_mem' := by
+        intro x hx
+        simp only [Set.mem_ofPred_eq, mem_roots hB0, IsRoot] at hx ⊢
+        have h := eval_add_of_coeff_ne_zero hBp x (-x)
+        rw [add_neg_cancel, hx, zero_add, ← coeff_zero_eq_eval_zero, hBp.coeff_zero p] at h
+        exact h.symm }
+  have hW₀ : (W₀ : Set Ω) = A.rootSet Ω := by
+    ext x
+    rw [rootSet_def, aroots_def, Finset.mem_coe, Multiset.mem_toFinset]
+    exact Iff.rfl
+  refine ⟨AddSubgroup.toZModSubmodule p W₀, hW₀, ?_, ?_⟩
+  · have hfin : (W₀ : Set Ω).Finite := hW₀ ▸ rootSet_finite A Ω
+    have : Finite (AddSubgroup.toZModSubmodule p W₀) := hfin.to_subtype
+    have hnat : Nat.card (AddSubgroup.toZModSubmodule p W₀) = p ^ n := by
+      rw [← hdeg, ← natDegree_map (algebraMap K Ω), ← hB, ← hcard, ← Nat.card_eq_finsetCard]
+      exact Nat.card_congr (Equiv.subtypeEquivRight fun x => Multiset.mem_toFinset.symm)
+    rw [Module.natCard_eq_pow_finrank (K := ZMod p), Nat.card_zmod] at hnat
+    exact Nat.pow_right_injective hp.out.two_le hnat
+  · rw [aroots_def, ← leadingCoeff_map]
+    exact hprod
+
+end Book
 
 end Singularity
