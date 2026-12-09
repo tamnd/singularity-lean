@@ -19405,6 +19405,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C) in the form of the book, parts (1) to (4), from the named input Singularity.MaximalContactCharZero (part (4), cited by the book) as a hypothesis. Parts (1) and (3) are stated with the order in the local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.Der
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the derivations of a commutative ring over the integers with the canonical algebra structure, with the Leibniz rule der_mul, der_one and der_pow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.extendDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the extension of a derivation of R to a localization of R, through the Kaehler differentials of a formally etale map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.extendDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the extension of a derivation to a localization agrees with it on R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.eq_of_leibniz
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: two maps on a localization of R that satisfy the Leibniz rule over a ring map and agree on R are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.chartDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the derivation t D of the chart R[I/t] of the blowup of I, the restriction of t times the extension of D to R_t (mul_extendDerivation_mem_idealChart). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.extendDerivation_chartDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the extension of t D to a localization of the chart R[I/t] is t D on R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the invariant: G lies in the R-span of the derivatives D^i(F/e^d), i < d, in the fraction field of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudSpan.transfer
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: the invariant passes along an injective map of domains with a derivation D'' such that D''(phi r) = phi(t) phi(D r), to the local equation phi(e) phi(t) and G'' with phi(G) = phi(t) G''. This covers a chart of a blowup with exceptional equation t, and a localization with t = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudSpan.mem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: at a point of the locus of order d of the transform, the invariant gives G in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.exists_isRegularSystemOfParameters_span_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: an ideal I of a regular local ring with R/I regular is generated by distinct members of a regular system of parameters, one of which is any given G in I outside the square of the maximal ideal (exists_span_update_eq). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.exists_chart_parameter
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: on the localization of the chart R[(z)/z_j] of the blowup along distinct parameters at a point over the closed point, z_i = z_j g with g a unit or g a parameter with (g) prime and z_j not in (g) (isPrime_span_singleton_of_isRegularSystemOfParameters). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
