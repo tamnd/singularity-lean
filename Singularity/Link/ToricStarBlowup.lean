@@ -209,11 +209,11 @@ theorem isNormalizedBlowup_of_forall_toricMorphism (I : (F.toricVariety k).Ideal
 theorem isNormalizedBlowup_supportIdealSheaf (HN : NormalFanIsNormalizedBlowup k)
     {φ : (Fin r → ℝ) → ℝ} (hsub : Subdivides F'.cones F.cones)
     (hφ : IsSupportFunction F'.cones F.cones φ) :
-    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k σ fun u => d * φ u) ∧
+    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) ∧
       IsNormalizedBlowup (subdivisionMorphism k h)
-        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u) ∧
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) ∧
       ∀ σ : F.cones, (∀ u ∈ (σ : PointedCone ℝ (Fin r → ℝ)), φ u = 0) →
-        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u).comap (F.ι k σ) = ⊤ := by
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u).comap (F.ι k σ) = ⊤ := by
   obtain ⟨d, hd, hc, hcomap, htop, hnf⟩ := F.exists_supportIdealSheaf_normalFan k hsub hφ
   refine ⟨d, hd, hc, isNormalizedBlowup_of_forall_toricMorphism k h _ fun σ => ?_, htop⟩
   obtain ⟨q, a, -, hspan, hfan⟩ := hnf σ
@@ -253,11 +253,11 @@ variable {r : ℕ} (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cone
 /-- **Corollary 6.5.4(2)** of Volume 10. Let `k` be a field and `Σ'` a fan subdividing the fan `Σ`, with a support function `φ`. There is `d ≥ 1` such that the toric morphism `f : X_{Σ'} → X_Σ` is the normalized blowup of `X_Σ` along the ideal sheaf `I'` glued from the ideals `I'_σ = ⊕ {k χ^m : m ≥ dφ on σ}`, and `I'` is the unit ideal on the chart `U_σ` when `φ = 0` on `σ`. -/
 theorem exists_isNormalizedBlowup_supportIdealSheaf {φ : (Fin r → ℝ) → ℝ}
     (hsub : Subdivides F'.cones F.cones) (hφ : IsSupportFunction F'.cones F.cones φ) :
-    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k σ fun u => d * φ u) ∧
+    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) ∧
       IsNormalizedBlowup (subdivisionMorphism k h)
-        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u) ∧
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u) ∧
       ∀ σ : F.cones, (∀ u ∈ (σ : PointedCone ℝ (Fin r → ℝ)), φ u = 0) →
-        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u).comap (F.ι k σ) = ⊤ :=
+        (F.idealSheaf k fun σ => supportIdeal k (σ : PointedCone ℝ (Fin r → ℝ)) fun u => d * φ u).comap (F.ι k σ) = ⊤ :=
   isNormalizedBlowup_supportIdealSheaf k h (normalFanIsNormalizedBlowup k) hsub hφ
 
 /-- Corollary 6.5.4(2) for one star subdivision: the hypothesis `Singularity.Fan.StarSubdivisionIsNormalizedBlowup` of Theorem 24.3.1 holds over every field. -/
