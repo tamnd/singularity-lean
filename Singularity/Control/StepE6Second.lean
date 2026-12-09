@@ -17,7 +17,7 @@ This file proves the third part of Example 9.3.9 of Volume 10 of the handbook, o
 
 ## What is not proved
 
-The identification of `step(s', (x, y))` with the toric surface of the subdivided fan is not formalized.
+On the chart `U_{σ₂}` the second step is the blowup along `(x, y)`, whose charts are `k[S_{τ₂}]` and `k[S_{τ₁}]` (`Control/StepE6SecondBlowup.lean`). The gluing of the charts of `X_{s'}` into the toric surface of the subdivided fan is not formalized.
 -/
 
 open IsLocalRing
