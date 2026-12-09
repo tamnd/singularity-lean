@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.80 - 2026-12-09
+
+This release proves Lemma 9.1.8 in characteristic p and deletes the named input `KatoBoundarySections`. It also proves the dimension claim of Appendix A.6.4, Example 21.2.3, step 7 of Example 16.5.5 and the hypotheses of Theorem 19.2.6 in Example 19.2.7, and it removes the last `import Mathlib` workarounds.
+
+### Added
+- Lemma 9.1.8 in characteristic p: for a local ring R log regular for π with chart (Q, e), every g ≠ 0 with V(g) ⊆ V(π R) is u e^a with u a unit and a ∈ Q unique (`LogChart.exists_eq_unit_mul_mono`, `LogChart.eq_of_unit_mul_mono_eq`, `LogChart.span_eq_span_mono`, with the valuations `LogChart.level` in `Control/BoundaryValuation.lean`). The book assumes R contains a field; Lean proves the characteristic p case, the only one the volume uses (#2354).
+- Appendix A.6.4, the dimension claim: `krullDimBaseChangeField_holds`, by Noether normalization (`AllFields/KrullDimBaseChange.lean`) (#2350).
+- Example 21.2.3: the corank one point gives a solution of Statement C at levels 0 and 1 (`exists_isSolution_levelZero`, `exists_isSolution_levelOne`, `Charts/Examples/CorankOneSolution.lean`). With Proposition 21.2.1 and Example 21.2.2, every result the book proves in Section 21.2 is now in Lean (#2352).
+- Example 16.5.5, step 7: the residual polynomial is 1 - Z, and pot(l, U, ψ) = p (`pot_eq_mul_rootMultiplicity_artinSchreierExample`, `OneVariable/OutsideArtinSchreierCount.lean`) (#2351).
+- Example 19.2.7: the hypotheses of Theorem 19.2.6 hold for M = k(x) and ρ = |x|, and Step 5 holds at α = c_N (`CorankOne.tameCoordinate_hypotheses`, `CorankOne.exists_valuation_eq_mul_coeff_one`, `Flows/Known/CorankOneTame.lean`) (#2353).
+
+### Changed
+- The named input `KatoBoundarySections` is deleted. `framePatchingSystem`, `frameGaussPoints`, `OneBlowupInputs` and the Theorem 12.3.1 chain no longer take it (#2354).
+- The hypothesis `hdim` is removed from all `AllFields` theorems (#2350).
+- The `import Mathlib` workarounds of #2115 in `ArtinSchreierRadius`, `ResidueTorus` and `lmInDim_two` are removed, and `scan.sh` now rejects a bare `import Mathlib` (#2349).
+
 ## 0.11.79 - 2026-12-09
 
 This release proves Step 4 of Theorem 3.3.6 and part (1) of Theorem 6.2.8 on an affine open, and states Propositions 10.4.2 to 10.4.4 from only the hypotheses their proofs use.
