@@ -67656,6 +67656,150 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(8): for 0 <= a <= 1 the fibre over w_a is a single point iff a is irrational.'
+    - name: Singularity.diagShear
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationRadii_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationRadii_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.diagShear_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.diagShear_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.diagShear_X_one_sub_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationSeminorm_X_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: the point w'' of the link of (A^2, x y), monomial in (x, y - x) with weights (1/2, 1).'
+    - name: Singularity.planeValue_separationPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_X_mul_X_pow_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_separationPoint_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_separationPoint_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.segmentClamp_one_half
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_segmentPoint_half_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_segmentPoint_half_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_separationPoint_X_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: |x^i y^j| = e^(-(i+j)/2) at w''.'
+    - name: Singularity.planeValue_segmentPoint_half_X_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: |x^i y^j| = e^(-(i+j)/2) at w_(1/2), so w'' and w_(1/2) agree on monomials.'
+    - name: Singularity.planeValue_separationPoint_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_segmentPoint_half_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.planeValue_separationPoint_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: |y - x| < |x| at w'', so w'' is centred at y_1 = 1 on the blowup chart y = x y_1.'
+    - name: Singularity.segmentParam_separationPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.separationPoint_centre_eq_originPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: the centre of w'' is the origin.'
+    - name: Singularity.separationPoint_mem_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6(6): w'' lies on the branch B_1 over w_(1/2).'
+    - name: Singularity.separationIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: the ideal sheaf J = (y - x) + (x, y)^2 on A^2.'
+    - name: Singularity.idealNorm_separationIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.exp_neg_one_half_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9, supporting declaration for the separation of the point w'' from w_(1/2) on the link of (A^2, x y).'
+    - name: Singularity.idealNorm_separationIdeal_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: |J| = e^(-1/2) at w_(1/2).'
+    - name: Singularity.idealNorm_separationIdeal_separationPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: |J| = e^(-1) at w''.'
+    - name: Singularity.separationPoint_ne_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: w'' and w_(1/2) are different points, separated by J.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
