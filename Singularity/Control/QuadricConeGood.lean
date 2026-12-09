@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.CommonRefinement
 import Singularity.Control.QuadricConePoints
+import Singularity.Control.StepE6Control
 import Singularity.Link.ToricIdealSheaf
 import Singularity.Scheme.Normalization
 import Singularity.Scheme.ToricPlaneBlowup
@@ -18,12 +19,14 @@ Let `k` be a field, `X = A² = Spec k[x, y]` with boundary `π = (x)`, and `X_{I
 * `chartBethPoint` lies over its image `planePoint` by construction (`Singularity.BethPoint.liesOver_comap`).
 * The ideal `I'` is admissible for `π`: its zero set `x = y = 0` lies in that of `x`.
 * `X = A²` is integral, Noetherian and normal, and `X_{I'} → X` is a normalized blowup along an admissible ideal, so a point of the link has at most one point over it on `X_{I'}` (`Singularity.BethPoint.eq_of_liesOver_of_isNormalizedBlowup`).
+* For `n = (1, 1/2)` the point `chartBethPoint` is centred at the generic point of the curve `x = y = 0`, where `X_{I'}` is log regular for the inverse image of `π`, so `I'` is good at the monomial point by Proposition 9.2.5(4) (`Singularity.isGoodAt_iff_isLogRegular`).
 
 ## Main results
 
 * `Singularity.QuadricCone.chartBethPoint_liesOver`: `chartBethPoint` lies over the monomial point.
 * `Singularity.QuadricCone.eq_planePoint`: a point of `X^beth` with `|f| = |f|_n` for `f ∈ k[x, y]` is the monomial point.
 * `Singularity.QuadricCone.eq_chartBethPoint`: for `n_0 = 1`, `chartBethPoint` is the only point of `X_{I'}` over the monomial point.
+* `Singularity.QuadricCone.isGoodAt_planePoint_edgeWeight`: `I'` is good at the monomial point with `|x| = e^{-1}` and `|y| = e^{-1/2}`.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -74,6 +77,18 @@ theorem eq_chartBethPoint (hn0 : n 0 = 1) {v : BethPoint (Algebra.blowupScheme (
   exact BethPoint.eq_of_liesOver_of_isNormalizedBlowup (w := planeLinkPoint hn hn0)
     (fun x => isIntegrallyClosed_stalk_of_isAffineOpen (isAffineOpen_top _) x trivial)
     (isAdmissible_blowupIdeal k) (isNormalizedBlowup_blowupIdeal k) hv (chartBethPoint_liesOver hn)
+
+variable (k) in
+/-- **Example 9.3.4 of Volume 10**: `I' = (x, y²)` is good at the monomial point with `|x| = e^{-1}` and `|y| = e^{-1/2}`, for a field `k` of characteristic `p` with `[k : k^p]` finite. The point `chartBethPoint` of `X_{I'}` over it is centred at the generic point of the curve `x = y = 0` (`chartBethPoint_centre_edgeWeight`), where `X_{I'}` is log regular (`isLogRegular_edgePoint`), so Proposition 9.2.5(4) applies (`Singularity.isGoodAt_iff_isLogRegular`). -/
+theorem isGoodAt_planePoint_edgeWeight {p : ℕ} [Fact p.Prime] [CharP k p]
+    (hk : IsFFiniteField k p) :
+    IsGoodAt p (Algebra.specIdealSheaf (Ideal.span {planeX k}))
+      (Algebra.specIdealSheaf (blowupIdeal k)) (planePoint (toricSeminorm_edgeWeight_le_one k)) := by
+  refine (isGoodAt_iff_isLogRegular k hk (Spec.map (CommRingCat.ofHom
+    (algebraMap k (toricRing k (cone planeBasis)))))).2 ⟨_, _, isNormalizedBlowup_blowupIdeal k,
+      _, chartBethPoint_liesOver _, ?_⟩
+  rw [chartBethPoint_centre_edgeWeight]
+  exact isLogRegular_edgePoint k
 
 end QuadricCone
 

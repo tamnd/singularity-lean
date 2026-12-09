@@ -83285,6 +83285,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: for n_0 = 1, chartBethPoint is the only point of the normalized blowup of the plane along (x, y^2) over the monomial point with weight n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.isGoodAt_planePoint_edgeWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the ideal (x, y^2) is good for the boundary (x) at the monomial point of the plane with |x| = exp(-1) and |y| = exp(-1/2), over a field of characteristic p with [k : k^p] finite, by Proposition 9.2.5(4). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Toric.isNormalizedBlowup_monomialIdeal_planeBasis
       kind: theorem
       status: proved
