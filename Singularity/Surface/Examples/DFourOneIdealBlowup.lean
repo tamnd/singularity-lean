@@ -34,10 +34,10 @@ blowup of `X_1` along `I_Q`, which is the first claim of the proof of Propositio
 
 ## What is not proved
 
-The other claims of Proposition 2.5.2 are open. That `W` is regular needs Serre's theorem that a
-localization of a regular ring is regular. That `ρ⁻¹(0)` is a divisor with simple normal
-crossings and dual graph `D_4`, and that `𝔪 𝒪_W` is the ideal of `2 Ẽ + F_0 + F_1 + F_2`, need
-Weil divisors of the components of a scheme and the dual graph of an exceptional divisor.
+That `W` is regular is `Singularity.DFourOneIdeal.isRegularScheme_of_isBlowup_mul_idealJ` in
+`Singularity.Surface.Examples.DFourOneIdealRegular`. That `ρ⁻¹(0)` is a divisor with simple
+normal crossings and dual graph `D_4`, and that `𝔪 𝒪_W` is the ideal of `2 Ẽ + F_0 + F_1 + F_2`,
+are not proved here.
 
 ## References
 

@@ -23949,7 +23949,7 @@ status:
     - name: Singularity.DFourOneIdeal.boundary_crossing
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are in DFourOneIdealBlowup.lean, where W = Bl_{I_Q} X_1 is proved and the rest is open. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Step 6, on the second chart x'' = u x'''' = -u z''''^2. The scheme statements (W = Bl_{I_Q} X_1, W regular, snc with dual graph D_4, m O_W) are in DFourOneIdealBlowup.lean and DFourOneIdealRegular.lean, where W = Bl_{I_Q} X_1 and W regular are proved and the rest is open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.cube_add_cube_eq
       kind: theorem
       status: proved
@@ -24549,11 +24549,51 @@ status:
     - name: Singularity.DFourOneIdeal.exists_iso_blowup_mul_idealJ
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): first claim of the proof of Proposition 2.5.2 on schemes, Bl_{m J} X = Bl_{I_Q} X_1: for w the blowup of X = Spec A along m J and q the blowup of X_1 along I_Q, there is an isomorphism e with e.hom q p = w. Regularity of W, the snc divisor with dual graph D_4 and m O_W are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): first claim of the proof of Proposition 2.5.2 on schemes, Bl_{m J} X = Bl_{I_Q} X_1: for w the blowup of X = Spec A along m J and q the blowup of X_1 along I_Q, there is an isomorphism e with e.hom q p = w. Regularity of W is isRegularScheme_of_isBlowup_mul_idealJ. The snc divisor with dual graph D_4 and m O_W are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.DFourOneIdeal.exists_isBlowup_idealQ
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the blowup q of X_1 along I_Q exists, and q p is the blowup of X along m J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isCubicPresentation_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ring k[x, y, z]/(z^2 + x^3 + y^3) satisfies IsCubicPresentation: ring maps out of it are given by values on k and on x, y, z with c^2 + a^3 + b^3 = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.idealChartEquivOfInverse
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a chart R[I/f] is isomorphic to a ring S given with a map beta from R, with I S in f S and beta f a nonzerodivisor, and a map phi from S to R[I/f] over R that each map back over R inverts. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularRing_chartOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): in characteristic 2 the ring k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3) is regular, by the Jacobian criterion, since F + X_0 dF/dX_0 + X_1 dF/dX_1 = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularRing_chartQ_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the chart B[Q/x] of the blowup of B = A[m/x] along Q = (x, z_1, 1 + y_1^3) is k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3), and it is regular in characteristic 2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularRing_chartQ_z₁
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the chart B[Q/z_1] is k[Y, W, 1/W], with y_1 and x/z_1 going to Y and W, and it is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularRing_chartQ_s
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the chart B[Q/s] with s = 1 + y_1^3 is the polynomial ring k[Y, R], with y_1 and z_1/s going to Y and R, and it is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularRing_idealChart_z
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the chart A[m/z] is k[X, Y, 1/(X^3 + Y^3)], with x/z and y/z going to X and Y, and it is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularLocalRing_stalk_of_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): regularity of a blowup is local on the base: over an affine open Spec R of the base with R Noetherian, the local rings of the blowup are regular if the blowup of Spec R along the restricted ideal is regular. This uses flat base change of a blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularScheme_blowup_idealQ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for A = k[x, y, z]/(z^2 + x^3 + y^3) with k a field of characteristic 2, the blowup of X_1 along I_Q is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isRegularScheme_of_isBlowup_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2(b): for A = k[x, y, z]/(z^2 + x^3 + y^3) with k a field of characteristic 2, the blowup W of Spec A along m J is regular. isRegularScheme_of_isBlowup_cubicRing is the case of the quotient ring itself. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
