@@ -88257,3 +88257,11 @@ status:
       kind: theorem
       status: proved
       note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: one star subdivision of a projective subdivision of a complex, at a primitive vector in the relative interior of a cone of Sigma_c that lies in no image of sigma_w with w < c, is a projective subdivision, with support function phi_t + eps h_t for one small rational eps.'
+    - name: Singularity.Algebra.IsQuasiExcellent.isNagataRing_of_completeLocalNagata
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19 and Volume 10, Theorem 6.2.4 (node SG0V10060C), given CompleteLocalNagataOf 0 (complete Noetherian local rings are Nagata, Stacks 0335): a quasi-excellent ring is a Nagata ring (Matsumura, Theorem 78). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finiteNormalizationOverQuasiExcellent_of_completeLocalNagata
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause for rings in all characteristics, given CompleteLocalNagataOf 0 and NagataBirationalN1 0 (Step 5 of Stacks, Tag 0334): the named statement FiniteNormalizationOverQuasiExcellent, so every result that takes it as a hypothesis reduces to these two inputs. The axioms are propext, Classical.choice and Quot.sound.'
