@@ -11232,6 +11232,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 and Proposition 6.2.11(3), a step for the general base: a scheme X quasi-projective over a Noetherian ring R, with an immersion into P^n over R, is locally Noetherian, since an immersion is locally of finite type.'
+    - name: Singularity.ProjectiveBirational.isIso_morphismRestrict_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if a morphism is an isomorphism over an open set U, it is an isomorphism over every open subset of U.'
+    - name: Singularity.ProjectiveBirational.genericPoint_mem_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if a morphism of integral schemes is an isomorphism over a nonempty open set, the generic point of the source lies over every nonempty open set of the target.'
+    - name: Singularity.ProjectiveBirational.toFunctionField_eq_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the value in the function field of a section pulled back along a map to Spec of an affine open set W is the germ at the generic point of the section pulled back along the original morphism.'
+    - name: Singularity.ProjectiveBirational.comap_ι_eq_comap_isoSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: an ideal sheaf J restricted to an affine open set W is the ideal sheaf of J(W) on Spec of the sections over W, moved to W.'
+    - name: Singularity.ProjectiveBirational.isBlowup_restrict_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 over an affine open set of a general base: for X integral and locally Noetherian and a closed immersion c from an integral scheme Y into P^n over X with f = c followed by the projection an isomorphism over a nonempty open set, an affine open set W, the generic point of Y over the chart D+(T_k), and a nonzero a and b_j in the sections over W with a w_j = b_j at the generic point, the ideal (b_j) is nonzero and f over W is the blowup of W along it.'
+    - name: Singularity.ProjectiveBirational.isBlowup_of_forall_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 from local denominators: for X integral and locally Noetherian, a closed immersion c from an integral scheme Y into P^n over X with f = c followed by the projection an isomorphism over a nonempty open set, and an ideal sheaf J that near each point is generated on an affine open set by sections b_j with a w_j = b_j at the generic point of Y for a nonzero a, J is nonzero and f is the blowup of X along J.'
     - name: Singularity.ProjectiveBirationalIsBlowup
       kind: statement
       status: known
