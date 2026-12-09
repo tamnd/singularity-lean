@@ -20,6 +20,8 @@ Let `R` be a commutative ring, let `I` be an ideal of `R` and let `f ∈ I`. The
 * `Singularity.algebraMap_mem_nonZeroDivisors_idealChart`: `f` is a nonzerodivisor of `R[I/f]`.
 * `Singularity.coe_mem_map_iff_idealChart`: let `J` be an ideal of `R` and let `B = R[I/f]`. Then `B ∩ J R_f = (J B : f^∞)`. This is the claim in the proof of Proposition 1.1.5.
 * `Singularity.mem_saturation_of_mul_mem_idealChart`: `f` is a nonzerodivisor on `B / (J B : f^∞)`.
+* `Singularity.idealChart_isLocalization_away`: the ring `R_f` is the localization of the chart `R[I/f]` at `f` (Volume 4, Theorem 1.1.2, part 2, on one chart). The map `R[I/f] → R_f` is the inclusion, so it is injective; `f` is a unit of `R_f`, and each element of `R_f` is `a/f^n` with `a ∈ R`.
+* `Singularity.idealChartAwayEquiv`: the isomorphism `R[I/f][1/f] ≅ R[1/f]` of `R`-algebras.
 
 ## What is not proved
 
@@ -114,5 +116,41 @@ theorem mem_saturation_of_mul_mem_idealChart {I J : Ideal R} {f : R} {b : idealC
   refine ⟨k + 1, ?_⟩
   rw [pow_succ, mul_assoc]
   exact hk
+
+/-- **The chart `R[I/f]` is an isomorphism over `D(f)`** (Volume 4, Theorem 1.1.2, part 2, on one chart, in the handbook). The ring `R_f` is the localization of the chart `R[I/f] ⊆ R_f` at `f`. -/
+theorem idealChart_isLocalization_away (I : Ideal R) (f : R) :
+    IsLocalization.Away (algebraMap R (idealChart I f) f) (Localization.Away f) := by
+  refine IsLocalization.Away.mk _ ?_ (fun z => ?_) (fun a b h => ⟨0, ?_⟩)
+  · rw [Subalgebra.algebraMap_apply, Subalgebra.coe_algebraMap]
+    exact IsLocalization.Away.algebraMap_isUnit f
+  · obtain ⟨n, a, h⟩ := IsLocalization.Away.surj f z
+    refine ⟨n, algebraMap R (idealChart I f) a, ?_⟩
+    simp only [Subalgebra.algebraMap_apply, Subalgebra.coe_algebraMap]
+    exact h
+  · rw [Subalgebra.algebraMap_apply, Subalgebra.algebraMap_apply] at h
+    rw [pow_zero, one_mul, one_mul]
+    exact Subtype.ext h
+
+/-- **The chart `R[I/f]` is an isomorphism over `D(f)`** (Volume 4, Theorem 1.1.2, part 2, on one chart, in the handbook). Inverting `f` in the chart `R[I/f]` gives `R[1/f]`: the isomorphism `R[I/f][1/f] ≅ R[1/f]` of `R`-algebras. -/
+noncomputable def idealChartAwayEquiv (I : Ideal R) (f : R) :
+    Localization.Away (algebraMap R (idealChart I f) f) ≃ₐ[R] Localization.Away f :=
+  haveI := idealChart_isLocalization_away I f
+  AlgEquiv.ofRingEquiv (f := (Localization.algEquiv
+      (Submonoid.powers (algebraMap R (idealChart I f) f)) (Localization.Away f)).toRingEquiv)
+    fun a => by
+      rw [IsScalarTower.algebraMap_apply R (idealChart I f)
+        (Localization.Away (algebraMap R (idealChart I f) f)) a]
+      refine ((Localization.algEquiv (Submonoid.powers (algebraMap R (idealChart I f) f))
+        (Localization.Away f)).commutes (algebraMap R (idealChart I f) a)).trans ?_
+      rw [Subalgebra.algebraMap_apply, Subalgebra.coe_algebraMap]
+
+/-- The isomorphism `R[I/f][1/f] ≅ R[1/f]` extends the inclusion `R[I/f] ⊆ R_f`. -/
+theorem idealChartAwayEquiv_algebraMap (I : Ideal R) (f : R) (x : idealChart I f) :
+    idealChartAwayEquiv I f
+        (algebraMap (idealChart I f) (Localization.Away (algebraMap R (idealChart I f) f)) x) =
+      x := by
+  have := idealChart_isLocalization_away I f
+  exact ((Localization.algEquiv (Submonoid.powers (algebraMap R (idealChart I f) f))
+    (Localization.Away f)).commutes x).trans (Subalgebra.algebraMap_apply _ x)
 
 end Singularity

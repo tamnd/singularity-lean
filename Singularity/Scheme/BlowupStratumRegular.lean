@@ -9,7 +9,7 @@ import Singularity.Algebra.RegularLocalization
 import Singularity.Algebra.RegularSystem
 import Singularity.Scheme.BlowupStratumChart
 import Singularity.Surface.Blowup.Chart
-import Singularity.Surface.Blowup.ChartAway
+import Singularity.Surface.Blowup.IdealChart
 
 /-!
 # Proposition 6.3.7, Steps 1 and 2: the chart of the blowup of a stratum is regular
