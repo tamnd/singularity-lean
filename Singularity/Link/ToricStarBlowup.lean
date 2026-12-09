@@ -246,6 +246,8 @@ end Toric
 
 namespace Fan
 
+open Toric
+
 variable {r : ℕ} (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- **Corollary 6.5.4(2)** of Volume 10. Let `k` be a field and `Σ'` a fan subdividing the fan `Σ`, with a support function `φ`. There is `d ≥ 1` such that the toric morphism `f : X_{Σ'} → X_Σ` is the normalized blowup of `X_Σ` along the ideal sheaf `I'` glued from the ideals `I'_σ = ⊕ {k χ^m : m ≥ dφ on σ}`, and `I'` is the unit ideal on the chart `U_σ` when `φ = 0` on `σ`. -/
