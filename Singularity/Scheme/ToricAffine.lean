@@ -27,7 +27,7 @@ Let `σ = ⟨s⟩` contain no line. For a nonzero `u ∈ s`, the vector `-u` is 
 
 * Part 3: normality of `k[S_σ]` and `dim U_σ = r`. The book proves normality from the normality of `k[x_1, x_2^{±1}, ..., x_r^{±1}]` and a basis through each primitive ray generator, and the dimension from [Har, Chapter I, Theorem 1.8A]; neither is in Mathlib or the library. The book's base ring `A` is also replaced by a field `k`, as in `Singularity.Toric.toricRing`.
 * Part 4: the converse, `U_σ` regular implies `σ` regular. It is proved with part 6 by the fixed point argument, which needs `dim k[Q]_{𝔪_0} = dim τ` (again [Har, Chapter I, Theorem 1.8A]) and the descent of regularity along the flat map `k[Q]_{𝔪_0} → 𝒪_{X_Σ, x}` ([Mat, Theorem 23.7]).
-* Parts 5 to 7, which are about the toric variety `X_Σ` of an arbitrary fan. The library only glues `X_Σ` for a fan of regular cones (`Singularity.RegularFan.toricVariety`).
+* Parts 5 to 7, which are about the toric variety `X_Σ` of an arbitrary fan. The library glues `X_Σ` with its charts (`Singularity.Fan.toricVariety`), but does not state these parts on it.
 -/
 
 open scoped Matrix NNReal

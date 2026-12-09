@@ -7,18 +7,25 @@ import Singularity.Frames.Toric.ProjectiveFan
 import Singularity.Link.ToricLink
 
 /-!
-# The toric variety of a regular fan
+# The toric variety of a fan
 
-This file builds the toric variety `X_Σ` of a fan `Σ` of regular cones (Volume 10, Section 6.4), which Proposition 7.5.4(3) needs. Let `τ ⊆ σ` be cones. The inclusion `σ^∨ ∩ M ⊆ τ^∨ ∩ M` gives a map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` (`Singularity.Toric.faceHom`). If `σ` is rational polyhedral and `τ = σ ∩ m^⊥` for a lattice point `m ∈ σ^∨ ∩ M`, this map is the localization at `χ^m` (`Singularity.Toric.isLocalization_faceHom`). So `U_τ = Spec k[τ^∨ ∩ M]` is the basic open set `D(χ^m)` of `U_σ` (`Singularity.Toric.isOpenImmersion_faceHom`). Every face of a rational polyhedral cone is cut out by a lattice point (`Singularity.Toric.IsFace.isLatticeFace`).
+This file builds the toric variety `X_Σ` of a fan `Σ` (Volume 10, Section 6.4). Let `τ ⊆ σ` be cones. The inclusion `σ^∨ ∩ M ⊆ τ^∨ ∩ M` gives a map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` (`Singularity.Toric.faceHom`). If `σ` is rational polyhedral and `τ = σ ∩ m^⊥` for a lattice point `m ∈ σ^∨ ∩ M`, this map is the localization at `χ^m` (`Singularity.Toric.isLocalization_faceHom`). So `U_τ = Spec k[τ^∨ ∩ M]` is the basic open set `D(χ^m)` of `U_σ` (`Singularity.Toric.isOpenImmersion_faceHom`). Every face of a rational polyhedral cone is cut out by a lattice point (`Singularity.Toric.IsFace.isLatticeFace`).
 
-In a fan, a cone `τ` contained in a cone `σ` is a face `τ = τ ∩ σ` of `σ`. So for a regular fan the `U_σ`, `σ ∈ Σ`, with the maps `U_τ → U_σ` for `τ ⊆ σ`, form a diagram of open immersions (`Singularity.RegularFan.diagram`). It is locally directed: for faces `τ₁ = σ ∩ m₁^⊥` and `τ₂ = σ ∩ m₂^⊥`, `D(χ^{m₁}) ∩ D(χ^{m₂}) = D(χ^{m₁ + m₂})` is the image of `U_{τ₁ ∩ τ₂}` (`Singularity.Toric.exists_comap_inf`). Its colimit is `X_Σ` (`Singularity.RegularFan.toricVariety`), glued from the `U_σ` along these open subsets with Mathlib's gluing of locally directed diagrams.
+In a fan, a cone `τ` contained in a cone `σ` is a face `τ = τ ∩ σ` of `σ`. So the `U_σ`, `σ ∈ Σ`, with the maps `U_τ → U_σ` for `τ ⊆ σ`, form a diagram of open immersions (`Singularity.Fan.diagram`). It is locally directed: for faces `τ₁ = σ ∩ m₁^⊥` and `τ₂ = σ ∩ m₂^⊥`, `D(χ^{m₁}) ∩ D(χ^{m₂}) = D(χ^{m₁ + m₂})` is the image of `U_{τ₁ ∩ τ₂}` (`Singularity.Toric.exists_comap_inf`). Its colimit is `X_Σ` (`Singularity.Fan.toricVariety`), glued from the `U_σ` along these open subsets with Mathlib's gluing of locally directed diagrams. The charts `U_σ → X_Σ` are open immersions that cover `X_Σ`, and two charts `U_σ` and `U_{σ'}` meet in `U_{σ ∩ σ'}`.
 
 ## Main definitions
 
 * `Singularity.Toric.faceHom`: the map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` for `τ ⊆ σ`.
 * `Singularity.Toric.IsLatticeFace τ σ`: `τ = σ ∩ m^⊥` for some `m ∈ σ^∨ ∩ M`.
-* `Singularity.RegularFan`: a fan of regular cones.
-* `Singularity.RegularFan.toricVariety`: the toric variety `X_Σ`.
+* `Singularity.Fan`: a fan, and `Singularity.RegularFan`: a fan of regular cones.
+* `Singularity.Fan.toricVariety`: the toric variety `X_Σ`.
+* `Singularity.Fan.ι`: the chart `U_σ → X_Σ` of a cone `σ ∈ Σ`, an open immersion.
+
+## Main results
+
+* `Singularity.Toric.IsFace.isLatticeFace`: every face of a rational polyhedral cone is cut out by a lattice point.
+* `Singularity.Fan.iSup_opensRange_ι`: the charts cover `X_Σ`.
+* `Singularity.Fan.opensRange_ι_inf`: `U_σ ∩ U_{σ'} = U_{σ ∩ σ'}` in `X_Σ`.
 
 ## The proof
 
@@ -266,18 +273,21 @@ open Toric
 
 variable {r : ℕ}
 
-/-- A fan all of whose cones are regular (Definitions 6.4.1(4) and 6.4.2). -/
-structure RegularFan (r : ℕ) where
+/-- A fan (Definition 6.4.2): a finite set of cones, closed under faces, in which the intersection of two cones is a face of each. -/
+structure Fan (r : ℕ) where
   /-- The cones of the fan. -/
   cones : Set (PointedCone ℝ (Fin r → ℝ))
   /-- The cones form a fan. -/
   isFan : IsFan cones
+
+/-- A fan all of whose cones are regular (Definitions 6.4.1(4) and 6.4.2). -/
+structure RegularFan (r : ℕ) extends Fan r where
   /-- Every cone of the fan is regular. -/
   isRegular : IsRegularFan cones
 
-namespace RegularFan
+namespace Fan
 
-variable (F : RegularFan r)
+variable (F : Fan r)
 
 /-- A cone of a fan is rational polyhedral. -/
 theorem isRationalPolyhedral (σ : F.cones) : IsRationalPolyhedral (σ : PointedCone ℝ (Fin r → ℝ)) :=
@@ -322,10 +332,68 @@ instance : (F.diagram k ⋙ Scheme.forget).IsLocallyDirected where
     exact ⟨ρ, homOfLE (x := ρ) (y := τ₁) (inf_le_left : τ₁.1 ⊓ τ₂.1 ≤ τ₁.1),
       homOfLE (x := ρ) (y := τ₂) (inf_le_right : τ₁.1 ⊓ τ₂.1 ≤ τ₂.1), y, hy₁, hy₂⟩
 
-/-- The toric variety `X_Σ` of a regular fan (Section 6.4), glued from the affine toric varieties `U_σ`, `σ ∈ Σ`, along the open subsets `U_τ ⊆ U_σ` for `τ ⊆ σ`. -/
+/-- The toric variety `X_Σ` of a fan (Section 6.4), glued from the affine toric varieties `U_σ`, `σ ∈ Σ`, along the open subsets `U_τ ⊆ U_σ` for `τ ⊆ σ`. -/
 noncomputable def toricVariety : Scheme.{u} :=
   colimit (F.diagram k)
 
-end RegularFan
+/-- The chart `U_σ → X_Σ` of a cone `σ ∈ Σ`. -/
+noncomputable def ι (σ : F.cones) : toricScheme k (σ : PointedCone ℝ (Fin r → ℝ)) ⟶ F.toricVariety k :=
+  colimit.ι (F.diagram k) σ
+
+/-- The chart `U_σ → X_Σ` is an open immersion. -/
+instance (σ : F.cones) : IsOpenImmersion (F.ι k σ) :=
+  inferInstanceAs (IsOpenImmersion (colimit.ι (F.diagram k) σ))
+
+/-- For `τ ⊆ σ` in `Σ`, the chart of `τ` is the map `U_τ → U_σ` followed by the chart of `σ`. -/
+theorem faceHom_comp_ι {τ σ : F.cones} (h : τ ≤ σ) :
+    Spec.map (CommRingCat.ofHom
+      (faceHom k (σ := (σ : PointedCone ℝ (Fin r → ℝ))) (τ := τ) h).toRingHom) ≫ F.ι k σ =
+        F.ι k τ :=
+  colimit.w (F.diagram k) (homOfLE h)
+
+/-- The charts `U_σ → X_Σ`, `σ ∈ Σ`, as an open cover of `X_Σ`. -/
+noncomputable def openCover : (F.toricVariety k).OpenCover :=
+  Scheme.IsLocallyDirected.openCover (F.diagram k)
+
+/-- The open sets of the cover `Singularity.Fan.openCover` are the charts. -/
+theorem openCover_f (σ : F.cones) : (F.openCover k).f σ = F.ι k σ :=
+  Scheme.IsLocallyDirected.openCover_f (F.diagram k) σ
+
+/-- The charts `U_σ`, `σ ∈ Σ`, cover `X_Σ`. -/
+theorem iSup_opensRange_ι : ⨆ σ : F.cones, (F.ι k σ).opensRange = ⊤ :=
+  eq_top_iff.2 fun x _ => by
+    obtain ⟨σ, y, rfl⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F.diagram k) x
+    exact TopologicalSpace.Opens.mem_iSup.2 ⟨σ, Scheme.Hom.mem_opensRange.2 ⟨y, rfl⟩⟩
+
+/-- In `X_Σ`, the chart of `τ ∈ Σ` lies in the chart of every `σ ∈ Σ` containing `τ`. -/
+theorem opensRange_ι_mono {τ σ : F.cones} (h : τ ≤ σ) :
+    (F.ι k τ).opensRange ≤ (F.ι k σ).opensRange := fun x hx => by
+  obtain ⟨y, rfl⟩ := Scheme.Hom.mem_opensRange.1 hx
+  rw [← F.faceHom_comp_ι k h, Scheme.Hom.comp_apply]
+  exact Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩
+
+/-- In `X_Σ`, the charts of two cones `σ, σ' ∈ Σ` meet in the chart of the cone `σ ∩ σ'` of `Σ`: `U_σ ∩ U_{σ'} = U_{σ ∩ σ'}`. Two points of the charts that agree in `X_Σ` come from a common point of a chart `U_τ` with `τ ⊆ σ ∩ σ'`, since the diagram is locally directed. -/
+theorem opensRange_ι_inf {σ σ' ρ : F.cones}
+    (hρ : (ρ : PointedCone ℝ (Fin r → ℝ)) = (σ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ') :
+    (F.ι k σ).opensRange ⊓ (F.ι k σ').opensRange = (F.ι k ρ).opensRange := by
+  have hρσ : ρ ≤ σ := show (ρ : PointedCone ℝ (Fin r → ℝ)) ≤ σ by rw [hρ]; exact inf_le_left
+  have hρσ' : ρ ≤ σ' := show (ρ : PointedCone ℝ (Fin r → ℝ)) ≤ σ' by rw [hρ]; exact inf_le_right
+  refine le_antisymm (fun x hx => ?_)
+    (le_inf (F.opensRange_ι_mono k hρσ) (F.opensRange_ι_mono k hρσ'))
+  obtain ⟨ha, hb⟩ := TopologicalSpace.Opens.mem_inf.1 hx
+  obtain ⟨a, rfl⟩ := Scheme.Hom.mem_opensRange.1 ha
+  obtain ⟨b, hab⟩ := Scheme.Hom.mem_opensRange.1 hb
+  obtain ⟨τ, f, f', y, rfl, -⟩ := (Scheme.IsLocallyDirected.ι_eq_ι_iff (F.diagram k) (i := σ)
+    (j := σ') (xi := a) (xj := b)).1 hab.symm
+  have hτ : τ ≤ ρ := show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ ρ by
+    rw [hρ]
+    exact le_inf (show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ from f.le)
+      (show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ' from f'.le)
+  refine Scheme.Hom.mem_opensRange.2 ⟨(F.diagram k).map (homOfLE hτ) y, ?_⟩
+  have e : (F.diagram k).map (homOfLE hτ) ≫ F.ι k ρ = (F.diagram k).map f ≫ F.ι k σ := by
+    simp only [ι, colimit.w]
+  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, e]
+
+end Fan
 
 end Singularity

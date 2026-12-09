@@ -25,7 +25,7 @@ For `τ ⊆ σ` and `a, b ∈ S_σ`, both are `≥ 0` on `τ`, so `a + b ∈ τ^
 
 ## Not proved here
 
-The ideal sheaf `I_τ` on `X_Σ` glued from the `I_{τ,σ}`, the closed set `V(τ)`, and the cone `τ_x` of a point of `X_Σ`. They need the toric variety `X_Σ` of a fan whose cones are not regular (it is built only for regular fans, `Singularity.RegularFan.toricVariety`), and, on it, the gluing of ideals given on the charts `U_σ` to an ideal sheaf and the identification of `U_σ ∩ U_{σ'}` with `U_{σ ∩ σ'}` inside `X_Σ`.
+The ideal sheaf `I_τ` on `X_Σ` glued from the `I_{τ,σ}`, the closed set `V(τ)`, and the cone `τ_x` of a point of `X_Σ`. The toric variety `X_Σ` is `Singularity.Fan.toricVariety`, and `U_σ ∩ U_{σ'} = U_{σ ∩ σ'}` inside it is `Singularity.Fan.opensRange_ι_inf`. What is missing is the gluing of ideals given on the charts `U_σ` to an ideal sheaf on `X_Σ`.
 -/
 
 open scoped Matrix
