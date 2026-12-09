@@ -80163,3 +80163,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(3) (node SG0V100613), for every star sequence as in Theorem 6.5.3(3): the last fan subdivides Sigma, is projective over it and keeps every regular cone, and the toric morphism is an isomorphism over the regular locus. Assuming Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), it is the blowup of X_Sigma along an ideal sheaf whose support misses the regular locus.'
+    - name: Singularity.Fan.mem_regularLocus_iff_isRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4 (node SG0V10060X), part 6 at a point, over a field: if tau is the smallest cone of Sigma whose chart contains x, then X_Sigma is regular at x if and only if tau is regular.'
+    - name: Singularity.Fan.exists_orbitCone_isRegular_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4 (node SG0V10060X), part 6 with the cone tau_x of part 5, over a field: every point x has a smallest cone tau_x with x in U_tau_x and x in V(tau_x), and X_Sigma is regular at x if and only if tau_x is regular.'

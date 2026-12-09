@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Link.ToricIdealSheaf
 import Singularity.Link.ToricSubdivisionIso
 import Singularity.Link.ToricVarietyNormal
 import Singularity.Link.ToricVarietyRegular
@@ -21,6 +22,7 @@ Let `Σ` be a fan and `k` a field. Theorem 24.3.1 of Volume 10 of the handbook g
 ## Main results
 
 * `Singularity.Fan.exists_isRegular_of_mem_regularLocus`: the covering half of Proposition 6.4.4(6).
+* `Singularity.Fan.mem_regularLocus_iff_isRegular` and `Singularity.Fan.exists_orbitCone_isRegular_iff`: Proposition 6.4.4(6) at a point: `X_Σ` is regular at `x` if and only if `τ_x` is regular.
 * `Singularity.Fan.regularLocus_eq_iSup`: `X_Σ^reg` is the union of the charts of the regular cones.
 * `Singularity.Fan.regularLocusOpens`: `X_Σ^reg` as an open set of `X_Σ`.
 * `Singularity.Fan.isIso_morphismRestrict_regularLocus`: Corollary 6.5.4(3), first claim: if every regular cone of `Σ` is a cone of `Σ'`, the toric morphism `f : X_{Σ'} → X_Σ` is an isomorphism over `X_Σ^reg`.
@@ -61,7 +63,7 @@ theorem exists_isRegular_of_mem_regularLocus (F : Fan r) (x : F.toricVariety k)
     (hx : x ∈ regularLocus (F.toricVariety k)) :
     ∃ σ : F.cones, Toric.IsRegular (σ : PointedCone ℝ (Fin r → ℝ)) ∧ x ∈ Set.range (F.ι k σ) := by
   obtain ⟨σ, y, rfl⟩ := F.exists_ι_eq k x
-  obtain ⟨τ, hτ, ⟨y', hy'⟩, -, hP, -⟩ := exists_orbitCone (k := k) (F.isRationalPolyhedral σ) y
+  obtain ⟨τ, hτ, ⟨y', hy'⟩, -, hP, -⟩ := Toric.exists_orbitCone (k := k) (F.isRationalPolyhedral σ) y
   have hτF : τ ∈ F.cones := by
     obtain ⟨m, hm, hmτ⟩ := hτ
     exact F.isFan.2.2.1 σ σ.2 τ ⟨toReal m, hm, hmτ⟩
@@ -79,6 +81,26 @@ theorem exists_isRegular_of_mem_regularLocus (F : Fan r) (x : F.toricVariety k)
       (Spec.stalkIso (CommRingCat.of (toricRing k τ)) z).commRingCatIsoToRingEquiv
   exact isRegular_of_isRegularLocalRing_of_orbitIdeal_le k (F.isFan.2.1 τ hτF) y'.asIdeal
     (hP y' hy')
+
+/-- **Proposition 6.4.4(6)** of Volume 10, over a field `k`, at a point. Let `x ∈ X_Σ` and let `τ` be the smallest cone of `Σ` whose chart `U_τ` contains `x`, the cone `τ_x` of Proposition 6.4.4(5) (`Singularity.Fan.exists_orbitCone`). Then `X_Σ` is regular at `x` if and only if `τ` is regular. If `x` is regular, it lies in the chart `U_σ` of a regular cone (`Singularity.Fan.exists_isRegular_of_mem_regularLocus`), `τ ⊆ σ` is a face of `σ`, and a face of a regular cone is regular. Conversely the chart of a regular cone is regular (`Singularity.Fan.range_ι_subset_regularLocus`). -/
+theorem mem_regularLocus_iff_isRegular (F : Fan r) (x : F.toricVariety k) (τ : F.cones)
+    (hx : x ∈ (F.ι k τ).opensRange)
+    (hmin : ∀ σ : F.cones, x ∈ (F.ι k σ).opensRange → τ ≤ σ) :
+    x ∈ regularLocus (F.toricVariety k) ↔ Toric.IsRegular (τ : PointedCone ℝ (Fin r → ℝ)) := by
+  refine ⟨fun hreg => ?_, fun hτ => F.range_ι_subset_regularLocus k τ hτ hx⟩
+  obtain ⟨σ, hσ, hxσ⟩ := F.exists_isRegular_of_mem_regularLocus k x hreg
+  have hle : (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ := hmin σ hxσ
+  have hface := (F.isFan.2.2.2 σ σ.2 τ τ.2).1
+  rw [inf_eq_right.2 hle] at hface
+  exact hσ.of_isFace hface
+
+/-- **Proposition 6.4.4(6)** of Volume 10, over a field `k`, with the cone `τ_x` of Proposition 6.4.4(5): every point `x ∈ X_Σ` has a smallest cone `τ_x ∈ Σ` with `x ∈ U_{τ_x}`, the point lies in `V(τ_x)`, and `X_Σ` is regular at `x` if and only if `τ_x` is regular. -/
+theorem exists_orbitCone_isRegular_iff (F : Fan r) (x : F.toricVariety k) :
+    ∃ τ : F.cones, x ∈ (F.ι k τ).opensRange ∧
+      (∀ σ : F.cones, x ∈ (F.ι k σ).opensRange → τ ≤ σ) ∧ x ∈ (F.orbitIdealSheaf k τ).support ∧
+      (x ∈ regularLocus (F.toricVariety k) ↔ Toric.IsRegular (τ : PointedCone ℝ (Fin r → ℝ))) := by
+  obtain ⟨τ, hx, hmin, hV⟩ := F.exists_orbitCone k x
+  exact ⟨τ, hx, hmin, hV, F.mem_regularLocus_iff_isRegular k x τ hx hmin⟩
 
 /-- **Proposition 6.4.4(6)**, the regular locus: the regular locus of `X_Σ` is the union of the charts `U_σ` of the regular cones `σ ∈ Σ`. -/
 theorem regularLocus_eq_iSup (F : Fan r) :
