@@ -72386,6 +72386,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Theorem 14.4.1, its last sentence (map node SG0V10140E): given Proposition 14.1.1(b) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, a function field K over a perfect field k with trdeg_k K <= n and a real absolute value trivial on k has LM, read through an isometric k-embedding into Omega whose image has LM (Proposition 13.1.10(b)). The image has LM by Proposition 13.1.9 (hasLM_of_trivial) if its absolute value is trivial, and otherwise it is a function field in Omega of transcendence degree between 1 and n.'
+    - name: Singularity.Monomialization.lm_and_exists_hasLM_of_oneVariable_terminal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 14.4.2 of the handbook with both conclusions (map node SG0V10140F): over a perfect field k with Omega algebraically closed, given Theorem 13.4.3 (GeneralizedStability) and Proposition 14.1.1(b) (HasIsometricEmbeddings), OV_d for 1 <= d <= n - 1 and terminal pairs in positive corank and transcendence degree at most n give LM_m(Omega) for 1 <= m <= n and LM for every function field over k of transcendence degree at most n with a real absolute value trivial on k, through an isometric embedding into Omega.'
     - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_one
       kind: theorem
       status: proved
