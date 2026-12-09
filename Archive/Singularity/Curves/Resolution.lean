@@ -7,6 +7,7 @@ import Singularity.Curves.Affine
 import Singularity.Scheme.NormalDimOne
 import Singularity.Hypotheses.Integral
 import Singularity.Scheme.Reduction
+import Singularity.Frames.ComponentNormalization
 import Mathlib.AlgebraicGeometry.Normalization
 import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
@@ -35,7 +36,9 @@ The proof has five steps.
 * `exists_resolution_of_dim_le_one`: a reduced Noetherian scheme of finite type over a field, of
   dimension at most 1, has a resolution. It need not be separated, so it need not be a variety.
 * `isResolution_normalizationHom_of_isFinite`: the normalization of a locally Noetherian integral scheme of dimension at most 1 is a resolution if it is finite. This is Theorem 1.1.6 of Volume 10 for an integral scheme with a finite normalization. The field `k` enters only through the finiteness of the normalization (`isFinite_normalizationHom`) and through local Noetherianity.
-* `exists_resolution_of_hasFiniteNormalization`: a reduced Noetherian scheme of dimension at most 1 whose normalization is finite (`HasFiniteNormalization`) has a resolution. The excellent case is in `Singularity/Curves/Excellent.lean`.
+* `reducedNormalizationHom`: the normalization of a reduced Noetherian scheme, the disjoint union of the normalizations of its irreducible components (Definition 1.1.4 of Volume 10). If it is finite, it is a normalization in the sense of `IsNormalization` (`isNormalization_reducedNormalizationHom`).
+* `isResolution_reducedNormalizationHom_of_hasFiniteNormalization`: the normalization of a reduced Noetherian scheme of dimension at most 1 is a resolution if it is finite (`HasFiniteNormalization`).
+* `exists_resolution_of_hasFiniteNormalization`: a reduced Noetherian scheme of dimension at most 1 whose normalization is finite has a resolution. The excellent case is in `Singularity/Curves/Excellent.lean`.
 -/
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -433,14 +436,46 @@ def HasFiniteNormalization [IsNoetherian X] [IsReduced X] : Prop :=
   ∀ (Z : Set X) (hZ : Z ∈ irreducibleComponents X),
     IsFinite (normalizationHom (X.irreducibleComponent Z hZ))
 
-/-- **Resolution of curves with a finite normalization** (Theorem 1.1.6 of Volume 10, node SG0V100102). Let `X` be a reduced Noetherian scheme of dimension at most 1 whose normalization is finite. Then `X` has a resolution: the disjoint union of the normalizations of the irreducible components. The scheme `X` need not be separated. -/
+/-- The normalization of an integral quasi-separated scheme, if it is finite, is a normalization in the sense of `IsNormalization`: its local rings are integrally closed domains, and it is an isomorphism over a dense open set with dense inverse image. -/
+theorem isNormalization_normalizationHom {Z : Scheme.{u}} [IsIntegral Z] [QuasiSeparatedSpace Z]
+    (hν : IsFinite (normalizationHom Z)) : IsNormalization (normalizationHom Z) :=
+  isNormalization_fromNormalization fun U hU _ => by
+    have := functionField_isFractionRing_of_isAffineOpen Z U hU
+    have := finite_integralClosure_of_isFinite Z hν U hU
+    let e : FractionRing Γ(Z, U) ≃ₐ[Γ(Z, U)] Z.functionField :=
+      IsLocalization.algEquiv (nonZeroDivisors _) _ _
+    exact Module.Finite.equiv e.mapIntegralClosure.toLinearEquiv
+
+open CategoryTheory.Limits in
+variable (X) in
+/-- **The normalization of a reduced Noetherian scheme** (Definition 1.1.4 of Volume 10, node SG0V100101, in the form of the discussion after it). Let `X_Z` be the irreducible components of `X`, with their reduced structures. The normalization `ν : X~ ⟶ X` is the disjoint union `X~` of the normalizations `normalizationHom X_Z` of the components, followed by the inclusions of the `X_Z` into `X`. The book identifies `X~` with this disjoint union: over an affine open `Spec A` of `X`, the integral closure of `A` in its total ring of fractions is the product of the integral closures of the quotients `A/p` by the minimal primes. If the normalization is finite, then `ν` is a normalization in the sense of `IsNormalization` (`isNormalization_reducedNormalizationHom`). -/
+noncomputable def reducedNormalizationHom [IsReduced X] [IsNoetherian X] :
+    (∐ fun Z : irreducibleComponents X =>
+      (genericHom (X.irreducibleComponent Z.1 Z.2)).normalization) ⟶ X :=
+  Sigma.desc fun Z => normalizationHom _ ≫ X.irreducibleComponentι Z.1 Z.2
+
+/-- Let `X` be a reduced Noetherian scheme whose normalization is finite. Then `reducedNormalizationHom X` is a normalization of `X` in the sense of `IsNormalization`. In particular it is finite. -/
+theorem isNormalization_reducedNormalizationHom [IsReduced X] [IsNoetherian X]
+    (hν : HasFiniteNormalization X) : IsNormalization (reducedNormalizationHom X) :=
+  isNormalization_sigmaDesc _ fun Z =>
+    have := quasiSeparatedSpace_of_quasiSeparated (X.irreducibleComponentι Z.1 Z.2)
+    isNormalization_normalizationHom (hν Z.1 Z.2)
+
+/-- **Resolution of curves with a finite normalization** (Theorem 1.1.6 of Volume 10, node SG0V100102). Let `X` be a reduced Noetherian scheme of dimension at most 1 whose normalization is finite. Then the normalization `reducedNormalizationHom X` is a resolution of `X`: its source is regular, it is proper, it is an isomorphism over the regular locus, and the preimage of the regular locus is dense. The scheme `X` need not be separated or irreducible. -/
+theorem isResolution_reducedNormalizationHom_of_hasFiniteNormalization [IsReduced X]
+    [IsNoetherian X] (hν : HasFiniteNormalization X) (hX : topologicalKrullDim X ≤ 1) :
+    IsResolution (reducedNormalizationHom X) :=
+  Reduction.isResolution_sigmaDesc_of_componentResolution _ fun Z =>
+    have := isLocallyNoetherian_of_isClosedImmersion (X.irreducibleComponentι Z.1 Z.2)
+    isResolution_normalizationHom_of_isFinite (hν Z.1 Z.2)
+      (((X.irreducibleComponentι Z.1 Z.2).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans
+        hX)
+
+/-- **Resolution of curves with a finite normalization** (Theorem 1.1.6 of Volume 10, node SG0V100102). Let `X` be a reduced Noetherian scheme of dimension at most 1 whose normalization is finite. Then `X` has a resolution: the normalization, the disjoint union of the normalizations of the irreducible components (`isResolution_reducedNormalizationHom_of_hasFiniteNormalization`). The scheme `X` need not be separated. -/
 theorem exists_resolution_of_hasFiniteNormalization [IsReduced X] [IsNoetherian X]
     (hν : HasFiniteNormalization X) (hX : topologicalKrullDim X ≤ 1) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π := by
-  refine Reduction.resolution_of_componentResolution fun Z hZ => ?_
-  have := isLocallyNoetherian_of_isClosedImmersion (X.irreducibleComponentι Z hZ)
-  exact ⟨_, normalizationHom _, isResolution_normalizationHom_of_isFinite (hν Z hZ)
-    (((X.irreducibleComponentι Z hZ).isClosedEmbedding.isInducing.topologicalKrullDim_le).trans hX)⟩
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π :=
+  ⟨_, _, isResolution_reducedNormalizationHom_of_hasFiniteNormalization hν hX⟩
 
 end NonSeparated
 
