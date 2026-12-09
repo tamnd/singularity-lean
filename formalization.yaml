@@ -79716,6 +79716,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10: over a trivially valued subfield F of the big field, a nonzero element algebraic over F has absolute value 1; used in the special case of Theorem 13.4.3 of the handbook.'
+    - name: Singularity.Monomialization.isAlgebraic_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: an element of Omega algebraic over F is algebraic over E, for a map F -> E compatible with the maps to Omega.'
+    - name: Singularity.Monomialization.isAlgebraic_of_algebraMap_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: an element of Omega algebraic over F is algebraic over each intermediate field that contains the image of F.'
+    - name: Singularity.Monomialization.mem_span_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: if every element of a subfield S is algebraic over E, then E(S) is the span of S over E.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: an element of a trivially valued subfield of the big field has absolute value at most 1.'
+    - name: Singularity.Monomialization.mem_of_mem_span_subfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: the span of a subfield S over a subfield G lies in each subfield that contains G and S.'
+    - name: Singularity.Monomialization.absVal_le_absVal_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: for d_beta in E and beta of absolute value at most 1 with residues independent over a field containing the residues of E, |d_b| <= |sum d_beta beta|.'
+    - name: Singularity.Monomialization.linearIndepOn_residue_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: for a trivially valued subfield S containing F, elements of S independent over F have residues independent over the residue field of F.'
+    - name: Singularity.Monomialization.absVal_le_absVal_sum_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: for a trivially valued subfield S containing F, t in S independent over F, and d_beta in a field E whose residues lie in the residue field of F, |d_b| <= |sum d_beta beta|.'
+    - name: Singularity.Monomialization.exists_sum_eq_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: for F <= E and 1 in S, an element of the span of S over E is sum d_beta beta with d_beta in E, over a finite t in S with 1 in t, independent over F.'
+    - name: Singularity.Monomialization.exists_absVal_eq_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: a nonzero combination of elements of the trivially valued S with coefficients in E has the absolute value of an element of E.'
+    - name: Singularity.Monomialization.exists_absVal_sub_lt_one_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: a combination y of elements of S with coefficients in E and |y| = 1 has a combination c with coefficients in a field G with the residues of E and |y - c| < 1.'
+    - name: Singularity.Monomialization.mem_of_mem_span_of_trivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the special case of Theorem 13.4.3 of the handbook used in Corollary 13.4.4, the adjunction of trivially valued constants: for F <= H <= E, an element of E in the span of the trivially valued S over H lies in H.'
     - name: Singularity.Monomialization.IsDefectlessIn
       kind: definition
       status: proved
