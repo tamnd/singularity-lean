@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 /-!
 # Cones, fans and toric resolution
 
-This file sets up the combinatorics of toric geometry (Definitions 6.4.1, 6.4.2, 6.4.3 and 6.5.1) and states the combinatorial theorems of toric resolution: the star subdivision is a fan that subdivides (Theorem 6.4.5(1)), it is projective (Theorem 6.5.3(1)), projective subdivisions compose (Theorem 6.5.3(2)), every fan has a regular projective subdivision by star subdivisions (Theorem 6.5.3(3)), and Perron-Zariski bases exist (Theorem 6.5.5).
+This file sets up the combinatorics of toric geometry (Definitions 6.4.1, 6.4.2, 6.4.3 and 6.5.1) and states the combinatorial theorems of toric resolution: the star subdivision is a fan that subdivides (Theorem 6.4.5(1)), it is projective (Theorem 6.5.3(1)), projective subdivisions compose (Theorem 6.5.3(2)), every fan has a regular projective subdivision by star subdivisions (Theorem 6.5.3(3)), and Perron-Zariski bases exist (Theorem 6.5.5). It also states Theorem 6.5.7 of Knudsen, Mumford and Waterman, which the book cites without proof: a multiple of every lattice polytope has a unimodular triangulation.
 
 ## Main definitions
 
@@ -26,6 +26,8 @@ This file sets up the combinatorics of toric geometry (Definitions 6.4.1, 6.4.2,
 * `Toric.IsRegularFan F`, `Toric.IsProjectiveOver F' F`: Definition 6.5.1.
 * `Toric.IsStarSequence F n Fs v`: a sequence of star subdivisions as in Theorem 6.5.3(3).
 * `StarSubdivisionIsFan`, `StarSubdivisionProjective`, `ProjectiveOverTrans`, `RegularSubdivisionExists`, `PerronZariskiBases`: the theorems above, as propositions.
+* `Toric.latticePolytope A`, `Toric.IsUnimodularSimplex V`, `Toric.IsUnimodularTriangulation Δ T`: lattice polytopes, unimodular lattice simplices and unimodular triangulations, before Theorem 6.5.7.
+* `UnimodularTriangulationOfMultiple`: Theorem 6.5.7, as a proposition, a cited result.
 * `PolyhedralSupportingFace`: a cone spanned by finitely many integer vectors has a rational supporting face through each boundary point, in the direction leaving the cone.
 
 ## The choices
@@ -36,10 +38,12 @@ A face is defined by a real linear form `m ∈ σ^∨`. By (C2) the form can be 
 
 A support function of Definition 6.5.1(2) is a function on all of `ℝ^r` whose values off the support play no role. The linear forms `m` have rational coefficients.
 
+A lattice simplex is given by its finite set of vertices `V`, and its points are the convex hull of `V`. It is unimodular when `V = {w_0, …, w_s}` with `w_1 - w_0, …, w_s - w_0` part of a basis of `ℤ^r`; these differences are then distinct and nonzero, so the `w_i` are distinct. Two simplices of a triangulation meet in a common face exactly when their intersection is the convex hull of their common vertices, and this is the form used. The polytope `dΔ` is the image of `Δ` under multiplication by `d`.
+
 Theorem 6.5.5 is stated with the additive form `ℓ = -log λ`, so that `λ(a) < 1` reads `0 < ℓ(a)`. The basis `b` is indexed by `Fin m`, and the vectors `b_j` with `j ≥ r'` form a basis of the kernel `N_0` of `ℓ`. The coordinates `b.repr a j` for `j < r'` are the integers `c_j` of part (3), and the remaining part of `a` lies in `N_0` by part (1).
 -/
 
-open scoped Matrix NNReal
+open scoped Matrix NNReal Pointwise
 
 namespace Singularity
 
@@ -149,6 +153,20 @@ def IsStarSequence (F : Set (PointedCone ℝ (Fin r → ℝ))) (n : ℕ)
     (∃ σ ∈ Fs i, ¬ Toric.IsRegular σ ∧ toReal (v i) ∈ intrinsicInterior ℝ (σ : Set (Fin r → ℝ))) ∧
     Fs (i + 1) = starSubdivision (Fs i) (v i)
 
+/-- The lattice polytope `conv(A)` in `ℝ^r` of a finite set `A` of integer vectors. -/
+def latticePolytope (A : Finset (Fin r → ℤ)) : Set (Fin r → ℝ) :=
+  convexHull ℝ (toReal '' (A : Set (Fin r → ℤ)))
+
+/-- The finite set `V` of integer vectors is the vertex set of a unimodular lattice simplex: `V = {w_0, …, w_s}` and `w_1 - w_0, …, w_s - w_0` is part of a basis of `ℤ^r`. -/
+def IsUnimodularSimplex (V : Finset (Fin r → ℤ)) : Prop :=
+  ∃ (s : ℕ) (w : Fin (s + 1) → Fin r → ℤ) (b : Module.Basis (Fin r) ℤ (Fin r → ℤ))
+    (j : Fin s ↪ Fin r), (V : Set (Fin r → ℤ)) = Set.range w ∧ ∀ i, b (j i) = w i.succ - w 0
+
+/-- `T` is a unimodular triangulation of `Δ ⊆ ℝ^r`: a finite set of unimodular lattice simplices, given by their vertex sets, whose union is `Δ`, any two of which meet in their common face, the convex hull of their common vertices. -/
+def IsUnimodularTriangulation (Δ : Set (Fin r → ℝ)) (T : Finset (Finset (Fin r → ℤ))) : Prop :=
+  (∀ V ∈ T, IsUnimodularSimplex V) ∧ (⋃ V ∈ T, latticePolytope V) = Δ ∧
+    ∀ V ∈ T, ∀ V' ∈ T, latticePolytope V ∩ latticePolytope V' = latticePolytope (V ∩ V')
+
 end Toric
 
 open Toric
@@ -192,5 +210,10 @@ def PerronZariskiBases : Prop :=
       (∀ a, ℓ a = 0 ↔ ∀ j : Fin m, j.val < r' → b.repr a j = 0) ∧
       (∀ j : Fin m, j.val < r' → 0 < ℓ (b j)) ∧
       ∀ a ∈ S, ∀ j : Fin m, j.val < r' → 1 ≤ b.repr a j
+
+/-- **Theorem 6.5.7** of Volume 10 (Knudsen, Mumford and Waterman; [KKMS, Chapter III], [HPPS21]). For every lattice polytope `Δ = conv(A)` in `ℝ^r` there is an integer `d ≥ 1` such that `dΔ` has a unimodular triangulation. The book cites it without proof and does not use it in the resolution method; it is the combinatorial input of semistable reduction in characteristic zero. This is a cited result, and the package does not prove it. -/
+def UnimodularTriangulationOfMultiple : Prop :=
+  ∀ (r : ℕ) (A : Finset (Fin r → ℤ)), ∃ d : ℕ, 1 ≤ d ∧
+    ∃ T : Finset (Finset (Fin r → ℤ)), IsUnimodularTriangulation ((d : ℝ) • latticePolytope A) T
 
 end Singularity
