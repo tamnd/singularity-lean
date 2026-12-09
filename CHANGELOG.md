@@ -4,6 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.115 - 2026-12-10
+
+This release proves Proposition 7.6.5 in full, completes Examples 9.3.9 and 16.6.5 (apart from the open step 13 for p >= 3), proves the cited reduction to rank one over a field, and adds the chart algebras and the local ring of a normalized chart for Proposition 9.1.2(c).
+
+### Added
+
+- Proposition 9.1.2(c): the chart algebras of the log blowup, P_j is toric and B_j is finite over the blowup chart (#2734); step 4, the local ring of a normalized chart (#2740); the chart R[e^c : c in N] is the base change of F_p[N] to R (#2744).
+- Example 16.6.5: the exchange direction of step 7 is u (#2735), and steps 1 to 5 and 10 to 12 with no hypotheses (#2738).
+- Remark 2.5.3: the closed set C in the link of z^2 + x^3 + y^3 = 0 is not open (#2736).
+- The reduction to rank 1 over a field holds for every field, so the hypothesis hNS is removed (#2737).
+- Example 7.6.7(1): the blowup of the crossing at the origin is toric and its skeleton is the segment (#2739).
+- Example 9.3.9: the second step glued into one surface (#2741).
+- Proposition 7.6.5: blowing up a stratum keeps the retraction and the skeleton (#2742), and the divisorial point of the exceptional divisor, completing the proposition (#2743).
+- Appendix A.6.3, the statement on fields: separable iff geometrically regular (#2745).
+
+### Changed
+
+- Speed: the cone coercions in ToricStarBlowup and ToricSupportNormalFan are written explicitly (#2732).
+
 ## 0.11.114 - 2026-12-10
 
 This release removes the cited Nagata hypothesis for regular schemes, proves Theorem 13.5.2(a), removes chi as a hypothesis of Example 16.6.5, proves normality of log regular local rings in characteristic p, and completes Examples 9.3.4 and 9.3.9.
