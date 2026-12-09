@@ -244,6 +244,7 @@ import Singularity.Algebra.RegularSmooth
 import Singularity.Algebra.CotangentHeight
 import Singularity.Algebra.GenericRegular
 import Singularity.Algebra.GenericRegularPerfect
+import Singularity.Algebra.FlatAscent
 import Singularity.Algebra.FlatDescent
 import Singularity.Algebra.RegularLocusField
 import Singularity.Algebra.Normalization
