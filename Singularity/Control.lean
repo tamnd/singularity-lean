@@ -44,6 +44,7 @@ import Singularity.Control.LogRefinement
 import Singularity.Control.PrimeBranches
 import Singularity.Control.ThreeLines
 import Singularity.Control.ThreeLinesValid
+import Singularity.Control.QuadricCone
 import Singularity.Control.CrossingLines
 import Singularity.Control.CrossingVisible
 import Singularity.Control.CrossingInterior
