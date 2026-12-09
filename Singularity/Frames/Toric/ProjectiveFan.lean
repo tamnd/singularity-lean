@@ -170,11 +170,12 @@ end Toric
 
 open Toric
 
-/-- Theorem 6.5.3(1): for a fan `F` and a primitive vector `v ∈ |F|`, the star subdivision `F^*(v)` is projective over `F`. The support function is `starHeight F v`. -/
-theorem starSubdivisionProjective : StarSubdivisionProjective := by
-  intro r F v hF hv _hvF
+/-- Theorem 6.5.3(1), with the support function: for a fan `F` and a primitive vector `v`, the height `starHeight F v` is a support function of the star subdivision `F^*(v)` over `F`. It vanishes on the cones of `F` that do not contain `v` (`Singularity.Toric.starHeight_eq_zero`). -/
+theorem Toric.isSupportFunction_starHeight {r : ℕ} {F : Set (PointedCone ℝ (Fin r → ℝ))}
+    {v : Fin r → ℤ} (hF : IsFan F) (hv : IsPrimitive v) :
+    IsSupportFunction (starSubdivision F v) F (starHeight F (toReal v)) := by
   have hx0 := toReal_ne_zero hv
-  refine ⟨starHeight F (toReal v), fun u _ => starHeight_nonneg F _ u, ?_⟩
+  refine ⟨fun u _ => starHeight_nonneg F _ u, ?_⟩
   intro σ hσ σ' hσ' hle
   have hfaceF : ∀ τ ∈ F, τ ≤ σ → IsFace τ σ := fun τ hτ h => by
     have := (hF.2.2.2 τ hτ σ hσ).2
@@ -204,5 +205,9 @@ theorem starSubdivisionProjective : StarSubdivisionProjective := by
       rw [starHeight_eq_zero hF hσ hx hu]
       exact ⟨mem_dual.mp hfd u hu, ⟨fun h => (hf u).mpr ⟨hu, h⟩, fun h => ((hf u).mp h).2⟩⟩
     · exact absurd (hle (Submodule.mem_sup_right (mem_hull_singleton_self _))) hx
+
+/-- Theorem 6.5.3(1): for a fan `F` and a primitive vector `v ∈ |F|`, the star subdivision `F^*(v)` is projective over `F`. The support function is `starHeight F v` (`Singularity.Toric.isSupportFunction_starHeight`). -/
+theorem starSubdivisionProjective : StarSubdivisionProjective := fun _ _ _ hF hv _ =>
+  ⟨_, Toric.isSupportFunction_starHeight hF hv⟩
 
 end Singularity
