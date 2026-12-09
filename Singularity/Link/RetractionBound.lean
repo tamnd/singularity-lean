@@ -16,6 +16,8 @@ The proof follows the book. Let `z_i`, `i ∈ T_x`, be local equations at `x`, a
 
 * `Singularity.LinkPoint.componentWeight_pos`: the coordinates `α_Z(w)` along the components through the centre are positive.
 * `Singularity.BethPoint.IsMonomialAt.isMonomialAt_of_specializes`: a monomial point at `x`, with weights supported on the local equations at `x`, is the monomial point at the generic point of the stratum through `x`.
+* `Singularity.LinkPoint.seminorm_eq_of_le`: a seminorm `v ≥ |·|_w` with `|π|_v = e^{-1}` agrees with `w` on local equations at the centre.
+* `Singularity.LinkPoint.IsRetraction.exists_specializes_le_of_le`: such a seminorm `v` has `v ≤ |·|_{r(w)}`.
 * `Singularity.LinkPoint.IsRetraction.exists_specializes_le`: Theorem 7.5.3(3), `|f|_w ≤ |f|_{r(w)}`.
 * `Singularity.LinkPoint.IsRetraction.idealNorm_le`: Theorem 7.5.3(3), `|J|_w ≤ |J|_{r(w)}`.
 -/
@@ -103,11 +105,34 @@ theorem _root_.Singularity.BethPoint.IsMonomialAt.isMonomialAt_of_specializes {k
   exact ⟨h1, fun a => (h1' a).trans (monomialNorm_eq_of_associated (fun i => hβ (j i)) hexp0
     hexpz (fun i => (hassoc i).symm) a)⟩
 
-/-- Theorem 7.5.3(3): if `u = r(w)` is the retraction of a point `w` of the link of an snc pair over a field `k`, then the centre of `u` is a generization of the centre `x` of `w`, and `|f|_w ≤ |f|_u` for every `f ∈ 𝒪_{X,x}`. -/
-theorem IsRetraction.exists_specializes_le {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
-    (hπ : IsSncPair π) {w u : LinkPoint X π} (hwu : w.IsRetraction u) :
+/-- At the centre `x` of a point `w` of the link of an snc pair, let `v ≤ 1` be a multiplicative seminorm on `𝒪_{X,x}` with `|·|_w ≤ v` and `|π_x|_v = e^{-1}`. Then `v` and `w` agree on local equations `z_i` at `x`: `∏ |z_i|_v^{m_i} = e^{-1} = ∏ |z_i|_w^{m_i}`, with `0 < |z_i|_w ≤ |z_i|_v` and every `m_i ≥ 1`. -/
+theorem seminorm_eq_of_le (hπ : IsSncPair π) (w : LinkPoint X π) {T : Finset (Set X)}
+    {z : T → X.presheaf.stalk w.centre} (hz : IsLocalEquations π w.centre T z)
+    (v : MulRingSeminorm (X.presheaf.stalk w.centre)) (hv1 : ∀ a, v a ≤ 1)
+    (hwv : ∀ a, w.seminorm a ≤ v a)
+    (hvπ : seminormIdeal v (stalkIdeal π w.centre) = Real.exp (-1)) (i : T) :
+    v (z i) = w.seminorm (z i) := by
+  classical
+  refine le_antisymm (not_lt.mp fun hlt => ?_) (hwv _)
+  have hv : Real.exp (-1) = ∏ j, v (z j) ^ boundaryMultiplicity π w.centre j.1 := by
+    rw [← hvπ, hz.stalkIdeal_eq_span_prod_pow hπ, seminormIdeal_span_singleton hv1, map_prod]
+    exact Finset.prod_congr rfl fun j _ => map_pow v (z j) _
+  have hlt' : ∏ j, w.seminorm (z j) ^ boundaryMultiplicity π w.centre j.1 <
+      ∏ j, v (z j) ^ boundaryMultiplicity π w.centre j.1 :=
+    Finset.prod_lt_prod₀ (fun j _ => pow_pos (seminorm_pos hπ w hz j) _)
+      (fun j _ => pow_le_pow_left₀ (apply_nonneg _ _) (hwv _) _)
+      ⟨i, Finset.mem_univ i, pow_lt_pow_left₀ hlt (apply_nonneg _ _)
+        (Nat.one_le_iff_ne_zero.mp (hz.one_le_boundaryMultiplicity hπ i))⟩
+  exact hlt'.ne (by rw [← hv, exp_neg_one_eq_prod hπ w hz])
+
+/-- Theorem 7.5.3(3), in the form used for blowups: let `u = r(w)` be the retraction of a point `w` of the link of an snc pair over a field `k`, with centre `x`, and let `v ≤ 1` be a multiplicative seminorm on `𝒪_{X,x}` with `|·|_w ≤ v` and `|π_x|_v = e^{-1}`. Then the centre of `u` is a generization of `x`, and `v(f) ≤ |f|_u` for every `f ∈ 𝒪_{X,x}`. By `Singularity.LinkPoint.seminorm_eq_of_le`, `v` has the values `e^{-α_i(w)}` on local equations at `x`, and the proof for `w` itself applies to `v`. -/
+theorem IsRetraction.exists_specializes_le_of_le {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+    (hπ : IsSncPair π) {w u : LinkPoint X π} (hwu : w.IsRetraction u)
+    (v : MulRingSeminorm (X.presheaf.stalk w.centre)) (hv1 : ∀ a, v a ≤ 1)
+    (hwv : ∀ a, w.seminorm a ≤ v a)
+    (hvπ : seminormIdeal v (stalkIdeal π w.centre) = Real.exp (-1)) :
     ∃ h : u.centre ⤳ w.centre, ∀ a,
-      w.seminorm a ≤ u.seminorm ((X.presheaf.stalkSpecializes h).hom a) := by
+      v a ≤ u.seminorm ((X.presheaf.stalkSpecializes h).hom a) := by
   classical
   obtain ⟨η, hη, hηx, hcomp, T, z, hz, hu⟩ := hwu
   obtain ⟨T', zx, hzx⟩ := hπ.exists_isLocalEquations w.centre
@@ -151,19 +176,18 @@ theorem IsRetraction.exists_specializes_le {k : Type u} [Field k] (f : X ⟶ Spe
       (f.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom))
   have hexps := exists_hasPowerSeriesExpansion (k := k) hrange hcard
   -- Proposition 7.2.5: `|·|_w ≤ |·|_β` on `𝒪_{X,x}`
-  have hle : ∀ a, w.seminorm a ≤ monomialNorm (fun b : s => (b : X.presheaf.stalk w.centre)) β a := by
-    refine apply_le_monomialNorm w.seminorm (fun a b => seminorm_add_le_max _ w.le_one a b)
-      w.le_one (fun b => ?_)
+  have hle : ∀ a, v a ≤ monomialNorm (fun b : s => (b : X.presheaf.stalk w.centre)) β a := by
+    refine apply_le_monomialNorm v (fun a b => seminorm_add_le_max _ hv1 a b) hv1 (fun b => ?_)
     by_cases hb : ∃ i, σ' i = b
     · obtain ⟨i, rfl⟩ := hb
       obtain ⟨c, hc⟩ := hassoc i
       rw [hβσ]
-      change w.seminorm (σ i) ≤ _
-      rw [← hc, map_mul, MulRingSeminorm.apply_eq_one_of_isUnit _ w.le_one c.isUnit, mul_one,
-        componentWeight, idealNorm_componentIdeal w.toBethPoint hzx i, neg_neg,
+      change v (σ i) ≤ _
+      rw [← hc, map_mul, MulRingSeminorm.apply_eq_one_of_isUnit _ hv1 c.isUnit, mul_one,
+        seminorm_eq_of_le hπ w hzx v hv1 hwv hvπ i, componentWeight, idealNorm_componentIdeal w.toBethPoint hzx i, neg_neg,
         Real.exp_log (seminorm_pos hπ w hzx i)]
     · rw [hβ0 b hb, neg_zero, Real.exp_zero]
-      exact w.le_one _
+      exact hv1 _
   -- the monomial point `u_0` with the weights `β` is `u`
   obtain ⟨u0, hu0⟩ : ∃ u0 : BethPoint X,
       u0.IsMonomialAt w.centre (fun b : s => (b : X.presheaf.stalk w.centre)) β :=
@@ -181,6 +205,14 @@ theorem IsRetraction.exists_specializes_le {k : Type u} [Field k] (f : X ⟶ Spe
   obtain ⟨h2, h2'⟩ := hu0
   rw [← hueq]
   exact ⟨h2, fun a => (hle a).trans (h2' a).ge⟩
+
+/-- Theorem 7.5.3(3): if `u = r(w)` is the retraction of a point `w` of the link of an snc pair over a field `k`, then the centre of `u` is a generization of the centre `x` of `w`, and `|f|_w ≤ |f|_u` for every `f ∈ 𝒪_{X,x}`. -/
+theorem IsRetraction.exists_specializes_le {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
+    (hπ : IsSncPair π) {w u : LinkPoint X π} (hwu : w.IsRetraction u) :
+    ∃ h : u.centre ⤳ w.centre, ∀ a,
+      w.seminorm a ≤ u.seminorm ((X.presheaf.stalkSpecializes h).hom a) :=
+  hwu.exists_specializes_le_of_le f hπ w.seminorm w.le_one (fun _ => le_rfl)
+    (by rw [← w.idealNorm_boundary, BethPoint.idealNorm, BethPoint.norm])
 
 /-- Theorem 7.5.3(3): if `u = r(w)` for an snc pair over a field, then `|J|_w ≤ |J|_u` for every ideal sheaf `J`. -/
 theorem IsRetraction.idealNorm_le {k : Type u} [Field k] (f : X ⟶ Spec (.of k))
