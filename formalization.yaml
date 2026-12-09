@@ -6338,10 +6338,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Corollary 8.1.6 of Volume 10 (map node SG0V100806) in the form of the book: OB_n(k) gives, for every variety X over k of dimension at most n, that Sing X is closed and nowhere dense, and an ideal sheaf J with V(J) = Sing X whose blowup is a strong resolution and a resolution of X. The openness of the regular locus is proved (regularLocus_isOpen_of_field), so there is no named hypothesis.'
-    - name: Singularity.OneBlowupMonomialInDim.exists_isStrongResolution
+    - name: Singularity.OneBlowupMonomialInDim.oneBlowupInDim
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.1.6: OB_n(k) and open regular loci give a strong resolution of every variety over k of dimension at most n, with the vanishing ideal of the singular locus as boundary.'
+      note: 'Milestone M2, issue #1432. The monomial form of OB_n(k) in Theorem 8.5.1 gives OB_n(k) of Definition 8.1.3, with J = B and the monomial condition forgotten.'
     - name: Singularity.oneBlowup_of_statements
       kind: theorem
       status: proved
@@ -6349,11 +6349,11 @@ status:
     - name: Singularity.exists_isStrongResolution_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.5.2, second part: under the same hypotheses and open regular loci, every variety of dimension at most n over an F-finite field of characteristic p has a strong resolution.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2 (map node SG0V10080P), second part, in the form of the book: under the same hypotheses, for every variety X of dimension at most n over an F-finite field of characteristic p, Sing X is closed and nowhere dense and there is an ideal sheaf J with V(J) = Sing X whose blowup is a strong resolution and a resolution of X, by Corollary 8.1.6 (OneBlowupInDim.exists_resolution). The openness of regular loci is proved, so it is no longer a hypothesis.'
     - name: Singularity.linkPatchingInDim_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the inputs of Theorem 12.3.1 and open regular loci give LinkPatchingInDim.'
+      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 give LinkPatchingInDim.'
     - name: Singularity.BethPoint.norm_le_one
       kind: theorem
       status: proved
