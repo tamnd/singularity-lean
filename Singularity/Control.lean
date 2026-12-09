@@ -52,6 +52,7 @@ import Singularity.Control.TaylorLocus
 import Singularity.Control.TaylorSheaf
 import Singularity.Control.TaylorCoeff
 import Singularity.Control.ToricMonoidNormal
+import Singularity.Control.ToricRetract
 import Singularity.Control.TaylorMonomialBasic
 import Singularity.Control.TaylorMonomial
 import Singularity.Control.Transfer
@@ -116,6 +117,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay`, `isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt`: Proposition 9.1.2(b), a log regular local ring of characteristic `p` is a normal domain and Cohen-Macaulay; the Cohen-Macaulay part is the cited input `KatoLogRegularNormal`.
 * `LogChart.flat_monoMap`: Theorem 9.1.4, Step 1, a Noetherian local ring of characteristic `p` with a log chart is flat over `𝔽_p[Q]`.
 * `IsToricMonoid.exists_isToricCone`, `IsToricMonoid.isIntegrallyClosed`: the monoid `Q` of a log chart is the monoid `σ^∨ ∩ ℤ^r` of a cone without lines, so `A[Q]` is integrally closed for an integrally closed domain `A` (Proposition 6.4.4(3)), a step towards the normality in Theorem 6.3.5(1).
+* `exists_comapDomain_retraction`, `IsToricMonoid.exists_addMonoidHom_finsupp`, `exists_finite_inj_algHom_mem_degIdeal`: `K[Q ⊕ ℕ^c]` is a retract of a polynomial ring and is finite over a polynomial ring in parameters from the monomial ideal, the inputs of the theorem of Hochster for `K[Q]`, a step towards the Cohen-Macaulay part of Theorem 6.3.5(1).
 * `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property from a log `p`-basis (`LogChart.IsLogPBasis`, the relative Frobenius `F_*A ⊗_A R → R` is bijective).
 * `taylorCoeffIdeal_eq_span_generators`: Lemma 9.1.5.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), the Taylor coefficient ideal does not depend on the choices.
