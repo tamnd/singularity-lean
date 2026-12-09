@@ -74297,6 +74297,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(a) of the handbook, an isometric k-embedding of a valued field into the big field keeps the rational rank.'
+    - name: Singularity.Monomialization.nonempty_algEquiv_residueField_fieldRange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 13.1.10(a) of the handbook, an isometric k-embedding of a valued field into the big field keeps the residue field up to k-isomorphism.'
     - name: Singularity.Monomialization.residueTrdeg_fieldRange
       kind: theorem
       status: proved
@@ -83749,6 +83753,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 13.5.2(a) of the handbook and Appendix A.4.18, the reduction to rank one of Novacoski and Spivakovsky [NS14, Theorem 1.1]: for a field k and n, if every valuation ring of rank one over k of every function field over k of transcendence degree at most n has local uniformization, then so does every valuation ring over k of every such field. The proof of Proposition 3.43.8 of Volume 9 over the fixed field k, by induction on the transcendence degree and on the number of valuation rings above V.'
+    - name: Singularity.Monomialization.nonempty_algEquiv_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann): a real absolute value with valuation ring V has the residue field of V up to k-isomorphism.'
     - name: Singularity.Monomialization.trdeg_residueField_eq_residueTrdeg
       kind: theorem
       status: proved
@@ -83757,14 +83765,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: the image in Omega of an Abhyankar valuation of rank one under an isometric embedding has corank 0.'
+    - name: Singularity.Monomialization.monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over any field k of characteristic p, for a residue field separably generated over k: for an Abhyankar valuation ring V of rank one of a function field K/k, the conclusion of Statement M for (K, V), with no hypothesis, from Theorem 13.4.5 and Theorem 13.1.11.'
     - name: Singularity.Monomialization.monomializationRatRank_of_isAbhyankarValuation
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: for an Abhyankar valuation ring V of rank one of a function field K/k, the conclusion of Statement M for (K, V), with no hypothesis, from Theorem 13.4.5 and Theorem 13.1.11.'
+    - name: Singularity.Monomialization.hasMonomialLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over any field k of characteristic p, for a residue field separably generated over k: an Abhyankar valuation ring of rank one has local uniformization with monomial data.'
     - name: Singularity.Monomialization.hasMonomialLocalUniformization_of_isAbhyankarValuation
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: an Abhyankar valuation ring of rank one has local uniformization with monomial data.'
+    - name: Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over any field k of characteristic p, for a residue field separably generated over k: an Abhyankar valuation ring of rank one has local uniformization.'
     - name: Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation
       kind: theorem
       status: proved

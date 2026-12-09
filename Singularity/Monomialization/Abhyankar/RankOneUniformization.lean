@@ -5,31 +5,34 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Abhyankar.LocalUniformization
 import Singularity.Monomialization.Abhyankar.Main
 import Singularity.Monomialization.Induction.BigFieldInvariants
+import Singularity.Valuation.Abhyankar.ResidueField
 
 /-!
 # Abhyankar valuations of rank one have local uniformization
 
-Remark 13.4.6 of Volume 10 of the handbook: over a perfect field `k` of characteristic `p`, Theorem 13.4.5 recovers the rank one case of the theorem of Knaf and Kuhlmann, Theorem 4.3.3 [KK05, Theorem 1.1]. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`. Then `V` has local uniformization, and even local uniformization with monomial data.
+Remark 13.4.6 of Volume 10 of the handbook: over a field `k` of characteristic `p`, Theorem 13.4.5 recovers the rank one case of the theorem of Knaf and Kuhlmann, Theorem 4.3.3 [KK05, Theorem 1.1]. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k` (automatic over a perfect field). Then `V` has local uniformization, and even local uniformization with monomial data.
 
 ## The proof
 
-This is the book's. Let `|·|_V` be a real absolute value with valuation ring `V`. By Proposition 13.1.10(a), here Proposition 14.1.1(b) (`IsBigFieldConstants.exists_isometric_invariants`), `(K, |·|_V)` embeds isometrically into the big field `Ω = κ((t^ℝ))` as a function field `σ(K)` with the transcendence degree, the rational rank and the residue transcendence degree of `V`. Since `V` is an Abhyankar valuation, `σ(K)` has corank `0`, so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives a regular local ring at the centre of `V` on an affine model containing a given one, in which the elements of a given finite set are units times monomials.
+This is the book's. Let `|·|_V` be a real absolute value with valuation ring `V`. By Proposition 13.1.10(a), here Proposition 14.1.1(b) (`IsBigFieldConstants.exists_isometric_invariants`), `(K, |·|_V)` embeds isometrically into the big field `Ω = κ((t^ℝ))` as a function field `σ(K)` with the transcendence degree, the rational rank and the residue transcendence degree of `V`. Since `V` is an Abhyankar valuation, `σ(K)` has corank `0`, and its residue field is that of `V`, so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero_of_isSeparablyGenerated`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives a regular local ring at the centre of `V` on an affine model containing a given one, in which the elements of a given finite set are units times monomials.
 
 ## Main results
 
+* `nonempty_algEquiv_residueField`: a real absolute value with valuation ring `V` has the residue field of `V`.
 * `trdeg_residueField_eq_residueTrdeg`: a real absolute value with valuation ring `V` has the residue transcendence degree of `V`.
 * `corank_fieldRange_eq_zero`: the image of an Abhyankar valuation of rank one in `Ω` has corank `0`.
 * `monomializationRatRank_of_isAbhyankarValuation`: the conclusion of Statement M for an Abhyankar valuation of rank one, with no hypothesis.
 * `hasMonomialLocalUniformization_of_isAbhyankarValuation`: local uniformization with monomial data.
 * `hasLocalUniformization_of_isAbhyankarValuation`: Remark 13.4.6, the rank one case of Theorem 4.3.3 over a perfect field of characteristic `p`.
+* `hasLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated`: the rank one case of Theorem 4.3.3 over any field of characteristic `p`, for a residue field separably generated over `k`. The other results above have versions with this suffix too.
 
 ## Choices
 
-An Abhyankar valuation is `Singularity.IsAbhyankarValuation` of `Statements/LocalUniformization.lean`, the form used by the statement `localUniformization_abhyankar` of Theorem 4.3.3. The separability of the residue field asked there holds over a perfect field and is not needed here. The characteristic `p` enters through the isometric embedding into `Ω`, which uses Kaplansky's theorem.
+An Abhyankar valuation is `Singularity.IsAbhyankarValuation` of `Statements/LocalUniformization.lean`, the form used by the statement `localUniformization_abhyankar` of Theorem 4.3.3. The separability of the residue field asked there is `Algebra.IsSeparablyGenerated k (ResidueField V)`: the residue field is finitely generated (`IsAbhyankarValuation.fg_residueField`), so it is separable over `k` exactly when it is separably generated. It holds over a perfect field, so the versions without the suffix `_of_isSeparablyGenerated` assume `k` perfect instead. The characteristic `p` enters through the isometric embedding into `Ω`, which uses Kaplansky's theorem.
 
 ## What is not proved
 
-Theorem 4.3.3 over an imperfect field is not proved here. The case of higher rank over a perfect field of characteristic `p` is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP` (`Abhyankar/PerfectUniformization.lean`).
+The case of higher rank over a perfect field of characteristic `p` is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP` (`Abhyankar/PerfectUniformization.lean`).
 -/
 
 open NNReal IsLocalRing TensorProduct
@@ -42,10 +45,10 @@ open Charts
 
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 
-/-- A real absolute value `v` of `K`, trivial on `k`, whose valuation ring is `V` has the residue transcendence degree of `V`: the residue fields of `V` and of `v` are the same field over `k`. -/
-theorem trdeg_residueField_eq_residueTrdeg {V : ValuationSubring K} [Algebra k V]
+/-- A real absolute value `v` of `K`, trivial on `k`, whose valuation ring is `V` has the residue field of `V`: the residue fields of `V` and of `v` are the same field over `k`. -/
+theorem nonempty_algEquiv_residueField {V : ValuationSubring K} [Algebra k V]
     [IsScalarTower k V K] (v : ValuedField.AbsValue k K) (hV : v.ring = V) :
-    Algebra.trdeg k (ResidueField V) = v.residueTrdeg := by
+    Nonempty (ResidueField V ≃ₐ[k] v.ResidueField) := by
   let e : V ≃+* v.ring :=
     { toFun := fun a => ⟨a, by rw [hV]; exact a.2⟩
       invFun := fun b => ⟨b, by rw [← hV]; exact b.2⟩
@@ -60,6 +63,13 @@ theorem trdeg_residueField_eq_residueTrdeg {V : ValuationSubring K} [Algebra k V
       rw [ResidueField.map_residue]
       congr 1
       exact Subtype.ext (IsScalarTower.algebraMap_apply k V K c).symm
+  exact ⟨f⟩
+
+/-- A real absolute value `v` of `K`, trivial on `k`, whose valuation ring is `V` has the residue transcendence degree of `V` (`nonempty_algEquiv_residueField`). -/
+theorem trdeg_residueField_eq_residueTrdeg {V : ValuationSubring K} [Algebra k V]
+    [IsScalarTower k V K] (v : ValuedField.AbsValue k K) (hV : v.ring = V) :
+    Algebra.trdeg k (ResidueField V) = v.residueTrdeg := by
+  obtain ⟨f⟩ := nonempty_algEquiv_residueField v hV
   exact f.trdeg_eq
 
 variable {κ : Type u} [Field κ] [Algebra k κ]
@@ -115,12 +125,13 @@ theorem corank_fieldRange_eq_zero (hK : IsFunctionField k K) {V : ValuationSubri
     Cardinal.toNat_natCast]
   omega
 
-/-- **Remark 13.4.6, with monomial data in the form of Statement M.** Let `k` be a perfect field of characteristic `p`, `K/k` a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`.
+/-- **Remark 13.4.6, with monomial data in the form of Statement M**, over any field `k` of characteristic `p`. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`.
 
-The image of `(K, |·|_V)` in the big field `Ω` of Proposition 14.1.1 has corank `0` (`corank_fieldRange_eq_zero`), so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
-theorem monomializationRatRank_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime] [PerfectField k]
-    [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
-    [IsScalarTower k V K] (hV : Nonempty V.valuation.RankOne)
+The image of `(K, |·|_V)` in the big field `Ω` of Proposition 14.1.1 has corank `0` (`corank_fieldRange_eq_zero`), and its residue field is that of `V` (`nonempty_algEquiv_residueField_fieldRange`), so it has LM by Theorem 13.4.5 (`lm_of_corank_eq_zero_of_isSeparablyGenerated`), and Theorem 13.1.11 (`statementM_of_hasLM`) gives the conclusion. -/
+theorem monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated {p : ℕ}
+    [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
+    [IsScalarTower k V K] [Algebra.IsSeparablyGenerated k (ResidueField V)]
+    (hV : Nonempty V.valuation.RankOne)
     (hA : Singularity.IsAbhyankarValuation k V) (A : Subalgebra k K) (hAm : IsAffineModel A)
     (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
     ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
@@ -159,18 +170,43 @@ theorem monomializationRatRank_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime] 
   obtain ⟨σ, hσ, hinv⟩ := hκ.exists_isometric_invariants p hK ⟨v, hvk⟩
   obtain ⟨hfun, htr, -, hs⟩ := hinv ⟨r, hr, hvr⟩
   have h0 := corank_fieldRange_eq_zero hK hA ⟨v, hvk⟩ hvV σ hσ htr hs
-  exact statementM_of_hasLM V v hvV σ hσ (lm_of_corank_eq_zero hfun h0) A hAm hAV Ψ hΨ
+  -- The residue field of `σ(K)` is that of `V`, so it is separably generated over `k`.
+  have hring : (⟨v, hvk⟩ : ValuedField.AbsValue k K).ring = V := by
+    ext a
+    exact (ValuedField.AbsValue.mem_ring _).trans (hvV a)
+  obtain ⟨e₁⟩ := nonempty_algEquiv_residueField ⟨v, hvk⟩ hring
+  obtain ⟨e₂⟩ := nonempty_algEquiv_residueField_fieldRange ⟨v, hvk⟩ σ hσ
+  have := (e₁.trans e₂).isSeparablyGenerated
+  exact statementM_of_hasLM V v hvV σ hσ (lm_of_corank_eq_zero_of_isSeparablyGenerated hfun h0) A
+    hAm hAV Ψ hΨ
 
-/-- **Remark 13.4.6, with monomial data.** Over a perfect field `k` of characteristic `p`, an Abhyankar valuation ring `V` of rank one of a function field `K/k` that contains `k` has local uniformization with monomial data. The monomials of `monomializationRatRank_of_isAbhyankarValuation` have exponents `≥ 0`, because the elements of `Ψ` lie in `R` (Lemma 13.1.8(e), `exists_eq_unit_mul_prod_pow_of_eq_mul_prod_zpow`). -/
-theorem hasMonomialLocalUniformization_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime]
-    [PerfectField k] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K)
-    [Algebra k V] [IsScalarTower k V K] (hV : Nonempty V.valuation.RankOne)
-    (hA : Singularity.IsAbhyankarValuation k V) : HasMonomialLocalUniformization k V := by
+/-- **Remark 13.4.6, with monomial data in the form of Statement M.** Let `k` be a perfect field of characteristic `p`, `K/k` a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`. For every affine model `A ⊆ V` of `K/k` and every finite `Ψ ⊆ K^×` there is an affine model `B ⊆ V` with `A ⊆ B` whose local ring `R` at the centre of `V` is regular, with a regular system of parameters `s` and a subset `t` of `s` with `rr(V)` members, such that every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in the members of `t`. The residue field of `V` is finitely generated over `k` (`IsAbhyankarValuation.fg_residueField`), so it is separably generated over the perfect field `k`. -/
+theorem monomializationRatRank_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime] [PerfectField k]
+    [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
+    [IsScalarTower k V K] (hV : Nonempty V.valuation.RankOne)
+    (hA : Singularity.IsAbhyankarValuation k V) (A : Subalgebra k K) (hAm : IsAffineModel A)
+    (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
+    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧
+      (∀ b ∈ B, b ∈ V) ∧ (R : Set K) = centerLocalRing V B ∧
+      ∃ (_ : IsRegularLocalRing R) (s t : Finset R), IsRegularSystemOfParameters s ∧
+        t ⊆ s ∧ (t.card : Cardinal) = Module.rank ℚ (ℚ ⊗[ℤ] Additive V.ValueGroupˣ) ∧
+        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ t, (x : K) ^ e x := by
+  have : Algebra.EssFiniteType k (ResidueField V) :=
+    IntermediateField.fg_top_iff.mp (hA.fg_residueField hK)
+  exact monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated (p := p) hK V hV hA
+    A hAm hAV Ψ hΨ
+
+/-- **Remark 13.4.6, with monomial data**, over any field `k` of characteristic `p`: an Abhyankar valuation ring `V` of rank one of a function field `K/k` that contains `k`, with residue field separably generated over `k`, has local uniformization with monomial data. The monomials of `monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated` have exponents `≥ 0`, because the elements of `Ψ` lie in `R` (Lemma 13.1.8(e), `exists_eq_unit_mul_prod_pow_of_eq_mul_prod_zpow`). -/
+theorem hasMonomialLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated {p : ℕ}
+    [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K)
+    [Algebra k V] [IsScalarTower k V K] [Algebra.IsSeparablyGenerated k (ResidueField V)]
+    (hV : Nonempty V.valuation.RankOne) (hA : Singularity.IsAbhyankarValuation k V) :
+    HasMonomialLocalUniformization k V := by
   classical
   intro A hAm hAV Ψ hΨ
   obtain ⟨B, R, hAB, hB, hBV, hR, hreg, s, t, hs, hts, -, hΨs⟩ :=
-    monomializationRatRank_of_isAbhyankarValuation (p := p) hK V hV hA A hAm hAV Ψ
-      fun ψ h => (hΨ ψ h).2
+    monomializationRatRank_of_isAbhyankarValuation_of_isSeparablyGenerated (p := p) hK V hV hA A
+      hAm hAV Ψ fun ψ h => (hΨ ψ h).2
   refine ⟨B, R, hAB, hB, hBV, hR, hreg, s, hs, fun ψ h => ?_⟩
   obtain ⟨w, e, he⟩ := hΨs ψ h
   have he' : ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ (fun x => if x ∈ t then e x else 0) x := by
@@ -184,6 +220,26 @@ theorem hasMonomialLocalUniformization_of_isAbhyankarValuation {p : ℕ} [Fact p
     exact ⟨ψ, hAB (hΨ ψ h).1, 1, one_mem B, one_ne_zero, by rw [inv_one]; exact V.one_mem,
       (div_one ψ).symm⟩
   exact exists_eq_unit_mul_prod_pow_of_eq_mul_prod_zpow hs hψR (hΨ ψ h).2 he'
+
+/-- **Remark 13.4.6, with monomial data.** Over a perfect field `k` of characteristic `p`, an Abhyankar valuation ring `V` of rank one of a function field `K/k` that contains `k` has local uniformization with monomial data. -/
+theorem hasMonomialLocalUniformization_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime]
+    [PerfectField k] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K)
+    [Algebra k V] [IsScalarTower k V K] (hV : Nonempty V.valuation.RankOne)
+    (hA : Singularity.IsAbhyankarValuation k V) : HasMonomialLocalUniformization k V := by
+  have : Algebra.EssFiniteType k (ResidueField V) :=
+    IntermediateField.fg_top_iff.mp (hA.fg_residueField hK)
+  exact hasMonomialLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated (p := p) hK
+    V hV hA
+
+/-- **Theorem 4.3.3 in rank one** (Knaf and Kuhlmann), over any field `k` of characteristic `p`, by Remark 13.4.6. Let `K/k` be a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`, with residue field separably generated over `k`. Then `V` has local uniformization. -/
+theorem hasLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated {p : ℕ}
+    [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
+    [IsScalarTower k V K] [Algebra.IsSeparablyGenerated k (ResidueField V)]
+    (hV : Nonempty V.valuation.RankOne) (hA : Singularity.IsAbhyankarValuation k V) :
+    HasLocalUniformization k V :=
+  (hasMonomialLocalUniformization_of_isAbhyankarValuation_of_isSeparablyGenerated (p := p) hK V hV
+    hA).hasLocalUniformization hK fun c =>
+      IsScalarTower.algebraMap_apply k V K c ▸ (algebraMap k V c).2
 
 /-- **Remark 13.4.6**, the rank one case of the theorem of Knaf and Kuhlmann, Theorem 4.3.3, over a perfect field. Let `k` be a perfect field of characteristic `p`, `K/k` a function field and `V` an Abhyankar valuation ring of `K` of rank one that contains `k`. Then `V` has local uniformization. -/
 theorem hasLocalUniformization_of_isAbhyankarValuation {p : ℕ} [Fact p.Prime] [PerfectField k]
