@@ -30,7 +30,7 @@ As in `OneVariable/RootExampleState.lean`, `k` is any subfield of `κ` and `f` i
 
 ## What is not proved
 
-The regularity of the ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}`, the monomial chart `C` of `l(U)` it carries, its monomial denominators and condition (iv) of Definition 15.2.1 are not formalized.
+The ring `R = k[U, ζ_2]_{(U, ζ_2 - f_m^p)}` and the monomial chart `C` of `l(U)` it carries are in `OneVariable/OutsideRootChart.lean`. The monomial denominators of `C` and condition (iv) of Definition 15.2.1 are not formalized.
 -/
 
 open NNReal HahnSeries Polynomial
