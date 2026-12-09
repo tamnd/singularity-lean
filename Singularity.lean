@@ -300,6 +300,7 @@ import Singularity.Scheme.BlowupPushforward
 import Singularity.Scheme.BlowupCompositePower
 import Singularity.Scheme.BlowupProduct
 import Singularity.Scheme.BlowupRestrict
+import Singularity.Scheme.BlowupFlatBaseChange
 import Singularity.Scheme.BlowupCompositeBlowup
 import Singularity.Scheme.BlowupChartPresentation
 import Singularity.Scheme.BlowupSequenceComposite

@@ -8339,6 +8339,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 4, Theorem 1.1.2(3) with an ideal sheaf on the open set: the restriction of the blowup of X along D to the preimage of an open set U is the blowup of U along D O_U. Used for Proposition 6.2.5(3) of Volume 10 over a normal scheme.'
+    - name: Singularity.IsInvertibleInverseImage.comp_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.1.3 (3) of Volume 10, the key step: an invertible inverse image stays invertible under a flat morphism, since a flat local homomorphism maps a nonzerodivisor to a nonzerodivisor.'
+    - name: Singularity.IsBlowup.pullback_snd
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.1.3 (3) of Volume 10: if u from X1 to X is flat and X1 is locally Noetherian, the base change along u of the blowup of X along D is the blowup of X1 along D O_{X1}.'
     - name: Singularity.IsBlowup.isIntegral_preimage
       kind: theorem
       status: proved
