@@ -666,6 +666,7 @@ import Singularity.Algebra.EtalePair
 import Singularity.Algebra.ArtinRees
 import Singularity.Algebra.ArtinSchreierDiscrete
 import Singularity.Algebra.ArtinSchreierGalois
+import Singularity.Algebra.ArtinSchreierExtension
 import Singularity.Algebra.PurelyInseparableDegreeP
 import Singularity.Algebra.Completion
 import Singularity.Algebra.Hensel
