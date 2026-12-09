@@ -65221,6 +65221,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook: for t_1, ..., t_d algebraically independent over the F-finite field k and K separable algebraic over k(t), pdeg K = d + pdeg k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_adjoin_pSubring_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Theorem 3.2.4(a) of the handbook for an infinite p-basis: if S lies in k K^p together with S2, then K^p(S) lies in (k K^p)(S2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependent.union_of_subset_pSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Used for Volume 10, Theorem 3.2.4(a) of the handbook for an infinite p-basis: a finite p-independent set inside k K^p, together with a finite set that is p-independent over k, is p-independent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasisSet_union_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook for a p-basis of any cardinality: for t algebraically independent over k and K separable algebraic over k(t), every p-basis B of k has image disjoint from t, and the union is a p-basis of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_card_add_of_algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.2.4(a) of the handbook for any field k of characteristic p: for t_1, ..., t_d algebraically independent over k and K separable algebraic over k(t), pdeg K = d + pdeg k in the extended naturals. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pDegree_eq_card_add_of_isTranscendenceBasis
       kind: theorem
       status: proved
