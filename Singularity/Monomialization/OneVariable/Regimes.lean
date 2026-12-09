@@ -13,7 +13,7 @@ Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schrei
 
 * The ramified regime, Example 16.5.5: `δ` is attained at `0`, `δ ∉ |l^×|`, so `B_l(U)` is the open disc `D^-(U, δ)`; all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(x^{p-1}, 1)` is a Krasner pair of level `1` in case W-out.
 * The independent regime, Proposition 16.1.3: `δ` is not attained, so `B_E(U)` is the closed disc `D(U, δ)`; the root `gϑ` of `ψ` lies in `D^-(U, δ)` and the other `p - 1` roots on the sphere `|z - U| = δ`, `pot(E, U, ψ) = p`, Krasner approximation finds a Krasner pair, and every Krasner pair has level `0`, so the state is in case T.
-* The dependent regime, Example 16.6.5: `δ` is not attained, so `B_l(U)` is the closed disc `D(U, δ)`; all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, `(u^{p-1}, 1)` is a Krasner pair of level `1`, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, and the pair is in case W-in.
+* The dependent regime, Example 16.6.5: `δ` is not attained, so `B_l(U)` is the closed disc `D(U, δ)`; all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, `(u^{p-1}, 1)` is a Krasner pair of level `1`, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, the pair is in case W-in, and `l(U) / l` is immediate.
 
 ## Main results
 
@@ -24,11 +24,11 @@ Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schrei
 
 ## Choices
 
-Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, uses facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
+Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, and the immediacy of `l(U) / l` use facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
 
 ## What is not proved
 
-In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. In the remarks after the figure, that `l(U) / l` is immediate in the dependent row (Example 16.6.5, step 4). Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
+In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
 -/
 
 open NNReal HahnSeries Polynomial
@@ -182,7 +182,7 @@ variable [Fact p.Prime] [CharP k p] [PerfectRing k p] [CharP κ p] [IsAlgClosed 
   {u s χ U : HahnSeries ℝ κ}
 
 open scoped Classical in
-/-- **Example 16.1.4 of Volume 10, the dependent regime** (third row of Figure 16.1.1, Example 16.6.5). For `u = t`, `l = E_0`, `s` as in Example 16.1.5, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(u^{p-1}, 1)` is a Krasner pair of level `1`. Given facts 2 and 3 of Example 16.1.2, every value `|U - c|` with `c ∈ l` lies in `|l^×|` and the pair is in case W-in. -/
+/-- **Example 16.1.4 of Volume 10, the dependent regime** (third row of Figure 16.1.1, Example 16.6.5). For `u = t`, `l = E_0`, `s` as in Example 16.1.5, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: the distance `δ = |u|` is not attained and `B_l(U)` is the closed disc `D(U, δ)`, all `p` roots of `ψ` lie in `D^-(U, δ)`, `pot(l, U, ψ) = p`, and `(u^{p-1}, 1)` is a Krasner pair of level `1`. Given facts 2 and 3 of Example 16.1.2, every value `|U - c|` with `c ∈ l` lies in `|l^×|`, the pair is in case W-in, and `l(U) / l` is immediate, as the remark after the figure says. -/
 theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
     (hH : KuhlmannBaseHenselization k κ p) (hu : u = single 1 1) (hs : s ^ p = u⁻¹ + u * s)
     (hso : s.order = -(p : ℝ)⁻¹) (hsH : s ∈ kuhlmannH k κ p)
@@ -198,7 +198,9 @@ theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
       pot (kuhlmannBase k κ p) U (defectExamplePoly k κ p) = p ∧
       IsKrasnerPair p (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 ∧
       (∀ c ∈ kuhlmannBase k κ p, absVal (U - c) ∈ valueSet (kuhlmannBase k κ p)) ∧
-      IsCaseWIn (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 := by
+      IsCaseWIn (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 ∧
+      IsImmediate (kuhlmannBase k κ p) (absVal.valuationSubring.comap
+        (IntermediateField.adjoin (kuhlmannBase k κ p) {U}).val.toRingHom) := by
   have hχ0 : 0 < χ.order := lt_of_lt_of_le one_pos hχ
   have hδ := distance_defectExample hu hsc hsd hU hχ0
   have hlt := absVal_lt_absVal_sub_defectExample hu hsc hU hχ0
@@ -212,7 +214,7 @@ theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
       (le_adjoinOne _ _)
   refine ⟨hδ, hna, disc_eq_of_not_attained hna, fun z hz => ?_, pot_defectExample hu hs hsc hU hχ0,
     isKrasnerPair_defectExample hu hs hso hsH hsc hsd hU hχ hχH hχt,
-    fun c hc => ?_, hW⟩
+    fun c hc => ?_, hW, isImmediate_defectExample hI hH hu hsH hU hχH⟩
   · rw [roots_defectExample hu hs rfl] at hz
     obtain ⟨n, -, rfl⟩ := Multiset.mem_map.1 hz
     rw [hδ]
