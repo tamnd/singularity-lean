@@ -67225,10 +67225,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: an element of the completion with zero image in every k[M] / S_n is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_degProj_eq_zero_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a nonzero element of the completion of k[M] at S_1 has a lowest degree d, with zero image in k[M] / S_d and nonzero image in k[M] / S_(d+1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isDomain_adicCompletion
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k[M] is a domain, M is finitely generated and deg vanishes only at 0, the completion of k[M] at S_1 is a domain, by parts of lowest degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_eq_mul_of_forall_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: in a Noetherian integrally closed domain, gamma rho^n in beta^n R for all n with beta, gamma nonzero implies rho in beta R, since rho / beta is almost integral, hence integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isInteger_smul_pow_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: an element of the fraction field of a domain that is integral is almost integral: c x^n lies in the ring for all n, for some c nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsDegHomog.mem_degIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: a homogeneous element of degree d of k[M] lies in S_d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsDegHomog.sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: the difference of homogeneous elements of degree d is homogeneous of degree d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_degIdeal_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: if beta is a nonzero homogeneous element of degree e of the domain k[M] and beta h lies in S_D, then h lies in S_(D - e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.degProj_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: the image of an element of k[M] in the completion maps to its class in k[M] / S_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsInitialForm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: alpha is an initial form of degree d of an element y of the completion of k[M] at S_1: a nonzero homogeneous element of degree d with y congruent to alpha modulo S_(d+1).'
+    - name: Singularity.Algebra.IsInitialForm.sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: a lift to k[M] / S_N, N > d, of an element with initial form alpha of degree d is congruent to alpha modulo S_(d+1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isInitialForm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: the initial form of 1 is 1, of degree 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsInitialForm.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: initial forms are multiplicative when k[M] is a domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsInitialForm.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: the initial form of y^n is the n-th power of the initial form of y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsInitialForm.eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: initial forms are unique. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isInitialForm_of_degProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: an element of the completion of lowest degree d has an initial form of degree d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_isInitialForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: a nonzero element of the completion has an initial form. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_sub_mul_degProj_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: one correction step: if b has initial form beta of degree e, r has lowest degree at least d and c r^n lies in b^n times the completion for all n, then r - b h has lowest degree at least d + 1 for some h in S_(d - e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isIntegrallyClosed_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: if k[M] is a Noetherian integrally closed domain, M is finitely generated and deg vanishes only at 0, then the completion of k[M] at S_1 is integrally closed (Kato, Theorem 4.1), by initial forms and successive corrections. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isDomain_addMonoidAlgebra_of_injective
       kind: theorem
       status: proved
