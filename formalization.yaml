@@ -71357,6 +71357,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for L/K finite Galois, the index of the ramification group in the inertia group is at most the ramification index of the restriction of w to K^V over K.'
+    - name: Singularity.Monomialization.index_le_natCard_of_forall_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: a subgroup H has index at most the size of a finite set X if some map f from the group to X has f a = f b exactly when a^-1 b lies in H.'
+    - name: Singularity.Monomialization.residueImage_le_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the image of the residue field of K in the residue field of w lies in the image of the residue field of an intermediate field F.'
+    - name: Singularity.Monomialization.residueIntermediateField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the image of the residue field of an intermediate field F in the residue field of w, as an intermediate field over the image of the residue field of K.'
+    - name: Singularity.Monomialization.mem_residueIntermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: membership in the image of the residue field of F, as an intermediate field.'
+    - name: Singularity.Monomialization.finrank_residueIntermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the degree of the image of the residue field of F over that of K is the inertia degree of the restriction of w to F over K.'
+    - name: Singularity.Monomialization.finiteDimensional_residueIntermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: for L/K finite, the image of the residue field of F is finite over that of K.'
+    - name: Singularity.Monomialization.smul_eq_of_mem_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: an element of the decomposition group fixes the image of the residue field of K.'
+    - name: Singularity.Monomialization.smul_eq_of_mem_inertiaGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: an element of the inertia group acts trivially on the residue field of w.'
+    - name: Singularity.Monomialization.mem_inertiaGroup_of_forall_smul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: for L/K finite Galois, an element of the decomposition group that fixes the residue field of K^V lies in the inertia group, since the residue field of w is purely inseparable over it.'
+    - name: Singularity.Monomialization.forall_smul_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: two elements sigma, tau of the decomposition group act in the same way on the residue field of K^V if and only if sigma^-1 tau lies in the inertia group.'
+    - name: Singularity.Monomialization.residueEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the embedding of the residue field of F into the residue field of w over the residue field of K given by an element of the decomposition group.'
+    - name: Singularity.Monomialization.residueEmbedding_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the embedding given by sigma is the action of sigma.'
+    - name: Singularity.Monomialization.relIndex_inertiaGroup_le_finSepDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: for L/K finite Galois, the index of G^T in G^Z is at most the separable degree of the residue field of K^V over that of K.'
+    - name: Singularity.Monomialization.index_inertiaGroup_le_finSepDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: over a henselian field and for L/K finite Galois, the index of G^T in G is at most the separable degree of the residue field of K^V over that of K.'
+    - name: Singularity.Monomialization.finSepDegree_le_inertiaDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: the separable degree of the residue field of F over that of K is at most the inertia degree of the restriction of w to F over K.'
+    - name: Singularity.Monomialization.isSeparable_of_finSepDegree_eq_inertiaDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the inertia group: if the separable degree of the residue field of F over that of K is the inertia degree, then the residue field of F is separable over that of K.'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
