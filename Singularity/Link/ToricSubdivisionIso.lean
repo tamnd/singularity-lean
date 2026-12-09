@@ -14,6 +14,8 @@ Let `Σ` and `Σ'` be fans such that each cone of `Σ'` lies in a cone of `Σ`, 
 
 * `Singularity.Toric.mem_range_comap_faceHom_inf`: for `τ ⊆ ρ` and a face `θ = ρ ∩ m^⊥` of `ρ` cut out by a lattice point, the preimage of `U_θ ⊆ U_ρ` under `U_τ → U_ρ` is `U_{τ ∩ θ} ⊆ U_τ`.
 * `Singularity.Fan.bot_mem`: the zero cone lies in every fan that has a cone.
+* `Singularity.Fan.inf_mem_of_le`: for `τ ∈ Σ'` inside `ρ ∈ Σ` and `σ ∈ Σ`, `τ ∩ σ ∈ Σ'`.
+* `Singularity.Fan.exists_mem_range_ι_of_subdivisionMorphism`: a point of `X_{Σ'}` over `U_σ` lies in a chart `U_κ`, `κ ∈ Σ'`, `κ ⊆ σ`.
 * `Singularity.Fan.ι_subdivisionMorphism_self`: on the chart `U_σ` of `X_{Σ'}`, `σ ∈ Σ ∩ Σ'`, `f` is the chart `U_σ` of `X_Σ`.
 * `Singularity.Fan.preimage_opensRange_ι`: `f^{-1}(U_σ) = U_σ` for `σ ∈ Σ ∩ Σ'`.
 * `Singularity.Fan.isIso_morphismRestrict`: `f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`.
@@ -109,7 +111,50 @@ theorem bot_mem (F : Fan r) {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈
     by_contra h0
     exact (dotProduct_pos_of_mem_interior hm₀ hu.1 h0).ne' hu.2
 
+/-- Let `τ ∈ Σ'` lie in a cone `ρ ∈ Σ`. Then `τ ∩ σ ∈ Σ'` for every `σ ∈ Σ`: since `ρ ∩ σ = ρ ∩ m^⊥` is a face of `ρ` with `m ∈ ρ^∨ ⊆ τ^∨`, `τ ∩ σ = τ ∩ m^⊥` is a face of `τ`. -/
+theorem inf_mem_of_le {F F' : Fan r} {τ ρ σ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones)
+    (hρ : ρ ∈ F.cones) (hσ : σ ∈ F.cones) (hτρ : τ ≤ ρ) : τ ⊓ σ ∈ F'.cones := by
+  obtain ⟨m, hm, hmf⟩ := (F.isFan.2.2.2 ρ hρ σ hσ).1
+  refine F'.isFan.2.2.1 τ hτ _ ⟨m, fun u hu => hm u (hτρ hu), fun u => ⟨fun hu => ?_, fun hu => ?_⟩⟩
+  · obtain ⟨hu₁, hu₂⟩ := Submodule.mem_inf.1 hu
+    exact ⟨hu₁, ((hmf u).1 (Submodule.mem_inf.2 ⟨hτρ hu₁, hu₂⟩)).2⟩
+  · exact Submodule.mem_inf.2 ⟨hu.1, (Submodule.mem_inf.1 ((hmf u).2 ⟨hτρ hu.1, hu.2⟩)).2⟩
+
 variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+
+/-- A point of `X_{Σ'}` whose image under the toric morphism `f : X_{Σ'} → X_Σ` lies in the chart `U_σ`, `σ ∈ Σ`, lies in a chart `U_κ` of `X_{Σ'}` with `κ ⊆ σ`. -/
+theorem exists_mem_range_ι_of_subdivisionMorphism {σ : PointedCone ℝ (Fin r → ℝ)}
+    (hσ : σ ∈ F.cones) (x : F'.toricVariety k)
+    (hx : subdivisionMorphism k h x ∈ Set.range (F.ι k ⟨σ, hσ⟩)) :
+    ∃ κ : F'.cones, (κ : PointedCone ℝ (Fin r → ℝ)) ≤ σ ∧ x ∈ Set.range (F'.ι k κ) := by
+  obtain ⟨τ, y₀, hy₀⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F'.diagram k) x
+  obtain ⟨y, rfl⟩ : ∃ y : toricScheme k (τ : PointedCone ℝ (Fin r → ℝ)), F'.ι k τ y = x :=
+    ⟨y₀, hy₀⟩
+  obtain ⟨ρ, hρ, hτρ⟩ := h τ τ.2
+  have hx' : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
+      (F.ι k ⟨σ, hσ⟩).opensRange := by
+    rw [← Scheme.Hom.comp_apply, ← ι_subdivisionMorphism k h τ hρ hτρ, Scheme.Hom.comp_apply]
+    exact Scheme.Hom.mem_opensRange.2 hx
+  let θ : F.cones := ⟨ρ ⊓ σ, F.inf_mem hρ hσ⟩
+  have hmem : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
+      (F.ι k ⟨ρ, hρ⟩).opensRange ⊓ (F.ι k ⟨σ, hσ⟩).opensRange :=
+    ⟨Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩, hx'⟩
+  rw [F.opensRange_ι_inf k (ρ := θ) rfl] at hmem
+  obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.1 hmem
+  have hθρ : θ ≤ ⟨ρ, hρ⟩ := show ρ ⊓ σ ≤ ρ from inf_le_left
+  rw [← F.faceHom_comp_ι k hθρ, Scheme.Hom.comp_apply] at hz
+  have hz' := (F.ι k ⟨ρ, hρ⟩).isOpenEmbedding.injective hz
+  obtain ⟨w, hw⟩ := mem_range_comap_faceHom_inf (k := k) (F'.isRationalPolyhedral τ)
+    (F.isRationalPolyhedral ⟨ρ, hρ⟩) hτρ (F.isLatticeFace hθρ) y ⟨z, hz'⟩
+  have he : (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) = (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ := by
+    rw [← inf_assoc, inf_eq_left.2 hτρ]
+  let κ : F'.cones := ⟨(τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ),
+    he ▸ inf_mem_of_le τ.2 hρ hσ hτρ⟩
+  have hκτ : κ ≤ τ := show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ τ from inf_le_left
+  obtain ⟨w', hw'⟩ : ∃ w' : toricScheme k (κ : PointedCone ℝ (Fin r → ℝ)),
+      Spec.map (CommRingCat.ofHom (faceHom k hκτ).toRingHom) w' = y := ⟨w, hw⟩
+  refine ⟨κ, inf_le_right.trans inf_le_right, w', ?_⟩
+  rw [← hw', ← Scheme.Hom.comp_apply, F'.faceHom_comp_ι k hκτ]
 
 /-- On the chart `U_σ` of `X_{Σ'}`, for a cone `σ ∈ Σ ∩ Σ'`, the toric morphism `X_{Σ'} → X_Σ` is the chart `U_σ` of `X_Σ`. -/
 theorem ι_subdivisionMorphism_self {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones)
@@ -125,36 +170,9 @@ theorem preimage_opensRange_ι {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ 
     (hσ' : σ ∈ F'.cones) :
     subdivisionMorphism k h ⁻¹ᵁ (F.ι k ⟨σ, hσ⟩).opensRange = (F'.ι k ⟨σ, hσ'⟩).opensRange := by
   refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
-  · obtain ⟨τ, y₀, hy₀⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F'.diagram k) x
-    obtain ⟨y, rfl⟩ : ∃ y : toricScheme k (τ : PointedCone ℝ (Fin r → ℝ)), F'.ι k τ y = x :=
-      ⟨y₀, hy₀⟩
-    obtain ⟨ρ, hρ, hτρ⟩ := h τ τ.2
-    have hx' : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
-        (F.ι k ⟨σ, hσ⟩).opensRange := by
-      rw [← Scheme.Hom.comp_apply, ← ι_subdivisionMorphism k h τ hρ hτρ, Scheme.Hom.comp_apply]
-      exact hx
-    let θ : F.cones := ⟨ρ ⊓ σ, F.inf_mem hρ hσ⟩
-    have hmem : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
-        (F.ι k ⟨ρ, hρ⟩).opensRange ⊓ (F.ι k ⟨σ, hσ⟩).opensRange :=
-      ⟨Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩, hx'⟩
-    rw [F.opensRange_ι_inf k (ρ := θ) rfl] at hmem
-    obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.1 hmem
-    have hθρ : θ ≤ ⟨ρ, hρ⟩ := show ρ ⊓ σ ≤ ρ from inf_le_left
-    rw [← F.faceHom_comp_ι k hθρ, Scheme.Hom.comp_apply] at hz
-    have hz' := (F.ι k ⟨ρ, hρ⟩).isOpenEmbedding.injective hz
-    obtain ⟨w, hw⟩ := mem_range_comap_faceHom_inf (k := k) (F'.isRationalPolyhedral τ)
-      (F.isRationalPolyhedral ⟨ρ, hρ⟩) hτρ (F.isLatticeFace hθρ) y ⟨z, hz'⟩
-    have he : (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) =
-        (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ := by
-      rw [← inf_assoc, inf_eq_left.2 hτρ]
-    let κ : F'.cones := ⟨(τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ), he ▸ F'.inf_mem τ.2 hσ'⟩
-    have hκτ : κ ≤ τ := show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ τ from inf_le_left
-    have hκσ : κ ≤ ⟨σ, hσ'⟩ :=
-      show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ σ from inf_le_right.trans inf_le_right
-    obtain ⟨w', hw'⟩ : ∃ w' : toricScheme k (κ : PointedCone ℝ (Fin r → ℝ)),
-        Spec.map (CommRingCat.ofHom (faceHom k hκτ).toRingHom) w' = y := ⟨w, hw⟩
-    refine F'.opensRange_ι_mono k hκσ (Scheme.Hom.mem_opensRange.2 ⟨w', ?_⟩)
-    rw [← hw', ← Scheme.Hom.comp_apply, F'.faceHom_comp_ι k hκτ]
+  · obtain ⟨κ, hκσ, y, rfl⟩ :=
+      exists_mem_range_ι_of_subdivisionMorphism k h hσ x (Scheme.Hom.mem_opensRange.1 hx)
+    exact F'.opensRange_ι_mono k (σ := ⟨σ, hσ'⟩) hκσ (Scheme.Hom.mem_opensRange.2 ⟨y, rfl⟩)
   · obtain ⟨y, rfl⟩ := Scheme.Hom.mem_opensRange.1 hx
     show subdivisionMorphism k h (F'.ι k ⟨σ, hσ'⟩ y) ∈ (F.ι k ⟨σ, hσ⟩).opensRange
     rw [← Scheme.Hom.comp_apply, ι_subdivisionMorphism_self k h hσ hσ']
