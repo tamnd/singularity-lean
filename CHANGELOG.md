@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.72 - 2026-12-09
+
+This release proves Theorem 6.2.8(1) over any integral locally Noetherian scheme, Proposition 6.2.10(2), Proposition 3.4.2(e), and steps 1 to 3 of Example 16.5.5.
+
+### Added
+- Proposition 6.2.10(2): v(J''_d) = d v(J) + v(J') at any valuation that dominates a point (`IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul`, `NormalizedBlowupCompositeExists.lean`; `exists_map_stalkIdeal_eq_pow_mul`, `Scheme/ValuationPullback.lean`) (#2309).
+- Proposition 3.4.2(e): the completion of an F-finite Noetherian ring is F-finite (`IsFFinite.adicCompletion`, `IsFFinite.adicCompletion_maximalIdeal`, `IsFFinite.mvPowerSeries`, `Algebra/FFiniteCompletion.lean`), with `map_finite_of_finite`, `frobenius_mvPowerSeries_finite` and `IsFFinite.of_surjective` (#2310).
+- A normalized blowup is an isomorphism over a nonempty open set off the support, with no normality hypothesis (`IsNormalizedBlowup.exists_isIso_restrict`, `Scheme/NormalizedBlowupIso.lean`) (#2311).
+- Example 16.5.5, steps 1 to 3: the Artin-Schreier root τ with τ^p - τ = x^{-1}, the state (l, U), pot(l, U, ψ) = p, and the minimal power approximation in case W-out (`artinSchreierRoot`, `pow_sub_artinSchreierRoot`, `OneVariable/OutsideArtinSchreierState.lean`). Step 4 and parts of steps 2, 3, 7, 9 and 10 are not in Lean (#2312).
+
+### Changed
+- Theorem 6.2.8(1): `IsNormalizedBlowup.isIntegralOverIdeal_pow_iff` no longer assumes that the local rings of X are integrally closed, so it holds over any integral locally Noetherian X (#2311).
+- `exists_map_stalkIdeal_eq_pullbackIdealAt`, the valuative criterion step, is a lemma of its own, and `map_stalkIdeal_eq_of_pullbackIdealAt_eq` uses it (#2309).
+- The Frobenius section of `PowerSeriesBaseChange.lean` and `charP_mvPowerSeries` hold over any commutative ring (#2310).
+
 ## 0.11.71 - 2026-12-09
 
 This release completes Lemma 23.1.2, proves Proposition 6.2.9(1), states the last clause of Proposition 6.1.7 with the book's hypothesis, and proves the algebraic steps of Corollary 6.5.4.
