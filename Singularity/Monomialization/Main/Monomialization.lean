@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Valuation.LocalSubring
+import Singularity.Charts.IsometricEmbedding
 import Singularity.Monomialization.Chart.StatementM
 import Singularity.Monomialization.Main.OneVariableStep
 import Singularity.Statements.Monomialization
@@ -35,7 +36,7 @@ The book reads Theorem 13.1.11 for the abstract valued field `(K, |·|)`. Local 
 
 ## What is not proved
 
-The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the input of Corollary 17.4.2 (`lm_of_statements`), which is Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`), then Proposition 14.1.1(b) (`HasIsometricEmbeddings`). Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
+The results that the main line does not prove yet are named inputs, collected in `MonomializationInputs`: the input of Corollary 17.4.2 (`lm_of_statements`), which is Theorem 13.4.3 (`GeneralizedStability`), which the book cites from [Kuh10, Theorem 1.1] and which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`), then the two results that Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings` of `Charts/IsometricEmbedding.lean`) uses, Kaplansky's uniqueness theorem [Kap42, Theorem 5] (`KaplanskyUniqueness`) and Krull's bound on immediate extensions [Kru32] (`KrullBound`), which the book cites in Appendix A.4. Theorem 17.3.2 (`resolvingChartsExist_of_statements`), which Corollary 17.4.2 also uses, has no named input, and Theorem 13.3.7 (`henselizationInvariance`), which gives Proposition 14.3.5(b) (`oneVariableProperty_of_states`), is proved.
 -/
 
 open NNReal
@@ -46,15 +47,16 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorem 13.4.3, which gives Corollary 17.4.2, then Proposition 14.1.1(b). -/
+/-- The results that the proof of Theorem 17.5.1 for one `n` uses and the main line does not prove yet, over a perfect field `k` of characteristic `p`: Theorem 13.4.3, which gives Corollary 17.4.2, then Kaplansky's uniqueness theorem and Krull's bound, which give Proposition 14.1.1(b). -/
 structure MonomializationInputs (p n : ℕ) (k : Type u) [Field k] [PerfectField k] [CharP k p] :
     Prop where
   /-- Theorem 13.4.3 in every big field, Appendix A.4.17 [Kuh10, Theorem 1.1], which gives Theorem 13.4.5 (`lm_of_corank_eq_zero`) and so Corollary 14.4.2 (`lm_of_oneVariable_terminal`). -/
   generalizedStability :
     ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → GeneralizedStability k κ
-  /-- Proposition 14.1.1(b), isometric embeddings into every big field. -/
-  hasIsometricEmbeddings :
-    ∀ (κ : Type u) [Field κ] [Algebra k κ], IsBigFieldConstants k κ → HasIsometricEmbeddings k κ
+  /-- Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], used by Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings`). -/
+  kaplanskyUniqueness : KaplanskyUniqueness.{u}
+  /-- Krull's bound on immediate extensions, Appendix A.4.14 [Kru32], used by Proposition 14.1.1(b) (`IsBigFieldConstants.hasIsometricEmbeddings`). -/
+  krullBound : KrullBound.{u}
 
 /-- A field `κ` as in Proposition 14.1.1 exists: the algebraic closure of the field of rational functions `k(x_1, x_2, ...)` in countably many variables is algebraically closed and of infinite transcendence degree over `k`. -/
 theorem exists_isBigFieldConstants (k : Type u) [Field k] :
@@ -125,7 +127,7 @@ theorem rankOneMonomializationOver_of_lmInDim {k : Type u} [Field k] {κ : Type 
     (hLM : ∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) : RankOneMonomializationOver k n :=
   (rankOneMonomializationRatRankOver_of_lmInDim hE hLM).rankOneMonomializationOver
 
-/-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs `h`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b)) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
+/-- The big field of the proof of Theorem 17.5.1, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs `h`. Then there is a field `κ ⊇ k` such that every function field over `k` with a real absolute value trivial on `k` embeds isometrically into `Ω = κ((t^ℝ))` (Proposition 14.1.1(b), `IsBigFieldConstants.hasIsometricEmbeddings`) and `LM_m(Ω)` holds for `1 ≤ m ≤ n` (Corollary 17.4.2, `lm_of_statements`). -/
 theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
@@ -135,7 +137,8 @@ theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field
   obtain ⟨κ, _, _, hκ⟩ := exists_isBigFieldConstants k
   have := hκ.1
   have : ExpChar k p := ExpChar.prime Fact.out
-  exact ⟨κ, inferInstance, inferInstance, h.hasIsometricEmbeddings κ hκ,
+  exact ⟨κ, inferInstance, inferInstance,
+    hκ.hasIsometricEmbeddings h.kaplanskyUniqueness h.krullBound p,
     lm_of_statements (Fact.out : p.Prime).two_le
       (h.generalizedStability κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
