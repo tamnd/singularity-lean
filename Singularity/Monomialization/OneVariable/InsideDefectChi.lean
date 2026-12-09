@@ -14,7 +14,7 @@ Example 16.6.5 of Volume 10 of the handbook asks for `χ ∈ u^2 𝔽_p[[u]] ⊆
 
 * By countability there are power series `φ_1, φ_2` over `𝔽_p` such that `u = t`, `f_1 = t^2 φ_1(t)` and `f_2 = t^2 φ_2(t)` are algebraically independent over `𝔽_p` (`exists_algebraicIndependent_ofPowerSeries`), and by Remark 14.1.7 they stay algebraically independent over `k` in `κ((t^ℝ))` (`algebraicIndependent_coeffRingHom`).
 * `E_0` has transcendence degree `2` over `k`, so the algebraic closure of `E_0` in `Ω` does too, and it cannot contain all three of `u, f_1, f_2`. As `u ∈ E_0`, one of `f_1, f_2` is transcendental over `E_0` (`exists_chi_defectExample`). Its exponents are natural numbers at least `2`, so it lies in `H` and has `ν ≥ 2`.
-* `chiDefect k κ p` is such a series, chosen once (`chiDefect_mem_kuhlmannH`, `two_le_order_chiDefect`, `transcendental_chiDefect`). With it the results of Example 16.6.5 hold with no hypothesis on `χ`, for instance the new state of step 8 (`isState_exchange_kuhlmannS_chiDefect`) and the new potential `0` for `p = 2` of step 13 (`fst_measure_kuhlmannS_chiDefect`).
+* `chiDefect k κ p` is such a series, chosen once (`chiDefect_mem_kuhlmannH`, `two_le_order_chiDefect`, `transcendental_chiDefect`). With it and the series `s` of Example 16.1.5 the results of Example 16.6.5 hold with no hypotheses: steps 1 to 5 (`defectExample_kuhlmannS_chiDefect`), the new state of step 8 (`isState_exchange_kuhlmannS_chiDefect`), steps 10 to 12 (`exists_root_absVal_sub_kuhlmannS_chiDefect`, `pot_adjoin_kuhlmannS_chiDefect_le_one`, `exists_exchangePoint_kuhlmannS_chiDefect`) and the new potential `0` for `p = 2` of step 13 (`fst_measure_kuhlmannS_chiDefect`).
 
 ## Main definitions
 
@@ -24,7 +24,10 @@ Example 16.6.5 of Volume 10 of the handbook asks for `χ ∈ u^2 𝔽_p[[u]] ⊆
 
 * `exists_chi_defectExample`: such a `χ` exists.
 * `chiDefect_mem_kuhlmannH`, `two_le_order_chiDefect` and `transcendental_chiDefect`: the properties of `chiDefect`.
-* `isState_exchange_kuhlmannS_chiDefect` and `fst_measure_kuhlmannS_chiDefect`: steps 8 and 13 for the series `s` of Example 16.1.5 and `χ = chiDefect`.
+* `defectExample_kuhlmannS_chiDefect`: steps 1 to 5 for the series `s` of Example 16.1.5 and `χ = chiDefect`.
+* `isState_exchange_kuhlmannS_chiDefect`: step 8 in the same setting.
+* `exists_root_absVal_sub_kuhlmannS_chiDefect`, `pot_adjoin_kuhlmannS_chiDefect_le_one` and `exists_exchangePoint_kuhlmannS_chiDefect`: steps 10 to 12 in the same setting.
+* `fst_measure_kuhlmannS_chiDefect`: step 13 for `p = 2` in the same setting.
 -/
 
 open HahnSeries Polynomial
@@ -184,5 +187,67 @@ theorem fst_measure_kuhlmannS_chiDefect [CharP κ p] (hp2 : p = 2)
     (ofLex (measure F (single 1 1) (defectExchangePoly (⟨_, hUF⟩ : F) p))).1 = 0 :=
   fst_measure_defectExchangePoly_eq_zero hp2 rfl kuhlmannS_pow order_kuhlmannS rfl
     two_le_order_chiDefect hUF
+
+/-- **Example 16.6.5 of Volume 10, steps 1 to 5, with no hypotheses.** For `Ω` algebraically closed of characteristic `p`, `u = t`, `l = E_0`, the series `s` of Example 16.1.5, `χ = chiDefect`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`: `(l, U)` is a state with `δ = dist(U, l) = |u|` (step 1), `pot(l, U, ψ) = p` and `μ(l, U, ψ) = (2p, p^2)` (step 3), `(u^{p-1}, 1)` is a Krasner pair in case W-in and `l(U)/l` is immediate (step 4), and `dist(U^p, l) = |u|^{p+1}` (step 5). -/
+theorem defectExample_kuhlmannS_chiDefect [CharP κ p] :
+    IsState (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) ∧
+      distance (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) =
+        absVal (single (1 : ℝ) (1 : κ)) ∧
+      pot (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p))
+        (defectExamplePoly k κ p) = p ∧
+      measure (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p))
+        (defectExamplePoly k κ p) = toLex (2 * p, p ^ 2) ∧
+      IsKrasnerPair p (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p))
+        (single (1 : ℝ) (1 : κ) ^ (p - 1)) 1 ∧
+      IsCaseWIn (kuhlmannBase k κ p) (single 1 1 * (kuhlmannS κ p + chiDefect k κ p))
+        (single (1 : ℝ) (1 : κ) ^ (p - 1)) 1 ∧
+      IsImmediate (kuhlmannBase k κ p) (absVal.valuationSubring.comap
+        (IntermediateField.adjoin (kuhlmannBase k κ p)
+          {single 1 1 * (kuhlmannS κ p + chiDefect k κ p)}).val.toRingHom) ∧
+      distance (kuhlmannBase k κ p) ((single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) ^ p) =
+        absVal (single (1 : ℝ) (1 : κ)) ^ (p + 1) := by
+  have hχ2 := two_le_order_chiDefect (k := k) (κ := κ) (p := p)
+  have hχ : 1 ≤ (chiDefect k κ p).order := by linarith
+  obtain ⟨hd, -, -, -, hpot, hK, -, hW, hI⟩ :=
+    dependentRegime_kuhlmannS (k := k) rfl hχ chiDefect_mem_kuhlmannH transcendental_chiDefect
+  exact ⟨isState_defectExample rfl kuhlmannS_pow order_kuhlmannS kuhlmannS_mem_kuhlmannH rfl
+      (by linarith) chiDefect_mem_kuhlmannH transcendental_chiDefect, hd, hpot,
+    measure_defectExample_kuhlmannS rfl (by linarith), hK, hW, hI,
+    distance_pow_defectExample rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub (k := k))
+      (distance_kuhlmannS (k := k)) rfl hχ⟩
+
+/-- **Example 16.6.5 of Volume 10, step 10, with no hypotheses.** For `Ω` algebraically closed of characteristic `p`, `u = t`, the series `s` of Example 16.1.5, `χ = chiDefect` and `U = u(s + χ)`, exactly one zero `τ_0` of `ψ' = Φ_u` has `|u - τ_0| < |u|`, and `ν(u - τ_0) = 3 + ν(χ)`. -/
+theorem exists_root_absVal_sub_kuhlmannS_chiDefect [CharP κ p] :
+    ∃ τ₀ ∈ (defectExchangePoly (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) p).roots,
+      absVal (single 1 1 - τ₀) =
+        absVal (single (1 : ℝ) (1 : κ)) ^ 3 * absVal (chiDefect k κ p) ∧
+      ∀ τ ∈ (defectExchangePoly (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) p).roots,
+        τ ≠ τ₀ → absVal (single (1 : ℝ) (1 : κ)) ≤ absVal (single 1 1 - τ) :=
+  exists_root_absVal_sub_defectExample rfl kuhlmannS_pow order_kuhlmannS rfl
+    two_le_order_chiDefect
+
+/-- **Example 16.6.5 of Volume 10, step 11, with no hypotheses.** For `Ω` algebraically closed of characteristic `p`, the series `s` of Example 16.1.5, `χ = chiDefect`, `U = u(s + χ)` and `l' = k(w, U)`, `pot(l', u, ψ') ≤ 1`. -/
+theorem pot_adjoin_kuhlmannS_chiDefect_le_one [CharP κ p] :
+    pot (IntermediateField.adjoin k {mapCoeff (algebraMap k κ) (kuhlmannW k p),
+        single 1 1 * (kuhlmannS κ p + chiDefect k κ p)}) (single 1 1)
+      (defectExchangePoly (⟨single 1 1 * (kuhlmannS κ p + chiDefect k κ p),
+        IntermediateField.subset_adjoin k _ (Set.mem_insert_of_mem _ rfl)⟩ :
+          IntermediateField.adjoin k {mapCoeff (algebraMap k κ) (kuhlmannW k p),
+            single 1 1 * (kuhlmannS κ p + chiDefect k κ p)}) p) ≤ 1 :=
+  pot_adjoin_defectExchangePoly_le_one rfl kuhlmannS_pow order_kuhlmannS rfl
+    two_le_order_chiDefect
+
+/-- **Example 16.6.5 of Volume 10, step 12, with no hypotheses.** For `Ω` algebraically closed of characteristic `p`, the series `s` of Example 16.1.5, `χ = chiDefect` and `U = u(s + χ)`, exactly one root `w_0` of `Y^{p-1} = U^p` has `ν(u - w_0) > 1`, namely `ν(u - w_0) = 3 - 1/p`, and the zero `τ_0` of step 10 is the zero of `ψ'` near `w_0`. -/
+theorem exists_exchangePoint_kuhlmannS_chiDefect [CharP κ p] :
+    ∃ w₀, w₀ ^ (p - 1) = (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) ^ p ∧
+      absVal (single 1 1 - w₀) = absVal (single (3 - (p : ℝ)⁻¹) (1 : κ)) ∧
+      (∀ Y₀, Y₀ ^ (p - 1) = (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) ^ p →
+        Y₀ ≠ w₀ → absVal (single 1 1 - Y₀) = absVal (single (1 : ℝ) (1 : κ))) ∧
+      ∃ τ₀ ∈ (defectExchangePoly (single 1 1 * (kuhlmannS κ p + chiDefect k κ p)) p).roots,
+        absVal (single 1 1 - τ₀) =
+          absVal (single (1 : ℝ) (1 : κ)) ^ 3 * absVal (chiDefect k κ p) ∧
+        absVal (τ₀ - w₀) = absVal (single (3 - (p : ℝ)⁻¹) (1 : κ)) :=
+  exists_exchangePoint_defectExample rfl kuhlmannS_pow order_kuhlmannS rfl
+    two_le_order_chiDefect
 
 end Singularity.Monomialization
