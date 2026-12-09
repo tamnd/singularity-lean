@@ -17,7 +17,9 @@ This file proves the affine case of map node SG0000000F: a smooth algebra over a
 * `Singularity.Algebra.regularLocus_eq_univ_of_isRegularRing`: the regular locus of a regular ring is everything.
 * `Singularity.Algebra.isRegularRing_of_submersivePresentation`: a `k`-algebra with a submersive presentation is a regular ring.
 * `Singularity.Algebra.isRegularRing_of_isStandardSmooth`: a standard smooth algebra over a field is a regular ring.
+* `Singularity.Algebra.isRegularLocalRing_of_isSmoothAt`: the local ring of a `k`-algebra of finite type at a prime where it is smooth over `k` is regular.
 * `Singularity.Algebra.isRegularRing_of_smooth`: a smooth algebra over a field is a regular ring.
+* `Singularity.Algebra.isRegularLocalRing_of_formallySmooth`: a local ring that is essentially of finite type and formally smooth over a field is regular.
 * `Singularity.Algebra.regularLocus_eq_univ_of_smooth`: the regular locus of a smooth algebra over a field is everything.
 
 ## References
@@ -78,24 +80,19 @@ theorem isRegularRing_of_isStandardSmooth [Algebra.IsStandardSmooth k S] : IsReg
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := Algebra.IsStandardSmooth.out (R := k) (S := S)
   exact isRegularRing_of_submersivePresentation P
 
-/-- A smooth algebra over a field is a regular ring. This is the affine case of map node SG0000000F. For a prime `p` of `S`, there is `f ∉ p` such that `S_f` is standard smooth. Then `S_f` is a regular ring, and `S_p` is a localization of `S_f` at a prime. -/
-theorem isRegularRing_of_smooth [Algebra.Smooth k S] : IsRegularRing S := by
-  have := Algebra.FiniteType.isNoetherianRing k S
-  rw [isRegularRing_iff]
-  intro p hp
-  have hsm : (⟨p, hp⟩ : PrimeSpectrum S) ∈ Algebra.smoothLocus k S := by
-    rw [Algebra.smoothLocus_eq_univ]
-    trivial
-  have : Algebra.IsSmoothAt k p := hsm
+/-- Let `S` be a `k`-algebra of finite type and let `p` be a prime of `S` at which `S` is smooth over `k`, that is, `S_p` is formally smooth over `k`. Then `S_p` is a regular local ring. There is `f ∉ p` such that `S_f` is standard smooth. Then `S_f` is a regular ring, and `S_p` is a localization of `S_f` at a prime. -/
+theorem isRegularLocalRing_of_isSmoothAt [Algebra.FiniteType k S] (p : Ideal S) [p.IsPrime]
+    [Algebra.IsSmoothAt k p] : IsRegularLocalRing (Localization.AtPrime p) := by
+  have : Algebra.FinitePresentation k S := Algebra.FinitePresentation.of_finiteType.1 ‹_›
   obtain ⟨f, hf, hstd⟩ := Algebra.IsSmoothAt.exists_notMem_isStandardSmooth k p
   have hreg := isRegularRing_of_isStandardSmooth (k := k) (S := Localization.Away f)
-  obtain ⟨Q, hQ⟩ : (⟨p, hp⟩ : PrimeSpectrum S) ∈
+  obtain ⟨Q, hQ⟩ : (⟨p, ‹_›⟩ : PrimeSpectrum S) ∈
       Set.range (PrimeSpectrum.comap (algebraMap S (Localization.Away f))) := by
     rw [PrimeSpectrum.localization_away_comap_range (Localization.Away f) f]
     exact hf
   have hQp : Q.asIdeal.comap (algebraMap S (Localization.Away f)) = p :=
     congrArg PrimeSpectrum.asIdeal hQ
-  clear hQ hsm this
+  clear hQ
   subst hQp
   have := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
     (Submonoid.powers f) (Localization.AtPrime Q.asIdeal) Q.asIdeal
@@ -104,6 +101,39 @@ theorem isRegularRing_of_smooth [Algebra.Smooth k S] : IsRegularRing S := by
     (IsLocalization.algEquiv (Q.asIdeal.comap (algebraMap S (Localization.Away f))).primeCompl
       (Localization.AtPrime (Q.asIdeal.comap (algebraMap S (Localization.Away f))))
       (Localization.AtPrime Q.asIdeal)).toRingEquiv.symm
+
+/-- A smooth algebra over a field is a regular ring. This is the affine case of map node SG0000000F. Each prime of `S` is in the smooth locus, so `isRegularLocalRing_of_isSmoothAt` applies. -/
+theorem isRegularRing_of_smooth [Algebra.Smooth k S] : IsRegularRing S := by
+  have := Algebra.FiniteType.isNoetherianRing k S
+  rw [isRegularRing_iff]
+  intro p hp
+  have hsm : (⟨p, hp⟩ : PrimeSpectrum S) ∈ Algebra.smoothLocus k S := by
+    rw [Algebra.smoothLocus_eq_univ]
+    trivial
+  have : Algebra.IsSmoothAt k p := hsm
+  exact isRegularLocalRing_of_isSmoothAt (k := k) p
+
+/-- **A formally smooth local ring is regular.** Let `R` be a local ring that is essentially of finite type and formally smooth over a field `k`. Then `R` is a regular local ring. The ring `R` is the localization of a `k`-algebra `S` of finite type at the prime `p` under the maximal ideal of `R`, so `S` is smooth over `k` at `p`, and `isRegularLocalRing_of_isSmoothAt` applies. -/
+theorem isRegularLocalRing_of_formallySmooth {R : Type*} [CommRing R] [Algebra k R] [IsLocalRing R]
+    [Algebra.EssFiniteType k R] [Algebra.FormallySmooth k R] : IsRegularLocalRing R := by
+  set S₀ := Algebra.EssFiniteType.subalgebra k R
+  set p : Ideal S₀ := (IsLocalRing.maximalIdeal R).comap (algebraMap S₀ R)
+  have hM : Algebra.EssFiniteType.submonoid k R = p.primeCompl := by
+    ext x
+    simp only [Algebra.EssFiniteType.submonoid, Submonoid.mem_comap, IsUnit.mem_submonoid_iff,
+      Ideal.primeCompl, p, Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_compl_iff,
+      SetLike.mem_coe, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
+    exact Iff.rfl
+  have : IsLocalization.AtPrime R p := by
+    have h := Algebra.EssFiniteType.isLocalization k R
+    rw [hM] at h
+    exact h
+  let e : Localization.AtPrime p ≃ₐ[S₀] R := IsLocalization.algEquiv p.primeCompl _ R
+  have : Algebra.FormallySmooth k (Localization.AtPrime p) :=
+    .of_equiv (e.restrictScalars k).symm
+  have : Algebra.IsSmoothAt k p := this
+  have := isRegularLocalRing_of_isSmoothAt (k := k) p
+  exact .of_ringEquiv e.toRingEquiv
 
 /-- Let `S` be a smooth algebra over a field. Then each prime of `S` is in the regular locus of `S`. -/
 theorem regularLocus_eq_univ_of_smooth [Algebra.Smooth k S] : regularLocus S = Set.univ :=
