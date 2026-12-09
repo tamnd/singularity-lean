@@ -65652,9 +65652,9 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(3) of the handbook: an admissible ideal has positive value at every point of the link. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsStepAt
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) with Proposition 6.2.5 of the handbook: at a point over w on the step, the Taylor coefficient ideal of J on the model of s, computed with lifts of an absolute p-basis, becomes principal along a value preserving map of local rings. The theorem exists_isStepAt_of_finiteType constructs a step with this property. This is a definition of a proposition.'
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) with Proposition 6.2.5 of the handbook: at a point over w on the step, the Taylor coefficient ideal of J on the model of s, computed with lifts of an absolute p-basis, becomes principal along a value preserving map of local rings. The theorem exists_isStepAt_of_finiteType constructs a step with this property. This is a definition of a proposition, not a cited input: the property is proved for every normalized blowup along the step by Singularity.isStepAt_of_pullbackIdealAt_eq and Singularity.isStepAt_of_pullbackIdealAt_eq_mul (Control/StepConstruction.lean), and Singularity.exists_isStepAt_of_finiteType (Control/TaylorLocus.lean) gives such a step.'
     - name: Singularity.isPrincipal_of_controlsAt
       kind: theorem
       status: proved
@@ -65692,9 +65692,9 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 4: the unit of R[[N]] that is the product of the (1 + X_i)^(a_i) for an integer vector a.'
     - name: Singularity.LogChart.HasLogLifting
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3: the lifting property of a local ring R for a log chart and a family b. A ring map from R to a complete separated F_p-algebra S is determined by its reduction modulo the defining ideal of S and its values on the e^a, the y_l and the b_m, and every compatible choice of these values is realized. This is a definition of a proposition.'
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4 of the handbook, Step 3: the lifting property of a local ring R for a log chart and a family b. A ring map from R to a complete separated F_p-algebra S is determined by its reduction modulo the defining ideal of S and its values on the e^a, the y_l and the b_m, and every compatible choice of these values is realized. This is a definition of a proposition, not a cited input: it is proved from a log p-basis by Singularity.LogChart.hasLogLifting_of_isLogPBasis (Control/LogPBasis.lean), at the local rings of a scheme of finite type over an F-finite field by Singularity.hasLogLifting_stalk (Control/LogPBasisStalk.lean), and on the models X_t by Singularity.hasLogLifting_comap (Control/ModelLifting.lean).'
     - name: Singularity.LogChart.isLogTaylorMap_iff
       kind: theorem
       status: proved
