@@ -395,10 +395,10 @@ theorem cone_le_cone {s t : Finset (Fin r → ℤ)} (h : ∀ v ∈ s, toReal v �
   rintro _ ⟨v, hv, rfl⟩
   exact h v hv
 
-variable (k : Type*) [Field k]
-
-/-- **Proposition 6.4.4(4)**, the converse, over a field `k`: if `k[S_σ]` is a regular ring, then `σ` is regular. -/
-theorem isRegular_of_isRegularRing (hσ : IsToricCone σ) [IsRegularRing (toricRing k σ)] :
+/-- The combinatorial half of the converse of Proposition 6.4.4(4). Let `σ` be a cone such that `|F| + n ≤ r` for every finite set `F` of irreducible elements of `S_σ` distinct modulo `L` and every basis of `L` with `n` elements. Then `σ` is regular. -/
+theorem isRegular_of_forall_card_add_le (hσ : IsToricCone σ)
+    (H : ∀ (n : ℕ) (_ : Module.Basis (Fin n) ℤ (unitLattice σ).toIntSubmodule)
+      (F : Finset (Fin r → ℤ)), IsIrredSystem σ F → F.card + n ≤ r) :
     IsRegular σ := by
   classical
   obtain ⟨n, l⟩ := Submodule.basisOfPid (Pi.basisFun ℤ (Fin r)) (unitLattice σ).toIntSubmodule
@@ -407,7 +407,7 @@ theorem isRegular_of_isRegularRing (hσ : IsToricCone σ) [IsRegularRing (toricR
   have hP0 : P 0 := ⟨∅, ⟨by simp, by simp⟩, rfl⟩
   have hPr : ∀ N, P N → N ≤ r := by
     rintro N ⟨F, hF, rfl⟩
-    exact (Nat.le_add_right _ _).trans (card_add_le k l hσ hF)
+    exact (Nat.le_add_right _ _).trans (H n l F hF)
   obtain ⟨F, hF, hFc⟩ := Nat.findGreatest_spec (P := P) (Nat.zero_le r) hP0
   have hmax : ∀ h, IsIrred σ h → ∃ h' ∈ F, h - h' ∈ unitLattice σ := by
     intro h hh
@@ -458,7 +458,7 @@ theorem isRegular_of_isRegularRing (hσ : IsToricCone σ) [IsRegularRing (toricR
     | neg x _ hx => exact neg_mem hx
   have hcard : Fintype.card (F ⊕ Fin n) ≤ Module.finrank ℤ (Fin r → ℤ) := by
     rw [Module.finrank_fin_fun, Fintype.card_sum, Fintype.card_coe, Fintype.card_fin]
-    exact card_add_le k l hσ hF
+    exact H n l F hF
   let cb := Module.Basis.mk (linearIndependent_of_top_le_span_of_card_le_finrank hspan hcard) hspan
   have hcb : ∀ i, cb i = c i := fun i => by simp [cb]
   have hcardEq : Fintype.card (F ⊕ Fin n) = r :=
@@ -540,6 +540,13 @@ theorem isRegular_of_isRegularRing (hσ : IsToricCone σ) [IsRegularRing (toricR
         simp
     | zero => simp
     | add x y _ _ hx hy => rw [add_dotProduct]; exact add_nonneg hx hy
+
+variable (k : Type*) [Field k]
+
+/-- **Proposition 6.4.4(4)**, the converse, over a field `k`: if `k[S_σ]` is a regular ring, then `σ` is regular. -/
+theorem isRegular_of_isRegularRing (hσ : IsToricCone σ) [IsRegularRing (toricRing k σ)] :
+    IsRegular σ :=
+  isRegular_of_forall_card_add_le hσ fun _ l _ hF => card_add_le k l hσ hF
 
 /-- **Proposition 6.4.4(4)** over a field `k`: for a cone `σ`, `k[S_σ]` is a regular ring if and only if `σ` is regular. -/
 theorem isRegularRing_toricRing_iff (hσ : IsToricCone σ) :

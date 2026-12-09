@@ -11,14 +11,13 @@ import Singularity.Scheme.Projective
 
 Let `Σ` be a fan and `k` a field. Theorem 24.3.1 of Volume 10 of the handbook gives a regular fan `Σ'` that subdivides `Σ`, contains every regular cone of `Σ` and is projective over `Σ`, such that the toric morphism `f : X_{Σ'} → X_Σ` is projective. This file proves that `f` is projective, in the form `Singularity.IsLocallyProjective`, for the last fan `Σ'` of a star sequence of `Σ` as in Theorem 6.5.3(3), together with the claims of Theorem 24.3.1 already in Lean: `X_{Σ'}` is regular and `f` is an isomorphism over the regular locus of `X_Σ`.
 
-The proof follows Section 6.5 of the book. By Corollary 6.5.4(3) (`Singularity.Fan.exists_isBlowup_of_isNormalizedBlowup`), `f` is the blowup of `X_Σ` along an ideal sheaf `K` whose support contains no regular point, and a blowup of a locally Noetherian scheme is projective (`Singularity.IsBlowup.isLocallyProjective`, Proposition 6.1.4(1)). Corollary 6.5.4(3) rests on two results of the book that are not yet in Lean, and the results of this file take them as named hypotheses.
+The proof follows Section 6.5 of the book. By Corollary 6.5.4(3) (`Singularity.Fan.exists_isBlowup_of_isNormalizedBlowup`), `f` is the blowup of `X_Σ` along an ideal sheaf `K` whose support contains no regular point, and a blowup of a locally Noetherian scheme is projective (`Singularity.IsBlowup.isLocallyProjective`, Proposition 6.1.4(1)). Corollary 6.5.4(3) uses the covering half of Proposition 6.4.4(6), that every regular point of a toric variety lies in the chart of a regular cone (`Singularity.Fan.exists_isRegular_of_mem_regularLocus`). It also rests on a result of the book that is not yet in Lean, and the results of this file take it as a named hypothesis.
 
-* The covering half of Proposition 6.4.4(6): every regular point of a toric variety lies in the chart of a regular cone (`Singularity.Fan.RegularLocusCovered`).
 * Corollary 6.5.4(2) for one star subdivision: the toric morphism `X_{Σ^*(v)} → X_Σ` is the normalized blowup of `X_Σ` along an ideal sheaf `I'` that is the unit ideal on the chart `U_σ` of every cone `σ` not containing `v` (`Singularity.Fan.StarSubdivisionIsNormalizedBlowup`). The book proves it for any projective subdivision with support function `φ`, with `I'` the unit ideal where `φ = 0`; for `Σ^*(v)` the function `φ_v` of (6.4.3) vanishes on the cones not containing `v`.
 
 ## Main results
 
-* `Singularity.Fan.RegularLocusCovered`, `Singularity.Fan.StarSubdivisionIsNormalizedBlowup`: the two hypotheses.
+* `Singularity.Fan.StarSubdivisionIsNormalizedBlowup`: the hypothesis.
 * `Singularity.Fan.exists_starSequence`: Theorem 6.5.3(3) for fans in the sense of `Singularity.Fan`, with the properties of the sequence used in Corollary 6.5.4(3).
 * `Singularity.Fan.subdivisionMorphism_refl`: the toric morphism of `Σ` to itself is the identity.
 * `Singularity.toric_resolution_isLocallyProjective`: Theorem 24.3.1, the projectivity of the toric morphism.
@@ -123,15 +122,15 @@ open Toric
 
 variable {r : ℕ} {k : Type u} [Field k]
 
-/-- **Theorem 24.3.1** (toric resolution), the projectivity of the toric morphism, assuming the covering half of Proposition 6.4.4(6) (`Singularity.Fan.RegularLocusCovered`) and Corollary 6.5.4(2) for star subdivisions (`Singularity.Fan.StarSubdivisionIsNormalizedBlowup`).
+/-- **Theorem 24.3.1** (toric resolution), the projectivity of the toric morphism, assuming Corollary 6.5.4(2) for star subdivisions (`Singularity.Fan.StarSubdivisionIsNormalizedBlowup`).
 
 Let `Σ` be a fan and `k` a field. There is a fan `Σ'` that subdivides `Σ`, consists of regular cones, is projective over `Σ` and contains every regular cone of `Σ`, such that the toric morphism `f : X_{Σ'} → X_Σ` is projective. Moreover `X_{Σ'}` is regular, `f` is an isomorphism over the regular locus of `X_Σ`, and `f` is the blowup of `X_Σ` along an ideal sheaf `K` whose support contains no regular point (Corollary 6.5.4(3)). The fan `Σ'` is the last fan of a star sequence (`Singularity.Fan.exists_starSequence`). -/
-theorem toric_resolution_isLocallyProjective (H : Fan.RegularLocusCovered k)
-    (H' : Fan.StarSubdivisionIsNormalizedBlowup k) (F : Fan r) :
+theorem toric_resolution_isLocallyProjective (H' : Fan.StarSubdivisionIsNormalizedBlowup k)
+    (F : Fan r) :
     ∃ (F' : Fan r) (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ), IsRegularFan F'.cones ∧
       Subdivides F'.cones F.cones ∧ IsProjectiveOver F'.cones F.cones ∧
       (∀ σ ∈ F.cones, Toric.IsRegular σ → σ ∈ F'.cones) ∧ IsRegularScheme (F'.toricVariety k) ∧
-      IsIso (Fan.subdivisionMorphism k h ∣_ Fan.regularLocusOpens H F) ∧
+      IsIso (Fan.subdivisionMorphism k h ∣_ Fan.regularLocusOpens k F) ∧
       (∃ K : (F.toricVariety k).IdealSheafData,
         Disjoint (K.support : Set (F.toricVariety k)) (regularLocus (F.toricVariety k)) ∧
           IsBlowup (Fan.subdivisionMorphism k h) K) ∧
@@ -156,10 +155,11 @@ theorem toric_resolution_isLocallyProjective (H : Fan.RegularLocusCovered k)
         · exact ⟨⊤, fun h => absurd h hi⟩
     choose I hI using hI
     obtain ⟨K, hK, hKb⟩ := Fan.exists_isBlowup_of_isNormalizedBlowup k Fs hsub v n hreg hv
-      (fun i _ => H r (Fs i)) hne' I (fun i hi => (hI i hi).1) fun i hi => (hI i hi).2
+      hne' I (fun i hi => (hI i hi).1) fun i hi => (hI i hi).2
     exact ⟨Fs n, Fan.subdivision_zero Fs hsub n, hregn, hsubn, hprojn, hreg n le_rfl,
       (Fan.isRegularScheme_toricVariety_iff (Fs n) k).2 hregn,
-      Fan.isIso_morphismRestrict_regularLocus k _ (hreg n le_rfl) rfl (H r (Fs 0)),
+      Fan.isIso_morphismRestrict_regularLocus k _ (hreg n le_rfl) rfl
+        ((Fs 0).exists_isRegular_of_mem_regularLocus k),
       ⟨K, hK, hKb⟩, hKb.isLocallyProjective⟩
   · have hreg : IsRegularFan F.cones := fun σ hσ => (hne ⟨σ, hσ⟩).elim
     have hid := Fan.subdivisionMorphism_refl k F

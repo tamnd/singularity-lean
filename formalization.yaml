@@ -7974,11 +7974,15 @@ status:
     - name: Singularity.Fan.regularLocus_eq_iSup
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 6.4.4(6), used in Theorem 24.3.1 of the handbook (map node SG0000001T): assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered), the regular locus of X_Sigma is the union of the charts of the regular cones.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 6.4.4(6), used in Theorem 24.3.1 of the handbook (map node SG0000001T): the regular locus of X_Sigma is the union of the charts of the regular cones.'
+    - name: Singularity.Fan.exists_isRegular_of_mem_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, used in Theorem 24.3.1 of the handbook (map node SG0000001T): every regular point of X_Sigma lies in the chart of a regular cone of Sigma, namely of its smallest cone.'
     - name: Singularity.toric_resolution_isIso_regularLocus
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the isomorphism over the regular locus: assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered), the toric morphism from the regular subdivision Sigma'' to X_Sigma is an isomorphism over the regular locus of X_Sigma. The projectivity of the morphism and the snc boundary are not formalized here.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the isomorphism over the regular locus: the toric morphism from the regular subdivision Sigma'' to X_Sigma is an isomorphism over the regular locus of X_Sigma. The projectivity of the morphism and the snc boundary are not formalized here.'
     - name: Singularity.Fan.exists_starSequence
       kind: theorem
       status: proved
@@ -7986,7 +7990,7 @@ status:
     - name: Singularity.toric_resolution_isLocallyProjective
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the projectivity of the toric morphism: assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered) and Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism from the last fan of a star sequence to X_Sigma is the blowup along an ideal sheaf whose support misses the regular locus, and it is projective.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the projectivity of the toric morphism: assuming Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism from the last fan of a star sequence to X_Sigma is the blowup along an ideal sheaf whose support misses the regular locus, and it is projective.'
     - name: Singularity.Fan.isSncDivisor_boundary
       kind: theorem
       status: proved
@@ -9459,7 +9463,7 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse is Singularity.Toric.isRegular_of_isRegularRing. Parts 6 and 7 are statements on the toric variety X_Sigma of a fan (Singularity.Fan.toricVariety) and are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse is Singularity.Toric.isRegular_of_isRegularRing. Part 6 is Singularity.Fan.exists_isRegular_of_mem_regularLocus and Singularity.Fan.regularLocus_eq_iSup. Part 7 is not formalized.'
     - name: Singularity.Toric.mul_mem_supported
       kind: theorem
       status: proved
@@ -9696,6 +9700,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: over a field k, k[S_sigma] is a regular ring if and only if sigma is regular.'
+    - name: Singularity.Toric.isRegular_of_forall_card_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), parts 4 and 6, step: if |F| + n <= r for every system F of irreducible elements of S_sigma and every basis of n elements of L, then sigma is regular.'
+    - name: Singularity.Toric.isPrime_orbitIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, step: for a face tau of sigma, the ideal I_tau of k[S_sigma] is prime.'
+    - name: Singularity.Toric.height_orbitIdeal_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, step: ht I_tau + rank L <= r, since k[S_tau]/I_tau is the Laurent polynomial ring k[L].'
+    - name: Singularity.Toric.card_add_le_of_orbitIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, step: if k[S_tau] is regular at I_tau, then |F| + rank L <= r for every system F of irreducible elements of S_tau.'
+    - name: Singularity.Toric.isRegular_of_isRegularLocalRing_of_orbitIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, on U_tau: if k[S_tau] is regular at a prime containing I_tau, then tau is regular.'
     - name: Singularity.Toric.IsNewtonPoint
       kind: definition
       status: proved
