@@ -118,6 +118,7 @@ import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.RegularModel
 import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.OneBlowupGlue
+import Singularity.Frames.NormalizedDescent
 import Singularity.Frames.ToricModel
 import Singularity.Frames.Toric
 import Singularity.Reduction.StrongResolution
