@@ -253,6 +253,7 @@ import Singularity.Algebra.GenericRegular
 import Singularity.Algebra.GenericRegularPerfect
 import Singularity.Algebra.FlatAscent
 import Singularity.Algebra.SmoothAscent
+import Singularity.Algebra.SeparableRegular
 import Singularity.Algebra.FlatDescent
 import Singularity.Algebra.RegularLocusField
 import Singularity.Algebra.Normalization
