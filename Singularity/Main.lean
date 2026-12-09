@@ -226,6 +226,7 @@ import Singularity.Charts.Rescaled
 import Singularity.Charts.Questions
 import Singularity.Charts.HahnField
 import Singularity.Charts.HahnComplete
+import Singularity.Charts.HahnSubgroup
 import Singularity.Charts.HahnModel
 import Singularity.Charts.Correction
 import Singularity.Charts.GaussEmbedding
