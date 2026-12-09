@@ -70020,7 +70020,7 @@ status:
     - name: Singularity.Monomialization.newCoord
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(a) of the handbook: the new monomial coordinate x prime = u^A x_m^B with A g_m + B e = 1.'
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3(a) of the handbook: the new monomial coordinate x prime = u^A x_m^B with A g_m + B e = 1. The book allows any such pair; newCoord fixes the Bezout pair A = gcdA g_m e, B = gcdB g_m e. This is the pair of Example 16.5.4 for every p, and the pair A = -1, B = 1 of Example 16.5.5 for p at least 3, but for p = 2 it gives A = 1, B = 0, so Example 16.5.5 uses x1 = x / U directly.'
     - name: Singularity.Monomialization.gcdA_mul_add_gcdB_mul
       kind: theorem
       status: proved
