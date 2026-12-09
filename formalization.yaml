@@ -1135,6 +1135,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 14.4.7, Step 2, of the handbook: the state (k(x), f) has distance 0.'
+    - name: Singularity.Monomialization.coordinateDistance_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.5 of the handbook (map node SG0V10170C): for the arc valuation y = f with f in k((x)) transcendental over k(x), the coordinate distance of y for the basis (x, y) is 0.'
     - name: Singularity.Monomialization.hasLM_base
       kind: theorem
       status: proved
