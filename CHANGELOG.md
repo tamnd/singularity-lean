@@ -14,6 +14,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.136 - 2026-12-10
+
+Kato row 3 reaches its first resolution step, Nagata Step 5 covers the local birational case, and Theorem 6.3.5(2) and Proposition 9.1.2(c) now hold in characteristic p from the named chart input.
+
+### Added
+
+- `LogIdealSheaf`: the ideal sheaf of the toric step glued from boundary sections, Kato row 3 step R3-5 for Theorem 12.1.3 (#2881).
+- `katoLogRegularLocusOpen_of_katoChartNear`: Theorem 6.3.5(2) in characteristic p for schemes of finite type over a field, from KatoChartNear, with the openness of the normal domain locus (#2882).
+- `NagataBirationalLocal`: Step 5 of Stacks 0334, the local birational case of the theorem of Nagata for Theorem 6.2.4, plus the characteristic-free Stacks 032Y (#2883).
+- `LogFanResolution`: regular monomial ideals give the resolution of Theorems 12.1.3 and 6.5.6, Kato row 3 step R3-6 part 1 (#2884).
+- `katoLogRefinement_of_isDomain` and `katoLogRefinement_of_field`: Proposition 9.1.2(c) in characteristic p on locally Noetherian normal schemes (#2885).
+
+### Changed
+
+- The restriction lemmas for normalized blowups move into `LogBlowupRefinement.lean` (#2885).
+
 ## 0.11.135 - 2026-12-10
 
 Steps 3 and 4 of the Cohen-Macaulay part of Theorem 6.3.5(1) in characteristic p, the face chart of Kato's chart theorem, and the first steps of Kato row 3 on complexes of toric monoids and strata.
