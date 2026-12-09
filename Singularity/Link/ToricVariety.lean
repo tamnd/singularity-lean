@@ -390,9 +390,9 @@ theorem opensRange_ι_inf {σ σ' ρ : F.cones}
     exact le_inf (show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ from f.le)
       (show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ' from f'.le)
   refine Scheme.Hom.mem_opensRange.2 ⟨(F.diagram k).map (homOfLE hτ) y, ?_⟩
-  have e : (F.diagram k).map (homOfLE hτ) ≫ F.ι k ρ = (F.diagram k).map f ≫ F.ι k σ := by
-    simp only [ι, colimit.w]
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, e]
+  change colimit.ι (F.diagram k) ρ ((F.diagram k).map (homOfLE hτ) y) =
+    colimit.ι (F.diagram k) σ ((F.diagram k).map f y)
+  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, colimit.w, colimit.w]
 
 end Fan
 
