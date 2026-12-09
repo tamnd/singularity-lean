@@ -8119,6 +8119,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, over a field, for any fan: at a point x of X_Sigma, the local ring has a log chart for the boundary whose monoid has rank r - rank L = dim tau_x, where tau_x is the smallest cone whose chart contains x and L is the lattice of tau_x perp. The cone tau_x need not be regular.'
+    - name: Singularity.Fan.toricBasicProperties
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X) over a field, as one statement: the seven parts for a cone sigma and a fan Sigma, bundled from the theorems of each part. The form over a ring A and the explicit chart q -> chi^q are not stated.'
     - name: Singularity.Toric.exists_logChart_localization
       kind: theorem
       status: proved
