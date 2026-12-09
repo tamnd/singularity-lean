@@ -69,6 +69,7 @@ import Singularity.Scheme.ProjBlowupIdeal
 import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.ProjectiveBaseChange
 import Singularity.Scheme.ProjectiveBirationalAffine
+import Singularity.Scheme.ProjHomogeneousIdealSheaf
 import Singularity.Scheme.ProjectiveBirationalChart
 import Singularity.Scheme.QuasiProjectiveNoetherian
 import Singularity.Scheme.UniversalBlowup
