@@ -74124,7 +74124,7 @@ status:
     - name: Singularity.Algebra.isRegularLocalRing_quotient_iff_finrank_cotangentImage_eq_height
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof, the equality case: for an ideal I in the maximal ideal of a regular local ring, R/I is regular if and only if the dimension t of the image of I in m/m^2 equals the height of I. With the Jacobian rank J(q) = t at R = P_Q this gives Step 4; the identification of J(q) with t (Step 3) is not yet formalized. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof, the equality case: for an ideal I in the maximal ideal of a regular local ring, R/I is regular if and only if the dimension t of the image of I in m/m^2 equals the height of I. With the Jacobian rank J(q) = t at R = P_Q this gives Step 4 (Singularity.IsRingPBasis.isRegularLocalRing_quotient_iff_rank_absoluteJacobianMatrix_map_eq_height). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.CorankOne.tameCoordinate_hypotheses
       kind: theorem
       status: proved
@@ -74133,3 +74133,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.7, for Theorem 19.2.6 (map node SG0V101908): Step 5 of Theorem 19.2.6 at alpha = c_N: for the minimal polynomial G_N of c_N, |G_N(y)| = |y - c_N| |theta_1 G_N(y)| with m = 1, the computation of Example 18.3.9, Step 4. The product form of G_N over roots of unity is not proved here.'
+    - name: Singularity.mem_maximalIdeal_sq_of_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 3 of the proof: in an F-finite regular local ring of characteristic p, if y is in n and D y is in n for every derivation D, then y is in n^2. The proof uses the theorem of Kunz (Theorem 3.4.4) in place of Lemma 3.2.11, so it covers the F-finite regular case that Step 4 uses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finrank_span_range_eq_of_forall_sum_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof: two families of n vectors over a field with the same linear relations span spaces of the same dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sum_smul_eq_zero_iff_of_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof: a linear relation is unchanged when its coefficients are multiplied by the same nonzero scalar. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.sum_residue_smul_toCotangent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof: in a local P-algebra, the sum of the residues of mu_a times the classes of g_a in n/n^2 is the class of the sum of mu_a g_a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.cotangentImage_span_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof: in a local ring the image of (f_1, ..., f_n) in n/n^2 is spanned by the classes of the f_a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.algebraMap_mem_maximalIdeal_sq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Steps 3 and 4 of the proof: for z in a prime Q of k[T], the image of z in P_Q lies in the square of the maximal ideal if and only if every absolute derivation D_j z lies in Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.rank_absoluteJacobianMatrix_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof: for g_1, ..., g_r in a prime Q of P = k[T], the rank of the absolute Jacobian matrix over kappa(Q) equals the dimension t of the image of I P_Q in n/n^2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.rank_absoluteJacobianMatrix_map_le_height
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, the bound: the rank of the absolute Jacobian matrix over kappa(Q) is at most the height of I P_Q. Jac(A) = Fitt_{n+delta}(Omega_A) and V(Jac(A)) = Sing(Spec A) are missing: Mathlib has no Fitting ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.isRegularLocalRing_quotient_iff_rank_absoluteJacobianMatrix_map_eq_height
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, the equality case: P_Q / I P_Q, the local ring A_q, is regular if and only if the rank of the absolute Jacobian matrix over kappa(Q) equals the height of I P_Q. The isomorphism of A_q with P_Q / I P_Q is not stated. Jac(A) = Fitt_{n+delta}(Omega_A) and V(Jac(A)) = Sing(Spec A) are missing: Mathlib has no Fitting ideals. The axioms are propext, Classical.choice and Quot.sound.'
