@@ -9,7 +9,7 @@ import Singularity.Link.ToricStarBlowup
 /-!
 # Theorem 6.4.5(3): the star subdivision at the sum of the rays of `τ` is the blowup of `I_τ`
 
-Let `Σ` be a fan, `k` a field, and `τ ∈ Σ` a cone with primitive ray generators `v_1, ..., v_t` such that every cone of `Σ` containing `τ` is regular. Let `v = v_1 + ... + v_t`. Theorem 6.4.5(3) of Volume 10 says that the toric morphism `f : X_{Σ^*(v)} → X_Σ` is the blowup of `X_Σ` along the ideal sheaf `I_τ` of the orbit closure `V(τ)` (`Singularity.Fan.orbitIdealSheaf`). This is `Singularity.Fan.isBlowup_orbitIdealSheaf_starSubdivision`.
+Let `Σ` be a fan, `k` a Noetherian domain, and `τ ∈ Σ` a cone with primitive ray generators `v_1, ..., v_t` such that every cone of `Σ` containing `τ` is regular. Let `v = v_1 + ... + v_t`. Theorem 6.4.5(3) of Volume 10 says that the toric morphism `f : X_{Σ^*(v)} → X_Σ` is the blowup of `X_Σ` along the ideal sheaf `I_τ` of the orbit closure `V(τ)` (`Singularity.Fan.orbitIdealSheaf`). This is `Singularity.Fan.isBlowup_orbitIdealSheaf_starSubdivision`.
 
 ## Main results
 
@@ -28,7 +28,7 @@ If `τ ⊄ σ`, then `v ∉ σ`: the face `σ ∩ τ` of `τ` is cut out by a fo
 
 If `τ ⊆ σ`, then `σ = ⟨b_i, i ∈ t⟩` for a basis `b` of `N`, and `τ` is a face of `σ`, so `τ = ⟨b_i, i ∈ U⟩` for some `U ⊆ t` and `v = ∑_{i ∈ U} b_i`. With the dual basis `ε`, `I_{τ,σ} = (χ^{ε_i} : i ∈ U)`. The normal cone of `χ^{ε_j}`, `j ∈ U`, is `⟨v, b_i : i ∈ t, i ≠ j⟩`: a point `∑ c_i b_i` of `σ` with `c_j ≤ c_i` for `i ∈ U` is `c_j v + ∑_{i ≠ j} (c_i - c_j [i ∈ U]) b_i`. So the normal fan is the set of cones of `Σ'` inside `σ`. Finally `I^n` is the set of `f` with all exponents of weight `⟨m, v⟩ ≥ n`, and so is the integral closure of `I^n`: as in Proposition 6.4.6(1), an equation of integral dependence of `f` over `I^n` with `⟨m, v⟩ < n` for an exponent of `f` contradicts the multiplicativity of the weight. Proposition 6.4.6(2) in blowup form then gives the blowup over `U_σ`.
 
-The book states part 3 over a domain `A`; here `k` is a field, as for part 2, and the condition `t ≥ 1` is not needed.
+The book states part 3 over a domain `A`; here `k` is a Noetherian domain, and the condition `t ≥ 1` is not needed.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits Scheme.IdealSheafData Singularity.Algebra
@@ -453,7 +453,7 @@ namespace Fan
 
 open Toric
 
-variable {r : ℕ} (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+variable {r : ℕ} (k : Type u) [CommRing k] [IsDomain k] [IsNoetherianRing k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
 
 /-- The chart `U_σ`: if the toric morphism `X_{Σ'_σ} → U_σ` is the blowup of `U_σ` along the restriction of `I` to `U_σ`, then the toric morphism `f : X_{Σ'} → X_Σ` restricted to `f^{-1}(U_σ)` is the blowup of `U_σ` along `I|_{U_σ}`. -/
 theorem isBlowup_morphismRestrict_of_toricMorphism (I : (F.toricVariety k).IdealSheafData)
@@ -477,7 +477,7 @@ theorem isBlowup_of_forall_toricMorphism (I : (F.toricVariety k).IdealSheafData)
   isBlowup_of_iSup_eq_top (fun σ : F.cones => (F.ι k σ).opensRange) (F.iSup_opensRange_ι k)
     fun σ => isBlowup_morphismRestrict_of_toricMorphism k h I σ (H σ)
 
-/-- **Theorem 6.4.5(3)** of Volume 10. Let `Σ` be a fan, `k` a field, and `τ ∈ Σ` a cone with primitive ray generators `g = {v_1, ..., v_t}` such that every cone of `Σ` containing `τ` is regular. Let `v = v_1 + ... + v_t` and `Σ' = Σ^*(v)`. Then the toric morphism `f : X_{Σ'} → X_Σ` is the blowup of `X_Σ` along the ideal sheaf `I_τ` of the orbit closure `V(τ)`, so `X_{Σ^*(v)} ≅ Bl_{I_τ} X_Σ` over `X_Σ`. -/
+/-- **Theorem 6.4.5(3)** of Volume 10. Let `Σ` be a fan, `k` a Noetherian domain, and `τ ∈ Σ` a cone with primitive ray generators `g = {v_1, ..., v_t}` such that every cone of `Σ` containing `τ` is regular. Let `v = v_1 + ... + v_t` and `Σ' = Σ^*(v)`. Then the toric morphism `f : X_{Σ'} → X_Σ` is the blowup of `X_Σ` along the ideal sheaf `I_τ` of the orbit closure `V(τ)`, so `X_{Σ^*(v)} ≅ Bl_{I_τ} X_Σ` over `X_Σ`. -/
 theorem isBlowup_orbitIdealSheaf_starSubdivision {v : Fin r → ℤ}
     (hF' : F'.cones = starSubdivision F.cones v) (τ : F.cones) {g : Finset (Fin r → ℤ)}
     (hg : IsPrimGens g τ) (hv : v = ∑ w ∈ g, w)

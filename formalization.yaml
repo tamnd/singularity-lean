@@ -68544,7 +68544,7 @@ status:
     - name: Singularity.Fan.isBlowup_orbitIdealSheaf_starSubdivision
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for a field k, a fan Sigma and a cone tau of Sigma with primitive generators v_1, ..., v_t such that every cone of Sigma containing tau is regular, the toric morphism of the star subdivision at v = v_1 + ... + v_t is the blowup of X_Sigma along the ideal sheaf I_tau of the orbit closure V(tau). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for a Noetherian domain k, a fan Sigma and a cone tau of Sigma with primitive generators v_1, ..., v_t such that every cone of Sigma containing tau is regular, the toric morphism of the star subdivision at v = v_1 + ... + v_t is the blowup of X_Sigma along the ideal sheaf I_tau of the orbit closure V(tau). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.toric_resolution_isLocallyProjective_isSncDivisor
       kind: theorem
       status: proved

@@ -131,7 +131,7 @@ namespace Fan
 
 open Toric
 
-variable {r : ℕ} (F : Fan r) (k : Type u) [Field k]
+variable {r : ℕ} (F : Fan r) (k : Type u) [CommRing k]
 
 /-- A morphism from the spectrum of a local ring whose closed point lies in the chart `U_σ` factors through `U_σ`: every point of `Spec R` specializes to the closed point, and `U_σ` is open. -/
 theorem exists_eq_comp_ι {R : Type u} [CommRing R] [IsLocalRing R]
