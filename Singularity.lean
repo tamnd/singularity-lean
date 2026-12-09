@@ -303,6 +303,7 @@ import Singularity.Scheme.SncLogRegular
 import Singularity.Scheme.BlowupStratumChart
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricMonomialIdeal
+import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus

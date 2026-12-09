@@ -8531,6 +8531,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the integral closure of I is the span of the chi^m with m in P, over a domain A. Part 2 needs Weyl''s theorem that the dual of a rational polyhedral cone is rational polyhedral, X_Sigma for fans that are not regular, normality of A[S_sigma] and Proposition 6.2.9(1); part 3 needs Zariski''s product theorem [ZS2, Appendix 5] and part 2. These are not formalized.'
+    - name: Singularity.Toric.supportIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2: the ideal I''_sigma of k[S_sigma] spanned by the chi^m with m >= h on sigma.'
+    - name: Singularity.Toric.single_mem_supportIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: chi^m lies in I''_sigma when m >= h on sigma.'
+    - name: Singularity.Toric.mem_supportIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: f lies in I''_sigma exactly when every exponent m of f has m >= h on sigma.'
+    - name: Singularity.Toric.supportIdeal_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: I''_sigma is the unit ideal when h <= 0 on sigma.'
+    - name: Singularity.Toric.supportIdeal_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: I''_sigma is finitely generated, since k[S_sigma] is Noetherian.'
+    - name: Singularity.Toric.IsPiecewiseLinear
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: h is piecewise linear on sigma with integral slopes, on finitely many cones covering sigma.'
+    - name: Singularity.Toric.exists_add_nsmul_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: for tau = sigma cap m-perp with m in S_sigma, if w >= h on tau, then w + c m >= h on sigma for some c.'
+    - name: Singularity.Toric.map_faceHom_supportIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2: the ideals glue, I''_sigma k[S_tau] = I''_tau for a face tau = sigma cap m-perp with m in S_sigma.'
+    - name: Singularity.Toric.exists_mem_le_of_subdivides
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step (Theorem 6.4.5(2), first sentence): if F'' subdivides F, every cone of F is the union of the cones of F'' inside it.'
+    - name: Singularity.Toric.exists_supportForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, step: one d >= 1 makes all the forms d m_(sigma, sigma'') integral.'
+    - name: Singularity.Toric.exists_supportIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 2, the ideal I'': it contains the chi^(a_sigma''), its order function is d phi, it glues along faces, and it is the unit ideal where phi = 0. The geometric statements of parts 1 to 3 need X_Sigma for fans that are not regular, Theorem 6.4.5(2), Proposition 6.4.4(5) to (7) on X_Sigma, Proposition 6.4.6(2) and log blowups. These are not formalized.'
+    - name: Singularity.Toric.supportIdeal_starHeight_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.5.4 (node SG0V100613), part 3, step: for a star subdivision at v with support function phi_v, I''_sigma is the unit ideal on the cones not containing v.'
     - name: Singularity.isNowhereDense_union_image
       kind: theorem
       status: proved
