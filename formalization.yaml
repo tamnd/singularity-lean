@@ -4447,6 +4447,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The Remark after Definition 11.1.9: global property (R) gives one stable ideal that controls a given stable ideal at every point of the link. The unit ideal is stable by Proposition 11.1.5(2).'
+    - name: Singularity.LinkFrame.HasGlobalR.exists_isLogRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 11.1.12 (node SG0V10110B), the clause on log regularity: over an F-finite field, global property (R) gives one stable ideal I such that the centre on X_I of every point of the link is log regular for pi, from exists_controls_univ with J the unit ideal and Proposition 9.2.5(4). With exists_controls_univ the corollary is proved.'
     - name: Singularity.BethPoint.seminorm_le_idealNorm
       kind: theorem
       status: proved
