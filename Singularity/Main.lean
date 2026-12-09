@@ -61,6 +61,7 @@ import Singularity.Scheme.ProjBlowup
 import Singularity.Scheme.ProjBlowupChart
 import Singularity.Scheme.ProjBlowupLocal
 import Singularity.Scheme.UniversalBlowupCover
+import Singularity.Scheme.ProjBlowupGlobal
 import Singularity.Scheme.ProjectiveBaseChange
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue
