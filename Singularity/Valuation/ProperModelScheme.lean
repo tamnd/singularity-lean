@@ -30,8 +30,6 @@ The gluing and the valuative criterion are not proved again here. The Lean work 
 
 The Target T8 files take the universe of `k` and `K` to be the universe of the scheme, so this file takes `k` and `K` in one universe `u`. A chart is a `k`-subalgebra `A` with a proof that `A` is a chart, not an element of the subtype of charts. The scheme, its structure morphism, its charts, its function field and its local rings are abbreviations for the Target T8 objects, so the instances of Target T8 apply to them.
 
-The Target T8 files import modules of the archive, so this file is not part of the main line, and the files of `Singularity/Monomialization` cannot import it.
-
 ## The morphisms of the schemes
 
 The morphisms of schemes for the relation `𝒜 ≤ ℬ` of `Singularity.Monomialization.ProperModel`, and the inverse limit of the schemes, are in `Singularity/Valuation/ProperModelLimit.lean`, with the proof that each morphism of the schemes over `Spec k` that is the identity on `K` is the morphism of the relation `𝒜 ≤ ℬ`.

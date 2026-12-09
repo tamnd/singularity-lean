@@ -354,6 +354,7 @@ import Singularity.AllFields.Questions
 import Singularity.AllFields.ReducedBaseChange
 import Singularity.AllFields.RegularMap
 import Singularity.AllFields.SeparableDescent
+import Singularity.Valuation.ProperModelLimit
 
 /-!
 # The main line
@@ -376,4 +377,5 @@ A file of the main line goes in one folder for each part of the book (see `docs/
 * The main theorem of Chapter 22 and the questions of Section 25.2 (`Singularity/MainTheorem`).
 * The arcs of `z ^ p = f` over a perfect field, Proposition 24.4.2, `arc_lift_iff` (`Singularity/General/G11Arcs/PthPower.lean`). This file imports only Mathlib, and the main line imports it so that the record of each build has this theorem.
 * Definition 24.2.1, the residual order along a divisor, `residualOrderAlong` (`Singularity/Invariant/Residual.lean`), and Moh's bound, Theorem 24.2.2, `residualOrderAlong_pointChart_le` and `residualOrderAlong_pointChart_le_of_not_dvd` (`Singularity/Threefold/Moh/Bound.lean`). Proposition 1.4.6 at a point with translations in an extension field of `k`, after base change to that field, is `residualOrderAlong_pointChart_map_le`. These files import `Singularity/Invariant/Order.lean` and `Singularity/Invariant/OrderBlowup.lean`, and the main line imports them so that the record of each build has these theorems.
+* Proposition 4.2.5 of Volume 10 for the scheme models of the book: the charts of a proper model of Zariski and Samuel glue into a proper integral scheme over `k` with function field `K`, through the gluing of Target T8, the relation `𝒜 ≤ ℬ` is the existence of a `k`-morphism of the schemes that is the identity on `K`, and `ZR(K/k)` is homeomorphic to the inverse limit of the underlying spaces of the schemes (`Singularity/Valuation/ProperModelLimit.lean`).
 -/

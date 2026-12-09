@@ -77974,219 +77974,219 @@ status:
     - name: Singularity.Monomialization.algebraMap_mem_of_forall_mem
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a valuation ring of K that contains a k-subalgebra of K contains k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a valuation ring of K that contains a k-subalgebra of K contains k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.forall_mem_of_le_pointSubalgebra
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a chart in the valuation ring of a point V of ZR(K/k) lies in V. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a chart in the valuation ring of a point V of ZR(K/k) lies in V. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsProperModel.isModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a proper model of Zariski and Samuel is a model in the sense of Singularity.T8Statements.IsModel. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a proper model of Zariski and Samuel is a model in the sense of Singularity.T8Statements.IsModel. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsProperModel.isCompleteModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a proper model of Zariski and Samuel is a complete model in the sense of Singularity.T8FundamentalLocus.IsCompleteModel. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a proper model of Zariski and Samuel is a complete model in the sense of Singularity.T8FundamentalLocus.IsCompleteModel. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsProperModel.of_isCompleteModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a complete model in the sense of Target T8 is a proper model of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a complete model in the sense of Target T8 is a proper model of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isProperModel_iff_isCompleteModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the proper models of Zariski and Samuel are the complete models of Target T8. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the proper models of Zariski and Samuel are the complete models of Target T8. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.scheme
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the scheme glued from the spectra of the charts of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the scheme glued from the spectra of the charts of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.toSpec
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the structure morphism of the scheme of a proper model to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the structure morphism of the scheme of a proper model to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.chartι
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the open immersion of the chart Spec A in the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the open immersion of the chart Spec A in the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.exists_chartι_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the charts cover the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the charts cover the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.chartι_toSpec
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): on the chart Spec A, the structure morphism is the map Spec A to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): on the chart Spec A, the structure morphism is the map Spec A to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isVariety_scheme
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the scheme of a proper model is a variety over k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the scheme of a proper model is a variety over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isIntegral_scheme
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the scheme of a proper model is integral. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the scheme of a proper model is integral. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isProper_toSpec
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the scheme of a proper model is proper over k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the scheme of a proper model is proper over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.functionFieldEquiv
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the isomorphism of the function field of the scheme of a proper model with K, through a chart. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the isomorphism of the function field of the scheme of a proper model with K, through a chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.functionFieldEquiv_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the isomorphism of the function field with K does not depend on the chart. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the isomorphism of the function field with K does not depend on the chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.localRing
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring in K of a point of the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring in K of a point of the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.localRing_injective
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a point of the scheme of a proper model is determined by its local ring in K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a point of the scheme of a proper model is determined by its local ring in K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.center
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the centre of a valuation of K/k on the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the centre of a valuation of K/k on the scheme of a proper model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.localRing_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring of the centre of V on the scheme is the local ring centerOn of the centre of V on the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring of the centre of V on the scheme is the local ring centerOn of the centre of V on the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.center_eq_modelCenter
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the centre of V on the scheme is the centre of V on any chart in V. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the centre of V on the scheme is the centre of V on any chart in V. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.dominates_iff_eq_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the centre of V is the only point of the scheme whose stalk V dominates. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the centre of V is the only point of the scheme whose stalk V dominates. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.exists_localRing_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring of each point of the scheme is the local ring of the centre of a valuation on the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring of each point of the scheme is the local ring of the centre of a valuation on the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.toModelPoint
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the point of the model given by a point of the scheme. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the point of the model given by a point of the scheme. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.toModelPoint_bijective
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the points of the scheme of a proper model are the points of the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the points of the scheme of a proper model are the points of the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelPointEquiv
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the bijection between the points of the scheme of a proper model and the points of the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the bijection between the points of the scheme of a proper model and the points of the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.toModelPoint_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the centre of V on the scheme is the point centerPoint of the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the centre of V on the scheme is the point centerPoint of the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isCenter_iff_eq_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for a chart A, a point of the scheme is a centre of V in the sense of Definition 4.2.1, through the isomorphism of the function field with K, if and only if it is the centre of V on the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): for a chart A, a point of the scheme is a centre of V in the sense of Definition 4.2.1, through the isomorphism of the function field with K, if and only if it is the centre of V on the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.existsUnique_isCenter
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): each valuation V of ZR(K/k) has exactly one centre on the scheme in the sense of Definition 4.2.1. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): each valuation V of ZR(K/k) has exactly one centre on the scheme in the sense of Definition 4.2.1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.exists_center_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): each point of the scheme is the centre of a valuation. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): each point of the scheme is the centre of a valuation. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.localRing_chartι
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring of the point of the chart Spec A given by a prime P is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring of the point of the chart Spec A given by a prime P is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.mem_range_chartι_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a point of the scheme lies in the chart Spec A if and only if A lies in its local ring. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a point of the scheme lies in the chart Spec A if and only if A lies in its local ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isOpen_setOf_mem_localRing
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for a in K, the set of the points of the scheme whose local ring contains a is open. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): for a in K, the set of the points of the scheme whose local ring contains a is open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.continuous_toModelPoint
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme to the points of the model is continuous. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme to the points of the model is continuous. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isOpenMap_toModelPoint
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme to the points of the model is open. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme to the points of the model is open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelPointHomeomorph
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the underlying space of the scheme of a proper model is homeomorphic to the space of points of the model. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the underlying space of the scheme of a proper model is homeomorphic to the space of points of the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelDominates_of_le
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for proper models A <= B, the model B dominates A in the sense of ModelDominates. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): for proper models A <= B, the model B dominates A in the sense of ModelDominates. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.map
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes from the scheme of B to the scheme of A for proper models A <= B, glued from the maps of the charts. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphism of schemes from the scheme of B to the scheme of A for proper models A <= B, glued from the maps of the charts. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.map_toSpec
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes for A <= B is a morphism over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphism of schemes for A <= B is a morphism over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.map_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes for A <= B sends the centre of V on B to the centre of V on A. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphism of schemes for A <= B sends the centre of V on B to the centre of V on A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.toModelPoint_map
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes for A <= B is the transition map of the points of the models. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphism of schemes for A <= B is the transition map of the points of the models. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.map_map
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphisms of schemes of the proper models are compatible on points. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphisms of schemes of the proper models are compatible on points. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.IsKMorphism
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A is the identity on K: its maps of stalks commute with the values in K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a morphism from the scheme of B to the scheme of A is the identity on K: its maps of stalks commute with the values in K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isKMorphism_map
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes for A <= B is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphism of schemes for A <= B is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.IsKMorphism.apply_center
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K sends the centre of V on B to the centre of V on A. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K sends the centre of V on B to the centre of V on A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.IsKMorphism.le
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K gives A <= B. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K gives A <= B. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.IsKMorphism.eq_map
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K is the morphism ProperModel.map of A <= B, so it is unique. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K is the morphism ProperModel.map of A <= B, so it is unique. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.le_iff_exists_isKMorphism
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): A <= B if and only if there is a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K, the relation of the book. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): A <= B if and only if there is a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K, the relation of the book. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.map_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphisms of schemes of the proper models compose: the morphism for B <= C followed by the morphism for A <= B is the morphism for A <= C. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the morphisms of schemes of the proper models compose: the morphism for B <= C followed by the morphism for A <= B is the morphism for A <= C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.schemeLimit
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the inverse limit of the underlying spaces of the schemes of the proper models, as a subspace of the product. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the inverse limit of the underlying spaces of the schemes of the proper models, as a subspace of the product. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_schemeLimit_iff
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a family of points of the schemes lies in the inverse limit of the schemes if and only if the family of the points of the models lies in the inverse limit of the models. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a family of points of the schemes lies in the inverse limit of the schemes if and only if the family of the points of the models lies in the inverse limit of the models. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.schemeLimitHomeomorph
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the inverse limit of the schemes is homeomorphic to the inverse limit of the points of the models. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the inverse limit of the schemes is homeomorphic to the inverse limit of the points of the models. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.schemeCenterHomeomorph
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): Proposition 4.2.5 for the schemes: ZR(K/k) is homeomorphic to the inverse limit of the underlying spaces of the schemes of the proper models, by V to the family of its centres. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): Proposition 4.2.5 for the schemes: ZR(K/k) is homeomorphic to the inverse limit of the underlying spaces of the schemes of the proper models, by V to the family of its centres. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.coe_schemeCenterHomeomorph_apply
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the homeomorphism schemeCenterHomeomorph sends V to the family of its centres on the schemes. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the homeomorphism schemeCenterHomeomorph sends V to the family of its centres on the schemes. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.fractionSpec
       kind: definition
       status: proved

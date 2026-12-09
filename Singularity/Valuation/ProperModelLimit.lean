@@ -24,10 +24,6 @@ The book writes `Y ≥ X` when there is a `k`-morphism `Y ⟶ X` that induces th
 * `schemeLimit`, `schemeLimitHomeomorph`: the inverse limit of the underlying spaces of the schemes, homeomorphic to the inverse limit `modelLimit` of the spaces of points.
 * `schemeCenterHomeomorph`: **Proposition 4.2.5**, `ZR(K/k)` is homeomorphic to the inverse limit of the underlying spaces of the schemes of the proper models, by `V ↦ (center V)_𝒜`.
 
-## The choices
-
-The file is outside the main line, as `Singularity/Valuation/ProperModelScheme.lean` is: the Target T8 files that it uses import modules of the archive.
-
 ## References
 
 * [ZS60] O. Zariski and P. Samuel, *Commutative algebra, Volume II*, 1960, Chapter VI, Section 17.
