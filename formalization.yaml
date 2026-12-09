@@ -19653,6 +19653,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: on the localization of the chart R[(z)/z_j] of the blowup along distinct parameters at a point over the closed point, z_i = z_j g with g a unit or g a parameter with (g) prime and z_j not in (g) (isPrime_span_singleton_of_isRegularSystemOfParameters). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.mem_support_iff_stalkIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: a point lies in the support of an ideal sheaf exactly when the stalk of the ideal lies in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.specializes_of_comap_maximalIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: two generizations of a point specialize to each other when the pulled back maximal ideals are ordered. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.stalkSpecializes_germ_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the specialization map of stalks sends the germ of a global section to its germ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.isRegularLocalRing_quotient_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the stalk of the quotient by the ideal of a regular centre is a regular local ring at a point of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.germ_appTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the germ of the pullback of a global section along a morphism is the image of its germ by the stalk map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.map_stalkSpecializes_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the specialization maps of stalks commute with the stalk maps of a morphism, on ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudSpan.stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant passes from a stalk to the stalk at a generization, which is a localization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudAt
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant at a point: the local equation e of the exceptional ideal, a derivation D and G with G in the span of D^i(F/e^d), i < d, such that if G is in the maximal ideal then (G) is prime and G is a parameter, and every generization where G vanishes lies in the support of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant on a locally noetherian regular scheme: the exceptional ideals are compatible with generization and IsGiraudAt holds at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant puts the locus of order d of the transform inside the support of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.mem_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: at a point of a centre inside the locus of order d, the function G of the invariant lies in the stalk of the ideal of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.exists_blowup_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: on the stalk of the blowup along a regular centre through a point where G lies in the centre, there are an exceptional equation t, a derivation tD and a strict transform G'' with phi(G) = phi(t) G'', where G'' is a parameter with (G'') prime and t not in (G'') when G'' is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant passes to the blowup along a regular centre inside the locus of order d, with the strict transform of H and the exceptional ideal multiplied by the ideal of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrderBlowupSequence.isGiraudInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant holds after every sequence of blowups along regular centres in the locus of order d, if it holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrderBlowupSequence.transformOrderLocus_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: after every such sequence of blowups the locus of order d of the transform lies in the strict transform of H, if the invariant holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
