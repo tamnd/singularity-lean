@@ -87229,6 +87229,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: a flat map from F_p[Q] to a Noetherian local ring T, sending the monomials into the maximal ideal, with T/I regular, gives a log chart of T with monoid Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsToricMonoid.exists_isInteriorElement
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: a toric monoid has an interior element, the sum of a finite set of generators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.monoIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the ideal J_F of k[Q] spanned by the monomials t^a with a not in the face F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.algProj
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the ring map k[Q] -> k[F] sending t^a to t^a for a in the face F and to 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.algSect
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the ring map k[F] -> k[Q] induced by the inclusion of the face F in Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.algQuotEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: k[Q]/J_F is isomorphic to k[F] for a face F of Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.stratumMap
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the ring map F_p[F] -> R/I_{Q \ F}, t^a to e^a, for the face F of a prime p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.flat_stratumMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the stratum ring R/I_{Q \ F} is flat over F_p[F], by base change of the flat map F_p[Q] -> R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.flatBoundaryIdeal_stratumMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the boundary ideal of the stratum ring for the monoid F is the image of I_Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the stratum ring modulo its boundary ideal is R/I_Q, a regular local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.stratumChart
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the stratum ring R/I_{Q \ F} of a prime p has a log chart with monoid the face F of p. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP
       kind: theorem
       status: proved
