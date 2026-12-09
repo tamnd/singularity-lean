@@ -52,6 +52,7 @@ import Singularity.Control.CrossingInteriorSet
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
+import Singularity.Control.StepE6
 
 /-!
 # Control

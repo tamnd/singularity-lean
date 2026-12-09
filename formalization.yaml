@@ -77044,3 +77044,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the local ring of the quadric cone chart at the prime of the line V(x, y) is log regular for (x) = (y^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.not_isRegular_of_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: a toric cone with a linear form that is positive on the nonzero elements of its monoid and takes the value 1 at more elements than the dimension is not regular, by the count of Proposition 6.4.4(4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_J_sigmaOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: J = (x^2, y^3) is (y^3) on the chart of the cone spanned by (1, 0) and (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_J_sigmaTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: J = (x^2, y^3) is (x^2) on the chart of the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.not_isRegular_sigmaOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the chart of the cone spanned by (1, 0) and (3, 2), the A_1 chart, is not regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.not_isRegular_sigmaTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the chart of the cone spanned by (3, 2) and (0, 1), the cone over the twisted cubic, is not regular. The identification of the normalized blowup of (x^2, y^3) with this toric surface is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
