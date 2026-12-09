@@ -78629,6 +78629,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypotheses as Corollary 25.1.1.'
+    - name: Singularity.NagataScheme.chartMap
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): for a model M whose charts are charts of nonempty affine open sets of an integral scheme X, the open immersion from Spec A to X of a chart A of M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.schemeHom
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the map from the scheme of M to X, glued from the open immersions of the charts, which agree on the overlaps since they agree on Spec K and X is separated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.schemeHom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the map from the scheme of M to X lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.modelLocalRing_eq_stalkSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the local ring in K of a point of the scheme of M is the local ring in K of its image in X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.isOpenImmersion_schemeHom
+      kind: instance
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the map from the scheme of M to X is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.schemeHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the map from the scheme of M to X is surjective if the affine open sets of the charts in M cover X. Properness is not needed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.schemeIso
+      kind: definition
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): the isomorphism of the scheme of M with X when the affine open sets of the charts in M cover X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.exists_iso_schemeModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): an integral scheme, separated, quasi-compact and locally of finite type over k, is isomorphic over k to the scheme of the model of the charts of a finite affine cover, by an isomorphism that preserves the local rings in K. This is the separated form of exists_iso_properModel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.NagataScheme.exists_compactification_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem for an integral scheme, from the theorem of Nagata for models of Zariski (T8Nagata.nagataCompactification, after Vojta): an integral scheme, separated, quasi-compact and locally of finite type over k, has an open immersion over k into a scheme proper over k, the scheme of a complete model that contains the model of its charts. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsFunctionField.exists_isAffineModel
       kind: theorem
       status: proved
