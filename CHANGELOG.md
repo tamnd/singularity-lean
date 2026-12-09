@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.74 - 2026-12-09
+
+This release proves Corollary 18.2.6(c), parts (2) and (4) of Example 17.2.6, and Proposition 6.4.4(5) on an affine toric variety.
+
+### Added
+- Corollary 18.2.6(c): for a finite p-basis B of a ring of characteristic p, the derivations ∂_b form the basis of Der(R) dual to B (`IsRingPBasis.derivationBasis`, `IsRingPBasis.derivationBasis_apply`, `IsRingPBasis.derivationBasis_repr`, `IsRingPBasis.eq_sum_derivation`, `IsRingPBasis.derivation_ext`, `Flows/DerivationBasis.lean`). With `IsRingPBasis.coeff_single_taylor` the corollary is in Lean in full (#2323).
+- Example 17.2.6, parts (2) and (4): L = k(x, y) has rational rank 1, s = 0 and corank 1, and (k(x), y) is a terminal pair (`ratRank_adjoin_eq_one`, `corank_adjoin_pair`, `isTerminalPair_adjoin_pair`, `corank_corankOne`, `isTerminalPair_corankOne`, `Charts/Examples/TerminalPair.lean`). Parts (1) and (3) are not in Lean (#2322).
+- Proposition 6.4.4(5) on an affine toric variety U_σ: the orbit ideals, their quotients, their gluing along faces, and the smallest face of a point (`Toric.orbitIdeal`, `Toric.orbitQuotientEquiv`, `Toric.map_faceHom_orbitIdeal`, `Toric.exists_orbitCone`, `Scheme/ToricOrbitIdeal.lean`). The ideal sheaf on X_Σ needs the toric variety of a fan with cones that are not regular, which is not in Lean (#2324).
+
+### Changed
+- The 0.11.73 entry of this file now lists #2317 (#2319, #2320).
+
 ## 0.11.73 - 2026-12-09
 
 This release proves Corollary 11.1.12 in full, one more claim of Lemma 12.2.1, steps (2) to (4) of Example 13.4.7, and the rings of Examples 13.5.5 and 13.5.6.
