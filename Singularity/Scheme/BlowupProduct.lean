@@ -36,6 +36,8 @@ With (a) and (b) the universal properties of `p` and `q` combine to the universa
 
 * `Singularity.isInvertibleInverseImage_comap_iff`: the inverse image of `J 𝒪_{X₁}` along `q` is
   invertible if and only if the inverse image of `J` along `q ≫ p` is.
+* `Singularity.isInvertibleInverseImage_comp_of_isIso_restrict`: fact (a) for any morphism with
+  an invertible inverse image of `K` that is an isomorphism off the support of `K`.
 * `Singularity.IsBlowup.isInvertibleInverseImage_comp`: fact (a).
 * `Singularity.isInvertibleInverseImage_pow`: powers of an invertible inverse image are invertible.
 * `Singularity.IsBlowup.comp`: Proposition 6.1.6.
@@ -55,6 +57,9 @@ The definition is Noetherian because Mathlib has no inverse image of an ideal sh
 Cartier divisor; the section "Why `X` is locally Noetherian" of `Singularity/Scheme/Projective.lean`
 explains this. A version for every scheme needs a definition of the blowup for all schemes, which
 Mathlib does not have, and `IsBlowup` lives in a statement file, so this file does not change it.
+`Singularity/Scheme/UniversalBlowupProduct.lean` proves the proposition for
+`Singularity.IsUniversalBlowup`, the blowup of any scheme, with fact (a) in the general form
+`Singularity.isInvertibleInverseImage_comp_of_isIso_restrict` of this file.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -80,13 +85,15 @@ theorem isInvertibleInverseImage_comap_iff {q : Z ⟶ Y} {p : Y ⟶ X} {J : X.Id
       obtain ⟨a, ha, he⟩ := H z
       exact ⟨a, ha, (h z).trans he⟩⟩
 
-/-- Fact (a) in the proof of Proposition 6.1.6 of Volume 10. Let `q : Z ⟶ Y` be the blowup of a
-locally Noetherian scheme along `K`, and let `f : Y ⟶ X` be a morphism with an invertible inverse
-image of `I`. Then the inverse image of `I` along `q ≫ f` is invertible. -/
-theorem IsBlowup.isInvertibleInverseImage_comp [IsLocallyNoetherian Y] {K : Y.IdealSheafData}
-    {q : Z ⟶ Y} (hq : IsBlowup q K) {f : Y ⟶ X} {I : X.IdealSheafData}
-    (hf : IsInvertibleInverseImage f I) : IsInvertibleInverseImage (q ≫ f) I := by
-  have := hq.isIso_restrict_supportCompl
+/-- Fact (a) in the proof of Proposition 6.1.6 of Volume 10, for any morphism that behaves like a
+blowup. Let `q : Z ⟶ Y` be a morphism of arbitrary schemes such that the inverse image of `K` is
+invertible and `q` is an isomorphism over the complement of the support of `K`. Let `f : Y ⟶ X` be
+a morphism with an invertible inverse image of `I`. Then the inverse image of `I` along `q ≫ f` is
+invertible. -/
+theorem isInvertibleInverseImage_comp_of_isIso_restrict {K : Y.IdealSheafData} {q : Z ⟶ Y}
+    (hK : IsInvertibleInverseImage q K) [IsIso (q ∣_ supportCompl K)] {f : Y ⟶ X}
+    {I : X.IdealSheafData} (hf : IsInvertibleInverseImage f I) :
+    IsInvertibleInverseImage (q ≫ f) I := by
   have hc : ∀ z, pullbackIdealAt (q ≫ f) I z =
       (pullbackIdealAt f I (q z)).map (q.stalkMap z).hom := fun z => by
     rw [pullbackIdealAt, pullbackIdealAt, Ideal.map_map, Scheme.Hom.stalkMap_comp]
@@ -113,7 +120,7 @@ theorem IsBlowup.isInvertibleInverseImage_comp [IsLocallyNoetherian Y] {K : Y.Id
   refine ⟨_, ?_, hz⟩
   rw [mem_nonZeroDivisors_iff_right]
   intro r hr
-  refine hq.invertible.eq_zero_of_forall fun s hs hsK => ?_
+  refine hK.eq_zero_of_forall fun s hs hsK => ?_
   obtain ⟨b, hb, hbe⟩ := hgood s hsK
   have hspan : Ideal.span {(Z.presheaf.stalkSpecializes hs).hom ((q.stalkMap z).hom a)} =
       Ideal.span {b} := by
@@ -130,6 +137,15 @@ theorem IsBlowup.isInvertibleInverseImage_comp [IsLocallyNoetherian Y] {K : Y.Id
     exact hb
   exact mem_nonZeroDivisors_iff_right.1 (mul_mem_nonZeroDivisors.1 hprod).2 _
     (by rw [← map_mul, hr, map_zero])
+
+/-- Fact (a) in the proof of Proposition 6.1.6 of Volume 10. Let `q : Z ⟶ Y` be the blowup of a
+locally Noetherian scheme along `K`, and let `f : Y ⟶ X` be a morphism with an invertible inverse
+image of `I`. Then the inverse image of `I` along `q ≫ f` is invertible. -/
+theorem IsBlowup.isInvertibleInverseImage_comp [IsLocallyNoetherian Y] {K : Y.IdealSheafData}
+    {q : Z ⟶ Y} (hq : IsBlowup q K) {f : Y ⟶ X} {I : X.IdealSheafData}
+    (hf : IsInvertibleInverseImage f I) : IsInvertibleInverseImage (q ≫ f) I := by
+  have := hq.isIso_restrict_supportCompl
+  exact isInvertibleInverseImage_comp_of_isIso_restrict hq.invertible hf
 
 /-- The inverse image of a power of `I` is invertible when the inverse image of `I` is. -/
 theorem isInvertibleInverseImage_pow (g : Y ⟶ X) {I : X.IdealSheafData}
