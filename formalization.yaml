@@ -86313,6 +86313,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on Bl_0 A^2 with pi = (xy), a point w with a = -log |x|_w is centred at the origin of the chart (x, y_1) exactly when 0 < a < 1/2, at the origin of the other chart exactly when 1/2 < a < 1, on the orbit of the ray through (1, 1) exactly when a = 1/2, and at the generic point of E exactly when w = w_{1/2}.'
+    - name: Singularity.CuspPoint.arc
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the arc t -> (t^2, t^3) of the cusp y^2 = x^3, as the ring map k[x, y] -> k[t], f -> f(t^2, t^3).'
+    - name: Singularity.CuspPoint.cuspSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the cusp point of Example 7.2.8, |f|_C = e^(-ord_t f(t^2, t^3)/2) on k[x, y], the pull back along the arc of the Gauss seminorm of k[t] with |t| = e^(-1/2).'
+    - name: Singularity.CuspPoint.radii
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the radii (e^(-1), e^(-3/2)) of the monomial point |.|_(1,3/2) in (x, y), the divisorial point of the third blowup resolving the cusp.'
+    - name: Singularity.CuspPoint.cuspSeminorm_eq_exp_order
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: |f|_C = e^(-ord_t f(t^2, t^3)/2) when f(t^2, t^3) is nonzero (Example 7.2.8). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the cusp point has |x|_C = e^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the cusp point has |y|_C = e^(-3/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: by Proposition 7.2.5, the cusp point is at most the monomial point |.|_(1,3/2) with |x| = e^(-1) and |y| = e^(-3/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_cusp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the cusp point vanishes at y^2 - x^3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.planeGauss_cusp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the monomial point |.|_(1,3/2) has |y^2 - x^3| = e^(-3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_cusp_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the inequality |.|_C <= |.|_(1,3/2) is strict at y^2 - x^3, where the values are 0 and e^(-3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: the cusp point is not the monomial point |.|_(1,3/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.cuspSeminorm_X_zero_pow_three
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: |x^3|_C = |y^2|_C, so x_3 = x^3/y^2 has |x_3|_C = 1 on the third blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CuspPoint.planeGauss_cusp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(2) of the handbook: |y^2 - x^3|_(1,3/2) = |y^2|_(1,3/2), so 1 - x_3 has value 1 at the divisorial point of the third blowup, while |1 - x_3|_C = 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.eq_zero_of_forall_pow_dvd_of_isHausdorff
       kind: theorem
       status: proved
