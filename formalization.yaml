@@ -67236,6 +67236,374 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4): the centre of w is the origin iff 0 < a(w) < 1, on the link of (A^2, x y).'
+    - name: Singularity.planeGauss
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeGauss_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.le_planeGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeGauss_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.isNonarchimedean_planeGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeGauss_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeGauss_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.apply_le_planeGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.isNonarchimedean_comapSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreParam
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreRadii_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreRadii_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreMonomialHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreExp
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreExp_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreExp_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreExp_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreMonomialHom_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.coeff_fibreMonomialHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift_neg_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreHom_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreHom_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreHom_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreHom_branch
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreShift_neg_fibreHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreParam_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreParam_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.one_sub_fibreParam
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.exp_fibreStep_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.cast_add_pos_of_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.cast_add_pos_of_det_int
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.isNonarchimedean_fibreGauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_C_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_X_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.isNonarchimedean_fibreSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_X_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_branch
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.continuous_fibreSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreSeminorm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreGauss_C_mul_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcSeminorm_X_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreArcHom_branch
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeSeminormSection
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeSeminormBethPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeSeminormBethPoint_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeSeminormPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeValue_planeSeminormPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.continuous_planeSeminormPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.segmentParam_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.segmentParam_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.sqrt_two_sub_one_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeValue_segmentPoint_sqrt_two_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5): E4, the monomial point with weights (1, sqrt 2) normalized by |x y| = e^(-1), is w_(sqrt 2 - 1).'
+    - name: Singularity.eq_segmentPoint_sqrt_two_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5): E4 is the only point of the link of (A^2, x y) with |x| = e^(-(sqrt 2 - 1)).'
+    - name: Singularity.fibreBranchSet
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.exists_isOpen_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6): the branch B_c is open in the fibre over w_a.'
+    - name: Singularity.segmentPoint_notMem_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6): w_a does not lie on the branch B_c.'
+    - name: Singularity.disjoint_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6): the branches B_c and B_d are disjoint for distinct units c and d.'
+    - name: Singularity.fibreBranchPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeValue_fibreBranchPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.continuous_fibreBranchPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreBranchPoint_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.fibreBranchPoint_mem_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.segmentPoint_mem_closure_fibreBranchSet_of_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.exists_nat_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.segmentPoint_mem_closure_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) and (7): for a = i/(i+j), i >= 1, w_a lies in the closure of every branch B_c, c a unit.'
+    - name: Singularity.fibreArcPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeValue_fibreArcPoint_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(5)-(8), supporting declaration for the fibres of the retraction of the link of (A^2, x y) onto the segment.'
+    - name: Singularity.planeValue_fibreArcPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7): y^i - c x^j lies in the kernel of the end of the branch B_c.'
+    - name: Singularity.fibreArcPoint_mem_fibreBranchSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7): the end of the branch B_c lies on B_c.'
+    - name: Singularity.fibre_eq_singleton_iff_irrational
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(8): for 0 <= a <= 1 the fibre over w_a is a single point iff a is irrational.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
