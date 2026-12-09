@@ -139,6 +139,7 @@ import Singularity.Link.ToricVariety
 import Singularity.Link.ToricMorphism
 import Singularity.Link.ToricResolution
 import Singularity.Link.ToricVarietyRegular
+import Singularity.Link.ToricVarietyNormal
 import Singularity.Link.ToricSubdivisionIso
 import Singularity.Link.ToricResolutionBlowup
 import Singularity.Link.Divisorial
