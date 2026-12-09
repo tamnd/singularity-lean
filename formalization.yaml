@@ -68837,6 +68837,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: let K be a field, M a finitely generated monoid with a grading that vanishes only at 0 and an embedding in Z^n, and theta : K[M] -> T a map to a Noetherian local ring with theta(n) T = m_T, residue field the image of K[M] and dim T >= n. Then T is flat over K[M]. The completion of K[M] at n is a domain of dimension at most n, so its surjection onto the completion of T is bijective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isCohenMacaulayLocalRing_of_map_degIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 10, Theorem 6.3.5(1) of the handbook (item A.3.1(a)), the Cohen-Macaulay part, step 5 (characteristic p), the transfer: under the hypotheses of flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq, if K[M] localized at its monomial ideal is a Cohen-Macaulay local ring, then so is T, since the localization maps flatly to T with m T = m_T. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.CoordRing
       kind: definition
       status: proved
@@ -68972,7 +68976,7 @@ status:
     - name: Singularity.LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is an integrally closed domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a normal domain since k[Q + N^c] is, and both properties descend to R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is an integrally closed domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a normal domain since k[Q + N^c] is, and both properties descend to R. Moreover R is Cohen-Macaulay if k[Q + N^c] localized at its monomial ideal is, for every field k of characteristic p (isCohenMacaulayLocalRing_of_map_degIdeal_eq, then descent along R -> R-hat by isCohenMacaulayLocalRing_iff_of_flat). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isDomain
       kind: theorem
       status: proved

@@ -462,6 +462,7 @@ import Singularity.Algebra.RegularSequenceLength
 import Singularity.Algebra.CohenMacaulayFormula
 import Singularity.Algebra.CohenMacaulayRing
 import Singularity.Algebra.CohenMacaulayFlat
+import Singularity.Algebra.MonoidAlgebraCohenMacaulay
 import Singularity.Algebra.ColonCapturing
 import Singularity.Algebra.ToricCohenMacaulay
 import Singularity.Algebra.DedekindCatenary

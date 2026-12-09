@@ -185,7 +185,7 @@ end IsToricMonoid
 theorem LogChart.isIntegrallyClosed {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R}
     (C : LogChart R P) (p : ℕ) [Fact p.Prime] [CharP R p] [IsNoetherianRing R] :
     IsIntegrallyClosed R :=
-  (C.flat_monoMap_and_isDomain_and_isIntegrallyClosed p).2.2 fun K =>
+  (C.flat_monoMap_and_isDomain_and_isIntegrallyClosed p).2.2.1 fun K =>
     IsToricMonoid.isIntegrallyClosed_prod K C.isToric C.dim
 
 end Singularity
