@@ -70217,6 +70217,102 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the residual count pot(l, U, psi) = p mult(residual polynomial at the residue of zeta). Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.pot_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the potential does not change when the polynomial is multiplied by a non-zero constant, used in Example 16.5.5 of the handbook.'
+    - name: Singularity.Monomialization.one_sub_pow_mem_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: 1 - x^n lies in k(x).'
+    - name: Singularity.Monomialization.artinSchreierReducedPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the reduced polynomial psi1(Z) = Z(1 - x1^(p-1)) - 1 over l1 = k(x1) for x1 = x / U.'
+    - name: Singularity.Monomialization.aeval_artinSchreierReducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: psi1(z) = z(1 - x1^(p-1)) - 1.'
+    - name: Singularity.Monomialization.aeval_artinSchreierExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: psi(U) = x1^(p(p-1)) zeta^(p-1) psi1(zeta) for x1 = x / U and zeta = U^p / x^(p-1).'
+    - name: Singularity.Monomialization.ne_zero_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: U is not zero.'
+    - name: Singularity.Monomialization.order_div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6: x1 = x / U has order 1/p.'
+    - name: Singularity.Monomialization.absVal_div_lt_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6: |x1| < 1 for x1 = x / U.'
+    - name: Singularity.Monomialization.absVal_pow_div_lt_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: |x1^(p-1)| < 1.'
+    - name: Singularity.Monomialization.residue_one_sub_pow_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the leading coefficient 1 - x1^(p-1) of psi1 has residue 1.'
+    - name: Singularity.Monomialization.one_sub_pow_ne_zero_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: 1 - x1^(p-1) is not zero.'
+    - name: Singularity.Monomialization.reduction_artinSchreierReducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the reduction Z - 1 of psi1 is minus the residual polynomial 1 - Z.'
+    - name: Singularity.Monomialization.aeval_inv_artinSchreierReducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: Z_0 = (1 - x1^(p-1))^(-1) is a zero of psi1.'
+    - name: Singularity.Monomialization.pot_artinSchreierReducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the zero Z_0 of psi1 lies in l1, so pot(l1, zeta, psi1) = 0.'
+    - name: Singularity.Monomialization.algebraicIndependent_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: x and U are algebraically independent over k.'
+    - name: Singularity.Monomialization.range_optionElim_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the range of the two-term family (a, b) indexed by Option Unit, used in Example 16.5.5 of the handbook.'
+    - name: Singularity.Monomialization.adjoin_div_eq_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6 and step 10: k(x1, zeta) = k(x, U), the exchanged field.'
+    - name: Singularity.Monomialization.transcendental_div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: zeta is transcendental over l1 = k(x1).'
+    - name: Singularity.Monomialization.inv_mem_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: Z_0 = (1 - x1^(p-1))^(-1) lies in l1 = k(x1).'
+    - name: Singularity.Monomialization.transcendental_sub_inv_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: zeta - Z_0 is transcendental over l1.'
+    - name: Singularity.Monomialization.absVal_sub_inv_lt_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: |zeta - Z_0| < 1.'
+    - name: Singularity.Monomialization.isState_sub_inv_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: the new state (l1, zeta - Z_0).'
+    - name: Singularity.Monomialization.comp_artinSchreierReducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: psi1(Z + Z_0) = (1 - x1^(p-1)) Z.'
+    - name: Singularity.Monomialization.measure_sub_inv_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: the new state with the polynomial psi1(Z + Z_0) has measure (0, 1), so it is not a unit start.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved

@@ -35,7 +35,7 @@ The chart `S` is `AbhyankarPoint.monomialChart k (fun _ : Fin 1 => x)`, as in `O
 
 ## What is not proved
 
-The reduced polynomial `ψ'` over `l' = k(x')`, the new state and `pot' = 0` of step 7, the chart of step 9 and step 10 are not formalized here.
+The reduced polynomial `ψ'` over `l' = k(x')` with `pot' = 0` of step 7 and the new state of step 10 are in `OneVariable/OutsideArtinSchreierReduced.lean`. The chart of step 9 is not formalized.
 -/
 
 open NNReal Polynomial
