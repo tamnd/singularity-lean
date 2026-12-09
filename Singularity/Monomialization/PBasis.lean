@@ -22,6 +22,7 @@ import Singularity.Monomialization.PBasis.Kunz
 import Singularity.Monomialization.PBasis.JacobianRank
 import Singularity.Monomialization.PBasis.JacobianIdeal
 import Singularity.Monomialization.PBasis.JacobianSingularBaseChange
+import Singularity.Monomialization.PBasis.JacobianSeparableBaseChange
 import Singularity.Monomialization.PBasis.Differentials
 import Singularity.Monomialization.PBasis.DifferentialsSeparable
 import Singularity.Monomialization.PBasis.DifferentialsInfinite
