@@ -32,6 +32,12 @@ be a morphism such that the inverse image of `I` is invertible, in the sense of
 * `Singularity.exists_away_map_eq_span_singleton`: let `B` be Noetherian, let `J` be an ideal of
   `B` and let `x ∈ J`. If `J B_p = (x/1)` and `x/1` is a nonzerodivisor of `B_p`, then there is
   `s ∉ p` such that `J B_s = (x/1)` and `x/1` is a nonzerodivisor of `B_s`.
+* `Singularity.exists_mul_mem_span_singleton_of_fg`: if `J` is finitely generated and
+  `J B_p ⊆ (x/1)`, then `s J ⊆ (x)` in `B` for some `s ∉ p`. No Noetherian hypothesis is needed.
+* `Singularity.map_eq_span_singleton_of_mul_mem`: if `x ∈ J`, `s J ⊆ (x)` and `s` becomes a unit
+  in `L`, then `J L = (x)`.
+* `Singularity.algebraMap_mem_nonZeroDivisors_away_of_forall`: if `x/1` is a nonzerodivisor of
+  `B_q` for every prime `q` with `s ∉ q`, then `x/1` is a nonzerodivisor of `B_s`.
 * `Singularity.exists_mem_span_singleton_eq_of_mem_nonZeroDivisors`: in a local ring, if a finite
   set `G` generates the ideal `(a)` and `a` is a nonzerodivisor, then one element of `G` generates
   `(a)` and is a nonzerodivisor.
@@ -150,7 +156,92 @@ theorem exists_away_map_eq_span_singleton [IsNoetherianRing B] {J : Ideal B} {x 
     rw [hb] at hbd
     exact hdu.mul_left_eq_zero.1 hbd
 
+/-- Let `J` be a finitely generated ideal of `B` and let `x ∈ B`. If `J B_p ⊆ (x/1)`, then there
+is `s ∉ p` with `s y ∈ (x)` for every `y ∈ J`. No Noetherian hypothesis is needed: one `t ∉ p` for
+each of the finitely many generators of `J` is enough. -/
+theorem exists_mul_mem_span_singleton_of_fg {J : Ideal B} (hJ : J.FG) {x : B}
+    (hJx : J.map (algebraMap B Bp) ≤ Ideal.span {algebraMap B Bp x}) :
+    ∃ s ∈ p.primeCompl, ∀ y ∈ J, s * y ∈ Ideal.span {x} := by
+  classical
+  obtain ⟨G, hG⟩ := hJ
+  have hy : ∀ y ∈ G, ∃ t ∈ p.primeCompl, t * y ∈ Ideal.span {x} := fun y hy =>
+    exists_mul_mem_span_singleton_of_map_mem (Bp := Bp)
+      (hJx (Ideal.mem_map_of_mem _ (hG ▸ Submodule.subset_span hy)))
+  choose! t ht hty using hy
+  refine ⟨∏ y ∈ G, t y, prod_mem fun y hy => ht y hy, fun y hyJ => ?_⟩
+  rw [← hG] at hyJ
+  induction hyJ using Submodule.span_induction with
+  | mem z hz =>
+    obtain ⟨r, hr⟩ := Finset.dvd_prod_of_mem t hz
+    rw [hr, mul_right_comm]
+    exact Ideal.mul_mem_right _ _ (hty z hz)
+  | zero => rw [mul_zero]; exact zero_mem _
+  | add a b _ _ ha hb => rw [mul_add]; exact add_mem ha hb
+  | smul c a _ ha => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ ha
+
 end Spread
+
+section Spread'
+
+variable {B : Type*} [CommRing B]
+
+/-- Let `L` be a `B`-algebra in which `s` is a unit. If `s y ∈ (x)` in `B`, then `y ∈ (x)` in
+`L`. -/
+theorem algebraMap_mem_span_singleton_of_mul_mem {L : Type*} [CommRing L] [Algebra B L]
+    {s x y : B} (hs : IsUnit (algebraMap B L s)) (h : s * y ∈ Ideal.span {x}) :
+    algebraMap B L y ∈ Ideal.span {algebraMap B L x} := by
+  obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 h
+  rw [Ideal.mem_span_singleton']
+  refine ⟨hs.unit⁻¹ * algebraMap B L b, ?_⟩
+  rw [mul_assoc, ← map_mul, hb, map_mul, ← mul_assoc, IsUnit.val_inv_mul, one_mul]
+
+/-- Let `L` be a `B`-algebra in which `s` is a unit, let `x ∈ J`, and suppose that `s y ∈ (x)` for
+every `y ∈ J`. Then `J L = (x)`. -/
+theorem map_eq_span_singleton_of_mul_mem {L : Type*} [CommRing L] [Algebra B L] {J : Ideal B}
+    {s x : B} (hx : x ∈ J) (hs : IsUnit (algebraMap B L s))
+    (h : ∀ y ∈ J, s * y ∈ Ideal.span {x}) :
+    J.map (algebraMap B L) = Ideal.span {algebraMap B L x} :=
+  le_antisymm (Ideal.map_le_iff_le_comap.2 fun y hy =>
+      algebraMap_mem_span_singleton_of_mul_mem hs (h y hy))
+    (by rw [Ideal.span_le, Set.singleton_subset_iff]; exact Ideal.mem_map_of_mem _ hx)
+
+/-- Let `s, x ∈ B`. If `x` is a nonzerodivisor of `B_q` for every prime `q` with `s ∉ q`, then `x`
+is a nonzerodivisor of `B_s`. If `z x = 0` in `B`, then the annihilator of `z` lies in no prime
+avoiding `s`, so `s` is in its radical and `s^n z = 0`. No Noetherian hypothesis is needed. -/
+theorem algebraMap_mem_nonZeroDivisors_away_of_forall {s x : B}
+    (h : ∀ (q : Ideal B) [q.IsPrime], s ∉ q →
+      algebraMap B (Localization.AtPrime q) x ∈ nonZeroDivisors (Localization.AtPrime q)) :
+    algebraMap B (Localization.Away s) x ∈ nonZeroDivisors (Localization.Away s) := by
+  set L := Localization.Away s
+  have hunit : IsUnit (algebraMap B L s) := IsLocalization.Away.algebraMap_isUnit s
+  rw [mem_nonZeroDivisors_iff_right]
+  intro z hz
+  obtain ⟨⟨b, d⟩, hbd⟩ := IsLocalization.surj (Submonoid.powers s) z
+  have h1 : algebraMap B L (b * x) = 0 := by
+    rw [map_mul, ← hbd, mul_right_comm, hz, zero_mul]
+  obtain ⟨c, hc⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers s) L _).1 h1
+  have hcb : ((c : B) * b) * x = 0 := by rw [mul_assoc]; exact hc
+  have hrad : s ∈ ((Submodule.span B {(c : B) * b}).annihilator).radical := by
+    rw [Ideal.radical_eq_sInf, Ideal.mem_sInf]
+    rintro q ⟨hIq, hq⟩
+    by_contra hsq
+    obtain ⟨m, hm, hmb⟩ :=
+      exists_mul_eq_zero_of_mul_eq_zero (p := q) (Bp := Localization.AtPrime q) (h q hsq) hcb
+    refine hm (hIq ?_)
+    rw [Submodule.mem_annihilator_span_singleton, smul_eq_mul]
+    exact hmb
+  obtain ⟨n, hn⟩ := hrad
+  rw [Submodule.mem_annihilator_span_singleton, smul_eq_mul] at hn
+  have hcu : IsUnit (algebraMap B L c) := IsLocalization.map_units L c
+  have hdu : IsUnit (algebraMap B L d) := IsLocalization.map_units L d
+  have hb : algebraMap B L b = 0 := by
+    have := congrArg (algebraMap B L) hn
+    rw [map_mul, map_mul, map_pow, map_zero] at this
+    exact hcu.mul_right_eq_zero.1 ((hunit.pow n).mul_right_eq_zero.1 this)
+  rw [hb] at hbd
+  exact hdu.mul_left_eq_zero.1 hbd
+
+end Spread'
 
 /-- Let `L` be a local ring and let `G` be a finite set of `L`. If `G` generates the ideal `(a)`
 and `a` is a nonzerodivisor, then one element `g ∈ G` generates `(a)` and `g` is a

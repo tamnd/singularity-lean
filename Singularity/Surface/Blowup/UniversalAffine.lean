@@ -6,17 +6,17 @@ import Singularity.Surface.Blowup.UniversalChart
 import Singularity.Surface.Blowup.StalkInvertible
 
 /-!
-# The universal property of the blowup for an affine Noetherian scheme
+# The universal property of the blowup for an affine scheme
 
 Handbook: Volume 4, Section 1.1 (Blowups). Target T8, issue #686, step A3 of the blowup plan.
 
 Let `I` be a finitely generated ideal of the commutative ring `A`, let `Bl` be the blowup of
 `Spec A` along `I` (`Singularity.Algebra.blowupScheme`) and let `π : Bl ⟶ Spec A` be its structure
-map. Let `B` be a Noetherian ring and let `g : Spec B ⟶ Spec A` be a morphism such that the inverse
+map. Let `B` be a ring and let `g : Spec B ⟶ Spec A` be a morphism such that the inverse
 image of `I` on `Spec B` is invertible (`Singularity.IsInvertibleInverseImage`). This file proves
 that `g` factors as `h ≫ π` for exactly one `h : Spec B ⟶ Bl`. This is Volume 4, Theorem 1.1.2,
-part 3 of the handbook for an affine Noetherian scheme `Spec B`, in the form of the field
-`universal` of `Singularity.IsBlowup`.
+part 3 of the handbook for an affine scheme `Spec B`, in the form of the field `universal` of
+`Singularity.IsBlowup`. No Noetherian hypothesis on `B` is needed.
 
 The proof has three steps.
 
@@ -43,9 +43,9 @@ The proof has three steps.
 
 ## What is not proved
 
-The scheme `T` of the universal property is affine here. The case of a locally Noetherian scheme
-`T`, and the statement `Singularity.IsBlowup (blowupSchemeToSpec I) (specIdealSheaf I)`, are step A4
-of the blowup plan.
+The scheme `T` of the universal property is affine here. The case of an arbitrary scheme `T`, and
+the statement `Singularity.IsBlowup (blowupSchemeToSpec I) (specIdealSheaf I)`, are in
+`Singularity.Surface.Blowup.UniversalLocal`.
 -/
 
 universe u
@@ -125,14 +125,14 @@ theorem blowupSchemeLift_pullback (hf : f ∈ I) (hg : g ∈ I)
 
 end Overlap
 
-/-! ### The universal property on an affine Noetherian scheme -/
+/-! ### The universal property on an affine scheme -/
 
 section Universal
 
-variable {B : Type u} [CommRing B] [IsNoetherianRing B]
+variable {B : Type u} [CommRing B]
 
-/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme.** Let `I`
-be a finitely generated ideal of `A` and let `B` be a Noetherian `A`-algebra such that the inverse
+/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine scheme.** Let `I` be a
+finitely generated ideal of `A` and let `B` be an `A`-algebra such that the inverse
 image of `I` on `Spec B` is invertible. Then there is exactly one morphism `h : Spec B ⟶ Bl` over
 `Spec A`. -/
 theorem existsUnique_hom_blowupScheme_of_isInvertibleInverseImage [Algebra A B] (hI : I.FG)
@@ -168,8 +168,8 @@ theorem existsUnique_hom_blowupScheme_of_isInvertibleInverseImage [Algebra A B] 
     exact eq_blowupSchemeLift (hfI p) (hspan p).le (hnz p) _
       ((Category.assoc _ _ _).trans ((congrArg (𝒰.f p ≫ ·) hh).trans (hcov p)))
 
-/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme, for each
-morphism.** Let `I` be a finitely generated ideal of `A`, let `B` be a Noetherian ring and let
+/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine scheme, for each morphism.**
+Let `I` be a finitely generated ideal of `A`, let `B` be a ring and let
 `g : Spec B ⟶ Spec A` be a morphism such that the inverse image of `I` on `Spec B` is invertible.
 Then `g = h ≫ π` for exactly one morphism `h : Spec B ⟶ Bl`. This is the field `universal` of
 `Singularity.IsBlowup` for the schemes `Spec B`. -/
