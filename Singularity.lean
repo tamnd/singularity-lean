@@ -140,6 +140,7 @@ import Singularity.Link.ToricMorphism
 import Singularity.Link.ToricResolution
 import Singularity.Link.ToricVarietyRegular
 import Singularity.Link.ToricSubdivisionIso
+import Singularity.Link.ToricResolutionBlowup
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
@@ -229,6 +230,7 @@ import Singularity.Algebra.NormalizedChart
 import Singularity.Algebra.IntegralClosureInvertible
 import Singularity.Scheme.IntegralClosureIdealSheaf
 import Singularity.Scheme.NormalizedBlowupIntegralClosure
+import Singularity.Scheme.NormalizedBlowupSequence
 import Singularity.Scheme.NormalDimOne
 import Singularity.Scheme.AffineDimension
 import Singularity.Scheme.Dimension
