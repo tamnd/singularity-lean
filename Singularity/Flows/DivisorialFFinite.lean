@@ -315,8 +315,8 @@ theorem exists_zpow_of_residueTrdeg_add_one_eq (hK : IsFunctionField k K)
     intro x hx
     have hx0 : v.valuationSubring.valuation x ≠ 0 := (Valuation.ne_zero_iff _).2 hx
     refine ⟨e (Additive.ofMul (Units.mk0 _ hx0)), ?_⟩
-    rw [← map_zpow₀, (v.isEquiv_valuation_valuationSubring).val_eq, map_zpow₀, hπ,
-      ← Units.val_zpow_eq_zpow_val, ← hpow, AddEquiv.symm_apply_apply, toMul_ofMul,
+    rw [← map_zpow₀, Valuation.IsEquiv.val_eq v.isEquiv_valuation_valuationSubring, map_zpow₀,
+      hπ, ← Units.val_zpow_eq_zpow_val, ← hpow, AddEquiv.symm_apply_apply, toMul_ofMul,
       Units.val_mk0]
   obtain ⟨t, ht0, ht1⟩ := Valuation.IsNontrivial.exists_lt_one (v := v)
   have hπ0 : π ≠ 0 := by
