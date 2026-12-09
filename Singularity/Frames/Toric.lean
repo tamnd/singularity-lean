@@ -9,6 +9,7 @@ import Singularity.Frames.Toric.ProjectiveFan
 import Singularity.Frames.Toric.ProjectiveTrans
 import Singularity.Frames.Toric.RegularFan
 import Singularity.Frames.Toric.RegularSubdivision
+import Singularity.Frames.Toric.StarCones
 import Singularity.Frames.Toric.StarFan
 import Singularity.Frames.Toric.StarSequence
 import Singularity.Frames.Toric.StarSequenceFan
@@ -25,6 +26,7 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 
 * `perronZariskiBases`: Theorem 6.5.5, Perron-Zariski bases.
 * `StarSubdivisionIsFan.simplicial`: Theorem 6.4.5(1) for fans of simplicial cones.
+* `Toric.setOf_starSubdivision_le_of_mem`, `Toric.exists_starHeight_eq_dotProduct`: the second claim of Theorem 6.4.5(1), the cones of `F^*(v)` inside a cone of `F` and the support function on them.
 * `StarSubdivisionProjective.simplicial`: Theorem 6.5.3(1) for fans of simplicial cones.
 * `projectiveOverTrans`: Theorem 6.5.3(2).
 * `IsStarSequence.simplicial`: part of Theorem 6.5.3(3) for fans of simplicial cones.
