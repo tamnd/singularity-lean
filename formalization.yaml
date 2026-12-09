@@ -74628,6 +74628,210 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism from Proj of the diagonal Rees algebra to Proj A for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the morphism Proj B to Proj A lies over Spec R.'
+    - name: Singularity.awayCongr
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the isomorphism of homogeneous localizations S_(e) and S_(e'') for e = e''.'
+    - name: Singularity.awayCongr_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the isomorphism S_(e) to S_(e'') sends a / e^n to a / e''^n.'
+    - name: Singularity.awayCongr_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the isomorphism S_(e) to S_(e'') sends the image of a of degree 0 to its image.'
+    - name: Singularity.away_mk_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the fraction a / f^n in S_(f) depends only on a.'
+    - name: Singularity.away_mk_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the fraction 0 / x^n in A_(x) is 0.'
+    - name: Singularity.away_mk_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the fractions a / x^n add as numerators.'
+    - name: Singularity.away_mk_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the fraction 1 / x^0 in A_(x) is 1.'
+    - name: Singularity.away_mk_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the fractions a / x^m and b / x^n multiply to a b / x^(m+n).'
+    - name: Singularity.away_mk_mul_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): in A_(x) the fraction y x / x^(c+1) is y / x^c.'
+    - name: Singularity.away_mk_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): in A_(x) the fraction a y^n / x^((c+1)n) is (a / x^n) (y / x^c)^n.'
+    - name: Singularity.coe_mem_grade_of_mem_diagReesGrading
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): an element of degree n of the diagonal Rees algebra has degree (c+1)n in A.'
+    - name: Singularity.diagReesDehomHom
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the additive map from the degree n part of B to A_(x)[T], b to (b / x^((c+1)n)) T^n.'
+    - name: Singularity.diagReesDehomHom_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the dehomogenization sends 1 to 1.'
+    - name: Singularity.diagReesDehomHom_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the dehomogenization is multiplicative on homogeneous elements.'
+    - name: Singularity.diagReesDehom
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the dehomogenization ring map B to A_(x)[T].'
+    - name: Singularity.diagReesDehom_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the dehomogenization sends b of degree n to (b / x^((c+1)n)) T^n.'
+    - name: Singularity.mem_grade_smul_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): an element of t has degree c times 1.'
+    - name: Singularity.diagReesIdealGen
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the generators y / x^c of the ideal I_(x) of A_(x), for y in t.'
+    - name: Singularity.diagReesIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the ideal I_(x) of A_(x) generated by the elements y / x^c.'
+    - name: Singularity.diagReesDehom_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the dehomogenization lands in the Rees algebra of I_(x).'
+    - name: Singularity.diagReesToRees
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the graded ring map from B to the Rees algebra of I_(x).'
+    - name: Singularity.coe_diagReesToRees
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the map B to the Rees algebra of I_(x) is the dehomogenization.'
+    - name: Singularity.diagReesToRees_diagReesGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the generator y x of B maps to the generator (y / x^c) T of the Rees algebra.'
+    - name: Singularity.diagReesToRees_irrelevant
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the map B to the Rees algebra of I_(x) maps the irrelevant ideal of B onto an ideal containing the irrelevant ideal of the Rees algebra of I_(x).'
+    - name: Singularity.diagReesChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the isomorphism from the chart of the blowup of Spec A_(x) at (y / x^c) T to the affine blowup algebra A_(x)[I_(x) / (y / x^c)].'
+    - name: Singularity.coe_diagReesChartEquiv_awayMap_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart isomorphism on the image of b / (y x)^n.'
+    - name: Singularity.diagReesChartEquiv_awayMap_diagReesGenChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart maps A_(x) to B_(y x) to A_(x)[I_(x) / (y / x^c)] compose to the algebra map.'
+    - name: Singularity.diagReesLocalizationMap_diagReesGenChart_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart map followed by B_(y x) to A_(y x) sends a / x^n to a y^n / (y x)^n.'
+    - name: Singularity.isUnit_diagReesLocalizationMap_diagReesGenChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the image of y / x^c in A_(y x) is a unit.'
+    - name: Singularity.diagReesChartLift
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the ring map from A_(x) localized at y / x^c to A_(y x).'
+    - name: Singularity.diagReesChartLift_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the map A_(x) localized at y / x^c to A_(y x) extends the chart map.'
+    - name: Singularity.lift_diagReesChartEquiv_awayMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the map B_(y x) to A_(x)[I_(x) / (y / x^c)] to A_(y x) is the inclusion of B_(y x).'
+    - name: Singularity.diagReesChartHom
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the ring map from B_(y x) to A_(x) localized at y / x^c through the affine blowup algebra.'
+    - name: Singularity.diagReesChartHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the formula for the ring map diagReesChartHom.'
+    - name: Singularity.exists_diagReesChartEquiv_awayMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): each element of A_(x)[I_(x) / (y / x^c)] comes from B_(y x).'
+    - name: Singularity.awayMap_diagReesToRees_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart map B_(y x) to the chart of the blowup of Spec A_(x) along I_(x) is bijective.'
+    - name: Singularity.isIso_specMap_awayMap_diagReesToRees
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): Spec of the chart map B_(y x) to the chart of the blowup is an isomorphism.'
+    - name: Singularity.diagReesChartEquiv_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart isomorphism sends the image of z in A_(x) to its image in the affine blowup algebra.'
+    - name: Singularity.awayMap_diagReesToRees_comp_diagReesGenChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart maps A_(x) to B_(y x) to the chart of the blowup compose to the structure map.'
+    - name: Singularity.diagReesToRees_diagReesGen_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the image (y / x^c) T of the generator y x has degree 1.'
+    - name: Singularity.blowupSchemeDiagCover
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the affine open cover of the blowup of Spec A_(x) along I_(x) by its charts at the generators (y / x^c) T.'
+    - name: Singularity.blowupSchemeDiagCover_f
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the charts of this cover are the maps Spec of the chart to the blowup.'
+    - name: Singularity.blowupSchemeToDiagRees
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the morphism from the blowup of Spec A_(x) along I_(x) to Proj B.'
+    - name: Singularity.awayι_comp_blowupSchemeToDiagRees
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): on the chart at (y / x^c) T the morphism to Proj B is Spec of the chart map followed by the chart of Proj B.'
+    - name: Singularity.blowupSchemeToDiagRees_awayι_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the pointwise form of awayι_comp_blowupSchemeToDiagRees.'
+    - name: Singularity.blowupSchemeToDiagRees_diagReesToProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the morphism from the blowup to Proj B followed by Proj B to Proj A is the structure map of the blowup followed by Spec A_(x) to Proj A.'
+    - name: Singularity.diagReesGenChart_isLocalizationElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the chart map A_(x) to B_(y x) sends the element y / x^c to the image of the localization element.'
+    - name: Singularity.isOpenImmersion_blowupSchemeToDiagRees
+      kind: instance
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the morphism from the blowup of Spec A_(x) along I_(x) to Proj B is an open immersion.'
+    - name: Singularity.opensRange_blowupSchemeToDiagRees
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the image of the blowup of Spec A_(x) along I_(x) in Proj B is the preimage of D(x).'
+    - name: Singularity.diagReesPreimageIso
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the isomorphism from the preimage of D(x) in Proj B to the blowup of Spec A_(x) along I_(x).'
+    - name: Singularity.diagReesPreimageIso_hom_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A over a basic open set D(x) for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): over D(x) the morphism Proj B to Proj A is the structure map of the blowup of Spec A_(x) along I_(x).'
     - name: Singularity.IsFiniteTypeIdeal
       kind: definition
       status: proved
