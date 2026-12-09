@@ -83608,7 +83608,43 @@ status:
     - name: Singularity.StepE6.span_xy_tauTwo
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). The identification of the second step with the toric surface of the subdivided fan is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). On the chart of the cone spanned by (3, 2) and (0, 1) the second step is identified in Control/StepE6SecondBlowup.lean; the gluing of the charts is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.xyExpTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the exponents (1, 0) and (0, 1) of x and y in the monoid of the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealXYTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the ideal (x, y) of the toric ring of the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.integralClosurePow_idealXYTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: every power of (x, y) in the toric ring of the cone spanned by (3, 2) and (0, 1) is integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_xyExpTwo_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x, y) at x has the monoid of the cone spanned by (1, 1) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_xyExpTwo_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the cone of the normal fan of (x, y) at y has the monoid of the cone spanned by (3, 2) and (1, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.isNormalizedBlowup_idealXYTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the blowup of the chart of the cone spanned by (3, 2) and (0, 1) along (x, y) is the normalized blowup along (x, y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.xChartEquivTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the chart at x of the normalized blowup along (x, y) is the toric ring of the regular cone spanned by (1, 1) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.yChartEquivTwo
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: the chart at y of the normalized blowup along (x, y) is the toric ring of the regular cone spanned by (3, 2) and (1, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_xy_sigmaOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, the second step: (x, y) = (y) on the chart of the cone spanned by (1, 0) and (3, 2), so the second step does not change it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.map_artinSchreierExamplePoly
       kind: theorem
       status: proved
