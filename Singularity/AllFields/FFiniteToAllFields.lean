@@ -8,7 +8,7 @@ import Singularity.Scheme.PatchedResolution
 /-!
 # From F-finite fields to the fields of class (FU)
 
-The field `allFields` of `PatchedKernelsInDim` passes from resolution over F-finite fields to resolution over every field of characteristic `p`. This file proves it over the fields of class (FU), with Theorem 23.2.2(a) of Volume 10 of the handbook and the cited Appendices A.6.1 and A.6.3; Appendices A.6.2, A.6.4 and A.6.5 are proved. With the other four fields of `PatchedKernelsInDim`, it gives resolution of singularities in dimension `n` over every field of class (FU), with no use of the field `allFields`.
+The field `allFields` of `PatchedKernelsInDim` passes from resolution over F-finite fields to resolution over every field of characteristic `p`. This file proves it over the fields of class (FU), with Theorem 23.2.2(a) of Volume 10 of the handbook and the cited Appendix A.6.3; Appendices A.6.1, A.6.2, A.6.4 and A.6.5 are proved. With the other four fields of `PatchedKernelsInDim`, it gives resolution of singularities in dimension `n` over every field of class (FU), with no use of the field `allFields`.
 
 ## Main definitions
 
@@ -44,14 +44,13 @@ def FFiniteToAllFieldsInDim (p n : ℕ) [Fact p.Prime] : Prop :=
 
 variable {p n : ℕ} [Fact p.Prime]
 
-/-- Theorem 23.2.2(a) for integral varieties. If every integral variety of dimension at most `n` over an F-finite field of characteristic `p` has a strong resolution, then so does every integral variety of dimension at most `n` over a field `K` of characteristic `p` of class (FU). Appendix A.6.1, used for Proposition 23.1.3, is the hypothesis `hmod` (Appendix A.6.4 is `krullDimBaseChangeField_holds`), and Appendix A.6.3, used for Theorem 23.1.4, is the hypothesis `hreg` (Appendix A.6.5 is `blowupFlatBaseChange_holds`). -/
-theorem integralStrongResolution_of_FU (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u})
+/-- Theorem 23.2.2(a) for integral varieties. If every integral variety of dimension at most `n` over an F-finite field of characteristic `p` has a strong resolution, then so does every integral variety of dimension at most `n` over a field `K` of characteristic `p` of class (FU). Appendix A.6.1, used for Proposition 23.1.3, is proved for separated schemes as `schemeOverFilteredUnion_of_isSeparated` (Appendix A.6.4 is `krullDimBaseChangeField_holds`), and Appendix A.6.3, used for Theorem 23.1.4, is the hypothesis `hreg` (Appendix A.6.5 is `blowupFlatBaseChange_holds`). -/
+theorem integralStrongResolution_of_FU (hreg : SeparableGeometricallyRegular.{u})
     (h : IntegralStrongResolutionFFiniteInDim.{u} p n) {K : Type u} [Field K] [CharP K p]
     (hK : IsFU p K) (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [IsVariety X f] [IsIntegral X]
     (hX : topologicalKrullDim X ≤ n) :
     ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolution π J := by
-  obtain ⟨S, hS⟩ := exists_model_over_subfield hmod X f
+  obtain ⟨S, hS⟩ := exists_model_over_subfield X f
   obtain ⟨K₀, hSK₀, hF, hK₀⟩ := hK S
   obtain ⟨X₀, f₀, q, _, _, hq⟩ := hS K₀ hSK₀
   obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hq
@@ -64,23 +63,21 @@ theorem integralStrongResolution_of_FU (hmod : SchemeOverFilteredUnion.{u})
   exact ⟨_, _, _, strongResolution_baseChange_of_separable hreg hK₀ hq hJ₀
     (IsPullback.of_hasPullback π₀ q)⟩
 
-/-- **The field `allFields` over the fields of class (FU)** holds, from Theorem 23.2.2(a) and the reduction to integral varieties. The hypotheses `hmod` and `hreg` are those of `integralStrongResolution_of_FU`. -/
-theorem fFiniteToAllFieldsInDim (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u}) :
+/-- **The field `allFields` over the fields of class (FU)** holds, from Theorem 23.2.2(a) and the reduction to integral varieties. The hypothesis `hreg` is that of `integralStrongResolution_of_FU`. -/
+theorem fFiniteToAllFieldsInDim (hreg : SeparableGeometricallyRegular.{u}) :
     FFiniteToAllFieldsInDim.{u} p n := fun h K _ _ hK X f _ hX =>
   Reduction.resolution_of_integralResolution (fun Y g _ _ hY => by
-    obtain ⟨W, π, J, hπ⟩ := integralStrongResolution_of_FU hmod hreg h hK Y g hY
+    obtain ⟨W, π, J, hπ⟩ := integralStrongResolution_of_FU hreg h hK Y g hY
     have : IsNoetherian Y := Reduction.isNoetherian_of_isVariety g
     exact ⟨W, π, hπ.isResolution⟩) X f hX
 
-/-- **Resolution over the fields of class (FU) from four fields of `PatchedKernelsInDim`.** The inputs at the link (the fields `monomialization`, `flows` and `charts`) and the field `linkPatching` give a resolution of each variety of dimension at most `n` over each field of characteristic `p` of class (FU). The field `allFields` is not used. The hypotheses `hmod` and `hreg` are those of `integralStrongResolution_of_FU`. -/
-theorem resolution_of_FU_of_linkInputs (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u})
+/-- **Resolution over the fields of class (FU) from four fields of `PatchedKernelsInDim`.** The inputs at the link (the fields `monomialization`, `flows` and `charts`) and the field `linkPatching` give a resolution of each variety of dimension at most `n` over each field of characteristic `p` of class (FU). The field `allFields` is not used. The hypothesis `hreg` is that of `integralStrongResolution_of_FU`. -/
+theorem resolution_of_FU_of_linkInputs (hreg : SeparableGeometricallyRegular.{u})
     (hin : LinkInputsFFinite.{u} p n)
     (hlink : LinkInputsFFinite.{u} p n → IntegralStrongResolutionFFiniteInDim.{u} p n)
     {K : Type u} [Field K] [CharP K p] (hK : IsFU p K) (X : Scheme.{u})
     (f : X ⟶ Spec (.of K)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X), IsResolution π :=
-  fFiniteToAllFieldsInDim hmod hreg (hlink hin) K hK X f hX
+  fFiniteToAllFieldsInDim hreg (hlink hin) K hK X f hX
 
 end Singularity
