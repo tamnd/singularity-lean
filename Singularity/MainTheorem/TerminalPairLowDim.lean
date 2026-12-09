@@ -60,9 +60,6 @@ as in `EmbeddedResolutionOfCurves`.
   Lecture Notes in Mathematics 2270, 2020, Corollary 0.4. arXiv:0905.2191.
 -/
 
--- With all of Mathlib imported, `HahnSeries.powerSeriesAlgebra` gives a second `Algebra k (HahnSeries ℝ κ)`; the fields of `Ω` use `HahnSeries.instAlgebra`.
-attribute [-instance] HahnSeries.powerSeriesAlgebra
-
 open AlgebraicGeometry CategoryTheory
 
 universe u

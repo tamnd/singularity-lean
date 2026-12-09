@@ -2,6 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.RingTheory.Artinian.Instances
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import Singularity.Algebra.CompletionCores
 
 /-!
