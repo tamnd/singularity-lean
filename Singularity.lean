@@ -159,6 +159,7 @@ import Singularity.Link.RetractionSkeleton
 import Singularity.Link.RetractionFibre
 import Singularity.Link.RetractionContinuous
 import Singularity.Link.StratumBlowupRetraction
+import Singularity.Link.StratumCellFace
 import Singularity.Link.SncLinkProof
 import Singularity.Link.SncLink
 import Singularity.Link.DualComplex
@@ -393,6 +394,8 @@ import Singularity.Scheme.BlowupStalkChart
 import Singularity.Scheme.IdealChartBaseLocal
 import Singularity.Scheme.BlowupStratumSnc
 import Singularity.Scheme.BlowupStratumScheme
+import Singularity.Scheme.BlowupStratumGowardTransfer
+import Singularity.Scheme.BlowupStratumGowardLocal
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricBlowupChart
 import Singularity.Scheme.ToricBlowupGlue
@@ -424,6 +427,8 @@ import Singularity.Algebra.DedekindGRing
 import Singularity.Algebra.NagataStepTwo
 import Singularity.Algebra.NagataProposition
 import Singularity.Algebra.NagataCriterion
+import Singularity.Algebra.NagataReduced
+import Singularity.Algebra.JapaneseComplete
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
@@ -478,6 +483,7 @@ import Singularity.Invariant.Tschirnhausen
 import Singularity.Invariant.MaximalContactSmall
 import Singularity.Invariant.MaximalContactDerivative
 import Singularity.Invariant.MaximalContactGiraud
+import Singularity.Invariant.MaximalContactBlowup
 import Singularity.Invariant.MaximalContactBook
 import Singularity.Invariant.LogJacobianEndCase
 import Singularity.Invariant.LogJacobianMonomial

@@ -4,6 +4,30 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.120 - 2026-12-10
+
+This release proves Theorem 4.3.2 in full, including the case of equality of the local form, and adds steps towards Proposition 7.6.5(3), Proposition 6.1.9, Theorem 6.2.4 and Proposition 1.3.3(4).
+
+### Added
+
+- Theorem 4.3.2, the case of equality of the local form; the named input AbhyankarLocalEquality is now proved (#2786).
+- Proposition 7.6.5: points of the skeleton centred near a stratum (#2787).
+- The ideal sheaf on Proj of homogeneous elements of one degree, for Proposition 6.1.9 (#2788).
+- Complete local domains of residue characteristic 0 are Japanese, for Appendix A.1.19 and Theorem 6.2.4 (#2789).
+- Giraud's lemma along a sequence of blowups, for Proposition 1.3.3(4) (#2790).
+
+## 0.11.119 - 2026-12-10
+
+This release proves Theorem 4.5.3(a), the descent step of Appendix A.1.19 for finiteness of normalization, and Proposition 6.1.9 over an integral locally Noetherian base from local denominators, and starts Goward's theorem, Proposition 6.3.7(4).
+
+### Added
+
+- Theorem 4.5.3(a): G modulo inertia is the automorphism group of the residue extension, which is normal (#2779).
+- Appendix A.1.19: finiteness of normalization descends along a faithfully flat Nagata algebra (#2780).
+- A scheme quasi-projective over a Noetherian ring is locally Noetherian (#2781).
+- Proposition 6.3.7(4), Goward's theorem: the blowup of a stratum away from the exceptional set (#2782) and the Goward invariant of two snc pairs (#2784).
+- Proposition 6.1.9 over a general base from local denominators (#2783).
+
 ## 0.11.118 - 2026-12-10
 
 This release proves Theorem 6.2.4 over F-finite Noetherian rings with no cited input, Theorem 4.3.3 over a perfect field of characteristic p in every rank, Example 7.5.6(6) in full, Theorem 6.4.5(2),(3) over a domain, and Propositions 6.2.9(1) and 6.2.10(2) for normal schemes that are not integral. It also adds the scheme form of Proposition 6.3.4, Case B of the equality in Theorem 4.3.2, and the algebra of Giraud's lemma for Proposition 1.3.3(4).

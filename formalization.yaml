@@ -9888,6 +9888,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(2) (node SG0V100712), proved for X Noetherian: under the identification of the links by restriction, the skeleton of the blowup along a stratum is the skeleton of X.'
+    - name: Singularity.stalkIdeal_componentIdeal_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the stalk of the ideal of a closed set at a point off the set is the unit ideal.'
+    - name: Singularity.boundaryMultiplicity_eq_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the multiplicity of the boundary along a component Z is the same at a point c of Z and at every specialization x of c.'
+    - name: Singularity.stalkIdeal_componentIdeal_inf_le_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): for distinct components Z_1, Z_2 of the boundary of an snc pair, the stalks satisfy I_{Z_1} meet I_{Z_2} contained in I_{Z_1} I_{Z_2}.'
+    - name: Singularity.IsLocalEquations.mem_stratumSimplex_of_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the nonnegative weights of a point of the link that is a monomial point at a stratum point lie in the simplex of the stratum.'
+    - name: Singularity.LinkPoint.isMonomialAt_of_mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point of the skeleton whose centre is a generization of a stratum point eta is the monomial point at eta with the weights alpha_i(u) along the components through eta.'
+    - name: Singularity.LinkPoint.componentWeight_mem_stratumSimplex_of_mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the weights along the components through a stratum point eta of a point of the skeleton centred on a generization of eta lie in the simplex of the stratum.'
     - name: Singularity.componentsThrough_eq_of_isGenericPoint
       kind: theorem
       status: proved
@@ -9960,6 +9984,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), part 3: if an ideal sheaf is monomial along an snc divisor D, its pullback to the blowup of a stratum is monomial along the reduced preimage of D, by Lemma 12.3.3 (Singularity.OneBlowup.isMonomialIn_of_le_radical). Part 4 cites [Gow05] and is not formalized.'
+    - name: Singularity.IsBlowup.injOn_compl_preimage_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a blowup along J is injective outside the inverse image of the support of J.'
+    - name: Singularity.IsBlowup.exists_base_eq_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a blowup along J is onto the complement of the support of J.'
+    - name: Singularity.mem_closure_preimage_diff_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: a point z of W with f z outside S lies in the closure of f^-1(D) minus f^-1(S) exactly when f z lies in the closed set D.'
+    - name: Singularity.IsBlowup.componentsThrough_comap_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum S, the components of the boundary through a point z outside the exceptional set are the strict transforms of the components through the image of z.'
+    - name: Singularity.IsBlowup.injOn_closure_preimage_diff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum, distinct components of the boundary have distinct strict transforms.'
+    - name: Singularity.IsBlowup.ncard_componentsThrough_comap_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: on the blowup of a stratum, a point outside the exceptional set and its image lie on the same number of components of the boundary.'
+    - name: Singularity.IsBlowup.ringKrullDim_stalk_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the local rings of a blowup at a point outside the exceptional set and of the base at its image have the same dimension.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_closure_preimage_diff_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: at a point of a blowup outside the exceptional set, the multiplicity of the pullback of pi along the strict transform of a closed set D is that of pi along D at the image point.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_stratum_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Toward Proposition 6.3.7(4) of Volume 10 (node SG0V10060S), Goward''s theorem: the same for the blowup of a stratum, with the strict transform taken off the preimage of the stratum.'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
@@ -11188,6 +11248,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case in the coordinates of P^n over Z: for a Noetherian domain C, a closed immersion i from an integral scheme Y into a fibre product Z of Spec C and P^n over Z, with i followed by the projection g to Spec C an isomorphism over a nonempty open set, the generic point of Y over the chart D+(T_k), and a nonzero a and b_j in C with a w_j = b_j for the values w_j of T_j / T_k in the function field, the ideal J = (b_j) is nonzero and i followed by g is the blowup of Spec C along J. This is the form that glues over a non affine base.'
+    - name: Singularity.homogeneousChartIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: for x of degree 1 in a graded algebra A and elements F_j of degree d, the ideal of A_(x) generated by the fractions F_j / x^d.'
+    - name: Singularity.away_mk_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: in A_(xy), for x and y of degree 1, the fraction a y^d / (xy)^d is a x^d / (xy)^d times (y^2 / (xy))^d.'
+    - name: Singularity.away_mk_mul_self_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: in A_(xy), the fractions y^2 / (xy) and x^2 / (xy) are inverse.'
+    - name: Singularity.map_homogeneousChartIdeal_awayMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the ideals generated by the F_j / x^d and by the F_j / y^d agree in A_(xy).'
+    - name: Singularity.homogeneousIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the ideal sheaf on Proj A of homogeneous elements F_j of degree d, glued from the ideals of the charts D+(x), x in a finite set s of degree 1 elements, generated by the F_j / x^d.'
+    - name: Singularity.comap_pullback_homogeneousChartIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the ideals of two charts D+(x) and D+(y) agree on their overlap D+(xy).'
+    - name: Singularity.comap_awayι_homogeneousIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the restriction of homogeneousIdealSheaf to the chart D+(x), x in s, is the ideal sheaf of the ideal generated by the F_j / x^d.'
+    - name: Singularity.eq_homogeneousIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: when s generates A, homogeneousIdealSheaf is the only ideal sheaf on Proj A with these restrictions to the charts.'
+    - name: Singularity.isLocallyNoetherian_projectiveSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the projective space P^n over a Noetherian ring R is locally Noetherian, since its projection to Spec R is Proj over R, hence proper and locally of finite type.'
+    - name: Singularity.IsQuasiProjectiveOverNoetherianRing.isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 and Proposition 6.2.11(3), a step for the general base: a scheme X quasi-projective over a Noetherian ring R, with an immersion into P^n over R, is locally Noetherian, since an immersion is locally of finite type.'
+    - name: Singularity.ProjectiveBirational.isIso_morphismRestrict_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if a morphism is an isomorphism over an open set U, it is an isomorphism over every open subset of U.'
+    - name: Singularity.ProjectiveBirational.genericPoint_mem_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if a morphism of integral schemes is an isomorphism over a nonempty open set, the generic point of the source lies over every nonempty open set of the target.'
+    - name: Singularity.ProjectiveBirational.toFunctionField_eq_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the value in the function field of a section pulled back along a map to Spec of an affine open set W is the germ at the generic point of the section pulled back along the original morphism.'
+    - name: Singularity.ProjectiveBirational.comap_ι_eq_comap_isoSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: an ideal sheaf J restricted to an affine open set W is the ideal sheaf of J(W) on Spec of the sections over W, moved to W.'
+    - name: Singularity.ProjectiveBirational.isBlowup_restrict_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 over an affine open set of a general base: for X integral and locally Noetherian and a closed immersion c from an integral scheme Y into P^n over X with f = c followed by the projection an isomorphism over a nonempty open set, an affine open set W, the generic point of Y over the chart D+(T_k), and a nonzero a and b_j in the sections over W with a w_j = b_j at the generic point, the ideal (b_j) is nonzero and f over W is the blowup of W along it.'
+    - name: Singularity.ProjectiveBirational.isBlowup_of_forall_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 from local denominators: for X integral and locally Noetherian, a closed immersion c from an integral scheme Y into P^n over X with f = c followed by the projection an isomorphism over a nonempty open set, and an ideal sheaf J that near each point is generated on an affine open set by sections b_j with a w_j = b_j at the generic point of Y for a nonzero a, J is nonzero and f is the blowup of X along J.'
     - name: Singularity.ProjectiveBirationalIsBlowup
       kind: statement
       status: known
@@ -19529,6 +19653,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma: on the localization of the chart R[(z)/z_j] of the blowup along distinct parameters at a point over the closed point, z_i = z_j g with g a unit or g a parameter with (g) prime and z_j not in (g) (isPrime_span_singleton_of_isRegularSystemOfParameters). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.mem_support_iff_stalkIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: a point lies in the support of an ideal sheaf exactly when the stalk of the ideal lies in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.specializes_of_comap_maximalIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: two generizations of a point specialize to each other when the pulled back maximal ideals are ordered. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.stalkSpecializes_germ_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the specialization map of stalks sends the germ of a global section to its germ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.isRegularLocalRing_quotient_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the stalk of the quotient by the ideal of a regular centre is a regular local ring at a point of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.germ_appTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the germ of the pullback of a global section along a morphism is the image of its germ by the stalk map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.map_stalkSpecializes_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the specialization maps of stalks commute with the stalk maps of a morphism, on ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudSpan.stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant passes from a stalk to the stalk at a generization, which is a localization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudAt
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant at a point: the local equation e of the exceptional ideal, a derivation D and G with G in the span of D^i(F/e^d), i < d, such that if G is in the maximal ideal then (G) is prime and G is a parameter, and every generization where G vanishes lies in the support of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant on a locally noetherian regular scheme: the exceptional ideals are compatible with generization and IsGiraudAt holds at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant puts the locus of order d of the transform inside the support of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.mem_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: at a point of a centre inside the locus of order d, the function G of the invariant lies in the stalk of the ideal of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.exists_blowup_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: on the stalk of the blowup along a regular centre through a point where G lies in the centre, there are an exceptional equation t, a derivation tD and a strict transform G'' with phi(G) = phi(t) G'', where G'' is a parameter with (G'') prime and t not in (G'') when G'' is in the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.IsGiraudInvariant.blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant passes to the blowup along a regular centre inside the locus of order d, with the strict transform of H and the exceptional ideal multiplied by the ideal of the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrderBlowupSequence.isGiraudInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: the invariant holds after every sequence of blowups along regular centres in the locus of order d, if it holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrderBlowupSequence.transformOrderLocus_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: after every such sequence of blowups the locus of order d of the transform lies in the strict transform of H, if the invariant holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
@@ -71517,10 +71701,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case B with cardinals, the rank of the value group over Z plus trdeg of the residue field over R/m is at most n when dim R <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.AbhyankarExtensionStep
+      kind: statement
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the step of Theorem 2.2.2 of Volume 3 that Case A of the case of equality of the local form uses: for an extension L of E with E finitely generated over L, a valuation ring O of E and the valuation ring u of its restriction to L, if the value group of u is finitely generated and the rank of the value group of O plus trdeg of its residue field over that of u equals the rank of the value group of u plus trdeg_L E, then the value group of O is finitely generated and its residue field is finitely generated over that of u. Proved as Singularity.Monomialization.abhyankarExtensionStep. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.add_eq_and_add_eq_of_le_of_add_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of Case A of the case of equality of the local form: the count of cardinals that turns the chain of inequalities of Case A into equalities when the sum is n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_of_finite_subgroup_of_finite_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of Case A of the case of equality of the local form: a commutative group is finitely generated if a subgroup and the quotient by it are. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A with its case of equality. The inequality in lower dimension gives the inequality for R, and given AbhyankarExtensionStep and the case of equality in lower dimension, equality for R gives that the value group is finitely generated and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.rank_add_trdeg_le_of_exists
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A, the valuation splits along a coarsening into a valuation that dominates the localization at a prime q and a valuation that dominates R/q, and the inequality in lower dimension gives the inequality for R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A, the valuation splits along a coarsening into a valuation that dominates the localization at a prime q and a valuation that dominates R/q, and the inequality in lower dimension gives the inequality for R. It is the first part of Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.rank_add_trdeg_le_of_ringKrullDim_le
       kind: theorem
       status: proved
@@ -71531,8 +71731,8 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: the local form, for a Noetherian local domain R dominated by v, rr(v) and trdeg of the residue field of v over R/m are finite and their sum is at most dim R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.AbhyankarLocalEquality
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, as a named input. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. Proved as Singularity.Monomialization.abhyankarLocalEquality, outside the main line. This is a definition of a proposition.'
     - name: Singularity.Monomialization.eval_le_sum_abs_coeff_mul_pow
       kind: theorem
       status: proved
@@ -71545,6 +71745,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1] in Case B of Step 3: if each nonzero z in R has v(m^N) > v(z) for some N, dim R <= d and the rank of the value group over Z plus trdeg of the residue field over R/m is d, then the value group is finitely generated and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarExtensionStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the proof of Singularity.Monomialization.AbhyankarExtensionStep, the step of Case A of the case of equality of the local form, from Theorem 2.2.2 of Volume 3 (Singularity.valueGroup_fg_and_residueField_fg_of_trdeg_le_rank_add). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_valueGroup_and_fg_residueField_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1], by induction on the dimension: if dim R <= n and the rank of the value group over Z plus trdeg of the residue field over R/m is n, then the value group is finitely generated and the residue field is finitely generated over R/m. Case B is finite_valueGroup_and_fg_residueField_of_forall_exists and Case A is rank_add_trdeg_le_and_finite_of_exists. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarLocalEquality
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1], the cited result A.4.3 of Appendix A: the proof of the named input Singularity.Monomialization.AbhyankarLocalEquality. If rr(v) = r, trdeg of the residue field over R/m is s and r + s = dim R, then the value group is free with a basis of r elements and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsAbhyankarValuation.exists_basis_valueGroup
       kind: theorem
       status: proved
@@ -71556,7 +71768,7 @@ status:
     - name: Singularity.Monomialization.abhyankarInequality_local
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form in the form of the book, from the named input Singularity.Monomialization.AbhyankarLocalEquality (A.4.3, [Abh56, Theorem 1]) as a hypothesis: rr(v) = r and trdeg of the residue field of v over R/m = s are finite, r + s <= dim R, and if equality holds the value group is free of rank r and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form in the form of the book, with its case of equality (A.4.3, [Abh56, Theorem 1]) from Singularity.Monomialization.abhyankarLocalEquality: rr(v) = r and trdeg of the residue field of v over R/m = s are finite, r + s <= dim R, and if equality holds the value group is free of rank r and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.abhyankarInequality_functionField
       kind: theorem
       status: proved
@@ -72065,6 +72277,170 @@ status:
       kind: statement
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollaries 4.5.4 and 4.5.5 use: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. Proved as Singularity.Monomialization.ramificationTheory. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.residueAut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the decomposition group acts on the residue field of w by automorphisms over the image of the residue field of K, sending sigma to the map taking the residue of a to the residue of sigma(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAut_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the automorphism given by sigma is the action of sigma on the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_ker_residueAut_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: an element of the decomposition group acts trivially on the residue field of w if and only if it lies in the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ker_residueAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the kernel of the action of the decomposition group on the residue field of w is the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.algHom_ext_of_eqOn_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: for L/K finite Galois, two embeddings of the residue field of w over that of K that agree on the residue field of the ramification field K^V are equal, since the residue field of w is purely inseparable over it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the restriction of an automorphism of the residue field of w to the residue field of K^V, as an embedding into an algebraic closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutRestrict_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: for L/K finite Galois, an automorphism of the residue field of w over that of K is determined by its restriction to the residue field of K^V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.index_inertiaGroup_eq_finSepDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the index of the inertia group in G is the separable degree of the residue field of K^V over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_decompositionSubgroup_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, every element of G lies in the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.natCard_range_residueAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the image of G in the automorphism group of the residue extension has as many elements as the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, the homomorphism from G to the automorphisms of the residue field of w over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ker_residueAutHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, the kernel of the homomorphism from G to the automorphisms of the residue extension is the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_and_natCard_residueAut_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the automorphism group of the residue extension is finite, with at most as many elements as the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAut_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, every automorphism of the residue field of w over that of K comes from the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.normal_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the residue field of w is normal over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, every automorphism of the residue field of w over that of K comes from G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, G modulo the inertia group is isomorphic to the automorphism group of the residue field of w over that of K [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaQuotientEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the isomorphism sends the class of sigma to the action of sigma on the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_range_unitsMap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: a unit of L comes from a unit of an intermediate field F exactly when it lies in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_le_valueGroupImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value group of K lies in the value group of any intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value group of an intermediate field E does not change when E is viewed over a smaller intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueImage_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the residue field of an intermediate field E does not change when E is viewed over a smaller intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.range_unitsValuation_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value map on the units of an intermediate field F has image the value group of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueRatio_eq_one_of_mem_sup_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: for sigma in the inertia group, the residue of sigma(z)/z is 1 for z in the product of the units of the valuation ring and the units of the inertia field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_ramificationField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the degree of the ramification field over K is the index of the ramification group in the inertia group times the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: the degree of the inertia field over K is the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relIndex_ramificationGroup_le_relIndex_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: for L/K finite Galois, the index of the ramification group in the inertia group is at most the index of the value group of the inertia field in that of the ramification field, by Dedekind''s bound [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relIndex_valueGroupImage_inertiaField_eq_one_and
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: over a henselian field and for L/K finite Galois, the value groups of K and the inertia field agree, the index of the value group of the inertia field in that of the ramification field is the index of the ramification group in the inertia group, and the residue degree of the ramification field over K is the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the inertia field has the same value group as K [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the ramification index of the inertia field over K is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_ramificationField_inertiaField_and
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the degree and the ramification index of the ramification field over the inertia field are the index of the ramification group in the inertia group, and the residue degree is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueImage_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: over a henselian field and for L/K finite Galois, the inertia field and the ramification field have the same residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueIntermediateField_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the residue field of the ramification field is the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueIntermediateField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the residue field of the inertia field is the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the residue degree of the inertia field over K is its degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_inertiaField_eq_finrank_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the degree of the inertia field over K is the degree of the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessExtension_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the inertia field is a defectless extension of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relfinrank_inertiaField_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the degree of the ramification field over the inertia field is the index of the value group of K in that of the ramification field [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_ramificationField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the residue degree of the ramification field over the inertia field is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessExtension_ramificationField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the ramification field is a defectless extension of the inertia field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_valueGroupImage_ramificationField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, an element of the value group of w lies in the value group of the ramification field exactly when some power prime to p lies in the value group of K, so the quotient by the value group of K is the prime to p part [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame
       kind: definition
       status: proved
@@ -84705,3 +85081,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: for every closed point q of G_m, of any degree, the branch B_q is nonempty.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a Nagata ring C and a domain R that is a finite C-algebra, the integral closure of C in the fraction field of R is a finite C-module.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a Nagata ring C, a reduced finite C-algebra E and a localization F of E at nonzerodivisors, the integral closure of C in F is a finite C-module.'
+    - name: Singularity.Algebra.exists_finite_subalgebra_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a finite extension L of the fraction field of a domain A is the localization at the nonzero elements of A of a subalgebra that is a finite A-module.'
+    - name: Singularity.Algebra.IsNagataRing.module_finite_integralClosure_of_faithfullyFlat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): if A is a domain, C a faithfully flat A-algebra that is a Nagata ring and L a finite extension of the fraction field of A with C tensor L reduced, then the integral closure of A in L is a finite A-module. Applied with C the completion of a local ring of a quasi-excellent ring.'
+    - name: Singularity.Algebra.IsJapanese.of_injective_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a domain that is a finite extension of a Japanese domain is Japanese.'
+    - name: Singularity.Algebra.isJapanese_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian integrally closed domain of characteristic 0 is Japanese, since finite extensions of its fraction field are separable.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a complete Noetherian local domain with a field K mapping onto its residue field is Japanese if the power series rings K[[X_1, ..., X_d]] are, by Noether normalization.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): a complete Noetherian local domain whose residue field has characteristic 0 is Japanese.'

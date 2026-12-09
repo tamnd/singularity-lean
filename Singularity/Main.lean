@@ -69,7 +69,10 @@ import Singularity.Scheme.ProjBlowupIdeal
 import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.ProjectiveBaseChange
 import Singularity.Scheme.ProjectiveBirationalAffine
+import Singularity.Scheme.ProjHomogeneousIdealSheaf
 import Singularity.Scheme.ProjectiveBirationalChart
+import Singularity.Scheme.ProjectiveBirationalGlue
+import Singularity.Scheme.QuasiProjectiveNoetherian
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue
 import Singularity.Scheme.UniversalBlowupProduct
@@ -215,6 +218,7 @@ import Singularity.Link.RetractionSkeleton
 import Singularity.Link.RetractionFibre
 import Singularity.Link.RetractionContinuous
 import Singularity.Link.StratumBlowupRetraction
+import Singularity.Link.StratumCellFace
 import Singularity.Link.SncLinkProof
 import Singularity.Link.SncLink
 import Singularity.Link.DualComplex
