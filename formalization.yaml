@@ -85865,3 +85865,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a quasi-excellent ring whose quotient domains have Nagata completions at their maximal ideals is a Nagata ring.'
+    - name: Singularity.Algebra.IsJapanese.of_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a ring isomorphic to a Japanese domain is Japanese.'
+    - name: Singularity.Algebra.isJapanese_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a field is Japanese.'
+    - name: Singularity.Algebra.bijective_mk_comp_C_powerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the constant power series give an isomorphism from R to the quotient of R[[X]] by X.'
+    - name: Singularity.Algebra.isDomain_mvPowerSeries_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a power series ring in finitely many variables over a field is a domain.'
+    - name: Singularity.Algebra.isJapanese_mvPowerSeries_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Section 31]): for a field K of characteristic p, the power series ring K[[X_1, ..., X_d]] is Japanese, by induction on d with Tate lemma.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Section 31]): a complete Noetherian local domain of characteristic p is Japanese.'
