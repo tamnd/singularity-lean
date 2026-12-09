@@ -25939,6 +25939,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Step 2 of the handbook (map node SG0V100207): Step 2: in characteristic 2, the regular locus of the blowup X_1 of Spec A along m is the complement of the support of I_Q, so X_1 is regular exactly away from q_0, q_1, q_2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSncPair.isLogRegularAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Step 5 of the handbook (map node SG0V100207): an snc pair (X, π) is log regular at every point: the local ring is regular and the radical of π is snc there, so Proposition 6.3.4 (exists_logChart_free_iff) gives a log chart with a free monoid. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isLogRegularAt_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Step 5 of the handbook (map node SG0V100207): in characteristic 2 with ω^2 + ω + 1 = 0, the resolution W of Spec A, A = k[x, y, z]/(z^2 + x^3 + y^3), is log regular for m O_W at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isLogRegularAt_blowupScheme_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Step 5 of the handbook (map node SG0V100207): Step 5: in characteristic 2 with ω^2 + ω + 1 = 0, the blowup X_1 of Spec A along m is log regular for m O_{X_1} at every point outside the support of I_Q, that is away from q_0, q_1, q_2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
