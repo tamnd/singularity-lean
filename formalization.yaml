@@ -1947,6 +1947,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): applying an embedding to the coefficients keeps the absolute value: |ι(f)| = |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.valuation_aeval_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, a step of the proof of Theorem 4.3.3 of the handbook: for a real valuation w at most 1 on the base ring, a polynomial over the base takes values congruent modulo the maximal ideal at arguments of value at most 1 that are congruent modulo the maximal ideal.'
+    - name: Singularity.Charts.exists_absVal_eq_of_representatives_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 5.2.5(a), Step 4, without the theorem of Kaplansky: let L be algebraically closed with a real valuation w and an algebraically closed field of representatives F. If L is algebraic over every subring that contains F and has all the values of L, then L embeds isometrically into F((t^R)) over F. The proof embeds L over the fraction field of F[Gamma] by algebraic closedness and corrects the valuation ring with the conjugation theorem (Appendix A.4.8). It holds in every characteristic.'
+    - name: Singularity.Charts.isAlgebraic_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, a step of the proof of Theorem 4.3.3 of the handbook: if (K, v) has finite transcendence degree over k with equality in the inequality of Abhyankar, w extends v to an algebraic extension L, and F is a field of representatives in L, then L is algebraic over every subring that contains F and has all the values of L.'
+    - name: Singularity.Charts.exists_algHom_absVal_eq_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 5.2.5(a) for Abhyankar valuations, in every characteristic: for κ ⊇ k algebraically closed of infinite transcendence degree, every field K ⊇ k of finite transcendence degree with a real absolute value trivial on k and equality in the inequality of Abhyankar has an isometric k-embedding into Ω = κ((t^R)). It does not use the theorem of Kaplansky.'
     - name: Singularity.Charts.exists_algHom_absVal_eq
       kind: theorem
       status: proved
@@ -75449,6 +75465,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from Kaplansky uniqueness theorem (kaplanskyUniqueness, proved), a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
+    - name: Singularity.Monomialization.IsBigFieldConstants.exists_isometric_invariants_of_trdeg_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence for Abhyankar function fields, in every characteristic: a function field K over k with a real absolute value v trivial on k and equality in the inequality of Abhyankar has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the invariants of (K, v). It does not use the theorem of Kaplansky.'
     - name: Singularity.Monomialization.IsTerminalPair.trdeg_eq_sub_one
       kind: theorem
       status: proved
