@@ -9163,10 +9163,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the integral closure of I is the span of the chi^m with m in P, over a domain A. Part 2 needs X_Sigma for fans that are not regular, normality of A[S_sigma] and Proposition 6.2.9(1); part 3 needs Zariski''s product theorem [ZS2, Appendix 5] and part 2. These are not formalized.'
-    - name: Singularity.Toric.toReal_zsmul
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, step: duality (C1), the vector of k v is k times the vector of v. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Toric.mem_cone_iff_exists_sum
       kind: theorem
       status: proved
