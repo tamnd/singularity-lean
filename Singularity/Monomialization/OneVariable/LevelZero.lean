@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Disc
 import Singularity.Monomialization.OneVariable.Krasner
+import Singularity.Monomialization.Valuation.Extension
 
 /-!
 # Open disc witnesses and level-zero dependence
@@ -14,6 +15,7 @@ Section 16.2 of Volume 10 of the handbook, for a subfield `E` of `Ω` and an ele
 
 * `distance_pow_le`: Remark 16.2.2, `dist(V^q, E) ≤ dist(V, E)^q` for `q = p^j`, which is `λ_0 ≤ λ_j` for `V = U` and `λ_j ≤ λ_{j+1}` for `V = U^{p^j}`.
 * `exists_isPowerApproximant_iff`: Remark 16.2.2, a level `j` approximant at radius `ρ` exists exactly when `dist(U^q, E) < ρ^q`, that is, when `λ_j > λ_0` for `ρ = dist(U, E)`.
+* `IsPowerApproximant.absVal_sub_eq` and `IsPowerApproximant.isPseudoLimit`: Remark 16.2.2, for a level `j` approximant `b` at radius `dist(U, E)` and `η^{p^j} = b`, `|η - c| = |U - c|` for every `c ∈ E`, so `η` is a limit of every pseudo-Cauchy sequence in `E` that `U` is a limit of: dependence in the sense of Volume 9.
 * `not_isPowerApproximant_zero`: there is no level `0` approximant at radius `dist(U, E)`, Corollary 15.3.6.
 * `isOpenDiscWitness_X_pow_sub_C`: a level `j` approximant `b` gives the open disc witness `Y^q - b` of degree `q`.
 * `IsPowerApproximant.pow`: a level `j` approximant `b` gives the level `j + 1` approximant `b^p`.
@@ -57,6 +59,33 @@ theorem exists_isPowerApproximant_iff {ρ : ℝ≥0} {j : ℕ} :
   ⟨fun ⟨_, hb, hlt⟩ => (distance_le hb).trans_lt hlt, fun h => by
     obtain ⟨b, hb, hlt⟩ := exists_lt_of_distance_lt h
     exact ⟨b, hb, hlt⟩⟩
+
+/-- Remark 16.2.2 of Volume 10: if `b` is a level `j` approximant of `U` at radius `ρ = dist(U, E)` and `η^q = b`, `q = p^j`, then `|U - η| < ρ`, since `|U - η|^q = |U^q - b| < ρ^q`. In additive terms `ν(U - η) > λ_0`. -/
+theorem IsPowerApproximant.absVal_sub_lt [ExpChar k p] {j : ℕ} {b η : HahnSeries ℝ κ}
+    (hb : IsPowerApproximant p E U (distance E U) j b) (hη : η ^ p ^ j = b) :
+    absVal (U - η) < distance E U := by
+  have h := hb.2
+  rwa [← hη, absVal_pow_sub_pow_lt_iff (k := k) p] at h
+
+/-- Remark 16.2.2 of Volume 10: if `b` is a level `j` approximant of `U` at radius `dist(U, E)` and `η^q = b`, `q = p^j`, then `|η - c| = |U - c|` for every `c ∈ E`, since `|U - η| < dist(U, E) ≤ |U - c|`. -/
+theorem IsPowerApproximant.absVal_sub_eq [ExpChar k p] {j : ℕ} {b η c : HahnSeries ℝ κ}
+    (hb : IsPowerApproximant p E U (distance E U) j b) (hη : η ^ p ^ j = b) (hc : c ∈ E) :
+    absVal (η - c) = absVal (U - c) := by
+  rw [← sub_add_sub_cancel η U c]
+  refine absVal.map_add_eq_of_lt_right ?_
+  rw [Valuation.map_sub_swap]
+  exact (hb.absVal_sub_lt hη).trans_le (distance_le hc)
+
+/-- **Remark 16.2.2 of Volume 10, dependence in the sense of Volume 9.** If `U` is a limit of a pseudo-Cauchy sequence `(c_n)` in `E` (Definition 4.6.1), `b` is a level `j` approximant of `U` at radius `dist(U, E)` and `η^q = b`, `q = p^j`, then `η` is again a limit of `(c_n)`, with `η^q = b ∈ E`. For `j = 1` and condition (a) of Theorem 16.2.1 this is dependence in the sense of Volume 9, Definition 14.26.1: the sequence has a limit `η` with `η^p` in the field. -/
+theorem IsPowerApproximant.isPseudoLimit [ExpChar k p] {ι : Type*} [LinearOrder ι]
+    [SuccOrder ι] {a : ι → HahnSeries ℝ κ} (ha : ∀ i, a i ∈ E)
+    (hU : IsPseudoLimit (absVal (κ := κ)) a U) {j : ℕ} {b η : HahnSeries ℝ κ}
+    (hb : IsPowerApproximant p E U (distance E U) j b) (hη : η ^ p ^ j = b) :
+    IsPseudoLimit (absVal (κ := κ)) a η ∧ η ^ p ^ j ∈ E := by
+  obtain ⟨ρ₀, h⟩ := hU
+  refine ⟨⟨ρ₀, fun ρ hρ => ?_⟩, hη ▸ hb.1⟩
+  rw [← h ρ hρ]
+  exact hb.absVal_sub_eq hη (ha ρ)
 
 /-- Corollary 15.3.6 of Volume 10, used in Corollary 16.2.3(b): there is no level `0` approximant of `U` at radius `dist(U, E)`, since it would be an element `b ∈ E` with `|U - b| < dist(U, E)`. -/
 theorem not_isPowerApproximant_zero (b : HahnSeries ℝ κ) :

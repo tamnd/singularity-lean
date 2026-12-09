@@ -75160,6 +75160,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: a level j approximant at radius rho exists exactly when dist(U^q, E) < rho^q, that is, lambda_j > lambda_0.'
+    - name: Singularity.Monomialization.IsPowerApproximant.absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: if b is a level j approximant at radius dist(U, E) and eta^(p^j) = b, then |U - eta| < dist(U, E).'
+    - name: Singularity.Monomialization.IsPowerApproximant.absVal_sub_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: for such eta and every c in E, |eta - c| = |U - c|.'
+    - name: Singularity.Monomialization.IsPowerApproximant.isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 16.2.2 of the handbook: for such eta, every pseudo-Cauchy sequence in E with pseudo-limit U also has pseudo-limit eta, and eta^(p^j) lies in E.'
     - name: Singularity.Monomialization.not_isPowerApproximant_zero
       kind: theorem
       status: proved
