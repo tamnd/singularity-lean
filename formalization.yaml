@@ -4883,6 +4883,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.2.3(2) (node SG0V10110E), last part, for closure frames (Definition 11.4.8, node SG0V10110X): n(Z) + j(Z) < n(A) + j(A). The bounds n(Z) <= n(A) and j(Z) <= j(A) are LinkFrame.ClosureFrame.n_le and LinkFrame.ClosureFrame.j_le; whether some closure frame has m(Z) <= m(A), so lies in B_cl(A), is open in the book.'
+    - name: Singularity.LinkFrame.closedPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), setting: the image xi in X of the generic point of an integral closed subscheme Z.'
+    - name: Singularity.LinkFrame.closedSections
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), setting: the map sigma from the sections on the torus stable affine open set U_xi to K(X).'
+    - name: Singularity.LinkFrame.closedRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), setting: the map rho from the sections on U_xi to k(Z) through the stalk at xi.'
+    - name: Singularity.LinkFrame.closedSections_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: sigma is injective.'
+    - name: Singularity.LinkFrame.closedRestrict_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: rho(a) = 0 if and only if a lies in the prime P of Z in U_xi.'
+    - name: Singularity.LinkFrame.closedSections_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: if rho(a) is nonzero, so is sigma(a).'
+    - name: Singularity.LinkFrame.closedWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): the weight subgroups k(Z)_l, the quotients rho(a) / rho(b) with sigma(a) in K_(l+v), sigma(b) in K_v and rho(b) nonzero, that is the quotients of homogeneous elements of the graded domain B/P of the book.'
+    - name: Singularity.LinkFrame.isWeightFamily_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: the k(Z)_l form a weight family.'
+    - name: Singularity.LinkFrame.stalkMap_toStalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: the image of c in k under the stalk at xi and then k(Z) is its image under the structure map of Z.'
+    - name: Singularity.LinkFrame.toFunctionField_mem_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: the image of k in k(Z) lies in k(Z)_0.'
+    - name: Singularity.LinkFrame.closedInvariantField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): the field k(Z)^T = k(Z)_0.'
+    - name: Singularity.LinkFrame.closedN
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): n(Z) = trdeg_k k(Z)^T.'
+    - name: Singularity.LinkFrame.closedJ
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): j(Z), the rank of the lattice of the weights l with k(Z)_l nonzero.'
+    - name: Singularity.LinkFrame.closedWeight_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: every weight of Z is a weight of X, since a nonzero element of k(Z)_l is a quotient of images of sections of weights l + v and v.'
+    - name: Singularity.LinkFrame.closedJ_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): j(Z) <= j(A).'
+    - name: Singularity.LinkFrame.trdeg_closedInvariantField_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: trdeg_k k(Z)^T <= trdeg_k K^T, as k(Z)^T is the image of a k-subalgebra of K^T: rho(a) / rho(b) with sigma(a), sigma(b) in K_v is the image of the germ a / b, whose image in K lies in K^T.'
+    - name: Singularity.LinkFrame.closedN_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): n(Z) <= n(A).'
+    - name: Singularity.LinkFrame.iSupIndep_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: if Z is torus stable, the k(Z)_l are independent, since the prime P of Z in U_xi is graded.'
+    - name: Singularity.LinkFrame.closedRestrict_mem_iSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: the image in k(Z) of a section on U_xi lies in the sum of the k(Z)_l.'
+    - name: Singularity.LinkFrame.exists_mul_mem_iSup_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E), step: k(Z) is the fraction field of the image of the sections on U_xi, which lies in the sum of the k(Z)_l.'
+    - name: Singularity.LinkFrame.trdeg_eq_closedN_add_closedJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): if Z is torus stable, trdeg_k k(Z) = n(Z) + j(Z), by Lemma 11.1.2(4) for k(Z).'
+    - name: Singularity.LinkFrame.topologicalKrullDim_subscheme_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): if Z is torus stable, dim Z = n(Z) + j(Z).'
+    - name: Singularity.LinkFrame.closedN_add_closedJ_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 11.2.3(2) (node SG0V10110E): if Z is torus stable and Z is not X, then n(Z) + j(Z) < n(A) + j(A).'
     - name: Singularity.LinkFrame.ClosureFrame.n_le
       kind: theorem
       status: proved
@@ -4899,10 +4991,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.4.8 (node SG0V10110X), step of Proposition 11.2.3(2): for a closure frame, the map from the local ring of X at the image of the generic point eta of the normalization to K(Z) is onto, since the normalization is an isomorphism near eta and Y is a closed subscheme.'
-    - name: Singularity.LinkFrame.mem_adjoin_of_mem_weight
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102), step of Proposition 11.2.3(2) (node SG0V10110E): for nonzero t_i in K_(l_i), an element of K_l with l in the span of the l_i is c t^e with c in K^T, so lies in K^T(t_1, ..., t_m).'
     - name: Singularity.LinkFrame.trdeg_adjoin_le
       kind: theorem
       status: proved
@@ -6119,22 +6207,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The unit lies in the weight 0 part K_0 of the function field.'
-    - name: Singularity.LinkFrame.pow_mem_weight
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. A power a^n of an element a of K_l lies in K_{nl}.'
-    - name: Singularity.LinkFrame.zpow_mem_weight
-      kind: theorem
-      status: proved
-      note: 'Milestone M6, issue #1432. A power a^n with n an integer of an element a of K_l lies in K_{nl}. Used in Lemma 8.4.4(4).'
     - name: Singularity.LinkFrame.prod_zpow_mem_weight
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1432. A Laurent monomial t^e in elements t_i of K_{l_i}, with e in Z^m, lies in K_{sum e_i l_i}. Used in Lemma 8.4.4(4).'
-    - name: Singularity.LinkFrame.prod_pow_mem_weight
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. A monomial t^e in elements t_i of K_{l_i} lies in K_{sum e_i l_i}.'
     - name: Singularity.LinkFrame.weight_ne_bot_iff
       kind: theorem
       status: proved
@@ -6171,6 +6247,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. The map from the sections on an open set to the function field through a stalk is the germ at the generic point.'
+    - name: Singularity.IsWeightFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2 (node SG0V101102), setting: a family of additive subgroups W_l of a field, indexed by Z^r, with W_l W_m in W_(l+m), inverses of W_l in W_(-l), and 1 in W_0. The weight subgroups of a link frame and of a torus stable closed subset (Proposition 11.2.3(2), node SG0V10110E) form one.'
+    - name: Singularity.IsWeightFamily.ne_bot_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. W_l is nonzero if and only if it has a nonzero element.'
+    - name: Singularity.IsWeightFamily.mem_of_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step of Proposition 11.2.3(2) (node SG0V10110E): for an independent family W and a subgroup S that is the sum of its intersections with the W_mu, if u is in W_l, v is in the sum of the W_mu with mu not l, and u - v is in S, then u is in S.'
+    - name: Singularity.IsWeightFamily.invariantField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2 (node SG0V101102): the subfield W_0 of a weight family.'
+    - name: Singularity.IsWeightFamily.pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A power a^n of an element a of W_l lies in W_(nl).'
+    - name: Singularity.IsWeightFamily.zpow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A power a^n with n an integer of an element a of W_l lies in W_(nl).'
+    - name: Singularity.IsWeightFamily.prod_zpow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A Laurent monomial t^e in elements t_i of W_(l_i) lies in W_(sum e_i l_i).'
+    - name: Singularity.IsWeightFamily.prod_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A monomial t^e in elements t_i of W_(l_i) lies in W_(sum e_i l_i).'
+    - name: Singularity.IsWeightFamily.mul_mem_iSup_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step of Proposition 11.2.3(2) (node SG0V10110E): the product of an element of the sum of the W_mu with mu not l and an element of W_N lies in the sum of the W_mu with mu not l + N.'
+    - name: Singularity.IsWeightFamily.mem_iff_exists_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102) for a weight family: each nonzero W_l is a line over W_0.'
+    - name: Singularity.IsWeightFamily.lattice
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3) (node SG0V101102) for a weight family: the weights l with W_l nonzero form a subgroup of Z^r.'
+    - name: Singularity.IsWeightFamily.mem_span_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3) (node SG0V101102) for a weight family: the subgroup generated by the weights l with W_l nonzero is the set of these weights.'
+    - name: Singularity.IsWeightFamily.algebraicIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3) (node SG0V101102) for an independent weight family: nonzero elements t_i of W_(l_i) for linearly independent weights l_i are algebraically independent over W_0.'
+    - name: Singularity.IsWeightFamily.mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102), step of Proposition 11.2.3(2) (node SG0V10110E): for nonzero t_i in W_(l_i), an element of W_l with l in the span of the l_i is c t^e with c in W_0, so lies in W_0(t_1, ..., t_m).'
+    - name: Singularity.IsWeightFamily.isTranscendenceBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102) for an independent weight family whose sum B has the field as fraction field: nonzero t_i in W_(l_i) for a basis l_i of the weight lattice form a transcendence basis over W_0.'
+    - name: Singularity.IsWeightFamily.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102) for an independent weight family whose sum has the field as fraction field: trdeg_k L = trdeg_k W_0 + j, with j the rank of the weight lattice.'
+    - name: Singularity.LinkFrame.isWeightFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2 (node SG0V101102): the weight subgroups K_l of a link frame form a weight family.'
+    - name: Singularity.LinkFrame.exists_mul_mem_iSup_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102), step: every y in K has y s in the sum of the K_l for a nonzero s in that sum, as K is the fraction field of the sections of a torus stable affine open set.'
+    - name: Singularity.LinkFrame.trdeg_eq_trdeg_invariantField_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102): trdeg_k K = trdeg_k K^T + j(X).'
+    - name: Singularity.LinkFrame.trdeg_invariantField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): trdeg_k K^T is finite, so it is n(X).'
     - name: Singularity.LinkFrame.isTranscendenceBasis_of_mem_weight
       kind: theorem
       status: proved
