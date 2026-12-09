@@ -80445,6 +80445,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: on a regular local ring of dimension 2, each element of the multiset of the total transform at a closed point of the exceptional curve is less than some element of the multiset below, when the delta invariants below are finite.'
+    - name: Singularity.Algebra.isIntegral_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: an element integral over a ring is integral over an isomorphic ring with compatible algebra maps.'
+    - name: Singularity.Algebra.branchDelta_le_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the delta invariant does not go up along an isomorphism of rings with compatible algebra maps.'
+    - name: Singularity.Algebra.branchDelta_fractionRing_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the delta invariant of a domain only depends on the domain up to isomorphism.'
+    - name: Singularity.Algebra.branchPrimes_map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the branches of the image of an ideal under an isomorphism of local rings are the images of the branches.'
+    - name: Singularity.Algebra.branchDeltas_map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the multiset of the delta invariants of the singular branches only depends on the local ring up to isomorphism.'
+    - name: Singularity.Algebra.germPair
+      kind: def
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the pair of invariants of a curve germ, the multiset of the delta invariants of the singular branches and the invariant mu.'
+    - name: Singularity.Algebra.GermPairLT
+      kind: def
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the lexicographic order on the pairs, with the Dershowitz-Manna order on the multisets.'
+    - name: Singularity.Algebra.wellFounded_germPairLT
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the order on the pairs is well founded.'
+    - name: Singularity.Algebra.germPair_map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the pair of a curve germ only depends on the local ring up to isomorphism.'
+    - name: Singularity.Algebra.eq_maximalIdeal_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: a radical ideal of a local ring with the maximal ideal as a minimal prime is the maximal ideal.'
+    - name: Singularity.Algebra.germPairLT_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the pair of a curve germ that is not snc goes down at each point of the exceptional curve of a point blowup of a regular local ring of dimension 2 over a field.'
+    - name: Singularity.cutExpand_map_of_bijOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: replacing one member of a finite family by smaller ones, with the other members matched bijectively, is a step of the relation CutExpand.'
+    - name: Singularity.sncMeasure
+      kind: def
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the measure of a closed subset, the multiset of the pairs of invariants at the points where it is not snc.'
+    - name: Singularity.sncMeasure_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the measure as a multiset over the finite bad locus.'
+    - name: Singularity.IsBlowup.germPair_preimage_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: away from the center of a blowup the pair of the reduced preimage is the pair below.'
+    - name: Singularity.notMem_support_vanishingIdeal_singleton_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: a point is outside the support of the ideal of a closed point exactly when it is another point.'
+    - name: Singularity.IsBlowup.preimage_ne_univ
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the preimage of a proper closed subset of an integral variety of positive dimension under the blowup of a closed point is proper.'
+    - name: Singularity.IsBlowup.germPairLT_of_mem_sncBadLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the pair goes down at each bad point over a blown up bad point of a curve on a regular surface.'
+    - name: Singularity.IsBlowup.cutExpand_sncMeasure
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the measure of a curve on a regular surface goes down in the relation CutExpand under the blowup of a bad point.'
     - name: Singularity.exists_isIso_comp_restrict
       kind: theorem
       status: proved
