@@ -68110,8 +68110,52 @@ status:
       note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 2, of the handbook (Volume 9, Example 14.27.3, part 4): w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1. This is a definition of a proposition.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseHenselization
       kind: statement
-      status: open
-      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 3, of the handbook (Volume 9, Example 14.27.3, part 4): the henselization of E_0 lies in H. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2, fact 3, of the handbook (Volume 9, Example 14.27.3, part 4): the henselization of E_0 lies in H. Proved as Singularity.Monomialization.KuhlmannBase.kuhlmannBaseHenselization when Omega is algebraically closed. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.KuhlmannBase.mem_kuhlmannH_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): a series of Omega lies in H if and only if each of its non-zero coefficients sits at an exponent in Z[1/p] and lies in k.'
+    - name: Singularity.Monomialization.KuhlmannBase.mem_kuhlmannH_of_forall_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 3, a step: H is closed in Omega, since two series closer than |t^g| have the same coefficient at g.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the embedding of the Hahn field k((t^Z[1/p])) into Omega.'
+    - name: Singularity.Monomialization.KuhlmannBase.coeff_kuhlmannEmbedding
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the coefficient of the image of a series at an exponent in Z[1/p] is the image of its coefficient.'
+    - name: Singularity.Monomialization.KuhlmannBase.coeff_kuhlmannEmbedding_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the image of a series is supported in Z[1/p].'
+    - name: Singularity.Monomialization.KuhlmannBase.exists_kuhlmannEmbedding_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the image of the embedding of k((t^Z[1/p])) is H.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the field H = k((u^Z[1/p])) as a subfield of Omega.'
+    - name: Singularity.Monomialization.KuhlmannBase.mem_kuhlmannField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the elements of the subfield H are the series of H.'
+    - name: Singularity.Monomialization.KuhlmannBase.isHenselianIn_kuhlmannField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 3, a step: H is closed in Omega, so it is henselian (Proposition 13.3.2 (H2)), when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannBase_le_kuhlmannField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 3, a step: E_0 = k(u, w) lies in H.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannBaseHenselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 3: the henselization of E_0 lies in H, when Omega is algebraically closed.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseDefect
       kind: statement
       status: open
