@@ -6,6 +6,7 @@ import Singularity.Flows.Bridge
 import Singularity.Flows.Thick
 import Singularity.Monomialization.Main.Monomialization
 import Singularity.Monomialization.Thick.ValuedCompletion
+import Singularity.Monomialization.Valuation.Abhyankar
 
 /-!
 # Statement M over a field finitely generated over a perfect field

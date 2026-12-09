@@ -139,6 +139,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. The book''s form of Statement M gives the weak form RankOneMonomializationOver.'
+    - name: Singularity.RankOneMonomializationRatRankOver.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. The book''s form of Statement M_n(k) gives M_m(k) for m <= n.'
+    - name: Singularity.QuestionMonomializationFFinite
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Question 25.2.4 of Volume 10, open (Remark 17.6.5): Statement M_n(k) in the book''s form over an F-finite field k of characteristic p that is not finitely generated over any perfect subfield. With Statements O, X and T and the cited inputs it gives RankOneMonomializationFFiniteInDim (rankOneMonomializationFFiniteInDim_of_question). This is a definition of a proposition.'
     - name: Singularity.RankOneMonomializationFFiniteInDim
       kind: statement
       status: open
@@ -72538,6 +72546,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook in the weaker form RankOneMonomializationOver, from monomializationRatRank_of_finiteType_over_perfect. Used by Theorem 22.1.4.'
+    - name: Singularity.Monomialization.monomializationRatRank_of_isFunctionField_of_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook with the transcendence degree of k over F left free: Statements O and X over F in all transcendence degrees, Statement T over F in all dimensions and the cited inputs give M_n(k) in the book''s form for every field k finitely generated over the perfect field F.'
+    - name: Singularity.Monomialization.rankOneMonomializationFFiniteInDim_of_question
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Remark 17.6.5 and Question 25.2.4: Statements O, X and T and the cited inputs over every perfect field of characteristic p, with Question 25.2.4 (QuestionMonomializationFFinite), give RankOneMonomializationFFiniteInDim p n, the monomialization field of PatchedKernelsInDim. A field finitely generated over a perfect subfield is Corollary 17.6.4; the other F-finite fields are the question, which the book leaves open.'
     - name: Singularity.Monomialization.Curve.valuation_aeval_eq
       kind: theorem
       status: proved
@@ -73018,6 +73034,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
+    - name: Singularity.questionMonomializationFFinite_of_le_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Question 25.2.4 for n at most 2, from Proposition 22.3.2 (rankOneMonomializationRatRankOver_two) with [Lip78] and [CJS20, Theorem 0.3].'
     - name: Singularity.ThreefoldResolution
       kind: statement
       status: known
