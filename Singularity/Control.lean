@@ -49,6 +49,7 @@ import Singularity.Control.CrossingLines
 import Singularity.Control.CrossingVisible
 import Singularity.Control.CrossingInterior
 import Singularity.Control.CrossingInteriorSet
+import Singularity.Control.CrossingSegment
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
