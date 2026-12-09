@@ -47,11 +47,12 @@ nonzerodivisor `f`, then `J B_s = (f)` with `f` a nonzerodivisor of `B_s` for so
   3. `Singularity.IsUniversalBlowup.isReduced`, `Singularity.IsUniversalBlowup.isIntegral` and
      `Singularity.IsUniversalBlowup.birationalOver`.
 
-## What is not proved
+## Existence
 
-The existence of the blowup of a scheme that is not affine is proved here only for a locally
-Noetherian scheme (`Singularity.exists_isUniversalBlowup`). For an arbitrary scheme the blowups over
-the affine open sets still have to be glued.
+This file proves the existence of the blowup of a locally Noetherian scheme
+(`Singularity.exists_isUniversalBlowup`). For an arbitrary scheme and an ideal sheaf of finite type,
+`Singularity.Scheme.UniversalBlowupGlue` glues the blowups over the affine open sets
+(`Singularity.exists_isUniversalBlowup_of_isFiniteTypeIdeal`).
 -/
 
 universe u
