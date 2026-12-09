@@ -84941,3 +84941,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): if A is a domain, C a faithfully flat A-algebra that is a Nagata ring and L a finite extension of the fraction field of A with C tensor L reduced, then the integral closure of A in L is a finite A-module. Applied with C the completion of a local ring of a quasi-excellent ring.'
+    - name: Singularity.Algebra.IsJapanese.of_injective_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a domain that is a finite extension of a Japanese domain is Japanese.'
+    - name: Singularity.Algebra.isJapanese_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian integrally closed domain of characteristic 0 is Japanese, since finite extensions of its fraction field are separable.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a complete Noetherian local domain with a field K mapping onto its residue field is Japanese if the power series rings K[[X_1, ..., X_d]] are, by Noether normalization.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): a complete Noetherian local domain whose residue field has characteristic 0 is Japanese.'
