@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.71 - 2026-12-09
+
+This release completes Lemma 23.1.2, proves Proposition 6.2.9(1), states the last clause of Proposition 6.1.7 with the book's hypothesis, and proves the algebraic steps of Corollary 6.5.4.
+
+### Added
+- Lemma 23.1.2(b): separably placed subfields are transitive (`IsSeparablyPlaced.trans`, `AllFields/SeparablyPlaced.lean`). With part (a) the lemma is in Lean in full (#2304).
+- Corollary 6.5.4, the algebraic steps of parts 2 and 3: the support ideal of a piecewise linear function and its gluing along faces (`Toric.supportIdeal`, `Toric.map_faceHom_supportIdeal`, `Toric.exists_supportIdeal`, `Toric.supportIdeal_starHeight_eq_top`, `Scheme/ToricSupportIdeal.lean`), and the first sentence of Theorem 6.4.5(2) (`Toric.exists_mem_le_of_subdivides`). The scheme parts need the toric variety of a fan with cones that are not regular, which is not in Lean (#2305).
+- Proposition 6.2.9(1): the normalized chart over D_+(g) is the integral closure of A[J/g] in A_g (`normalizedChart`, `normalizedChart_eq_integralClosure`, `isIntegrallyClosed_normalizedChart`, `normalizedChart_eq_idealChart`, `Algebra/NormalizedChart.lean`) (#2306).
+- Proposition 6.1.7, last clause, with the book's hypothesis that O_X -> p_* O_X1 is an isomorphism (`map_compositeIdeal_ideal_of_isIso`) (#2307).
+
+### Changed
+- `mem_idealChart_of_isIntegral` uses the new step `exists_mem_integralClosurePow_of_isIntegral` (`IntegralClosureChart.lean`) (#2306).
+
 ## 0.11.70 - 2026-12-09
 
 This release proves Result A.1.16, so Lemma 8.2.4(3) no longer takes the named input DominatingDVR. It also proves Lemma 3.2.6 for any p-basis, Theorem 3.5.3(d), and Proposition 4.2.5 for models in the sense of Zariski and Samuel.
