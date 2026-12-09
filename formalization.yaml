@@ -8750,7 +8750,87 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need [Har, Chapter I, Theorem 1.8A]; parts 5 and 7 need X_Sigma for a general fan, which the library builds only for regular fans. These are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 need X_Sigma for a general fan, which the library builds only for regular fans. These are not formalized.'
+    - name: Singularity.Toric.mul_mem_supported
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: if f is supported on s, g on t and s + t is in u, then f g is supported on u.'
+    - name: Singularity.Toric.pow_mem_supported_le_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: if every exponent of f has weight at least c, every exponent of f^n has weight at least n c.'
+    - name: Singularity.Toric.pow_mem_supported_weight_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: if every exponent of f has weight at most c, every exponent of f^n has weight at most n c.'
+    - name: Singularity.Toric.mem_supported_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: for a weight w on G with A[G] a domain, a root of a monic polynomial whose coefficients have exponents of weight at least 0 has all its exponents of weight at least 0.'
+    - name: Singularity.Toric.monoidIncl
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: the inclusion A[S_sigma] -> A[M].'
+    - name: Singularity.Toric.monoidIncl_mem_supported
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: the image of A[S_sigma] -> A[M] has exponents in S_sigma.'
+    - name: Singularity.Toric.exists_monoidIncl_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: an element of A[M] with exponents in S_sigma comes from A[S_sigma].'
+    - name: Singularity.Toric.single_ne_zero_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: a character chi^m is nonzero in A[S_sigma] for A nontrivial.'
+    - name: Singularity.Toric.isLocalization_monoidIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 1 over a ring A: for m_0 in the interior of sigma^vee, A[M] is the localization of A[S_sigma] at chi^(m_0).'
+    - name: Singularity.Toric.uniqueSums_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: S_sigma has unique sums.'
+    - name: Singularity.Toric.isToricCone_orthant
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: the positive orthant is a cone.'
+    - name: Singularity.Toric.orthantAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: A[S_(sigma_0)] is the polynomial ring A[x_1, ..., x_r] for the positive orthant sigma_0.'
+    - name: Singularity.Toric.isIntegrallyClosed_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3, step: A[M] is integrally closed for A an integrally closed domain, as a localization of A[x_1, ..., x_r].'
+    - name: Singularity.Toric.exists_monoidIncl_eq_of_isIntegralElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3, step: an element of A[M] integral over A[S_sigma] comes from A[S_sigma], by the weights m -> m(v) for the generators v of sigma.'
+    - name: Singularity.Toric.isIntegrallyClosed_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: for a cone sigma and A an integrally closed domain, A[S_sigma] is integrally closed.'
+    - name: Singularity.Toric.isNoetherianRing_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: for sigma rational polyhedral and A Noetherian, A[S_sigma] is Noetherian.'
+    - name: Singularity.Toric.isIntegrallyClosed_toricRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: over a field k, U_sigma is normal.'
+    - name: Singularity.Toric.trdeg_eq_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), step: a domain and its localization at a submonoid of nonzerodivisors have the same transcendence degree over k.'
+    - name: Singularity.Toric.trdeg_toricRing_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3, step: k[S_sigma] and k[M] have the same transcendence degree over k.'
+    - name: Singularity.Toric.ringKrullDim_toricRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: over a field k, U_sigma has dimension r, by [Har, Chapter I, Theorem 1.8A].'
     - name: Singularity.Toric.perpMonoid
       kind: definition
       status: proved
