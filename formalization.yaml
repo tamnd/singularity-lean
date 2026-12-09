@@ -10304,6 +10304,102 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 3: the toric morphism X_Sigma_I -> U_sigma is the structure map of the blowup.'
+    - name: Singularity.Toric.isNormalization_specMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: if C -> D is an injective finite map to an integrally closed domain and every element of D times a power of the image of some g with nonzero image comes from C, then Spec D -> Spec C is a normalization.'
+    - name: Singularity.Toric.normalizedChartHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the ring map from the blowup chart k[S_sigma][I/chi^(a_j)] to the semigroup ring k[S_tau_j] of the normal chart.'
+    - name: Singularity.Toric.normalizedChartHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart map is the inclusion of k[S_sigma][I/chi^(a_j)] into k[S_tau_j].'
+    - name: Singularity.Toric.monoidIncl_normalizedChartHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart map sends the class of a monomial to the same monomial.'
+    - name: Singularity.Toric.normalizedChartHom_isLocalizationElem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart map sends the generator chi^(a_i - a_j) of the chart to the monomial chi^(a_i - a_j).'
+    - name: Singularity.Toric.normalizedChartHom_fromZeroRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: on degree zero elements, the chart map is the inclusion of k[S_sigma] into k[S_tau_j].'
+    - name: Singularity.Toric.normalizedChartHom_fromZeroRingHom_eq_faceHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: on degree zero elements, the chart map is the face map k[S_sigma] -> k[S_tau_j].'
+    - name: Singularity.Toric.normalizedChartHom_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart map k[S_sigma][I/chi^(a_j)] -> k[S_tau_j] is injective.'
+    - name: Singularity.Toric.normalizedChartHom_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: k[S_tau_j] is integral over the blowup chart k[S_sigma][I/chi^(a_j)].'
+    - name: Singularity.Toric.normalizedChartHom_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: k[S_tau_j] is a finite module over the blowup chart k[S_sigma][I/chi^(a_j)].'
+    - name: Singularity.Toric.exists_normalizedChartHom_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: every element of k[S_tau_j] times a power of a nonzero chart element lies in the image of the blowup chart.'
+    - name: Singularity.Toric.isNormalization_specMap_normalizedChartHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: U_tau_j -> Spec k[S_sigma][I/chi^(a_j)] is the normalization of the blowup chart.'
+    - name: Singularity.Toric.normalizedOverlapHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the ring map from the overlap of two blowup charts to the overlap ring of the normal charts U_tau_i and U_tau_j.'
+    - name: Singularity.Toric.normalizedOverlapHom_comp_awayMap_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the overlap map is compatible with the first chart map.'
+    - name: Singularity.Toric.monoidIncl_normalizedOverlapHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the overlap map sends the class of a monomial to the same monomial.'
+    - name: Singularity.Toric.normalizedOverlapHom_comp_awayMap_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the overlap map is compatible with the second chart map.'
+    - name: Singularity.Toric.faceHom_normalizedChartHom_awayι
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart maps of the normal fan agree on the overlaps of the charts of the blowup.'
+    - name: Singularity.Toric.normalizedToBlowup
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the morphism from X_Sigma_I to the blowup of U_sigma along I, glued from the normalizations U_tau_j -> D_+(chi^(a_j) t).'
+    - name: Singularity.Toric.ι_normalizedToBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: on the chart U_rho, the morphism to the blowup is the composite through the chart of a cone containing rho.'
+    - name: Singularity.Toric.ι_normalCone_normalizedToBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: on the chart U_tau_j, the morphism to the blowup is Spec of the chart map followed by the chart D_+(chi^(a_j) t).'
+    - name: Singularity.Toric.normalizedToBlowup_blowupSchemeToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the morphism X_Sigma_I -> blowup is over U_sigma: composed with the structure map of the blowup it is the toric morphism.'
+    - name: Singularity.Toric.range_ι_normalCone_eq_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart U_tau_j of X_Sigma_I is the preimage of the chart D_+(chi^(a_j) t) of the blowup.'
+    - name: Singularity.Toric.isNormalization_normalizedToBlowup_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: over the chart D_+(chi^(a_j) t), the morphism X_Sigma_I -> blowup is a normalization.'
+    - name: Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: for any monomial ideal I of k[S_sigma], the toric morphism X_Sigma_I -> U_sigma is the normalized blowup of U_sigma along I.'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved
