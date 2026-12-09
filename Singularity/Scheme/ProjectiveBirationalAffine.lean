@@ -12,7 +12,7 @@ import Singularity.Scheme.ProjectiveBirationalChart
 
 `Singularity/Scheme/ProjectiveBirationalChart.lean` proves Proposition 6.1.9 for a closed
 subscheme of `Proj A` over `Spec B`, with `B` a Noetherian domain and `A` generated over `B` by
-finitely many elements of degree `1`. This file puts it in the form of the cited statement
+finitely many elements of degree `1`. This file puts it in the form of the statement
 `Singularity.ProjectiveBirationalIsBlowup` of `Singularity/Scheme/NormalizationIsBlowup.lean` when
 the base `X = Spec B` is affine. There a projective morphism is a closed immersion into
 `ℙⁿ_X = X ×_ℤ ℙⁿ_ℤ` followed by the projection (`IsProjectiveHom`).
@@ -147,7 +147,7 @@ theorem exists_isBlowup_of_isProjectiveHom [IsDomain B] [IsNoetherianRing B] {Y 
   exact exists_isBlowup_of_isProjOver (Z := projectiveSpace n (Spec (.of B)))
     (isProjOver_projectiveSpace n B) i V hV
 
-/-- **`ProjectiveBirationalIsBlowup` over an affine base.** The cited statement
+/-- **`ProjectiveBirationalIsBlowup` over an affine base.** The statement
 `Singularity.ProjectiveBirationalIsBlowup` (Proposition 6.1.9 of Volume 10) holds when the base is
 `Spec B` for a Noetherian domain `B`, with a nonzero ideal sheaf. -/
 theorem projectiveBirationalIsBlowup_spec [IsDomain B] [IsNoetherianRing B] {Y : Scheme.{u}}
