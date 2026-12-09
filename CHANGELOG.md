@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.100 - 2026-12-09
+
+This release completes Example 16.1.2 (facts 2 and 4 were added since 0.11.97), finishes the three pieces of Proposition 4.2.5 for the schemes of proper models, adds most of Theorem 7.5.3 on the retraction onto the skeleton, proves Theorem 1.1.6 in book form, and adds steps of Examples 2.5.1 and 16.1.5.
+
+### Added
+- Theorem 1.1.6: the normalization map of a reduced Noetherian scheme of dimension at most 1, covered by excellent affines, is finite, a normalization and a resolution, with excellent rings Nagata (A.1.19) as a named input (#2550)
+- Example 2.5.1: U_j is open and C is closed in the link, and the valuations along E_red and F_j are points of C and U_j (#2552)
+- Proposition 4.2.5: the maps between the schemes of proper models, and ZR(K/k) is homeomorphic to the inverse limit of these schemes (#2551)
+- Theorem 7.5.3(2) and (4): the retraction is unique and is the identity on the skeleton, and its fibres over linearly independent points are single points (#2548, #2549)
+- Example 16.1.2, fact 4: the defect extension of the henselization of Kuhlmann's base field, for Omega algebraically closed; Example 16.1.2 is now fully proved (#2553)
+- Example 16.1.5, step 3: s is separable over E_0^h, and E_0^h(s)/E_0^h is immediate of degree p and defect p (#2554)
+
 ## 0.11.99 - 2026-12-09
 
 This release proves two of the three pieces of Proposition 4.2.5 and the first half of its converse, adds the existence of the retraction onto the skeleton and its seminorm bound (Theorem 7.5.3(2) and (3)), the link of E6 (Examples 7.3.9 and 7.5.6), the normalized chart of Proposition 6.4.6(2), two general results on blowups (the blowup and the normalized blowup are local on the target), the next steps of Corollary 25.1.2(a), and finishes Example 16.5.5.
