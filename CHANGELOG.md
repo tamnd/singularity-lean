@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.85 - 2026-12-09
+
+This release proves the resolving chart of step 9 of Example 16.5.5, Proposition 18.4.5 for any value group, Corollary 8.1.7 from plain OB_n(k), and Propositions 6.1.4 and 6.1.6 for every scheme.
+
+### Added
+- Example 16.5.5, step 9: the chart is a resolving chart for (l, U, ψ; k[x], {x}), with monomial denominators, ψ(U) a monomial and β = x'^(p-1) in condition (iv), and U^p - x^(p-1) = x'^(p²-1) r with r a unit (`OneVariable/OutsideArtinSchreierResolving.lean`). Steps 2 to 4 are not yet in Lean (#2388).
+- Proposition 18.4.5 for any value group: Abhyankar's inequality gives rr(V) = 1, the value group is ℤ, v is discrete and equivalent to a real valuation, and so absolutely thick (`discrete_rankOne_thick_of_residueTrdeg_add_one_eq`, `Flows/DivisorialFFinite.lean`) (#2389).
+- Corollary 8.1.7 from plain OB_n(k), with no named hypotheses (`OneBlowupInDim.exists_monomialPrincipalization`), and the blowup of a variety is a variety of no larger dimension (`Scheme/BlowupVariety.lean`) (#2390).
+- Proposition 6.1.4 for every scheme: `IsUniversalBlowup`, the blowup with the universal property tested on all schemes, is locally projective, proper, an isomorphism off the centre, and reduced, integral and birational under the book's hypotheses, for a centre of finite type (`Scheme/UniversalBlowup.lean`). It agrees with `IsBlowup` on locally Noetherian schemes. Existence over a non-affine X that is not locally Noetherian is not in Lean (#2391).
+- Proposition 6.1.6 for every scheme: blowups of `IsUniversalBlowup` compose, Bl_{LK} X = Bl_K X for invertible L, and Bl_{J^n} X = Bl_J X (`Scheme/UniversalBlowupProduct.lean`) (#2393).
+
+### Changed
+- `newCoord` records its Bezout choice: the book asks only for some A, B with A g_1 + B e = 1, and the choice agrees with the book in Example 16.5.4 for every p (#2392).
+
 ## 0.11.84 - 2026-12-09
 
 This release proves Lemma 3.2.11 and Theorem 3.5.3(a)(b) for every p-basis, the Jacobian rank criterion of Theorem 3.3.6, Example 14.4.7, fact 1 of Example 16.1.2 and Proposition 20.4.7(b), and records that `GaussPointOnLink` is constructed from proved results.
