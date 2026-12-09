@@ -28,8 +28,6 @@ The map from the scheme of `𝒜` to `X` is glued from the maps `Spec A ⟶ Spec
 
 The Target T8 files take the universe of `k` and `K` to be the universe of the scheme, so this file takes `X`, `k` and `K` in one universe `u`. The map of the scheme of `𝒜` to `X` uses, for each chart `A` of `𝒜`, an affine open set `U` with chart `A`, chosen by `Classical.choose`. Two choices give the same map, by `ext_of_fractionSpec`, but we do not state this.
 
-The Target T8 files import modules of the archive, so this file is not part of the main line, and the files of `Singularity/Monomialization` cannot import it.
-
 ## The identity on `K`
 
 Proposition 4.2.5 compares models by `k`-morphisms that induce the identity of `K`. The isomorphism is the identity on `K`: its composite with the map `Spec K ⟶ Scheme 𝒜` of the generic point, through the identification of the function field of the scheme of `𝒜` with `K`, is the map `Spec K ⟶ X` of the generic point through `e` (`ProperModel.genericMap_schemeHom`). Equivalently, it maps the generic point to the generic point, and the map of function fields commutes with the identifications with `K` (`ProperModel.isKMap_schemeHom`).
