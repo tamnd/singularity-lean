@@ -135,6 +135,7 @@ import Singularity.Link.MonomialResidueField
 import Singularity.Link.MonomialLocalExpansion
 import Singularity.Link.MonomialPoint
 import Singularity.Link.SncLocalEquations
+import Singularity.Link.StratumIdealStalk
 import Singularity.Link.StratumCell
 import Singularity.Link.StratumPoint
 import Singularity.Link.Skeleton
