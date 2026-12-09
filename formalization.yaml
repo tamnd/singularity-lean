@@ -26063,6 +26063,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Steps 4 and 5 of the handbook (map node SG0V100207): Step 5: in characteristic 2 with ω^2 + ω + 1 = 0, the blowup X_1 of Spec A along m is log regular for m O_{X_1} at the centre of every point of C = L(X, m) minus (U_0 ∪ U_1 ∪ U_2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.curvePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): in characteristic 2, the point w_β of the link of z^2 + x^3 + y^3 = 0 given by the Gauss point of k[u, v] with |u| = e^{-β} and |v| = e^{-(1 - β)/2} under the ring map x ↦ u ε v^2, y ↦ (1 + u) x, z ↦ u^2 ε^2 v^3 with ε = 1 + u + u^2, for β clamped to [0, 1]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.continuous_curvePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): the map β ↦ w_β into the link is continuous, since every value |f|_{w_β} is continuous in β. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.curvePoint_zero_mem_linkC
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): w_0 lies in the closed set C, since |z|_{w_0} = e^{-3/2}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.curvePoint_mem_linkU
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): for β > 0, w_β lies in U_0, since |y + x|_{w_β} = e^{-1 - min(β, 1)} < e^{-1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.curvePoint_zero_notMem_interior_linkC
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): w_0 is not an interior point of C, as the limit of the points w_β of U_0 for β → 0+. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.not_isOpen_linkC
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): the closed set C of the link of z^2 + x^3 + y^3 = 0 in characteristic 2 is not open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
