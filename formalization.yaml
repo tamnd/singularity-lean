@@ -78433,6 +78433,34 @@ status:
       kind: statement
       status: known
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), [CJS20, Theorem 0.3 and Corollary 0.4], cited: on a regular excellent scheme of dimension two, the preimage of a closed subset of dimension at most one becomes an snc divisor after a proper birational morphism from a regular scheme. Stated for integral varieties over a field, with the closed subset not all of X. The morphism is a composite of blowups of closed points (IsBlowupSequence with reduced closed points as centers). Used by Propositions 22.3.2 and 22.3.4. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.IsBlowup.exists_isLocalization_stalk_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: the stalk of a blowup at w is the localization of the chart R[(z)/z_j] over the local ring R of the image of w, at a prime over the maximal ideal, for any finite family z of generators of the stalk of the center, and the map from R is the map of stalks.'
+    - name: Singularity.IsBlowup.exists_isLocalization_stalk_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: for the blowup at a closed point x and a point w over x, the stalk at w is the localization of a chart R[m/g] of the local ring R of x at a prime over m.'
+    - name: Singularity.IsBlowup.isRegularScheme_of_isClosed_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: the blowup of a regular locally Noetherian scheme at a closed point is regular.'
+    - name: Singularity.isNowhereDense_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: a closed point of an irreducible space of positive dimension is nowhere dense.'
+    - name: Singularity.coe_supportCompl_vanishingIdeal_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: the complement of the support of the ideal sheaf of a closed point x is the complement of x.'
+    - name: Singularity.IsBlowup.topologicalKrullDim_eq_of_isNowhereDense
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: the blowup of an integral variety along a nowhere dense center has the dimension of the variety.'
+    - name: Singularity.IsBlowup.isRegularSurface_of_isClosed_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (a), the blowup of a regular surface at a closed point: the blowup of a regular integral variety of dimension 2 at a closed point is a regular integral variety of dimension 2, proper and an isomorphism over the complement of the point.'
     - name: Singularity.exists_isIso_comp_restrict
       kind: theorem
       status: proved
