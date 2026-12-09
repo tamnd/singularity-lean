@@ -2147,6 +2147,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.6: the valuation is not thick.'
+    - name: Singularity.MonomialPoint.exists_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.7: the value group of the monomial valuation of k(x, y) with v(x) = 1 and v(y) = sqrt 2 lies in Z + Z sqrt 2.'
+    - name: Singularity.MonomialPoint.le_monoValuation_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.7: in the expansion g = sum g_I^p x^(I_1) y^(I_2) along the p-basis {x, y}, the terms have distinct orders, so max_I |g_I^p x^(I_1) y^(I_2)| <= |g|.'
+    - name: Singularity.MonomialPoint.isAbsolutelyThick
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.7: over a perfect field k the monomial valuation of k(x, y) with v(x) = 1 and v(y) = sqrt 2 is thick, by form (i) of Proposition 17.6.2(a) with C = 1.'
     - name: Singularity.CorankOne.map_mem_of_ratFunc
       kind: theorem
       status: proved
