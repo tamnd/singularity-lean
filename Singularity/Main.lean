@@ -202,6 +202,7 @@ import Singularity.Link.ToricResolution
 import Singularity.Link.ToricVarietyRegular
 import Singularity.Link.ToricVarietyNormal
 import Singularity.Link.ToricSubdivisionIso
+import Singularity.Link.ToricSeparated
 import Singularity.Link.ToricResolutionBlowup
 import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricResolutionProjective
