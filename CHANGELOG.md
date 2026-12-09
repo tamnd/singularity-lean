@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.102 - 2026-12-09
+
+This release proves Corollary 6.5.4(1) in full with no hypotheses, makes the snc boundary of Theorem 24.3.1 unconditional, proves that toric morphisms of star subdivision sequences are projective blowups, completes Theorem 6.4.5(2), adds the converse of Proposition 4.2.5, and closes the last gap of Example 2.5.1.
+
+### Added
+- Corollary 6.5.4(1) in full: for a regular subdivision, X' is regular, f is proper and birational, an isomorphism over the common cones, and the boundary X' minus T is an snc divisor (#2573)
+- Proposition 6.4.4(7) for regular cones: the boundary is snc, so the snc claim of Theorem 24.3.1 no longer takes a hypothesis (#2566)
+- Section 6.5 and Corollary 25.1.2(a), Step 3: the toric morphism of any finite sequence of star subdivisions is a single blowup, so it is projective (#2567)
+- Corollary 6.5.4(2): the normal fan of the support ideal I'_sigma (#2568)
+- Theorem 6.4.5(1): the cones of a star subdivision inside a cone, and the support function as a rational linear form on them (#2574)
+- Theorem 6.4.5(2): the toric morphism of a subdivision is birational (#2570)
+- Proposition 7.5.4(3): the toric morphism of a fan covering a cone is proper, so it is a model (#2571)
+- Proposition 4.2.5, converse: a proper scheme over k is the scheme of a Zariski-Samuel proper model, outside the main line (#2569)
+- Example 2.5.1, Step 4: the blowup X_1 is a model, and the centres q_j on X_1 are the reductions of the F_j points, exactly for w in U_j (#2572)
+
 ## 0.11.101 - 2026-12-09
 
 This release proves Corollary 6.5.4(1), that the toric morphism of a subdivision is proper (with toric varieties separated), adds the glued ideal sheaves of Proposition 6.4.4(5) and Corollary 6.5.4(2), shows that the ideal sheaf of the resolution in Corollary 25.1.2(a) has the chart form, proves Lemma 4 of the proof of Kaplansky's theorem A.4.15, and completes more of Examples 7.3.9 and 7.5.6.
