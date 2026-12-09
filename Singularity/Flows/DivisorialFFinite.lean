@@ -10,7 +10,7 @@ import Singularity.Monomialization.Main.FFiniteCurve
 
 This file proves Proposition 18.4.5 of Volume 10 in the form of the book. Let `k` be an F-finite field of characteristic `p`, `K / k` a function field of transcendence degree `n ≥ 1`, and `v : K → ℝ≥0` a nontrivial valuation, trivial on `k`, whose residue field has transcendence degree `s(v) = n - 1` over `k`. Then `v` is discrete, and it is absolutely thick (`Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_residueTrdeg_add_one_eq`).
 
-`Singularity/Flows/Divisorial.lean` proves the proposition for a subfield of the big field `Ω` over a perfect field. As there, the valuation is real valued, so it has rank one; the book also allows a general value group and gets the rank from Abhyankar's inequality. That `v` is trivial on `k` is stated as `[Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K]`, the constants lie in the valuation ring, as for `Singularity.frobeniusDefect`; it makes the residue field a `k`-algebra.
+`Singularity/Flows/Divisorial.lean` proves the proposition for a subfield of the big field `Ω` over a perfect field. The first part of this file takes `v` real valued, as there. The book allows any value group and gets the rank from Abhyankar's inequality, Theorem 4.3.2; the last section does the same (`Singularity.Monomialization.Divisorial.discrete_rankOne_thick_of_residueTrdeg_add_one_eq`). That `v` is trivial on `k` is stated as `[Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K]`, the constants lie in the valuation ring, as for `Singularity.frobeniusDefect`; it makes the residue field a `k`-algebra.
 
 ## The proof
 
@@ -22,12 +22,20 @@ The book reads the completion off Cohen's structure theorem. The proof here redu
 
 So `v` is a nontrivial valuation of the function field `K / E` of transcendence degree `1`, trivial on the F-finite field `E`. It is discrete by the fundamental inequality over `E(t)` (`Singularity.Monomialization.Curve.exists_uniformizer`), and absolutely thick by Proposition 17.6.2(b). Absolute thickness asks that every derivation of `K` be bounded, so it does not depend on the base field.
 
+For a valuation with any value group `Γ`, Abhyankar's inequality `rat.rank Γ + s(v) ≤ n` (`Singularity.abhyankar_inequality`) and `rat.rank Γ ≥ 1` give `rat.rank Γ = 1`, and `v` is an Abhyankar valuation. Then `Γ` is finitely generated and torsion free (`Singularity.IsAbhyankarValuation.exists_basis_valueGroup`), so `Γ ≅ ℤ`. The values of `v` are the powers of one value `|π| < 1`, and `x ↦ 2^{-n}` for `|x| = |π|^n` is an equivalent valuation with values in `ℝ≥0`. It has the same valuation ring, so it satisfies the hypotheses of the real valued case and is absolutely thick.
+
 ## Main results
 
 * `Singularity.Monomialization.Divisorial.valuation_aeval_eq_one`: lifts of algebraically independent residues have `|f(y)| = 1` for every nonzero polynomial `f`.
 * `Singularity.Monomialization.Divisorial.exists_trdeg_eq_one`: the reduction, a subfield `E ⊇ k` with `v` trivial on `E`, `E` F-finite and `trdeg_E K = 1`.
 * `Singularity.Monomialization.Divisorial.exists_uniformizer_of_residueTrdeg_add_one_eq`: Proposition 18.4.5, `v` is discrete.
 * `Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_residueTrdeg_add_one_eq`: Proposition 18.4.5, `v` is absolutely thick.
+* `Singularity.Monomialization.Divisorial.ratRank_eq_one_and_isAbhyankarValuation`: for any value group, the rational rank is `1` and the valuation is Abhyankar.
+* `Singularity.Monomialization.Divisorial.nonempty_valueGroup_addEquiv_int`: the value group is `ℤ`.
+* `Singularity.Monomialization.Divisorial.exists_zpow_of_residueTrdeg_add_one_eq`: for any value group, `v` is discrete.
+* `Singularity.Monomialization.Divisorial.exists_isEquiv_nnreal_of_residueTrdeg_add_one_eq`: for any value group, `v` is equivalent to a valuation with values in `ℝ≥0`.
+* `Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_isEquiv`: for any value group, every real valuation equivalent to `v` is absolutely thick.
+* `Singularity.Monomialization.Divisorial.discrete_rankOne_thick_of_residueTrdeg_add_one_eq`: Proposition 18.4.5 for any value group.
 -/
 
 universe u
@@ -249,13 +257,14 @@ theorem exists_isEquiv_nnreal_of_zpow (v : Valuation K Γ₀) {π : K} (hπ0 : 0
   have h2' : (2⁻¹ : ℝ≥0) < 1 := inv_lt_one_of_one_lt₀ one_lt_two
   have hinj := (zpow_right_strictAnti₀ hπ0 hπ1).injective
   let f : K → ℝ≥0 := fun x => if x = 0 then 0 else (2⁻¹ : ℝ≥0) ^ n x
-  have hf : ∀ x, x ≠ 0 → f x = (2⁻¹ : ℝ≥0) ^ n x := fun x hx => if_neg hx
+  have hf0 : f 0 = 0 := by simp [f]
+  have hf : ∀ x, x ≠ 0 → f x = (2⁻¹ : ℝ≥0) ^ n x := fun x hx => by simp [f, hx]
   have key : ∀ x y : K, f x ≤ f y ↔ v x ≤ v y := by
     intro x y
     by_cases hx : x = 0
     · simp [f, hx]
     by_cases hy : y = 0
-    · rw [hy, map_zero, hf x hx, if_pos rfl]
+    · rw [hy, map_zero, hf x hx, hf0]
       exact iff_of_false (not_le.2 (zpow_pos h2 _))
         (not_le.2 (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 hx)))
     rw [hf x hx, hf y hy, hn x hx, hn y hy, zpow_le_zpow_iff_right_of_lt_one₀ h2 h2',
@@ -273,7 +282,7 @@ theorem exists_isEquiv_nnreal_of_zpow (v : Valuation K Γ₀) {π : K} (hπ0 : 0
     rw [hf _ hxy, hf x hx, hf y hy, hn', zpow_add₀ h2.ne']
   let w : Valuation K ℝ≥0 :=
     { toFun := f
-      map_zero' := if_pos rfl
+      map_zero' := hf0
       map_one' := by
         have h1 : n 1 = 0 := hinj (by
           change v π ^ n 1 = v π ^ (0 : ℤ)
@@ -296,16 +305,15 @@ theorem exists_zpow_of_residueTrdeg_add_one_eq (hK : IsFunctionField k K)
     (hs : (Algebra.trdeg k (ResidueField v.valuationSubring)).toNat + 1 =
       (Algebra.trdeg k K).toNat) :
     ∃ π : K, 0 < v π ∧ v π < 1 ∧ ∀ x : K, x ≠ 0 → ∃ n : ℤ, v x = v π ^ n := by
-  set V := v.valuationSubring
   obtain ⟨e⟩ := nonempty_valueGroup_addEquiv_int hK (valuationSubring_ne_top v) hs
-  set g : V.ValueGroupˣ := Additive.toMul (e.symm 1)
-  obtain ⟨π, hπ⟩ := V.valuation_surjective (g : V.ValueGroup)
-  have hpow : ∀ m : ℤ, (Additive.toMul (e.symm m) : V.ValueGroupˣ) = g ^ m := by
+  set g : v.valuationSubring.ValueGroupˣ := Additive.toMul (e.symm 1)
+  obtain ⟨π, hπ⟩ := v.valuationSubring.valuation_surjective (g : v.valuationSubring.ValueGroup)
+  have hpow : ∀ m : ℤ, (Additive.toMul (e.symm m) : v.valuationSubring.ValueGroupˣ) = g ^ m := by
     intro m
     rw [← toMul_zsmul, ← map_zsmul, smul_eq_mul, mul_one]
   have hgen : ∀ x : K, x ≠ 0 → ∃ m : ℤ, v x = v π ^ m := by
     intro x hx
-    have hx0 : V.valuation x ≠ 0 := (Valuation.ne_zero_iff _).2 hx
+    have hx0 : v.valuationSubring.valuation x ≠ 0 := (Valuation.ne_zero_iff _).2 hx
     refine ⟨e (Additive.ofMul (Units.mk0 _ hx0)), ?_⟩
     rw [← map_zpow₀, (v.isEquiv_valuation_valuationSubring).val_eq, map_zpow₀, hπ,
       ← Units.val_zpow_eq_zpow_val, ← hpow, AddEquiv.symm_apply_apply, toMul_ofMul,
@@ -363,7 +371,7 @@ theorem isAbsolutelyThick_of_isEquiv {p : ℕ} [Fact p.Prime] [CharP k p] [CharP
       (Algebra.trdeg k K).toNat)
     {w : Valuation K ℝ≥0} (hw : w.IsEquiv v) : IsAbsolutelyThick w :=
   isAbsolutelyThick_of_valuationSubring_eq hk hK (valuationSubring_ne_top v) hs w
-    (Valuation.isEquiv_iff_valuationSubring.1 hw)
+    ((Valuation.isEquiv_iff_valuationSubring w v).1 hw)
 
 /-- **Proposition 18.4.5 for any value group.** Let `k` be an F-finite field, `K / k` a function
 field and `v` a nontrivial valuation of `K`, trivial on `k`, with `s(v) + 1 = trdeg_k K`. Then `v`
