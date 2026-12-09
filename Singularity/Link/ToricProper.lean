@@ -7,9 +7,9 @@ import Singularity.Link.ToricSubdivisionIso
 import Singularity.Scheme.ToricOrbitIdeal
 
 /-!
-# The toric morphism of a subdivision is proper
+# The toric morphism of a subdivision is proper and birational
 
-Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of `Σ`, and `|Σ'| = |Σ|`. This file proves that the toric morphism `f : X_{Σ'} → X_Σ` is proper (`Singularity.Fan.isProper_subdivisionMorphism`), the properness criterion of Theorem 6.4.5(2) of Volume 10, quoted in Corollary 6.5.4(1).
+Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of `Σ`, and `|Σ'| = |Σ|`. This file proves that the toric morphism `f : X_{Σ'} → X_Σ` is proper (`Singularity.Fan.isProper_subdivisionMorphism`), the properness criterion of Theorem 6.4.5(2) of Volume 10, quoted in Corollary 6.5.4(1), and that it is birational (`Singularity.Fan.birational_subdivisionMorphism`), which completes Theorem 6.4.5(2) over a field.
 
 ## Main results
 
@@ -18,6 +18,11 @@ Let `Σ'` be a fan subdividing a fan `Σ`: each cone of `Σ'` lies in a cone of 
 * `Singularity.Fan.valuativeCriterion_existence`: the existence part of the valuative criterion for `f`.
 * `Singularity.Fan.subdivisionMorphism_toSpec`: `f` is a morphism over `Spec k`.
 * `Singularity.Fan.isProper_subdivisionMorphism`: `f` is proper.
+* `Singularity.Fan.preimage_opensRange_ι_eq_iSup`: `f^{-1}(U_σ)` is the union of the charts `U_{σ'}`, `σ' ∈ Σ'`, `σ' ⊆ σ`.
+* `Singularity.Fan.dense_opensRange_ι_bot`: the torus of `X_Σ` is dense, if `Σ` has a cone.
+* `Singularity.Fan.birational_subdivisionMorphism`: `f` is birational: an isomorphism over the dense torus of `X_Σ`, whose preimage is the dense torus of `X_{Σ'}`.
+
+With `Singularity.Toric.exists_mem_le_of_subdivides` (every cone of `Σ` is the union of the cones of `Σ'` inside it) and `Singularity.Fan.isIso_morphismRestrict`, `Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus` (`f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`, and the identity on `T`), this is Theorem 6.4.5(2) over a field.
 
 The chart lemmas `Singularity.Fan.inf_mem_of_le` and `Singularity.Fan.exists_mem_range_ι_of_subdivisionMorphism` are in `Singularity/Link/ToricSubdivisionIso.lean`.
 
@@ -300,6 +305,55 @@ theorem isProper_subdivisionMorphism (hs : support F'.cones = support F.cones) :
 theorem isProper_subdivisionMorphism_of_subdivides (hs : Subdivides F'.cones F.cones) :
     IsProper (subdivisionMorphism k hs.1) :=
   isProper_subdivisionMorphism k hs.1 hs.2
+
+/-- **Theorem 6.4.5(2)**, the preimage of a chart: for `σ ∈ Σ`, `f^{-1}(U_σ)` is the union of the charts `U_{σ'}` of the cones `σ' ∈ Σ'` inside `σ`. -/
+theorem preimage_opensRange_ι_eq_iSup {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones) :
+    subdivisionMorphism k h ⁻¹ᵁ (F.ι k ⟨σ, hσ⟩).opensRange =
+      ⨆ κ : {κ : F'.cones // (κ : PointedCone ℝ (Fin r → ℝ)) ≤ σ}, (F'.ι k κ.1).opensRange := by
+  refine le_antisymm (fun x hx => ?_) (iSup_le fun κ x hx => ?_)
+  · obtain ⟨κ, hκσ, hxκ⟩ :=
+      exists_mem_range_ι_of_subdivisionMorphism k h hσ x (Scheme.Hom.mem_opensRange.1 hx)
+    exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨κ, hκσ⟩, Scheme.Hom.mem_opensRange.2 hxκ⟩
+  · obtain ⟨y, rfl⟩ := Scheme.Hom.mem_opensRange.1 hx
+    show subdivisionMorphism k h (F'.ι k κ.1 y) ∈ (F.ι k ⟨σ, hσ⟩).opensRange
+    rw [← Scheme.Hom.comp_apply, ι_subdivisionMorphism k h κ.1 hσ κ.2, Scheme.Hom.comp_apply]
+    exact Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩
+
+section dense
+
+variable (F)
+
+/-- The torus `U_0` of `X_Σ` is dense, if `Σ` has a cone: it meets every chart `U_τ`, and `U_τ` is
+irreducible. -/
+theorem dense_opensRange_ι_bot {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F.cones) :
+    Dense ((F.ι k ⟨⊥, F.bot_mem hτ⟩).opensRange : Set (F.toricVariety k)) := by
+  rw [dense_iff_inter_open]
+  rintro W hW ⟨x, hx⟩
+  obtain ⟨ρ, y₀, hy₀⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F.diagram k) x
+  obtain ⟨y, rfl⟩ : ∃ y : toricScheme k (ρ : PointedCone ℝ (Fin r → ℝ)), F.ι k ρ y = x :=
+    ⟨y₀, hy₀⟩
+  have hle : (⟨⊥, F.bot_mem hτ⟩ : F.cones) ≤ ρ :=
+    show (⊥ : PointedCone ℝ (Fin r → ℝ)) ≤ ρ from bot_le
+  obtain ⟨z₀⟩ : Nonempty (toricScheme k (⊥ : PointedCone ℝ (Fin r → ℝ))) :=
+    PrimeSpectrum.nonempty_iff_nontrivial.2 inferInstance
+  obtain ⟨z, hzW, hzT⟩ := nonempty_preirreducible_inter (hW.preimage (F.ι k ρ).continuous)
+    ((F.ι k ⟨⊥, F.bot_mem hτ⟩).opensRange.isOpen.preimage (F.ι k ρ).continuous) ⟨y, hx⟩
+    ⟨Spec.map (CommRingCat.ofHom (faceHom k hle).toRingHom) z₀, by
+      rw [Set.mem_preimage, ← Scheme.Hom.comp_apply, F.faceHom_comp_ι k hle]
+      exact ⟨z₀, rfl⟩⟩
+  exact ⟨F.ι k ρ z, hzW, hzT⟩
+
+end dense
+
+/-- **Theorem 6.4.5(2)**, `f` is birational: if `Σ'` has a cone, `f` is an isomorphism over the torus `T` of `X_Σ`, `T` is dense in `X_Σ`, and `f^{-1}(T)`, the torus of `X_{Σ'}`, is dense in `X_{Σ'}`. -/
+theorem birational_subdivisionMorphism {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones) :
+    ∃ U : (F.toricVariety k).Opens, Dense (U : Set (F.toricVariety k)) ∧
+      Dense ((subdivisionMorphism k h ⁻¹ᵁ U : (F'.toricVariety k).Opens) :
+        Set (F'.toricVariety k)) ∧ IsIso (subdivisionMorphism k h ∣_ U) := by
+  refine ⟨_, F.dense_opensRange_ι_bot k (h τ hτ).choose_spec.1, ?_,
+    isIso_morphismRestrict_torus k h hτ⟩
+  rw [preimage_torus k h hτ]
+  exact F'.dense_opensRange_ι_bot k hτ
 
 end Fan
 
