@@ -35,7 +35,7 @@ The book takes `k` algebraically closed, `l = k(x)` with `|x| = e^{-1}`, `τ = �
 
 ## What is not proved
 
-Steps 1 to 3, that `(l, U)` is a state with `δ = |x|^{1 - 1/p}`, the potential `p` and the Krasner pair `(x^{p-1}, 1)` in case W-out, are in `OneVariable/OutsideArtinSchreierState.lean`. In step 2 the degree `p` extensions and `μ = (2p, p^2)`, in step 3 the Frobenius barycentre, step 4, the count from Corollary 16.3.3(b), and the residual polynomial and the count of step 7 are not formalized. In step 9 the residue `-f_m` of `ζ_2`, the regularity of the chart ring and the monomial denominators are not formalized, nor is step 10.
+Steps 1 to 3, that `(l, U)` is a state with `δ = |x|^{1 - 1/p}`, the potential `p` and the Krasner pair `(x^{p-1}, 1)` in case W-out, are in `OneVariable/OutsideArtinSchreierState.lean`, and the residual polynomial `1 - Z` and the residual count of step 7 in `OneVariable/OutsideArtinSchreierCount.lean`. In step 2 the degree `p` extensions and `μ = (2p, p^2)`, in step 3 the Frobenius barycentre, step 4, the count from Corollary 16.3.3(b), and the reduced polynomial over `l'` with `pot' = 0` in step 7 are not formalized. In step 9 the residue `-f_m` of `ζ_2`, the regularity of the chart ring and the monomial denominators are not formalized, nor is step 10.
 -/
 
 open NNReal

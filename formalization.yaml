@@ -69837,6 +69837,102 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: the Krasner pair is in case W-out, with c_0 = 0.'
+    - name: Singularity.Monomialization.artinSchreierExamplePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: the polynomial psi = Y^p - x^(p-1) Y - x^(p-1) over l = k(x).'
+    - name: Singularity.Monomialization.absVal_div_sub_one_lt_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 5: zeta - 1 = x tau + x f^p has absolute value less than 1.'
+    - name: Singularity.Monomialization.absVal_div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 5: |zeta| = 1 for zeta = U^p / x^(p-1).'
+    - name: Singularity.Monomialization.residue_div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 5: the residue of zeta = U^p / x^(p-1) is 1.'
+    - name: Singularity.Monomialization.absVal_pow_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 5: |U|^p = |x|^(p-1).'
+    - name: Singularity.Monomialization.zMonomial_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: for g = p - 1, the monomial x^g of S is x^(p-1).'
+    - name: Singularity.Monomialization.adjMonomial_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: for e = p and g = p - 1, the unit monomial U^e x^(-g) is zeta = U^p / x^(p-1).'
+    - name: Singularity.Monomialization.exists_eq_smul_iff_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: b_1 (1 - 1/p) + b_2 = 0 exactly for the multiples b of (p, -(p - 1)).'
+    - name: Singularity.Monomialization.absVal_adjMonomial_eq_one_iff_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: |U^a x^b| = 1 exactly for the multiples of (p, -(p - 1)), since |U| = |x|^(1 - 1/p).'
+    - name: Singularity.Monomialization.coeff_zero_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: psi_0 = -x^(p-1).'
+    - name: Singularity.Monomialization.coeff_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: psi_1 = -x^(p-1).'
+    - name: Singularity.Monomialization.coeff_self_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: psi_p = 1.'
+    - name: Singularity.Monomialization.mem_support_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: the support of psi lies in {0, 1, p}.'
+    - name: Singularity.Monomialization.mem_support_zero_one_self_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: 0, 1 and p lie in the support of psi.'
+    - name: Singularity.Monomialization.isMonomial_coeff_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: the coefficients psi_0 = psi_1 = -x^(p-1) and psi_p = 1 are monomials of S.'
+    - name: Singularity.Monomialization.absVal_coeff_mul_pow_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: |psi_n U^n| <= |x|^(p-1) on the support of psi, with equality exactly for n = 0 and n = p.'
+    - name: Singularity.Monomialization.dominantIndices_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the dominant indices of psi at U are N_0 = {0, p}.'
+    - name: Singularity.Monomialization.leastDominant_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the least dominant index is n_0 = 0.'
+    - name: Singularity.Monomialization.residualCoeff_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: c_1 = psi_p x^(p-1) / psi_0 = -1.'
+    - name: Singularity.Monomialization.residualCoeff_eq_zero_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: c_m = 0 for m >= 2.'
+    - name: Singularity.Monomialization.artinSchreierExamplePoly_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: psi is non-zero, as it is monic of degree p.'
+    - name: Singularity.Monomialization.residualPoly_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the residual polynomial is 1 - Z.'
+    - name: Singularity.Monomialization.rootMultiplicity_residualPoly_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the residue 1 of zeta is a simple root of the residual polynomial 1 - Z.'
+    - name: Singularity.Monomialization.pot_eq_mul_rootMultiplicity_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 7: the residual count pot(l, U, psi) = p mult(residual polynomial at the residue of zeta). Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved
