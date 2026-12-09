@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.99 - 2026-12-09
+
+This release proves two of the three pieces of Proposition 4.2.5 and the first half of its converse, adds the existence of the retraction onto the skeleton and its seminorm bound (Theorem 7.5.3(2) and (3)), the link of E6 (Examples 7.3.9 and 7.5.6), the normalized chart of Proposition 6.4.6(2), two general results on blowups (the blowup and the normalized blowup are local on the target), the next steps of Corollary 25.1.2(a), and finishes Example 16.5.5.
+
+### Added
+- Proposition 4.2.5: a valuation has a unique centre on the scheme of a proper model, and that scheme is homeomorphic to the space of points of the model (#2540, #2542)
+- Proposition 4.2.5, converse, first half: the charts of an integral scheme proper over k form a model of Zariski and Samuel (#2543)
+- Theorem 7.5.3(2) and (3): the retraction onto the skeleton exists at every point of the link and increases seminorms (#2536, #2545)
+- Examples 7.3.9 and 7.5.6(2), (3) and (4): the segment of monomial points on the link of (A^2, xy) (#2539)
+- Proposition 6.4.6(2), with Proposition 6.2.9(1): the normalized chart C_j' is A[S_tau_j] (#2538)
+- The blowup is local on an open cover of the base, and so is the normalized blowup over a locally Noetherian scheme, a step of Corollary 6.5.4(2) (#2535, #2546)
+- Corollary 25.1.2(a), fifth step: Proj B to Proj A is the blowup along D, and it is Proj over R (#2537)
+- Example 2.5.1: the valuations ord along E_red and F_j (#2544)
+- Example 16.5.5, step 2: the zeros have degree p over l^h and mu = (2p, p^2); the example is now fully proved, for Omega algebraically closed (#2534)
+- Appendix A.4.15, Kaplansky's uniqueness theorem, Lemmas 1 to 3 of the proof (#2541)
+
 ## 0.11.98 - 2026-12-09
 
 This release removes the regular-locus hypothesis from Theorem 24.3.1 by proving Proposition 6.4.4(6), adds the blowup charts of Proposition 6.4.6(2) and the centre on the blowup scheme of Proposition 4.2.4(b), proves fact 2 of Example 16.1.2 and steps 1 to 3 of Example 16.1.5, and adds two steps of Corollary 25.1.2(a) and the gluing of ideal sheaves.
