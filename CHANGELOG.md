@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.68 - 2026-12-09
+
+This release completes Corollary 6.2.7, puts Corollary 8.1.6 in the form of the book, adds Proposition 3.4.2(c), and finishes the computations of Examples 13.4.7, 13.5.5 and 13.5.6. It also proves that the visible set of Example 9.4.6 is not open.
+
+### Added
+- Corollary 6.2.7, the last clause: if a v(I) = b v(J) for every dominating discrete valuation, then I^a and J^b have the same integral closure (`isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR`, `Scheme/NormalizedBlowupValuations.lean`). With #2246 the corollary is in Lean (#2282).
+- Corollary 8.1.6 as the book states it: under OB_n(k), for a variety X of dimension at most n, Sing X is closed with empty interior and one blowup with support Sing X resolves X (`OneBlowupInDim.exists_resolution`, `Reduction/OneBlowupResolution.lean`) (#2283).
+- Example 9.4.6, second part: the skeleton point w_{1/2} lies in Vis_O(J) but not in its interior, so Vis_O(J) is not open (`Control/CrossingInterior.lean`) (#2284).
+- Proposition 3.4.2(c): a finitely generated algebra over an F-finite ring is F-finite (`IsFFinite.of_finiteType`, `IsFFinite.polynomial`, `isIntegral_frobenius`, `Monomialization/PBasis/Basic.lean`) (#2285).
+- Examples 13.4.7, 13.5.5 and 13.5.6: the ring of ord_x is k[x, y]_(x), a discrete valuation ring with residue field k(ȳ) and residue valuation ord_y; the blowup charts and the cone chart are polynomial rings with the factorizations of the book; z^2 - x is not a square (`RankTwo.isLocalization_ordXRing`, `Valuation/RankTwoLexExamples.lean`). Steps 2 to 4 of 13.4.7 and some rings of 13.5.6 are not in Lean (#2286).
+
 ## 0.11.67 - 2026-12-09
 
 This release completes Proposition 6.2.5(3) over a normal locally Noetherian scheme and adds Examples 18.2.7, 18.4.7, 18.4.8 and 18.5.2, which finishes the examples of Chapter 18.
