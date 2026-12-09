@@ -88085,6 +88085,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a domain A of finite type over a field, an ideal I and a natural number r, the primes p containing I with height p = height (p / I) + r form a constructible set. By the dimension formula height p + dim A / p = dim A, the condition only depends on which minimal primes of I lie in p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_extMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a Noetherian local ring R of characteristic p with a log chart and a form l positive on Q minus 0, a coefficient field k of the completion of R gives a map k[Q + N^c] -> completion of R, e^(a, 0) to e^a, that maps the monomials of positive degree onto the maximal ideal and is onto the residue field (Step 1 of Theorem 9.1.4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLocalization_away_mapDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for an injective map phi: M -> N of commutative monoids and s in M with phi(s) a unit such that each g in N has g + n phi(s) = phi(m) for some n and m, k[N] is the localization of k[M] away from e^s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularLocalRing_localization_of_single_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: in the same setting, if k[N] is a regular ring, then k[M]_q is regular for each prime q of k[M] not containing e^s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsToricMonoid.exists_add_nsmul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for an interior element a of a toric monoid Q in Z^r, each b in Z^r has b + n a in Q for some n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.torusMonoid
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the monoid Z^r x N^c of the maps Fin r + Fin c -> Z that are nonnegative on Fin c. The axioms are propext and Quot.sound.'
+    - name: Singularity.mem_torusMonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: membership in the monoid Z^r x N^c. The axioms are propext and Quot.sound.'
+    - name: Singularity.torusMonoidEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the monoid Z^r x N^c is isomorphic to the monoid of the maps Fin (r + c) -> Z that are nonnegative on the last c coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularRing_torusMonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: k[Z^r x N^c] is a regular ring for a regular ring k (Proposition 6.4.4(4)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.extTorusEmb
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: the embedding of Q + N^c in Z^r x N^c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isRegularLocalRing_localization_extMonoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a field k and an interior element a of Q, the local ring of k[Q + N^c] at a prime not containing e^(a, 0) is regular, since inverting e^(a, 0) gives k[Z^r x N^c]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularLocalRing_localization_comap_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a flat map f: A -> B with A Noetherian and a prime P of B with B_P regular, A_p is regular for p the inverse image of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: an F-finite Noetherian local ring R of characteristic p with a log chart is regular at each prime that contains no monomial e^a. The proof lifts the prime to the completion of the completion of R, which is regular there by Step 1 of Theorem 9.1.4 and the regularity of k[Z^r x N^c], and regularity descends along flat maps. The general setting of the book (Appendix A.3.1(b)) is not covered. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogBlowup.isIntegrallyClosed_localization
       kind: theorem
       status: proved

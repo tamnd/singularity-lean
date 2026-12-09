@@ -133,18 +133,19 @@ variable (p : ℕ)
 noncomputable def monoMap [CharP R p] : AddMonoidAlgebra (ZMod p) C.monoid →+* R :=
   liftNCRingHom (ZMod.castHom dvd_rfl R) C.monoHom fun _ _ => Commute.all _ _
 
-/-- **Theorem 9.1.4, Step 1, and Theorem 6.3.5(1)** (Volume 10 of the handbook). Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`. Then `R` is flat over `𝔽_p[Q]` by `e^a ↦ e^a`, and `R` is a domain, integrally closed if `κ[Q ⊕ ℕ^c]` is for every field `κ`. The completion `R̂` is flat over `κ[Q ⊕ ℕ^c]` for a coefficient field `κ`, which is flat over `𝔽_p[Q]`, and `R̂` is faithfully flat over `R`. The completion of `R̂` is isomorphic to the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal, a domain, normal if `κ[Q ⊕ ℕ^c]` is (`flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq`), and both properties descend along `R → R̂ → R̂^` (`isIntegrallyClosed_of_isIntegrallyClosed_adicCompletion`). Finally `R` is Cohen-Macaulay if `κ[Q ⊕ ℕ^c]` localized at its monomial ideal is, for every field `κ` of characteristic `p`: the property passes to `R̂` along the flat map from the localization (`isCohenMacaulayLocalRing_of_map_degIdeal_eq`) and descends to `R` (`IsCohenMacaulayLocalRing.of_flat`). -/
-theorem flat_monoMap_and_isDomain_and_isIntegrallyClosed [Fact p.Prime] [CharP R p]
-    [IsNoetherianRing R] : (C.monoMap p).Flat ∧ IsDomain R ∧
-      ((∀ (K : Type u) [Field K], IsIntegrallyClosed (AddMonoidAlgebra K C.ExtMonoid)) →
-        IsIntegrallyClosed R) ∧
-      ((∀ (K : Type u) [Field K] [CharP K p] (deg : C.ExtMonoid →+ ℕ),
-          (∀ m, deg m = 0 → m = 0) → ∀ [(Singularity.Algebra.degIdeal (k := K) deg 1).IsMaximal],
-          Singularity.Algebra.IsCohenMacaulayLocalRing
-            (Localization.AtPrime (Singularity.Algebra.degIdeal (k := K) deg 1))) →
-        Singularity.Algebra.IsCohenMacaulayLocalRing R) := by
+/-- **The map `θ : κ[Q ⊕ ℕ^c] → R̂` of Step 1 of Theorem 9.1.4.** Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`, and `ℓ` a form positive on `Q ∖ 0`. For a coefficient field `κ → R̂` of the completion, the map `θ : κ[Q ⊕ ℕ^c] → R̂`, `e^(a, t) ↦ e^a y^t`, sends `e^(a, 0)` to `e^a`, maps the ideal of the monomials of positive degree onto the maximal ideal of `R̂`, is onto the residue field, and `r + c ≤ dim R̂`. These are the hypotheses of `flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq`. -/
+theorem exists_extMap [Fact p.Prime] [CharP R p] [IsNoetherianRing R] {ℓ : Fin C.rank → ℤ}
+    (hℓ : ∀ a ∈ C.monoid, a ≠ 0 → 0 < ℓ ⬝ᵥ a) :
+    ∃ θ : AddMonoidAlgebra (ResidueField (AdicCompletion (maximalIdeal R) R)) C.ExtMonoid →+*
+        AdicCompletion (maximalIdeal R) R,
+      (∀ a : C.monoid, θ (single (a, 0) 1) =
+        algebraMap R (AdicCompletion (maximalIdeal R) R) (C.mono a)) ∧
+      (Singularity.Algebra.degIdeal (C.extDeg hℓ) 1).map θ =
+        maximalIdeal (AdicCompletion (maximalIdeal R) R) ∧
+      (∀ t, ∃ x, t - θ x ∈ maximalIdeal (AdicCompletion (maximalIdeal R) R)) ∧
+      (Fintype.card (Fin C.rank ⊕ Fin C.dim) : WithBot ℕ∞) ≤
+        ringKrullDim (AdicCompletion (maximalIdeal R) R) := by
   classical
-  obtain ⟨ℓ, hℓ⟩ := C.exists_pos_dotProduct
   let _ : Algebra (ZMod p) R := ZMod.algebra R p
   set Rh := AdicCompletion (maximalIdeal R) R
   let ι := algebraMap R Rh
@@ -201,6 +202,30 @@ theorem flat_monoMap_and_isDomain_and_isIntegrallyClosed [Fact p.Prime] [CharP R
   have hdim : (Fintype.card (Fin C.rank ⊕ Fin C.dim) : WithBot ℕ∞) ≤ ringKrullDim Rh := by
     rw [Singularity.Algebra.ringKrullDim_adicCompletion R, ← C.ringKrullDim_eq]
     simp [Fintype.card_sum, add_comm]
+  refine ⟨θ, fun a => ?_, hmap, hres, hdim⟩
+  rw [hθ, map_one, one_mul, extMono_apply]
+  simp [ι]
+  rfl
+
+/-- **Theorem 9.1.4, Step 1, and Theorem 6.3.5(1)** (Volume 10 of the handbook). Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`. Then `R` is flat over `𝔽_p[Q]` by `e^a ↦ e^a`, and `R` is a domain, integrally closed if `κ[Q ⊕ ℕ^c]` is for every field `κ`. The completion `R̂` is flat over `κ[Q ⊕ ℕ^c]` for a coefficient field `κ`, which is flat over `𝔽_p[Q]`, and `R̂` is faithfully flat over `R`. The completion of `R̂` is isomorphic to the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal, a domain, normal if `κ[Q ⊕ ℕ^c]` is (`flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq`), and both properties descend along `R → R̂ → R̂^` (`isIntegrallyClosed_of_isIntegrallyClosed_adicCompletion`). Finally `R` is Cohen-Macaulay if `κ[Q ⊕ ℕ^c]` localized at its monomial ideal is, for every field `κ` of characteristic `p`: the property passes to `R̂` along the flat map from the localization (`isCohenMacaulayLocalRing_of_map_degIdeal_eq`) and descends to `R` (`IsCohenMacaulayLocalRing.of_flat`). -/
+theorem flat_monoMap_and_isDomain_and_isIntegrallyClosed [Fact p.Prime] [CharP R p]
+    [IsNoetherianRing R] : (C.monoMap p).Flat ∧ IsDomain R ∧
+      ((∀ (K : Type u) [Field K], IsIntegrallyClosed (AddMonoidAlgebra K C.ExtMonoid)) →
+        IsIntegrallyClosed R) ∧
+      ((∀ (K : Type u) [Field K] [CharP K p] (deg : C.ExtMonoid →+ ℕ),
+          (∀ m, deg m = 0 → m = 0) → ∀ [(Singularity.Algebra.degIdeal (k := K) deg 1).IsMaximal],
+          Singularity.Algebra.IsCohenMacaulayLocalRing
+            (Localization.AtPrime (Singularity.Algebra.degIdeal (k := K) deg 1))) →
+        Singularity.Algebra.IsCohenMacaulayLocalRing R) := by
+  classical
+  obtain ⟨ℓ, hℓ⟩ := C.exists_pos_dotProduct
+  obtain ⟨θ, hθ, hmap, hres, hdim⟩ := C.exists_extMap p hℓ
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
+  set Rh := AdicCompletion (maximalIdeal R) R
+  let ι := algebraMap R Rh
+  have hmax : maximalIdeal Rh = (maximalIdeal R).map ι := AdicCompletion.maximalIdeal_eq_map
+  let K := ResidueField Rh
+  set deg := C.extDeg hℓ
   obtain ⟨hθflat, hdom, hnorm⟩ :=
     Singularity.Algebra.flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq deg
       (C.eq_zero_of_extDeg_eq_zero hℓ) C.extEmb C.extEmb_injective θ hmap hres hdim
@@ -225,7 +250,8 @@ theorem flat_monoMap_and_isDomain_and_isIntegrallyClosed [Fact p.Prime] [CharP R
   have hcomp : θ.comp (Singularity.Algebra.prodInclAlgHom (ZMod p) K C.monoid
       (Fin C.dim → ℕ)).toRingHom = ι.comp (C.monoMap p) := by
     refine ringHom_ext' (RingHom.ext_zmod _ _) (MonoidHom.ext fun a => ?_)
-    simp [of_apply, hθ, extMono_apply, monoMap, monoHom]
+    simp [of_apply, hθ, monoMap, monoHom, ι]
+    rfl
   have hRh : (ι.comp (C.monoMap p)).Flat := hcomp ▸ hinc.comp hθflat
   let _ : Algebra (AddMonoidAlgebra (ZMod p) C.monoid) R := (C.monoMap p).toAlgebra
   have := (Singularity.Algebra.faithfullyFlat_adicCompletion.{_, 0} R).1
