@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Control.ValueTransfer
+import Singularity.Control.TaylorValueTransfer
 import Singularity.Frames.FrameGauss
 import Singularity.Frames.PropertyRCases
 import Singularity.Scheme.Reduction
@@ -14,7 +14,7 @@ This file completes the patching system `G(A)` of a link frame `A` (Definition 1
 
 A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The book sets `Vis_I(q log |J|) = {z ∈ L_S | I ▷_z J}`. To make this a function of the log function and not of the pair `(q, J)`, this file reads control through the Gauss point: `Vis_I(f)` is the set of points `z` at which `I` is good and `f(η̃) = f(z)`, where `η̃ = η_I(ẑ)^(1 + c(z))` is the point of `L_S` of `Singularity.Frames.FrameGauss`. By Proposition 9.2.4, `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J` (`mem_frameVis_iff`), as in the book. The facts about the Gauss point are the structure `GaussPointOnLink` for each `(X_S, π_S)`, which `frameGaussPoints` constructs over an F-finite field.
 
-(V1) and (V2) follow from `|J|_z ≤ |J|_η̃`. (V3) is Proposition 9.3.7 on each `(X_S, π_S)` (`CubeFrame.controlsAt_trans`), proved in `Singularity.Control.ValueTransfer` from the remark after it, with Kato's results `KatoLogRefinement` and `KatoChartNear` as inputs. (V4) holds because `η̃` lies on the level set of `α - β` through `z` when the model sees `α` and `β` at `z`. (V5), part (a) of Statement P, follows from the named statement `CubeControlBaseChange`, the base change of control between cube frames, which the book leaves open and discusses after Proposition 11.3.2 (`frameVis_res`). The radius relation is the stable chart relation (Definition 11.1.8).
+(V1) and (V2) follow from `|J|_z ≤ |J|_η̃`. (V3) is Proposition 9.3.7 on each `(X_S, π_S)` (`CubeFrame.controlsAt_trans`), proved in `Singularity.Control.TaylorValueTransfer` from the remark after it, with Kato's results `KatoLogRefinement` and `KatoChartNear` as inputs. (V4) holds because `η̃` lies on the level set of `α - β` through `z` when the model sees `α` and `β` at `z`. (V5), part (a) of Statement P, follows from the named statement `CubeControlBaseChange`, the base change of control between cube frames, which the book leaves open and discusses after Proposition 11.3.2 (`frameVis_res`). The radius relation is the stable chart relation (Definition 11.1.8).
 
 ## Main definitions
 
