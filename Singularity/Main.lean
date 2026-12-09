@@ -50,6 +50,7 @@ import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.BlowupVariety
 import Singularity.Scheme.BlowupStratumParameters
 import Singularity.Scheme.BlowupStalkChart
+import Singularity.Scheme.IdealChartBaseLocal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.ConductorResolution
