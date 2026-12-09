@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.107 - 2026-12-09
+
+This release proves Appendix A.6.1 for separated schemes and removes it as a hypothesis from the all-fields chain of Theorem 1.6.6, so the only cited Appendix A.6 input left there is A.6.3. It also adds Example 9.3.9, the generic points of the boundary components for Proposition 2.5.2(c),(d), and brings the chart algebra of Proposition 7.6.5 onto the main line.
+
+### Added
+- Appendix A.6.1 for separated schemes: a separated scheme of finite type over a filtered union of subfields is defined over one of them (#2627)
+- Example 9.3.9: the normalized blowup of A^2 along (x^2, y^3) through its integral closure, and its charts (#2624)
+- Proposition 2.5.2(c),(d): the generic points of the boundary components of W are prime divisor points, none of which specializes to another (#2625)
+
+### Changed
+- The hypothesis SchemeOverFilteredUnion is removed from Proposition 23.1.3 and the all-fields chain (FieldOfDefinition, FU, OwnHull, FFiniteToAllFields) (#2627)
+- The chart algebra of Proposition 7.6.5 joins the main line: BlowupStratumParameters, IdealChart and ToricStepRegular (#2626)
+
 ## 0.11.106 - 2026-12-09
 
 This release completes Proposition 4.2.5 on the main line, proves Corollary 25.1.2(a) with a projective model, Proposition 6.4.6(3) in full, Theorem 4.3.2 and Proposition 1.3.3 in the form of the book, and Example 9.3.4(b). It also starts Propositions 7.5.4(3) and 7.6.5, adds the chart and component lemmas for Proposition 2.5.2(c),(d), the push forward form of Proposition 6.2.10, and Matsumura 23.7(ii) for Appendix A.6.3.
