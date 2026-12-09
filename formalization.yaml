@@ -6579,6 +6579,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.2(1) (node SG0V101102) for a coaction of the torus Spec k[Z^r]: the K_l form a weight family, so parts 2 to 4 for weight families apply.'
+    - name: Singularity.weightLattice_of_coaction
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2 (node SG0V101102) in the form of the book, all five parts, for the semi-invariants K_l of a torus coaction and a subalgebra B of K with fraction field K that is the sum of its intersections with the K_l (the ring of a torus stable affine open set): part 1, the direct sum and the lines over K^T, M_X as the set of weights, the Laurent ring K^T[t^(+-1)] as the sum of the K_l, K = K^T(t) with t a transcendence basis, trdeg_k K = trdeg_k K^T + rk M_X, and f in K_l as a quotient of homogeneous elements of B.'
+    - name: Singularity.laurentMonomialMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3): the F-algebra map from the Laurent polynomial ring F[Z^m] over a subfield F of L to L that sends the monomial of e to t^e.'
+    - name: Singularity.IsWeightFamily.laurentMonomialMap_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3) (node SG0V101102) for a weight family: for nonzero t_i in W_{l_i} with linearly independent l_i, the map from the Laurent polynomial ring F[t^(+-1)] to L is injective.'
+    - name: Singularity.IsWeightFamily.range_laurentMonomialMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(3) (node SG0V101102) for a weight family: when the l_i span the weights with W_l nonzero, the image of the Laurent polynomial ring F[t^(+-1)] is the sum of the W_l.'
+    - name: Singularity.IsWeightFamily.adjoin_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102) for a weight family: L = F(t_1, ..., t_m) when the l_i span the weights with W_l nonzero and L is the fraction field of the sum of the W_l.'
+    - name: Singularity.IsWeightFamily.exists_mul_eq_of_isGradedBy
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(5) (node SG0V101102) for a weight family: if f in W_l and f b = a with a, b in a graded subgroup B and b nonzero, then f b'' = a'' with a'' in B and W_{l+nu} and b'' nonzero in B and W_nu.'
+    - name: Singularity.exists_mul_mem_iSup_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102) for a coaction: if K is the fraction field of a graded subalgebra B, every y in K has y s in the sum of the K_l for a nonzero s in that sum.'
+    - name: Singularity.exists_mul_eq_of_mem_semiInvariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(5) (node SG0V101102) for a coaction: for a graded subalgebra B with fraction field K, every f in K_l is a / b with a in B_{l+nu} and b nonzero in B_nu.'
+    - name: Singularity.mem_semiInvariant_iff_exists_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(2) (node SG0V101102) for a coaction: for nonzero g in K_l, the elements of K_l are the c g with c in K^T.'
+    - name: Singularity.trdeg_eq_trdeg_semiInvariantField_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 11.1.2(4) (node SG0V101102) for a coaction: for a graded subalgebra B with fraction field K, trdeg_k K = trdeg_k K^T + rk M_X.'
     - name: Singularity.IsWeightFamily.pow_mem
       kind: theorem
       status: proved
