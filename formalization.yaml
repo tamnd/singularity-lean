@@ -4480,7 +4480,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3), a step: the Euler operator E commutes with the scalars of k.'
     - name: Singularity.Charts.CorankOnePoint.eulerDerivation
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3), a step: the Euler operator E, sum of a_r t^r to sum of r a_r t^r with r read in the residue field, as a derivation of a subfield of Omega whose exponents have denominators nonzero in the residue field.'
     - name: Singularity.Charts.CorankOnePoint.inv_absVal_x
@@ -4500,15 +4500,15 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3), a step: |x|^(-2) |y| = e^(1 + 1/l_1), where the book''s l_1 is l 0.'
     - name: Singularity.Charts.CorankOnePoint.pairField
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3): the field L = k(x, y) for x = t and the corank one point y.'
     - name: Singularity.Charts.CorankOnePoint.xL
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3): x as an element of L = k(x, y).'
     - name: Singularity.Charts.CorankOnePoint.yL
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3): y as an element of L = k(x, y).'
     - name: Singularity.Charts.CorankOnePoint.mem_adjoin_pair
@@ -4520,7 +4520,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3), a step: when every l_m is nonzero in the residue field, the exponents of the elements of L = k(x, y) have denominators nonzero in the residue field.'
     - name: Singularity.Charts.CorankOnePoint.pairFamily
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 17.2.6(3): the transcendence basis (y, x) of L = k(x, y), indexed by Option Unit.'
     - name: Singularity.Charts.CorankOnePoint.algebraicIndependent_pairFamily
@@ -24199,23 +24199,23 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, with e'' the inverse of (u + a + a w)(u + a + a w^2), a^3 = 1 and 2 = 0, x = -u t^2 e'', y = x (u + a) and z = x u t satisfy z^2 + x^3 + y^3 = 0.'
     - name: Singularity.DFourOneIdeal.coordRing
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate ring A = k[x, y, z]/(z^2 + x^3 + y^3).'
     - name: Singularity.DFourOneIdeal.xA
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate x of A.'
     - name: Singularity.DFourOneIdeal.yA
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate y of A.'
     - name: Singularity.DFourOneIdeal.zA
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the coordinate z of A.'
     - name: Singularity.DFourOneIdeal.liftCoord
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the ring map out of A given by images of x, y and z that satisfy the equation.'
     - name: Singularity.DFourOneIdeal.liftCoord_xA
@@ -24239,11 +24239,11 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): liftCoord sends y + w^j x to the corresponding image.'
     - name: Singularity.DFourOneIdeal.constSeries
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the constants k -> k(s)[[t]].'
     - name: Singularity.DFourOneIdeal.varS
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the variable s of k(s).'
     - name: Singularity.DFourOneIdeal.varS_ne_zero
@@ -24267,7 +24267,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the constant coefficient of a constant of k(s)[[t]].'
     - name: Singularity.DFourOneIdeal.invE
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): 1/(1 + s^3) as a constant of k(s)[[t]].'
     - name: Singularity.DFourOneIdeal.one_add_pow_mul_invE
@@ -24283,11 +24283,11 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, |z_1|_E = |t| = e^{-1/2}.'
     - name: Singularity.DFourOneIdeal.ringHomE
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 2, the ring map A -> k(s)[[t]] of the generic point of E_red, x to t^2/(1 + s^3), y to x s and z to x t, from y_1 = s and z_1 = t.'
     - name: Singularity.DFourOneIdeal.seminormE
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Steps 2 and 3, the divisorial point |.|_E = exp(-ord_{E_red}/2) of E_red, the seminorm exp(-ord_t/2) pulled back along ringHomE.'
     - name: Singularity.DFourOneIdeal.seminormE_le_one
@@ -24311,7 +24311,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 3, |.|_E is a point of the link, max(|x|, |y|, |z|) = e^{-1}, and lies in C: |y + w^j x|_E = e^{-1} for every j.'
     - name: Singularity.DFourOneIdeal.epsF
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, eps_j = (y_1 + w^{j+1})(y_1 + w^{j+2}) with y_1 = t + w^j in k(s)[[t]].'
     - name: Singularity.DFourOneIdeal.constantCoeff_epsF_ne_zero
@@ -24327,7 +24327,7 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): (w^j)^3 = 1.'
     - name: Singularity.DFourOneIdeal.xF
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the image -t s^2 eps_j^{-1} of x along F_j.'
     - name: Singularity.DFourOneIdeal.ordSeminorm_X_one
@@ -24347,11 +24347,11 @@ status:
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the images of x, y and z along F_j satisfy the equation of X.'
     - name: Singularity.DFourOneIdeal.ringHomF
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the ring map A -> k(s)[[t]] of the generic point of F_j, x to -t s^2 eps_j^{-1}, y to x (t + w^j) and z to x t s, from u = t and z'''' = s.'
     - name: Singularity.DFourOneIdeal.seminormF
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): Step 6, the divisorial point |.|_{F_j} = exp(-ord_{F_j}) of F_j, the seminorm exp(-ord_t) pulled back along ringHomF.'
     - name: Singularity.DFourOneIdeal.seminormF_le_one
@@ -67552,11 +67552,11 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the interior of the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is the visible set minus the skeleton point w_(1/2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.segmentWeight
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentRadii
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentRadii_pos
@@ -67576,7 +67576,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentSeminorm
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentSeminorm_X
@@ -67628,7 +67628,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentClamp
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentClamp_nonneg
@@ -67648,11 +67648,11 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentSectionSeminorm
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentBethPoint
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentBethPoint_sectionValue
@@ -67660,7 +67660,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.segmentPoint
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example (1) after Definition 7.3.2: the monomial point w_a of the link of (A^2, x y) with |x| = e^(-a) and |y| = e^(-(1-a)).'
     - name: Singularity.planeValue_segmentPoint
@@ -67688,7 +67688,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: for 0 <= a <= 1 the centre of w_a is the origin iff 0 < a < 1, so the tube of the origin is open and not closed.'
     - name: Singularity.segmentParam
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.planeValue_le_one
@@ -67720,7 +67720,7 @@ status:
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.planeValueSeminorm
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
     - name: Singularity.planeValueSeminorm_apply
@@ -73800,7 +73800,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.4 of the handbook: the dependent row of Figure 16.1.1, psi is irreducible over l^h and no root of psi is reached by an element of degree less than p, given that s has degree p over l^h (Example 16.1.5, step 3).'
     - name: Singularity.Monomialization.kuhlmannBeta
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the exponents beta_0 = -1/p, beta_(j+1) = (1 + beta_j)/p.'
     - name: Singularity.Monomialization.kuhlmannBeta_zero
@@ -73836,7 +73836,7 @@ status:
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: beta_1 > 0.'
     - name: Singularity.Monomialization.kuhlmannS
-      kind: def
+      kind: definition
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 1: the series s = sum of u^(beta_j).'
     - name: Singularity.Monomialization.coeff_kuhlmannS
@@ -80627,6 +80627,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the local ring of the quadric cone chart at the prime of the line V(x, y) is log regular for (x) = (y^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsBlowup.isNormalizedBlowup_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): a blowup whose local rings are integrally closed domains is the normalized blowup, with the identity as normalization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegular_iff_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): log regularity of a local ring for an ideal is invariant under ring isomorphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.blowupSchemeChartStalkEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the local ring of the blowup of Spec A along I at a point of the chart Spec A[I/x] is the localization of A[I/x] at that point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.map_pullbackIdealAt_blowupSchemeChartStalkEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): under this isomorphism the inverse image of an ideal J of A becomes J A[I/x]_y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isLogRegular_pullbackIdealAt_blowupSchemeChartι_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the local ring of the blowup at a point y of the chart Spec A[I/x], with the inverse image of an ideal J of A, is log regular exactly when (A[I/x]_y, J A[I/x]_y) is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_blowupSchemeChartι_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): every point of the blowup of Spec A along (g_i) lies in one of the charts Spec A[I/g_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNormalizedBlowup_blowupSchemeToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): if every chart A[I/g_i] of the blowup of a Noetherian Spec A along (g_i) is an integrally closed domain, the blowup is the normalized blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.mem_cone_planeBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): a vector with nonnegative coordinates lies in the cone of the plane. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isToricCone_normalCone_planeBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the cones of the normal fan of a monomial ideal of k[x, y] are toric cones. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.integralClosurePow_blowupIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): every power of the ideal (x, y^2) of k[x, y] is integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.isNormalizedBlowup_blowupIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the blowup of the plane along (x, y^2) is the normalized blowup along (x, y^2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.monoid_normalCone_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the monoid of the cone of the normal fan of (x, y^2) at x is the monoid of the quadric cone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.xChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the chart A[I/x] of the blowup of the plane along I = (x, y^2) is isomorphic to the toric ring of the quadric cone, k[x, y, v]/(y^2 - x v). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.xChartEquiv_algebraMap_planeX
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): this isomorphism sends x to the monomial x of the quadric cone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.isLogRegular_chartPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): at the point of the chart x != 0 over a prime p of the quadric cone, the local ring of the normalized blowup is log regular for the inverse image of (x) if and only if the localization of the quadric cone at p is log regular for (x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.not_isLogRegular_vertexPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the local ring of the normalized blowup of the plane along (x, y^2) at the vertex P of the chart x != 0 is not log regular for the inverse image of (x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.isLogRegular_edgePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the local ring of the normalized blowup of the plane along (x, y^2) at the generic point of the curve x = y = 0 is log regular for the inverse image of (x). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.StepE6.not_isRegular_of_weight
       kind: theorem
       status: proved
