@@ -3,8 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.Corollaries
-import Singularity.Scheme.Components
-import Singularity.Scheme.Dimension
+import Singularity.Scheme.BlowupVariety
 import Singularity.Scheme.SmoothRegular
 
 /-!
@@ -21,7 +20,6 @@ Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem 
 ## Main results
 
 * `isReduced_image`: the scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced.
-* `topologicalKrullDim_le_of_dense`: a reduced Noetherian scheme locally of finite type over a field has the dimension of each dense open subset.
 * `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`: Corollary 25.1.1.
 * `smoothCompactification_of_statements`: Corollary 25.1.2(b).
 * `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`: Corollary 25.1.2(a), with a proper model.
@@ -58,60 +56,6 @@ instance isReduced_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [IsRe
       exact isReduced_of_injective _ (RingHom.kerLift_injective _)
     exact (inferInstance : IsReduced (Spec (.of (Γ(Y, V) ⧸ f.ker.ideal V))))
   exact @IsReduced.of_openCover f.image f.ker.subschemeCover.openCover this
-
-/-- Let `e` be an inducing map and `S` an irreducible set in the range of `e`. Then the preimage of `S` is irreducible. -/
-theorem isIrreducible_preimage_of_subset_range {α β : Type*} [TopologicalSpace α]
-    [TopologicalSpace β] {e : α → β} (he : Topology.IsInducing e) {S : Set β} (hS : IsIrreducible S)
-    (hSe : S ⊆ Set.range e) : IsIrreducible (e ⁻¹' S) := by
-  refine ⟨?_, ?_⟩
-  · obtain ⟨_, hx⟩ := hS.nonempty
-    obtain ⟨a, rfl⟩ := hSe hx
-    exact ⟨a, hx⟩
-  · rintro u v hu hv ⟨a, haS, hau⟩ ⟨b, hbS, hbv⟩
-    obtain ⟨u', hu', rfl⟩ := he.isOpen_iff.1 hu
-    obtain ⟨v', hv', rfl⟩ := he.isOpen_iff.1 hv
-    obtain ⟨_, hzS, hzu, hzv⟩ := hS.2 u' v' hu' hv' ⟨_, haS, hau⟩ ⟨_, hbS, hbv⟩
-    obtain ⟨c, rfl⟩ := hSe hzS
-    exact ⟨c, hzS, hzu, hzv⟩
-
-/-- Let `Z` be a reduced Noetherian scheme locally of finite type over a field `k`, and let `O` be a dense open subset of `Z`. Then `dim Z ≤ dim O`. A chain of irreducible closed subsets of `Z` lies in an irreducible component `C`. With its reduced structure `C` is integral, so it has the dimension of its nonempty open subset `C ∩ O`, which is at most the dimension of `O`. -/
-theorem topologicalKrullDim_le_of_dense {k : Type u} [Field k] {Z : Scheme.{u}} [IsNoetherian Z]
-    [IsReduced Z] (h : Z ⟶ Spec (.of k)) [LocallyOfFiniteType h] {O : Set Z} (hO : IsOpen O)
-    (hd : Dense O) : topologicalKrullDim Z ≤ topologicalKrullDim O := by
-  show krullDim (IrreducibleCloseds Z) ≤ _
-  refine iSup_le fun s => ?_
-  obtain ⟨C, hC, hsC⟩ :=
-    exists_mem_irreducibleComponents_subset_of_isIrreducible _ s.last.isIrreducible
-  let ι := Z.irreducibleComponentι C hC
-  have hι : Set.range ι = C := Components.range_irreducibleComponentι Z C hC
-  have hsub (i : Fin (s.length + 1)) : (s i : Set Z) ⊆ Set.range ι := by
-    rw [hι]
-    exact (SetLike.coe_subset_coe.2 (s.monotone (Fin.le_last i))).trans hsC
-  let T (i : Fin (s.length + 1)) : IrreducibleCloseds (Z.irreducibleComponent C hC) :=
-    ⟨ι ⁻¹' s i,
-      isIrreducible_preimage_of_subset_range ι.isEmbedding.isInducing (s i).isIrreducible (hsub i),
-      (s i).isClosed.preimage ι.continuous⟩
-  have hT (i : Fin s.length) : T (Fin.castSucc i) < T i.succ := by
-    have hlt : s (Fin.castSucc i) < s i.succ := s.step i
-    have hle : ι ⁻¹' s (Fin.castSucc i) ⊆ ι ⁻¹' s i.succ :=
-      Set.preimage_mono (SetLike.coe_subset_coe.2 hlt.le)
-    refine lt_of_le_of_ne (show T (Fin.castSucc i) ≤ T i.succ from hle) fun heq => hlt.ne ?_
-    refine SetLike.coe_injective ?_
-    have := congrArg (fun T : IrreducibleCloseds _ => ι '' (T : Set _)) heq
-    change ι '' (ι ⁻¹' s _) = ι '' (ι ⁻¹' s _) at this
-    rwa [Set.image_preimage_eq_of_subset (hsub _), Set.image_preimage_eq_of_subset (hsub _)] at this
-  let t : LTSeries (IrreducibleCloseds (Z.irreducibleComponent C hC)) := ⟨s.length, T, hT⟩
-  have hne : (ι ⁻¹' O).Nonempty := by
-    obtain ⟨o, ho, hon, hoC⟩ := NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent C hC
-    obtain ⟨x, hxo, hxO⟩ := hd.inter_open_nonempty o ho hon
-    obtain ⟨y, rfl⟩ := hι.symm ▸ hoC hxo
-    exact ⟨y, hxO⟩
-  calc (s.length : WithBot ℕ∞) = t.length := rfl
-    _ ≤ topologicalKrullDim (Z.irreducibleComponent C hC) := t.length_le_krullDim
-    _ = topologicalKrullDim (ι ⁻¹' O) :=
-      (topologicalKrullDim_isOpen_eq (ι ≫ h) (hO.preimage ι.continuous) hne).symm
-    _ ≤ topologicalKrullDim O :=
-      (Set.restrictPreimage_isInducing O ι.isEmbedding.isInducing).topologicalKrullDim_le
 
 /-- Corollary 25.1.1 from the conclusions of Theorem 22.1.1 over `k` and Nagata's theorem. Let `U` be a regular separated scheme of finite type over `k` with `dim U ≤ n`. Then there is an open immersion `j : U ⟶ W` over `k` into a regular scheme `W` proper over `k` such that `U` is dense in `W` and `W ∖ U` is an snc divisor of `W`. If `k` is perfect, `W` is smooth over `k`.
 

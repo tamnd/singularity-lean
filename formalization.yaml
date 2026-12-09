@@ -2983,6 +2983,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Corollary 8.1.7 of Volume 10, monomial principalization, from OneBlowupMonomialInDim.'
+    - name: Singularity.OneBlowupInDim.exists_monomialPrincipalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 8.1.7 of Volume 10 (map node SG0V100807), monomial principalization: if OB_n(k) holds, then every pair (X, B) over k of dimension at most n and every ideal sheaf I supported on B have a strong resolution on which the inverse image of I is invertible and at every point a monomial in the components of the preimage of B. The proof blows up I, applies OB_n(k) to the pair it gives, uses Lemma 8.1.2(2), and composes the two blowups by Proposition 6.1.7 (IsBlowup.exists_isBlowup_comp). No named hypotheses.'
+    - name: Singularity.IsBlowup.isVariety
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 1 of the proof of Corollary 8.1.7 of Volume 10: the blowup of a variety over k is a variety over k.'
+    - name: Singularity.IsBlowup.topologicalKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Step 1 of the proof of Corollary 8.1.7 of Volume 10: the blowup of a variety over k has dimension at most that of the variety.'
     - name: Singularity.IsBoundaryPair
       kind: definition
       status: proved
@@ -72116,11 +72128,11 @@ status:
     - name: Singularity.isIrreducible_preimage_of_subset_range
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. The preimage of an irreducible set in the range of an inducing map is irreducible. Used by Corollary 25.1.1 of Volume 10.'
+      note: 'Milestone M6, issue #1436. The preimage of an irreducible set in the range of an inducing map is irreducible. Used by Corollaries 8.1.7 and 25.1.1 of Volume 10.'
     - name: Singularity.topologicalKrullDim_le_of_dense
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. A reduced Noetherian scheme locally of finite type over a field has dimension at most that of each dense open subset. Used by Step 1 of the proof of Corollary 25.1.1 of Volume 10.'
+      note: 'Milestone M6, issue #1436. A reduced Noetherian scheme locally of finite type over a field has dimension at most that of each dense open subset. Used by Step 1 of the proofs of Corollaries 8.1.7 and 25.1.1 of Volume 10.'
     - name: Singularity.ResolutionConclusionsOver.regularCompactification
       kind: theorem
       status: proved
