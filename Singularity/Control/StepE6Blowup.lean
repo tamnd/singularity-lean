@@ -22,6 +22,7 @@ Let `k` be a field and `J = (x², y³)` in `k[x, y]`. The step of Example 9.3.9 
 ## Main results
 
 * `Singularity.Algebra.isNormalizedBlowup_specIdealSheaf_of_le_integralClosurePow`: a normalized blowup along `I` is one along `J` when `J ≤ I ≤ J̄`.
+* `Singularity.Algebra.isNowhereDense_support_specIdealSheaf`: a nonzero ideal of a domain has an ideal sheaf with nowhere dense support.
 * `Singularity.StepE6.isNormalizedBlowup_idealJ`: the blowup of `A²` along `(x², x y², y³)` is the normalized blowup along `(x², y³)`.
 * `Singularity.StepE6.xChartEquiv`, `Singularity.StepE6.yChartEquiv`: its charts at `x²` and `y³` are `k[S_{σ₂}]` and `k[S_{σ₁}]`.
 
@@ -36,6 +37,17 @@ namespace Singularity
 
 namespace Algebra
 
+/-- The ideal sheaf on `Spec A` of a nonzero ideal `K` of a domain `A` has nowhere dense support: the generic point `(0)` is not in the support, and `Spec A` is integral. -/
+theorem isNowhereDense_support_specIdealSheaf {A : Type u} [CommRing A] [IsDomain A] {K : Ideal A}
+    (hK : K ≠ ⊥) : IsNowhereDense ((specIdealSheaf K).support : Set (Spec (CommRingCat.of A))) := by
+  refine isNowhereDense_support_of_ne_bot fun h => hK (eq_bot_iff.2 fun f hf => ?_)
+  have h0 : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum A) ∈
+      ((specIdealSheaf K).support : Set (Spec (CommRingCat.of A))) := by
+    rw [h, Scheme.IdealSheafData.support_bot, TopologicalSpace.Closeds.coe_top]
+    exact Set.mem_univ _
+  rw [Fan.support_specIdealSheaf] at h0
+  exact (PrimeSpectrum.mem_zeroLocus _ _).1 h0 hf
+
 /-- **Corollary 6.2.7 of Volume 10 on `Spec A`.** Let `A` be a domain of finite type over a field and `J ≤ I` nonzero ideals with `I` in the integral closure of `J`. A normalized blowup along `I` is a normalized blowup along `J`: at each point the stalks of `I` and `J` are integral over each other. -/
 theorem isNormalizedBlowup_specIdealSheaf_of_le_integralClosurePow {k A : Type u} [Field k]
     [CommRing A] [IsDomain A] [_root_.Algebra k A] [_root_.Algebra.FiniteType k A] {I J : Ideal A}
@@ -46,15 +58,6 @@ theorem isNormalizedBlowup_specIdealSheaf_of_le_integralClosurePow {k A : Type u
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k A))) := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.2 inferInstance
-  have hnd : ∀ K : Ideal A, K ≠ ⊥ →
-      IsNowhereDense ((specIdealSheaf K).support : Set (Spec (CommRingCat.of A))) := by
-    refine fun K hK => isNowhereDense_support_of_ne_bot fun h => hK (eq_bot_iff.2 fun f hf => ?_)
-    have h0 : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum A) ∈
-        ((specIdealSheaf K).support : Set (Spec (CommRingCat.of A))) := by
-      rw [h, Scheme.IdealSheafData.support_bot, TopologicalSpace.Closeds.coe_top]
-      exact Set.mem_univ _
-    rw [Fan.support_specIdealSheaf] at h0
-    exact (PrimeSpectrum.mem_zeroLocus _ _).1 h0 hf
   have hst : ∀ (K : Ideal A) (z : Spec (CommRingCat.of A)), stalkIdeal (specIdealSheaf K) z =
       K.map ((((Spec (CommRingCat.of A)).presheaf.germ ⊤ z trivial).hom.comp
         ((Spec (CommRingCat.of A)).presheaf.map (homOfLE le_top).op).hom).comp
@@ -62,7 +65,8 @@ theorem isNormalizedBlowup_specIdealSheaf_of_le_integralClosurePow {k A : Type u
     rw [stalkIdeal_eq_map_germ _ ⟨⊤, isAffineOpen_top _⟩ trivial, specIdealSheaf,
       Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_map, Ideal.map_map]
   refine hp.of_isIntegralOverIdeal (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-    (hnd I (ne_bot_of_le_ne_bot hJ hJI)) (hnd J hJ) (fun z f hf => ?_) fun z f hf => ?_
+    (isNowhereDense_support_specIdealSheaf (ne_bot_of_le_ne_bot hJ hJI))
+    (isNowhereDense_support_specIdealSheaf hJ) (fun z f hf => ?_) fun z f hf => ?_
   · rw [hst] at hf ⊢
     exact isIntegralOverIdeal_iff_mem_integralClosurePow.2
       (map_integralClosurePow_le _ J 1 (Ideal.map_mono hIJ hf))

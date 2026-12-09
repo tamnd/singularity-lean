@@ -96,16 +96,9 @@ variable (k) in
 /-- The boundary `π = (x)` of `A²` has nowhere dense support. -/
 theorem isNowhereDense_support_planeX :
     IsNowhereDense ((Algebra.specIdealSheaf (Ideal.span {planeX k})).support :
-      Set (toricScheme k (cone planeBasis))) := by
-  refine isNowhereDense_support_of_ne_bot fun h => ?_
-  have h0 : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum (toricRing k (cone planeBasis))) ∈
-      ((Algebra.specIdealSheaf (Ideal.span {planeX k})).support :
-        Set (toricScheme k (cone planeBasis))) := by
-    rw [h, Scheme.IdealSheafData.support_bot, TopologicalSpace.Closeds.coe_top]
-    exact Set.mem_univ _
-  rw [Fan.support_specIdealSheaf] at h0
-  exact single_ne_zero_monoid _
-    (Ideal.mem_bot.1 ((PrimeSpectrum.mem_zeroLocus _ _).1 h0 (Ideal.subset_span rfl)))
+      Set (toricScheme k (cone planeBasis))) :=
+  Algebra.isNowhereDense_support_specIdealSheaf fun h =>
+    single_ne_zero_monoid _ (Ideal.span_singleton_eq_bot.1 h)
 
 variable (k) in
 /-- **Example 9.3.4 of Volume 10**: `I' = (x, y²)` is not good at the monomial point with `|x| = e^{-1}` and `|y| = e^{-3/4}`, for a field `k` of characteristic `p` with `[k : k^p]` finite. The only point of `X_{I'}` over it is `chartBethPoint` (`eq_chartBethPoint`), centred at the vertex `P` of the chart `x ≠ 0` (`chartBethPoint_centre_vertexWeight`), where `X_{I'}` is not log regular (`not_isLogRegular_vertexPoint`), so Proposition 9.4.2(a) applies (`Singularity.validLocus_eq_setOf_liesOver`). -/

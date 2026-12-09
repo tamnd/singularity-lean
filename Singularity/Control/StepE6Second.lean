@@ -15,9 +15,9 @@ This file proves the third part of Example 9.3.9 of Volume 10 of the handbook, o
 * `StepE6.isRegular_tauOne`, `StepE6.isRegular_tauTwo`: both are regular.
 * `StepE6.span_xy_tauOne`, `StepE6.span_xy_tauTwo`: `(x, y)` is principal on both charts.
 
-## What is not proved
+## The second step as a blowup
 
-On the chart `U_{σ₂}` the second step is the blowup along `(x, y)`, whose charts are `k[S_{τ₂}]` and `k[S_{τ₁}]` (`Control/StepE6SecondBlowup.lean`). The gluing of the charts of `X_{s'}` into the toric surface of the subdivided fan is not formalized.
+On the chart `U_{σ₂}` the second step is the blowup along `(x, y)`, whose charts are `k[S_{τ₂}]` and `k[S_{τ₁}]` (`Control/StepE6SecondBlowup.lean`). The charts of `X_{s'}` glue into the toric surface of the subdivided fan (`Singularity.StepE6.exists_iso_secondFan`, in `Control/StepE6SecondGlue.lean`).
 -/
 
 open IsLocalRing

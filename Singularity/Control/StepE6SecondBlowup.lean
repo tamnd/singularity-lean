@@ -21,9 +21,7 @@ Let `k` be a field and `X_{s'}` the normalized blowup of `A²` along `(x², y³)
 * `Singularity.StepE6.xChartEquivTwo`, `Singularity.StepE6.yChartEquivTwo`: its charts at `x` and `y` are `k[S_{τ₂}]` and `k[S_{τ₁}]`.
 * `Singularity.StepE6.span_xy_sigmaOne`: `(x, y) = (y)` on the chart `U_{σ₁}`.
 
-## What is not proved
-
-The gluing of the two charts `U_{σ₁}` and `U_{σ₂}` of `X_{s'}`, which would identify the normalized blowup of `X_{s'}` along `(x, y)` as a whole with the toric surface of the fan with rays `(1, 0)`, `(3, 2)`, `(1, 1)`, `(0, 1)`, is not formalized.
+The charts are glued in `Control/StepE6SecondGlue.lean`: the normalized blowup of `X_{s'}` along `(x, y)` is the toric surface of the fan with rays `(1, 0)`, `(3, 2)`, `(1, 1)`, `(0, 1)` (`Singularity.StepE6.exists_iso_secondFan`).
 -/
 
 open AlgebraicGeometry
