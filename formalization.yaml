@@ -79995,8 +79995,8 @@ status:
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1, [Lip78], cited: every reduced excellent Noetherian scheme of dimension at most two has a resolution. Stated for varieties over a field, which are excellent. Used by Proposition 22.3.2. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.EmbeddedResolutionOfCurves
       kind: statement
-      status: known
-      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), [CJS20, Theorem 0.3 and Corollary 0.4], cited: on a regular excellent scheme of dimension two, the preimage of a closed subset of dimension at most one becomes an snc divisor after a proper birational morphism from a regular scheme. Stated for integral varieties over a field, with the closed subset not all of X. The morphism is a composite of blowups of closed points (IsBlowupSequence with reduced closed points as centers). Used by Propositions 22.3.2 and 22.3.4. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), [CJS20, Theorem 0.3 and Corollary 0.4]: on a regular excellent scheme of dimension two, the preimage of a closed subset of dimension at most one becomes an snc divisor after a proper birational morphism from a regular scheme. Stated for integral varieties over a field, with the closed subset not all of X. The morphism is a composite of blowups of closed points (IsBlowupSequence with reduced closed points as centers). Used by Propositions 22.3.2 and 22.3.4. Proved as Singularity.embeddedResolutionOfCurves. This is a definition of a proposition.'
     - name: Singularity.IsBlowup.exists_isLocalization_stalk_span
       kind: theorem
       status: proved
@@ -80521,6 +80521,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (f), one step of the embedded resolution of curves: the measure of a curve on a regular surface goes down in the relation CutExpand under the blowup of a bad point.'
+    - name: Singularity.exists_isSncDivisor_of_isBlowupSequence
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), [CJS20, Theorem 0.3], Volume 4, Theorem 3.1.8: the induction of the embedded resolution of curves: a composite of blowups of closed points of a regular surface over a field extends to one on which the reduced preimage of the curve is an snc divisor, by well-founded induction on the measure of the bad points.'
+    - name: Singularity.embeddedResolutionOfCurves
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), [CJS20, Theorem 0.3], Volume 4, Theorem 3.1.8: embedded resolution of curves on regular surfaces over a field, the named input EmbeddedResolutionOfCurves. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isIso_comp_restrict
       kind: theorem
       status: proved
