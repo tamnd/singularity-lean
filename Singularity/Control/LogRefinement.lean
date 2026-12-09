@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.GaussIndependence
+import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.ValueTransfer
 
 /-!
@@ -17,8 +18,6 @@ Proposition 9.3.3 says that if the local ring `R` of the centre of `w` on `X_I` 
 ## Main results
 
 * `IsLogRefinement`: Definition 9.3.2, log refinements.
-* `isNormal_opens`: the local rings of an open subscheme of a normal scheme are integrally closed domains.
-* `pullbackIdealAt_map_stalkIso`: the inverse image of `π` at a point of an open subscheme is the inverse image on the scheme.
 * `exists_logChart_taylorCoeffIdeal_map_eq`: Proposition 9.3.3 at a point, `R'` is log regular and `Tc_{R'}(J R') = Tc_R(J) R'`.
 * `exists_liesOver_norm_taylorCoeffIdeal_eq`: Proposition 9.3.3 at a point over `w`, a point `w'` over `w` on the normalized blowup along `I'` with `|Tc_{R'}(J R')|_{w'} = |Tc_R(J R)|_{w₀}` and `|J R'|_{w'} = |J R|_{w₀}`.
 * `norm_taylorCoeffIdeal_eq_of_isLogRefinement`: Proposition 9.3.3, `|Tc_{I'}(J)|_w = |Tc_I(J)|_w` for every ideal sheaf `J`, for any normalized blowups, points over `w` and data at their centres.
@@ -42,35 +41,6 @@ def IsLogRefinement (π I I' : X.IdealSheafData) : Prop :=
           ∀ z : U, ∃ G : Set (U.toScheme.presheaf.stalk z),
             (∀ a ∈ G, pullbackIdealAt (U.ι ≫ g) π z ≤ (Ideal.span {a}).radical) ∧
               stalkIdeal 𝔞 z = Ideal.span G
-
-/-- The local rings of an open subscheme `U` of a scheme `Z` whose local rings are integrally closed domains are integrally closed domains, since they are the local rings of `Z` (`Scheme.Opens.stalkIso`). -/
-theorem isNormal_opens {Z : Scheme.{u}}
-    (hZ : ∀ z : Z, IsDomain (Z.presheaf.stalk z) ∧ IsIntegrallyClosed (Z.presheaf.stalk z))
-    (U : Z.Opens) (z : U.toScheme) :
-    IsDomain (U.toScheme.presheaf.stalk z) ∧ IsIntegrallyClosed (U.toScheme.presheaf.stalk z) := by
-  obtain ⟨h₁, h₂⟩ := hZ z.1
-  let e := (U.stalkIso z).commRingCatIsoToRingEquiv
-  exact ⟨e.toMulEquiv.isDomain _, IsIntegrallyClosed.of_equiv e.symm⟩
-
-/-- The inverse image of `π` at a point does not change along the isomorphism of stalks at two equal points. -/
-theorem pullbackIdealAt_map_stalkCongr {Z : Scheme.{u}} (g : Z ⟶ X) (π : X.IdealSheafData)
-    {a b : Z} (hab : a = b) :
-    (pullbackIdealAt g π a).map (Z.presheaf.stalkCongr (Inseparable.of_eq hab)).hom.hom =
-      pullbackIdealAt g π b := by
-  subst hab
-  rw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl, CommRingCat.hom_id,
-    Ideal.map_id]
-
-set_option backward.isDefEq.respectTransparency.types false in
-/-- The inverse image of `π` at a point `z` of an open subscheme `U` of `Z` corresponds to the inverse image of `π` at `z` on `Z` under the isomorphism of local rings `Scheme.Opens.stalkIso`. -/
-theorem pullbackIdealAt_map_stalkIso {Z : Scheme.{u}} (g : Z ⟶ X) (π : X.IdealSheafData)
-    (U : Z.Opens) (z : U.toScheme) :
-    (pullbackIdealAt (U.ι ≫ g) π z).map (U.stalkIso z).hom.hom = pullbackIdealAt g π z.1 := by
-  have h1 : pullbackIdealAt (U.ι ≫ g) π z =
-      (pullbackIdealAt g π z.1).map (U.stalkIso z).inv.hom := by
-    rw [Scheme.Opens.stalkIso_inv, pullbackIdealAt_comp]
-    rfl
-  rw [h1, Ideal.map_map, ← CommRingCat.hom_comp, Iso.inv_hom_id, CommRingCat.hom_id, Ideal.map_id]
 
 variable {p : ℕ}
 

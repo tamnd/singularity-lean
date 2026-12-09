@@ -5,6 +5,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ## Unreleased
 
 ### Added
+- Proposition 9.1.2(c) in characteristic p on locally Noetherian normal schemes: the statement of KatoLogRefinement holds at points of characteristic p of a scheme with universally finite normalizations locally, in particular for normal schemes locally of finite type over a field of characteristic p (katoLogRefinement_of_isDomain, katoLogRefinement_of_field).
 - Appendix A.3.2, step 3 of the Kato row 1 plan: a local ring with a map from a toric monoid Q whose values are units exactly on a face F, with a regular quotient and the dimension and radical conditions, is log regular with the monoid (Q + (F - F)) / (F - F) (`IsFaceChart`, `LogChart.ofFace`, `Face.isToricMonoid_quotMonoid`, `Control/LogChartFaceQuot.lean`).
 - Theorem 12.1.3, Kato row 3, the strata of a log chart in characteristic p: the ideal of the stratum of a prime is prime with the same face, every face of the monoid is the face of a prime, and the strata are ordered by their faces (`LogChart.isPrime_stratumIdeal`, `LogChart.exists_isPrime_face_eq`, `LogChart.stratumIdeal_le_iff`, `Control/LogStratumPrime.lean`).
 - Theorem 12.1.3, Kato row 3, step 1: the chart monoid of the normalized log blowup is the monoid of a cone of the normal fan (`LogBlowup.chartMonoid_eq_monoid_normalCone`), and the chart monoid of a local ring of the blowup is free when the normal fan is regular (`LogBlowup.nonempty_chartAtMonoid_equiv`, `Control/LogBlowupChartCone.lean`).
