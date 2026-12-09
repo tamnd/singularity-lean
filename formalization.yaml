@@ -83933,3 +83933,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.4 (node SG0V10060X), part 6 with the cone tau_x of part 5, over a field: every point x has a smallest cone tau_x with x in U_tau_x and x in V(tau_x), and X_Sigma is regular at x if and only if tau_x is regular.'
+    - name: Singularity.Toric.isRegular_normalCone_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1), auxiliary: on a regular chart sigma = <b_i, i in t>, for i_0 in U contained in t, the normal cone <sum_(i in U) b_i, b_l : l in t, l /= i_0> of Theorem 6.4.5(3) is regular.'
+    - name: Singularity.Toric.isRegularFan_normalFan_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1), auxiliary: the normal fan of Theorem 6.4.5(3) on a regular chart is a regular fan.'
+    - name: Singularity.CrossingBlowup.isBlowup_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1): the toric morphism of the star subdivision of the quadrant at (1, 1) is the blowup of the affine plane at the origin.'
+    - name: Singularity.CrossingBlowup.toricNorm_eq_segmentSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1), auxiliary: the toric point of (a, 1 - a) is the point w_a of E6.'
+    - name: Singularity.CrossingBlowup.skeleton_blowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1): Bl_0 A^2 is a model of (A^2, (xy)), the pair it gives is snc, and its skeleton is the segment {w_a : 0 <= a <= 1}.'
