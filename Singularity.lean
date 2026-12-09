@@ -458,6 +458,7 @@ import Singularity.Algebra.CohenMacaulayCatenary
 import Singularity.Algebra.RegularSequenceLength
 import Singularity.Algebra.CohenMacaulayFormula
 import Singularity.Algebra.CohenMacaulayRing
+import Singularity.Algebra.CohenMacaulayFlat
 import Singularity.Algebra.DedekindCatenary
 import Singularity.Algebra.DedekindJ2
 import Singularity.Algebra.CompleteUniversallyCatenary
