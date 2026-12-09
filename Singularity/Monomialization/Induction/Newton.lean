@@ -20,6 +20,7 @@ Item (H6) of Proposition 14.1.4 of Volume 10 of the handbook, in the big field `
 ## Main results
 
 * `absVal_taylor_le`: Taylor's formula with a quadratic remainder, `|G(b + h) - G(b) - DG(b) h| ≤ |h|^2` for `|b|, |h| ≤ 1`.
+* `exists_newton_limit`: the Newton iterates converge to `θ`.
 * `exists_newton`: Proposition 14.1.4 (H6), existence and the bound `|θ - a| ≤ ε / |J(a)|`.
 * `newton_unique`: Proposition 14.1.4 (H6), uniqueness.
 
@@ -27,9 +28,7 @@ Item (H6) of Proposition 14.1.4 of Volume 10 of the handbook, in the big field `
 
 The proof is the book's. The Newton iterates `a_{n+1} = a_n - DG(a_n)^{-1} G(a_n)`, with `DG(a_n)^{-1} = J(a_n)^{-1} adj DG(a_n)`, keep `|J(a_n)| = |J(a)|` and have `|G(a_n)| ≤ |J(a)|^2 q^{2^n}` with `q = ε / |J(a)|^2 < 1`. They converge because `Ω` is complete (`Charts.exists_limit_absVal`), and the limit is a common zero. Two zeros `θ`, `θ'` near `a` have `|J(θ)| |θ' - θ| ≤ |θ' - θ|^2` by Taylor's formula, which forces `θ' = θ`.
 
-## What is not proved
-
-The second half of (H6), that `θ_j` lies in the henselization `F^h` when the coefficients of the `G_i` and the `a_j` lie in a subfield `F`, uses (H1) and the module of differentials, and is not proved here.
+The second half of (H6), that `θ_j` lies in the henselization `F^h` when the coefficients of the `G_i` and the `a_j` lie in a subfield `F`, is in `Singularity/Monomialization/Induction/NewtonHenselization.lean`.
 -/
 
 open NNReal MvPolynomial Matrix
@@ -320,10 +319,11 @@ theorem newtonStep_spec {b : Fin m → HahnSeries ℝ κ} {δ η : ℝ≥0} (hb 
     rw [hb', e]
     exact vecAbs_taylor_le hb hh1
 
-/-- **Proposition 14.1.4 (H6)**, existence. If `|a| ≤ 1` and `ε = |G(a)| < |J(a)|^2`, then the Newton iterates from `a` converge to a common zero `θ` of the `G_i` with `|J(a)| |θ - a| ≤ ε`. -/
-theorem exists_newton {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
+/-- **Proposition 14.1.4 (H6)**, existence, with the convergence of the Newton iterates. If `|a| ≤ 1` and `ε = |G(a)| < |J(a)|^2`, then the Newton iterates `a_n` from `a` converge to a common zero `θ` of the `G_i` with `|J(a)| |θ - a| ≤ ε`: for every `c > 0` some `a_n` has `|θ - a_n| < c`. -/
+theorem exists_newton_limit {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
     (hε : vecAbs (evalVec G a) < absVal (jacAt G a).det ^ 2) :
-    ∃ θ, evalVec G θ = 0 ∧ absVal (jacAt G a).det * vecAbs (θ - a) ≤ vecAbs (evalVec G a) := by
+    ∃ θ, evalVec G θ = 0 ∧ absVal (jacAt G a).det * vecAbs (θ - a) ≤ vecAbs (evalVec G a) ∧
+      ∀ c : ℝ≥0, 0 < c → ∃ n, vecAbs (θ - (newtonStep G)^[n] a) < c := by
   set δ := absVal (jacAt G a).det with hδ_def
   set ε := vecAbs (evalVec G a) with hε_def
   have hδ : 0 < δ := by
@@ -400,7 +400,8 @@ theorem exists_newton {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
   have hδ1 : δ ≤ 1 := absVal_det_le_one (absVal_jacAt_le_one (G := G) ha)
   have hθ1 : vecAbs θ ≤ 1 := (vecAbs_le_max_sub θ a).trans (max_le (hθa.le.trans hδ1) ha)
   refine ⟨θ, funext fun i => absVal.zero_iff.1
-    (eq_zero_of_le_mul_pow (c := max (ε / δ) ε) hq fun n => ?_), hbound⟩
+    (eq_zero_of_le_mul_pow (c := max (ε / δ) ε) hq fun n => ?_), hbound, fun c hc =>
+    (exists_mul_pow_lt (ε / δ) hq hc).imp fun n hn => (hθn n).trans_lt hn⟩
   have hd := absVal_evalInt_sub_le (hinv n).1
     ((vecAbs_sub_le_max θ (x n)).trans (max_le hθ1 (hinv n).1)) (G i)
   rw [add_sub_cancel] at hd
@@ -409,6 +410,12 @@ theorem exists_newton {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
   exact (absVal.map_add _ _).trans (max_le
     (hd.trans ((hθn n).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) zero_le)))
     (((absVal_le_vecAbs _ i).trans (hinv n).2.2).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) zero_le)))
+
+/-- **Proposition 14.1.4 (H6)**, existence. If `|a| ≤ 1` and `ε = |G(a)| < |J(a)|^2`, then the Newton iterates from `a` converge to a common zero `θ` of the `G_i` with `|J(a)| |θ - a| ≤ ε`. -/
+theorem exists_newton {a : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
+    (hε : vecAbs (evalVec G a) < absVal (jacAt G a).det ^ 2) :
+    ∃ θ, evalVec G θ = 0 ∧ absVal (jacAt G a).det * vecAbs (θ - a) ≤ vecAbs (evalVec G a) :=
+  (exists_newton_limit ha hε).imp fun _ h => ⟨h.1, h.2.1⟩
 
 /-- **Proposition 14.1.4 (H6)**, uniqueness. If `|a| ≤ 1`, two common zeros `θ`, `θ'` of the `G_i` with `|θ - a|, |θ' - a| < |J(a)|` are equal. -/
 theorem newton_unique {a θ θ' : Fin m → HahnSeries ℝ κ} (ha : vecAbs a ≤ 1)
