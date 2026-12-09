@@ -67844,6 +67844,126 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: w'' and w_(1/2) are different points, separated by J.'
+    - name: Singularity.planeAxis
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the axis V(x_i) of A^2.'
+    - name: Singularity.planeAxisPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the generic point (x_i) of the axis V(x_i).'
+    - name: Singularity.planeStalkGerm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the germ at a point of A^2 of a polynomial.'
+    - name: Singularity.mem_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.X_mem_planeAxisPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.specializes_iff_asIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.closure_planeAxisPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the closure of the generic point of V(x_i) is the axis.'
+    - name: Singularity.isClosed_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.isIrreducible_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.planeAxisPoint_mem_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.planeAxis_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.mem_support_ofIdealTop_planeSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.coe_support_crossingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the boundary V(x y) is the union of the two axes.'
+    - name: Singularity.mem_boundaryComponents_crossingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the components of the boundary V(x y) are the axes V(x) and V(y).'
+    - name: Singularity.mem_componentsThrough_crossingIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the components through a point p are the axes V(x_i) with x_i in p.'
+    - name: Singularity.isStratumPoint_planeAxisPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the generic point of an axis is the generic point of a stratum.'
+    - name: Singularity.X_mem_originPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.isStratumPoint_originPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the origin is the generic point of a stratum.'
+    - name: Singularity.stalkIdeal_componentIdeal_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the axis V(x_i) has local equation x_i.'
+    - name: Singularity.idealNorm_componentIdeal_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.componentWeight_planeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the weight of a link point w along V(x_i) is -log |x_i|_w.'
+    - name: Singularity.componentWeight_planeAxis_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the weight along V(x) is a(w).'
+    - name: Singularity.componentWeight_planeAxis_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the weight along V(y) is 1 - a(w).'
+    - name: Singularity.exists_mul_planeStalkGerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.isUnit_planeStalkGerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.seminorm_stalkSpecializes_planeStalkGerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1), supporting declaration for the retraction r(w) = w_(a(w)) of the link of (A^2, x y).'
+    - name: Singularity.isMonomialAt_of_mem_monomialIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): a criterion for w_a to be the monomial point at a generization of its centre.'
+    - name: Singularity.isRetraction_segmentPoint_of_isStratumPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1) at one stratum: r(w) = w_(a(w)) with local equations the coordinates vanishing at the stratum.'
+    - name: Singularity.isRetraction_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1): the retraction of Theorem 7.5.3 sends every point w of the link of (A^2, x y) to w_(a(w)), as an instance of LinkPoint.IsRetraction.'
+    - name: Singularity.eq_segmentPoint_of_isRetraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(1) with uniqueness: if (A^2, x y) is an snc pair, then w_(a(w)) is the only image of w under the retraction. The snc condition is a hypothesis and is not proved.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
