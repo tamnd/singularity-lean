@@ -27,7 +27,8 @@ Corollary 17.6.4 says that over a field `k` finitely generated over a perfect fi
 * `exists_centerLocalRing_shift`: the proof of Theorem 17.6.3, for any property of the local ring at the center.
 * `monomializationRatRank_shift`: Theorem 17.6.3, for Statement M in the form of the book.
 * `monomialization_shift`: Theorem 17.6.3, for the weaker form `RankOneMonomializationOver`.
-* `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4.
+* `monomializationRatRank_of_finiteType_over_perfect`: Corollary 17.6.4, for Statement M in the form of the book.
+* `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4, for the weaker form `RankOneMonomializationOver`.
 
 ## The choices
 
@@ -199,14 +200,23 @@ theorem monomialization_shift (F k : Type u) [Field F] [Field k] [Algebra F k] {
   exact exists_centerLocalRing_shift F k K hk he hn V hkV A hA hAV _ fun hFK htr A₀ hA₀ hA₀V =>
     hM K hFK htr V hV (fun c => hkV (algebraMap F k c)) A₀ hA₀ hA₀V Ψ hΨ
 
-/-- Corollary 17.6.4, Statement M over a field finitely generated over a perfect field. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r`, and let `n ≥ 0`. If Statements O and X hold over `F` in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}` holds over `F`, then `M_n(k)` holds. The inputs of Theorem 17.5.1 over `F` (`h`) are a hypothesis. -/
+/-- **Corollary 17.6.4**, Statement M over a field finitely generated over a perfect field, in the form of the book. Let `F` be a perfect field of characteristic `p`, let `k ⊇ F` be a field finitely generated over `F` with `trdeg_F k = r`, and let `n ≥ 0`. If Statements O and X hold over `F` in transcendence degree `d` for `1 ≤ d ≤ n + r - 1` and Statement `T_{n+r}` holds over `F`, then `M_n(k)` holds: the elements of `Ψ` are units times Laurent monomials in `rr(V)` members of a regular system of parameters. It is Theorem 17.5.1 for `n + r` (`monomializationRatRank_of_perfect`) followed by Theorem 17.6.3 (`monomializationRatRank_shift`). The inputs of Theorem 17.5.1 over `F` that the book cites (`h`) are a hypothesis. -/
+theorem monomializationRatRank_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime]
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hr : Algebra.trdeg F k = r)
+    (hOX : ∀ d, 1 ≤ d → d ≤ n + r - 1 → StatementO F p d ∧ StatementX F p d)
+    (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :
+    RankOneMonomializationRatRankOver k n :=
+  monomializationRatRank_shift F k hk hr (monomializationRatRank_of_perfect F hOX hT h)
+
+/-- Corollary 17.6.4 in the weaker form `RankOneMonomializationOver`, with a monomial in all members of the regular system of parameters, which is the form that Theorem 22.1.4 uses. -/
 theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] (F k : Type u)
     [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k] (hk : IsFunctionField F k)
     (hr : Algebra.trdeg F k = r)
     (hOX : ∀ d, 1 ≤ d → d ≤ n + r - 1 → StatementO F p d ∧ StatementX F p d)
     (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :
     RankOneMonomializationOver k n :=
-  monomialization_shift F k hk hr (monomialization_of_perfect F hOX hT h)
+  (monomializationRatRank_of_finiteType_over_perfect F k hk hr hOX hT h).rankOneMonomializationOver
 
 section AbsolutelyThick
 

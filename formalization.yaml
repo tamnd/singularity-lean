@@ -72466,10 +72466,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.6.3 of the handbook for the weaker form RankOneMonomializationOver of Statement M: for a field k finitely generated over a field F with trdeg_F k = e, M_{n+e}(F) gives M_n(k), from exists_centerLocalRing_shift.'
+    - name: Singularity.Monomialization.monomializationRatRank_of_finiteType_over_perfect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook in the form of the book: for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X over F in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F give M_n(k) with a monomial in rr(V) members of a regular system of parameters (RankOneMonomializationRatRankOver), from Theorems 17.5.1 (monomializationRatRank_of_perfect) and 17.6.3 (monomializationRatRank_shift). The cited inputs of Theorem 17.5.1 over F (MonomializationInputs) are a hypothesis.'
     - name: Singularity.Monomialization.monomialization_of_finiteType_over_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook: for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, Statements O and X over F in transcendence degree d for 1 <= d <= n + r - 1 and T_{n+r} over F give M_n(k), from Theorems 17.5.1 and 17.6.3. The inputs of Theorem 17.5.1 over F (MonomializationInputs) are a hypothesis. Used by Theorem 22.1.4.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.6.4 of the handbook in the weaker form RankOneMonomializationOver, from monomializationRatRank_of_finiteType_over_perfect. Used by Theorem 22.1.4.'
     - name: Singularity.Monomialization.Curve.valuation_aeval_eq
       kind: theorem
       status: proved
