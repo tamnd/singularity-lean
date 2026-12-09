@@ -301,6 +301,7 @@ import Singularity.Scheme.NormalizedBlowupCompositeExists
 import Singularity.Scheme.ReesPoints
 import Singularity.Algebra.HeightOneColon
 import Singularity.Scheme.ReesValuations
+import Singularity.Scheme.WeilDivisor
 import Singularity.Scheme.BlowupComposite
 import Singularity.Scheme.BlowupCompositeBound
 import Singularity.Scheme.BlowupCompositeCharts
