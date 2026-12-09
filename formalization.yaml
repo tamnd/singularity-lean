@@ -1906,7 +1906,7 @@ status:
     - name: Singularity.Charts.exists_absVal_eq_of_representatives
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. Given the Kaplansky Theorem 5.2.4 and Krulls bound, the named inputs KaplanskyUniqueness and KrullBound, there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.nonempty_algHom_of_trdeg_le
       kind: theorem
       status: proved
@@ -1938,11 +1938,11 @@ status:
     - name: Singularity.Charts.exists_algHom_absVal_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4 and Krulls bound on immediate extensions, the named inputs KaplanskyUniqueness and KrullBound, every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, and the Krull bound on immediate extensions (Monomialization.exists_forall_isImmediate_mk_le, proved), every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4 and Krulls bound on immediate extensions, the named inputs KaplanskyUniqueness and KrullBound, every field finitely generated over k with a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, and the Krull bound on immediate extensions (exists_forall_isImmediate_mk_le, proved), every field finitely generated over k with a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved
@@ -68139,7 +68139,7 @@ status:
     - name: Singularity.Monomialization.HasIsometricEmbeddings
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. It is proved for k of characteristic p from the named inputs KaplanskyUniqueness and KrullBound as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. It is proved for k of characteristic p from the named input KaplanskyUniqueness as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings.'
     - name: Singularity.Monomialization.IsFunctionFieldIn
       kind: definition
       status: proved
@@ -69547,7 +69547,7 @@ status:
     - name: Singularity.Monomialization.IsBigFieldConstants.exists_isometric_invariants
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from the named inputs KaplanskyUniqueness and KrullBound, a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from the named input KaplanskyUniqueness, a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
     - name: Singularity.Monomialization.IsTerminalPair.trdeg_eq_sub_one
       kind: theorem
       status: proved
@@ -72731,7 +72731,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1] and which gives Corollary 17.4.2, and the theorems of Kaplansky [Kap42, Theorem 5] and Krull [Kru32] (KaplanskyUniqueness and KrullBound), which give Proposition 14.1.1(b) (IsBigFieldConstants.hasIsometricEmbeddings).'
+      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1] and which gives Corollary 17.4.2, and the theorem of Kaplansky [Kap42, Theorem 5] (KaplanskyUniqueness), which gives Proposition 14.1.1(b) (IsBigFieldConstants.hasIsometricEmbeddings) with the Krull bound, which is proved.'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -72751,7 +72751,7 @@ status:
     - name: Singularity.Monomialization.monomializationRatRank_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.5.1 of the handbook for one n, in the form of the book: over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give M_n(k) with a monomial in rr(V) members of a regular system of parameters (RankOneMonomializationRatRankOver), from Corollary 17.4.2 (lm_of_statements), Proposition 14.1.1(b) and Theorem 13.1.11 (rankOneMonomializationRatRankOver_of_lmInDim). The cited inputs Theorem 13.4.3 [Kuh10] and the theorems of Kaplansky and Krull (A.4.15, A.4.14) are the hypothesis MonomializationInputs.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 17.5.1 of the handbook for one n, in the form of the book: over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1 and Statement T_n give M_n(k) with a monomial in rr(V) members of a regular system of parameters (RankOneMonomializationRatRankOver), from Corollary 17.4.2 (lm_of_statements), Proposition 14.1.1(b) and Theorem 13.1.11 (rankOneMonomializationRatRankOver_of_lmInDim). The cited inputs Theorem 13.4.3 [Kuh10] and the theorem of Kaplansky (A.4.15) are the hypothesis MonomializationInputs.'
     - name: Singularity.Monomialization.monomialization_of_perfect
       kind: theorem
       status: proved
@@ -72923,7 +72923,7 @@ status:
     - name: Singularity.resolution_of_perfect_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2) and the theorems of Kaplansky and Krull that Proposition 14.1.1(b) uses (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 (map node SG0V102201): over a perfect field k of characteristic p, Statements O and X in transcendence degree d for 1 <= d <= n - 1, Statement T_n, Statements F_n(k), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1. Step 2 of the proof is Theorem 17.5.1 (Monomialization.monomialization_of_perfect). Its inputs Theorem 13.4.3 (which gives Theorem 13.4.5 and Corollary 14.4.2) and the theorem of Kaplansky that Proposition 14.1.1(b) uses (Monomialization.MonomializationInputs) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses. Step 1, that k is F-finite, is isFFiniteField_of_perfectRing.'
     - name: Singularity.span_liftMonomial_completion
       kind: theorem
       status: proved
@@ -75124,10 +75124,62 @@ status:
       kind: statement
       status: known
       note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields. The book cites it. This is a definition of a proposition.'
-    - name: Singularity.Monomialization.KrullBound
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.14 of the handbook, the bound of Krull [Kru32]: for every valued field (K, v) there is a cardinal Theta such that every immediate extension of (K, v) has cardinality at most Theta. The book cites it for Corollary 4.6.5(c). This is a definition of a proposition.'
+    - name: Singularity.Monomialization.leadApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14 (Krull bound): a leading approximation of y in L from K, some c in K with w(y - c) < w(y) if there is one.'
+    - name: Singularity.Monomialization.leadApprox_eq_none_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: for an immediate extension the leading approximation of y is none only for y = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_sub_lt_of_leadApprox_eq_some
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: a leading approximation c of y has w(y - c) < w(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_eq_of_leadApprox_eq_some
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: a leading approximation c of y has w(c) = w(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.eq_or_valuation_sub_lt_of_leadApprox_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: for an immediate extension, two elements y and z with the same leading approximation are equal or have w(y - z) < w(y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.krullSeq
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: the transfinite sequence of leading approximations of the remainders of an element, indexed by a well-ordered type.'
+    - name: Singularity.Monomialization.krullRep
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: the element chosen at each step of krullSeq, whose earlier terms are those of the given element.'
+    - name: Singularity.Monomialization.krullSeq_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: the recursion equation of krullSeq. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.krullSeq_krullRep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: the terms of krullRep before the step are those of the given element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.krullRep_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: krullRep depends only on the earlier terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.eq_or_valuation_sub_lt_krullRep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: elements whose terms agree up to a step are equal or differ by less than the remainder at that step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sub_krullRep_eq_zero_or_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: the values of the remainders decrease strictly until a remainder is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.krullSeq_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, the proof of Appendix A.4.14: for an immediate extension and a well-ordered index type of cardinality greater than that of K plus one, an element is determined by its sequence of leading approximations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_forall_isImmediate_mk_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.14 of the handbook, the bound of Krull [Kru32]: for every field K there is a cardinal Theta such that every immediate extension of K, for any valuation, has cardinality at most Theta. A cited result of the book, proved here; used for Corollary 4.6.5(c). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isImmediate_iff
       kind: theorem
       status: proved
@@ -75139,11 +75191,11 @@ status:
     - name: Singularity.Monomialization.exists_isMaximalImmediateExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the named input KrullBound (Appendix A.4.14) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the Krull bound (Appendix A.4.14, exists_forall_isImmediate_mk_le) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.KaplanskyUniqueness.exists_algHom
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.4 of the handbook, second statement, under the cited inputs KaplanskyUniqueness (the first statement, Appendix A.4.15) and KrullBound (Appendix A.4.14, for Corollary 4.6.5(c)): under hypothesis A, every immediate extension of E embeds over E, as a valued field, into every maximal immediate extension of E. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.4 of the handbook, second statement, under the cited input KaplanskyUniqueness (the first statement, Appendix A.4.15), with Corollary 4.6.5(c): under hypothesis A, every immediate extension of E embeds over E, as a valued field, into every maximal immediate extension of E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.absVal_aeval_eq_sup
       kind: theorem
       status: proved

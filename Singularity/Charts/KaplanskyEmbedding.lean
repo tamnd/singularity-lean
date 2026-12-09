@@ -216,9 +216,8 @@ theorem exists_pow_add_sum_eq_zero {R : Type*} [Field R] [IsAlgClosed R] {p n : 
   refine ⟨x, ?_⟩
   simpa [Q, eval_finsetSum, add_assoc] using hx
 
-/-- **Theorem 5.2.5(a), Step 4**, the embedding into the Hahn field. Let `L` be an algebraically closed field of characteristic `p` with a real valuation `w`, and `F ⊆ L` an algebraically closed field of representatives: `w = 1` on `F^×`, and every `y` with `w(y) ≤ 1` has `c ∈ F` with `w(y - c) < 1`. Given Kaplansky's Theorem 5.2.4 and Krull's bound, the named inputs `KaplanskyUniqueness` and `KrullBound`, there is an embedding `φ : L → F((t^ℝ))` over `F` with `|φ(y)| = w(y)` for all `y`. -/
+/-- **Theorem 5.2.5(a), Step 4**, the embedding into the Hahn field. Let `L` be an algebraically closed field of characteristic `p` with a real valuation `w`, and `F ⊆ L` an algebraically closed field of representatives: `w = 1` on `F^×`, and every `y` with `w(y) ≤ 1` has `c ∈ F` with `w(y - c) < 1`. Given Kaplansky's Theorem 5.2.4, the named input `KaplanskyUniqueness`, there is an embedding `φ : L → F((t^ℝ))` over `F` with `|φ(y)| = w(y)` for all `y`. -/
 theorem exists_absVal_eq_of_representatives (hK : Monomialization.KaplanskyUniqueness.{u})
-    (hKr : Monomialization.KrullBound.{u})
     (p : ℕ) [Fact p.Prime] [CharP F p] [IsAlgClosed L] [IsAlgClosed F]
     (hF1 : ∀ c : F, c ≠ 0 → w (algebraMap F L c) = 1)
     (hF2 : ∀ y, w y ≤ 1 → ∃ c : F, w (y - algebraMap F L c) < 1) :
@@ -331,7 +330,7 @@ theorem exists_absVal_eq_of_representatives (hK : Monomialization.KaplanskyUniqu
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, ← map_pow, ← hx]
     exact (v.isEquiv_valuation_valuationSubring.eq_iff).1 hvy
   have : CharP E p := charP_of_injective_algebraMap (algebraMap F E).injective p
-  obtain ⟨φ, hφ⟩ := hK.exists_algHom hKr hA hext himm ⟨hext', himm', hmax⟩
+  obtain ⟨φ, hφ⟩ := hK.exists_algHom hA hext himm ⟨hext', himm', hmax⟩
   have hφv : ∀ y, hahnVal Γ F (φ y) = w y := fun y => by
     rcases eq_or_ne y 0 with rfl | hy
     · simp

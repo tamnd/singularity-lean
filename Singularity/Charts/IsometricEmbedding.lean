@@ -19,8 +19,8 @@ Theorem 5.2.5(a) of Volume 10 of the handbook, which is Proposition 20.2.2(c), a
 * `Charts.nonempty_algHom_of_finTrdeg`: a field of finite transcendence degree over `k` has a `k`-embedding into `κ`.
 * `Charts.mapCoeff`: a field embedding `F → κ` applied to the coefficients, `F((t^ℝ)) → κ((t^ℝ))`.
 * `Charts.absVal_mapCoeff`: this map keeps the absolute value.
-* `Charts.exists_algHom_absVal_eq`: Proposition 20.2.2(c), given Kaplansky's Theorem 5.2.4 and Krull's bound.
-* `Monomialization.IsBigFieldConstants.hasIsometricEmbeddings`: Proposition 14.1.1(b), given Kaplansky's Theorem 5.2.4 and Krull's bound.
+* `Charts.exists_algHom_absVal_eq`: Proposition 20.2.2(c), given Kaplansky's Theorem 5.2.4.
+* `Monomialization.IsBigFieldConstants.hasIsometricEmbeddings`: Proposition 14.1.1(b), given Kaplansky's Theorem 5.2.4.
 
 ## The proof
 
@@ -104,9 +104,9 @@ theorem absVal_mapCoeff (ι : F →+* κ) (f : HahnSeries ℝ F) :
 
 end MapCoeff
 
-/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4 and Krull's bound on immediate extensions, the named inputs `KaplanskyUniqueness` and `KrullBound`, every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. Every `κ` over which Statement C, `Charts.StableChartWith`, is quantified has `ℵ₀ < trdeg_k κ`, so the hypothesis `hκ` holds there. -/
+/-- **Proposition 20.2.2(c)** (Volume 10), which is Theorem 5.2.5(a). Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4, the named input `KaplanskyUniqueness`, and Krull's bound on immediate extensions (`Monomialization.exists_forall_isImmediate_mk_le`), every field `K ⊇ k` with `trdeg_k K ≤ ℵ₀` and a real absolute value `v` trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. Every `κ` over which Statement C, `Charts.StableChartWith`, is quantified has `ℵ₀ < trdeg_k κ`, so the hypothesis `hκ` holds there. -/
 theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k κ]
-    (hK : Monomialization.KaplanskyUniqueness.{u}) (hKr : Monomialization.KrullBound.{u})
+    (hK : Monomialization.KaplanskyUniqueness.{u})
     (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed κ] (hκ : ℵ₀ ≤ Algebra.trdeg k κ)
     {K : Type u} [Field K] [Algebra k K] (hKt : Algebra.trdeg k K ≤ ℵ₀)
     (v : Valuation K ℝ≥0) (hv : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) :
@@ -118,7 +118,7 @@ theorem exists_algHom_absVal_eq {k κ : Type u} [Field k] [Field κ] [Algebra k 
   obtain ⟨F, hF1, hF, hF2⟩ := exists_fieldOfRepresentatives k w hwk
   have := hF
   have : CharP F p := charP_of_injective_algebraMap (algebraMap k F).injective p
-  obtain ⟨ψ, hψ⟩ := exists_absVal_eq_of_representatives (w := w) (F := F) hK hKr p
+  obtain ⟨ψ, hψ⟩ := exists_absVal_eq_of_representatives (w := w) (F := F) hK p
     (fun c hc => hF1 c c.2 fun h => hc (Subtype.ext h)) fun y hy => by
       obtain ⟨c, hc, h⟩ := hF2 y hy
       exact ⟨⟨c, hc⟩, h⟩
@@ -145,15 +145,15 @@ end Charts
 
 namespace Monomialization
 
-/-- **Theorem 5.2.5(a)** for function fields, which is **Proposition 14.1.1(b)**. Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4 and Krull's bound on immediate extensions, the named inputs `KaplanskyUniqueness` and `KrullBound`, every field finitely generated over `k` with a real absolute value trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. -/
+/-- **Theorem 5.2.5(a)** for function fields, which is **Proposition 14.1.1(b)**. Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given Kaplansky's Theorem 5.2.4, the named input `KaplanskyUniqueness`, and Krull's bound on immediate extensions (`exists_forall_isImmediate_mk_le`), every field finitely generated over `k` with a real absolute value trivial on `k` has an isometric `k`-embedding into `Ω = κ((t^ℝ))`. -/
 theorem IsBigFieldConstants.hasIsometricEmbeddings {k κ : Type u} [Field k] [Field κ]
-    [Algebra k κ] (hK : KaplanskyUniqueness.{u}) (hKr : KrullBound.{u}) (p : ℕ) [Fact p.Prime]
+    [Algebra k κ] (hK : KaplanskyUniqueness.{u}) (p : ℕ) [Fact p.Prime]
     [CharP k p] (h : IsBigFieldConstants k κ) : HasIsometricEmbeddings k κ := by
   intro K _ _ hKf v hv
   have : FinTrdeg k K := ⟨⟨⊤, hKf, ⟨fun x =>
     isAlgebraic_algebraMap (⟨x, trivial⟩ : (⊤ : IntermediateField k K))⟩⟩⟩
   have := h.1
-  exact Charts.exists_algHom_absVal_eq hK hKr p h.2 (trdeg_lt_aleph0 k K).le v hv
+  exact Charts.exists_algHom_absVal_eq hK p h.2 (trdeg_lt_aleph0 k K).le v hv
 
 end Monomialization
 

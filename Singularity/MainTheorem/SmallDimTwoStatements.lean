@@ -148,7 +148,7 @@ theorem lm_and_exists_hasLM_of_statements [IsAlgClosed κ] {p n : ℕ} [ExpChar 
   exact ⟨hLM, fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
 
 variable (k) in
-/-- **Corollary 17.4.2 over `k`**, the second conclusion with only cited inputs. Let `k` be perfect of characteristic `p > 0`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1`, Statement `T_n` and the cited inputs `MonomializationInputs` (Theorem 13.4.3, Kaplansky uniqueness and the Krull bound). Then there is a field `κ ⊇ k` such that every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω = κ((t^ℝ))` whose image has LM (Proposition 13.1.10(b)). The field `κ` and `LM_m(Ω)` for `1 ≤ m ≤ n` come from `exists_lmInDim_of_perfect`. -/
+/-- **Corollary 17.4.2 over `k`**, the second conclusion with only cited inputs. Let `k` be perfect of characteristic `p > 0`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1`, Statement `T_n` and the cited inputs `MonomializationInputs` (Theorem 13.4.3 and Kaplansky uniqueness). Then there is a field `κ ⊇ k` such that every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω = κ((t^ℝ))` whose image has LM (Proposition 13.1.10(b)). The field `κ` and `LM_m(Ω)` for `1 ≤ m ≤ n` come from `exists_lmInDim_of_perfect`. -/
 theorem exists_hasLM_of_statements {p n : ℕ} [Fact p.Prime] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
     (hT : StatementT k n) (h : MonomializationInputs p n k) :

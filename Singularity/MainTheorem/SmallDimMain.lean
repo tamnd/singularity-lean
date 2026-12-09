@@ -33,7 +33,7 @@ These theorems carry, besides the cited inputs, the hypotheses that are open in 
 They also carry named inputs that the book proves or cites and the main line does not prove yet.
 
 * The inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`), as in `resolution_of_statements`.
-* For `n = 3`, the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). They contain Theorem 13.4.3 and the theorems of Kaplansky and Krull that Proposition 14.1.1(b) uses.
+* For `n = 3`, the inputs of Theorem 17.5.1 (`Monomialization.MonomializationInputs`). They contain Theorem 13.4.3 and the theorem of Kaplansky that Proposition 14.1.1(b) uses.
 -/
 
 universe u
