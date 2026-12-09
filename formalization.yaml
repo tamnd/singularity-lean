@@ -74794,6 +74794,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 13.5.3 of the handbook: given Theorem 13.5.2(b) (the named input ReductionToRankOne), Proposition 13.1.10(a) (the named input HasIsometricEmbeddings) and LM_m(Omega) for 1 <= m <= n, every valuation ring over k of a function field over k of transcendence degree at most n has local uniformization with monomial data, and so local uniformization.'
+    - name: Singularity.Monomialization.localUniformization_of_perfect_of_reductionToRankOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 17.5.2(b) (map node SG0V10170P): over a perfect field k of characteristic p, Statements O and X in transcendence degrees 1 to n - 1, Statement T_n, the cited inputs MonomializationInputs and Theorem 13.5.2(b) (the cited named input ReductionToRankOne) give local uniformization with monomial data, and so local uniformization, for every valuation ring V with k in V of a function field over k of transcendence degree at most n. This is Corollary 13.5.3 (localUniformization_of_lm) in the big field from exists_lmInDim_of_perfect.'
     - name: Singularity.isGalois_adjoin_artinSchreier
       kind: theorem
       status: proved

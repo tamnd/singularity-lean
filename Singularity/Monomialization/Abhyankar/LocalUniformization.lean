@@ -8,7 +8,7 @@ import Singularity.Monomialization.Main.LocalUniformization
 /-!
 # Local uniformization in every rank
 
-Theorem 13.5.2(b) and Corollary 13.5.3 of Volume 10 of the handbook. A valuation ring `V` of a function field `K/k` has local uniformization with monomial data if for every affine model `A ⊆ V` and every finite set `Ψ ⊆ A ∖ {0}` there are an affine model `B ⊇ A` in `V` and a regular system of parameters of the local ring `R_B` of `B` at the center of `V` in which every `ψ ∈ Ψ` is a unit times a monomial with exponents `≥ 0`. The reduction to rank one of Novacoski and Spivakovsky [NS14, Theorem 1.2] (Theorem 13.5.2(b), Appendix A.4.18) says that if this holds for the valuation rings of rank one over `k` of the function fields over `k` of transcendence degree at most `n`, then it holds for all valuation rings over `k` of these fields. The book cites it, and so does this file, as the named input `ReductionToRankOne`.
+Theorem 13.5.2(b), Corollary 13.5.3 and Corollary 17.5.2(b) of Volume 10 of the handbook. A valuation ring `V` of a function field `K/k` has local uniformization with monomial data if for every affine model `A ⊆ V` and every finite set `Ψ ⊆ A ∖ {0}` there are an affine model `B ⊇ A` in `V` and a regular system of parameters of the local ring `R_B` of `B` at the center of `V` in which every `ψ ∈ Ψ` is a unit times a monomial with exponents `≥ 0`. The reduction to rank one of Novacoski and Spivakovsky [NS14, Theorem 1.2] (Theorem 13.5.2(b), Appendix A.4.18) says that if this holds for the valuation rings of rank one over `k` of the function fields over `k` of transcendence degree at most `n`, then it holds for all valuation rings over `k` of these fields. The book cites it, and so does this file, as the named input `ReductionToRankOne`.
 
 Corollary 13.5.3 follows the book. For a valuation ring of rank one, Theorem 13.1.11 through an isometric embedding into `Ω` (`rankOneMonomializationOver_of_lmInDim`) gives the monomials with exponents in `ℤ`, and they have exponents `≥ 0` because `ψ` lies in `R_B` (`exists_eq_unit_mul_prod_pow_of_eq_mul_prod_zpow`, Lemma 13.1.8(e) for a regular local ring). Theorem 13.5.2(b) gives the conclusion for every valuation ring over `k`.
 
@@ -22,6 +22,7 @@ Corollary 13.5.3 follows the book. For a valuation ring of rank one, Theorem 13.
 * `Singularity.HasMonomialLocalUniformization.hasLocalUniformization`: local uniformization with monomial data gives local uniformization.
 * `Singularity.Monomialization.hasMonomialLocalUniformization_of_lmInDim`: the hypothesis of Theorem 13.5.2(b) from LM in `Ω`, as in the proof of Corollary 13.5.3.
 * `Singularity.Monomialization.localUniformization_of_lm`: Corollary 13.5.3.
+* `Singularity.Monomialization.localUniformization_of_perfect_of_reductionToRankOne`: Corollary 17.5.2(b), local uniformization in every rank over a perfect field under the hypotheses of Theorem 17.5.1 and Theorem 13.5.2(b).
 
 ## Choices
 
@@ -134,6 +135,20 @@ theorem localUniformization_of_lm (hNS : ReductionToRankOne k n)
   have h := hNS (fun _ _ _ hL hLn V' hV' hkV' =>
     hasMonomialLocalUniformization_of_lmInDim hE hLM hL hLn V' hV' hkV') K hK hn V hkV
   exact ⟨h, h.hasLocalUniformization hK hkV⟩
+
+variable (k) in
+/-- **Corollary 17.5.2(b)**, local uniformization in every rank, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs of Theorem 17.5.1, and the reduction to rank one, Theorem 13.5.2(b) (the cited named input `hNS`). Let `K/k` be a function field with `trdeg_k K ≤ n` and `V` a valuation ring of `K` with `k ⊆ V`, of any rank. Then `V` has local uniformization with monomial data, and in particular local uniformization.
+
+This is Corollary 13.5.3 (`localUniformization_of_lm`) in the big field of the proof of Theorem 17.5.1, where Corollary 17.4.2 gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`). -/
+theorem localUniformization_of_perfect_of_reductionToRankOne {p : ℕ} [Fact p.Prime]
+    [PerfectField k] [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
+    (hT : StatementT k n) (h : MonomializationInputs p n k) (hNS : ReductionToRankOne k n)
+    {K : Type u} [Field K] [Algebra k K] (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ n)
+    (V : ValuationSubring K) (hkV : ∀ c : k, algebraMap k K c ∈ V) :
+    HasMonomialLocalUniformization k V ∧ HasLocalUniformization k V := by
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+  exact localUniformization_of_lm hNS hE hLM hK hn V hkV
 
 end Monomialization
 
