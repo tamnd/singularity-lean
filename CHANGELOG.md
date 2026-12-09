@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.88 - 2026-12-09
+
+This release proves Theorem 7.2.3(1) in the localization, which completes Section 7.2, Proposition 1.3.3(2) at every point, Proposition 11.2.3(2) for a general integral closed subset, Lemma 20.3.7 and Example 20.1.10(2) and (3), and removes four named inputs that are proved.
+
+### Added
+- Theorem 7.2.3(1) for S = R_{p_alpha} with its own parameters (`monomialIdeal_eq_restrict`, `span_range_localization_weightPrime`, `hasPowerSeriesExpansion_localization_weightPrime`, `mem_monomialIdeal_localization_iff_coeff`, `exists_monomialOrder_eq_localization`, `Link/MonomialLocalExpansion.lean`). With this every statement of Section 7.2 is in Lean (#2413).
+- Proposition 11.2.3(2) for a general integral closed subset Z of the variety of a link frame: n(Z) ≤ n(A), j(Z) ≤ j(A), and for a torus stable Z, dim Z = n(Z) + j(Z) < n(A) + j(A) (`Frames/StableClosedSubset.lean`). Lemma 11.1.2 is proved for any weight family (`IsWeightFamily`) (#2416).
+- Lemma 20.3.7: near-identity maps of charts and Hasse-Schmidt maps fix a perfect ground field (`Charts.map_algebraMap_eq_of_nearIdentity`, with `map_eq_C_of_perfectRing` generalized) (#2411).
+- Example 20.1.10(2) and (3): at the corank one point r(α) = |x|, and α is tight at no radius (`radius_eq_absVal_x`, `not_isTightAt`, `Charts/Examples/CorankOneRadius.lean`, with `HasseSchmidtMap.radius_eq_of_ringEquiv`) (#2412).
+
+### Changed
+- Proposition 1.3.3(2) holds at every point of H, not only the closed points: `isRegularLocalRing_maximalContact` takes any prime p with g ∈ p and h ∉ p (#2415).
+- The named input `DominatingDVR` is deleted, since A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`). No result takes it as a hypothesis; `DominatingDVR.exists_valuation` and `DominatingDVR.exists_seminorm` are renamed `exists_dominating_valuation` and `exists_dominating_seminorm` (#2368).
+- The proved named statements `RegularLocusOpenOverFields`, `NormalizedBlowupComposition` and `TaylorIdealSheaf` are removed from hypotheses and deleted, with `Scheme/LinkPatching.lean` (#2410).
+
 ## 0.11.87 - 2026-12-09
 
 This release proves Appendix A.6.4 (first claim), Proposition 24.7.1 in full, the last assertion of Proposition 23.2.10 and Step 1 of Proposition 6.4.6(2), and builds the toric variety of any fan.
