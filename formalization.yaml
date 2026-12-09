@@ -66765,6 +66765,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.4 of the handbook in rank one: over a perfect field K of characteristic p with a valuation of rank one, every Artin-Schreier defect extension has distance 0^-. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.coeff_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the Frobenius on Hahn series in characteristic p, (x^p)_g = (x_(g/p))^p, from the Frobenius formula after Theorem 5.1.6. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.frobRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the series z^(1/p^j), with p^j-th roots of the coefficients and the exponents divided by p^j.'
+    - name: Singularity.Monomialization.KuhlmannBase.kExp
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the exponent -p^(-m).'
+    - name: Singularity.Monomialization.KuhlmannBase.varsigma
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the series varsigma(z), the sum of z^(1/p^j) for j at least 1, for z with support in the exponents -p^(-m), m at least i.'
+    - name: Singularity.Monomialization.KuhlmannBase.varsigma_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): varsigma(z)^p = z + varsigma(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannA
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the series a_0 = -u^(-1) and a_i = varsigma(-a_(i-1)).'
+    - name: Singularity.Monomialization.KuhlmannBase.support_kuhlmannA
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 1, the support of a_i lies in the exponents -p^(-m), m at least i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.order_kuhlmannA
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 1, nu(a_i) = -p^(-i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannA_succ_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 1, a_i^p - a_i = -a_(i-1) for i at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannA_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 1, a_i lies in H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannW
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the series w, the sum of u^i a_i for i at least 1.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannW_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 2, w lies in H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.KuhlmannBase.zInvP
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the subgroup Z[1/p] of the reals.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannH
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the field H = k((u^Z[1/p])) inside Omega, through u to t.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannBase
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): Kuhlmann''s base field E_0 = k(u, w) inside Omega.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEta
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the element eta = u^(-1/p) of Omega.'
+    - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseInvariants
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 2, of the handbook (Volume 9, Example 14.27.3, part 4): w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseHenselization
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 3, of the handbook (Volume 9, Example 14.27.3, part 4): the henselization of E_0 lies in H. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseDefect
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 4, of the handbook (Volume 9, Example 14.27.3, part 5): eta is not in the henselization E_0^h, E_0^h(eta)/E_0^h is purely inseparable, immediate and of degree p, nu(eta - c) < 0 for every c in E_0^h, and sup nu(eta - E_0^h) = 0. This is a definition of a proposition.'
     - name: Singularity.Monomialization.IsE3Datum
       kind: definition
       status: proved

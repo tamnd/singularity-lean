@@ -3,9 +3,10 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Examples.ArcValuation
+import Singularity.Monomialization.Examples.KuhlmannBase
 
 /-!
 # Examples of local monomialization
 
-Worked examples from Chapters 14 to 17 of Volume 10 of the handbook: the arc valuation `y ↦ f` on `k(x, y)`, with its invariants, the terminal pair `(k(x), y)`, its state and distance, and a monomial chart for `y^2 - x^2`, Examples 14.4.7 and 17.2.5 (`Examples/ArcValuation.lean`).
+Worked examples from Chapters 14 to 17 of Volume 10 of the handbook: the arc valuation `y ↦ f` on `k(x, y)`, with its invariants, the terminal pair `(k(x), y)`, its state and distance, and a monomial chart for `y^2 - x^2`, Examples 14.4.7 and 17.2.5 (`Examples/ArcValuation.lean`); Kuhlmann's base field `E_0 = k(u, w)` inside `k((u^{ℤ[1/p]}))`, with the series `a_i` and their Artin-Schreier relations, Example 16.1.2 (`Examples/KuhlmannBase.lean`).
 -/
