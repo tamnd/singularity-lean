@@ -38,6 +38,10 @@ of `f` is in `(a^n)`, hence `v(f) ≥ n v(I)`, and `f` is integral over `I^n` by
 * `Singularity.ReesValuationsMinimal`: Theorem 6.2.8(2), no proper subset of the Rees valuations
   detects integral closure, as a named statement. The book cites it from [HS, Chapter 10] and
   does not use it.
+* `Singularity.IsNormalizedBlowup.finite_setOf_isReesPoint`: a Noetherian scheme has finitely
+  many Rees points along `I`.
+* `Singularity.IsNormalizedBlowup.reesValuations`: Theorem 6.2.8 in the form of the book, for
+  `X = Spec A`, with part (2) from `ReesValuationsMinimal`.
 
 ## Part (2)
 
@@ -292,5 +296,73 @@ def ReesValuationsMinimal : Prop :=
         (ρ.stalkMap η).hom ((X.presheaf.germ ⊤ (ρ η) trivial).hom f) ∈
           pullbackIdealAt ρ I η ^ n) ∧
       ¬IsIntegralOverIdeal (I.ideal ⟨⊤, isAffineOpen_top X⟩ ^ n) f
+
+/-- **Definition 6.2.3** of Volume 10, the finiteness of the Rees valuations. Let `ρ : Y ⟶ X` be
+the normalized blowup of a Noetherian scheme `X` along `I`. Then `I` has finitely many Rees points.
+The scheme `Y` is Noetherian, so the closed set `V(I 𝒪_Y) = ρ⁻¹(V(I))` is a finite union of
+irreducible closed sets. A Rees point `η` lies in one of them, whose generic point is a
+generization of `η` in `V(I 𝒪_Y)`, so it is `η`. Hence the Rees points are among these finitely
+many generic points. -/
+theorem IsNormalizedBlowup.finite_setOf_isReesPoint [IsNoetherian X]
+    (hρ : IsNormalizedBlowup ρ I) : {η | IsReesPoint ρ I η}.Finite := by
+  have := hρ.isLocallyNoetherian
+  have := hρ.isProper
+  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace ρ
+  have : IsNoetherian Y := {}
+  obtain ⟨S, hS, hirr, hZ⟩ := NoetherianSpace.exists_finite_set_closeds_irreducible
+    (⟨ρ ⁻¹' (I.support : Set X), I.support.isClosed.preimage ρ.continuous⟩ : Closeds Y)
+  have hZ' : ⋃ t ∈ S, (t : Set Y) = ρ ⁻¹' (I.support : Set X) := by
+    have h := congrArg SetLike.coe hZ
+    rw [Closeds.coe_sSup, Set.sUnion_image,
+      (hS.isClosed_biUnion fun t _ => t.isClosed).closure_eq] at h
+    exact h.symm
+  have hfin : (⋃ t ∈ S, {x | IsGenericPoint x (t : Set Y)}).Finite :=
+    hS.biUnion fun t _ => Set.Subsingleton.finite fun x hx y hy => IsGenericPoint.eq hx hy
+  refine hfin.subset fun η (hη : IsReesPoint ρ I η) => ?_
+  have hmem : η ∈ ⋃ t ∈ S, (t : Set Y) := by
+    rw [hZ']
+    exact hη.1
+  obtain ⟨t, ht, hηt⟩ := Set.mem_iUnion₂.1 hmem
+  refine Set.mem_iUnion₂.2 ⟨t, ht, ?_⟩
+  have hg := (hirr t ht).isGenericPoint_genericPoint t.isClosed
+  have hgZ : (hirr t ht).genericPoint ∈ ⋃ t ∈ S, (t : Set Y) := Set.mem_iUnion₂.2 ⟨t, ht, hg.mem⟩
+  rw [hZ'] at hgZ
+  rw [← hη.2 _ (hg.specializes hηt) hgZ]
+  exact hg
+
+/-- **Theorem 6.2.8** of Volume 10 in the form of the book, under the named statement
+`ReesValuationsMinimal` for part (2), which the book cites from [HS, Chapter 10]. Let `X = Spec A`
+be affine, integral and Noetherian, `I` an ideal sheaf with nowhere dense support and `ρ : Y ⟶ X`
+the normalized blowup along `I`. Then `I` has finitely many Rees points `η_1, …, η_s`, the points
+of its Rees valuations `v_j` (`IsNormalizedBlowup.finite_setOf_isReesPoint`), and:
+
+1. for `f ∈ A` and `n ≥ 0`, `f` is integral over `I^n` if and only if `v_j(f) ≥ n v_j(I)` for every
+   `j`, that is the image of `f` in `𝒪_{Y,η_j}` lies in `(I 𝒪_{Y,η_j})^n`
+   (`IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff` with `U = X`);
+2. no proper subset `S` of the Rees points has the property in part 1: there are `n` and `f ∈ A`
+   with `v_η(f) ≥ n v_η(I)` for every `η ∈ S` and `f` not integral over `I^n`. Take a Rees point
+   `η₀` outside `S` and apply `ReesValuationsMinimal` at `η₀`. -/
+theorem IsNormalizedBlowup.reesValuations (H : ReesValuationsMinimal.{u}) [IsAffine X]
+    [IsIntegral X] [IsLocallyNoetherian X] (hI : IsNowhereDense (I.support : Set X))
+    (hρ : IsNormalizedBlowup ρ I) :
+    {η | IsReesPoint ρ I η}.Finite ∧
+    (∀ (n : ℕ) (f : Γ(X, ⊤)), IsIntegralOverIdeal (I.ideal ⟨⊤, isAffineOpen_top X⟩ ^ n) f ↔
+      ∀ η : Y, IsReesPoint ρ I η →
+        (ρ.stalkMap η).hom ((X.presheaf.germ ⊤ (ρ η) trivial).hom f) ∈
+          pullbackIdealAt ρ I η ^ n) ∧
+    ∀ S : Set Y, S ⊆ {η | IsReesPoint ρ I η} → S ≠ {η | IsReesPoint ρ I η} →
+      ∃ (n : ℕ) (f : Γ(X, ⊤)), (∀ η ∈ S,
+        (ρ.stalkMap η).hom ((X.presheaf.germ ⊤ (ρ η) trivial).hom f) ∈
+          pullbackIdealAt ρ I η ^ n) ∧
+        ¬IsIntegralOverIdeal (I.ideal ⟨⊤, isAffineOpen_top X⟩ ^ n) f := by
+  have : IsNoetherian X := {}
+  refine ⟨hρ.finite_setOf_isReesPoint, fun n f => ?_, fun S hS hne => ?_⟩
+  · rw [hρ.isIntegralOverIdeal_ideal_pow_iff hI ⟨⊤, isAffineOpen_top X⟩ n f]
+    exact forall_congr' fun η => forall_congr' fun _ => ⟨fun h => h trivial, fun h _ => h⟩
+  · obtain ⟨η₀, hη₀, hη₀S⟩ : ∃ η₀, IsReesPoint ρ I η₀ ∧ η₀ ∉ S := by
+      by_contra! h
+      exact hne (Set.Subset.antisymm hS fun η hη => h η hη)
+    obtain ⟨n, f, hf, hnot⟩ := H X Y ρ I hI hρ η₀ hη₀
+    exact ⟨n, f, fun η hη => hf η (hS hη) fun h => hη₀S (h ▸ hη), hnot⟩
 
 end Singularity
