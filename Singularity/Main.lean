@@ -180,6 +180,7 @@ import Singularity.Link.SncLocalEquations
 import Singularity.Link.StratumCell
 import Singularity.Link.StratumPoint
 import Singularity.Link.Skeleton
+import Singularity.Link.SkeletonDisjoint
 import Singularity.Link.SncLink
 import Singularity.Link.ToricCone
 import Singularity.Link.ToricLink
