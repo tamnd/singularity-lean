@@ -11040,6 +11040,14 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): for a regular fan Sigma with support sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})), (X_Sigma, pi O_{X_Sigma}) is an snc pair whose components correspond to the rays of Sigma with multiplicity <m_0, v_rho>, its strata correspond to the nonzero cones of Sigma, and under the restriction of links along p its cells are j(tau meet P_sigma), its skeleton is j(P_sigma) and its retraction is r_sigma. This is a definition of a proposition. The package does not prove it yet: the book uses Theorem 6.4.5(2), properness of toric morphisms of fans with the same support, and Theorem 7.2.3 for the monomial points of the strata.'
+    - name: Singularity.Fan.isIso_restrict_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), step 1, from Corollary 6.5.4(1): for a cone sigma, m_0 in the interior of the dual cone and a fan Sigma with a cone, whose cones lie in sigma, the toric morphism p from X_Sigma to U_sigma is an isomorphism over the complement D(chi^{m_0}) of V(pi). Through the chart U_sigma of the fan of faces of sigma, p is the toric morphism of a subdivision, and D(chi^{m_0}) is the torus.'
+    - name: Singularity.Fan.isModel_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), step 1: for a cone sigma, m_0 in the interior of the dual cone and a fan Sigma with a cone, whose cones lie in sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})) if it is proper: X_Sigma is reduced, p is an isomorphism over D(chi^{m_0}), and the preimage of D(chi^{m_0}) is the torus of X_Sigma, which is dense. Properness of p, part of Theorem 6.4.5(2), is a hypothesis.'
     - name: Singularity.Toric.fg_monoid
       kind: theorem
       status: proved
