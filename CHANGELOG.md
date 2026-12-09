@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.63 - 2026-12-09
+
+This release proves Examples 9.4.6, 18.1.2 and 18.4.6, extends Proposition 18.3.6(a) to every series, and records four declarations that were missing from formalization.yaml.
+
+### Added
+- Example 9.4.6: on the two crossing lines over an F-finite field, the visible set of J = (x + y, x^2) for I = O is {w : |x + y|_w >= e^(-1/2)} (`visibleSet_sumSquareIdeal`, `idealNorm_sumSquareIdeal`, `idealNorm_point_sumSquareIdeal`, `Control/CrossingVisible.lean`) (#2252).
+- Example 18.1.2: in characteristic 2 no substitution y ↦ u y + a removes the term x y of y^2 + x y + x^3, while for 2 ≠ 0 the substitution y ↦ y - x/2 does (`Tschirnhausen.coeff_one_cubic_comp_ne_zero`, `Tschirnhausen.cubic_comp_X_sub_half`, `Flows/Tschirnhausen.lean`) (#2255).
+- Example 18.4.6: the arc point valuation of s = ∑ x^{j!} is not thick, because ∂_y is unbounded (`ArcPoint.not_isThick`, `ArcPoint.not_isAbsolutelyThick`, `Flows/ArcPoint.lean`). Also adds the derivation ∂_y = τ_1 of F(Y) (`RatFuncTranslation.derivY`) (#2254).
+
+### Changed
+- Proposition 18.3.6(a) now holds for every series, not only those of finite Gauss norm: the coefficientwise extension preserves finiteness and the value of the Gauss norm (`HasseSchmidtMap.IsIsometricAt.hasGaussNorm_extendCoeffwise_iff`, `HasseSchmidtMap.IsIsometricAt.gaussNorm_extendCoeffwise_eq`) (#2253).
+- formalization.yaml records `Charts.absVal_C` (Proposition 14.1.1), `exists_natCast_of_artinSchreier` (Theorem 3.6.2(a)) and `DFourOneIdeal.blowup_chart_two` and `blowup_chart_three` (Proposition 2.5.2, Step 6) (#2251).
+
 ## 0.11.62 - 2026-12-09
 
 This release completes Proposition 3.5.4, Theorem 3.3.4(c) for finite p-bases and Corollary 6.2.7. It proves Proposition 8.4.8 from local monomialization, identifies the two blowups of Proposition 2.5.2, and adds Propositions 6.4.4 and 24.7.1 in part.
