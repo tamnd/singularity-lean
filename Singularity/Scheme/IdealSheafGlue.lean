@@ -14,6 +14,7 @@ Let `X` be a scheme, `f i : U i ⟶ X` finitely many quasi-compact open immersio
 * `Singularity.comap_subschemeι`: the pullback of an ideal sheaf to its closed subscheme is zero.
 * `Singularity.comap_ker_of_isOpenImmersion`: the restriction of a kernel to an open subscheme is the kernel of the base change.
 * `Singularity.le_comap_map`: for `f : U ⟶ X` quasi-compact and `g : V ⟶ X` an open immersion, an ideal sheaf `K` on `V` lies in the restriction to `V` of the push-forward of `I` along `f` if the pullback of `K` to `U ×_X V` lies in the pullback of `I`.
+* `Singularity.comap_ι_map`: the push forward along a quasi-compact morphism `f` commutes with restriction to an open set `U` of the target: restricting to `U` and then pushing forward along `f ∣_ U` gives the restriction of the push forward.
 * `Singularity.glueIdealSheaf`: the intersection of the push-forwards of the `J i`.
 * `Singularity.comap_glueIdealSheaf`: its restriction to `U j` is `J j`.
 * `Singularity.ext_of_comap_eq`: two ideal sheaves with the same restrictions to the members of an open cover are equal.
@@ -59,6 +60,16 @@ theorem le_comap_map {U V : Scheme.{u}} (f : U ⟶ X) [QuasiCompact f] (g : V �
   change (I.comap (pullback.fst f g)).comap φ = ⊥
   rw [← comap_comp, hfst, comap_comp, comap_subschemeι, comap_bot]
 
+
+/-- Let `f : Y ⟶ X` be quasi-compact, `I` an ideal sheaf on `Y` and `U` an open set of `X`. The restriction to `U` of the push forward of `I` along `f` is the push forward along `f ∣_ U` of the restriction of `I` to `f⁻¹ U`. One inclusion is the Galois connection between pull back and push forward, since `f ∣_ U` followed by the inclusion of `U` is the inclusion of `f⁻¹ U` followed by `f`. For the other, `le_comap_map` reduces it to `Y ×_X U`, which is `f⁻¹ U`. -/
+theorem comap_ι_map {Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] (I : Y.IdealSheafData)
+    (U : X.Opens) : (I.map f).comap U.ι = (I.comap (f ⁻¹ᵁ U).ι).map (f ∣_ U) := by
+  refine le_antisymm ?_ (le_comap_map f U.ι ?_)
+  · rw [le_map_iff_comap_le, ← comap_comp, morphismRestrict_ι, comap_comp]
+    exact comap_mono _ (le_map_iff_comap_le.1 le_rfl)
+  · rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f U,
+      ← pullbackRestrictIsoRestrict_hom_ι f U, comap_comp, comap_comp]
+    exact comap_mono _ (le_map_iff_comap_le.1 le_rfl)
 /-- The ideal sheaf on `X` glued from ideal sheaves `J i` on `U i` along maps `f i : U i ⟶ X`: the intersection of the push-forwards of the `J i`. When the `f i` are finitely many quasi-compact open immersions and the `J i` agree on the overlaps, its restriction to every `U i` is `J i` (`Singularity.comap_glueIdealSheaf`). -/
 noncomputable def glueIdealSheaf {ι : Type*} {U : ι → Scheme.{u}} (f : ∀ i, U i ⟶ X)
     (J : ∀ i, (U i).IdealSheafData) : X.IdealSheafData :=
