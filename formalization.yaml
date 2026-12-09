@@ -7250,6 +7250,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 6.5.3(3): every fan has a star sequence ending in a regular fan, and along every star sequence each fan subdivides F, is projective over F and keeps the regular cones of F.'
+    - name: Singularity.toric_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the combinatorial part: every fan F has a regular fan that subdivides F, is projective over F and contains every regular cone of F. The statement on the toric varieties is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
