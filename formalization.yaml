@@ -86593,3 +86593,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), the map R to (B_j)_q is a log refinement map for the log chart of R and the log chart chartAt of (B_j)_q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: Volume 5, Corollary 2.2.3 over a perfect field of characteristic p, without the theorem of Knaf and Kuhlmann. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW without habh. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: localUniformizationPerfectInDim_four_of_problemW_rankOneReduction without habh. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction without habh. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: resolutionDimFourCharP_of_problemW_rankOneReduction without habh. The other hypotheses are not proved, and it does not prove resolution in dimension 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: resolutionDimFourCharP_of_problemW_rankOneReduction_fund4 without habh. The other hypotheses are not proved, and it does not prove resolution in dimension 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar without habh. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: resolutionDimFourCharP_of_problemW_nonAbhyankar without habh. The other hypotheses are not proved, and it does not prove resolution in dimension 4. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8LUReg.simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: Theorem 3.10 of the research note on LU^reg with an Abhyankar valuation v0, over an algebraically closed field of characteristic p, without the theorem of Knaf and Kuhlmann. It keeps the hypothesis LUIsoRankOneAbhyankar. The axioms are propext, Classical.choice and Quot.sound.'
