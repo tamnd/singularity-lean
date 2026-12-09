@@ -8,7 +8,7 @@ import Singularity.Algebra.ExcellenceCores
 /-!
 # The excellence theorem of Kunz
 
-This file states Theorem 3.4.5 of Volume 10 of the handbook, the theorem of Kunz that every F-finite Noetherian ring is excellent ([Kunz76, Theorem 2.5]), as a named input. The handbook cites it without proof (Appendix A.1.2 of Volume 10). Mathlib has no excellent rings. The library defines them in `Singularity/Algebra/ExcellenceCores.lean` (Definition 5.2.7 of Volume 1), and this file uses that definition. The proof of Kunz goes through the structure of the Frobenius. Its J-2 part is proved in `Singularity/Algebra/FFiniteRegularLocus.lean` (`Singularity.Algebra.isJ2_of_isFFinite`). The G-ring and the universally catenary parts are not in Lean.
+This file states Theorem 3.4.5 of Volume 10 of the handbook, the theorem of Kunz that every F-finite Noetherian ring is excellent ([Kunz76, Theorem 2.5]), as a named input. The handbook cites it without proof (Appendix A.1.2 of Volume 10). Mathlib has no excellent rings. The library defines them in `Singularity/Algebra/ExcellenceCores.lean` (Definition 5.2.7 of Volume 1), and this file uses that definition. The proof of Kunz goes through the structure of the Frobenius. Its J-2 part is proved in `Singularity/Algebra/FFiniteRegularLocus.lean` (`Singularity.Algebra.isJ2_of_isFFinite`), its G-ring part in `Singularity/Algebra/FFiniteGRing.lean` (`Singularity.Algebra.isGRing_of_isFFinite`) and its catenary part in `Singularity/Algebra/FFiniteCatenary.lean` (`Singularity.Algebra.isCatenary_of_isFFinite`). The statement is proved as `Singularity.Algebra.kunzExcellence` in `Singularity/Algebra/FFiniteExcellent.lean`.
 
 ## Main definition
 
