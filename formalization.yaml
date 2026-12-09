@@ -24886,6 +24886,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): every point of the blowup W of Spec A along m J lies on an open chart Spec C to W over X, where C is k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3), k[Y, W, 1/W], k[Y, R] or k[X, Y, 1/(X^3 + Y^3)], and the map from A to C is explicit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.primeE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): the prime (R) of k[Y, R], the generic point of the strict transform E~ on the chart s of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.primeF
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): for omega with omega^2 + omega + 1 = 0, the prime (1 + omega^i Y) of k[Y, R], the generic point of F_i on the chart s of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.etaE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): the generic point eta_E of the component E~ of the boundary of the blowup W of Spec A along m J, the image of (R) under the chart s of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.etaF
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): the generic point eta_{F_i} of the component F_i of the boundary of the blowup W of Spec A along m J, the image of (1 + omega^i Y) under the chart s of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isPrimeDivisorPoint_etaE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): eta_E is the generic point of a prime divisor of W: its local ring has dimension one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isPrimeDivisorPoint_etaF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): eta_{F_i} is the generic point of a prime divisor of W: its local ring has dimension one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.not_etaE_specializes_etaF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): eta_E does not specialize to eta_{F_i}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.not_etaF_specializes_etaE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): eta_{F_i} does not specialize to eta_E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.not_etaF_specializes_etaF
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): if 3 is not 0 in k, then eta_{F_i} does not specialize to eta_{F_j} for i different from j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.apply_eq_etaE_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): on every chart Spec k[Y, R] of W in the orientation (x, y), a point is eta_E exactly when it is (R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.apply_eq_etaF_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): on every chart Spec k[Y, R] of W in the orientation (x, y), a point is eta_{F_i} exactly when it is (1 + omega^i Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.apply_eq_etaF_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): on every chart Spec k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3) of W in the orientation (x, y), a point is eta_{F_i} exactly when it is (X_0, 1 + omega^i X_1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsXChart.apply_ne_etaE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): eta_E does not lie on a chart Spec k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3) of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eq_etaE_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): a point of W that lies over a prime containing x and specializes to eta_E is eta_E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eq_etaF_of_specializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c),(d) of the handbook (map node SG0V100207): a point of W that lies over a prime containing x and specializes to eta_{F_i} is eta_{F_i}. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
