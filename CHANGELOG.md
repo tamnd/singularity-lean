@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.70 - 2026-12-09
+
+This release proves Result A.1.16, so Lemma 8.2.4(3) no longer takes the named input DominatingDVR. It also proves Lemma 3.2.6 for any p-basis, Theorem 3.5.3(d), and Proposition 4.2.5 for models in the sense of Zariski and Samuel.
+
+### Added
+- Result A.1.16 (`exists_dominating_isDiscreteValuationRing`, `dominatingDVR_holds`, `Link/DominatingDVRExists.lean`). Lemma 8.2.4(3) is now `exists_linkPoint_centre`, with no hypothesis (#2301).
+- Lemma 3.2.6 for any p-basis, finite or not: a p-basis of M is a p-basis of L when L / M is separable algebraic (`IsPBasisSet.image_of_isSeparable`, `PBasis/MacLaneInfinite.lean`) (#2298).
+- Theorem 3.5.3(d): moving one coefficient field of a complete regular local ring to another by an automorphism that fixes the parameters and induces the identity on the residue field (`Algebra.exists_ringEquiv_coefficientField_change`, `Algebra.residue_apply_eq_constantCoeff`, `Algebra/CoefficientFieldChange.lean`) (#2300).
+- Proposition 4.2.5 for proper models in the sense of Zariski and Samuel: the Zariski-Riemann space is homeomorphic to the inverse limit of the proper models (`centerHomeomorph`, `ProperModel`, `graphModel`, `modelLimit`, `Valuation/ModelLimit.lean`). These models are not yet compared with the scheme models of Definition 4.2.1 (#2302).
+
+### Changed
+- `DominatingDVR` is no longer an argument in the frames chapter: `Frames/LogRegularModel.lean`, `Frames/Principalization.lean`, `Frames/ToricModel.lean`, `Frames/RegularModel.lean`, `Frames/OneBlowupGlue.lean` (including the field `dominatingDVR` of `OneBlowupInputs`) and `Reduction/BoundaryPair.lean` (#2301).
+- The 0.11.69 entry of this file now lists #2295 and #2296 (#2299).
+
 ## 0.11.69 - 2026-12-09
 
 This release proves Theorem 22.1.4 for n + r at most 2 with no hypothesis of Part IV, and for n + r at most 3 from Statements O and X in transcendence degree two. It also proves Lemmas 11.1.11, 14.2.3 and 14.2.4, Lemma 14.1.2(a) in the book's form, Theorem 7.2.3(3), and the two open claims of Definition 16.3.1.
