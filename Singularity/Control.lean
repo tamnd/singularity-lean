@@ -64,6 +64,7 @@ import Singularity.Control.CrossingSnc
 import Singularity.Control.CrossingRetraction
 import Singularity.Control.CrossingBlowup
 import Singularity.Control.CrossingBlowupVertex
+import Singularity.Control.ATwoLink
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
