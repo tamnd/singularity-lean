@@ -72,6 +72,7 @@ import Singularity.Scheme.ProjectiveBirationalAffine
 import Singularity.Scheme.ProjHomogeneousIdealSheaf
 import Singularity.Scheme.ProjectiveBirationalChart
 import Singularity.Scheme.ProjectiveBirationalGlue
+import Singularity.Scheme.ProjectiveBirationalGlobal
 import Singularity.Scheme.QuasiProjectiveNoetherian
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue

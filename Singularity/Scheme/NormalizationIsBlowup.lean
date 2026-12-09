@@ -6,14 +6,15 @@ import Singularity.Frames.NormalModel
 import Singularity.Scheme.Projective
 
 /-!
-# The normalization of a quasi-projective integral scheme is a blowup
+# Projective morphisms and the inputs of Proposition 6.2.11(3)
 
-This file proves Proposition 6.2.11(3) of Volume 10 of the handbook from the two results that its
-proof cites: Proposition 6.1.9 (Appendix A.2.2, [Liu, Section 8.1], [Har, Theorem II.7.17]), that a
-projective birational morphism onto an integral scheme quasi-projective over a Noetherian ring is a
+This file states the two results that the proof of Proposition 6.2.11(3) of Volume 10 of the
+handbook cites: Proposition 6.1.9 (Appendix A.2.2, [Liu, Section 8.1], [Har, Theorem II.7.17]), that
+a projective birational morphism onto an integral scheme quasi-projective over a Noetherian ring is a
 blowup, and the first sentence of Appendix A.2.3 ([EGA II, (6.1.11)]), that a finite morphism is
-projective. Both are cited inputs, stated as definitions of propositions. The library proves
-neither.
+projective. Both are stated as definitions of propositions. The library proves the first, as
+`Singularity.projectiveBirationalIsBlowup` in `Singularity/Scheme/ProjectiveBirationalGlobal.lean`,
+which also proves Proposition 6.2.11(3) from the second, which stays cited.
 
 Parts (1) and (2) of Proposition 6.2.11 are in `Singularity/Scheme/FiniteBirationalBlowup.lean`.
 
@@ -42,15 +43,9 @@ Noetherian ring. This is the case of Proposition 6.2.11(3).
   projection.
 * `Singularity.IsQuasiProjectiveOverNoetherianRing X`: `X` has an immersion into `ℙⁿ_R` for a
   Noetherian ring `R`.
-* `Singularity.ProjectiveBirationalIsBlowup`: Proposition 6.1.9 and Appendix A.2.2, cited.
+* `Singularity.ProjectiveBirationalIsBlowup`: Proposition 6.1.9 and Appendix A.2.2.
 * `Singularity.FiniteIsProjectiveHom`: Appendix A.2.3, first sentence, cited, over a base
   quasi-projective over a Noetherian ring.
-
-## Main results
-
-* `Singularity.IsNormalization.exists_isBlowup`: Proposition 6.2.11(3), from the two cited
-  inputs. The normalization of an integral scheme quasi-projective over a Noetherian ring, when it
-  is finite, is the blowup along a nonzero ideal sheaf.
 
 ## References
 
@@ -88,14 +83,15 @@ def IsQuasiProjectiveOverNoetherianRing (X : Scheme.{u}) : Prop :=
   ∃ (R : CommRingCat.{u}) (_ : IsNoetherianRing R) (n : ℕ) (i : X ⟶ projectiveSpace n (Spec R)),
     IsImmersion i
 
-/-- **Proposition 6.1.9 of Volume 10 and Appendix A.2.2, cited ([Liu, Section 8.1]; for varieties
-over an algebraically closed field, [Har, Theorem II.7.17]).** Let `X` be an integral scheme which
+/-- **Proposition 6.1.9 of Volume 10 and Appendix A.2.2 ([Liu, Section 8.1]; for varieties over an
+algebraically closed field, [Har, Theorem II.7.17]).** Let `X` be an integral scheme which
 is quasi-projective over a Noetherian ring, `Y` an integral scheme and `f : Y ⟶ X` a projective
 birational morphism: `f` is an isomorphism over a dense open set `U` of `X` whose inverse image is
 dense. Then there is an ideal sheaf `J ≠ 0` on `X` such that `f` is the blowup along `J`. On the
 Noetherian scheme `X` every ideal sheaf is coherent.
 
-This is a definition of a proposition. The library does not prove it. -/
+This is a definition of a proposition. It is proved as `Singularity.projectiveBirationalIsBlowup` in
+`Singularity/Scheme/ProjectiveBirationalGlobal.lean`. -/
 def ProjectiveBirationalIsBlowup : Prop :=
   ∀ (X Y : Scheme.{u}) [IsIntegral X] [IsIntegral Y] (f : Y ⟶ X),
     IsQuasiProjectiveOverNoetherianRing X → IsProjectiveHom f →
@@ -113,19 +109,5 @@ This is a definition of a proposition. The library does not prove it. -/
 def FiniteIsProjectiveHom : Prop :=
   ∀ (X Y : Scheme.{u}) (f : Y ⟶ X),
     IsQuasiProjectiveOverNoetherianRing X → IsFinite f → IsProjectiveHom f
-
-variable {X Y : Scheme.{u}}
-
-/-- **Proposition 6.2.11(3) of Volume 10, from the cited inputs `ProjectiveBirationalIsBlowup`
-(Proposition 6.1.9) and `FiniteIsProjectiveHom` (Appendix A.2.3).** Let `X` be an integral scheme,
-quasi-projective over a Noetherian ring, with finite normalization `ν : Y ⟶ X`. Then `ν` is the
-blowup of `X` along a nonzero ideal sheaf. The proof is the one of the book: `ν` is finite, hence
-projective, and birational, and `Y` is integral (`IsNormalization.isIntegral`), so
-Proposition 6.1.9 applies. -/
-theorem IsNormalization.exists_isBlowup (H : ProjectiveBirationalIsBlowup.{u})
-    (H' : FiniteIsProjectiveHom.{u}) [IsIntegral X] (hX : IsQuasiProjectiveOverNoetherianRing X)
-    {ν : Y ⟶ X} (hν : IsNormalization ν) : ∃ J : X.IdealSheafData, J ≠ ⊥ ∧ IsBlowup ν J := by
-  have := hν.isIntegral
-  exact H X Y ν hX (H' X Y ν hX hν.isFinite) hν.birational
 
 end Singularity
