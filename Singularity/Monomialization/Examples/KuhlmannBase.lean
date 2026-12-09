@@ -38,7 +38,7 @@ The field `H` is the set of series of `Ω` that are images of series of `k((t^�
 
 ## What is not proved
 
-Facts 2 to 4, except `w ∈ H`, are the named hypotheses `KuhlmannBaseInvariants`, `KuhlmannBaseHenselization` and `KuhlmannBaseDefect`. Facts 2 and 3 are proved in `Examples/KuhlmannInvariants.lean` (`kuhlmannBaseInvariants`) and `Examples/KuhlmannField.lean` (`kuhlmannBaseHenselization`), when `Ω` is algebraically closed. Volume 9, Example 14.27.3, proves fact 4 with Krasner's lemma and the theory of the ramification index (Theorems 4.2.9 to 4.2.11), which are not formalized for `Ω`.
+Facts 2 to 4, except `w ∈ H`, are the named hypotheses `KuhlmannBaseInvariants`, `KuhlmannBaseHenselization` and `KuhlmannBaseDefect`. They are proved in `Examples/KuhlmannInvariants.lean` (`kuhlmannBaseInvariants`), `Examples/KuhlmannField.lean` (`kuhlmannBaseHenselization`) and `Examples/KuhlmannDefect.lean` (`kuhlmannBaseDefect`), when `Ω` is algebraically closed.
 -/
 
 open HahnSeries Pointwise

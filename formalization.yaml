@@ -69146,8 +69146,132 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2: w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1, when Omega is algebraically closed.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseDefect
       kind: statement
-      status: open
-      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 4, of the handbook (Volume 9, Example 14.27.3, part 5): eta is not in the henselization E_0^h, E_0^h(eta)/E_0^h is purely inseparable, immediate and of degree p, nu(eta - c) < 0 for every c in E_0^h, and sup nu(eta - E_0^h) = 0. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2, fact 4, of the handbook (Volume 9, Example 14.27.3, part 5): eta is not in the henselization E_0^h, E_0^h(eta)/E_0^h is purely inseparable, immediate and of degree p, nu(eta - c) < 0 for every c in E_0^h, and sup nu(eta - E_0^h) = 0. Proved as Singularity.Monomialization.KuhlmannBase.kuhlmannBaseDefect when Omega is algebraically closed. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.KuhlmannBase.exists_mul_pow_eq_intCast_of_mem_zInvP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): an element of Z[1/p] times a power of p is an integer.'
+    - name: Singularity.Monomialization.KuhlmannBase.exists_mul_pow_succ_eq_intCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): if gamma is in Z[1/p], 1 <= m <= p and m gamma p^n is an integer, then gamma p^(n+1) is an integer.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_single_eq_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): applying k to kappa to the coefficients of t^r gives t^r.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannK
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): the fields K_0 = k(u) and K_(n+1) = K_n(a_(n+1)).'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannK_le_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): K_n lies in K_(n+1).'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannK_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): the fields K_n increase.'
+    - name: Singularity.Monomialization.KuhlmannBase.single_neg_one_mem_kuhlmannK_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): u^(-1) lies in k(u).'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannA_mem_kuhlmannK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): a_n lies in K_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannK_le_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): K_n lies in the henselization of E_0, when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.natDegree_minpoly_le_of_mem_kuhlmannK_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): every element of K_(n+1) is algebraic of degree at most p over K_n, as a_(n+1) is a root of X^p - X + a_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.exists_mul_pow_eq_intCast_of_mem_valueGroup_kuhlmannK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 2): the value group of K_n lies in p^(-n) Z.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannC
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): the partial sum c_(n+1) = a_1 + ... + a_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannC_mem_kuhlmannK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): c_(n+1) lies in K_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEta_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): eta^p = u^(-1).'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEta_sub_kuhlmannC_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): (eta - c_(n+1))^p = -a_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEta_sub_kuhlmannC_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): eta - c_(n+1) is non-zero.'
+    - name: Singularity.Monomialization.KuhlmannBase.order_kuhlmannEta_sub_kuhlmannC
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): nu(eta - c_(n+1)) = -p^(-(n+1)).'
+    - name: Singularity.Monomialization.KuhlmannBase.absVal_kuhlmannEta_sub_kuhlmannC_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): for c in K_n, nu(eta - c) <= nu(eta - c_(n+1)).'
+    - name: Singularity.Monomialization.KuhlmannBase.one_lt_absVal_kuhlmannEta_sub_kuhlmannC
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): nu(eta - c_(n+1)) < 0.'
+    - name: Singularity.Monomialization.KuhlmannBase.one_lt_absVal_kuhlmannEta_sub_of_mem_kuhlmannK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): nu(eta - c) < 0 for every c in K_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.absVal_kuhlmannEta_sub_kuhlmannC_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 5): |eta - c_(n+1)|^(p^(n+1)) = |u^(-1)|.'
+    - name: Singularity.Monomialization.KuhlmannBase.directed_kuhlmannK
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): the fields K_n form a directed family.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannKBar
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): the closure in Omega of the union K of the fields K_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.mem_kuhlmannKBar_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): the elements of the closure of K are the limits of elements of the fields K_n.'
+    - name: Singularity.Monomialization.KuhlmannBase.isHenselianIn_kuhlmannKBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): the closure of K is closed in Omega, so henselian (Proposition 13.3.2 (H2)), when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannW_mem_kuhlmannKBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): w lies in the closure of K, as the limit of the partial sums of its series.'
+    - name: Singularity.Monomialization.KuhlmannBase.henselizationIn_kuhlmannBase_le_kuhlmannKBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): the henselization of E_0 lies in the closure of K, when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.one_lt_absVal_kuhlmannEta_sub_of_mem_kuhlmannKBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 3): nu(eta - z) < 0 for every z in the closure of K.'
+    - name: Singularity.Monomialization.KuhlmannBase.isImmediate_adjoin_of_subset_kuhlmannH
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 5): a simple extension inside H of a subfield of H with value group Z[1/p] is immediate.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannEta_mem_kuhlmannH
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 5): eta lies in H.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannBaseDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 5): fact 4: eta is not in E_0^h, E_0^h(eta)/E_0^h is purely inseparable, immediate and of degree p, nu(eta - c) < 0 for every c in E_0^h, and sup nu(eta - E_0^h) = 0, when Omega is algebraically closed.'
     - name: Singularity.Monomialization.LaurentExample.powerSeries_eq_sum
       kind: theorem
       status: proved
