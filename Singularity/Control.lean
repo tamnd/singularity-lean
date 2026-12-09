@@ -29,6 +29,7 @@ import Singularity.Control.LogBlowupChartCone
 import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.LogChartOpen
 import Singularity.Control.LogBlowupChartSnc
+import Singularity.Control.LogIdealSheaf
 import Singularity.Control.LogCompletionFlat
 import Singularity.Control.LogPBasis
 import Singularity.Control.LogPBasisStalk
