@@ -76516,6 +76516,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the centre of V on the scheme is the point centerPoint of the model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isCenter_iff_eq_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for a chart A, a point of the scheme is a centre of V in the sense of Definition 4.2.1, through the isomorphism of the function field with K, if and only if it is the centre of V on the model. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.existsUnique_isCenter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): each valuation V of ZR(K/k) has exactly one centre on the scheme in the sense of Definition 4.2.1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
