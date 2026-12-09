@@ -84553,3 +84553,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10 of the handbook for a normal Noetherian scheme locally of finite type over an F-finite Noetherian ring. No cited input: Theorem 6.2.4 is proved in this case.'
+    - name: Singularity.fibreCoverSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: the seminorm on k[x, y] of a branch point over the residue field L of a closed point q of G_m, restricted along k[x, y] -> L[x, y].'
+    - name: Singularity.fibreCoverPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: the corresponding points of the link of (A^2, (xy)), a path starting at w_a.'
+    - name: Singularity.segmentSeminorm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: the point w_a is unchanged by extension of the field of coefficients.'
+    - name: Singularity.fibreCoverPoint_mem_fibreBranch
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: for s > 0 the restricted branch point lies on the branch B_q.'
+    - name: Singularity.segmentPoint_mem_closure_fibreBranch
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: for every closed point q of G_m, of any degree, w_a lies in the closure of the branch B_q.'
+    - name: Singularity.fibreBranch_nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(6) of the handbook: for every closed point q of G_m, of any degree, the branch B_q is nonempty.'

@@ -53,8 +53,9 @@ inequality applied to the component of `f` of least weight, and `w = w_a`.
 
 The book also shows that each `B_q` is nonempty and has `w_a` in its closure, through the segment of
 monomial points in the parameters `(u, g_q)`. For `q` of degree one this is
-`Singularity.segmentPoint_mem_closure_fibreBranchSet`; for `q` of higher degree it needs a base
-change to the residue field of `q` and is not proved here.
+`Singularity.segmentPoint_mem_closure_fibreBranchSet`. For every closed point `q`, of any degree,
+it is `Singularity.segmentPoint_mem_closure_fibreBranch` in `CrossingFibreBranch`, through a base
+change to the residue field of `q`.
 -/
 
 open AlgebraicGeometry MvPolynomial

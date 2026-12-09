@@ -65,6 +65,7 @@ import Singularity.Control.CrossingSegment
 import Singularity.Control.CrossingFibre
 import Singularity.Control.CrossingTube
 import Singularity.Control.CrossingFibreCover
+import Singularity.Control.CrossingFibreBranch
 import Singularity.Control.CrossingSeparation
 import Singularity.Control.CrossingSnc
 import Singularity.Control.CrossingRetraction
