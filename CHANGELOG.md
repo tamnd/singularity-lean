@@ -4,6 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.98 - 2026-12-09
+
+This release removes the regular-locus hypothesis from Theorem 24.3.1 by proving Proposition 6.4.4(6), adds the blowup charts of Proposition 6.4.6(2) and the centre on the blowup scheme of Proposition 4.2.4(b), proves fact 2 of Example 16.1.2 and steps 1 to 3 of Example 16.1.5, and adds two steps of Corollary 25.1.2(a) and the gluing of ideal sheaves.
+
+### Added
+- Proposition 4.2.4(b): a valuation ring containing B has a unique centre on the blowup scheme of Spec B, in the chart where v(g_j) is minimal, with stalk the localization of B[J/g_j] (#2529)
+- Proposition 6.4.4(6): every regular point of X_Sigma lies in the chart of a regular cone, so the isomorphism over the regular locus in Theorem 24.3.1 needs no hypothesis (#2524)
+- Proposition 6.4.6(2): when every power of the monomial ideal I is integrally closed, the blowup charts of I are A[S_tau_j] (#2528)
+- Example 16.1.2, fact 2: the value group and residue field of Kuhlmann's base field, for Omega algebraically closed (#2531)
+- Example 16.1.5, steps 1 to 3: the series s, its distance to E_0^h and its degree p; this discharges the degree hypothesis of Example 16.6.5 for this s (#2526)
+- Example 16.6.5 and Example 16.1.4: fact 3 of Example 16.1.2 is no longer a hypothesis (#2527)
+- Corollary 25.1.2(a), third and fourth steps: over D(x), Proj B to Proj A is the blowup of Spec A_(x), and it is the blowup along D when D restricts to the ideal sheaf of I_(x) (#2525, #2532)
+- Gluing ideal sheaves along open immersions (#2530)
+
+### Removed
+- A Python bytecode file committed by mistake; __pycache__ is now ignored (#2523)
+
 ## 0.11.97 - 2026-12-09
 
 This release completes Example 9.3.9 and Example 16.1.4, adds the first steps of Example 2.5.1 (one blowup resolves z^2 + x^3 + y^3 in characteristic 2), glues the scheme of a Zariski-Samuel proper model for Proposition 4.2.5, and adds steps of Examples 9.3.4, 16.5.5 and 17.2.5.
