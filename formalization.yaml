@@ -6965,7 +6965,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.2 (node SG0V101206) on a Noetherian scheme with universally finite normalizations locally (for example of finite type over a field) whose local rings are integrally closed domains, such as the normalization of a variety: for d large the normalized blowup along J is the blowup along the integral closure of J^d. Proposition 6.2.9(3) on a finite cover by integral open sets, with the largest bound, glued by isBlowup_of_iSup_eq_top.'
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.2 (node SG0V101206) on a Noetherian scheme with universally finite normalizations locally (for example of finite type over a field) whose local rings are integrally closed domains, such as the normalization of a variety: for d large the normalized blowup along J is the blowup along the integral closure L of J^d, and the inverse image of L is the d-th power of the inverse image of J. This is Proposition 6.2.9(3) for X not necessarily integral: the integral case on a finite cover by integral open sets, with the largest bound, glued by isBlowup_of_iSup_eq_top, and Proposition 6.2.9(2) for the inverse image.'
     - name: Singularity.OneBlowup.exists_isStrongResolutionOfPair_of_isNormalizedBlowup
       kind: theorem
       status: proved
@@ -8398,7 +8398,23 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a quasi-excellent X: an integral Noetherian normal scheme covered by spectra of quasi-excellent rings. Rests on Theorem 6.2.4, cited by the book, as the hypothesis FiniteNormalizationOverQuasiExcellent.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a quasi-excellent X: a Noetherian scheme covered by spectra of quasi-excellent rings whose local rings are integrally closed domains, not necessarily integral. There is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d and the inverse image of L is the d-th power of the inverse image of J. Rests on Theorem 6.2.4, cited by the book, as the hypothesis FiniteNormalizationOverQuasiExcellent.'
+    - name: Singularity.IsBlowup.isIntegrallyClosed_stalk_of_integralClosurePow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 4 of the handbook, for any ideal sheaf. On an integral locally Noetherian scheme with integrally closed local rings, the blowup along L has integrally closed local rings if the integral closure of each power of L is contained in that power on a cover by affine opens.'
+    - name: Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook. On an integral locally Noetherian scheme with integrally closed local rings, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J.'
+    - name: Singularity.IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(2) of the handbook. On a locally Noetherian scheme X, for J with nowhere dense support and the normalized blowup rho along J, the inverse image under rho of the integral closure of J^d is the d-th power of the inverse image of J, for every d. Checked on stalks, where the inverse image of J is principal and the local rings are integrally closed domains.'
+    - name: Singularity.exists_integralClosurePow_succ_eq_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook, for X not necessarily integral. On a Noetherian scheme with universally finite normalizations locally whose local rings are integrally closed domains, with the support of J nowhere dense, one bound e at least 1 gives the bounded generation of the integral closures of the powers of J on a cover by affine opens, from the integral case on a finite cover by integral open sets.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
