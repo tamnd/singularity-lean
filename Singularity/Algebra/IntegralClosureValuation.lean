@@ -68,13 +68,13 @@ theorem isIntegralOverIdeal_iff_mem_integralClosurePow :
       exact h
 
 /-- **Theorem 6.2.6** of Volume 10 for `integralClosurePow I 1`. Let `R` be a Noetherian local domain with fraction field `K` and `I ≠ 0` an ideal. Then `f ∈ Ī` if and only if every discrete valuation of `K` dominating `R` has `v(f) ≤ v(g)` for some `g ∈ I`. This is `isIntegralOverIdeal_iff_forall_valuation` read through `isIntegralOverIdeal_iff_mem_integralClosurePow`. -/
-theorem mem_integralClosurePow_one_iff_forall_valuation (hD : DominatingDVR.{u}) {R K : Type u}
+theorem mem_integralClosurePow_one_iff_forall_valuation {R K : Type u}
     [CommRing R] [IsDomain R] [IsLocalRing R] [IsNoetherianRing R] [Field K] [Algebra R K]
     [IsFractionRing R K] {I : Ideal R} (hI : I ≠ ⊥) (f : R) :
     f ∈ integralClosurePow I 1 ↔ ∀ v : Valuation K ℤᵐ⁰, (∀ r, v (algebraMap R K r) ≤ 1) →
       (∀ r ∈ maximalIdeal R, v (algebraMap R K r) < 1) →
       ∃ g ∈ I, v (algebraMap R K f) ≤ v (algebraMap R K g) := by
   rw [← isIntegralOverIdeal_iff_mem_integralClosurePow]
-  exact isIntegralOverIdeal_iff_forall_valuation hD hI f
+  exact isIntegralOverIdeal_iff_forall_valuation hI f
 
 end Singularity.Algebra

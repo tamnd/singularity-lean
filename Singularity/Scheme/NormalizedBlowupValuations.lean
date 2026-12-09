@@ -266,9 +266,8 @@ element of `J_x`, and the other way around. Then `I` and `J` have the same integ
 element of `𝒪_{X,x}` is integral over `I_x` exactly when it is integral over `J_x`.
 
 This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
-discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
-theorem isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR (hD : DominatingDVR.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
+discrete valuation ring of Appendix A.1.16 (`exists_dominating_isDiscreteValuationRing`). -/
+theorem isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
     (hI0 : ∀ x, stalkIdeal I x ≠ ⊥) (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥)
     (hv : ∀ (x : X) (v : Valuation X.functionField ℤᵐ⁰),
       (∀ r, v (algebraMap (X.presheaf.stalk x) X.functionField r) ≤ 1) →
@@ -280,8 +279,8 @@ theorem isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR (hD : DominatingDVR.
         v (algebraMap _ X.functionField g) ≤ v (algebraMap _ X.functionField f)))
     (x : X) (f : X.presheaf.stalk x) :
     IsIntegralOverIdeal (stalkIdeal I x) f ↔ IsIntegralOverIdeal (stalkIdeal J x) f := by
-  rw [isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hI0 x),
-    isIntegralOverIdeal_iff_forall_valuation hD (K := X.functionField) (hJ0 x)]
+  rw [isIntegralOverIdeal_iff_forall_valuation (K := X.functionField) (hI0 x),
+    isIntegralOverIdeal_iff_forall_valuation (K := X.functionField) (hJ0 x)]
   constructor
   · intro H v h1 hm
     obtain ⟨g, hg, hfg⟩ := H v h1 hm
@@ -348,9 +347,8 @@ way around. Then `I^a` and `J^b` have the same integral closure. Since `v(I^a) =
 (`exists_mem_pow_valuation_le`).
 
 This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
-discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
-theorem isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR (hD : DominatingDVR.{u})
-    [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
+discrete valuation ring of Appendix A.1.16 (`exists_dominating_isDiscreteValuationRing`). -/
+theorem isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR [IsIntegral X] [IsLocallyNoetherian X] {I J : X.IdealSheafData}
     (hI0 : ∀ x, stalkIdeal I x ≠ ⊥) (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥) {a b : ℕ} (ha : a ≠ 0)
     (hb : b ≠ 0)
     (hv : ∀ (x : X) (v : Valuation X.functionField ℤᵐ⁰),
@@ -363,7 +361,7 @@ theorem isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR (hD : Dominating
         v (algebraMap _ X.functionField g) ^ b ≤ v (algebraMap _ X.functionField f) ^ a))
     (x : X) (f : X.presheaf.stalk x) :
     IsIntegralOverIdeal (stalkIdeal (I ^ a) x) f ↔ IsIntegralOverIdeal (stalkIdeal (J ^ b) x) f := by
-  refine isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD (fun y => ?_) (fun y => ?_)
+  refine isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR (fun y => ?_) (fun y => ?_)
     (fun y v h1 hm => ?_) x f
   · rw [stalkIdeal_pow, ← Ideal.zero_eq_bot]
     exact pow_ne_zero a (by rw [Ideal.zero_eq_bot]; exact hI0 y)
@@ -381,8 +379,8 @@ nonzero stalks. Suppose that `v(I_x) = v(J_x)` for every point `x` and every dis
 along `J` are isomorphic over `X`.
 
 This uses Theorem 6.2.6 (`isIntegralOverIdeal_iff_forall_valuation`), which takes the dominating
-discrete valuation ring of Appendix A.1.16 (`DominatingDVR`) as a named input. -/
-theorem IsNormalizedBlowup.exists_iso_of_dominatingDVR (hD : DominatingDVR.{u}) [IsIntegral X]
+discrete valuation ring of Appendix A.1.16 (`exists_dominating_isDiscreteValuationRing`). -/
+theorem IsNormalizedBlowup.exists_iso_of_dominatingDVR [IsIntegral X]
     [IsLocallyNoetherian X] {I J : X.IdealSheafData} (hI : IsNowhereDense (I.support : Set X))
     (hJ : IsNowhereDense (J.support : Set X)) (hI0 : ∀ x, stalkIdeal I x ≠ ⊥)
     (hJ0 : ∀ x, stalkIdeal J x ≠ ⊥)
@@ -397,9 +395,9 @@ theorem IsNormalizedBlowup.exists_iso_of_dominatingDVR (hD : DominatingDVR.{u}) 
     {p : Y ⟶ X} {q : Y' ⟶ X} (hp : IsNormalizedBlowup p I) (hq : IsNormalizedBlowup q J) :
     ∃ e : Y ≅ Y', e.hom ≫ q = p :=
   hp.exists_iso_of_isIntegralOverIdeal hI hJ
-    (fun x f hf => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x f).1
+    (fun x f hf => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hI0 hJ0 hv x f).1
       (isIntegralOverIdeal_of_mem hf))
-    (fun x g hg => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hD hI0 hJ0 hv x g).2
+    (fun x g hg => (isIntegralOverIdeal_stalkIdeal_iff_of_dominatingDVR hI0 hJ0 hv x g).2
       (isIntegralOverIdeal_of_mem hg)) hq
 
 /-- **Corollary 6.2.7** of Volume 10 over an integral Noetherian scheme locally of finite type over

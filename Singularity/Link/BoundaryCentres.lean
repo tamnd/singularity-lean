@@ -12,7 +12,8 @@ import Singularity.Link.Orbits
 This file proves Proposition 7.3.6(4) of Volume 10: if `(X, π)` is a pair, every point of `V(π)` is
 the centre of a point of the normalized link `L(X, π)`, so the reduction map sends `L(X, π)` onto
 `V(π)`. The book applies Theorem 6.2.6, the existence of a discrete valuation ring that dominates
-a Noetherian local domain. Here this is the cited result A.1.16 (`Singularity.DominatingDVR`).
+a Noetherian local domain. Here this is result A.1.16, proved as
+`Singularity.exists_dominating_isDiscreteValuationRing`.
 
 The proof follows the book, with one change. Let `x ∈ V(π)`. The book takes the prime `q` of
 `𝒪_{X,x}` of the generic point of an irreducible component through `x`. Any prime `q` with
@@ -22,7 +23,7 @@ lie in the nilradical. The stalk `π_x` is not zero, since otherwise `π` vanish
 while `V(π)` has empty interior. The ring `R = 𝒪_{X,x} / q` is a Noetherian local domain and not a
 field, because `π_x ⊆ 𝔪_x` and `π_x ⊄ q`. For `f ∈ π_x \ q`, a dominating discrete valuation ring
 of `R` gives a seminorm on `R` with value `e⁻¹` at `f`
-(`Singularity.DominatingDVR.exists_seminorm`). Through `𝒪_{X,x} → R` it is a point `w` of
+(`Singularity.exists_dominating_seminorm`). Through `𝒪_{X,x} → R` it is a point `w` of
 `X^beth` with centre `x` and `e⁻¹ ≤ |π|_w < 1`. Its point `r(w)` on the link (Proposition
 7.3.6(3)) has the same centre.
 
@@ -86,9 +87,9 @@ theorem stalkIdeal_ne_bot_of_interior_eq_empty [IsLocallyNoetherian X] {J : X.Id
 
 namespace BethPoint
 
-/-- Proposition 7.3.6(4), the main step, from the cited result A.1.16. If `x ∈ V(π)` and `q` is a
+/-- Proposition 7.3.6(4), the main step, from A.1.16. If `x ∈ V(π)` and `q` is a
 prime of `𝒪_{X,x}` with `π_x ⊄ q`, then `x` is the centre of a point of the normalized link. -/
-theorem exists_linkPoint_centre_of_not_le (hD : DominatingDVR.{u}) [IsLocallyNoetherian X]
+theorem exists_linkPoint_centre_of_not_le [IsLocallyNoetherian X]
     {π : X.IdealSheafData} {x : X} (hx : x ∈ π.support) (q : Ideal (X.presheaf.stalk x))
     [hqp : q.IsPrime] (hq : ¬stalkIdeal π x ≤ q) : ∃ w : LinkPoint X π, w.centre = x := by
   obtain ⟨f, hfπ, hfq⟩ := Set.not_subset.1 hq
@@ -109,7 +110,7 @@ theorem exists_linkPoint_centre_of_not_le (hD : DominatingDVR.{u}) [IsLocallyNoe
     rw [sub_sub_cancel] at h2
     exact (maximalIdeal.isMaximal _).ne_top ((Ideal.eq_top_iff_one _).2 h2)
   have ht : Ideal.Quotient.mk q f ≠ 0 := fun h => hfq (Ideal.Quotient.eq_zero_iff_mem.1 h)
-  obtain ⟨v, hv1, hvm, hvt⟩ := hD.exists_seminorm (R := X.presheaf.stalk x ⧸ q) ht
+  obtain ⟨v, hv1, hvm, hvt⟩ := exists_dominating_seminorm (R := X.presheaf.stalk x ⧸ q) ht
     (hmap f (hm hfπ))
   let w : BethPoint X :=
     { centre := x
@@ -133,7 +134,7 @@ theorem exists_linkPoint_centre_of_not_le (hD : DominatingDVR.{u}) [IsLocallyNoe
 
 /-- Proposition 7.3.6(4) for a reduced local ring: if `x ∈ V(π)`, the local ring at `x` is reduced
 and `π_x ≠ 0`, then `x` is the centre of a point of the normalized link. -/
-theorem exists_linkPoint_centre_of_isReduced (hD : DominatingDVR.{u}) [IsLocallyNoetherian X]
+theorem exists_linkPoint_centre_of_isReduced [IsLocallyNoetherian X]
     {π : X.IdealSheafData} {x : X} [IsReduced (X.presheaf.stalk x)] (hx : x ∈ π.support)
     (h0 : stalkIdeal π x ≠ ⊥) : ∃ w : LinkPoint X π, w.centre = x := by
   by_contra hne
@@ -143,14 +144,14 @@ theorem exists_linkPoint_centre_of_isReduced (hD : DominatingDVR.{u}) [IsLocally
     intro q hq
     have : q.IsPrime := hq
     by_contra hfq
-    exact hne (exists_linkPoint_centre_of_not_le hD hx q fun hle => hfq (hle hf))
+    exact hne (exists_linkPoint_centre_of_not_le hx q fun hle => hfq (hle hf))
   exact (mem_nilradical.1 hnil).eq_zero
 
 end BethPoint
 
-/-- **Proposition 7.3.6(4)** of Volume 10, from the cited result A.1.16: if `(X, π)` is a pair, the
+/-- **Proposition 7.3.6(4)** of Volume 10, from A.1.16: if `(X, π)` is a pair, the
 centres of the points of the normalized link `L(X, π)` are exactly the points of `V(π)`. -/
-theorem IsPair.range_centre (hD : DominatingDVR.{u}) {k : Type u} [Field k]
+theorem IsPair.range_centre {k : Type u} [Field k]
     {f : X ⟶ Spec (CommRingCat.of k)} {π : X.IdealSheafData} (hp : IsPair f π) :
     Set.range (fun w : LinkPoint X π => w.centre) = (π.support : Set X) := by
   have := hp.locallyOfFiniteType
@@ -161,7 +162,7 @@ theorem IsPair.range_centre (hD : DominatingDVR.{u}) {k : Type u} [Field k]
   · rintro ⟨w, rfl⟩
     exact (BethPoint.idealNorm_lt_one_iff w.toBethPoint).1 w.idealNorm_boundary_lt_one
   · intro hx
-    exact BethPoint.exists_linkPoint_centre_of_isReduced hD hx
+    exact BethPoint.exists_linkPoint_centre_of_isReduced hx
       (stalkIdeal_ne_bot_of_interior_eq_empty hp.interior_support x)
 
 end Singularity

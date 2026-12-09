@@ -26,7 +26,7 @@ The proof follows the book.
 
 The book reaches Lemma 8.2.4(3) through Lemma 12.2.2, which makes `Y_I` an honest blowup. The form of Lemma 8.2.4(3) in `Singularity.Reduction.LinkCentre` only needs that the inverse image of `π` on `Y_I` is invertible, which Proposition 6.2.5 gives directly.
 
-The named input is global property (R). The dominating discrete valuation rings of Appendix A.1.16 are proved (`dominatingDVR_holds`). The universal property of normalized blowups (Proposition 6.2.5) is proved (`IsNormalizedBlowup.universalProperty`).
+The named input is global property (R). The dominating discrete valuation rings of Appendix A.1.16 are proved (`exists_dominating_isDiscreteValuationRing`). The universal property of normalized blowups (Proposition 6.2.5) is proved (`IsNormalizedBlowup.universalProperty`).
 
 ## Main results
 
