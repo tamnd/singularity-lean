@@ -7863,6 +7863,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the isomorphism over the regular locus: assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered), the toric morphism from the regular subdivision Sigma'' to X_Sigma is an isomorphism over the regular locus of X_Sigma. The projectivity of the morphism and the snc boundary are not formalized here.'
+    - name: Singularity.Fan.exists_starSequence
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.5.3(3) of the handbook for fans in the sense of Singularity.Fan, used in Theorem 24.3.1 (map node SG0000001T): every fan has a star sequence ending in a regular fan that subdivides it and is projective over it, with the properties of the sequence used in Corollary 6.5.4(3).'
+    - name: Singularity.toric_resolution_isLocallyProjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the projectivity of the toric morphism: assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered) and Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism from the last fan of a star sequence to X_Sigma is the blowup along an ideal sheaf whose support misses the regular locus, and it is projective.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
