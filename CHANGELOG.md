@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.65 - 2026-12-09
+
+This release completes Proposition 3.6.4(a) without a hypothesis on the extended valuation, adds Theorems 5.1.5(b) and 5.1.6(b) and part 1 of Proposition 6.4.6, and adds the rank two valuation of k(x, y) for Examples 13.4.7, 13.5.5 and 13.5.6.
+
+### Added
+- Theorem 5.1.5(b): for any subgroup Γ of ℝ, κ((t^Γ)) is complete (`Charts.exists_limit_absValSubgroup`, `Charts/HahnSubgroup.lean`) (#2264).
+- Theorem 5.1.6(b): if κ is perfect and Γ is p-divisible, κ((t^Γ)) is perfect, with the Frobenius formula (`HahnField.perfectField`, `HahnField.pow_expChar_eq_embDomain`, `Charts/HahnPerfect.lean`) (#2265).
+- The rank two valuation v of k(x, y) with values in ℤ × ℤ lex: its ring has dimension 2, its first component is ord_x, its centre is the origin, and the values used in Examples 13.4.7, 13.5.5 and 13.5.6 (`RankTwo.v`, `RankTwo.ringKrullDim_valuationSubring`, `Valuation/RankTwoLex.lean`). That the ring of ord_x is k[x, y]_(x) is not in Lean (#2266).
+- Proposition 6.4.6, part 1 over a domain A: the Newton polyhedron P is the set cut out by the support function, and the integral closure of a monomial ideal is spanned by the monomials in P (`Toric.mem_newtonPolyhedron_iff`, `Toric.mem_integralClosure_monomialIdeal_iff`, `Scheme/ToricMonomialIdeal.lean`). `Toric.isDomain_toricRing` now holds over any domain. Parts 2 and 3 are not in Lean (#2268).
+
+### Changed
+- Proposition 3.6.4(a): the irreducibility, minimal polynomial and degree results use only v. A ℚ-valued extension w of v to K(θ) exists, with w θ = exp(m/p), e = p and f = 1 (`exists_valuation_rat_extension`, `exists_valuation_adjoin_artinSchreier`, `Algebra/ArtinSchreierDiscrete.lean`) (#2267).
+
 ## 0.11.64 - 2026-12-09
 
 This release adds Theorem 5.1.4 and Example 18.5.1, the first two pieces of Proposition 6.2.5(3) over a normal scheme, and removes Proposition 14.1.1(b) as a named input of Theorem 17.5.1.
