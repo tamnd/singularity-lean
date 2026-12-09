@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.103 - 2026-12-09
+
+This release proves Theorem 7.5.3, the snc link theorem, in full. It also proves Corollary 6.5.4(3) for every star sequence, closes the morphism part of Proposition 4.2.5 and brings its scheme models into the main line, proves Proposition 6.4.4(6) at a point and Lemma 11.1.2(1), and adds two more steps of Kaplansky's theorem A.4.15.
+
+### Added
+- Theorem 7.5.3 proved: the retraction onto the skeleton is continuous, and the theorem follows from the cells, the skeleton and the retraction results (#2578)
+- Corollary 6.5.4(3) for every sequence of star subdivisions: the result subdivides, is projective, keeps the regular cones and is an isomorphism over the regular locus, with no hypothesis; only the blowup description uses Corollary 6.5.4(2) (#2582)
+- Proposition 6.4.4(6) at a point: X_Sigma is regular at x if and only if the cone of the orbit of x is regular (#2584)
+- Proposition 4.2.5: a k-morphism of the schemes that is the identity on K comes from the relation of the proper models and equals the induced map, so the relation is the book's (#2583)
+- Proposition 6.2.9(3) for quasi-excellent schemes, with Theorem 6.2.4 as a named cited statement (#2585)
+- Lemma 11.1.2(1) and the directness of the sum in part 2, from a torus coaction (#2579)
+- Example 7.5.6(1): r(w) = w_(a(w)) as an instance of the general retraction (#2581)
+- Appendix A.4.15, Kaplansky's theorem: Lemma 5, a root that is a limit in a maximal field (#2577), and Step 1, hypothesis A passes to an immediate extension (#2586)
+
+### Changed
+- Example 16.1.2: the dependent regime of Figure 16.1.1 no longer takes the fact 2 and immediacy hypotheses (#2576)
+- The Target T8 statements and the scheme of a proper model no longer import the archive (#2580), and they join the main line with 27 Valuation modules (#2587)
+
 ## 0.11.102 - 2026-12-09
 
 This release proves Corollary 6.5.4(1) in full with no hypotheses, makes the snc boundary of Theorem 24.3.1 unconditional, proves that toric morphisms of star subdivision sequences are projective blowups, completes Theorem 6.4.5(2), adds the converse of Proposition 4.2.5, and closes the last gap of Example 2.5.1.
