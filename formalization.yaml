@@ -78688,7 +78688,7 @@ status:
     - name: Singularity.NagataCompactification
       kind: statement
       status: known
-      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, [Con07, Theorem 4.1], cited: every separated scheme of finite type over a field k is an open subscheme of a scheme proper over k. The book states it over a quasi-compact quasi-separated base; Corollary 25.1.1 uses only the case of a field. This is a definition of a proposition. The package does not prove it.'
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, [Con07, Theorem 4.1], cited: every separated scheme of finite type over a field k is an open subscheme of a scheme proper over k. The book states it over a quasi-compact quasi-separated base; Corollaries 25.1.1 and 25.1.2 use only the case of a regular scheme over a field, which exists_compactification_of_isRegularScheme proves. This is a definition of a proposition. The package does not prove it in general, for a scheme that is not reduced or not a disjoint union of integral schemes.'
     - name: Singularity.isReduced_image
       kind: theorem
       status: proved
@@ -78701,18 +78701,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. A reduced Noetherian scheme locally of finite type over a field has dimension at most that of each dense open subset. Used by Step 1 of the proofs of Corollaries 8.1.7 and 25.1.1 of Volume 10.'
+    - name: Singularity.isIso_sigmaDesc_irreducibleComponentι
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. A reduced Noetherian scheme whose local rings are domains is the disjoint union of its irreducible components, with the reduced structure. Used by Nagata''s compactification theorem for a regular scheme (Volume 10, Appendix A.2.7). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_compactification_of_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.2.7, Nagata''s compactification theorem [Con07, Theorem 4.1] for a regular scheme, the case that Corollaries 25.1.1 and 25.1.2 use: a regular scheme U, separated, quasi-compact and locally of finite type over k, has an open immersion over k into a scheme proper over k. U is the finite disjoint union of its integral components, and the disjoint union of their compactifications (NagataScheme.exists_compactification_of_isIntegral) is proper over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ResolutionConclusionsOver.regularCompactification
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501) from the conclusions of Theorem 22.1.1 over k and Nagata''s compactification theorem (NagataCompactification).'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501) from the conclusions of Theorem 22.1.1 over k. Nagata''s compactification theorem for a regular scheme is proved (exists_compactification_of_isRegularScheme), so it is not a hypothesis.'
     - name: Singularity.regularCompactification_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) and the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are named hypotheses.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) is proved for regular schemes (exists_compactification_of_isRegularScheme) and is not a hypothesis. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.smoothCompactification_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypotheses as Corollary 25.1.1.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypothesis as Corollary 25.1.1, the inputs of Theorem 12.3.1.'
     - name: Singularity.NagataScheme.chartMap
       kind: definition
       status: proved
@@ -78764,11 +78772,11 @@ status:
     - name: Singularity.ResolutionConclusionsOver.regularProperModel
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over any field k and Nagata''s theorem: a function field K/k with trdeg <= n has an integral regular model W proper over k, smooth over k if k is perfect.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over any field k, with Nagata''s theorem for a regular scheme (exists_compactification_of_isRegularScheme): a function field K/k with trdeg <= n has an integral regular model W proper over k, smooth over k if k is perfect.'
     - name: Singularity.smoothProperModel_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem (Appendix A.2.7) replaces the projective closure. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+      note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem for a regular scheme (Appendix A.2.7, exists_compactification_of_isRegularScheme) replaces the projective closure. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
     - name: Singularity.ResolutionConclusionsOver.regularProjectiveModel
       kind: theorem
       status: proved
