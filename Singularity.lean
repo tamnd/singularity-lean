@@ -448,6 +448,7 @@ import Singularity.Algebra.NagataMonogenic
 import Singularity.Algebra.NagataPermanence
 import Singularity.Algebra.AnalyticallyUnramified
 import Singularity.Algebra.AnalyticallyUnramifiedCriterion
+import Singularity.Algebra.NagataBirationalLocal
 import Singularity.Algebra.CompleteNoetherCohen
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
