@@ -85617,3 +85617,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.1.19, Tate''s lemma (Stacks, Tag 0322), a step towards Theorem 6.2.4 (node SG0V10060C) and an input to the theorem that complete local domains are Japanese: Tate''s lemma in characteristic p: a Noetherian normal domain R of characteristic p, complete for the x-adic topology for some nonzero x with R/xR a Japanese domain, is Japanese. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_fg_forall_smul_mem_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: if the integral closure of a localization of D in L is a finite module, a finitely generated D-submodule of the integral closure of D contains a multiple s c of every element c, with s in the submonoid.'
+    - name: Singularity.Algebra.exists_ne_zero_forall_isInteger_pow_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a domain B with open regular locus and field of fractions L, there is a nonzero g in B such that every element of L integral over B has a multiple by a power of g in B.'
+    - name: Singularity.Algebra.module_finite_of_range_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: if the image of a field K in a field L lies in the image of a second field F and L is finite over K, then L is finite over F.'
+    - name: Singularity.Algebra.isJapanese_of_isJ2
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Theorem 78]): a Noetherian J-2 domain whose localizations at maximal ideals are Japanese is Japanese.'
+    - name: Singularity.Algebra.isJapanese_of_isGRing_of_isJ2
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian domain that is a G-ring and J-2, and whose completions at maximal ideals are Nagata rings, is Japanese.'
+    - name: Singularity.Algebra.IsQuasiExcellent.isNagataRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a quasi-excellent ring whose quotient domains have Nagata completions at their maximal ideals is a Nagata ring.'
