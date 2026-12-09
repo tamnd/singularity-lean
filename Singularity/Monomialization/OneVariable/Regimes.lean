@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Independent
 import Singularity.Monomialization.OneVariable.InsideDefectState
+import Singularity.Monomialization.OneVariable.KrasnerValues
 
 /-!
 # The three regimes of an Artin-Schreier packet
@@ -19,14 +20,15 @@ Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schrei
 * `ramifiedRegime_artinSchreierExample`: the first row of Figure 16.1.1.
 * `independentRegime`: the second row of Figure 16.1.1.
 * `dependentRegime_defectExample`: the third row of Figure 16.1.1.
+* `not_isArtinSchreierDefect_artinSchreierRoot`: the remark that the ramified regime has no defect.
 
 ## Choices
 
-Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, uses facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
+Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, uses facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
 
 ## What is not proved
 
-In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. In the remarks after the figure, that the ramified extensions have no defect (the extensions of degree `p` of `l^h` in Example 16.5.5, step 2) and that `l(U) / l` is immediate in the dependent row (Example 16.6.5, step 4). Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
+In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. In the remarks after the figure, that `l(U) / l` is immediate in the dependent row (Example 16.6.5, step 4). Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
 -/
 
 open NNReal HahnSeries Polynomial
@@ -77,6 +79,74 @@ theorem ramifiedRegime_artinSchreierExample (hx : x = single 1 1)
     (max_le (absVal_lt_one_of_order_pos hf).le ?_))
   rw [← map_natCast HahnSeries.C n]
   exact absVal_C_le_one _
+
+omit [CharP κ p] in
+/-- `|τ| ∉ |l^×|` for `x = t` and `l = k(x)`: the order `-1/p` of `τ` is not an integer, while every nonzero element of `k(x)` has integer order. -/
+theorem absVal_artinSchreierRoot_not_mem_valueSet (hx : x = single 1 1) :
+    absVal (artinSchreierRoot κ p) ∉
+      valueSet (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) := by
+  rintro ⟨c, hc, hc0, hcτ⟩
+  rw [hx] at hc
+  obtain ⟨n, hn⟩ := exists_order_eq_intCast_of_mem_adjoinOne hc hc0
+  have h := order_eq_of_absVal_eq hc0 artinSchreierRoot_ne_zero hcτ
+  rw [hn, order_artinSchreierRoot] at h
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
+  have hi0 : (0 : ℝ) < (p : ℝ)⁻¹ := inv_pos.2 (by linarith)
+  have hi1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hp1
+  have h0 : (n : ℝ) < 0 := by
+    rw [h]
+    linarith
+  have h1 : (-1 : ℝ) < n := by
+    rw [h]
+    linarith
+  have h0' : n < 0 := by exact_mod_cast h0
+  have h1' : -1 < n := by exact_mod_cast h1
+  omega
+
+omit [CharP κ p] in
+/-- `dist(τ, l^h) = |τ|` for `x = t` and `l = k(x)`: by Lemma 16.5.1 the value `|τ - 0| ∉ |l^×|` is the distance from `l`, and `l^h` has the same distance. -/
+theorem distance_henselizationIn_artinSchreierRoot [IsAlgClosed (HahnSeries ℝ κ)]
+    (hx : x = single 1 1) :
+    distance (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+      (artinSchreierRoot κ p) = absVal (artinSchreierRoot κ p) := by
+  rw [distance_henselizationIn]
+  have h := absVal_sub_eq_distance_of_not_mem_valueSet
+    (F := adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) (U := artinSchreierRoot κ p)
+    (zero_mem _) (by rw [sub_zero]; exact absVal_artinSchreierRoot_not_mem_valueSet hx)
+  rw [sub_zero] at h
+  exact h.symm
+
+/-- **Example 16.1.4 of Volume 10, the ramified regime has no defect** (the remark after Figure 16.1.1). For `x = t` and `l = k(x)`, the root `τ` of `Y^p - Y - x^{-1}` gives an Artin-Schreier extension `l^h(τ) / l^h`, `τ ∉ l^h` and `τ^p - τ ∈ l^h`, which is not immediate: since `ν(τ) = -1/p` is not in the value group, the value `|τ| = dist(τ, l^h)` is not improved by any element of `l^h`, while an immediate extension improves every value `|τ - c|` (Theorem 4.6.4(a)). So `l^h(τ) / l^h` is not an Artin-Schreier defect extension. The extensions of degree `p` of `l^h` in Example 16.5.5, step 2, are generated by the roots `x(τ + n)` of `ψ`, so they are all `l^h(τ)`. -/
+theorem not_isArtinSchreierDefect_artinSchreierRoot [IsAlgClosed (HahnSeries ℝ κ)]
+    (hx : x = single 1 1) :
+    artinSchreierRoot κ p ∉
+        henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) ∧
+      artinSchreierRoot κ p ^ p - artinSchreierRoot κ p ∈
+        henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) ∧
+      ¬ IsImmediate (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+        (absVal.valuationSubring.comap (IntermediateField.adjoin
+          (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+          {artinSchreierRoot κ p}).val.toRingHom) ∧
+      ¬ IsArtinSchreierDefect p
+        (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+        (artinSchreierRoot κ p) := by
+  have hd := distance_henselizationIn_artinSchreierRoot (k := k) (p := p) hx
+  have hnm : artinSchreierRoot κ p ∉
+      henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x) := fun hm => by
+    have h := distance_le (U := artinSchreierRoot κ p) hm
+    rw [hd, sub_self, map_zero] at h
+    exact lt_irrefl _ (one_lt_absVal_artinSchreierRoot.trans_le (h.trans zero_le_one))
+  have hni : ¬ IsImmediate
+      (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+      (absVal.valuationSubring.comap (IntermediateField.adjoin
+        (henselizationIn (adjoinOne (⊥ : IntermediateField k (HahnSeries ℝ κ)) x))
+        {artinSchreierRoot κ p}).val.toRingHom) := fun hI => by
+    obtain ⟨c', hc', hlt⟩ := exists_absVal_sub_lt_of_isImmediate hI hnm (zero_mem _)
+    rw [sub_zero, ← hd] at hlt
+    exact (distance_le hc').not_gt hlt
+  refine ⟨hnm, ?_, hni, fun hD => hni hD.isImmediate⟩
+  rw [pow_sub_artinSchreierRoot_eq_inv hx]
+  exact le_henselizationIn _ (inv_mem mem_adjoinOne_self)
 
 end Ramified
 
