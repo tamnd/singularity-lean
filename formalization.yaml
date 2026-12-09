@@ -69066,6 +69066,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, the chain rule D(P(x)) = sum_j dP/dX_j(x) D x_j for a derivation D, used to show that the Newton zero is separable.'
+    - name: Singularity.Monomialization.det_smul_eq_zero_of_forall_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, Cramer''s rule for vectors in a module: if sum_k A_ik w_k = 0 for all i, then det A w_j = 0.'
+    - name: Singularity.Monomialization.derivation_eq_zero_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, a derivation of F(theta_1, ..., theta_m) over F that kills every theta_j is 0.'
     - name: Singularity.Monomialization.isSeparable_of_det_ne_zero
       kind: theorem
       status: proved
