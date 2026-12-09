@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.82 - 2026-12-09
+
+This release proves Proposition 6.2.11(2) for reduced Noetherian rings, Proposition 19.3.3(a) and the radius bounds of (c), the binomial series of Example 13.4.7 and the ring statements of Example 13.5.6, and the combinatorial part of Theorem 24.3.1. It states the theorems of Gabber and Temkin and Theorem 6.3.5 as cited results, and puts Lemma 9.1.6 in the form of the book.
+
+### Added
+- Proposition 6.2.11(2) for a reduced Noetherian ring R with finite normalization: R_𝔭 is an integrally closed domain if and only if 𝔭 does not contain the conductor, so V(c) is the non-normal locus (`isDomain_and_isIntegrallyClosed_localization_iff`) (#2369).
+- Proposition 19.3.3(a) and the radius bounds of (c): `IsNearOrthogonalPBasis`, the Taylor bound |φ(g)_I w^I| ≤ c^(2|I| - 1) |g| (`valuation_coeff_mul_prod_pow_le`, `IsNearOrthogonalPBasis.taylor_bound`) and |b| / (c² |λ|) ≤ r ≤ |b| / |λ| for the translation along b = τ_i (`IsNearOrthogonalPBasis.le_radius`, `HasseSchmidtMap.radius_le_of_translation`, `Flows/NearOrthogonal.lean`). Part (b) and the flow claim of (c) are not in Lean (#2371).
+- Example 13.4.7, step (2): the Hensel root θ is the binomial series z - x/(2z) - x²/(8z³) - ..., built from the Catalan series (`binomialTheta`, `Valuation/RankTwoLexHenselSeries.lean`) (#2364).
+- Example 13.5.6: k[x, y, z] / (x y - z²) ≅ k[z²/y, y, z] (`RankTwo.ker_coneMap`, `RankTwo.coneEquiv`) and the centre (x, z) of ord_x (`Valuation/RankTwoLexCone.lean`) (#2365).
+- Theorem 24.3.1, the combinatorial part: every fan F has a regular fan F' that subdivides F, is projective over F and contains every regular cone of F (`toric_resolution`, `Frames/Toric/RegularFan.lean`). The statement on the toric varieties is not formalized (#2359).
+- Definition 24.5.1 and Theorems 24.5.3 and 24.5.4: the degree of an alteration (`IsAlteration.functionFieldMap`, `IsAlteration.degree`), and the theorems of Gabber (`exists_regular_alteration_coprime`) and Temkin as cited propositions (`Alteration/Degree.lean`) (#2358).
+- Theorem 6.3.5 as the cited results `KatoLogRegularNormal` ([Kat94, Theorem 4.1]) and `KatoLogRegularLocusOpen` (`Scheme/LogRegularNormal.lean`). Neither is proved in Lean (#2372).
+- Every face of a rational polyhedral cone is cut out by a lattice point, so U_τ is a basic open of U_σ for any fan (`Toric.IsFace.isLatticeFace`) (#2370).
+
+### Changed
+- Lemma 9.1.6 states the substitution σ of part (1) (`exists_substAlgHom_comp_eq_of_isLogTaylorMap`) and the integer combinations of part (2) (`exists_coeff_taylor_coeff_eq`); `taylorCoeffIdeal_taylorCoeffIdeal` is now derived from them (#2367).
+- CHANGELOG: #2362 added to 0.11.81 (#2366).
+
 ## 0.11.81 - 2026-12-09
 
 This release proves Proposition 12.2.6 in the form of the book and Theorem 3.2.3(c) for every p-basis, states Corollary 8.5.2 with the statements for the field k alone, and proves the bound r(α) ≤ c of Worked example 20.4.6, Step 1.
