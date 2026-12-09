@@ -6,6 +6,8 @@
 The script reads each Lean file under `Singularity` and `Archive/Singularity` without Lean. It removes comments and strings, follows `namespace`, `section`, `mutual` and `end`, and collects the full names of the declarations made with `theorem`, `lemma`, `def`, `abbrev`, `instance` (when named), `structure`, `class`, `inductive`, `opaque`, `axiom` and `alias`. A name `X.foo` inside `namespace N` is `N.X.foo`, and `_root_.foo` is `foo`. Private declarations are skipped, since their names are local to their file. Auxiliary names (constructors, projections, equation lemmas) are not collected.
 
 The script prints each name declared in more than one file, with the files, and exits with code 1 when it finds one.
+
+With `--statements` the script instead reports the theorems and lemmas whose statements (the text between the name and `:=`, with the spaces normalized) are the same under different names. Such a pair is often a helper lemma proved twice, and one copy can usually go. The report is a list of candidates to read, not a check: it skips statements with `let`, `have` or unbalanced brackets, misses statements that differ only in variable names, and always exits with code 0.
 """
 
 import pathlib
@@ -112,7 +114,56 @@ def declarations(path: pathlib.Path) -> list[tuple[str, int]]:
     return names
 
 
+BRACKETS = {"(": ")", "[": "]", "{": "}", "⦃": "⦄", "⟨": "⟩"}
+STATEMENT_END = re.compile(r":=|\bwhere\b|^\s*\|", re.M)
+
+
+def balanced(text: str) -> bool:
+    """Whether the brackets of `text` match."""
+    stack = []
+    for c in text:
+        if c in BRACKETS:
+            stack.append(BRACKETS[c])
+        elif c in BRACKETS.values() and (not stack or stack.pop() != c):
+            return False
+    return not stack
+
+
+def statements() -> int:
+    """Print the theorems and lemmas with the same statement text under different names."""
+    where: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for tree in TREES:
+        for path in sorted(tree.rglob("*.lean")):
+            rel = path.relative_to(ROOT).as_posix()
+            lines = strip(path.read_text(encoding="utf-8")).split("\n")
+            for full, lineno in declarations(path):
+                if not re.search(r"\b(?:theorem|lemma)\b", lines[lineno - 1]):
+                    continue
+                text = "\n".join(lines[lineno - 1 : lineno + 40])
+                text = re.sub(r"^.*?\b(?:theorem|lemma)\s+\S+", "", text, count=1, flags=re.S)
+                end = STATEMENT_END.search(text)
+                if not end:
+                    continue
+                statement = " ".join(text[: end.start()].split())
+                if ":" not in statement or not balanced(statement):
+                    continue
+                if re.search(r"\b(?:letI|haveI|let|have|show)\b", statement):
+                    continue
+                where[statement].append((full, f"{rel}:{lineno}"))
+    groups = 0
+    for statement, places in sorted(where.items()):
+        if len({full for full, _ in places}) > 1:
+            groups += 1
+            print(statement)
+            for full, place in places:
+                print(f"    {full} ({place})")
+    print(f"{groups} statements are proved under more than one name")
+    return 0
+
+
 def main() -> int:
+    if "--statements" in sys.argv[1:]:
+        return statements()
     where: dict[str, list[str]] = defaultdict(list)
     for tree in TREES:
         for path in sorted(tree.rglob("*.lean")):
