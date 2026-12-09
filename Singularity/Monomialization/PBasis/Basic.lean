@@ -21,6 +21,8 @@ This file sets up the vocabulary of Sections 3.1 to 3.4 of Volume 10 of the hand
 
 Definition 3.2.1 is `Singularity.Algebra.IsPBasis k p B`, a finite set `B` whose `p`-monomials are a basis of `K` over `k K^p`. The absolute notion of the book is the case where `k` is the prime field `⊥`, since `⊥ K^p = K^p` (`pSubring_bot`). The family form `IsAbsolutePBasis` of `Singularity/Statements/Flow.lean` is the same notion (`isAbsolutePBasis_iff_isPBasis`).
 
+* `Singularity.IsAbsolutePBasis.comp_equiv`: a finite `p`-basis can be reindexed along a bijection.
+* `Singularity.IsAbsolutePBasis.ne_zero`, `Singularity.IsAbsolutePBasis.injective`: the members of a finite `p`-basis are nonzero and distinct.
 * `Singularity.HasPBasis K p`: `K` has a finite `p`-basis.
 * `Singularity.pDegree K p`: the `p`-degree `pdeg K`, the number of elements of a finite `p`-basis, and `⊤` if there is none.
 * `Singularity.IsPBasis.pDegree_eq`: every finite `p`-basis has `pdeg K` elements (Theorem 3.2.3(b) for finite bases).
@@ -154,6 +156,45 @@ theorem pDegree_eq_zero_iff [Fact p.Prime] [CharP K p] : pDegree K p = 0 ↔ Per
   · rw [Nat.cast_eq_zero, Finset.card_eq_zero] at h0
     exact isPBasis_empty_iff.mp (h0 ▸ h.choose_spec)
   · exact absurd h0 ENat.top_ne_zero
+
+/-- A `p`-basis stays a `p`-basis when the index set is changed along a bijection. -/
+theorem IsAbsolutePBasis.comp_equiv [ExpChar K p] {ι ι' : Type*} [Fintype ι] [Fintype ι']
+    {τ : ι → K} (h : IsAbsolutePBasis p τ) (e : ι' ≃ ι) : IsAbsolutePBasis p (τ ∘ e) := by
+  have hfun : (fun α : ι' → Fin p => ∏ i, (τ ∘ e) i ^ (α i : ℕ)) =
+      (fun α : ι → Fin p => ∏ i, τ i ^ (α i : ℕ)) ∘ e.arrowCongr (Equiv.refl (Fin p)) := by
+    funext α
+    simp only [Function.comp_apply, Equiv.arrowCongr_apply, Equiv.coe_refl]
+    exact Fintype.prod_equiv e _ _ fun i => by simp
+  refine ⟨?_, ?_⟩
+  · rw [hfun]
+    exact (linearIndependent_equiv _).2 h.1
+  · rw [hfun, EquivLike.range_comp]
+    exact h.2
+
+/-- The monomial `τ^α` for the exponent `α` with `α_i = 1` and `α_l = 0` for `l ≠ i` is `τ_i`. -/
+private theorem prod_pow_fin_ite_eq [hp : Fact p.Prime] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (τ : ι → K) (i : ι) :
+    ∏ l, τ l ^ ((if l = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩ : Fin p) : ℕ) = τ i := by
+  rw [Finset.prod_eq_single i (fun l _ hl => by simp [hl]) (by simp)]
+  simp
+
+/-- The members of a finite `p`-basis are nonzero, since `τ_i` is one of the monomials. -/
+theorem IsAbsolutePBasis.ne_zero [hp : Fact p.Prime] [ExpChar K p] {ι : Type*} [Fintype ι]
+    {τ : ι → K} (h : IsAbsolutePBasis p τ) (i : ι) : τ i ≠ 0 := by
+  classical
+  simpa only [prod_pow_fin_ite_eq] using
+    h.1.ne_zero fun l => if l = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩
+
+/-- The members of a finite `p`-basis are distinct: `τ_i = τ_j` with `i ≠ j` would make two monomials with different exponents equal. -/
+theorem IsAbsolutePBasis.injective [hp : Fact p.Prime] [ExpChar K p] {ι : Type*} [Fintype ι]
+    {τ : ι → K} (h : IsAbsolutePBasis p τ) : Function.Injective τ := by
+  classical
+  intro i j hij
+  by_contra hne
+  have := congrFun (h.1.injective (a₁ := fun l => if l = i then ⟨1, hp.out.one_lt⟩ else
+    ⟨0, hp.out.pos⟩) (a₂ := fun l => if l = j then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩)
+    (by simp only [prod_pow_fin_ite_eq, hij])) i
+  simp [hne] at this
 
 end PBasis
 

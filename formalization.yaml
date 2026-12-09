@@ -65534,6 +65534,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 3.2.1 of the handbook: the family form IsAbsolutePBasis of a finite p-basis is the set form over the prime field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsAbsolutePBasis.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 3.2.1 of the handbook: the members of a finite p-basis are nonzero.'
+    - name: Singularity.IsAbsolutePBasis.injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Definition 3.2.1 of the handbook: the members of a finite p-basis are distinct.'
     - name: Singularity.HasPBasis
       kind: definition
       status: proved
@@ -74494,6 +74502,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c), upper bound: a Hasse-Schmidt map with theta(b) = b + lambda t has radius at most |b| / |lambda|.'
+    - name: Singularity.IsAbsolutePBasis.exists_isNearOrthogonalPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (b): if the absolute value is thick, every finite p-basis is c-near-orthogonal for some c >= 1, by (i) implies (iii) of Proposition 18.4.4.'
+    - name: Singularity.IsNearOrthogonalPBasis.isApproximateAdditiveFlow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.3 (map node SG0V10190C), part (c), last claim: if theta(lambda) = lambda, the translation along b = tau_i is an approximate additive flow of radius Lambda if and only if its radius is Lambda, no pair (g, m) attains sigma, and (F4) holds at Lambda.'
     - name: Singularity.RatFuncTranslation.exists_le_valuation_coeff_taylor
       kind: theorem
       status: proved
