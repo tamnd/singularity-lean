@@ -588,6 +588,7 @@ import Singularity.Valuation.ZariskiRiemannClosure
 import Singularity.Valuation.RankDimension
 import Singularity.Valuation.ValuationRingProperties
 import Singularity.Valuation.LexConvexSubgroup
+import Singularity.Valuation.RankTwoLex
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.FundamentalInequalityOverring
 import Singularity.Valuation.InftyPlace
