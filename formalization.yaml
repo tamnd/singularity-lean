@@ -80225,6 +80225,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (d), the invariant mu of a curve germ: mu goes down at each point of the exceptional curve of the blowup of a point where the local ring has dimension 2, for a curve that is not snc and either is the point or has a germ.'
+    - name: Singularity.Algebra.isNoetherianRing_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: a ring essentially of finite type over a field is Noetherian.'
+    - name: Singularity.Algebra.isFractionRing_essFiniteType_subalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: the field of fractions of a domain essentially of finite type over a field is a field of fractions of the subalgebra of finite type whose localization is the domain.'
+    - name: Singularity.Algebra.finite_integralClosure_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: a domain essentially of finite type over a field has a finite normalization.'
+    - name: Singularity.Algebra.branchDelta_ne_top_of_mem_branchPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: the branches of a curve germ on a local domain of dimension 2 essentially of finite type over a field have finite delta invariants.'
+    - name: Singularity.Algebra.branchDeltas
+      kind: def
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: the multiset of the positive delta invariants of the branches of a curve germ.'
+    - name: Singularity.Algebra.mem_branchDeltas
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: the elements of the multiset are the positive delta invariants of the branches, when there are finitely many branches.'
+    - name: Singularity.Algebra.branchDeltas_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: the multiset is empty exactly when every branch has delta invariant 0.'
+    - name: Singularity.Algebra.branchPrimes_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: an ideal and its radical have the same branches.'
+    - name: Singularity.Algebra.branchDeltas_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: an ideal and its radical have the same multiset.'
+    - name: Singularity.Algebra.exists_lt_of_mem_branchDeltas_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (e), the multiset of the delta invariants of the singular branches: on a regular local ring of dimension 2, each element of the multiset of the total transform at a closed point of the exceptional curve is less than some element of the multiset below, when the delta invariants below are finite.'
     - name: Singularity.exists_isIso_comp_restrict
       kind: theorem
       status: proved
