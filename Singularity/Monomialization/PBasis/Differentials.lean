@@ -23,9 +23,9 @@ This file proves Theorem 3.3.4(a) and (b) of Volume 10 of the handbook for a fie
 
 A finite `p`-basis of the field `K` is a `p`-basis of the ring `K` (`Singularity.IsPBasis.isRingPBasis`), and for a `p`-basis of a ring the differentials are a basis of `Ω` (`Singularity.IsRingPBasis.kaehlerBasis`, proved for Theorem 3.4.4). They span, since every element is `∑_α f_α^p b^α` and a derivation kills `p`-th powers; they are independent, since the derivations `∂_b` of the `p`-basis have `∂_b b' = δ_{b b'}`. The isomorphism `Der(K, M) ≅ Hom_K(Ω_K, M) ≅ M^B` then comes from the universal property of `Ω_K` and the basis.
 
-## What is not here
+## Related files
 
-Infinite `p`-bases and infinite sets `S` in part (b). Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`.
+Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`. Parts (a), (b) and (c) for `p`-bases of any cardinality and infinite sets `S` are in `Singularity.Monomialization.PBasis.DifferentialsInfinite`.
 -/
 
 open Module Singularity.Algebra
