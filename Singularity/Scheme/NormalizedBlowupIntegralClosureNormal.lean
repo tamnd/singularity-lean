@@ -9,12 +9,13 @@ import Singularity.Scheme.NormalizedBlowupCompositeNormal
 /-!
 # Proposition 6.2.9 for a normal scheme that is not integral
 
-Proposition 6.2.9 of Volume 10 is stated for a normal Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction for part 3, and gives part 3 for a quasi-excellent `X` given Theorem 6.2.4. Part 2 holds on any locally Noetherian `X` (`IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow`), and part 1 is affine local.
+Proposition 6.2.9 of Volume 10 is stated for a normal Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction for part 3 and for the last claim of part 1, and gives part 3 for a quasi-excellent `X` given Theorem 6.2.4. Part 2 holds on any locally Noetherian `X` (`IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow`), and the rest of part 1 is affine local. So the whole proposition rests only on Theorem 6.2.4.
 
 Let `X` be a Noetherian scheme whose local rings are integrally closed domains. It is covered by finitely many integral open sets `V` (`exists_finset_isIntegral_open`), and the hypotheses restrict to each of them (`normalizedBlowupHypotheses_restrict`).
 
 1. An affine open of `V` is an affine open of `X` with the same ring of sections, so the bound `e` of Step 3 on each `V` gives one on `X` (`exists_integralClosurePow_succ_eq_of_isDomain`).
 2. The integral closure of `J ^ d` commutes with restriction to `V` (`comap_integralClosurePowSheaf`), and blowups are local on the target (`isBlowup_of_iSup_eq_top`). So the normalized blowup is the blowup along the integral closure of `J ^ d` for `d` beyond the largest of the bounds on the `V` (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain`).
+3. For the last claim of part 1 only the local rings of the blowup matter, so it is enough that each point of `X` has an integral open neighbourhood (`exists_isIntegral_open_of_isDomain`); this needs `X` only locally Noetherian. The hypothesis that the powers of `J` are integrally closed passes to a basic open inside that neighbourhood, since the integral closure commutes with localization (`IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain`).
 
 ## Main results
 
@@ -24,6 +25,8 @@ Let `X` be a Noetherian scheme whose local rings are integrally closed domains. 
 * `Singularity.exists_integralClosurePow_succ_eq_of_isDomain`: Step 3 of the proof of Proposition 6.2.9, with a uniform bound.
 * `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain`: Proposition 6.2.9(3) for `X` with universally finite normalizations locally.
 * `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent`: Proposition 6.2.9(3) for a quasi-excellent `X`, given Theorem 6.2.4.
+* `Singularity.integralClosurePow_le_pow_affineBasicOpen`, `Singularity.integralClosurePow_le_pow_comap_ι`: integrally closed powers pass to basic opens and to open sets.
+* `Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain`: Proposition 6.2.9(1), the last claim, for `X` that need not be integral.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace
@@ -177,5 +180,78 @@ theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExc
     ∃ e, 0 < e ∧ ∀ d ≥ e, IsBlowup ρ (integralClosurePowSheaf J d) ∧
       (integralClosurePowSheaf J d).comap ρ = J.comap ρ ^ d :=
   hρ.exists_isBlowup_integralClosurePowSheaf_of_isDomain (.of_isQuasiExcellent h624 hQE) hD hX hJ
+
+/-- Let `U` be an affine open of `X` on which the integral closure of every power of `J(U)` is that power. The same holds on each basic open `D(f)` of `U`, since `Γ(X, D(f))` is the localization `Γ(X, U)_f` and the integral closure commutes with localization (`Algebra.map_integralClosurePow`). -/
+theorem integralClosurePow_le_pow_affineBasicOpen {J : X.IdealSheafData} {U : X.affineOpens}
+    (hU : ∀ n, Algebra.integralClosurePow (J.ideal U) n ≤ J.ideal U ^ n) (f : Γ(X, U.1))
+    (n : ℕ) : Algebra.integralClosurePow (J.ideal (X.affineBasicOpen f)) n ≤
+      J.ideal (X.affineBasicOpen f) ^ n := by
+  have := U.2.isLocalization_basicOpen f
+  rw [← J.map_ideal_basicOpen U f]
+  change Algebra.integralClosurePow
+      ((J.ideal U).map (algebraMap Γ(X, U.1) Γ(X, X.basicOpen f))) n ≤
+    (J.ideal U).map (algebraMap Γ(X, U.1) Γ(X, X.basicOpen f)) ^ n
+  rw [← Algebra.map_integralClosurePow (Submonoid.powers f), ← Ideal.map_pow]
+  exact Ideal.map_mono (hU n)
+
+/-- Let `W` be an affine open of `X` on which the integral closure of every power of `J(W)` is that power, and let `W'` be an affine open of the open set `V` with image `W`. Then the same holds for the inverse image of `J` on `V` at `W'`, since the rings of sections of `W'` and `W` are isomorphic. -/
+theorem integralClosurePow_le_pow_comap_ι {J : X.IdealSheafData} {V : X.Opens}
+    {W : X.affineOpens} (hW : ∀ n, Algebra.integralClosurePow (J.ideal W) n ≤ J.ideal W ^ n)
+    (W' : V.toScheme.affineOpens) (hW' : V.ι ''ᵁ W'.1 = W.1) (n : ℕ) :
+    Algebra.integralClosurePow ((J.comap V.ι).ideal W') n ≤ (J.comap V.ι).ideal W' ^ n := by
+  obtain rfl : (⟨V.ι ''ᵁ W'.1, W'.2.image_of_isOpenImmersion V.ι⟩ : X.affineOpens) = W :=
+    Subtype.ext hW'
+  let e := V.ι.appIso W'.1
+  have hs : Function.Surjective e.inv.hom := fun b => ⟨e.hom b, Iso.hom_inv_id_apply e b⟩
+  have hi : Function.Injective e.inv.hom := fun a a' h => by
+    simpa using congrArg e.hom.hom h
+  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
+    Algebra.integralClosurePow_comap _ e.hom.hom (Iso.hom_inv_id_apply e)
+      (Iso.inv_hom_id_apply e)]
+  have key : ∀ I : Ideal Γ(X, V.ι ''ᵁ W'.1), (I ^ n).comap e.inv.hom = I.comap e.inv.hom ^ n :=
+    fun I => by
+      conv_lhs => rw [← Ideal.map_comap_of_surjective _ hs I]
+      rw [← Ideal.map_pow, Ideal.comap_map_of_bijective _ ⟨hi, hs⟩]
+  exact (Ideal.comap_mono (hW n)).trans_eq (key _)
+
+/-- **Proposition 6.2.9(1) of Volume 10, the last claim**, for a scheme that need not be integral. Let `X` be a locally Noetherian scheme whose local rings are integrally closed domains, and let `J` be an ideal sheaf with nowhere dense support such that each point of `X` lies in an affine open `U` on which every power of `J(U)` is integrally closed. Then the blowup `b : B ⟶ X` along `J` is normal, so it is the normalized blowup along `J`.
+
+Each point of `B` lies over an integral open set `V` of `X` (`exists_isIntegral_open_of_isDomain`). The hypothesis on `J` passes to basic opens of `U` inside `V` (`integralClosurePow_le_pow_affineBasicOpen`) and then to `V` (`integralClosurePow_le_pow_comap_ι`). The restriction of `b` over `V` is the blowup of `V` along `J|_V` (`IsBlowup.isBlowup_morphismRestrict`), so the integral case (`IsBlowup.isIntegrallyClosed_stalk_of_integralClosurePow_le`) shows that the local rings of `B` are integrally closed domains. -/
+theorem IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain [IsLocallyNoetherian X]
+    (hD : ∀ x : X, IsDomain (X.presheaf.stalk x))
+    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
+    (hJ : IsNowhereDense (J.support : Set X))
+    (hJn : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧
+      ∀ n, Algebra.integralClosurePow (J.ideal U) n ≤ J.ideal U ^ n)
+    {B : Scheme.{u}} {b : B ⟶ X} (hb : IsBlowup b J) : IsNormalizedBlowup b J := by
+  have key : ∀ t : B, IsDomain (B.presheaf.stalk t) ∧ IsIntegrallyClosed (B.presheaf.stalk t) := by
+    intro t
+    obtain ⟨V, hV, hVi⟩ := exists_isIntegral_open_of_isDomain hD (b t)
+    have hXV : ∀ v : V.toScheme, IsIntegrallyClosed (V.toScheme.presheaf.stalk v) := fun v => by
+      have := hX (V.ι v)
+      exact IsIntegrallyClosed.of_equiv (asIso (V.ι.stalkMap v)).commRingCatIsoToRingEquiv
+    have hJV : ∀ v : V.toScheme, ∃ W' : V.toScheme.affineOpens, v ∈ W'.1 ∧
+        ∀ n, Algebra.integralClosurePow ((J.comap V.ι).ideal W') n ≤
+          (J.comap V.ι).ideal W' ^ n := by
+      intro v
+      obtain ⟨U, hU, hUn⟩ := hJn (V.ι v)
+      obtain ⟨f, hfV, hvf⟩ := U.2.exists_basicOpen_le (V := V) v hU
+      have hle : (X.affineBasicOpen f).1 ≤ V.ι.opensRange := by
+        rw [Scheme.Opens.opensRange_ι]
+        exact hfV
+      refine ⟨⟨V.ι ⁻¹ᵁ (X.affineBasicOpen f).1,
+        (X.affineBasicOpen f).2.preimage_of_isOpenImmersion V.ι hle⟩, hvf,
+        integralClosurePow_le_pow_comap_ι (integralClosurePow_le_pow_affineBasicOpen hUn f) _ ?_⟩
+      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hle]
+    have hbV := hb.isBlowup_morphismRestrict V
+    have := hVi
+    have := hbV.isIntegral (isNowhereDense_support_comap_ι hJ V)
+    obtain ⟨q, rfl⟩ : ∃ q : (b ⁻¹ᵁ V).toScheme, (b ⁻¹ᵁ V).ι q = t := ⟨⟨t, hV⟩, rfl⟩
+    have := hbV.isIntegrallyClosed_stalk_of_integralClosurePow_le hXV hJV q
+    let e := (asIso ((b ⁻¹ᵁ V).ι.stalkMap q)).commRingCatIsoToRingEquiv
+    have : IsDomain (B.presheaf.stalk ((b ⁻¹ᵁ V).ι q)) := e.injective.isDomain e.toRingHom
+    exact ⟨this, IsIntegrallyClosed.of_equiv e.symm⟩
+  exact ⟨B, b, 𝟙 B, hb, ⟨fun t => (key t).1, fun t => (key t).2, inferInstance, ⊤, by simp,
+    by simp, inferInstance⟩, Category.id_comp b⟩
 
 end Singularity
