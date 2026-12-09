@@ -11004,6 +11004,14 @@ status:
       kind: statement
       status: known
       note: 'Milestone M1, issue #1431. Theorem 6.2.8(2) of Volume 10 (Rees, [HS, Chapter 10]): no Rees valuation can be omitted from the criterion of part (1). The book cites it and does not use it. Its proof needs the normalized blowup as the Proj of the normalized Rees algebra, while the package gives the normalized blowup by its universal property, so the package does not prove it yet. This is a definition of a proposition.'
+    - name: Singularity.IsNormalizedBlowup.finite_setOf_isReesPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Definition 6.2.3 of Volume 10, finiteness: the normalized blowup of a Noetherian scheme along I has finitely many Rees points, since they are generic points of the finitely many irreducible closed sets that make up the inverse image of V(I).'
+    - name: Singularity.IsNormalizedBlowup.reesValuations
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.8 of Volume 10 in the form of the book, for X = Spec A affine, integral and Noetherian, under the named statement ReesValuationsMinimal for part (2), which the book cites from [HS, Chapter 10]: I has finitely many Rees valuations, f is integral over I^n if and only if v(f) is at least n v(I) for each of them, and no proper subset of them has this property.'
     - name: Singularity.seminormKer
       kind: definition
       status: proved
