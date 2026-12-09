@@ -18496,6 +18496,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(2) of the handbook (map node SG0V10010C): over a field with finitely many variables, the local ring of V(g) at every point of H, closed or not, that is at every prime where g vanishes and h does not, is regular: the polynomial ring is a regular ring (Mathlib), and g is not in the square of the maximal ideal of the local ring, since its z-derivative h is not in the prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.derivation_mem_localization_pow_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C), a step: a derivation maps p^(e+1) B_p meet B into p^e B_p meet B, for a prime p of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.iterate_derivation_mem_localization_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C), a step: a derivation applied j times maps p^(e+j) B_p meet B into p^e B_p meet B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.notMem_localization_pow_succ_of_iterate_pderiv_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(1) of the handbook (map node SG0V10010C), with the order in the local ring: if h is not in the prime p, then the image of f in the local ring at p is not in the (d+1)-st power of its maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.iterate_pred_pderiv_mem_of_mem_localization_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(3) of the handbook (map node SG0V10010C), with the order in the local ring: if the image of f in the local ring at the prime p is in the d-th power of its maximal ideal, then g is in p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.transformOrderLocus
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 1.3.2 of the handbook (map node SG0V10010A), a step: the locus of order d of the transform of a function, the points where its germ is e^d times a function of order d, for a generator e of the given ideal of the local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrderBlowupSequence
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 1.3.2 of the handbook (map node SG0V10010A), a step: a finite sequence of blowups with regular centres in the locus of order d of the current transform of f, with the ideal of the product of the exceptional divisors at each point and the strict transform of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsMaximalContact
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 1.3.2 of the handbook (map node SG0V10010A): a regular hypersurface H through a has maximal contact with f at a, where d >= 1 is the order of f at a and the maximal order of f, when after every finite sequence of blowups with regular centres in the locus of order d of the transform of f the points of order d of the transform lie in the strict transform of H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.MaximalContactCharZero
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), as a named input. It is cited by the book [Kol07, Chapter 3], [Wlo05], which does not prove it: in characteristic zero, if h = the d-th z-derivative of f does not vanish at the origin, then H = V(g) is a hypersurface of maximal contact for f at the origin on U = Spec k[X]_h. This is a definition of a proposition.'
+    - name: Singularity.exists_comap_eq_pointIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C), a step: the origin is a point of U = Spec k[X]_h when h does not vanish at the origin. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.maximalContact_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C) in the form of the book, parts (1) to (4), from the named input Singularity.MaximalContactCharZero (part (4), cited by the book) as a hypothesis. Parts (1) and (3) are stated with the order in the local ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.monomialAddValuationFrac_X
       kind: theorem
       status: proved
