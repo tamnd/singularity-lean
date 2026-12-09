@@ -2,16 +2,13 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Statements.Fundamental
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Singularity.Monomialization.Valuation.ZariskiModel
 
 /-!
 # Fidelity of the statements of Section 3.24
 
-The definitions of `Singularity/Statements/Fundamental.lean` must not be empty, and the open statements must not be trivially true. This file checks this, in the style of spec 06.3, and it proves the implications of Section 3.24 that have short proofs.
+The definitions of `Singularity/Statements/Fundamental.lean` must not be empty, and the open statements must not be trivially true. This file checks this, in the style of spec 06.3, and it proves the implications of Section 3.24 that have short proofs. A model dominates itself by `Singularity.modelDominates_refl` of `Singularity/Monomialization/Valuation/ZariskiModel.lean`.
 
-* `centerLocalRing_subset`: an affine model is contained in its local ring at the center of a valuation.
-* `modelDominates_refl`: a model dominates itself.
 * `fundamental_self`: the conclusion of `Fund_n` holds when the two models are the same, with `W = M₀`.
 * `hasRegularCenterOn_of_hasRegularCenter`: a regular center on an affine model gives a regular center on each model that has this affine model as a chart.
 * `weakLocalUniformization_of_affine`: `LU_n` implies `LU_n^-` (Definition 3.24.1).
@@ -31,15 +28,6 @@ namespace Singularity.Fidelity
 section Model
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
-
-/-- An affine model `B ⊆ V` is contained in its local ring at the center of `V`: `b = b / 1`. -/
-theorem centerLocalRing_subset (V : ValuationSubring K) (B : Subalgebra k K) :
-    (B : Set K) ⊆ centerLocalRing V B :=
-  fun b hb => ⟨b, hb, 1, B.one_mem, one_ne_zero, by rw [inv_one]; exact V.one_mem, by simp⟩
-
-/-- A model dominates itself: this is the identity morphism. -/
-theorem modelDominates_refl (M : Set (Subalgebra k K)) : ModelDominates M M :=
-  fun B hB V _ => ⟨B, hB, centerLocalRing_subset V B⟩
 
 /-- The conclusion of `Fund_n` holds if the two models are the same: take `W = M₀`. Thus the conclusion of `Fund_n` can hold. -/
 theorem fundamental_self {M : Set (Subalgebra k K)} (hM : IsCompleteNormalModel k M) :

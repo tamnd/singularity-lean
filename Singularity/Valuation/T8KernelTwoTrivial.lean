@@ -150,7 +150,7 @@ theorem exists_regularLocusModel {W : Set (Subalgebra k K)} (hW : IsCompleteNorm
     intro D hD D' hD' V hDV hD'V
     obtain ⟨C, hC, hCV, hDC⟩ := hloc D hD V hDV
     obtain ⟨C', hC', hC'V, hD'C'⟩ := hloc D' hD' V hD'V
-    calc (D : Set K) ⊆ centerLocalRing V D := Fidelity.centerLocalRing_subset V D
+    calc (D : Set K) ⊆ centerLocalRing V D := Monomialization.subset_centerLocalRing V D
       _ = centerLocalRing V C := hDC
       _ = centerLocalRing V C' := centerLocalRing_eq_of_isModel hWm hC hC' hCV hC'V
       _ = centerLocalRing V D' := hD'C'.symm
@@ -180,7 +180,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 /-- **Lemma B of research note k2.** The rational map `W ⇢ W` is defined at each center: the chart `C` is contained in its own local ring. -/
 theorem isDefinedAt_self (V : ValuationSubring K) (W : Set (Subalgebra k K)) :
     IsDefinedAt V W W :=
-  fun C hC _ => ⟨C, hC, Fidelity.centerLocalRing_subset V C⟩
+  fun C hC _ => ⟨C, hC, Monomialization.subset_centerLocalRing V C⟩
 
 /-- The fundamental locus of `W ⇢ W` is empty. So no center lies in the closure of its intersection with an open set `Ũ`. -/
 theorem not_isInFundamentalClosure_self (V : ValuationSubring K) (U W : Set (Subalgebra k K)) :

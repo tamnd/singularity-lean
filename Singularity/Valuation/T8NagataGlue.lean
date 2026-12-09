@@ -49,9 +49,9 @@ theorem centerLocalRing_sup_eq_of_centerLocalRing_eq {V : ValuationSubring K}
       centerLocalRing V (E ⊔ P) ⊆ centerLocalRing V (E' ⊔ P) := by
     intro E E' h
     refine centerLocalRing_subset_of_subset (sup_subset_centerLocalRing ?_ ?_)
-    · exact (Fidelity.centerLocalRing_subset V E).trans
+    · exact (Monomialization.subset_centerLocalRing V E).trans
         (h.subset.trans (centerLocalRing_mono V le_sup_left))
-    · exact fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right hx)
+    · exact fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right hx)
   exact (key h).antisymm (key h.symm)
 
 /-- Let `S` and `T` generate the same ideal at the center of `V` on the chart `E`. Let `g ∈ S` and `f ∈ T` be not zero, and let `V` contain the charts `E ⊔ k[s/g : s ∈ S]` and `E ⊔ k[t/f : t ∈ T]`. Then these two charts have the same local ring at the center of `V`. Each `t ∈ T` is in the ideal of `S`, so `t/g` is in the local ring of the first chart. Also `g/f ∈ V`, because `g` is in the ideal of `T`. Thus `t/f = (t/g)/(f/g)` is in the local ring of the first chart. -/
@@ -69,9 +69,9 @@ theorem centerLocalRing_sup_projectiveChart_eq_of_spanAt_eq {V : ValuationSubrin
         centerLocalRing V (E ⊔ projectiveChart k S g) := by
     intro S T g f h hg hf hg0 hf0 _ hfV
     have hOS : ∀ s ∈ S, s / g ∈ centerLocalRing V (E ⊔ projectiveChart k S g) := fun s hs =>
-      Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hs g))
+      Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hs g))
     have hOT : ∀ t ∈ T, t / f ∈ centerLocalRing V (E ⊔ projectiveChart k T f) := fun t ht =>
-      Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart ht f))
+      Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart ht f))
     have hdiv : ∀ t ∈ T, t / g ∈ centerLocalRing V (E ⊔ projectiveChart k S g) := by
       intro t ht
       refine div_mem_centerLocalRing_of_mem_spanAt le_sup_left ?_ hOS
@@ -83,7 +83,7 @@ theorem centerLocalRing_sup_projectiveChart_eq_of_spanAt_eq {V : ValuationSubrin
       rw [← h]
       exact mem_spanAt_of_mem hg
     refine centerLocalRing_subset_of_subset (sup_subset_centerLocalRing
-      (fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)) ?_)
+      (fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)) ?_)
     have hle : projectiveChart k T f ≤ centerLocalSubalgebra V (E ⊔ projectiveChart k S g) := by
       refine Algebra.adjoin_le ?_
       rintro _ ⟨t, ht, rfl⟩
@@ -122,7 +122,7 @@ theorem exists_lift_step {X₁' X₁'' X₂' U : Set (Subalgebra k K)} (hX₁'' 
     intro V B hB D hD hBV hDV
     obtain ⟨C, hC, hCV⟩ := hdom V ⟨D, hD, hDV⟩
     rw [hinv V D hD C hC B hB hDV hCV hBV]
-    exact fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right hx)
+    exact fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right hx)
   have hW : IsModel k (join X₁'' X₂') := isModel_join hX₁'' hX₂'
   have hWX : HasLocalRingsIn (join X₁'' X₂') X₁'' := hasLocalRingsIn_join_of_quasiDominates hq
   have hWB : ∀ E ∈ join X₁'' X₂', ∃ B ∈ X₂', B ≤ E := by
@@ -181,7 +181,7 @@ theorem exists_lift_admissible {X₁' X₂ X₂' U : Set (Subalgebra k K)}
     refine ⟨X₁', IsAdmissibleBlowup.refl, fun V D hD C hC B hB hDV hCV hBV => ?_⟩
     rw [centerLocalRing_eq_of_isModel hX₁' hD hC hDV hCV]
     exact (centerLocalRing_mono V le_sup_left).antisymm (centerLocalRing_subset_of_subset
-      (sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V C) (hq V B hB C hC hBV hCV)))
+      (sup_subset_centerLocalRing (Monomialization.subset_centerLocalRing V C) (hq V B hB C hC hBV hCV)))
   | @step X₂'' I h hI hprin ih =>
     obtain ⟨X₁'', hX₁'', hinv⟩ := ih
     have hUX₂' : ∀ V : ValuationSubring K, HasCenterOn V U → HasCenterOn V X₂'' := by
@@ -247,13 +247,13 @@ theorem exists_glue_two {X M₁ M₂ : Set (Subalgebra k K)} (hX : IsModel k X)
     obtain ⟨C, hC, hCV⟩ := hX₁''.hasCenterOn_iff.mp ⟨D, hD, hDV⟩
     obtain ⟨B, hB, hBV⟩ := hX₂''.hasCenterOn_iff.mp ⟨E, hE, hEV⟩
     rw [hinv₁ V D hD C hC B hB hDV hCV hBV, sup_comm, ← hinv₂ V E hE B hB C hC hEV hBV hCV]
-    exact Fidelity.centerLocalRing_subset V E
+    exact Monomialization.subset_centerLocalRing V E
   have hq₂₁ : QuasiDominates X₂'' X₁'' := by
     intro V D hD E hE hDV hEV
     obtain ⟨C, hC, hCV⟩ := hX₁''.hasCenterOn_iff.mp ⟨D, hD, hDV⟩
     obtain ⟨B, hB, hBV⟩ := hX₂''.hasCenterOn_iff.mp ⟨E, hE, hEV⟩
     rw [hinv₂ V E hE B hB C hC hEV hBV hCV, sup_comm, ← hinv₁ V D hD C hC B hB hDV hCV hBV]
-    exact Fidelity.centerLocalRing_subset V D
+    exact Monomialization.subset_centerLocalRing V D
   refine ⟨X₁'' ∪ X₂'', isModel_union_of_quasiDominates (ht₁.isModel hM₁) (ht₂.isModel hM₂)
     hq₁₂ hq₂₁, fun D hD V hDV => ?_, fun V hV => ?_, fun V hV => ?_⟩
   · obtain ⟨C, hC, hCV, heq⟩ := ht₁.hasLocalRingsIn h₁ D hD V hDV

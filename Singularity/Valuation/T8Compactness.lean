@@ -193,7 +193,7 @@ theorem isProperBirational_extendModel {X : Set (Subalgebra k K)} {T : Finset K}
     (h1 : (1 : K) ∈ T) : IsProperBirational (extendModel X T) X := by
   refine ⟨?_, ?_⟩
   · rintro _ ⟨B, hB, t, -, -, rfl⟩ V -
-    exact ⟨B, hB, fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)⟩
+    exact ⟨B, hB, fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)⟩
   · rintro V ⟨B, hB, hBV⟩
     obtain ⟨t, ht, hmax⟩ := T.exists_max_image (fun x => V.valuation x) ⟨1, h1⟩
     have ht0 : t ≠ 0 := by

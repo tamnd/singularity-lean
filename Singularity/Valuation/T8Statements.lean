@@ -3,8 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Statements.Embedded
-import Singularity.Fidelity.Fundamental
-import Singularity.Fidelity.LocalUniformization
+import Singularity.Monomialization.Valuation.ZariskiModel
 
 /-!
 # The statements of Target T8
@@ -175,16 +174,16 @@ theorem isModel_singleton {A : Subalgebra k K} (hA : IsAffineModel A) : IsModel 
     exact hA
   · intro B hB B' hB' V _ _
     rw [Set.mem_singleton_iff.mp hB, Set.mem_singleton_iff.mp hB']
-    exact Fidelity.centerLocalRing_subset V A
+    exact Monomialization.subset_centerLocalRing V A
 
-/-- Each function field has a model. The trivial valuation has local uniformization (`Singularity.Fidelity.hasLocalUniformization_top`), and this gives an affine model. -/
+/-- Each function field has a model. The trivial valuation has local uniformization (`Singularity.hasLocalUniformization_top`), and this gives an affine model. -/
 theorem exists_isModel (hK : IsFunctionField k K) : ∃ M : Set (Subalgebra k K), IsModel k M := by
-  obtain ⟨A, -, hA, -, -⟩ := Fidelity.hasLocalUniformization_top hK ∅ (by simp)
+  obtain ⟨A, -, hA, -, -⟩ := hasLocalUniformization_top hK ∅ (by simp)
   exact ⟨{A}, isModel_singleton hA⟩
 
 /-- The identity of a model is a proper birational morphism. -/
 theorem isProperBirational_refl (M : Set (Subalgebra k K)) : IsProperBirational M M :=
-  ⟨Fidelity.modelDominates_refl M, fun _ h => h⟩
+  ⟨modelDominates_refl M, fun _ h => h⟩
 
 /-- If a valuation `V` has a center on a regular model `M`, then `V` has a regular center on `M`. -/
 theorem hasRegularCenterOn_of_isRegularModel {M : Set (Subalgebra k K)} (hM : IsRegularModel M)
@@ -206,7 +205,7 @@ theorem twoModelsFour_conclusion_self {S X : Set (Subalgebra k K)} (hX : IsModel
     ∃ Y : Set (Subalgebra k K), IsModel k Y ∧ IsProperBirational Y S ∧ ModelDominates Y X ∧
       ModelDominates Y X ∧ ∀ V : ValuationSubring K,
         HasRegularCenterOn V X ∨ HasRegularCenterOn V X → HasRegularCenterOn V Y :=
-  ⟨X, hX, hXS, Fidelity.modelDominates_refl X, Fidelity.modelDominates_refl X,
+  ⟨X, hX, hXS, modelDominates_refl X, modelDominates_refl X,
     fun _ h => h.elim id id⟩
 
 /-- The conclusion of `PatchFour` for `M` is not trivially true: it gives each valuation with a center on `M` a regular center on the new model `W`. This is the existence form of local uniformization (Definition 2.9.1, part 2) for these valuations. -/

@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Statements.Main
 import Singularity.Fidelity.Positive
+import Singularity.Scheme.NormalDimOne
 
 /-!
 # Resolution in dimension 0
@@ -24,12 +25,6 @@ open AlgebraicGeometry CategoryTheory Order Topology
 universe u
 
 namespace Singularity
-
-/-- A field is a regular local ring. -/
-lemma isRegularLocalRing_of_isField {R : Type*} [CommRing R] (h : IsField R) :
-    IsRegularLocalRing R := by
-  let := h.toField
-  infer_instance
 
 /-- The local rings of a scheme of dimension at most 0 have dimension 0. -/
 lemma krullDimLE_zero_stalk {X : Scheme.{u}} (h : topologicalKrullDim X ≤ 0) (x : X) :

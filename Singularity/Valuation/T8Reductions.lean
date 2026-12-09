@@ -361,7 +361,7 @@ theorem exists_regularOn_finset (hF : FundamentalPair k K) (hN : CompleteNormalC
   classical
   induction t using Finset.induction_on with
   | empty =>
-    refine ⟨M₀, h₀, Fidelity.modelDominates_refl M₀, fun V hV => ?_⟩
+    refine ⟨M₀, h₀, modelDominates_refl M₀, fun V hV => ?_⟩
     rcases hV with hV | ⟨B, hB, -⟩
     · exact hV
     · simp at hB

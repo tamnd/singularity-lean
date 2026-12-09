@@ -90,8 +90,8 @@ theorem mem_spanAt_of_mem {V : ValuationSubring K} {C : Subalgebra k K} {S : Fin
   refine ⟨fun s => if s = g then 1 else 0, fun s _ => ?_, ?_⟩
   · dsimp only
     split_ifs
-    · exact Fidelity.centerLocalRing_subset V C C.one_mem
-    · exact Fidelity.centerLocalRing_subset V C C.zero_mem
+    · exact Monomialization.subset_centerLocalRing V C C.one_mem
+    · exact Monomialization.subset_centerLocalRing V C C.zero_mem
   · simp [hg]
 
 /-- Let `x` be in the ideal that `S` generates at the center of `V` on `C`, and let `C ≤ D`. If `s / g` is in the local ring of `D` at the center of `V` for each `s ∈ S`, then `x / g` is also in it. -/
@@ -151,7 +151,7 @@ theorem isPrincipalAtCenter_sup_projectiveChart (V : ValuationSubring K) (C : Su
     {S : Finset K} {g : K} (hg : g ∈ S) (hg0 : g ≠ 0) :
     IsPrincipalAtCenter V (C ⊔ projectiveChart k S g) S :=
   ⟨g, hg, hg0, fun _ hh =>
-    Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hh g))⟩
+    Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hh g))⟩
 
 /-- The blowup of a model along an ideal sheaf is a model. Let `V` contain the charts for `(C, g)` and `(C', g')`. Then `g'/g ∈ V`, because `g'` is a combination of the elements `h` of `I C` with coefficients in `V`, and `h/g ∈ V`. Thus `g/g'` is a unit of the local ring of the chart for `(C', g')`. Each `h ∈ I C` is a combination of the elements of `I C'`, so `h/g'` is in this local ring, and `h/g = (h/g')/(g/g')`. -/
 theorem isModel_blowupModel {X : Set (Subalgebra k K)} {I : Subalgebra k K → Finset K}
@@ -173,10 +173,10 @@ theorem isModel_blowupModel {X : Set (Subalgebra k K)} {I : Subalgebra k K → F
     have hCV : ∀ c : C, (c : K) ∈ V := fun c => hD ⟨c, Algebra.mem_sup_left c.2⟩
     have hC'V : ∀ c : C', (c : K) ∈ V := fun c => hD' ⟨c, Algebra.mem_sup_left c.2⟩
     have hO : ∀ s ∈ I C, s / g ∈ centerLocalRing V (C ⊔ projectiveChart k (I C) g) :=
-      fun s hs => Fidelity.centerLocalRing_subset V _
+      fun s hs => Monomialization.subset_centerLocalRing V _
         (Algebra.mem_sup_right (div_mem_projectiveChart hs g))
     have hO' : ∀ s ∈ I C', s / g' ∈ centerLocalRing V (C' ⊔ projectiveChart k (I C') g') :=
-      fun s hs => Fidelity.centerLocalRing_subset V _
+      fun s hs => Monomialization.subset_centerLocalRing V _
         (Algebra.mem_sup_right (div_mem_projectiveChart hs g'))
     have hg'g : g' / g ∈ V := centerLocalRing_subset_valuationSubring hD
       (div_mem_centerLocalRing_of_mem_spanAt le_sup_left
@@ -201,7 +201,7 @@ theorem isProperBirational_blowupModel {X : Set (Subalgebra k K)}
     IsProperBirational (blowupModel X I) X := by
   refine ⟨?_, ?_⟩
   · rintro _ ⟨C, hC, g, -, -, rfl⟩ V -
-    exact ⟨C, hC, fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)⟩
+    exact ⟨C, hC, fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)⟩
   · rintro V ⟨C, hC, hCV⟩
     obtain ⟨g, hg, hg0, hmin⟩ := exists_div_mem_of_finset V (hI.1 C hC)
     let Vk : Subalgebra k K :=
@@ -227,7 +227,7 @@ theorem centerLocalRing_blowupModel {I : Subalgebra k K → Finset K} {V : Valua
       centerLocalRing V C ⊆ centerLocalRing V (C ⊔ projectiveChart k (I C) g) ∧
       ∀ h ∈ I C, h / g ∈ centerLocalRing V (C ⊔ projectiveChart k (I C) g) := by
   refine ⟨?_, centerLocalRing_mono V le_sup_left, fun h hh =>
-    Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hh g))⟩
+    Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hh g))⟩
   let Vk : Subalgebra k K :=
     { V.toSubring with algebraMap_mem' := fun c => hCV (algebraMap k C c) }
   have hle : C ⊔ projectiveChart k (I C) g ≤ Vk := by
@@ -248,16 +248,16 @@ theorem centerLocalRing_blowupModel_eq_of_min {I : Subalgebra k K → Finset K}
         centerLocalRing V (C ⊔ projectiveChart k (I C) g') := by
     intro g g' hg hg0 hg'0 hmin hg'
     refine centerLocalRing_subset_of_subset (sup_subset_centerLocalRing ?_ ?_)
-    · exact fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)
+    · exact fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)
     · have hle : projectiveChart k (I C) g ≤
           centerLocalSubalgebra V (C ⊔ projectiveChart k (I C) g') := by
         refine Algebra.adjoin_le ?_
         rintro _ ⟨x, hx, rfl⟩
         have h : x / g' / (g / g') ∈ centerLocalRing V (C ⊔ projectiveChart k (I C) g') :=
           div_mem_centerLocalRing
-            (Fidelity.centerLocalRing_subset V _
+            (Monomialization.subset_centerLocalRing V _
               (Algebra.mem_sup_right (div_mem_projectiveChart hx g')))
-            (Fidelity.centerLocalRing_subset V _
+            (Monomialization.subset_centerLocalRing V _
               (Algebra.mem_sup_right (div_mem_projectiveChart hg g')))
             (div_ne_zero hg0 hg'0) (by rw [inv_div]; exact hmin g' hg')
         rwa [div_div_div_cancel_right₀ hg'0] at h
@@ -275,7 +275,7 @@ theorem hasLocalRingsIn_blowupModel {X U : Set (Subalgebra k K)}
   obtain ⟨f, hf, hf0, hdiv⟩ := hprin V ⟨D, hD, hDV⟩ C hC hCV
   have hsub : ((C ⊔ projectiveChart k (I C) f : Subalgebra k K) : Set K) ⊆
       centerLocalRing V C := by
-    refine sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V C) ?_
+    refine sup_subset_centerLocalRing (Monomialization.subset_centerLocalRing V C) ?_
     have hle : projectiveChart k (I C) f ≤ centerLocalSubalgebra V C := by
       refine Algebra.adjoin_le ?_
       rintro _ ⟨x, hx, rfl⟩
@@ -291,7 +291,7 @@ theorem modelDominates_blowupModel_projModel (X : Set (Subalgebra k K)) (S : Fin
     ModelDominates (blowupModel X (fun _ => S)) (projModel k S) := by
   rintro _ ⟨C, -, g, hg, hg0, rfl⟩ V -
   exact ⟨_, ⟨g, hg, hg0, rfl⟩,
-    fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right hx)⟩
+    fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right hx)⟩
 
 /-- The other half of Vojta, Lemma 2.3. Let the elements of `T` be in the local ring of `C` at the center of `V`. Then the ideal that `insert 1 T` generates is principal at this center, with the generator `1`. -/
 theorem isPrincipalAtCenter_insert_one [DecidableEq K] {V : ValuationSubring K}
@@ -300,7 +300,7 @@ theorem isPrincipalAtCenter_insert_one [DecidableEq K] {V : ValuationSubring K}
   refine ⟨1, Finset.mem_insert_self 1 T, one_ne_zero, fun x hx => ?_⟩
   rw [div_one]
   rcases Finset.mem_insert.mp hx with rfl | hx
-  · exact Fidelity.centerLocalRing_subset V C C.one_mem
+  · exact Monomialization.subset_centerLocalRing V C C.one_mem
   · exact hT x hx
 
 end Blowup

@@ -156,7 +156,7 @@ theorem PatchingOn.mono {𝒰 𝒰' : Set (ValuationSubring K)} (h : PatchingOn 
 
 /-- **`P(∅)` holds** (handbook Lemma 12.19.20, part 3): take `W = M`. -/
 theorem patchingOn_empty : PatchingOn k (∅ : Set (ValuationSubring K)) :=
-  fun M hM => ⟨M, hM, Fidelity.modelDominates_refl M, fun _ hU => hU, fun _ hU => hU.elim⟩
+  fun M hM => ⟨M, hM, modelDominates_refl M, fun _ hU => hU, fun _ hU => hU.elim⟩
 
 /-- **`P` holds for the union of two sets** (Lemma 1.2 of the note, part 2). Apply `P(𝒰₁)` to `M` to get `W₁`, then `P(𝒰₂)` to `W₁` to get `W₂`. The members of `𝒰₁` have a regular center on `W₁`, so on `W₂`. -/
 theorem PatchingOn.union {𝒰₁ 𝒰₂ : Set (ValuationSubring K)} (h₁ : PatchingOn k 𝒰₁)

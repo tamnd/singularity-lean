@@ -50,7 +50,7 @@ variable {V : ValuationSubring K} {C D : Subalgebra k K} {S T : Finset K}
 /-- The element `0` is in the ideal that `S` generates. -/
 theorem zero_mem_spanAt (V : ValuationSubring K) (C : Subalgebra k K) (S : Finset K) :
     (0 : K) ∈ spanAt V C S :=
-  ⟨fun _ => 0, fun _ _ => Fidelity.centerLocalRing_subset V C C.zero_mem, by simp⟩
+  ⟨fun _ => 0, fun _ _ => Monomialization.subset_centerLocalRing V C C.zero_mem, by simp⟩
 
 /-- The ideal that `S` generates is closed under sums. -/
 theorem add_mem_spanAt {x y : K} (hx : x ∈ spanAt V C S) (hy : y ∈ spanAt V C S) :
@@ -137,7 +137,7 @@ theorem isPrincipalAtCenter_one (V : ValuationSubring K) (C : Subalgebra k K) :
     IsPrincipalAtCenter V C 1 := by
   refine ⟨1, Finset.mem_one.mpr rfl, one_ne_zero, fun x hx => ?_⟩
   rw [Finset.mem_one.mp hx, div_one]
-  exact Fidelity.centerLocalRing_subset V C C.one_mem
+  exact Monomialization.subset_centerLocalRing V C C.one_mem
 
 /-- A finite product of ideals that are principal at the center of `V` is principal. -/
 theorem isPrincipalAtCenter_prod [DecidableEq K] {ι : Type*} (s : Finset ι)
@@ -269,7 +269,7 @@ theorem modelDominates_blowupModel_pullbackIdeal (X W : Set (Subalgebra k K))
   · obtain ⟨C, hC, hCD, heq⟩ := exists_pullbackIdeal_eq I h
     rw [heq] at hg ⊢
     refine ⟨C ⊔ projectiveChart k (I C) g, ⟨C, hC, g, hg, hg0, rfl⟩, ?_⟩
-    exact fun x hx => Fidelity.centerLocalRing_subset V _ (sup_le_sup_right hCD _ hx)
+    exact fun x hx => Monomialization.subset_centerLocalRing V _ (sup_le_sup_right hCD _ hx)
   · classical
     rw [pullbackIdeal, dite_eq_right h] at hg
     exact absurd hg (Finset.notMem_empty g)
@@ -288,7 +288,7 @@ theorem hasLocalRingsIn_join_of_quasiDominates {W X : Set (Subalgebra k K)}
   have hAV : ∀ a : A, (a : K) ∈ V := fun a => hV ⟨a, le_sup_right (a := D) (b := A) a.2⟩
   refine ⟨D, hD, hDV, ?_⟩
   exact (centerLocalRing_subset_of_subset (sup_subset_centerLocalRing
-    (Fidelity.centerLocalRing_subset V D) (h V A hA D hD hAV hDV))).antisymm
+    (Monomialization.subset_centerLocalRing V D) (h V A hA D hD hAV hDV))).antisymm
     (centerLocalRing_mono V le_sup_left)
 
 /-- If `W` dominates `X`, then `W` has its local rings in the join of `W` and `X`. At a chart `D` of `W`, the domination gives a chart `A` of `X` in the local ring of `D`, so `D ⊔ A` and `D` have the same local ring. -/
@@ -300,7 +300,7 @@ theorem hasLocalRingsIn_join_left_of_modelDominates {W X : Set (Subalgebra k K)}
     sup_subset_valuationSubring hDV fun a => centerLocalRing_subset_valuationSubring hDV (hAD a.2),
     ?_⟩
   exact (centerLocalRing_mono V le_sup_left).antisymm (centerLocalRing_subset_of_subset
-    (sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V D) hAD))
+    (sup_subset_centerLocalRing (Monomialization.subset_centerLocalRing V D) hAD))
 
 /-- If `W` dominates the model `X`, then `W` and the join of `W` and `X` have the same local rings: each has its local rings in the other. -/
 theorem hasLocalRingsIn_join_of_modelDominates {W X : Set (Subalgebra k K)} (hX : IsModel k X)
@@ -326,14 +326,14 @@ theorem modelDominates_blowupModel_mul [DecidableEq K] (X : Set (Subalgebra k K)
   obtain ⟨b, hb, hb0, hbmin⟩ := exists_div_mem_of_finset V ⟨b₀, hb₀, right_ne_zero_of_mul hg0⟩
   have hD : ∀ x ∈ I C * J C, x / (a₀ * b₀) ∈
       centerLocalRing V (C ⊔ projectiveChart k (I C * J C) (a₀ * b₀)) := fun x hx =>
-    Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_right (div_mem_projectiveChart hx _))
+    Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_right (div_mem_projectiveChart hx _))
   have hab : a * b ∈ I C * J C := Finset.mul_mem_mul ha hb
   have hinv : (a * b / (a₀ * b₀))⁻¹ ∈ V := by
     rw [inv_div, mul_div_mul_comm]
     exact mul_mem (hamin a₀ ha₀) (hbmin b₀ hb₀)
   refine ⟨C ⊔ projectiveChart k (I C) a, ⟨C, hC, a, ha, ha0, rfl⟩, ?_⟩
   refine sup_subset_centerLocalRing
-    (fun x hx => Fidelity.centerLocalRing_subset V _ (Algebra.mem_sup_left hx)) ?_
+    (fun x hx => Monomialization.subset_centerLocalRing V _ (Algebra.mem_sup_left hx)) ?_
   have hle : projectiveChart k (I C) a ≤
       centerLocalSubalgebra V (C ⊔ projectiveChart k (I C * J C) (a₀ * b₀)) := by
     refine Algebra.adjoin_le ?_
@@ -398,7 +398,7 @@ theorem isModel (h : IsAdmissibleBlowup U X X') (hX : IsModel k X) : IsModel k X
 /-- A tower of blowups of `X` is proper and birational over `X`. -/
 theorem isProperBirational (h : IsAdmissibleBlowup U X X') : IsProperBirational X' X := by
   induction h with
-  | refl => exact ⟨Fidelity.modelDominates_refl X, fun _ hV => hV⟩
+  | refl => exact ⟨modelDominates_refl X, fun _ hV => hV⟩
   | step _ hI _ ih => exact isProperBirational_trans (isProperBirational_blowupModel hI) ih
 
 /-- A valuation has a center on a tower of blowups of `X` if and only if it has a center on `X`. -/

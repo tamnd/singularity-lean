@@ -142,7 +142,7 @@ theorem centerLocalRing_sup_eq {V : ValuationSubring K} {C D : Subalgebra k K}
     (hD : (D : Set K) ⊆ centerLocalRing V C) :
     centerLocalRing V (C ⊔ D) = centerLocalRing V C :=
   (centerLocalRing_subset_of_subset
-    (sup_subset_centerLocalRing (Fidelity.centerLocalRing_subset V C) hD)).antisymm
+    (sup_subset_centerLocalRing (Monomialization.subset_centerLocalRing V C) hD)).antisymm
     (centerLocalRing_mono V (le_sup_left (a := C) (b := D)))
 
 /-- If `V ⊇ C` and `D` is contained in the local ring of `C` at the center of `V`, then `V ⊇ C ⊔ D`. -/
@@ -387,7 +387,7 @@ theorem fundamentalOn_of_weakPatchingCondition (hN : CompleteNormalCompletion k 
       centerLocalRing_subset_valuationSubring hCV (hDC d.2)
     obtain ⟨B, hB, hBV⟩ := h₄.2.2.1 V (algebraMap_mem_of_hasCenterOn ⟨C, hC, hCV⟩)
     refine ⟨B, hB, ?_⟩
-    calc (B : Set K) ⊆ centerLocalRing V B := Fidelity.centerLocalRing_subset V B
+    calc (B : Set K) ⊆ centerLocalRing V B := Monomialization.subset_centerLocalRing V B
       _ = centerLocalRing V D := hiso B hB D hD hBV hDV
       _ ⊆ centerLocalRing V C := centerLocalRing_subset_of_subset hDC
 

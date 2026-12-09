@@ -112,7 +112,7 @@ theorem twoModelsFour_conclusion_of_isRegularModel {S X₁ X₂ : Set (Subalgebr
     ∃ Y : Set (Subalgebra k K), IsModel k Y ∧ IsProperBirational Y S ∧ ModelDominates Y X₁ ∧
       ModelDominates Y X₂ ∧ ∀ V : ValuationSubring K,
         HasRegularCenterOn V X₁ ∨ HasRegularCenterOn V X₂ → HasRegularCenterOn V Y := by
-  refine ⟨X₁, hX₁, hX₁S, Fidelity.modelDominates_refl X₁, h₁₂, fun V hV => ?_⟩
+  refine ⟨X₁, hX₁, hX₁S, modelDominates_refl X₁, h₁₂, fun V hV => ?_⟩
   have hc : HasCenterOn V X₁ := by
     rcases hV with ⟨B, hB, hBV, -⟩ | ⟨B, hB, hBV, -⟩
     · exact ⟨B, hB, hBV⟩

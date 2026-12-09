@@ -207,7 +207,7 @@ theorem hasCenterOn_of_centerSpecializes {X X₀ : Set (Subalgebra k K)} (hX : I
   obtain ⟨C₁, hC₁, C₂, -, hC₁V, hC₂μ, hsub⟩ := h
   refine ⟨E, hE, fun e => centerLocalRing_subset_valuationSubring hC₂μ (hsub ?_)⟩
   rw [← centerLocalRing_eq_of_isModel hX hC₀ hC₁ hC₀V hC₁V, ← hEC₀]
-  exact Fidelity.centerLocalRing_subset V E e.2
+  exact Monomialization.subset_centerLocalRing V E e.2
 
 end Submodel
 

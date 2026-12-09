@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Known.DimZero
+import Singularity.Statements.Main
 import Singularity.Algebra.Regular
 import Mathlib.AlgebraicGeometry.Noetherian
 
@@ -24,6 +24,12 @@ open AlgebraicGeometry Order Topology
 universe u
 
 namespace Singularity
+
+/-- A field is a regular local ring. -/
+lemma isRegularLocalRing_of_isField {R : Type*} [CommRing R] (h : IsField R) :
+    IsRegularLocalRing R := by
+  let := h.toField
+  infer_instance
 
 /-- The dimension of a local ring of a scheme is at most the dimension of the scheme. -/
 lemma ringKrullDim_stalk_le_topologicalKrullDim {X : Scheme.{u}} (x : X) :

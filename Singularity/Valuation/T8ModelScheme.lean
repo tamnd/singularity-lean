@@ -93,7 +93,7 @@ theorem centerPoint_asIdeal (V : ValuationSubring K) (A : Subalgebra k K)
 /-- A chart `A` is contained in its local ring at the center of each valuation. -/
 theorem le_centerLocalSubalgebra (V : ValuationSubring K) (A : Subalgebra k K) :
     A ≤ centerLocalSubalgebra V A :=
-  Fidelity.centerLocalRing_subset V A
+  Monomialization.subset_centerLocalRing V A
 
 /-- The inclusion of the chart `A` in its local ring at the center of `V`. -/
 noncomputable instance (V : ValuationSubring K) (A : Subalgebra k K) :

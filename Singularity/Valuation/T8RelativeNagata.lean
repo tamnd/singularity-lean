@@ -70,7 +70,7 @@ theorem exists_relativeCompletion (hN : NagataCompactification k K)
     (fun V hV => hasCenterOn_join_iff.2 ⟨hYc V hV, hX.2.2.1 V hV⟩), ?_, ?_⟩
   · rintro _ ⟨D, hD, rfl⟩ V -
     obtain ⟨C, -, B, hB, rfl⟩ := mem_join.mp hD
-    exact ⟨B, hB, fun b hb => Fidelity.centerLocalRing_subset V _
+    exact ⟨B, hB, fun b hb => Monomialization.subset_centerLocalRing V _
       (le_normalizationChart _ (le_sup_right (a := C) (b := B) hb))⟩
   · rintro V - _ ⟨D, hD, rfl⟩ A hA hV hAV
     have hDV : ∀ d : D, (d : K) ∈ V := fun d => hV ⟨d, le_normalizationChart D d.2⟩
@@ -79,9 +79,9 @@ theorem exists_relativeCompletion (hN : NagataCompactification k K)
     have h1 : (normalizationChart D : Set K) ⊆ centerLocalRing V A :=
       normalizationChart_subset_centerLocalRing (hW₀.2.2.1 A hA).2
         (isIntegrallyClosed_centerLocalSubalgebra A hAV)
-        ((Fidelity.centerLocalRing_subset V D).trans hDA.subset)
+        ((Monomialization.subset_centerLocalRing V D).trans hDA.subset)
     have h2 : (A : Set K) ⊆ centerLocalRing V (normalizationChart D) :=
-      ((Fidelity.centerLocalRing_subset V A).trans hDA.symm.subset).trans
+      ((Monomialization.subset_centerLocalRing V A).trans hDA.symm.subset).trans
         (centerLocalRing_mono V (le_normalizationChart D))
     exact (centerLocalRing_subset_of_subset h1).antisymm (centerLocalRing_subset_of_subset h2)
 

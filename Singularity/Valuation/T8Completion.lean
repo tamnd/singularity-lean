@@ -114,7 +114,7 @@ theorem sup_adjoin_le_centerLocalSubalgebra {V : ValuationSubring K} {C : Subalg
     {I : Finset K} (hI : ∀ y ∈ I, y ≠ 0 ∧ y⁻¹ ∈ C)
     (hV : ∀ d : (C ⊔ Algebra.adjoin k (I : Set K) : Subalgebra k K), (d : K) ∈ V) :
     C ⊔ Algebra.adjoin k (I : Set K) ≤ centerLocalSubalgebra V C := by
-  refine sup_le (fun x hx => Fidelity.centerLocalRing_subset V C hx)
+  refine sup_le (fun x hx => Monomialization.subset_centerLocalRing V C hx)
     (Algebra.adjoin_le fun y hy => ?_)
   have hyV : y ∈ V := hV ⟨y, Algebra.mem_sup_right (Algebra.subset_adjoin hy)⟩
   exact ⟨1, C.one_mem, y⁻¹, (hI y hy).2, inv_ne_zero (hI y hy).1, by rwa [inv_inv],
@@ -175,7 +175,7 @@ theorem modelRestriction : ModelRestriction k K := by
     exact centerLocalRing_mono V (le_sup_left : C w' ≤ D w') h2
   · intro E hE V hEV
     obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hE)
-    exact ⟨A w, hA w, fun x hx => Fidelity.centerLocalRing_subset V (D w) (hAD w hx)⟩
+    exact ⟨A w, hA w, fun x hx => Monomialization.subset_centerLocalRing V (D w) (hAD w hx)⟩
   · intro V hV
     obtain ⟨w, hw, hDV⟩ := hcov V hV
     exact ⟨D w, hmemY w hw, hDV⟩
@@ -377,7 +377,7 @@ theorem isIntegrallyClosed_centerLocalSubalgebra {V : ValuationSubring K} (B : S
   set q := valuationCenter V B h
   have hmemq : ∀ a : B, a ∈ q ↔ V.valuation a < 1 := fun a =>
     V.valuation_lt_one_iff ⟨a, h a⟩
-  have hBT : ∀ a : B, (a : K) ∈ T := fun a => Fidelity.centerLocalRing_subset V B a.2
+  have hBT : ∀ a : B, (a : K) ∈ T := fun a => Monomialization.subset_centerLocalRing V B a.2
   let j : B →+* T := (B.val : B →+* K).codRestrict T hBT
   let _ : Algebra B T := j.toAlgebra
   have hloc : IsLocalization q.primeCompl T := by
@@ -432,8 +432,8 @@ theorem normalizationChart_subset_centerLocalRing {V : ValuationSubring K}
   have : IsFractionRing (centerLocalSubalgebra V B) K := by
     refine IsFractionRing.of_field _ K fun z => ?_
     obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective (A := B) z
-    exact ⟨⟨x, Fidelity.centerLocalRing_subset V B x.2⟩,
-      ⟨y, Fidelity.centerLocalRing_subset V B y.2⟩, rfl⟩
+    exact ⟨⟨x, Monomialization.subset_centerLocalRing V B x.2⟩,
+      ⟨y, Monomialization.subset_centerLocalRing V B y.2⟩, rfl⟩
   exact fun x hx => mem_of_isIntegral (T := centerLocalSubalgebra V B) hCB
     (mem_normalizationChart.mp hx)
 
@@ -545,7 +545,7 @@ theorem exists_regularOn_finset' (hF : FundamentalPair k K) {M₀ : Set (Subalge
   classical
   induction t using Finset.induction_on with
   | empty =>
-    refine ⟨M₀, h₀, Fidelity.modelDominates_refl M₀, fun V hV => ?_⟩
+    refine ⟨M₀, h₀, modelDominates_refl M₀, fun V hV => ?_⟩
     rcases hV with hV | ⟨B, hB, -⟩
     · exact hV
     · simp at hB
