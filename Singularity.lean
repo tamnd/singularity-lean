@@ -238,6 +238,7 @@ import Singularity.Algebra.RelativeFrobenius
 import Singularity.Algebra.RelativeFrobeniusRank
 import Singularity.Algebra.FrobeniusPolynomial
 import Singularity.Algebra.GradedMonoidAlgebra
+import Singularity.Algebra.GradedMonoidAlgebraNormal
 import Singularity.Algebra.MonoidAlgebraDimension
 import Singularity.Algebra.MonoidAlgebraFlat
 import Singularity.Algebra.MonoidAlgebraCompletion
