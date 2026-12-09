@@ -18,7 +18,7 @@ Chapter 23 of Volume 10 of the handbook proves resolution over every field of cl
 
 ## What is not here
 
-Both are definitions of propositions. The book asks Question 23.3.8 for `n ≥ 2`; for `n ≤ 1` the answer is yes (Remark 23.3.6), which is not proved here. Proposition 25.2.5 answers the question about the hull in the negative, which is not proved here either.
+Both are definitions of propositions. The book asks Question 23.3.8 for `n ≥ 2`; for `n ≤ 1` the answer is yes (Remark 23.3.6), which is not proved here. Proposition 25.2.5 answers the question about the hull in the negative; `Singularity/AllFields/PowerSeriesHull.lean` proves it (`not_questionHullExample`).
 -/
 
 universe u
