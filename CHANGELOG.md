@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.101 - 2026-12-09
+
+This release proves Corollary 6.5.4(1), that the toric morphism of a subdivision is proper (with toric varieties separated), adds the glued ideal sheaves of Proposition 6.4.4(5) and Corollary 6.5.4(2), shows that the ideal sheaf of the resolution in Corollary 25.1.2(a) has the chart form, proves Lemma 4 of the proof of Kaplansky's theorem A.4.15, and completes more of Examples 7.3.9 and 7.5.6.
+
+### Added
+- Proposition 6.4.4(5) and Corollary 6.5.4(2): the glued ideal sheaves I_tau, with support V(tau), and I', the unit ideal off the new ray (#2560)
+- Corollary 6.5.4(1): toric varieties are separated, a refinement of fans with the same support gives a proper toric morphism, and so the morphism of a subdivision is proper (#2557, #2559)
+- Example 7.3.9: the point w' in coordinates (x, y - x), centred at the origin, agrees with w_(1/2) on monomials and is separated from it by J = (y - x) + (x, y)^2 (#2562)
+- Example 7.5.6(5) to (8): E4 is the only point with |x| = e^(-(sqrt 2 - 1)), the branches of the fibre over w_a for rational a, and the fibre is a single point iff a is irrational (#2558)
+- Corollary 25.1.2(a): every ideal sheaf of finite type on Proj A has the chart form, and the blowup of a scheme that is Proj over R along such a sheaf is Proj over R (#2556)
+- Appendix A.4.15, Kaplansky's uniqueness theorem, Lemma 4: the radius, the estimate within the breadth, and the step towards a root (#2561, #2563)
+
+### Changed
+- The chart lemma of the toric morphism of a subdivision is shared instead of duplicated (#2564)
+
 ## 0.11.100 - 2026-12-09
 
 This release completes Example 16.1.2 (facts 2 and 4 were added since 0.11.97), finishes the three pieces of Proposition 4.2.5 for the schemes of proper models, adds most of Theorem 7.5.3 on the retraction onto the skeleton, proves Theorem 1.1.6 in book form, and adds steps of Examples 2.5.1 and 16.1.5.
