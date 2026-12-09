@@ -140,6 +140,7 @@ import Singularity.Link.SkeletonDisjoint
 import Singularity.Link.SkeletonFace
 import Singularity.Link.SkeletonCover
 import Singularity.Link.SkeletonClosed
+import Singularity.Link.SkeletonRetraction
 import Singularity.Link.SncLink
 import Singularity.Link.ToricCone
 import Singularity.Link.ToricLink
