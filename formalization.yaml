@@ -83381,6 +83381,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the ideal (x, y^2) is good for the boundary (x) at the monomial point of the plane with |x| = exp(-1) and |y| = exp(-1/2), over a field of characteristic p with [k : k^p] finite, by Proposition 9.2.5(4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.isNowhereDense_support_planeX
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the boundary (x) of the plane has nowhere dense support. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.QuadricCone.not_isGoodAt_planePoint_vertexWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook: the ideal (x, y^2) is not good for the boundary (x) at the monomial point of the plane with |x| = exp(-1) and |y| = exp(-3/4), over a field of characteristic p with [k : k^p] finite. The only point of the normalized blowup over it is centred at the vertex of the chart, where the blowup is not log regular, so Proposition 9.4.2(a) applies. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Toric.isNormalizedBlowup_monomialIdeal_planeBasis
       kind: theorem
       status: proved

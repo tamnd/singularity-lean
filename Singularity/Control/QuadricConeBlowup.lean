@@ -29,9 +29,7 @@ Let `k` be a field, `X = A² = Spec k[x, y]` with boundary `π = (x)` and `I' = 
 * `Singularity.QuadricCone.isNormalizedBlowup_blowupIdeal`: the blowup of `A²` along `(x, y²)` is the normalized blowup.
 * `Singularity.QuadricCone.not_isLogRegular_vertexPoint`, `Singularity.QuadricCone.isLogRegular_edgePoint`: the local ring of the normalized blowup is not log regular for the inverse image of `(x)` at the vertex of the chart `x ≠ 0`, and is so at the generic point of the curve `x = y = 0`.
 
-## What is not proved
-
-The goodness statements of the example, that the monomial point with `|x| = e^{-1}`, `|y| = e^{-3/4}` is not good and the one with `|y| = e^{-1/2}` is, need the centres of these points of `Λ_X` on `X_{I'}` together with `Singularity.isGoodAt_iff_isLogRegular`.
+The goodness statements of the example, that the monomial point with `|x| = e^{-1}`, `|y| = e^{-3/4}` is not good and the one with `|y| = e^{-1/2}` is, are `Singularity.QuadricCone.not_isGoodAt_planePoint_vertexWeight` and `Singularity.QuadricCone.isGoodAt_planePoint_edgeWeight`, in `Control/QuadricConeGood.lean`.
 -/
 
 open AlgebraicGeometry CategoryTheory
