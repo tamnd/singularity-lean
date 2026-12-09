@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.FlatAscent
 import Singularity.Valuation.T0HenselDescent
 
 /-!
@@ -12,9 +13,9 @@ This file gives the local step of note 32, Lemma 5.1: regularity goes up along a
 ## The library check (issue #1293)
 
 * [Mat, Theorem 23.7 (i)], the descent: if `A → B` is a flat local homomorphism of Noetherian local rings and `B` is regular, then `A` is regular. The repo has it as `Singularity.Algebra.isRegularLocalRing_of_flat`. Mathlib does not have it.
-* [Mat, Theorem 23.7 (ii)], the ascent: if `A → B` is a flat local homomorphism of Noetherian local rings, `A` is regular and the closed fibre `B ⧸ 𝔪_A B` is regular, then `B` is regular. Neither Mathlib nor the repo has it. The repo has the special case `𝔪_A B = 𝔪_B` (the closed fibre is a field) as `Singularity.T0HenselDescent.isRegularLocalRing_iff_of_flat`.
+* [Mat, Theorem 23.7 (ii)], the ascent: if `A → B` is a flat local homomorphism of Noetherian local rings, `A` is regular and the closed fibre `B ⧸ 𝔪_A B` is regular, then `B` is regular. Mathlib does not have it. The repo has it as `Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre`, and the special case `𝔪_A B = 𝔪_B` (the closed fibre is a field) as `Singularity.T0HenselDescent.isRegularLocalRing_iff_of_flat`.
 
-So this file states the ascent as the named hypothesis `RegularAscent`. It is a `Prop`, not an axiom. The file proves the local step of Lemma 5.1 from it, and it proves the special case of `RegularAscent` that the repo already has.
+This file states the ascent as the proposition `RegularAscent` and proves it as `regularAscent_holds`. It proves the local step of Lemma 5.1 from it, and the special case of `RegularAscent` with `𝔪_A B = 𝔪_B`.
 
 ## What is not in this file
 
@@ -22,15 +23,16 @@ The global parts of Lemma 5.1 are not formalized: that `A₀ ⊗[k₀] k` is a d
 
 * Target: G7, sub-target G7.4 (spreading out).
 * Handbook: not yet in the handbook.
-* Status: proved from the named hypothesis `RegularAscent` ([Mat, Theorem 23.7 (ii)]).
+* Status: proved. The ascent `RegularAscent` ([Mat, Theorem 23.7 (ii)]) is proved as `regularAscent_holds`.
 * Source: note 32 (the ground field step), Lemma 5.1 and item 5 of the Lean list in Section 8; issue #1293; tracking issue #1238.
 
 ## Main definitions
 
-* `RegularAscent`: the statement of [Mat, Theorem 23.7 (ii)], a named hypothesis.
+* `RegularAscent`: the statement of [Mat, Theorem 23.7 (ii)].
 
 ## Main results
 
+* `regularAscent_holds`: `RegularAscent` holds, from `Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre`.
 * `isRegularLocalRing_of_regularAscent`: the local step of note 32, Lemma 5.1, from `RegularAscent`.
 * `isRegularLocalRing_iff_of_regularAscent`: with [Mat, Theorem 23.7 (i)], regularity of `A` and of `B` are equivalent when the closed fibre is regular.
 * `regularAscent_of_map_maximalIdeal`: the case of `RegularAscent` where `𝔪_A B = 𝔪_B`, proved with no hypothesis.
@@ -46,12 +48,17 @@ namespace Singularity.General.G7GroundField
 
 open IsLocalRing
 
-/-- **The ascent of regularity** ([Mat, Theorem 23.7 (ii)]). Let `A → B` be a flat local homomorphism of Noetherian local rings. If `A` is regular and the closed fibre `B ⧸ 𝔪_A B` is a regular local ring, then `B` is regular. Neither Mathlib nor the repo has this result. It is a named hypothesis here, not an axiom. -/
+/-- **The ascent of regularity** ([Mat, Theorem 23.7 (ii)]). Let `A → B` be a flat local homomorphism of Noetherian local rings. If `A` is regular and the closed fibre `B ⧸ 𝔪_A B` is a regular local ring, then `B` is regular. This is a definition of a proposition, proved as `regularAscent_holds`. -/
 def RegularAscent : Prop :=
   ∀ (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A] [IsLocalRing B]
     [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B] [IsLocalHom (algebraMap A B)],
     IsRegularLocalRing A → IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B)) →
       IsRegularLocalRing B
+
+/-- **`RegularAscent` holds** ([Mat, Theorem 23.7 (ii)]), from `Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre`. -/
+theorem regularAscent_holds : RegularAscent.{u} := by
+  intro A B _ _ _ _ _ _ _ _ _ hA hfib
+  exact Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre (A := A) (B := B)
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A] [IsLocalRing B]
   [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B] [IsLocalHom (algebraMap A B)]
