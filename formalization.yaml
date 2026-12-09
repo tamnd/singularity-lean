@@ -66377,14 +66377,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the fundamental inequality: the sum of e_i f_i over the extensions of v to L is at most [L:K]. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.FundamentalEquality
-      kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality, Appendix A.4.5 [Ser79, Chapter I, Section 4, Propositions 8 and 10], as a named input: for v discrete of rank one with integral closure finite over the valuation ring, the sum of e_i f_i is [L:K]. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.algebraMap_integralClosure_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: the map from a valuation ring O_v of K to its integral closure in L is injective. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.algebraMap_coe_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: an element of O_v has the same image in L directly and through the integral closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDedekindDomain_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: if O_v is a discrete valuation ring and its integral closure B in L is finite over O_v, then B is a Dedekind domain. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_lt_one_iff_inv_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: for a maximal ideal q of B, the q-adic value of x is below 1 if and only if x = 0 or the inverse of x is not in the valuation ring of the q-adic valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuationSubring_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: different maximal ideals of B give different valuation rings of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_algebraMap_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: the q-adic valuation is at most 1 on O_v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isExtension_valuationSubring_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality: for q over the maximal ideal of O_v, the valuation ring of the q-adic valuation extends O_v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIdx_le_ramificationIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality [Ser79, Chapter I, Section 4]: the ramification index of q over O_v is at most the ramification index e(w_q/v) of Definition 4.4.1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDeg_le_inertiaDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, a step of the case of equality [Ser79, Chapter I, Section 4]: the inertia degree of q over O_v is at most the inertia degree f(w_q/v) of Definition 4.4.1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality, Appendix A.4.5 [Ser79, Chapter I, Section 4, Propositions 8 and 10]: for O_v a discrete valuation ring whose integral closure in L is finite over O_v, the sum of e_i f_i over the extensions of v to L is [L:K]. It used to be the named input FundamentalEquality. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality for v discrete of rank one and L/K separable, given the named input FundamentalEquality. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.3 of the handbook, the case of equality for O_v a discrete valuation ring and L/K separable: the sum of e_i f_i is [L:K]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_basis_valuation_sum_eq
       kind: theorem
       status: proved
