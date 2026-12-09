@@ -25,6 +25,7 @@ Let `k` be a field, `X = A² = Spec k[x, y]` with boundary `π = (x)` and `I' = 
 * `Singularity.IsBlowup.isNormalizedBlowup_of_isIntegrallyClosed`: a blowup with integrally closed local domains is the normalized blowup.
 * `Singularity.Algebra.isNormalizedBlowup_blowupSchemeToSpec`: the blowup of `Spec A` along `(g_i)` is the normalized blowup when its charts `A[I/g_i]` are integrally closed domains.
 * `Singularity.Algebra.isLogRegular_pullbackIdealAt_blowupSchemeChartι_iff`: log regularity of the blowup at a point of the chart `Spec A[I/x]` is that of the localization of `A[I/x]`.
+* `Singularity.Toric.isNormalizedBlowup_monomialIdeal_planeBasis`: the blowup of `A²` along an integrally closed monomial ideal is the normalized blowup.
 * `Singularity.QuadricCone.isNormalizedBlowup_blowupIdeal`: the blowup of `A²` along `(x, y²)` is the normalized blowup.
 * `Singularity.QuadricCone.not_isLogRegular_vertexPoint`, `Singularity.QuadricCone.isLogRegular_edgePoint`: the local ring of the normalized blowup is not log regular for the inverse image of `(x)` at the vertex of the chart `x ≠ 0`, and is so at the generic point of the curve `x = y = 0`.
 
@@ -175,6 +176,21 @@ theorem isToricCone_normalCone_planeBasis {q : ℕ} (a : Fin q → monoid (cone 
     (monoid_le_monoid_normalCone a j (mem_monoid_planeBasis.2 (by simp)))
     (monoid_le_monoid_normalCone a j (mem_monoid_planeBasis.2 (by simp)))
 
+/-- The blowup of `A² = Spec k[x, y]` along an integrally closed monomial ideal `I` is the normalized blowup along `I`. Every power of `I` is integrally closed by Proposition 6.4.6(3), so the charts of the blowup are the toric rings of the cones of the normal fan of `I`, and these are integrally closed domains. -/
+theorem isNormalizedBlowup_monomialIdeal_planeBasis (k : Type u) [Field k] {q : ℕ}
+    (a : Fin q → monoid (cone planeBasis))
+    (ha : Algebra.integralClosurePow (monomialIdeal k a) 1 = monomialIdeal k a) :
+    IsNormalizedBlowup (Algebra.blowupSchemeToSpec (monomialIdeal k a))
+      (Algebra.specIdealSheaf (monomialIdeal k a)) := by
+  have : IsNoetherianRing (toricRing k (cone planeBasis)) :=
+    isNoetherianRing_toricRing k ⟨_, rfl⟩
+  have hI := integralClosurePow_monomialIdeal_eq_pow a ha
+  refine Algebra.isNormalizedBlowup_blowupSchemeToSpec
+    (fun j => AddMonoidAlgebra.single (a j) (1 : k)) (fun j => ?_) fun j => ?_
+  · exact (idealChartEquivMonoidAlgebra k a j hI).toMulEquiv.isDomain _
+  · have := isIntegrallyClosed_toricRing k (isToricCone_normalCone_planeBasis a j)
+    exact IsIntegrallyClosed.of_equiv (idealChartEquivMonoidAlgebra k a j hI).symm
+
 end Toric
 
 namespace QuadricCone
@@ -237,16 +253,8 @@ theorem integralClosurePow_blowupIdeal (n : ℕ) :
 /-- **Example 9.3.4 of Volume 10**, step (b): the blowup of `A² = Spec k[x, y]` along `I' = (x, y²)` is the normalized blowup along `I'`. Its charts are the toric rings of the cones of the normal fan of `I'`, since every power of `I'` is integrally closed, and these are integrally closed domains. -/
 theorem isNormalizedBlowup_blowupIdeal :
     IsNormalizedBlowup (Algebra.blowupSchemeToSpec (blowupIdeal k))
-      (Algebra.specIdealSheaf (blowupIdeal k)) := by
-  have : IsNoetherianRing (toricRing k (cone planeBasis)) :=
-    isNoetherianRing_toricRing k ⟨_, rfl⟩
-  refine Algebra.isNormalizedBlowup_blowupSchemeToSpec (fun j => single (blowupExp j) (1 : k))
-    (fun j => ?_) fun j => ?_
-  · exact (idealChartEquivMonoidAlgebra k blowupExp j
-      (integralClosurePow_blowupIdeal k)).toMulEquiv.isDomain _
-  · have := isIntegrallyClosed_toricRing k (isToricCone_normalCone_planeBasis blowupExp j)
-    exact IsIntegrallyClosed.of_equiv
-      (idealChartEquivMonoidAlgebra k blowupExp j (integralClosurePow_blowupIdeal k)).symm
+      (Algebra.specIdealSheaf (blowupIdeal k)) :=
+  isNormalizedBlowup_monomialIdeal_planeBasis k blowupExp (integralClosurePow_blowupIdeal_one k)
 
 /-- The cone `τ_0` of the normal fan of `(x, y²)` at `x` is `{u ≥ 0 : u_0 ≤ 2 u_1}`. -/
 theorem mem_normalCone_zero {u : Fin 2 → ℝ} :
