@@ -21,6 +21,7 @@ The lifting property of `R` is the hypothesis `C.HasLogLifting p b`, given for n
 * `coeff_mem_map_taylorCoeffIdeal`: the core of Lemma 9.3.6 and Proposition 9.3.3, for a ring map `ψ : R → T[[M]]` that lifts `φ : R → T` and sends `e^a` to `φ(e^a)` times a multiplicative unit. It is the case of a log chart of `TaylorData.coeff_mem_map_taylorCoeffIdeal`.
 * `taylorCoeffIdeal_map_le`: Lemma 9.3.6, `Tc_{R'}(φ(J) R') ⊆ φ(Tc_R(J)) R'`.
 * `seminormIdeal_taylorCoeffIdeal_map_le`: its consequence for seminorms bounded by `1`.
+* `exists_substAlgHom_comp_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), the substitution `σ` with `τ₂ = σ ∘ τ₁`.
 * `taylorCoeffIdeal_eq_of_isLogTaylorMap`: Lemma 9.1.6(1), `Tc_R(J)` does not depend on the chart, the lifts of the `p`-basis and the log Taylor map.
 -/
 
@@ -100,6 +101,26 @@ theorem seminormIdeal_taylorCoeffIdeal_map_le [Fact p.Prime] (hL : C.HasLogLifti
     seminormIdeal v (taylorCoeffIdeal τ' (J.map φ)) ≤
       seminormIdeal v ((taylorCoeffIdeal τ J).map φ) :=
   seminormIdeal_mono hv (taylorCoeffIdeal_map_le hL hp hτ hτ' φ hφ J)
+
+/-- Lemma 9.1.6(1), the substitution. For two log charts of a Noetherian local ring `R` for the same ideal `P`, lifts `b₁`, `b₂` of `p`-bases and log Taylor maps `τ₁`, `τ₂`, if `R` has characteristic `p` and the lifting property for the first choice, there are power series `a_j` with constant coefficient `0` in the variables `N₂` of `τ₂` such that `τ₂ = σ ∘ τ₁` for the continuous `R`-algebra map `σ : R[[N₁]] → R[[N₂]]` that substitutes `a_j` for the variable `N₁_j`; so `σ(N₁) ⊆ (N₂)`. The `a_j` are those of the book: `e^a = u_a e₂^(a')` by Lemma 9.1.8, and `σ` sends `X_i`, `Y_l`, `Z_m` to `U_(ε_i) - 1`, `τ₂(y_l) - y_l` and `τ₂(b_m) - b_m` (`TaylorData.exists_subst_eq`). -/
+theorem exists_substAlgHom_comp_eq_of_isLogTaylorMap [Fact p.Prime]
+    {C₁ C₂ : LogChart R' P'} {s₁ s₂ : ℕ} {b₁ : Fin s₁ → R'} {b₂ : Fin s₂ → R'}
+    {τ₁ : R' →+* MvPowerSeries (Fin C₁.rank ⊕ Fin C₁.dim ⊕ Fin s₁) R'}
+    {τ₂ : R' →+* MvPowerSeries (Fin C₂.rank ⊕ Fin C₂.dim ⊕ Fin s₂) R'}
+    (hL₁ : C₁.HasLogLifting p b₁) (hp : (p : R') = 0) (hτ₁ : IsLogTaylorMap C₁ b₁ τ₁)
+    (hτ₂ : IsLogTaylorMap C₂ b₂ τ₂) :
+    ∃ (a : Fin C₁.rank ⊕ Fin C₁.dim ⊕ Fin s₁ →
+        MvPowerSeries (Fin C₂.rank ⊕ Fin C₂.dim ⊕ Fin s₂) R') (ha : HasSubst a),
+      (∀ j, constantCoeff (a j) = 0) ∧ τ₂ = (substAlgHom ha).toRingHom.comp τ₁ := by
+  obtain ⟨W, hW, hW0, hWadd⟩ := exists_transferUnit (C := C₁) hp hτ₂ (RingHom.id R')
+    fun a => C₁.le_radical_span_mono a
+  obtain ⟨a, ha0, h⟩ := TaylorData.exists_subst_eq (D := C₁.toTaylorData b₁) hL₁ hp
+    hτ₁.isTaylorMap (RingHom.id R') (τ₂.comp (RingHom.id R')) (fun x => hτ₂.constantCoeff_eq _) W
+    hW hW0 hWadd
+  refine ⟨a, hasSubst_of_constantCoeff_zero ha0, ha0, RingHom.ext fun f => ?_⟩
+  have h1 := h f
+  simp only [RingHom.comp_apply, RingHom.id_apply, map_id] at h1
+  exact h1.trans (congrFun (coe_substAlgHom (hasSubst_of_constantCoeff_zero ha0)) (τ₁ f)).symm
 
 /-- Lemma 9.1.6(1): the Taylor coefficient ideal does not depend on the choices. For two log charts of a Noetherian local ring `R` for the same ideal `P`, lifts `b₁`, `b₂` of `p`-bases and log Taylor maps `τ₁`, `τ₂`, if `R` has characteristic `p` and the lifting property for both data, then `Tc_{τ₁}(J) = Tc_{τ₂}(J)`. -/
 theorem taylorCoeffIdeal_eq_of_isLogTaylorMap [Fact p.Prime]
