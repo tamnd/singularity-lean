@@ -42,7 +42,7 @@ The blowup of `Spec A` along `J = (g_1, ..., g_m)` is `Singularity.Algebra.blowu
 
 ## What is not proved
 
-Part (b) is proved for the affine charts, and the chart `Singularity.idealChart` of the blowup scheme is identified with the subring `blowupChart A g i` of `K`. We do not identify the function field of `Singularity.Algebra.blowupScheme` with `K`, and we do not state the centre of `V` as a point of that scheme in the sense of `Singularity.Scheme.IsCenter`.
+Part (b) is proved for the affine charts, and the chart `Singularity.idealChart` of the blowup scheme is identified with the subring `blowupChart A g i` of `K`. The function field of `Singularity.Algebra.blowupScheme` is identified with `K` in `Valuation/BlowupFunctionField.lean`. We do not state the centre of `V` as a point of that scheme in the sense of `Singularity.Scheme.IsCenter`.
 -/
 
 open CategoryTheory AlgebraicGeometry IsLocalRing Singularity.Scheme

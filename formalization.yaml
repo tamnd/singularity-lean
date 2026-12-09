@@ -74772,6 +74772,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.2.1 and Propositions 4.2.4(b) and 4.2.5 of the handbook, on affine charts: for A in K with fraction field K and p the centre of V on Spec A, the stalk of Spec A at p maps onto the local ring centerLocalRing V A of the Zariski-Samuel model at the centre. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isFractionRing_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: a k-subalgebra B of K that contains a subalgebra with fraction field K has fraction field K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isFractionRing_blowupChart
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: if A in K has fraction field K, then so has the chart A[g_1/g_i, ..., g_m/g_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isFractionRing_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: if A in K has fraction field K and g_i is not zero, then the chart A[J/g_i] of the blowup scheme has fraction field K through the map chartToField. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupGenericPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the zero ideal of the Rees algebra of a nonzero ideal I of a domain, as a point of Proj. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupGenericPoint_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the point blowupGenericPoint specializes to every point of the blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.irreducibleSpace_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the blowup of a domain along a nonzero ideal is irreducible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isReduced_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the blowup of a domain is reduced, as its stalks embed in localizations of the Rees algebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isIntegral_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the blowup of a domain along a nonzero ideal is an integral scheme, with no Noetherian hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupGenericPoint_mem_chartOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: for x in I not zero, the chart D+(x t) contains the point blowupGenericPoint. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.genericPoint_mem_blowupSchemeChartOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: for x in I not zero, the chart D+(x t) of the integral blowup contains the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupSchemeChartSections
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the sections of the blowup over the chart D+(x t) are the ring A[I/x]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.span_range_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: if g_i is not zero, the ideal J = (g_1, ..., g_m) is not zero. The axioms are propext and Quot.sound.'
+    - name: Singularity.Monomialization.blowupFunctionFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the isomorphism from the function field of the blowup of A along J = (g_1, ..., g_m) to the fraction field K of A, through the chart D+(g_i t) with g_i not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.blowupFunctionFieldEquiv_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the function field of the blowup: the isomorphism blowupFunctionFieldEquiv sends the germ at the generic point of a section z of A[J/g_i] over the chart D+(g_i t) to chartToField z. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
       kind: theorem
       status: proved
