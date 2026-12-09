@@ -76913,6 +76913,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for f of positive order with rational exponents and coefficients in k, transcendental over l, (l, U) is a state.'
+    - name: Singularity.Monomialization.map_map_inclusion_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: psi = Y^p - x over l^h, read in Omega[Y], is (Y - x^{1/p})^p.'
+    - name: Singularity.Monomialization.monic_inclusion_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: psi over l^h is monic of degree p.'
+    - name: Singularity.Monomialization.aeval_inclusion_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: x^{1/p} is a zero of psi over l^h.'
+    - name: Singularity.Monomialization.isIntegral_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: x^{1/p} is integral over l^h.'
+    - name: Singularity.Monomialization.natDegree_minpoly_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for Omega algebraically closed, x^{1/p} has degree p over l^h.'
+    - name: Singularity.Monomialization.minpoly_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for Omega algebraically closed, psi is the minimal polynomial of x^{1/p} over l^h.'
+    - name: Singularity.Monomialization.irreducible_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for Omega algebraically closed, psi = Y^p - x is irreducible over l^h.'
+    - name: Singularity.Monomialization.rootDegreeSum_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for Omega algebraically closed, rds(l, psi) = p^2.'
+    - name: Singularity.Monomialization.measure_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: for Omega algebraically closed, mu(l, U, psi) = (2p, p^2).'
+    - name: Singularity.Monomialization.absVal_le_absVal_sub_pow_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: Proposition 15.3.7(2) in the example: for k of characteristic p, |x - b^p| >= |x| for every b in l.'
+    - name: Singularity.Monomialization.distance_le_absVal_sub_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 15.3.8 of the handbook: Proposition 15.3.7(1) in the example: for k of characteristic p and Omega algebraically closed, every tau of degree less than p over l^h has |U - tau| >= delta.'
     - name: Singularity.Monomialization.pow_eq_mul_one_add_pow
       kind: theorem
       status: proved
