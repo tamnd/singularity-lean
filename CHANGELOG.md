@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.108 - 2026-12-10
+
+This release proves Proposition 6.4.6(2) in its normalized form and reduces Corollary 6.5.4(2) to it, so the star subdivision of a fan is a normalized blowup once the one-line follow-up lands. It also proves Lemma 8.1.2(1) for the given z_i, the affine integral case of Proposition 6.1.9, the stalks of a blowup as local rings of its charts for Proposition 7.6.5, and the first lemmas of the special case of Theorem 13.4.3.
+
+### Added
+- Proposition 6.4.6(2): X_Sigma_I -> U_sigma is the normalized blowup along a monomial ideal I, over a field (#2634)
+- Corollary 6.5.4(2), assembly: the star subdivision is a normalized blowup, given 6.4.6(2) on one chart (#2633)
+- Lemma 8.1.2(1) for the given z_i: their germs at x are part of a regular system of parameters on a neighbourhood (#2632)
+- Proposition 6.1.9, affine integral base: a projective birational Y over Spec B is the blowup along an ideal read off at the generic point (#2631)
+- Proposition 7.6.5: the stalks of a blowup are localizations of its charts A[J/g] (#2630)
+- Theorem 13.4.3, special case: lemmas on adjoining trivially valued constants (#2629)
+
+### Changed
+- exists_forall_isRegularSystemOfParameters_of_isSncAt now follows from the book form of Lemma 8.1.2(1) (#2632)
+
 ## 0.11.107 - 2026-12-09
 
 This release proves Appendix A.6.1 for separated schemes and removes it as a hypothesis from the all-fields chain of Theorem 1.6.6, so the only cited Appendix A.6 input left there is A.6.3. It also adds Example 9.3.9, the generic points of the boundary components for Proposition 2.5.2(c),(d), and brings the chart algebra of Proposition 7.6.5 onto the main line.
