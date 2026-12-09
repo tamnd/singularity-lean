@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.90 - 2026-12-09
+
+This release proves Lemma 12.3.2 in the form of the book from cited inputs only, states Theorem 1.3.5 (Hironaka) as cited results, proves that the toric variety of a regular subdivision is regular for Theorem 24.3.1, Example 14.1.9, and the monomial points of the link for Theorem 7.5.3(1). The release notes of v0.11.89 also gain the line for #2425, which was merged just before that tag.
+
+### Added
+- Lemma 12.3.2 in the form of the book: for a boundary pair with pi invertible and I controlling J at every link point, the step I_1 = step(I, J) is an admissible log refinement of I, and on every normalized blowup along I_1 the inverse image of J is invertible and locally the unit ideal or a monomial of a log chart (`IsBoundaryPair.exists_step_principalization`, `IsLogRefinement.isLogRegular`, `Frames/PrincipalizationStep.lean`). The only inputs are the cited `KatoChartNear` (A.3.2) and `KatoLogRefinement` (9.1.2(c), A.3.3) (#2431).
+- Theorem 1.3.5 (Hironaka) stated as cited results in its three forms: `strongResolution_charZero`, `embeddedResolution_charZero` and `principalization_charZero`, with `IsPrincipalization` for Definition 1.2.4 (`Statements/Hironaka.lean`) (#2429).
+- Theorem 24.3.1, the regularity claim: every fan has a regular subdivision whose toric variety is regular (`toric_resolution_regular`), with `Fan.isRegularScheme_toricVariety_iff`: X_Sigma is regular if and only if every cone of Sigma is regular (`Link/ToricVarietyRegular.lean`) (#2430).
+- Example 14.1.9: for x = t and y = t^sqrt2, no c algebraic over k(x) has |y - c| < |y|, so the hypothesis rr(F') = rr(F) of Lemma 14.1.3 is needed (`not_exists_isAlgebraic_absVal_sub_lt_y`, `Monomialization/Examples/Approximants.lean`) (#2428).
+- The monomial points Phi_S(alpha) of the link, for a regular system of parameters with pi a monomial, toward Theorem 7.5.3(1) (`LinkPoint.monomialPoint`, `LinkPoint.exists_isMonomialAt`, `Link/MonomialPoint.lean`) (#2427).
+
 ## 0.11.89 - 2026-12-09
 
 This release completes Proposition 14.1.4 with the henselization claim of (H6), proves Corollary 14.4.2 with both conclusions, the converse of Proposition 6.4.4(4), Proposition 19.3.3, the minors form of Theorem 3.3.6, steps 1 to 4 of Example 16.6.5 and Step 1 of Example 20.4.6.
@@ -16,6 +27,7 @@ This release completes Proposition 14.1.4 with the henselization claim of (H6), 
 - Theorem 3.3.6 in minors form: V(Jac(A)) = Sing(Spec A) for A = k[T]/I with I prime, where Jac(A) is the ideal of the ht I minors of the Jacobian matrix (`IsRingPBasis.zeroLocus_absoluteJacobianIdeal`). The identification with a Fitting ideal is not in Lean, since Mathlib has no Fitting ideals (#2414).
 - Example 16.6.5, steps 1 to 4: the state, the potential and the Krasner pair, with the facts of Example 16.1.5 as hypotheses (`OneVariable/InsideDefectState.lean`) (#2419).
 - Example 20.4.6, Step 1: the levels and clause (3a) at the corank one point (`Charts/Examples/CorankOneLevels.lean`) (#2424).
+- Proposition 23.2.7, the last assertion: F_p(t_1, t_2, ...) is in class (FU), and so is every finitely generated separable extension of it (`isFU_mvPolynomial`, `isFU_of_essFiniteType_mvPolynomial`, `isFU_of_essFiniteType`, `isFU_of_adjoin_eq_top`, `AllFields/FUExamples.lean`) (#2425).
 
 ### Changed
 - The statement hash manifest is refreshed for `Statements/StableChart.lean` and `Statements/LinkPatching.lean` (#2420).
