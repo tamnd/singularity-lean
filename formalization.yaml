@@ -9895,7 +9895,7 @@ status:
     - name: Singularity.boundaryMultiplicity_eq_of_specializes
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the multiplicity of the boundary along a component Z is the same at a point c of Z and at every specialization x of c.'
+      note: 'Milestone M1, issue #1431. Volume 10, the multiplicity of the boundary of an snc pair along a component Z is the same at a point c of Z and at every specialization x of c (Scheme/BlowupStratumGowardLocal.lean), used in the proofs of Proposition 6.3.7(4) and of Proposition 7.6.5(3) (node SG0V100712).'
     - name: Singularity.stalkIdeal_componentIdeal_inf_le_mul
       kind: theorem
       status: proved
