@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.AllFields.BaseChange
+import Singularity.AllFields.FilteredUnionGluing
 import Singularity.AllFields.KrullDimBaseChange
 import Singularity.Scheme.Dimension
 import Singularity.Statements.Basic
@@ -21,7 +22,7 @@ Proposition 23.1.3 of Volume 10 of the handbook. A reduced separated scheme `X` 
 
 ## The proof
 
-The proof follows the book, with the cited result `SchemeOverFilteredUnion` (A.6.1) of Appendix A.6 as a hypothesis. Appendix A.6.4, the dimension of a base change, is proved as `krullDimBaseChangeField_holds`. Appendix A.6.2, the descent of separatedness, is proved as `fpqcDescentSeparated_holds`. The book takes `X` defined over a subfield `K₁` finitely generated over the prime field and `S` a set of generators of `K₁`; here `S` comes from A.6.1 with `k = ⊥`. A model over `E ⊇ S` is the base change of the model over `K₁`.
+The proof follows the book. Appendix A.6.1, the model over a subfield, is proved for separated schemes as `schemeOverFilteredUnion_of_isSeparated`. Appendix A.6.4, the dimension of a base change, is proved as `krullDimBaseChangeField_holds`. Appendix A.6.2, the descent of separatedness, is proved as `fpqcDescentSeparated_holds`. The book takes `X` defined over a subfield `K₁` finitely generated over the prime field and `S` a set of generators of `K₁`; here `S` comes from A.6.1 with `k = ⊥`. A model over `E ⊇ S` is the base change of the model over `K₁`.
 
 For reducedness the book uses that `A → A ⊗_E K` is injective for an affine open `Spec A` of `X_E`. The proof here uses the same fact on stalks: `q : X ⟶ X_E` is flat and surjective, so each stalk map of `q` is a flat local homomorphism, hence faithfully flat and injective. For the dimension, the preimage of an affine open `V` of `X_E` is `Spec (Γ(V) ⊗_E K)`, as the pullback of `Spec K ⟶ Spec E` along `V ⟶ Spec E`, and the dimension of a scheme is the supremum of the dimensions of the members of an open cover.
 -/
@@ -34,14 +35,15 @@ namespace Singularity
 
 variable {K : Type u} [Field K]
 
-/-- **Fields of definition** (Proposition 23.1.3, existence). Let `X` be a reduced separated scheme of finite type over a field `K`. There is a finite set `S ⊆ K` such that for every subfield `E ⊆ K` with `S ⊆ E` there is a scheme `X_E` of finite type over `E` with `X_E ×_E K ≅ X` over `K`. Appendix A.6.1 is the hypothesis `h`. -/
-theorem exists_model_over_subfield (h : SchemeOverFilteredUnion.{u}) (X : Scheme.{u})
+/-- **Fields of definition** (Proposition 23.1.3, existence). Let `X` be a reduced separated scheme of finite type over a field `K`. There is a finite set `S ⊆ K` such that for every subfield `E ⊆ K` with `S ⊆ E` there is a scheme `X_E` of finite type over `E` with `X_E ×_E K ≅ X` over `K`. Appendix A.6.1 is `schemeOverFilteredUnion_of_isSeparated`. -/
+theorem exists_model_over_subfield (X : Scheme.{u})
     (f : X ⟶ Spec (.of K)) [IsVariety X f] :
     ∃ S : Finset K, ∀ E : Subfield K, (S : Set K) ⊆ E →
       ∃ (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Spec (.of E)) (q : X ⟶ X₀),
         LocallyOfFiniteType f₀ ∧ QuasiCompact f₀ ∧ IsPullback q f f₀ (specOfSubfield E) := by
-  obtain ⟨S, X₁, f₁, q₁, _, _, hq₁⟩ :=
-    h K ⊥ X f (IsVariety.finiteType (f := f)) (IsVariety.quasiCompact (f := f))
+  have : IsSeparated f := IsVariety.separated (X := X)
+  obtain ⟨S, X₁, f₁, q₁, _, _, hq₁⟩ := schemeOverFilteredUnion_of_isSeparated K ⊥ X f
+    (IsVariety.finiteType (f := f)) (IsVariety.quasiCompact (f := f))
   refine ⟨S, fun E hSE => ?_⟩
   let g : Spec (.of E) ⟶ Spec (.of (Subfield.closure ((⊥ : Subfield K) ∪ S : Set K))) :=
     Spec.map (CommRingCat.ofHom (Subfield.inclusion

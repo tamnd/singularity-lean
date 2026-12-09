@@ -19,9 +19,9 @@ Appendix A.6.1 of Volume 10 of the handbook ([Stacks, Tag 01ZM], [EGA4, 8.8.2 an
 
 As in [Stacks, Tag 01ZM]. The field `K` is Noetherian, so `A` is finitely presented over `K`: `A ≅ K[x_1, ..., x_n] / (f_1, ..., f_m)`. Take for `S` the coefficients of the `f_j`. Then the `f_j` have coefficients in `E = k(S)`, and `A₁ = E[x_1, ..., x_n] / (f_1, ..., f_m)` has `K ⊗_E A₁ ≅ A`. Mathlib gives this isomorphism for a presentation whose coefficients lie in a subring (`Algebra.Presentation.tensorModelOfHasCoeffsEquiv`). For an affine scheme `X = Spec A`, the square of `Spec` of the tensor product is a pullback.
 
-## What is not proved
+## Other cases
 
-The general case of `SchemeOverFilteredUnion`, for a scheme covered by finitely many affine open sets, which needs the gluing of the models of the pieces over a larger finitely generated subfield.
+The case of a separated scheme of finite type, which glues the models of the members of an affine cover over a larger finitely generated subfield, is `schemeOverFilteredUnion_of_isSeparated` in `Singularity/AllFields/FilteredUnionGluing.lean`. The case of a scheme that is not separated is not proved.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits TensorProduct

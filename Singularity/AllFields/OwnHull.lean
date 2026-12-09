@@ -26,7 +26,7 @@ Definition 23.3.1, Proposition 23.3.2 and Theorem 23.3.7 of Volume 10 of the han
 
 ## The proof
 
-Proposition 23.1.7(c) follows the book: a subfield `D` of `C = C_K(S)` that contains `S` and over which `C` is separable is separably placed in `K` by Lemma 23.1.2(b) (`PreservesPIndep.trans`), so it contains `C`. Parts (b) and (d) of Proposition 23.3.2 run the proof of Theorem 23.2.2 with the hull `C_K(S)` in place of an F-finite subfield, so they take the same hypotheses from Appendix A.6.
+Proposition 23.1.7(c) follows the book: a subfield `D` of `C = C_K(S)` that contains `S` and over which `C` is separable is separably placed in `K` by Lemma 23.1.2(b) (`PreservesPIndep.trans`), so it contains `C`. Parts (b) and (d) of Proposition 23.3.2 run the proof of Theorem 23.2.2 with the hull `C_K(S)` in place of an F-finite subfield, so they take the same hypothesis from Appendix A.6, the cited Appendix A.6.3.
 
 The last sentence of Theorem 23.3.7, that `C_K({s, a₀})` of Theorem 23.3.3 is an own-hull field of infinite `p`-degree, is `exists_isOwnHull_not_isFFiniteField` in `Singularity/AllFields/OutsideFU.lean`, which imports this file.
 -/
@@ -69,12 +69,11 @@ omit [Fact p.Prime] [CharP K p] in
 theorem countable_sepHull_finset (S : Finset K) : Countable (sepHull p (S : Set K)) :=
   (countable_sepHull S.finite_toSet.countable).to_subtype
 
-/-- **Resolution from the hulls** (Proposition 23.3.2(b)). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds. Appendix A.6.1, used for Proposition 23.1.3, is the hypothesis `hmod` (Appendix A.6.4 is `krullDimBaseChangeField_holds`), and Appendix A.6.3, used for Theorem 23.1.4, is the hypothesis `hreg` (Appendix A.6.5 is `blowupFlatBaseChange_holds`). -/
-theorem resolution_of_sepHull (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u})
+/-- **Resolution from the hulls** (Proposition 23.3.2(b)). If `Res_n(C_K(S))` holds for every finite `S ⊆ K`, then `Res_n(K)` holds. Appendix A.6.1, used for Proposition 23.1.3, is proved for separated schemes as `schemeOverFilteredUnion_of_isSeparated` (Appendix A.6.4 is `krullDimBaseChangeField_holds`), and Appendix A.6.3, used for Theorem 23.1.4, is the hypothesis `hreg` (Appendix A.6.5 is `blowupFlatBaseChange_holds`). -/
+theorem resolution_of_sepHull (hreg : SeparableGeometricallyRegular.{u})
     (hres : ∀ S : Finset K, ResolutionOver n (sepHull p (S : Set K))) : ResolutionOver n K := by
   intro X f _ hX
-  obtain ⟨S, hS⟩ := exists_model_over_subfield hmod X f
+  obtain ⟨S, hS⟩ := exists_model_over_subfield X f
   obtain ⟨X₀, f₀, q, _, _, hq⟩ := hS (sepHull p (S : Set K)) (subset_sepHull _)
   obtain ⟨_, hdim₀⟩ := isVariety_of_isPullback_specOfSubfield hq
   obtain ⟨W₀, π₀, J₀, hJ₀⟩ := hres S X₀ f₀ (hdim₀ ▸ hX)
@@ -90,21 +89,19 @@ theorem isFU_iff_isFFiniteField_of_isOwnHull (hK : IsOwnHull p K) :
   rw [hS] at hF
   exact isFFiniteField_top_iff.1 hF
 
-/-- **Reduction to own-hull fields** (Proposition 23.3.2(d)). If `Res_n(E)` holds for every own-hull field `E` of characteristic `p`, then `Res_n(K)` holds for every field `K` of characteristic `p`. The hypotheses `hmod` and `hreg` are those of `resolution_of_sepHull`. -/
-theorem resolution_of_ownHull (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u})
+/-- **Reduction to own-hull fields** (Proposition 23.3.2(d)). If `Res_n(E)` holds for every own-hull field `E` of characteristic `p`, then `Res_n(K)` holds for every field `K` of characteristic `p`. The hypothesis `hreg` is that of `resolution_of_sepHull`. -/
+theorem resolution_of_ownHull (hreg : SeparableGeometricallyRegular.{u})
     (hres : ∀ (E : Type u) [Field E] [CharP E p], IsOwnHull p E → ResolutionOver n E)
     (K : Type u) [Field K] [CharP K p] : ResolutionOver n K :=
-  resolution_of_sepHull hmod hreg fun S => hres _ (isOwnHull_sepHull S)
+  resolution_of_sepHull hreg fun S => hres _ (isOwnHull_sepHull S)
 
-/-- **The exact gap** (Theorem 23.3.7). Assume `Res_n(k)` for every F-finite field `k` of characteristic `p`. Then `Res_n(K)` holds for every field `K` of characteristic `p` if and only if it holds for every own-hull field `K` of characteristic `p` with `[K : K^p] = ∞`, which is a positive answer to Question 23.3.8 (`QuestionOwnHull`). The hypotheses `hmod` and `hreg` are those of `resolution_of_sepHull`. -/
-theorem resolution_iff_ownHull_infinite (hmod : SchemeOverFilteredUnion.{u})
-    (hreg : SeparableGeometricallyRegular.{u})
+/-- **The exact gap** (Theorem 23.3.7). Assume `Res_n(k)` for every F-finite field `k` of characteristic `p`. Then `Res_n(K)` holds for every field `K` of characteristic `p` if and only if it holds for every own-hull field `K` of characteristic `p` with `[K : K^p] = ∞`, which is a positive answer to Question 23.3.8 (`QuestionOwnHull`). The hypothesis `hreg` is that of `resolution_of_sepHull`. -/
+theorem resolution_iff_ownHull_infinite (hreg : SeparableGeometricallyRegular.{u})
     (hF : ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → ResolutionOver n k) :
     (∀ (K : Type u) [Field K] [CharP K p], ResolutionOver n K) ↔
       ∀ (K : Type u) [Field K] [CharP K p], IsOwnHull p K → ¬ IsFFiniteField K p →
         ResolutionOver n K := by
-  refine ⟨fun h K _ _ _ _ => h K, fun h => resolution_of_ownHull hmod hreg ?_⟩
+  refine ⟨fun h K _ _ _ _ => h K, fun h => resolution_of_ownHull hreg ?_⟩
   intro E _ _ hE
   by_cases hEF : IsFFiniteField E p
   exacts [hF E hEF, h E hE hEF]
