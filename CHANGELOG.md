@@ -4,6 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.76 - 2026-12-09
+
+This release completes Lemma 12.2.1 and Example 9.4.6, proves Lemma 12.2.4 for a reduced scheme, and proves Proposition 18.4.5 over an F-finite field.
+
+### Added
+- Lemma 12.2.1, last part: for the normalization of a reduced, locally Noetherian X, the support V(e) of the conductor is the non-normal locus (`OneBlowup.mem_support_conductorSheaf_iff`, `Frames/ConductorNormalLocus.lean`). The proof is pointwise and does not use openness of the normal locus (#2330).
+- Example 9.4.6, the interior: on the link of (𝔸²_k, x y) with I = 𝒪 and J = (x + y, x²), the interior of Vis_𝒪(J) is Vis_𝒪(J) minus w_{1/2} (`interior_visibleSet_sumSquareIdeal`, `Control/CrossingInteriorSet.lean`). The neighbourhoods are written with polynomials on 𝔸², so no blowup is needed (#2321).
+- Proposition 18.4.5 over an F-finite field: a real valuation v of a function field K / k, trivial on k, with s(v) = trdeg_k K - 1, is discrete and absolutely thick (`exists_uniformizer_of_residueTrdeg_add_one_eq`, `isAbsolutelyThick_of_residueTrdeg_add_one_eq`, `Flows/DivisorialFFinite.lean`). The proof reduces to Proposition 17.6.2(b) over a purely transcendental subfield E = k(y) (#2331).
+- Lemma 12.2.4 for a reduced X: a normalization is finite and dominant, so the composite with the blowup is a blowup and V(a) = ν(V(b)) (`IsNormalization.isBlowup_comp_map`, `Frames/ConductorLemma.lean`). X need not be integral (#2332).
+
 ## 0.11.75 - 2026-12-09
 
 This release proves Proposition 4.7.5 for the fields of the book and the chart of Example 16.5.4, and narrows the Mathlib imports of `Algebra/CompletionCores`.
