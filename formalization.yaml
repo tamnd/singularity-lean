@@ -66720,6 +66720,198 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the interior of the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is the visible set minus the skeleton point w_(1/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.segmentWeight
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentRadii
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentRadii_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentRadii_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.exp_segmentWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.prod_segmentRadii
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_X_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.isNonarchimedean_segmentSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSeminorm_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.exp_segmentWeight_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.continuous_segmentSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.apply_le_segmentSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentWeight_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.eq_segmentSeminorm_of_irrational
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentClamp
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentClamp_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentClamp_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentClamp_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.continuous_segmentClamp
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentSectionSeminorm
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentBethPoint
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentBethPoint_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentPoint
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (1) after Definition 7.3.2: the monomial point w_a of the link of (A^2, x y) with |x| = e^(-a) and |y| = e^(-(1-a)).'
+    - name: Singularity.planeValue_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.eq_of_planeValue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.continuous_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: the map a -> w_a into the link of (A^2, x y) is continuous, so w_a -> w_0 as a -> 0.'
+    - name: Singularity.planeValue_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.centre_eq_originPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentPoint_centre_eq_originPoint_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.3.9: for 0 <= a <= 1 the centre of w_a is the origin iff 0 < a < 1, so the tube of the origin is open and not closed.'
+    - name: Singularity.segmentParam
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_X_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_X_zero_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_X_zero_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_X_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentParam_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.segmentParam_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValueSeminorm
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValueSeminorm_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.isNonarchimedean_planeValueSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 7.3.9 and 7.5.6, supporting declaration for the segment of monomial points w_a of the link of (A^2, x y).'
+    - name: Singularity.planeValue_le_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(2): for every point w of the link of (A^2, x y) and a(w) = -log|x|_w, |f|_w <= |f|_(w_a(w)) for every polynomial f.'
+    - name: Singularity.eq_segmentPoint_of_irrational
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(3): if a(w) = -log|x|_w is irrational then w = w_a(w) on the link of (A^2, x y).'
+    - name: Singularity.centre_eq_originPoint_iff_segmentParam
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4): the centre of w is the origin iff 0 < a(w) < 1, on the link of (A^2, x y).'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
