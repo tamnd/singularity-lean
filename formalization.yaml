@@ -65112,6 +65112,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, gluing the Taylor ideal: for a quasi-compact morphism f and an open immersion into its target, the restriction of the kernel of f is the kernel of the base change of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_comap_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: for f quasi-compact and g an open immersion with the same target, an ideal sheaf K on the source of g lies in the restriction of the push-forward of I along f if the pullback of K to the fibre product lies in the pullback of I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.glueIdealSheaf
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: the ideal sheaf on X glued from ideal sheaves J i on U i along maps f i, the intersection of the push-forwards of the J i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comap_glueIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: for finitely many quasi-compact open immersions f i and ideal sheaves J i that agree on the overlaps, the restriction of the glued ideal sheaf to every U j is J j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ext_of_comap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: two ideal sheaves with the same restrictions to the members of an open cover are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.le_of_map_stalkMap_le
       kind: theorem
       status: proved
