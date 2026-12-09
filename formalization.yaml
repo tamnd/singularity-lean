@@ -5997,6 +5997,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. For nu affine and an ideal sheaf b on the normalization inside the conductor, every section of b over the preimage of an affine open U comes from the sections on U.'
+    - name: Singularity.OneBlowup.le_comap_conductorSheaf_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.1 (node SG0V101205) at the level of schemes: for nu finite, the conductor ideal sheaf is the largest ideal of nu_* O contained in O_X, that is, an ideal sheaf b on the normalization lies in the conductor times O if and only if its sections over the preimage of each affine open come from X. The equality of V(e) with the non-normal locus is not formalized.'
     - name: Singularity.OneBlowup.le_comap_map_of_le_comap_conductorSheaf
       kind: theorem
       status: proved
