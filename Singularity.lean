@@ -188,6 +188,7 @@ import Singularity.Link.ToricResolutionSkeleton
 import Singularity.Link.ToricResolutionRetraction
 import Singularity.Link.ToricResolutionProof
 import Singularity.Link.Divisorial
+import Singularity.Link.DivisorialVertex
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision
 import Singularity.Link.IntegralClosure
