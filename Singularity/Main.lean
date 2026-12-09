@@ -193,6 +193,7 @@ import Singularity.Flows.GaussNorm
 import Singularity.Flows.Tschirnhausen
 import Singularity.Flows.Radius
 import Singularity.Flows.Taylor
+import Singularity.Flows.DerivationBasis
 import Singularity.Flows.Twist
 import Singularity.Flows.GroupLaw
 import Singularity.Flows.Leading
