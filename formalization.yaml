@@ -70853,6 +70853,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(b) of the handbook, second claim, for a field K with a finite p-basis: a finite set S is a p-basis if and only if the ds are a basis of Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_derivation_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4 of the handbook, proof: if K^p is contained in L, b is not in L and K = L(b), there is a derivation D of K over L with D b = 1, since the minimal polynomial of b over L is T^p - b^p, whose derivative is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.exists_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook, proof: for a p-basis B of K of any cardinality and b in B there is a derivation of K with value 1 at b and 0 at the other elements of B, over L = K^p(B minus b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.linearIndependent_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality the differentials db are linearly independent in Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.top_le_span_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality the differentials db span Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.kaehlerBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality the differentials db are a basis of Omega_K, so Omega_K is the direct sum of the lines K db. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.kaehlerBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: the basis vectors of IsPBasisSet.kaehlerBasis are the differentials db. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.derivationEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality and a K-vector space M, D to (D b)_b is an isomorphism Der(K, M) to M^B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.derivationEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: the isomorphism Der(K, M) to M^B sends D to (D b)_b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.existsUnique_derivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality, each family (c_b) in a K-vector space M is (D b)_b for a unique derivation D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPBasisSet.rank_kaehlerDifferential
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for a p-basis B of K of any cardinality the rank of Omega_K is the cardinal of B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pDegree_eq_rank_kaehlerDifferential
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(a) of the handbook: for every field K of characteristic p, pdeg K is the rank of Omega_K in the extended natural numbers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPIndependentSet.linearIndependent_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(b) of the handbook, first claim, one direction, for any set S: if S is p-independent, the ds are linearly independent in Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPIndependentSet_of_linearIndependent_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(b) of the handbook, first claim, other direction, for any set S: if the ds are linearly independent in Omega_K, S is p-independent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPIndependentSet_iff_linearIndependent_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(b) of the handbook, first claim, for any set S: S is p-independent if and only if the ds are linearly independent in Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPBasisSet_iff_kaehlerD
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.4(b) of the handbook, second claim, for any set S: S is a p-basis if and only if the ds are a basis of Omega_K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.injective_mapBaseChange_of_isTranscendentalSeparable
       kind: theorem
       status: proved

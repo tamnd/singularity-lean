@@ -25,7 +25,7 @@ A finite `p`-basis of the field `K` is a `p`-basis of the ring `K` (`Singularity
 
 ## What is not here
 
-Infinite `p`-bases and infinite sets `S` in part (b). Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`.
+Infinite `p`-bases and infinite sets `S` in part (b) are in `Singularity.Monomialization.PBasis.DifferentialsInfinite`. Part (c) of Theorem 3.3.4 is in `Singularity.Monomialization.PBasis.DifferentialsSeparable`.
 -/
 
 open Module Singularity.Algebra
