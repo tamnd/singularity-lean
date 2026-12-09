@@ -16,6 +16,7 @@ import Singularity.Surface.Examples.CuspPairBlowup
 import Singularity.Surface.Examples.DFourOneIdeal
 import Singularity.Surface.Examples.DFourOneIdealBlowup
 import Singularity.Surface.Examples.DFourOneIrreducible
+import Singularity.Surface.Examples.DFourOneLink
 
 /-!
 # The worked examples of surfaces
@@ -38,4 +39,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdeal`: one blowup resolves `z^2 + x^3 + y^3` in characteristic `2`, the algebraic steps (Volume 10, Example 2.5.1 and Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIdealBlowup`: the ideal sheaf `I_Q` on `X_1 = Bl_𝔪 X` with `J 𝒪_{X_1} = (𝔪 𝒪_{X_1})^3 I_Q`, and `Bl_{𝔪 J} X ≅ Bl_{I_Q} X_1` (Volume 10, Proposition 2.5.2).
 * `Singularity.Surface.Examples.DFourOneIrreducible`: `z^2 + x^3 + y^3` is irreducible in characteristic `2`, so `X` is integral (Volume 10, Example 2.5.1, Step 1).
+* `Singularity.Surface.Examples.DFourOneLink`: the inequalities on the link of `z^2 + x^3 + y^3` in characteristic `2`, the sets `U_j` and `C`, and the centres on chart 1 (Volume 10, Example 2.5.1, Steps 3 and 4).
 -/
