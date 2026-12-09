@@ -29,6 +29,7 @@ The second half is the statement in brackets. The book leaves it to the reader; 
 * `Singularity.BlowupChartData.exists_pow_mul_eq_app`, `Singularity.BlowupChartData.isIntegral_app`: steps 1 and 2.
 * `Singularity.isNowhereDense_support_of_ne_bot`: a nonzero ideal sheaf on an integral scheme has nowhere dense support.
 * `Singularity.IsBlowup.bijective_app`: `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism on affine open sets, for `X` normal, integral and locally Noetherian and `J ≠ 0`.
+* `Singularity.IsBlowup.isIso_c`: `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism of sheaves, under the same hypotheses.
 * `Singularity.IsBlowup.map_compositeIdeal_ideal`: Proposition 6.1.7, last clause, for `X` normal, integral and locally Noetherian and `J ≠ 0`.
 -/
 
@@ -324,6 +325,26 @@ theorem IsBlowup.bijective_app [IsIntegral X] [IsLocallyNoetherian X]
   exact bijective_of_isIntegral_of_injective_comp (K := X.functionField) (p.app U).hom hint ψ hψ
     hψρ
 
+/-- **Proposition 6.1.7** of Volume 10, the case in brackets of the last clause, as a statement about sheaves. Let `X` be an integral locally Noetherian scheme with integrally closed local rings and let `p : X₁ ⟶ X` be the blowup of `X` along an ideal sheaf `J ≠ 0`. Then `𝒪_X → p_* 𝒪_{X₁}` is an isomorphism of sheaves. The affine open sets form a basis of the topology, and on each of them the map is bijective: by `IsBlowup.bijective_app` when the open set is nonempty, and because both rings of sections are zero when it is empty. -/
+theorem IsBlowup.isIso_c [IsIntegral X] [IsLocallyNoetherian X]
+    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {p : Y ⟶ X} {J : X.IdealSheafData}
+    (hp : IsBlowup p J) (hJ : J ≠ ⊥) : IsIso p.c := by
+  let φ : X.sheaf ⟶ (TopCat.Sheaf.pushforward _ p.base).obj Y.sheaf := ⟨p.c⟩
+  have : IsIso φ := TopCat.Sheaf.isIso_iff_isIso_basis (B := ((↑) : X.affineOpens → X.Opens))
+      (by rw [Subtype.range_coe]; exact X.isBasis_affineOpens) fun U => by
+    refine (ConcreteCategory.isIso_iff_bijective (p.app U.1)).2 ?_
+    rcases (U.1 : Set X).eq_empty_or_nonempty with h | h
+    · -- Over the empty set all sections agree.
+      have hU : ∀ x : X, x ∉ U.1 := fun x hx => by
+        have hx' : x ∈ (U.1 : Set X) := hx
+        rw [h] at hx'
+        exact hx'
+      exact ⟨fun _ _ _ => X.IsSheaf.section_ext fun x hx => (hU x hx).elim,
+        fun _ => ⟨0, Y.IsSheaf.section_ext fun y hy => (hU (p y) hy).elim⟩⟩
+    · have : Nonempty U.1 := h.to_subtype
+      exact hp.bijective_app hX hJ U.2
+  exact (TopCat.Sheaf.forget _ _).map_isIso φ
+
 /-- **Proposition 6.1.7** of Volume 10, last clause, for `X` integral and locally Noetherian with
 integrally closed local rings and `J ≠ 0`. On every affine open set `U` of `X`, the isomorphism
 `p^# : Γ(X, U) → Γ(X₁, p⁻¹ U)` maps `K_d(U)` onto the sections of `J^d J'` over `p⁻¹ U`:
@@ -334,15 +355,7 @@ theorem IsBlowup.map_compositeIdeal_ideal [IsIntegral X] [IsLocallyNoetherian X]
     ((compositeIdeal p J J' d).ideal U).map (p.app U.1).hom =
       idealSections (J.comap p ^ d * J') (p ⁻¹ᵁ U.1) := by
   have := hp.isProper
-  refine Singularity.map_compositeIdeal_ideal p J J' d U ?_
-  rcases (U.1 : Set X).eq_empty_or_nonempty with h | h
-  · -- Over the empty set all sections agree.
-    intro t
-    refine ⟨0, Y.IsSheaf.section_ext fun y hy => ?_⟩
-    have hy' : p y ∈ (U.1 : Set X) := hy
-    rw [h] at hy'
-    exact hy'.elim
-  · have : Nonempty U.1 := h.to_subtype
-    exact (hp.bijective_app hX hJ U.2).2
+  have := hp.isIso_c hX hJ
+  exact map_compositeIdeal_ideal_of_isIso p J J' d U
 
 end Singularity

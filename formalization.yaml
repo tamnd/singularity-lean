@@ -9156,6 +9156,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, the case in brackets of the last clause: for X integral, locally Noetherian and normal and J nonzero, O_X to p_* O_{X_1} is an isomorphism on every nonempty affine open set.'
+    - name: Singularity.IsBlowup.isIso_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.1.7 of Volume 10, the case in brackets of the last clause, as a statement about sheaves: for X integral, locally Noetherian and normal and J nonzero, O_X -> p_* O_{X_1} is an isomorphism of sheaves, from IsBlowup.bijective_app on the basis of affine open sets.'
     - name: Singularity.IsBlowup.map_compositeIdeal_ideal
       kind: theorem
       status: proved
@@ -66363,6 +66367,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, the paragraph before Proposition 6.2.5 of the handbook: a morphism preserves generic points if it maps generic points of irreducible components to generic points of irreducible components. Defined in Singularity/Scheme/GenericPoints.lean.'
+    - name: Singularity.IsNormalizedBlowup.isIso_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10, the first claim p_* O_{X_J} = O_X, for an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally: by Proposition 6.2.9(3) the normalized blowup is the blowup along the integral closure L of J^e, L is nonzero, and IsBlowup.isIso_c applies.'
     - name: Singularity.normalizedBlowupComposition
       kind: theorem
       status: proved
