@@ -21,7 +21,7 @@ This file proves Proposition 11.2.3(3), Theorem 11.2.4 from Statement P and the 
 * `oneBlowup_of_propertyRAt`: Statement P, the abstract patching theorem and Theorem 12.3.1 give Theorem 8.5.1.
 * `propertyRAtInDim_of_linkInputsOver`, `propertyRAtInDim_of_linkInputs`: positive answers to parts (a), (b) and (c) of Question 8.4.3 give property (R) at every valuative point.
 * `linkInputsGiveGlobalR_of_propertyRAt`: parts (a), (b) and (c) of Question 8.4.3 and Theorem 11.2.4 give `LinkInputsGiveGlobalRFFiniteInDim`.
-* `linkPatchingInDim_of_propertyRAt`: Corollary 8.5.2. Parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`, given that regular loci over fields are open.
+* `linkPatchingInDim_of_propertyRAt`: Corollary 8.5.2. Parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give `LinkPatchingInDim`.
 
 ## The proof of Theorem 11.2.4
 
@@ -126,13 +126,13 @@ theorem linkInputsGiveGlobalR_of_propertyRAt {p n : ℕ} [Fact p.Prime]
     LinkInputsGiveGlobalRFFiniteInDim.{u} p n :=
   fun hL k _ _ hk A _ hA => h11 k hk (propertyRAtInDim_of_linkInputs ha hb hc hL k hk) A hA
 
-/-- Corollary 8.5.2 in the form of the field `linkPatching` of `PatchedKernelsInDim`: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give it, given that regular loci over fields are open. -/
+/-- Corollary 8.5.2 in the form of the field `linkPatching` of `PatchedKernelsInDim`: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give it. -/
 theorem linkPatchingInDim_of_propertyRAt {p n : ℕ} [Fact p.Prime]
-    (hopen : RegularLocusOpenOverFields.{u}) (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
+    (ha : ChartNearFibreOfLinkInputsFFiniteInDim.{u} p n)
     (hb : ChartsOverBoxesOfLinkInputsFFiniteInDim.{u} p n)
     (hc : NewFlowOfLinkInputsFFiniteInDim.{u} p n) (hP : FramePatchingInDim.{u} p n)
     (h12 : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
-  linkPatchingInDim_of_globalR hopen
+  linkPatchingInDim_of_globalR
     (linkInputsGiveGlobalR_of_propertyRAt ha hb hc (hasGlobalR_of_hasPropertyRAt hP)) h12
 
 end Singularity

@@ -29,7 +29,7 @@ The proof is the book's. Let `z ∈ U`, with a log chart `(Q, e)` and lifts `b` 
 * `exists_affineOpen_taylorCoeffIdeal`: the Taylor coefficient ideals near a log regular point come from one ideal of sections on an affine neighbourhood.
 * `exists_taylorIdeal_of_forall_isLogRegularAt`: Proposition 9.3.5(1) for a scheme that is log regular everywhere.
 * `exists_taylorIdeal_logRegularLocus`: Proposition 9.3.5(1), the Taylor ideal sheaf on the log regular locus.
-* `taylorIdealSheaf_of_finiteType`: Proposition 9.3.5(1) with the extension of 9.3.5(2), `TaylorIdealSheaf`, for a Noetherian scheme of finite type over an F-finite field.
+* `taylorIdealSheaf_of_finiteType`: Proposition 9.3.5(1) with the extension of 9.3.5(2) for a Noetherian scheme of finite type over an F-finite field.
 * `exists_isStepAt_of_finiteType`: Proposition 9.3.5(1) and (2), the step, for an integral normal Noetherian scheme of finite type over an F-finite field.
 -/
 
@@ -457,11 +457,18 @@ theorem exists_taylorIdeal_logRegularLocus {p : ℕ} [Fact p.Prime] (hCN : KatoC
     exact ⟨C.mapEquiv (e v) (stalkIdeal_comap π U.ι v).symm⟩
   exact exists_taylorIdeal_of_forall_isLogRegularAt hCN k hk (U.ι ≫ f) hd' hn' _ _ hreg
 
-/-- Proposition 9.3.5(1) of Volume 10 of the handbook with the extension `𝔗₀` from the proof of Proposition 9.3.5(2), `TaylorIdealSheaf p π s J`, for a Noetherian scheme `X` of finite type over an F-finite field `k` of characteristic `p`. A normalized blowup `g : Z ⟶ X` is proper, so `Z` is again Noetherian and of finite type over `k`, and its local rings are integrally closed domains. Proposition 9.3.5(1) on `Z` (`exists_taylorIdeal_logRegularLocus`) gives the Taylor ideal on the log regular locus, and `taylorIdealSheaf_of_locus` extends it. -/
+/-- Proposition 9.3.5(1) of Volume 10 of the handbook with the extension `𝔗₀` from the proof of Proposition 9.3.5(2), for a Noetherian scheme `X` of finite type over an F-finite field `k` of characteristic `p`: on every normalized blowup `g : Z ⟶ X` along `s` there is an ideal sheaf `𝔗₀` that contains `J 𝒪_Z` and whose stalk at every log regular point is the Taylor coefficient ideal of `J`. A normalized blowup `g : Z ⟶ X` is proper, so `Z` is again Noetherian and of finite type over `k`, and its local rings are integrally closed domains. Proposition 9.3.5(1) on `Z` (`exists_taylorIdeal_logRegularLocus`) gives the Taylor ideal on the log regular locus, and `taylorIdealSheaf_of_locus` extends it. -/
 theorem taylorIdealSheaf_of_finiteType {X : Scheme.{u}} [IsNoetherian X] {p : ℕ} [Fact p.Prime]
     (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType h] (π s J : X.IdealSheafData) : TaylorIdealSheaf p π s J := by
+    [LocallyOfFiniteType h] (π s J : X.IdealSheafData) :
+    ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∃ T : Z.IdealSheafData,
+      (∀ z : Z, pullbackIdealAt g J z ≤ stalkIdeal T z) ∧
+      ∀ (z : Z) (C : LogChart (Z.presheaf.stalk z) (pullbackIdealAt g π z)) (n : ℕ)
+        (b : Fin n → Z.presheaf.stalk z),
+        (∃ _ : ExpChar (ResidueField (Z.presheaf.stalk z)) p,
+          IsAbsolutePBasis p (fun m => residue _ (b m))) →
+        ∀ τ, IsLogTaylorMap C b τ → stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt g J z) := by
   refine taylorIdealSheaf_of_locus fun Z g hg => ?_
   have := hg.isLocallyNoetherian
   have := hg.isProper
@@ -477,16 +484,22 @@ theorem taylorIdealSheaf_of_finiteType {X : Scheme.{u}} [IsNoetherian X] {p : �
   rw [← hq π z, ← hq J z]
   exact hT z
 
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Proposition 6.2.10(1), there is an admissible ideal `s'` such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. Proposition 9.3.5(1) is proved here from Appendix A.3.2 (`KatoChartNear`) and Lemma 9.1.8, which is proved in characteristic `p`. -/
+/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. There is an admissible ideal `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. Proposition 9.3.5(1) is proved here from Appendix A.3.2 (`KatoChartNear`) and Lemma 9.1.8, which is proved in characteristic `p`, and Proposition 6.2.10(1) is `normalizedBlowupComposition`. When `s` has no normalized blowup the property holds for `s' = s`, since it quantifies over the normalized blowups along `s`. -/
 theorem exists_isStepAt_of_finiteType {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hC : NormalizedBlowupComposition X)
-    (hCN : KatoChartNear.{u} p)
+    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
-      IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint :=
-  exists_isStepAt hnormal hπ hs hJ hC (taylorIdealSheaf_of_finiteType hCN k hk h π s J)
+      IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint := by
+  by_cases hex : ∃ (Z₀ : Scheme.{u}) (g₀ : Z₀ ⟶ X), IsNormalizedBlowup g₀ s
+  swap
+  · exact ⟨s, hs, fun Y f _ w Z g hg => absurd ⟨Z, g, hg⟩ hex⟩
+  obtain ⟨Z₀, g₀, hg₀⟩ := hex
+  obtain ⟨T, hJT, hTτ⟩ := taylorIdealSheaf_of_finiteType hCN k hk h π s J Z₀ g₀ hg₀
+  obtain ⟨t, -, -, -, hadm, hstep⟩ :=
+    exists_step_of_isNormalizedBlowup hnormal hπ hs hJ k h hg₀ hJT hTτ
+  exact ⟨s * t, hadm, hstep⟩
 
 end Singularity

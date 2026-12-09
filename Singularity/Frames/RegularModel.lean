@@ -126,7 +126,7 @@ theorem exists_regular_model {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [Ch
   obtain ⟨T, hJT, hTτ⟩ := taylorIdealSheaf_of_finiteType hCN k hk f π I J Z₀ g₀ hg₀
   have hTπ := support_subset_preimage_of_pullbackIdealAt_le hJ hJT
   obtain ⟨t, d, ht, htsupp, -, hstep⟩ := exists_step_of_isNormalizedBlowup hnormal hπN hI hJ
-    (normalizedBlowupComposition f hY) hg₀ hJT hTτ
+    k f hg₀ hJT hTτ
   have hTN : IsNowhereDense (T.support : Set Z₀) :=
     (hg₀.preservesGenericPoints.isNowhereDense_preimage_of_isClosed π.support.isClosed
       hπN).mono hTπ

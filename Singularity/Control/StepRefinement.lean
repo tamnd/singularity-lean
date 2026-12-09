@@ -117,7 +117,7 @@ theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
   obtain ⟨Z₀, g₀, hg₀⟩ := exists_isNormalizedBlowup X h s hsN
   obtain ⟨T₀, hJT, hTτ⟩ := taylorIdealSheaf_of_finiteType hCN k hk h π s J Z₀ g₀ hg₀
   obtain ⟨t, d, ht, htsupp, hadm, hstep⟩ := exists_step_of_isNormalizedBlowup hnormal hπ hs hJ
-    (normalizedBlowupComposition h hX) hg₀ hJT hTτ
+    k h hg₀ hJT hTτ
   refine ⟨s * t, hadm, hstep, fun Z g hg => ?_⟩
   obtain ⟨e, he⟩ := hg.exists_iso hsN hg₀
   have hpb : ∀ (I : X.IdealSheafData) (z : Z),
