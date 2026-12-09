@@ -26,11 +26,11 @@ The immediacy comes from a criterion for the Hahn field `k((t^G))` inside `Ω`, 
 
 ## Choices
 
-The value group of `E_0` is fact 2 of Example 16.1.2 (`valueGroup_kuhlmannBase`), and `E_0^h ⊆ H` is fact 3 (`kuhlmannBaseHenselization`); both need `Ω` algebraically closed. The book computes the defect by the fundamental equality; here the defect is `[L : K]/(e f)` (`defect`, Definition 4.4.2), and immediacy gives `e = f = 1`.
+The value group of `E_0` is fact 2 of Example 16.1.2 (`valueGroup_kuhlmannBase`), and `E_0^h ⊆ H` is fact 3 (`kuhlmannBaseHenselization`); both need `Ω` algebraically closed, as does fact 4 (`kuhlmannBaseDefect`), which gives the degree `p` through `OneVariable/DependentDefectExample.lean`. The book computes the defect by the fundamental equality; here the defect is `[L : K]/(e f)` (`defect`, Definition 4.4.2), and immediacy gives `e = f = 1`.
 
 ## What is not proved
 
-Steps 4 and 5 of Example 16.1.5. Fact 4 of Example 16.1.2 is a hypothesis.
+Step 4 of Example 16.1.5 is in `OneVariable/DependentDefectGenerator.lean`. Not proved here: the dependence of step 5.
 -/
 
 open NNReal HahnSeries Polynomial
@@ -229,25 +229,24 @@ theorem isImmediate_adjoin_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
         {kuhlmannS κ p}).val.toRingHom) :=
   isImmediate_adjoin_of_mem_kuhlmannH kuhlmannS_mem_kuhlmannH
 
-/-- **Example 16.1.5, step 3, separability.** For `Ω` algebraically closed and given fact 4 of Example 16.1.2, the series `s` of step 1 is separable over `E_0^h`. -/
-theorem isSeparable_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] (hD : KuhlmannBaseDefect k κ p) :
+/-- **Example 16.1.5, step 3, separability.** For `Ω` algebraically closed, the series `s` of step 1 is separable over `E_0^h`. -/
+theorem isSeparable_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     IsSeparable (henselizationIn (kuhlmannBase k κ p)) (kuhlmannS κ p) :=
-  isSeparable_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub hD)
+  isSeparable_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub (k := k))
 
-/-- **Example 16.1.5, step 3, the degree.** For `Ω` algebraically closed and given fact 4 of Example 16.1.2, `[E_0^h(s) : E_0^h] = p` for the series `s` of step 1. -/
-theorem finrank_adjoin_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] (hD : KuhlmannBaseDefect k κ p) :
+/-- **Example 16.1.5, step 3, the degree.** For `Ω` algebraically closed, `[E_0^h(s) : E_0^h] = p` for the series `s` of step 1. -/
+theorem finrank_adjoin_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     Module.finrank (henselizationIn (kuhlmannBase k κ p))
       (IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {kuhlmannS κ p}) = p :=
-  finrank_adjoin_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub hD)
+  finrank_adjoin_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub (k := k))
 
-/-- **Example 16.1.5, step 3, the defect.** For `Ω` algebraically closed and given fact 4 of Example 16.1.2, the extension `E_0^h(s)/E_0^h` has defect `p`: it is immediate of degree `p`, so `d = p/(e f) = p`. -/
-theorem defect_adjoin_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)]
-    (hD : KuhlmannBaseDefect k κ p) :
+/-- **Example 16.1.5, step 3, the defect.** For `Ω` algebraically closed, the extension `E_0^h(s)/E_0^h` has defect `p`: it is immediate of degree `p`, so `d = p/(e f) = p`. -/
+theorem defect_adjoin_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     defect (henselizationIn (kuhlmannBase k κ p)) (absVal.valuationSubring.comap
       (IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p))
         {kuhlmannS κ p}).val.toRingHom) = p := by
   have h := isImmediate_adjoin_kuhlmannS (k := k) (κ := κ) (p := p)
-  rw [defect, h.1, h.2, finrank_adjoin_kuhlmannS hD]
+  rw [defect, h.1, h.2, finrank_adjoin_kuhlmannS]
   simp
 
 end Singularity.Monomialization
