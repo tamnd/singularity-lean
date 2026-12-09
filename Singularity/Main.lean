@@ -135,6 +135,7 @@ import Singularity.Frames.NormalModel
 import Singularity.Frames.TrivialFrameIso
 import Singularity.Frames.ComponentGlue
 import Singularity.Frames.ComponentNormalization
+import Singularity.Frames.TrivialFramePair
 import Singularity.Frames.RegularModel
 import Singularity.Frames.OneNormalizedBlowup
 import Singularity.Frames.OneBlowupGlue
