@@ -164,11 +164,11 @@ theorem IsSncAt.map_ringEquiv {R T : Type*} [CommRing R] [CommRing T]
     [IsLocalRing R] [IsLocalRing T] (e : R ≃+* T) {J : Ideal R} (h : IsSncAt J) :
     IsSncAt (J.map e) := by
   classical
-  obtain ⟨s, ⟨hs1, hs2⟩, t, hts, rfl⟩ := h
-  refine ⟨s.image e, ⟨?_, ?_⟩, t.image e, Finset.image_subset_image hts, ?_⟩
-  · rw [Finset.coe_image, ← Ideal.map_span, hs1, IsLocalRing.map_ringEquiv_maximalIdeal]
-  · rw [Finset.card_image_of_injective _ e.injective, hs2, ringKrullDim_eq_of_ringEquiv e]
-  · rw [Ideal.map_span, Set.image_singleton,
-      Finset.prod_image (fun a _ b _ hab => e.injective hab), map_prod]
+  obtain ⟨s, hs, t, hts, rfl⟩ := h
+  have hs' := hs.map_ringEquiv e
+  rw [Finset.map_eq_image] at hs'
+  refine ⟨s.image e, hs', t.image e, Finset.image_subset_image hts, ?_⟩
+  rw [Ideal.map_span, Set.image_singleton,
+    Finset.prod_image (fun a _ b _ hab => e.injective hab), map_prod]
 
 end Singularity

@@ -144,6 +144,7 @@ import Singularity.Reduction.BoundaryPair
 import Singularity.Reduction.LinkCentre
 import Singularity.Reduction.LinkCentreBlowup
 import Singularity.Reduction.SncMonomial
+import Singularity.Reduction.SncOpen
 import Singularity.Reduction.OneBlowupResolution
 import Singularity.Link.Gauss
 import Singularity.Link.GaussRestricted

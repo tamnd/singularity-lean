@@ -14,7 +14,6 @@ This file proves Corollary 22.2.5 of Volume 10, local uniformization for valuati
 
 ## Main results
 
-* `IsRegularSystemOfParameters.map_ringEquiv`: a ring isomorphism maps a regular system of parameters to one.
 * `IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow`: a nonzero divisor of a monomial in part of a regular system of parameters is a unit times a monomial in that part.
 * `exists_monomial_of_isIso_over`: the conclusion of Statement M from a regular model on which a common multiple of the numerators and denominators divides a monomial at each point, Steps 4 and 5 of the proof of Corollary 22.2.5.
 * `pullbackIdealAt_ofIdealTop_span`: the inverse image at a point of the ideal sheaf on `Spec R` of one global section.
@@ -30,15 +29,6 @@ namespace Singularity
 section Algebra
 
 variable {S T : Type*} [CommRing S] [CommRing T]
-
-/-- A ring isomorphism of local rings maps a regular system of parameters to a regular system of parameters. -/
-theorem IsRegularSystemOfParameters.map_ringEquiv [IsLocalRing S] [IsLocalRing T] (e : S ≃+* T)
-    {s : Finset S} (hs : IsRegularSystemOfParameters s) :
-    IsRegularSystemOfParameters (s.map e.toEquiv.toEmbedding) := by
-  refine ⟨?_, ?_⟩
-  · rw [Finset.coe_map, ← map_ringEquiv_maximalIdeal e, ← hs.1, Ideal.map_span]
-    rfl
-  · rw [Finset.card_map, ← ringKrullDim_eq_of_ringEquiv e, hs.2]
 
 /-- If `g` generates the ideal of a monomial `∏ x ^ c(x)` in a subset `t` of `s`, then `g` divides a power of the product of `s`. -/
 theorem dvd_prod_pow_of_span_eq {s t : Finset S} (hts : t ⊆ s) {c : S → ℕ} {g : S}

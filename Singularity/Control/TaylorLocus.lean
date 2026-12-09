@@ -148,19 +148,6 @@ theorem radical_span_le_of_isInteriorElement {R : Type*} [CommRing R] {r : ℕ}
 
 variable {W : Scheme.{u}}
 
-/-- Finitely many germs at a point `z` of an open `O` are the germs of sections on one affine neighbourhood of `z` inside `O`. -/
-theorem exists_affineOpen_germ_eq {ι : Type*} [Finite ι] {O : W.Opens} {z : W} (hz : z ∈ O)
-    (x : ι → W.presheaf.stalk z) : ∃ V : W.affineOpens, ∃ hzV : z ∈ V.1, V.1 ≤ O ∧
-      ∃ t : ι → Γ(W, V.1), ∀ i, (W.presheaf.germ V.1 z hzV).hom (t i) = x i := by
-  choose U hU s hs using fun i => W.presheaf.exists_germ_eq (x i)
-  obtain ⟨_, ⟨V, hV, rfl⟩, hzV, hVO⟩ := W.isBasis_affineOpens.exists_subset_of_mem_open
-    (show z ∈ (O : Set W) ∩ ⋂ i, (U i : Set W) from ⟨hz, Set.mem_iInter.mpr hU⟩)
-    (O.isOpen.inter (isOpen_iInter_of_finite fun i => (U i).isOpen))
-  have hVU : ∀ i, V ≤ U i := fun i y hy => Set.mem_iInter.mp (hVO hy).2 i
-  exact ⟨⟨V, hV⟩, hzV, fun y hy => (hVO hy).1,
-    fun i => (W.presheaf.map (homOfLE (hVU i)).op).hom (s i), fun i =>
-      (TopCat.Presheaf.germ_res_apply W.presheaf (homOfLE (hVU i)) z hzV (s i)).trans (hs i)⟩
-
 /-- Let `W` be locally Noetherian, `s` a section on `U` and `z ∈ U` with `π_z ⊆ √(s)`. Then `π_v ⊆ √(s)` for every `v` in a neighbourhood of `z`. The ideal of `π` on an affine neighbourhood is finitely generated, and for each generator `g` an equation `g^N = s t` between germs at `z` holds on a neighbourhood of `z`. -/
 theorem exists_open_le_radical [IsLocallyNoetherian W] (π : W.IdealSheafData) {U : W.Opens}
     (s : Γ(W, U)) {z : W} (hz : z ∈ U)
