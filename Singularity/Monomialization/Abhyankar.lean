@@ -15,6 +15,7 @@ import Singularity.Monomialization.Abhyankar.RankOne
 import Singularity.Monomialization.Abhyankar.RankReduction
 import Singularity.Monomialization.Abhyankar.RankOneUniformization
 import Singularity.Monomialization.Abhyankar.ResidueField
+import Singularity.Monomialization.Abhyankar.SeparableDefect
 import Singularity.Monomialization.Abhyankar.Stability
 import Singularity.Monomialization.Abhyankar.Tower
 import Singularity.Monomialization.Abhyankar.ValueGroup

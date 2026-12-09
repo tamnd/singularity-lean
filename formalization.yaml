@@ -83245,6 +83245,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: every Abhyankar valuation ring of a function field over k, of any rank, has local uniformization.'
+    - name: Singularity.Monomialization.exists_le_adjoinOne_henselizationIn_gaussTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a field k that need not be perfect, the step of Volume 5, Theorem 2.2.1: if K contains F = kappa_1(x_1, ..., x_r) with kappa_1 trivially valued, is algebraic over F with the value group of F, and has residue field finite and separable over that of kappa_1, then K lies in F^h(theta) with [F^h(theta) : F^h] at most the residue degree.'
     - name: Singularity.valueClass
       kind: definition
       status: proved
