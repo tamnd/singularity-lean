@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.118 - 2026-12-10
+
+This release proves Theorem 6.2.4 over F-finite Noetherian rings with no cited input, Theorem 4.3.3 over a perfect field of characteristic p in every rank, Example 7.5.6(6) in full, Theorem 6.4.5(2),(3) over a domain, and Propositions 6.2.9(1) and 6.2.10(2) for normal schemes that are not integral. It also adds the scheme form of Proposition 6.3.4, Case B of the equality in Theorem 4.3.2, and the algebra of Giraud's lemma for Proposition 1.3.3(4).
+
+### Added
+
+- Proposition 6.2.9(1), last claim, for a normal scheme that is not integral (#2769).
+- Theorem 4.3.2, the case of equality of the local form in Case B (#2770).
+- Proposition 6.3.4, last sentence, on a scheme: free log charts and snc divisors (#2771).
+- Theorem 6.2.4 over an F-finite Noetherian ring, with no cited input (#2772).
+- Proposition 6.2.10(2) for a normal scheme that is not integral (#2773).
+- Proposition 1.3.3(4), step 1: Giraud's lemma, the algebra (#2774).
+- Example 7.5.6(6): every branch B_q is nonempty with w_a in its closure (#2775).
+- Theorem 6.4.5(2),(3) over a domain (#2776).
+- Theorem 4.3.3 over a perfect field of characteristic p in every rank (#2777).
+
 ## 0.11.117 - 2026-12-10
 
 This release proves that F-finite Noetherian rings of characteristic p are Nagata rings (the Nagata part of Theorem 3.4.5), adds the globalization step of Nagata's criterion (Theorem 6.2.4), Proposition 9.1.2(b) as one statement, Proposition 6.4.4 as one statement, the facet form of Theorem 6.4.5(1), the affine case of Proposition 6.1.9, and more of Examples 7.5.6 and 7.5.7.
