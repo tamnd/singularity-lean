@@ -9407,7 +9407,7 @@ status:
     - name: Singularity.ker_stratumChartMap_of_span_eq_maximalIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2 in a regular local ring: for two members z_i, z_j of a regular system of parameters, the chart R[z_j/z_i] is R[X]/(z_i X - z_j). Step 2 is Singularity.isRegularRing_idealChart_stratum and the ingredients of Step 3 are in Singularity/Scheme/BlowupStratumSnc.lean; the snc conclusion of Step 3 and the scheme statements are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2 in a regular local ring: for two members z_i, z_j of a regular system of parameters, the chart R[z_j/z_i] is R[X]/(z_i X - z_j). Step 2 is Singularity.isRegularRing_idealChart_stratum and Step 3 at the primes containing z_0 is Singularity.isSncAt_radical_stratumChart; the scheme statements are not formalized.'
     - name: Singularity.algebraMap_prod_pow_eq_idealChart
       kind: theorem
       status: proved
@@ -9499,7 +9499,7 @@ status:
     - name: Singularity.isRegularRing_idealChart_stratum
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: for a regular local ring R with regular system of parameters z_0, ..., z_(d-1) and s < d, the chart R[I/z_0] of the blowup of the stratum I = (z_0, ..., z_s) is a regular ring, since B is a Noetherian domain, B_(z_0) = R_(z_0) is regular and B/z_0 B = (R/I)[T] is regular. The ingredients of Step 3 are in Singularity/Scheme/BlowupStratumSnc.lean, but its snc conclusion is not formalized; the scheme statements, which need flat base change of blowups (Theorem 6.1.3(3), node SG0V100602), are not formalized; part 4 cites [Gow05].'
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: for a regular local ring R with regular system of parameters z_0, ..., z_(d-1) and s < d, the chart R[I/z_0] of the blowup of the stratum I = (z_0, ..., z_s) is a regular ring, since B is a Noetherian domain, B_(z_0) = R_(z_0) is regular and B/z_0 B = (R/I)[T] is regular. Step 3 at the primes containing z_0 is Singularity.isSncAt_radical_stratumChart; the scheme statements, which need flat base change of blowups (Theorem 6.1.3(3), node SG0V100602), are not formalized; part 4 cites [Gow05].'
     - name: Singularity.ker_killCompl
       kind: theorem
       status: proved
@@ -9632,6 +9632,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 3: a finite subset t of the maximal ideal of a regular local ring with L/(t) regular of dimension dim L - |t| is part of a regular system of parameters.'
+    - name: Singularity.isSncAt_radical_stratumChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 3 at the primes over the centre: for a regular local ring R with regular system of parameters z_0, ..., z_(d-1), the chart B = R[z_1/z_0, ..., z_s/z_0] of the blowup of the stratum (z_0, ..., z_s) and K_0 inside {s + 1, ..., d - 1}, at every prime Q of B containing z_0 the radical of z_0 ... z_s times the product of the z_i, i in K_0, in B_Q is the ideal of an snc divisor. At the primes not containing z_0 the blowup is an isomorphism; the scheme statements, which need flat base change of blowups (Theorem 6.1.3(3), node SG0V100602), are not formalized, and part 4 cites [Gow05].'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
