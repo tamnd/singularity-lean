@@ -45,6 +45,7 @@ import Singularity.Control.ThreeLines
 import Singularity.Control.ThreeLinesValid
 import Singularity.Control.CrossingLines
 import Singularity.Control.CrossingVisible
+import Singularity.Control.CrossingInterior
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
 import Singularity.Control.Visible
@@ -112,5 +113,6 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.ofOrthant`, `isLogRegular_of_notMem_sq`, `logRegularLocus_threeLines`, `isGoodAt_top_iff`, `validLocus_top_threeLines`, `planePoint_zero_mem_validLocus`, `not_isOpen_validLocus_top_threeLines`: Proposition 9.4.2(b), every point of `𝔸²_k` other than the origin is log regular for `(x y (x + y))`, through the log chart with monoid `ℕ^r` of a local ring whose boundary is cut out by part of a regular system of parameters. So for `k` F-finite `Val(𝒪)` is exactly the set of points of the link not centred at the origin, `w₀ ∈ Val(𝒪)`, and `Val(𝒪)` is not open.
 * `planeOriginChart`, `isLogRegular_atPrime_crossing`, `logRegularLocus_crossing`, `validLocus_top_crossing`: Example 9.4.6, the start. Every point of `𝔸²_k` is log regular for the two crossing lines `x y`, with the log chart `ℕ²` at the origin, so for `k` F-finite `Val(𝒪)` is the whole link of `(𝔸², x y)`.
 * `sumSquareIdeal`, `idealNorm_sumSquareIdeal`, `idealNorm_point_sumSquareIdeal`, `max_sq_eq_max_iff`, `visibleSet_sumSquareIdeal`: Example 9.4.6, the visible set. For `J = (x + y, x²)` on the link of `(𝔸², x y)`, `|J|_w = max(|x + y|_w, |x|_w²)` and `|J|_η = max(|x|_w, |y|_w)` at the Gauss point `η`, where the lower bound at the origin comes from the log Taylor map of the chart `ℕ²`. So `Vis_𝒪(J) = {w : |x + y|_w ≥ e^{-1/2}}`.
+* `crossPoint`, `continuous_crossPoint`, `crossPoint_zero_notMem_interior_visibleSet`, `not_isOpen_visibleSet_sumSquareIdeal`: Example 9.4.6, the skeleton point `w_{1/2}` is not interior. The monomial points `w'_t` in `(x, z = x + y)` with `|x| = e^{-1/2}` and `|z| = e^{-1/2 - t}` lie in the link of `(𝔸², x y)`, depend continuously on `t`, are not visible for `t > 0`, and tend to `w'_0 = w_{1/2}`, so `Vis_𝒪(J)` is not open.
 * `GaussPointOnLink.visibleSet_eq_of_idealNorm_eq`, `GaussPointOnLink.visibleSet_pow`, `GaussPointOnLink.visibleSet_eq_of_idealNorm_pow_eq`, `GaussPointOnLink.visibleSet_mul`, `GaussPointOnLink.visibleSet_inter_subset_sup`: Proposition 9.4.5, control depends only on the norm function `w ↦ |J|_w` on the link, and the visible sets of functions that follow it.
 -/

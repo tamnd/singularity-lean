@@ -63585,6 +63585,118 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is the set of points w with |x + y|_w at least e^(-1/2). By Proposition 9.2.4 a point is visible exactly when |J|_eta = |J|_w at the Gauss point eta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_gaussSeminorm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: over the trivial absolute value, with radii r_i in (0, 1], the Gauss seminorm of a polynomial q is at least r^t for every monomial t of q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.gaussSeminorm_one_eq_sup'
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: over the trivial absolute value, the Gauss seminorm with radii r of a nonzero polynomial q is the largest value r^t of the monomials t of q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossShear
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the substitution f(x, y) to f(x, z - x) of k[x, y], where the second variable is read as z = x + y.'
+    - name: Singularity.crossShear_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the substitution f(x, y) to f(x, z - x) fixes x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossShear_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the substitution f(x, y) to f(x, z - x) sends y to z - x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossShear_X_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the substitution f(x, y) to f(x, z - x) sends x + y to z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossRadii
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the radii (e^(-1/2), e^(-1/2 - t)) of the monomial point w_t in the parameters (x, z).'
+    - name: Singularity.crossRadii_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the radii of the monomial point w_t are positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossRadii_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for t at least 0, the radii of the monomial point w_t are at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.continuous_crossRadii
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the radii of the monomial point w_t are continuous in t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the monomial seminorm of k[x, z] with |x| = e^(-1/2) and |z| = e^(-1/2 - t), the Gauss seminorm with these radii over the trivial absolute value of k.'
+    - name: Singularity.crossSeminorm_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the monomial seminorm with radii r sends the variable X_i to r_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for t at least 0, the monomial seminorm of w_t is at most 1 on every polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.continuous_crossSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for every polynomial q, the value of q under the monomial seminorm of w_t is continuous in t, being a maximum of finitely many products of the radii. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm_shear_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: |x| = e^(-1/2) at the point w_t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm_shear_X_add_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: |x + y| = |z| = e^(-1/2 - t) at the point w_t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm_shear_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for t at least 0, |y| = |z - x| = e^(-1/2) at the point w_t, by the ultrametric inequality and since x is a monomial of z - x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSectionSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the seminorm of the point w_t on the ring of sections of the affine plane Spec k[x, y].'
+    - name: Singularity.crossBethPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the point w_t of the Berkovich space of the affine plane, for t clamped to [0, infinity).'
+    - name: Singularity.crossBethPoint_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value of a polynomial q at the point w_t is the monomial seminorm of q(x, z - x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the monomial point w_t of the link of the affine plane with the boundary x y in the parameters (x, z), z = x + y, with |x| = e^(-1/2) and |z| = e^(-1/2 - t), for t clamped to [0, infinity). It lies in the link since |x| = |y| = e^(-1/2).'
+    - name: Singularity.crossPoint_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value of a polynomial q at the point w_t of the link is the monomial seminorm of q(x, z - x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.continuous_crossPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the map t to w_t into the link of the affine plane with the boundary x y is continuous, since the link of an affine scheme carries the topology of pointwise convergence on sections (Proposition 7.3.4(1)) and every value of w_t is continuous in t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossPoint_zero_sectionValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the point w_0 has |x| = |y| = |x + y| = e^(-1/2). It is the monomial point with equal weights 1/2 in (x, z), the skeleton point w_(1/2) = e^(-ord_0/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossPoint_zero_mem_visibleSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the skeleton point w_(1/2) = w_0 lies in the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y, since |x + y| = e^(-1/2) there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossPoint_notMem_visibleSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p and t > 0, the point w_t does not lie in the visible set of J = (x + y, x^2), since |x + y| = e^(-1/2 - t) < e^(-1/2) there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossPoint_zero_notMem_interior_visibleSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the skeleton point w_(1/2) is not an interior point of the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y. It is the limit of the points w_t as t tends to 0 from above, and these are not visible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.not_isOpen_visibleSet_sumSquareIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is not open. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
