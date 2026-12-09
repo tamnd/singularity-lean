@@ -71560,6 +71560,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: mu(l, U, psi) = (2p, p^2).'
+    - name: Singularity.Monomialization.dependentRegime_irreducible_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.4 of the handbook: the dependent row of Figure 16.1.1, psi is irreducible over l^h and no root of psi is reached by an element of degree less than p, given that s has degree p over l^h (Example 16.1.5, step 3).'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
