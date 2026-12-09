@@ -243,6 +243,7 @@ import Singularity.Link.ToricResolutionChart
 import Singularity.Link.ToricResolutionCells
 import Singularity.Link.ToricResolutionSkeleton
 import Singularity.Link.ToricResolutionRetraction
+import Singularity.Link.ToricResolutionProof
 import Singularity.Link.Divisorial
 import Singularity.Link.Blowup
 import Singularity.Link.Subdivision

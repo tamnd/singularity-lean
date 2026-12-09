@@ -12550,8 +12550,12 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): every cone of a fan with support sigma lies in sigma.'
     - name: Singularity.ToricResolution
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): for a regular fan Sigma with support sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})), (X_Sigma, pi O_{X_Sigma}) is an snc pair whose components correspond to the rays of Sigma with multiplicity <m_0, v_rho>, its strata correspond to the nonzero cones of Sigma, and under the restriction of links along p its cells are j(tau meet P_sigma), its skeleton is j(P_sigma) and its retraction is r_sigma. This is a definition of a proposition. The package does not prove it yet: the book uses Theorem 6.4.5(2), properness of toric morphisms of fans with the same support, and Theorem 7.2.3 for the monomial points of the strata.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): for a regular fan Sigma with support sigma, the toric morphism p from X_Sigma to U_sigma is a model of (U_sigma, (chi^{m_0})), (X_Sigma, pi O_{X_Sigma}) is an snc pair whose components correspond to the rays of Sigma with multiplicity <m_0, v_rho>, its strata correspond to the nonzero cones of Sigma, and under the restriction of links along p its cells are j(tau meet P_sigma), its skeleton is j(P_sigma) and its retraction is r_sigma. This is a definition of a proposition. It is proved by Singularity.toricResolution.'
+    - name: Singularity.toricResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3), proved: the proof of ToricResolution, from Theorem 6.4.5(2) for the fans involved (isProper_toricMorphism), Theorem 7.2.3 for the monomial points of the strata, and the toric computations of the components, strata, cells, skeleton and retraction.'
     - name: Singularity.Fan.isIso_restrict_toricMorphism
       kind: theorem
       status: proved
