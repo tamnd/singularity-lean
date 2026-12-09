@@ -700,14 +700,15 @@ theorem trdeg_add_finrank_span_value_group (hα : 0 ≤ α) (hexp : HasPowerSeri
   rw [trdeg_residueField_monomialValuationSubring, span_rat_setOf_neg_log_monomialAbsoluteValue,
     ← Nat.cast_add, finrank_weightLattice_add_finrank_span α hα]
 
-omit [IsLocalRing R] [IsNoetherianRing R] in
+omit [IsNoetherianRing R] in
 /-- **Theorem 7.2.3(4)** of Volume 10: `dim S = #P`. If `R` is a regular local ring and `z` a
 regular system of parameters, then `S = R_{𝔭_α}` has dimension `#P`, the number of `i` with
 `α_i > 0`; so the count of `Singularity.trdeg_add_finrank_span_value_group` is `dim S`. -/
-theorem ringKrullDim_localization_weightPrime [IsRegularLocalRing R]
+theorem ringKrullDim_localization_weightPrime (hR : IsRegularLocalRing R)
     (hz : Ideal.span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = Fintype.card ι) :
     ringKrullDim (Localization.AtPrime (weightPrime z α)) = Fintype.card {i // 0 < α i} := by
   have : (Ideal.span (z '' {i | 0 < α i})).IsPrime := ‹(weightPrime z α).IsPrime›
+  have := hR
   rw [← Nat.card_eq_fintype_card]
   exact Algebra.ringKrullDim_localization_span_image z hz hd {i | 0 < α i}
 
