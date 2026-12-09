@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Frames.Toric.Multiplicity
 import Singularity.Link.ToricCone
 
 /-!
@@ -49,11 +50,6 @@ namespace Singularity
 namespace Toric
 
 variable {r : ℕ}
-
-/-- The vector `toReal (k • v)` is `k • toReal v`. -/
-theorem toReal_zsmul (k : ℤ) (v : Fin r → ℤ) : toReal (k • v) = (k : ℝ) • toReal v := by
-  ext i
-  simp [toReal]
 
 /-- A point of `⟨s⟩` is a combination of the vectors of `s` with nonnegative coefficients, and
 conversely. -/
