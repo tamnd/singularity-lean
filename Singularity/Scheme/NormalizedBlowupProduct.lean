@@ -205,12 +205,12 @@ theorem isNowhereDense_support_of_isInvertibleInverseImage_id {L : X.IdealSheafD
   exact hsn (interior_subset (hs.mem_open isOpen_interior hx))
 
 /-- The preimage of a nowhere dense closed set under the inclusion of an open set is nowhere dense. -/
-theorem isNowhereDense_preimage_ι {Z : X.Closeds} (hZ : IsNowhereDense (Z : Set X)) (V : X.Opens) :
-    IsNowhereDense (V.ι ⁻¹' (Z : Set X)) := by
-  rw [(Z.isClosed.preimage V.ι.continuous).isNowhereDense_iff, ← Set.subset_empty_iff]
-  rw [Z.isClosed.isNowhereDense_iff] at hZ
+theorem isNowhereDense_preimage_ι {Z : Set X} (hc : IsClosed Z) (hZ : IsNowhereDense Z)
+    (V : X.Opens) : IsNowhereDense (V.ι ⁻¹' Z) := by
+  rw [(hc.preimage V.ι.continuous).isNowhereDense_iff, ← Set.subset_empty_iff]
+  rw [hc.isNowhereDense_iff] at hZ
   intro v hv
-  have h : V.ι v ∈ interior (Z : Set X) :=
+  have h : V.ι v ∈ interior Z :=
     interior_maximal (Set.image_subset_iff.2 interior_subset)
       (V.ι.isOpenEmbedding.isOpenMap _ isOpen_interior) ⟨v, hv, rfl⟩
   rw [hZ] at h
@@ -222,8 +222,10 @@ theorem IsBlowup.isDomain_stalk [IsLocallyNoetherian X]
     (hb : IsBlowup b K) (hK : IsNowhereDense (K.support : Set X)) (w : W) :
     IsDomain (W.presheaf.stalk w) := by
   obtain ⟨V, hV, _⟩ := exists_isIntegral_open_of_isDomain hX (b w)
-  have := hb.isIntegral_preimage V (isNowhereDense_preimage_ι hK V)
-  exact ((b ⁻¹ᵁ V).stalkIso ⟨w, hV⟩).commRingCatIsoToRingEquiv.symm.toMulEquiv.isDomain _
+  have := hb.isIntegral_preimage V (isNowhereDense_preimage_ι K.support.isClosed hK V)
+  let v : (b ⁻¹ᵁ V).toScheme := ⟨w, hV⟩
+  have : IsDomain ((b ⁻¹ᵁ V).toScheme.presheaf.stalk v) := inferInstance
+  exact ((b ⁻¹ᵁ V).stalkIso v).commRingCatIsoToRingEquiv.symm.toMulEquiv.isDomain _
 
 /-- Proposition 6.2.5(3) of Volume 10, `Bl^ν_L X = X`: the identity of a locally Noetherian scheme whose local rings are integrally closed domains is the normalized blowup along an invertible ideal sheaf `L`. The identity is the blowup along `L` by the universal property, and it is a normalization. -/
 theorem isNormalizedBlowup_id [IsLocallyNoetherian X]
