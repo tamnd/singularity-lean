@@ -208,7 +208,9 @@ theorem isPullback_baseChange_of_comp_eq {A κ K : Type u} [CommRing A] [CommRin
     ∃ hc : pullback.fst f φ ≫ f = (pullback.snd f φ ≫ h) ≫ g,
       IsPullback (pullback.lift (pullback.fst f φ) (pullback.snd f φ ≫ h) hc) (pullback.snd f φ)
         (pullback.snd f g) h := by
-  intro g h φ
+  set g := Spec.map (CommRingCat.ofHom (algebraMap A κ))
+  set h := Spec.map (CommRingCat.ofHom ψ)
+  set φ := Spec.map (CommRingCat.ofHom (algebraMap A K))
   have hφ : h ≫ g = φ := by
     show Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom (algebraMap A κ)) =
       Spec.map (CommRingCat.ofHom (algebraMap A K))
