@@ -3,14 +3,16 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Link.ToricResolutionProjective
+import Singularity.Link.ToricResolutionSnc
 import Singularity.Link.ToricSupportNormalFan
 import Singularity.Scheme.NormalizedBlowupLocal
 import Singularity.Scheme.NormalizedBlowupProduct
+import Singularity.Scheme.ToricNormalizedBlowup
 
 /-!
-# Corollary 6.5.4(2): a projective subdivision is a normalized blowup
+# Corollary 6.5.4(2) and Theorem 24.3.1: a projective subdivision is a normalized blowup
 
-Let `Σ'` be a fan that subdivides a fan `Σ`, with a support function `φ` (Definition 6.5.1(2)), and let `k` be a field. Corollary 6.5.4(2) of Volume 10 says that the toric morphism `f : X_{Σ'} → X_Σ` is the normalized blowup of `X_Σ` along the ideal sheaf `I'` glued from the ideals `I'_σ = ⊕ {k χ^m : m ≥ dφ on σ}` of the charts `U_σ` (`Singularity.Fan.exists_supportIdealSheaf_normalFan`). This file reduces it to Proposition 6.4.6(2) on one chart, which is taken as the hypothesis `Singularity.Toric.NormalFanIsNormalizedBlowup`: for a toric cone `σ` and characters `χ^{a_1}, ..., χ^{a_q}` of `k[S_σ]`, the toric morphism `X_{Σ_I} → U_σ` of the normal fan `Σ_I` of the `a_i` is the normalized blowup of `U_σ` along `I = (χ^{a_1}, ..., χ^{a_q})`.
+Let `Σ'` be a fan that subdivides a fan `Σ`, with a support function `φ` (Definition 6.5.1(2)), and let `k` be a field. Corollary 6.5.4(2) of Volume 10 says that the toric morphism `f : X_{Σ'} → X_Σ` is the normalized blowup of `X_Σ` along the ideal sheaf `I'` glued from the ideals `I'_σ = ⊕ {k χ^m : m ≥ dφ on σ}` of the charts `U_σ` (`Singularity.Fan.exists_supportIdealSheaf_normalFan`). This file reduces it to Proposition 6.4.6(2) on one chart, the statement `Singularity.Toric.NormalFanIsNormalizedBlowup`: for a toric cone `σ` and characters `χ^{a_1}, ..., χ^{a_q}` of `k[S_σ]`, the toric morphism `X_{Σ_I} → U_σ` of the normal fan `Σ_I` of the `a_i` is the normalized blowup of `U_σ` along `I = (χ^{a_1}, ..., χ^{a_q})`. That statement is `Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal` (`Singularity.Toric.normalFanIsNormalizedBlowup`), so Corollary 6.5.4(2) and Theorem 24.3.1 hold with no hypothesis.
 
 ## Main results
 
@@ -21,6 +23,10 @@ Let `Σ'` be a fan that subdivides a fan `Σ`, with a support function `φ` (Def
 * `Singularity.Fan.isNormalizedBlowup_of_forall_toricMorphism`: `f` is the normalized blowup along `I` if it is so on every chart, read through the toric varieties of `Σ'` restricted to the cones of `Σ`.
 * `Singularity.Fan.isNormalizedBlowup_supportIdealSheaf`: **Corollary 6.5.4(2)**, assuming Proposition 6.4.6(2) on the charts.
 * `Singularity.Fan.starSubdivisionIsNormalizedBlowup_of`: the hypothesis `Singularity.Fan.StarSubdivisionIsNormalizedBlowup` of Theorem 24.3.1, from Proposition 6.4.6(2) on the charts, with the support function `starHeight` of Theorem 6.5.3(1).
+* `Singularity.Toric.normalFanIsNormalizedBlowup`: Proposition 6.4.6(2) on one chart, from `Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal`.
+* `Singularity.Fan.exists_isNormalizedBlowup_supportIdealSheaf`: **Corollary 6.5.4(2)**.
+* `Singularity.Fan.starSubdivisionIsNormalizedBlowup`: Corollary 6.5.4(2) for one star subdivision.
+* `Singularity.toric_resolution_isLocallyProjective_isSncDivisor`: **Theorem 24.3.1** (toric resolution), with every claim for one fan `Σ'`.
 
 ## The proof
 
@@ -229,5 +235,55 @@ theorem starSubdivisionIsNormalizedBlowup_of (HN : NormalFanIsNormalizedBlowup k
     (htop σ fun u hu => starHeight_eq_zero F.isFan σ.2 hvσ hu)⟩
 
 end Fan
+
+namespace Toric
+
+/-- **Proposition 6.4.6(2)** of Volume 10, normalized form, on one chart: the statement `Singularity.Toric.NormalFanIsNormalizedBlowup` holds over every field, by `Singularity.Toric.isNormalizedBlowup_toricMorphism_monomialIdeal`. -/
+theorem normalFanIsNormalizedBlowup (k : Type u) [Field k] : NormalFanIsNormalizedBlowup k :=
+  fun _ _ hσ _ a G hG hGσ => isNormalizedBlowup_toricMorphism_monomialIdeal k hσ a G hG hGσ
+
+end Toric
+
+namespace Fan
+
+open Toric
+
+variable {r : ℕ} (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+
+/-- **Corollary 6.5.4(2)** of Volume 10. Let `k` be a field and `Σ'` a fan subdividing the fan `Σ`, with a support function `φ`. There is `d ≥ 1` such that the toric morphism `f : X_{Σ'} → X_Σ` is the normalized blowup of `X_Σ` along the ideal sheaf `I'` glued from the ideals `I'_σ = ⊕ {k χ^m : m ≥ dφ on σ}`, and `I'` is the unit ideal on the chart `U_σ` when `φ = 0` on `σ`. -/
+theorem exists_isNormalizedBlowup_supportIdealSheaf {φ : (Fin r → ℝ) → ℝ}
+    (hsub : Subdivides F'.cones F.cones) (hφ : IsSupportFunction F'.cones F.cones φ) :
+    ∃ d : ℕ, 0 < d ∧ F.IsCompatibleFamily k (fun σ => supportIdeal k σ fun u => d * φ u) ∧
+      IsNormalizedBlowup (subdivisionMorphism k h)
+        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u) ∧
+      ∀ σ : F.cones, (∀ u ∈ (σ : PointedCone ℝ (Fin r → ℝ)), φ u = 0) →
+        (F.idealSheaf k fun σ => supportIdeal k σ fun u => d * φ u).comap (F.ι k σ) = ⊤ :=
+  isNormalizedBlowup_supportIdealSheaf k h (normalFanIsNormalizedBlowup k) hsub hφ
+
+/-- Corollary 6.5.4(2) for one star subdivision: the hypothesis `Singularity.Fan.StarSubdivisionIsNormalizedBlowup` of Theorem 24.3.1 holds over every field. -/
+theorem starSubdivisionIsNormalizedBlowup : StarSubdivisionIsNormalizedBlowup k :=
+  starSubdivisionIsNormalizedBlowup_of k (normalFanIsNormalizedBlowup k)
+
+end Fan
+
+open Toric
+
+variable {r : ℕ}
+
+/-- **Theorem 24.3.1** (toric resolution) of Volume 10.
+
+Let `Σ` be a fan and `k` a field. There is a fan `Σ'` that subdivides `Σ`, consists of regular cones, is projective over `Σ` and contains every regular cone of `Σ`, such that the toric morphism `f : X_{Σ'} → X_Σ` is projective. Moreover `X_{Σ'}` is regular, `f` is an isomorphism over the regular locus of `X_Σ`, `f` is the blowup of `X_Σ` along an ideal sheaf `K` whose support contains no regular point (Corollary 6.5.4(3)), and the complement of the torus in `X_{Σ'}` is an snc divisor. This is `Singularity.toric_resolution_isLocallyProjective` with its hypothesis discharged by `Singularity.Fan.starSubdivisionIsNormalizedBlowup`, together with `Singularity.Fan.isSncDivisor_boundary`. -/
+theorem toric_resolution_isLocallyProjective_isSncDivisor (k : Type u) [Field k] (F : Fan r) :
+    ∃ (F' : Fan r) (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ), IsRegularFan F'.cones ∧
+      Subdivides F'.cones F.cones ∧ IsProjectiveOver F'.cones F.cones ∧
+      (∀ σ ∈ F.cones, Toric.IsRegular σ → σ ∈ F'.cones) ∧ IsRegularScheme (F'.toricVariety k) ∧
+      IsIso (Fan.subdivisionMorphism k h ∣_ Fan.regularLocusOpens k F) ∧
+      (∃ K : (F.toricVariety k).IdealSheafData,
+        Disjoint (K.support : Set (F.toricVariety k)) (regularLocus (F.toricVariety k)) ∧
+          IsBlowup (Fan.subdivisionMorphism k h) K) ∧
+      IsLocallyProjective (Fan.subdivisionMorphism k h) ∧ IsSncDivisor (F'.boundary k) := by
+  obtain ⟨F', h, hreg, hsub, hproj, hkeep, hX, hiso, hK, hP⟩ :=
+    toric_resolution_isLocallyProjective (Fan.starSubdivisionIsNormalizedBlowup k) F
+  exact ⟨F', h, hreg, hsub, hproj, hkeep, hX, hiso, hK, hP, F'.isSncDivisor_boundary hreg⟩
 
 end Singularity

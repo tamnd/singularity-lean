@@ -67384,6 +67384,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) for one star subdivision, the hypothesis Fan.StarSubdivisionIsNormalizedBlowup of Theorem 24.3.1, from Proposition 6.4.6(2) on the charts, with the support function starHeight. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.normalFanIsNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.4.6(2) of the handbook on one chart, in the form Toric.NormalFanIsNormalizedBlowup used by Corollary 6.5.4(2): over every field the toric morphism of the normal fan of characters a_1, ..., a_q of k[S_sigma] is the normalized blowup of U_sigma along the monomial ideal they span. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.exists_isNormalizedBlowup_supportIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) of the handbook: for a fan Sigma'' subdividing Sigma with a support function phi there is d >= 1 such that f : X_Sigma'' -> X_Sigma is the normalized blowup along the ideal sheaf I'' glued from the ideals I''_sigma of d phi, which is the unit ideal where phi = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.starSubdivisionIsNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) of the handbook for one star subdivision: the hypothesis Fan.StarSubdivisionIsNormalizedBlowup of Theorem 24.3.1 holds over every field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.toric_resolution_isLocallyProjective_isSncDivisor
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), toric resolution with no hypothesis: for a fan Sigma over a field there is a regular fan Sigma'' subdividing Sigma, projective over Sigma and keeping its regular cones, such that X_Sigma'' is regular, f : X_Sigma'' -> X_Sigma is projective, an isomorphism over the regular locus and the blowup of an ideal sheaf whose support misses the regular locus, and the boundary of X_Sigma'' is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.le_of_map_stalkMap_le
       kind: theorem
       status: proved
