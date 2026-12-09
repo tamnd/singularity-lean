@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.91 - 2026-12-09
+
+This release proves Theorem 17.5.1 in the form of the book, Corollary 17.5.2(b), Proposition 13.1.10(b) for valued function fields outside Omega, Theorem 19.2.6 in the form of the book, the first claims of Corollary 6.5.4(1) and (3) on toric subdivisions, and Examples 14.1.8 and 14.4.7.
+
+### Added
+- Theorem 17.5.1 in the form of the book: a monomial in rr(V) members of a regular system of parameters (`monomializationRatRank_of_perfect`, `RankOneMonomializationRatRankOver`), from Statements O, X and T and cited inputs; `monomialization_of_perfect` is derived from it (#2440).
+- Corollary 17.5.2(b), local uniformization in every rank, from the cited 13.5.2(b) (`localUniformization_of_perfect_of_reductionToRankOne`) (#2437).
+- Proposition 13.1.10(b) for valued function fields outside Omega: LM is invariant under isometric k-isomorphisms (`hasLM_iff_of_isometric`, `Charts/ValuedFieldTransfer.lean`) (#2439).
+- Theorem 19.2.6 in the form of the book, with hypothesis (a) as rho = dist(y, C) for C the closure of M-bar (`tameTranslation_isApproximateAdditiveFlow_of_infDist`, `tameTranslation_isIterative_of_infDist`, `Flows/Known/TameCoordinate.lean`). Section 19.2 is proved (#2435).
+- Corollary 6.5.4(1): the toric morphism of a subdivision is an isomorphism over the common cones and over the torus (`Fan.isIso_morphismRestrict`, `Fan.isIso_morphismRestrict_torus`, `Link/ToricSubdivisionIso.lean`) (#2436).
+- Corollary 6.5.4(3), first claim: the toric morphism is an isomorphism over the charts of the regular cones, and over the regular locus given the remaining half of Proposition 6.4.4(6) (`Fan.isIso_morphismRestrict_regular`, `Fan.isIso_morphismRestrict_regularLocus`) (#2441).
+- Example 14.1.8: for y = x^(1/2) phi, every c in k(x) has |y - c| >= |y|, while elements algebraic over k(x) come arbitrarily close (`distance_halfMul`, `forall_exists_isAlgebraic_absVal_sub_lt_halfMul`) (#2434).
+- Example 14.4.7, the last remark: zeta - 1 is not a unit times a power of x in the chart (`not_isMonomial_zeta_sub_one`) (#2438).
+
 ## 0.11.90 - 2026-12-09
 
 This release proves Lemma 12.3.2 in the form of the book from cited inputs only, states Theorem 1.3.5 (Hironaka) as cited results, proves that the toric variety of a regular subdivision is regular for Theorem 24.3.1, Example 14.1.9, and the monomial points of the link for Theorem 7.5.3(1). The release notes of v0.11.89 also gain the line for #2425, which was merged just before that tag.
@@ -13,6 +27,7 @@ This release proves Lemma 12.3.2 in the form of the book from cited inputs only,
 - Theorem 1.3.5 (Hironaka) stated as cited results in its three forms: `strongResolution_charZero`, `embeddedResolution_charZero` and `principalization_charZero`, with `IsPrincipalization` for Definition 1.2.4 (`Statements/Hironaka.lean`) (#2429).
 - Theorem 24.3.1, the regularity claim: every fan has a regular subdivision whose toric variety is regular (`toric_resolution_regular`), with `Fan.isRegularScheme_toricVariety_iff`: X_Sigma is regular if and only if every cone of Sigma is regular (`Link/ToricVarietyRegular.lean`) (#2430).
 - Example 14.1.9: for x = t and y = t^sqrt2, no c algebraic over k(x) has |y - c| < |y|, so the hypothesis rr(F') = rr(F) of Lemma 14.1.3 is needed (`not_exists_isAlgebraic_absVal_sub_lt_y`, `Monomialization/Examples/Approximants.lean`) (#2428).
+- Corollary 17.4.2, the second conclusion for fields outside Omega: LM for every field finitely generated over k with trdeg at most n and a real absolute value trivial on k, through an isometric embedding into Omega, from Statements O, X and T and the cited `MonomializationInputs` (`lm_and_exists_hasLM_of_statements`, `exists_hasLM_of_statements`) (#2432).
 - The monomial points Phi_S(alpha) of the link, for a regular system of parameters with pi a monomial, toward Theorem 7.5.3(1) (`LinkPoint.monomialPoint`, `LinkPoint.exists_isMonomialAt`, `Link/MonomialPoint.lean`) (#2427).
 
 ## 0.11.89 - 2026-12-09
