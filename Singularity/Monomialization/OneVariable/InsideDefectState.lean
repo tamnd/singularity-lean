@@ -33,7 +33,7 @@ The book takes `k` algebraically closed, `s` the series of Example 16.1.5 and `�
 
 ## What is not proved
 
-In step 3, the irreducibility of `ψ` over `l^h`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)`; in step 4, that `l(U)/l` is immediate; the supremum of step 5, the count of step 6, the values and the exchange direction of step 7, the transcendence degree and the state `(l', u)` of step 8, the Newton polygons of steps 9 and 12, steps 10 and 11, and the exchange point `w_0` of step 12. The identities of the example are in `OneVariable/InsideDefect.lean`.
+In step 3, the irreducibility of `ψ` over `l^h`, `rds(l, ψ) = p^2` and `μ(l, U, ψ) = (2p, p^2)`; in step 4, that `l(U)/l` is immediate; the values and the exchange direction of step 7, the transcendence degree and the state `(l', u)` of step 8, the Newton polygons of steps 9 and 12, steps 10 and 11, and the exchange point `w_0` of step 12. The identities of the example are in `OneVariable/InsideDefect.lean`, and steps 5 and 6 are in `OneVariable/InsideDefectCount.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
