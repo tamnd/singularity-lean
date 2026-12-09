@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Link.ToricResolutionRegularLocus
 import Singularity.Link.ToricSubdivisionIso
 import Singularity.Link.ToricVarietyNormal
 import Singularity.Link.ToricVarietyRegular
@@ -16,12 +17,12 @@ This file proves Corollary 6.5.4(3) of Volume 10 from the normalized blowup desc
 
 The book's argument, step by step.
 
-* The support `V(I'_i)` contains no regular point of `X_{Σ_i}`. A regular point lies in the chart `U_σ` of a regular cone `σ` (Proposition 6.4.4(6), a hypothesis here), the cone `σ` does not contain `v_i` since every cone containing `v_i` is singular, and `I'_i` is the unit ideal on `U_σ`.
+* The support `V(I'_i)` contains no regular point of `X_{Σ_i}`. A regular point lies in the chart `U_σ` of a regular cone `σ` (Proposition 6.4.4(6), `Singularity.Fan.exists_isRegular_of_mem_regularLocus`), the cone `σ` does not contain `v_i` since every cone containing `v_i` is singular, and `I'_i` is the unit ideal on `U_σ`.
 * The image of `V(I'_i)` in `X_Σ` contains no regular point. The regular cones of `Σ` stay in `Σ_i`, so `π_i` is an isomorphism over the charts of the regular cones of `Σ` (`Singularity.Fan.isIso_morphismRestrict_regular`), which cover the regular locus of `X_Σ`; then `Singularity.image_subset_compl_regularLocus` applies.
 * The support `V(I'_i)` is nowhere dense: it misses the torus `U_{0}`, which is a nonempty open set of the irreducible space `X_{Σ_i}`.
 * By Proposition 6.2.9(3) each `f_{i+1}` is a blowup along an ideal sheaf with support `V(I'_i)` (`Singularity.IsBlowupSequenceIn.comp_isNormalizedBlowup`), and Corollary 6.1.8 (`Singularity.IsBlowupSequenceIn.exists_isBlowup`) gives `K`.
 
-The hypotheses that are not proved here are the following: that `f_{i+1}` is the normalized blowup along `I'_i` (Corollary 6.5.4(2), which needs the ideal sheaf `I'_i` glued on `X_{Σ_i}`); that the regular locus is covered by the charts of the regular cones (Proposition 6.4.4(6)). That toric varieties are integral, Noetherian, of finite type over `k` and normal is proved in `Singularity.Link.ToricVarietyNormal`; it needs only that the fans have a cone. The combinatorial hypotheses on the fans hold for a star sequence.
+The hypothesis that is not proved here is that `f_{i+1}` is the normalized blowup along `I'_i` (Corollary 6.5.4(2), which needs the ideal sheaf `I'_i` glued on `X_{Σ_i}`). That toric varieties are integral, Noetherian, of finite type over `k` and normal is proved in `Singularity.Link.ToricVarietyNormal`; it needs only that the fans have a cone. The combinatorial hypotheses on the fans hold for a star sequence.
 
 ## Main results
 
@@ -100,7 +101,6 @@ theorem isNowhereDense_support (F : Fan r) [Nonempty F.cones] {v : Fin r → ℝ
 /-- **Corollary 6.5.4(3) of Volume 10**, from the normalized blowup description of the steps. Let `Σ_0, …, Σ_n` be fans, each cone of `Σ_{i+1}` lying in a cone of `Σ_i`, such that the regular cones of `Σ_0` stay in each `Σ_i` and every cone of `Σ_i` containing `v_i` is singular. Assume:
 
 * each toric morphism `f_{i+1} : X_{Σ_{i+1}} ⟶ X_{Σ_i}` is the normalized blowup along an ideal sheaf `I'_i` that is the unit ideal on the chart of each cone not containing `v_i` (Corollary 6.5.4(2));
-* the regular locus of each `X_{Σ_i}` is covered by the charts of the regular cones (Proposition 6.4.4(6));
 * the fan `Σ_n` has a cone, so that every `X_{Σ_i}` with `i ≤ n` is nonempty.
 
 Each `X_{Σ_i}` is then an integral Noetherian scheme, locally of finite type over `k`, with integrally closed local rings (`Singularity.Fan.isIntegral_toricVariety`, `Singularity.Fan.isNoetherian_toricVariety`, `Singularity.Fan.locallyOfFiniteType_toSpec`, `Singularity.Fan.isIntegrallyClosed_stalk`). Then there is an ideal sheaf `K` on `X_Σ` whose support contains no regular point such that `π_n : X_{Σ_n} ⟶ X_Σ` is the blowup of `X_Σ` along `K`. -/
@@ -108,8 +108,6 @@ theorem exists_isBlowup_of_isNormalizedBlowup (Fs : ℕ → Fan r)
     (hsub : ∀ i, ∀ τ ∈ (Fs (i + 1)).cones, ∃ σ ∈ (Fs i).cones, τ ≤ σ) (v : ℕ → Fin r → ℤ)
     (n : ℕ) (hreg : ∀ i ≤ n, ∀ σ ∈ (Fs 0).cones, Toric.IsRegular σ → σ ∈ (Fs i).cones)
     (hv : ∀ i < n, ∀ σ ∈ (Fs i).cones, toReal (v i) ∈ σ → ¬ Toric.IsRegular σ)
-    (hloc : ∀ i ≤ n, ∀ x ∈ regularLocus ((Fs i).toricVariety k), ∃ σ : (Fs i).cones,
-      Toric.IsRegular (σ : PointedCone ℝ (Fin r → ℝ)) ∧ x ∈ Set.range ((Fs i).ι k σ))
     (hne : (Fs n).cones.Nonempty)
     (I : ∀ i, ((Fs i).toricVariety k).IdealSheafData)
     (hI : ∀ i < n, IsNormalizedBlowup (subdivisionMorphism k (hsub i)) (I i))
@@ -122,7 +120,7 @@ theorem exists_isBlowup_of_isNormalizedBlowup (Fs : ℕ → Fan r)
   let U : ((Fs 0).toricVariety k).Opens :=
     ⨆ σ : {σ : (Fs 0).cones // Toric.IsRegular σ.1}, ((Fs 0).ι k σ.1).opensRange
   have hU : regularLocus ((Fs 0).toricVariety k) ⊆ U := fun x hx => by
-    obtain ⟨σ, hσ, hxσ⟩ := hloc 0 (Nat.zero_le n) x hx
+    obtain ⟨σ, hσ, hxσ⟩ := (Fs 0).exists_isRegular_of_mem_regularLocus k x hx
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨σ, hσ⟩, hxσ⟩
   have hne' : ∀ j i, i + j = n → (Fs i).cones.Nonempty := by
     intro j
@@ -161,7 +159,7 @@ theorem exists_isBlowup_of_isNormalizedBlowup (Fs : ℕ → Fan r)
       have hdisj : Disjoint ((I i).support : Set ((Fs i).toricVariety k))
           (regularLocus ((Fs i).toricVariety k)) := by
         refine Set.disjoint_left.2 fun x hx hxreg => ?_
-        obtain ⟨σ, hσ, hxσ⟩ := hloc i hin.le x hxreg
+        obtain ⟨σ, hσ, hxσ⟩ := (Fs i).exists_isRegular_of_mem_regularLocus k x hxreg
         exact Set.disjoint_left.1 (hIσ i hin σ fun hvσ => hv i hin σ σ.2 hvσ hσ) hx hxσ
       have hiso : IsIso (subdivisionMorphism k (subdivision_zero Fs hsub i) ∣_ U) :=
         isIso_morphismRestrict_regular k _ (hreg i hin.le)

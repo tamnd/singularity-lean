@@ -344,6 +344,7 @@ import Singularity.Scheme.ToricNormalChart
 import Singularity.Scheme.ToricNormalFan
 import Singularity.Scheme.ToricOrbitIdeal
 import Singularity.Scheme.ToricRegular
+import Singularity.Scheme.ToricRegularOrbit
 import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
