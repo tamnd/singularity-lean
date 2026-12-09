@@ -2,8 +2,10 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Singularity.Algebra.DerivationIdealPow
-import Singularity.Surface.Regular.RationalPoint
+import Singularity.Algebra.Jacobian
+import Singularity.Algebra.PurelyInseparableSurface
 
 /-!
 # Maximal contact from a derivative
@@ -23,12 +25,12 @@ and `p ∈ U` when `h ∉ p`. The proof is the one of the book: a derivation map
 `p^e` (`Singularity.iterate_derivation_mem_pow`).
 
 For (2) the book uses the Jacobian criterion: `∂g/∂z = h` does not vanish on `H`. Here the
-regularity is proved directly at every closed point of `H`, over a field and with finitely many
-variables. If `M` is a maximal ideal with `g ∈ M` and `h ∉ M`, then `g ∉ M^2`, since otherwise
-`h = ∂g/∂z ∈ M`. So the local ring of `V(g)` at `M` is regular
-(`Singularity.Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff_of_finite`). The
-local rings at the other points of `H` are localizations of these, and their regularity (Serre's
-theorem) is not formalized here.
+regularity is proved at every point of `H`, closed or not, over a field and with finitely many
+variables. Let `p` be a prime ideal with `g ∈ p` and `h ∉ p`. The local ring of `k[X_i]` at `p` is
+regular, since `k[X_i]` is a regular ring (`MvPolynomial.isRegularRing_of_isRegularRing` of
+Mathlib). The image of `g` in it is not in the square of the maximal ideal, since otherwise
+`h = ∂g/∂z ∈ p`. So the local ring of `V(g)` at `p` is regular
+(`Singularity.Algebra.isRegularLocalRing_quotient_of_derivation`).
 
 Parts (1) to (3) hold over every commutative ring, in every characteristic: characteristic zero is
 used only to arrange the hypothesis `h(0) ≠ 0`. Part (4), that `H` has maximal contact, is not
@@ -47,7 +49,7 @@ proved in the book (it cites [Kol07, Chapter 3] and [Wlo05]) and is not formaliz
 * `Singularity.pderiv_iterate_pred` and `Singularity.iterate_pred_pderiv_ne_C`: `∂g/∂z = h`, so
   `g` is not a constant.
 * `Singularity.isRegularLocalRing_maximalContact`: Proposition 1.3.3(2), `V(g)` is regular at
-  every closed point of `H`.
+  every point of `H`.
 -/
 
 open MvPolynomial
@@ -107,19 +109,16 @@ theorem iterate_pred_pderiv_ne_C (hd : 1 ≤ d) (hh : (⇑(pderiv z))^[d] f ≠ 
 end MaximalContact
 
 /-- **`H` is regular** (Proposition 1.3.3(2) of Volume 10). Let `k` be a field, `σ` finite,
-`d ≥ 1`, and let `M` be a maximal ideal of `k[X_i : i ∈ σ]`, a closed point of `H`: `g ∈ M` and
-`h ∉ M`. Then the local ring of `V(g)` at `M` is regular. Indeed `g ∉ M^2`, since otherwise
-`h = ∂g/∂z ∈ M`. -/
+`d ≥ 1`, and let `p` be a prime ideal of `k[X_i : i ∈ σ]`, a point of `H`: `g ∈ p` and `h ∉ p`.
+Then the local ring of `V(g)` at `p` is regular. Indeed the local ring of `k[X_i]` at `p` is
+regular, and the image of `g` is not in the square of its maximal ideal, since `∂g/∂z = h ∉ p`. -/
 theorem isRegularLocalRing_maximalContact {σ k : Type*} [Field k] [Finite σ] (z : σ) {d : ℕ}
-    {f : MvPolynomial σ k} (hd : 1 ≤ d) (M : Ideal (MvPolynomial σ k)) [M.IsMaximal]
-    (hg : (⇑(pderiv z))^[d - 1] f ∈ M) (hh : (⇑(pderiv z))^[d] f ∉ M) :
-    IsRegularLocalRing (Localization.AtPrime M ⧸ Ideal.span
-      {algebraMap (MvPolynomial σ k) (Localization.AtPrime M) ((⇑(pderiv z))^[d - 1] f)}) := by
-  refine (Algebra.isRegularLocalRing_quotient_localization_mvPolynomial_iff_of_finite M hg
-    fun h0 => hh ?_).2 fun h2 => hh ?_
-  · rw [← pderiv_iterate_pred z d f hd, h0, map_zero]
-    exact M.zero_mem
-  · rw [← pderiv_iterate_pred z d f hd]
-    simpa using derivation_mem_pow_succ (pderiv z) M 1 _ (show _ ∈ M ^ (1 + 1) from h2)
+    {f : MvPolynomial σ k} (hd : 1 ≤ d) (p : Ideal (MvPolynomial σ k)) [p.IsPrime]
+    (hg : (⇑(pderiv z))^[d - 1] f ∈ p) (hh : (⇑(pderiv z))^[d] f ∉ p) :
+    IsRegularLocalRing (Localization.AtPrime p ⧸ Ideal.span
+      {algebraMap (MvPolynomial σ k) (Localization.AtPrime p) ((⇑(pderiv z))^[d - 1] f)}) := by
+  have := Algebra.isRegularLocalRing_quotient_of_derivation (pderiv z) p hg
+    (by rwa [pderiv_iterate_pred z d f hd])
+  rwa [Ideal.map_span, Set.image_singleton] at this
 
 end Singularity
