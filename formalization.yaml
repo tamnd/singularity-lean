@@ -19655,8 +19655,8 @@ status:
       note: 'Milestone M7, issue #1437. Volume 10, Definition 1.3.2 of the handbook (map node SG0V10010A): a regular hypersurface H through a has maximal contact with f at a, where d >= 1 is the order of f at a and the maximal order of f, when after every finite sequence of blowups with regular centres in the locus of order d of the transform of f the points of order d of the transform lie in the strict transform of H. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.MaximalContactCharZero
       kind: statement
-      status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), as a named input. It is cited by the book [Kol07, Chapter 3], [Wlo05], which does not prove it: in characteristic zero, if h = the d-th z-derivative of f does not vanish at the origin, then H = V(g) is a hypersurface of maximal contact for f at the origin on U = Spec k[X]_h. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), as a named input. It is cited by the book [Kol07, Chapter 3], [Wlo05], which does not prove it. Proved as Singularity.maximalContactCharZero in Singularity/Invariant/MaximalContactProof.lean, by Giraud''s lemma: in characteristic zero, if h = the d-th z-derivative of f does not vanish at the origin, then H = V(g) is a hypersurface of maximal contact for f at the origin on U = Spec k[X]_h. This is a definition of a proposition.'
     - name: Singularity.exists_comap_eq_pointIdeal
       kind: theorem
       status: proved
@@ -19664,7 +19664,7 @@ status:
     - name: Singularity.maximalContact_of_charZero
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C) in the form of the book, parts (1) to (4), from the named input Singularity.MaximalContactCharZero (part (4), cited by the book) as a hypothesis. Parts (1) and (3) are stated with the order in the local ring. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3 of the handbook (map node SG0V10010C) in the form of the book, parts (1) to (4), with no named input: part (4), cited by the book, is Singularity.maximalContactCharZero. Parts (1) and (3) are stated with the order in the local ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Giraud.Der
       kind: definition
       status: proved
@@ -19769,6 +19769,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), towards the proof of the named input Singularity.MaximalContactCharZero, Giraud''s lemma along a sequence of blowups: after every such sequence of blowups the locus of order d of the transform lies in the strict transform of H, if the invariant holds at the start. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.Der.ofRingEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), a step: the derivation e D e^(-1) of B, for a ring isomorphism e from A to B and a derivation D of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.Der.ofRingEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), a step: the value of the derivation e D e^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.iterate_ofRingEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), a step: the iterates of e D e^(-1) are e D^n e^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.isGiraudInvariant_of_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), the start of Giraud''s lemma: on an affine regular scheme with a derivation D of the ring of functions, the invariant holds for F, the trivial exceptional ideal and H when G = D^(d-1) F cuts out a regular hypersurface inside H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.derivationAway
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), a step: the derivation d/dz of k[X], extended to k[X]_h and carried to the ring of functions of Spec k[X]_h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Giraud.iterate_derivationAway
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), a step: the iterates of this derivation on the image of a polynomial are the images of the iterated partial derivatives. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.maximalContactCharZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Proposition 1.3.3(4) of the handbook (map node SG0V10010C), the proof of the named input Singularity.MaximalContactCharZero, cited by the book [Kol07, Chapter 3], [Wlo05]: in characteristic zero, if h = the d-th z-derivative of f does not vanish at the origin, then H = V(g) is a hypersurface of maximal contact for f at the origin on U = Spec k[X]_h. The contact field comes from Giraud''s lemma along every sequence of blowups (IsOrderBlowupSequence.transformOrderLocus_subset), started by isGiraudInvariant_of_iterate with D = d/dz and G = g. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.awayStalkEquiv
       kind: definition
       status: proved

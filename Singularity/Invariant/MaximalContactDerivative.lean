@@ -34,9 +34,10 @@ Mathlib). The image of `g` in it is not in the square of the maximal ideal, sinc
 
 Parts (1) to (3) hold over every commutative ring, in every characteristic: characteristic zero is
 used only to arrange the hypothesis `h(0) ≠ 0`. Part (4), that `H` has maximal contact, is not
-proved in the book (it cites [Kol07, Chapter 3] and [Wlo05]). It is the named input
-`Singularity.MaximalContactCharZero` of `Singularity/Invariant/MaximalContactBook.lean`, which
-also states Definition 1.3.2 and Proposition 1.3.3 in the form of the book.
+proved in the book (it cites [Kol07, Chapter 3] and [Wlo05]). It is stated as
+`Singularity.MaximalContactCharZero` in `Singularity/Invariant/MaximalContactBook.lean`, with
+Definition 1.3.2, and proved by Giraud's lemma in `Singularity/Invariant/MaximalContactProof.lean`,
+with Proposition 1.3.3 in the form of the book.
 
 ## Main results
 

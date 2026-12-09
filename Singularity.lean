@@ -488,6 +488,7 @@ import Singularity.Invariant.MaximalContactGiraud
 import Singularity.Invariant.MaximalContactBlowup
 import Singularity.Invariant.MaximalContactBook
 import Singularity.Invariant.MaximalContactOrigin
+import Singularity.Invariant.MaximalContactProof
 import Singularity.Invariant.LogJacobianEndCase
 import Singularity.Invariant.LogJacobianMonomial
 import Singularity.Invariant.LogJacobianFirstIntegral

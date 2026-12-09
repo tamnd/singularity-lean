@@ -9,7 +9,7 @@ import Singularity.Surface.Regular.RationalPoint
 /-!
 # Hypersurfaces of maximal contact
 
-This file states Definition 1.3.2 of Volume 10 of the handbook, the hypersurface of maximal contact, and Proposition 1.3.3 in the form of the book.
+This file states Definition 1.3.2 of Volume 10 of the handbook, the hypersurface of maximal contact, and Proposition 1.3.3(4). It proves parts (1) and (3) of Proposition 1.3.3 with the order in the local ring.
 
 ## The definition
 
@@ -25,17 +25,13 @@ The sequence is an inductive predicate, as `Singularity.IsBlowupSequence` of `Si
 
 ## Proposition 1.3.3
 
-Let `k` have characteristic zero, let `f ∈ k[x_1, ..., x_{n-1}, z]` have order `d ≥ 1` at the origin, and assume that `h = ∂^d f/∂z^d` does not vanish at the origin. Let `U = {h ≠ 0}`, `g = ∂^(d-1) f/∂z^(d-1)` and `H = V(g) ∩ U`. Parts (1) to (3) are proved in `Singularity/Invariant/MaximalContactDerivative.lean`. Here the order at a point `p` is taken in the local ring at `p`, as in the book: a derivation maps `p^(e+1) k[x]_p` into `p^e k[x]_p` (`Singularity.derivation_mem_localization_pow_succ`). Part (4) is cited by the book [Kol07, Chapter 3], [Wlo05], and it is the named input `MaximalContactCharZero`. The scheme `U` is `Spec k[x]_h`.
+Let `k` have characteristic zero, let `f ∈ k[x_1, ..., x_{n-1}, z]` have order `d ≥ 1` at the origin, and assume that `h = ∂^d f/∂z^d` does not vanish at the origin. Let `U = {h ≠ 0}`, `g = ∂^(d-1) f/∂z^(d-1)` and `H = V(g) ∩ U`. Parts (1) to (3) are proved in `Singularity/Invariant/MaximalContactDerivative.lean`. Here the order at a point `p` is taken in the local ring at `p`, as in the book: a derivation maps `p^(e+1) k[x]_p` into `p^e k[x]_p` (`Singularity.derivation_mem_localization_pow_succ`). Part (4) is cited by the book [Kol07, Chapter 3], [Wlo05]. It is stated here as `MaximalContactCharZero`, on the scheme `U = Spec k[x]_h`, and proved in `Singularity/Invariant/MaximalContactProof.lean` by Giraud's lemma, which also proves Proposition 1.3.3 in the form of the book (`Singularity.maximalContact_of_charZero`).
 
 ## Main results
 
 * `Singularity.notMem_localization_pow_succ_of_iterate_pderiv_notMem`: Proposition 1.3.3(1), in the local ring.
 * `Singularity.iterate_pred_pderiv_mem_of_mem_localization_pow`: Proposition 1.3.3(3), in the local ring.
-* `Singularity.maximalContact_of_charZero`: Proposition 1.3.3 in the form of the book, from the named input `MaximalContactCharZero`.
-
-## Named inputs
-
-* `Singularity.MaximalContactCharZero`: Proposition 1.3.3(4), cited by the book [Kol07, Chapter 3], [Wlo05].
+* `Singularity.MaximalContactCharZero`: the statement of Proposition 1.3.3(4), cited by the book [Kol07, Chapter 3], [Wlo05] and proved as `Singularity.maximalContactCharZero`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing MvPolynomial
@@ -161,7 +157,7 @@ end Definition
 
 section Proposition
 
-/-- **Proposition 1.3.3(4), maximal contact exists in characteristic zero.** This is cited by the book [Kol07, Chapter 3], [Wlo05], which does not prove it. Let `k` be a field of characteristic zero, `σ` finite with `z ∈ σ`, and `f ∈ k[X_i : i ∈ σ]` with order `d ≥ 1` at the origin, so that `f ∈ 𝔪_0^d` and `f ∉ 𝔪_0^(d+1)`. Assume that `h = ∂^d f/∂z^d` does not vanish at the origin, and let `g = ∂^(d-1) f/∂z^(d-1)`. Let `U = Spec k[X]_h`, the open set `{h ≠ 0}`, and let `a` be the origin, the point of `U` over `𝔪_0`. Then `H = V(g)` is a hypersurface of maximal contact for `f` at `a` on `U` (`IsMaximalContact`). This is a definition of a proposition. -/
+/-- **Proposition 1.3.3(4), maximal contact exists in characteristic zero.** This is cited by the book [Kol07, Chapter 3], [Wlo05], which does not prove it. It is proved as `Singularity.maximalContactCharZero` in `Singularity/Invariant/MaximalContactProof.lean`. Let `k` be a field of characteristic zero, `σ` finite with `z ∈ σ`, and `f ∈ k[X_i : i ∈ σ]` with order `d ≥ 1` at the origin, so that `f ∈ 𝔪_0^d` and `f ∉ 𝔪_0^(d+1)`. Assume that `h = ∂^d f/∂z^d` does not vanish at the origin, and let `g = ∂^(d-1) f/∂z^(d-1)`. Let `U = Spec k[X]_h`, the open set `{h ≠ 0}`, and let `a` be the origin, the point of `U` over `𝔪_0`. Then `H = V(g)` is a hypersurface of maximal contact for `f` at `a` on `U` (`IsMaximalContact`). This is a definition of a proposition. -/
 def MaximalContactCharZero : Prop :=
   ∀ (k : Type u) [Field k] [CharZero k] (σ : Type u) [Fintype σ] (z : σ) (d : ℕ)
     (f : MvPolynomial σ k), 1 ≤ d → f ∈ pointIdeal (0 : σ → k) ^ d →
@@ -186,44 +182,6 @@ theorem exists_comap_eq_pointIdeal {k : Type u} [Field k] {σ : Type u} [Fintype
   exact ⟨(⟨_, IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers h) _ _
     inferInstance hd⟩ : PrimeSpectrum (Localization.Away h)),
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers h) _ inferInstance hd⟩
-
-/-- **Proposition 1.3.3, maximal contact exists in characteristic zero.** Let `k` be a field of characteristic zero, `f ∈ k[X_i : i ∈ σ]` with order `d ≥ 1` at the origin, and assume that `h = ∂^d f/∂z^d` does not vanish at the origin. Let `U = {h ≠ 0}`, `g = ∂^(d-1) f/∂z^(d-1)` and `H = V(g) ∩ U`. Then:
-
-1. the order of `f` at every point `p` of `U` is at most `d`;
-2. `H` is a regular hypersurface through the origin: `g` vanishes at the origin, `g` is not a constant, and `V(g)` is regular at every point of `H`;
-3. every point of `U` at which `f` has order `d` lies in `H` (this holds at every point);
-4. `H` is a hypersurface of maximal contact for `f` at the origin, on `U = Spec k[X]_h`.
-
-The order at a point is taken in its local ring. Part (4) is cited by the book and is the hypothesis `h4`. -/
-theorem maximalContact_of_charZero (h4 : MaximalContactCharZero.{u}) {k : Type u} [Field k]
-    [CharZero k] {σ : Type u} [Fintype σ] (z : σ) {d : ℕ} {f : MvPolynomial σ k} (hd : 1 ≤ d)
-    (hf : f ∈ pointIdeal (0 : σ → k) ^ d) (hf' : f ∉ pointIdeal (0 : σ → k) ^ (d + 1))
-    (hh : eval 0 ((⇑(pderiv z))^[d] f) ≠ 0) :
-    (∀ (p : Ideal (MvPolynomial σ k)) [p.IsPrime], (⇑(pderiv z))^[d] f ∉ p →
-      algebraMap _ (Localization.AtPrime p) f ∉ maximalIdeal (Localization.AtPrime p) ^ (d + 1)) ∧
-    (eval 0 ((⇑(pderiv z))^[d - 1] f) = 0 ∧ (∀ c : k, (⇑(pderiv z))^[d - 1] f ≠ C c) ∧
-      ∀ (p : Ideal (MvPolynomial σ k)) [p.IsPrime], (⇑(pderiv z))^[d - 1] f ∈ p →
-        (⇑(pderiv z))^[d] f ∉ p →
-        IsRegularLocalRing (Localization.AtPrime p ⧸ Ideal.span
-          {algebraMap _ (Localization.AtPrime p) ((⇑(pderiv z))^[d - 1] f)})) ∧
-    (∀ (p : Ideal (MvPolynomial σ k)) [p.IsPrime],
-      algebraMap _ (Localization.AtPrime p) f ∈ maximalIdeal (Localization.AtPrime p) ^ d →
-        (⇑(pderiv z))^[d - 1] f ∈ p) ∧
-    ∃ a : Spec (.of (Localization.Away ((⇑(pderiv z))^[d] f))),
-      a.asIdeal.comap (algebraMap _ _) = pointIdeal (0 : σ → k) ∧
-      IsMaximalContact
-        ((Scheme.ΓSpecIso (.of (Localization.Away ((⇑(pderiv z))^[d] f)))).inv.hom
-          (algebraMap _ _ f)) a d
-        (Scheme.IdealSheafData.ofIdealTop (Ideal.span
-          {(Scheme.ΓSpecIso (.of (Localization.Away ((⇑(pderiv z))^[d] f)))).inv.hom
-            (algebraMap _ _ ((⇑(pderiv z))^[d - 1] f))})) := by
-  have hh0 : (⇑(pderiv z))^[d] f ≠ 0 := fun h0 => hh (by rw [h0, map_zero])
-  obtain ⟨a, ha⟩ := exists_comap_eq_pointIdeal _ hh
-  refine ⟨fun p _ hp => notMem_localization_pow_succ_of_iterate_pderiv_notMem z d f p hp,
-    ⟨eval_iterate_pred_pderiv_eq_zero z d f hd 0 hf, iterate_pred_pderiv_ne_C z d f hd hh0,
-      fun p _ hg hp => isRegularLocalRing_maximalContact z hd p hg hp⟩,
-    fun p _ hp => iterate_pred_pderiv_mem_of_mem_localization_pow z d f hd p hp,
-    a, ha, h4 k σ z d f hd hf hf' hh a ha⟩
 
 end Proposition
 
