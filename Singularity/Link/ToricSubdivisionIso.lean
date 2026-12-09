@@ -1,0 +1,162 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Link.ToricMorphism
+import Singularity.Scheme.ToricAffine
+
+/-!
+# The toric morphism of a subdivision over the common cones
+
+Let `Σ` and `Σ'` be fans such that each cone of `Σ'` lies in a cone of `Σ`, for instance a subdivision `Σ'` of `Σ`, and let `f : X_{Σ'} → X_Σ` be the toric morphism (`Singularity.Fan.subdivisionMorphism`). This file proves part of Corollary 6.5.4(1) of Volume 10 and of the statements of Theorem 6.4.5(2) it quotes: for every cone `σ ∈ Σ ∩ Σ'`, `f^{-1}(U_σ) = U_σ` and `f` is an isomorphism over `U_σ`. Since the zero cone lies in every nonempty fan, `f^{-1}(T) = T` for the torus `T = U_0`, and `f` is an isomorphism over `T`.
+
+## Main results
+
+* `Singularity.Toric.mem_range_comap_faceHom_inf`: for `τ ⊆ ρ` and a face `θ = ρ ∩ m^⊥` of `ρ` cut out by a lattice point, the preimage of `U_θ ⊆ U_ρ` under `U_τ → U_ρ` is `U_{τ ∩ θ} ⊆ U_τ`.
+* `Singularity.Fan.bot_mem`: the zero cone lies in every fan that has a cone.
+* `Singularity.Fan.ι_subdivisionMorphism_self`: on the chart `U_σ` of `X_{Σ'}`, `σ ∈ Σ ∩ Σ'`, `f` is the chart `U_σ` of `X_Σ`.
+* `Singularity.Fan.preimage_opensRange_ι`: `f^{-1}(U_σ) = U_σ` for `σ ∈ Σ ∩ Σ'`.
+* `Singularity.Fan.isIso_morphismRestrict`: `f` is an isomorphism over `U_σ` for `σ ∈ Σ ∩ Σ'`.
+* `Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`: `f^{-1}(T) = T`, and `f` is an isomorphism over `T`.
+
+## The proof
+
+Let `τ ∈ Σ'` and `ρ ∈ Σ` with `τ ⊆ ρ`. On the chart `U_τ`, `f` is `U_τ → U_ρ → X_Σ`, and `U_ρ ∩ U_σ = U_{ρ ∩ σ}` in `X_Σ`. The face `ρ ∩ σ` of `ρ` is `ρ ∩ m^⊥` for a lattice point `m ∈ S_ρ`, so `U_{ρ ∩ σ}` is the basic open set `D(χ^m)` of `U_ρ`. Its preimage in `U_τ` is `D(χ^m) = U_{τ ∩ m^⊥}`, and `τ ∩ m^⊥ = τ ∩ σ` is a cone of `Σ'` inside `σ`. So `f^{-1}(U_σ) ∩ U_τ ⊆ U_σ` in `X_{Σ'}`. Conversely the chart `U_σ` of `X_{Σ'}` maps by the identity onto the chart `U_σ` of `X_Σ`. So `f` restricted to `f^{-1}(U_σ) = U_σ` is the identity of `U_σ` read through the two charts.
+-/
+
+open AlgebraicGeometry CategoryTheory Limits
+
+open scoped Matrix
+
+universe u
+
+namespace Singularity
+
+namespace Toric
+
+variable {r : ℕ} {k : Type u} [Field k]
+
+/-- Let `τ ⊆ ρ` be rational polyhedral cones and `θ = ρ ∩ m^⊥` a face of `ρ` cut out by a lattice point `m ∈ S_ρ`. A point of `U_τ` whose image in `U_ρ` lies in `U_θ = D(χ^m)` lies in `U_{τ ∩ θ} = D(χ^m) ⊆ U_τ`. -/
+theorem mem_range_comap_faceHom_inf {τ ρ θ : PointedCone ℝ (Fin r → ℝ)}
+    (hτ : IsRationalPolyhedral τ) (hρ : IsRationalPolyhedral ρ) (hτρ : τ ≤ ρ)
+    (hθ : IsLatticeFace θ ρ) (y : PrimeSpectrum (toricRing k τ))
+    (hy : PrimeSpectrum.comap (faceHom k hτρ).toRingHom y ∈
+      Set.range (PrimeSpectrum.comap (faceHom k hθ.le).toRingHom)) :
+    y ∈ Set.range (PrimeSpectrum.comap (faceHom k (inf_le_left : τ ⊓ θ ≤ τ)).toRingHom) := by
+  have hθle := hθ.le
+  obtain ⟨m, hm, hθm⟩ := hθ
+  have hmτ : m ∈ monoid τ := monoid_anti hτρ hm
+  have hτθ : ∀ u, u ∈ τ ⊓ θ ↔ u ∈ τ ∧ toReal m ⬝ᵥ u = 0 := fun u => by
+    rw [Submodule.mem_inf, hθm]
+    exact ⟨fun ⟨h1, _, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, hτρ h1, h2⟩⟩
+  rw [range_comap_faceHom hρ hm hθm hθle, SetLike.mem_coe, PrimeSpectrum.mem_basicOpen] at hy
+  rw [range_comap_faceHom hτ hmτ hτθ inf_le_left, SetLike.mem_coe, PrimeSpectrum.mem_basicOpen]
+  intro hmem
+  refine hy ?_
+  change faceHom k hτρ (AddMonoidAlgebra.single (⟨m, hm⟩ : monoid ρ) (1 : k)) ∈ y.asIdeal
+  rw [faceHom_single]
+  exact hmem
+
+end Toric
+
+namespace Fan
+
+open Toric
+
+variable {r : ℕ}
+
+/-- The zero cone lies in every fan that has a cone: it is the face of a cone `σ` cut out by a lattice point in the interior of `σ^∨`. -/
+theorem bot_mem (F : Fan r) {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones) :
+    (⊥ : PointedCone ℝ (Fin r → ℝ)) ∈ F.cones := by
+  obtain ⟨m₀, hm₀⟩ := exists_mem_interior_dual (F.isFan.2.1 σ hσ)
+  refine F.isFan.2.2.1 σ hσ ⊥ ⟨toReal m₀, interior_subset hm₀, fun u => ⟨fun hu => ?_, fun hu => ?_⟩⟩
+  · rw [(Submodule.mem_bot _).1 hu]
+    exact ⟨zero_mem _, dotProduct_zero _⟩
+  · rw [Submodule.mem_bot]
+    by_contra h0
+    exact (dotProduct_pos_of_mem_interior hm₀ hu.1 h0).ne' hu.2
+
+variable (k : Type u) [Field k] {F F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+
+/-- On the chart `U_σ` of `X_{Σ'}`, for a cone `σ ∈ Σ ∩ Σ'`, the toric morphism `X_{Σ'} → X_Σ` is the chart `U_σ` of `X_Σ`. -/
+theorem ι_subdivisionMorphism_self {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones)
+    (hσ' : σ ∈ F'.cones) :
+    F'.ι k ⟨σ, hσ'⟩ ≫ subdivisionMorphism k h = F.ι k ⟨σ, hσ⟩ := by
+  rw [ι_subdivisionMorphism k h ⟨σ, hσ'⟩ hσ le_rfl, faceHom_refl]
+  have e : Spec.map (CommRingCat.ofHom (AlgHom.id k (toricRing k σ)).toRingHom) = 𝟙 _ :=
+    Spec.map_id _
+  rw [e, Category.id_comp]
+
+/-- **Corollary 6.5.4(1)**, from Theorem 6.4.5(2): for a cone `σ ∈ Σ ∩ Σ'`, the preimage of the chart `U_σ` of `X_Σ` under the toric morphism `f : X_{Σ'} → X_Σ` is the chart `U_σ` of `X_{Σ'}`. -/
+theorem preimage_opensRange_ι {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones)
+    (hσ' : σ ∈ F'.cones) :
+    subdivisionMorphism k h ⁻¹ᵁ (F.ι k ⟨σ, hσ⟩).opensRange = (F'.ι k ⟨σ, hσ'⟩).opensRange := by
+  refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
+  · obtain ⟨τ, y₀, hy₀⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (F'.diagram k) x
+    obtain ⟨y, rfl⟩ : ∃ y : toricScheme k (τ : PointedCone ℝ (Fin r → ℝ)), F'.ι k τ y = x :=
+      ⟨y₀, hy₀⟩
+    obtain ⟨ρ, hρ, hτρ⟩ := h τ τ.2
+    have hx' : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
+        (F.ι k ⟨σ, hσ⟩).opensRange := by
+      rw [← Scheme.Hom.comp_apply, ← ι_subdivisionMorphism k h τ hρ hτρ, Scheme.Hom.comp_apply]
+      exact hx
+    let θ : F.cones := ⟨ρ ⊓ σ, F.inf_mem hρ hσ⟩
+    have hmem : F.ι k ⟨ρ, hρ⟩ (Spec.map (CommRingCat.ofHom (faceHom k hτρ).toRingHom) y) ∈
+        (F.ι k ⟨ρ, hρ⟩).opensRange ⊓ (F.ι k ⟨σ, hσ⟩).opensRange :=
+      ⟨Scheme.Hom.mem_opensRange.2 ⟨_, rfl⟩, hx'⟩
+    rw [F.opensRange_ι_inf k (ρ := θ) rfl] at hmem
+    obtain ⟨z, hz⟩ := Scheme.Hom.mem_opensRange.1 hmem
+    have hθρ : θ ≤ ⟨ρ, hρ⟩ := show ρ ⊓ σ ≤ ρ from inf_le_left
+    rw [← F.faceHom_comp_ι k hθρ, Scheme.Hom.comp_apply] at hz
+    have hz' := (F.ι k ⟨ρ, hρ⟩).isOpenEmbedding.injective hz
+    obtain ⟨w, hw⟩ := mem_range_comap_faceHom_inf (k := k) (F'.isRationalPolyhedral τ)
+      (F.isRationalPolyhedral ⟨ρ, hρ⟩) hτρ (F.isLatticeFace hθρ) y ⟨z, hz'⟩
+    have he : (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) =
+        (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ := by
+      rw [← inf_assoc, inf_eq_left.2 hτρ]
+    let κ : F'.cones := ⟨(τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ), he ▸ F'.inf_mem τ.2 hσ'⟩
+    have hκτ : κ ≤ τ := show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ τ from inf_le_left
+    have hκσ : κ ≤ ⟨σ, hσ'⟩ :=
+      show (τ : PointedCone ℝ (Fin r → ℝ)) ⊓ (ρ ⊓ σ) ≤ σ from inf_le_right.trans inf_le_right
+    obtain ⟨w', hw'⟩ : ∃ w' : toricScheme k (κ : PointedCone ℝ (Fin r → ℝ)),
+        Spec.map (CommRingCat.ofHom (faceHom k hκτ).toRingHom) w' = y := ⟨w, hw⟩
+    refine F'.opensRange_ι_mono k hκσ (Scheme.Hom.mem_opensRange.2 ⟨w', ?_⟩)
+    rw [← hw', ← Scheme.Hom.comp_apply, F'.faceHom_comp_ι k hκτ]
+  · obtain ⟨y, rfl⟩ := Scheme.Hom.mem_opensRange.1 hx
+    show subdivisionMorphism k h (F'.ι k ⟨σ, hσ'⟩ y) ∈ (F.ι k ⟨σ, hσ⟩).opensRange
+    rw [← Scheme.Hom.comp_apply, ι_subdivisionMorphism_self k h hσ hσ']
+    exact Scheme.Hom.mem_opensRange.2 ⟨y, rfl⟩
+
+/-- **Corollary 6.5.4(1)**, from Theorem 6.4.5(2): for a cone `σ ∈ Σ ∩ Σ'`, the toric morphism `f : X_{Σ'} → X_Σ` is an isomorphism over the chart `U_σ` of `X_Σ`. Through the charts, `f^{-1}(U_σ) → U_σ` is the identity of `U_σ`. -/
+theorem isIso_morphismRestrict {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : σ ∈ F.cones)
+    (hσ' : σ ∈ F'.cones) :
+    IsIso (subdivisionMorphism k h ∣_ (F.ι k ⟨σ, hσ⟩).opensRange) := by
+  let e' := (F'.ι k ⟨σ, hσ'⟩).isoOpensRange ≪≫
+    (F'.toricVariety k).isoOfEq (preimage_opensRange_ι k h hσ hσ').symm
+  have he : e'.hom ≫ subdivisionMorphism k h ∣_ (F.ι k ⟨σ, hσ⟩).opensRange =
+      (F.ι k ⟨σ, hσ⟩).isoOpensRange.hom := by
+    rw [← cancel_mono (F.ι k ⟨σ, hσ⟩).opensRange.ι, Category.assoc, morphismRestrict_ι,
+      Scheme.Hom.isoOpensRange_hom_ι, Iso.trans_hom, Category.assoc,
+      ← Category.assoc (Scheme.isoOfEq _ _).hom, Scheme.isoOfEq_hom_ι,
+      ← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, ι_subdivisionMorphism_self]
+  have : IsIso (e'.hom ≫ subdivisionMorphism k h ∣_ (F.ι k ⟨σ, hσ⟩).opensRange) := by
+    rw [he]
+    infer_instance
+  exact IsIso.of_isIso_comp_left e'.hom _
+
+/-- **Corollary 6.5.4(1)**, `f^{-1}(T) = T`: if `Σ'` has a cone, the preimage of the torus `T = U_0` of `X_Σ` under the toric morphism `f : X_{Σ'} → X_Σ` is the torus of `X_{Σ'}`. -/
+theorem preimage_torus {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones) :
+    subdivisionMorphism k h ⁻¹ᵁ
+        (F.ι k ⟨⊥, F.bot_mem (h τ hτ).choose_spec.1⟩).opensRange =
+      (F'.ι k ⟨⊥, F'.bot_mem hτ⟩).opensRange :=
+  preimage_opensRange_ι k h _ _
+
+/-- **Corollary 6.5.4(1)**: if `Σ'` has a cone, the toric morphism `f : X_{Σ'} → X_Σ` is an isomorphism over the torus `T = U_0` of `X_Σ`. -/
+theorem isIso_morphismRestrict_torus {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F'.cones) :
+    IsIso (subdivisionMorphism k h ∣_
+      (F.ι k ⟨⊥, F.bot_mem (h τ hτ).choose_spec.1⟩).opensRange) :=
+  isIso_morphismRestrict k h _ (F'.bot_mem hτ)
+
+end Fan
+
+end Singularity
