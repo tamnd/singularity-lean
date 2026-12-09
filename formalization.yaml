@@ -67065,6 +67065,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k is flat over R, then k[M x N] is flat over R[M], as the base change of k[N] from R to R[M]; so the ring k[Q + N^c] is flat over F_p[Q]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_and_isDomain_of_map_degIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and the domain part of Theorem 6.3.5(1) in characteristic p, of the handbook: under the hypotheses of flat_of_map_degIdeal_eq, T is flat over K[M] and the completion of T is a domain, since it is isomorphic to the completion of K[M] at n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.flat_of_map_degIdeal_eq
       kind: theorem
       status: proved
@@ -67201,6 +67205,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the ring map F_p[Q] -> R, e^a -> e^a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.flat_monoMap_and_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and the domain part of Theorem 6.3.5(1) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is a domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a domain, and R embeds in it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the domain part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is a domain (Kato, Toric singularities, Theorem 4.1, for this part). The normal and Cohen-Macaulay parts stay cited in KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.flat_monoMap
       kind: theorem
       status: proved

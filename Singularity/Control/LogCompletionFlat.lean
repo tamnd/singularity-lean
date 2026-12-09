@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.Completion
 import Singularity.Algebra.CompletionCores
+import Singularity.Algebra.GRingPermanence
 import Singularity.Algebra.MonoidAlgebraCompletion
 import Singularity.Algebra.MonoidAlgebraFlat
 import Singularity.Control.LogPBasis
@@ -25,6 +26,7 @@ The proof follows the book. Choose a coefficient field `κ → R̂` (`exists_alg
 ## Main results
 
 * `LogChart.flat_monoMap`: **Theorem 9.1.4, Step 1**: `R` is flat over `𝔽_p[Q]`.
+* `LogChart.isDomain`: the domain part of Theorem 6.3.5(1) in characteristic `p`: `R` is a domain. The completion of `R̂` is isomorphic to the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal, which is a domain.
 * `LogChart.flat_coordMap_comp_C`: the same, for the map `𝔽_p[Q] → A → R` of `LogChart.coordMap`.
 -/
 
@@ -129,8 +131,9 @@ variable (p : ℕ)
 noncomputable def monoMap [CharP R p] : AddMonoidAlgebra (ZMod p) C.monoid →+* R :=
   liftNCRingHom (ZMod.castHom dvd_rfl R) C.monoHom fun _ _ => Commute.all _ _
 
-/-- **Theorem 9.1.4, Step 1** (Volume 10 of the handbook). Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`. Then `R` is flat over `𝔽_p[Q]` by `e^a ↦ e^a`. The completion `R̂` is flat over `κ[Q ⊕ ℕ^c]` for a coefficient field `κ` (`flat_of_map_degIdeal_eq`), which is flat over `𝔽_p[Q]`, and `R̂` is faithfully flat over `R`. -/
-theorem flat_monoMap [Fact p.Prime] [CharP R p] [IsNoetherianRing R] : (C.monoMap p).Flat := by
+/-- **Theorem 9.1.4, Step 1, and the domain part of Theorem 6.3.5(1)** (Volume 10 of the handbook). Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`. Then `R` is flat over `𝔽_p[Q]` by `e^a ↦ e^a`, and `R` is a domain. The completion `R̂` is flat over `κ[Q ⊕ ℕ^c]` for a coefficient field `κ`, which is flat over `𝔽_p[Q]`, and `R̂` is faithfully flat over `R`. The completion of `R̂` is isomorphic to the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal, a domain (`flat_and_isDomain_of_map_degIdeal_eq`), and `R → R̂` and `R̂ → R̂^` are injective. -/
+theorem flat_monoMap_and_isDomain [Fact p.Prime] [CharP R p] [IsNoetherianRing R] :
+    (C.monoMap p).Flat ∧ IsDomain R := by
   classical
   obtain ⟨ℓ, hℓ⟩ := C.exists_pos_dotProduct
   let _ : Algebra (ZMod p) R := ZMod.algebra R p
@@ -189,8 +192,10 @@ theorem flat_monoMap [Fact p.Prime] [CharP R p] [IsNoetherianRing R] : (C.monoMa
   have hdim : (Fintype.card (Fin C.rank ⊕ Fin C.dim) : WithBot ℕ∞) ≤ ringKrullDim Rh := by
     rw [Singularity.Algebra.ringKrullDim_adicCompletion R, ← C.ringKrullDim_eq]
     simp [Fintype.card_sum, add_comm]
-  have hθflat : θ.Flat := Singularity.Algebra.flat_of_map_degIdeal_eq deg
+  obtain ⟨hθflat, hdom⟩ := Singularity.Algebra.flat_and_isDomain_of_map_degIdeal_eq deg
     (C.eq_zero_of_extDeg_eq_zero hℓ) C.extEmb C.extEmb_injective θ hmap hres hdim
+  have := Singularity.Algebra.isDomain_of_isDomain_adicCompletion Rh
+  refine ⟨?_, Singularity.Algebra.isDomain_of_isDomain_adicCompletion R⟩
   have hinc := Singularity.Algebra.flat_prodInclAlgHom (ZMod p) K C.monoid (Fin C.dim → ℕ)
   have hcomp : θ.comp (Singularity.Algebra.prodInclAlgHom (ZMod p) K C.monoid
       (Fin C.dim → ℕ)).toRingHom = ι.comp (C.monoMap p) := by
@@ -203,6 +208,15 @@ theorem flat_monoMap [Fact p.Prime] [CharP R p] [IsNoetherianRing R] : (C.monoMa
     rw [← RingHom.flat_algebraMap_iff, IsScalarTower.algebraMap_eq _ R Rh]
     exact hRh
   exact Singularity.Algebra.flat_of_faithfullyFlat_of_flat _ R Rh
+
+/-- **Theorem 9.1.4, Step 1** (Volume 10 of the handbook). Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`. Then `R` is flat over `𝔽_p[Q]` by `e^a ↦ e^a`. -/
+theorem flat_monoMap [Fact p.Prime] [CharP R p] [IsNoetherianRing R] : (C.monoMap p).Flat :=
+  (C.flat_monoMap_and_isDomain p).1
+
+include C in
+/-- **The domain part of Theorem 6.3.5(1) in characteristic `p`** (Volume 10 of the handbook; Kato [Kat94, Theorem 4.1]). A Noetherian local ring of characteristic `p` with a log chart is a domain. -/
+theorem isDomain [Fact p.Prime] [CharP R p] [IsNoetherianRing R] : IsDomain R :=
+  (C.flat_monoMap_and_isDomain p).2
 
 /-- **Theorem 9.1.4, Step 1**, for the map `𝔽_p[Q] → A → R` of `coordMap`: `R` is flat over `𝔽_p[Q]`. -/
 theorem flat_coordMap_comp_C [Fact p.Prime] [CharP R p] [IsNoetherianRing R] {s : ℕ}
