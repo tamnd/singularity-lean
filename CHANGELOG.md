@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.79 - 2026-12-09
+
+This release proves Step 4 of Theorem 3.3.6 and part (1) of Theorem 6.2.8 on an affine open, and states Propositions 10.4.2 to 10.4.4 from only the hypotheses their proofs use.
+
+### Added
+- Theorem 3.3.6, Step 4: in a regular local ring with maximal ideal 𝔪, let t = dim (I + 𝔪²)/𝔪². Then t ≤ ht I, and for I ⊆ 𝔪, R/I is regular if and only if t = ht I (`Algebra/CotangentHeight.lean`). The proof uses no Cohen-Macaulay theory. The statements Jac(A) = Fitt(Ω_A) and V(Jac) = Sing are not in Lean (#2343).
+- Theorem 6.2.8(1) on an affine open U: a section f of 𝒪_X(U) is integral over I(U)^n if and only if v(f) ≥ n v(I) for every Rees valuation centered in U (`IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff`). Part (2), that no Rees valuation can be omitted, is the named statement `ReesValuationsMinimal`, which the book cites and does not use (#2345).
+
+### Changed
+- Proposition 10.4.2: `hypersurfaceJoin_of_sphereFilling` takes P1 and the new `SliceGluingProperty` (P2) instead of all of P1 to P8, and the slicing lemmas of Lemma 10.3.6 take P2 alone (#2344).
+- Proposition 10.4.3: `sphereFilling_of_pointFilling` takes P1 and P7 on the single level L_{i+1} (`FamilyPrincipalizationAt`) (#2346).
+- Proposition 10.4.4: `pointFilling` takes the new `PointFillingHypotheses`, which bundles P1, P2, P4, P5 and P6 (#2347).
+
 ## 0.11.78 - 2026-12-09
 
 This release proves Theorem 6.1.3(3), puts Corollary 8.5.2 and Lemma 12.3.2 in the form of the book, completes parts (c) to (e) of Proposition 19.3.2, and proves Steps 0 and 3 to 5 of Theorem 19.2.6.
