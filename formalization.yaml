@@ -75749,6 +75749,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 13 with no hypothesis on chi: for p = 2, Omega algebraically closed, the series s of Example 16.1.5, chi = chiDefect and U = u(s + chi), the first measure entry of (F, u, psi prime) is 0 for every intermediate field F containing U.'
+    - name: Singularity.Monomialization.defectExample_kuhlmannS_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: steps 1 to 5 with no hypotheses: for Omega algebraically closed, the series s of Example 16.1.5, chi = chiDefect and U = u(s + chi), (l, U) is a state with delta = |u|, pot(l, U, psi) = p, mu(l, U, psi) = (2p, p^2), (u^{p-1}, 1) is a Krasner pair in case W-in, l(U)/l is immediate and dist(U^p, l) = |u|^{p+1}.'
+    - name: Singularity.Monomialization.exists_root_absVal_sub_kuhlmannS_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10 with no hypotheses: exactly one zero tau_0 of psi prime has |u - tau_0| < |u|, and nu(u - tau_0) = 3 + nu(chi).'
+    - name: Singularity.Monomialization.pot_adjoin_kuhlmannS_chiDefect_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11 with no hypotheses: pot(l prime, u, psi prime) is at most 1 for l prime = k(w, U).'
+    - name: Singularity.Monomialization.exists_exchangePoint_kuhlmannS_chiDefect
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12 with no hypotheses: exactly one root w_0 of Y^{p-1} = U^p has nu(u - w_0) = 3 - 1/p, and tau_0 is the zero of psi prime near w_0.'
     - name: Singularity.Monomialization.kuhlmannChart
       kind: definition
       status: proved
