@@ -69551,6 +69551,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality for function fields: the residue field of an Abhyankar valuation is finitely generated over k, from Corollary 2.2.4 of Volume 3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarInequality_local
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form in the form of the book, from the named input Singularity.Monomialization.AbhyankarLocalEquality (A.4.3, [Abh56, Theorem 1]) as a hypothesis: rr(v) = r and trdeg of the residue field of v over R/m = s are finite, r + s <= dim R, and if equality holds the value group is free of rank r and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarInequality_functionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the form for function fields in the form of the book: rr(v) + s(v) <= trdeg_k K, and if equality holds the value group is free of rank rr(v) and the residue field is finitely generated over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.unitsValuation
       kind: definition
       status: proved

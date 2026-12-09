@@ -13,6 +13,7 @@ import Singularity.Valuation.Abhyankar.ValueGroup
 import Singularity.Valuation.Abhyankar.ResidueField
 import Singularity.Valuation.Abhyankar.RankOne
 import Singularity.Valuation.Abhyankar.ResidueSeparable
+import Singularity.Valuation.Abhyankar.Inequality
 
 /-!
 # The inequality of Abhyankar and its case of equality
@@ -34,4 +35,5 @@ The files `Singularity/Valuation/AbhyankarSubfield.lean` and `Singularity/Valuat
 * `Singularity.Valuation.Abhyankar.RankOne`: an Abhyankar valuation of rational rank one has the value group `ℤ` (Corollary 2.2.4, the last claim).
 * `Singularity.Valuation.Abhyankar.ResidueSeparable`: the residue field of an Abhyankar valuation is separable over the residue field of the monomial subfield (Volume 5, a step of the proof of Theorem 2.2.1).
 * `Singularity.Valuation.Abhyankar.Corank`: the case of equality of Abhyankar's inequality for function fields in the language of Volume 10 (Theorem 4.3.2 there), from Corollary 2.2.4.
+* `Singularity.Valuation.Abhyankar.Inequality`: Theorem 4.3.2 of Volume 10 in the form of the book, the local form with its case of equality from a named input, and the form for function fields with its case of equality.
 -/
