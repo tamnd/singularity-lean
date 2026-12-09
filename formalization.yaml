@@ -5931,6 +5931,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 11.1.11(1), last claim: a ring map K -> K[[T]] with constant term the identity that fixes the image of a finite p-basis of a subfield k fixes k. It extends Theorem 3.3.5(d).'
+    - name: Singularity.isIterative_of_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 11.1.11(2) (node SG0V10110A): the translation theta along a member y of a finite p-basis B is iterative, from Corollary 18.2.6(b) with step 1.'
+    - name: Singularity.HasseSchmidtMap.coeff_mem_of_forall_mem_frobeniusAdjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The argument of Lemma 11.1.11(3): a Hasse-Schmidt map whose values on a finite family x have coefficients in a subring R = R^p[x] maps R into R[[eps]], by induction on the number of coefficients.'
+    - name: Singularity.coeff_mem_of_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 11.1.11(3) (node SG0V10110A): for a subring R containing B with R = R^p[B], the translation theta along y in B maps R into R[[eps]]. With parts (1) and (2) the lemma is proved.'
     - name: Singularity.OneBlowup.conductor
       kind: definition
       status: proved
