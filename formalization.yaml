@@ -72616,6 +72616,86 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: with Example 16.6.5, step 3: mu(l, U, psi) = (2p, p^2) for the series s of step 1.'
+    - name: Singularity.Monomialization.hahnEmbedding
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: the embedding of k((t^G)) into Omega for a subgroup G of R.'
+    - name: Singularity.Monomialization.hahnField
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: the Hahn field k((t^G)) as a subfield of Omega.'
+    - name: Singularity.Monomialization.coeff_hahnEmbedding
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: the coefficients of the embedding of k((t^G)) at exponents in G.'
+    - name: Singularity.Monomialization.coeff_hahnEmbedding_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: the embedding of k((t^G)) has support in G.'
+    - name: Singularity.Monomialization.mem_hahnField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: a series lies in k((t^G)) if and only if its exponents lie in G and its coefficients in k.'
+    - name: Singularity.Monomialization.order_mem_of_mem_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: a non-zero element of k((t^G)) has order in G and leading coefficient in k.'
+    - name: Singularity.Monomialization.mem_hahnField_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: K(x) lies in k((t^G)) for K and x in k((t^G)).'
+    - name: Singularity.Monomialization.isImmediate_of_forall_mem_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: the immediacy criterion: if K is in L, L is in k((t^G)) and every g in G is the order of an element of K, then L/K is immediate.'
+    - name: Singularity.Monomialization.mem_hahnField_zInvP_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: H is the Hahn field k((t^G)) for G = Z[1/p].'
+    - name: Singularity.Monomialization.henselizationIn_kuhlmannBase_le_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: fact 3 of Example 16.1.2: E_0^h lies in H, as a subfield.'
+    - name: Singularity.Monomialization.exists_mem_kuhlmannBase_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: fact 2 of Example 16.1.2: every element of Z[1/p] is the order of an element of E_0.'
+    - name: Singularity.Monomialization.isImmediate_adjoin_of_mem_kuhlmannH
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: E_0^h(x)/E_0^h is immediate for every x in H.'
+    - name: Singularity.Monomialization.notMem_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: s is not in E_0^h.'
+    - name: Singularity.Monomialization.isIntegral_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: s is integral over E_0^h.'
+    - name: Singularity.Monomialization.finrank_adjoin_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: [E_0^h(s) : E_0^h] = p.'
+    - name: Singularity.Monomialization.isSeparable_of_absVal_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: s is separable over E_0^h, since the derivative of psi_s is -u, which is not zero.'
+    - name: Singularity.Monomialization.isImmediate_adjoin_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: E_0^h(s)/E_0^h is immediate for the series s of step 1.'
+    - name: Singularity.Monomialization.isSeparable_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: the series s of step 1 is separable over E_0^h.'
+    - name: Singularity.Monomialization.finrank_adjoin_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: [E_0^h(s) : E_0^h] = p for the series s of step 1.'
+    - name: Singularity.Monomialization.defect_adjoin_kuhlmannS
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: E_0^h(s)/E_0^h has defect p.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved

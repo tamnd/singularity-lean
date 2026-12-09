@@ -28,7 +28,7 @@ Step 3 of the book takes the trace of a factor of `ψ_s` of degree `m < p`. Here
 
 ## What is not proved
 
-That `E_0^h(s)/E_0^h` is separable and immediate, so of defect `p`, in step 3; the Artin-Schreier generator `ϑ = s/λ` over `F = E_0^h(λ)` and the defect of `F(ϑ)/F` of step 4; the dependence of step 5. Fact 4 of Example 16.1.2 itself is a hypothesis.
+That `E_0^h(s)/E_0^h` is separable and immediate, so of defect `p`, in step 3, is in `OneVariable/DependentDefectImmediate.lean`. Not proved here: the Artin-Schreier generator `ϑ = s/λ` over `F = E_0^h(λ)` and the defect of `F(ϑ)/F` of step 4; the dependence of step 5. Fact 4 of Example 16.1.2 itself is a hypothesis.
 -/
 
 open NNReal HahnSeries Polynomial
