@@ -75065,6 +75065,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: (l prime, u) is a state for l prime = k(w, U). Assumes the facts on s of Example 16.1.5, chi in H transcendental over E_0 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_absVal_sub_lt_of_prod_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: for a multiset S without repetitions whose elements are pairwise at distance r, with x within r of each and prod v(x - z) < r^|S|, exactly one z_0 in S has v(x - z_0) < r, with v(x - z_0) r^(|S| - 1) = prod v(x - z), and v(x - z) = r for the others.'
+    - name: Singularity.Monomialization.eval_exchangePoint_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: Phi_u(Y_0) = -U Y_0^p at a root Y_0 of Y^(p-1) = U^p.'
+    - name: Singularity.Monomialization.absVal_exchangePoint_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: a root Y_0 of Y^(p-1) = U^p has v(Y_0) = v(u) when v(U)^p = v(u)^(p-1).'
+    - name: Singularity.Monomialization.absVal_sub_of_pow_sub_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: in characteristic p, two different roots Y_0, Y_1 of Y^(p-1) = U^p, U nonzero, have v(Y_0 - Y_1) = v(Y_0).'
+    - name: Singularity.Monomialization.exists_root_absVal_sub_exchangePoint_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: the second row of Figure 16.6.1: for v(U)^p = v(u)^(p-1), 0 < v(u) < 1 and a root Y_0 of Y^(p-1) = U^p, exactly one zero tau of Phi_u has v(Y_0 - tau) = v(U) v(u)^2, and every other zero tau prime has v(Y_0 - tau prime) = v(u) or v(U) v(Y_0 - tau prime) = 1.'
+    - name: Singularity.Monomialization.exists_exchangePoint_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: the exchange point: for v(U)^p = v(u)^(p-1), 0 < v(u) < 1 and v(Phi_u(u)) < v(U) v(u)^p, exactly one root w_0 of Y^(p-1) = U^p has v(u - w_0) = v(U) v(u)^2, and v(u - Y_0) = v(u) for the other roots.'
+    - name: Singularity.Monomialization.absVal_mul_sq_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: |U| |u|^2 = |u^(3 - 1/p)|. Assumes nu(s) = -1/p and nu(chi) > 0.'
+    - name: Singularity.Monomialization.exists_root_absVal_sub_exchangePoint_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: the second row of Figure 16.6.1 in the example: for every root Y_0 of Y^(p-1) = U^p, exactly one zero of psi prime lies at value 3 - 1/p from Y_0, the others at value 1 or -(1 - 1/p). Assumes nu(s) = -1/p, nu(chi) > 0 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_exchangePoint_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 12: the exchange point w_0: exactly one root w_0 of Y^(p-1) = U^p has nu(u - w_0) = 3 - 1/p, the others have nu(u - Y_0) = 1, and the zero tau_0 of step 10 has nu(tau_0 - w_0) = 3 - 1/p. Assumes the facts on s of Example 16.1.5, nu(chi) >= 2 and Omega algebraically closed.'
     - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
       kind: theorem
       status: proved

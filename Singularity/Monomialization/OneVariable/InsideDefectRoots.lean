@@ -25,7 +25,7 @@ The zeros of `Φ_u` are treated over any algebraically closed field with a valua
 
 ## What is not proved
 
-That `l' = k(w, U)` and `u` form a state, the transcendence degree of step 8 and the Newton polygon of step 12 are not proved. Whether `pot(l', u, ψ')` is `0` or `1`, discussed in step 13, is not decided.
+The transcendence degree and the state `(l', u)` of step 8 are in `OneVariable/InsideDefectExchanged.lean`, and step 12 is in `OneVariable/InsideDefectExchangePoint.lean`. Whether `pot(l', u, ψ')` is `0` or `1`, discussed in step 13, is not decided.
 -/
 
 open NNReal HahnSeries Polynomial
