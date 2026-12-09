@@ -67,6 +67,7 @@ import Singularity.Scheme.ProjBlowupGlobal
 import Singularity.Scheme.ProjBlowupIdeal
 import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.ProjectiveBaseChange
+import Singularity.Scheme.ProjectiveBirationalChart
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue
 import Singularity.Scheme.UniversalBlowupProduct
