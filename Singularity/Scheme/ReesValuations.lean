@@ -33,6 +33,20 @@ of `f` is in `(a^n)`, hence `v(f) ≥ n v(I)`, and `f` is integral over `I^n` by
   normalized blowup, an element of `𝒪_{Y,y}` whose image at every Rees point `η` specializing to
   `y` lies in `(I 𝒪_{Y,η})^n` lies in `(I 𝒪_{Y,y})^n`.
 * `Singularity.IsNormalizedBlowup.isIntegralOverIdeal_pow_iff`: Theorem 6.2.8(1).
+* `Singularity.IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff`: Theorem 6.2.8(1) for the
+  sections `f ∈ A = Γ(X, U)` over an affine open `U`, the form of the book for `X = Spec A`.
+* `Singularity.ReesValuationsMinimal`: Theorem 6.2.8(2), no proper subset of the Rees valuations
+  detects integral closure, as a named statement. The book cites it from [HS, Chapter 10] and
+  does not use it.
+
+## Part (2)
+
+Part (2) is not proved here. The usual proof (Huneke and Swanson, Theorem 10.1.6) produces, for
+each Rees valuation `v_j`, elements of `A` that see the other Rees valuations but not `v_j`, from
+the primary decomposition of `t⁻¹` in the integral closure of the extended Rees algebra
+`A[It, t⁻¹]`. That needs the normalized blowup as the `Proj` of the integral closure of the Rees
+algebra, while here a normalized blowup is given by its universal property. The book states part
+(2) with a reference and does not use it, so it is the named statement `ReesValuationsMinimal`.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace IsLocalRing
@@ -211,5 +225,72 @@ theorem IsNormalizedBlowup.isIntegralOverIdeal_pow_iff [IsIntegral X] [IsLocally
   obtain ⟨g₀, hg₀, hv⟩ := exists_valuation_le_of_mem_map O.valuation O.subtype
     (fun b => O.valuation_le_one b) φ.hom hmem
   exact ⟨g₀, hg₀, hv⟩
+
+
+/-- **Theorem 6.2.8(1)** of Volume 10 on an affine open. Let `X` be an integral locally Noetherian
+scheme, `I` an ideal sheaf with nowhere dense support, `ρ : Y ⟶ X` the normalized blowup along
+`I`, and `U` an affine open of `X` with ring `A = Γ(X, U)`. For `f ∈ A` and `n ≥ 0`, `f` is
+integral over `I(U)^n` if and only if for every Rees point `η` of `I` over `U`, the image of `f`
+in `𝒪_{Y,η}` lies in `(I 𝒪_{Y,η})^n`, that is `v_η(f) ≥ n v_η(I)`. For `X = Spec A` and `U = X`
+this is the statement of the book.
+
+One direction maps an equation of integral dependence to the stalk at `ρ η`. For the other,
+integral closure is local (property (e) of Definition 6.2.1, `Algebra.map_integralClosurePow`),
+so it suffices that the germ of `f` at each `x ∈ U` is integral over `I_x^n`, which is the stalk
+form `IsNormalizedBlowup.isIntegralOverIdeal_pow_iff`: a Rees point over a generization of `x`
+lies over `U`. -/
+theorem IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff [IsIntegral X]
+    [IsLocallyNoetherian X] (hI : IsNowhereDense (I.support : Set X)) (hρ : IsNormalizedBlowup ρ I)
+    (U : X.affineOpens) (n : ℕ) (f : Γ(X, U)) :
+    IsIntegralOverIdeal (I.ideal U ^ n) f ↔
+      ∀ η : Y, IsReesPoint ρ I η → ∀ hη : ρ η ∈ U.1,
+        (ρ.stalkMap η).hom ((X.presheaf.germ U.1 (ρ η) hη).hom f) ∈
+          pullbackIdealAt ρ I η ^ n := by
+  have hmap : ∀ z (hz : z ∈ U.1),
+      (I.ideal U ^ n).map (X.presheaf.germ U.1 z hz).hom = stalkIdeal I z ^ n := fun z hz => by
+    rw [Ideal.map_pow, ← stalkIdeal_eq_map_germ I U hz]
+  constructor
+  · intro hf η hη hηU
+    have h := (hρ.isIntegralOverIdeal_pow_iff hI (ρ η) n _).1 (hmap _ hηU ▸ hf.map _) η hη
+      (specializes_refl _)
+    simpa using h
+  intro H
+  rw [Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow]
+  refine ideal_le_of_map_germ_le U.2 (I := Ideal.span {f}) (fun z hz => ?_)
+    (Ideal.mem_span_singleton_self f)
+  let _ := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨z, hz⟩
+  have := U.2.isLocalization_stalk ⟨z, hz⟩
+  have e := Algebra.map_integralClosurePow (U.2.primeIdealOf ⟨z, hz⟩).asIdeal.primeCompl
+    (X.presheaf.stalk z) (I.ideal U ^ n) 1
+  change _ ≤ (Algebra.integralClosurePow (I.ideal U ^ n) 1).map
+    (algebraMap Γ(X, U) (X.presheaf.stalk z))
+  rw [e, Ideal.map_span, Set.image_singleton, Ideal.span_singleton_le_iff_mem]
+  change (X.presheaf.germ U.1 z hz).hom f ∈
+    Algebra.integralClosurePow ((I.ideal U ^ n).map (X.presheaf.germ U.1 z hz).hom) 1
+  rw [hmap z hz, ← Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow]
+  refine (hρ.isIntegralOverIdeal_pow_iff hI z n _).2 fun η hη h => ?_
+  have hηU : ρ η ∈ U.1 := h.mem_open U.1.isOpen hz
+  have e2 : (X.presheaf.stalkSpecializes h).hom ((X.presheaf.germ U.1 z hz).hom f) =
+      (X.presheaf.germ U.1 (ρ η) hηU).hom f := by
+    rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
+  rw [e2]
+  exact H η hη hηU
+
+/-- **Theorem 6.2.8(2)** of Volume 10 (Rees; [HS, Chapter 10]), as a named statement: no proper
+subset of the Rees valuations has the property of part (1). Let `X = Spec A` be affine, integral
+and Noetherian, `I` an ideal sheaf with nowhere dense support and `ρ : Y ⟶ X` the normalized
+blowup along `I`. For every Rees point `η₀` there are `n` and `f ∈ A` such that `v_η(f) ≥ n v_η(I)`
+at every other Rees point `η`, that is the image of `f` in `𝒪_{Y,η}` lies in `(I 𝒪_{Y,η})^n`, but
+`f` is not integral over `I^n`. By part (1) (`IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff`)
+the image of `f` at `η₀` is then not in `(I 𝒪_{Y,η₀})^n`. The book cites it and does not use it,
+so it is not proved here. -/
+def ReesValuationsMinimal : Prop :=
+  ∀ (X Y : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsLocallyNoetherian X] (ρ : Y ⟶ X)
+    (I : X.IdealSheafData), IsNowhereDense (I.support : Set X) → IsNormalizedBlowup ρ I →
+    ∀ η₀ : Y, IsReesPoint ρ I η₀ → ∃ (n : ℕ) (f : Γ(X, ⊤)),
+      (∀ η : Y, IsReesPoint ρ I η → η ≠ η₀ →
+        (ρ.stalkMap η).hom ((X.presheaf.germ ⊤ (ρ η) trivial).hom f) ∈
+          pullbackIdealAt ρ I η ^ n) ∧
+      ¬IsIntegralOverIdeal (I.ideal ⟨⊤, isAffineOpen_top X⟩ ^ n) f
 
 end Singularity
