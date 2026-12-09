@@ -58,7 +58,7 @@ theorem faceHom_comp_ι_eq {τ σ₁ σ₂ : PointedCone ℝ (Fin r → ℝ)} (h
   have hτ : τ ≤ σ₁ ⊓ σ₂ := le_inf h₁ h₂
   have e : ∀ {σ} (hσ : σ ∈ F.cones) (hτσ : τ ≤ σ) (hρσ : σ₁ ⊓ σ₂ ≤ σ),
       Spec.map (CommRingCat.ofHom (faceHom k hτσ).toRingHom) ≫ F.ι k ⟨σ, hσ⟩ =
-        Spec.map (CommRingCat.ofHom (faceHom k hτ).toRingHom) ≫ F.ι k ρ := fun hσ hτσ hρσ => by
+        Spec.map (CommRingCat.ofHom (faceHom k hτ).toRingHom) ≫ F.ι k ρ := fun {σ} hσ hτσ hρσ => by
     have hcomp : Spec.map (CommRingCat.ofHom (faceHom k hτσ).toRingHom) =
         Spec.map (CommRingCat.ofHom (faceHom k hτ).toRingHom) ≫
           Spec.map (CommRingCat.ofHom (faceHom k hρσ).toRingHom) := by
@@ -80,7 +80,8 @@ noncomputable def subdivisionMorphism {F' : Fan r} (h : ∀ τ ∈ F'.cones, ∃
             change Spec.map _ ≫ Spec.map _ ≫ _ = (Spec.map _ ≫ _) ≫ 𝟙 _
             rw [Category.comp_id, F.faceHom_comp_ι_eq k (h τ τ.2).choose_spec.1
               (h τ' τ'.2).choose_spec.1 (h τ τ.2).choose_spec.2
-              (hττ'.le.trans (h τ' τ'.2).choose_spec.2), ← Category.assoc, ← Spec.map_comp,
+              ((show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ τ' from hττ'.le).trans
+                (h τ' τ'.2).choose_spec.2), ← Category.assoc, ← Spec.map_comp,
               ← CommRingCat.ofHom_comp, ← faceHom_comp hττ'.le (h τ' τ'.2).choose_spec.2]
             rfl } }
 
