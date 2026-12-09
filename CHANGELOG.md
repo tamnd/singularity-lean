@@ -4,12 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.92 - 2026-12-09
+
+This release proves Theorem 3.3.4 for p-bases of any cardinality, Corollary 17.6.4 in the form of the book, Example 16.1.4 on the three regimes of an Artin-Schreier packet, the identification of the charts of the blowup scheme in Proposition 4.2.4(b), and the local equations of the boundary of an snc pair for Theorem 7.5.3, and adds projective base change and prime divisors for later chapters.
+
+### Added
+- Theorem 3.3.4 for p-bases of any cardinality: the Kähler basis, the derivation equivalence, the rank of the differentials, the criterion for p-independence and p-bases, and the first claim of (c) with no finiteness hypothesis (`IsPBasisSet.kaehlerBasis`, `isPBasisSet_iff_kaehlerD`, `isTranscendentalSeparable_iff_injective_mapBaseChange`) (#2449).
+- Corollary 17.6.4 in the form of the book (`monomializationRatRank_of_finiteType_over_perfect`), with the weaker form derived from it (#2446).
+- Example 16.1.4: one theorem per row of Figure 16.1.1, the ramified, independent and dependent regimes (`ramifiedRegime_artinSchreierExample`, `independentRegime`, `dependentRegime_defectExample`) (#2445).
+- Proposition 4.2.4(b): the affine charts of the blowup scheme are the subrings A[g/g_i] of K (`map_idealChart_eq_blowupChart`, `idealChartEquiv`) (#2442).
+- Section 7.5: local equations of the boundary of an snc pair are, up to units, distinct members of a regular system of parameters, and pi_x is the product of the z_i to the multiplicities (`IsLocalEquations.exists_isRegularSystemOfParameters`, `IsLocalEquations.stalkIdeal_eq_span_prod_pow`) (#2450).
+- Prime divisors, orders along them and the invertible ideal of a divisor, unique on a normal scheme, for Proposition 2.5.2 (`IsPrimeDivisorPoint`, `ordAt`, `IsIdealOfDivisor.unique`) (#2448).
+- Projective morphisms: base change of Proj, isomorphisms and restriction, for Theorem 24.3.1, Corollary 25.1.2 and Theorem 6.5.4 (`IsProjOver.of_isPullback`, `IsLocallyProjective.restrict`) (#2447).
+
 ## 0.11.91 - 2026-12-09
 
 This release proves Theorem 17.5.1 in the form of the book, Corollary 17.5.2(b), Proposition 13.1.10(b) for valued function fields outside Omega, Theorem 19.2.6 in the form of the book, the first claims of Corollary 6.5.4(1) and (3) on toric subdivisions, and Examples 14.1.8 and 14.4.7.
 
 ### Added
 - Theorem 17.5.1 in the form of the book: a monomial in rr(V) members of a regular system of parameters (`monomializationRatRank_of_perfect`, `RankOneMonomializationRatRankOver`), from Statements O, X and T and cited inputs; `monomialization_of_perfect` is derived from it (#2440).
+- Theorem 17.6.3 in the form of the book: M_{n+e}(F) gives M_n(k) with monomials in rr(V) members of a regular system of parameters (`monomializationRatRank_shift`), with the shift proved once for any property of the local ring at the center (`exists_centerLocalRing_shift`); `monomialization_shift` keeps its signature (#2443).
 - Corollary 17.5.2(b), local uniformization in every rank, from the cited 13.5.2(b) (`localUniformization_of_perfect_of_reductionToRankOne`) (#2437).
 - Proposition 13.1.10(b) for valued function fields outside Omega: LM is invariant under isometric k-isomorphisms (`hasLM_iff_of_isometric`, `Charts/ValuedFieldTransfer.lean`) (#2439).
 - Theorem 19.2.6 in the form of the book, with hypothesis (a) as rho = dist(y, C) for C the closure of M-bar (`tameTranslation_isApproximateAdditiveFlow_of_infDist`, `tameTranslation_isIterative_of_infDist`, `Flows/Known/TameCoordinate.lean`). Section 19.2 is proved (#2435).
