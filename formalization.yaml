@@ -87057,3 +87057,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1) of the handbook: on Bl_0 A^2 with pi = (xy), a point w of the link is centred at the closed point q = {x = 0, g(y_1) = 0} of E, for g monic irreducible other than v, exactly when |x|_w = e^(-1/2) and |G_g|_w < e^(-N/2), the open set B_q of Example 7.5.6(6) for a = 1/2.'
+    - name: Singularity.Algebra.exists_totalDegree_le_sub_mem_pow_succ_of_commRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): each element of a local ring A is congruent modulo m^(n+1) to a polynomial of total degree at most n in generators of m, with coefficients in a ring C such that C maps onto the residue field.'
+    - name: Singularity.Algebra.moduleFinite_quotient_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): if C is precomplete for an ideal I, C maps onto the residue field of a Noetherian local ring A, and m lies in the radical of J + I A, then A/J is a finite C-module (complete Nakayama).'
+    - name: Singularity.Algebra.moduleFinite_of_moduleFinite_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): if S is precomplete for an ideal I with I A in m, and A/IA is finite over C, then A is a finite S-module (complete Nakayama).'
+    - name: Singularity.Algebra.finite_mvPowerSeries_of_le_radical_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): a map of C-algebras C[[X_1, ..., X_n]] to a Noetherian local ring A, with C a complete local ring that maps onto the residue field, is finite if m lies in the radical of (phi(X_1), ..., phi(X_n)) + m_C A.'
+    - name: Singularity.Algebra.injective_of_finite_of_ringKrullDim_eq_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): a finite map C[[X_1, ..., X_e]] to A, with C a Noetherian local domain with principal maximal ideal and dim A = e + 1, is injective.'
+    - name: Singularity.Algebra.exists_radical_span_insert_eq_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): if pi is a nonzerodivisor in the maximal ideal of a Noetherian local ring A of dimension e + 1, there are x_1, ..., x_e in m with radical of (pi, x_1, ..., x_e) equal to m.'
+    - name: Singularity.Algebra.exists_injective_finite_mvPowerSeries_cohen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (complete Noetherian local rings of mixed characteristic are Nagata, Q4b half A): Matsumura, Theorem 29.4, mixed characteristic case: a complete Noetherian local domain of characteristic 0 with residue characteristic p and dimension e + 1 is finite over C[[X_1, ..., X_e]] by an injective map, for a Cohen ring C. The axioms are propext, Classical.choice and Quot.sound.'
