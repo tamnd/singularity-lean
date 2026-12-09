@@ -315,16 +315,16 @@ theorem exists_valuation_pow_le_of_mem_pow {R K : Type*} [CommRing R] [Field K] 
       rcases le_total (v (algebraMap R K g₁)) (v (algebraMap R K g₂)) with hle | hle
       · refine ⟨g₂, hg₂, he.trans ?_⟩
         rw [pow_succ']
-        exact mul_le_mul' (pow_le_pow_left₀ zero_le' hle b) le_rfl
+        exact mul_le_mul' (pow_le_pow_left₀ zero_le hle b) le_rfl
       · refine ⟨g₁, hg₁, he.trans ?_⟩
         rw [pow_succ']
-        exact mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le' (pow_le_pow_left₀ zero_le' hle b) n)
+        exact mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le (pow_le_pow_left₀ zero_le hle b) n)
     · obtain ⟨g₁, hg₁, e₁⟩ := hx
       obtain ⟨g₂, hg₂, e₂⟩ := hy
       rw [map_add]
       rcases le_total (v (algebraMap R K x)) (v (algebraMap R K y)) with hle | hle
-      · exact ⟨g₂, hg₂, (pow_le_pow_left₀ zero_le' (v.map_add_le hle le_rfl) a).trans e₂⟩
-      · exact ⟨g₁, hg₁, (pow_le_pow_left₀ zero_le' (v.map_add_le le_rfl hle) a).trans e₁⟩
+      · exact ⟨g₂, hg₂, (pow_le_pow_left₀ zero_le (v.map_add_le hle le_rfl) a).trans e₂⟩
+      · exact ⟨g₁, hg₁, (pow_le_pow_left₀ zero_le (v.map_add_le le_rfl hle) a).trans e₁⟩
 
 /-- Let `v` be a valuation of `K` with `v ≤ 1` on `R`, and `a ≠ 0`. If for every `f ∈ I` there is
 `g ∈ J` with `v(f)^a ≤ v(g)^b`, which is `a v(I) ≥ b v(J)` in additive notation, then every
@@ -336,7 +336,7 @@ theorem exists_mem_pow_valuation_le {R K : Type*} [CommRing R] [Field K] [Algebr
   obtain ⟨g, hg, e⟩ := exists_valuation_pow_le_of_mem_pow v h1 h a hf
   refine ⟨g ^ b, Ideal.pow_mem_pow hg b, ?_⟩
   rw [map_pow, map_pow]
-  exact (pow_le_pow_iff_left₀ zero_le' zero_le' ha).1 e
+  exact (pow_le_pow_iff_left₀ zero_le zero_le ha).1 e
 
 /-- **Corollary 6.2.7** of Volume 10, the last clause, with discrete valuation rings as in the
 book. Let `X` be an integral locally Noetherian scheme, `I`, `J` ideal sheaves with nonzero stalks
