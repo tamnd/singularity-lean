@@ -68430,8 +68430,8 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): the element eta = u^(-1/p) of Omega.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseInvariants
       kind: statement
-      status: open
-      note: 'Milestone M3, issue #1433. Named hypothesis, not proved: Volume 10, Example 16.1.2, fact 2, of the handbook (Volume 9, Example 14.27.3, part 4): w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2, fact 2, of the handbook (Volume 9, Example 14.27.3, part 4): w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1. Proved as Singularity.Monomialization.KuhlmannBase.kuhlmannBaseInvariants when Omega is algebraically closed. This is a definition of a proposition.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseHenselization
       kind: statement
       status: proved
@@ -68480,6 +68480,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3): fact 3: the henselization of E_0 lies in H, when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.lt_of_coeff_wFamily_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2, a step: the term u^(j+1) a_(j+1) of w has its exponents in (j, infinity).'
+    - name: Singularity.Monomialization.KuhlmannBase.coeff_kuhlmannW_sub_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2, a step: w minus its first n terms has no terms at the exponents at most n.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannR
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): the remainder r_n = u^(-n) (w - sum of u^(j+1) a_(j+1) for j < n).'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannR_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): r_0 = w.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannR_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): r_(n+1) = u^(-1) r_n - a_(n+1).'
+    - name: Singularity.Monomialization.KuhlmannBase.absVal_kuhlmannR_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): |r_n| < 1.'
+    - name: Singularity.Monomialization.KuhlmannBase.order_mapCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): applying a field embedding to the coefficients of a series keeps its order.'
+    - name: Singularity.Monomialization.KuhlmannBase.exists_intCast_of_mem_valueGroup_adjoin_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): the value group of k(u) lies in Z.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_single_neg_one_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): u^(-1) lies in E_0.'
+    - name: Singularity.Monomialization.KuhlmannBase.residueField_kuhlmannBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2: the residue field of E_0 is k.'
+    - name: Singularity.Monomialization.KuhlmannBase.mapCoeff_kuhlmannA_succ_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2, a step: by Krasner''s lemma, a_(n+1) lies in a henselian subfield F of Omega that contains a_n and an element beta with |beta - a_(n+1)| < 1, when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannR_mem_and_kuhlmannA_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2, a step: r_n and a_n lie in the henselization of E_0, when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.valueGroup_kuhlmannBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2: the value group of E_0 is Z[1/p], when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.transcendental_kuhlmannW
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2: w is transcendental over k(u), when Omega is algebraically closed.'
+    - name: Singularity.Monomialization.KuhlmannBase.kuhlmannBaseInvariants
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.2 of the handbook (Volume 9, Example 14.27.3, part 4): fact 2: w is transcendental over k(u), trdeg E_0 = 2, the value group of E_0 is Z[1/p], its residue field is k, rr(E_0) = 1, s(E_0) = 0 and cork(E_0) = 1, when Omega is algebraically closed.'
     - name: Singularity.Monomialization.KuhlmannBase.KuhlmannBaseDefect
       kind: statement
       status: open
