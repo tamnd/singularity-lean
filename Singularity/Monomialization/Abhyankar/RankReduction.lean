@@ -26,6 +26,7 @@ In Volume 9 the coarsening is handled by local uniformization over another field
 
 * `Singularity.Monomialization.nonempty_rankOne_of_ringKrullDim_eq_one`: a valuation ring of Krull dimension one has rank one.
 * `Singularity.Monomialization.natCard_overring_lt`: a strictly larger valuation ring has fewer valuation rings above it.
+* `Singularity.Monomialization.localUniformizationOverInDim_of_ringKrullDim_eq_one`: the induction, with the hypothesis on the valuation rings of Krull dimension one.
 * `Singularity.Monomialization.hasLocalUniformization_of_rankOne`: Theorem 13.5.2(a).
 
 ## References
@@ -112,10 +113,10 @@ theorem ne_coarsening {K : Type*} [Field K] (V : ValuationSubring K)
   rw [hwγ] at h1
   exact hγ1.ne (Units.ext h1)
 
-/-- The induction of Theorem 13.5.2(a): the hypothesis on valuation rings of rank one gives local uniformization over `k` in each transcendence degree `m ≤ n`. The outer induction is on `m`, the inner one on the number of valuation rings above `V`. -/
-private theorem localUniformizationOverInDim_of_rankOne {n : ℕ}
+/-- **The induction of Theorem 13.5.2(a).** Assume that every valuation ring of Krull dimension one over `k` of every function field over `k` of transcendence degree at most `n` has local uniformization. Then local uniformization over `k` holds in each transcendence degree `m ≤ n`. The outer induction is on `m`, the inner one on the number of valuation rings above `V`. -/
+theorem localUniformizationOverInDim_of_ringKrullDim_eq_one {n : ℕ}
     (h1 : ∀ (L : Type u) [Field L] [Algebra k L], IsFunctionField k L → Algebra.trdeg k L ≤ n →
-      ∀ V : ValuationSubring L, Nonempty V.valuation.RankOne → (∀ c : k, algebraMap k L c ∈ V) →
+      ∀ V : ValuationSubring L, ringKrullDim V = 1 → (∀ c : k, algebraMap k L c ∈ V) →
         HasLocalUniformization k V) :
     ∀ m ≤ n, T6RankReduction.LocalUniformizationOverInDim k m := by
   intro m
@@ -140,8 +141,7 @@ private theorem localUniformizationOverInDim_of_rankOne {n : ℕ}
     obtain ⟨r, hr1, -, hrdim, -, -⟩ := exists_rank_of_ne_top hK (ZariskiRiemann.mk W hkW) hW
     have hdim : ringKrullDim W = r := hrdim
     rcases (by omega : r = 1 ∨ 2 ≤ r) with rfl | h2
-    · exact h1 K hK (by rw [htr]; exact_mod_cast hmn) W
-        (nonempty_rankOne_of_ringKrullDim_eq_one (hdim.trans Nat.cast_one)) hkW
+    · exact h1 K hK (by rw [htr]; exact_mod_cast hmn) W (hdim.trans Nat.cast_one) hkW
     obtain ⟨-, Δ, hΔ, hΔtop, hΔarch⟩ :=
       T6Coarsening.exists_isSmallestNontrivialConvexSubgroup_of_two_le_ringKrullDim W htr
         (by rw [hdim]; exact_mod_cast h2)
@@ -163,8 +163,9 @@ theorem hasLocalUniformization_of_rankOne {n : ℕ}
   obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.mp (hn.trans_lt (Cardinal.natCast_lt_aleph0))
   let _ : Algebra k V := ((algebraMap k K).codRestrict V hkV).toAlgebra
   have : IsScalarTower k V K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  exact localUniformizationOverInDim_of_rankOne h1 m (by rw [hm] at hn; exact_mod_cast hn) K hK
-    hm V
+  exact localUniformizationOverInDim_of_ringKrullDim_eq_one
+    (fun L _ _ hL hLn W hW hkW => h1 L hL hLn W (nonempty_rankOne_of_ringKrullDim_eq_one hW) hkW) m
+    (by rw [hm] at hn; exact_mod_cast hn) K hK hm V
 
 end Reduction
 

@@ -41361,6 +41361,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box A4. localUniformization_abhyankar (cited) gives LocalUniformizationCellPerfect p n 0. Volume 9, Chapter 13 of the handbook (the cell (4, 0) over a perfect field). The axioms are propext, Classical.choice and Quot.sound. The cited theorem is not proved.'
+    - name: Singularity.rankOneReductionOverField_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. The reduction to rank 1 over a field, RankOneReductionOverField k n (Novacoski and Spivakovsky [NS14, Theorem 1.1] in the affine form), holds for every field k and every n, from Theorem 13.5.2(a) of Volume 10 of the handbook (localUniformizationOverInDim_of_ringKrullDim_eq_one). It removes the hypothesis hNS from the theorems of OpenCaseRankOne.lean and T7MonomialJacobianStep.lean.'
     - name: Singularity.T6Proof.rankOneReductionOverField_of_lt
       kind: theorem
       status: proved
@@ -82325,6 +82329,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. The coarsening of V along the smallest nontrivial convex subgroup of its value group is not V.'
+    - name: Singularity.Monomialization.localUniformizationOverInDim_of_ringKrullDim_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. The induction of Theorem 13.5.2(a) of Volume 10 of the handbook: if every valuation ring of Krull dimension one over k of every function field over k of transcendence degree at most n has local uniformization, then local uniformization over k holds in each transcendence degree m <= n (LocalUniformizationOverInDim k m). The outer induction is on m, the inner one on the number of valuation rings above V.'
     - name: Singularity.Monomialization.hasLocalUniformization_of_rankOne
       kind: theorem
       status: proved
