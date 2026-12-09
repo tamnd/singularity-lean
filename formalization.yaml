@@ -51598,7 +51598,7 @@ status:
     - name: Singularity.exists_mem_away_map_eq_span_singleton_of_isInvertibleInverseImage
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A2 of the blowup plan. Let B be a Noetherian R-algebra and I a finitely generated ideal of R with invertible inverse image on Spec B. At each point p there are f in I and s not in p with I B_s = f B_s and f a nonzerodivisor of B_s.'
+      note: 'Target T8, issue #686, step A2 of the blowup plan. Let B be an R-algebra and I a finitely generated ideal of R with invertible inverse image on Spec B (no Noetherian hypothesis since issue #1431). At each point p there are f in I and s not in p with I B_s = f B_s and f a nonzerodivisor of B_s.'
     - name: Singularity.exists_away_existsUnique_algHom_idealChart_of_isInvertibleInverseImage
       kind: theorem
       status: proved
@@ -51694,11 +51694,11 @@ status:
     - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme. Let I be a finitely generated ideal of A and B a Noetherian A-algebra such that the inverse image of I on Spec B is invertible. There is exactly one morphism Spec B -> Bl over Spec A. The local morphisms glue over a cover of Spec B by basic open sets.'
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine scheme. Let I be a finitely generated ideal of A and B an A-algebra (no Noetherian hypothesis since issue #1431) such that the inverse image of I on Spec B is invertible. There is exactly one morphism Spec B -> Bl over Spec A. The local morphisms glue over a cover of Spec B by basic open sets.'
     - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine Noetherian scheme, for each morphism g : Spec B -> Spec A with invertible inverse image of I. Then g = h followed by Bl -> Spec A for exactly one h : Spec B -> Bl. This is the field universal of IsBlowup for the schemes Spec B.'
+      note: 'Target T8, issue #686, step A3 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, for an affine scheme (no Noetherian hypothesis since issue #1431), for each morphism g : Spec B -> Spec A with invertible inverse image of I. Then g = h followed by Bl -> Spec A for exactly one h : Spec B -> Bl. This is the field universal of IsBlowup for the schemes Spec B.'
     - name: Singularity.isInvertibleInverseImageAt_comp_iff
       kind: theorem
       status: proved
@@ -51726,11 +51726,15 @@ status:
     - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isAffine
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A4 of the blowup plan. The affine universal property of step A3 for an affine locally Noetherian scheme U, moved from Spec of the Noetherian ring of sections of U by the isomorphism of U with this Spec.'
+      note: 'Target T8, issue #686, step A4 of the blowup plan. The affine universal property of step A3 for an affine scheme U, moved from Spec of the ring of sections of U by the isomorphism of U with this Spec. No Noetherian hypothesis (issue #1431, Proposition 6.1.4 of Volume 10).'
     - name: Singularity.Algebra.hom_ext_blowupScheme_of_isInvertibleInverseImage
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, step A4 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the uniqueness for a locally Noetherian scheme T. Two morphisms T -> Bl over Spec A are equal if the inverse image of I on T is invertible. They agree on each affine open set of T by step A3.'
+      note: 'Target T8, issue #686, step A4 of the blowup plan. Volume 4, Theorem 1.1.2, part 3 of the handbook, the uniqueness for any scheme T, with no Noetherian hypothesis. Two morphisms T -> Bl over Spec A are equal if the inverse image of I on T is invertible. They agree on each affine open set of T by step A3.'
+    - name: Singularity.Algebra.existsUnique_hom_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 4, Theorem 1.1.2, part 3 and Volume 10, Theorem 6.1.3 of the handbook over an affine base, for any scheme T: if g : T to Spec A has an invertible inverse image of the finitely generated ideal I, then g factors through Proj of the Rees algebra in exactly one way. No Noetherian hypothesis on A or T; the local step uses only that I is finitely generated.'
     - name: Singularity.Algebra.existsUnique_hom_blowupScheme_of_isLocallyNoetherian
       kind: theorem
       status: proved
@@ -72437,6 +72441,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 6.1.4(1) of the handbook: the identity of a locally Noetherian scheme is locally projective, as the blowup along the unit ideal sheaf.'
+    - name: Singularity.IsFiniteTypeIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.1 of the handbook: a quasi-coherent ideal sheaf J of finite type, in the form that J(U) is a finitely generated ideal on each affine open set U.'
+    - name: Singularity.isFiniteTypeIdeal_of_isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. On a locally Noetherian scheme each ideal sheaf has finite type.'
+    - name: Singularity.IsUniversalBlowupOver
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook over an open set U, for all schemes: f has image in U, the inverse image of D under f is invertible, and each g : T to X from any scheme T with image in U and invertible inverse image of D factors uniquely through f. No Noetherian hypothesis.'
+    - name: Singularity.IsUniversalBlowup
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.1.1 and Theorem 6.1.3 of the handbook for an arbitrary scheme: the inverse image of D under f is invertible, and each g : T to X from any scheme T with invertible inverse image of D factors uniquely through f. Unlike IsBlowup there is no Noetherian hypothesis on the blowup or on the test schemes.'
+    - name: Singularity.IsUniversalBlowupOver.exists_iso
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Two blowups over the open set U, in the sense of IsUniversalBlowupOver, are isomorphic over X.'
+    - name: Singularity.IsUniversalBlowupOver.restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The restriction of a blowup over U to the preimage of an open set V contained in U is the blowup over V.'
+    - name: Singularity.Algebra.isUniversalBlowup_blowupSchemeToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook over an affine base: for a finitely generated ideal I of any ring A, Proj of the Rees algebra is the blowup of Spec A along I, with the universal property for all schemes.'
+    - name: Singularity.isUniversalBlowupOver_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The blowup over an affine open set U on which D(U) is finitely generated: Proj of the Rees algebra of D(U), mapped to X, is the blowup over U, for all schemes.'
+    - name: Singularity.isUniversalBlowup_of_forall_affineOpens
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The blowup is local on X: a morphism with an invertible inverse image of D that is the blowup over each affine open set of X is the blowup of X. The lifts glue on the test scheme.'
+    - name: Singularity.IsBlowup.isUniversalBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. On a locally Noetherian scheme X, a blowup in the sense of IsBlowup satisfies the universal property for all schemes, not only for locally Noetherian ones.'
+    - name: Singularity.IsUniversalBlowup.isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. A proper blowup whose source is locally Noetherian is a blowup in the sense of IsBlowup.'
+    - name: Singularity.exists_isUniversalBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The blowup of a locally Noetherian scheme along any ideal sheaf exists, with the universal property for all schemes. The existence over an arbitrary scheme is not proved.'
+    - name: Singularity.IsUniversalBlowup.isLocallyProjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(1) of the handbook for any scheme: the blowup along an ideal sheaf of finite type is locally projective. Over an affine open set U it is Proj of the Rees algebra of D(U), generated in degree 1.'
+    - name: Singularity.IsUniversalBlowup.isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(1) of the handbook for any scheme: the blowup along an ideal sheaf of finite type is proper.'
+    - name: Singularity.IsUniversalBlowup.isIso_restrict_supportCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(2) of the handbook for any scheme: the blowup is an isomorphism over the complement of the support of the centre.'
+    - name: Singularity.IsUniversalBlowup.dense_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(2) of the handbook for any scheme: the preimage of the complement of the centre is dense in the blowup.'
+    - name: Singularity.IsUniversalBlowup.isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(3) of the handbook for any scheme: the blowup of a reduced scheme is reduced.'
+    - name: Singularity.IsUniversalBlowup.isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(3) of the handbook for any scheme: the blowup of an integral scheme along a nonzero ideal sheaf is integral.'
+    - name: Singularity.IsUniversalBlowup.birationalOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.4(3) of the handbook for any scheme: if the support of the centre is nowhere dense, the blowup is birational over X, in the sense of Scheme.BirationalOver. The book asks also that X is reduced; this is not needed.'
     - name: Singularity.FiniteCompProjOver
       kind: statement
       status: open

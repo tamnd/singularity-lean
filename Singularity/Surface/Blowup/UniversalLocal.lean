@@ -21,14 +21,14 @@ the sense of the universal property [Stacks, Tag 0806], with the three fields of
    (`Singularity.isInvertibleInverseImage_blowupSchemeChartι`). The chart is an open immersion, so
    its stalk maps are isomorphisms, and the condition at a point of the chart is the condition at
    its image in `Bl`.
-3. `universal`: let `T` be a locally Noetherian scheme and let `g : T ⟶ Spec A` be a morphism with
-   an invertible inverse image of `I`. Cover `T` by affine open sets `Spec R_i`. Each `R_i` is
-   Noetherian, and the inverse image of `I` on `Spec R_i` is invertible. So the affine result
+3. `universal`: let `T` be a scheme and let `g : T ⟶ Spec A` be a morphism with an invertible
+   inverse image of `I`. Cover `T` by affine open sets `Spec R_i`. The inverse image of `I` on
+   `Spec R_i` is invertible. So the affine result
    (`Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'`) gives exactly
    one morphism `Spec R_i ⟶ Bl` over `Spec A`. We first prove the uniqueness on `T`: two morphisms
    `T ⟶ Bl` over `Spec A` agree on each `Spec R_i`, so they are equal. The fibre product of
-   `Spec R_i` and `Spec R_j` over `T` is an open subscheme of `T`, so it is locally Noetherian and
-   the uniqueness applies to it. Thus the morphisms on the sets `Spec R_i` agree on the overlaps,
+   `Spec R_i` and `Spec R_j` over `T` is an open subscheme of `T`, and the uniqueness applies to
+   it. This step needs no Noetherian hypothesis; only the field `locallyNoetherian` does. Thus the morphisms on the sets `Spec R_i` agree on the overlaps,
    and they glue (`AlgebraicGeometry.Scheme.Cover.glueMorphisms`).
 
 ## Main results
@@ -40,9 +40,11 @@ the sense of the universal property [Stacks, Tag 0806], with the three fields of
 * `Singularity.Algebra.isInvertibleInverseImage_blowupSchemeToSpec`: the inverse image of `I` on the
   blowup is invertible.
 * `Singularity.Algebra.existsUnique_hom_blowupScheme_of_isAffine`: the affine case of step A3 for
-  an affine locally Noetherian scheme `U`, through `U ≅ Spec Γ(U)`.
-* `Singularity.Algebra.hom_ext_blowupScheme_of_isInvertibleInverseImage`: the uniqueness for a
-  locally Noetherian scheme `T`.
+  an affine scheme `U`, through `U ≅ Spec Γ(U)`.
+* `Singularity.Algebra.hom_ext_blowupScheme_of_isInvertibleInverseImage`: the uniqueness for each
+  scheme `T`.
+* `Singularity.Algebra.existsUnique_hom_blowupScheme`: the universal property for each scheme `T`,
+  with no Noetherian hypothesis.
 * `Singularity.Algebra.existsUnique_hom_blowupScheme_of_isLocallyNoetherian`: the universal property
   for a locally Noetherian scheme `T`.
 * `Singularity.Algebra.isBlowup_blowupSchemeToSpec`: `IsBlowup (blowupSchemeToSpec I)
@@ -137,21 +139,19 @@ theorem isInvertibleInverseImage_blowupSchemeToSpec (I : Ideal A) :
 
 end Fields
 
-/-! ### The universal property on a locally Noetherian scheme -/
+/-! ### The universal property on each scheme -/
 
 section Universal
 
 variable {I : Ideal A}
 
-/-- The affine universal property for an affine locally Noetherian scheme `U`. This is
-`Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'` for the Noetherian
-ring `Γ(U)`, moved to `U` by the isomorphism `U ≅ Spec Γ(U)`. -/
+/-- The affine universal property for an affine scheme `U`. This is
+`Singularity.Algebra.existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'` for the ring
+`Γ(U)`, moved to `U` by the isomorphism `U ≅ Spec Γ(U)`. No Noetherian hypothesis is needed. -/
 theorem existsUnique_hom_blowupScheme_of_isAffine (hI : I.FG) (U : Scheme.{u}) [IsAffine U]
-    [IsLocallyNoetherian U] (g : U ⟶ Spec (CommRingCat.of A))
+    (g : U ⟶ Spec (CommRingCat.of A))
     (hg : IsInvertibleInverseImage g (specIdealSheaf I)) :
     ∃! h : U ⟶ blowupScheme I, h ≫ blowupSchemeToSpec I = g := by
-  have : IsNoetherianRing Γ(U, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top U⟩
   obtain ⟨h', hh', hu'⟩ := existsUnique_hom_blowupScheme_of_isInvertibleInverseImage'
     (B := Γ(U, ⊤)) hI (U.isoSpec.inv ≫ g) (hg.comp_of_isOpenImmersion U.isoSpec.inv)
   refine ⟨U.isoSpec.hom ≫ h', ?_, fun y hy => ?_⟩
@@ -160,12 +160,11 @@ theorem existsUnique_hom_blowupScheme_of_isAffine (hI : I.FG) (U : Scheme.{u}) [
   · beta_reduce at hy hu' ⊢
     rw [← hu' (U.isoSpec.inv ≫ y) (by rw [Category.assoc, hy]), Iso.hom_inv_id_assoc]
 
-/-- **The uniqueness of Volume 4, Theorem 1.1.2, part 3 of the handbook, for a locally Noetherian
-scheme.** Let `I` be a finitely generated ideal of `A`, let `T` be a locally Noetherian scheme and
-let `g : T ⟶ Spec A` be a morphism such that the inverse image of `I` on `T` is invertible. Then
+/-- **The uniqueness of Volume 4, Theorem 1.1.2, part 3 of the handbook.** Let `I` be a finitely
+generated ideal of `A`, let `T` be a scheme and let `g : T ⟶ Spec A` be a morphism such that the inverse image of `I` on `T` is invertible. Then
 two morphisms `h₁ h₂ : T ⟶ Bl` with `h₁ ≫ π = g` and `h₂ ≫ π = g` are equal. -/
 theorem hom_ext_blowupScheme_of_isInvertibleInverseImage (hI : I.FG) {T : Scheme.{u}}
-    [IsLocallyNoetherian T] {g : T ⟶ Spec (CommRingCat.of A)}
+    {g : T ⟶ Spec (CommRingCat.of A)}
     (hg : IsInvertibleInverseImage g (specIdealSheaf I)) {h₁ h₂ : T ⟶ blowupScheme I}
     (e₁ : h₁ ≫ blowupSchemeToSpec I = g) (e₂ : h₂ ≫ blowupSchemeToSpec I = g) : h₁ = h₂ := by
   refine Scheme.Cover.hom_ext T.affineCover _ _ fun i => ?_
@@ -175,12 +174,13 @@ theorem hom_ext_blowupScheme_of_isInvertibleInverseImage (hI : I.FG) {T : Scheme
   · rw [Category.assoc, e₁]
   · rw [Category.assoc, e₂]
 
-/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for a locally Noetherian scheme.** Let `I` be
-a finitely generated ideal of `A`, let `T` be a locally Noetherian scheme and let `g : T ⟶ Spec A`
-be a morphism such that the inverse image of `I` on `T` is invertible. Then `g = h ≫ π` for exactly
-one morphism `h : T ⟶ Bl`. The morphisms of the affine case on an affine open cover of `T` glue. -/
-theorem existsUnique_hom_blowupScheme_of_isLocallyNoetherian (hI : I.FG) (T : Scheme.{u})
-    [IsLocallyNoetherian T] (g : T ⟶ Spec (CommRingCat.of A))
+/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, and Volume 10, Proposition 6.1.4 of the
+handbook.** Let `I` be a finitely generated ideal of `A`, let `T` be a scheme and let
+`g : T ⟶ Spec A` be a morphism such that the inverse image of `I` on `T` is invertible. Then
+`g = h ≫ π` for exactly one morphism `h : T ⟶ Bl`. The morphisms of the affine case on an affine
+open cover of `T` glue. No Noetherian hypothesis on `A` or `T` is needed. -/
+theorem existsUnique_hom_blowupScheme (hI : I.FG) (T : Scheme.{u})
+    (g : T ⟶ Spec (CommRingCat.of A))
     (hg : IsInvertibleInverseImage g (specIdealSheaf I)) :
     ∃! h : T ⟶ blowupScheme I, h ≫ blowupSchemeToSpec I = g := by
   let 𝒰 := T.affineCover
@@ -191,8 +191,6 @@ theorem existsUnique_hom_blowupScheme_of_isLocallyNoetherian (hI : I.FG) (T : Sc
   beta_reduce at hφ hφu
   have hglue : ∀ i j, pullback.fst (𝒰.f i) (𝒰.f j) ≫ φ i = pullback.snd (𝒰.f i) (𝒰.f j) ≫ φ j :=
     fun i j => by
-      have : IsLocallyNoetherian (pullback (𝒰.f i) (𝒰.f j)) :=
-        isLocallyNoetherian_of_isOpenImmersion (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i)
       have hP := hg.comp_of_isOpenImmersion (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i)
       rw [Category.assoc] at hP
       refine hom_ext_blowupScheme_of_isInvertibleInverseImage hI hP ?_ ?_
@@ -206,6 +204,15 @@ theorem existsUnique_hom_blowupScheme_of_isLocallyNoetherian (hI : I.FG) (T : Sc
     refine Scheme.Cover.hom_ext 𝒰 _ _ fun i => ?_
     rw [Scheme.Cover.ι_glueMorphisms]
     exact hφu i _ (by rw [Category.assoc, hh])
+
+/-- **Volume 4, Theorem 1.1.2, part 3 of the handbook, for a locally Noetherian scheme.** The case
+of `Singularity.Algebra.existsUnique_hom_blowupScheme` that the field `universal` of
+`Singularity.IsBlowup` uses. -/
+theorem existsUnique_hom_blowupScheme_of_isLocallyNoetherian (hI : I.FG) (T : Scheme.{u})
+    [IsLocallyNoetherian T] (g : T ⟶ Spec (CommRingCat.of A))
+    (hg : IsInvertibleInverseImage g (specIdealSheaf I)) :
+    ∃! h : T ⟶ blowupScheme I, h ≫ blowupSchemeToSpec I = g :=
+  existsUnique_hom_blowupScheme hI T g hg
 
 /-- **Volume 4, Theorem 1.1.2 of the handbook, as the universal property of
 `Singularity.IsBlowup`.** Let `A` be a Noetherian ring and let `I` be an ideal of `A`. The
