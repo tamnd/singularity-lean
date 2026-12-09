@@ -8531,6 +8531,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.4 (node SG0V10060P), last sentence, local form: a Noetherian local ring has a log chart for P with a free monoid if and only if it is regular and the radical of P is snc (IsSncAt). For a point of a scheme the ideal of V(pi) at x is the radical of pi_x.'
+    - name: Singularity.KatoLogRegularNormal
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it. This is a definition of a proposition.'
+    - name: Singularity.KatoLogRegularLocusOpen
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 2, and item A.3.1(b) of Appendix A, in characteristic p: for a scheme of finite type over an F-finite field and an ideal sheaf on it, the log regular locus is open. This is cited, and the book finds no numbered source for it. The package does not prove it. For normal schemes it also follows from the named hypothesis KatoChartNear (isOpen_logRegularLocus). This is a definition of a proposition.'
     - name: Singularity.mem_span_C_mul_X_sub_C_of_C_mul_mem
       kind: theorem
       status: proved
