@@ -63485,6 +63485,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.3.6 of the handbook, first step: if psi from R to R[[M]] has constant term the identity and each m(a) of a multiplicative family is a unit times a nonzerodivisor g with psi(g) equal to g times a unit of constant coefficient 1, then psi(m(a)) is m(a) times a unit W_a of constant coefficient 1, and W is multiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.ext_of_hasLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6 of the handbook, the uniqueness half of the lifting property used in parts (1) and (2): two ring maps from R to T[[M]] with the same constant terms that agree on the e^a up to the same units, on the parameters and on the lifts of the p-basis are equal, for R of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.TaylorData.exists_subst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(1) of the handbook for Taylor data: if R has the lifting property and psi from R to T[[M]] lifts phi from R to T and sends e^a to phi(e^a) times a multiplicative unit of constant coefficient 1, then psi is a substitution of series with zero constant term into phi applied to the Taylor map. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.TaylorData.coeff_mem_map_taylorCoeffIdeal
       kind: theorem
       status: proved
@@ -63701,6 +63709,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(1) of the handbook: Tc(J) does not depend on the log chart, the lifts of the p-basis and the log Taylor map, for R of characteristic p, given the lifting property. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_substAlgHom_comp_eq_of_isLogTaylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(1) of the handbook: for two log Taylor maps tau and tau'' of R, for R of characteristic p with the lifting property for the first choice, there is a continuous R-algebra map sigma, given by substituting series with zero constant term, with tau'' = sigma composed with tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_coeff_taylor_coeff_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.6(2) of the handbook, the formula: under the lifting property, each coefficient of tau applied to a coefficient of tau(f) is a finite integer linear combination of coefficients of tau(f), with integers that do not depend on f, by the book''s comparison of the two expansions of f in two sets of Taylor variables. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.taylorCoeffIdeal_taylorCoeffIdeal
       kind: theorem
       status: proved

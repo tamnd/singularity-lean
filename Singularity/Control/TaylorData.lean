@@ -27,6 +27,8 @@ A `TaylorData R` is a submonoid `Q` of `ℤ^r` that generates `ℤ^r` with a mul
 * `exists_eq_prod_zpow`: a multiplicative map from a monoid `Q` that generates `ℤ^r` to a commutative group is `a ↦ ∏ w_i^(a_i)`.
 * `exists_oneUnits_of_eq_unit_mul`: the first step of the proof of Lemma 9.3.6. If `ψ : R → R[[M]]` has constant term the identity and every `m(a)` of a multiplicative family is a unit times an element `g` with `ψ(g) = g V`, `V` a unit of constant coefficient `1`, then `ψ(m(a)) = m(a) W_a` with `W` multiplicative.
 * `TaylorData.existsUnique_isTaylorMap`: Theorem 9.1.4, Step 4, for Taylor data with the lifting property.
+* `TaylorData.ext_of_hasLifting`: the uniqueness half of the lifting property for maps to power series.
+* `TaylorData.exists_subst_eq`: the substitution `σ` with `ψ = σ ∘ τ` in the proof of Lemma 9.1.6(1) and Lemma 9.3.6.
 * `TaylorData.coeff_mem_map_taylorCoeffIdeal`: the core of Lemma 9.3.6 and Proposition 9.3.3 for Taylor data.
 * `TaylorData.taylorCoeffIdeal_le`: Lemma 9.3.6 for `φ = id`. A ring map `ψ : R → R[[M]]` with constant term the identity that sends every `e^a` to `e^a` times a multiplicative unit up to units of `R` has `Tc_ψ(J) ⊆ Tc_τ(J)`.
 * `taylorCoeffIdeal_map_of_comp`: `Tc_{τ'}(g(J) R') = g(Tc_τ(J)) R'` when `τ' ∘ g` is `τ` followed by `g` on coefficients.
@@ -264,15 +266,32 @@ theorem existsUnique_isTaylorMap (hL : D.HasLifting p) (hp : (p : R) = 0) :
     exact Ideal.Quotient.eq.mpr
       (sub_mem_varIdeal_iff.mpr (by rw [constantCoeff_C, h'.constantCoeff_eq]))
 
-/-- The core of Lemma 9.3.6 and of Proposition 9.3.3 for Taylor data. Let `R` have the lifting property for the data `D` and let `τ` be a Taylor map for `D`. Let `φ : R → T` be a ring map and `ψ : R → T[[M]]` a ring map with `ψ(f) ≡ φ(f)` modulo `(M)`, such that `ψ(e^a) = φ(e^a) W_a` with `W_a` a unit of constant coefficient `1` that is multiplicative in `a`. Then `ψ = σ ∘ τ` for a substitution `σ`, so every coefficient of `ψ(f)` with `f ∈ J` lies in `φ(Tc_τ(J)) T`. -/
-theorem coeff_mem_map_taylorCoeffIdeal (hL : D.HasLifting p) (hp : (p : R) = 0)
+/-- The uniqueness half of the lifting property (Theorem 9.1.4, Step 3) for maps to power series. If `R` has the lifting property for the data `D` and characteristic `p`, two ring maps `R → T[[M]]` with the same constant terms that agree on the `e^a`, the `y_l` and the `b_m` are equal. -/
+theorem ext_of_hasLifting (hL : D.HasLifting p) (hp : (p : R) = 0) {T : Type u} [CommRing T]
+    {M : Type} [Finite M] {ψ₁ ψ₂ : R →+* MvPowerSeries M T}
+    (h0 : ∀ x, constantCoeff (ψ₁ x) = constantCoeff (ψ₂ x))
+    (hmono : ∀ a, ψ₁ (D.mono a) = ψ₂ (D.mono a)) (hparam : ∀ l, ψ₁ (D.param l) = ψ₂ (D.param l))
+    (hpb : ∀ m, ψ₁ (D.pBasis m) = ψ₂ (D.pBasis m)) : ψ₁ = ψ₂ := by
+  have hS : (p : MvPowerSeries M T) = 0 := by rw [← map_natCast ψ₂, hp, map_zero]
+  have huniq := hL _ (varIdeal M T) isAdicComplete_varIdeal hS ((Ideal.Quotient.mk _).comp ψ₂)
+    (fun a => ψ₂ (D.mono a)) (fun l => ψ₂ (D.param l)) (fun m => ψ₂ (D.pBasis m))
+    (by simp [D.mono_zero]) (fun a a' => by simp [D.mono_add]) (fun _ => rfl) (fun _ => rfl)
+    (fun _ => rfl)
+  exact huniq.unique
+    ⟨RingHom.ext fun x => Ideal.Quotient.eq.mpr (sub_mem_varIdeal_iff.mpr (h0 x)), hmono, hparam,
+      hpb⟩
+    ⟨rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+
+/-- The substitution in the proof of Lemma 9.1.6(1) and Lemma 9.3.6, for Taylor data. Let `R` have characteristic `p` and the lifting property for the data `D`, and let `τ` be a Taylor map for `D`. Let `φ : R → T` be a ring map and `ψ : R → T[[M]]` a ring map with `ψ(f) ≡ φ(f)` modulo `(M)`, such that `ψ(e^a) = φ(e^a) W_a` with `W_a` a unit of constant coefficient `1` that is multiplicative in `a`. Then `ψ = σ ∘ τ` for the substitution `σ` that is `φ` on coefficients and sends `X_j` to a power series `a_j` with constant coefficient `0`. -/
+theorem exists_subst_eq (hL : D.HasLifting p) (hp : (p : R) = 0)
     {τ : R →+* MvPowerSeries D.Vars R} (hτ : D.IsTaylorMap τ) {T : Type u} [CommRing T]
     {M : Type} [Finite M] (φ : R →+* T) (ψ : R →+* MvPowerSeries M T)
     (hψ : ∀ x, constantCoeff (ψ x) = φ x) (W : D.monoid → oneUnits M T)
     (hW : ∀ a, ψ (D.mono a) = MvPowerSeries.C (φ (D.mono a)) *
       (((W a : oneUnits M T) : (MvPowerSeries M T)ˣ) : MvPowerSeries M T))
-    (hW0 : W 0 = 1) (hWadd : ∀ a a', W (a + a') = W a * W a') {J : Ideal R} {f : R}
-    (hf : f ∈ J) (n : M →₀ ℕ) : coeff n (ψ f) ∈ (taylorCoeffIdeal τ J).map φ := by
+    (hW0 : W 0 = 1) (hWadd : ∀ a a', W (a + a') = W a * W a') :
+    ∃ a : D.Vars → MvPowerSeries M T, (∀ j, constantCoeff (a j) = 0) ∧
+      ∀ f, ψ f = subst a (MvPowerSeries.map φ (τ f)) := by
   obtain ⟨w, hw⟩ := exists_eq_prod_zpow D.closure_eq_top W hW0 hWadd
   -- the substitution
   let a : D.Vars → MvPowerSeries M T :=
@@ -303,25 +322,11 @@ theorem coeff_mem_map_taylorCoeffIdeal (hL : D.HasLifting p) (hp : (p : R) = 0)
     rw [hσ]
     exact constantCoeff_subst_eq_zero ha ha0 (by rw [constantCoeff_map, hg, map_zero])
   -- `σ ∘ τ = ψ` by the lifting property of `R`
-  have hS : (p : MvPowerSeries M T) = 0 := by
-    rw [← map_natCast (MvPowerSeries.C.comp φ), hp, map_zero]
-  have hred : ∀ x : R, Ideal.Quotient.mk (varIdeal _ T) (ψ x) =
-      Ideal.Quotient.mk (varIdeal _ T) (MvPowerSeries.C (φ x)) := fun x =>
-    Ideal.Quotient.eq.mpr
-      (sub_mem_varIdeal_iff.mpr (by rw [constantCoeff_C, hψ]))
-  have huniq := hL _ (varIdeal _ T) isAdicComplete_varIdeal hS
-    ((Ideal.Quotient.mk _).comp (MvPowerSeries.C.comp φ)) (fun a => ψ (D.mono a))
-    (fun l => ψ (D.param l)) (fun m => ψ (D.pBasis m))
-    (by simp [D.mono_zero]) (fun a a' => by simp [D.mono_add])
-    (fun a => hred _) (fun l => hred _) (fun m => hred _)
   have hcomp : σ.comp τ = ψ := by
-    refine huniq.unique ⟨?_, fun c => ?_, fun l => ?_, fun m => ?_⟩
-      ⟨RingHom.ext fun x => hred _, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
-    · refine RingHom.ext fun x => Ideal.Quotient.eq.mpr (sub_mem_varIdeal_iff.mpr ?_)
-      have h1 : τ x = MvPowerSeries.C x + (τ x - MvPowerSeries.C x) := by ring
-      simp only [RingHom.comp_apply]
-      rw [h1, map_add, hσC, map_add, hσ0 _ (by rw [map_sub, constantCoeff_C,
-        hτ.constantCoeff_eq, sub_self]), add_zero, constantCoeff_C]
+    refine ext_of_hasLifting hL hp (fun x => ?_) (fun c => ?_) (fun l => ?_) (fun m => ?_)
+    · have h1 : τ x = MvPowerSeries.C x + (τ x - MvPowerSeries.C x) := by ring
+      rw [hψ, RingHom.comp_apply, h1, map_add, hσC, map_add, hσ0 _ (by rw [map_sub,
+        constantCoeff_C, hτ.constantCoeff_eq, sub_self]), add_zero, constantCoeff_C]
     · rw [RingHom.comp_apply, hτ.map_mono, map_mul, hσC, hW c, hw c]
       congr 1
       have hU : Units.map σ.toMonoidHom (monoUnit Sum.inl (c : Fin D.rank → ℤ)) =
@@ -340,10 +345,19 @@ theorem coeff_mem_map_taylorCoeffIdeal (hL : D.HasLifting p) (hp : (p : R) = 0)
       simp [a]
     · rw [RingHom.comp_apply, hτ.map_pBasis, map_add, hσC, hσX]
       simp [a]
-  -- the coefficients
-  have h := congrArg (fun g => coeff n (g f)) hcomp
-  simp only [RingHom.comp_apply] at h
-  rw [← h, hσ, coeff_subst ha]
+  exact ⟨a, ha0, fun f => by rw [← hσ, ← hcomp, RingHom.comp_apply]⟩
+
+/-- The core of Lemma 9.3.6 and of Proposition 9.3.3 for Taylor data. In the situation of `exists_subst_eq`, `ψ = σ ∘ τ` for a substitution `σ`, so every coefficient of `ψ(f)` with `f ∈ J` lies in `φ(Tc_τ(J)) T`. -/
+theorem coeff_mem_map_taylorCoeffIdeal (hL : D.HasLifting p) (hp : (p : R) = 0)
+    {τ : R →+* MvPowerSeries D.Vars R} (hτ : D.IsTaylorMap τ) {T : Type u} [CommRing T]
+    {M : Type} [Finite M] (φ : R →+* T) (ψ : R →+* MvPowerSeries M T)
+    (hψ : ∀ x, constantCoeff (ψ x) = φ x) (W : D.monoid → oneUnits M T)
+    (hW : ∀ a, ψ (D.mono a) = MvPowerSeries.C (φ (D.mono a)) *
+      (((W a : oneUnits M T) : (MvPowerSeries M T)ˣ) : MvPowerSeries M T))
+    (hW0 : W 0 = 1) (hWadd : ∀ a a', W (a + a') = W a * W a') {J : Ideal R} {f : R}
+    (hf : f ∈ J) (n : M →₀ ℕ) : coeff n (ψ f) ∈ (taylorCoeffIdeal τ J).map φ := by
+  obtain ⟨a, ha0, h⟩ := exists_subst_eq hL hp hτ φ ψ hψ W hW hW0 hWadd
+  rw [h, coeff_subst (hasSubst_of_constantCoeff_zero ha0)]
   refine finsum_induction _ (Submodule.zero_mem _) (fun _ _ => Submodule.add_mem _) fun d => ?_
   rw [coeff_map, smul_eq_mul]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem φ (Ideal.subset_span ⟨f, hf, d, rfl⟩))
