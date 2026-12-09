@@ -84353,3 +84353,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1432. Appendix A.1.19 and Volume 10, Theorem 6.2.4 of the handbook, the globalization step of Nagata''s criterion with localized modules: over a Noetherian ring A, if f is a nonzerodivisor on M, M_f is finite over A_f and M_m is finite over A_m for every maximal ideal m, then M is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsLogRefinementMap.of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof: a log refinement map R to R2 for the charts C and C2, followed by a ring isomorphism e from R2 to R3, is a log refinement map for C and the chart C2 transported along e. The axioms are propext, Classical.choice and Quot.sound.'
