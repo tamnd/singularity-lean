@@ -341,6 +341,7 @@ import Singularity.AllFields.FFiniteToAllFields
 import Singularity.AllFields.FU
 import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
+import Singularity.AllFields.FilteredUnion
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.GenusOne
 import Singularity.AllFields.GeometricallyConnected
