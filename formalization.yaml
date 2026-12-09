@@ -67849,6 +67849,118 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) of the handbook for one star subdivision: the hypothesis Fan.StarSubdivisionIsNormalizedBlowup of Theorem 24.3.1 holds over every field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isBlowup_toricMorphism_monomialIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): Proposition 6.4.6(2) in blowup form on one chart: if every power of a monomial ideal I of k[S_sigma] is integrally closed, the toric morphism of the normal fan of I to U_sigma is the blowup of U_sigma along I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.normalFan_const_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the normal fan of the unit ideal (chi^0) of k[S_sigma] is the set of faces of sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isBlowup_toricMorphism_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): on a chart U_sigma with v not in sigma, the toric morphism of the cones of the star subdivision at v inside sigma is the blowup of U_sigma along the unit ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_sum_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): if a cone tau = <g> of a fan does not lie in a cone sigma of the fan, the sum of the vectors of g is not in sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.mem_monoid_cone_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for sigma = <b_i, i in t> with b a basis of N, m lies in S_sigma if and only if <m, b_i> >= 0 for i in t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.dualGen
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the dual vectors e_i, i in U, as elements of S_sigma for sigma = <b_i, i in t>, indexed by Fin |U|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.coe_dualGen_equivFin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the generator dualGen at the index of l in U is the dual vector of b_l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.dualVec_dotProduct_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): <e_i, sum of b_l over l in U> = 1 for i in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.dualGen_dotProduct_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): each generator dualGen has value 1 on the sum v of the b_l, l in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_dualVec_dotProduct_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): <e_i, sum of c_l b_l over l in t> = c_i for i in t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_sum_basis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the real image of a sum of basis vectors is the sum of their real images. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_sum_mem_cone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the vector v = sum of the b_i, i in U, lies in sigma = <b_i, i in t> for U inside t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.toReal_sum_notMem_cone_erase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the vector v = sum of the b_l, l in U, is not in the facet <b_l, l in t, l not i> for i in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.linearIndepOn_insert_erase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the vectors v and b_l, l in t, l not i, are linearly independent for i in U inside t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.exists_of_mem_cone_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the coordinates in the basis b of a point of <b_i, i in t> are nonnegative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.exists_subset_erase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): a face of <b_i, i in t> that does not contain v lies in a facet <b_l, l in t, l not i> with i in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.dotProduct_sum_basis_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the weight <m, v> is nonnegative on S_sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.single_eq_mul_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for l in U and <m, b_l> >= 1, chi^m = chi^(m - e_l) chi^(e_l) in k[S_sigma]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.single_mem_monomialIdeal_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): chi^m lies in the ideal (chi^(e_i) : i in U) when <m, b_l> >= 1 for some l in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.orbitIdeal_cone_image_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for sigma = <b_i, i in t> and U inside t, the ideal I of the orbit closure of <b_i, i in U> on U_sigma is (chi^(e_i) : i in U). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.single_mem_monomialIdeal_dualGen_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): chi^m lies in the n-th power of (chi^(e_i) : i in U) once <m, v> >= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.integralClosurePow_monomialIdeal_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): every power of the ideal (chi^(e_i) : i in U) is integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.normalCone_dualGen
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the normal cone of chi^(e_j), j in U, is <v, b_l : l in t, l not j>. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.setOf_starSubdivision_le_eq_normalFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for sigma = <b_i, i in t> in a fan and U inside t, the cones of the star subdivision at v inside sigma form the normal fan of the e_i, i in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isBlowup_toricMorphism_orbitIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): on a regular chart U_sigma with tau inside sigma, the toric morphism of the cones of the star subdivision at v inside sigma is the blowup of U_sigma along the ideal of the orbit closure of tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.isBlowup_morphismRestrict_of_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): if the toric morphism over the chart U_sigma is the blowup along the restriction of I, the toric morphism of the fans restricted over U_sigma is the blowup along the restriction of I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.isBlowup_of_forall_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): the toric morphism of a subdivision is the blowup along I if it is so over every chart U_sigma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Fan.isBlowup_orbitIdealSheaf_starSubdivision
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y): for a field k, a fan Sigma and a cone tau of Sigma with primitive generators v_1, ..., v_t such that every cone of Sigma containing tau is regular, the toric morphism of the star subdivision at v = v_1 + ... + v_t is the blowup of X_Sigma along the ideal sheaf I_tau of the orbit closure V(tau). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.toric_resolution_isLocallyProjective_isSncDivisor
       kind: theorem
       status: proved
