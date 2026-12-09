@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.120 - 2026-12-10
+
+This release proves Theorem 4.3.2 in full, including the case of equality of the local form, and adds steps towards Proposition 7.6.5(3), Proposition 6.1.9, Theorem 6.2.4 and Proposition 1.3.3(4).
+
+### Added
+
+- Theorem 4.3.2, the case of equality of the local form; the named input AbhyankarLocalEquality is now proved (#2786).
+- Proposition 7.6.5: points of the skeleton centred near a stratum (#2787).
+- The ideal sheaf on Proj of homogeneous elements of one degree, for Proposition 6.1.9 (#2788).
+- Complete local domains of residue characteristic 0 are Japanese, for Appendix A.1.19 and Theorem 6.2.4 (#2789).
+- Giraud's lemma along a sequence of blowups, for Proposition 1.3.3(4) (#2790).
+
 ## 0.11.119 - 2026-12-10
 
 This release proves Theorem 4.5.3(a), the descent step of Appendix A.1.19 for finiteness of normalization, and Proposition 6.1.9 over an integral locally Noetherian base from local denominators, and starts Goward's theorem, Proposition 6.3.7(4).
