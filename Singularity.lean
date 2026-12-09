@@ -253,6 +253,7 @@ import Singularity.Algebra.GradedMonoidAlgebraNormal
 import Singularity.Algebra.MonoidAlgebraDimension
 import Singularity.Algebra.MonoidAlgebraFlat
 import Singularity.Algebra.MonoidAlgebraCompletion
+import Singularity.Algebra.MonoidAlgebraCompletionRegular
 import Singularity.Algebra.PBasisSeparable
 import Singularity.Algebra.SeparatingBasis
 import Singularity.Algebra.RegularSequence
