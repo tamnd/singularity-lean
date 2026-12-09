@@ -12507,11 +12507,51 @@ status:
     - name: Singularity.sncLinkTheorem
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: the structure of the link of an snc pair over a field, the cells, the skeleton and the continuous retraction onto it.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: the structure of the link of an snc pair over a field, the cells, the skeleton, its homeomorphism with the dual complex, and the continuous retraction onto it.'
     - name: Singularity.SncLinkTheorem
       kind: statement
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. Proved as Singularity.sncLinkTheorem in Singularity/Link/SncLinkProof.lean. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.5.3: for an snc pair over a field the cells are closed embeddings of the simplices, the open cells partition the skeleton, which is closed and homeomorphic to the dual complex of the boundary, and the retraction onto the skeleton exists, is continuous, is the identity on the skeleton, increases the seminorms with equality on the components of the boundary, and has the point fibre over a cell point with rationally independent weights at a closed stratum. Proved as Singularity.sncLinkTheorem in Singularity/Link/SncLinkProof.lean. This is a definition of a proposition.'
+    - name: Singularity.dualCell
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1): the simplex of a stratum with generic point eta as a set of functions on the subsets of X, the nonnegative functions that vanish off the components through eta with sum of m_Z alpha_Z equal to 1.'
+    - name: Singularity.DualComplex
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1): the dual complex of the boundary of an snc pair, the disjoint union of the simplices of the strata glued along their faces, with the quotient topology.'
+    - name: Singularity.DualComplex.Cells
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1): the disjoint union of the simplices of the strata.'
+    - name: Singularity.DualComplex.Rel
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1): the gluing relation of the dual complex, a point of the simplex of a stratum S is related to the same function in the simplex of a stratum that contains S.'
+    - name: Singularity.DualComplex.mk
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1): the point of the dual complex given by a point of the simplex of a stratum.'
+    - name: Singularity.mem_dualCell_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (node SG0V10070V), part (1): a point of dualCell is a function that vanishes off the components through eta and restricts to a point of stratumSimplex.'
+    - name: Singularity.dualCell_eq_image
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (node SG0V10070V), part (1): dualCell is the image of stratumSimplex under extension by zero.'
+    - name: Singularity.isCompact_dualCell
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (node SG0V10070V), part (1): the simplex of a stratum is compact.'
+    - name: Singularity.LinkPoint.eq_of_centre_eq_of_componentWeight_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (node SG0V10070V), part (1): a point of the skeleton is determined by its centre and its coordinates along the components of the boundary.'
+    - name: Singularity.LinkPoint.exists_homeomorph_dualComplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (node SG0V10070V), part (1), last claim: for an snc pair over a field, with X a Noetherian space, there is a homeomorphism from the dual complex onto the skeleton that sends the point alpha of the simplex of a stratum S to the monomial point Phi_S(alpha).'
     - name: Singularity.SncLinkDeformationRetract
       kind: statement
       status: known

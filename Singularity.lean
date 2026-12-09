@@ -157,6 +157,8 @@ import Singularity.Link.RetractionFibre
 import Singularity.Link.RetractionContinuous
 import Singularity.Link.SncLinkProof
 import Singularity.Link.SncLink
+import Singularity.Link.DualComplex
+import Singularity.Link.DualComplexSkeleton
 import Singularity.Link.ToricCone
 import Singularity.Link.ToricLink
 import Singularity.Link.ToricVariety
