@@ -1330,6 +1330,7 @@ import Singularity.Valuation.T8KernelSix
 import Singularity.Valuation.T8KernelSixCore
 import Singularity.Valuation.T8NagataGlue
 import Singularity.Valuation.T8NagataMain
+import Singularity.Valuation.NagataScheme
 import Singularity.Valuation.T8BridgeNagataFree
 import Singularity.Valuation.T8ItemNineRepair
 import Singularity.Valuation.T8CleanedFaces
