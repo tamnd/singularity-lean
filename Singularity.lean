@@ -878,6 +878,7 @@ import Singularity.Valuation.T1ConjugateSwap
 import Singularity.Valuation.OpenCasePatchFund4
 import Singularity.Scheme.PatchingPermanence
 import Singularity.Scheme.ProjectiveBaseChange
+import Singularity.Scheme.DiagonalRees
 import Singularity.Valuation.T1DominanceInputs
 import Singularity.Valuation.T1DominanceOffValue
 import Singularity.Valuation.T1Assembly
