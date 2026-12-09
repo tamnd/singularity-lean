@@ -84337,3 +84337,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(4) of the handbook: in the link of (A^2, (xy)), the tube of the origin is not closed, since w_a lies in it for 0 < a < 1 and w_a tends to w_1, which is centred at the generic point of D_1.'
+    - name: Singularity.Algebra.exists_forall_pow_smul_mem_of_isSMulRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Appendix A.1.19 and Volume 10, Theorem 6.2.4 of the handbook, auxiliary: over a Noetherian ring, for a nonzerodivisor f on M, a prime p and a finitely generated submodule B with M = B near p, one s outside p has s^k c in B whenever f^k c is in B.'
+    - name: Singularity.Algebra.module_finite_of_isSMulRegular_of_forall_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Appendix A.1.19 and Volume 10, Theorem 6.2.4 of the handbook, the globalization step of Nagata''s criterion: over a Noetherian ring A, a module M with a nonzerodivisor f is finite if M is finite after inverting f and finite at every maximal ideal, both in terms of finitely generated submodules. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_fg_forall_smul_mem_of_isLocalizedModule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Appendix A.1.19, auxiliary: if the localization of M at a submonoid S is finite, a finitely generated submodule of M contains s c for every c and some s in S.'
+    - name: Singularity.Algebra.module_finite_of_isSMulRegular_of_finite_localizedModule
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1432. Appendix A.1.19 and Volume 10, Theorem 6.2.4 of the handbook, the globalization step of Nagata''s criterion with localized modules: over a Noetherian ring A, if f is a nonzerodivisor on M, M_f is finite over A_f and M_m is finite over A_m for every maximal ideal m, then M is finite. The axioms are propext, Classical.choice and Quot.sound.'

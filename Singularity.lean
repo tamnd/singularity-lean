@@ -422,6 +422,7 @@ import Singularity.Algebra.GenericFormalFibre
 import Singularity.Algebra.DedekindGRing
 import Singularity.Algebra.NagataStepTwo
 import Singularity.Algebra.NagataProposition
+import Singularity.Algebra.NagataCriterion
 import Singularity.Algebra.NagataRing
 import Singularity.Algebra.NagataRingFibre
 import Singularity.Algebra.NagataRingAdjoin
