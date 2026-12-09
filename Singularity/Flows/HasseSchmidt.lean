@@ -119,17 +119,15 @@ variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (θ : HasseS
 /-- Lemma 18.2.3: a Hasse-Schmidt map fixes every element of a perfect subfield `F`, `θ c = c`. This is Theorem 3.3.5(d), `Singularity.map_eq_C_of_perfectRing`, which treats any number of variables, for one variable. -/
 theorem map_perfect (F : Subfield K) [PerfectRing F p] {c : K} (hc : c ∈ F) :
     θ.toRingHom c = C c :=
-  map_eq_C_of_perfectRing (σ := Unit) θ.toRingHom θ.constantCoeff_apply' F hc
+  map_eq_C_of_perfectRing (σ := Unit) (RingHom.id K) θ.toRingHom θ.constantCoeff_apply' F.subtype
+    ⟨c, hc⟩
 
 /-- Lemma 18.2.3 over a perfect field `k`: a Hasse-Schmidt map of a field `K` over `k` fixes the image of `k`. -/
 theorem map_algebraMap {k : Type*} [Field k] [CharP k p] [Algebra k K] [PerfectRing k p]
     (c : k) :
-    θ.toRingHom (algebraMap k K c) = C (algebraMap k K c) := by
-  have : PerfectRing (algebraMap k K).fieldRange p :=
-    PerfectRing.ofSurjective _ p fun ⟨_, a, rfl⟩ => by
-      obtain ⟨b, rfl⟩ := surjective_frobenius k p a
-      exact ⟨⟨algebraMap k K b, b, rfl⟩, Subtype.ext (by simp [frobenius_def])⟩
-  exact θ.map_perfect p _ (RingHom.mem_fieldRange.mpr ⟨c, rfl⟩)
+    θ.toRingHom (algebraMap k K c) = C (algebraMap k K c) :=
+  map_eq_C_of_perfectRing (σ := Unit) (RingHom.id K) θ.toRingHom θ.constantCoeff_apply'
+    (algebraMap k K) c
 
 /-- A Hasse-Schmidt map of a field `K` over a perfect field `k` is `k`-linear, `θ (c g) = c θ(g)`. -/
 theorem map_smul_of_perfectRing {k : Type*} [Field k] [CharP k p] [Algebra k K] [PerfectRing k p]

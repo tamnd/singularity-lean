@@ -37,7 +37,8 @@ This file states Statement C of the proof (Volume 10, Chapter 21, Section 21.1),
 
 ## Main results
 
-* `Charts.fixesGround_iff_isNearIdentityOn`: over a perfect field a ring automorphism of `Ω` is near the identity on `k` exactly when it fixes `k` (Lemma 20.3.7).
+* `Charts.map_algebraMap_eq_of_nearIdentity`: over a perfect field a ring map from a `k`-algebra, for instance a subfield `F ⊇ k` of `Ω`, to `Ω` that is near the identity on `k` fixes `k` (Lemma 20.3.7(a)).
+* `Charts.fixesGround_iff_isNearIdentityOn`: over a perfect field a ring automorphism of `Ω` is near the identity on `k` exactly when it fixes `k` (Lemma 20.3.7(a) for `F = Ω`).
 * `StableChartFFiniteInDim.perfect`: Statement C over F-finite fields gives its perfect form (Proposition 21.1.3).
 
 ## The choices
@@ -368,37 +369,38 @@ def IsNearIdentityOn (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) : Prop :=
   ∃ ϑ : ℝ≥0, ϑ < 1 ∧
     ∀ c : k, absVal (g (algebraMap k (HahnSeries ℝ κ) c) - algebraMap k (HahnSeries ℝ κ) c) ≤ ϑ
 
-/-- Over a perfect field `k` of characteristic `p`, a ring automorphism of `Ω` is near the identity on `k` exactly when it fixes `k` (Lemma 20.3.7). For `c = d^(p^e)` one has `|g(c) - c| = |g(d) - d|^(p^e) ≤ ϑ^(p^e)`, which tends to `0`. -/
+/-- **Lemma 20.3.7(a).** Let `k` be perfect of characteristic `p`, `R` a `k`-algebra, for instance a subfield `F ⊇ k` of `Ω`, and `σ : R → Ω` a ring map near the identity on `k`: `|σ(c) - c| ≤ ϑ` for some `ϑ < 1` and all `c ∈ k`. Then `σ(c) = c` for all `c ∈ k`. For `c = d^(p^e)` one has `|σ(c) - c| = |σ(d) - d|^(p^e) ≤ ϑ^(p^e)`, which tends to `0`. The book asks `σ` to be an isometric embedding; the proof does not use this. -/
+theorem map_algebraMap_eq_of_nearIdentity (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
+    {R : Type*} [CommRing R] [Algebra k R] (σ : R →+* HahnSeries ℝ κ) {ϑ : ℝ≥0} (hϑ : ϑ < 1)
+    (hle : ∀ c : k, absVal (σ (algebraMap k R c) - algebraMap k (HahnSeries ℝ κ) c) ≤ ϑ)
+    (c : k) : σ (algebraMap k R c) = algebraMap k (HahnSeries ℝ κ) c := by
+  have : CharP (HahnSeries ℝ κ) p :=
+    charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ κ)).injective p
+  have key : ∀ e : ℕ,
+      absVal (σ (algebraMap k R c) - algebraMap k (HahnSeries ℝ κ) c) ≤ ϑ ^ e := by
+    intro e
+    obtain ⟨d, rfl⟩ := (iterateFrobeniusEquiv k p e).surjective c
+    rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def, map_pow, map_pow, map_pow,
+      ← sub_pow_char_pow (p := p), map_pow]
+    calc absVal (σ (algebraMap k R d) - algebraMap k (HahnSeries ℝ κ) d) ^ p ^ e
+        ≤ ϑ ^ p ^ e := pow_le_pow_left₀ zero_le (hle d) _
+      _ ≤ ϑ ^ e := pow_le_pow_of_le_one zero_le hϑ.le
+          (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le
+  by_contra hne
+  have hpos : 0 < absVal (σ (algebraMap k R c) - algebraMap k (HahnSeries ℝ κ) c) := by
+    rw [pos_iff_ne_zero, Ne, Valuation.zero_iff, sub_eq_zero]
+    exact hne
+  obtain ⟨e, he⟩ := NNReal.exists_pow_lt_of_lt_one hpos hϑ
+  exact absurd (key e) (not_le.mpr he)
+
+/-- Over a perfect field `k` of characteristic `p`, a ring automorphism of `Ω` is near the identity on `k` exactly when it fixes `k` (Lemma 20.3.7(a) for `F = Ω`, from `map_algebraMap_eq_of_nearIdentity`). -/
 theorem fixesGround_iff_isNearIdentityOn (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
     (g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) : FixesGround k g ↔ IsNearIdentityOn k g := by
   constructor
   · intro h
     exact ⟨0, zero_lt_one, fun c => by rw [h c, sub_self, map_zero]⟩
-  · rintro ⟨ϑ, hϑ, hle⟩ c
-    have : CharP (HahnSeries ℝ κ) p :=
-      charP_of_injective_algebraMap (algebraMap k (HahnSeries ℝ κ)).injective p
-    have key : ∀ e : ℕ, absVal (g (algebraMap k (HahnSeries ℝ κ) c) -
-        algebraMap k (HahnSeries ℝ κ) c) ≤ ϑ ^ e := by
-      intro e
-      obtain ⟨d, rfl⟩ : ∃ d : k, d ^ p ^ e = c := by
-        induction e with
-        | zero => exact ⟨c, by simp⟩
-        | succ e ih =>
-          obtain ⟨d, hd⟩ := ih
-          obtain ⟨d', hd'⟩ := surjective_frobenius k p d
-          exact ⟨d', by rw [pow_succ', pow_mul, ← hd, ← hd', frobenius_def]⟩
-      rw [map_pow, map_pow, ← sub_pow_char_pow (p := p), map_pow]
-      calc absVal (g (algebraMap k (HahnSeries ℝ κ) d) - algebraMap k (HahnSeries ℝ κ) d) ^ p ^ e
-          ≤ ϑ ^ p ^ e := pow_le_pow_left₀ zero_le (hle d) _
-        _ ≤ ϑ ^ e := pow_le_pow_of_le_one zero_le hϑ.le
-            (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le
-    by_contra hne
-    have hpos : 0 < absVal (g (algebraMap k (HahnSeries ℝ κ) c) -
-        algebraMap k (HahnSeries ℝ κ) c) := by
-      rw [pos_iff_ne_zero, Ne, Valuation.zero_iff, sub_eq_zero]
-      exact hne
-    obtain ⟨e, he⟩ := NNReal.exists_pow_lt_of_lt_one hpos hϑ
-    exact absurd (key e) (not_le.mpr he)
+  · rintro ⟨ϑ, hϑ, hle⟩
+    exact map_algebraMap_eq_of_nearIdentity p (g : HahnSeries ℝ κ →+* HahnSeries ℝ κ) hϑ hle
 
 variable (k κ) in
 /-- A datum of Statement C (Definition 21.1.2), before its hypotheses: the field `K₀`, the elements `T_1, …, T_j`, the tuple `a ∈ Ω^N`, the flows `g_1, …, g_q`, the regular local charts `σ_l` of `K = K₀(T)` with directions `dir l` and translations `α_l` with caps, the constant `γ`, the affine model `A` and the finite set `Ψ`. -/
