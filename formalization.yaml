@@ -9972,6 +9972,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2, Step 2: C_j'' = A[S_tau_j] on monomials, m lies in S_tau_j exactly when chi^(m + n a_j) is integral over I^n for some n. That C_j'' is the normalization of the chart (Proposition 6.2.9(1)) and Step 3 are not formalized.'
+    - name: Singularity.Toric.algebraMap_mul_invSelf_pow_mem_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: for g in I^n, the fraction g/f^n lies in the chart R[I/f].'
+    - name: Singularity.Toric.sub_mem_monoid_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the exponent a_i - a_j lies in S_tau_j.'
+    - name: Singularity.Toric.monoid_le_monoid_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: S_sigma is contained in S_tau_j.'
+    - name: Singularity.Toric.normalConeHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] to A[S_tau_j].'
+    - name: Singularity.Toric.monoidIncl_comp_normalConeHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] to A[S_tau_j] commutes with the embeddings in A[M].'
+    - name: Singularity.Toric.isUnit_monoidIncl_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: chi^(a_j) is a unit of A[M].'
+    - name: Singularity.Toric.awayLaurent
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] localized at chi^(a_j) to A[M].'
+    - name: Singularity.Toric.awayLaurent_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] localized at chi^(a_j) to A[M] extends the embedding of A[S_sigma].'
+    - name: Singularity.Toric.awayLaurent_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] localized at chi^(a_j) to A[M] is injective.'
+    - name: Singularity.Toric.awayLaurent_invSelf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the map A[S_sigma] localized at chi^(a_j) to A[M] sends 1/chi^(a_j) to chi^(-a_j).'
+    - name: Singularity.Toric.chartLaurent
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the embedding of the chart A[S_sigma][I/chi^(a_j)] in A[M].'
+    - name: Singularity.Toric.chartLaurent_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart A[S_sigma][I/chi^(a_j)] embeds in A[M].'
+    - name: Singularity.Toric.range_chartLaurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: if all powers of I are integrally closed, the chart A[S_sigma][I/chi^(a_j)] and A[S_tau_j] have the same image in A[M].'
+    - name: Singularity.Toric.monoidInclRangeEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: A[S_sigma] is isomorphic to its image in A[M].'
+    - name: Singularity.Toric.idealChartEquivMonoidAlgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: if all powers of I are integrally closed, the chart A[S_sigma][I/chi^(a_j)] of the blowup is A[S_tau_j]. The gluing into Bl_I U_sigma = X_Sigma_I (Step 3) is not formalized.'
+    - name: Singularity.Toric.monoidIncl_idealChartEquivMonoidAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart iso commutes with the embeddings in A[M].'
+    - name: Singularity.Toric.idealChartEquivMonoidAlgebra_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 2: the chart iso is compatible with the maps from A[S_sigma].'
     - name: Singularity.Toric.supportIdeal
       kind: definition
       status: proved
