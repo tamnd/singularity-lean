@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.96 - 2026-12-09
+
+This release states and proves all three claims of Theorem 24.3.1, the toric resolution, on named hypotheses for Propositions 6.4.4(6) and (7) and Corollary 6.5.4(2). It proves the conjugation theorem, so its named input is removed, and completes Examples 17.2.5, 17.2.6 and Worked example 20.4.6. It also adds steps of Theorem 7.5.3(1), Proposition 6.4.6 and Examples 16.1.2 and 16.6.5.
+
+### Added
+- Theorem 24.3.1: the toric resolution is projective (#2500), and its boundary is an snc divisor (#2502)
+- Theorem 6.5.3(3) for fans: every fan has a star sequence (#2500)
+- Proposition 6.4.6(2), Step 2: the charts of the normalized blowup of a monomial ideal on exponents, proved with Farkas' lemma (#2510)
+- Proposition 6.4.6(3), first claim: every power of an integrally closed monomial ideal of A[x, y] is integrally closed (#2501)
+- Theorem 7.5.3(1): the open cells cover the skeleton (#2505), and the skeleton is closed (#2507)
+- Example 16.1.2, fact 3: the henselization of Kuhlmann's base field lies in H, so the named input KuhlmannBaseHenselization is removed (#2506)
+- Example 16.6.5, step 3: psi is irreducible over l^h, rds = p^2 and mu = (2p, p^2) (#2508)
+- Example 17.2.5: the coordinate distance of y for the arc valuation is 0 (#2497)
+- Example 17.2.6(3): the derivations of k(x, y) at the corank one point are bounded, so Example 17.2.6 is complete (#2504)
+- Worked example 20.4.6, Step 1: the Gauss element and the invariants of K(u), so the worked example is complete (#2499)
+
+### Changed
+- Appendix A.4.8, the conjugation theorem, is now proved, and the named input ConjugationTheorem is removed (#2503)
+- Corollary 6.5.4(3) no longer assumes that the toric varieties are integral, Noetherian, of finite type and normal (#2498)
+
 ## 0.11.95 - 2026-12-09
 
 This release proves Krull's bound on immediate extensions, so its named input is removed. It adds the degree of a purely inseparable extension of exponent one, Neumann's finiteness lemma, the roots of an additive polynomial, Proposition 3.3.7 for a separable extension, more steps of Example 16.6.5 and of Theorem 7.5.3(1), and the toric resolution as an isomorphism over the regular locus.
