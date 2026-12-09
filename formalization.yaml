@@ -13356,8 +13356,7 @@ status:
     - name: Singularity.hasLocalUniformization_top
       kind: theorem
       status: proved
-    - name: Singularity.Fidelity.algebraMap_mem_of_hasLocalUniformization
-      archive: true
+    - name: Singularity.algebraMap_mem_of_hasLocalUniformization
       kind: theorem
       status: proved
     - name: Singularity.Fidelity.isFunctionField_of_hasLocalUniformization
@@ -18379,11 +18378,9 @@ status:
       kind: theorem
       status: proved
     - name: Singularity.purelyInseparableHypersurfaceResolution_of_resolutionInDim
-      archive: true
       kind: theorem
       status: proved
     - name: Singularity.purelyInseparableHypersurfaceResolution_four
-      archive: true
       kind: theorem
       status: proved
     - name: Singularity.Base.integralResolutionInDim_zero

@@ -2,7 +2,6 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Fidelity.LocalUniformization
 import Singularity.Valuation.OpenCaseRankOne
 import Singularity.Valuation.T6Coarsening
 import Singularity.Valuation.T6RankReductionSteps

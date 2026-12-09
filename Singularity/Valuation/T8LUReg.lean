@@ -186,7 +186,7 @@ theorem simultaneous_of_regularPreservingLU_of_le (hK : IsFunctionField k K)
   obtain ⟨V, hV, hle⟩ := hN₂ U hU
   refine ⟨V, hV, ?_, hle⟩
   rcases hV with rfl | hV
-  · exact Fidelity.algebraMap_mem_of_hasLocalUniformization h₀
+  · exact algebraMap_mem_of_hasLocalUniformization h₀
   · exact algebraMap_mem_of_regularPreservingLU hK (hreg V hV)
 
 /-- **Theorem 3.10 of the note.** Assume Theorem 3.8 (`LUIsoRankOneAbhyankar`), and let `k` be algebraically closed. Let `v₀` have local uniformization, let `N₁` be a finite set of Abhyankar valuations of rank 1 (of any rational rank and any residue transcendence degree), and let each member of `N₂` be a coarsening of a member of `{v₀} ∪ N₁`. Then `Sim({v₀} ∪ N₁ ∪ N₂)` holds. The members of `N₁` have `LU^iso` by Theorem 3.8, so they have `LU^reg` by Lemma 1.3. -/
@@ -228,7 +228,7 @@ theorem hasSimultaneousLocalUniformization_of_luIsoRankOneAbhyankar
     HasSimultaneousLocalUniformization k (insert v₀ N₁ ∪ N₂) := by
   have hk₁ : ∀ V ∈ insert v₀ N₁, ∀ c : k, algebraMap k K c ∈ V := by
     rintro V (rfl | hV) c
-    · exact Fidelity.algebraMap_mem_of_hasLocalUniformization h₀ c
+    · exact algebraMap_mem_of_hasLocalUniformization h₀ c
     · exact algebraMap_mem_of_isRankOneAbhyankar (hA V hV) c
   refine hasSimultaneousLocalUniformization_of_simultaneous hK hC ((hN₁.insert v₀).union hN₂f)
     ?_ (simultaneous_of_luIsoRankOneAbhyankar h38 hK h₀ hN₁ hA hN₂)

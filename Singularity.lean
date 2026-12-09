@@ -421,7 +421,6 @@ import Singularity.Curves.Resolution
 import Singularity.Curves.Excellent
 import Singularity.Fidelity.Positive
 import Singularity.Fidelity.Negative
-import Singularity.Fidelity.Core
 import Singularity.Known.DimZero
 import Singularity.Hypotheses.Integral
 import Singularity.Bridge.FormalConjectures
@@ -1235,6 +1234,7 @@ import Singularity.Valuation.T8FundamentalRoute
 import Singularity.Valuation.T8Assembly
 import Singularity.Valuation.T0Statements
 import Singularity.Valuation.T0Induction
+import Singularity.Valuation.T0CoreProblem
 import Singularity.Valuation.T0Assembly
 import Singularity.Valuation.T6CompleteCase
 import Singularity.Valuation.T8Compactness

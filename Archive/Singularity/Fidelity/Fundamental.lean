@@ -7,12 +7,10 @@ import Singularity.Monomialization.Valuation.ZariskiModel
 /-!
 # Fidelity of the statements of Section 3.24
 
-The definitions of `Singularity/Statements/Fundamental.lean` must not be empty, and the open statements must not be trivially true. This file checks this, in the style of spec 06.3, and it proves the implications of Section 3.24 that have short proofs. A model dominates itself by `Singularity.modelDominates_refl` of `Singularity/Monomialization/Valuation/ZariskiModel.lean`.
+The definitions of `Singularity/Statements/Fundamental.lean` must not be empty, and the open statements must not be trivially true. This file checks this, in the style of spec 06.3, and it proves the implications of Section 3.24 that have short proofs. A model dominates itself by `Singularity.modelDominates_refl` of `Singularity/Monomialization/Valuation/ZariskiModel.lean`, and the same file proves that `LU_n` implies `LU_n^-` (`Singularity.weakLocalUniformization_of_affine`) and that `LocalUniformizationInDim p n` implies `LU_n` (`Singularity.affineLocalUniformization_of_localUniformization`).
 
 * `fundamental_self`: the conclusion of `Fund_n` holds when the two models are the same, with `W = M₀`.
 * `hasRegularCenterOn_of_hasRegularCenter`: a regular center on an affine model gives a regular center on each model that has this affine model as a chart.
-* `weakLocalUniformization_of_affine`: `LU_n` implies `LU_n^-` (Definition 3.24.1).
-* `affineLocalUniformization_of_localUniformization`: `LocalUniformizationInDim p n` of `Singularity/Statements/LocalUniformization.lean` implies `LU_n`.
 * `pilu_of_affineLocalUniformization`: `LU_n` implies `PILU_n`. This is the second half of the proof of Theorem 3.24.5.
 * `pilu_of_localUniformization`: `LocalUniformizationInDim p n` implies `PILU_n`. With the theorem of Cossart-Piltant (`localUniformization_three`) this gives `PILU_3`.
 * `pilu_fundamental_of_resolution`: Theorem 3.24.4 implies one direction of Theorem 3.24.5.
@@ -46,20 +44,6 @@ theorem hasRegularCenterOn_of_hasRegularCenter {V : ValuationSubring K} {B : Sub
 end Model
 
 /-! ### Local uniformization -/
-
-/-- `LU_n` implies `LU_n^-`: apply `LU_n` to the empty set. -/
-theorem weakLocalUniformization_of_affine {p n : ℕ}
-    (h : AffineLocalUniformizationInDim.{u} p n) : WeakLocalUniformizationInDim.{u} p n := by
-  intro k K _ _ _ _ _ hK htr V hV
-  simpa using h k K hK htr V hV ∅ (by simp)
-
-/-- `LocalUniformizationInDim p n`, over all fields of characteristic `p`, implies `LU_n`, over algebraically closed fields of characteristic `p`. A valuation subring that contains the image of `k` has a unique structure of `k`-algebra. -/
-theorem affineLocalUniformization_of_localUniformization {p n : ℕ}
-    (h : LocalUniformizationInDim.{u} p n) : AffineLocalUniformizationInDim.{u} p n := by
-  intro k K _ _ _ _ _ hK htr V hV s hs
-  let _ : Algebra k V := ((algebraMap k K).codRestrict V.toSubring hV).toAlgebra
-  have _ : IsScalarTower k V K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  exact h k K hK htr V s hs
 
 /-- A `p`-th root of an element of a valuation subring is in the valuation subring. -/
 theorem mem_of_pow_mem {M : Type*} [Field M] {V : ValuationSubring M} {b : M} {p : ℕ}
