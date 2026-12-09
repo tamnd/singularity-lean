@@ -32,9 +32,9 @@ The Target T8 files take the universe of `k` and `K` to be the universe of the s
 
 The Target T8 files import modules of the archive, so this file is not part of the main line, and the files of `Singularity/Monomialization` cannot import it.
 
-## What is not proved
+## The morphisms of the schemes
 
-The morphisms of schemes for the relation `𝒜 ≤ ℬ` of `Singularity.Monomialization.ProperModel`, and the inverse limit of the schemes, are in `Singularity/Valuation/ProperModelLimit.lean`. We do not show that each morphism of the schemes over `Spec k` that is the identity on `K` comes from the relation `𝒜 ≤ ℬ`.
+The morphisms of schemes for the relation `𝒜 ≤ ℬ` of `Singularity.Monomialization.ProperModel`, and the inverse limit of the schemes, are in `Singularity/Valuation/ProperModelLimit.lean`, with the proof that each morphism of the schemes over `Spec k` that is the identity on `K` is the morphism of the relation `𝒜 ≤ ℬ`.
 
 ## References
 
