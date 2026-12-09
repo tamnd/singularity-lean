@@ -83953,3 +83953,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.6.7(1): Bl_0 A^2 is a model of (A^2, (xy)), the pair it gives is snc, and its skeleton is the segment {w_a : 0 <= a <= 1}.'
+    - name: Singularity.exists_algHom_of_le_comap_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof: an R-subalgebra of M^-1 R whose image under an R-algebra map to the fraction field of S lies in S maps to S over R, compatibly with that map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isLocalization_atPrime_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof, the ring part: let B be an R-subalgebra of M^-1 R that contains T = R[t_i] and is integral over it, with integrally closed localizations at the primes over the maximal ideal of R, and let S be an integrally closed local domain over the local ring R, birational over R, with t_i = r_i/m_i, m_i w_i = r_i in S and every element of S a quotient of elements integral over R[w_i] by a unit. Then B embeds in S over R and S is the localization of B at the pullback of the maximal ideal of S, a prime over the maximal ideal of R. The axioms are propext, Classical.choice and Quot.sound.'

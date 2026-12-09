@@ -6,6 +6,7 @@ import Singularity.Control.BoundarySection
 import Singularity.Control.BoundaryValuation
 import Singularity.Control.BoundaryTaylor
 import Singularity.Control.ChartEquiv
+import Singularity.Control.ChartStalkAlgebra
 import Singularity.Control.CommonRefinement
 import Singularity.Control.Gauss
 import Singularity.Control.GaussChoice
