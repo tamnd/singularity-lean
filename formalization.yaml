@@ -25779,6 +25779,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2(c): if k has characteristic 2 and omega^2 + omega + 1 = 0 in k, then for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), the reduced boundary E + F_0 + F_1 + F_2 of W is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.notMem_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for A = k[x, y, z]/(z^2 + x^3 + y^3), A is not regular at a prime containing x, y and z, since z^2 + x^3 + y^3 lies in q^2 for the prime q of k[x, y, z] below it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.mem_support_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a point P of Spec R lies in the support of the ideal sheaf of J exactly when J is contained in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.mul_idealJ_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): a prime contains m J exactly when it contains m, since V(m J) = V(m). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.three_ne_zero_of_two_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): in a field with 2 = 0, 3 is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.support_mul_idealJ_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2, first claim: V(m J) lies in the singular locus of X = Spec A, for A = k[x, y, z]/(z^2 + x^3 + y^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.coe_support_comap_maxIdeal_eq_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of X = Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), the support of m O_W is the preimage of V(m J). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isSncPair_comap_maxIdeal_of_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of X = Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, if W is regular then (W, m O_W) is an snc pair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isSncPair_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2(c): if k has characteristic 2 and omega^2 + omega + 1 = 0 in k, then for the blowup W of X = Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), (W, m O_W) is an snc pair: W is regular, m O_W is invertible and its reduced support is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isSncPair_vanishingIdeal_comap_maxIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): if k has characteristic 2 and omega^2 + omega + 1 = 0 in k, then for the blowup W of X = Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), the reduced boundary E + F_0 + F_1 + F_2 of W is an snc pair, by IsSncDivisor.isSncPair. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isStrongResolution_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2: if k has characteristic 2 and omega^2 + omega + 1 = 0 in k, then m J is a strong resolution of X = Spec A, for A = k[x, y, z]/(z^2 + x^3 + y^3), in the sense of Section 1.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.resolution_mul_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): Proposition 2.5.2, all claims: if k has characteristic 2 and omega^2 + omega + 1 = 0 in k, then for the blowup W of X = Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), m J is a strong resolution of X, V(m J) = V(m) is the singular locus of X, the preimage of V(m J) is E u F_0 u F_1 u F_2, (W, m O_W) is an snc pair, the dual graph of the boundary is the star with center E, and m O_W is the invertible ideal of 2 E + F_0 + F_1 + F_2. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
