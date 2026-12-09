@@ -49,10 +49,6 @@ theorem weightFiltration_zero : weightFiltration J w 0 = ⊤ :=
     rw [Nat.zero_sub, pow_zero, Ideal.one_eq_top]
     exact Submodule.mem_top
 
-theorem weightFiltration_antitone {M N : ℕ} (h : M ≤ N) :
-    weightFiltration J w N ≤ weightFiltration J w M := fun _ hF μ =>
-  Ideal.pow_le_pow_right (by omega) (hF μ)
-
 theorem mul_mem_weightFiltration {M N : ℕ} {F G : MvPowerSeries σ R}
     (hF : F ∈ weightFiltration J w M) (hG : G ∈ weightFiltration J w N) :
     F * G ∈ weightFiltration J w (M + N) := by

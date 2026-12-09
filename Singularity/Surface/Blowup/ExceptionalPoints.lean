@@ -126,9 +126,6 @@ variable (I) in
 def strictLocus (ha : a ∈ I) : Set (blowupScheme I) :=
   (blowupSchemeChartOpen ha : Set (blowupScheme I))ᶜ
 
-theorem isClosed_strictLocus (ha : a ∈ I) : IsClosed (strictLocus I ha) :=
-  (blowupSchemeChartOpen ha).isOpen.isClosed_compl
-
 /-- A point `P` of the chart `Spec A[I/x]` is in `V₊(a t)` if and only if `a/x ∈ P`. -/
 theorem blowupSchemeChartι_mem_strictLocus_iff (ha : a ∈ I) (hx : x ∈ I)
     (P : PrimeSpectrum (idealChart I x)) :
@@ -245,11 +242,6 @@ variable {b c d c' d' q q' : A}
 noncomputable def idealChartDivSq (hb : b ∈ I ^ 2) (x : A) : idealChart I x :=
   ⟨algebraMap A (Localization.Away x) b * IsLocalization.Away.invSelf x ^ 2,
     algebraMap_mul_invSelf_pow_mem_idealChart 2 b hb⟩
-
-theorem coe_idealChartDivSq (hb : b ∈ I ^ 2) (x : A) :
-    (idealChartDivSq hb x : Localization.Away x) =
-      algebraMap A (Localization.Away x) b * IsLocalization.Away.invSelf x ^ 2 :=
-  rfl
 
 /-- Let `a = c x + d y + q` with `y ∈ I` and `q ∈ I²`. Then `a/x = c + d (y/x) + x (q/x²)` in the chart `A[I/x]`. -/
 theorem idealChartDiv_eq_add (ha : a ∈ I) (hy : y ∈ I) (hq : q ∈ I ^ 2)

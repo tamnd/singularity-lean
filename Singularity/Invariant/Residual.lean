@@ -132,22 +132,10 @@ theorem cleanPart_eq_self {q : ℕ} {F : MvPolynomial σ k} (hF : IsClean q F) :
     exact hF d (MvPolynomial.mem_support_iff.mpr (Ne.symm hd)) h
   · rfl
 
-theorem isClean_iff_cleanPart_eq {q : ℕ} {F : MvPolynomial σ k} :
-    IsClean q F ↔ cleanPart q F = F :=
-  ⟨cleanPart_eq_self, fun h => h ▸ isClean_cleanPart q F⟩
-
 @[simp]
 theorem isClean_zero (q : ℕ) : IsClean q (0 : MvPolynomial σ k) := by
   intro d hd
   simp at hd
-
-/-- Removing monomials does not lower the order. -/
-theorem ord_le_ord_cleanPart (q : ℕ) (F : MvPolynomial σ k) : ord F ≤ ord (cleanPart q F) := by
-  refine ENat.forall_natCast_le_iff_le.mp fun n hn => le_ord_iff.mpr fun d hd => ?_
-  rw [coeff_cleanPart]
-  split_ifs
-  · rfl
-  · exact le_ord_iff.mp hn d hd
 
 section ExpChar
 
@@ -182,27 +170,6 @@ theorem ord_add_pow_le_ord_cleanPart (e : ℕ) (F h : MvPolynomial σ k) :
     exact hd rfl
   rw [coeff_cleanPart, ite_eq_right hnd] at hd
   rwa [coeff_add_apply, coeff_pow_eq_zero_of_not_dvd p e h hnd, add_zero]
-
-/-- If `F` is clean, adding a `q`-th power does not raise the order. -/
-theorem ord_add_pow_le_ord_of_isClean (e : ℕ) {F : MvPolynomial σ k} (hF : IsClean (p ^ e) F)
-    (h : MvPolynomial σ k) : ord (F + h ^ p ^ e) ≤ ord F := by
-  simpa [cleanPart_eq_self hF] using ord_add_pow_le_ord_cleanPart p e F h
-
-/-- If `F` and `F + h^q` are both clean, then `h^q = 0`: the clean representative of `F` modulo
-`q`-th powers is unique. -/
-theorem pow_eq_zero_of_isClean (e : ℕ) {F h : MvPolynomial σ k} (hF : IsClean (p ^ e) F)
-    (hF' : IsClean (p ^ e) (F + h ^ p ^ e)) : h ^ p ^ e = 0 := by
-  ext d
-  show (h ^ p ^ e).coeff d = 0
-  by_cases hd : ∀ i, p ^ e ∣ d i
-  · have h1 : F.coeff d = 0 := by
-      by_contra h1
-      exact hF d (MvPolynomial.mem_support_iff.mpr h1) hd
-    have h2 : (F + h ^ p ^ e).coeff d = 0 := by
-      by_contra h2
-      exact hF' d (MvPolynomial.mem_support_iff.mpr h2) hd
-    rwa [coeff_add_apply, h1, zero_add] at h2
-  · exact coeff_pow_eq_zero_of_not_dvd p e h hd
 
 end ExpChar
 
@@ -258,11 +225,6 @@ theorem residualOrder_add_pow (e : ℕ) (F h : MvPolynomial σ k) :
       ring
     rw [this]
     exact ord_add_pow_le_residualOrder _ _ _
-
-/-- If `F + h^q` is clean for some `h`, the residual order of `F` is the order of `F + h^q`. -/
-theorem residualOrder_eq_ord_of_add_pow (e : ℕ) {F h : MvPolynomial σ k}
-    (hF : IsClean (p ^ e) (F + h ^ p ^ e)) : residualOrder (p ^ e) F = ord (F + h ^ p ^ e) := by
-  rw [← residualOrder_add_pow p e F h, residualOrder_eq_ord_of_isClean p e hF]
 
 /-- Over a perfect ring each polynomial can be cleaned: some `F + h^q` is the clean part of
 `F`. -/
@@ -378,11 +340,6 @@ theorem residualOrderAlong_add_pow (p : ℕ) [ExpChar k p] (Δ : Finset σ) (e :
     (F h : MvPolynomial σ k) :
     residualOrderAlong Δ (p ^ e) (F + h ^ p ^ e) = residualOrderAlong Δ (p ^ e) F := by
   rw [residualOrderAlong, residualOrderAlong, cleanPart_add_pow]
-
-/-- Along the empty divisor the residual order is the order of the clean part. -/
-theorem residualOrderAlong_empty (q : ℕ) (F : MvPolynomial σ k) :
-    residualOrderAlong ∅ q F = ord (cleanPart q F) := by
-  rw [residualOrderAlong, residualFactor, divisorExponent, Finset.sum_empty, divMonomial_zero]
 
 end Divisor
 

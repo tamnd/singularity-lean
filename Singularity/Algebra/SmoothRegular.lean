@@ -73,22 +73,10 @@ theorem isRegularRing_of_submersivePresentation {ι σ : Type*} [Finite ι] [Fin
     exact regularLocus_quotient_of_jacobian F e hb
   exact IsRegularRing.of_ringEquiv φ
 
-/-- Let `k` be a field and let `P` be a submersive presentation of the `k`-algebra `S` with finitely many variables. Then each prime of `S` is in the regular locus of `S`. -/
-theorem regularLocus_eq_univ_of_submersivePresentation {ι σ : Type*} [Finite ι] [Finite σ]
-    (P : Algebra.SubmersivePresentation k S ι σ) : regularLocus S = Set.univ :=
-  have := isRegularRing_of_submersivePresentation P
-  regularLocus_eq_univ_of_isRegularRing S
-
 /-- A standard smooth algebra over a field is a regular ring. -/
 theorem isRegularRing_of_isStandardSmooth [Algebra.IsStandardSmooth k S] : IsRegularRing S := by
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := Algebra.IsStandardSmooth.out (R := k) (S := S)
   exact isRegularRing_of_submersivePresentation P
-
-/-- Let `S` be a standard smooth algebra over a field. Then each prime of `S` is in the regular locus of `S`. -/
-theorem regularLocus_eq_univ_of_isStandardSmooth [Algebra.IsStandardSmooth k S] :
-    regularLocus S = Set.univ :=
-  have := isRegularRing_of_isStandardSmooth (k := k) (S := S)
-  regularLocus_eq_univ_of_isRegularRing S
 
 /-- A smooth algebra over a field is a regular ring. This is the affine case of map node SG0000000F. For a prime `p` of `S`, there is `f ∉ p` such that `S_f` is standard smooth. Then `S_f` is a regular ring, and `S_p` is a localization of `S_f` at a prime. -/
 theorem isRegularRing_of_smooth [Algebra.Smooth k S] : IsRegularRing S := by

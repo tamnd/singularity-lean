@@ -273,11 +273,6 @@ theorem interior_visPL (s : G.M S) (ψ : G.PLFun S) :
     interior (G.VisPL s ψ) = interior (G.Vis s ψ.pos) ∩ interior (G.Vis s ψ.neg) := by
   rw [VisPL, interior_inter]
 
-/-- A model that matches `t` and is valid sees what `t` sees, for PL functions. -/
-theorem visPL_of_mt (s t : G.M S) (ψ : G.PLFun S) :
-    G.Mt s t ∩ G.VisPL t ψ ⊆ G.VisPL s ψ :=
-  fun _ hz => ⟨G.vis_of_mt s t ψ.pos_mem ⟨hz.1, hz.2.1⟩, G.vis_of_mt s t ψ.neg_mem ⟨hz.1, hz.2.2⟩⟩
-
 namespace PLFun
 
 theorem IsUnivSeen.val_subset {ψ : G.PLFun S} (hψ : ψ.IsUnivSeen) (s : G.M S) :

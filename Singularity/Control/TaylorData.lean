@@ -413,11 +413,6 @@ def LogChart.toTaylorData (C : LogChart R P) {s : ℕ} (b : Fin s → R) : Taylo
 
 variable {C : LogChart R P} {s : ℕ} {b : Fin s → R}
 
-/-- The lifting property of a log chart is the lifting property of its Taylor data. -/
-theorem LogChart.hasLifting_toTaylorData_iff {p : ℕ} :
-    (C.toTaylorData b).HasLifting p ↔ C.HasLogLifting p b :=
-  Iff.rfl
-
 /-- A log Taylor map is a Taylor map for the Taylor data of the chart. -/
 theorem IsLogTaylorMap.isTaylorMap {τ : R →+* MvPowerSeries (Fin C.rank ⊕ Fin C.dim ⊕ Fin s) R}
     (hτ : IsLogTaylorMap C b τ) : (C.toTaylorData b).IsTaylorMap τ :=

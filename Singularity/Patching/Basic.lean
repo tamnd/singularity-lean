@@ -33,8 +33,6 @@ namespace Patching
 
 namespace PatchingSystem
 
-theorem _root_.Singularity.Patching.cubeVars_zero : cubeVars 0 = ∅ := rfl
-
 variable {G : PatchingSystem.{u, v}} {S T : Finset Var}
 
 example (s : G.M ∅) : G.M (cubeVars 0) := s

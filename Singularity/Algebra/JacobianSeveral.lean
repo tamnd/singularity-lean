@@ -227,11 +227,6 @@ noncomputable def jacobianMatrix {r : ℕ} (F : Fin r → MvPolynomial σ k) (e 
     Matrix (Fin r) (Fin r) (MvPolynomial σ k) :=
   derivationMatrix (fun j => pderiv (e j)) F
 
-/-- The derivation `D_i = ∑_l adj(J)_{l i} ∂/∂X_{e l}` of `k[X]`, where `J` is the Jacobian matrix of `F` for the variables `X_{e l}`. -/
-noncomputable def jacobianDerivation {r : ℕ} (F : Fin r → MvPolynomial σ k) (e : Fin r → σ)
-    (i : Fin r) : Derivation k (MvPolynomial σ k) (MvPolynomial σ k) :=
-  adjugateDerivation (fun j => pderiv (e j)) F i
-
 /-- The Jacobian criterion for several equations in affine space. Let `k` be a field, let `σ` be a finite set, let `F_0, ..., F_{r-1} ∈ k[X_i : i ∈ σ]`, and let `e 0, ..., e (r-1) ∈ σ`. Each prime of `k[X] / (F_0, ..., F_{r-1})` that does not contain the image of the minor `det (∂F_i/∂X_{e j})` is in the regular locus of `k[X] / (F_0, ..., F_{r-1})`. -/
 theorem regularLocus_quotient_of_jacobian [Finite σ] {r : ℕ} (F : Fin r → MvPolynomial σ k)
     (e : Fin r → σ) :
