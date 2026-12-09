@@ -22,6 +22,8 @@ The handbook proves Corollary 6.4.4 for each extension `L ⊆ K` with Lemma 6.4.
 * `Singularity.Algebra.flat_mvPowerSeries_of_finiteDimensional`: Corollary 6.4.4 when `[K : L]` is finite.
 * `Singularity.Algebra.map_finite_and_flat_of_finite`: for a finite map `φ` of a field to a ring, `map φ` is finite and flat.
 * `Singularity.Algebra.expand_finite_and_flat`: `expand q` of `K[[x_1, ..., x_n]]` is finite and flat.
+* `Singularity.Algebra.map_finite_of_finite`: for a finite ring map `φ`, `map φ` is finite.
+* `Singularity.Algebra.frobenius_mvPowerSeries_finite`: if the Frobenius of a ring `K` is finite, so is the Frobenius of `K[[x_1, ..., x_n]]`.
 * `Singularity.Algebra.frobenius_mvPowerSeries_finite_and_flat`: Proposition 6.4.5 when `[K : K^p]` is finite.
 -/
 
@@ -120,6 +122,31 @@ theorem map_finite_and_flat_of_finite [Field L] [CommRing K] (φ : L →+* K) (h
   rw [e]
   exact ⟨RingHom.finite_algebraMap.mpr h2, RingHom.flat_algebraMap_iff.mpr inferInstance⟩
 
+/-- If `φ : L → K` is a finite ring map, then `L[[x]] → K[[x]]` is finite. If `b_1, ..., b_m`
+generate `K` over `L`, the constants `b_1, ..., b_m` generate `K[[x]]` over `L[[x]]`: write each
+coefficient of a series in terms of the `b_i`. -/
+theorem map_finite_of_finite [CommRing L] [CommRing K] (φ : L →+* K) (hφ : φ.Finite) :
+    (MvPowerSeries.map (σ := σ) φ).Finite := by
+  classical
+  let := φ.toAlgebra
+  have : Module.Finite L K := hφ
+  obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := L) (M := K)
+  have hc : ∀ b : K, ∃ c : K → L, ∑ i ∈ s, c i • i = b := fun b =>
+    (Submodule.mem_span_finset.mp (hs ▸ Submodule.mem_top : b ∈ Submodule.span L (s : Set K))).imp
+      fun _ h => h.2
+  choose c hc using hc
+  let := (MvPowerSeries.map (σ := σ) φ).toAlgebra
+  refine ⟨⟨s.image MvPowerSeries.C, eq_top_iff.mpr fun F _ => ?_⟩⟩
+  let g : K → MvPowerSeries σ L := fun i β => c (coeff β F) i
+  have hg : ∀ i β, coeff β (g i) = c (coeff β F) i := fun _ _ => rfl
+  have hF : F = ∑ i ∈ s, g i • MvPowerSeries.C i := by
+    ext β
+    conv_lhs => rw [← hc (coeff β F)]
+    simp [Algebra.smul_def, RingHom.algebraMap_toAlgebra, coeff_mul_C, coeff_map, map_sum, hg]
+  rw [hF]
+  exact Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _
+    (Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hi)))
+
 variable [CommRing K]
 
 /-- The map `expand q` of `K[[x]]`, with its values in `K[[x_1^q, ..., x_n^q]]`. -/
@@ -184,7 +211,7 @@ end RingHom
 
 section Frobenius
 
-variable (σ : Type*) {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
+variable (σ : Type*) {K : Type*} [CommRing K] (p : ℕ) [Fact p.Prime] [CharP K p]
 
 attribute [local instance] charP_mvPowerSeries
 
@@ -199,6 +226,23 @@ theorem frobenius_mvPowerSeries_eq_comp :
 
 variable [Fintype σ] [DecidableEq σ]
 
+/-- If the Frobenius of a ring `K` is finite, so is the Frobenius of `K[[x_1, ..., x_n]]`: it is
+`map F ∘ expand p`, and both maps are finite. -/
+theorem frobenius_mvPowerSeries_finite (hK : (frobenius K p).Finite) :
+    (frobenius (MvPowerSeries σ K) p).Finite := by
+  rw [frobenius_mvPowerSeries_eq_comp]
+  exact (map_finite_of_finite _ hK).comp
+    (expand_finite_and_flat (σ := σ) (K := K) p (Fact.out : p.Prime).ne_zero).1
+
+end Frobenius
+
+section FrobeniusField
+
+variable (σ : Type*) {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
+  [Fintype σ] [DecidableEq σ]
+
+attribute [local instance] charP_mvPowerSeries
+
 /-- Volume 1, Proposition 6.4.5 of the handbook when `[K : K^p]` is finite: the Frobenius of `K[[x_1, ..., x_n]]` is finite and flat. -/
 theorem frobenius_mvPowerSeries_finite_and_flat (hK : (frobenius K p).Finite) :
     (frobenius (MvPowerSeries σ K) p).Finite ∧ (frobenius (MvPowerSeries σ K) p).Flat := by
@@ -207,6 +251,6 @@ theorem frobenius_mvPowerSeries_finite_and_flat (hK : (frobenius K p).Finite) :
   rw [frobenius_mvPowerSeries_eq_comp]
   exact ⟨h3.comp h1, RingHom.Flat.comp h2 h4⟩
 
-end Frobenius
+end FrobeniusField
 
 end Singularity.Algebra

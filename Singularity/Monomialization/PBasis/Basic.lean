@@ -38,13 +38,13 @@ Definition 3.3.1: an absolute derivation of `A` into `M` is an additive derivati
 ## Section 3.4: F-finite rings
 
 * `Singularity.IsFFinite A p`: the Frobenius of `A` is a finite ring map (Definition 3.4.1). For a field it is `Singularity.IsFFiniteField` (`isFFiniteField_iff_isFFinite`).
-* `Singularity.IsFFinite.quotient`: a quotient of an F-finite ring is F-finite (Proposition 3.4.2(a)).
+* `Singularity.IsFFinite.of_surjective`, `Singularity.IsFFinite.quotient`: a quotient of an F-finite ring is F-finite (Proposition 3.4.2(a)).
 * `Singularity.IsFFinite.of_finite`: an algebra that is finite as a module over an F-finite ring is F-finite (Proposition 3.4.2(d)).
 * `Singularity.IsFFinite.of_finiteType`: a finitely generated algebra over an F-finite ring is F-finite, and `Singularity.IsFFinite.polynomial`: so is `A[x]` (Proposition 3.4.2(c)). The Frobenius of any ring is integral, since `x` is a root of `T^p - x^p`, so it is finite once it is of finite type.
 
 ## What is not here
 
-All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Part (b) of Proposition 3.4.2 is `Singularity.IsFFinite.localization` in `Singularity/AllFields/RegularMap.lean`, and part (e) is not proved here.
+All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Part (b) of Proposition 3.4.2 is `Singularity.IsFFinite.localization` in `Singularity/AllFields/RegularMap.lean`, and part (e) is `Singularity.IsFFinite.adicCompletion` in `Singularity/Algebra/FFiniteCompletion.lean`.
 -/
 
 open Module Singularity.Algebra
@@ -185,15 +185,19 @@ theorem isFFiniteField_iff_isFFinite (k : Type*) [Field k] (p : ℕ) [ExpChar k 
 
 variable {A : Type*} [CommRing A] {p : ℕ} [ExpChar A p]
 
+/-- The image of an F-finite ring under a surjective ring map is F-finite. -/
+theorem IsFFinite.of_surjective {B : Type*} [CommRing B] [ExpChar B p] (h : IsFFinite A p)
+    (g : A →+* B) (hg : Function.Surjective g) : IsFFinite B p := by
+  have hcomm : (frobenius B p).comp g = g.comp (frobenius A p) :=
+    RingHom.ext fun x => (g.map_frobenius p x).symm
+  refine RingHom.Finite.of_comp_finite (f := g) ?_
+  rw [hcomm]
+  exact (RingHom.Finite.of_surjective _ hg).comp h
+
 /-- A quotient of an F-finite ring is F-finite (Proposition 3.4.2(a)). -/
 theorem IsFFinite.quotient (h : IsFFinite A p) (I : Ideal A) [ExpChar (A ⧸ I) p] :
-    IsFFinite (A ⧸ I) p := by
-  have hcomm : (frobenius (A ⧸ I) p).comp (Ideal.Quotient.mk I) =
-      (Ideal.Quotient.mk I).comp (frobenius A p) :=
-    RingHom.ext fun x => ((Ideal.Quotient.mk I).map_frobenius p x).symm
-  refine RingHom.Finite.of_comp_finite (f := Ideal.Quotient.mk I) ?_
-  rw [hcomm]
-  exact (RingHom.Finite.of_surjective _ Ideal.Quotient.mk_surjective).comp h
+    IsFFinite (A ⧸ I) p :=
+  h.of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- An algebra that is finite as a module over an F-finite ring is F-finite (Proposition 3.4.2(d)). -/
 theorem IsFFinite.of_finite {B : Type*} [CommRing B] [Algebra A B] [Module.Finite A B]
