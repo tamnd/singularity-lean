@@ -158,12 +158,15 @@ theorem adjoin_range_X_fractionRing (σ k : Type*) [Field k] :
   set E := IntermediateField.adjoin k (Set.range (algebraMap (MvPolynomial σ k)
     (FractionRing (MvPolynomial σ k)) ∘ MvPolynomial.X))
   have hmem (a : MvPolynomial σ k) : algebraMap _ (FractionRing (MvPolynomial σ k)) a ∈ E := by
-    refine MvPolynomial.induction_on a (fun c => ?_) (fun a b ha hb => ?_) (fun a i ha => ?_)
-    · rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
+    induction a using MvPolynomial.induction_on with
+    | C c =>
+      rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
       exact IntermediateField.algebraMap_mem _ c
-    · rw [map_add]
+    | add a b ha hb =>
+      rw [map_add]
       exact add_mem ha hb
-    · rw [map_mul]
+    | mul_X a i ha =>
+      rw [map_mul]
       exact mul_mem ha (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩)
   refine eq_top_iff.2 fun x _ => ?_
   obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := MvPolynomial σ k) x
@@ -209,9 +212,19 @@ theorem isFU_of_essFiniteType {F : Type u} {L : Type*} [Field F] [CharP F p] [Fi
         exact Subfield.subset_closure (Or.inl ⟨_, rfl⟩)
       · exact Subfield.subset_closure (Or.inr i.2)
       · exact Subfield.subset_closure (Or.inl ⟨_, rfl⟩)
+  -- So `K / F(T')` is separable, from `K / L(x)` by the tower `L(x) ⊆ F(T') ⊆ K`.
+  have hle (y : K) (hy : y ∈ IntermediateField.adjoin L s) :
+      y ∈ IntermediateField.adjoin F T' := by
+    show y ∈ (IntermediateField.adjoin F T').toSubfield
+    rw [← heq]
+    exact hy
+  let : Algebra (IntermediateField.adjoin L s) (IntermediateField.adjoin F T') :=
+    ((IntermediateField.adjoin L s).val.toRingHom.codRestrict (IntermediateField.adjoin F T')
+      fun y => hle y y.2).toAlgebra
+  have : IsScalarTower (IntermediateField.adjoin L s) (IntermediateField.adjoin F T') K :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsSeparable (IntermediateField.adjoin F T') K :=
-    Algebra.IsSeparable.of_equiv_equiv (RingEquiv.subfieldCongr heq) (RingEquiv.refl K)
-      (RingHom.ext fun _ => rfl)
+    ⟨fun x => (Algebra.IsSeparable.isSeparable (IntermediateField.adjoin L s) x).tower_top _⟩
   exact isFU_of_separablyGenerated (hT.sumElim_comp hs.1).to_subtype_range hF
 
 /-- **Finitely generated separable extensions of `𝔽_p(t₁, t₂, ...)` are in class (FU)** (Proposition 23.2.7, last assertion, second claim). -/
