@@ -87909,3 +87909,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, the Cohen-Macaulay part in characteristic p (the theorem of Hochster, [Hoc72], [HR74]): for a log chart with monoid Q and c extra parameters, a field K of characteristic p, and a grading of Q x N^c that vanishes only at 0, K[Q x N^c] localized at the ideal of the monomials of positive degree is a Cohen-Macaulay local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.exists_finset_forall_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: Dickson''s lemma for monoid ideals: a subset I of a finitely generated submonoid M of an abelian group has a finite subset Q such that every element of I lies in q + M for some q in Q.'
+    - name: Singularity.Toric.eventually_add_smul_mem_dual_cone
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: if f >= 0 on the generators of a cone and c >= 0 on the generators where f vanishes, then c + N f is nonnegative on the cone for all large N.'
+    - name: Singularity.Toric.exists_isFace_normalCone
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: if q_k >= min_i l_i on a rational polyhedral cone sigma and every l_i is at least some q_k at each point, then each normal cone of q is a face of a normal cone of l, cut out by q_j - l_i.'
+    - name: Singularity.Toric.isRegular_of_mem_normalFan
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: under the same hypotheses, if the normal fan of l on sigma is regular, so is the normal fan of q.'
+    - name: Singularity.ConeComplex.toReal_add_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: the real form of b + N f is the real form of b plus N times that of f.'
+    - name: Singularity.ConeComplex.exists_incl_eq_of_faceForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: a point of sigma_t where the face form of s <= t vanishes is the image of a point of sigma_s.'
+    - name: Singularity.ConeComplex.supportIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: the complete monoid ideal of a family l in M_t: the m in M_t with m >= min_i l_i on sigma_t.'
+    - name: Singularity.ConeComplex.exists_add_nsmul_faceForm_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: a point a of the complete ideal of l^s lifts to sect a + N f in the complete ideal of l^t for N large, where f is the face form of s <= t, when min l^s = min l^t on sigma_s.'
+    - name: Singularity.ConeComplex.HasRegularSupport.hasRegularExponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 4, regular exponents from a regular support function: a regular integral support function on a complex of toric monoids gives compatible exponents with regular normal fans: the generators q^t of the complete monoid ideals {m in M_t : m >= min_i l^t_i on sigma_t}.'
