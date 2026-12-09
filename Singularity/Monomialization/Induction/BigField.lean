@@ -27,7 +27,7 @@ The book states (a) for a real absolute value. Here it is a valuation with value
 
 ## What is not proved
 
-Proposition 14.1.1(b) is the named input `HasIsometricEmbeddings` here. It is proved in `Singularity/Charts/IsometricEmbedding.lean` (`IsBigFieldConstants.hasIsometricEmbeddings`) for `k` of characteristic `p`, from the uniqueness of maximal immediate extensions of Kaplansky [Kap42, Theorem 5] the named input `KaplanskyUniqueness`, and Krull's bound, which is proved (`exists_forall_isImmediate_mk_le`). Lemma 14.1.3 is `exists_isAlgebraic_absVal_sub_lt` of `OneVariable/Approximant.lean`.
+Proposition 14.1.1(b) is the named input `HasIsometricEmbeddings` here. It is proved in `Singularity/Charts/IsometricEmbedding.lean` (`IsBigFieldConstants.hasIsometricEmbeddings`) for `k` of characteristic `p`, from the uniqueness of maximal immediate extensions of Kaplansky [Kap42, Theorem 5] (`kaplanskyUniqueness`) and Krull's bound (`exists_forall_isImmediate_mk_le`), which are proved. Lemma 14.1.3 is `exists_isAlgebraic_absVal_sub_lt` of `OneVariable/Approximant.lean`.
 -/
 
 universe u

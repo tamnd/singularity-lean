@@ -1918,7 +1918,7 @@ status:
     - name: Singularity.Charts.exists_absVal_eq_of_representatives
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Volume 10, Step 4 of the proof of Theorem 5.2.5(a) of the handbook: the embedding into the Hahn field. Let L be an algebraically closed field of characteristic p with a real valuation w, and F ⊆ L an algebraically closed field of representatives: w = 1 on F^×, and every y with w(y) ≤ 1 has c ∈ F with w(y - c) < 1. By the Kaplansky Theorem 5.2.4 (kaplanskyUniqueness, proved), there is an embedding φ : L → F((t^ℝ)) over F with |φ(y)| = w(y) for all y. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.nonempty_algHom_of_trdeg_le
       kind: theorem
       status: proved
@@ -1950,11 +1950,11 @@ status:
     - name: Singularity.Charts.exists_algHom_absVal_eq
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, and the Krull bound on immediate extensions (Monomialization.exists_forall_isImmediate_mk_le, proved), every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.2(c) of the handbook, which is Theorem 5.2.5(a): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. By the Kaplansky Theorem 5.2.4 (kaplanskyUniqueness, proved) and the Krull bound on immediate extensions (Monomialization.exists_forall_isImmediate_mk_le, proved), every field K ⊇ k with trdeg_k K ≤ ℵ₀ and a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. Given the Kaplansky Theorem 5.2.4, the named input KaplanskyUniqueness, and the Krull bound on immediate extensions (exists_forall_isImmediate_mk_le, proved), every field finitely generated over k with a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.2.5(a) of the handbook for function fields, Proposition 14.1.1(b): let k have characteristic p and let κ ⊇ k be algebraically closed of infinite transcendence degree. By the Kaplansky Theorem 5.2.4 (kaplanskyUniqueness, proved) and the Krull bound on immediate extensions (exists_forall_isImmediate_mk_le, proved), every field finitely generated over k with a real absolute value trivial on k has an isometric k-embedding into Ω = κ((t^ℝ)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.AdditiveSeries.ConvergesOn.image_closedDisc_eq
       kind: theorem
       status: proved
@@ -2794,11 +2794,11 @@ status:
     - name: Singularity.Charts.distance_algebraicClosure_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 1, under the named input KaplanskyUniqueness of (I1): if every isometric automorphism fixing M moves tau by at most r, then dist(tau, algebraic closure of M) <= r.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), Step 1, with (I1) proved from Kaplansky uniqueness theorem (kaplanskyUniqueness): if every isometric automorphism fixing M moves tau by at most r, then dist(tau, algebraic closure of M) <= r.'
     - name: Singularity.Charts.distance_perfectClosure_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), under the named input KaplanskyUniqueness of (I1), for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and > #k, and trdeg_k M <= aleph_0: if every isometric automorphism of the model fixing M moves tau by at most r, then dist(tau, M^perf) <= r. Any r >= 0 is allowed.'
+      note: 'Milestone M4, issue #1434. Volume 10, Theorem 5.3.7 (Ax, Sen and Tate in characteristic p), with (I1) proved from Kaplansky uniqueness theorem (kaplanskyUniqueness), for kappa algebraically closed of characteristic p with trdeg_k kappa > aleph_0 and > #k, and trdeg_k M <= aleph_0: if every isometric automorphism of the model fixing M moves tau by at most r, then dist(tau, M^perf) <= r. Any r >= 0 is allowed.'
     - name: Singularity.Charts.absVal_sub_le_distance_perfectClosure
       kind: theorem
       status: proved
@@ -2838,7 +2838,7 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_kaplanskyUniqueness
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4, under Kaplansky uniqueness theorem (Theorem 5.2.4, Appendix A.4.15): for kappa algebraically closed of characteristic p, an isometric embedding sigma of a subfield E with value group R and residue field kappa, which need not fix k and whose image also has residue field kappa, extends to an isometric automorphism of the model.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), Step 4, from Kaplansky uniqueness theorem (Theorem 5.2.4, Appendix A.4.15, proved as kaplanskyUniqueness): for kappa algebraically closed of characteristic p, an isometric embedding sigma of a subfield E with value group R and residue field kappa, which need not fix k and whose image also has residue field kappa, extends to an isometric automorphism of the model.'
     - name: Singularity.Charts.residueSubfield
       kind: definition
       status: proved
@@ -2866,15 +2866,15 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_cardinalMk_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b) for subfields F with #F at most #k + aleph_0, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, an isometric embedding of F, which need not fix k, extends to an isometric automorphism of the model. Assembled from Steps 1 to 4.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b) for subfields F with #F at most #k + aleph_0, from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, an isometric embedding of F, which need not fix k, extends to an isometric automorphism of the model. Assembled from Steps 1 to 4.'
     - name: Singularity.Charts.exists_isIsometric_of_trdeg_le
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.5(b), part (i) of Definition 20.2.3(b) for the model, from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved: for kappa algebraically closed of characteristic p with trdeg_k kappa larger than aleph_0 and #k, every isometric embedding of a subfield F with trdeg_k F at most aleph_0, which need not fix k, extends to an isometric automorphism of the model.'
     - name: Singularity.Charts.isLarge_model
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved: for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved: for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
     - name: Singularity.Charts.IsLarge.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
@@ -2882,7 +2882,7 @@ status:
     - name: Singularity.Charts.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k.'
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(c), from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k.'
     - name: Singularity.Charts.absVal_single_pos
       kind: lemma
       status: proved
@@ -3474,7 +3474,7 @@ status:
     - name: Singularity.Charts.IsLarge
       kind: definition
       status: proved
-      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, under Kaplansky uniqueness theorem (Appendix A.4.15), with the conjugation theorem (Appendix A.4.8) proved.'
+      note: 'Milestone M5, issue #1435. Definition 20.2.3(b): the model HahnSeries ℝ κ is large over k. For every subfield F with trdeg_k F <= aleph_0, every isometric embedding F -> Omega extends to an isometric automorphism, and there are Gauss tuples of all radii over F. Proposition 20.2.4 is Singularity.Charts.isLarge_model, from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
@@ -70614,7 +70614,7 @@ status:
     - name: Singularity.Monomialization.HasIsometricEmbeddings
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. It is proved for k of characteristic p from the named input KaplanskyUniqueness as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook, as a named hypothesis: every function field over k with a real absolute value trivial on k has an isometric k-embedding in the big field. It is proved for k of characteristic p from Kaplansky uniqueness theorem (kaplanskyUniqueness) as Singularity.Monomialization.IsBigFieldConstants.hasIsometricEmbeddings.'
     - name: Singularity.Monomialization.IsFunctionFieldIn
       kind: definition
       status: proved
@@ -72022,7 +72022,7 @@ status:
     - name: Singularity.Monomialization.IsBigFieldConstants.exists_isometric_invariants
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from the named input KaplanskyUniqueness, a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.1(b) of the handbook with its last sentence: for k of characteristic p and κ algebraically closed of infinite transcendence degree over k, from Kaplansky uniqueness theorem (kaplanskyUniqueness, proved), a function field K over k with a real absolute value v trivial on k has an isometric k-embedding σ into Ω, and if v is nontrivial then σ(K) is a function field in Ω with the transcendence degree, rational rank and residue transcendence degree of (K, v), by invariants_fieldRange (Proposition 13.1.10(a), second sentence).'
     - name: Singularity.Monomialization.IsTerminalPair.trdeg_eq_sub_one
       kind: theorem
       status: proved
@@ -75646,7 +75646,7 @@ status:
     - name: Singularity.Monomialization.MonomializationInputs
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, the results that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1] and which gives Corollary 17.4.2, and the theorem of Kaplansky [Kap42, Theorem 5] (KaplanskyUniqueness), which gives Proposition 14.1.1(b) (IsBigFieldConstants.hasIsometricEmbeddings) with the Krull bound, which is proved.'
+      note: 'Milestone M3, issue #1433. Volume 10, the result that the proof of Theorem 17.5.1 for one n uses and the main line does not prove yet: Theorem 13.4.3, which the book cites from [Kuh10, Theorem 1.1] and which gives Corollary 17.4.2. The theorem of Kaplansky [Kap42, Theorem 5], which gives Proposition 14.1.1(b) (IsBigFieldConstants.hasIsometricEmbeddings) with the Krull bound, is proved (kaplanskyUniqueness) and is no longer an input.'
     - name: Singularity.Monomialization.exists_isBigFieldConstants
       kind: theorem
       status: proved
@@ -78901,8 +78901,12 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Section 4.6 of the handbook: a maximal immediate extension, an immediate extension that is maximal in the sense of Definition 4.6.3.'
     - name: Singularity.Monomialization.KaplanskyUniqueness
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields. The book cites it. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4: under hypothesis A, two maximal immediate extensions are isomorphic as valued fields. This is a definition of a proposition, proved as Singularity.Monomialization.kaplanskyUniqueness.'
+    - name: Singularity.Monomialization.kaplanskyUniqueness
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Appendix A.4.15 of the handbook, Kaplansky uniqueness theorem [Kap42, Theorem 5], the first statement of Theorem 5.2.4: under hypothesis A, two maximal immediate extensions of (E, v) are isomorphic over E as valued fields. Steps 1 to 5 of the book, in KaplanskyHypothesisA.lean, KaplanskyLift.lean and KaplanskyUnique.lean, with Lemma 5 in KaplanskyRoot.lean.'
     - name: Singularity.Monomialization.leadApprox
       kind: definition
       status: proved
@@ -78971,10 +78975,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.6.5(c) of the handbook [Kap42, Theorem 4], [Kru32]: every valued field has a maximal immediate extension. It is proved from the Krull bound (Appendix A.4.14, exists_forall_isImmediate_mk_le) and Zorn lemma, over a fixed algebraically closed field of large transcendence degree. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Monomialization.KaplanskyUniqueness.exists_algHom
+    - name: Singularity.Monomialization.exists_algHom_of_isImmediate
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.4 of the handbook, second statement, under the cited input KaplanskyUniqueness (the first statement, Appendix A.4.15), with Corollary 4.6.5(c): under hypothesis A, every immediate extension of E embeds over E, as a valued field, into every maximal immediate extension of E. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435. Volume 10, Theorem 5.2.4 of the handbook, second statement, from the first statement (kaplanskyUniqueness, Appendix A.4.15), with Corollary 4.6.5(c): under hypothesis A, every immediate extension of E embeds over E, as a valued field, into every maximal immediate extension of E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.absVal_aeval_eq_sup
       kind: theorem
       status: proved

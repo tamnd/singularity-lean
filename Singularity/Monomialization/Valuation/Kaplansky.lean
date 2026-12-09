@@ -18,10 +18,7 @@ This file proves Theorem 4.6.4(a) and one direction of Corollary 4.6.5(a) of Vol
 * `Singularity.Monomialization.isMaximallyComplete_of_forall_exists_isPseudoLimit`: Corollary 4.6.5(a), the direction "if". If every pseudo-Cauchy sequence in `K` has a limit in `K`, then `(K, v)` is maximal.
 * `Singularity.Monomialization.SatisfiesHypothesisA`: Definition 5.2.1, Kaplansky's hypothesis A.
 * `Singularity.Monomialization.IsMaximalImmediateExtension`: a maximal immediate extension.
-
-## Named inputs
-
-* `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], cited by the book.
+* `Singularity.Monomialization.KaplanskyUniqueness`: the statement of Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], proved in `Singularity/Monomialization/Valuation/KaplanskyUnique.lean`.
 
 ## The proof
 
@@ -29,7 +26,7 @@ The book takes a well-ordered cofinal subset of `w(x - K)`. Here the sequence is
 
 ## What is not proved
 
-Parts (b), (c) and (d) of Theorem 4.6.4, the direction "only if" of Corollary 4.6.5(a) and Corollary 4.6.5(b) are in `Singularity/Monomialization/Valuation/KaplanskyExtension.lean`. Corollary 4.6.5(c) is in `Singularity/Monomialization/Valuation/MaximalImmediate.lean`. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5] is cited by the book as Appendix A.4.15, and it is the named input `KaplanskyUniqueness`.
+Parts (b), (c) and (d) of Theorem 4.6.4, the direction "only if" of Corollary 4.6.5(a) and Corollary 4.6.5(b) are in `Singularity/Monomialization/Valuation/KaplanskyExtension.lean`. Corollary 4.6.5(c) is in `Singularity/Monomialization/Valuation/MaximalImmediate.lean`. Kaplansky's uniqueness theorem for maximal immediate extensions under hypothesis A [Kap42, Theorem 5], Appendix A.4.15, is stated here as `KaplanskyUniqueness` and proved in `Singularity/Monomialization/Valuation/KaplanskyUnique.lean` (`kaplanskyUniqueness`).
 
 ## References
 
@@ -323,7 +320,7 @@ def IsMaximalImmediateExtension {L : Type u} [Field L] [Algebra K L] (V : Valuat
     (W : ValuationSubring L) : Prop :=
   IsExtension V W ∧ IsImmediate K W ∧ IsMaximallyComplete W
 
-/-- **Kaplansky's uniqueness theorem**, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A (Definition 5.2.1, `SatisfiesHypothesisA`). Then any two maximal immediate extensions of `E` are isomorphic over `E` as valued fields: there is an isomorphism `σ` over `E` along which the valuation ring of the target pulls back to the valuation ring of the source. The book cites it, and Mathlib does not have it. The second statement of Theorem 5.2.4, the embedding of immediate extensions, is derived from it in `Singularity/Monomialization/Valuation/MaximalImmediate.lean` (`KaplanskyUniqueness.exists_algHom`). This is a definition of a proposition. -/
+/-- **Kaplansky's uniqueness theorem**, Appendix A.4.15 [Kap42, Theorem 5], stated in the book as the first statement of Theorem 5.2.4. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A (Definition 5.2.1, `SatisfiesHypothesisA`). Then any two maximal immediate extensions of `E` are isomorphic over `E` as valued fields: there is an isomorphism `σ` over `E` along which the valuation ring of the target pulls back to the valuation ring of the source. Mathlib does not have it. It is proved in `Singularity/Monomialization/Valuation/KaplanskyUnique.lean` (`kaplanskyUniqueness`), where the second statement of Theorem 5.2.4, the embedding of immediate extensions, is derived from it (`exists_algHom_of_isImmediate`). This is a definition of a proposition. -/
 def KaplanskyUniqueness : Prop :=
   ∀ (E : Type u) [Field E] (p : ℕ) [Fact p.Prime] [CharP E p] (V : ValuationSubring E),
     SatisfiesHypothesisA V p →

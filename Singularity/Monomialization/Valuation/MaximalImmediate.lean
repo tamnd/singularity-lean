@@ -17,11 +17,6 @@ Corollary 4.6.5(c) of Volume 10 of the handbook: every valued field `(K, v)` has
 * `Singularity.Monomialization.IsImmediate.trans`: an immediate extension of an immediate extension is immediate.
 * `Singularity.Monomialization.exists_forall_isImmediate_mk_le`: Krull's bound, Appendix A.4.14. The immediate extensions of a field have bounded cardinality.
 * `Singularity.Monomialization.exists_isMaximalImmediateExtension`: Corollary 4.6.5(c).
-* `Singularity.Monomialization.KaplanskyUniqueness.exists_algHom`: Theorem 5.2.4, second statement, from the first statement and Corollary 4.6.5(c).
-
-## Named inputs
-
-* `Singularity.Monomialization.KaplanskyUniqueness`: Appendix A.4.15 [Kap42, Theorem 5], the first statement of Theorem 5.2.4, used for its second statement.
 
 ## The proof
 
@@ -625,30 +620,5 @@ theorem exists_isMaximalImmediateExtension (V : ValuationSubring K) :
   exact ⟨x, hφ ((φ.commutes x).trans hx)⟩
 
 end Existence
-
-section Kaplansky
-
-variable {E : Type u} [Field E]
-
-/-- **Theorem 5.2.4, second statement**, from Kaplansky's uniqueness theorem (the first statement, the named input `KaplanskyUniqueness`) and Corollary 4.6.5(c). Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A. Then every immediate extension `(L, w)` of `E` embeds over `E`, as a valued field, into every maximal immediate extension `(M, u)` of `E`: there is `φ : L → M` over `E` with `u ∘ φ` having valuation ring that of `w`. As in the book, `L` has a maximal immediate extension `M'` by Corollary 4.6.5(c), `M' / E` is immediate and maximal, and uniqueness gives an isomorphism `M' → M` over `E`, whose restriction to `L` is `φ`. -/
-theorem KaplanskyUniqueness.exists_algHom (hK : KaplanskyUniqueness.{u}) {p : ℕ} [Fact p.Prime] [CharP E p] {V : ValuationSubring E} (hA : SatisfiesHypothesisA V p)
-    {L M : Type u} [Field L] [Algebra E L] [Field M] [Algebra E M] {W : ValuationSubring L}
-    {W' : ValuationSubring M} (hW : IsExtension V W) (hiW : IsImmediate E W)
-    (hW' : IsMaximalImmediateExtension V W') :
-    ∃ φ : L →ₐ[E] M, W'.comap (φ : L →+* M) = W := by
-  obtain ⟨N, _, _, U, hU, hiU, hmU⟩ := exists_isMaximalImmediateExtension W
-  have hU' : U.comap (algebraMap L N) = W := hU
-  let _ : Algebra E N := ((algebraMap L N).comp (algebraMap E L)).toAlgebra
-  have : IsScalarTower E L N := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hextN : IsExtension V U := by
-    rw [IsExtension, IsScalarTower.algebraMap_eq E L N, ← ValuationSubring.comap_comap, hU']
-    exact hW
-  obtain ⟨σ, hσ⟩ := hK E p V hA N M U W' ⟨hextN, hiW.trans hU hiU, hmU⟩ hW'
-  refine ⟨σ.toAlgHom.comp (IsScalarTower.toAlgHom E L N), ?_⟩
-  ext x
-  exact (Iff.of_eq (congrArg (fun S => algebraMap L N x ∈ S) hσ)).trans
-    (Iff.of_eq (congrArg (fun S => x ∈ S) hU'))
-
-end Kaplansky
 
 end Singularity.Monomialization
