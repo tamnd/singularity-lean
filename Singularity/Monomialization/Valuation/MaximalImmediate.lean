@@ -9,23 +9,25 @@ import Singularity.Monomialization.Valuation.Kaplansky
 /-!
 # Maximal immediate extensions
 
-Corollary 4.6.5(c) of Volume 10 of the handbook: every valued field `(K, v)` has a maximal immediate extension. The book proves it from Krull's bound on the cardinality of the immediate extensions, Appendix A.4.14 [Kru32], and Zorn's lemma. Mathlib does not have Krull's bound, so it is a named input here.
+Corollary 4.6.5(c) of Volume 10 of the handbook: every valued field `(K, v)` has a maximal immediate extension. The book proves it from Krull's bound on the cardinality of the immediate extensions, Appendix A.4.14 [Kru32], and Zorn's lemma. Krull's bound is proved here (`exists_forall_isImmediate_mk_le`).
 
 ## Main results
 
 * `Singularity.Monomialization.isImmediate_iff`: an extension `(L, w) / (K, v)` is immediate if and only if every nonzero `y ∈ L` has some `c ∈ K` with `w(y - c) < w(y)`, in multiplicative notation.
 * `Singularity.Monomialization.IsImmediate.trans`: an immediate extension of an immediate extension is immediate.
-* `Singularity.Monomialization.exists_isMaximalImmediateExtension`: Corollary 4.6.5(c), given the named input.
+* `Singularity.Monomialization.exists_forall_isImmediate_mk_le`: Krull's bound, Appendix A.4.14. The immediate extensions of a field have bounded cardinality.
+* `Singularity.Monomialization.exists_isMaximalImmediateExtension`: Corollary 4.6.5(c).
 * `Singularity.Monomialization.KaplanskyUniqueness.exists_algHom`: Theorem 5.2.4, second statement, from the first statement and Corollary 4.6.5(c).
 
 ## Named inputs
 
-* `Singularity.Monomialization.KrullBound`: Appendix A.4.14 [Kru32]. The immediate extensions of a valued field have bounded cardinality.
 * `Singularity.Monomialization.KaplanskyUniqueness`: Appendix A.4.15 [Kap42, Theorem 5], the first statement of Theorem 5.2.4, used for its second statement.
 
 ## The proof
 
-The book places the immediate extensions of `K` on subsets of a fixed set `X ⊇ K` with `|X \ K| > Θ`. Here the fixed set is an algebraically closed field `Ω ⊇ K` whose transcendence degree over `K` is greater than `Θ` and `ℵ₀`. A candidate (`ImmediateCandidate`) is an intermediate field `E` of `Ω / K` with a valuation ring of `E`, given as a subset of `Ω`, that extends `v` and is immediate over `K`. Candidates are ordered by being valued subfields (`ImmediateCandidate.Le`), and the union of a chain is a candidate. Zorn's lemma gives a maximal candidate `(M, u)`. An immediate extension `(M', u')` of `(M, u)` is immediate over `K`, so `|M'| ≤ Θ`. Since `trdeg_K M ≤ |M| ≤ Θ`, the degree `trdeg_M Ω` is greater than `Θ`. So `M'` embeds into `Ω` over `M`, and its image is a candidate above `(M, u)`. By maximality, `M' = M`.
+Krull's bound. For `y ∈ L` choose a leading approximation `c ∈ K` with `w(y - c) < w(y)` (`leadApprox`), which exists for `y ≠ 0` as `L / K` is immediate. Two elements with the same leading approximation are equal or have a difference of smaller value. Along a well-ordered type `ι`, the term of `y` at `α` is the leading approximation of `y - r`, for a chosen `r` whose terms before `α` are those of `y` (`krullSeq`). If `y ≠ r` have the same terms, the values of the remainders of `y` decrease strictly, so their leading approximations embed `ι` into `K ∪ {none}`. For `|ι| > |K| + 1` this is impossible, so `L` embeds into the functions `ι → K ∪ {none}`.
+
+Corollary 4.6.5(c). The book places the immediate extensions of `K` on subsets of a fixed set `X ⊇ K` with `|X \ K| > Θ`. Here the fixed set is an algebraically closed field `Ω ⊇ K` whose transcendence degree over `K` is greater than `Θ` and `ℵ₀`. A candidate (`ImmediateCandidate`) is an intermediate field `E` of `Ω / K` with a valuation ring of `E`, given as a subset of `Ω`, that extends `v` and is immediate over `K`. Candidates are ordered by being valued subfields (`ImmediateCandidate.Le`), and the union of a chain is a candidate. Zorn's lemma gives a maximal candidate `(M, u)`. An immediate extension `(M', u')` of `(M, u)` is immediate over `K`, so `|M'| ≤ Θ`. Since `trdeg_K M ≤ |M| ≤ Θ`, the degree `trdeg_M Ω` is greater than `Θ`. So `M'` embeds into `Ω` over `M`, and its image is a candidate above `(M, u)`. By maximality, `M' = M`.
 
 ## References
 
@@ -148,11 +150,159 @@ theorem nonempty_algHom_of_cardinalMk_le {L Ω : Type v} [Field L] [Field Ω] [A
 
 end Embedding
 
-/-- **Krull's bound for immediate extensions**, Appendix A.4.14 [Kru32]. For every valued field `(K, v)` there is a cardinal `Θ` such that every immediate extension of `(K, v)` has cardinality at most `Θ`. The book cites it for Corollary 4.6.5(c). Mathlib does not have it. This is a definition of a proposition. -/
-def KrullBound : Prop :=
-  ∀ (K : Type u) [Field K] (V : ValuationSubring K), ∃ Θ : Cardinal.{u},
-    ∀ (L : Type u) [Field L] [Algebra K L] (W : ValuationSubring L),
-      IsExtension V W → IsImmediate K W → #L ≤ Θ
+section Krull
+
+variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L] {W : ValuationSubring L}
+
+variable (K) in
+open Classical in
+/-- A leading approximation of `y ∈ L` from `K`: some `c ∈ K` with `w(y - c) < w(y)` in multiplicative notation, if there is one, and `none` otherwise. -/
+noncomputable def leadApprox (W : ValuationSubring L) (y : L) : Option K :=
+  if h : ∃ c : K, W.valuation (y - algebraMap K L c) < W.valuation y then some h.choose else none
+
+/-- For an immediate extension, the leading approximation of `y` is `none` only for `y = 0`. -/
+theorem leadApprox_eq_none_iff (hW : IsImmediate K W) {y : L} : leadApprox K W y = none ↔ y = 0 := by
+  constructor
+  · intro h
+    by_contra hy
+    obtain ⟨c, hc⟩ := isImmediate_iff.mp hW y hy
+    rw [leadApprox, dite_eq_left ⟨c, hc⟩] at h
+    exact Option.some_ne_none _ h
+  · rintro rfl
+    rw [leadApprox, dite_eq_right]
+    rintro ⟨c, hc⟩
+    simp at hc
+
+/-- A leading approximation `c` of `y` has `w(y - c) < w(y)`. -/
+theorem valuation_sub_lt_of_leadApprox_eq_some {y : L} {c : K} (h : leadApprox K W y = some c) :
+    W.valuation (y - algebraMap K L c) < W.valuation y := by
+  unfold leadApprox at h
+  by_cases hc : ∃ c : K, W.valuation (y - algebraMap K L c) < W.valuation y
+  · rw [dite_eq_left hc, Option.some_inj] at h
+    subst h
+    exact hc.choose_spec
+  · rw [dite_eq_right hc] at h
+    cases h
+
+/-- A leading approximation `c` of `y` has `w(c) = w(y)`. -/
+theorem valuation_eq_of_leadApprox_eq_some {y : L} {c : K} (h : leadApprox K W y = some c) :
+    W.valuation (algebraMap K L c) = W.valuation y := by
+  have := valuation_sub_lt_of_leadApprox_eq_some h
+  rw [Valuation.map_sub_swap] at this
+  exact Valuation.map_eq_of_sub_lt _ this
+
+/-- For an immediate extension, two elements `y ≠ z` with the same leading approximation have `w(y - z) < w(y)`. -/
+theorem eq_or_valuation_sub_lt_of_leadApprox_eq (hW : IsImmediate K W) {y z : L}
+    (h : leadApprox K W y = leadApprox K W z) : y = z ∨ W.valuation (y - z) < W.valuation y := by
+  by_cases hy : y = 0
+  · have hz := (leadApprox_eq_none_iff hW).2 hy
+    rw [h, leadApprox_eq_none_iff hW] at hz
+    exact Or.inl (hy.trans hz.symm)
+  obtain ⟨c, hc⟩ := Option.ne_none_iff_exists'.mp (mt (leadApprox_eq_none_iff hW).1 hy)
+  have h₁ := valuation_sub_lt_of_leadApprox_eq_some hc
+  have h₂ := valuation_sub_lt_of_leadApprox_eq_some (h.symm.trans hc)
+  have e₁ := valuation_eq_of_leadApprox_eq_some hc
+  have e₂ := valuation_eq_of_leadApprox_eq_some (h.symm.trans hc)
+  refine Or.inr ?_
+  have : y - z = (y - algebraMap K L c) - (z - algebraMap K L c) := by ring
+  rw [this]
+  refine (Valuation.map_sub _ _ _).trans_lt (max_lt h₁ ?_)
+  rw [← e₁, e₂]
+  exact h₂
+
+variable (K) in
+/-- The transfinite sequence of leading approximations in the proof of Krull's bound, indexed by a well-ordered type `ι`. Its term `krullSeq K W α y` is the leading approximation of `y - r`, for a chosen `r ∈ L` whose terms before `α` are those of `y`. -/
+noncomputable def krullSeq {ι : Type*} [LinearOrder ι] [WellFoundedLT ι] (W : ValuationSubring L) :
+    ι → L → Option K :=
+  wellFounded_lt.fix (C := fun _ ↦ L → Option K) fun α rec y ↦
+    leadApprox K W (y - Classical.epsilon fun r ↦ ∀ β (h : β < α), rec β h r = rec β h y)
+
+variable (K) in
+/-- The element of `L` chosen at the step `α` of `krullSeq`: an element whose terms before `α` are those of `y`. -/
+noncomputable def krullRep {ι : Type*} [LinearOrder ι] [WellFoundedLT ι] (W : ValuationSubring L)
+    (α : ι) (y : L) : L :=
+  Classical.epsilon fun r ↦ ∀ β < α, krullSeq K W β r = krullSeq K W β y
+
+section Seq
+
+variable {ι : Type*} [LinearOrder ι] [WellFoundedLT ι]
+
+theorem krullSeq_eq (α : ι) (y : L) :
+    krullSeq K W α y = leadApprox K W (y - krullRep K W α y) := by
+  rw [krullSeq, WellFounded.fix_eq]
+  rfl
+
+theorem krullSeq_krullRep (α : ι) (y : L) :
+    ∀ β < α, krullSeq K W β (krullRep K W α y) = krullSeq K W β y :=
+  Classical.epsilon_spec (p := fun r ↦ ∀ β < α, krullSeq K W β r = krullSeq K W β y)
+    ⟨y, fun _ _ ↦ rfl⟩
+
+theorem krullRep_congr {α : ι} {y z : L} (h : ∀ β < α, krullSeq K W β y = krullSeq K W β z) :
+    krullRep K W α y = krullRep K W α z := by
+  have : (fun r ↦ ∀ β < α, krullSeq K W β r = krullSeq K W β y) =
+      fun r ↦ ∀ β < α, krullSeq K W β r = krullSeq K W β z :=
+    funext fun r ↦ propext (forall₂_congr fun β hβ ↦ by rw [h β hβ])
+  unfold krullRep
+  rw [this]
+
+/-- If the terms of `r` and `y` agree up to `α`, then `r = y` or `w(y - r)` is smaller than the value of the remainder `y - krullRep K W α y`. -/
+theorem eq_or_valuation_sub_lt_krullRep (hW : IsImmediate K W) {α : ι} {y r : L}
+    (h : ∀ β ≤ α, krullSeq K W β r = krullSeq K W β y) :
+    y = r ∨ W.valuation (y - r) < W.valuation (y - krullRep K W α y) := by
+  have hs : krullRep K W α r = krullRep K W α y := krullRep_congr fun β hβ ↦ h β hβ.le
+  have h' := h α le_rfl
+  rw [krullSeq_eq, krullSeq_eq, hs] at h'
+  rcases eq_or_valuation_sub_lt_of_leadApprox_eq hW h'.symm with h'' | h''
+  · exact Or.inl (sub_left_injective h'')
+  · rw [sub_sub_sub_cancel_right] at h''
+    exact Or.inr h''
+
+/-- The values of the remainders `y - krullRep K W α y` decrease strictly with `α` until a remainder is `0`. -/
+theorem sub_krullRep_eq_zero_or_lt (hW : IsImmediate K W) {β α : ι} (hβα : β < α) (y : L) :
+    y - krullRep K W α y = 0 ∨
+      W.valuation (y - krullRep K W α y) < W.valuation (y - krullRep K W β y) := by
+  rcases eq_or_valuation_sub_lt_krullRep hW (α := β) (y := y) (r := krullRep K W α y)
+    (fun γ hγ ↦ krullSeq_krullRep α y γ (hγ.trans_lt hβα)) with h | h
+  · exact Or.inl (sub_eq_zero.2 h)
+  · exact Or.inr h
+
+end Seq
+
+/-- For an immediate extension `L` of `K` and a well-ordered type `ι` with `|K| + 1 < |ι|`, an element of `L` is determined by its sequence of leading approximations. If `y ≠ r` have the same sequence, the remainders of `y` are all nonzero, so their values decrease strictly, and their leading approximations give an injection of `ι` into `K ∪ {none}`. -/
+theorem krullSeq_injective (hW : IsImmediate K W) {ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
+    (hι : #(Option K) < #ι) : Function.Injective fun (y : L) (α : ι) ↦ krullSeq K W α y := by
+  intro y r hyr
+  by_contra hne
+  have hlt (α : ι) : W.valuation (y - r) < W.valuation (y - krullRep K W α y) :=
+    (eq_or_valuation_sub_lt_krullRep hW fun β _ ↦ (congrFun hyr β).symm).resolve_left hne
+  have hne0 (α : ι) : y - krullRep K W α y ≠ 0 := by
+    intro h0
+    have := hlt α
+    rw [h0, map_zero] at this
+    exact not_lt_zero this
+  have hanti : StrictAnti fun α ↦ W.valuation (y - krullRep K W α y) :=
+    fun β α hβα ↦ (sub_krullRep_eq_zero_or_lt hW hβα y).resolve_left (hne0 α)
+  have hinj : Function.Injective fun α : ι ↦ krullSeq K W α y := by
+    intro α β hαβ
+    have hαβ' : leadApprox K W (y - krullRep K W α y) = leadApprox K W (y - krullRep K W β y) := by
+      rw [← krullSeq_eq, ← krullSeq_eq]
+      exact hαβ
+    obtain ⟨c, hc⟩ := Option.ne_none_iff_exists'.mp (mt (leadApprox_eq_none_iff hW).1 (hne0 α))
+    apply hanti.injective
+    change W.valuation _ = W.valuation _
+    rw [← valuation_eq_of_leadApprox_eq_some hc,
+      ← valuation_eq_of_leadApprox_eq_some (hαβ'.symm.trans hc)]
+  exact (mk_le_of_injective hinj).not_gt hι
+
+/-- **Krull's bound for immediate extensions**, Appendix A.4.14 [Kru32]. For every field `K` there is a cardinal `Θ` such that every immediate extension of `K`, for any valuation, has cardinality at most `Θ`. Take `ι` well-ordered of cardinality `(|K| + 1)⁺`. An element of an immediate extension is determined by its sequence of leading approximations indexed by `ι` (`krullSeq_injective`), so `Θ = |ι → K ∪ {none}|` works. -/
+theorem exists_forall_isImmediate_mk_le (K : Type u) [Field K] : ∃ Θ : Cardinal.{u},
+    ∀ (L : Type u) [Field L] [Algebra K L] (W : ValuationSubring L), IsImmediate K W → #L ≤ Θ := by
+  let ι := (Order.succ #(Option K)).ord.ToType
+  refine ⟨#(ι → Option K), fun L _ _ W hW ↦ mk_le_of_injective (krullSeq_injective hW ?_)⟩
+  rw [Cardinal.mk_ord_toType]
+  exact Order.lt_succ _
+
+end Krull
 
 section Candidate
 
@@ -415,11 +565,11 @@ section Existence
 
 variable {K : Type u} [Field K]
 
-/-- **Corollary 4.6.5(c), maximal immediate extensions** [Kap42, Theorem 4], [Kru32]. Every valued field `(K, v)` has a maximal immediate extension: an immediate extension `(M, u)` that is maximal. The book proves it from Krull's bound, Appendix A.4.14, the named input `KrullBound`, and Zorn's lemma. -/
-theorem exists_isMaximalImmediateExtension (hK : KrullBound.{u}) (V : ValuationSubring K) :
+/-- **Corollary 4.6.5(c), maximal immediate extensions** [Kap42, Theorem 4], [Kru32]. Every valued field `(K, v)` has a maximal immediate extension: an immediate extension `(M, u)` that is maximal. The book proves it from Krull's bound, Appendix A.4.14 (`exists_forall_isImmediate_mk_le`), and Zorn's lemma. -/
+theorem exists_isMaximalImmediateExtension (V : ValuationSubring K) :
     ∃ (M : Type u) (_ : Field M) (_ : Algebra K M) (W : ValuationSubring M),
       IsMaximalImmediateExtension V W := by
-  obtain ⟨Θ, hΘ⟩ := hK K V
+  obtain ⟨Θ, hΘ⟩ := exists_forall_isImmediate_mk_le K
   let κ : Cardinal.{u} := Order.succ (max Θ ℵ₀)
   let Ω := AlgebraicClosure (FractionRing (MvPolynomial κ.out K))
   have hκ : κ ≤ Algebra.trdeg K Ω := by
@@ -447,12 +597,12 @@ theorem exists_isMaximalImmediateExtension (hK : KrullBound.{u}) (V : ValuationS
     obtain ⟨s, hs⟩ := exists_isTranscendenceBasis K m.E
     have h₁ : Algebra.trdeg K m.E ≤ max Θ ℵ₀ := by
       rw [← hs.cardinalMk_eq_trdeg]
-      exact (mk_set_le s).trans ((hΘ m.E _ hext himm).trans (le_max_left _ _))
+      exact (mk_set_le s).trans ((hΘ m.E _ himm).trans (le_max_left _ _))
     have h₂ := add_le_of_le (le_max_right Θ ℵ₀) h₁ (not_lt.mp h)
     rw [trdeg_add_eq] at h₂
     exact absurd (hκ.trans h₂) (not_le.mpr (Order.lt_succ _))
   obtain ⟨φ⟩ := nonempty_algHom_of_cardinalMk_le
-    (((hΘ L WL hextL himmL).trans (le_max_left _ _)).trans htr.le)
+    (((hΘ L WL himmL).trans (le_max_left _ _)).trans htr.le)
   have hφ : Function.Injective φ := (φ : L →+* Ω).injective
   have hmq : m.Le (ImmediateCandidate.ofAlgHom hextL himmL (φ.restrictScalars K)) := by
     refine ⟨fun x hx => AlgHom.mem_fieldRange.mpr ⟨algebraMap m.E L ⟨x, hx⟩, φ.commutes _⟩, ?_⟩
@@ -480,14 +630,13 @@ section Kaplansky
 
 variable {E : Type u} [Field E]
 
-/-- **Theorem 5.2.4, second statement**, from Kaplansky's uniqueness theorem (the first statement, the named input `KaplanskyUniqueness`) and Corollary 4.6.5(c), which uses the named input `KrullBound`. Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A. Then every immediate extension `(L, w)` of `E` embeds over `E`, as a valued field, into every maximal immediate extension `(M, u)` of `E`: there is `φ : L → M` over `E` with `u ∘ φ` having valuation ring that of `w`. As in the book, `L` has a maximal immediate extension `M'` by Corollary 4.6.5(c), `M' / E` is immediate and maximal, and uniqueness gives an isomorphism `M' → M` over `E`, whose restriction to `L` is `φ`. -/
-theorem KaplanskyUniqueness.exists_algHom (hK : KaplanskyUniqueness.{u}) (hKr : KrullBound.{u})
-    {p : ℕ} [Fact p.Prime] [CharP E p] {V : ValuationSubring E} (hA : SatisfiesHypothesisA V p)
+/-- **Theorem 5.2.4, second statement**, from Kaplansky's uniqueness theorem (the first statement, the named input `KaplanskyUniqueness`) and Corollary 4.6.5(c). Let `(E, v)` be a valued field of characteristic `p` that satisfies hypothesis A. Then every immediate extension `(L, w)` of `E` embeds over `E`, as a valued field, into every maximal immediate extension `(M, u)` of `E`: there is `φ : L → M` over `E` with `u ∘ φ` having valuation ring that of `w`. As in the book, `L` has a maximal immediate extension `M'` by Corollary 4.6.5(c), `M' / E` is immediate and maximal, and uniqueness gives an isomorphism `M' → M` over `E`, whose restriction to `L` is `φ`. -/
+theorem KaplanskyUniqueness.exists_algHom (hK : KaplanskyUniqueness.{u}) {p : ℕ} [Fact p.Prime] [CharP E p] {V : ValuationSubring E} (hA : SatisfiesHypothesisA V p)
     {L M : Type u} [Field L] [Algebra E L] [Field M] [Algebra E M] {W : ValuationSubring L}
     {W' : ValuationSubring M} (hW : IsExtension V W) (hiW : IsImmediate E W)
     (hW' : IsMaximalImmediateExtension V W') :
     ∃ φ : L →ₐ[E] M, W'.comap (φ : L →+* M) = W := by
-  obtain ⟨N, _, _, U, hU, hiU, hmU⟩ := exists_isMaximalImmediateExtension hKr W
+  obtain ⟨N, _, _, U, hU, hiU, hmU⟩ := exists_isMaximalImmediateExtension W
   have hU' : U.comap (algebraMap L N) = W := hU
   let _ : Algebra E N := ((algebraMap L N).comp (algebraMap E L)).toAlgebra
   have : IsScalarTower E L N := IsScalarTower.of_algebraMap_eq fun _ => rfl

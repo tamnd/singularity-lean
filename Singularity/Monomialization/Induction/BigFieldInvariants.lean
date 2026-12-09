@@ -16,7 +16,7 @@ Section 14.1 of Volume 10 of the handbook: the last sentence of Proposition 14.1
 
 ## The proof
 
-The embedding is `IsBigFieldConstants.hasIsometricEmbeddings` of `Singularity/Charts/IsometricEmbedding.lean`, from the named inputs `KaplanskyUniqueness` and `KrullBound`. The invariants of its image are `invariants_fieldRange` of `Chart/Transfer.lean`, the second sentence of Proposition 13.1.10(a).
+The embedding is `IsBigFieldConstants.hasIsometricEmbeddings` of `Singularity/Charts/IsometricEmbedding.lean`, from the named input `KaplanskyUniqueness` and Krull's bound, which is proved (`exists_forall_isImmediate_mk_le`). The invariants of its image are `invariants_fieldRange` of `Chart/Transfer.lean`, the second sentence of Proposition 13.1.10(a).
 
 ## Choices
 
@@ -29,9 +29,9 @@ namespace Singularity.Monomialization
 
 open Charts
 
-/-- **Proposition 14.1.1(b)**, with its last sentence. Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given the named inputs `KaplanskyUniqueness` and `KrullBound`, a function field `K` over `k` with a real absolute value `v` trivial on `k` has an isometric `k`-embedding `σ : K → Ω`. If `v` is nontrivial, then `σ(K)` is a function field in `Ω`, with `trdeg_k σ(K) = trdeg_k K`, `rr σ(K) = rr(v)` and `td σ(K) = td(v)`. -/
+/-- **Proposition 14.1.1(b)**, with its last sentence. Let `k` have characteristic `p` and let `κ ⊇ k` be algebraically closed of infinite transcendence degree. Given the named input `KaplanskyUniqueness`, a function field `K` over `k` with a real absolute value `v` trivial on `k` has an isometric `k`-embedding `σ : K → Ω`. If `v` is nontrivial, then `σ(K)` is a function field in `Ω`, with `trdeg_k σ(K) = trdeg_k K`, `rr σ(K) = rr(v)` and `td σ(K) = td(v)`. -/
 theorem IsBigFieldConstants.exists_isometric_invariants {k κ : Type u} [Field k] [Field κ]
-    [Algebra k κ] (hK : KaplanskyUniqueness.{u}) (hKr : KrullBound.{u}) (p : ℕ) [Fact p.Prime]
+    [Algebra k κ] (hK : KaplanskyUniqueness.{u}) (p : ℕ) [Fact p.Prime]
     [CharP k p] (h : IsBigFieldConstants k κ) {K : Type u} [Field K] [Algebra k K]
     (hKf : IsFunctionField k K) (v : Charts.ValuedField.AbsValue k K) :
     ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, absVal (σ a) = v.val a) ∧
@@ -39,7 +39,7 @@ theorem IsBigFieldConstants.exists_isometric_invariants {k κ : Type u} [Field k
         Algebra.trdeg k σ.fieldRange = Algebra.trdeg k K ∧
           Charts.ratRank σ.fieldRange = v.ratRank ∧
             Charts.residueTrdeg σ.fieldRange = v.residueTrdeg) := by
-  obtain ⟨σ, hσ⟩ := h.hasIsometricEmbeddings hK hKr p K hKf v.val v.map_algebraMap
+  obtain ⟨σ, hσ⟩ := h.hasIsometricEmbeddings hK p K hKf v.val v.map_algebraMap
   exact ⟨σ, hσ, fun hv => invariants_fieldRange hKf v hv σ hσ⟩
 
 end Singularity.Monomialization
