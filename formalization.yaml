@@ -26927,6 +26927,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the projective line over a field is a regular scheme, since it is covered by two copies of Spec k[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eLine_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrization k[Y, R] -> k[t] of the line R = 0 of E, with Y -> t and R -> 0, is surjective, so its Spec is a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.apply_not_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): a point of the chart s in the orientation (y, x) on the line Y'' = 0 does not lie on the chart s in the orientation (x, y), since otherwise Y'' would be a unit in the local ring of that point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.eLine_apply_eq_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): if a point of the line R = 0 of the chart s and a point b of the line R'' = 0 of the chart s'' have the same image in W, then b is not the point u = 0, the separation condition for the morphism from the projective line to be a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.isPreimmersion_eLine
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line R = 0 of a chart s is a preimmersion into W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.eLine_comp_structure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrized line R = 0 of a chart s, followed by the blowup and the structure map Spec A -> Spec k, is the structure map of Spec k[t]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eLift
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the morphism from the projective line over k to W glued from the lines R = 0 of the two charts s, parametrized by t and by u = 1/t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.range_eLift_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the image of the morphism from the projective line to W glued from the two lines of E lies in the closure of the generic point eta_E of E. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
