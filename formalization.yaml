@@ -71585,10 +71585,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case B with cardinals, the rank of the value group over Z plus trdeg of the residue field over R/m is at most n when dim R <= n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.AbhyankarExtensionStep
+      kind: statement
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the step of Theorem 2.2.2 of Volume 3 that Case A of the case of equality of the local form uses: for an extension L of E with E finitely generated over L, a valuation ring O of E and the valuation ring u of its restriction to L, if the value group of u is finitely generated and the rank of the value group of O plus trdeg of its residue field over that of u equals the rank of the value group of u plus trdeg_L E, then the value group of O is finitely generated and its residue field is finitely generated over that of u. Proved as Singularity.Monomialization.abhyankarExtensionStep. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.add_eq_and_add_eq_of_le_of_add_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of Case A of the case of equality of the local form: the count of cardinals that turns the chain of inequalities of Case A into equalities when the sum is n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_of_finite_subgroup_of_finite_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, a step of Case A of the case of equality of the local form: a commutative group is finitely generated if a subgroup and the quotient by it are. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A with its case of equality. The inequality in lower dimension gives the inequality for R, and given AbhyankarExtensionStep and the case of equality in lower dimension, equality for R gives that the value group is finitely generated and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.rank_add_trdeg_le_of_exists
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A, the valuation splits along a coarsening into a valuation that dominates the localization at a prime q and a valuation that dominates R/q, and the inequality in lower dimension gives the inequality for R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: Case A, the valuation splits along a coarsening into a valuation that dominates the localization at a prime q and a valuation that dominates R/q, and the inequality in lower dimension gives the inequality for R. It is the first part of Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.rank_add_trdeg_le_of_ringKrullDim_le
       kind: theorem
       status: proved
@@ -71599,8 +71615,8 @@ status:
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, Step 3 of the proof of the local form [Abh56, Theorem 1]: the local form, for a Noetherian local domain R dominated by v, rr(v) and trdeg of the residue field of v over R/m are finite and their sum is at most dim R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.AbhyankarLocalEquality
       kind: statement
-      status: known
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form, as a named input. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form. It is the cited result A.4.3 of Appendix A [Abh56, Theorem 1], which the book uses without proof: the value group is free of rank rr(v) and the residue field is finitely generated over R/m. Proved as Singularity.Monomialization.abhyankarLocalEquality, outside the main line. This is a definition of a proposition.'
     - name: Singularity.Monomialization.eval_le_sum_abs_coeff_mul_pow
       kind: theorem
       status: proved
@@ -71613,6 +71629,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1] in Case B of Step 3: if each nonzero z in R has v(m^N) > v(z) for some N, dim R <= d and the rank of the value group over Z plus trdeg of the residue field over R/m is d, then the value group is finitely generated and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarExtensionStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the proof of Singularity.Monomialization.AbhyankarExtensionStep, the step of Case A of the case of equality of the local form, from Theorem 2.2.2 of Volume 3 (Singularity.valueGroup_fg_and_residueField_fg_of_trdeg_le_rank_add). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_valueGroup_and_fg_residueField_of_ringKrullDim_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1], by induction on the dimension: if dim R <= n and the rank of the value group over Z plus trdeg of the residue field over R/m is n, then the value group is finitely generated and the residue field is finitely generated over R/m. Case B is finite_valueGroup_and_fg_residueField_of_forall_exists and Case A is rank_add_trdeg_le_and_finite_of_exists. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.abhyankarLocalEquality
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the case of equality of the local form [Abh56, Theorem 1], the cited result A.4.3 of Appendix A: the proof of the named input Singularity.Monomialization.AbhyankarLocalEquality. If rr(v) = r, trdeg of the residue field over R/m is s and r + s = dim R, then the value group is free with a basis of r elements and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsAbhyankarValuation.exists_basis_valueGroup
       kind: theorem
       status: proved
@@ -71624,7 +71652,7 @@ status:
     - name: Singularity.Monomialization.abhyankarInequality_local
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form in the form of the book, from the named input Singularity.Monomialization.AbhyankarLocalEquality (A.4.3, [Abh56, Theorem 1]) as a hypothesis: rr(v) = r and trdeg of the residue field of v over R/m = s are finite, r + s <= dim R, and if equality holds the value group is free of rank r and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.2 of the handbook, the local form in the form of the book, with its case of equality (A.4.3, [Abh56, Theorem 1]) from Singularity.Monomialization.abhyankarLocalEquality: rr(v) = r and trdeg of the residue field of v over R/m = s are finite, r + s <= dim R, and if equality holds the value group is free of rank r and the residue field is finitely generated over R/m. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.abhyankarInequality_functionField
       kind: theorem
       status: proved

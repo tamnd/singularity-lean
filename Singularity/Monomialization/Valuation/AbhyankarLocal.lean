@@ -26,6 +26,7 @@ The proof follows the book. Take `γ_1, ..., γ_r` in `Γ_v`, independent over `
 * `Singularity.Monomialization.exists_forall_card_mul_pow_le_length`: the count of Case B, with multipliers in distinct cosets of values and with residues linearly independent over the residues of the monomials. The case of equality in `Singularity/Valuation/Abhyankar/LocalEquality.lean` uses the multipliers.
 * `Singularity.Monomialization.natCast_add_le_ringKrullDim_of_forall_exists`, `Singularity.Monomialization.rank_add_trdeg_le_of_forall_exists`: Case B.
 * `Singularity.Monomialization.rank_add_trdeg_le_of_exists`: Case A, from the inequality in lower dimension.
+* `Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists`: Case A with its case of equality, from `Singularity.Monomialization.AbhyankarExtensionStep` and the case of equality in lower dimension. The case of equality in `Singularity/Valuation/Abhyankar/LocalEquality.lean` uses it.
 * `Singularity.Monomialization.rank_add_trdeg_le_of_ringKrullDim_le`: the induction on the dimension, `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n` when `dim R ≤ n`.
 * `Singularity.Monomialization.exists_valuationRationalRank_add_trdeg_le_ringKrullDim`: Theorem 4.3.2, the local form.
 
@@ -507,6 +508,20 @@ theorem rank_le_rank_add_rank_quotient {G : Type*} [CommGroup G] (N : Subgroup G
   rw [← LinearMap.rank_range_add_rank_ker f, hker, rank_range_of_injective i hi]
   exact (add_comm _ _).le.trans (add_le_add le_rfl (Submodule.rank_le _))
 
+/-- Let `N` be a subgroup of a commutative group `G`. If `N` and `G / N` are finitely generated, then so is `G`. -/
+theorem finite_of_finite_subgroup_of_finite_quotient {G : Type*} [CommGroup G] (N : Subgroup G)
+    [Module.Finite ℤ (Additive N)] [Module.Finite ℤ (Additive (G ⧸ N))] :
+    Module.Finite ℤ (Additive G) := by
+  refine Module.Finite.of_exact (f := (MonoidHom.toAdditive N.subtype).toIntLinearMap)
+    (g := (MonoidHom.toAdditive (QuotientGroup.mk' N)).toIntLinearMap) (fun x => ?_) fun y => ?_
+  · constructor
+    · intro hx
+      exact ⟨Additive.ofMul ⟨_, (QuotientGroup.eq_one_iff _).mp hx⟩, rfl⟩
+    · rintro ⟨y, rfl⟩
+      exact (QuotientGroup.eq_one_iff _).mpr (Additive.toMul y).2
+  · obtain ⟨x, hx⟩ := QuotientGroup.mk'_surjective N (Additive.toMul y)
+    exact ⟨Additive.ofMul x, hx⟩
+
 /-- Isomorphic groups have the same rank over `ℤ`. -/
 theorem rank_eq_of_mulEquiv {G H : Type u} [CommGroup G] [CommGroup H] (e : G ≃* H) :
     Module.rank ℤ (Additive G) = Module.rank ℤ (Additive H) :=
@@ -593,16 +608,52 @@ theorem rank_valueGroup_add_trdeg_le {L E : Type u} [Field L] [Field E] [Algebra
         rw [rank_eq_of_mulEquiv e, add_assoc]
     _ ≤ _ := add_le_add le_rfl h1
 
+/-- **The step of Theorem 2.2.2 of Volume 3 in the case of equality.** Let `L → E` be a field extension with `E` finitely generated over `L`, let `O` be a valuation ring of `E`, and let `u` be the valuation ring of the restriction of `v_O` to `L`. If `Γ_u` is finitely generated and `rk Γ_O + trdeg_{κ_u} κ_O = rk Γ_u + trdeg_L E`, then `Γ_O` is finitely generated and `κ_O` is finitely generated over `κ_u`. The case of equality of Theorem 4.3.2 uses it in Case A. This is a definition of a proposition. -/
+def AbhyankarExtensionStep : Prop :=
+  ∀ (L E : Type u) [Field L] [Field E] [Algebra L E] (O : ValuationSubring E)
+    [(O.valuation.comap (algebraMap L E)).HasExtension O.valuation],
+    (⊤ : IntermediateField L E).FG →
+    Module.Finite ℤ (Additive (O.valuation.comap (algebraMap L E)).valuationSubring.ValueGroupˣ) →
+    Module.rank ℤ (Additive O.ValueGroupˣ) +
+        Algebra.trdeg (ResidueField (O.valuation.comap (algebraMap L E)).valuationSubring)
+          (ResidueField O.valuation.valuationSubring) =
+      Module.rank ℤ (Additive (O.valuation.comap (algebraMap L E)).valuationSubring.ValueGroupˣ) +
+        Algebra.trdeg L E →
+    Module.Finite ℤ (Additive O.ValueGroupˣ) ∧
+      (⊤ : IntermediateField (ResidueField (O.valuation.comap (algebraMap L E)).valuationSubring)
+        (ResidueField O.valuation.valuationSubring)).FG
+
 end Extension
 
 section CaseA
 
 open Cardinal
 
-/-- **Case A of Step 3.** Let `(R, 𝔪)` be a Noetherian local domain of dimension at most `n`, with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that some nonzero `z ∈ R` has `v(z) ≥ v(w)` for some `w ∈ 𝔪^N`, for each `N`, and that the inequality holds in dimension less than `n`. Then `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n`.
+/-- The count of Case A in the case of equality. If `a + b ≤ n`, `r_W + t_W ≤ a`, `r_u + t_u ≤ b`, `r_O + t_O ≤ r_u + t_W`, `r_v ≤ r_O + r_W`, `t_v ≤ t_u + t_O` and `r_v + t_v = n`, then `r_W + t_W = a`, `r_u + t_u = b` and `r_O + t_O = r_u + t_W`. -/
+theorem add_eq_and_add_eq_of_le_of_add_eq {rv tv rO rW ru tW tu tO : Cardinal} {a b n : ℕ}
+    (hrV : rv ≤ rO + rW) (htV : tv ≤ tu + tO) (hext : rO + tO ≤ ru + tW) (h1 : rW + tW ≤ a)
+    (h2 : ru + tu ≤ b) (hab : a + b ≤ n) (h : rv + tv = n) :
+    rW + tW = a ∧ ru + tu = b ∧ rO + tO = ru + tW := by
+  have hf : ∀ c : Cardinal, ∀ m : ℕ, c ≤ m → ∃ x : ℕ, c = x := fun c m hc =>
+    lt_aleph0.mp (hc.trans_lt natCast_lt_aleph0)
+  obtain ⟨xW, rfl⟩ := hf rW a (le_self_add.trans h1)
+  obtain ⟨yW, rfl⟩ := hf tW a (le_add_self.trans h1)
+  obtain ⟨xu, rfl⟩ := hf ru b (le_self_add.trans h2)
+  obtain ⟨yu, rfl⟩ := hf tu b (le_add_self.trans h2)
+  have hext' : rO + tO ≤ ((xu + yW : ℕ) : Cardinal) := by rw [Nat.cast_add]; exact hext
+  obtain ⟨xO, rfl⟩ := hf rO _ (le_self_add.trans hext')
+  obtain ⟨yO, rfl⟩ := hf tO _ (le_add_self.trans hext')
+  obtain ⟨xv, rfl⟩ := hf rv n (le_self_add.trans h.le)
+  obtain ⟨yv, rfl⟩ := hf tv n (le_add_self.trans h.le)
+  norm_cast at hrV htV hext h1 h2 h ⊢
+  exact ⟨by omega, by omega, by omega⟩
 
-Let `δ` be the largest value of a generator of `𝔪`, so that `v ≤ δ^N` on `𝔪^N`. The coarsening `w` of `v` along the convex subgroup generated by `δ` has center a prime `𝔮` of `R` with `z ∈ 𝔮` and `𝔮 ≠ 𝔪`. Then `w` dominates `R_𝔮`, the valuation `v̄` induced by `v` on `κ_w` restricts to a valuation of `κ(𝔮)` that dominates `R / 𝔮`, and the inequality for `R_𝔮` and `R / 𝔮` gives the inequality for `R`. -/
-theorem rank_add_trdeg_le_of_exists {n : ℕ}
+/-- **Case A of Step 3, with the case of equality.** Let `(R, 𝔪)` be a Noetherian local domain of dimension at most `n`, with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that some nonzero `z ∈ R` has `v(z) ≥ v(w)` for some `w ∈ 𝔪^N`, for each `N`, and that the inequality holds in dimension less than `n`. Then `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n`.
+
+Let `δ` be the largest value of a generator of `𝔪`, so that `v ≤ δ^N` on `𝔪^N`. The coarsening `w` of `v` along the convex subgroup generated by `δ` has center a prime `𝔮` of `R` with `z ∈ 𝔮` and `𝔮 ≠ 𝔪`. Then `w` dominates `R_𝔮`, the valuation `v̄` induced by `v` on `κ_w` restricts to a valuation of `κ(𝔮)` that dominates `R / 𝔮`, and the inequality for `R_𝔮` and `R / 𝔮` gives the inequality for `R`.
+
+The second part is the case of equality. Assume `Singularity.Monomialization.AbhyankarExtensionStep` and the case of equality in dimension less than `n`. If `rk Γ_v + trdeg_{R/𝔪} κ_v = n`, then each inequality of the proof is an equality. So `Γ_w`, `Γ_u` and `Γ_{v̄}` are finitely generated, and so is `Γ_v`, an extension of `Γ_w` by `Γ_{v̄}`. And `κ_v ≅ κ_{v̄}` is finitely generated over `κ_u`, which is finitely generated over `κ(R / 𝔮) ≅ R/𝔪`. -/
+theorem rank_add_trdeg_le_and_finite_of_exists {n : ℕ}
     (IH : ∀ m < n, ∀ (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
       (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K)
       [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)], ringKrullDim R ≤ m →
@@ -612,7 +663,19 @@ theorem rank_add_trdeg_le_of_exists {n : ℕ}
     [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)] (hn : ringKrullDim R ≤ n)
     {z : R} (hz : z ≠ 0) (hA : ∀ N : ℕ, ∃ w ∈ maximalIdeal R ^ N,
       V.valuation (algebraMap R K z) ≤ V.valuation (algebraMap R K w)) :
-    Module.rank ℤ (Additive V.ValueGroupˣ) + Algebra.trdeg (ResidueField R) (ResidueField V) ≤ n := by
+    Module.rank ℤ (Additive V.ValueGroupˣ) + Algebra.trdeg (ResidueField R) (ResidueField V) ≤ n ∧
+      (AbhyankarExtensionStep.{u} →
+        (∀ m < n, ∀ (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
+          (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K)
+          [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)], ringKrullDim R ≤ m →
+          Module.rank ℤ (Additive V.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField R) (ResidueField V) = m →
+          Module.Finite ℤ (Additive V.ValueGroupˣ) ∧
+            (⊤ : IntermediateField (ResidueField R) (ResidueField V)).FG) →
+        Module.rank ℤ (Additive V.ValueGroupˣ) +
+          Algebra.trdeg (ResidueField R) (ResidueField V) = n →
+        Module.Finite ℤ (Additive V.ValueGroupˣ) ∧
+          (⊤ : IntermediateField (ResidueField R) (ResidueField V)).FG) := by
   classical
   -- The valuation `w` of `R`, with `w ≤ 1`.
   set w : Valuation R V.ValueGroup := V.valuation.comap (algebraMap R K)
@@ -863,24 +926,79 @@ theorem rank_add_trdeg_le_of_exists {n : ℕ}
     exact congrArg _ (Subtype.ext (hkey r))
   have htRV := trdeg_le_trdeg_of_comp_eq _ g hf g.injective hsq
   -- The sum.
-  calc _ ≤ (Module.rank ℤ (Additive O.ValueGroupˣ) + Module.rank ℤ (Additive W.ValueGroupˣ)) +
-        (Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u) +
-          Algebra.trdeg (ResidueField u) (ResidueField O.valuation.valuationSubring)) :=
-        add_le_add hrV (htRV.trans htr.ge)
-    _ = (Module.rank ℤ (Additive O.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField u) (ResidueField O.valuation.valuationSubring)) +
-        (Module.rank ℤ (Additive W.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := by ring
-    _ ≤ (Module.rank ℤ (Additive u.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField (Localization.AtPrime q)) (ResidueField W)) +
-        (Module.rank ℤ (Additive W.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := add_le_add hext le_rfl
-    _ = (Module.rank ℤ (Additive W.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField (Localization.AtPrime q)) (ResidueField W)) +
-        (Module.rank ℤ (Additive u.ValueGroupˣ) +
-          Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := by ring
-    _ ≤ a' + b' := add_le_add IH1 IH2
-    _ ≤ n := by exact_mod_cast hab
+  have hle : Module.rank ℤ (Additive V.ValueGroupˣ) +
+      Algebra.trdeg (ResidueField R) (ResidueField V) ≤ n :=
+    calc _ ≤ (Module.rank ℤ (Additive O.ValueGroupˣ) + Module.rank ℤ (Additive W.ValueGroupˣ)) +
+          (Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u) +
+            Algebra.trdeg (ResidueField u) (ResidueField O.valuation.valuationSubring)) :=
+          add_le_add hrV (htRV.trans htr.ge)
+      _ = (Module.rank ℤ (Additive O.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField u) (ResidueField O.valuation.valuationSubring)) +
+          (Module.rank ℤ (Additive W.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := by ring
+      _ ≤ (Module.rank ℤ (Additive u.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField (Localization.AtPrime q)) (ResidueField W)) +
+          (Module.rank ℤ (Additive W.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := add_le_add hext le_rfl
+      _ = (Module.rank ℤ (Additive W.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField (Localization.AtPrime q)) (ResidueField W)) +
+          (Module.rank ℤ (Additive u.ValueGroupˣ) +
+            Algebra.trdeg (ResidueField (R ⧸ q)) (ResidueField u)) := by ring
+      _ ≤ a' + b' := add_le_add IH1 IH2
+      _ ≤ n := by exact_mod_cast hab
+  refine ⟨hle, fun hS IHeq heqn => ?_⟩
+  -- The case of equality: each inequality is an equality.
+  obtain ⟨h1, h2, h3⟩ := add_eq_and_add_eq_of_le_of_add_eq hrV (htRV.trans htr.ge) hext IH1 IH2
+    hab heqn
+  obtain ⟨hW, hκW⟩ := IHeq a' (by omega) (Localization.AtPrime q) K W hdimRq.le h1
+  obtain ⟨hu, hκu⟩ := IHeq b' (by omega) (R ⧸ q) (ResidueField (Localization.AtPrime q)) u hdimA.le h2
+  obtain ⟨hO, hκO⟩ := hS _ _ O hκW hu h3
+  -- `Γ_v` is an extension of `Γ_W` by `Γ_O`.
+  have : Module.Finite ℤ (Additive H) := Module.Finite.equiv (MulEquiv.toAdditive e2).toIntLinearEquiv
+  have : Module.Finite ℤ (Additive (V.ValueGroupˣ ⧸ H)) :=
+    Module.Finite.equiv (MulEquiv.toAdditive e1.symm).toIntLinearEquiv
+  refine ⟨finite_of_finite_subgroup_of_finite_quotient H, ?_⟩
+  -- `κ_v ≅ κ_O` is finitely generated over `κ_u`, which is finitely generated over `κ(R / 𝔮)`.
+  have hgs : Function.Surjective g := by
+    intro y
+    obtain ⟨x, rfl⟩ := residue_surjective y
+    have hx : (x : ResidueField W) ∈ O := O.valuationSubring_valuation.le x.2
+    obtain ⟨t, ht⟩ := (ValuationSubring.residueFieldEquivReductionOfLE hVW).surjective
+      (residue O ⟨x, hx⟩)
+    refine ⟨t, ?_⟩
+    change ResidueField.map ι (ValuationSubring.residueFieldEquivReductionOfLE hVW t) = _
+    rw [ht, ResidueField.map_residue]
+    rfl
+  have hqO : (algebraMap (ResidueField (R ⧸ q)) (ResidueField O.valuation.valuationSubring)).EssFiniteType :=
+    RingHom.EssFiniteType.comp
+      (RingHom.essFiniteType_algebraMap.mpr (IntermediateField.fg_top_iff.mp hκu))
+      (RingHom.essFiniteType_algebraMap.mpr (IntermediateField.fg_top_iff.mp hκO))
+  have h4 := ((RingHom.FiniteType.of_surjective _ hf).essFiniteType).comp hqO
+  rw [hsq] at h4
+  let e := RingEquiv.ofBijective g ⟨g.injective, hgs⟩
+  have h5 := h4.comp (RingHom.FiniteType.of_surjective
+    (e.symm : ResidueField O.valuation.valuationSubring →+* ResidueField V) e.symm.surjective).essFiniteType
+  have h6 : (e.symm : ResidueField O.valuation.valuationSubring →+* ResidueField V).comp
+      (g.comp (algebraMap (ResidueField R) (ResidueField V))) =
+        algebraMap (ResidueField R) (ResidueField V) := by
+    ext x
+    exact e.symm_apply_apply (algebraMap (ResidueField R) (ResidueField V) x)
+  rw [h6] at h5
+  exact IntermediateField.fg_top_iff.mpr (RingHom.essFiniteType_algebraMap.mp h5)
+
+/-- **Case A of Step 3.** Let `(R, 𝔪)` be a Noetherian local domain of dimension at most `n`, with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that some nonzero `z ∈ R` has `v(z) ≥ v(w)` for some `w ∈ 𝔪^N`, for each `N`, and that the inequality holds in dimension less than `n`. Then `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n`. This is the first part of `Singularity.Monomialization.rank_add_trdeg_le_and_finite_of_exists`. -/
+theorem rank_add_trdeg_le_of_exists {n : ℕ}
+    (IH : ∀ m < n, ∀ (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
+      (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K)
+      [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)], ringKrullDim R ≤ m →
+      Module.rank ℤ (Additive V.ValueGroupˣ) + Algebra.trdeg (ResidueField R) (ResidueField V) ≤ m)
+    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
+    {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K)
+    [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)] (hn : ringKrullDim R ≤ n)
+    {z : R} (hz : z ≠ 0) (hA : ∀ N : ℕ, ∃ w ∈ maximalIdeal R ^ N,
+      V.valuation (algebraMap R K z) ≤ V.valuation (algebraMap R K w)) :
+    Module.rank ℤ (Additive V.ValueGroupˣ) + Algebra.trdeg (ResidueField R) (ResidueField V) ≤ n :=
+  (rank_add_trdeg_le_and_finite_of_exists IH V hn hz hA).1
 
 end CaseA
 
