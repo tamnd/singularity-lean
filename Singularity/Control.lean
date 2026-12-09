@@ -22,6 +22,7 @@ import Singularity.Control.LogBlowupChartAt
 import Singularity.Control.LogChartFace
 import Singularity.Control.LogChartSpread
 import Singularity.Control.LogChartFlat
+import Singularity.Control.LogChartStratum
 import Singularity.Control.LogBlowupChartCone
 import Singularity.Control.LogCompletionFlat
 import Singularity.Control.LogPBasis
@@ -136,6 +137,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.face`, `LogChart.isFaceOf_face`, `LogChart.stratumIdeal`, `Face.isToricMonoid_monoid`: the face `{a ∈ Q : e^a ∉ 𝔭}` of the monoid of a log chart at a prime `𝔭`, the ideal of its stratum, and the face as a toric monoid of its own lattice (a step of the proof of Appendix A.3.2 for schemes of finite type over a field of characteristic `p`).
 * `LogChart.exists_spread`, `LogChart.exists_spread_radical`, `LogChart.exists_spread_integral`: a log chart at `x` spreads out to an affine open `V₀ ∋ x`, sections `e^a ∈ Γ(W, V₀)` with `e^0 = 1`, `e^(a + b) = e^a e^b` and germs the chart monomials at `x`, with `√π_z = √(e^a)` at every `z ∈ V₀` for interior `a` on a locally Noetherian scheme, and with `Γ(W, V₀)` a domain when the local rings are domains (a step of the proof of Appendix A.3.2).
 * `LogChart.ofFlat`, `LogChart.ringKrullDim_eq_of_flat`: a log chart of a Noetherian local ring `T` from a flat map `𝔽_p[Q] → T` that sends the monomials `t^a`, `a ≠ 0`, into the maximal ideal and whose boundary quotient is regular (a step of the proof of Appendix A.3.2 for schemes of finite type over a field of characteristic `p`).
+* `LogChart.stratumChart`, `LogChart.flat_stratumMap`, `Face.algQuotEquiv`, `IsToricMonoid.exists_isInteriorElement`: the ring `R / I_{Q \ F}` of the stratum of a prime `𝔭` of a log regular ring of characteristic `p` is flat over `𝔽_p[F]` and log regular with chart monoid the face `F` (a step of the proof of Appendix A.3.2 for schemes of finite type over a field of characteristic `p`).
 * `IsLogRefinementMap.of_ringEquiv`: a log refinement map followed by a ring isomorphism is a log refinement map for the transported chart (step 4 of the proof of Proposition 9.1.2(c)).
 * `modelLogLifting`: for `X` of finite type over an F-finite field the lifting property holds at the local rings of the models (`ModelLogLifting`).
 * `taylorValueTransfer`, `controlsAt_trans_of_finiteType`: the remark after Proposition 9.3.7 and Proposition 9.3.7 itself (transitivity of control) for an integral normal Noetherian scheme of finite type over an F-finite field, from Proposition 6.2.5(1), (2) (`IsNormalizedBlowup.universalProperty`), Theorem 6.2.4 for normalized blowups (`exists_isNormalizedBlowup`), Kato's result `KatoLogRefinement` (Proposition 9.1.2(c)) and Appendix A.3.2 (`KatoChartNear`).
