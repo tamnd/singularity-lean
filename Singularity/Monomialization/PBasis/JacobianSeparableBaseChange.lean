@@ -18,6 +18,7 @@ This file proves Proposition 3.3.7 of Volume 10 of the handbook in the form of t
 * `Singularity.isAbsolutePBasis_iff_isPBasisSet_range`: an injective finite family is a `p`-basis if and only if its range is a `p`-basis in the sense of Definition 3.2.1.
 * `Singularity.IsRingPBasis.exists_sumElim`: the first line of the proof of Proposition 3.3.7. If `k'/k` is separable and `k'` is F-finite, a finite `p`-basis `b` of `k` extends to a finite `p`-basis `b'` of `k'` indexed by `ι ⊕ ι'`, with `b' (Sum.inl m)` the image of `b m`.
 * `Singularity.IsRingPBasis.fittingIdeal_kaehlerDifferential_baseChange_of_separable`: `Fitt_{n+δ'}(Ω_{A'}) = Fitt_{n+δ}(Ω_A) A'` with `δ = pdeg k` and `δ' = pdeg k'`.
+* `Singularity.IsRingPBasis.absoluteJacobianIdeal_baseChange_of_separable`: if `X` and `X_{k'}` are integral of dimension `n`, then `Jac(A') = Jac(A) A'`, for any finite `p`-basis of `k'`.
 * `Singularity.IsRingPBasis.compl_regularLocus_baseChange_of_separable`: if `X` and `X_{k'}` are integral of dimension `n`, then `Sing(X_{k'})` is the preimage of `Sing(X)`.
 
 ## The proof
@@ -113,6 +114,26 @@ theorem IsRingPBasis.fittingIdeal_kaehlerDifferential_baseChange_of_separable
   rw [pDegree_eq_of_isAbsolutePBasis hb'.isAbsolutePBasis,
     pDegree_eq_of_isAbsolutePBasis hb.isAbsolutePBasis, ENat.toNat_natCast, ENat.toNat_natCast]
   exact hb.fittingIdeal_kaehlerDifferential_baseChange_add_card hb' hbb g n
+
+/-- **Proposition 3.3.7, the Jacobian ideal, for a separable extension.** Let `k'/k` be a separable extension with `k'` F-finite, and let `b` and `c` be finite `p`-bases of `k` and `k'`, with `c` arbitrary. Let `I = (g_1, ..., g_r)` be a prime of `k[T]` such that `I k'[T]` is prime, and let `A = k[T]/I` and `A' = k'[T]/I k'[T]` both have dimension `n`. Then `Jac(A') = Jac(A) A'`, with the Jacobian ideals taken to be ideals of minors. -/
+theorem IsRingPBasis.absoluteJacobianIdeal_baseChange_of_separable
+    [Algebra.IsTranscendentalSeparable k k'] (hk' : IsFFiniteField k' p) (hb : IsRingPBasis p b)
+    {κ : Type*} [Fintype κ] [DecidableEq κ] {c : κ → k'} (hc : IsRingPBasis p c)
+    {σ : Type u} [Fintype σ] {r : ℕ} (g : Fin r → MvPolynomial σ k)
+    [(span (Set.range g)).IsPrime]
+    [(span (Set.range fun a => map (algebraMap k k') (g a))).IsPrime] {n : ℕ}
+    (hn : ringKrullDim (MvPolynomial σ k ⧸ span (Set.range g)) = n)
+    (hn' : ringKrullDim (MvPolynomial σ k' ⧸
+      span (Set.range fun a => map (algebraMap k k') (g a))) = n) :
+    hc.absoluteJacobianIdeal (fun a => map (algebraMap k k') (g a)) =
+      (hb.absoluteJacobianIdeal g).map (quotientMapBaseChange g) := by
+  have hκ : Fintype.card κ = (pDegree k' p).toNat := by
+    rw [pDegree_eq_of_isAbsolutePBasis hc.isAbsolutePBasis, ENat.toNat_natCast]
+  have hι : Fintype.card ι = (pDegree k p).toNat := by
+    rw [pDegree_eq_of_isAbsolutePBasis hb.isAbsolutePBasis, ENat.toNat_natCast]
+  rw [hc.absoluteJacobianIdeal_eq_fittingIdeal _ hn', hb.absoluteJacobianIdeal_eq_fittingIdeal g hn,
+    hκ, hι]
+  exact hb.fittingIdeal_kaehlerDifferential_baseChange_of_separable hk' g n
 
 /-- **Proposition 3.3.7, the singular locus, for a separable extension.** Let `k'/k` be a separable extension with `k'` F-finite, and let `k` have a finite `p`-basis. Let `I = (g_1, ..., g_r)` be a prime of `k[T]` such that `I k'[T]` is prime, and let `A = k[T]/I` and `A' = k'[T]/I k'[T]` both have dimension `n`. Then `Sing(Spec A')` is the preimage of `Sing(Spec A)`. -/
 theorem IsRingPBasis.compl_regularLocus_baseChange_of_separable
