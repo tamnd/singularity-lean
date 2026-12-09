@@ -12808,6 +12808,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.4(1), from A.1.16: the image of the reduction map of a model p of (X, pi) with X locally Noetherian is the preimage of V(pi). The book applies Proposition 7.3.6(4) to the pair (W, pi O_W); the proof needs only that W is reduced and that the preimage of V(pi) has empty interior.'
+    - name: Singularity.LinkPoint.centre_mem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, auxiliary: a point of the link L(X, pi) is centred in V(pi).'
+    - name: Singularity.LinkPoint.stalkIdeal_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, auxiliary: the stalk of pi at the centre of a point of the link L(X, pi) is nonzero.'
+    - name: Singularity.LinkPoint.one_div_mem_stratumSimplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (2) after Definition 7.6.1, auxiliary: with one component D_i through a point, the weight 1/m_i lies in the simplex of the stratum.'
+    - name: Singularity.LinkPoint.isDivisorialPoint_of_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (2) after Definition 7.6.1: for an snc pair, the vertex Phi_(D_i)(1/m_i) of the skeleton is the divisorial point w_(D_i) of the component D_i, with W = X, and it is centred at the generic point of D_i.'
+    - name: Singularity.LinkPoint.isMonomialAt_of_centre_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (2) after Definition 7.6.1: for an snc pair over a field, the point of the link centred at the generic point of a component D_i, that is w_(D_i), is the vertex Phi_(D_i)(1/m_i) of the skeleton.'
+    - name: Singularity.LinkPoint.exists_isDivisorialPoint_isMonomialAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example (2) after Definition 7.6.1: for an snc pair over a field, the divisorial point w_(D_i) of a component D_i exists and is the vertex Phi_(D_i)(1/m_i) of the skeleton.'
     - name: Singularity.isHomeomorph_comap_of_isIso_restrict_supportCompl
       kind: theorem
       status: proved
