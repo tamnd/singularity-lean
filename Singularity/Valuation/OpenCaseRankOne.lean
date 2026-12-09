@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.AdjoinRootRegular
+import Singularity.Monomialization.Abhyankar.RankReduction
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Valuation.OpenCaseNonAbhyankar
 import Singularity.Valuation.OpenCasePatchFund4
@@ -12,7 +13,7 @@ import Singularity.Valuation.OpenCasePatchFund4
 
 The theorem `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar` of `Singularity/Valuation/OpenCaseNonAbhyankar.lean` has the hypothesis `hout : FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar p 4 k`. It asks for foliated log monomialization along each valuation `V` with an algebraic residue field, a rational rank less than 4, and `V` not in the class of Problem W. Such a valuation has a rank that is not 1 (`Singularity.ringKrullDim_ne_one_of_outsideOpenCaseNonAbhyankar`). On paper the rank is 2 or 3.
 
-This file removes `hout` from the main reduction. It replaces it by the reduction of local uniformization to valuations of rank 1 of Novacoski and Spivakovsky [NS14, Theorem 1.1] (`Singularity.RankOneReductionOverField`). That theorem is published, but the library does not prove it. It is an explicit hypothesis here, in the same way as the theorem of Knaf and Kuhlmann is the hypothesis `localUniformization_abhyankar`.
+This file removes `hout` from the main reduction. It replaces it by the reduction of local uniformization to valuations of rank 1 of Novacoski and Spivakovsky [NS14, Theorem 1.1] (`Singularity.RankOneReductionOverField`). The library proves this reduction for every field `k` and every `n` (`Singularity.rankOneReductionOverField_holds`), from Theorem 13.5.2(a) of Volume 10 of the handbook (`Singularity.Monomialization.localUniformizationOverInDim_of_ringKrullDim_eq_one`). So it is not a hypothesis of the theorems of this file.
 
 The argument has three parts.
 
@@ -22,26 +23,27 @@ The argument has three parts.
 
 ## Main definitions
 
-* `Singularity.RankOneReductionOverField`: [NS14, Theorem 1.1] for local rings that are essentially of finite type over a field `k`, in the affine form of `HasLocalUniformization`. This is a hypothesis.
+* `Singularity.RankOneReductionOverField`: [NS14, Theorem 1.1] for function fields over a field `k`, in the affine form of `HasLocalUniformization`.
 * `Singularity.FoliatedLogMonomializationOutsideOpenCaseRankOne`: the part of `hout` for valuations of rank 1.
 * `Singularity.FoliatedLogMonomializationRankOne`, `Singularity.MonomialInseparableStepRankOne` and `Singularity.RegularCenterInseparableStepRankOne`: foliated log monomialization, the monomial step and the step of degree `p` for the valuations of rank 1 with an algebraic residue field and a rational rank less than `n`.
 
 ## Main results
 
+* `Singularity.rankOneReductionOverField_holds`: `RankOneReductionOverField k n` holds for every field `k` and every `n`.
 * `Singularity.ringKrullDim_comap_eq_of_isPurelyInseparable`: the restriction of a valuation to a subfield `M` with `L/M` purely inseparable has the same rank.
 * `Singularity.foliatedLogMonomializationOutsideOpenCaseRankOne`: the part of `hout` for valuations of rank 1 holds, because it is empty.
 * `Singularity.foliatedLogMonomializationRankOne_of_problemW`: Problem W alone gives foliated log monomialization along the valuations of rank 1 of the route.
 * `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW`: over a perfect field, local uniformization of a valuation of rank 1, without `hout`.
-* `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction`: `LocalUniformizationPerfectInDim p 4` without `hout`, with [NS14] as a hypothesis.
+* `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction`: `LocalUniformizationPerfectInDim p 4` without `hout`.
 * `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction`: each valuation of a function field over a perfect field in the class of `hout` has local uniformization, without `hout`. The hypotheses of the class are not used.
 * `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction` and `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4`: the main reduction without `hout`, with `hpatch` or with the `Fund_4` form of `hpatch`.
 * `Singularity.rankOneReductionInDim_of_rankOneReductionOverField`: the form of this file gives the form `Singularity.RankOneReductionInDim` of `Singularity/Valuation/LocalUniformizationCells.lean`.
 
 ## What is not proved
 
-The hypotheses of the main theorems are not proved. [NS14, Theorem 1.1] is published, but the library does not prove it. The new main theorems do not have `hout`, but they have `RankOneReductionOverField` for perfect fields of characteristic `p` and transcendence degree 4. So the gain is that the open hypothesis `hout` is replaced by a published theorem. This file does not show that `RankOneReductionOverField` and the other hypotheses give `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`: [NS14] gives local uniformization, not foliated log monomialization. It shows that they give the statement that the main reduction needs, `LocalUniformizationPerfectInDim p 4`. This file does not prove resolution in dimension 4.
+The other hypotheses of the main theorems are not proved. The new main theorems do not have `hout`, and the reduction to rank 1 that replaces it is proved. This file does not show that the hypotheses give `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`: [NS14] gives local uniformization, not foliated log monomialization. It shows that they give the statement that the main reduction needs, `LocalUniformizationPerfectInDim p 4`. This file does not prove resolution in dimension 4.
 
-The form of `RankOneReductionOverField` is not the literal statement of [NS14]. [NS14] works with a category `M` of noetherian local rings that is closed under homomorphic images, finitely generated birational extensions and localizations, and with local uniformization by a sequence of local blowing ups (Definition 2.20 of [NS14]). Research note 134 checks that Theorem 1.1, for the class `M_{k,n}` of noetherian local rings `R` that are essentially of finite type over `k` such that the residue field at each minimal prime of `R` has transcendence degree at most `n` over `k`. This class contains rings that are not domains, and it is closed under the three operations of [NS14], gives `RankOneReductionOverField k n`. That check is on paper, not in Lean.
+The form of `RankOneReductionOverField` is not the literal statement of [NS14]. [NS14] works with a category `M` of noetherian local rings that is closed under homomorphic images, finitely generated birational extensions and localizations, and with local uniformization by a sequence of local blowing ups (Definition 2.20 of [NS14]). The form here is the affine form of `HasLocalUniformization` for function fields over `k`, and the proof does not use [NS14]: it is the proof of Proposition 3.43.8 of Volume 9 of the handbook over the fixed field `k`.
 
 ## References
 
@@ -100,13 +102,23 @@ section Hypotheses
 
 /-- **The reduction to rank 1 over a field `k`** (Novacoski and Spivakovsky [NS14, Theorem 1.1]). Let `k` be a field and `n` a natural number. Assume that each valuation of rank 1 of each function field `K'/k` with `trdeg_k K' ≤ n` has local uniformization. Then each valuation of each function field `K/k` with `trdeg_k K = n` has local uniformization.
 
-This is a hypothesis. The library does not prove it. [NS14, Theorem 1.1] says: let `M` be a category of noetherian local rings that is closed under homomorphic images, finitely generated birational extensions and localizations; if for each `R` in `M` each valuation of rank 1 centred in `R` has local uniformization, then each valuation centred in a member of `M` has local uniformization. Research note 134 checks on paper that this theorem, for the class `M_{k,n}` of noetherian local rings `R` that are essentially of finite type over `k` such that the residue field at each minimal prime of `R` has transcendence degree at most `n` over `k`. This class contains rings that are not domains, and it is closed under the three operations of [NS14], gives this statement. The check uses that local uniformization by local blowing ups (Definition 2.20 of [NS14]) and `HasLocalUniformization` agree for valuations of function fields over `k`. [NS14] has no condition on the characteristic. -/
+This is a definition of a proposition. It holds for every `k` and `n` (`Singularity.rankOneReductionOverField_holds`). [NS14, Theorem 1.1] says: let `M` be a category of noetherian local rings that is closed under homomorphic images, finitely generated birational extensions and localizations; if for each `R` in `M` each valuation of rank 1 centred in `R` has local uniformization, then each valuation centred in a member of `M` has local uniformization. Research note 134 checks on paper that this theorem, for the class `M_{k,n}` of noetherian local rings `R` that are essentially of finite type over `k` such that the residue field at each minimal prime of `R` has transcendence degree at most `n` over `k`. This class contains rings that are not domains, and it is closed under the three operations of [NS14], gives this statement. The check uses that local uniformization by local blowing ups (Definition 2.20 of [NS14]) and `HasLocalUniformization` agree for valuations of function fields over `k`. [NS14] has no condition on the characteristic. -/
 def RankOneReductionOverField (k : Type u) [Field k] (n : ℕ) : Prop :=
   (∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K → Algebra.trdeg k K ≤ n →
     ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K], ringKrullDim V = 1 →
       HasLocalUniformization k V) →
   ∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K → Algebra.trdeg k K = n →
     ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K], HasLocalUniformization k V
+
+/-- **The reduction to rank 1 over a field `k` holds.** For every field `k` and every `n`, `RankOneReductionOverField k n` holds. This is Theorem 13.5.2(a) of Volume 10 of the handbook (`Singularity.Monomialization.localUniformizationOverInDim_of_ringKrullDim_eq_one`): the proof of Proposition 3.43.8 of Volume 9 over the fixed field `k`, by induction on the transcendence degree and on the number of valuation rings above `V`. -/
+theorem rankOneReductionOverField_holds (k : Type u) [Field k] (n : ℕ) :
+    RankOneReductionOverField.{u} k n := by
+  intro hrk K _ _ hK htr V _ _
+  refine Monomialization.localUniformizationOverInDim_of_ringKrullDim_eq_one (n := n)
+    (fun L _ _ hL hLn W hW hkW => ?_) n le_rfl K hK htr V
+  let _ : Algebra k W := ((algebraMap k L).codRestrict W hkW).toAlgebra
+  have : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact hrk L hL hLn W hW
 
 variable (p n : ℕ) (k : Type v) [Field k]
 
@@ -340,21 +352,20 @@ theorem localUniformizationInDim_lt_four (p : ℕ) (hp : p.Prime)
     exact htwo k K hK htr V
   · exact hthree p hp
 
-/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout`.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4, `MonomialInseparableStepRankOne p 4 k` and the reduction to rank 1 of Novacoski and Spivakovsky (`RankOneReductionOverField k 4`). Assume the theorem of Temkin, the theorem of Knaf and Kuhlmann, `LocalUniformizationTrdegTwo` and `localUniformization_three`. Then `LocalUniformizationPerfectInDim p 4` holds.
+/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout`.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4 and `MonomialInseparableStepRankOne p 4 k`. Assume the theorem of Temkin, the theorem of Knaf and Kuhlmann, `LocalUniformizationTrdegTwo` and `localUniformization_three`. Then `LocalUniformizationPerfectInDim p 4` holds.
 
-The reduction to rank 1 asks for local uniformization of the valuations of rank 1 of function fields `K'/k` with `trdeg_k K' ≤ 4`. For `trdeg_k K' < 4` it holds for all valuations. For `trdeg_k K' = 4` it is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW`. -/
+The reduction to rank 1 of Novacoski and Spivakovsky (`rankOneReductionOverField_holds`) asks for local uniformization of the valuations of rank 1 of function fields `K'/k` with `trdeg_k K' ≤ 4`. For `trdeg_k K' < 4` it holds for all valuations. For `trdeg_k K' = 4` it is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW`. -/
 theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction (p : ℕ) (hp : p.Prime)
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
     (hmono : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (hNS : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], RankOneReductionOverField k 4)
     (htem : localUniformization_inseparable.{u}) (habh : localUniformization_abhyankar.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u}) :
     LocalUniformizationPerfectInDim.{u} p 4 := by
   have : Fact p.Prime := ⟨hp⟩
   have hlow := localUniformizationInDim_lt_four p hp htwo hthree
   intro k K _ _ _ _ _ hK htr V _ _
-  refine hNS k (fun K' _ _ hK' htr' V' _ _ h1 => ?_) K hK htr V
+  refine rankOneReductionOverField_holds k 4 (fun K' _ _ hK' htr' V' _ _ h1 => ?_) K hK htr V
   obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 (htr'.trans_lt Cardinal.natCast_lt_aleph0)
   have hm4 : m ≤ 4 := by
     rw [hm] at htr'
@@ -372,7 +383,6 @@ theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReductio
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
     (hmono : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (hNS : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], RankOneReductionOverField k 4)
     (htem : localUniformization_inseparable.{u}) (habh : localUniformization_abhyankar.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     {k K : Type u} [Field k] [CharP k p] [PerfectField k] [Field K] [Algebra k K]
@@ -380,10 +390,10 @@ theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReductio
     [Algebra k V] [IsScalarTower k V K] (_hV : Algebra.IsAlgebraic k (ResidueField V))
     (_hA : ¬ IsAbhyankarValuation k V) (_hO : ¬ IsOpenCaseValuation 4 k V) :
     HasLocalUniformization k V :=
-  localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp hW hmono hNS htem habh
-    htwo hthree k K hK htr V
+  localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp hW hmono htem habh htwo
+    hthree k K hK htr V
 
-/-- **Resolution in dimension 4 from Problem W, without the outside hypothesis.** This is `resolutionDimFourCharP_of_problemW_nonAbhyankar` with three changes. The hypothesis `hout` is removed. The hypothesis `hmono` is weakened to `MonomialInseparableStepRankOne`. The reduction to rank 1 of Novacoski and Spivakovsky [NS14, Theorem 1.1] is added, for perfect fields of characteristic `p` in transcendence degree 4 (`RankOneReductionOverField`). That theorem is published, but the library does not prove it. The library does not prove the hypotheses, and this theorem does not prove resolution in dimension 4. -/
+/-- **Resolution in dimension 4 from Problem W, without the outside hypothesis.** This is `resolutionDimFourCharP_of_problemW_nonAbhyankar` with two changes. The hypothesis `hout` is removed, through the reduction to rank 1 of Novacoski and Spivakovsky [NS14, Theorem 1.1], which is proved (`rankOneReductionOverField_holds`). The hypothesis `hmono` is weakened to `MonomialInseparableStepRankOne`. The library does not prove the hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -391,8 +401,6 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
     (habh : localUniformization_abhyankar.{u})
-    (hNS : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
-      RankOneReductionOverField k 4)
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
@@ -402,7 +410,7 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction
   rcases hn.lt_or_eq with hn | rfl
   · exact localUniformizationInDim_lt_four p hp htwo hthree n hn
   · exact hperf p hp (localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp
-      (hW p hp) (hmono p hp) (hNS p hp) htem habh htwo hthree)
+      (hW p hp) (hmono p hp) htem habh htwo hthree)
 
 /-- **The main reduction without the outside hypothesis, in the `Fund_4` form.** This is `resolutionDimFourCharP_of_problemW_rankOneReduction` with `hpatch` replaced by the four statements of `resolutionDimFourCharP_of_problemW_fund4`: `Fund_4` (open), the first half of Theorem 3.24.4 of Volume 9 (proved in the handbook), `StrongResolutionOfRegularModificationFour` and `ResolutionBaseChangeFour` (open as far as we know). The library does not prove the hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
@@ -412,8 +420,6 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
     (habh : localUniformization_abhyankar.{u})
-    (hNS : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
-      RankOneReductionOverField k 4)
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hfund : FundamentalTheoremFour.{u})
@@ -421,10 +427,10 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
     (hstrong : StrongResolutionOfRegularModificationFour.{u})
     (hbase : ResolutionBaseChangeFour.{u}) :
     ResolutionDimFourCharP.{u} :=
-  resolutionDimFourCharP_of_problemW_rankOneReduction hW htem hmono habh hNS hperf htwo hthree
+  resolutionDimFourCharP_of_problemW_rankOneReduction hW htem hmono habh hperf htwo hthree
     (resolution_of_localUniformization_four_of_fundamental hfund hreg hstrong hbase)
 
-/-- **The hypotheses of the previous main reduction, with [NS14], give the new main reduction.** The hypotheses of `resolutionDimFourCharP_of_problemW_nonAbhyankar` without `hout`, together with `RankOneReductionOverField`, give `ResolutionDimFourCharP` through the new theorem. -/
+/-- **The hypotheses of the previous main reduction give the new main reduction.** The hypotheses of `resolutionDimFourCharP_of_problemW_nonAbhyankar` without `hout` give `ResolutionDimFourCharP` through the new theorem. -/
 example
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -432,15 +438,13 @@ example
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepResidueAlgebraic.{u} p 4 k)
     (habh : localUniformization_abhyankar.{u})
-    (hNS : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
-      RankOneReductionOverField k 4)
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
     ResolutionDimFourCharP.{u} :=
   resolutionDimFourCharP_of_problemW_rankOneReduction hW htem
     (fun p hp k _ _ _ => monomialInseparableStepRankOne_of_residueAlgebraic (hmono p hp k))
-    habh hNS hperf htwo hthree hpatch
+    habh hperf htwo hthree hpatch
 
 end Reduction
 
