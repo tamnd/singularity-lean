@@ -87445,3 +87445,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian local domain of characteristic p with reduced completion is N-1 (Stacks 032Y in characteristic p).'
+    - name: Singularity.Algebra.mem_map_colon_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): for a flat ring map f : A -> B, an ideal I of A and u in A, if b f(u) lies in I B then b lies in (I : u) B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.comap_map_eq_of_retraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): if R -> S has an R-linear retraction, then I S meet R = I for each ideal I of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): if the Frobenius of R is flat, then so is each power of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_of_forall_mul_pow_mem_map_iterateFrobenius_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): in a Noetherian domain of characteristic p with flat Frobenius, if c is nonzero and c u^q lies in I^[q] for all q = p^e, then u lies in I, since c lies in every power of (I : u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_of_forall_mul_pow_mem_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): in a polynomial ring K[x_1, ..., x_n] over a field of characteristic p, if c is nonzero and c u^q lies in I^[q] for all q = p^e, then u lies in I (the Frobenius is flat by the theorem of Kunz). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_of_forall_mul_pow_mem_map_iterateFrobenius_of_retraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, a step towards the Cohen-Macaulay part in characteristic p (Frobenius purity, [HH90], [HR74]): for a ring R with an R-linear retraction K[x_1, ..., x_n] -> R over a field K of characteristic p, if c is nonzero and c u^q lies in I^[q] for all q = p^e, then u lies in I. The axioms are propext, Classical.choice and Quot.sound.'
