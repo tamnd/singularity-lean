@@ -58,62 +58,70 @@ theorem derivation_aeval_eq_sum {R A M : Type*} [CommRing R] [CommRing A] [Algeb
       Finset.sum_ite_eq', Finset.mem_univ, if_true]
     rw [add_comm]
 
+/-- Cramer's rule for vectors in a module: if `Σ_k A_ik w_k = 0` for all `i`, then `det A • w_j = 0`. -/
+theorem det_smul_eq_zero_of_forall_sum_eq_zero {L M : Type*} [CommRing L] [AddCommGroup M]
+    [Module L M] {m : ℕ} (A : Matrix (Fin m) (Fin m) L) (w : Fin m → M)
+    (h : ∀ i, ∑ k, A i k • w k = 0) (j : Fin m) : A.det • w j = 0 := by
+  calc A.det • w j = ∑ k, (A.adjugate * A) j k • w k := by
+        rw [Matrix.adjugate_mul]
+        simp [Matrix.one_apply, ite_smul]
+    _ = ∑ i, A.adjugate j i • ∑ k, A i k • w k := by
+        simp only [Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, mul_smul]
+        exact Finset.sum_comm
+    _ = 0 := by simp [h]
+
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
+
+/-- A derivation of `F(θ_1, …, θ_m)` over `F` that kills every `θ_j` is `0`. -/
+theorem derivation_eq_zero_of_adjoin {m : ℕ} {θ : Fin m → E} {M : Type*} [AddCommGroup M]
+    [Module (IntermediateField.adjoin F (Set.range θ)) M] [Module F M]
+    [IsScalarTower F (IntermediateField.adjoin F (Set.range θ)) M]
+    (D : Derivation F (IntermediateField.adjoin F (Set.range θ)) M)
+    (hD : ∀ j, D ⟨θ j, IntermediateField.subset_adjoin F _ ⟨j, rfl⟩⟩ = 0)
+    (x : IntermediateField.adjoin F (Set.range θ)) : D x = 0 := by
+  obtain ⟨x, hx⟩ := x
+  induction hx using IntermediateField.adjoin_induction with
+  | mem x hx =>
+    obtain ⟨j, rfl⟩ := hx
+    exact hD j
+  | algebraMap c => exact D.map_algebraMap c
+  | add x y hx hy ihx ihy => exact (D.map_add ⟨x, hx⟩ ⟨y, hy⟩).trans (by rw [ihx, ihy, add_zero])
+  | inv x hx ih => exact (D.leibniz_inv ⟨x, hx⟩).trans (by rw [ih, smul_zero])
+  | mul x y hx hy ihx ihy =>
+    exact (D.leibniz ⟨x, hx⟩ ⟨y, hy⟩).trans (by rw [ihx, ihy, smul_zero, smul_zero, add_zero])
 
 /-- A common zero `θ` of `P_1, …, P_m ∈ F[X_1, …, X_m]` at which the Jacobian determinant `det(∂P_i/∂X_j(θ))` is not `0` has coordinates separable algebraic over `F`: the module of differentials of `F(θ_1, …, θ_m)` over `F` is `0`. -/
 theorem isSeparable_of_det_ne_zero {m : ℕ} {θ : Fin m → E}
     {P : Fin m → MvPolynomial (Fin m) F} (hP : ∀ i, aeval θ (P i) = 0)
     (hJ : (Matrix.of fun i j => aeval θ (pderiv j (P i))).det ≠ 0) (j : Fin m) :
     IsSeparable F (θ j) := by
-  set L := IntermediateField.adjoin F (Set.range θ)
+  let L := IntermediateField.adjoin F (Set.range θ)
   let θL : Fin m → L := fun j => ⟨θ j, IntermediateField.subset_adjoin F _ ⟨j, rfl⟩⟩
-  have hval : ∀ Q : MvPolynomial (Fin m) F, ((aeval θL Q : L) : E) = aeval θ Q := fun Q =>
-    (aeval_algebraMap_apply E θL Q).symm
-  have hPL : ∀ i, aeval θL (P i) = 0 := fun i => Subtype.ext ((hval _).trans (hP i))
-  set A : Matrix (Fin m) (Fin m) L := Matrix.of fun i k => aeval θL (pderiv k (P i)) with hA_def
+  have hval : ∀ Q : MvPolynomial (Fin m) F, algebraMap L E (aeval θL Q) = aeval θ Q :=
+    fun Q => (aeval_algebraMap_apply E θL Q).symm
+  have hPL : ∀ i, aeval θL (P i) = 0 := fun i => (algebraMap L E).injective (by
+    rw [hval, hP, map_zero])
+  let A : Matrix (Fin m) (Fin m) L := Matrix.of fun i k => aeval θL (pderiv k (P i))
   have hA : A.det ≠ 0 := by
     intro h0
     apply hJ
-    have h1 := congrArg (algebraMap L E) h0
-    rw [map_zero, RingHom.map_det] at h1
-    convert h1 using 2
-    ext i k
-    exact (hval _).symm
-  have hw : ∀ j, KaehlerDifferential.D F L (θL j) = 0 := by
-    set w := fun j => KaehlerDifferential.D F L (θL j) with hw_def
-    have h0 : ∀ i, ∑ k, A i k • w k = 0 := fun i => by
-      rw [← derivation_aeval_eq_sum, hPL, map_zero]
-    intro j
-    have h1 : A.det • w j = 0 := by
-      calc A.det • w j = ∑ k, (A.adjugate * A) j k • w k := by
-            rw [Matrix.adjugate_mul]
-            simp [Matrix.one_apply, ite_smul]
-        _ = ∑ i, A.adjugate j i • ∑ k, A i k • w k := by
-            simp only [Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, mul_smul]
-            exact Finset.sum_comm
-        _ = 0 := by simp [h0]
-    exact (smul_eq_zero.1 h1).resolve_left hA
-  have hD : ∀ x : L, KaehlerDifferential.D F L x = 0 := by
-    rintro ⟨x, hx⟩
-    induction hx using IntermediateField.adjoin_induction with
-    | mem x hx =>
-      obtain ⟨j, rfl⟩ := hx
-      exact hw j
-    | algebraMap c => exact (KaehlerDifferential.D F L).map_algebraMap c
-    | add x y hx hy ihx ihy =>
-      exact ((KaehlerDifferential.D F L).map_add ⟨x, hx⟩ ⟨y, hy⟩).trans (by rw [ihx, ihy, add_zero])
-    | inv x hx ih =>
-      exact ((KaehlerDifferential.D F L).leibniz_inv ⟨x, hx⟩).trans (by rw [ih, smul_zero])
-    | mul x y hx hy ihx ihy =>
-      exact ((KaehlerDifferential.D F L).leibniz ⟨x, hx⟩ ⟨y, hy⟩).trans
-        (by rw [ihx, ihy, smul_zero, smul_zero, add_zero])
+    have h1 : (A.map (algebraMap L E)).det = 0 := by rw [← RingHom.map_det, h0, map_zero]
+    have h2 : A.map (algebraMap L E) = Matrix.of fun i j => aeval θ (pderiv j (P i)) :=
+      Matrix.ext fun i k => hval _
+    rwa [h2] at h1
+  have h0 : ∀ i, ∑ k, A i k • KaehlerDifferential.D F L (θL k) = 0 := fun i => by
+    have h := derivation_aeval_eq_sum (KaehlerDifferential.D F L) θL (P i)
+    rw [hPL, map_zero] at h
+    exact h.symm
+  have hw : ∀ j, KaehlerDifferential.D F L (θL j) = 0 := fun j =>
+    (smul_eq_zero.1 (det_smul_eq_zero_of_forall_sum_eq_zero A _ h0 j)).resolve_left hA
   have htop : (⊤ : Submodule L Ω[L⁄F]) = ⊥ := by
     rw [← KaehlerDifferential.span_range_derivation, Submodule.span_eq_bot]
     rintro _ ⟨x, rfl⟩
-    exact hD x
+    exact derivation_eq_zero_of_adjoin _ hw x
   have : Algebra.FormallyUnramified F L :=
     ⟨subsingleton_of_forall_eq 0 fun ω => (Submodule.eq_bot_iff _).1 htop ω Submodule.mem_top⟩
-  have := Algebra.FormallyUnramified.isSeparable F L
+  have : Algebra.IsSeparable F L := Algebra.FormallyUnramified.isSeparable F L
   exact (isSeparable_map_iff L.val Subtype.val_injective).2
     (Algebra.IsSeparable.isSeparable F (θL j))
 
@@ -161,9 +169,8 @@ theorem newtonStep_mem (hGl : ∀ i s, ((G i).coeff s : HahnSeries ℝ κ) ∈ l
     rw [← aeval_eq_evalInt h, ← aeval_algebraMap_apply]
     rfl
   set A' : Matrix (Fin m) (Fin m) l := Matrix.of fun i k => aeval x' (pderiv k (Q i))
-  have hJ : jacAt G x = A'.map (algebraMap l (HahnSeries ℝ κ)) := by
-    ext i k
-    exact hev _ _ (hQ' i k)
+  have hJ : jacAt G x = A'.map (algebraMap l (HahnSeries ℝ κ)) :=
+    Matrix.ext fun i k => hev _ _ (hQ' i k)
   have hdet : (jacAt G x).det = algebraMap l (HahnSeries ℝ κ) A'.det := by
     rw [hJ, RingHom.map_det]
     rfl
