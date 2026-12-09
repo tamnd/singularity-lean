@@ -4271,6 +4271,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Example 20.1.10(3), Step 1 of Worked example 20.4.6: at the corank one point of Example 18.3.9, the coordinate translation along y is tight at no radius.'
+    - name: Singularity.CorankOne.absVal_tail_strictAnti
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: for the corank one point of Example 18.3.9, the numbers |y - c_N| = |x|^(q_N) decrease strictly.'
+    - name: Singularity.CorankOne.absVal_ne_absVal_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: a series of irrational order has absolute value none of the numbers |x|^(q_N), since the q_N are rational.'
+    - name: Singularity.CorankOne.exists_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1 (the levels): a radius c > |x| that is none of the numbers |x|^(q_N) either exceeds |y|, level 0, or lies strictly between |x|^(q_(m+1)) and |x|^(q_m) for exactly one m, level m + 1 in the numbering of the book.'
+    - name: Singularity.Charts.CorankOneSolution.forall_lt_mul_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1, clause (3a): for the tuple of Example 21.2.3 at the corank one point and gamma > 0, a radius c has c < gamma s at every s > 0 where alpha is not norm-nonincreasing exactly when c <= gamma |x|, by Remark 21.1.6(a) and r(alpha) = |x|.'
+    - name: Singularity.Charts.CorankOneSolution.absVal_x_lt_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Worked example 20.4.6, Step 1: a solution of the tuple of Example 21.2.3 at the corank one point with cap(alpha) > |x| and c distinct from |x| has c > |x| = r(alpha).'
     - name: Singularity.Charts.CorankOnePoint.ratRank_adjoin_eq_one
       kind: theorem
       status: proved
