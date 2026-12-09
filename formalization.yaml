@@ -86485,6 +86485,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (Steps 1 and 2 of Stacks, Tag 0334): given the one element case NagataAdjoinJapanese, a finite type algebra over a Nagata ring is a Nagata ring.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): the finiteness of the integral closure of R in an R-algebra K transfers along an R-algebra isomorphism K to K''.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_isFractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): the N-1 property of a domain R does not depend on the choice of its field of fractions.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): if the integral closure of R in K is finite over R, then for a localization R_M of R inside K the integral closure of R_M in K is finite over R_M; in particular a localization of an N-1 domain is N-1.'
+    - name: Singularity.Algebra.exists_isIntegrallyClosed_away_of_module_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): an N-1 domain R has a nonzero element f with R_f normal, one direction of [Stacks, Lemma 10.161.8] (Tag 0333).'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_forall_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): a Noetherian domain R with a nonzero f such that R_f is normal and with R_m N-1 for every maximal ideal m is N-1, the other direction of [Stacks, Lemma 10.161.8] (Tag 0333), by the local to global criterion module_finite_of_isSMulRegular_of_forall_isMaximal.'
+    - name: Singularity.Algebra.module_finite_integralClosure_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): [Stacks, Lemma 10.161.8] (Tag 0333): a Noetherian domain R is N-1 if and only if some nonzero f has R_f normal and R_m is N-1 for every maximal ideal m.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): for a finite algebra S over a Noetherian ring R, an R-algebra L and an S-algebra E with an injective ring map from L to E compatible with R to S, if the integral closure of S in E is finite over S then the integral closure of R in L is finite over R.'
+    - name: Singularity.Algebra.module_finite_integralClosure_fractionRing_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): for a finite injective map of Noetherian domains R to S, if S is N-1 then R is N-1, the first half of [Stacks, Lemma 10.161.7] (Tag 032K).'
+    - name: Singularity.Algebra.isJapanese_of_finite_of_isJapanese
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, Phase B, a step towards the theorem of Nagata that a finitely generated algebra over a Nagata ring is a Nagata ring ([Stacks, Proposition 10.162.15]): for a finite injective map of Noetherian domains R to S, if S is Japanese (N-2) then R is Japanese, the second half of [Stacks, Lemma 10.161.7] (Tag 032K), through a residue field of the tensor product of the field of fractions of S with a finite extension L of the field of fractions of R.'
     - name: Singularity.Algebra.FrobeniusPushforward.algebraOver
       kind: definition
       status: proved
