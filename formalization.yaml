@@ -8894,7 +8894,7 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 need X_Sigma for a general fan, which the library builds only for regular fans. These are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 are statements on the toric variety X_Sigma of a fan (Singularity.Fan.toricVariety). These are not formalized.'
     - name: Singularity.Toric.mul_mem_supported
       kind: theorem
       status: proved
@@ -9042,7 +9042,7 @@ status:
     - name: Singularity.Toric.map_faceHom_orbitIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 5: for sigma rational polyhedral and a face sigma_1 = sigma cap m^perp with m in S_sigma, I_(tau,sigma) k[S_(sigma_1)] = I_(tau,sigma_1), so the ideals glue along the charts. The ideal sheaf I_tau on X_Sigma is not built: X_Sigma exists only for regular fans (Singularity.RegularFan.toricVariety), and gluing ideals given on the charts of the colimit is missing.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 5: for sigma rational polyhedral and a face sigma_1 = sigma cap m^perp with m in S_sigma, I_(tau,sigma) k[S_(sigma_1)] = I_(tau,sigma_1), so the ideals glue along the charts. The ideal sheaf I_tau on X_Sigma (Singularity.Fan.toricVariety) is not built: gluing ideals given on the charts of the colimit is missing.'
     - name: Singularity.Toric.exists_orbitCone
       kind: theorem
       status: proved
@@ -10391,26 +10391,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): a point of U_sigma in the images of U_tau1 and U_tau2 comes from U_(tau1 meet tau2), since D(chi^m1) meet D(chi^m2) = D(chi^(m1 + m2)); this makes the diagram of a fan locally directed.'
+    - name: Singularity.Fan
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): a fan (Definition 6.4.2), a finite set of rational polyhedral cones without lines, closed under faces, in which two cones meet in a face of each.'
     - name: Singularity.RegularFan
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): a fan all of whose cones are regular (Definitions 6.4.1(4) and 6.4.2).'
-    - name: Singularity.RegularFan.diagram
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): a fan all of whose cones are regular (Definitions 6.4.1(4) and 6.4.2), extending Singularity.Fan.'
+    - name: Singularity.Fan.diagram
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the diagram of the affine toric varieties U_sigma, sigma in the fan, with the open immersions U_tau to U_sigma for tau inside sigma; it is locally directed.'
-    - name: Singularity.RegularFan.toricVariety
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): the diagram of the affine toric varieties U_sigma, sigma in the fan, with the open immersions U_tau to U_sigma for tau inside sigma; it is locally directed.'
+    - name: Singularity.Fan.toricVariety
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): the toric variety X_Sigma of a regular fan, the colimit of its diagram, glued from the U_sigma along open subsets by the Mathlib gluing of locally directed diagrams of open immersions.'
-    - name: Singularity.RegularFan.toricMorphism
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): the toric variety X_Sigma of a fan, the colimit of its diagram, glued from the U_sigma along open subsets by the Mathlib gluing of locally directed diagrams of open immersions. The cones need not be regular.'
+    - name: Singularity.Fan.ι
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): the toric morphism p from X_Sigma to U_sigma for a regular fan whose cones lie in sigma, glued from the maps U_tau to U_sigma given by sigma dual meet M inside tau dual meet M.'
-    - name: Singularity.RegularFan.ι_toricMorphism
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): the chart U_sigma to X_Sigma of a cone sigma of the fan; it is an open immersion.'
+    - name: Singularity.Fan.iSup_opensRange_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): the charts U_sigma, sigma in the fan, cover X_Sigma. Singularity.Fan.openCover is the same cover as an open cover.'
+    - name: Singularity.Fan.opensRange_ι_inf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): in X_Sigma the charts of two cones sigma and sigma prime meet in the chart of sigma cap sigma prime.'
+    - name: Singularity.Fan.toricMorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): the toric morphism p from X_Sigma to U_sigma for a fan whose cones lie in sigma, glued from the maps U_tau to U_sigma given by sigma dual meet M inside tau dual meet M.'
+    - name: Singularity.Fan.ι_toricMorphism
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.5.4(3): on the chart U_tau of X_Sigma the toric morphism is the map U_tau to U_sigma.'
+    - name: Singularity.Fan.subdivisionMorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Theorem 6.4.5: the toric morphism X_Sigma prime to X_Sigma for a fan Sigma prime each of whose cones lies in a cone of Sigma, for instance a subdivision. Theorem 6.4.5(2), that it is proper, birational and an isomorphism over the common cones, is not proved.'
+    - name: Singularity.Fan.ι_subdivisionMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Theorem 6.4.5: on the chart U_tau, tau in Sigma prime, the toric morphism X_Sigma prime to X_Sigma is U_tau to U_sigma to X_Sigma for every cone sigma of Sigma containing tau.'
     - name: Singularity.RegularFan.le_of_support_eq
       kind: theorem
       status: proved
