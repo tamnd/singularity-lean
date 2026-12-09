@@ -33,6 +33,8 @@ The proof of (a) has three steps. The set `{x_i}` is a `p`-basis of `K` over `k`
 ## What is not here
 
 Part (d) of Theorem 3.2.4 is in `Singularity.Monomialization.PBasis.LocalDegree`, since it uses the dimension formula of `Singularity.Algebra.T6DimensionFormula`.
+
+Part (a) for a `p`-basis `B` of any cardinality is in `Singularity.Monomialization.PBasis.DegreeCountInfinite`.
 -/
 
 open Module Singularity.Algebra Singularity.Algebra.MacLaneCriterion
