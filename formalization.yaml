@@ -8374,15 +8374,103 @@ status:
     - name: Singularity.ker_stratumChartMap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2: if a is a nonzerodivisor and b a nonzerodivisor modulo a, the kernel of A[X] -> A[b/a] is (aX - b). Step 1 for s >= 3 (a regular sequence in place of the pair) is not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2: if a is a nonzerodivisor and b a nonzerodivisor modulo a, the kernel of A[X] -> A[b/a] is (aX - b). Step 1 for every s is Singularity.ker_stratumChartAeval.'
     - name: Singularity.ker_stratumChartMap_of_span_eq_maximalIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2 in a regular local ring: for two members z_i, z_j of a regular system of parameters, the chart R[z_j/z_i] is R[X]/(z_i X - z_j). Step 2 (the chart is regular, which needs the regularity of localizations of polynomial rings over a regular local ring), the snc conclusion of parts 2 and 3 and the scheme statements are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for s = 2 in a regular local ring: for two members z_i, z_j of a regular system of parameters, the chart R[z_j/z_i] is R[X]/(z_i X - z_j). Step 2 is Singularity.isRegularRing_idealChart_stratum; the snc conclusion of parts 2 and 3 and the scheme statements are not formalized.'
     - name: Singularity.algebraMap_prod_pow_eq_idealChart
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), part 3 and Step 3: in R_f a monomial in the g_j is f to the sum of the exponents over S, times a monomial in the T_j = g_j/f for j in S, times a monomial in the g_j for j outside S. Part 1 in its local form is Singularity.Algebra.isRegularLocalRing_quotient_span_range; part 4 cites [Gow05] and is not formalized.'
+    - name: Singularity.mem_map_C_sup_span_of_C_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1, one variable modulo an ideal K: if a is a nonzerodivisor modulo K and b a nonzerodivisor modulo K + (a), then a is a nonzerodivisor modulo K A[X] + (aX - b).'
+    - name: Singularity.stratumIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the ideal (a T_j - b_j) of R[T_0, ..., T_(n-1)].'
+    - name: Singularity.stratumIdeal_sup_span_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: modulo a, the ideal (a T_j - b_j) is (a, b_0, ..., b_(n-1)) R[T].'
+    - name: Singularity.mem_stratumIdeal_of_C_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for every s: if a is a nonzerodivisor and each b_k is a nonzerodivisor modulo (a) + (b_j : j > k), then a is a nonzerodivisor modulo (a T_j - b_j), by induction on the number of variables.'
+    - name: Singularity.mem_stratumIdeal_of_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the same for a power of a.'
+    - name: Singularity.stratumChartAeval
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the chart map R[T] -> R_a, T_j -> b_j/a.'
+    - name: Singularity.stratumChartAeval_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the chart map sends T_j to b_j/a.'
+    - name: Singularity.range_stratumChartAeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the image of R[T] -> R_a is the chart R[I/a] for I = (a, b_0, ..., b_(n-1)).'
+    - name: Singularity.exists_pow_mul_sub_C_mem_stratumIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: every F satisfies a^d F = c modulo (a T_j - b_j) with a^d F(b/a) = c in R_a.'
+    - name: Singularity.ker_stratumChartAeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1 for every s: under the regular sequence hypotheses the kernel of R[T] -> R_a is (a T_j - b_j), so the chart is R[T]/(a T_j - b_j).'
+    - name: Singularity.stratumChartHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the chart map R[T] -> R[I/a] onto the chart.'
+    - name: Singularity.coe_stratumChartHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the chart map followed by the inclusion into R_a.'
+    - name: Singularity.stratumChartHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the chart map R[T] -> R[I/a] is surjective.'
+    - name: Singularity.stratumChartQuotientHom
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the map R[T] -> R[I/a]/(a).'
+    - name: Singularity.stratumChartQuotientHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the map R[T] -> R[I/a]/(a) is surjective.'
+    - name: Singularity.ker_stratumChartQuotientHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: the kernel of R[T] -> R[I/a]/(a) is I R[T].'
+    - name: Singularity.stratumChartQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 1: B/aB is isomorphic to (R/I)[T_0, ..., T_(n-1)] for the chart B = R[I/a].'
+    - name: Singularity.stratumTail
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: the parameters z_s, ..., z_1 of the stratum (z_0, ..., z_s), in the order that makes them a regular sequence modulo z_0.'
+    - name: Singularity.insert_image_stratumTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: (z_0) + (z_(s-j) : j > k) is (z_0, ..., z_(s-k-1)).'
+    - name: Singularity.insert_range_stratumTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: (z_0) + (z_1, ..., z_s) is (z_0, ..., z_s).'
+    - name: Singularity.stratumTail_hyps
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: the hypotheses of Step 1 hold for a = z_0 and b = (z_s, ..., z_1) in a regular local ring.'
+    - name: Singularity.isRegularRing_idealChart_stratum
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.3.7 (node SG0V10060S), Step 2: for a regular local ring R with regular system of parameters z_0, ..., z_(d-1) and s < d, the chart R[I/z_0] of the blowup of the stratum I = (z_0, ..., z_s) is a regular ring, since B is a Noetherian domain, B_(z_0) = R_(z_0) is regular and B/z_0 B = (R/I)[T] is regular. The snc conclusion of parts 2 and 3 (Step 3 beyond the monomial identity) and the scheme statements, which need flat base change of blowups (Theorem 6.1.3(3), node SG0V100602), are not formalized; part 4 cites [Gow05].'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
