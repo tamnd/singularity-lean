@@ -795,6 +795,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K): over an F-finite field k, a nontrivial valuation of a function field K, trivial on k, with s(v) + 1 = trdeg_k K is absolutely thick, through Proposition 17.6.2(b) over a subfield E with trdeg_E K = 1.'
+    - name: Singularity.Monomialization.Divisorial.ratRank_eq_one_and_isAbhyankarValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: if V is a proper valuation ring of a function field K over k, containing k, with s(V) + 1 = trdeg_k K, then the value group has rational rank 1 and V is an Abhyankar valuation, by Abhyankar inequality (Theorem 4.3.2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.nonempty_valueGroup_addEquiv_int
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: under the same hypotheses the value group is isomorphic to the integers, from the basis of the value group of an Abhyankar valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.valuationSubring_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: the valuation ring of a nontrivial valuation of a field is not the whole field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.exists_isEquiv_nnreal_of_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: a valuation whose values are the integer powers of one value 0 < |pi| < 1 is equivalent to a valuation with values in the nonnegative reals, with |pi| sent to 1/2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.exists_zpow_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: a nontrivial valuation of a function field K, trivial on k, with s(v) + 1 = trdeg_k K is discrete: its nonzero values are the integer powers of |pi| for some 0 < |pi| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.exists_isEquiv_nnreal_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: under the same hypotheses the valuation is equivalent to a valuation with values in the nonnegative reals, so it has rank one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_valuationSubring_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: over an F-finite field k, a valuation with values in the nonnegative reals whose valuation ring V is proper, contains k and has s(V) + 1 = trdeg_k K is absolutely thick. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.isAbsolutelyThick_of_isEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: over an F-finite field k, every valuation with values in the nonnegative reals equivalent to a nontrivial valuation v, trivial on k, with s(v) + 1 = trdeg_k K is absolutely thick. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.Divisorial.discrete_rankOne_thick_of_residueTrdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 18.4.5 (map node SG0V10180K), any value group: the full statement. Over an F-finite field k, a nontrivial valuation of a function field K, trivial on k, with s(v) + 1 = trdeg_k K is discrete, and it is equivalent to an absolutely thick valuation with values in the nonnegative reals. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.completionRange
       kind: definition
       status: proved
