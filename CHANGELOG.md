@@ -9,6 +9,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.128 - 2026-12-10
+
+Theorem 4.3.3 is proved over any field of characteristic p, in every rank, when the residue field is separably generated. Also more of Phase B of Theorem 6.2.4, a closed immersion criterion for the projective line, and the tubes of the closed points in Example 7.6.7(1).
+
+### Added
+- Theorem 4.3.3 over any field of characteristic p, every rank, residue field separably generated over k (#2839).
+- Theorem 6.2.4, Phase B: Nagata's reducedness criterion for a flat algebra (Stacks 0C2A, #2840) and local tests for N-1 and N-2 of Noetherian domains (#2842).
+- Example 2.5.1: the projective line is proper, and a closed immersion criterion for morphisms glued out of it (isClosedImmersion_projectiveLineLift, #2841).
+- Example 7.6.7(1): the tubes of the closed points of the exceptional line of E6 (#2838).
+
 ## 0.11.127 - 2026-12-10
 
 Theorem 3.4.5 (Kunz) is proved: F-finite Noetherian rings of characteristic p are excellent, so the named input KunzExcellence is now a theorem. Also the log chart of a local ring of the log blowup for Kato row 2, the morphism from the projective line to the exceptional curve of the D4 example, and the separability step of Theorem 4.3.3.
