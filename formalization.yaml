@@ -80725,6 +80725,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, the J-2 part: an F-finite Noetherian ring of characteristic p is J-2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_frobenius_fixed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: for an F-finite domain A of characteristic p with field of fractions K, there are D != 0 in A and an additive map beta from K to K with beta(z^p y) = z beta(y), beta(A) contained in A and beta(D) = D. It comes from a K-linear form on F_* K that sends 1 to 1, scaled by a common denominator. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.iterate_frobenius_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: if beta(z^p y) = z beta(y) for all z and y, then the f-th iterate of beta sends z^(p^f) y to z times the f-th iterate of beta at y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.iterate_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: the iterates of a map from K to K that maps A into A map A into A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_pow_mul_mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: if A_P is regular for each prime P not containing c, then for each x in K integral over A some c^n x lies in A, since a regular local ring is factorial, hence integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_pow_mul_adjoin_mem_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: under the same hypothesis, one power c^t multiplies all of A[x] into A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_ne_zero_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 3.4.5 of the handbook, finiteness of normalization: an F-finite Noetherian domain of characteristic p has c != 0 such that A_P is regular for each prime P not containing c, from the J-1 part (isJ1_of_isFFinite). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.finite_integralClosure_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, finiteness of normalization (N-1): the integral closure of an F-finite Noetherian domain of characteristic p in its field of fractions is a finite module. With c from exists_ne_zero_isRegularLocalRing and D from exists_frobenius_fixed, c D times the integral closure lies in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isJapanese_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, finiteness of normalization (N-2): an F-finite Noetherian domain of characteristic p is Japanese, through a finite subalgebra B of the finite extension L whose field of fractions is L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNagataRing_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, finiteness of normalization [Kunz76, Theorem 2.5]: an F-finite Noetherian ring of characteristic p is a Nagata ring. This is the part of Theorem 3.4.5 that the book uses. The G-ring part of Theorem 3.4.5 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: known
