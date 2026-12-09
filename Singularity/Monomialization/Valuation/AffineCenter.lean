@@ -23,7 +23,7 @@ Let `K` be a fraction field of `R`. The function field of `Spec R` is then isomo
 
 ## What is not proved
 
-We do not glue the spectra of the charts of a Zariski-Samuel model into a scheme, so the comparison with the proper models of Definition 4.2.1 is made on each affine chart, not for the whole model.
+In this folder the comparison with the proper models of Definition 4.2.1 is made on each affine chart, not for the whole model. The file `Singularity/Valuation/ProperModelScheme.lean` glues the spectra of the charts of a Zariski-Samuel model into a proper scheme over `k`, but it lies outside the main line, since the gluing of Target T8 that it uses imports modules of the archive.
 -/
 
 open CategoryTheory AlgebraicGeometry IsLocalRing Singularity.Scheme
