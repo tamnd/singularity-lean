@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.84 - 2026-12-09
+
+This release proves Lemma 3.2.11 and Theorem 3.5.3(a)(b) for every p-basis, the Jacobian rank criterion of Theorem 3.3.6, Example 14.4.7, fact 1 of Example 16.1.2 and Proposition 20.4.7(b), and records that `GaussPointOnLink` is constructed from proved results.
+
+### Added
+- Lemma 3.2.11 for a p-basis of any cardinality: a ring map K → A' with given lifts of a p-basis lifts uniquely along a surjection whose kernel has p-th powers zero (`IsPBasisSet.existsUnique_lift`, `PBasis/RelativeFrobenius.lean`) (#2381).
+- Theorem 3.3.6, Steps 3 and 4: derivations separate 𝔫/𝔫² in an F-finite regular local ring, the rank of the absolute Jacobian matrix over κ(Q) is t, rank ≤ ht(I P_Q), and equality holds if and only if P_Q/I P_Q is regular (`PBasis/JacobianRank.lean`). Jac = Fitt and V(Jac) = Sing are not yet in Lean (#2382).
+- Example 14.4.7 and Example 17.2.5, the arc valuation: the monomial chart, corank 1, the terminal pair, the state of distance 0 and the chart of Step 4 (`Examples/ArcValuation.lean`) (#2383).
+- Example 16.1.2, fact 1: the series a_i lie in H, have ν(a_i) = -p^(-i) and satisfy a_i^p - a_i = -a_(i-1), and w lies in H (`Examples/KuhlmannBase.lean`). Facts 2 to 4 are named hypotheses, since they need Krasner's lemma and ramification theory for Ω (#2384).
+- Theorem 3.5.3(a) and (b) for a p-basis of any cardinality: the coefficient field through given lifts exists, is unique and is isomorphic to the residue field (`IsPBasisSet.existsUnique_isCoefficientField`, `IsPBasisSet.coefficientFieldEquiv`, `Algebra/CoefficientFieldLift.lean`) (#2385).
+- Proposition 20.4.7(b), Steps 2 and 3: the logarithmic Jacobian of two corank zero monomial charts has absolute value 1, and a finitely generated L with cork(L) = 0 is full, over a perfect k, with Theorem 13.4.3 as the cited `GeneralizedStability` (`Charts/CorankZeroJacobian.lean`, `Charts/CorankZeroFull.lean`) (#2386).
+
+### Changed
+- Section 9.2: `GaussPointOnLink` is no longer listed as a named input; `GaussPointOnLink.ofFiniteType` builds it from proved results, and its formalization status is now proved (#2380).
+
 ## 0.11.83 - 2026-12-09
 
 This release proves Appendix A.6.5, Theorem 3.2.4(a) for every p-basis, the chart of step 9 of Example 16.5.5 and Proposition 6.4.4(3), and deletes the named input `TaylorValueTransfer`.
