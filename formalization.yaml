@@ -8338,11 +8338,15 @@ status:
     - name: Singularity.isNormalization_fromNormalization
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes: the relative normalization of the generic point of an integral quasi-separated scheme is a normalization when the integral closures of the rings of sections of affine open sets are finite.'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes: the relative normalization of the generic point of an integral quasi-separated scheme is a normalization when each point has an affine open neighbourhood whose ring of sections has a finite integral closure.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. An integral quasi-separated scheme with universally finite normalizations locally has a normalization. With Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent, this covers a scheme covered by spectra of quasi-excellent rings.'
     - name: Singularity.exists_isNormalization_of_locallyOfFiniteType
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes of finite type over a field: an integral quasi-separated scheme locally of finite type over a field has a finite birational normalization with integrally closed local rings, by the theorem of E. Noether.'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 for integral schemes of finite type over a field: an integral quasi-separated scheme locally of finite type over a field has a finite birational normalization with integrally closed local rings, by the theorem of E. Noether. A corollary of LocallyUniversallyFiniteNormalization.exists_isNormalization.'
     - name: Singularity.algebraMap_eq_zero_of_forall_isPrime
       kind: theorem
       status: proved
@@ -8374,7 +8378,11 @@ status:
     - name: Singularity.exists_isNormalizedBlowup
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, normalized blowups exist: an integral Noetherian scheme locally of finite type over a field has a normalized blowup along every ideal sheaf whose support is nowhere dense. For the unit ideal it is the normalization.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, normalized blowups exist, for an integral Noetherian scheme locally of finite type over a field. A corollary of LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 of the handbook, normalized blowups exist: an integral Noetherian scheme with universally finite normalizations locally has a normalized blowup along every ideal sheaf whose support is nowhere dense. For the unit ideal it is the normalization.'
     - name: Singularity.OneBlowup.eq_pow_mul_of_stable
       kind: theorem
       status: proved
@@ -8883,7 +8891,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.comp
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3) over an integral Noetherian scheme locally of finite type over a field: the composite of the normalized blowups along I and J O_{X_1} is the normalized blowup along I J.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.5(3) over an integral Noetherian scheme with universally finite normalizations locally: the composite of the normalized blowups along I and J O_{X_1} is the normalized blowup along I J.'
     - name: Singularity.isNowhereDense_support_of_isInvertibleInverseImage_id
       kind: theorem
       status: proved
@@ -10343,7 +10351,11 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and locally of finite type over a field: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and with universally finite normalizations locally: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian and normal, covered by spectra of quasi-excellent rings, given Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent.'
     - name: Singularity.exists_specializes_comap_maximalIdeal
       kind: theorem
       status: proved
@@ -66298,7 +66310,7 @@ status:
     - name: Singularity.normalizedBlowupComposition
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1), the composition of normalized blowups, for an integral Noetherian scheme with integrally closed local rings, locally of finite type over a field: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1), the composition of normalized blowups, for an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
     - name: Singularity.BethPoint.LiesOver.comp
       kind: theorem
       status: proved

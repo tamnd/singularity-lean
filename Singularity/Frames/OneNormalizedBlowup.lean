@@ -37,13 +37,13 @@ theorem IsNormalizedBlowup.exists_comp_of_support_subset {k : Type u} [Field k] 
   have hJ := hFn.mono hJF
   have hJ' : IsNowhereDense (J'.support : Set X₁) :=
     (hp.preservesGenericPoints.isNowhereDense_preimage_of_isClosed hF hFn).mono hJ'F
-  obtain ⟨d, hd⟩ := normalizedBlowupComposition s hX J hJ X₁ p hp J' hJ'
+  obtain ⟨d, hd⟩ := normalizedBlowupComposition (.of_field s) hX J hJ X₁ p hp J' hJ'
   obtain ⟨J'', heq, hs⟩ := hd d le_rfl
   have hy : ∀ y, stalkIdeal (J''.comap p) y = stalkIdeal (J.comap p ^ d * J') y := fun y => by
     rw [stalkIdeal_comap, heq, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap]
   have h : J''.comap p = J.comap p ^ d * J' :=
     le_antisymm (le_of_stalkIdeal_le fun y => (hy y).le) (le_of_stalkIdeal_le fun y => (hy y).ge)
-  refine ⟨J * J'', hp.comp_of_comap_eq s hX hJ hJ' h hs hq, ?_⟩
+  refine ⟨J * J'', hp.comp_of_comap_eq (.of_field s) hX hJ hJ' h hs hq, ?_⟩
   rw [support_mul, TopologicalSpace.Closeds.coe_sup]
   refine Set.union_subset hJF (hs.trans (Set.union_subset hJF ?_))
   rintro _ ⟨y, hy, rfl⟩

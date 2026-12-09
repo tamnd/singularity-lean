@@ -150,7 +150,7 @@ theorem exists_regular_model {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [Ch
     exact le_antisymm (le_of_stalkIdeal_le fun z => (hz z).le)
       (le_of_stalkIdeal_le fun z => (hz z).ge)
   have hρg : IsNormalizedBlowup (ρ ≫ g₀) (I * t) :=
-    hg₀.comp_of_comap_eq f hY (hπN.mono hI) hTN hteq htsupp hρ
+    hg₀.comp_of_comap_eq (.of_field f) hY (hπN.mono hI) hTN hteq htsupp hρ
   obtain ⟨hlog₁, hreg₁⟩ :=
     hρ.isLogRegular_of_isGeneratedByBoundarySections hKR hg₀.isNormal g₀ hlog₀ hreg₀ hTgen hTπ
   -- Lemma 12.3.2: the inverse image of `J` on `Y₁` is invertible.

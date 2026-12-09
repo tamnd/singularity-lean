@@ -439,12 +439,11 @@ def HasFiniteNormalization [IsNoetherian X] [IsReduced X] : Prop :=
 /-- The normalization of an integral quasi-separated scheme, if it is finite, is a normalization in the sense of `IsNormalization`: its local rings are integrally closed domains, and it is an isomorphism over a dense open set with dense inverse image. -/
 theorem isNormalization_normalizationHom {Z : Scheme.{u}} [IsIntegral Z] [QuasiSeparatedSpace Z]
     (hν : IsFinite (normalizationHom Z)) : IsNormalization (normalizationHom Z) :=
-  isNormalization_fromNormalization fun U hU _ => by
-    have := functionField_isFractionRing_of_isAffineOpen Z U hU
-    have := finite_integralClosure_of_isFinite Z hν U hU
-    let e : FractionRing Γ(Z, U) ≃ₐ[Γ(Z, U)] Z.functionField :=
-      IsLocalization.algEquiv (nonZeroDivisors _) _ _
-    exact Module.Finite.equiv e.mapIntegralClosure.toLinearEquiv
+  isNormalization_fromNormalization fun x => by
+    obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+      Z.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
+    have : Nonempty U := ⟨⟨x, hxU⟩⟩
+    exact ⟨⟨U, hU⟩, hxU, finite_integralClosure_of_isFinite Z hν U hU⟩
 
 open CategoryTheory.Limits in
 variable (X) in

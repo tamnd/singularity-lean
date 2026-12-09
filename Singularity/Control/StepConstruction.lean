@@ -270,7 +270,8 @@ theorem exists_step_of_isNormalizedBlowup [IsIntegral X] [IsNoetherian X]
   have hTsupp := support_subset_preimage_of_pullbackIdealAt_le hJ hJT
   have hTN : IsNowhereDense (T.support : Set Z₀) :=
     ((hg₀.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsupp
-  obtain ⟨d, hd⟩ := normalizedBlowupComposition h (fun x => (hnormal x).2) s hsN Z₀ g₀ hg₀ T hTN
+  obtain ⟨d, hd⟩ :=
+    normalizedBlowupComposition (.of_field h) (fun x => (hnormal x).2) s hsN Z₀ g₀ hg₀ T hTN
   obtain ⟨t, ht, htsupp⟩ := hd d le_rfl
   have htadm : IsAdmissible π t := by
     intro x hx

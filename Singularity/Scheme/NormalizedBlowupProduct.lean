@@ -13,7 +13,7 @@ Let `X` be a locally Noetherian scheme, `I` and `J` ideal sheaves on `X` whose s
 
 The proof follows the book. Both `X₂` and the normalized blowup `Y` along `I J` are normal and map to `X` preserving generic points. On `X₂` the inverse images of `I` and `J` are invertible, hence so is that of `I J`, and part 2 of the proposition gives `α : X₂ ⟶ Y` over `X`. On `Y` the inverse image of `I J` is invertible, so both factors are (fact (b) of Proposition 6.1.6, `OneBlowup.isInvertibleInverseImage_mul_iff`), and part 2 gives `Y ⟶ X₁` and then `β : Y ⟶ X₂`. The composites are identities by the uniqueness in part 2 (`IsNormalizedBlowup.hom_ext`). The precise form of part 1, that a point of a normalized blowup over a generic point is a generic point, is what makes `Y ⟶ X₁` preserve generic points.
 
-The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.exists_iso_comp`). To say that `q ≫ p` is itself a normalized blowup along `I J` one needs a normalized blowup along `I J` to exist, which Theorem 6.2.4 gives for integral Noetherian schemes locally of finite type over a field (`IsNormalizedBlowup.comp`). The statement on an invertible factor `L` needs no existence theorem: the blowup along `K` is the blowup along `L K` (Lemma 12.2.5, `IsBlowup.of_mul`).
+The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.exists_iso_comp`). To say that `q ≫ p` is itself a normalized blowup along `I J` one needs a normalized blowup along `I J` to exist, which Theorem 6.2.4 gives for integral Noetherian schemes with universally finite normalizations locally, such as those locally of finite type over a field (`IsNormalizedBlowup.comp`). The statement on an invertible factor `L` needs no existence theorem: the blowup along `K` is the blowup along `L K` (Lemma 12.2.5, `IsBlowup.of_mul`).
 
 ## Main results
 
@@ -22,7 +22,7 @@ The isomorphism holds over every locally Noetherian scheme (`IsNormalizedBlowup.
 * `Singularity.PreservesGenericPoints.comp'`, `Singularity.IsNormalizedBlowup.preservesGenericPoints_of_comp`: composites and lifts of morphisms that preserve generic points.
 * `Singularity.IsNormalizedBlowup.isNowhereDense_support_comap`: the first claim of Proposition 6.2.5(3).
 * `Singularity.IsNormalizedBlowup.exists_iso_comp`: Proposition 6.2.5(3), `Bl^ν_{IJ} X ≅ Bl^ν_{J𝒪_{X₁}} X₁` over `X`.
-* `Singularity.IsNormalizedBlowup.comp`: Proposition 6.2.5(3) for integral Noetherian schemes locally of finite type over a field: `q ≫ p` is the normalized blowup along `I J`.
+* `Singularity.IsNormalizedBlowup.comp`: Proposition 6.2.5(3) for integral Noetherian schemes with universally finite normalizations locally: `q ≫ p` is the normalized blowup along `I J`.
 * `Singularity.isNormalizedBlowup_id`: the identity of a normal scheme is the normalized blowup along an invertible ideal sheaf.
 * `Singularity.IsBlowup.isDomain_stalk`: the local rings of a blowup of a normal scheme along an ideal sheaf with nowhere dense support are domains.
 * `Singularity.IsNormalizedBlowup.mul_left`: Proposition 6.2.5(3), the normalized blowup along `K` of a normal scheme is the normalized blowup along `L K` for invertible `L`.
@@ -185,13 +185,13 @@ theorem IsNormalizedBlowup.exists_iso_comp [IsLocallyNoetherian X]
       (Category.id_comp ρ)
   exact ⟨⟨α, β, e₂, e₃⟩, hα⟩
 
-/-- **Proposition 6.2.5(3)** of Volume 10 over an integral Noetherian scheme locally of finite type over a field `k`. Let `I` and `J` be ideal sheaves whose supports are nowhere dense, `p : X₁ ⟶ X` the normalized blowup along `I` and `q : X₂ ⟶ X₁` the normalized blowup along `J 𝒪_{X₁}`. Then `q ≫ p` is the normalized blowup of `X` along `I J`. A normalized blowup along `I J` exists by Theorem 6.2.4 (`exists_isNormalizedBlowup`), and it is isomorphic to `q ≫ p` over `X` (`IsNormalizedBlowup.exists_iso_comp`). -/
-theorem IsNormalizedBlowup.comp {k : Type u} [Field k] [IsIntegral X] [IsNoetherian X]
-    (s : X ⟶ Spec (.of k)) [LocallyOfFiniteType s]
+/-- **Proposition 6.2.5(3)** of Volume 10 over an integral Noetherian scheme with universally finite normalizations locally, for instance one locally of finite type over a field. Let `I` and `J` be ideal sheaves whose supports are nowhere dense, `p : X₁ ⟶ X` the normalized blowup along `I` and `q : X₂ ⟶ X₁` the normalized blowup along `J 𝒪_{X₁}`. Then `q ≫ p` is the normalized blowup of `X` along `I J`. A normalized blowup along `I J` exists by Theorem 6.2.4 (`LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup`), and it is isomorphic to `q ≫ p` over `X` (`IsNormalizedBlowup.exists_iso_comp`). -/
+theorem IsNormalizedBlowup.comp [IsIntegral X] [IsNoetherian X]
+    (hN : LocallyUniversallyFiniteNormalization X)
     (hI : IsNowhereDense (I.support : Set X)) (hJ : IsNowhereDense (J.support : Set X))
     {X₁ X₂ : Scheme.{u}} {p : X₁ ⟶ X} {q : X₂ ⟶ X₁} (hp : IsNormalizedBlowup p I)
     (hq : IsNormalizedBlowup q (J.comap p)) : IsNormalizedBlowup (q ≫ p) (I * J) := by
-  obtain ⟨Y, ρ, hρ⟩ := exists_isNormalizedBlowup X s (I * J) (isNowhereDense_support_mul hI hJ)
+  obtain ⟨Y, ρ, hρ⟩ := hN.exists_isNormalizedBlowup (I * J) (isNowhereDense_support_mul hI hJ)
   obtain ⟨e, he⟩ := hp.exists_iso_comp hI hJ hq hρ
   rw [← he]
   exact hρ.iso_hom_comp e
