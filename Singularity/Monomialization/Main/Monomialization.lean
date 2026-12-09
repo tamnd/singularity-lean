@@ -26,7 +26,8 @@ The proof follows the book. A valuation ring `V` of rank one of a function field
 * `rankOneMonomializationRatRankOver_of_lmInDim`: Theorem 13.1.11 for all function fields of transcendence degree at most `n`: isometric embeddings into `Ω` and LM in `Ω` give Statement `M_n(k)` in the form of the book, with a monomial in `rr(V)` parameters.
 * `rankOneMonomializationOver_of_lmInDim`: the same, in the weaker form `RankOneMonomializationOver`.
 * `exists_lmInDim_of_perfect`: the big field of the proof of Theorem 17.5.1, with isometric embeddings and `LM_m(Ω)` for `1 ≤ m ≤ n`.
-* `monomialization_of_perfect`: Theorem 17.5.1 for one `n`.
+* `monomializationRatRank_of_perfect`: Theorem 17.5.1 for one `n`, with Statement `M_n(k)` in the form of the book.
+* `monomialization_of_perfect`: the same, in the weaker form `RankOneMonomializationOver`.
 
 ## Choices
 
@@ -143,14 +144,22 @@ theorem exists_lmInDim_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field
       (h.generalizedStability κ hκ)
       (fun d hd hd' => ⟨(hOX d hd hd').1 κ hκ, (hOX d hd hd').2 κ hκ⟩) (hT κ hκ)⟩
 
-/-- Theorem 17.5.1, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds.
+/-- **Theorem 17.5.1**, Statement M over perfect fields, for one `n`. Let `k` be a perfect field of characteristic `p` and `n ≥ 0`. If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `M_n(k)` holds in the form of the book: every `ψ ∈ Ψ` is a unit times a Laurent monomial in `rr(V)` members of a regular system of parameters.
 
-The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationOver_of_lmInDim`) gives `M_n(k)`. The results that the book proves and the main line does not prove yet are the hypothesis `h`. -/
+The proof is the book's. In the big field `Ω` of Proposition 14.1.1, Corollary 17.4.2 (`lm_of_statements`) gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`), and Proposition 14.1.1(b) with Theorem 13.1.11 (`rankOneMonomializationRatRankOver_of_lmInDim`) gives `M_n(k)`. The results that the book cites, Theorem 13.4.3 and the theorems of Kaplansky and Krull, are the hypothesis `h`. -/
+theorem monomializationRatRank_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
+    (hT : StatementT k n) (h : MonomializationInputs p n k) :
+    RankOneMonomializationRatRankOver k n := by
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+  exact rankOneMonomializationRatRankOver_of_lmInDim hE hLM
+
+/-- Theorem 17.5.1 for one `n`, in the weaker form `RankOneMonomializationOver`, with a monomial in all members of the regular system of parameters, which is the form that Chapters 8 to 12 use. -/
 theorem monomialization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [PerfectField k]
     [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n := by
-  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
-  exact rankOneMonomializationOver_of_lmInDim hE hLM
+    (hT : StatementT k n) (h : MonomializationInputs p n k) : RankOneMonomializationOver k n :=
+  (monomializationRatRank_of_perfect k hOX hT h).rankOneMonomializationOver
 
 end Singularity.Monomialization
