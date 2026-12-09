@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Singularity.Scheme.IdealComap
+import Singularity.Scheme.IdealSheafGlue
 
 /-!
 # Proposition 6.1.7: the ideal `K_d`
@@ -19,6 +20,7 @@ This file proves the first properties of `K_d` that the proof of Proposition 6.1
 * `Singularity.comap_compositeIdeal_le`, `Singularity.pullbackIdealAt_compositeIdeal_le`: `K_d 𝒪_{X₁} ⊆ J^d J'`.
 * `Singularity.le_compositeIdeal_iff`: `K ⊆ K_d` if and only if `K 𝒪_{X₁} ⊆ J^d J'`.
 * `Singularity.pow_mul_compositeIdeal_le`, `Singularity.mul_mem_compositeIdeal`: `J^m K_d ⊆ K_{m + d}`.
+* `Singularity.comap_ι_compositeIdeal`: for `p` quasi-compact, `K_d` commutes with restriction to an open set of `X`.
 * `Singularity.mem_ideal_map_iff`: the sections of the push forward of an ideal sheaf on an affine open set, through an affine open cover of its preimage.
 -/
 
@@ -87,6 +89,13 @@ theorem mul_mem_compositeIdeal {m d : ℕ} {U : X.affineOpens} {a s : Γ(X, U)}
     (ha : a ∈ J.ideal U ^ m) (hs : s ∈ (compositeIdeal p J J' d).ideal U) :
     a * s ∈ (compositeIdeal p J J' (m + d)).ideal U :=
   pow_mul_compositeIdeal_le p J J' m d U (Ideal.mul_mem_mul ha hs)
+
+/-- For `p` quasi-compact, the ideal `K_d` commutes with restriction to an open set `U` of `X`: the restriction of `K_d` to `U` is the ideal `K_d` of `p ∣_ U : p⁻¹ U ⟶ U` for the restrictions of `J` and `J'`. This follows from `comap_ι_map`, since pull back commutes with products and powers. -/
+theorem comap_ι_compositeIdeal [QuasiCompact p] (d : ℕ) (U : X.Opens) :
+    (compositeIdeal p J J' d).comap U.ι =
+      compositeIdeal (p ∣_ U) (J.comap U.ι) (J'.comap (p ⁻¹ᵁ U).ι) d := by
+  rw [compositeIdeal, compositeIdeal, comap_ι_map, idealSheaf_comap_mul, idealSheaf_comap_pow,
+    ← comap_comp, ← comap_comp, morphismRestrict_ι]
 
 /-- The sections of the push forward of an ideal sheaf `𝔍` on an affine open set `U`. Let `V i` be
 affine open sets of `X₁` that cover `p⁻¹ U`. A section `s` of `𝒪_X` on `U` lies in `𝔍.map p` if

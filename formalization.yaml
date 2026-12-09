@@ -9076,6 +9076,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.7, Step 1 of the proof: J^m K_d is contained in K_{m+d}.'
+    - name: Singularity.comap_ι_compositeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10 of the handbook for a normal scheme that is not integral: for p quasi-compact, the restriction of K_d to an open U is the ideal K_d of the restriction of p over U, for the restrictions of J and J1.'
     - name: Singularity.mul_mem_compositeIdeal
       kind: theorem
       status: proved
@@ -67060,6 +67064,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, gluing ideal sheaves for Proposition 6.4.4(5) and Corollary 6.5.4(2) of the handbook: two ideal sheaves with the same restrictions to the members of an open cover are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comap_ι_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10 of the handbook for a normal scheme that is not integral: for f quasi-compact and U open in the target, the restriction to U of the push forward of I along f is the push forward along the restriction of f over U of the restriction of I. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Fan.IsCompatibleFamily
       kind: definition
       status: proved
