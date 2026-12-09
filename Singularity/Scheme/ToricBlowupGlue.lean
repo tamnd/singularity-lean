@@ -170,7 +170,7 @@ variable (a : Fin q → monoid (cone s))
 noncomputable def blowupChartEquiv (j : Fin q) :
     Away (reesGrade (monomialIdeal k a)) (reesDegOne (single_mem_monomialIdeal k a j)) ≃+*
       toricRing k (normalCone (cone s) (fun l => (a l : Fin r → ℤ)) j) :=
-  (reesAwayEquivIdealChart _).trans (idealChartEquivMonoidAlgebra k a j hI)
+  (reesAwayEquivIdealChart (single_mem_monomialIdeal k a j)).trans (idealChartEquivMonoidAlgebra k a j hI)
 
 theorem monoidIncl_blowupChartEquiv (j : Fin q)
     (z : Away (reesGrade (monomialIdeal k a)) (reesDegOne (single_mem_monomialIdeal k a j))) :
@@ -207,6 +207,7 @@ noncomputable def blowupOverlapEquiv (i j : Fin q) :
         (reesDegOne (single_mem_monomialIdeal k a i) *
           reesDegOne (single_mem_monomialIdeal k a j))) :=
     (awayMap (reesGrade (monomialIdeal k a))
+      (f := reesDegOne (single_mem_monomialIdeal k a i))
       (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl).toAlgebra
   letI : Algebra (toricRing k (normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i))
       (toricRing k (normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
@@ -245,6 +246,7 @@ noncomputable def blowupOverlapEquiv (i j : Fin q) :
 theorem blowupOverlapEquiv_awayMap_left (i j : Fin q)
     (z : Away (reesGrade (monomialIdeal k a)) (reesDegOne (single_mem_monomialIdeal k a i))) :
     blowupOverlapEquiv k a hI i j (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a i))
         (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl z) =
       faceHom k (inf_le_left : normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
         normalCone (cone s) (fun l => (a l : Fin r → ℤ)) j ≤ _)
@@ -255,6 +257,7 @@ theorem blowupOverlapEquiv_awayMap_left (i j : Fin q)
         (reesDegOne (single_mem_monomialIdeal k a i) *
           reesDegOne (single_mem_monomialIdeal k a j))) :=
     (awayMap (reesGrade (monomialIdeal k a))
+      (f := reesDegOne (single_mem_monomialIdeal k a i))
       (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl).toAlgebra
   let : Algebra (toricRing k (normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i))
       (toricRing k (normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
@@ -290,6 +293,7 @@ theorem monoidIncl_blowupOverlapEquiv (i j : Fin q)
         (reesDegOne (single_mem_monomialIdeal k a i) *
           reesDegOne (single_mem_monomialIdeal k a j))) :=
     (awayMap (reesGrade (monomialIdeal k a))
+      (f := reesDegOne (single_mem_monomialIdeal k a i))
       (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl).toAlgebra
   have : IsLocalization (Submonoid.powers (Away.isLocalizationElem
       (reesDegOne_mem (single_mem_monomialIdeal k a i))
@@ -305,8 +309,10 @@ theorem monoidIncl_blowupOverlapEquiv (i j : Fin q)
       (reesDegOne_mem (single_mem_monomialIdeal k a i))
       (reesDegOne_mem (single_mem_monomialIdeal k a j)))) (RingHom.ext fun w => ?_)
     change monoidIncl k _ (blowupOverlapEquiv k a hI i j (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a i))
         (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl w)) =
       awayReesLaurent k a (isUnit_reesLaurent_mul k a i j) (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a i))
         (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl w)
     rw [blowupOverlapEquiv_awayMap_left, monoidIncl_faceHom, monoidIncl_blowupChartEquiv,
       awayReesLaurent_awayMap k a (reesDegOne_mem (single_mem_monomialIdeal k a i)) _ rfl _
@@ -316,6 +322,7 @@ theorem monoidIncl_blowupOverlapEquiv (i j : Fin q)
 theorem blowupOverlapEquiv_awayMap_right (i j : Fin q)
     (z : Away (reesGrade (monomialIdeal k a)) (reesDegOne (single_mem_monomialIdeal k a j))) :
     blowupOverlapEquiv k a hI i j (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a j))
         (reesDegOne_mem (single_mem_monomialIdeal k a i)) (mul_comm _ _) z) =
       faceHom k (inf_le_right : normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
         normalCone (cone s) (fun l => (a l : Fin r → ℤ)) j ≤ _)
@@ -398,6 +405,7 @@ noncomputable def blowupToToricChart (j : Fin q) :
 
 theorem awayMap_comp_blowupChartEquiv_symm_left (i j : Fin q) :
     (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a i))
         (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl).comp
         (blowupChartEquiv k a hI i).symm.toRingHom =
       (blowupOverlapEquiv k a hI i j).symm.toRingHom.comp
@@ -406,6 +414,7 @@ theorem awayMap_comp_blowupChartEquiv_symm_left (i j : Fin q) :
   refine RingHom.ext fun w => ?_
   obtain ⟨z, rfl⟩ := (blowupChartEquiv k a hI i).surjective w
   change awayMap (reesGrade (monomialIdeal k a))
+      (f := reesDegOne (single_mem_monomialIdeal k a i))
       (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl
       ((blowupChartEquiv k a hI i).symm (blowupChartEquiv k a hI i z)) =
     (blowupOverlapEquiv k a hI i j).symm (faceHom k (inf_le_left : normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
@@ -415,6 +424,7 @@ theorem awayMap_comp_blowupChartEquiv_symm_left (i j : Fin q) :
 
 theorem awayMap_comp_blowupChartEquiv_symm_right (i j : Fin q) :
     (awayMap (reesGrade (monomialIdeal k a))
+        (f := reesDegOne (single_mem_monomialIdeal k a j))
         (reesDegOne_mem (single_mem_monomialIdeal k a i))
         (mul_comm _ _ : reesDegOne (single_mem_monomialIdeal k a i) *
           reesDegOne (single_mem_monomialIdeal k a j) = _)).comp
@@ -425,6 +435,7 @@ theorem awayMap_comp_blowupChartEquiv_symm_right (i j : Fin q) :
   refine RingHom.ext fun w => ?_
   obtain ⟨z, rfl⟩ := (blowupChartEquiv k a hI j).surjective w
   change awayMap (reesGrade (monomialIdeal k a))
+      (f := reesDegOne (single_mem_monomialIdeal k a j))
       (reesDegOne_mem (single_mem_monomialIdeal k a i)) (mul_comm _ _)
       ((blowupChartEquiv k a hI j).symm (blowupChartEquiv k a hI j z)) =
     (blowupOverlapEquiv k a hI i j).symm (faceHom k (inf_le_right : normalCone (cone s) (fun l => (a l : Fin r → ℤ)) i ⊓
@@ -493,6 +504,7 @@ private theorem faceHom_blowupChartEquiv_left {ρ : PointedCone ℝ (Fin r → �
     (faceHom k hi).toRingHom.comp (blowupChartEquiv k a hI i).toRingHom =
       ((faceHom k hρ).toRingHom.comp (blowupOverlapEquiv k a hI i j).toRingHom).comp
         (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a i))
           (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl) :=
   comp_toRingHom_eq_aux k _ _ _ _ _ _ (blowupOverlapEquiv_awayMap_left k a hI i j)
     (faceHom_comp hρ _)
@@ -504,6 +516,7 @@ private theorem faceHom_blowupChartEquiv_right {ρ : PointedCone ℝ (Fin r → 
     (faceHom k hj).toRingHom.comp (blowupChartEquiv k a hI j).toRingHom =
       ((faceHom k hρ).toRingHom.comp (blowupOverlapEquiv k a hI i j).toRingHom).comp
         (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a j))
           (reesDegOne_mem (single_mem_monomialIdeal k a i))
           (mul_comm _ _ : reesDegOne (single_mem_monomialIdeal k a i) *
             reesDegOne (single_mem_monomialIdeal k a j) = _)) :=
@@ -512,10 +525,12 @@ private theorem faceHom_blowupChartEquiv_right {ρ : PointedCone ℝ (Fin r → 
 
 private theorem awayMap_awayι_comm (i j : Fin q) :
     Spec.map (CommRingCat.ofHom (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a i))
           (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl)) ≫
         Proj.awayι (reesGrade (monomialIdeal k a)) _
           (reesDegOne_mem (single_mem_monomialIdeal k a i)) Nat.one_pos =
       Spec.map (CommRingCat.ofHom (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a j))
           (reesDegOne_mem (single_mem_monomialIdeal k a i))
           (mul_comm _ _ : reesDegOne (single_mem_monomialIdeal k a i) *
             reesDegOne (single_mem_monomialIdeal k a j) = _))) ≫
@@ -549,10 +564,12 @@ theorem faceHom_blowupChartEquiv_awayι {ρ : PointedCone ℝ (Fin r → ℝ)} (
   rw [← spec_map_comp_ofHom ((faceHom k hρ).toRingHom.comp
         (blowupOverlapEquiv k a hI i j).toRingHom)
       (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a i))
           (reesDegOne_mem (single_mem_monomialIdeal k a j)) rfl),
     ← spec_map_comp_ofHom ((faceHom k hρ).toRingHom.comp
         (blowupOverlapEquiv k a hI i j).toRingHom)
       (awayMap (reesGrade (monomialIdeal k a))
+          (f := reesDegOne (single_mem_monomialIdeal k a j))
           (reesDegOne_mem (single_mem_monomialIdeal k a i))
           (mul_comm _ _ : reesDegOne (single_mem_monomialIdeal k a i) *
             reesDegOne (single_mem_monomialIdeal k a j) = _)),
