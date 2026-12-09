@@ -7967,6 +7967,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, first claim, as stated with dominating discrete valuations: I and J have the same integral closure. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
+    - name: Singularity.exists_valuation_pow_le_of_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Values on I^n: if v(f)^a <= v(g)^b is matched from I to J, then every element of I^n has v^a at most (v(g)^b)^n for some g in J. For the last clause of Corollary 6.2.7 of Volume 10.'
+    - name: Singularity.exists_mem_pow_valuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If a v(I) >= b v(J) elementwise, every element of I^a has value at most that of an element of J^b. For the last clause of Corollary 6.2.7 of Volume 10.'
+    - name: Singularity.isIntegralOverIdeal_stalkIdeal_pow_iff_of_dominatingDVR
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Corollary 6.2.7 of Volume 10, the last clause: if a v(I) = b v(J) for every dominating discrete valuation, then I^a and J^b have the same integral closure. Uses DominatingDVR (A.1.16) through Theorem 6.2.6.'
     - name: Singularity.IsNormalizedBlowup.exists_iso_of_dominatingDVR
       kind: theorem
       status: proved
