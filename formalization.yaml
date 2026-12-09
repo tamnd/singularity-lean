@@ -67701,6 +67701,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the normality part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is integrally closed (Kato, Toric singularities, Theorem 4.1, for this part). The Cohen-Macaulay part stays cited in KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) of the handbook (node SG0V100902), in characteristic p: a Noetherian local ring of characteristic p that is log regular is a normal domain and Cohen-Macaulay. The domain and normality parts are LogChart.isDomain and LogChart.isIntegrallyClosed; the Cohen-Macaulay part is the cited input KatoLogRegularNormal (Kato, Toric singularities, Theorem 4.1), a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) of the handbook (node SG0V100902) at the points of a scheme locally of finite type over a field of characteristic p: a local ring that is log regular for an ideal sheaf is a normal domain and Cohen-Macaulay, with the Cohen-Macaulay part from the cited input KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.nonneg_dotProduct_of_mem_closure
       kind: theorem
       status: proved
