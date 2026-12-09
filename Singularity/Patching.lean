@@ -33,7 +33,7 @@ This folder formalizes Chapter 10 of Volume 10 of the handbook, the abstract pat
 * `PatchingSystem.slice_one`, `PatchingSystem.slice`, `PatchingSystem.slice_interior`: Lemma 10.3.6, from P2 (`PatchingSystem.SliceGluingProperty`) alone.
 * `PatchingSystem.hypersurfaceJoin_of_sphereFilling`, `Patching.hypersurfaceJoinOfSphereFilling`: Proposition 10.4.2, from P1 and P2 alone.
 * `PatchingSystem.sphereFilling_of_pointFilling`, `Patching.sphereFillingOfPointFilling`: Proposition 10.4.3, from P1, and P7 on `L_{[i+1]}` (`PatchingSystem.FamilyPrincipalizationAt`), alone.
-* `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4.
+* `PatchingSystem.pointFilling`, `Patching.pointFillingHolds`: Proposition 10.4.4, from P1, P2, P4, P5 and P6 (`PatchingSystem.PointFillingHypotheses`) alone.
 * `PatchingSystem.globalModels_of_hypersurfaceJoin`: Proposition 10.4.5.
 * `Patching.abstractPatchingTheorem`: Theorem 10.2.1, the abstract patching theorem.
 * `Patching.exists_visible_univ`: Corollary 10.2.2.

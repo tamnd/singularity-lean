@@ -62140,11 +62140,11 @@ status:
     - name: Singularity.Patching.PatchingSystem.pointFilling
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: under P1, P2, P4, P5 and P6, Pt(i, k) holds whenever i + 1 is at most k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook (map node SG0V10100N): for a patching system that satisfies P1, P2, P4, P5 and P6 (PointFillingHypotheses), with no other hypothesis, Pt(i, k) holds whenever i + 1 is at most k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.pointFillingHolds
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: the statement PointFillingHolds holds. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook (map node SG0V10100N): the statement PointFillingHolds holds, from P1, P2, P4, P5 and P6 alone. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.familyPrincipalization_finset
       kind: theorem
       status: proved
@@ -62200,7 +62200,7 @@ status:
     - name: Singularity.Patching.PointFillingHolds
       kind: statement
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.pointFillingHolds.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook (map node SG0V10100N): for a patching system that satisfies P1, P2, P4, P5 and P6, Pt(i, k) holds for i + 1 at most k. This is a definition of a proposition, not an axiom. It is proved as Singularity.Patching.pointFillingHolds.'
     - name: Singularity.Patching.PatchingSystem.sphereFilling_of_le
       kind: theorem
       status: proved
@@ -62305,6 +62305,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 10.3.5(a) of the handbook, gluing two models with interiors, from P1 alone. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.PointFillingHypotheses
+      kind: structure
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: its hypotheses P1, P2, P4, P5 and P6.'
+    - name: Singularity.Patching.PatchingSystem.Hypotheses.pointFillingHypotheses
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 10.4.4 of the handbook: P1 to P8 contain its hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Patching.PatchingSystem.GlobalHypotheses
       kind: structure
       status: proved
