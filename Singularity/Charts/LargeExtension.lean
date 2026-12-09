@@ -21,7 +21,6 @@ Theorem 5.2.5(b) of Volume 10 of the handbook, as Proposition 20.2.4(a) uses it.
 ## Named inputs
 
 * `Singularity.Monomialization.KaplanskyUniqueness`: Kaplansky's uniqueness theorem, Appendix A.4.15 [Kap42, Theorem 5], the first statement of Theorem 5.2.4.
-* `Singularity.Charts.ConjugationTheorem`: the conjugation theorem, Appendix A.4.8 [EP, Theorem 3.2.15].
 
 ## The proof
 
@@ -52,9 +51,9 @@ theorem isAlgClosed_toSubfield {E : IntermediateField k (HahnSeries ℝ κ)} [Is
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
 
-/-- **Theorem 5.2.5(b)** (Volume 10), for subfields of small cardinality, under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15) and the conjugation theorem (`Charts.ConjugationTheorem`, Appendix A.4.8). Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `#F ≤ #k ⊔ ℵ₀` and `σ : F → Ω` an isometric embedding, which need not fix `k`. Then `σ` extends to an isometric automorphism of `Ω`. -/
+/-- **Theorem 5.2.5(b)** (Volume 10), for subfields of small cardinality, under Kaplansky's uniqueness theorem (`Monomialization.KaplanskyUniqueness`, Appendix A.4.15). Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `#F ≤ #k ⊔ ℵ₀` and `σ : F → Ω` an isometric embedding, which need not fix `k`. Then `σ` extends to an isometric automorphism of `Ω`. -/
 theorem exists_isIsometric_of_cardinalMk_le (hK : Monomialization.KaplanskyUniqueness.{u})
-    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
     (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
     {F : IntermediateField k (HahnSeries ℝ κ)} (hF : #F ≤ #k ⊔ ℵ₀)
     {σ : F →+* HahnSeries ℝ κ} (hσ : IsIsometricEmbedding σ) :
@@ -65,7 +64,7 @@ theorem exists_isIsometric_of_cardinalMk_le (hK : Monomialization.KaplanskyUniqu
   let F₂ := adjoinTuple F fun i => HahnSeries.C (ω i)
   let F₃ := adjoinTuple F₂ fun j => HahnSeries.single (δ j) (1 : κ)
   let E := (algebraicClosure F₃ (HahnSeries ℝ κ)).restrictScalars k
-  obtain ⟨σ₁, hσ₁, hσ₁F⟩ := exists_isIsometricEmbedding_algebraicClosure hC τ₃ hτ₃
+  obtain ⟨σ₁, hσ₁, hσ₁F⟩ := exists_isIsometricEmbedding_algebraicClosure τ₃ hτ₃
   have hF₂F₃ : ∀ {x}, x ∈ F₂ → x ∈ F₃ := fun hx => IntermediateField.subset_adjoin k _ (Or.inl hx)
   have hFF₂ : ∀ {x}, x ∈ F → x ∈ F₂ := fun hx => IntermediateField.subset_adjoin k _ (Or.inl hx)
   have hF₃E : ∀ {x}, x ∈ F₃ → x ∈ E := fun hx => le_algebraicClosure_restrictScalars F₃ hx
@@ -136,13 +135,13 @@ theorem exists_isIsometric_of_cardinalMk_le (hK : Monomialization.KaplanskyUniqu
   obtain ⟨g, hg, hgE⟩ := exists_isIsometric_of_kaplanskyUniqueness hK hval hres hσ₁ hres'
   exact ⟨g, hg, fun f => (hgE ⟨f, hFE f.2⟩).trans (hσ₁σ f)⟩
 
-/-- **Theorem 5.2.5(b)** (Volume 10), part (i) of Definition 20.2.3(b) for the model, under Kaplansky's uniqueness theorem and the conjugation theorem. Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Every isometric embedding `σ : F → Ω` of a subfield `F` with `trdeg_k F ≤ ℵ₀`, which need not fix `k`, extends to an isometric automorphism of `Ω`. -/
+/-- **Theorem 5.2.5(b)** (Volume 10), part (i) of Definition 20.2.3(b) for the model, under Kaplansky's uniqueness theorem. Let `κ` be algebraically closed of characteristic `p`, the standing convention, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Every isometric embedding `σ : F → Ω` of a subfield `F` with `trdeg_k F ≤ ℵ₀`, which need not fix `k`, extends to an isometric automorphism of `Ω`. -/
 theorem exists_isIsometric_of_trdeg_le (hK : Monomialization.KaplanskyUniqueness.{u})
-    (hC : ConjugationTheorem.{u}) {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
+    {p : ℕ} [Fact p.Prime] [CharP κ p] [IsAlgClosed κ]
     (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
     {F : IntermediateField k (HahnSeries ℝ κ)} (hF : Algebra.trdeg k F ≤ ℵ₀)
     {σ : F →+* HahnSeries ℝ κ} (hσ : IsIsometricEmbedding σ) :
     ∃ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsIsometric g ∧ ∀ f : F, g f = σ f :=
-  exists_isIsometric_of_cardinalMk_le hK hC h0 h1 (cardinalMk_le_of_trdeg_le_aleph0 hF) hσ
+  exists_isIsometric_of_cardinalMk_le hK h0 h1 (cardinalMk_le_of_trdeg_le_aleph0 hF) hσ
 
 end Singularity.Charts
