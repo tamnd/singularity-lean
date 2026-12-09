@@ -6230,6 +6230,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Lemma 12.2.4, the blowup part: if nu is proper, affine and scheme-theoretically dominant and the ideal sheaf b lies in the conductor, then a blowup along b followed by nu is the blowup of X along the pushforward of b. The lifts exist and are unique by exists_lift_of_le_comap_conductorSheaf and lift_eq_of_le_comap_conductorSheaf.'
+    - name: Singularity.IsNormalization.isDominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.4 (node SG0V101207): a normalization is dominant, since its image contains a dense open set over which it is an isomorphism.'
+    - name: Singularity.IsNormalization.isBlowup_comp_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.4 (node SG0V101207), for the normalization nu of a reduced scheme X: for an ideal sheaf b on the normalization inside the conductor, a blowup along b followed by nu is the blowup of X along the pushforward a of b, and the support of a is the image of the support of b. A normalization is finite, hence proper and affine, and dominant onto a reduced scheme, hence scheme-theoretically dominant, so OneBlowup.isBlowup_comp_map and OneBlowup.support_map_of_isProper apply. For a reduced variety the normalization exists as the disjoint union of the normalizations of its irreducible components (exists_isNormalization_sigmaDesc).'
     - name: Singularity.OneBlowup.strongResolution_of_resolution_X1
       kind: theorem
       status: proved
