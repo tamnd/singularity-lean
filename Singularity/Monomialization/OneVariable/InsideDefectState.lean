@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Examples.KuhlmannBase
+import Singularity.Monomialization.Examples.KuhlmannField
 import Singularity.Monomialization.OneVariable.InsideDefect
 import Singularity.Monomialization.OneVariable.KrasnerValues
 import Singularity.Monomialization.OneVariable.OutsideArtinSchreierState
@@ -31,7 +32,7 @@ Example 16.6.5 of Volume 10 of the handbook, the state `D^∞`, steps 1 to 4. Le
 
 ## Choices
 
-The book takes `k` algebraically closed, `s` the series of Example 16.1.5 and `χ ∈ u^2 𝔽_p[[u]]`. Example 16.1.5 is not formalized, so its facts about `s` that the example quotes are hypotheses: `s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for every `c ∈ E_0^h` and `dist(s, E_0^h) = 1`. The series `χ` is any element of `H` transcendental over `E_0`; steps 1 to 3 only use `ν(χ) > 0` and step 4 uses `ν(χ) ≥ 1`, where the book has `ν(χ) ≥ 2`. The field `k` is perfect of characteristic `p`, as `w ∈ H` needs, and `Ω` is algebraically closed, as `dist(U, l^h) = dist(U, l)` needs. Facts 2 and 3 of Example 16.1.2, which case W-in uses, are the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The polynomial `ψ` is written `Y^p - (u^p Y + u^{p-1})` (`defectExamplePoly`), and its zeros `σ + ζ_0 u^{p/(p-1)}`, `ζ_0 ∈ 𝔽_p`, are indexed by `0 ≤ n < p`. The value `ν(U - b_0) = 1 + 1/p - 1/p^2` is stated as `|U - b_0|^p = |U^p - u^{p-1}|`.
+The book takes `k` algebraically closed, `s` the series of Example 16.1.5 and `χ ∈ u^2 𝔽_p[[u]]`. Example 16.1.5 is not formalized, so its facts about `s` that the example quotes are hypotheses: `s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for every `c ∈ E_0^h` and `dist(s, E_0^h) = 1`. The series `χ` is any element of `H` transcendental over `E_0`; steps 1 to 3 only use `ν(χ) > 0` and step 4 uses `ν(χ) ≥ 1`, where the book has `ν(χ) ≥ 2`. The field `k` is perfect of characteristic `p`, as `w ∈ H` needs, and `Ω` is algebraically closed, as `dist(U, l^h) = dist(U, l)` needs. Of the facts of Example 16.1.2 that case W-in uses, fact 2 is the hypothesis `KuhlmannBaseInvariants`, and fact 3, `E_0^h ⊆ H`, is `kuhlmannBaseHenselization` of `Examples/KuhlmannField.lean`, for `Ω` algebraically closed. The polynomial `ψ` is written `Y^p - (u^p Y + u^{p-1})` (`defectExamplePoly`), and its zeros `σ + ζ_0 u^{p/(p-1)}`, `ζ_0 ∈ 𝔽_p`, are indexed by `0 ≤ n < p`. The value `ν(U - b_0) = 1 + 1/p - 1/p^2` is stated as `|U - b_0|^p = |U^p - u^{p-1}|`.
 
 ## What is not proved
 
@@ -549,9 +550,9 @@ theorem isKrasnerPair_defectExample [IsAlgClosed (HahnSeries ℝ κ)] (hu : u = 
       exact (hne ha').elim
 
 omit [CharP κ p] in
-/-- **Example 16.6.5 of Volume 10, step 4, the case.** If the value group of `E_0` is `ℤ[1/p]` and `E_0^h ⊆ H` (facts 2 and 3 of Example 16.1.2), the Krasner pair `(u^{p-1}, 1)` is in case W-in: for `c ∈ l(u^{p-1}) = l`, `U - c` is a non-zero element of `H`, so its order lies in `ℤ[1/p]` and `|U - c| ∈ |l^×|`. -/
-theorem isCaseWIn_defectExample (hI : KuhlmannBaseInvariants k κ p)
-    (hH : KuhlmannBaseHenselization k κ p) (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
+/-- **Example 16.6.5 of Volume 10, step 4, the case.** Let `Ω` be algebraically closed, so that `E_0^h ⊆ H` (fact 3 of Example 16.1.2, `kuhlmannBaseHenselization`). If the value group of `E_0` is `ℤ[1/p]` (fact 2), the Krasner pair `(u^{p-1}, 1)` is in case W-in: for `c ∈ l(u^{p-1}) = l`, `U - c` is a non-zero element of `H`, so its order lies in `ℤ[1/p]` and `|U - c| ∈ |l^×|`. -/
+theorem isCaseWIn_defectExample [IsAlgClosed (HahnSeries ℝ κ)]
+    (hI : KuhlmannBaseInvariants k κ p) (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
     (hsc : ∀ c ∈ henselizationIn (kuhlmannBase k κ p), 1 < absVal (s - c))
     (hU : U = u * (s + χ)) (hχ : 0 < χ.order) (hχH : χ ∈ kuhlmannH k κ p) :
     IsCaseWIn (kuhlmannBase k κ p) U (u ^ (p - 1)) 1 := by
@@ -565,7 +566,8 @@ theorem isCaseWIn_defectExample (hI : KuhlmannBaseInvariants k κ p)
   have hUH : U ∈ kuhlmannH k κ p := by
     rw [hU, hu]
     exact mul_mem_kuhlmannH single_one_mem_kuhlmannH (add_mem_kuhlmannH hsH hχH)
-  have hD := sub_mem_kuhlmannH hUH (hH (le_henselizationIn _ hc))
+  have hD := sub_mem_kuhlmannH hUH
+    (kuhlmannBaseHenselization (k := k) (κ := κ) (p := p) (le_henselizationIn _ hc))
   generalize U - c = D at hne hD ⊢
   obtain ⟨h, hh, rfl⟩ := hD
   have hc0 := mt coeff_order_eq_zero.1 hne
@@ -576,9 +578,9 @@ theorem isCaseWIn_defectExample (hI : KuhlmannBaseInvariants k κ p)
   exact ⟨f, hf, hf0, by rw [absVal_of_ne_zero hf0, absVal_of_ne_zero hne, hfo]⟩
 
 omit [CharP κ p] in
-/-- **Example 16.6.5 of Volume 10, step 4, immediacy.** If the value group of `E_0` is `ℤ[1/p]` and `E_0^h ⊆ H` (facts 2 and 3 of Example 16.1.2), then `l(U) / l` is immediate for `l = E_0` and `U = u(s + χ)`. Indeed `l(U) ⊆ H`, since `l ⊆ H` and `U ∈ H`: a non-zero `y ∈ l(U)` is a quotient of two values of polynomials over `l` at `U`, so its order lies in `ℤ[1/p]`, the value group of `l`, and its leading coefficient lies in `k`. So some `c ∈ l` has the order and the leading coefficient of `y`, and `|y - c| < |y|` (Theorem 4.6.4(a)). -/
-theorem isImmediate_defectExample (hI : KuhlmannBaseInvariants k κ p)
-    (hH : KuhlmannBaseHenselization k κ p) (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
+/-- **Example 16.6.5 of Volume 10, step 4, immediacy.** Let `Ω` be algebraically closed, so that `E_0^h ⊆ H` (fact 3 of Example 16.1.2, `kuhlmannBaseHenselization`). If the value group of `E_0` is `ℤ[1/p]` (fact 2), then `l(U) / l` is immediate for `l = E_0` and `U = u(s + χ)`. Indeed `l(U) ⊆ H`, since `l ⊆ H` and `U ∈ H`: a non-zero `y ∈ l(U)` is a quotient of two values of polynomials over `l` at `U`, so its order lies in `ℤ[1/p]`, the value group of `l`, and its leading coefficient lies in `k`. So some `c ∈ l` has the order and the leading coefficient of `y`, and `|y - c| < |y|` (Theorem 4.6.4(a)). -/
+theorem isImmediate_defectExample [IsAlgClosed (HahnSeries ℝ κ)]
+    (hI : KuhlmannBaseInvariants k κ p) (hu : u = single 1 1) (hsH : s ∈ kuhlmannH k κ p)
     (hU : U = u * (s + χ)) (hχH : χ ∈ kuhlmannH k κ p) :
     IsImmediate (kuhlmannBase k κ p) (absVal.valuationSubring.comap
       (IntermediateField.adjoin (kuhlmannBase k κ p) {U}).val.toRingHom) := by
@@ -586,7 +588,8 @@ theorem isImmediate_defectExample (hI : KuhlmannBaseInvariants k κ p)
     rw [hU, hu]
     exact mul_mem_kuhlmannH single_one_mem_kuhlmannH (add_mem_kuhlmannH hsH hχH)
   have hEH : ((kuhlmannBase k κ p : IntermediateField k (HahnSeries ℝ κ)) :
-      Set (HahnSeries ℝ κ)) ⊆ kuhlmannH k κ p := fun c hc => hH (le_henselizationIn _ hc)
+      Set (HahnSeries ℝ κ)) ⊆ kuhlmannH k κ p := fun c hc =>
+    kuhlmannBaseHenselization (k := k) (κ := κ) (p := p) (le_henselizationIn _ hc)
   refine isImmediate_of_forall_exists_absVal_sub_lt fun y hy hy0 => ?_
   obtain ⟨r, q, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff _ _).1 hy
   have ha := aeval_mem_kuhlmannH hEH hUH r
