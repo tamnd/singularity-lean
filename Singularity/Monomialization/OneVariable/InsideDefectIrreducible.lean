@@ -21,11 +21,11 @@ Example 16.6.5 of Volume 10 of the handbook, the state `D^∞`, the rest of step
 
 ## Choices
 
-Example 16.1.5 is not formalized, so its step 3, the irreducibility of `ψ_s` over `E_0^h`, is the hypothesis that the minimal polynomial of `s` over `l^h` has degree `p`. The other facts about `s` are hypotheses as in `OneVariable/InsideDefectState.lean`. The polynomial `ψ` over `l^h` is the image of `defectExamplePoly` under `l ⊆ l^h`.
+Example 16.1.5, step 3, the irreducibility of `ψ_s` over `E_0^h`, is the hypothesis that the minimal polynomial of `s` over `l^h` has degree `p`. It is proved in `OneVariable/DependentDefectExample.lean` (`natDegree_minpoly_of_absVal_sub`), which imports this file, for `Ω` algebraically closed. The other facts about `s` are hypotheses as in `OneVariable/InsideDefectState.lean`. The polynomial `ψ` over `l^h` is the image of `defectExamplePoly` under `l ⊆ l^h`.
 
 ## What is not proved
 
-The irreducibility of `ψ_s` over `E_0^h` itself, Example 16.1.5, step 3, is a hypothesis. The other steps of the example are in `OneVariable/InsideDefectState.lean`, `OneVariable/InsideDefectCount.lean`, `OneVariable/InsideDefectRoots.lean` and `OneVariable/InsideDefect.lean`.
+Here the irreducibility of `ψ_s` over `E_0^h`, Example 16.1.5, step 3, is a hypothesis; it is proved in `OneVariable/DependentDefectExample.lean`, where `measure_defectExample_kuhlmannS` drops it. The other steps of the example are in `OneVariable/InsideDefectState.lean`, `OneVariable/InsideDefectCount.lean`, `OneVariable/InsideDefectRoots.lean` and `OneVariable/InsideDefect.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
