@@ -20,9 +20,9 @@ Section 23.3 of Volume 10 of the handbook and Proposition 25.2.5 work in the fie
 * `InfLaurent.s p`: the variable `s` of `K`.
 * `hullExampleSeries p`: the series `y = ∑_{n ≥ 1} t_n^{p^n} s^n` of Proposition 25.2.5.
 
-## What is not here
+## Where the results are
 
-Theorem 23.3.3, that `K` is not in class (FU), and Proposition 25.2.5 are not proved here.
+Theorem 23.3.3, that `K` is not in class (FU), is proved in `Singularity/AllFields/OutsideFU.lean`, and Proposition 25.2.5 in `Singularity/AllFields/PowerSeriesHull.lean`.
 -/
 
 namespace Singularity

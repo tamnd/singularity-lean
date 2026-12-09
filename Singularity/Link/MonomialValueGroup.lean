@@ -27,7 +27,7 @@ variable `X_i`, and the values form a group.
 * `Singularity.span_rat_setOf_neg_log_monomialAbsoluteValue`: Theorem 7.2.3(3), the value group
   spans `∑ ℚ α_i` over `ℚ`, so its rational rank is `dim_ℚ ∑ ℚ α_i`.
 
-Part (4), the residue field of `v_α`, is not formalized.
+Part (4), the residue field of `v_α`, is in `Singularity/Link/MonomialResidueField.lean`.
 -/
 
 open IsLocalRing MvPowerSeries
