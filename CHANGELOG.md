@@ -9,6 +9,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.130 - 2026-12-10
+
+Example 7.6.7 is complete: the divisorial points of the cusp resolution are monomial with the stated weights. Also the first step of the Kato chart proof (A.3.2) and the first half of the mixed characteristic Noether normalization in Theorem 6.2.4.
+
+### Added
+- Example 7.6.7(2), the divisorial side: ord_E1, ord_E2 and ord_E3 are monomial with weights (1,1), (1,2) and (2,3), w_E3 is the monomial point with radii (e^-1, e^-3/2), and its centres on the three models (#2851).
+- Theorem 6.2.4, Q4b half A: a complete Noetherian local domain of mixed characteristic is finite over a power series ring over a Cohen ring (exists_injective_finite_mvPowerSeries_cohen, #2850).
+- Appendix A.3.2, step 1: the face of a log chart at a prime and the ideal of its stratum (LogChart.face, LogChart.stratumIdeal, #2849).
+
+### Changed
+- Example 7.6.7 is now proved in full (#2796, #2838, #2845, #2851).
+
 ## 0.11.129 - 2026-12-10
 
 Proposition 6.3.7(4), Goward's theorem, is proved: a monomial ideal along an snc divisor becomes invertible after finitely many blowups of strata. Also the reduced exceptional curve of the D4 example is a regular projective line, and the cusp point side of Example 7.6.7(2).
