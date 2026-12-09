@@ -20,7 +20,7 @@ This file proves the first part of Example 9.3.9 of Volume 10 of the handbook, o
 * `StepE6.span_J_sigmaOne`, `StepE6.span_J_sigmaTwo`: `J = (y³)` on `U_{σ₁}` and `J = (x²)` on `U_{σ₂}`.
 * `StepE6.not_isRegular_sigmaOne`, `StepE6.not_isRegular_sigmaTwo`: the two charts are not regular.
 
-The vertex `P₂` of `U_{σ₂}` is in `Control/StepE6Vertex.lean`.
+The vertex `P₂` of `U_{σ₂}` is in `Control/StepE6Vertex.lean` and the second step in `Control/StepE6Second.lean`.
 -/
 
 open IsLocalRing

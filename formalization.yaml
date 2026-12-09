@@ -77084,3 +77084,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (b): the ideal (x, y) is not principal in the local ring at the vertex of the chart of the cone spanned by (3, 2) and (0, 1). That (x, y) is controlled there is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.tauOne_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): the cone spanned by (3, 2) and (1, 1) lies in the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.tauTwo_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): the cone spanned by (1, 1) and (0, 1) lies in the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.isRegular_tauOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): the cone spanned by (3, 2) and (1, 1) is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.isRegular_tauTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): the cone spanned by (1, 1) and (0, 1) is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_xy_tauOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (y) on the chart of the cone spanned by (3, 2) and (1, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.span_xy_tauTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). The identification of the second step with the toric surface of the subdivided fan is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
