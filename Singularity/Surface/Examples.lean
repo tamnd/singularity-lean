@@ -27,6 +27,7 @@ import Singularity.Surface.Examples.DFourOneIdealLocal
 import Singularity.Surface.Examples.DFourOneIdealComponents
 import Singularity.Surface.Examples.DFourOneIdealInvertible
 import Singularity.Surface.Examples.DFourOneIdealOrder
+import Singularity.Surface.Examples.DFourOneIdealDivisor
 
 /-!
 # The worked examples of surfaces
@@ -60,4 +61,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealComponents`: the generic points `η_Ẽ` and `η_{F_i}` of the components of the boundary of `W`, which are generic points of prime divisors and none of which specializes to another, the support of `𝔪 O_W` as the union of their closures, and the intersections `Ẽ ∩ F_i ≠ ∅` and `F_i ∩ F_j = ∅` (Volume 10, Proposition 2.5.2(c),(d)).
 * `Singularity.Surface.Examples.DFourOneIdealInvertible`: the ideal sheaf `𝔪 𝒪_W` on the blowup `W` of `X` along `𝔪 J` is invertible (Volume 10, Proposition 2.5.2(d)).
 * `Singularity.Surface.Examples.DFourOneIdealOrder`: the orders of `𝔪 𝒪_W` along `Ẽ` and `F_i` are `2` and `1` (Volume 10, Proposition 2.5.2(d)).
+* `Singularity.Surface.Examples.DFourOneIdealDivisor`: `𝔪 𝒪_W` is the invertible ideal of the divisor `2 Ẽ + F_0 + F_1 + F_2` (Volume 10, Proposition 2.5.2(d)).
 -/
