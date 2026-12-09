@@ -27003,6 +27003,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the image of the morphism from the projective line to W glued from the two lines of E lies in the closure of the generic point eta_E of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.algebraMap_projectiveLineGrading_zero_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): every homogeneous polynomial of degree zero in k[X_0, X_1] is a constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.projectiveLineToSpec
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): the structure morphism from the projective line to Spec k, which is proper. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.projectiveLineChart_comp_toSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): on each chart of the projective line the structure morphism to Spec k is given by the inclusion of constants k to k[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.projectiveLineLift_comp_eq_toSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a morphism glued from two morphisms over Spec k is a morphism over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.universallyClosed_projectiveLineLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a morphism from the projective line glued from two morphisms over Spec k into a scheme separated over Spec k is universally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isClosedImmersion_projectiveLineLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a morphism from the projective line glued from two immersions over Spec k into a scheme separated over Spec k is a closed immersion, if every point of the second chart with the same image as a point of the first chart lies in D(X). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
