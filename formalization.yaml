@@ -71117,6 +71117,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the value group and the residue field over the ramification field: for L/K finite Galois, the residue field of w is purely inseparable over the residue field of K^V.'
+    - name: Singularity.Monomialization.natCard_le_of_injective_monoidHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: a finite group B has at most |B| homomorphisms to the units of a field (Dedekind).'
+    - name: Singularity.Monomialization.mem_principalUnitGroup_of_pow_expChar_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: if x raised to a power of the characteristic exponent p of the residue field is a principal unit, then x is a principal unit.'
+    - name: Singularity.Monomialization.ratioHom_mem_unitGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for sigma in the decomposition group, sigma(z)/z is a unit of O_w.'
+    - name: Singularity.Monomialization.ratioHom_mem_principalUnitGroup_of_mem_unitGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for sigma in the inertia group and u a unit of O_w, sigma(u)/u is a principal unit.'
+    - name: Singularity.Monomialization.residueRatio
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for sigma in the decomposition group, the homomorphism from the units of L to the units of the residue field sending z to the residue of sigma(z)/z.'
+    - name: Singularity.Monomialization.residueRatio_eq_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: the residue of sigma(z)/z is 1 if and only if sigma(z)/z is a principal unit.'
+    - name: Singularity.Monomialization.residueRatio_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: on the inertia group, the residue of sigma(z)/z is multiplicative in sigma.'
+    - name: Singularity.Monomialization.residueCharacter
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: the homomorphism from the inertia group to the homomorphisms from the units of an intermediate field E to the units of the residue field, sending sigma to the residue of sigma(z)/z.'
+    - name: Singularity.Monomialization.residueCharacter_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: the residue character, unfolded.'
+    - name: Singularity.Monomialization.le_ker_residueCharacter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: the residue character of an element of the inertia group is trivial on the units of the restriction of w to E and on the units of K.'
+    - name: Singularity.Monomialization.mem_ramificationGroup_of_residueCharacter_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: if every element of L has a p-power in the units of O_w times the units of E, an element of the inertia group with trivial residue character on E lies in the ramification group.'
+    - name: Singularity.Monomialization.exists_pow_mem_unitGroup_sup_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for L/K finite Galois, every element of L has a p-power in the units of O_w times the units of the ramification field K^V.'
+    - name: Singularity.Monomialization.ker_residueCharacter_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for L/K finite Galois, the kernel of the residue character on K^V is the ramification group.'
+    - name: Singularity.Monomialization.relIndex_ramificationGroup_le_ramificationIndex
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the index of the ramification group in the inertia group: for L/K finite Galois, the index of the ramification group in the inertia group is at most the ramification index of the restriction of w to K^V over K.'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
