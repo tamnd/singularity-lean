@@ -69663,6 +69663,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 4.5.2 of the handbook: the inertia field lies in the ramification field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valuation_lt_one_iff_eq_zero_or_inv_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: w(y) > 0 if and only if y = 0 or y^(-1) is not in O_w.'
+    - name: Singularity.Monomialization.apply_mem_iff_of_mem_decompositionSubgroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: an element of the decomposition group G^Z maps O_w onto O_w.'
+    - name: Singularity.Monomialization.valuation_apply_lt_one_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: an element of the decomposition group G^Z keeps the condition w(y) > 0.'
+    - name: Singularity.Monomialization.mem_ramificationGroup_iff_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: sigma is in the ramification group G^V if and only if w(sigma(a)/a - 1) > 0 for all a different from 0.'
+    - name: Singularity.Monomialization.conj_mem_inertiaGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: the inertia group G^T is stable under conjugation by the decomposition group G^Z.'
+    - name: Singularity.Monomialization.conj_mem_ramificationGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: the ramification group G^V is stable under conjugation by the decomposition group G^Z.'
+    - name: Singularity.Monomialization.decompositionSubgroup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field, the decomposition group G^Z of an algebraic extension is the whole group of automorphisms.'
+    - name: Singularity.Monomialization.inertiaGroup_normal_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field, the inertia group G^T is normal.'
+    - name: Singularity.Monomialization.ramificationGroup_normal_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field, the ramification group G^V is normal.'
+    - name: Singularity.Monomialization.isGalois_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field and for L/K finite Galois, the inertia field K^T is Galois over K.'
+    - name: Singularity.Monomialization.isGalois_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the group part: over a henselian field and for L/K finite Galois, the ramification field K^V is Galois over K.'
     - name: Singularity.Monomialization.RamificationTheory
       kind: statement
       status: known
