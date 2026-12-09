@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.83 - 2026-12-09
+
+This release proves Appendix A.6.5, Theorem 3.2.4(a) for every p-basis, the chart of step 9 of Example 16.5.5 and Proposition 6.4.4(3), and deletes the named input `TaylorValueTransfer`.
+
+### Added
+- Appendix A.6.5: `blowupFlatBaseChange_holds` proves `BlowupFlatBaseChange` from Theorem 6.1.3(3), so the `hbl` hypothesis is removed from the separable descent, FU and own-hull resolution theorems (`AllFields/BlowupBaseChange.lean`). The Appendix A.6 inputs still cited are A.6.1, A.6.3 and A.6.4 (#2374).
+- Theorem 3.2.4(a) for a p-basis of any cardinality: pdeg K = d + pdeg k in ℕ∞, with no F-finite hypothesis (`pDegree_eq_card_add_of_algebraicIndependent`, `PBasis/DegreeCountInfinite.lean`) (#2375).
+- Example 16.5.5, step 9: ζ_2 has absolute value 1 and residue -f_m, k(x', ζ_2 + c) = l(U), and R = k[x', ζ_2] localized at (x', ζ_2 + f_m) is a monomial chart of l(U) (`OneVariable/OutsideArtinSchreierChart.lean`). Steps 2 to 4 and the rest of step 9 (the resolving chart) are not yet in Lean (#2376).
+- Proposition 6.4.4(3) over a ring A: A[S_σ] is integrally closed for A an integrally closed domain and Noetherian for A Noetherian; over a field, U_σ is normal of dimension r (`Scheme/ToricNormal.lean`) (#2378).
+
+### Changed
+- The remark after Proposition 9.3.7 is now proved: the named input `TaylorValueTransfer` is deleted and its consumers use `taylorValueTransfer`, from the cited inputs `KatoLogRefinement` and `KatoChartNear`. `CubeFrame.controlsAt_trans` gives Proposition 9.3.7 on a cube, and `framePatchingSystemOf`, `framePatchingSystem` and `frameSystemOf` take characteristic p and the two cited inputs in place of `hT` (#2377).
+
 ## 0.11.82 - 2026-12-09
 
 This release proves Proposition 6.2.11(2) for reduced Noetherian rings, Proposition 19.3.3(a) and the radius bounds of (c), the binomial series of Example 13.4.7 and the ring statements of Example 13.5.6, and the combinatorial part of Theorem 24.3.1. It states the theorems of Gabber and Temkin and Theorem 6.3.5 as cited results, and puts Lemma 9.1.6 in the form of the book.
