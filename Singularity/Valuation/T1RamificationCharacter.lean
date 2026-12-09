@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Valuation.T1PGroupReduction
 import Singularity.Valuation.HenselianUnitRoots
 import Singularity.Valuation.T1HenselInvariance
+import Singularity.Monomialization.Valuation.RamificationCharacter
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
@@ -18,7 +19,7 @@ Let `M / N` be a finite Galois extension in characteristic `p`, with group `G`, 
 
 ## Main definitions
 
-* `Singularity.ratioHom σ`: the homomorphism `z ↦ σ(z) / z` of `Mˣ`.
+* `Singularity.ratioHom σ`: the homomorphism `z ↦ σ(z) / z` of `Mˣ`, from `Singularity/Monomialization/Valuation/RamificationCharacter.lean`, which also defines the character of the inertia group in any characteristic.
 * `Singularity.ramificationCharacter v hinv hres`: the ramification character `σ ↦ (z ↦ class of σ(z) / z)`, a homomorphism from `Gal(M / N)` to the commutative group of maps `Mˣ → Mˣ / U₁`, where `U₁` is the group of principal units of `v`. The class of `σ(z) / z` modulo `U₁` is its residue in `k^×`, so this is the character `χ_σ` of Lemma A6.1, with `χ_σ(v(z))` the residue of `σ(z) / z`.
 
 ## Main results
@@ -125,34 +126,6 @@ section Character
 
 variable {N M : Type*} [Field N] [Field M] [Algebra N M]
   {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation M Γ₀)
-
-/-- **The ratio `σ(z) / z`.** For an automorphism `σ`, the map `z ↦ σ(z) / z` is a homomorphism of the group `Mˣ`. -/
-def ratioHom (σ : M ≃ₐ[N] M) : Mˣ →* Mˣ :=
-  Units.map (σ : M →* M) / MonoidHom.id Mˣ
-
-theorem val_ratioHom (σ : M ≃ₐ[N] M) (z : Mˣ) : (ratioHom σ z : M) = σ z / z := by
-  simp [ratioHom, MonoidHom.div_apply, Units.val_div_eq_div_val]
-
-theorem ratioHom_one (z : Mˣ) : ratioHom (1 : M ≃ₐ[N] M) z = 1 :=
-  Units.ext (by rw [val_ratioHom, AlgEquiv.one_apply, div_self z.ne_zero, Units.val_one])
-
-theorem ratioHom_mul (σ τ : M ≃ₐ[N] M) (z : Mˣ) :
-    ratioHom (σ * τ) z = ratioHom σ (Units.map (τ : M →* M) z) * ratioHom τ z := by
-  apply Units.ext
-  have hz : (z : M) ≠ 0 := z.ne_zero
-  have hτ : τ (z : M) ≠ 0 := by simp
-  rw [Units.val_mul, val_ratioHom, val_ratioHom, val_ratioHom, Units.coe_map, MonoidHom.coe_ofClass,
-    AlgEquiv.mul_apply]
-  field_simp
-
-/-- **The kernel condition for one element.** The ratio `σ(z) / z` is a principal unit of `v` if and only if `v(σ(z) - z) < v(z)`. -/
-theorem ratioHom_mem_principalUnitGroup_iff (σ : M ≃ₐ[N] M) (z : Mˣ) :
-    ratioHom σ z ∈ v.valuationSubring.principalUnitGroup ↔ v (σ z - z) < v z := by
-  have hz : (z : M) ≠ 0 := z.ne_zero
-  have hv : 0 < v z := zero_lt_iff.2 ((v.ne_zero_iff).2 hz)
-  rw [ValuationSubring.mem_principalUnitGroup_iff,
-    ← (Valuation.isEquiv_valuation_valuationSubring v).lt_one_iff_lt_one, val_ratioHom,
-    show σ (z : M) / z - 1 = (σ z - z) / z by field_simp, map_div₀, div_lt_one₀ hv]
 
 /-- **The ratio depends only on the class of the value.** Let `σ` keep `v`, and let each element of value `1` be congruent to an element of `N`. If `v(w) = v(z)`, then `σ(z) / z` and `σ(w) / w` differ by a principal unit. This is the proof that the character is well defined (Lemma 4.5.16, part 2). -/
 theorem ratioHom_inv_mul_mem (hinv : ∀ (σ : M ≃ₐ[N] M) (x : M), v (σ x) = v x)
