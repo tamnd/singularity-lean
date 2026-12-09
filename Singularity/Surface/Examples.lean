@@ -29,6 +29,7 @@ import Singularity.Surface.Examples.DFourOneIdealInvertible
 import Singularity.Surface.Examples.DFourOneIdealOrder
 import Singularity.Surface.Examples.DFourOneIdealDivisor
 import Singularity.Surface.Examples.DFourOneIdealDualGraph
+import Singularity.Surface.Examples.DFourOneIdealSnc
 
 /-!
 # The worked examples of surfaces
@@ -64,4 +65,5 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealOrder`: the orders of `𝔪 𝒪_W` along `Ẽ` and `F_i` are `2` and `1` (Volume 10, Proposition 2.5.2(d)).
 * `Singularity.Surface.Examples.DFourOneIdealDivisor`: `𝔪 𝒪_W` is the invertible ideal of the divisor `2 Ẽ + F_0 + F_1 + F_2` (Volume 10, Proposition 2.5.2(d)).
 * `Singularity.Surface.Examples.DFourOneIdealDualGraph`: the components of the boundary of `W` are `Ẽ`, `F_0`, `F_1`, `F_2`, and its dual graph is the star with center `Ẽ` (Volume 10, Proposition 2.5.2).
+* `Singularity.Surface.Examples.DFourOneIdealSnc`: the boundary of a regular `W` is snc at the points of the charts `Spec k[Y, R]` (Volume 10, Proposition 2.5.2(c)).
 -/

@@ -25686,6 +25686,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, the dual graph of the boundary of W is a tree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.radical_span_unit_mul_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): if u is a unit and each e_i is at least 1, the principal ideals (u z_1^e_1 ... z_n^e_n) and (z_1 ... z_n) have the same radical. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isSncAt_of_isOpenChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the snc criterion on an open chart j : Spec C to W over Spec R with I C = (f): if the stalk of W at j p is regular, a ring map from C to the dual numbers over a field has first component with kernel p and sends z_i in p to tangent vectors c_i e_i with c_i nonzero, and f = u z_1^e_1 ... z_n^e_n with u not in p and e_i at least 1, then the reduced ideal of the support of I O_W is snc at j p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.tangentHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the ring map from a polynomial ring to the dual numbers K plus K^n given by a point ev and tangent vectors V_i at the variables X_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.fst_tangentHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the first component of the tangent map at a point ev is evaluation at ev. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.snd_tangentHom_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the tangent map sends constants to elements with zero second component. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.snd_tangentHom_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the tangent map sends the variable X_i to an element with second component V_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.snd_tangentHom_linY
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): the tangent map sends 1 + omega^i Y in k[Y, R] to an element with second component omega^i times the tangent vector of Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_linY_mem_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for omega^2 + omega + 1 = 0, a prime of k[Y, R] containing 1 + Y^3 contains some 1 + omega^i Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.exists_one_add_X_pow_three_eq_mul_linY
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for omega^2 + omega + 1 = 0 and 3 nonzero in k, 1 + Y^3 = (1 + omega^i Y) v in k[Y, R], where v lies in no prime that contains 1 + omega^i Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.isSncAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2 of the handbook (map node SG0V100207): for the blowup W of Spec A along m J, with A = k[x, y, z]/(z^2 + x^3 + y^3), omega^2 + omega + 1 = 0 and 3 nonzero in k, if W is regular then at every point of a chart Spec k[Y, R] to W the reduced ideal of the support of m O_W is snc. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
