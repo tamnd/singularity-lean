@@ -11,7 +11,7 @@ import Singularity.Surface.Blowup.Exceptional
 /-!
 # Ideal sheaves on a toric variety
 
-Let `Σ` be a fan and `X_Σ` its toric variety over a field `k`, glued from the charts `U_σ = Spec k[S_σ]`. A family of ideals `I_σ ⊆ k[S_σ]`, `σ ∈ Σ`, is compatible if `I_σ k[S_τ] = I_τ` whenever `τ ⊆ σ`. This file glues a compatible family to an ideal sheaf on `X_Σ` and applies this to the ideals `I_{τ,σ}` of Proposition 6.4.4(5) and `I'_σ` of Corollary 6.5.4(2) of Volume 10.
+Let `Σ` be a fan and `X_Σ` its toric variety over a commutative ring `k`, glued from the charts `U_σ = Spec k[S_σ]`. A family of ideals `I_σ ⊆ k[S_σ]`, `σ ∈ Σ`, is compatible if `I_σ k[S_τ] = I_τ` whenever `τ ⊆ σ`. This file glues a compatible family to an ideal sheaf on `X_Σ` and applies this to the ideals `I_{τ,σ}` of Proposition 6.4.4(5) and `I'_σ` of Corollary 6.5.4(2) of Volume 10.
 
 ## Main results
 
@@ -26,7 +26,7 @@ The second sentence of Proposition 6.4.4(5), `k[S_σ]/I_{τ,σ} ≅ k[S_σ ∩ �
 
 ## The proof
 
-The glued ideal sheaf is `Singularity.glueIdealSheaf` for the charts, which are finitely many quasi-compact open immersions. Its hypothesis is that the ideals agree on the overlaps `U_σ ×_{X_Σ} U_{σ'}`. Let `ρ = σ ∩ σ'`. The maps `U_ρ → U_σ` and `U_ρ → U_{σ'}` give a map `p : U_ρ → U_σ ×_{X_Σ} U_{σ'}`. It is an open immersion, since its composite with the projection to `U_σ` is one, and it is onto, since `U_σ ∩ U_{σ'} = U_ρ` in `X_Σ` (`Singularity.Fan.opensRange_ι_inf`). Pulled back along `p`, both ideal sheaves on the overlap become the ideal sheaf of `I_ρ`, by compatibility, so they are equal. For `τ_x`, let `x` be the image of `y ∈ U_σ`. The cone `τ_y` of `y` among the faces of `σ` (`Singularity.Toric.exists_orbitCone`) is a cone of `Σ`, and if `x ∈ U_{σ''}` then `y` lies in the image of `U_{σ ∩ σ''}`, so `τ_y ⊆ σ ∩ σ''`.
+The glued ideal sheaf is `Singularity.glueIdealSheaf` for the charts, which are finitely many quasi-compact open immersions: the pullback of a chart `U_σ` to a chart `U_{σ'}` is the image of the affine scheme `U_{σ ∩ σ'}` (`Singularity.Fan.exists_overlap`). Its hypothesis is that the ideals agree on the overlaps `U_σ ×_{X_Σ} U_{σ'}`. Let `ρ = σ ∩ σ'`. The maps `U_ρ → U_σ` and `U_ρ → U_{σ'}` give a map `p : U_ρ → U_σ ×_{X_Σ} U_{σ'}`. It is an open immersion, since its composite with the projection to `U_σ` is one, and it is onto, since `U_σ ∩ U_{σ'} = U_ρ` in `X_Σ` (`Singularity.Fan.opensRange_ι_inf`). Pulled back along `p`, both ideal sheaves on the overlap become the ideal sheaf of `I_ρ`, by compatibility, so they are equal. For `τ_x`, let `x` be the image of `y ∈ U_σ`. The cone `τ_y` of `y` among the faces of `σ` (`Singularity.Toric.exists_orbitCone`) is a cone of `Σ`, and if `x ∈ U_{σ''}` then `y` lies in the image of `U_{σ ∩ σ''}`, so `τ_y ⊆ σ ∩ σ''`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Scheme.IdealSheafData Singularity.Toric
@@ -40,7 +40,7 @@ variable {r : ℕ}
 
 namespace Fan
 
-variable (F : Fan r) (k : Type u) [Field k]
+variable (F : Fan r) (k : Type u) [CommRing k]
 
 /-- A family of ideals `I_σ ⊆ k[S_σ]`, `σ ∈ Σ`, is compatible if `I_σ k[S_τ] = I_τ` whenever `τ ⊆ σ`. -/
 def IsCompatibleFamily (I : ∀ σ : F.cones, Ideal (toricRing k (σ : PointedCone ℝ (Fin r → ℝ)))) :
@@ -55,15 +55,14 @@ noncomputable def idealSheaf (I : ∀ σ : F.cones, Ideal (toricRing k (σ : Poi
 
 variable {F k}
 
-/-- The chart `U_σ → X_Σ` is quasi-compact, since `X_Σ` is locally Noetherian. -/
-instance quasiCompact_ι (σ : F.cones) : QuasiCompact (F.ι k σ) :=
-  inferInstance
-
-/-- A compatible family of ideals agrees on the overlap `U_σ ×_{X_Σ} U_{σ'}` of two charts. -/
-theorem comap_pullback_eq {I : ∀ σ : F.cones, Ideal (toricRing k (σ : PointedCone ℝ (Fin r → ℝ)))}
-    (hI : F.IsCompatibleFamily k I) (σ σ' : F.cones) :
-    (specIdealSheaf (I σ)).comap (pullback.fst (F.ι k σ) (F.ι k σ')) =
-      (specIdealSheaf (I σ')).comap (pullback.snd (F.ι k σ) (F.ι k σ')) := by
+/-- The overlap `U_σ ×_{X_Σ} U_{σ'}` of two charts is `U_{σ ∩ σ'}`: the maps `U_{σ ∩ σ'} → U_σ` and `U_{σ ∩ σ'} → U_{σ'}` give a surjective open immersion into it. -/
+theorem exists_overlap (σ σ' : F.cones) :
+    ∃ p : toricScheme k ((σ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ') ⟶ pullback (F.ι k σ) (F.ι k σ'),
+      IsOpenImmersion p ∧ Set.range p = Set.univ ∧
+      p ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (faceHom k
+        (inf_le_left : (σ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ' ≤ σ)).toRingHom) ∧
+      p ≫ pullback.snd _ _ = Spec.map (CommRingCat.ofHom (faceHom k
+        (inf_le_right : (σ : PointedCone ℝ (Fin r → ℝ)) ⊓ σ' ≤ σ')).toRingHom) := by
   let ρ : F.cones := ⟨_, F.inf_mem σ.2 σ'.2⟩
   have h₁ : ρ ≤ σ := (inf_le_left : σ.1 ⊓ σ'.1 ≤ σ.1)
   have h₂ : ρ ≤ σ' := (inf_le_right : σ.1 ⊓ σ'.1 ≤ σ'.1)
@@ -83,19 +82,41 @@ theorem comap_pullback_eq {I : ∀ σ : F.cones, Ideal (toricRing k (σ : Pointe
     rw [hp₁]
     infer_instance
   have : IsOpenImmersion p := IsOpenImmersion.of_comp p (pullback.fst (F.ι k σ) (F.ι k σ'))
-  have hsurj : p.opensRange = ⊤ := by
-    refine eq_top_iff.mpr fun z _ => ?_
-    have hx : (pullback.fst (F.ι k σ) (F.ι k σ') ≫ F.ι k σ) z ∈
-        (F.ι k σ).opensRange ⊓ (F.ι k σ').opensRange := by
-      refine TopologicalSpace.Opens.mem_inf.mpr
-        ⟨⟨pullback.fst (F.ι k σ) (F.ι k σ') z, ?_⟩, ⟨pullback.snd (F.ι k σ) (F.ι k σ') z, ?_⟩⟩
-      · rw [Scheme.Hom.comp_apply]
-      · rw [pullback.condition, Scheme.Hom.comp_apply]
-    rw [F.opensRange_ι_inf k (ρ := ρ) rfl] at hx
-    obtain ⟨y, hy⟩ := Scheme.Hom.mem_opensRange.mp hx
-    refine Scheme.Hom.mem_opensRange.mpr ⟨y, ?_⟩
-    refine (pullback.fst (F.ι k σ) (F.ι k σ') ≫ F.ι k σ).isOpenEmbedding.injective ?_
-    rw [← hy, ← Scheme.Hom.comp_apply, ← Category.assoc, hp₁, ha]
+  refine ⟨p, this, Set.eq_univ_of_forall fun z => ?_, hp₁, hp₂⟩
+  have hx : (pullback.fst (F.ι k σ) (F.ι k σ') ≫ F.ι k σ) z ∈
+      (F.ι k σ).opensRange ⊓ (F.ι k σ').opensRange := by
+    refine TopologicalSpace.Opens.mem_inf.mpr
+      ⟨⟨pullback.fst (F.ι k σ) (F.ι k σ') z, ?_⟩, ⟨pullback.snd (F.ι k σ) (F.ι k σ') z, ?_⟩⟩
+    · rw [Scheme.Hom.comp_apply]
+    · rw [pullback.condition, Scheme.Hom.comp_apply]
+  rw [F.opensRange_ι_inf k (ρ := ρ) rfl] at hx
+  obtain ⟨y, hy⟩ := Scheme.Hom.mem_opensRange.mp hx
+  refine ⟨y, ?_⟩
+  refine (pullback.fst (F.ι k σ) (F.ι k σ') ≫ F.ι k σ).isOpenEmbedding.injective ?_
+  rw [← hy, ← Scheme.Hom.comp_apply, ← Category.assoc, hp₁, ha]
+
+/-- The chart `U_σ → X_Σ` is quasi-compact: its pullback to every chart `U_{σ'}` is the image of the affine scheme `U_{σ ∩ σ'}`. -/
+instance quasiCompact_ι (σ : F.cones) : QuasiCompact (F.ι k σ) := by
+  have hP : HasAffineProperty @QuasiCompact (fun X _ _ _ ↦ CompactSpace X) :=
+    instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+  have : ∀ σ', IsAffine ((F.openCover k).X σ') := fun σ' => inferInstanceAs (IsAffine (Spec _))
+  refine @HasAffineProperty.of_openCover @QuasiCompact _ hP _ _ _ (F.openCover k) this
+    fun σ' => ?_
+  change CompactSpace (pullback (F.ι k σ) (F.ι k σ') : Scheme)
+  obtain ⟨p, -, hs, -, -⟩ := exists_overlap (k := k) σ σ'
+  exact ⟨hs ▸ isCompact_range p.continuous⟩
+
+/-- A compatible family of ideals agrees on the overlap `U_σ ×_{X_Σ} U_{σ'}` of two charts. -/
+theorem comap_pullback_eq {I : ∀ σ : F.cones, Ideal (toricRing k (σ : PointedCone ℝ (Fin r → ℝ)))}
+    (hI : F.IsCompatibleFamily k I) (σ σ' : F.cones) :
+    (specIdealSheaf (I σ)).comap (pullback.fst (F.ι k σ) (F.ι k σ')) =
+      (specIdealSheaf (I σ')).comap (pullback.snd (F.ι k σ) (F.ι k σ')) := by
+  let ρ : F.cones := ⟨_, F.inf_mem σ.2 σ'.2⟩
+  have h₁ : ρ ≤ σ := (inf_le_left : σ.1 ⊓ σ'.1 ≤ σ.1)
+  have h₂ : ρ ≤ σ' := (inf_le_right : σ.1 ⊓ σ'.1 ≤ σ'.1)
+  obtain ⟨p, _, hs, hp₁, hp₂⟩ := exists_overlap (k := k) σ σ'
+  have hsurj : p.opensRange = ⊤ := eq_top_iff.mpr fun z _ =>
+    Scheme.Hom.mem_opensRange.mpr (show z ∈ Set.range p by rw [hs]; trivial)
   refine ext_of_comap_eq (ι := PUnit.{1}) (fun _ => p) (by rw [iSup_const]; exact hsurj) fun _ => ?_
   rw [← comap_comp, ← comap_comp, hp₁, hp₂, comap_specIdealSheaf, comap_specIdealSheaf]
   exact congrArg specIdealSheaf ((hI ρ σ h₁).trans (hI ρ σ' h₂).symm)

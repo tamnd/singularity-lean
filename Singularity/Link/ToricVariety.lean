@@ -9,7 +9,7 @@ import Singularity.Link.ToricLink
 /-!
 # The toric variety of a fan
 
-This file builds the toric variety `X_Σ` of a fan `Σ` (Volume 10, Section 6.4). Let `τ ⊆ σ` be cones. The inclusion `σ^∨ ∩ M ⊆ τ^∨ ∩ M` gives a map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` (`Singularity.Toric.faceHom`). If `σ` is rational polyhedral and `τ = σ ∩ m^⊥` for a lattice point `m ∈ σ^∨ ∩ M`, this map is the localization at `χ^m` (`Singularity.Toric.isLocalization_faceHom`). So `U_τ = Spec k[τ^∨ ∩ M]` is the basic open set `D(χ^m)` of `U_σ` (`Singularity.Toric.isOpenImmersion_faceHom`). Every face of a rational polyhedral cone is cut out by a lattice point (`Singularity.Toric.IsFace.isLatticeFace`).
+This file builds the toric variety `X_Σ` of a fan `Σ` over a commutative ring `k` (Volume 10, Section 6.4). Let `τ ⊆ σ` be cones. The inclusion `σ^∨ ∩ M ⊆ τ^∨ ∩ M` gives a map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` (`Singularity.Toric.faceHom`). If `σ` is rational polyhedral and `τ = σ ∩ m^⊥` for a lattice point `m ∈ σ^∨ ∩ M`, this map is the localization at `χ^m` (`Singularity.Toric.isLocalization_faceHom`). So `U_τ = Spec k[τ^∨ ∩ M]` is the basic open set `D(χ^m)` of `U_σ` (`Singularity.Toric.isOpenImmersion_faceHom`). Every face of a rational polyhedral cone is cut out by a lattice point (`Singularity.Toric.IsFace.isLatticeFace`).
 
 In a fan, a cone `τ` contained in a cone `σ` is a face `τ = τ ∩ σ` of `σ`. So the `U_σ`, `σ ∈ Σ`, with the maps `U_τ → U_σ` for `τ ⊆ σ`, form a diagram of open immersions (`Singularity.Fan.diagram`). It is locally directed: for faces `τ₁ = σ ∩ m₁^⊥` and `τ₂ = σ ∩ m₂^⊥`, `D(χ^{m₁}) ∩ D(χ^{m₂}) = D(χ^{m₁ + m₂})` is the image of `U_{τ₁ ∩ τ₂}` (`Singularity.Toric.exists_comap_inf`). Its colimit is `X_Σ` (`Singularity.Fan.toricVariety`), glued from the `U_σ` along these open subsets with Mathlib's gluing of locally directed diagrams. The charts `U_σ → X_Σ` are open immersions that cover `X_Σ`, and two charts `U_σ` and `U_{σ'}` meet in `U_{σ ∩ σ'}`.
 
@@ -109,7 +109,7 @@ theorem exists_add_nsmul_mem_monoid {s : Finset (Fin r → ℤ)} {τ : PointedCo
     have hN0 : (0 : ℤ) ≤ N := Int.natCast_nonneg _
     nlinarith
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 /-- The map `k[σ^∨ ∩ M] → k[τ^∨ ∩ M]` for `τ ⊆ σ`, induced by the inclusion `σ^∨ ∩ M ⊆ τ^∨ ∩ M`. On spectra it is the map `U_τ → U_σ`. -/
 noncomputable def faceHom {σ τ : PointedCone ℝ (Fin r → ℝ)} (h : τ ≤ σ) :
@@ -305,7 +305,7 @@ theorem isLatticeFace {τ σ : F.cones} (h : τ ≤ σ) :
   rw [inf_eq_left.2 (show (τ : PointedCone ℝ (Fin r → ℝ)) ≤ σ from h)] at hface
   exact hface.isLatticeFace (F.isRationalPolyhedral σ)
 
-variable (k : Type u) [Field k]
+variable (k : Type u) [CommRing k]
 
 /-- The diagram of affine toric varieties `U_σ`, `σ ∈ Σ`, with the open immersions `U_τ → U_σ` for `τ ⊆ σ`. -/
 noncomputable def diagram : F.cones ⥤ Scheme.{u} where
