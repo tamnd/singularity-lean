@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.123 - 2026-12-10
+
+Proposition 6.1.9 and Proposition 7.6.5 of Volume 10 are proved, with a step towards Goward's theorem and a step towards the Nagata finiteness theorem.
+
+### Added
+- Proposition 6.1.9: a projective birational morphism to an integral scheme quasi-projective over a Noetherian ring is a blowup (projectiveBirationalIsBlowup). Proposition 6.2.11(3) no longer takes it as a hypothesis and rests only on the cited A.2.3 (#2810).
+- Proposition 7.6.5, the cells of the blowup of a stratum: the statement now includes the weight formula and the star subdivision of the cells, and stratumBlowupSubdivides proves it in full (#2811).
+- Proposition 6.3.7(4), Goward's theorem: the Goward step and the induction for two snc pairs (#2809).
+- Appendix A.1.19, step Q5b: a quasi-excellent ring whose quotient domains have Nagata completions is a Nagata ring (#2806).
+
+### Changed
+- formalization.yaml has the entries for the Goward declarations of #2784 (#2809).
+
 ## 0.11.122 - 2026-12-10
 
 This release completes Theorem 4.5.3 and Proposition 1.3.3: part (b) of the ramification theorem is proved, and maximal contact in characteristic zero (part (4)) is proved, so Proposition 1.3.3 has no named input left. It also proves Theorem 13.4.5 over any field with separably generated residue field, and adds steps towards Proposition 7.6.5(3), Example 7.6.7 and Proposition 9.1.2(c).
