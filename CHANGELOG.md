@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.117 - 2026-12-10
+
+This release proves that F-finite Noetherian rings of characteristic p are Nagata rings (the Nagata part of Theorem 3.4.5), adds the globalization step of Nagata's criterion (Theorem 6.2.4), Proposition 9.1.2(b) as one statement, Proposition 6.4.4 as one statement, the facet form of Theorem 6.4.5(1), the affine case of Proposition 6.1.9, and more of Examples 7.5.6 and 7.5.7.
+
+### Added
+
+- Example 7.5.7 (E2b): the link of the toric surface z^3 = xy through its minimal resolution (#2756).
+- Proposition 9.1.2(b): a log regular local ring is a normal domain and Cohen-Macaulay, as one result (#2757).
+- Example 7.5.6(4): the tube of the origin in the link of E6 is open and not closed (#2758).
+- Proposition 6.4.4: the basic properties of affine toric varieties as one statement (#2759).
+- Theorem 6.2.4 and A.1.19: the globalization step of Nagata's criterion (#2760).
+- Theorem 6.4.5(1): the facet form of the cones of a star subdivision inside a cone (#2761).
+- Proposition 9.1.2(c), step 4: log refinement maps along ring isomorphisms, and the local rings of the normalized blowup as localizations (#2762, #2763).
+- Theorem 3.4.5, the Nagata part: F-finite Noetherian rings of characteristic p are Nagata rings (#2764).
+- Proposition 6.1.9 over an affine base with a prescribed ideal (#2765).
+- Proposition 9.1.2(c), row 2: the face of a chart of the log blowup at a prime (#2766).
+- Example 7.5.6(6): the fibre over a rational point is w_a together with the branches B_q at all closed points (#2767).
+
 ## 0.11.116 - 2026-12-10
 
 This release proves A.6.3 for locally Noetherian schemes (with the corrected hypothesis), Example 15.3.8 in full, Remark 13.4.6 and the full Remark 2.5.3, and adds step 4 of Proposition 9.1.2(c) and the delta invariant for embedded resolution of curves.
