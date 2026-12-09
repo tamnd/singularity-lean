@@ -9,6 +9,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.127 - 2026-12-10
+
+Theorem 3.4.5 (Kunz) is proved: F-finite Noetherian rings of characteristic p are excellent, so the named input KunzExcellence is now a theorem. Also the log chart of a local ring of the log blowup for Kato row 2, the morphism from the projective line to the exceptional curve of the D4 example, and the separability step of Theorem 4.3.3.
+
+### Added
+- Theorem 3.4.5: F-finite Noetherian rings are catenary (#2832), universally catenary and excellent (isExcellent_of_isFFinite, kunzExcellence, #2835).
+- Proposition 9.1.2(c), Kato row 2, step 4: the log chart of a local ring of the log blowup (LogBlowup.chartAt, isLogRefinementMap_chartAt, #2834).
+- Proposition 2.5.2: the morphism eLift from the projective line into the exceptional curve E of the D4 example (#2833).
+- Theorem 4.3.3, step 4a: a rank one Abhyankar function field with separable residue field is separably generated (#2830).
+
+### Changed
+- KunzExcellence is no longer a named input (#2835).
+- The char p reductions of Volumes 5 and 9 no longer use the theorem of Knaf and Kuhlmann (#2836).
+- formalization.yaml has the entries for the #2801 declarations (#2834).
+
 ## 0.11.126 - 2026-12-10
 
 The G-ring part of Theorem 3.4.5: F-finite Noetherian rings are G-rings and quasi-excellent. Also the first step of the universally catenary part and the delta invariants of curve branches.
