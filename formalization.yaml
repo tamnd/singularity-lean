@@ -9808,6 +9808,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(1) (node SG0V100712), proved for X locally Noetherian: the blowup of an snc pair along a stratum with at least two components through it is an snc pair, E is a component of its boundary, the other components are the strict transforms of the components D, and at their generic points m_E is the sum of the m_D over the components through the stratum and the multiplicity along the strict transform of D is m_D.'
+    - name: Singularity.exists_mulRingSeminorm_of_isLocalization_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (2): a multiplicative seminorm v at most 1 without kernel on a domain R extends to a local ring of a chart R[(z)/z_j], above a given seminorm c with c at most v on R and v(z_i) at most v(z_j) at most c(z_j).'
+    - name: Singularity.LinkPoint.IsRetraction.eq_zero_of_seminorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (2): the seminorm of r(w) on the local ring at the centre of w has no kernel.'
+    - name: Singularity.LinkPoint.IsRetraction.mem_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (2): the image r(w) of a point of the link under the retraction lies in the skeleton.'
+    - name: Singularity.LinkPoint.mem_skeleton_iff_isRetraction
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (2): a point u of the link of an snc pair over a field lies in the skeleton if and only if r(u) = u.'
+    - name: Singularity.exists_span_eq_seminorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (2): the stalk at the centre of w of the ideal of a stratum has generators on which w agrees with every seminorm v at most 1 above w with |pi|_v = 1/e.'
+    - name: Singularity.IsStratumPoint.support_componentIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (2): the closure of the generic point of a stratum lies in the boundary.'
+    - name: Singularity.IsBlowup.isRetraction_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (2): for the blowup of an snc pair over a field along a stratum, the restriction of r_W(w) is r_X of the restriction of w.'
+    - name: Singularity.IsBlowup.isRetraction_iff_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(2) (node SG0V100712), proved for X Noetherian: under the identification of the links by restriction, the retractions of the blowup along a stratum and of X agree.'
+    - name: Singularity.IsBlowup.image_comap_skeleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(2) (node SG0V100712), proved for X Noetherian: under the identification of the links by restriction, the skeleton of the blowup along a stratum is the skeleton of X.'
     - name: Singularity.eraseVarsQuotient
       kind: definition
       status: proved
@@ -12460,6 +12496,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (3): the norm of every ideal sheaf at w is at most its norm at r(w).'
+    - name: Singularity.LinkPoint.seminorm_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (3), in the form used for blowups: a multiplicative seminorm v at most 1 on the local ring at the centre of w, above the seminorm of w, with |pi|_v = 1/e, agrees with w on local equations of the components through the centre.'
+    - name: Singularity.LinkPoint.IsRetraction.exists_specializes_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, Theorem 7.5.3 (3), in the form used for blowups: such a seminorm v is at most the seminorm of r(w) on the local ring at the centre of w.'
     - name: Singularity.IsStratumPoint.eq_of_specializes_of_specializes
       kind: theorem
       status: proved
