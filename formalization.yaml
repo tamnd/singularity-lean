@@ -78592,3 +78592,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: mu(l, U, psi) = (2p, p^2).'
+    - name: Singularity.IsNormalizedBlowup.invertible
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.5(1) (node SG0V100605) without the condition on the support: the inverse image of I on a normalized blowup along I is invertible. Every point is a specialization of a generic point, which the normalization and the blowup map off the support of I. Used for Corollary 6.5.4(2) (node SG0V100613).'
+    - name: Singularity.IsNormalization.comp_iso_hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A normalization followed by an isomorphism of the target is a normalization. A helper for Corollary 6.5.4(2) (node SG0V100613).'
+    - name: Singularity.dense_of_forall_dense_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. A set is dense when its preimages under a covering family of continuous maps are dense. A helper for Corollary 6.5.4(2) (node SG0V100613).'
+    - name: Singularity.IsNormalization.of_iSup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Being a normalization is local on the target: the local rings, finiteness and the dense open set over which the morphism is an isomorphism glue from an open cover. A step of Corollary 6.5.4(2) (node SG0V100613).'
+    - name: Singularity.isNormalizedBlowup_of_iSup_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) (node SG0V100613), step: being the normalized blowup along I is local on the target, the converse of IsNormalizedBlowup.morphismRestrict. On a locally Noetherian X, if f is the normalized blowup along I over each open set of a cover, then f factors through the blowup along I, and the factor is a normalization over each open set by the uniqueness of blowups. With the glued ideal I'' this reduces X'' = Bl^nu_{I''} X to the charts U_sigma.'
