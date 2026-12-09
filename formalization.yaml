@@ -71012,6 +71012,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: pot(l, U, psi) = p m(psi, u^(p-1), r), the closed disc count.'
+    - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: a product of n factors in R>=0, each at most c > 0, equal to c^n has all factors equal to c.'
+    - name: Singularity.Monomialization.prod_map_eq_pow_of_forall_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: a product of a function constant on a multiset is a power.'
+    - name: Singularity.Monomialization.pow_mul_one_add_of_eval_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: a zero tau of Phi_u has tau^(p-1) (1 + U tau) = U^p.'
+    - name: Singularity.Monomialization.absVal_root_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: a zero tau of Phi_u has v(U) v(tau) = 1 or v(tau) = v(u).'
+    - name: Singularity.Monomialization.natDegree_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: Phi_u has degree p.'
+    - name: Singularity.Monomialization.leadingCoeff_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: Phi_u has leading coefficient -U.'
+    - name: Singularity.Monomialization.defectExchangePoly_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: Phi_u is not zero.'
+    - name: Singularity.Monomialization.nodup_roots_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: the zeros of Phi_u are simple.'
+    - name: Singularity.Monomialization.eval_eq_neg_mul_prod_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10: Phi_u(y) = -U times the product of y - tau over the zeros.'
+    - name: Singularity.Monomialization.absVal_eval_defectExchangePoly_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10: v(Phi_u(y)) = v(U) times the product of v(y - tau).'
+    - name: Singularity.Monomialization.eval_derivative_eq_neg_mul_prod_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: tau^(p-2) = -U times the product of the differences of tau with the other zeros.'
+    - name: Singularity.Monomialization.exists_large_root_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: exactly one zero of Phi_u has v(tau) different from v(u), and v(U) v(tau) = 1 for it.'
+    - name: Singularity.Monomialization.absVal_sub_eq_of_roots_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: two different small zeros of Phi_u are at distance v(u).'
+    - name: Singularity.Monomialization.exists_root_absVal_sub_lt_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10: exactly one zero tau_0 of Phi_u has v(u - tau_0) < v(u), and v(u - tau_0) v(u)^(p-2) = v(Phi_u(u)).'
+    - name: Singularity.Monomialization.absVal_pow_eq_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 9: |U|^p = |u|^(p-1).'
+    - name: Singularity.Monomialization.absVal_eval_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10: |psi(U)| = |u|^(p+1) |chi| for nu(chi) >= 2.'
+    - name: Singularity.Monomialization.exists_root_absVal_sub_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 10: exactly one zero tau_0 of psi'' has |u - tau_0| < |u|, and |u - tau_0| = |u|^3 |chi|.'
+    - name: Singularity.Monomialization.pot_defectExchangePoly_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: pot(F, u, psi'') <= 1 for every intermediate field F containing U.'
+    - name: Singularity.Monomialization.fst_measure_defectExchangePoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: the first measure entry of (F, u, psi'') is at most 2.'
+    - name: Singularity.Monomialization.fst_measure_lt_defectExchangePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: the first measure entry drops from 2p to at most 2.'
+    - name: Singularity.Monomialization.mul_pot_defectExchangePoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: p pot(F, u, psi'') <= pot(l, U, psi), part (i) of Statement X.'
+    - name: Singularity.Monomialization.pot_defectExchangePoly_le_macLaneDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: pot(F, u, psi'') <= m(psi, u^(p-1), r).'
+    - name: Singularity.Monomialization.pot_adjoin_defectExchangePoly_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: pot(l'', u, psi'') <= 1 for l'' = k(w, U).'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved

@@ -26,7 +26,7 @@ As in `OneVariable/InsideDefectState.lean`, the facts about `s` from Example 16.
 
 ## What is not proved
 
-The identities of steps 5 and 6 are in `OneVariable/InsideDefect.lean`. The `p`-adic expansion of `ψ` at `a` is not computed.
+The identities of steps 5 and 6 are in `OneVariable/InsideDefect.lean`. The `p`-adic expansion of `ψ` at `a` is not computed. Steps 10 and 11 are in `OneVariable/InsideDefectRoots.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
