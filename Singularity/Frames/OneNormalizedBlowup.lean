@@ -38,7 +38,8 @@ theorem IsNormalizedBlowup.exists_comp_of_support_subset {k : Type u} [Field k] 
   have hJ' : IsNowhereDense (J'.support : Set X₁) :=
     (hp.preservesGenericPoints.isNowhereDense_preimage_of_isClosed hF hFn).mono hJ'F
   obtain ⟨d, hd⟩ := normalizedBlowupComposition (.of_field s) hX J hJ X₁ p hp J' hJ'
-  obtain ⟨J'', heq, hs⟩ := hd d le_rfl
+  obtain ⟨heq, hs⟩ := hd d le_rfl
+  set J'' := compositeIdeal p J J' d
   have hy : ∀ y, stalkIdeal (J''.comap p) y = stalkIdeal (J.comap p ^ d * J') y := fun y => by
     rw [stalkIdeal_comap, heq, stalkIdeal_mul, stalkIdeal_pow, stalkIdeal_comap]
   have h : J''.comap p = J.comap p ^ d * J' :=

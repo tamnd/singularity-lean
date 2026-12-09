@@ -10479,7 +10479,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and with universally finite normalizations locally: for d large there is J2 on X with inverse image (J O_Z)^d J1 on Z, support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 for X integral Noetherian, normal and with universally finite normalizations locally: for d large the push forward J2 = compositeIdeal g J J1 d on X has inverse image (J O_Z)^d J1 on Z and support in V(J) and g(V(J1)), and the normalized blowup along J1 composed with g is the normalized blowup along J2. Combines normalizedBlowupComposition, comp_of_comap_eq and of_comap_eq.'
     - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent
       kind: theorem
       status: proved
@@ -66648,10 +66648,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10, the first claim p_* O_{X_J} = O_X, for an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally: by Proposition 6.2.9(3) the normalized blowup is the blowup along the integral closure L of J^e, L is nonzero, and IsBlowup.isIso_c applies.'
+    - name: Singularity.IsNormalizedBlowup.map_compositeIdeal_ideal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10, the ideal J2_d as a push forward: for the normalized blowup g along J of an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally, g^# maps J2_d(U) = compositeIdeal(U) onto the sections of (J O_Z)^d J1 over the preimage of every affine open U, from g_* O_Z = O_X (IsNormalizedBlowup.isIso_c).'
     - name: Singularity.normalizedBlowupComposition
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1), the composition of normalized blowups, for an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1), the composition of normalized blowups, for an integral Noetherian scheme with integrally closed local rings and universally finite normalizations locally: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives the statement for the push forward J2_d = compositeIdeal g J J1 d.'
     - name: Singularity.BethPoint.LiesOver.comp
       kind: theorem
       status: proved
