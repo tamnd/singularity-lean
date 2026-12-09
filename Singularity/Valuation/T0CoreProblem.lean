@@ -11,9 +11,9 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.FiniteType
 
 /-!
-# Fidelity of the core problem P1
+# The core problem P1 is a special case of resolution
 
-The core problem `PurelyInseparableHypersurfaceResolution p n` must be a special case of `ResolutionInDim p n`. Else a proof of P1 tells us nothing about the main problem. This file proves that it is a special case, for `p ≠ 0`.
+The core problem `PurelyInseparableHypersurfaceResolution p n` must be a special case of `ResolutionInDim p n`. Else a proof of P1 tells us nothing about the main problem. This file proves that it is a special case, for `p ≠ 0`. The assembly of Target T0 (`Singularity/Valuation/T0Assembly.lean`) uses it to get P1 from the kernels of T0.
 
 The steps are these.
 

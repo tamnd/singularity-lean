@@ -7,9 +7,8 @@ import Singularity.Monomialization.Valuation.ZariskiModel
 /-!
 # Fidelity of the statements of local uniformization
 
-The definition `HasLocalUniformization` of `Singularity/Statements/LocalUniformization.lean` must not be empty, and the condition on the model must not be vacuous. This file checks both, in the style of spec 06.3. The trivial valuation of a function field has local uniformization by `Singularity.hasLocalUniformization_top` of `Singularity/Monomialization/Valuation/ZariskiModel.lean`, so the definition is not empty.
+The definition `HasLocalUniformization` of `Singularity/Statements/LocalUniformization.lean` must not be empty, and the condition on the model must not be vacuous. This file checks both, in the style of spec 06.3. The trivial valuation of a function field has local uniformization by `Singularity.hasLocalUniformization_top` of `Singularity/Monomialization/Valuation/ZariskiModel.lean`, so the definition is not empty, and a valuation subring with local uniformization over `k` contains `k` by `Singularity.algebraMap_mem_of_hasLocalUniformization` of the same file.
 
-* `algebraMap_mem_of_hasLocalUniformization`: a valuation subring with local uniformization over `k` contains `k`.
 * `isFunctionField_of_hasLocalUniformization`: if a valuation subring of `K` has local uniformization over `k`, then `K` is finitely generated over `k`. So no valuation of a field that is not finitely generated over `k` has local uniformization.
 * `exists_regularCenter_of_hasLocalUniformization`: local uniformization implies the weak form, in which the center is regular on one affine model. The converse is not known in general.
 -/
@@ -19,12 +18,6 @@ open IsLocalRing
 namespace Singularity.Fidelity
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
-
-/-- A valuation subring with local uniformization over `k` contains the image of `k`, because it contains a `k`-subalgebra. Apply the definition to the empty set. -/
-theorem algebraMap_mem_of_hasLocalUniformization {V : ValuationSubring K}
-    (h : HasLocalUniformization k V) (a : k) : algebraMap k K a ∈ V := by
-  obtain ⟨A, hAV, -, -, -⟩ := h ∅ (by simp)
-  exact hAV ⟨algebraMap k K a, A.algebraMap_mem a⟩
 
 /-- If a valuation subring of `K` has local uniformization over `k`, then `K` is a function field over `k`: the generators of the model of the empty set generate `K` as a field. -/
 theorem isFunctionField_of_hasLocalUniformization {V : ValuationSubring K}

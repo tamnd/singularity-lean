@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.OpenCaseResidueAlgebraic
-import Singularity.Fidelity.Fundamental
+import Singularity.Monomialization.Valuation.ZariskiModel
 
 /-!
 # The patching hypothesis of the main reduction in the form of `Fund_4`
@@ -132,12 +132,12 @@ theorem regularModification_of_weakLocalUniformization_fundamental_four_of_iff
     regularModification_of_weakLocalUniformization_fundamental_four.{u} :=
   fun p hp => (h p hp).1
 
-/-- **`Fund_4` gives patching over algebraically closed fields.** Let `p` be a prime, and assume local uniformization in each transcendence degree at most 4 over all fields of characteristic `p`. In transcendence degree 4 this gives `LU_4` over algebraically closed fields (`Singularity.Fidelity.affineLocalUniformization_of_localUniformization`), hence `LU_4^-` (`Singularity.Fidelity.weakLocalUniformization_of_affine`). The first half of Theorem 3.24.4 with `Fund_4` gives `Res_4^pr`, and `StrongResolutionOfRegularModificationFour` gives the resolution. -/
+/-- **`Fund_4` gives patching over algebraically closed fields.** Let `p` be a prime, and assume local uniformization in each transcendence degree at most 4 over all fields of characteristic `p`. In transcendence degree 4 this gives `LU_4` over algebraically closed fields (`Singularity.affineLocalUniformization_of_localUniformization`), hence `LU_4^-` (`Singularity.weakLocalUniformization_of_affine`). The first half of Theorem 3.24.4 with `Fund_4` gives `Res_4^pr`, and `StrongResolutionOfRegularModificationFour` gives the resolution. -/
 theorem patchingAlgClosedFour_of_fundamental (hfund : FundamentalTheoremFour.{u})
     (hreg : regularModification_of_weakLocalUniformization_fundamental_four.{u})
     (hstrong : StrongResolutionOfRegularModificationFour.{u}) : PatchingAlgClosedFour.{u} :=
-  fun p hp hLU => hstrong p hp hLU (hreg p hp (Fidelity.weakLocalUniformization_of_affine
-    (Fidelity.affineLocalUniformization_of_localUniformization (hLU 4 le_rfl))) (hfund p hp))
+  fun p hp hLU => hstrong p hp hLU (hreg p hp (weakLocalUniformization_of_affine
+    (affineLocalUniformization_of_localUniformization (hLU 4 le_rfl))) (hfund p hp))
 
 /-- **`Fund_4` and the change of the base field give `hpatch`.** -/
 theorem resolution_of_localUniformization_four_of_fundamental (hfund : FundamentalTheoremFour.{u})

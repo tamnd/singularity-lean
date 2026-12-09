@@ -6,8 +6,7 @@ import Singularity.Valuation.T8KernelsQP
 import Singularity.Valuation.T8AssemblyNoCompletion
 import Singularity.Valuation.LocalUniformizationCells
 import Singularity.Algebra.RegularLocalization
-import Singularity.Fidelity.LocalUniformization
-import Singularity.Fidelity.Fundamental
+import Singularity.Monomialization.Valuation.ZariskiModel
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
 /-!
@@ -490,9 +489,9 @@ theorem simultaneous_pair_iff {V₁ V₂ : ValuationSubring K} (h₁ : HasLocalU
     obtain ⟨W₀, hW₀, hW₀M, hreg₀⟩ := simultaneous_singleton_of_hasLocalUniformization h₁ M hM
     obtain ⟨W₁, hW₁, hW₁M, hreg₁⟩ := simultaneous_singleton_of_hasLocalUniformization h₂ M hM
     have hr₀ : HasRegularCenterOn V₁ W₀ := hreg₀ V₁ (Set.mem_singleton V₁)
-      (hM.1.2.2.1 V₁ (Fidelity.algebraMap_mem_of_hasLocalUniformization h₁))
+      (hM.1.2.2.1 V₁ (algebraMap_mem_of_hasLocalUniformization h₁))
     have hr₁ : HasRegularCenterOn V₂ W₁ := hreg₁ V₂ (Set.mem_singleton V₂)
-      (hM.1.2.2.1 V₂ (Fidelity.algebraMap_mem_of_hasLocalUniformization h₂))
+      (hM.1.2.2.1 V₂ (algebraMap_mem_of_hasLocalUniformization h₂))
     have key : ∀ W : Set (Subalgebra k K), IsProjectiveNormalModel k W → ModelDominates W M →
         HasRegularCenterOn V₁ W → HasRegularCenterOn V₂ W → SimultaneousOn {V₁, V₂} M :=
       fun W hW hWM r₁ r₂ => ⟨W, hW, hWM, fun U hU _ => by
@@ -779,7 +778,7 @@ theorem regularPreservingLU_of_fundamentalPairProjective (hF : FundamentalPairPr
   obtain ⟨M₁, hM₁, -, hreg⟩ := simultaneous_singleton_of_hasLocalUniformization hLU M hM
   exact regularPreservingLUOn_of_fundamentalOnProjective
     (hreg V (Set.mem_singleton V)
-      (hM.1.2.2.1 V (Fidelity.algebraMap_mem_of_hasLocalUniformization hLU)))
+      (hM.1.2.2.1 V (algebraMap_mem_of_hasLocalUniformization hLU)))
     (fundamentalPairProjective_iff.mp hF M M₁ hM hM₁)
 
 /-- **The chain after Proposition 3.15 of the note.** `Fund_4` for all pairs (`T8KernelsQP.FundamentalPairProjective`) and local uniformization of each member of the finite set `N₀` give `Sim(N₀)`: `Fund_4` gives `LU^reg` for each member, and Theorem 3.14 gives `Sim(N₀)`. -/

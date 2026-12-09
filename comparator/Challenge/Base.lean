@@ -101,11 +101,11 @@ theorem resolutionInDim_dim_zero (p : ℕ) : ResolutionInDim.{u} p 0 := sorry
 /-- `Archive/Singularity/Curves/Resolution.lean`: resolution of curves, in each characteristic. -/
 theorem Curves.resolutionInDim_one (p : ℕ) : ResolutionInDim.{u} p 1 := sorry
 
-/-- `Archive/Singularity/Fidelity/Core.lean`: the core problem P1 is a special case of the main statement. -/
+/-- `Singularity/Valuation/T0CoreProblem.lean`: the core problem P1 is a special case of the main statement. -/
 theorem purelyInseparableHypersurfaceResolution_of_resolutionInDim {p n : ℕ} (hp : p ≠ 0)
     (h : ResolutionInDim.{u} p n) : PurelyInseparableHypersurfaceResolution.{u} p n := sorry
 
-/-- `Archive/Singularity/Fidelity/Core.lean`: the first open case implies P1 in dimension 4. -/
+/-- `Singularity/Valuation/T0CoreProblem.lean`: the first open case implies P1 in dimension 4. -/
 theorem purelyInseparableHypersurfaceResolution_four (h : ResolutionDimFourCharP.{u}) (p : ℕ)
     (hp : p.Prime) : PurelyInseparableHypersurfaceResolution.{u} p 4 := sorry
 
@@ -137,12 +137,12 @@ section LocalUniformization
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: the trivial valuation of a function field has local uniformization. -/
-theorem Fidelity.hasLocalUniformization_top (hK : IsFunctionField k K) :
+/-- `Singularity/Monomialization/Valuation/ZariskiModel.lean`: the trivial valuation of a function field has local uniformization. -/
+theorem hasLocalUniformization_top (hK : IsFunctionField k K) :
     HasLocalUniformization k (⊤ : ValuationSubring K) := sorry
 
-/-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: a valuation subring with local uniformization over `k` contains `k`. -/
-theorem Fidelity.algebraMap_mem_of_hasLocalUniformization {V : ValuationSubring K}
+/-- `Singularity/Monomialization/Valuation/ZariskiModel.lean`: a valuation subring with local uniformization over `k` contains `k`. -/
+theorem algebraMap_mem_of_hasLocalUniformization {V : ValuationSubring K}
     (h : HasLocalUniformization k V) (a : k) : algebraMap k K a ∈ V := sorry
 
 /-- `Archive/Singularity/Fidelity/LocalUniformization.lean`: a field with a valuation that has local uniformization over `k` is a function field over `k`. -/

@@ -7,17 +7,22 @@ import Singularity.Monomialization.Valuation.ModelLimit
 import Singularity.Statements.Fundamental
 
 /-!
-# Two facts on the models of Zariski
+# Facts on the models of Zariski and on local uniformization
 
-The models of `K/k` in the sense of Zariski are the finite sets of affine models of `Singularity/Statements/Fundamental.lean`, and a morphism of models that is the identity on `K` is a domination `ModelDominates W M`. This file proves two facts that the Lean work on Target T8 uses for its models, and with them the gluing of the charts of a proper model into a scheme for Proposition 4.2.5 of Volume 10 of the handbook.
+The models of `K/k` in the sense of Zariski are the finite sets of affine models of `Singularity/Statements/Fundamental.lean`, and a morphism of models that is the identity on `K` is a domination `ModelDominates W M`. This file proves the facts on models and on local uniformization that the Lean work on Targets T8 and T0 uses, among them the gluing of the charts of a proper model into a scheme for Proposition 4.2.5 of Volume 10 of the handbook.
 
 ## Main results
 
 * `modelDominates_refl`: a model dominates itself, by the identity morphism.
 * `hasLocalUniformization_top`: the trivial valuation of a function field has local uniformization. Its centre on each affine model is the generic point, and the local ring there is the function field. So each function field has an affine model.
+* `algebraMap_mem_of_hasLocalUniformization`: a valuation subring with local uniformization over `k` contains `k`.
+* `weakLocalUniformization_of_affine`: `LU_n` implies `LU_n^-` (Definition 3.24.1 of Volume 9).
+* `affineLocalUniformization_of_localUniformization`: `LocalUniformizationInDim p n` of `Singularity/Statements/LocalUniformization.lean` implies `LU_n`.
 -/
 
 open IsLocalRing
+
+universe u
 
 namespace Singularity
 
@@ -63,5 +68,25 @@ theorem hasLocalUniformization_top (hK : IsFunctionField k K) :
   exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv
     (valuationCenter (⊤ : ValuationSubring K) A h).primeCompl K
     (Localization.AtPrime (valuationCenter (⊤ : ValuationSubring K) A h))).toRingEquiv
+
+/-- A valuation subring with local uniformization over `k` contains the image of `k`, because it contains a `k`-subalgebra. Apply the definition to the empty set. -/
+theorem algebraMap_mem_of_hasLocalUniformization {V : ValuationSubring K}
+    (h : HasLocalUniformization k V) (a : k) : algebraMap k K a ∈ V := by
+  obtain ⟨A, hAV, -, -, -⟩ := h ∅ (by simp)
+  exact hAV ⟨algebraMap k K a, A.algebraMap_mem a⟩
+
+/-- `LU_n` implies `LU_n^-`: apply `LU_n` to the empty set. -/
+theorem weakLocalUniformization_of_affine {p n : ℕ}
+    (h : AffineLocalUniformizationInDim.{u} p n) : WeakLocalUniformizationInDim.{u} p n := by
+  intro k K _ _ _ _ _ hK htr V hV
+  simpa using h k K hK htr V hV ∅ (by simp)
+
+/-- `LocalUniformizationInDim p n`, over all fields of characteristic `p`, implies `LU_n`, over algebraically closed fields of characteristic `p`. A valuation subring that contains the image of `k` has a unique structure of `k`-algebra. -/
+theorem affineLocalUniformization_of_localUniformization {p n : ℕ}
+    (h : LocalUniformizationInDim.{u} p n) : AffineLocalUniformizationInDim.{u} p n := by
+  intro k K _ _ _ _ _ hK htr V hV s hs
+  let _ : Algebra k V := ((algebraMap k K).codRestrict V.toSubring hV).toAlgebra
+  have _ : IsScalarTower k V K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  exact h k K hK htr V s hs
 
 end Singularity
