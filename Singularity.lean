@@ -344,6 +344,7 @@ import Singularity.Scheme.ToricMonomialIdeal
 import Singularity.Scheme.ToricMonomialIdealPow
 import Singularity.Scheme.ToricNormal
 import Singularity.Scheme.ToricNormalChart
+import Singularity.Scheme.ToricNormalizedChart
 import Singularity.Scheme.ToricNormalFan
 import Singularity.Scheme.ToricOrbitIdeal
 import Singularity.Scheme.ToricRegular

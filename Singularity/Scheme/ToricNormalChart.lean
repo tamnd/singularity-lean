@@ -23,7 +23,7 @@ By part 1 for `I^n` (`Singularity.Toric.isNewtonPoint_nsmul_of_mem_integralClosu
 
 ## What is not proved
 
-That `C_j'` is the normalization of the chart is Proposition 6.2.9(1), and Step 3, the gluing of the charts into `X_{Σ_I}`, is not formalized, so the isomorphism `Bl^ν_I U_σ ≅ X_{Σ_I}` of part 2 is not in Lean.
+The ring isomorphism `C_j' ≅ A[S_{τ_j}]`, with `C_j'` the normalization of the chart by Proposition 6.2.9(1), is `Singularity.Toric.integralClosureEquivMonoidAlgebra` in `Singularity.Scheme.ToricNormalizedChart`. Step 3, the gluing of the charts into `X_{Σ_I}`, is not formalized, so the isomorphism `Bl^ν_I U_σ ≅ X_{Σ_I}` of part 2 is not in Lean.
 -/
 
 open scoped Matrix
