@@ -27,7 +27,7 @@ namespace Fan
 
 open Toric
 
-variable {r : ℕ} (F : Fan r) (k : Type u) [Field k]
+variable {r : ℕ} (F : Fan r) (k : Type u) [CommRing k]
 
 /-- The toric morphism `p : X_Σ → U_σ` for a fan `Σ` whose cones lie in `σ`. On the chart `U_τ`, `τ ∈ Σ`, it is the map `U_τ → U_σ` given by `σ^∨ ∩ M ⊆ τ^∨ ∩ M`. -/
 noncomputable def toricMorphism (σ : PointedCone ℝ (Fin r → ℝ)) (hσ : ∀ τ ∈ F.cones, τ ≤ σ) :
