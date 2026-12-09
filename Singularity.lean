@@ -1430,3 +1430,4 @@ import Singularity.Valuation.T0OpenInDim
 import Singularity.General
 import Singularity.Patching
 import Singularity.Scheme.FiniteNormalizationFFinite
+import Singularity.Scheme.FiniteNormalizationCharP
