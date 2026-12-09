@@ -29,7 +29,7 @@ Let `q` be a prime with `f ∉ q` and let `T` be the members of `t` in `q`. Addi
 
 open IsLocalRing Ideal
 
-universe u
+universe u v w
 
 namespace Singularity.Algebra
 
@@ -55,13 +55,13 @@ theorem exists_notMem_forall_mem_finset {ι : Type*} (p : Ideal A) [p.IsPrime] (
     · exact hfq q hq (fun h' => hfg (q.mul_mem_right g h')) i hi
 
 /-- Let `p` be a prime of a Noetherian ring `A`, and let `I` and `J` be ideals with `I A_p = J A_p`. Then there is `g ∉ p` such that `I A_q = J A_q` for every prime `q` with `g ∉ q`. -/
-theorem exists_notMem_map_eq [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (Ap : Type*)
+theorem exists_notMem_map_eq [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (Ap : Type v)
     [CommRing Ap] [Algebra A Ap] [IsLocalization.AtPrime Ap p] {I J : Ideal A}
     (h : I.map (algebraMap A Ap) = J.map (algebraMap A Ap)) :
-    ∃ g ∉ p, ∀ (q : Ideal A) [q.IsPrime] (Aq : Type*) [CommRing Aq] [Algebra A Aq]
+    ∃ g ∉ p, ∀ (q : Ideal A) [q.IsPrime] (Aq : Type w) [CommRing Aq] [Algebra A Aq]
       [IsLocalization.AtPrime Aq q], g ∉ q → I.map (algebraMap A Aq) = J.map (algebraMap A Aq) := by
   have key : ∀ {I J : Ideal A}, I.map (algebraMap A Ap) ≤ J.map (algebraMap A Ap) →
-      ∃ g ∉ p, ∀ (q : Ideal A) [q.IsPrime] (Aq : Type*) [CommRing Aq] [Algebra A Aq]
+      ∃ g ∉ p, ∀ (q : Ideal A) [q.IsPrime] (Aq : Type w) [CommRing Aq] [Algebra A Aq]
         [IsLocalization.AtPrime Aq q], g ∉ q → I.map (algebraMap A Aq) ≤ J.map (algebraMap A Aq) := by
     intro I J hle
     obtain ⟨g, hg, hgI⟩ := exists_notMem_forall_mul_mem p J I fun y hy => by
@@ -76,6 +76,7 @@ theorem exists_notMem_map_eq [IsNoetherianRing A] (p : Ideal A) [p.IsPrime] (Ap 
     fun q _ Aq _ _ _ hq => le_antisymm (h₁ q Aq fun h' => hq (q.mul_mem_right g₂ h'))
       (h₂ q Aq fun h' => hq (q.mul_mem_left g₁ h'))⟩
 
+open scoped Classical in
 /-- The members of `t` have distinct images in `S`, and the images are members of one regular system of parameters of `S`. This moves along isomorphisms of `A`-algebras. -/
 theorem injOn_and_exists_isRegularSystemOfParameters_of_algEquiv {S S' : Type*} [CommRing S]
     [CommRing S'] [Algebra A S] [Algebra A S'] [IsLocalRing S] [IsLocalRing S'] (e : S ≃ₐ[A] S')
@@ -83,7 +84,6 @@ theorem injOn_and_exists_isRegularSystemOfParameters_of_algEquiv {S S' : Type*} 
       ∃ s : Finset S, IsRegularSystemOfParameters s ∧ t.image (algebraMap A S) ⊆ s) :
     Set.InjOn (algebraMap A S') t ∧
       ∃ s : Finset S', IsRegularSystemOfParameters s ∧ t.image (algebraMap A S') ⊆ s := by
-  classical
   obtain ⟨hinj, s, hs, hts⟩ := h
   have hcomp : (e : S → S') ∘ algebraMap A S = algebraMap A S' := funext e.commutes
   refine ⟨fun x hx y hy hxy => hinj hx hy (e.injective ?_), s.image e.toRingEquiv,
@@ -93,6 +93,7 @@ theorem injOn_and_exists_isRegularSystemOfParameters_of_algEquiv {S S' : Type*} 
   · rw [← hcomp, ← Finset.image_image]
     exact Finset.image_subset_image hts
 
+open scoped Classical in
 /-- Let `p` be a prime of a Noetherian ring `A` and let `S` be a finite set whose images in `A_p` are distinct members of a regular system of parameters `s`. Then `A_p / (S)` is a regular local ring of dimension `|s| - |S|`. -/
 theorem isRegularLocalRing_quotient_span_of_subset (p : Ideal A) [p.IsPrime]
     (Ap : Type*) [CommRing Ap] [Algebra A Ap] [IsLocalization.AtPrime Ap p]
@@ -100,7 +101,6 @@ theorem isRegularLocalRing_quotient_span_of_subset (p : Ideal A) [p.IsPrime]
     (hinj : Set.InjOn (algebraMap A Ap) S) (hS : S.image (algebraMap A Ap) ⊆ s) :
     IsRegularLocalRing (Ap ⧸ (span (S : Set A)).map (algebraMap A Ap)) ∧
       ringKrullDim (Ap ⧸ (span (S : Set A)).map (algebraMap A Ap)) = (s.card - S.card : ℕ) := by
-  classical
   have hcard : (S.image (algebraMap A Ap)).card = S.card := Finset.card_image_of_injOn hinj
   have h := isRegularLocalRing_quotient_of_span_union hs.2.symm (S.image (algebraMap A Ap))
     (s \ S.image (algebraMap A Ap)) (by rw [add_comm, Finset.card_sdiff_add_card_eq_card hS])
@@ -108,6 +108,7 @@ theorem isRegularLocalRing_quotient_span_of_subset (p : Ideal A) [p.IsPrime]
   rw [Ideal.map_span, ← Finset.coe_image, ← hcard]
   exact h
 
+open scoped Classical in
 /-- **Parts of a regular system of parameters spread from a prime to a neighbourhood** (the algebra of Lemma 8.1.2(1) of Volume 10). Let `A` be a Noetherian ring, `p` a prime, and `t` a finite subset of `A` whose images in `A_p` are distinct members of a regular system of parameters. Assume that the regular locus of `A / (S)` is open for each `S ⊆ t`. Then there is `f ∉ p` such that for each prime `q` with `f ∉ q`, the members of `t` in `q` have distinct images in `A_q`, and these images are members of a regular system of parameters of `A_q`. -/
 theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p : Ideal A)
     [p.IsPrime] (t : Finset A) (hopen : ∀ S ⊆ t, IsOpen (regularLocus (A ⧸ span (S : Set A))))
@@ -118,7 +119,6 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
       [IsLocalization.AtPrime Aq q] [IsLocalRing Aq], f ∉ q →
         Set.InjOn (algebraMap A Aq) (t.filter (· ∈ q)) ∧ ∃ s : Finset Aq,
           IsRegularSystemOfParameters s ∧ (t.filter (· ∈ q)).image (algebraMap A Aq) ⊆ s := by
-  classical
   -- work in `Localization.AtPrime p`
   obtain ⟨hinj, s, hs, hts⟩ := injOn_and_exists_isRegularSystemOfParameters_of_algEquiv
     (IsLocalization.algEquiv p.primeCompl Ap (Localization.AtPrime p)) t h
