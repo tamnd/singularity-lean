@@ -101,6 +101,7 @@ import Singularity.Scheme.StalkFiniteType
 import Singularity.Scheme.LocallyPrincipal
 import Singularity.Scheme.LiftGlue
 import Singularity.Scheme.IdealComap
+import Singularity.Scheme.IdealSheafGlue
 import Singularity.Link.IdealNorm
 import Singularity.Link.IdealNormIntegral
 import Singularity.Link.Seminorms
