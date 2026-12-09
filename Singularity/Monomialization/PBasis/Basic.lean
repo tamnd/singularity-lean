@@ -24,7 +24,7 @@ Definition 3.2.1 is `Singularity.Algebra.IsPBasis k p B`, a finite set `B` whose
 * `Singularity.HasPBasis K p`: `K` has a finite `p`-basis.
 * `Singularity.pDegree K p`: the `p`-degree `pdeg K`, the number of elements of a finite `p`-basis, and `⊤` if there is none.
 * `Singularity.IsPBasis.pDegree_eq`: every finite `p`-basis has `pdeg K` elements (Theorem 3.2.3(b) for finite bases).
-* `Singularity.finrank_frobenius_range_eq`: `[K : K^p] = p ^ |B|` (Theorem 3.2.3(c)).
+* `Singularity.finrank_frobenius_range_eq`: `[K : K^p] = p ^ |B|` (Theorem 3.2.3(c) for `e = 1`).
 * `Singularity.isFFiniteField_iff_hasPBasis`: `K` is F-finite if and only if it has a finite `p`-basis (Theorem 3.2.3(a) for F-finite fields), and `Singularity.pDegree_lt_top_iff`.
 * `Singularity.pDegree_eq_zero_iff`: `pdeg K = 0` if and only if `K` is perfect, if and only if the empty set is a `p`-basis (`isPBasis_empty_iff`, Proposition 3.2.5, first claim).
 
@@ -44,7 +44,7 @@ Definition 3.3.1: an absolute derivation of `A` into `M` is an additive derivati
 
 ## What is not here
 
-All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`. Part (b) of Proposition 3.4.2 is `Singularity.IsFFinite.localization` in `Singularity/AllFields/RegularMap.lean`, and part (e) is `Singularity.IsFFinite.adicCompletion` in `Singularity/Algebra/FFiniteCompletion.lean`.
+All `p`-bases here are finite, which is the case of the F-finite fields of the book. Infinite `p`-bases and Theorem 3.2.3(a) and (b) for them are in `Singularity/Monomialization/PBasis/Infinite.lean`, and Theorem 3.2.3(c) for every `e` and every `p`-basis is in `Singularity/Monomialization/PBasis/FrobeniusPower.lean`. Part (b) of Proposition 3.4.2 is `Singularity.IsFFinite.localization` in `Singularity/AllFields/RegularMap.lean`, and part (e) is `Singularity.IsFFinite.adicCompletion` in `Singularity/Algebra/FFiniteCompletion.lean`.
 -/
 
 open Module Singularity.Algebra
@@ -103,7 +103,7 @@ theorem IsPBasis.pDegree_eq [hp : Fact p.Prime] {B : Finset K} (hB : IsPBasis (�
   · rw [h.choose_spec.card_eq hp.out.two_le hB]
   · exact absurd ⟨B, hB⟩ h
 
-/-- For a finite `p`-basis `B`, `[K : K^p] = p ^ |B|` (Theorem 3.2.3(c)). -/
+/-- For a finite `p`-basis `B`, `[K : K^p] = p ^ |B|` (Theorem 3.2.3(c) for `e = 1`). -/
 theorem finrank_frobenius_range_eq [Fact p.Prime] [CharP K p] {B : Finset K}
     (hB : IsPBasis (⊥ : Subfield K) p B) : finrank (frobenius K p).range K = p ^ B.card := by
   rw [← finrank_pSubring_eq hB, pSubring_bot]
