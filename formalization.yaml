@@ -72580,11 +72580,59 @@ status:
     - name: Singularity.linearIndependent_initialMonomial
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (c), first claim: under the hypotheses of part (b), the monomials are linearly independent over K^p, so the elements of an initial-form p-basis are p-independent. The extension to a p-basis of K is not proved here.'
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (c), first claim: under the hypotheses of part (b), the monomials are linearly independent over K^p, so the elements of an initial-form p-basis are p-independent. The extension to a p-basis of K is Singularity.exists_isPBasisSet_superset_initialForm.'
     - name: Singularity.exists_isInitialFormPBasis
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (a): for k F-finite, K / k a function field and v trivial on k, an initial-form p-basis exists, with e prime (v) elements tau_i.'
+    - name: Singularity.injective_of_linearIndependent_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), a step of part (c): if the monomials prod_s x_s^(alpha_s), alpha_s < p, of a finite family are linearly independent over K^p, the family is injective.'
+    - name: Singularity.isPIndependentSet_range_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), a step of part (c): under the same hypothesis the set of members of the family is p-independent.'
+    - name: Singularity.prod_sumElim_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), notation: the monomials of the family tau, l(T) indexed by iota + T are the monomials initialMonomial.'
+    - name: Singularity.linearIndependent_prod_sumElim
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (c): the monomials of the family tau, l(T) are linearly independent over K^p.'
+    - name: Singularity.exists_isPBasisSet_superset_initialForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (c), second claim: the elements tau_i and l(y) of an initial-form p-basis are distinct and lie in a p-basis of K.'
+    - name: Singularity.exists_valuation_eq_mul_pow_of_valueClass_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), a step of part (d): two nonzero elements with the same class in Gamma_v / p Gamma_v have |x| = |y| |c|^p for some c != 0.'
+    - name: Singularity.exists_valuation_sub_sum_initialMonomial_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (d): if the value classes of the tau_i span Gamma_v / p Gamma_v and T is a p-basis of the residue field, every f != 0 has a_j with |f - sum_j a_j^p m_j| < |f|.'
+    - name: Singularity.IsOrthogonalPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Section 19.3 (map node SG0V10190B): a finite p-basis tau of K with |sum_I tau^I a_I^p| = max_I |tau^I a_I^p| for all coefficients.'
+    - name: Singularity.exists_isOrthogonalPBasis_of_frobeniusDefect_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (e), existence: if delta(v) = 0, an initial-form p-basis is an orthogonal p-basis of K.'
+    - name: Singularity.frobeniusDefect_eq_zero_of_isOrthogonalPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (e), the count: if K has an orthogonal p-basis then delta(v) = 0, since each class in Gamma_v / p Gamma_v holds at most p^(s prime (v)) monomials.'
+    - name: Singularity.exists_isOrthogonalPBasis_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (e): for k F-finite, K / k a function field and v trivial on k, K has an orthogonal p-basis if and only if delta(v) = 0.'
+    - name: Singularity.not_isOrthogonalPBasis_of_corank_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 19.3.2 (map node SG0V10190B), part (e), last claim: if cork(v) > 0, no p-basis of K is orthogonal.'
     - name: Singularity.RatFuncTranslation.exists_le_valuation_coeff_taylor
       kind: theorem
       status: proved
