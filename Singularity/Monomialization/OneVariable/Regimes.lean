@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.OneVariable.Independent
+import Singularity.Monomialization.OneVariable.InsideDefectIrreducible
 import Singularity.Monomialization.OneVariable.InsideDefectState
 import Singularity.Monomialization.OneVariable.KrasnerValues
 
@@ -20,15 +21,18 @@ Example 16.1.4 of Volume 10 of the handbook, with Figure 16.1.1. An Artin-Schrei
 * `ramifiedRegime_artinSchreierExample`: the first row of Figure 16.1.1.
 * `independentRegime`: the second row of Figure 16.1.1.
 * `dependentRegime_defectExample`: the third row of Figure 16.1.1.
+* `dependentRegime_irreducible_defectExample`: in the third row, `ψ` is irreducible over `l^h`, so no root of `ψ` is reached by an element of degree less than `p` over `l^h`.
 * `not_isArtinSchreierDefect_artinSchreierRoot`: the remark that the ramified regime has no defect.
 
 ## Choices
 
 Each row is stated for the data of the result the book cites for it, and is assembled from the Lean form of that result: `OneVariable/OutsideArtinSchreierState.lean` for Example 16.5.5, `OneVariable/Independent.lean` for Proposition 16.1.3 and `OneVariable/InsideDefectState.lean` for Example 16.6.5. So the ramified row is for `x = t`, `l = k(x)`, `U = xτ + xf` and `ψ = Y^p - x^{p-1} Y - x^{p-1}`; the independent row is for any state `(E, U)`, `ϑ^p - ϑ = β ∈ E` generating an independent Artin-Schreier defect extension of `E^h` and `g ∈ E^×` with `|U - gϑ| < |g|`, and `ψ = Y^p - g^{p-1} Y - g^p β`; and the dependent row is for `u = t`, `l = E_0`, `U = u(s + χ)` and `ψ = Y^p - u^p Y - u^{p-1}`. In the dependent row, as in `OneVariable/InsideDefectState.lean`, the facts on `s` from Example 16.1.5 that the book quotes are hypotheses (`s ∈ H`, `s^p = u^{-1} + us`, `ν(s) = -1/p`, `|s - c| > 1` for `c ∈ E_0^h` and `dist(s, E_0^h) = 1`), `χ ∈ H` is transcendental over `E_0` with `ν(χ) ≥ 1`, and case W-in, with the values `|U - c| ∈ |l^×|`, and the immediacy of `l(U) / l` use facts 2 and 3 of Example 16.1.2, the hypotheses `KuhlmannBaseInvariants` and `KuhlmannBaseHenselization`. The position of a root `z` relative to the disc is stated through `|U - z|` compared with `δ`, and the closed and open discs through `disc_eq_of_not_attained` and `disc_eq_of_attained`. That the ramified regime has no defect is stated for the extension `l^h(τ) / l^h`, which every root `x(τ + n)` of `ψ` generates: it is not immediate, so it is not an Artin-Schreier defect extension in the sense of `IsArtinSchreierDefect`. The roots of `ψ` are the roots in `Ω` of the image of `ψ`.
 
+In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h` is the irreducibility of `ψ` over `l^h`, `irreducible_defectExamplePoly` of `OneVariable/InsideDefectIrreducible.lean`. As there, the input the book takes from Example 16.1.5, step 3, that `s` has degree `p` over `l^h`, is a hypothesis. Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
+
 ## What is not proved
 
-In the dependent row, that no root of `ψ` is reached by an element of degree less than `p` over `l^h`: this is the irreducibility of `ψ` over `l^h`, which the book takes from Example 16.1.5, Step 3. Proposition 15.4.7(c), which the remarks quote, is `IsKrasnerPair.isCaseWIn_of_isImmediate`.
+Example 16.1.5 itself: the facts on `s` are hypotheses, see above.
 -/
 
 open NNReal HahnSeries Polynomial
@@ -221,6 +225,32 @@ theorem dependentRegime_defectExample (hI : KuhlmannBaseInvariants k κ p)
     exact absVal_sub_root_lt_defectExample hu hU rfl hχ0 n
   · have h := hW.2 c (by rw [hl]; exact hc)
     rwa [hl] at h
+
+omit [IsAlgClosed (HahnSeries ℝ κ)] in
+/-- **Example 16.1.4 of Volume 10, the dependent regime, the irreducibility** (third row of Figure 16.1.1, Example 16.6.5, step 3). For `u = t`, `l = E_0`, `s` as in Example 16.1.5 and `ψ = Y^p - u^p Y - u^{p-1}`: if `s` has degree `p` over `l^h` (Example 16.1.5, step 3), then `ψ` is irreducible over `l^h`, every root `z` of `ψ` has degree `p` over `l^h`, and no root of `ψ` is reached by an element of degree less than `p`: `z ∉ l^h(b)` when `b` is algebraic of degree less than `p` over `l^h`. -/
+theorem dependentRegime_irreducible_defectExample (hu : u = single 1 1)
+    (hs : s ^ p = u⁻¹ + u * s)
+    (hsdeg : (minpoly (henselizationIn (kuhlmannBase k κ p)) s).natDegree = p) :
+    Irreducible ((defectExamplePoly k κ p).map
+      (IntermediateField.inclusion (le_henselizationIn (kuhlmannBase k κ p)) :
+        kuhlmannBase k κ p →+* henselizationIn (kuhlmannBase k κ p))) ∧
+      ∀ z ∈ (X ^ p - (Polynomial.C (u ^ p) * X + Polynomial.C (u ^ (p - 1)))).roots,
+        (minpoly (henselizationIn (kuhlmannBase k κ p)) z).natDegree = p ∧
+        ∀ b : HahnSeries ℝ κ, IsIntegral (henselizationIn (kuhlmannBase k κ p)) b →
+          (minpoly (henselizationIn (kuhlmannBase k κ p)) b).natDegree < p →
+            z ∉ IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b} := by
+  refine ⟨irreducible_defectExamplePoly hu hs hsdeg, fun z hz => ?_⟩
+  rw [hu, ← map_defectExamplePoly (k := k)] at hz
+  have hz' := natDegree_minpoly_root_defectExample hu hs hsdeg hz
+  refine ⟨hz', fun b hb hlt hzb => ?_⟩
+  have := IntermediateField.adjoin.finiteDimensional hb
+  have : Module.Free (henselizationIn (kuhlmannBase k κ p))
+      (IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b}) :=
+    Module.Free.of_divisionRing _ _
+  have hle := minpoly.natDegree_le (A := henselizationIn (kuhlmannBase k κ p))
+    (⟨z, hzb⟩ : IntermediateField.adjoin (henselizationIn (kuhlmannBase k κ p)) {b})
+  rw [IntermediateField.minpoly_eq, IntermediateField.adjoin.finrank hb] at hle
+  exact (hle.trans_lt hlt).ne hz'
 
 end Dependent
 
