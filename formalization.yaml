@@ -11224,6 +11224,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case in the coordinates of P^n over Z: for a Noetherian domain C, a closed immersion i from an integral scheme Y into a fibre product Z of Spec C and P^n over Z, with i followed by the projection g to Spec C an isomorphism over a nonempty open set, the generic point of Y over the chart D+(T_k), and a nonzero a and b_j in C with a w_j = b_j for the values w_j of T_j / T_k in the function field, the ideal J = (b_j) is nonzero and i followed by g is the blowup of Spec C along J. This is the form that glues over a non affine base.'
+    - name: Singularity.isLocallyNoetherian_projectiveSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, a step for the general base: the projective space P^n over a Noetherian ring R is locally Noetherian, since its projection to Spec R is Proj over R, hence proper and locally of finite type.'
+    - name: Singularity.IsQuasiProjectiveOverNoetherianRing.isLocallyNoetherian
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9 and Proposition 6.2.11(3), a step for the general base: a scheme X quasi-projective over a Noetherian ring R, with an immersion into P^n over R, is locally Noetherian, since an immersion is locally of finite type.'
     - name: Singularity.ProjectiveBirationalIsBlowup
       kind: statement
       status: known
