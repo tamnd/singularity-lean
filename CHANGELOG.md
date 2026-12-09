@@ -4,6 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.113 - 2026-12-10
+
+This release removes the named input GeneralizedStability from the main line, so no main theorem takes it any more. It completes Theorem 7.5.3(1) with the homeomorphism from the skeleton to the dual complex, proves Nagata's compactification theorem for an integral scheme, completes part (1) of Proposition 7.6.5, and adds most of the proof that log regular rings in characteristic p are normal.
+
+### Added
+- Theorem 7.5.3(1): the skeleton is homeomorphic to the dual complex (#2719)
+- Appendix A.2.7: Nagata's compactification theorem for an integral separated scheme of finite type, from Nagata for models of Zariski (#2715)
+- Proposition 7.6.5: the exceptional set is a component of the boundary (#2706), and the other components, completing part (1) (#2709)
+- Theorem 6.3.5(1), towards normality in characteristic p: the monoid of a log chart is the monoid of a toric cone, so its monoid algebra is normal (#2705), and the completion of a normal graded monoid algebra is normal (#2714)
+- Example (2) after Definition 7.6.1: the vertices of the skeleton of an snc pair are divisorial (#2712)
+- Example 2.5.1: Step 2, the regular locus of the first blowup (#2707), and Step 5, log regularity away from the three points (#2708) and at the centres of the points of C (#2717)
+- Remark 14.1.7: independence of series survives a change of coefficients (#2710), and countability gives series algebraically independent over F_p (#2716)
+- Example 9.3.4: the monomial points of A² and their centres on the normalized blowup along (x, y²) (#2713), and the unique point over a monomial point (#2718)
+
+### Changed
+- Corollary 13.4.4 now uses the proved Gauss tower lemma, so the hypothesis GeneralizedStability and the structure MonomializationInputs are removed from 13.4.4, 13.4.5, 14.4.2, 14.4.3, 14.4.7, 17.4.2, 17.5.1, 17.5.2, 17.6.4, 20.4.4, 20.4.5, 20.4.7(b), 22.3.4, 22.3.5, 22.1.3 and 22.1.4 (#2711)
+
 ## 0.11.112 - 2026-12-10
 
 This release proves Theorem 4.5.3, the main theorem of ramification theory, so the cited statement RamificationTheory is no longer needed anywhere. It also proves Proposition 7.5.4(3) on the links of toric pairs, completes Proposition 4.2.5 with the directed system of proper models, puts all claims of Proposition 2.5.2 into one theorem, and proves Theorem 6.4.5(3) over a field.
