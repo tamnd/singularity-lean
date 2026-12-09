@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.AlmostIntegral
 import Singularity.Algebra.GradedMonoidAlgebra
 
 /-!
@@ -28,58 +28,24 @@ namespace Singularity.Algebra
 
 open AddMonoidAlgebra
 
-/-- In a Noetherian integrally closed domain, if `γ ρ^n ∈ β^n R` for all `n`, with `β, γ ≠ 0`, then `ρ ∈ β R`: the fraction `ρ / β` is almost integral, hence integral. -/
+/-- In a Noetherian integrally closed domain, if `γ ρ^n ∈ β^n R` for all `n`, with `β, γ ≠ 0`, then `ρ ∈ β R`: the fraction `ρ / β` is almost integral, hence integral (`isAlmostIntegral_iff_isIntegral`). -/
 theorem exists_eq_mul_of_forall_mul_pow_eq {R : Type*} [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [IsIntegrallyClosed R] {β γ ρ : R} (hβ : β ≠ 0) (hγ : γ ≠ 0)
     (h : ∀ n : ℕ, ∃ t, γ * ρ ^ n = β ^ n * t) : ∃ t, ρ = β * t := by
   set K := FractionRing R
   have hβ' : algebraMap R K β ≠ 0 :=
     IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hβ)
-  have hγ' : algebraMap R K γ ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hγ)
-  have hpow : ∀ n : ℕ, (algebraMap R K ρ / algebraMap R K β) ^ n ∈ Submodule.span R {(algebraMap R K γ)⁻¹} := fun n => by
+  have hint : IsIntegral R (algebraMap R K ρ / algebraMap R K β) := by
+    refine isAlmostIntegral_iff_isIntegral.mp ⟨γ, mem_nonZeroDivisors_of_ne_zero hγ, fun n => ?_⟩
     obtain ⟨t, ht⟩ := h n
     have hK : algebraMap R K γ * algebraMap R K ρ ^ n =
         algebraMap R K β ^ n * algebraMap R K t := by
       simpa only [map_mul, map_pow] using congrArg (algebraMap R K) ht
-    rw [Submodule.mem_span_singleton]
     refine ⟨t, ?_⟩
-    rw [Algebra.smul_def, div_pow, eq_div_iff (pow_ne_zero n hβ')]
-    calc algebraMap R K t * (algebraMap R K γ)⁻¹ * algebraMap R K β ^ n
-        = algebraMap R K β ^ n * algebraMap R K t * (algebraMap R K γ)⁻¹ := by ring
-      _ = algebraMap R K ρ ^ n := by
-        rw [← hK, mul_comm (algebraMap R K γ), mul_assoc, mul_inv_cancel₀ hγ', mul_one]
-  have hle : Subalgebra.toSubmodule (Algebra.adjoin R {(algebraMap R K ρ / algebraMap R K β)}) ≤
-      Submodule.span R {(algebraMap R K γ)⁻¹} := by
-    rw [Algebra.adjoin_eq_span, Submodule.span_le]
-    intro y hy
-    obtain ⟨n, rfl⟩ := Submonoid.mem_closure_singleton.mp hy
-    exact hpow n
-  have hint : IsIntegral R (algebraMap R K ρ / algebraMap R K β) :=
-    IsIntegral.of_mem_of_fg _ ((Submodule.fg_span_singleton _).of_le hle) _
-      (Algebra.subset_adjoin rfl)
+    rw [Algebra.smul_def, div_pow, ← mul_div_assoc, eq_div_iff (pow_ne_zero n hβ'), hK, mul_comm]
   obtain ⟨t, ht⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   refine ⟨t, IsFractionRing.injective R K ?_⟩
   rw [map_mul, ht, mul_div_assoc', mul_div_cancel_left₀ _ hβ']
-
-/-- An element `x` of the fraction field of a domain `R` that is integral over `R` is almost integral: `c x^n ∈ R` for all `n`, for some `c ≠ 0`. -/
-theorem exists_isInteger_smul_pow_of_isIntegral {R K : Type*} [CommRing R] [Nontrivial R] [Field K]
-    [Algebra R K] [IsFractionRing R K] {x : K} (hx : IsIntegral R x) :
-    ∃ c : R, c ≠ 0 ∧ ∀ n : ℕ, IsLocalization.IsInteger R (c • x ^ n) := by
-  classical
-  obtain ⟨s, hs⟩ := hx.fg_adjoin_singleton
-  obtain ⟨⟨c, hc⟩, hcs⟩ := IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors R) s
-  refine ⟨c, nonZeroDivisors.ne_zero hc, fun n => ?_⟩
-  have hmem : x ^ n ∈ Submodule.span R (s : Set K) := by
-    rw [hs, Subalgebra.mem_toSubmodule]
-    exact Subalgebra.pow_mem _ (Algebra.self_mem_adjoin_singleton R x) n
-  suffices ∀ y ∈ Submodule.span R (s : Set K), IsLocalization.IsInteger R (c • y) from this _ hmem
-  intro y hy
-  induction hy using Submodule.span_induction with
-  | mem y hy => exact hcs y hy
-  | zero => rw [smul_zero]; exact IsLocalization.isInteger_zero
-  | add y z _ _ hy hz => rw [smul_add]; exact IsLocalization.isInteger_add hy hz
-  | smul a y _ hy => rw [smul_comm]; exact IsLocalization.isInteger_smul hy
 
 variable {k M : Type*} [CommRing k] [AddCommMonoid M] (deg : M →+ ℕ)
 
@@ -289,7 +255,8 @@ theorem isIntegrallyClosed_adicCompletion [IsDomain (AddMonoidAlgebra k M)]
     intro N q
     have hint : IsIntegral 𝓒 (algebraMap 𝓒 K a / algebraMap 𝓒 K b - algebraMap 𝓒 K (ι q)) :=
       hx.sub isIntegral_algebraMap
-    obtain ⟨c, hc, hcn⟩ := exists_isInteger_smul_pow_of_isIntegral hint
+    obtain ⟨c, hc, hcn⟩ := hint.isAlmostIntegral
+    replace hc := nonZeroDivisors.ne_zero hc
     by_cases hN : degProj k deg N (a - b * ι q) = 0
     · obtain ⟨h, hh, hstep⟩ := exists_sub_mul_degProj_eq_zero deg hs hdeg hβ hc hN fun n => by
         obtain ⟨t, ht⟩ := hcn n

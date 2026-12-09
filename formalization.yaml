@@ -67321,10 +67321,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: in a Noetherian integrally closed domain, gamma rho^n in beta^n R for all n with beta, gamma nonzero implies rho in beta R, since rho / beta is almost integral, hence integral. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Algebra.exists_isInteger_smul_pow_of_isIntegral
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: an element of the fraction field of a domain that is integral is almost integral: c x^n lies in the ring for all n, for some c nonzero. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.IsDegHomog.mem_degIdeal
       kind: theorem
       status: proved
@@ -67429,10 +67425,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: if k is flat over R, then k[M x N] is flat over R[M], as the base change of k[N] from R to R[M]; so the ring k[Q + N^c] is flat over F_p[Q]. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Algebra.flat_and_isDomain_of_map_degIdeal_eq
+    - name: Singularity.Algebra.flat_and_isDomain_and_isIntegrallyClosed_of_map_degIdeal_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and the domain part of Theorem 6.3.5(1) in characteristic p, of the handbook: under the hypotheses of flat_of_map_degIdeal_eq, T is flat over K[M] and the completion of T is a domain, since it is isomorphic to the completion of K[M] at n. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: under the hypotheses of flat_of_map_degIdeal_eq, T is flat over K[M] and the completion of T is a domain, integrally closed if K[M] is, since it is isomorphic to the completion of K[M] at n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.flat_of_map_degIdeal_eq
       kind: theorem
       status: proved
@@ -67569,14 +67565,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the ring map F_p[Q] -> R, e^a -> e^a. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LogChart.flat_monoMap_and_isDomain
+    - name: Singularity.LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and the domain part of Theorem 6.3.5(1) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is a domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a domain, and R embeds in it. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is an integrally closed domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a normal domain since k[Q + N^c] is, and both properties descend to R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isDomain
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the domain part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is a domain (Kato, Toric singularities, Theorem 4.1, for this part). The normal and Cohen-Macaulay parts stay cited in KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the domain part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is a domain (Kato, Toric singularities, Theorem 4.1, for this part). The normality part is LogChart.isIntegrallyClosed; the Cohen-Macaulay part stays cited in KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the normality part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is integrally closed (Kato, Toric singularities, Theorem 4.1, for this part). The Cohen-Macaulay part stays cited in KatoLogRegularNormal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.nonneg_dotProduct_of_mem_closure
       kind: theorem
       status: proved
@@ -67593,6 +67593,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.4.4(3) for the monoid of a log chart, a step towards the normality part of Theorem 6.3.5(1) (node SG0V10060Q) of the handbook: A[Q] is integrally closed for an integrally closed domain A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsToricMonoid.isIntegrallyClosed_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: for a toric monoid Q and an integrally closed domain A, the ring A[Q + N^c] is integrally closed, as the polynomial ring in c variables over A[Q]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIntegrallyClosed_mvPolynomial_fin
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) of the handbook, in characteristic p: a polynomial ring in finitely many variables over an integrally closed domain is integrally closed, by induction from the case of one variable in Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.flat_monoMap
       kind: theorem
       status: proved

@@ -2,6 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Singularity.Control.LogCompletionFlat
 import Singularity.Control.PositiveForm
 import Singularity.Scheme.ToricNormal
 
@@ -22,6 +25,8 @@ Mathlib has neither Gordan's lemma for cones, nor the Minkowski-Weyl theorem, no
 * `IsToricMonoid.exists_dotProduct_neg`: a point outside `Q` is separated from `Q` by an integral form.
 * `IsToricMonoid.exists_isToricCone`: `Q = σ^∨ ∩ ℤ^r` for a cone `σ` without lines.
 * `IsToricMonoid.isIntegrallyClosed`: `A[Q]` is integrally closed for an integrally closed domain `A`.
+* `IsToricMonoid.isIntegrallyClosed_prod`: so is `A[Q ⊕ ℕ^c]`, the polynomial ring in `c` variables over `A[Q]`.
+* `LogChart.isIntegrallyClosed`: the normality part of Theorem 6.3.5(1) in characteristic `p`: a Noetherian local ring of characteristic `p` with a log chart is integrally closed.
 -/
 
 open scoped Matrix
@@ -40,6 +45,15 @@ theorem nonneg_dotProduct_of_mem_closure {s : Set (Fin r → ℤ)} {m : Fin r �
   | add a b _ _ ha hb =>
     rw [dotProduct_add]
     exact add_nonneg ha hb
+
+/-- **A polynomial ring in finitely many variables over an integrally closed domain is integrally closed**, by induction from the case of one variable. -/
+theorem isIntegrallyClosed_mvPolynomial_fin (A : Type*) [CommRing A] [IsDomain A]
+    [IsIntegrallyClosed A] : ∀ n : ℕ, IsIntegrallyClosed (MvPolynomial (Fin n) A)
+  | 0 => IsIntegrallyClosed.of_equiv
+      (MvPolynomial.isEmptyAlgEquiv (R := A) (σ := Fin 0)).symm.toRingEquiv
+  | n + 1 =>
+    have := isIntegrallyClosed_mvPolynomial_fin A n
+    IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv (R := A) (n := n)).symm.toRingEquiv
 
 namespace IsToricMonoid
 
@@ -150,6 +164,28 @@ theorem isIntegrallyClosed (A : Type*) [CommRing A] [IsDomain A] [IsIntegrallyCl
   obtain ⟨t, ht, rfl⟩ := hQ.exists_isToricCone
   exact Toric.isIntegrallyClosed_monoid A ht
 
+/-- **The monoid algebra of `Q ⊕ ℕ^c` is normal** for a toric monoid `Q` and an integrally closed domain `A`: `A[Q ⊕ ℕ^c]` is the polynomial ring in `c` variables over the integrally closed domain `A[Q]`. -/
+theorem isIntegrallyClosed_prod (A : Type*) [CommRing A] [IsDomain A] [IsIntegrallyClosed A]
+    (hQ : IsToricMonoid Q) (c : ℕ) :
+    IsIntegrallyClosed (AddMonoidAlgebra A (Q × (Fin c → ℕ))) := by
+  have : UniqueSums Q :=
+    UniqueSums.of_injective_addHom Q.subtype.toAddHom Subtype.val_injective inferInstance
+  have := hQ.isIntegrallyClosed A
+  have := isIntegrallyClosed_mvPolynomial_fin (AddMonoidAlgebra A Q) c
+  let e : AddMonoidAlgebra A (Q × (Fin c → ℕ)) ≃+* MvPolynomial (Fin c) (AddMonoidAlgebra A Q) :=
+    (AddMonoidAlgebra.mapDomainRingEquiv A (AddEquiv.prodComm (M := Q) (N := Fin c → ℕ))).trans
+      ((AddMonoidAlgebra.curryRingEquiv (R := A) (M := Fin c → ℕ) (N := Q)).trans
+        (AddMonoidAlgebra.mapDomainRingEquiv (AddMonoidAlgebra A Q)
+          (Finsupp.linearEquivFunOnFinite ℕ ℕ (Fin c)).toAddEquiv.symm))
+  exact IsIntegrallyClosed.of_equiv e.symm
+
 end IsToricMonoid
+
+/-- **The normality part of Theorem 6.3.5(1) in characteristic `p`** (Volume 10 of the handbook; Kato [Kat94, Theorem 4.1]). A Noetherian local ring of characteristic `p` with a log chart is integrally closed. The ring `κ[Q ⊕ ℕ^c]` is integrally closed (`IsToricMonoid.isIntegrallyClosed_prod`), and normality passes to `R` through the completions (`LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed`). -/
+theorem LogChart.isIntegrallyClosed {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R}
+    (C : LogChart R P) (p : ℕ) [Fact p.Prime] [CharP R p] [IsNoetherianRing R] :
+    IsIntegrallyClosed R :=
+  (C.flat_monoMap_and_isDomain_and_isIntegrallyClosed p).2.2 fun K =>
+    IsToricMonoid.isIntegrallyClosed_prod K C.isToric C.dim
 
 end Singularity
