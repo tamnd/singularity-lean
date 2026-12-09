@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.67 - 2026-12-09
+
+This release completes Proposition 6.2.5(3) over a normal locally Noetherian scheme and adds Examples 18.2.7, 18.4.7, 18.4.8 and 18.5.2, which finishes the examples of Chapter 18.
+
+### Added
+- Example 18.2.7: the translation along s on F(s)(x) is iterative and not F(s)-linear, and for v = ord_x its radius 1 is attained, so it is not an approximate flow (`GroundShift.groundTranslation_isIterative`, `GroundShift.not_isApproximateFlow`, `Flows/GroundShift.lean`). The Taylor expansion along {s, x} is not in Lean (#2276).
+- Example 18.4.7: the monomial valuation of k(x, y) with v(x) = 1 and v(y) = √2 is thick (`MonomialPoint.isAbsolutelyThick`, `Flows/MonomialPoint.lean`) (#2277).
+- Example 18.4.8: over an F-finite field the corank one point of Example 18.3.9 is thick (`CorankOne.isAbsolutelyThick_pointValuation`, `Flows/CorankOneThick.lean`), with the uniqueness of Theorem 3.3.4(a) for additive maps with the Leibniz rule (`CorankOne.addMonoidHom_eq_of_leibniz`) (#2278).
+- Example 18.5.2: the Frobenius twist multiplies the leading index by p and keeps the leading coefficient, and the corank one point has leading index p^e after e twists (`IsApproximateFlow.leadingIndex_frobeniusTwist`, `CorankOne.leadingIndex_iterateTwist`, `Flows/TwistLeading.lean`) (#2279).
+
+### Changed
+- Proposition 6.2.5(3), the invertible factor, now holds over a scheme whose local rings are domains, for instance a normal locally Noetherian one, rather than an integral one (`IsNormalizedBlowup.mul_left`, `IsBlowup.isDomain_stalk`, `Scheme/NormalizedBlowupProduct.lean`) (#2280).
+
 ## 0.11.66 - 2026-12-09
 
 This release proves Proposition 25.2.5 with no named inputs, which answers the question of Section 25.2 in the negative, and adds Examples 15.3.8, 16.5.4 (in part), 16.6.5 and 18.1.1.
