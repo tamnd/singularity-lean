@@ -76192,6 +76192,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), as stated in the book: for K over k separable with K F-finite and k with a finite p-basis, Fitt_{n + pdeg K} of the Kaehler differentials of A_K = K[T]/I K[T] is the extension of Fitt_{n + pdeg k} of the Kaehler differentials of A = k[T]/I, for every n.'
+    - name: Singularity.IsRingPBasis.absoluteJacobianIdeal_baseChange_of_separable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Proposition 3.3.7 of the handbook (map node SG0V10030M), the in particular claim on Jacobian ideals: for K over k separable with K F-finite, finite p-bases of k and of K, and X = Spec k[T]/I and X_K integral of dimension n, the Jacobian ideal of minors of A_K is the extension of that of A. The p-basis of K need not extend that of k, since both ideals are Fitting ideals of the Kaehler differentials.'
     - name: Singularity.IsRingPBasis.compl_regularLocus_baseChange_of_separable
       kind: theorem
       status: proved
