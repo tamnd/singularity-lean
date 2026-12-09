@@ -16,15 +16,16 @@ import Singularity.Monomialization.PBasis.Taylor
 import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 
 /-!
-# The `p`-degree along a covering of primes
+# F-finite rings are catenary
 
-This file proves the key step of the universally catenary half of Theorem 3.4.5 of Volume 10 of the handbook, the theorem of Kunz [Kunz76, Proposition 2.3] that an F-finite Noetherian ring of characteristic `p` is universally catenary. Let `A` be an F-finite Noetherian ring of characteristic `p`, and let `P ⊂ Q` be primes of `A` with no prime strictly between them. Then `pdeg κ(P) = pdeg κ(Q) + 1`.
+This file proves the main step of the universally catenary half of Theorem 3.4.5 of Volume 10 of the handbook, the theorem of Kunz [Kunz76, Proposition 2.3] that an F-finite Noetherian ring of characteristic `p` is universally catenary. The key step is this. Let `A` be an F-finite Noetherian ring of characteristic `p`, and let `P ⊂ Q` be primes of `A` with no prime strictly between them. Then `pdeg κ(P) = pdeg κ(Q) + 1`.
 
 ## Main results
 
 * `Singularity.Algebra.pDegree_eq_pDegree_residueField_add_of_isRegularLocalRing`: for an F-finite regular local ring `R` of dimension `N`, with residue field `κ` and field of fractions `K`, `pdeg K = pdeg κ + N`.
 * `Singularity.Algebra.pDegree_eq_pDegree_residueField_add_one`: the same for an F-finite Noetherian local domain of dimension `1`, regular or not: `pdeg K = pdeg κ + 1`.
 * `Singularity.Algebra.pDegree_residueField_eq_add_one_of_covBy`: if `Q` covers `P` in `Spec A`, then `pdeg κ(P) = pdeg κ(Q) + 1`.
+* `Singularity.Algebra.isCatenary_of_isFFinite`: an F-finite Noetherian ring of characteristic `p` is catenary.
 
 ## The proof
 
@@ -33,6 +34,8 @@ For a regular local ring `R` with a regular system of parameters `u_1, ..., u_N`
 Let `R` be an F-finite Noetherian local domain of dimension `1`. Its normalization `R'` in `K` is finite over `R` (`Singularity.Algebra.finite_integralClosure_of_isFFinite`), so it is Noetherian, integrally closed and of dimension at most `1`. Let `𝔫` be a maximal ideal of `R'`. It lies over the maximal ideal of `R`, and it is not `0`, since `R` is not a field. So `V = R'_𝔫` is a discrete valuation ring with field of fractions `K`, hence a regular local ring of dimension `1`. It is F-finite, as a localization of the finite `R`-algebra `R'`. The residue field `κ(𝔫)` is a finite extension of `κ`, so `pdeg κ(𝔫) = pdeg κ` (Theorem 3.2.4, `Singularity.pDegree_eq_of_finite`). The regular case for `V` gives `pdeg K = pdeg κ(𝔫) + 1 = pdeg κ + 1`.
 
 For a covering `P ⋖ Q` of primes of `A`, put `D = A ⧸ P` and let `Q'` be the image of `Q` in `D`. The local ring `D_{Q'}` is an F-finite Noetherian local domain. Its only primes are `0` and `Q' D_{Q'}`, since a prime of `D` strictly between them would give a prime of `A` strictly between `P` and `Q`. So it has dimension `1`. Its field of fractions is that of `D`, which is `κ(P)`, and its residue field is `κ(Q') = κ(Q)` (`Singularity.Algebra.residueFieldQuotientEquiv`).
+
+The residue fields of `A` are F-finite, so their `p`-degrees are finite. Along a saturated chain of primes from `P` to `Q` the `p`-degree drops by one at each step, so the length of the chain is `pdeg κ(P) - pdeg κ(Q)`, which does not depend on the chain. So `A` is catenary. A finitely generated `A`-algebra is again F-finite and Noetherian (`Singularity.IsFFinite.of_finiteType`), so it is catenary too, and so `A` is universally catenary; that last step is made where Theorem 3.4.5 is assembled.
 
 ## References
 
@@ -229,5 +232,55 @@ theorem pDegree_residueField_eq_add_one_of_covBy {A : Type u} [CommRing A] [IsNo
     (pDegree_congr_ringEquiv (residueFieldQuotientEquiv I Q')).trans
       (pDegree_residueField_congr hQ')
   rw [e]
+
+/-! ### Catenary -/
+
+/-- Let `h` be a function on a preorder that goes down by `1` along each covering relation. Then along a chain whose steps are covering relations, `h` goes down by the length of the chain. -/
+theorem LTSeries.head_eq_last_add_of_covBy {α : Type*} [Preorder α] (h : α → ℕ∞)
+    (hh : ∀ a b : α, a ⋖ b → h a = h b + 1) (s : LTSeries α)
+    (hs : ∀ i : Fin s.length, s.toFun i.castSucc ⋖ s.toFun i.succ) :
+    h s.head = h s.last + s.length := by
+  have key : ∀ n : ℕ, ∀ hn : n < s.length + 1, h s.head = h (s.toFun ⟨n, hn⟩) + n := by
+    intro n
+    induction n with
+    | zero =>
+      intro hn
+      rw [show (⟨0, hn⟩ : Fin (s.length + 1)) = 0 from Fin.ext (by simp)]
+      simp [RelSeries.head]
+    | succ n ih =>
+      intro hn
+      have hn' : n < s.length := by omega
+      have hc := hh _ _ (hs ⟨n, hn'⟩)
+      have e1 : (⟨n, hn'⟩ : Fin s.length).succ = ⟨n + 1, hn⟩ := rfl
+      have e2 : (⟨n, hn'⟩ : Fin s.length).castSucc = ⟨n, by omega⟩ := rfl
+      rw [e1, e2] at hc
+      rw [ih (by omega), hc]
+      push_cast
+      ring
+  exact key s.length (Nat.lt_succ_self _)
+
+/-- An F-finite Noetherian ring of characteristic `p` is catenary (Theorem 3.4.5 of the handbook, [Kunz76, Proposition 2.3]). Along a saturated chain of primes the `p`-degree of the residue field drops by one at each step, and it is finite. -/
+theorem isCatenary_of_isFFinite {A : Type u} [CommRing A] [IsNoetherianRing A] [CharP A p]
+    (hA : IsFFinite A p) : IsCatenary A := by
+  have hc (S : Type u) [CommRing S] [Nontrivial S] [_root_.Algebra A S] : CharP S p :=
+    charP_of_algebra (p := p) (A := A) S
+  let h : PrimeSpectrum A → ℕ∞ := fun P => pDegree P.asIdeal.ResidueField p
+  have hh : ∀ P Q : PrimeSpectrum A, P ⋖ Q → h P = h Q + 1 := fun _ _ hPQ =>
+    pDegree_residueField_eq_add_one_of_covBy hA hPQ
+  have hfin : ∀ P : PrimeSpectrum A, h P ≠ ⊤ := by
+    intro P
+    have : CharP (Localization.AtPrime P.asIdeal) p := hc _
+    have : CharP P.asIdeal.ResidueField p := hc _
+    have hP := (hA.localization P.asIdeal.primeCompl (Localization.AtPrime P.asIdeal)).of_surjective
+      (residue (Localization.AtPrime P.asIdeal)) residue_surjective
+    exact (pDegree_lt_top_iff.2 ((isFFiniteField_iff_isFFinite _ p).2 hP)).ne
+  intro s t hs ht hh' hl
+  have e1 := LTSeries.head_eq_last_add_of_covBy h hh s hs
+  have e2 := LTSeries.head_eq_last_add_of_covBy h hh t ht
+  rw [hh', hl, e2] at e1
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp (hfin t.last)
+  rw [← hn] at e1
+  have e3 : n + t.length = n + s.length := by exact_mod_cast e1
+  omega
 
 end Singularity.Algebra
