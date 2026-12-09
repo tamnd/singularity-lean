@@ -2,16 +2,16 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.ToricCohenMacaulay
 import Singularity.Control.Lifting
 import Singularity.Control.ToricMonoidNormal
-import Singularity.Scheme.LogRegularNormal
 
 /-!
 # Proposition 9.1.2(b): log regular local rings are normal and Cohen-Macaulay
 
 This file states Proposition 9.1.2(b) of Volume 10 of the handbook (node SG0V100902) as one result: a log regular local ring is a normal domain and Cohen-Macaulay. The book states it for the local rings of a scheme `W` of finite type over an F-finite field `k`, so these rings have characteristic `p`.
 
-The domain and normality parts are proved in characteristic `p`: `LogChart.isDomain` (`Singularity/Control/LogCompletionFlat.lean`) and `LogChart.isIntegrallyClosed` (`Singularity/Control/ToricMonoidNormal.lean`). The Cohen-Macaulay part is Kato's theorem [Kat94, Theorem 4.1], through Hochster's theorem that normal monoid algebras are Cohen-Macaulay. It stays the cited input `KatoLogRegularNormal` (Theorem 6.3.5(1), item A.3.1(a) of Appendix A), which is a hypothesis here, and only its Cohen-Macaulay part is used.
+All three parts are proved in characteristic `p`, with no cited input: `LogChart.isDomain` (`Singularity/Control/LogCompletionFlat.lean`), `LogChart.isIntegrallyClosed` (`Singularity/Control/ToricMonoidNormal.lean`), and the Cohen-Macaulay part. The Cohen-Macaulay part is Kato's theorem [Kat94, Theorem 4.1] in characteristic `p`: the completion of `R` is flat over the localized monoid algebra `K[Q ⊕ ℕ^d]` with the same maximal ideal (`LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed`), and that algebra is Cohen-Macaulay by Hochster's theorem (`LogChart.isCohenMacaulayLocalRing_localization_degIdeal`). Kato's theorem in general, including mixed characteristic, stays the cited input `KatoLogRegularNormal` (Theorem 6.3.5(1), item A.3.1(a) of Appendix A).
 
 ## Main results
 
@@ -25,17 +25,18 @@ universe u
 
 namespace Singularity
 
-/-- **Proposition 9.1.2(b)** of Volume 10 of the handbook (Kato [Kat94, Theorem 4.1]). A Noetherian local ring `R` of characteristic `p` that is log regular for an ideal `P` is a normal domain and Cohen-Macaulay. The domain and normality parts are proved (`LogChart.isDomain`, `LogChart.isIntegrallyClosed`). The Cohen-Macaulay part is taken from the cited input `KatoLogRegularNormal`, the hypothesis `hK`. -/
-theorem IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay (hK : KatoLogRegularNormal.{u})
-    (p : ℕ) [Fact p.Prime] {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+/-- **Proposition 9.1.2(b)** of Volume 10 of the handbook (Kato [Kat94, Theorem 4.1]). A Noetherian local ring `R` of characteristic `p` that is log regular for an ideal `P` is a normal domain and Cohen-Macaulay. The domain and normality parts are `LogChart.isDomain` and `LogChart.isIntegrallyClosed`. The Cohen-Macaulay part comes from the flat map from the localized monoid algebra to the completion of `R` and Hochster's theorem for that algebra (`LogChart.isCohenMacaulayLocalRing_localization_degIdeal`). -/
+theorem IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay (p : ℕ) [Fact p.Prime] {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [CharP R p] {P : Ideal R} (h : IsLogRegular R P) :
     IsDomain R ∧ IsIntegrallyClosed R ∧ Algebra.IsCohenMacaulayLocalRing R := by
   obtain ⟨C⟩ := h
-  exact ⟨C.isDomain p, C.isIntegrallyClosed p, (hK R P ⟨C⟩).2.2⟩
+  exact ⟨C.isDomain p, C.isIntegrallyClosed p,
+    (C.flat_monoMap_and_isDomain_and_isIntegrallyClosed p).2.2.2 fun _ _ _ deg hdeg _ =>
+      C.isCohenMacaulayLocalRing_localization_degIdeal p deg hdeg⟩
 
-/-- **Proposition 9.1.2(b)** of Volume 10 of the handbook at the points of a scheme. Let `W` be a scheme locally of finite type over a field `k` of characteristic `p` and `π` an ideal sheaf on `W`. If the local ring of `W` at `x` is log regular for `π`, it is a normal domain and Cohen-Macaulay. The Cohen-Macaulay part is taken from the cited input `KatoLogRegularNormal`, the hypothesis `hK`. -/
+/-- **Proposition 9.1.2(b)** of Volume 10 of the handbook at the points of a scheme. Let `W` be a scheme locally of finite type over a field `k` of characteristic `p` and `π` an ideal sheaf on `W`. If the local ring of `W` at `x` is log regular for `π`, it is a normal domain and Cohen-Macaulay. -/
 theorem isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt
-    (hK : KatoLogRegularNormal.{u}) {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
+    {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
     {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] {π : W.IdealSheafData}
     {x : W} (hx : IsLogRegularAt π x) :
     IsDomain (W.presheaf.stalk x) ∧ IsIntegrallyClosed (W.presheaf.stalk x) ∧
@@ -43,6 +44,6 @@ theorem isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
   have : CharP (W.presheaf.stalk x) p :=
     (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
-  exact IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay hK p hx
+  exact IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay p hx
 
 end Singularity
