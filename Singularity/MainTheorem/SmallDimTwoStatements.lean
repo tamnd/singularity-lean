@@ -26,6 +26,7 @@ The last sentence of Theorem 14.4.1 passes from `LM_m(Ω)` for `1 ≤ m ≤ n` t
 * `exists_hasLM_of_lmInDim`: the last sentence of Theorem 14.4.1, LM for function fields outside `Ω` through an isometric embedding.
 * `exists_hasLM_of_trdeg_le_one`: Corollary 14.4.3 for fields outside `Ω`, of transcendence degree at most one.
 * `lm_and_exists_hasLM_of_oneVariable_terminal`: Corollary 14.4.2 with both conclusions, `LM_m(Ω)` for `1 ≤ m ≤ n` and LM for function fields outside `Ω` of transcendence degree at most `n`, through an isometric embedding.
+* `lm_and_exists_hasLM_of_statements`, `exists_hasLM_of_statements`: Corollary 17.4.2 with both conclusions, `LM_m(Ω)` for `1 ≤ m ≤ n` and LM for function fields outside `Ω` of transcendence degree at most `n` through an isometric embedding, and the second conclusion over `k` from the cited inputs `MonomializationInputs`.
 * `lmInDim_le_two`: `LM_1(Ω)` and `LM_2(Ω)` together.
 * `hasLMAtAllEmbeddings_of_trdeg_le_two`: Proposition 20.4.5 for `n = 2` with no open hypothesis, from `LM_1(Ω)` and `LM_2(Ω)`.
 * `exists_hasLM_of_trdeg_le_two`: Step 9 of Proposition 22.3.4, LM for function fields of transcendence degree at most two outside `Ω`, through an isometric embedding (Proposition 13.1.10(b)).
@@ -131,6 +132,35 @@ theorem lm_and_exists_hasLM_of_oneVariable_terminal [IsAlgClosed (HahnSeries ℝ
             Charts.HasLM σ.fieldRange := by
   have hLM := lm_of_oneVariable_terminal hS hOV hT
   exact ⟨hLM, fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
+
+/-- **Corollary 17.4.2** with both conclusions. Let `k` be perfect of characteristic exponent `p ≥ 2` and `κ` algebraically closed, and assume Theorem 13.4.3 (the named input `h1343`) and Proposition 14.1.1(b) (the named input `hE`). If Statements O and X hold in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n` holds, then `LM_m(Ω)` holds for `1 ≤ m ≤ n` (`lm_of_statements`), and every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω` whose image has LM (Proposition 13.1.10(b), `exists_hasLM_of_lmInDim`). -/
+theorem lm_and_exists_hasLM_of_statements [IsAlgClosed κ] {p n : ℕ} [ExpChar k p] (hp : 2 ≤ p)
+    (hE : HasIsometricEmbeddings k κ) (h1343 : GeneralizedStability k κ)
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementOIn k κ p d ∧ StatementXIn k κ p d)
+    (hT : StatementTIn k κ n) :
+    (∀ m, 1 ≤ m → m ≤ n → LMInDim k κ m) ∧
+      ∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K →
+        Algebra.trdeg k K ≤ n → ∀ v : Valuation K ℝ≥0,
+          (∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) →
+          ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧
+            Charts.HasLM σ.fieldRange := by
+  have hLM := lm_of_statements hp h1343 hOX hT
+  exact ⟨hLM, fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
+
+variable (k) in
+/-- **Corollary 17.4.2 over `k`**, the second conclusion with only cited inputs. Let `k` be perfect of characteristic `p > 0`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1`, Statement `T_n` and the cited inputs `MonomializationInputs` (Theorem 13.4.3, Kaplansky uniqueness and the Krull bound). Then there is a field `κ ⊇ k` such that every field `K` finitely generated over `k` with `trdeg_k K ≤ n` and a real absolute value `v` trivial on `k` has LM, read through an isometric `k`-embedding into `Ω = κ((t^ℝ))` whose image has LM (Proposition 13.1.10(b)). The field `κ` and `LM_m(Ω)` for `1 ≤ m ≤ n` come from `exists_lmInDim_of_perfect`. -/
+theorem exists_hasLM_of_statements {p n : ℕ} [Fact p.Prime] [CharP k p]
+    (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
+    (hT : StatementT k n) (h : MonomializationInputs p n k) :
+    ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ),
+      ∀ (K : Type u) [Field K] [Algebra k K], IsFunctionField k K →
+        Algebra.trdeg k K ≤ n → ∀ v : Valuation K ℝ≥0,
+          (∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) →
+          ∃ σ : K →ₐ[k] HahnSeries ℝ κ, (∀ a, Charts.absVal (σ a) = v a) ∧
+            Charts.HasLM σ.fieldRange := by
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+  exact ⟨κ, inferInstance, inferInstance,
+    fun K _ _ hK hn v hv => exists_hasLM_of_lmInDim hE hLM hK hn v hv⟩
 
 /-- `LM_1(Ω)` and `LM_2(Ω)` over a perfect field, from Corollary 14.4.3 (`lmInDim_one`) and Proposition 22.3.4 (`lmInDim_two`). -/
 theorem lmInDim_le_two [IsAlgClosed (HahnSeries ℝ κ)] (hL : LipmanSurfaceResolution.{u})
