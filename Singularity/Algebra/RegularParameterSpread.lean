@@ -149,7 +149,7 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
     have h2 : s.card - S.card = s.card - (S.card + 1) := by exact_mod_cast h1
     omega
   -- regularity of `A_q / (S)` spreads
-  have hreg : ∀ S ∈ t.powerset, ∃ g ∉ p, ∀ q : Ideal A, q.IsPrime → g ∉ q →
+  have hreg : ∀ S ∈ t.powerset, ∃ g ∉ p, ∀ q : Ideal A, q.IsPrime → g ∉ q → ∀ [q.IsPrime],
       (span (S : Set A) ≤ q → IsRegularLocalRing (Localization.AtPrime q ⧸
         (span (S : Set A)).map (algebraMap A (Localization.AtPrime q)))) := by
     intro S hS
@@ -157,14 +157,15 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
     have hSp : span (S : Set A) ≤ p := span_le.mpr fun a ha => htp a (hS ha)
     have hP := isPrime_map_quotient (span (S : Set A)) p hSp
     have hmem : (⟨p.map (Ideal.Quotient.mk (span (S : Set A))), hP⟩ :
-        PrimeSpectrum (A ⧸ span (S : Set A))) ∈ regularLocus (A ⧸ span (S : Set A)) :=
-      IsRegularLocalRing.of_ringEquiv
-        (localizationQuotientEquiv (span (S : Set A)) p hSp).symm (h := (hquot S hS).1)
+        PrimeSpectrum (A ⧸ span (S : Set A))) ∈ regularLocus (A ⧸ span (S : Set A)) := by
+      have := (hquot S hS).1
+      exact IsRegularLocalRing.of_ringEquiv
+        (localizationQuotientEquiv (span (S : Set A)) p hSp).symm
     obtain ⟨_, ⟨g, rfl⟩, hgP, hgU⟩ :=
       PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hmem (hopen S hS)
     obtain ⟨g, rfl⟩ := Ideal.Quotient.mk_surjective g
     refine ⟨g, fun hg => (PrimeSpectrum.mem_basicOpen _ _).mp hgP
-      ((Ideal.mem_quotient_iff_mem hSp).mpr hg), fun q hq hgq hSq => ?_⟩
+      ((Ideal.mem_quotient_iff_mem hSp).mpr hg), fun q _ hgq _ hSq => ?_⟩
     have hQ := isPrime_map_quotient (span (S : Set A)) q hSq
     have hQU : (⟨q.map (Ideal.Quotient.mk (span (S : Set A))), hQ⟩ :
         PrimeSpectrum (A ⧸ span (S : Set A))) ∈ regularLocus (A ⧸ span (S : Set A)) :=
@@ -174,7 +175,7 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
         (q.map (Ideal.Quotient.mk (span (S : Set A))))) := hQU
     exact IsRegularLocalRing.of_ringEquiv (localizationQuotientEquiv (span (S : Set A)) q hSq)
   -- the members of `t \ S` stay nonzerodivisors modulo `S`
-  have hnzd : ∀ x ∈ t.powerset ×ˢ t, ∃ g ∉ p, ∀ q : Ideal A, q.IsPrime → g ∉ q →
+  have hnzd : ∀ x ∈ t.powerset ×ˢ t, ∃ g ∉ p, ∀ q : Ideal A, q.IsPrime → g ∉ q → ∀ [q.IsPrime],
       (x.2 ∉ x.1 → Ideal.Quotient.mk ((span (x.1 : Set A)).map (algebraMap A
           (Localization.AtPrime q))) (algebraMap A (Localization.AtPrime q) x.2) ∈
         nonZeroDivisors (Localization.AtPrime q ⧸
@@ -184,7 +185,7 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
     rw [Finset.mem_powerset] at hS
     by_cases haS : a ∈ S
     · exact ⟨1, fun h1 => (Ideal.IsPrime.ne_top ‹_›) ((Ideal.eq_top_iff_one p).mpr h1),
-        fun _ _ _ h' => absurd haS h'⟩
+        fun _ _ _ _ h' => absurd haS h'⟩
     have : IsDomain (Localization.AtPrime p ⧸ (span (S : Set A)).map φ) :=
       have := (hquot S hS).1
       isDomain_of_isRegularLocalRing _
@@ -197,7 +198,7 @@ theorem exists_notMem_forall_isRegularSystemOfParameters [IsNoetherianRing A] (p
           rw [← map_mul, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
           exact Ideal.mem_map_of_mem _ hya
         exact Ideal.Quotient.eq_zero_iff_mem.mp ((mul_eq_zero.mp h1).resolve_right hx0)
-    exact ⟨g, hg, fun q _ hgq' _ => hgq q hgq'⟩
+    exact ⟨g, hg, fun q _ hgq' _ _ => hgq q hgq'⟩
   obtain ⟨f₁, hf₁, hf₁q⟩ := exists_notMem_forall_mem_finset p _ _ hreg
   obtain ⟨f₂, hf₂, hf₂q⟩ := exists_notMem_forall_mem_finset p _ _ hnzd
   refine ⟨f₁ * f₂, fun hm => (Ideal.IsPrime.mem_or_mem ‹_› hm).elim hf₁ hf₂,
