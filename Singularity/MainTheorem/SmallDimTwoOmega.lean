@@ -13,7 +13,7 @@ import Singularity.Monomialization.Thick.Discrete
 /-!
 # Local monomialization in transcendence degree two
 
-Proposition 22.3.4 of Volume 10 of the handbook, `LM_2(Ω)`: over a perfect field `k`, every function field `L` in `Ω = κ((t^ℝ))` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`), and Theorem 13.4.5 for the fields of corank zero (`lm_of_corank_eq_zero`), which uses Theorem 13.3.7 (`henselizationInvariance`) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (`mem_henselizationIn_gaussTower`).
+Proposition 22.3.4 of Volume 10 of the handbook, `LM_2(Ω)`: over a perfect field `k`, every function field `L` in `Ω = κ((t^ℝ))` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`embeddedResolutionOfCurves`), and Theorem 13.4.5 for the fields of corank zero (`lm_of_corank_eq_zero`), which uses Theorem 13.3.7 (`henselizationInvariance`) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (`mem_henselizationIn_gaussTower`).
 
 ## Main definitions
 
@@ -320,9 +320,9 @@ theorem isMonomialChart_twoChart [PerfectField k] (htr : Algebra.trdeg k L = (2 
 
 end TwoChart
 
-/-- **Proposition 22.3.4, `LM_2(Ω)`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), which uses Theorem 13.3.7 (`henselizationInvariance`) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (`mem_henselizationIn_gaussTower`). -/
+/-- **Proposition 22.3.4, `LM_2(Ω)`.** Over a perfect field `k`, every function field in `Ω` of transcendence degree two over `k` has local monomialization. The proof uses resolution of surfaces [Lip78] (`LipmanSurfaceResolution`), embedded resolution of curves [CJS20, Theorem 0.3] (`embeddedResolutionOfCurves`) and Theorem 13.4.5 (`lm_of_corank_eq_zero`), which uses Theorem 13.3.7 (`henselizationInvariance`) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (`mem_henselizationIn_gaussTower`). -/
 theorem lmInDim_two [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
-    (hL : LipmanSurfaceResolution.{u}) (hC : EmbeddedResolutionOfCurves.{u}) :
+    (hL : LipmanSurfaceResolution.{u}) :
     LMInDim k κ 2 := by
   intro L hLff htr
   by_cases hc : corank L = 0
@@ -370,7 +370,7 @@ theorem lmInDim_two [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
   classical
   -- Steps 3 to 6.
   obtain ⟨B, _, hBV, hA₀B, hB, s, z, hz, hs, hzs, hΨB, hden⟩ :=
-    exists_unitsMulZPowers_of_isRegularScheme hC htr' hV hpow hA₀ hA₀V hreg (Ψ.subtype (· ∈ L))
+    exists_unitsMulZPowers_of_isRegularScheme htr' hV hpow hA₀ hA₀V hreg (Ψ.subtype (· ∈ L))
       fun ψ hψ h0 => (hΨ ψ (Finset.mem_subtype.1 hψ)).2 (by simp [h0])
   -- The local ring `R` at the center has dimension two, so `s = {z, y}`.
   have : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hB.1

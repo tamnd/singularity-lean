@@ -49,8 +49,8 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `IsBlowupSequence.exists_affineOpen_dvdPow`: along blowups of closed points, the sections near the center of `V` have denominators that divide powers of a given element, Step 4 of the proof of Proposition 22.3.4.
 * `localUniformization_of_statements`: Corollary 22.2.5, local uniformization for valuations of any rank.
 * `statementM_one_and_statementF_one`: Proposition 22.3.1, Statements `M_1(k)` and `F_1(k)` for every field `k`.
-* `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorems [Lip78] and [CJS20, Theorem 0.3].
-* `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the book's form with `rr(V)` parameters, for every field `k`, from the same cited theorems.
+* `rankOneMonomializationOver_two`: Proposition 22.3.2 in the weak form, Statement `M_2(k)` for every field `k`, from the cited theorem [Lip78] and [CJS20, Theorem 0.3], which is proved (`embeddedResolutionOfCurves`).
+* `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the book's form with `rr(V)` parameters, for every field `k`, from the same theorems.
 * `exists_isRegularScheme_affineModel`, `exists_unitsMulZPowers_of_isRegularScheme`: Steps 2 to 6 of the proof of Proposition 22.3.4, a regular affine model in `V` and a model over it whose local ring at the center has a parameter `z` making a finite set units times powers of `z`, with denominators of the same form.
 * `lmInDim_two`: Proposition 22.3.4, `LM_2(Ω)` over perfect fields, from [Lip78], [CJS20, Theorem 0.3] and Theorem 13.4.5, given Theorem 13.4.3.
 * `Monomialization.exists_monomial_of_resolves`: Steps 2 and 3 of the proof of Proposition 17.2.13, a regular local ring at the centre of a valuation of any rank on an affine model, with a regular system of parameters making a finite set units times Laurent monomials.

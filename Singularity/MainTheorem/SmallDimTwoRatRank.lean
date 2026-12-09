@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.MonomialChart
 import Singularity.MainTheorem.SmallDimTwo
+import Singularity.Surface.Embedded.Resolution
 import Singularity.Valuation.Abhyankar.Basic
 
 /-!
@@ -409,23 +410,23 @@ theorem RankOneMonomializationOver.ratRank {n : ℕ} (h : RankOneMonomialization
       exact ⟨B, _, hAB, hB, hBV, hR, hreg, {z₁, z₂}, {z₁, z₂}, hs, subset_rfl,
         by rw [h2, hr, Nat.cast_ofNat], hψ⟩
 
-/-- **Proposition 22.3.2 of Volume 10.** Statement `M_2(k)` in the form of the book, with monomials in `rr(V)` members of a regular system of parameters, from the resolution of excellent surfaces [Lip78] (`LipmanSurfaceResolution`) and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`).
+/-- **Proposition 22.3.2 of Volume 10.** Statement `M_2(k)` in the form of the book, with monomials in `rr(V)` members of a regular system of parameters, from the resolution of excellent surfaces [Lip78] (`LipmanSurfaceResolution`) and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3], which is proved (`embeddedResolutionOfCurves`).
 
 Steps 1 to 3 give the weak form (`rankOneMonomializationOver_two`), and Steps 4 to 6 the form of the book (`RankOneMonomializationOver.ratRank`). The book assumes that `k` is F-finite of characteristic `p > 0`; the proof uses neither assumption, so `k` is any field. -/
 theorem rankOneMonomializationRatRankOver_two (hL : LipmanSurfaceResolution.{u})
-    (hC : EmbeddedResolutionOfCurves.{u}) (k : Type u) [Field k] :
+    (k : Type u) [Field k] :
     RankOneMonomializationRatRankOver k 2 :=
-  (rankOneMonomializationOver_two hL hC k).ratRank le_rfl
+  (rankOneMonomializationOver_two hL embeddedResolutionOfCurves k).ratRank le_rfl
 
 /-- **Proposition 22.3.1 of Volume 10, the form of the book.** Statement `M_1(k)` with monomials in `rr(V)` members of a regular system of parameters, for every field `k`. -/
 theorem rankOneMonomializationRatRankOver_one (k : Type u) [Field k] :
     RankOneMonomializationRatRankOver k 1 :=
   (rankOneMonomializationOver_one k).ratRank (by norm_num)
 
-/-- Question 25.2.4 for `n ≤ 2`, from Propositions 22.3.1 and 22.3.2: Statement `M_n(k)` in the form of the book holds over every field when `n ≤ 2`, so in particular over the F-finite fields of the question. The book asks Question 25.2.4 only for `n ≥ 3`. The inputs are the cited theorems [Lip78] (`LipmanSurfaceResolution`) and [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`). -/
+/-- Question 25.2.4 for `n ≤ 2`, from Propositions 22.3.1 and 22.3.2: Statement `M_n(k)` in the form of the book holds over every field when `n ≤ 2`, so in particular over the F-finite fields of the question. The book asks Question 25.2.4 only for `n ≥ 3`. The input is the cited theorem [Lip78] (`LipmanSurfaceResolution`); [CJS20, Theorem 0.3] is proved (`embeddedResolutionOfCurves`). -/
 theorem questionMonomializationFFinite_of_le_two (hL : LipmanSurfaceResolution.{u})
-    (hC : EmbeddedResolutionOfCurves.{u}) (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : n ≤ 2) :
+    (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : n ≤ 2) :
     QuestionMonomializationFFinite.{u} p n :=
-  fun k _ _ _ _ => (rankOneMonomializationRatRankOver_two hL hC k).mono hn
+  fun k _ _ _ _ => (rankOneMonomializationRatRankOver_two hL k).mono hn
 
 end Singularity

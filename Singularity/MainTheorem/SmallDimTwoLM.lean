@@ -18,7 +18,7 @@ This file proves Steps 3 to 6 and the bookkeeping of Step 8 of the proof of Prop
 
 ## The proof
 
-Choose `t ∈ A₀` with `0 < v(t) < 1` and let `h = t g`, where `g` is a common multiple of the numerators and denominators of `Ψ`. Embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`) gives a composite `X_N ⟶ Spec A₀` of blowups of closed points with `X_N` regular, on which the preimage of `V(h)` is an snc divisor (Step 3). Let `P_N` be the center of `V` on `X_N`. Step 4 (`IsBlowupSequence.exists_affineOpen_dvdPow`) gives an affine open set `Spec B ∋ P_N`, whose elements have denominators in `A₀` that divide powers of `h` in the local ring `R = 𝒪_{X_N, P_N}` of `B` at the center (`exists_stalk_equiv_centerLocalRing`). At `P_N` the snc divisor is the product of a subset `t'` of a regular system of parameters, and the divisors of powers of `h` in `R` are units times monomials in `t'` (Step 5). The set `t'` is not empty, since `v(h) < 1`. If it has one member `z`, the conclusion holds for `B`. If it has two, `z₁` and `z₂`, they form a regular system of parameters, `v(z₁)` and `v(z₂)` are multiplicatively dependent since `rr(V) = 1`, and the Euclidean algorithm `exists_monomial_of_valuation_pow_eq` gives the conclusion (Step 6).
+Choose `t ∈ A₀` with `0 < v(t) < 1` and let `h = t g`, where `g` is a common multiple of the numerators and denominators of `Ψ`. Embedded resolution of curves [CJS20, Theorem 0.3] (`embeddedResolutionOfCurves`) gives a composite `X_N ⟶ Spec A₀` of blowups of closed points with `X_N` regular, on which the preimage of `V(h)` is an snc divisor (Step 3). Let `P_N` be the center of `V` on `X_N`. Step 4 (`IsBlowupSequence.exists_affineOpen_dvdPow`) gives an affine open set `Spec B ∋ P_N`, whose elements have denominators in `A₀` that divide powers of `h` in the local ring `R = 𝒪_{X_N, P_N}` of `B` at the center (`exists_stalk_equiv_centerLocalRing`). At `P_N` the snc divisor is the product of a subset `t'` of a regular system of parameters, and the divisors of powers of `h` in `R` are units times monomials in `t'` (Step 5). The set `t'` is not empty, since `v(h) < 1`. If it has one member `z`, the conclusion holds for `B`. If it has two, `z₁` and `z₂`, they form a regular system of parameters, `v(z₁)` and `v(z₂)` are multiplicatively dependent since `rr(V) = 1`, and the Euclidean algorithm `exists_monomial_of_valuation_pow_eq` gives the conclusion (Step 6).
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -85,8 +85,7 @@ theorem exists_isRegularScheme_affineModel (hL : LipmanSurfaceResolution.{u})
   exact IsRegularLocalRing.of_ringEquiv (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv
 
 /-- **Steps 3 to 6 of the proof of Proposition 22.3.4**, with the bookkeeping of Step 8. Let `trdeg_k K = 2`, let `V ≠ K` be a valuation ring of `K` of rational rank one, in the form that any two values in `(0, 1)` have a common power (`exists_pow_eq_pow_of_rank_le_one`), let `A₀ ⊆ V` be an affine model with `Spec A₀` regular, and let `Ψ ⊆ Kˣ` be finite. Then there are an affine model `B ⊇ A₀` in `V` and a member `z` of a regular system of parameters of the local ring `R` of `B` at the center of `V` such that each `ψ ∈ Ψ` is a unit of `R` times an integer power of `z`, and each element of `B` has a denominator in `A₀` of the same form. The proof uses embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`). -/
-theorem exists_unitsMulZPowers_of_isRegularScheme (hC : EmbeddedResolutionOfCurves.{u})
-    (htr : Algebra.trdeg k K = 2) (hV : V ≠ ⊤)
+theorem exists_unitsMulZPowers_of_isRegularScheme (htr : Algebra.trdeg k K = 2) (hV : V ≠ ⊤)
     (hpow : ∀ x y : K, V.valuation x ≠ 0 → V.valuation x < 1 → V.valuation y ≠ 0 →
       V.valuation y < 1 → ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ V.valuation x ^ b = V.valuation y ^ a)
     {A₀ : Subalgebra k K}
@@ -132,7 +131,8 @@ theorem exists_unitsMulZPowers_of_isRegularScheme (hC : EmbeddedResolutionOfCurv
     exact hxD hx
   -- Embedded resolution: blowups `π : X_N ⟶ X₀` of closed points, with `X_N` regular and the
   -- preimage of `V(h)` an snc divisor.
-  obtain ⟨X, π, _, _, hπ, hregX, _, ⟨U₀, hU₀, _, hd₀⟩, hsnc⟩ := hC k _ f hreg hX _ hD
+  obtain ⟨X, π, _, _, hπ, hregX, _, ⟨U₀, hU₀, _, hd₀⟩, hsnc⟩ :=
+    embeddedResolutionOfCurves k _ f hreg hX _ hD
   have : IsIntegral X := isIntegral_of_isIso_over π U₀ hU₀ hd₀ hregX
   obtain ⟨l, hl⟩ := exists_valuationSubring_lift_spec π hU₀ V hA₀V'
   -- Step 4: an affine open set `U ∋ P_N` whose sections have denominators in `A₀` that divide
