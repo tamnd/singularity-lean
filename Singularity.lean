@@ -616,6 +616,7 @@ import Singularity.Valuation.ArtinSchreierDistance
 import Singularity.Valuation.PrimeToPLattice
 import Singularity.Alteration.Basic
 import Singularity.Alteration.Statement
+import Singularity.Alteration.Degree
 import Singularity.Alteration.Trace
 import Singularity.Alteration.GaloisDegree
 import Singularity.Alteration.TraceSplitting

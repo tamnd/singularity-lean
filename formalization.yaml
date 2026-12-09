@@ -12145,6 +12145,30 @@ status:
       kind: theorem
       status: proved
       note: Resolution in dimension n implies regular alterations in dimension n.
+    - name: Singularity.IsAlteration.apply_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 24.5.1 of the handbook (map node SG0000004W): an alteration of integral schemes maps the generic point to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsAlteration.functionFieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 24.5.1 of the handbook (map node SG0000004W): the map K(X) to K(X1) of function fields of an alteration X1 to X, the map of stalks at the generic point of X1.'
+    - name: Singularity.IsAlteration.degree
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 24.5.1 of the handbook (map node SG0000004W): the degree [K(X1) : K(X)] of an alteration, as Module.finrank along IsAlteration.functionFieldMap.'
+    - name: Singularity.exists_regular_alteration_coprime
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.5.3 (Theorem 1.5.6) of the handbook (map node SG0000001M): the theorem of Gabber [ILO14]. An integral variety over a field of characteristic p has, for each prime l different from p, an alteration with regular source and degree prime to l. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.exists_regular_p_alteration
+      kind: statement
+      status: known
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.5.4 (Theorem 1.5.7) of the handbook (map node SG0000001N): the theorem of Temkin [Tem17]. An integral variety over a perfect field of characteristic p > 0 has an alteration with regular source whose degree is a power of p. This is a definition of a proposition. The package does not prove it.'
+    - name: Singularity.regularAlterationInDim_of_exists_regular_alteration_coprime
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.5.3 of the handbook (map node SG0000001M): the theorem of Gabber implies RegularAlterationInDim p n for each p and n, with l = 2 or l = 3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.valuationSubring_pow_mem_iff
       kind: theorem
       status: proved
