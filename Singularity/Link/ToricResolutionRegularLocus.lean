@@ -23,6 +23,7 @@ Let `Σ` be a fan and `k` a field. Theorem 24.3.1 of Volume 10 of the handbook g
 * `Singularity.Fan.exists_isRegular_of_mem_regularLocus`: the covering half of Proposition 6.4.4(6).
 * `Singularity.Fan.regularLocus_eq_iSup`: `X_Σ^reg` is the union of the charts of the regular cones.
 * `Singularity.Fan.regularLocusOpens`: `X_Σ^reg` as an open set of `X_Σ`.
+* `Singularity.Fan.isIso_morphismRestrict_regularLocus`: Corollary 6.5.4(3), first claim: if every regular cone of `Σ` is a cone of `Σ'`, the toric morphism `f : X_{Σ'} → X_Σ` is an isomorphism over `X_Σ^reg`.
 * `Singularity.toric_resolution_isIso_regularLocus`: Theorem 24.3.1, the isomorphism over the regular locus.
 -/
 
@@ -100,6 +101,15 @@ theorem coe_regularLocusOpens (F : Fan r) :
     (regularLocusOpens k F : Set (F.toricVariety k)) = regularLocus (F.toricVariety k) :=
   rfl
 
+/-- **Corollary 6.5.4(3)** of Volume 10, first claim: `f` is an isomorphism over the regular locus `X^reg`. Let `Σ'` be a fan whose cones lie in cones of `Σ`, such that every regular cone of `Σ` is a cone of `Σ'`, as for every fan of a sequence of star subdivisions in Theorem 6.5.3(3). Then the toric morphism `f : X_{Σ'} → X = X_Σ` is an isomorphism over `X^reg`: it is one over the chart of every regular cone of `Σ` (`Singularity.Fan.isIso_morphismRestrict_regular`), and these charts cover `X^reg` (Proposition 6.4.4(6), `Singularity.Fan.exists_isRegular_of_mem_regularLocus`). -/
+theorem isIso_morphismRestrict_regularLocus {F F' : Fan r}
+    (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ)
+    (hreg : ∀ σ ∈ F.cones, Toric.IsRegular σ → σ ∈ F'.cones) :
+    IsIso (subdivisionMorphism k h ∣_ regularLocusOpens k F) :=
+  Scheme.isIso_morphismRestrict_of_le _
+    (fun x hx => (F.mem_regularCharts_iff k x).2 (F.exists_isRegular_of_mem_regularLocus k x hx))
+    (isIso_morphismRestrict_regular k h hreg)
+
 end Fan
 
 open Toric
@@ -116,7 +126,6 @@ theorem toric_resolution_isIso_regularLocus (F : Fan r) :
       IsIso (Fan.subdivisionMorphism k h ∣_ Fan.regularLocusOpens k F) := by
   obtain ⟨F', hreg, hsub, hproj, hkeep, hX⟩ := toric_resolution_regular F k
   exact ⟨F', hsub.1, hreg, hsub, hproj, hkeep, hX,
-    Fan.isIso_morphismRestrict_regularLocus k hsub.1 hkeep rfl
-      (F.exists_isRegular_of_mem_regularLocus k)⟩
+    Fan.isIso_morphismRestrict_regularLocus k hsub.1 hkeep⟩
 
 end Singularity

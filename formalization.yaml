@@ -80123,3 +80123,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613): the toric morphism of a subdivision is an isomorphism over the torus.'
+    - name: Singularity.Fan.isIso_morphismRestrict_regularLocus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(3) (node SG0V100613), first claim: if every regular cone of Sigma is a cone of Sigma'', as for every fan of a star sequence, the toric morphism from X_Sigma'' to X_Sigma is an isomorphism over the regular locus of X_Sigma. It uses Proposition 6.4.4(6), that the charts of the regular cones cover the regular locus.'
+    - name: Singularity.Fan.exists_fans_of_isStarSequence
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.3(3) (node SG0V100612), used in Corollary 6.5.4(3) (node SG0V100613): the fans of a star sequence of a fan, with the properties of the sequence used in Corollary 6.5.4(3).'
+    - name: Singularity.Fan.starSequence_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(3) (node SG0V100613), for every star sequence as in Theorem 6.5.3(3): the last fan subdivides Sigma, is projective over it and keeps every regular cone, and the toric morphism is an isomorphism over the regular locus. Assuming Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), it is the blowup of X_Sigma along an ideal sheaf whose support misses the regular locus.'
