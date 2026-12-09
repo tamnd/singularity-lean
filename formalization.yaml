@@ -68917,6 +68917,138 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 8: |zeta - Z_0| = |x| |f| when |x| < 1, |x tau| < 1 and |f| < 1.'
+    - name: Singularity.Monomialization.artinSchreierExpo
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: the exponents q_n = -1/p^(n+1) of the series tau.'
+    - name: Singularity.Monomialization.artinSchreierExpo_strictMono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: the exponents q_n increase strictly.'
+    - name: Singularity.Monomialization.mul_artinSchreierExpo_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: p q_0 = -1.'
+    - name: Singularity.Monomialization.mul_artinSchreierExpo_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: p q_(n+1) = q_n.'
+    - name: Singularity.Monomialization.artinSchreierRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: the series tau = sum over n of x^(-1/p^n), for x = t.'
+    - name: Singularity.Monomialization.partialSum_pow_artinSchreierExpo
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: the partial sums c_N of tau have c_(N+1)^p = x^(-1) + c_N.'
+    - name: Singularity.Monomialization.neg_of_mem_support_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: the exponents of tau are negative.'
+    - name: Singularity.Monomialization.neg_of_mem_support_pow_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: the exponents of tau^n, n at least 1, are negative.'
+    - name: Singularity.Monomialization.pow_sub_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: tau^p - tau = x^(-1), for x = t.'
+    - name: Singularity.Monomialization.order_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: tau has order -1/p.'
+    - name: Singularity.Monomialization.artinSchreierRoot_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: tau is not zero.'
+    - name: Singularity.Monomialization.mem_ratSeries_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: tau has rational exponents and coefficients in k.'
+    - name: Singularity.Monomialization.one_lt_absVal_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: |tau| > 1.'
+    - name: Singularity.Monomialization.absVal_eq_mul_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: |U| = |x| |tau| for U = x tau + x f with |f| < 1.'
+    - name: Singularity.Monomialization.absVal_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: |U| = |x|^(1 - 1/p).'
+    - name: Singularity.Monomialization.absVal_lt_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: |U| < 1.'
+    - name: Singularity.Monomialization.mem_ratSeries_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: U has rational exponents and coefficients in k.'
+    - name: Singularity.Monomialization.isAlgebraic_artinSchreierRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: tau is algebraic over l = k(x), a zero of Y^p - Y - x^(-1).'
+    - name: Singularity.Monomialization.transcendental_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: U is transcendental over l when f is.'
+    - name: Singularity.Monomialization.ratRank_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: rr(l(U)) = rr(l).'
+    - name: Singularity.Monomialization.residueTrdeg_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: s(l(U)) = s(l).'
+    - name: Singularity.Monomialization.isState_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: (l, U) is a state.'
+    - name: Singularity.Monomialization.absVal_not_mem_valueSet_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: |U| is not in the value set of l.'
+    - name: Singularity.Monomialization.distance_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: the distance of U to l is |U|, attained at c_0 = 0.'
+    - name: Singularity.Monomialization.distance_not_mem_valueSet_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 1: the distance is not in the value set of l.'
+    - name: Singularity.Monomialization.pow_sub_artinSchreierRoot_eq_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: used: tau^p - tau = x^(-1) for x = t.'
+    - name: Singularity.Monomialization.roots_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: the zeros of psi = Y^p - x^(p-1) Y - x^(p-1) are the p distinct elements x(tau + n), n < p.'
+    - name: Singularity.Monomialization.absVal_x_lt_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: |x| < |U|.'
+    - name: Singularity.Monomialization.pot_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 2: all zeros of psi lie in the disc, so pot(l, U, psi) = p.'
+    - name: Singularity.Monomialization.absVal_pow_sub_lt_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: |U^p - x^(p-1)| < |U|^p.'
+    - name: Singularity.Monomialization.isMinimalPowerApproximation_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: (x^(p-1), 1) is a minimal power approximation of U at the distance.'
+    - name: Singularity.Monomialization.isKrasnerPair_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: (x^(p-1), 1) is a Krasner pair, with minimal polynomial Y - x^(p-1).'
+    - name: Singularity.Monomialization.isCaseWOut_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: the Krasner pair is in case W-out, with c_0 = 0.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved
