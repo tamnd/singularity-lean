@@ -2179,6 +2179,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: over an F-finite field k the corank one point of Example 18.3.9 is thick.'
+    - name: Singularity.IsApproximateFlow.leadingIndex_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: the Frobenius twist of an approximate flow with leading index m0 has leading index p m0.'
+    - name: Singularity.IsApproximateFlow.leadingDerivation_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: the Frobenius twist of an approximate flow has the same leading coefficient.'
+    - name: Singularity.IsApproximateFlow.isIterative_frobeniusTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: the Frobenius twist of an iterative flow is iterative, by Lucas'' theorem.'
+    - name: Singularity.IsApproximateFlow.leadingIndex_iterateTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: the e-fold Frobenius twist has leading index p^e m0.'
+    - name: Singularity.CorankOne.leadingIndex_twist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: for the translation of the corank one point the twist has leading index p and leading coefficient d_y.'
+    - name: Singularity.CorankOne.leadingIndex_iterateTwist
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.5.2: twisting the translation of the corank one point e times gives an iterative approximate additive flow with leading index p^e.'
     - name: Singularity.CorankOne.map_mem_of_ratFunc
       kind: theorem
       status: proved
