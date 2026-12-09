@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.66 - 2026-12-09
+
+This release proves Proposition 25.2.5 with no named inputs, which answers the question of Section 25.2 in the negative, and adds Examples 15.3.8, 16.5.4 (in part), 16.6.5 and 18.1.1.
+
+### Added
+- Proposition 25.2.5: for L = F_p(t_1, t_2, ...), K = L((s)) and y = ∑ t_n^(p^n) s^n, every subfield E of K with K/E separable and s, y in E has infinite p-degree, so the separable hull of {s, y} is an own-hull field of infinite p-degree (`InfLaurent.not_isFFiniteField_of_isSeparablyPlaced_hull`, `InfLaurent.isOwnHull_sepHull_hull`, `AllFields/PowerSeriesHull.lean`). `QuestionHullExample` moves from open to refuted (`not_questionHullExample`) (#2270).
+- Example 15.3.8, the state: U = x^(1/p)(1 + f) is transcendental over l = k(x), rr and s do not grow, and (l, U) is a state (`isState_rootExample`, `Monomialization/OneVariable/RootExampleState.lean`) (#2271).
+- Example 16.6.5, the identities of steps 2 to 8 for the dependent defect state (`pow_defectExample`, `barycentre_defectExample`, `adjoinOne_adjoin_defectExample`, `Monomialization/OneVariable/InsideDefect.lean`). The example is not complete in Lean (#2272).
+- Example 16.5.4, in part: the monomial chart, the dominant indices, the residual polynomial 1 - Z with the simple root 1, and pot(l, U, ψ) = p (`residualPoly_rootExample`, `pot_eq_mul_rootMultiplicity_rootExample`, `Monomialization/OneVariable/OutsideRootCount.lean`) (#2273).
+- Example 18.1.1: D^p = 0 for D = d/dx on k(x), the truncated exponential is not multiplicative, and the coefficient D^(p) of t^p agrees with no operator ∑ c_i D^i (`RatFuncTranslation.truncExp_mul_ne`, `RatFuncTranslation.not_forall_sum_iterate_derivY_eq`, `Flows/TruncatedExp.lean`) (#2274).
+
 ## 0.11.65 - 2026-12-09
 
 This release completes Proposition 3.6.4(a) without a hypothesis on the extended valuation, adds Theorems 5.1.5(b) and 5.1.6(b) and part 1 of Proposition 6.4.6, and adds the rank two valuation of k(x, y) for Examples 13.4.7, 13.5.5 and 13.5.6.
