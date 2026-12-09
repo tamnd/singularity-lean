@@ -9844,6 +9844,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(2) (node SG0V100712), proved for X Noetherian: under the identification of the links by restriction, the skeleton of the blowup along a stratum is the skeleton of X.'
+    - name: Singularity.componentsThrough_eq_of_isGenericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the generic point of a component of the boundary lies on no other component.'
+    - name: Singularity.isStratumPoint_of_isGenericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the generic point of a component of the boundary is the generic point of a stratum.'
+    - name: Singularity.IsBlowup.isMonomialAt_comap_of_isGenericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5(3) (node SG0V100712), proved for X Noetherian: on the blowup of an snc pair over a field along a stratum, a point of the link centred at the generic point of the exceptional divisor E, that is the divisorial point w_E, restricts to the monomial point at the stratum with all weights 1 / m_E, where m_E is the sum of the m_D over the components through the stratum.'
+    - name: Singularity.stratumBlowupSubdivides
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, Proposition 7.6.5 (node SG0V100712), in full: the statement Singularity.StratumBlowupSubdivides holds. Parts (1), (2) and (3) are proved for X Noetherian, and X separated of finite type over a field is Noetherian.'
     - name: Singularity.eraseVarsQuotient
       kind: definition
       status: proved
@@ -12990,8 +13006,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 7.6.3 for normalized blowups, the full statement: for a pair (X, pi) and J with V(J) contained in V(pi), the normalized blowup along J is a model, the restriction map of links is a homeomorphism, p(red_W(w)) = red_X(w), and |I O_W|_w = |I|_w for every ideal sheaf I on X. The pair condition gives the regularity of X off V(pi) that the normalization needs; X need not be integral.'
     - name: Singularity.StratumBlowupSubdivides
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. This is a definition of a proposition, without the star subdivision of the cells. The package does not prove it. The book uses Theorem 7.2.3 for the monomial point w_E; parts (1) and (2) of that theorem are proved in Singularity/Link/MonomialValuation.lean.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 7.6.5: blowing up a stratum S of an snc pair with at least two components through it gives an snc pair whose components are the exceptional divisor E, with multiplicity the sum of the m_i through S, and the strict transforms; the retractions and skeletons agree under the identification of links, and the divisorial point of E is the monomial point at S with all weights 1 / m_E. This is a definition of a proposition, without the star subdivision of the cells. Proved as Singularity.stratumBlowupSubdivides in Singularity/Link/SubdivisionProof.lean.'
     - name: Singularity.BethPoint.idealNorm_le_of_isIntegralOverIdeal
       kind: theorem
       status: proved
