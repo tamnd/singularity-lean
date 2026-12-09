@@ -26859,6 +26859,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1, Remark 2.5.3 of the handbook (map node SG0V100207): the valid locus of 𝔪 is not open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eLine
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the parametrization k[Y, R] -> k[t], Y -> t, R -> 0, of the line R = 0 of the reduced exceptional curve E on the chart s.'
+    - name: Singularity.DFourOneIdeal.eLineLoc_comp_swapHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): on Y different from 0, the parametrized line of E on the chart s followed by the comparison with the chart s in the other orientation is the parametrized line on that chart followed by u -> t^-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.away_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the charts s in the orientations (x, y) and (y, x) agree as morphisms on Spec k[Y, R]_Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.IsSChart.eLine_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the lines R = 0 of E on the two charts s, parametrized by t and by u, agree on Spec k[t, t^-1] through k[t] -> k[t, t^-1] and u -> t^-1, the condition to glue them to a morphism from the projective line. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
