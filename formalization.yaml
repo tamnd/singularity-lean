@@ -19586,6 +19586,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Example 1.2.7 of the handbook. Z^n with the lexicographic order has exactly n + 1 convex subgroups. The claim that the rational rank is n is not proved.'
+    - name: Singularity.exists_mulEquiv_units_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 1.2.4 of the handbook, the value group part, used for Examples 13.5.5 and 13.5.6 of Volume 10. If an additive valuation v with values in Gamma takes every value in Gamma, then the value group of the ring of v is isomorphic to Gamma as an ordered group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.ringKrullDim_valuationSubring_toValuation
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 1.2.4 of the handbook, used for Examples 13.5.5 and 13.5.6 of Volume 10. If an additive valuation v takes every value in Gamma and Gamma has finitely many convex subgroups, then the Krull dimension of the ring of v is the number of convex subgroups of Gamma minus one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.natCard_convexSubgroup
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Example 1.2.7 of the handbook for n = 2, in the form Z x Z with the lexicographic order: it has exactly three convex subgroups. The proof transfers Singularity.LexZn.natCard_convexSubgroup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.exists_v_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 13.5.5 and 13.5.6 of the handbook. The rank two valuation v of k(x, y) with v(x) = (1, 0) and v(y) = (0, 1) in Z x Z with the lexicographic order takes every value: (a, b) is the value of x^a y^b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.ringKrullDim_valuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The valuation ring of the rank two valuation v of k(x, y) has Krull dimension 2, so it has two nonzero primes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.fstTop_v
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Examples 13.4.7 and 13.5.5 of the handbook. The first coordinate of the rank two valuation v is the rank one valuation ord_x on all of k(x, y). The claim that the ring of ord_x is the local ring k[x, y]_(x) is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.ordX_pos_iff_X_zero_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The middle prime of the ring of v meets k[x, y] in (x): a polynomial f has ord_x(f) > 0 if and only if x divides f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.v_pos_iff_constantCoeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The centre of the rank two valuation v on Spec k[x, y] is the origin (x, y): a polynomial f has v(f) > 0 if and only if f(0, 0) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.v_y_sq_sub_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The value v(y^2 - x) is (0, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.v_x_div_y
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The value v(x / y) is (1, -1), which is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.v_x_div_y_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.5 of the handbook. The value v(x / y^2) is (1, -2), which is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RankTwo.v_cone_x
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 13.5.6 of the handbook. On the cone xy = z^2, with function field k(z, y) and x = z^2 / y, the same valuation in the variables (z, y) has v(x) = (2, -1). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_coarsening_and_inv_mem_iff
       kind: theorem
       status: proved
