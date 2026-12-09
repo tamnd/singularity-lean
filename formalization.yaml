@@ -9031,7 +9031,7 @@ status:
     - name: Singularity.Toric.isDomain_toricRing
       kind: instance
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: A[S_sigma] is a domain for a domain A. Normality and dim U_sigma = r are not formalized: they need the normality argument of the book and [Har, Chapter I, Theorem 1.8A].'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: A[S_sigma] is a domain for a domain A. Normality and dim U_sigma = r are in Singularity.Scheme.ToricNormal.'
     - name: Singularity.Toric.isNoetherianRing_toricRing
       kind: theorem
       status: proved
@@ -9083,7 +9083,7 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need the fixed point argument; parts 6 and 7 are statements on the toric variety X_Sigma of a fan (Singularity.Fan.toricVariety). These are not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse is Singularity.Toric.isRegular_of_isRegularRing. Parts 6 and 7 are statements on the toric variety X_Sigma of a fan (Singularity.Fan.toricVariety) and are not formalized.'
     - name: Singularity.Toric.mul_mem_supported
       kind: theorem
       status: proved
@@ -9236,6 +9236,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 5: every point x of U_sigma, sigma rational polyhedral, has a smallest face tau_x cut out by a lattice point with x in U_(tau_x), x lies in V(I_(tau_x,sigma)), and the point of U_(tau_x) over x lies in V(I_(tau_x,tau_x)). The cone tau_x of a point of X_Sigma needs X_Sigma for a fan whose cones are not regular and the identification of U_sigma cap U_sigma'' with U_(sigma cap sigma'') in X_Sigma.'
+    - name: Singularity.Toric.card_le_spanFinrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: a derivation at a rational point of a domain over k that maps the ideal p of the point onto k^iota shows that p R_p needs at least |iota| generators.'
+    - name: Singularity.Toric.monoidDeriv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the k-linear map k[G] -> V with chi^g -> D(g).'
+    - name: Singularity.Toric.monoidDeriv_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the value of monoidDeriv on a monomial.'
+    - name: Singularity.Toric.monoidDeriv_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: if D(a + b) = chi(a) D(b) + chi(b) D(a), then chi^g -> D(g) is a derivation of k[G] at the point chi.'
+    - name: Singularity.Toric.unitLattice
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the units L = S_sigma cap (-S_sigma) of S_sigma.'
+    - name: Singularity.Toric.mem_unitLattice_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: membership in L.'
+    - name: Singularity.Toric.mem_toIntSubmodule_unitLattice
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: membership in L as a Z-submodule.'
+    - name: Singularity.Toric.mem_unitLattice_of_add_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: L is a face of S_sigma.'
+    - name: Singularity.Toric.add_mem_unitLattice_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: for a, b in S_sigma, a + b is in L if and only if a and b are.'
+    - name: Singularity.Toric.IsIrred
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: an element of S_sigma minus L that is not a sum of two such elements.'
+    - name: Singularity.Toric.IsIrredSystem
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: a finite set of irreducible elements of S_sigma, pairwise distinct modulo L.'
+    - name: Singularity.Toric.unitChar
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the distinguished point x_sigma of U_sigma, chi^m -> 1 for m in L and 0 otherwise.'
+    - name: Singularity.Toric.unitChar_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the value of x_sigma on a monomial.'
+    - name: Singularity.Toric.unitDerivFun
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the derivation at x_sigma on exponents, with a coordinate for each irreducible h in F and for each basis vector of L.'
+    - name: Singularity.Toric.unitDerivFun_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: unitDerivFun satisfies the Leibniz rule at x_sigma.'
+    - name: Singularity.Toric.exists_unitDeriv_eq_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: the derivation at x_sigma maps the ideal of x_sigma onto k^(F + n).'
+    - name: Singularity.Toric.card_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: if k[S_sigma] is regular, F is a system of irreducible elements and L has rank n, then |F| + n <= r.'
+    - name: Singularity.Toric.mem_closure_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: for a maximal system F of irreducible elements, S_sigma is generated by F and L.'
+    - name: Singularity.Toric.cone_le_cone
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse, step: a cone generated by lattice points s lies in the cone of t once s does.'
+    - name: Singularity.Toric.isRegular_of_isRegularRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4, converse: over a field k, if k[S_sigma] is a regular ring, then sigma is regular.'
+    - name: Singularity.Toric.isRegularRing_toricRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: over a field k, k[S_sigma] is a regular ring if and only if sigma is regular.'
     - name: Singularity.Toric.IsNewtonPoint
       kind: definition
       status: proved
