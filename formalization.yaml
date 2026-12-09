@@ -9079,6 +9079,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 at the stalks: f is integral over the n th power of I at x if and only if v(f) is at least n v(I) for every Rees valuation, stated as membership in the n th power of the principal ideal I O at each Rees point over a generization of x. The book assumes a quasi-excellent Noetherian domain; here X is any integral locally Noetherian scheme, since the normalized blowup is Noetherian and proper by definition.'
+    - name: Singularity.IsNormalizedBlowup.isIntegralOverIdeal_ideal_pow_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 on an affine open U: a section f of O_X(U) is integral over the n th power of I(U) if and only if v(f) is at least n v(I) for every Rees valuation centered in U. For X = Spec A and U = X this is the statement of the book. Proved from the stalk form, since integral closure of ideals commutes with localization.'
+    - name: Singularity.ReesValuationsMinimal
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Theorem 6.2.8(2) of Volume 10 (Rees, [HS, Chapter 10]): no Rees valuation can be omitted from the criterion of part (1). The book cites it and does not use it. Its proof needs the normalized blowup as the Proj of the normalized Rees algebra, while the package gives the normalized blowup by its universal property, so the package does not prove it yet. This is a definition of a proposition.'
     - name: Singularity.seminormKer
       kind: definition
       status: proved
