@@ -72604,7 +72604,39 @@ status:
     - name: Singularity.exists_isUniversalBlowup
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. The blowup of a locally Noetherian scheme along any ideal sheaf exists, with the universal property for all schemes. The existence over an arbitrary scheme is not proved.'
+      note: 'Milestone M1, issue #1431. The blowup of a locally Noetherian scheme along any ideal sheaf exists, with the universal property for all schemes. For an arbitrary scheme and an ideal sheaf of finite type see exists_isUniversalBlowup_of_isFiniteTypeIdeal.'
+    - name: Singularity.universalBlowupGlue_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: for affine open sets U in V of any scheme, the restriction of the blowup over V to U is the blowup over U (a pullback square).'
+    - name: Singularity.universalBlowupGlueData
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: the relative gluing datum of the blowups over the affine open sets of any scheme.'
+    - name: Singularity.isUniversalBlowupOver_universalBlowupGlueData_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: over each affine open set U, the glued morphism restricts to the blowup over U.'
+    - name: Singularity.isUniversalBlowup_universalBlowupGlueData_toBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook, the gluing: the blowups over the affine open sets of any scheme glue to the blowup, with the universal property for all schemes.'
+    - name: Singularity.schemeUniversalBlowup
+      kind: def
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.1.1 of the handbook for any scheme: the blowup of X along an ideal sheaf D of finite type, glued from Proj of the Rees algebras of D(U) over the affine open sets U.'
+    - name: Singularity.isUniversalBlowup_schemeUniversalBlowupTo
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3 of the handbook for any scheme: schemeUniversalBlowupTo D is the blowup of X along an ideal sheaf D of finite type. No Noetherian hypothesis.'
+    - name: Singularity.exists_isUniversalBlowup_of_isFiniteTypeIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Definition 6.1.1 and Theorem 6.1.3 of the handbook: the blowup of any scheme along a quasi-coherent ideal sheaf of finite type exists, with the universal property for all schemes. No Noetherian hypothesis.'
+    - name: Singularity.IsUniversalBlowup.pullback_snd
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.1.3(3) of the handbook for any scheme: the blowup commutes with flat base change, the projection from B x_X Y to Y, for Y flat over X, is the blowup of Y along D O_Y. No Noetherian hypothesis.'
     - name: Singularity.IsUniversalBlowup.isLocallyProjective
       kind: theorem
       status: proved
