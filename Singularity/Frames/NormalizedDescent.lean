@@ -105,11 +105,11 @@ theorem comap_integralClosurePowSheaf (J : X.IdealSheafData) (d : ℕ) (V : X.Op
   exact (Algebra.integralClosurePow_comap _ (V.ι.appIso U).hom.hom
     (Iso.hom_inv_id_apply (V.ι.appIso U)) (Iso.inv_hom_id_apply (V.ι.appIso U)) _ d).symm
 
-/-- **Lemma 12.2.2 of Volume 10 on a normal Noetherian scheme.** Let `X` be a Noetherian scheme, locally of finite type over a field `k`, whose local rings are integrally closed domains, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. There is `e` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`.
+/-- **Lemma 12.2.2 of Volume 10 on a normal Noetherian scheme.** Let `X` be a Noetherian scheme with universally finite normalizations locally, for example locally of finite type over a field or quasi-excellent given Theorem 6.2.4, whose local rings are integrally closed domains, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. There is `e` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`.
 
 Each point of `X` has an integral open neighbourhood `V`. Over `V` the restriction of `ρ` is the normalized blowup of `V` along `J|_V`, and Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`) gives a bound `e_V`. Finitely many `V` cover `X`, the largest of their bounds works on each of them, and blowups are local on the target. -/
-theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain {k : Type u}
-    [Field k] [IsNoetherian X] (s : X ⟶ Spec (.of k)) [LocallyOfFiniteType s]
+theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain [IsNoetherian X]
+    (hN : LocallyUniversallyFiniteNormalization X)
     (hD : ∀ x : X, IsDomain (X.presheaf.stalk x))
     (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
     (hJ : IsNowhereDense (J.support : Set X)) {Y : Scheme.{u}} {ρ : Y ⟶ X}
@@ -129,7 +129,8 @@ theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain {
         Set.ext fun v => mem_support_comap V.ι J v]
       exact isNowhereDense_preimage_ι J.support.isClosed hJ V
     obtain ⟨e, -, he⟩ :=
-      (hρ.morphismRestrict V).exists_isBlowup_integralClosurePowSheaf (V.ι ≫ s) hVX hJV
+      (hρ.morphismRestrict V).exists_isBlowup_integralClosurePowSheaf
+        (.of_locallyOfFiniteType V.ι hN) hVX hJV
     refine ⟨V, hxV, e, fun d hd => ?_⟩
     rw [comap_integralClosurePowSheaf]
     exact (he d hd).1
@@ -175,8 +176,8 @@ theorem OneBlowup.exists_isStrongResolutionOfPair_of_isNormalizedBlowup {k : Typ
     exact hν.preservesGenericPoints.isNowhereDense_preimage_of_isClosed B.support.isClosed
       (B.support.isClosed.isNowhereDense_iff.2 hint)
   -- Step 1: `g` is the blowup along the integral closure of a power of `J`.
-  obtain ⟨e, he⟩ := hg.exists_isBlowup_integralClosurePowSheaf_of_isDomain (ν ≫ f) hν.isDomain
-    hν.isIntegrallyClosed (hπn.mono hJ)
+  obtain ⟨e, he⟩ := hg.exists_isBlowup_integralClosurePowSheaf_of_isDomain (.of_field (ν ≫ f))
+    hν.isDomain hν.isIntegrallyClosed (hπn.mono hJ)
   -- Step 2: the inverse image of `π` on `W` is invertible.
   have hgπ : IsInvertibleInverseImage g (B.comap ν) :=
     hg.preservesGenericPoints.isInvertibleInverseImage_of_comp

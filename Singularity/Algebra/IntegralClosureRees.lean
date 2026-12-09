@@ -3,7 +3,6 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.IntegralClosurePow
-import Singularity.Algebra.NormalizationCharP
 import Singularity.Algebra.GenericNormality
 
 /-!
@@ -15,14 +14,14 @@ Let `I` be an ideal of a Noetherian ring `A`, let `S = A[It]` be the Rees algebr
 
 It follows that the ideal `L`, the integral closure of `I ^ d` for `d ≥ e`, has integrally closed powers: the integral closure of `L ^ k` is `L ^ k` (`integralClosurePow_integralClosurePow_eq_pow`).
 
-The finiteness of `C` holds when `A` is a domain finitely generated over a field and `I ≠ 0` (`finite_integralClosure_reesAlgebra`), by the finiteness of the normalization of `S`.
+The finiteness of `C` holds when `A` is a Noetherian domain, `I ≠ 0` and `S` has a finite normalization (`finite_integralClosure_reesAlgebra`), since `A[t]` and `S` have the same field of fractions.
 
 ## Main results
 
 * `Singularity.Algebra.exists_integralClosurePow_succ_eq`: the bounded generation of the integral closures of the powers of `I`.
 * `Singularity.Algebra.integralClosurePow_add_eq`: the integral closure of `I ^ (n + l)` is `I ^ l` times that of `I ^ n` for `n ≥ e`.
 * `Singularity.Algebra.integralClosurePow_integralClosurePow_eq_pow`: the powers of the integral closure of `I ^ d` are integrally closed for `d ≥ e`.
-* `Singularity.Algebra.finite_integralClosure_reesAlgebra`: the integral closure of the Rees algebra in `A[t]` is finite over it when `A` is a domain of finite type over a field.
+* `Singularity.Algebra.finite_integralClosure_reesAlgebra`: the integral closure of the Rees algebra in `A[t]` is finite over it when the Rees algebra has a finite normalization.
 -/
 
 open Polynomial
@@ -195,17 +194,13 @@ theorem isFractionRing_reesAlgebra [IsDomain A] {I : Ideal A} (hI : I ≠ ⊥) :
       algebraMap A[X] _ (p * C (g ^ m))
     rw [map_mul, map_mul, ← mul_assoc, hz]
 
-/-- Let `A` be a domain that is finitely generated over a field `k` and let `I ≠ 0` be an ideal of `A`. Then the integral closure of the Rees algebra `A[It]` in `A[t]` is a finite `A[It]`-module (Volume 10, Proposition 6.2.9, Step 3 of the handbook). -/
-theorem finite_integralClosure_reesAlgebra (k : Type*) [Field k] [IsDomain A] [Algebra k A]
-    [Algebra.FiniteType k A] {I : Ideal A} (hI : I ≠ ⊥) :
+/-- Let `A` be a Noetherian domain and `I ≠ 0` an ideal of `A` such that the Rees algebra `A[It]` has a finite normalization. Then the integral closure of `A[It]` in `A[t]` is a finite `A[It]`-module (Volume 10, Proposition 6.2.9, Step 3 of the handbook). -/
+theorem finite_integralClosure_reesAlgebra [IsDomain A] [IsNoetherianRing A] {I : Ideal A}
+    (hI : I ≠ ⊥) [Module.Finite (reesAlgebra I)
+      (integralClosure (reesAlgebra I) (FractionRing (reesAlgebra I)))] :
     Module.Finite (reesAlgebra I) (integralClosure (reesAlgebra I) A[X]) := by
-  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  have : Algebra.FiniteType k (reesAlgebra I) := Algebra.FiniteType.trans (S := A)
-    inferInstance inferInstance
-  have : IsNoetherianRing (reesAlgebra I) := Algebra.FiniteType.isNoetherianRing k _
   have : IsFractionRing (reesAlgebra I) (FractionRing A[X]) := isFractionRing_reesAlgebra hI
   have : Module.Finite (reesAlgebra I) (integralClosure (reesAlgebra I) (FractionRing A[X])) :=
-    have := finite_integralClosure k (reesAlgebra I)
     finite_integralClosure_of_algEquiv
       (IsLocalization.algEquiv (nonZeroDivisors (reesAlgebra I)) (FractionRing (reesAlgebra I))
         (FractionRing A[X]))

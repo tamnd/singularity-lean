@@ -6925,7 +6925,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.2 (node SG0V101206) on a Noetherian scheme of finite type over a field whose local rings are integrally closed domains, such as the normalization of a variety: for d large the normalized blowup along J is the blowup along the integral closure of J^d. Proposition 6.2.9(3) on a finite cover by integral open sets, with the largest bound, glued by isBlowup_of_iSup_eq_top.'
+      note: 'Milestone M2, issue #1432. Volume 10, Lemma 12.2.2 (node SG0V101206) on a Noetherian scheme with universally finite normalizations locally (for example of finite type over a field) whose local rings are integrally closed domains, such as the normalization of a variety: for d large the normalized blowup along J is the blowup along the integral closure of J^d. Proposition 6.2.9(3) on a finite cover by integral open sets, with the largest bound, glued by isBlowup_of_iSup_eq_top.'
     - name: Singularity.OneBlowup.exists_isStrongResolutionOfPair_of_isNormalizedBlowup
       kind: theorem
       status: proved
@@ -8190,7 +8190,7 @@ status:
     - name: Singularity.Algebra.finite_integralClosure_reesAlgebra
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For a domain A of finite type over a field and a nonzero ideal I, the integral closure of A[It] in A[t] is a finite A[It]-module.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. For a Noetherian domain A and a nonzero ideal I such that A[It] has a finite normalization, the integral closure of A[It] in A[t] is a finite A[It]-module.'
     - name: Singularity.Algebra.exists_pow_add_sum_eq_zero_of_isIntegral
       kind: theorem
       status: proved
@@ -8306,7 +8306,7 @@ status:
     - name: Singularity.exists_integralClosurePow_succ_eq_of_isNowhereDense
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. On an integral Noetherian scheme locally of finite type over a field, with the support of J nowhere dense, one bound e gives the bounded generation of the integral closures of the powers of J on a cover by affine opens.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. On an integral Noetherian scheme with universally finite normalizations locally (quasi-excellent given Theorem 6.2.4, or locally of finite type over a field), with the support of J nowhere dense, one bound e gives the bounded generation of the integral closures of the powers of J on a cover by affine opens.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isOpenImmersion
       kind: theorem
       status: proved
@@ -8318,7 +8318,11 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook. For an integral Noetherian normal scheme of finite type over a field and J with nowhere dense support, there is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d, and the inverse image of L is the d-th power of the inverse image of J.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook. For an integral Noetherian normal scheme with universally finite normalizations locally (for example locally of finite type over a field) and J with nowhere dense support, there is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d, and the inverse image of L is the d-th power of the inverse image of J.'
+    - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a quasi-excellent X: an integral Noetherian normal scheme covered by spectra of quasi-excellent rings. Rests on Theorem 6.2.4, cited by the book, as the hypothesis FiniteNormalizationOverQuasiExcellent.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isAffineOpen
       kind: theorem
       status: proved
@@ -10452,6 +10456,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Theorem 6.2.8(1) of Volume 10 on an affine open U: a section f of O_X(U) is integral over the n th power of I(U) if and only if v(f) is at least n v(I) for every Rees valuation centered in U. For X = Spec A and U = X this is the statement of the book. Proved from the stalk form, since integral closure of ideals commutes with localization.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. A ring has universally finite normalizations if every domain of finite type over it has a finite normalization.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_finiteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. Universally finite normalizations pass along ring maps of finite type.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 over a field: a domain of finite type over a field has a finite normalization (Emmy Noether, from finite_integralClosure).'
+    - name: Singularity.FiniteNormalizationOverQuasiExcellent
+      kind: statement
+      status: known
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 of Volume 10 for rings ([EGA4, Scholie 7.8.3], [Mat, Section 32]): a domain of finite type over a quasi-excellent ring has a finite normalization. The book cites it and does not prove it. This is a definition of a proposition.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4: given FiniteNormalizationOverQuasiExcellent, a quasi-excellent ring has universally finite normalizations.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. A scheme has universally finite normalizations locally if each point has an affine open neighbourhood whose ring of sections has universally finite normalizations.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. Universally finite normalizations locally pass along morphisms locally of finite type.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.spec_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. The spectrum of a field has universally finite normalizations locally.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. A scheme locally of finite type over a field has universally finite normalizations locally.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. Given FiniteNormalizationOverQuasiExcellent, a scheme covered by affine opens with quasi-excellent rings of sections has universally finite normalizations locally.'
     - name: Singularity.ReesValuationsMinimal
       kind: statement
       status: known

@@ -127,7 +127,7 @@ theorem exists_isBlowup_of_starSubdivisions (H : StarSubdivisionIsNormalizedBlow
           rw [hσ] at h
           exact toReal_ne_zero hvi ((Submodule.mem_bot _).1 h)
       rw [hcomp]
-      exact (ih hin.le).comp_isNormalizedBlowup ((Fs i).toSpec k)
+      exact (ih hin.le).comp_isNormalizedBlowup (.of_field ((Fs i).toSpec k))
         ((Fs i).isIntegrallyClosed_stalk k) hJ (Set.subset_univ _) hI
   obtain ⟨K, -, hK⟩ := (key n le_rfl).exists_isBlowup
   exact ⟨K, hK⟩

@@ -72,7 +72,7 @@ theorem NormalOneBlowupInDim.exists_isBlowup_of_isIntegral {n : ℕ} {k : Type u
   obtain ⟨K, hK, hKD⟩ := hp₁.exists_comp_of_support_subset f hY D.support.isClosed hDn subset_rfl
     (fun y hy => (mem_support_comap p₁ D y).1 (hres.support_subset hy))
     (hres.isBlowup.isNormalizedBlowup hres.regular)
-  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf f hY (hDn.mono hKD)
+  obtain ⟨e, he, hbl⟩ := hK.exists_isBlowup_integralClosurePowSheaf (.of_field f) hY (hDn.mono hKD)
   obtain ⟨E, hE, hsnc⟩ := hres.snc
   have hdom : ∀ w, IsDomain (W.presheaf.stalk w) := fun w => by
     have := hres.regular w

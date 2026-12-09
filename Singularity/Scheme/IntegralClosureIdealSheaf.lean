@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Algebra.IntegralClosureRees
 import Singularity.Algebra.IntegralClosureInvertible
+import Singularity.Scheme.FiniteNormalization
 import Singularity.Scheme.StalkIdeal
 import Singularity.Statements.Control
 
@@ -19,7 +20,7 @@ At a point `y` of a scheme over `X`:
 * Step 2 (`pullbackIdealAt_integralClosurePowSheaf`): if the local ring at `y` is an integrally closed domain and `J` generates `(h)` there with `h ≠ 0`, the closure of `J ^ d` generates `(h ^ d)`.
 * Step 5 (`exists_pullbackIdealAt_eq_of_integralClosurePowSheaf`): if the local ring at `y` is a domain and the closure of `J ^ d` generates a nonzero principal ideal, then `J` generates a principal ideal with a non-zero-divisor generator.
 
-Step 3 on a scheme (`exists_integralClosurePow_succ_eq_of_isNowhereDense`): let `X` be an integral Noetherian scheme, locally of finite type over a field, and let the support of `J` be nowhere dense. There is `e ≥ 1` such that each point of `X` has an affine open neighbourhood `U` on which the closure of `J(U) ^ (n + 1)` is `J(U)` times the closure of `J(U) ^ n` for all `n ≥ e`. The bound is uniform because finitely many affine opens cover `X`.
+Step 3 on a scheme (`exists_integralClosurePow_succ_eq_of_isNowhereDense`): let `X` be an integral Noetherian scheme with universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`), which holds when `X` is quasi-excellent by Theorem 6.2.4 and when `X` is locally of finite type over a field, and let the support of `J` be nowhere dense. There is `e ≥ 1` such that each point of `X` has an affine open neighbourhood `U` on which the closure of `J(U) ^ (n + 1)` is `J(U)` times the closure of `J(U) ^ n` for all `n ≥ e`. The bound is uniform because finitely many affine opens cover `X`.
 
 ## Main results
 
@@ -124,30 +125,25 @@ theorem ideal_ne_bot_of_isNowhereDense {J : X.IdealSheafData}
   rw [show interior (closure (J.support : Set X)) = ∅ from hJ] at h2
   exact h2 hx
 
-/-- **Step 3 of the proof of Proposition 6.2.9 of Volume 10, with a uniform bound.** Let `X` be an integral Noetherian scheme, locally of finite type over a field `k`, and `J` an ideal sheaf with nowhere dense support. There is `e ≥ 1` such that each point of `X` lies in an affine open `U` on which the integral closure of `J(U) ^ (n + 1)` is `J(U)` times that of `J(U) ^ n` for every `n ≥ e`. -/
-theorem exists_integralClosurePow_succ_eq_of_isNowhereDense {k : Type u} [Field k] [IsIntegral X]
-    [IsNoetherian X] (s : X ⟶ Spec (.of k)) [LocallyOfFiniteType s] {J : X.IdealSheafData}
+/-- **Step 3 of the proof of Proposition 6.2.9 of Volume 10, with a uniform bound.** Let `X` be an integral Noetherian scheme with universally finite normalizations locally, for example quasi-excellent by Theorem 6.2.4 or locally of finite type over a field, and `J` an ideal sheaf with nowhere dense support. There is `e ≥ 1` such that each point of `X` lies in an affine open `U` on which the integral closure of `J(U) ^ (n + 1)` is `J(U)` times that of `J(U) ^ n` for every `n ≥ e`. -/
+theorem exists_integralClosurePow_succ_eq_of_isNowhereDense [IsIntegral X] [IsNoetherian X]
+    (hN : LocallyUniversallyFiniteNormalization X) {J : X.IdealSheafData}
     (hJ : IsNowhereDense (J.support : Set X)) :
     ∃ e ≥ 1, ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ ∀ n ≥ e,
       Algebra.integralClosurePow (J.ideal U) (n + 1) =
         J.ideal U * Algebra.integralClosurePow (J.ideal U) n := by
-  have hloc : ∀ U : X.affineOpens, Nonempty U.1 → ∃ e ≥ 1, ∀ n ≥ e,
-      Algebra.integralClosurePow (J.ideal U) (n + 1) =
-        J.ideal U * Algebra.integralClosurePow (J.ideal U) n := by
-    intro U hU
-    let φ : k →+* Γ(X, U) := (s.appLE ⊤ U.1 le_top).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
-    have hφ : φ.FiniteType := by
-      refine RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) s
-        ‹_› ⟨⊤, isAffineOpen_top _⟩ U le_top) ?_
-      exact RingHom.FiniteType.of_surjective _ fun y => ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩
-    let _ : _root_.Algebra k Γ(X, U) := φ.toAlgebra
-    have : _root_.Algebra.FiniteType k Γ(X, U) := hφ
-    have : IsNoetherianRing Γ(X, U) := _root_.Algebra.FiniteType.isNoetherianRing k _
+  have hloc : ∀ U : X.affineOpens, Nonempty U.1 →
+      Algebra.UniversallyFiniteNormalization Γ(X, U) → ∃ e ≥ 1, ∀ n ≥ e,
+        Algebra.integralClosurePow (J.ideal U) (n + 1) =
+          J.ideal U * Algebra.integralClosurePow (J.ideal U) n := by
+    intro U hU hUN
+    have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
     have : IsDomain Γ(X, U) := IsIntegral.component_integral U.1
-    have := Algebra.finite_integralClosure_reesAlgebra k (ideal_ne_bot_of_isNowhereDense hJ U hU)
+    have := hUN (reesAlgebra (J.ideal U))
+    have := Algebra.finite_integralClosure_reesAlgebra (ideal_ne_bot_of_isNowhereDense hJ U hU)
     exact Algebra.exists_integralClosurePow_succ_eq (J.ideal U)
-  choose U hxU using fun x : X => exists_affineOpens_mem x
-  choose e he1 he using fun x => hloc (U x) ⟨⟨x, hxU x⟩⟩
+  choose U hxU hUN using hN
+  choose e he1 he using fun x => hloc (U x) ⟨⟨x, hxU x⟩⟩ (hUN x)
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x => ((U x).1 : Set X))
     (fun x => (U x).1.isOpen) (fun x _ => Set.mem_iUnion.mpr ⟨x, hxU x⟩)
   refine ⟨1 + t.sup e, by omega, fun x => ?_⟩
