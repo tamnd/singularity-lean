@@ -39,7 +39,8 @@ The file proves these claims.
 
 Example 13.4.7 uses the rank one valuation `ord_x`, which is the coarsening above.
 
-The file does not prove that the ring of `ord_x` is the local ring `k[x, y]_(x)`.
+The ring of `ord_x` is the local ring `k[x, y]_(x)`, a discrete valuation ring; this and the
+other remaining claims of the examples are in `Singularity.Valuation.RankTwoLexExamples`.
 
 ## Main results
 
