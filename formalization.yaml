@@ -79277,6 +79277,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: SeparableGeometricallyRegular holds, by separableGeometricallyRegular_of_locallyOfFiniteType. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isGeometricallyRegular_of_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the statement on fields (Stacks Tags 07EQ and 0382), one direction: if K / K_0 is separable, then K tensor_(K_0) L is a regular ring for every finite extension L of K_0. It is reduced by Appendix A.6.4 (reducedBaseChangeSeparable_holds) and Artinian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_zero_of_sum_pow_mul_eq_zero_of_isReduced_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the statement on fields: in characteristic p, if K tensor_k L is reduced and L contains p-th roots of a finite subset B of k that is linearly independent over k^p, then a relation sum of y_b^p b = 0 with y_b in K has every y_b = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.preservesPIndep_of_forall_isReduced_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the statement on fields: in characteristic p, if K tensor_k L is reduced for every finite extension L of k, then every finite subset of k that is linearly independent over k^p stays linearly independent over K^p. This removes the F-finite hypothesis of preservesPIndep_of_isGeometricallyRegular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_of_forall_isReduced_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the statement on fields: if K tensor_(K_0) L is reduced for every finite extension L of K_0, then K / K_0 is separable, by the criterion of Mac Lane in characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isTranscendentalSeparable_iff_isGeometricallyRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the statement on fields (Stacks Tags 07EQ and 0382): a field extension K / K_0 is separable if and only if K tensor_(K_0) L is a regular ring for every finite extension L of K_0 (IsGeometricallyRegular K_0 K). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ReducedBaseChangeSeparable
       kind: statement
       status: proved
