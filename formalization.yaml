@@ -85933,3 +85933,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the branch B_q at every closed point q of D_2 minus O is nonempty.'
+    - name: Singularity.Algebra.charP_of_ringHom_of_prime
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a nonzero ring receiving a ring map from a ring of prime characteristic p has characteristic p.'
+    - name: Singularity.Algebra.isAdicComplete_maximalIdeal_of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a local quotient of a complete Noetherian local ring is complete for its maximal ideal.'
+    - name: Singularity.Algebra.isNagataRing_of_isAdicComplete_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Section 34]): a complete Noetherian local ring of characteristic p is a Nagata ring.'
+    - name: Singularity.Algebra.IsQuasiExcellent.isNagataRing_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19 in characteristic p, and Volume 10, Theorem 6.2.4 for quasi-excellent rings of characteristic p ([Mat80, Theorem 78]): a quasi-excellent ring of characteristic p is a Nagata ring.'
