@@ -88085,3 +88085,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.6 of the handbook (node SG0V100615), the conclusion for a regular monomial ideal: in the same setting, a regular monomial ideal for pi at every point satisfies the conclusion of Theorem 6.5.6. Its construction from a fan of log charts is still to come, and the general theorem stays cited.'
+    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause in characteristic p, for rings, given NagataBirationalN1 p (Step 5 of Stacks, Tag 0334): a quasi-excellent ring of characteristic p has universally finite normalizations, without the named statement FiniteNormalizationOverQuasiExcellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_isQuasiExcellent_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause in characteristic p, for schemes, given NagataBirationalN1 p: a scheme covered by spectra of quasi-excellent rings of characteristic p has universally finite normalizations locally. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) for a quasi-excellent scheme of characteristic p, given NagataBirationalN1 p in place of Theorem 6.2.4: for d large the normalized blowup along J is the blowup along the integral closure of J^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10 for a quasi-excellent scheme of characteristic p, given NagataBirationalN1 p in place of Theorem 6.2.4: composites of normalized blowups are normalized blowups along the ideal sheaves J_d. The axioms are propext, Classical.choice and Quot.sound.'
