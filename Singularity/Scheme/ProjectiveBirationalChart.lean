@@ -40,6 +40,10 @@ integral affine scheme over `Spec B` when they agree over `V`
   the blowup `Proj (⊕ J^n)` of `Spec B` along a nonzero finitely generated ideal `J`.
 * `Singularity.ProjectiveBirational.exists_isBlowup`: for `B` Noetherian, `f` is the blowup of
   `Spec B` along the ideal sheaf of `J`, in the sense of `Singularity.IsBlowup`.
+* `Singularity.ProjectiveBirational.exists_iso_blowupScheme_of_mul_eq`,
+  `Singularity.ProjectiveBirational.isBlowup_of_mul_eq`: the same with a prescribed ideal. If
+  `a ≠ 0` and `g_j` in `B` satisfy `a w_j = g_j` for every `j`, then `J = (g_j)` works. This is
+  the form that glues over a non affine base.
 
 ## References
 
@@ -482,30 +486,31 @@ theorem coe_support_specIdealSheaf (J : Ideal B) :
   simp only [Ideal.map, Scheme.zeroLocus_span]
   exact Spec_zeroLocus_eq_zeroLocus (R := CommRingCat.of B) (J : Set B)
 
-/-- **Volume 10, Proposition 6.1.9 of the handbook, affine case (Hartshorne, Theorem II.7.17).**
-Let `B` be a domain and let `A = ⊕ 𝒜 n` be a graded `B`-algebra generated over `𝒜 0` by finitely
-many elements `s_k` of degree `1`, with `B → 𝒜 0` surjective. Let `Y` be an integral scheme with a
+/-- **Volume 10, Proposition 6.1.9 of the handbook, affine case, with a prescribed ideal.** Let
+`B` be a domain and let `A = ⊕ 𝒜 n` be a graded `B`-algebra generated over `𝒜 0` by finitely many
+elements `s_k` of degree `1`, with `B → 𝒜 0` surjective. Let `Y` be an integral scheme with a
 closed immersion `i : Y ⟶ Proj A` such that `f = i ≫ (Proj A ⟶ Spec B)` is an isomorphism over a
-nonempty open set `V`. Then there is a nonzero finitely generated ideal `J` of `B` such that `Y` is
-isomorphic over `Spec B` to the blowup `Proj (⊕ J^n)` of `Spec B` along `J`. -/
-theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι → A)
+nonempty open set `V`. Let the generic point of `Y` lie in the chart `i⁻¹ D₊(s_k₀)`, let `w_j` be
+the value in the function field of the section `s_j / s_k₀`, and let `a ≠ 0` and `g_j` in `B`
+satisfy `a w_j = g_j`. Then the ideal `J = (g_j)` is nonzero and `Y` is isomorphic over `Spec B`
+to the blowup `Proj (⊕ J^n)` of `Spec B` along `J`. -/
+theorem exists_iso_blowupScheme_of_mul_eq [IsDomain B] {ι : Type*} [Finite ι] (s : ι → A)
     (hs : ∀ k, s k ∈ 𝒜 1) (hgen : Algebra.adjoin (𝒜 0) (Set.range s) = ⊤)
     (h0 : Function.Surjective (algebraMap B (𝒜 0))) {Y : Scheme.{u}} [IsIntegral Y]
     (i : Y ⟶ Proj 𝒜) [IsClosedImmersion i] (V : (Spec (.of B)).Opens)
-    (hV : (V : Set (Spec (.of B))).Nonempty) [IsIso ((i ≫ projToSpec 𝒜) ∣_ V)] :
-    ∃ J : Ideal B, J.FG ∧ J ≠ ⊥ ∧ ∃ e : Y ≅ Algebra.blowupScheme J,
-      e.hom ≫ Algebra.blowupSchemeToSpec J = i ≫ projToSpec 𝒜 := by
+    (hV : (V : Set (Spec (.of B))).Nonempty) [IsIso ((i ≫ projToSpec 𝒜) ∣_ V)] {k₀ : ι}
+    (hk₀ : genericPoint Y ∈ i ⁻¹ᵁ Proj.basicOpen 𝒜 (s k₀)) {a : B} (ha : a ≠ 0) (g : ι → B)
+    (hg : ∀ j, toFunctionField (i ≫ projToSpec 𝒜) a * Y.presheaf.germ _ _ hk₀
+      (chartSec 𝒜 i (s k₀) (Away.mk 𝒜 (hs k₀) 1 (s j) (by simpa using hs j))) =
+        toFunctionField (i ≫ projToSpec 𝒜) (g j)) :
+    Ideal.span (Set.range g) ≠ ⊥ ∧ ∃ e : Y ≅ Algebra.blowupScheme (Ideal.span (Set.range g)),
+      e.hom ≫ Algebra.blowupSchemeToSpec _ = i ≫ projToSpec 𝒜 := by
   classical
   have := Fintype.ofFinite ι
   have hηV := genericPoint_mem_of_isIso_restrict (i ≫ projToSpec 𝒜) V hV
   have : IsIso ((i ≫ projToSpec 𝒜).stalkMap (genericPoint Y)) :=
     Reduction.isIso_stalkMap_of_isIso_restrict (i ≫ projToSpec 𝒜) V (genericPoint Y) hηV
   have hs' : ∀ j, s j ∈ 𝒜 (1 • 1) := fun j => by rw [smul_eq_mul, mul_one]; exact hs j
-  -- The chart of the generic point.
-  obtain ⟨i0, hi0⟩ : ∃ k, i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k) :=
-    TopologicalSpace.Opens.mem_iSup.mp
-      ((Proj.iSup_basicOpen_eq_top' 𝒜 s (fun k => ⟨1, hs k⟩) hgen).ge
-        (Set.mem_univ (i (genericPoint Y))))
   -- The values in the function field.
   let ev : AtPrime 𝒜 (i (genericPoint Y)).asHomogeneousIdeal.toIdeal →+* Y.functionField :=
     ((Proj.stalkIso 𝒜 (i (genericPoint Y))).inv ≫ i.stalkMap (genericPoint Y)).hom
@@ -521,15 +526,20 @@ theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι �
   let W : ∀ k, i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k) → ι →
       AtPrime 𝒜 (i (genericPoint Y)).asHomogeneousIdeal.toIdeal := fun k hk j =>
     mapId 𝒜 (Submonoid.powers_le.mpr hk) (Away.mk 𝒜 (hs k) 1 (s j) (hs' j))
-  obtain ⟨a, ha, g, hg⟩ :=
-    exists_toFunctionField_mul_eq (i ≫ projToSpec 𝒜) (fun j => ev (W i0 hi0 j))
+  have hi0 : i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k₀) := hk₀
+  replace hg : ∀ j, toFunctionField (i ≫ projToSpec 𝒜) a * ev (W k₀ hi0 j) =
+      toFunctionField (i ≫ projToSpec 𝒜) (g j) := by
+    intro j
+    have h := hg j
+    rw [germ_chartSec] at h
+    exact h
   have hrel : ∀ k (hk : i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k)) j,
       toFunctionField (i ≫ projToSpec 𝒜) (g k) * ev (W k hk j) =
         toFunctionField (i ≫ projToSpec 𝒜) (g j) := by
     intro k hk j
-    have hW : W i0 hi0 k * W k hk j = W i0 hi0 j := by
+    have hW : W k₀ hi0 k * W k hk j = W k₀ hi0 j := by
       rw [mul_comm]
-      exact mapId_mk_mul_mapId_mk (hs k) (hs i0) _ _ (hs' j) (hs' k)
+      exact mapId_mk_mul_mapId_mk (hs k) (hs k₀) _ _ (hs' j) (hs' k)
     rw [← hg j, ← hg k, mul_assoc, ← map_mul, hW]
   have hgk : ∀ k, i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k) → g k ≠ 0 := by
     intro k hk h
@@ -537,8 +547,8 @@ theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι �
     rw [h, map_zero] at h1
     have h2 : toFunctionField (i ≫ projToSpec 𝒜) a ≠ 0 := fun h' =>
       ha (toFunctionField_injective _ (h'.trans (map_zero _).symm))
-    have h3 : ev (W i0 hi0 k) ≠ 0 :=
-      ((isUnit_mapId_mk (hs i0) hk _ (hs' k)).map ev).ne_zero
+    have h3 : ev (W k₀ hi0 k) ≠ 0 :=
+      ((isUnit_mapId_mk (hs k₀) hk _ (hs' k)).map ev).ne_zero
     exact mul_ne_zero h2 h3 h1
   -- The ideal `J`.
   let ι' := {k : ι // i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k)}
@@ -546,9 +556,9 @@ theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι �
   have hJfg : (Ideal.span (Set.range x)).FG := Submodule.fg_span (Set.finite_range x)
   have hJ : Ideal.span (Set.range x) ≠ ⊥ := by
     intro h
-    have hmem : x ⟨i0, hi0⟩ ∈ Ideal.span (Set.range x) := Ideal.subset_span ⟨_, rfl⟩
+    have hmem : x ⟨k₀, hi0⟩ ∈ Ideal.span (Set.range x) := Ideal.subset_span ⟨_, rfl⟩
     rw [h, Ideal.mem_bot] at hmem
-    exact hgk i0 hi0 hmem
+    exact hgk k₀ hi0 hmem
   -- The charts of `Y`.
   have hU : ∀ k, IsAffineOpen (i ⁻¹ᵁ Proj.basicOpen 𝒜 (s k)) := fun k =>
     (Proj.isAffineOpen_basicOpen 𝒜 (s k) (hs k) Nat.one_pos).preimage i
@@ -700,7 +710,46 @@ theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι �
   have hcomp : φ ≫ Algebra.blowupSchemeToSpec (Ideal.span (Set.range x)) = i ≫ projToSpec 𝒜 := by
     refine Scheme.Cover.hom_ext 𝒱 _ _ fun k => ?_
     exact (comp_comp_eq' _ _ _ _ (hφk k)).trans ((e𝒰 k).trans (e𝒱 k).symm)
-  exact ⟨Ideal.span (Set.range x), hJfg, hJ, ⟨φ, ψ, hφψ, hψφ⟩, hcomp⟩
+  -- The generators outside the charts of the generic point vanish.
+  have hspan : Ideal.span (Set.range x) = Ideal.span (Set.range g) := by
+    refine le_antisymm (Ideal.span_mono (Set.range_subset_iff.2 fun k => ⟨k.1, rfl⟩))
+      (Ideal.span_le.2 (Set.range_subset_iff.2 fun j => ?_))
+    by_cases hj : i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s j)
+    · exact Ideal.subset_span ⟨⟨j, hj⟩, rfl⟩
+    · have h1 := hg j
+      rw [hev0 _ (not_isUnit_mapId_mk (hs k₀) (not_not.1 hj) _ (hs' j)), mul_zero] at h1
+      rw [toFunctionField_injective _ (h1.symm.trans (map_zero _).symm)]
+      exact zero_mem _
+  rw [← hspan]
+  exact ⟨hJ, ⟨φ, ψ, hφψ, hψφ⟩, hcomp⟩
+
+/-- **Volume 10, Proposition 6.1.9 of the handbook, affine case (Hartshorne, Theorem II.7.17).**
+Let `B` be a domain and let `A = ⊕ 𝒜 n` be a graded `B`-algebra generated over `𝒜 0` by finitely
+many elements `s_k` of degree `1`, with `B → 𝒜 0` surjective. Let `Y` be an integral scheme with a
+closed immersion `i : Y ⟶ Proj A` such that `f = i ≫ (Proj A ⟶ Spec B)` is an isomorphism over a
+nonempty open set `V`. Then there is a nonzero finitely generated ideal `J` of `B` such that `Y` is
+isomorphic over `Spec B` to the blowup `Proj (⊕ J^n)` of `Spec B` along `J`. -/
+theorem exists_iso_blowupScheme [IsDomain B] {ι : Type*} [Finite ι] (s : ι → A)
+    (hs : ∀ k, s k ∈ 𝒜 1) (hgen : Algebra.adjoin (𝒜 0) (Set.range s) = ⊤)
+    (h0 : Function.Surjective (algebraMap B (𝒜 0))) {Y : Scheme.{u}} [IsIntegral Y]
+    (i : Y ⟶ Proj 𝒜) [IsClosedImmersion i] (V : (Spec (.of B)).Opens)
+    (hV : (V : Set (Spec (.of B))).Nonempty) [IsIso ((i ≫ projToSpec 𝒜) ∣_ V)] :
+    ∃ J : Ideal B, J.FG ∧ J ≠ ⊥ ∧ ∃ e : Y ≅ Algebra.blowupScheme J,
+      e.hom ≫ Algebra.blowupSchemeToSpec J = i ≫ projToSpec 𝒜 := by
+  have hηV := genericPoint_mem_of_isIso_restrict (i ≫ projToSpec 𝒜) V hV
+  have : IsIso ((i ≫ projToSpec 𝒜).stalkMap (genericPoint Y)) :=
+    Reduction.isIso_stalkMap_of_isIso_restrict (i ≫ projToSpec 𝒜) V (genericPoint Y) hηV
+  obtain ⟨k₀, hk₀⟩ : ∃ k, i (genericPoint Y) ∈ Proj.basicOpen 𝒜 (s k) :=
+    TopologicalSpace.Opens.mem_iSup.mp
+      ((Proj.iSup_basicOpen_eq_top' 𝒜 s (fun k => ⟨1, hs k⟩) hgen).ge
+        (Set.mem_univ (i (genericPoint Y))))
+  obtain ⟨a, ha, g, hg⟩ := exists_toFunctionField_mul_eq (i ≫ projToSpec 𝒜) (fun j =>
+    Y.presheaf.germ (i ⁻¹ᵁ Proj.basicOpen 𝒜 (s k₀)) _ hk₀
+      (chartSec 𝒜 i (s k₀) (Away.mk 𝒜 (hs k₀) 1 (s j) (by simpa using hs j))))
+  obtain ⟨hJ, e, he⟩ :=
+    exists_iso_blowupScheme_of_mul_eq 𝒜 s hs hgen h0 i V hV hk₀ ha g hg
+  exact ⟨_, Submodule.fg_span (Set.finite_range g), hJ, e, he⟩
+
 
 /-- **Volume 10, Proposition 6.1.9 of the handbook, affine case, as a blowup.** In the setting of
 `Singularity.ProjectiveBirational.exists_iso_blowupScheme` with `B` Noetherian, the morphism
@@ -715,6 +764,26 @@ theorem exists_isBlowup [IsDomain B] [IsNoetherianRing B] {ι : Type*} [Finite �
   refine ⟨J, hJ, ?_⟩
   rw [← he]
   exact (Algebra.isBlowup_blowupSchemeToSpec J).iso_hom_comp e
+
+/-- **Volume 10, Proposition 6.1.9 of the handbook, affine case, as a blowup along a prescribed
+ideal.** In the setting of `Singularity.ProjectiveBirational.exists_iso_blowupScheme_of_mul_eq`
+with `B` Noetherian, the ideal `J = (g_j)` is nonzero and `f : Y ⟶ Spec B` is the blowup of
+`Spec B` along the ideal sheaf of `J`. -/
+theorem isBlowup_of_mul_eq [IsDomain B] [IsNoetherianRing B] {ι : Type*} [Finite ι] (s : ι → A)
+    (hs : ∀ k, s k ∈ 𝒜 1) (hgen : Algebra.adjoin (𝒜 0) (Set.range s) = ⊤)
+    (h0 : Function.Surjective (algebraMap B (𝒜 0))) {Y : Scheme.{u}} [IsIntegral Y]
+    (i : Y ⟶ Proj 𝒜) [IsClosedImmersion i] (V : (Spec (.of B)).Opens)
+    (hV : (V : Set (Spec (.of B))).Nonempty) [IsIso ((i ≫ projToSpec 𝒜) ∣_ V)] {k₀ : ι}
+    (hk₀ : genericPoint Y ∈ i ⁻¹ᵁ Proj.basicOpen 𝒜 (s k₀)) {a : B} (ha : a ≠ 0) (g : ι → B)
+    (hg : ∀ j, toFunctionField (i ≫ projToSpec 𝒜) a * Y.presheaf.germ _ _ hk₀
+      (chartSec 𝒜 i (s k₀) (Away.mk 𝒜 (hs k₀) 1 (s j) (by simpa using hs j))) =
+        toFunctionField (i ≫ projToSpec 𝒜) (g j)) :
+    Ideal.span (Set.range g) ≠ ⊥ ∧
+      IsBlowup (i ≫ projToSpec 𝒜) (Algebra.specIdealSheaf (Ideal.span (Set.range g))) := by
+  obtain ⟨hJ, e, he⟩ := exists_iso_blowupScheme_of_mul_eq 𝒜 s hs hgen h0 i V hV hk₀ ha g hg
+  refine ⟨hJ, ?_⟩
+  rw [← he]
+  exact (Algebra.isBlowup_blowupSchemeToSpec _).iso_hom_comp e
 
 end Main
 

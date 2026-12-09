@@ -30,6 +30,11 @@ over `B` (`IsProjOver.of_isPullback`).
   subscheme of a scheme that is `Proj` over a Noetherian domain `B`.
 * `Singularity.ProjectiveBirational.exists_isBlowup_of_isProjectiveHom`: Proposition 6.1.9 for a
   projective morphism to `Spec B`, in the form of `ProjectiveBirationalIsBlowup` with `X = Spec B`.
+* `Singularity.ProjectiveBirational.isBlowup_of_isPullback`: Proposition 6.1.9 over `Spec C` in
+  the coordinates `T_j` of `ℙⁿ_ℤ`, with the ideal prescribed by the values `w_j` of `T_j / T_k` at
+  the generic point: if `a ≠ 0` and `a w_j = b_j` with `b_j ∈ C`, then the morphism is the blowup
+  along `(b_j)`. The ideals given by one global choice of the `w_j` then glue over a non affine
+  base.
 
 ## References
 
@@ -94,6 +99,19 @@ end SpecIdeal
 
 namespace ProjectiveBirational
 
+/-- If a set generates a graded `B`-algebra `A` over `B`, it generates `A` over `𝒜 0`. -/
+theorem adjoin_zero_eq_top {B A : Type u} [CommRing B] [CommRing A] [Algebra B A]
+    (𝒜 : ℕ → Submodule B A) [GradedAlgebra 𝒜] {s : Set A} (hs : Algebra.adjoin B s = ⊤) :
+    Algebra.adjoin (𝒜 0) s = ⊤ := by
+  rw [eq_top_iff]
+  rintro x -
+  have hx : x ∈ Algebra.adjoin B s := hs ▸ Algebra.mem_top
+  induction hx using Algebra.adjoin_induction with
+  | mem x hx => exact Algebra.subset_adjoin hx
+  | algebraMap r => exact (Algebra.adjoin (𝒜 0) s).algebraMap_mem (algebraMap B (𝒜 0) r)
+  | add x y _ _ hx hy => exact Subalgebra.add_mem _ hx hy
+  | mul x y _ _ hx hy => exact Subalgebra.mul_mem _ hx hy
+
 variable {B : Type u} [CommRing B]
 
 /-- **Proposition 6.1.9 of Volume 10 for a closed subscheme of a `Proj` over an affine base.**
@@ -108,14 +126,8 @@ theorem exists_isBlowup_of_isProjOver [IsDomain B] [IsNoetherianRing B] {Z Y : S
   obtain ⟨A, _, _, 𝒜, _, s, hs1, hs, e, rfl⟩ := hg
   have hr : Set.range (fun a : s => (a : A)) = (s : Set A) := by ext; simp
   have hgen : Algebra.adjoin (𝒜 0) (Set.range (fun a : s => (a : A))) = ⊤ := by
-    rw [hr, eq_top_iff]
-    rintro x -
-    have hx : x ∈ Algebra.adjoin B (s : Set A) := hs ▸ Algebra.mem_top
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx => exact Algebra.subset_adjoin hx
-    | algebraMap r => exact (Algebra.adjoin (𝒜 0) (s : Set A)).algebraMap_mem (algebraMap B (𝒜 0) r)
-    | add x y _ _ hx hy => exact Subalgebra.add_mem _ hx hy
-    | mul x y _ _ hx hy => exact Subalgebra.mul_mem _ hx hy
+    rw [hr]
+    exact adjoin_zero_eq_top 𝒜 hs
   have h0 := algebraMap_zero_surjective_of_adjoin 𝒜 (s := (s : Set A)) (fun a ha => hs1 a ha) hs
   have : IsIso (((i ≫ e.hom) ≫ projToSpec 𝒜) ∣_ V) := by rw [Category.assoc]; infer_instance
   obtain ⟨J, hJ, hb⟩ := exists_isBlowup 𝒜 (ι := s) (fun a => (a : A)) (fun a => hs1 a.1 a.2) hgen
@@ -147,6 +159,119 @@ theorem projectiveBirationalIsBlowup_spec [IsDomain B] [IsNoetherianRing B] {Y :
   have : Nonempty (Spec (.of B)) := ⟨(⟨⊥, inferInstance⟩ : PrimeSpectrum B)⟩
   obtain ⟨J, hJ, hb⟩ := exists_isBlowup_of_isProjectiveHom f hf U hU.nonempty
   exact ⟨_, Algebra.specIdealSheaf_ne_bot hJ, hb⟩
+
+section Coordinates
+
+open scoped TensorProduct
+open HomogeneousLocalization
+
+/-- The variable `T_k` of `ℤ[T_0, ..., T_n]` has degree `1`. -/
+theorem mem_homogeneousSubmodule_X (n : ℕ) (k : Fin (n + 1)) :
+    (MvPolynomial.X k : MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ)) ∈
+      MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 1 :=
+  (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_X _ k)
+
+/-- The standard chart `D₊(T_k)` of `ℙⁿ_ℤ`. -/
+noncomputable def chartZ (n : ℕ) (k : Fin (n + 1)) : (projectiveSpaceZ.{u} n).Opens :=
+  Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) (MvPolynomial.X k)
+
+/-- The section `T_j / T_k` of `ℙⁿ_ℤ` over the chart `D₊(T_k)`. -/
+noncomputable def ratioSection (n : ℕ) (k j : Fin (n + 1)) : Γ(projectiveSpaceZ.{u} n, chartZ n k) :=
+  Proj.awayToSection _ (MvPolynomial.X k)
+    (HomogeneousLocalization.Away.mk _ (mem_homogeneousSubmodule_X n k) 1 (MvPolynomial.X j)
+      (by simpa using mem_homogeneousSubmodule_X n j))
+
+/-- The germ of `p^* s` at a point depends only on the morphism `p`, not on how it is written. -/
+theorem germ_app_congr {Y P : Scheme.{u}} {p p' : Y ⟶ P} (h : p = p') (U : P.Opens) (y : Y)
+    (hy : y ∈ p ⁻¹ᵁ U) (r : Γ(P, U)) :
+    Y.presheaf.germ (p ⁻¹ᵁ U) y hy (p.app U r) =
+      Y.presheaf.germ (p' ⁻¹ᵁ U) y (h ▸ hy) (p'.app U r) := by
+  subst h
+  rfl
+
+/-- **Volume 10, Proposition 6.1.9 of the handbook, affine case, in the coordinates of `ℙⁿ_ℤ`.**
+Let `C` be a Noetherian domain and let `Z` be `ℙⁿ_{Spec C}`, given as a fibre product of `Spec C`
+and `ℙⁿ_ℤ` with projections `g : Z ⟶ Spec C` and `q : Z ⟶ ℙⁿ_ℤ`. Let `i : Y ⟶ Z` be a closed
+immersion from an integral scheme such that `i ≫ g` is an isomorphism over a nonempty open set.
+Let the generic point of `Y` lie over the chart `D₊(T_k)`, let `w_j` be the value at the generic
+point of `T_j / T_k`, and let `a ≠ 0` and `b_j` in `C` satisfy `a w_j = b_j` in the function field.
+Then the ideal `J = (b_j)` is nonzero and `i ≫ g` is the blowup of `Spec C` along `J`. -/
+theorem isBlowup_of_isPullback {C : Type u} [CommRing C] [IsDomain C] [IsNoetherianRing C]
+    {n : ℕ} {Z Y : Scheme.{u}} {g : Z ⟶ Spec (.of C)} {q : Z ⟶ projectiveSpaceZ.{u} n}
+    (H : IsPullback g q (terminal.from _) (terminal.from _)) [IsIntegral Y] (i : Y ⟶ Z)
+    [IsClosedImmersion i] (V : (Spec (.of C)).Opens) (hV : (V : Set (Spec (.of C))).Nonempty)
+    [IsIso ((i ≫ g) ∣_ V)] {k : Fin (n + 1)} (hk : genericPoint Y ∈ (i ≫ q) ⁻¹ᵁ chartZ n k)
+    {a : C} (ha : a ≠ 0) (b : Fin (n + 1) → C)
+    (hb : ∀ j, toFunctionField (i ≫ g) a *
+      Y.presheaf.germ _ _ hk ((i ≫ q).app _ (ratioSection n k j)) =
+        toFunctionField (i ≫ g) (b j)) :
+    Ideal.span (Set.range b) ≠ ⊥ ∧
+      IsBlowup (i ≫ g) (Algebra.specIdealSheaf (Ideal.span (Set.range b))) := by
+  classical
+  let 𝒯 := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)
+  let : Algebra (ULift.{u} ℤ) C := ULift.algebra' ℤ C
+  let 𝒜 : ℕ → Submodule C (C ⊗[ULift.{u} ℤ] MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ)) :=
+    fun d => (𝒯 d).baseChange C
+  let φ := baseChangeHom 𝒯 C
+  let m := Proj.map φ (irrelevant_le_map_baseChangeHom 𝒯 C)
+  let e : ⊤_ Scheme.{u} ≅ Spec (.of (ULift.{u} ℤ)) :=
+    terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
+  have H' : IsPullback q g (projToSpec 𝒯)
+      (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) C))) :=
+    H.flip.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) e (by simp) (by simp)
+      (specULiftZIsTerminal.hom_ext _ _) (specULiftZIsTerminal.hom_ext _ _)
+  obtain ⟨E, hEq, hEg⟩ : ∃ E : Z ≅ Proj 𝒜, E.hom ≫ m = q ∧ E.hom ≫ projToSpec 𝒜 = g :=
+    ⟨_, IsPullback.isoIsPullback_hom_fst _ _ H' (isPullback_projToSpec 𝒯 C),
+      IsPullback.isoIsPullback_hom_snd _ _ H' (isPullback_projToSpec 𝒯 C)⟩
+  -- The generators `1 ⊗ T_j` of `C ⊗ ℤ[T_0, ..., T_n]`.
+  let s : Fin (n + 1) → C ⊗[ULift.{u} ℤ] MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ) :=
+    fun j => φ (MvPolynomial.X j)
+  have hs : ∀ j, s j ∈ 𝒜 1 := fun j => φ.map_mem (mem_homogeneousSubmodule_X n j)
+  have hsC : Algebra.adjoin C (Set.range s) = ⊤ := by
+    have h := Algebra.TensorProduct.adjoin_one_tmul_image_eq_top (A := C)
+      (Set.range (MvPolynomial.X : Fin (n + 1) → MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ)))
+      (MvPolynomial.adjoin_range_X)
+    rwa [← Set.range_comp] at h
+  have hgen : Algebra.adjoin (𝒜 0) (Set.range s) = ⊤ := adjoin_zero_eq_top 𝒜 hsC
+  have h0 : Function.Surjective (algebraMap C (𝒜 0)) :=
+    algebraMap_zero_surjective_of_adjoin 𝒜 (s := Set.range s) (by rintro _ ⟨j, rfl⟩; exact hs j)
+      hsC
+  -- The closed immersion into `Proj (C ⊗ ℤ[T_0, ..., T_n])`.
+  have hcomp : (i ≫ E.hom) ≫ projToSpec 𝒜 = i ≫ g := by rw [Category.assoc, hEg]
+  have : IsIso (((i ≫ E.hom) ≫ projToSpec 𝒜) ∣_ V) := by rw [hcomp]; infer_instance
+  have hq : i ≫ q = (i ≫ E.hom) ≫ m := by rw [Category.assoc, hEq]; rfl
+  have hk' : genericPoint Y ∈ (i ≫ E.hom) ⁻¹ᵁ Proj.basicOpen 𝒜 (s k) := by
+    rw [hq] at hk
+    exact hk
+  have key : ∀ j, chartSec 𝒜 (i ≫ E.hom) (s k)
+      (Away.mk 𝒜 (hs k) 1 (s j) (by simpa using hs j)) =
+        (i ≫ E.hom).app _ (m.app (chartZ n k) (ratioSection n k j)) := by
+    intro j
+    have h := congrArg (fun ψ => ψ.hom (Away.mk 𝒯
+      (mem_homogeneousSubmodule_X n k) 1 (MvPolynomial.X j)
+        (by rw [smul_eq_mul, mul_one]; exact mem_homogeneousSubmodule_X n j)))
+      (Proj.awayToSection_comp_appLE φ (irrelevant_le_map_baseChangeHom 𝒯 C)
+        (mem_homogeneousSubmodule_X n k))
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
+      CommRingCat.hom_ofHom, Away.map_mk] at h
+    have h2 : m.app (chartZ n k) (ratioSection n k j) =
+        Proj.awayToSection 𝒜 (s k) (Away.mk 𝒜 (hs k) 1 (s j) (by simpa using hs j)) := by
+      rw [ratioSection]
+      erw [Scheme.Hom.app_eq_appLE]
+      exact h
+    rw [h2]
+    rfl
+  have hb' : ∀ j, toFunctionField ((i ≫ E.hom) ≫ projToSpec 𝒜) a *
+      Y.presheaf.germ _ _ hk' (chartSec 𝒜 (i ≫ E.hom) (s k)
+        (Away.mk 𝒜 (hs k) 1 (s j) (by simpa using hs j))) =
+        toFunctionField ((i ≫ E.hom) ≫ projToSpec 𝒜) (b j) := by
+    intro j
+    rw [hcomp, key, ← hb j, germ_app_congr hq]
+    rfl
+  have := isBlowup_of_mul_eq 𝒜 s hs hgen h0 (i ≫ E.hom) V hV hk' ha b hb'
+  rwa [hcomp] at this
+
+end Coordinates
 
 end ProjectiveBirational
 

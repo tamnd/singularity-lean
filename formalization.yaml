@@ -11112,6 +11112,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case, for B Noetherian: the map from Y to Spec B in exists_iso_blowupScheme is the blowup of Spec B along the ideal sheaf of a nonzero ideal J.'
+    - name: Singularity.ProjectiveBirational.exists_iso_blowupScheme_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case with a prescribed ideal: in the setting of exists_iso_blowupScheme, if the generic point lies in the chart D+(s_k), w_j is the value of s_j / s_k in the function field, and a nonzero a and g_j in B satisfy a w_j = g_j, then J = (g_j) is nonzero and Y is isomorphic over Spec B to the blowup of Spec B along J.'
+    - name: Singularity.ProjectiveBirational.isBlowup_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case with a prescribed ideal, for B Noetherian: in the setting of exists_iso_blowupScheme_of_mul_eq the map from Y to Spec B is the blowup of Spec B along the ideal sheaf of J = (g_j).'
     - name: Singularity.isProjOver_projectiveSpaceZ
       kind: theorem
       status: proved
@@ -11140,6 +11148,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case: the cited statement ProjectiveBirationalIsBlowup holds when the base is Spec B for a Noetherian domain B, with a nonzero ideal sheaf. The general case over a base quasi-projective over a Noetherian ring stays cited.'
+    - name: Singularity.ProjectiveBirational.adjoin_zero_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: a set that generates a graded B-algebra A over B generates it over the degree zero part of A.'
+    - name: Singularity.ProjectiveBirational.mem_homogeneousSubmodule_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the variable T_k of Z[T_0, ..., T_n] has degree 1.'
+    - name: Singularity.ProjectiveBirational.chartZ
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the standard chart D+(T_k) of the projective space P^n over Z.'
+    - name: Singularity.ProjectiveBirational.ratioSection
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the section T_j / T_k of the projective space P^n over Z on the chart D+(T_k).'
+    - name: Singularity.ProjectiveBirational.germ_app_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ of the pullback of a section along a morphism depends only on the morphism, not on how it is written.'
+    - name: Singularity.ProjectiveBirational.isBlowup_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case in the coordinates of P^n over Z: for a Noetherian domain C, a closed immersion i from an integral scheme Y into a fibre product Z of Spec C and P^n over Z, with i followed by the projection g to Spec C an isomorphism over a nonempty open set, the generic point of Y over the chart D+(T_k), and a nonzero a and b_j in C with a w_j = b_j for the values w_j of T_j / T_k in the function field, the ideal J = (b_j) is nonzero and i followed by g is the blowup of Spec C along J. This is the form that glues over a non affine base.'
     - name: Singularity.ProjectiveBirationalIsBlowup
       kind: statement
       status: known
