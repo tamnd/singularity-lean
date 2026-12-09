@@ -73241,3 +73241,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.3.6 of the handbook, Step 4 of the proof, the equality case: for an ideal I in the maximal ideal of a regular local ring, R/I is regular if and only if the dimension t of the image of I in m/m^2 equals the height of I. With the Jacobian rank J(q) = t at R = P_Q this gives Step 4; the identification of J(q) with t (Step 3) is not yet formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.CorankOne.tameCoordinate_hypotheses
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.7, for Theorem 19.2.6 (map node SG0V101908): the corank one point satisfies the hypotheses of Theorem 19.2.6 with M = k(x) and rho = |x| = e^(-1): every root alpha of every nonzero P has |y - alpha| > |x|, and for every Lambda_1 > |x| some root has |y - alpha| <= Lambda_1. The conclusion of the theorem is Singularity.CorankOne.translation_isApproximateAdditiveFlow.'
+    - name: Singularity.CorankOne.exists_valuation_eq_mul_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.7, for Theorem 19.2.6 (map node SG0V101908): Step 5 of Theorem 19.2.6 at alpha = c_N: for the minimal polynomial G_N of c_N, |G_N(y)| = |y - c_N| |theta_1 G_N(y)| with m = 1, the computation of Example 18.3.9, Step 4. The product form of G_N over roots of unity is not proved here.'
