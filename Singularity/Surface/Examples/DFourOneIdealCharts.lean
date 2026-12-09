@@ -34,9 +34,10 @@ On the chart `B = A[𝔪/x]` of `X_1` write `y_1 = y/x`, `z_1 = z/x` and `s = 1 
 * `B[Q/s] ≅ k[Y, R]`, with `y_1, z_1/s` going to `Y, R`. Here `x = -s R^2` and `z_1 = s R`.
 
 The chart of `y` is the same with `x` and `y` exchanged. On the chart `A[𝔪/z]` the ideal `I_Q` is
-the unit ideal, and `A[𝔪/z] ≅ k[X, Y, (X^3 + Y^3)⁻¹]`, with `x/z, y/z` going to `X, Y`.
+the unit ideal, and `A[𝔪/z] ≅ k[X, Y, (X^3 + Y^3)⁻¹]`, with `x/z, y/z` going to `X, Y`. There `z`
+is a unit, so this chart does not meet the exceptional divisor.
 
-Each isomorphism is built in the same way (`Singularity.DFourOneIdeal.isRegularRing_idealChart_of_inverse`):
+Each isomorphism is built in the same way (`Singularity.DFourOneIdeal.idealChartEquivOfInverse`):
 a map from the chart to the polynomial ring comes from the universal property of the chart
 (`Singularity.idealChartLift`), a map back is given on the variables, and the two composites are
 the identity because a map out of a chart is determined by the image of the base ring.
@@ -51,6 +52,11 @@ the identity because a map out of a chart is determined by the image of the base
 * `Singularity.DFourOneIdeal.isRegularRing_chartQ_x`, `isRegularRing_chartQ_z₁` and
   `isRegularRing_chartQ_s`: the three charts `B[Q/x]`, `B[Q/z_1]` and `B[Q/s]` are regular.
 * `Singularity.DFourOneIdeal.isRegularRing_idealChart_z`: the chart `A[𝔪/z]` is regular.
+* `Singularity.DFourOneIdeal.exists_ringEquiv_idealChart_X₁`, `exists_ringEquiv_idealChart_z₁`,
+  `exists_ringEquiv_idealChart_s` and `exists_ringEquiv_idealChart_z`: the isomorphisms of the
+  charts with the rings above, with the images of the generators, for computing ideals on the
+  charts.
+* `Singularity.DFourOneIdeal.isUnit_algebraMap_idealChart_z`: `z` is a unit on `A[𝔪/z]`.
 
 ## References
 
@@ -142,6 +148,31 @@ noncomputable def idealChartEquivOfInverse {S : Type*} [CommRing S] (β : R →+
     rw [show (φ.comp (chartLift β hI hf)) (algebraMap R (idealChart I f) f) =
       algebraMap R (idealChart I f) f from RingHom.congr_fun h1 f]
     exact algebraMap_mem_nonZeroDivisors_idealChart I f)
+
+theorem idealChartEquivOfInverse_algebraMap {S : Type*} [CommRing S] (β : R →+* S)
+    (hf : β f ∈ nonZeroDivisors S) (hI : I.map β ≤ span {β f}) (φ : S →+* idealChart I f)
+    (hφ : φ.comp β = algebraMap R (idealChart I f))
+    (hinv : ∀ ψ : idealChart I f →+* S, ψ.comp (algebraMap R (idealChart I f)) = β →
+      ψ.comp φ = RingHom.id S) (r : R) :
+    idealChartEquivOfInverse β hf hI φ hφ hinv (algebraMap R (idealChart I f) r) = β r :=
+  RingHom.congr_fun (chartLift_comp β hI hf) r
+
+theorem idealChartEquivOfInverse_apply_inv {S : Type*} [CommRing S] (β : R →+* S)
+    (hf : β f ∈ nonZeroDivisors S) (hI : I.map β ≤ span {β f}) (φ : S →+* idealChart I f)
+    (hφ : φ.comp β = algebraMap R (idealChart I f))
+    (hinv : ∀ ψ : idealChart I f →+* S, ψ.comp (algebraMap R (idealChart I f)) = β →
+      ψ.comp φ = RingHom.id S) (t : S) :
+    idealChartEquivOfInverse β hf hI φ hφ hinv (φ t) = t :=
+  (idealChartEquivOfInverse β hf hI φ hφ hinv).apply_symm_apply t
+
+theorem idealChartEquivOfInverse_eq_of_inv {S : Type*} [CommRing S] (β : R →+* S)
+    (hf : β f ∈ nonZeroDivisors S) (hI : I.map β ≤ span {β f}) (φ : S →+* idealChart I f)
+    (hφ : φ.comp β = algebraMap R (idealChart I f))
+    (hinv : ∀ ψ : idealChart I f →+* S, ψ.comp (algebraMap R (idealChart I f)) = β →
+      ψ.comp φ = RingHom.id S) {t : S} {a : idealChart I f} (ht : φ t = a) :
+    idealChartEquivOfInverse β hf hI φ hφ hinv a = t := by
+  rw [← ht]
+  exact idealChartEquivOfInverse_apply_inv β hf hI φ hφ hinv t
 
 /-- Under the hypotheses of `Singularity.DFourOneIdeal.idealChartEquivOfInverse`, if `S` is a
 regular ring, then so is the chart `R[I/f]`. -/
@@ -457,11 +488,13 @@ local notation "mk₁" => Ideal.Quotient.mk (span {chartOnePoly k})
 local notation "u₂" => algebraMap (MvPolynomial (Fin 2) k) (ChartTwo k)
 
 include hB in
-/-- **The chart `B[Q/X_1]` is regular** in characteristic 2. It is
-`k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3)`, with `X_1, y_1, z_1/X_1` going to `X_0, X_1, X_2`. -/
-theorem isRegularRing_idealChart_X₁ (h2 : (2 : k) = 0) :
-    IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) X₁) := by
-  have := isRegularRing_chartOne k h2
+/-- **The chart `B[Q/X_1]`** is `k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3)`, with
+`X_1, y_1, z_1/X_1` going to `X_0, X_1, X_2`. -/
+theorem exists_ringEquiv_idealChart_X₁ :
+    ∃ e : idealChart (chartIdeal X₁ y₁ z₁) X₁ ≃+* ChartOne k,
+      (∀ c, e (toC₁ (ιB c)) = mk₁ (C c)) ∧ e (toC₁ X₁) = mk₁ (X 0) ∧ e (toC₁ y₁) = mk₁ (X 1) ∧
+        e (toC₁ z₁) = mk₁ (X 0) * mk₁ (X 2) ∧
+          e (idealChartDiv (z₁_mem_chartIdeal X₁ y₁ z₁) X₁) = mk₁ (X 2) := by
   have hS : (mk₁ (X 0) * mk₁ (X 2) ^ 2 + 1 + mk₁ (X 1) ^ 3 : ChartOne k) = 0 := by
     rw [← map_pow, ← map_mul, ← map_pow, ← map_one mk₁, ← map_add, ← map_add]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (mem_span_singleton_self _)
@@ -504,7 +537,7 @@ theorem isRegularRing_idealChart_X₁ (h2 : (2 : k) = 0) :
       (Ideal.Quotient.lift_mk _ _ _).trans (eval₂Hom_X' _ _ _),
       (Ideal.Quotient.lift_mk _ _ _).trans (eval₂Hom_X' _ _ _)⟩
   have hβX' : β X₁ ∈ nonZeroDivisors (ChartOne k) := hβX ▸ ha
-  refine isRegularRing_idealChart_of_inverse β hβX' ?_ φ ?_ ?_
+  refine ⟨idealChartEquivOfInverse β hβX' ?_ φ ?_ ?_, fun c => ?_, ?_, ?_, ?_, ?_⟩
   · rw [chartIdeal, Ideal.map_span, Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton,
       map_add, map_one, map_pow, hβX, hβy, hβz]
     exact span_three_le (dvd_refl _) (dvd_mul_right _ _)
@@ -523,11 +556,30 @@ theorem isRegularRing_idealChart_X₁ (h2 : (2 : k) = 0) :
       · exact (congrArg ψ hφ1).trans ((RingHom.congr_fun hψ y₁).trans hβy)
       · exact (congrArg ψ hφ2).trans (map_idealChartDiv_eq hψ hβX' (z₁_mem_chartIdeal X₁ y₁ z₁)
           (by rw [hβX, hβz, mul_comm]; rfl))
+  · rw [idealChartEquivOfInverse_algebraMap]
+    exact RingHom.congr_fun hβk c
+  · rw [idealChartEquivOfInverse_algebraMap, hβX]
+  · rw [idealChartEquivOfInverse_algebraMap, hβy]
+  · rw [idealChartEquivOfInverse_algebraMap, hβz]
+  · exact idealChartEquivOfInverse_eq_of_inv _ _ _ _ _ _ hφ2
 
 include hB in
-/-- **The chart `B[Q/s]` is regular**, where `s = 1 + y_1^3`. It is the polynomial ring `k[Y, R]`,
-with `y_1, z_1/s` going to `Y, R`. -/
-theorem isRegularRing_idealChart_s : IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) (1 + y₁ ^ 3)) := by
+/-- **The chart `B[Q/X_1]` is regular** in characteristic 2, by the Jacobian criterion for
+`k[X_0, X_1, X_2]/(X_0 X_2^2 + 1 + X_1^3)`. -/
+theorem isRegularRing_idealChart_X₁ (h2 : (2 : k) = 0) :
+    IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) X₁) := by
+  have := isRegularRing_chartOne k h2
+  obtain ⟨e, -⟩ := exists_ringEquiv_idealChart_X₁ hB
+  exact IsRegularRing.of_ringEquiv e.symm
+
+include hB in
+/-- **The chart `B[Q/s]`**, where `s = 1 + y_1^3`, is the polynomial ring `k[Y, R]`, with
+`y_1, z_1/s` going to `Y, R`. -/
+theorem exists_ringEquiv_idealChart_s :
+    ∃ e : idealChart (chartIdeal X₁ y₁ z₁) (1 + y₁ ^ 3) ≃+* MvPolynomial (Fin 2) k,
+      (∀ c, e (toC₃ (ιB c)) = C c) ∧ e (toC₃ X₁) = -((1 + X 0 ^ 3) * X 1 ^ 2) ∧
+        e (toC₃ y₁) = X 0 ∧ e (toC₃ z₁) = (1 + X 0 ^ 3) * X 1 ∧
+          e (idealChartDiv (z₁_mem_chartIdeal X₁ y₁ z₁) (1 + y₁ ^ 3)) = X 1 := by
   have hs0 : (1 + X 0 ^ 3 : MvPolynomial (Fin 2) k) ≠ 0 := one_add_X_pow_three_ne_zero k 0
   have ha : -((1 + X 0 ^ 3) * X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ nonZeroDivisors _ :=
     mem_nonZeroDivisors_of_ne_zero (neg_ne_zero.2 (mul_ne_zero hs0 (pow_ne_zero _ (X_ne_zero _))))
@@ -554,7 +606,7 @@ theorem isRegularRing_idealChart_s : IsRegularRing (idealChart (chartIdeal X₁ 
     ⟨eval₂Hom ((toC₃).comp ιB)
       ![toC₃ y₁, idealChartDiv (z₁_mem_chartIdeal X₁ y₁ z₁) (1 + y₁ ^ 3)],
       eval₂Hom_comp_C _ _, eval₂Hom_X' _ _ _, eval₂Hom_X' _ _ _⟩
-  refine isRegularRing_idealChart_of_inverse β hβs' ?_ φ ?_ ?_
+  refine ⟨idealChartEquivOfInverse β hβs' ?_ φ ?_ ?_, fun c => ?_, ?_, ?_, ?_, ?_⟩
   · rw [chartIdeal, Ideal.map_span, Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton,
       hβX, hβz, map_add, map_one, map_pow, hβy]
     exact span_three_le ⟨-(X 1 ^ 2), by ring⟩ (dvd_mul_right _ _) (dvd_refl _)
@@ -577,13 +629,26 @@ theorem isRegularRing_idealChart_s : IsRegularRing (idealChart (chartIdeal X₁ 
           rw [hβz, map_add, map_one, map_pow, hβy]
           simp only [RingHom.id_apply]
           ring))
+  · rw [idealChartEquivOfInverse_algebraMap]
+    exact RingHom.congr_fun hβk c
+  · rw [idealChartEquivOfInverse_algebraMap, hβX]
+  · rw [idealChartEquivOfInverse_algebraMap, hβy]
+  · rw [idealChartEquivOfInverse_algebraMap, hβz]
+  · exact idealChartEquivOfInverse_eq_of_inv _ _ _ _ _ _ hφ1
 
 include hB in
-/-- **The chart `B[Q/z_1]` is regular.** It is the ring `k[Y, W, W⁻¹]`, with `y_1, X_1/z_1` going
-to `Y, W`. -/
-theorem isRegularRing_idealChart_z₁ : IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) z₁) := by
-  have : IsRegularRing (ChartTwo k) :=
-    isRegularRing_of_isLocalization (Submonoid.powers (X 1 : MvPolynomial (Fin 2) k))
+/-- **The chart `B[Q/s]` is regular**, where `s = 1 + y_1^3`, as a polynomial ring. -/
+theorem isRegularRing_idealChart_s : IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) (1 + y₁ ^ 3)) := by
+  obtain ⟨e, -⟩ := exists_ringEquiv_idealChart_s hB
+  exact IsRegularRing.of_ringEquiv e.symm
+
+include hB in
+/-- **The chart `B[Q/z_1]`** is the ring `k[Y, W, W⁻¹]`, with `y_1, X_1/z_1` going to `Y, W`. -/
+theorem exists_ringEquiv_idealChart_z₁ :
+    ∃ e : idealChart (chartIdeal X₁ y₁ z₁) z₁ ≃+* ChartTwo k,
+      (∀ c, e (toC₂ (ιB c)) = u₂ (C c)) ∧ e (toC₂ X₁) = -((1 + u₂ (X 0) ^ 3) * u₂ (X 1) ^ 2) ∧
+        e (toC₂ y₁) = u₂ (X 0) ∧ e (toC₂ z₁) = -((1 + u₂ (X 0) ^ 3) * u₂ (X 1)) ∧
+          e (idealChartDiv (X₁_mem_chartIdeal X₁ y₁ z₁) z₁) = u₂ (X 1) := by
   have : Module.Flat (MvPolynomial (Fin 2) k) (ChartTwo k) :=
     IsLocalization.flat _ (Submonoid.powers (X 1 : MvPolynomial (Fin 2) k))
   have hW : u₂ (X 1) * IsLocalization.Away.invSelf (S := ChartTwo k) (X 1 : MvPolynomial (Fin 2) k) = 1 :=
@@ -627,7 +692,7 @@ theorem isRegularRing_idealChart_z₁ : IsRegularRing (idealChart (chartIdeal X�
     (hφu _).trans (eval₂Hom_X' _ _ _)
   have hφk : φ.comp ((u₂).comp C) = (toC₂).comp ιB :=
     RingHom.ext fun c => (hφu _).trans (eval₂Hom_C _ _ _)
-  refine isRegularRing_idealChart_of_inverse β hβz' ?_ φ ?_ ?_
+  refine ⟨idealChartEquivOfInverse β hβz' ?_ φ ?_ ?_, fun c => ?_, ?_, ?_, ?_, ?_⟩
   · rw [chartIdeal, Ideal.map_span, Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton,
       hβX, hβz, map_add, map_one, map_pow, hβy]
     exact span_three_le ⟨u₂ (X 1), by ring⟩ (dvd_refl _)
@@ -655,6 +720,20 @@ theorem isRegularRing_idealChart_z₁ : IsRegularRing (idealChart (chartIdeal X�
           rw [hβz, hβX]
           simp only [RingHom.comp_apply, RingHom.id_apply]
           ring))
+  · rw [idealChartEquivOfInverse_algebraMap]
+    exact RingHom.congr_fun hβk c
+  · rw [idealChartEquivOfInverse_algebraMap, hβX]
+  · rw [idealChartEquivOfInverse_algebraMap, hβy]
+  · rw [idealChartEquivOfInverse_algebraMap, hβz]
+  · exact idealChartEquivOfInverse_eq_of_inv _ _ _ _ _ _ hφ1
+
+include hB in
+/-- **The chart `B[Q/z_1]` is regular**, as a localization of a polynomial ring. -/
+theorem isRegularRing_idealChart_z₁ : IsRegularRing (idealChart (chartIdeal X₁ y₁ z₁) z₁) := by
+  have : IsRegularRing (ChartTwo k) :=
+    isRegularRing_of_isLocalization (Submonoid.powers (X 1 : MvPolynomial (Fin 2) k))
+  obtain ⟨e, -⟩ := exists_ringEquiv_idealChart_z₁ hB
+  exact IsRegularRing.of_ringEquiv e.symm
 
 end QCharts
 
@@ -700,12 +779,12 @@ local notation "zB" => algebraMap A (idealChart (maxIdeal x y z) z) z
 local notation "ιZ" => RingHom.comp (algebraMap A (idealChart (maxIdeal x y z) z)) (algebraMap k A)
 local notation "u₀" => algebraMap (MvPolynomial (Fin 2) k) (ChartZ k)
 
-/-- **The chart `A[𝔪/z]` is regular.** It is the ring `k[X, Y, (X^3 + Y^3)⁻¹]`, with `x/z, y/z`
-going to `X, Y`; here `z = -1/(X^3 + Y^3)`. -/
-theorem isRegularRing_idealChart_z (hP : IsCubicPresentation k x y z)
-    (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0) : IsRegularRing Bz := by
-  have : IsRegularRing (ChartZ k) :=
-    isRegularRing_of_isLocalization (Submonoid.powers (X 0 ^ 3 + X 1 ^ 3 : MvPolynomial (Fin 2) k))
+/-- **The chart `A[𝔪/z]`** is the ring `k[X, Y, (X^3 + Y^3)⁻¹]`, with `x/z, y/z` going to `X, Y`;
+here `z = -1/(X^3 + Y^3)` is a unit. -/
+theorem exists_ringEquiv_idealChart_z (hP : IsCubicPresentation k x y z)
+    (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0) :
+    ∃ e : Bz ≃+* ChartZ k, (∀ c, e (algebraMap A Bz (algebraMap k A c)) = u₀ (C c)) ∧
+      e x₂ = u₀ (X 0) ∧ e y₂ = u₀ (X 1) ∧ IsUnit (e zB) := by
   have hG : (u₀ (X 0) ^ 3 + u₀ (X 1) ^ 3) *
       IsLocalization.Away.invSelf (S := ChartZ k) (X 0 ^ 3 + X 1 ^ 3 : MvPolynomial (Fin 2) k) =
         1 := by
@@ -741,7 +820,7 @@ theorem isRegularRing_idealChart_z (hP : IsCubicPresentation k x y z)
     have h1 := congrArg φ hG
     rw [map_mul, map_add, map_pow, map_pow, hφ0, hφ1, map_one] at h1
     linear_combination φ Gi * hzB - zB * h1
-  refine isRegularRing_idealChart_of_inverse α hαz' ?_ φ ?_ ?_
+  refine ⟨idealChartEquivOfInverse α hαz' ?_ φ ?_ ?_, fun c => ?_, ?_, ?_, ?_⟩
   · rw [map_maxIdeal, hαx, hαy, hαz]
     exact span_three_le ⟨u₀ (X 0), by ring⟩ ⟨u₀ (X 1), by ring⟩ (dvd_refl _)
   · refine hP.ext ?_ ?_ ?_ ?_
@@ -769,6 +848,26 @@ theorem isRegularRing_idealChart_z (hP : IsCubicPresentation k x y z)
           rw [hαz, hαy]
           simp only [RingHom.comp_apply, RingHom.id_apply]
           ring))
+  · rw [idealChartEquivOfInverse_algebraMap]
+    exact RingHom.congr_fun hαk c
+  · exact idealChartEquivOfInverse_eq_of_inv _ _ _ _ _ _ hφ0
+  · exact idealChartEquivOfInverse_eq_of_inv _ _ _ _ _ _ hφ1
+  · rw [idealChartEquivOfInverse_algebraMap, hαz]
+    exact hGu.neg
+
+/-- **The chart `A[𝔪/z]` is regular**, as a localization of a polynomial ring. -/
+theorem isRegularRing_idealChart_z (hP : IsCubicPresentation k x y z)
+    (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0) : IsRegularRing Bz := by
+  have : IsRegularRing (ChartZ k) :=
+    isRegularRing_of_isLocalization (Submonoid.powers (X 0 ^ 3 + X 1 ^ 3 : MvPolynomial (Fin 2) k))
+  obtain ⟨e, -⟩ := exists_ringEquiv_idealChart_z hP hf
+  exact IsRegularRing.of_ringEquiv e.symm
+
+/-- On the chart `A[𝔪/z]`, `z` is a unit, so the chart does not meet the exceptional divisor. -/
+theorem isUnit_algebraMap_idealChart_z (hP : IsCubicPresentation k x y z)
+    (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0) : IsUnit zB := by
+  obtain ⟨e, -, -, -, he⟩ := exists_ringEquiv_idealChart_z hP hf
+  exact (isUnit_map_iff e _).1 he
 
 end ZChart
 
