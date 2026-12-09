@@ -56,6 +56,7 @@ import Singularity.Scheme.ProjBaseChange
 import Singularity.Scheme.ProjChart
 import Singularity.Scheme.ProjSmooth
 import Singularity.Scheme.Projective
+import Singularity.Scheme.DiagonalRees
 import Singularity.Scheme.ProjectiveBaseChange
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue
