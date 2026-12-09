@@ -163,7 +163,9 @@ theorem IsBlowup.nonempty_blowupChartData (hp : IsBlowup p J) (U : X.affineOpens
       (map_idealChart_eq_span (hg i))
     mem_nonZeroDivisors := fun i => ?_
     exists_pow_mul_eq := fun i c => ?_
-    overlap := fun i l => ?_ }⟩
+    overlap := fun i l => ?_
+    chartEquiv := ψ
+    chartEquiv_appLE := hψ }⟩
   · -- The charts cover `p⁻¹ U`.
     have hy' : y ∈ Set.range (p ⁻¹ᵁ U.1).ι := by
       rw [Scheme.Opens.range_ι]

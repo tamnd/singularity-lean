@@ -9528,6 +9528,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the chart algebra: for a prime P of R[I/z_0] over the maximal ideal of R, the localization at P is a regular local ring, and the coordinates z_0, z_j/z_0, z_i that lie in P are pairwise distinct members of one regular system of parameters of it. This is the local form of the snc conclusion of Step 3 of Proposition 6.3.7.'
+    - name: Singularity.BlowupChartData.germ_appLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the scheme transfer: the germ at y of the pull back of a section a on U to the chart V_i is the image of the germ of a at p(y) under the map of stalks.'
+    - name: Singularity.BlowupChartData.exists_isLocalization_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the scheme transfer: the stalk of the blowup at a point y of the chart V_i is the localization of the chart A[J(U)/g_i] at a prime P over the prime of A at p(y), compatibly with the maps from A.'
+    - name: Singularity.IsBlowup.exists_isLocalization_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the scheme transfer: for the blowup of a locally Noetherian scheme along J and a point y over an affine open set U = Spec A, the stalk at y is the localization of a chart A[J(U)/g] with g in J(U) at a prime over the prime of A at p(y), compatibly with the maps from A.'
     - name: Singularity.Toric.nsmul_mem_monoid_iff
       kind: theorem
       status: proved
