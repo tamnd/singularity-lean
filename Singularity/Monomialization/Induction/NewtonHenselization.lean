@@ -108,7 +108,7 @@ theorem isSeparable_of_det_ne_zero {m : ℕ} {θ : Fin m → E}
     have h1 : (A.map (algebraMap L E)).det = 0 :=
       (RingHom.map_det (algebraMap L E) A).symm.trans (by rw [h0, map_zero])
     have h2 : A.map (algebraMap L E) = Matrix.of fun i j => aeval θ (pderiv j (P i)) :=
-      Matrix.ext fun i k => hval _
+      Matrix.ext fun i k => hval (pderiv k (P i))
     rwa [h2] at h1
   have h0 : ∀ i, ∑ k, A i k • KaehlerDifferential.D F L (θL k) = 0 := fun i => by
     have h := derivation_aeval_eq_sum (KaehlerDifferential.D F L) θL (P i)
@@ -119,12 +119,14 @@ theorem isSeparable_of_det_ne_zero {m : ℕ} {θ : Fin m → E}
   have htop : (⊤ : Submodule L Ω[L⁄F]) = ⊥ := by
     rw [← KaehlerDifferential.span_range_derivation, Submodule.span_eq_bot]
     rintro _ ⟨x, rfl⟩
-    exact derivation_eq_zero_of_adjoin _ hw x
+    exact derivation_eq_zero_of_adjoin (KaehlerDifferential.D F L) hw x
   have : Algebra.FormallyUnramified F L :=
     ⟨subsingleton_of_forall_eq 0 fun ω => (Submodule.eq_bot_iff _).1 htop ω Submodule.mem_top⟩
+  have : Algebra.EssFiniteType F L :=
+    inferInstanceAs (Algebra.EssFiniteType F (IntermediateField.adjoin F (Set.range θ)))
   have : Algebra.IsSeparable F L := Algebra.FormallyUnramified.isSeparable F L
-  exact (isSeparable_map_iff L.val Subtype.val_injective).2
-    (Algebra.IsSeparable.isSeparable F (θL j))
+  have h := Algebra.IsSeparable.isSeparable F (θL j)
+  rwa [IsSeparable, IntermediateField.minpoly_eq] at h
 
 end Separable
 
@@ -219,9 +221,9 @@ theorem newton_mem_henselizationIn [IsAlgClosed (HahnSeries ℝ κ)]
   refine isSeparable_of_det_ne_zero (P := Q) (fun i => ?_) ?_ j
   · rw [aeval_eq_evalInt (hQ i)]
     exact congrFun hθ i
-  · have hmat : (Matrix.of fun i k => aeval θ (pderiv k (Q i))) = jacAt G θ := by
-      ext i k
-      exact aeval_eq_evalInt (by rw [← pderiv_map, hQ, pderiv_map]) θ
+  · have hmat : (Matrix.of fun i k => aeval θ (pderiv k (Q i))) = jacAt G θ :=
+      Matrix.ext fun i k => aeval_eq_evalInt (l := l) (P := pderiv k (G i))
+        (Q := pderiv k (Q i)) (by rw [← pderiv_map, hQ i, pderiv_map]) θ
     rw [hmat]
     intro h0
     exact hδ (by rw [← hJθ, h0, map_zero])
