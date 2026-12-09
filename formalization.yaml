@@ -10468,6 +10468,150 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10: a scheme with an immersion into P^n_R for a Noetherian ring R.'
+    - name: Singularity.ProjectiveBirational.exists_ringEquiv_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: an injective map from B to a domain C, with C generated as a ring by B and elements c_j with x_j = x_k c_j and x_k nonzero, identifies C over B with the chart B[J/x_k] of the blowup along J = (x_j).'
+    - name: Singularity.ProjectiveBirational.isDomain_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the chart B[J/t] of the blowup of a domain B is a domain for t nonzero.'
+    - name: Singularity.ProjectiveBirational.injective_algebraMap_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from a domain B to the chart B[J/t] is injective for t nonzero.'
+    - name: Singularity.ProjectiveBirational.eq_of_comp_eq_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: two morphisms to Z that agree after p : Z to S and land over an open set V of S on which p is an isomorphism are equal.'
+    - name: Singularity.ProjectiveBirational.dense_preimage_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: for an open immersion W into Spec D with D a domain and B to D injective, the inverse image in W of an open set of Spec B that contains the zero ideal is dense.'
+    - name: Singularity.ProjectiveBirational.eq_of_isOpenImmersion_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: two morphisms over Spec B from an open subscheme of Spec D, with D a domain and B to D injective, to a scheme separated over Spec B and isomorphic to it over an open set containing the zero ideal, are equal.'
+    - name: Singularity.ProjectiveBirational.genericPoint_mem_of_nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the generic point of an integral scheme is in each nonempty open set.'
+    - name: Singularity.ProjectiveBirational.mem_of_asIdeal_eq_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the zero ideal of B is in each nonempty open set of Spec B.'
+    - name: Singularity.ProjectiveBirational.genericPoint_mem_of_isIso_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if f : Y to Spec B is an isomorphism over a nonempty open set V, the generic point of the integral scheme Y maps into V.'
+    - name: Singularity.ProjectiveBirational.toFunctionField
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from B to the function field of an integral scheme Y given by a morphism Y to Spec B.'
+    - name: Singularity.ProjectiveBirational.germ_appLE_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ of the pullback of a section is the image of the germ of the section under the stalk map.'
+    - name: Singularity.ProjectiveBirational.le_preimage_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: each open set lies in the inverse image of the whole scheme.'
+    - name: Singularity.ProjectiveBirational.germ_appLE_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ at the generic point of the image of b in the sections of an open set is the image of b in the function field.'
+    - name: Singularity.ProjectiveBirational.injective_germ_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from a domain B to a stalk of Spec B is injective.'
+    - name: Singularity.ProjectiveBirational.toFunctionField_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if the stalk map at the generic point is an isomorphism, the map from the domain B to the function field is injective.'
+    - name: Singularity.ProjectiveBirational.exists_toFunctionField_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: if the stalk map at the generic point is an isomorphism, finitely many elements of the function field have a common nonzero denominator in B.'
+    - name: Singularity.ProjectiveBirational.mapId_mk_mul_mapId_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: for f, g of degree 1 outside a prime P, (q/f)(f/g) = q/g in the homogeneous localization at P.'
+    - name: Singularity.ProjectiveBirational.isUnit_mapId_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: for f outside a prime P, the fraction f/g is a unit of the homogeneous localization at P.'
+    - name: Singularity.ProjectiveBirational.not_isUnit_mapId_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: for f in a prime P, the fraction f/g is not a unit of the homogeneous localization at P.'
+    - name: Singularity.ProjectiveBirational.away_mk_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: a monomial in elements v_j of degree 1 over a power of f is the product of powers of the fractions v_j/f.'
+    - name: Singularity.ProjectiveBirational.isPrime_asIdeal
+      kind: instance
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the ideal of a point of Proj is prime.'
+    - name: Singularity.ProjectiveBirational.germ_awayToSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ of the section of D+(f) given by an element of the homogeneous localization at f is its image in the homogeneous localization at the point.'
+    - name: Singularity.ProjectiveBirational.specMap_awayToSection_awayι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the chart Spec of the sections of D+(f) into Proj is awayι after the isomorphism with the homogeneous localization at f.'
+    - name: Singularity.ProjectiveBirational.chartBase
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from B to the sections of the chart i^(-1) D+(t) of Y.'
+    - name: Singularity.ProjectiveBirational.chartSec
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from the homogeneous localization at t to the sections of the chart i^(-1) D+(t) of Y.'
+    - name: Singularity.ProjectiveBirational.chartSec_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: for a closed immersion i into Proj, the map from the homogeneous localization at t to the sections of i^(-1) D+(t) is surjective.'
+    - name: Singularity.ProjectiveBirational.fromSpec_comp_projToSpec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: on the affine chart i^(-1) D+(t), the map Y to Spec B is Spec of the map from B to the sections.'
+    - name: Singularity.ProjectiveBirational.chartBase_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the map from B to the sections of i^(-1) D+(t) factors through the degree 0 part and the homogeneous localization at t.'
+    - name: Singularity.ProjectiveBirational.germ_chartSec
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ of the section of i^(-1) D+(t) given by z is the image of z in the homogeneous localization at the image point under the stalk map.'
+    - name: Singularity.ProjectiveBirational.germ_chartBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the germ at the generic point of the image of b in the sections of i^(-1) D+(t) is the image of b in the function field.'
+    - name: Singularity.ProjectiveBirational.comp_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: rewriting g followed by p inside a followed by g followed by p.'
+    - name: Singularity.ProjectiveBirational.comp_comp_eq'
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: rewriting a followed by g inside a followed by g followed by p.'
+    - name: Singularity.ProjectiveBirational.snd_comp_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the pullback square followed by a map h with f followed by h equal to t.'
+    - name: Singularity.ProjectiveBirational.coe_support_specIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.1.9 of Volume 10: the support of the ideal sheaf of J on Spec B is the zero locus of J.'
+    - name: Singularity.ProjectiveBirational.exists_iso_blowupScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case [Har, Theorem II.7.17]: for a domain B, a graded B-algebra A generated in degree 1 by finitely many elements over A_0 with B onto A_0, and an integral scheme Y with a closed immersion into Proj A whose map to Spec B is an isomorphism over a nonempty open set, Y is isomorphic over Spec B to the blowup of Spec B along a nonzero finitely generated ideal J.'
+    - name: Singularity.ProjectiveBirational.exists_isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9, affine case, for B Noetherian: the map from Y to Spec B in exists_iso_blowupScheme is the blowup of Spec B along the ideal sheaf of a nonzero ideal J.'
     - name: Singularity.ProjectiveBirationalIsBlowup
       kind: statement
       status: known
