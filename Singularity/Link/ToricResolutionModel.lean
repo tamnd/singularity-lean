@@ -10,13 +10,13 @@ import Singularity.Link.ToricVarietyNormal
 import Singularity.Scheme.ToricNormalFan
 
 /-!
-# The toric morphism of a fan inside a cone is a model, up to properness
+# The toric morphism of a fan inside a cone is a model
 
-Step 1 of the proof of Proposition 7.5.4(3) of Volume 10 (`Singularity.ToricResolution`). Let `σ` be a cone, `m_0` a lattice point in the interior of `σ^∨`, `π = (χ^{m_0})` on `U_σ`, and `Σ` a fan with a cone, whose cones lie in `σ`. This file proves the properties of a model of `(U_σ, π)` other than properness for the toric morphism `p : X_Σ → U_σ`: `X_Σ` is reduced, `p` is an isomorphism over the complement `D(χ^{m_0})` of `V(π)`, and the preimage of `D(χ^{m_0})` is dense. So `p` is a model as soon as it is proper (`Singularity.Fan.isModel_toricMorphism`). Properness of `p` is part of Theorem 6.4.5(2) and is not proved here.
+Step 1 of the proof of Proposition 7.5.4(3) of Volume 10 (`Singularity.ToricResolution`). Let `σ` be a cone, `m_0` a lattice point in the interior of `σ^∨`, `π = (χ^{m_0})` on `U_σ`, and `Σ` a fan with a cone, whose cones lie in `σ`. This file proves that the toric morphism `p : X_Σ → U_σ` is a model of `(U_σ, π)` when the cones of `Σ` cover `σ` (`Singularity.Fan.isModel_toricMorphism`): `X_Σ` is reduced, `p` is an isomorphism over the complement `D(χ^{m_0})` of `V(π)`, the preimage of `D(χ^{m_0})` is dense, and `p` is proper by Theorem 6.4.5(2).
 
 ## The proof
 
-The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Singularity.Toric.isFan_faces`). The chart `U_σ → X_{Σ_σ}` is an isomorphism, since every face of `σ` lies in `σ`. Through it, `p` is the toric morphism `f : X_Σ → X_{Σ_σ}` of Section 6.4 (`Singularity.Fan.toricMorphism_comp_ι`). Since `m_0` is in the interior of `σ^∨`, `σ ∩ m_0^⊥ = 0`, so `D(χ^{m_0})` is the image of the torus `U_0 → U_σ`. By Corollary 6.5.4(1) (`Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`), `f^{-1}(U_0)` is the torus of `X_Σ` and `f` is an isomorphism over `U_0`. The torus of `X_Σ` is dense (`Singularity.Fan.dense_opensRange_ι_bot`). The charts are spectra of domains, so `X_Σ` is reduced.
+The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Singularity.Toric.isFan_faces`). The chart `U_σ → X_{Σ_σ}` is an isomorphism, since every face of `σ` lies in `σ`. Through it, `p` is the toric morphism `f : X_Σ → X_{Σ_σ}` of Section 6.4 (`Singularity.Fan.toricMorphism_comp_ι`). Since `m_0` is in the interior of `σ^∨`, `σ ∩ m_0^⊥ = 0`, so `D(χ^{m_0})` is the image of the torus `U_0 → U_σ`. By Corollary 6.5.4(1) (`Singularity.Fan.preimage_torus` and `Singularity.Fan.isIso_morphismRestrict_torus`), `f^{-1}(U_0)` is the torus of `X_Σ` and `f` is an isomorphism over `U_0`. The torus of `X_Σ` is dense (`Singularity.Fan.dense_opensRange_ι_bot`). The charts are spectra of domains, so `X_Σ` is reduced. If the cones of `Σ` cover `σ`, then `|Σ| = σ = |Σ_σ|`, so `Σ` subdivides `Σ_σ`, `f` is proper by Theorem 6.4.5(2) (`Singularity.Fan.isProper_subdivisionMorphism`), and so is `p`.
 
 ## Main results
 
@@ -26,7 +26,9 @@ The faces of `σ` form a fan `Σ_σ`, the normal fan of the ideal `(χ^0)` (`Sin
 * `Singularity.Fan.toricMorphism_comp_ι`: `p` followed by this chart is the toric morphism of the subdivision.
 * `Singularity.Fan.isIso_restrict_toricMorphism`: `p` is an isomorphism over `D(χ^{m_0})`.
 * `Singularity.Fan.preimage_supportCompl_toricBoundary`: `p^{-1}(D(χ^{m_0}))` is the torus of `X_Σ`.
-* `Singularity.Fan.isModel_toricMorphism`: if `p` is proper, it is a model of `(U_σ, π)`.
+* `Singularity.Fan.support_faces`: the support of the fan of faces of `σ` is `σ`.
+* `Singularity.Fan.isProper_toricMorphism`: `p` is proper if the cones of `Σ` cover `σ`, from `Singularity.Fan.isProper_subdivisionMorphism`.
+* `Singularity.Fan.isModel_toricMorphism`: if the cones of `Σ` cover `σ`, `p` is a model of `(U_σ, π)`.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits
@@ -165,6 +167,25 @@ theorem preimage_supportCompl_toricBoundary {τ : PointedCone ℝ (Fin r → ℝ
   rw [← preimage_ι_faces_torus hσ m₀ hm₀, ← Scheme.Hom.comp_preimage, toricMorphism_comp_ι]
   exact preimage_torus k (exists_le_faces hσ hF) hτ
 
+omit [Field k] in
+/-- The support of the fan of faces of `σ` is `σ`. -/
+theorem support_faces : support (faces hσ).cones = (σ : Set (Fin r → ℝ)) :=
+  le_antisymm (Set.iUnion₂_subset fun _ hτ => hτ.le) fun _ hu =>
+    Set.mem_biUnion (show σ ∈ (faces hσ).cones from isFace_refl σ) hu
+
+include hσ hF in
+/-- **Proposition 7.5.4(3)**, from Theorem 6.4.5(2): if the cones of `Σ` cover `σ`, the toric morphism `p : X_Σ → U_σ` is proper. Through the chart `U_σ ≅ X_{Σ_σ}`, `p` is the toric morphism of the subdivision `Σ` of the fan `Σ_σ` of faces of `σ` (`Singularity.Fan.isProper_subdivisionMorphism`). -/
+theorem isProper_toricMorphism (hs : support F.cones = (σ : Set (Fin r → ℝ))) :
+    IsProper (F.toricMorphism k σ hF) := by
+  have := isIso_ι_faces k hσ
+  have : IsProper (subdivisionMorphism k (exists_le_faces hσ hF)) :=
+    isProper_subdivisionMorphism k _ (by rw [hs, support_faces])
+  have e : F.toricMorphism k σ hF = subdivisionMorphism k (exists_le_faces hσ hF) ≫
+      inv ((faces hσ).ι k ⟨σ, isFace_refl σ⟩) := by
+    rw [← toricMorphism_comp_ι k hσ hF, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
+  rw [e]
+  infer_instance
+
 end Fan
 
 namespace Fan
@@ -176,14 +197,15 @@ variable {r : ℕ} (F : Fan r) (k : Type u) [Field k]
 variable {F} {σ : PointedCone ℝ (Fin r → ℝ)}
 
 /-- **Proposition 7.5.4(3)**, the model. Let `σ` be a cone, `m_0` a lattice point in the interior
-of `σ^∨`, `π = (χ^{m_0})` on `U_σ`, and `Σ` a fan with a cone, whose cones lie in `σ`. If the toric
-morphism `p : X_Σ → U_σ` is proper, it is a model of `(U_σ, π)`. -/
+of `σ^∨`, `π = (χ^{m_0})` on `U_σ`, and `Σ` a fan with a cone, whose cones lie in `σ` and cover `σ`.
+Then the toric morphism `p : X_Σ → U_σ` is a model of `(U_σ, π)`. It is proper by Theorem 6.4.5(2)
+(`Singularity.Fan.isProper_toricMorphism`), since `Σ` subdivides the fan of faces of `σ`. -/
 theorem isModel_toricMorphism (hσ : IsToricCone σ) (hF : ∀ τ ∈ F.cones, τ ≤ σ)
     {τ : PointedCone ℝ (Fin r → ℝ)} (hτ : τ ∈ F.cones) (m₀ : monoid σ)
     (hm₀ : toReal (m₀ : Fin r → ℤ) ∈ interior (dual σ : Set (Fin r → ℝ)))
-    (hp : IsProper (F.toricMorphism k σ hF)) :
+    (hs : support F.cones = (σ : Set (Fin r → ℝ))) :
     IsModel (F.toricMorphism k σ hF) (toricBoundary k σ m₀) where
-  isProper := hp
+  isProper := isProper_toricMorphism k hσ hF hs
   isReduced := inferInstance
   isIso_restrict := isIso_restrict_toricMorphism k hσ hF hτ m₀ hm₀
   dense_preimage := by
