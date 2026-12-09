@@ -75136,6 +75136,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1436. Volume 10 of the handbook, Section 6.1, the blowup is local on an open cover of the base, used for Corollary 25.1.2(a) with a projective model: a morphism that is the blowup over each member of an open cover of X is the blowup of X.'
+    - name: Singularity.exists_mem_basicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the blowup of Proj A along D is Proj B and is Proj over R, for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the basic open sets D(x) with x in s cover Proj A when s generates A in degree 1.'
+    - name: Singularity.isUniversalBlowup_diagReesToProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the blowup of Proj A along D is Proj B and is Proj over R, for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): if the inverse image of D on each chart Spec A_(x) is the ideal sheaf of I_(x), then Proj B to Proj A is the blowup of Proj A along D.'
+    - name: Singularity.isProjOver_diagReesToProj_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the blowup of Proj A along D is Proj B and is Proj over R, for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): Proj B to Proj A followed by Proj A to Spec R is Proj over R.'
+    - name: Singularity.exists_isUniversalBlowup_isProjOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the blowup of Proj A along D is Proj B and is Proj over R, for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): the blowup of Proj A along such an ideal sheaf D exists and is Proj over R.'
     - name: Singularity.IsFiniteTypeIdeal
       kind: definition
       status: proved
