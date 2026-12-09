@@ -19,6 +19,8 @@ The proof is pointwise. Off the preimage of the support of `π` the stalk of `J`
 
 In `exists_boundarySection_of_controls_everywhere`, item 1 is Lemma 8.2.4(3) (`exists_linkPoint_centre`), from the local rings of `Y₁` being domains and the inverse image of `π` being invertible. The property `IsStepAt` of the step that the value argument of Proposition 9.3.5(3) starts from, and the log regularity of Proposition 9.1.2(c) are hypotheses. Lemma 9.1.8 is proved in characteristic `p`, which is the hypothesis `hp`. Admissibility of `J` is the stalkwise inclusion `π ⊆ √J`.
 
+The form of the book, for the normalized blowup along the step `step(I, J)` of a boundary pair whose boundary ideal is invertible, is `IsBoundaryPair.exists_step_principalization` in `Singularity.Frames.PrincipalizationStep`. There the hypotheses of `exists_boundarySection_of_controls_everywhere` are proved, from the cited results `KatoChartNear` (A.3.2) and `KatoLogRefinement` (Proposition 9.1.2(c)).
+
 Invertibility needs less. When the local rings of `Y₁` are domains and `π 𝒪_{Y₁}` is invertible, the generator `g` of item 2 is nonzero because the generator of `π 𝒪_{Y₁,y}` lies in the radical of `(g)`, so items 3 and Proposition 9.1.2(c) are not needed. Item 1 is Lemma 8.2.4(3) (`exists_linkPoint_centre`), proved with A.1.16. This gives `principal_of_controls_everywhere`, which Step 3 of the proof of Theorem 12.3.1 (`exists_regular_model`) applies to the step of Proposition 9.3.5(1), (2).
 
 ## Main results

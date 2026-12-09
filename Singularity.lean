@@ -75,6 +75,7 @@ import Singularity.Frames.Principalization
 import Singularity.Frames.OneBlowupUnit
 import Singularity.Frames.Integral
 import Singularity.Frames.NormalizedDescent
+import Singularity.Frames.PrincipalizationStep
 import Singularity.Frames.RegularParameters
 import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
