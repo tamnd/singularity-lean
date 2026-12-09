@@ -4,6 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.95 - 2026-12-09
+
+This release proves Krull's bound on immediate extensions, so its named input is removed. It adds the degree of a purely inseparable extension of exponent one, Neumann's finiteness lemma, the roots of an additive polynomial, Proposition 3.3.7 for a separable extension, more steps of Example 16.6.5 and of Theorem 7.5.3(1), and the toric resolution as an isomorphism over the regular locus.
+
+### Added
+- Proposition 3.1.4(d): [L:K] = p^m for a minimal generating set of a purely inseparable extension of exponent one (#2488)
+- Proposition 3.3.7 for a separable extension of F-finite fields: the extending p-basis from Theorem 3.2.7 (#2490) and the Jacobian ideal (#2492)
+- Lemma 5.1.3(b): finiteness of the representations, after Neumann, from Higman's lemma (#2489)
+- Theorem 5.4.2(b) in book form: the roots of a separable p-polynomial form an F_p-space of dimension n (#2491)
+- Theorem 7.5.3(1): the monomial point at its centre (#2487)
+- Example 16.6.5, steps 10 and 11: the zero of the exchange polynomial near u, and pot(l', u, psi') <= 1 (#2494)
+- Theorem 24.3.1: the toric resolution is an isomorphism over the regular locus, assuming the covering half of Proposition 6.4.4(6) as the named hypothesis Fan.RegularLocusCovered (#2495)
+
+### Changed
+- Appendix A.4.14, Krull's bound on immediate extensions, is now proved (exists_forall_isImmediate_mk_le), and the named input KrullBound is removed from every result that used it (#2493)
+- The changelog of 0.11.94 now lists #2484 (#2486)
+
 ## 0.11.94 - 2026-12-09
 
 This release adds the Artin-Schreier extensions, Fitting ideals, the function field of a blowup, the basic properties of toric varieties, the closed and disjoint cells of the skeleton in Theorem 7.5.3(1), and the F-finite field F_p((t)) of Remark 17.6.5. It also removes duplicate and unused declarations.
