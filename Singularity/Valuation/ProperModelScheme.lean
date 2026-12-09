@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Valuation.AffineCenter
 import Singularity.Monomialization.Valuation.ModelLimit
 import Singularity.Valuation.T8ModelSchemeProper
 import Singularity.Valuation.T8ModelSchemeCenter
@@ -21,6 +22,7 @@ The gluing and the valuative criterion are not proved again here. The Lean work 
 * `ProperModel.functionFieldEquiv`, `ProperModel.functionFieldEquiv_eq`: the function field of the scheme is `K`, through any chart, and the isomorphism does not depend on the chart.
 * `ProperModel.localRing_injective`, `ProperModel.toModelPoint_bijective`, `ProperModel.modelPointEquiv`: a point of the scheme is determined by its local ring in `K`, and these local rings are the points of the model.
 * `ProperModel.center`, `ProperModel.localRing_center`, `ProperModel.toModelPoint_center`, `ProperModel.dominates_iff_eq_center`: the centre of `V` on the scheme is the only point whose stalk `V` dominates, and it is the point `centerPoint 𝒜 V` of the model.
+* `ProperModel.isCenter_iff_eq_center`, `ProperModel.existsUnique_isCenter`: the centre of `V` is its only centre on the scheme in the sense of `Singularity.Scheme.IsCenter`, for `V` as a valuation ring of the function field.
 
 ## The choices
 
@@ -223,6 +225,26 @@ noncomputable def modelPointEquiv : 𝒜.scheme ≃ ModelPoint 𝒜 :=
 theorem toModelPoint_center (V : ZariskiRiemann k K) :
     𝒜.toModelPoint (𝒜.center V) = centerPoint 𝒜 V :=
   ModelPoint.ext (𝒜.localRing_center V)
+
+/-! ### Centres in the sense of Definition 4.2.1 -/
+
+/-- **The centre of `V` is its only centre on the scheme.** For `V` as a valuation ring of the function field through the chart `A`, a point `x` is a centre of `V` in the sense of `Singularity.Scheme.IsCenter` if and only if `x` is the point `center V`. -/
+theorem isCenter_iff_eq_center {A : Subalgebra k K} (hA : A ∈ 𝒜.charts) (V : ZariskiRiemann k K)
+    (x : 𝒜.scheme) :
+    Singularity.Scheme.IsCenter
+        (V.toValuationSubring.comap (𝒜.functionFieldEquiv hA : 𝒜.scheme.functionField →+* K)) x ↔
+      x = 𝒜.center V := by
+  rw [← 𝒜.dominates_iff_eq_center hA V x]
+  refine and_congr Iff.rfl (forall_congr' fun f => ?_)
+  rw [valuation_comap_lt_one_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+  rfl
+
+/-- **A valuation of `K/k` has exactly one centre on the scheme of a proper model.** -/
+theorem existsUnique_isCenter {A : Subalgebra k K} (hA : A ∈ 𝒜.charts) (V : ZariskiRiemann k K) :
+    ∃! x : 𝒜.scheme, Singularity.Scheme.IsCenter
+      (V.toValuationSubring.comap (𝒜.functionFieldEquiv hA : 𝒜.scheme.functionField →+* K)) x :=
+  ⟨𝒜.center V, (𝒜.isCenter_iff_eq_center hA V _).2 rfl,
+    fun x hx => (𝒜.isCenter_iff_eq_center hA V x).1 hx⟩
 
 end ProperModel
 
