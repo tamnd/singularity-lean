@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Toric.ConeComplex
 import Singularity.Frames.Toric.ConeComplexExponents
+import Singularity.Frames.Toric.ConeComplexStar
 import Singularity.Frames.Toric.Multiplicity
 import Singularity.Frames.Toric.PerronZariski
 import Singularity.Frames.Toric.Projective
@@ -45,4 +46,5 @@ This folder proves the combinatorial theorems of toric resolution, Sections 6.4 
 * `ConeComplex`, `ConeComplex.HasRegularExponents`: finite complexes of toric monoids, the combinatorial input of the toric step of Theorem 12.1.3, and the regular exponents sought on them.
 * `ConeComplex.HasRegularSupport.hasRegularExponents`: a regular integral support function on a
   complex gives compatible exponents with regular normal fans.
+* `ConeComplex.Subdivision`, `ConeComplex.Subdivision.exists_starFan`: projective subdivisions of a complex, and one star subdivision of them.
 -/
