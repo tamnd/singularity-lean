@@ -19,10 +19,12 @@ Definition 16.3.1 of Volume 10 of the handbook. Let `a ∈ F` and `q = p^j`. A n
 
 * `qAdicCoeff_degree_lt`: `deg P_k < q`.
 * `eq_sum_qAdicCoeff`: the expansion `ψ = ∑_{k ≤ deg ψ} P_k (X^q - a)^k`.
+* `qAdicCoeff_eq_of_eq_sum`: the expansion is unique.
+* `qAdicCoeff_X_pow_sub_C`: the example after the definition, `X^q - a = (X^q - a)^1`. The MacLane degree `m(X^q - a, a, r) = 1` is `macLaneDegree_X_pow_sub_C` in `OneVariable/QAdicCount.lean`.
 
 ## Choices
 
-The expansion is defined over any field `F`; its properties need `0 < q`. The `q`-th root `b_0` of `a` is a parameter `b₀ ∈ Ω` with `b₀^q = a` in the uses; in characteristic `p` it is unique. Since `P_k = 0` for `k > deg ψ`, the maximum in the MacLane degree is taken over `k ≤ deg ψ`. Uniqueness of the expansion is not proved here.
+The expansion is defined over any field `F`; its properties need `0 < q`. The `q`-th root `b_0` of `a` is a parameter `b₀ ∈ Ω` with `b₀^q = a` in the uses; in characteristic `p` it is unique. Since `P_k = 0` for `k > deg ψ`, the maximum in the MacLane degree is taken over `k ≤ deg ψ`.
 -/
 
 open NNReal Polynomial
@@ -95,6 +97,44 @@ theorem eq_sum_qAdicCoeff (hq : 0 < q) (ψ : F[X]) :
   conv_lhs => rw [eq_sum_qAdicCoeff_add (a := a) (q := q) ψ (ψ.natDegree + 1),
     qAdicQuotient_eq_zero (a := a) hq ψ (Nat.lt_succ_self _)]
   simp
+
+theorem qAdicCoeff_succ (k : ℕ) (ψ : F[X]) :
+    qAdicCoeff a q (k + 1) ψ = qAdicCoeff a q k (ψ /ₘ (X ^ q - C a)) := by
+  rw [qAdicCoeff, qAdicCoeff, qAdicQuotient, qAdicQuotient, Function.iterate_succ_apply]
+
+/-- Definition 16.3.1, uniqueness of the `q`-adic expansion: if `ψ = ∑_{k < n} Q_k (X^q - a)^k` with `deg Q_k < q` and `Q_k = 0` for `k ≥ n`, then `Q_k = P_k` for every `k`. -/
+theorem qAdicCoeff_eq_of_eq_sum (hq : 0 < q) {Q : ℕ → F[X]} (hQ : ∀ k, (Q k).degree < q)
+    {n : ℕ} (hn : ∀ k, n ≤ k → Q k = 0) {ψ : F[X]}
+    (hψ : ψ = ∑ k ∈ Finset.range n, Q k * (X ^ q - C a) ^ k) (k : ℕ) :
+    qAdicCoeff a q k ψ = Q k := by
+  induction n generalizing ψ Q k with
+  | zero =>
+    rw [hψ, Finset.sum_range_zero, hn k k.zero_le, qAdicCoeff, qAdicQuotient,
+      Function.iterate_fixed (f := fun f : F[X] => f /ₘ (X ^ q - C a)) (zero_divByMonic _) k,
+      zero_modByMonic]
+  | succ n ih =>
+    have hdiv := div_modByMonic_unique (∑ i ∈ Finset.range n, Q (i + 1) * (X ^ q - C a) ^ i)
+      (Q 0) (monic_X_pow_sub_C a hq.ne') (f := ψ) ⟨by
+        rw [hψ, Finset.sum_range_succ', Finset.mul_sum, pow_zero, mul_one, add_comm]
+        exact congrArg (· + Q 0) (Finset.sum_congr rfl fun i _ => by ring), by
+        rw [degree_X_pow_sub_C hq]
+        exact hQ 0⟩
+    cases k with
+    | zero => rw [qAdicCoeff, qAdicQuotient, Function.iterate_zero_apply, hdiv.2]
+    | succ k =>
+      rw [qAdicCoeff_succ, hdiv.1]
+      exact ih (fun i => hQ (i + 1)) (fun i hi => hn (i + 1) (by omega)) rfl k
+
+/-- Definition 16.3.1, the example after it: the `q`-adic expansion of `X^q - a` at `a` is `(X^q - a)^1`, so `P_1 = 1` and `P_k = 0` for `k ≠ 1`. -/
+theorem qAdicCoeff_X_pow_sub_C (hq : 0 < q) (k : ℕ) :
+    qAdicCoeff a q k (X ^ q - C a) = if k = 1 then 1 else 0 := by
+  refine qAdicCoeff_eq_of_eq_sum hq (Q := fun i => if i = 1 then 1 else 0) (n := 2) (fun i => ?_)
+    (fun i hi => ite_eq_right_iff.2 fun h => absurd h (by omega)) (by simp) k
+  split_ifs
+  · rw [degree_one]
+    exact_mod_cast hq
+  · rw [degree_zero]
+    exact WithBot.bot_lt_coe q
 
 end Expansion
 

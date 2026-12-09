@@ -67597,6 +67597,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: existence of the q-adic expansion.'
+    - name: Singularity.Monomialization.qAdicCoeff_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the coefficient P_(k+1) of psi is the coefficient P_k of the first quotient.'
+    - name: Singularity.Monomialization.qAdicCoeff_eq_of_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: uniqueness of the q-adic expansion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.qAdicCoeff_X_pow_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the example after the definition, the q-adic expansion of X^q - a at a is (X^q - a)^1, so P_1 = 1 and P_k = 0 otherwise.'
     - name: Singularity.Monomialization.macLaneWeight
       kind: definition
       status: proved
@@ -67641,6 +67653,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: every weight is at most the weight at the MacLane degree, and the later weights are smaller when it is positive.'
+    - name: Singularity.Monomialization.macLaneDegree_X_pow_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 16.3.1 of the handbook: the example after the definition (E2 of Chapter 15), m(X^q - a, a, r) = 1 for every r > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_le
       kind: theorem
       status: proved
