@@ -75088,6 +75088,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1436. Volume 10 of the handbook, the morphism Proj B to Proj A is the blowup over each basic open set D(x), for Corollary 25.1.2(a) with a projective model (Hartshorne II.7.10(b)): if the inverse image of D on Spec A_(x) is the ideal sheaf of I_(x), then over D(x) the morphism Proj B to Proj A is the blowup along D.'
+    - name: Singularity.hom_ext_of_isUniversalBlowupOver_cover
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, Section 6.1, the blowup is local on an open cover of the base, used for Corollary 25.1.2(a) with a projective model: if f is the blowup over each member of an open cover of X, two morphisms h1 h2 with h1 f = h2 f and an invertible inverse image of D are equal.'
+    - name: Singularity.isUniversalBlowup_of_isUniversalBlowupOver_cover
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1436. Volume 10 of the handbook, Section 6.1, the blowup is local on an open cover of the base, used for Corollary 25.1.2(a) with a projective model: a morphism that is the blowup over each member of an open cover of X is the blowup of X.'
     - name: Singularity.IsFiniteTypeIdeal
       kind: definition
       status: proved
