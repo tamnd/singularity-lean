@@ -78095,6 +78095,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphisms of schemes of the proper models are compatible on points. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.IsKMorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A is the identity on K: its maps of stalks commute with the values in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isKMorphism_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphism of schemes for A <= B is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.IsKMorphism.apply_center
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K sends the centre of V on B to the centre of V on A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.IsKMorphism.le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A that is the identity on K gives A <= B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.IsKMorphism.eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K is the morphism ProperModel.map of A <= B, so it is unique. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.le_iff_exists_isKMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): A <= B if and only if there is a morphism from the scheme of B to the scheme of A over Spec k that is the identity on K, the relation of the book. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.map_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the morphisms of schemes of the proper models compose: the morphism for B <= C followed by the morphism for A <= B is the morphism for A <= C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.schemeLimit
       kind: definition
       status: proved
