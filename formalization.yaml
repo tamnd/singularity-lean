@@ -7467,6 +7467,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(2), the projectivity of rho: the normalized blowup rho of the normalization along B is locally projective (Proj of a finitely generated algebra generated in degree 1 over every affine open set), under the named hypothesis FiniteCompProjOver (EGA II 6.1.11 and 5.5.5(ii)), which is not proved.'
+    - name: Singularity.isOpen_of_mem_irreducibleComponents_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, Step 5 of the proof: in a Noetherian scheme whose local rings are domains, every irreducible component is open.'
+    - name: Singularity.connectedComponent_eq_irreducibleComponent_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2, Step 5 of the proof: in a Noetherian scheme whose local rings are domains, the connected component of a point is its irreducible component.'
+    - name: Singularity.isBoundaryPair_opens
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2(4): an irreducible open subscheme of a Noetherian normal variety, regular off a nowhere dense boundary, is integral and a boundary pair with the restricted boundary ideal.'
+    - name: Singularity.trivialFrame_pair
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 8.2.2 in book form, for a variety X possibly reducible and a boundary B containing the singular locus with empty interior: the normalization nu is finite, the disjoint union of normal integral varieties, one for each component, and an isomorphism over X minus B; the normalized blowup rho along pi = B O is locally projective (under the named hypothesis FiniteCompProjOver, A.2.3), proper, an isomorphism over the complement of V(pi), with pi O_X1 invertible; nu after rho is an isomorphism over X minus B, which is regular; X1 is a variety of dimension at most dim X, and each connected component of X1 is an open irreducible component which is integral, a boundary pair with invertible boundary ideal, of dimension at most dim X.'
     - name: Singularity.IsGeneratedByBoundarySections
       kind: definition
       status: proved
