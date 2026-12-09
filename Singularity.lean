@@ -363,6 +363,7 @@ import Singularity.Scheme.ToricNormalChart
 import Singularity.Scheme.ToricNormalizedChart
 import Singularity.Scheme.ToricNormalFan
 import Singularity.Scheme.ToricOrbitIdeal
+import Singularity.Scheme.ToricPlaneBlowup
 import Singularity.Scheme.ToricRegular
 import Singularity.Scheme.ToricRegularOrbit
 import Singularity.Scheme.ToricSncChart

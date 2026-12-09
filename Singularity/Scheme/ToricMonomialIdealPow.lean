@@ -20,7 +20,7 @@ The book deduces the claim from Zariski's theorem that products of integrally cl
 
 ## What is not proved
 
-The second claim of part 3, `Bl_I A² = X_{Σ_I}`, needs part 2, which is not formalized (see `Singularity.Scheme.ToricMonomialIdeal`).
+The second claim of part 3, `Bl_I A² = X_{Σ_I}`, is not in this file: it is `Singularity.Toric.planeBlowupIso` in `Singularity.Scheme.ToricPlaneBlowup`.
 -/
 
 open scoped Matrix NNReal

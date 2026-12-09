@@ -9935,7 +9935,19 @@ status:
     - name: Singularity.Toric.integralClosurePow_monomialIdeal_eq_pow
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, first claim: if a monomial ideal I of A[x, y] is integrally closed, then every power I^n is integrally closed, over any domain A. Proved directly for monomial ideals, in place of Zariski''s product theorem [ZS2, Appendix 5]. The second claim, Bl_I A^2 = X_Sigma_I, needs part 2.'
+      note: 'Milestone M1, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, first claim: if a monomial ideal I of A[x, y] is integrally closed, then every power I^n is integrally closed, over any domain A. Proved directly for monomial ideals, in place of Zariski''s product theorem [ZS2, Appendix 5]. The second claim, Bl_I A^2 = X_Sigma_I, is Singularity.Toric.planeBlowupIso.'
+    - name: Singularity.Toric.isToricCone_cone_planeBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, second claim: the cone R^2_{>=0} is a toric cone.'
+    - name: Singularity.Toric.planeBlowupIso
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, second claim: over a field k, the blowup of A^2 along an integrally closed monomial ideal I is the toric variety X_Sigma_I.'
+    - name: Singularity.Toric.planeBlowupIso_hom_toricMorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.6 (node SG0V10060Z), part 3, second claim: the iso Bl_I A^2 = X_Sigma_I is over A^2.'
     - name: Singularity.Toric.isNewtonPoint_nsmul_of_mem_integralClosurePow
       kind: theorem
       status: proved
