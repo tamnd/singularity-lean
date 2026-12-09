@@ -35,7 +35,7 @@ The book gets `[F(ϑ) : F] = p` from the degrees of `F(s)/E_0^h`, and the defect
 
 ## What is not proved
 
-The equality `[F : E_0^h] = p - 1` and the tameness of `F/E_0^h`; only the bound `[F : E_0^h] ≤ p - 1` is used. Step 5, the dependence.
+The equality `[F : E_0^h] = p - 1` and the tameness of `F/E_0^h`; only the bound `[F : E_0^h] ≤ p - 1` is used. Step 5, the dependence, is in `OneVariable/DependentDefectDependence.lean`.
 -/
 
 open NNReal HahnSeries Polynomial
