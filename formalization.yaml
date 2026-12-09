@@ -68193,6 +68193,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |zeta - 1| = |U|^(p^2 m).'
+    - name: Singularity.Monomialization.adjoinOne_bot_eq_adjoin_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: k(x) is the subfield generated over k by the one-term tuple x.'
+    - name: Singularity.Monomialization.isMonomialChart_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: for x = t, the chart S = (k[x]_(x); x; ;) is a monomial chart of l = k(x).'
+    - name: Singularity.Monomialization.zMonomial_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: for g = 1, the monomial x^g of S is x.'
+    - name: Singularity.Monomialization.adjMonomial_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: for e = p and g = 1, the unit monomial U^e x^(-g) is zeta = U^p / x.'
+    - name: Singularity.Monomialization.exists_eq_smul_iff_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: b_1 / p + b_2 = 0 exactly for the multiples b of (p, -1).'
+    - name: Singularity.Monomialization.absVal_adjMonomial_eq_one_iff_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |U^a x^b| = 1 exactly for the multiples of (p, -1).'
+    - name: Singularity.Monomialization.mem_support_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the support of psi = Y^p - x lies in {0, p}.'
+    - name: Singularity.Monomialization.coeff_zero_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: psi_0 = -x.'
+    - name: Singularity.Monomialization.coeff_self_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: psi_p = 1.'
+    - name: Singularity.Monomialization.isMonomial_coeff_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the coefficients psi_0 = -x and psi_p = 1 are monomials of S.'
+    - name: Singularity.Monomialization.absVal_coeff_mul_pow_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: |psi_0| = |psi_p| |U|^p = |x|.'
+    - name: Singularity.Monomialization.mem_dominantIndices_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the dominant indices of psi at U are N_0 = {0, p}.'
+    - name: Singularity.Monomialization.zero_mem_support_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: 0 and p lie in the support of psi.'
+    - name: Singularity.Monomialization.leastDominant_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the least dominant index is n_0 = 0.'
+    - name: Singularity.Monomialization.residualCoeff_one_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: c_1 = psi_p x / psi_0 = -1.'
+    - name: Singularity.Monomialization.residualCoeff_eq_zero_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: c_m = 0 for m at least 2.'
+    - name: Singularity.Monomialization.residualPoly_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residual polynomial is 1 - Z.'
+    - name: Singularity.Monomialization.rootMultiplicity_residualPoly_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residue 1 of zeta is a simple root of the residual polynomial 1 - Z.'
+    - name: Singularity.Monomialization.pot_eq_mul_rootMultiplicity_rootExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.4 of the handbook: the residual count pot(l, U, psi) = p mult(1 - Z), which is p times 1.'
     - name: Singularity.Monomialization.pow_eq_pow_sub_one_mul_of_prime
       kind: theorem
       status: proved
