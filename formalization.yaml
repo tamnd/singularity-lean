@@ -24224,6 +24224,50 @@ status:
       kind: theorem
       status: proved
       note: Map node SG0000000F, the affine case. The regular locus of a smooth algebra over a field is all of its spectrum.
+    - name: Singularity.Algebra.map_maximalIdeal_le_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'For a local homomorphism A -> B of local rings, the ideal m_A B is contained in m_B (Singularity/Algebra/FlatAscent.lean).'
+    - name: Singularity.Algebra.isLocalRing_closedFibre
+      kind: theorem
+      status: proved
+      note: 'For a local homomorphism A -> B of local rings, the closed fibre B / m_A B is a local ring (Singularity/Algebra/FlatAscent.lean).'
+    - name: Singularity.Algebra.map_maximalIdeal_closedFibre
+      kind: theorem
+      status: proved
+      note: 'The maximal ideal of B maps onto the maximal ideal of the closed fibre B / m_A B (Singularity/Algebra/FlatAscent.lean).'
+    - name: Singularity.Algebra.ringKrullDim_eq_add_ringKrullDim_closedFibre
+      kind: theorem
+      status: proved
+      note: 'Matsumura, Commutative Ring Theory, Theorem 15.1 (ii) in the flat case: for a flat local homomorphism A -> B of Noetherian local rings, dim B = dim A + dim (B / m_A B) (Singularity/Algebra/FlatAscent.lean).'
+    - name: Singularity.Algebra.exists_isRegularSystemOfParameters_of_flat
+      kind: theorem
+      status: proved
+      note: 'Matsumura, Commutative Ring Theory, proof of Theorem 23.7 (ii): for a flat local homomorphism A -> B of Noetherian local rings with A regular and a regular closed fibre, the image of a regular system of parameters of A has as many elements and extends to a regular system of parameters of B (Singularity/Algebra/FlatAscent.lean).'
+    - name: Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre
+      kind: theorem
+      status: proved
+      note: 'Appendix A.6.3, first piece. Matsumura, Commutative Ring Theory, Theorem 23.7 (ii): for a flat local homomorphism A -> B of Noetherian local rings with A regular and a regular closed fibre B / m_A B, B is regular (Singularity/Algebra/FlatAscent.lean). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_of_isSmoothAt
+      kind: theorem
+      status: proved
+      note: 'Map node SG0000000F, the local case. For a k-algebra S of finite type over a field k that is smooth at a prime p, the local ring S_p is regular (Singularity/Algebra/SmoothRegular.lean).'
+    - name: Singularity.Algebra.isRegularLocalRing_of_formallySmooth
+      kind: theorem
+      status: proved
+      note: 'Appendix A.6.3, a step. A local ring that is essentially of finite type and formally smooth over a field is regular (Singularity/Algebra/SmoothRegular.lean).'
+    - name: Singularity.Algebra.isRegularLocalRing_closedFibre_of_formallySmooth
+      kind: theorem
+      status: proved
+      note: 'Appendix A.6.3, a step. The closed fibre B / m_A B of a homomorphism of local rings A -> B, with B essentially of finite type and formally smooth over A, is a regular local ring (Singularity/Algebra/SmoothAscent.lean).'
+    - name: Singularity.Algebra.exists_isRegularSystemOfParameters_of_formallySmooth
+      kind: theorem
+      status: proved
+      note: 'Appendix A.6.3, a step. For a flat local homomorphism A -> B with A regular and B essentially of finite type and formally smooth over A, the image of a regular system of parameters of A extends to a regular system of parameters of B (Singularity/Algebra/SmoothAscent.lean).'
+    - name: Singularity.Algebra.isRegularLocalRing_of_formallySmooth_of_flat
+      kind: theorem
+      status: proved
+      note: 'Appendix A.6.3, a step. For a flat local homomorphism A -> B with A regular and B essentially of finite type and formally smooth over A, B is regular (Singularity/Algebra/SmoothAscent.lean).'
     - name: Singularity.Algebra.eq_bot_of_le_maximalIdeal_sq
       kind: theorem
       status: proved
