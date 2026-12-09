@@ -72349,6 +72349,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the isomorphism sends the class of sigma to the action of sigma on the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_range_unitsMap_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: a unit of L comes from a unit of an intermediate field F exactly when it lies in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_le_valueGroupImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value group of K lies in the value group of any intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value group of an intermediate field E does not change when E is viewed over a smaller intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueImage_extendScalars
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the residue field of an intermediate field E does not change when E is viewed over a smaller intermediate field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.range_unitsValuation_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the value map on the units of an intermediate field F has image the value group of F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueRatio_eq_one_of_mem_sup_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: for sigma in the inertia group, the residue of sigma(z)/z is 1 for z in the product of the units of the valuation ring and the units of the inertia field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_ramificationField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: the degree of the ramification field over K is the index of the ramification group in the inertia group times the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: the degree of the inertia field over K is the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relIndex_ramificationGroup_le_relIndex_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: for L/K finite Galois, the index of the ramification group in the inertia group is at most the index of the value group of the inertia field in that of the ramification field, by Dedekind''s bound [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relIndex_valueGroupImage_inertiaField_eq_one_and
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: over a henselian field and for L/K finite Galois, the value groups of K and the inertia field agree, the index of the value group of the inertia field in that of the ramification field is the index of the ramification group in the inertia group, and the residue degree of the ramification field over K is the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.valueGroupImage_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the inertia field has the same value group as K [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ramificationIndex_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the ramification index of the inertia field over K is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_ramificationField_inertiaField_and
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the degree and the ramification index of the ramification field over the inertia field are the index of the ramification group in the inertia group, and the residue degree is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueImage_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) and (d) of the handbook: over a henselian field and for L/K finite Galois, the inertia field and the ramification field have the same residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueIntermediateField_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the residue field of the ramification field is the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueIntermediateField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the residue field of the inertia field is the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the residue degree of the inertia field over K is its degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finrank_inertiaField_eq_finrank_separableClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the degree of the inertia field over K is the degree of the separable closure of the residue field of K in that of w [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessExtension_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(c) of the handbook, the inertia field: over a henselian field and for L/K finite Galois, the inertia field is a defectless extension of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.relfinrank_inertiaField_ramificationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the degree of the ramification field over the inertia field is the index of the value group of K in that of the ramification field [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaDegree_ramificationField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the residue degree of the ramification field over the inertia field is 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isDefectlessExtension_ramificationField_inertiaField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, the ramification field is a defectless extension of the inertia field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_valueGroupImage_ramificationField_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(d) of the handbook, the ramification field: over a henselian field and for L/K finite Galois, an element of the value group of w lies in the value group of the ramification field exactly when some power prime to p lies in the value group of K, so the quotient by the value group of K is the prime to p part [EP, Theorem 5.3.3]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame
       kind: definition
       status: proved
