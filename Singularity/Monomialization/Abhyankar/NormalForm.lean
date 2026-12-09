@@ -2,7 +2,9 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.FieldTheory.SeparablyGenerated
+import Mathlib.FieldTheory.TranscendentalSeparable
 import Singularity.Monomialization.Abhyankar.ResidueField
 import Singularity.Monomialization.Chart.Trivial
 import Singularity.Valuation.DecompositionField
@@ -18,10 +20,13 @@ Proposition 13.4.2(a) and (b) of Volume 10 of the handbook. Let `k` be perfect, 
 * `absVal_eval_map_le_one_and_residue`: over a trivially valued field `F`, `|p(u)| ≤ 1` and the residue of `p(u)` is `p̄(ū)` when `|u| ≤ 1`.
 * `exists_trivial_residueField_eq`: Proposition 13.4.2(b), with `κ₀ = k(W, θ)`, `W` in `K` with `|W_l| = 1`, and `θ ∈ K^h` with `|θ| ≤ 1`.
 * `IsNormalForm` and `exists_isNormalForm`: the normal form `κ₀ = k(W, θ)`, `x₁, …, x_r` of Proposition 13.4.2, with (a) and (b) as in the book.
+* `exists_trivial_residueField_eq_of_isSeparablyGenerated` and `exists_isNormalForm_of_isSeparablyGenerated`: the same over any field `k`, for `K` whose residue field is separably generated over `k`.
 
 ## The proof
 
-The proof is the book's, Steps 1 to 3. The residue field `κ_K` is finitely generated over `k` (`fg_residueField`), so over the perfect field `k` it has a separating transcendence basis `W̄`, and `κ_K = k(W̄)(ϑ̄)` for a primitive element `ϑ̄`. Lift `W̄` to `W ∈ K` with `|W| ≤ 1`. The residue map identifies the trivially valued field `F = k(W)` with `k(W̄)`, and carries a monic `g ∈ F[X]` to the minimal polynomial `ḡ` of `ϑ̄`. By Hensel's lemma in `K^h`, `g` has a root `θ ∈ K^h` with residue `ϑ̄`. A non-zero element of `κ₀ = F(θ)` is `h(θ)` with `h ∈ F[X]`, and `g` does not divide `h`, so its residue `h̄(ϑ̄)` is not zero and its absolute value is `1`.
+Perfectness of `k` is used only to find a separating transcendence basis of `κ_K`, so the proof gives the normal form over any `k` for which `κ_K` is separably generated over `k`, as in Theorem 4.3.3 (Knaf and Kuhlmann).
+
+The proof is the book's, Steps 1 to 3. The residue field `κ_K` is finitely generated over `k` (`fg_residueField`), so over the perfect field `k` it has a separating transcendence basis `W̄` (`exists_finset_isTranscendenceBasis_and_isSeparable`), and `κ_K = k(W̄)(ϑ̄)` for a primitive element `ϑ̄`. Lift `W̄` to `W ∈ K` with `|W| ≤ 1`. The residue map identifies the trivially valued field `F = k(W)` with `k(W̄)`, and carries a monic `g ∈ F[X]` to the minimal polynomial `ḡ` of `ϑ̄`. By Hensel's lemma in `K^h`, `g` has a root `θ ∈ K^h` with residue `ϑ̄`. A non-zero element of `κ₀ = F(θ)` is `h(θ)` with `h ∈ F[X]`, and `g` does not divide `h`, so its residue `h̄(ϑ̄)` is not zero and its absolute value is `1`.
 
 The book takes `W̄` of `s` elements. Mathlib gives `W̄` as a finite set of elements of `κ_K`, of `s = s(K)` elements since it is a transcendence basis, and the statement reindexes `W` by `Fin s`. The residues `W̄_l` are not `0`, so `|W_l| = 1`. Hensel's lemma is applied through `Singularity.henselianLocalRing_henselizationOver`, the henselian property of the valuation ring of `K^h`.
 -/
@@ -100,9 +105,20 @@ theorem absVal_eval_map_le_one_and_residue (p : F[X]) {u : HahnSeries ℝ κ} (h
 
 end Trivial
 
-/-- **Proposition 13.4.2(b)**, with the `W` of (a). Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`, with `s = s(K)`. There are `W₁, …, W_s ∈ K` with `|W_l| = 1` and `θ ∈ K^h` with `|θ| ≤ 1` such that the absolute value is trivial on `κ₀ = k(W, θ)` and the residue field of `κ₀` is the residue field `κ_K` of `K`. Since the absolute value is trivial on `κ₀`, the residue map is injective on `κ₀`, so it is an isomorphism `κ₀ → κ_K`. -/
-theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
-    (hK : K.FG) (h0 : corank K = 0) :
+variable (k) in
+/-- A separably generated extension `L / k` of finite type has a finite separating transcendence basis: a finite transcendence basis `s` with `L` separable over `k(s)`. Over a perfect field this is `exists_isTranscendenceBasis_and_isSeparable_of_perfectField`. -/
+theorem exists_finset_isTranscendenceBasis_and_isSeparable (L : Type*) [Field L] [Algebra k L]
+    [Algebra.EssFiniteType k L] [Algebra.IsSeparablyGenerated k L] :
+    ∃ s : Finset L, IsTranscendenceBasis k ((↑) : s → L) ∧
+      Algebra.IsSeparable (IntermediateField.adjoin k (s : Set L)) L := by
+  obtain ⟨s, hs, hsep⟩ := Algebra.IsSeparablyGenerated.isSeparable (k := k) (K := L)
+  have := finite_of_isTranscendenceBasis hs
+  obtain ⟨t, rfl⟩ := (Set.finite_coe_iff.1 this).exists_finset_coe
+  exact ⟨t, hs, hsep⟩
+
+/-- **Proposition 13.4.2(b)**, with the `W` of (a), for a residue field separably generated over `k`. Let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`, with `s = s(K)`, whose residue field `κ_K` is separably generated over `k`. The book takes `k` perfect, and uses this only to find a separating transcendence basis of `κ_K`. There are `W₁, …, W_s ∈ K` with `|W_l| = 1` and `θ ∈ K^h` with `|θ| ≤ 1` such that the absolute value is trivial on `κ₀ = k(W, θ)` and the residue field of `κ₀` is the residue field `κ_K` of `K`. Since the absolute value is trivial on `κ₀`, the residue map is injective on `κ₀`, so it is an isomorphism `κ₀ → κ_K`. -/
+theorem exists_trivial_residueField_eq_of_isSeparablyGenerated [IsAlgClosed (HahnSeries ℝ κ)]
+    [Algebra.IsSeparablyGenerated k (residueField K)] (hK : K.FG) (h0 : corank K = 0) :
     ∃ (W : Fin (residueTrdeg K).toNat → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ),
       (∀ l, W l ∈ K ∧ absVal (W l) = 1) ∧ θ ∈ henselizationIn K ∧ absVal θ ≤ 1 ∧
       (∀ c ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}), c ≠ 0 → absVal c = 1) ∧
@@ -111,7 +127,7 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
   set R := residueField K
   -- Step 1: a separating transcendence basis `W̄` of `κ_K` and a primitive element `ϑ̄`.
   have : Algebra.EssFiniteType k R := IntermediateField.essFiniteType_iff.2 (fg_residueField hK h0)
-  obtain ⟨s, hsb, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k R
+  obtain ⟨s, hsb, hsep⟩ := exists_finset_isTranscendenceBasis_and_isSeparable k R
   set B := IntermediateField.adjoin k (s : Set R)
   have : Algebra.EssFiniteType B R := Algebra.EssFiniteType.of_comp k B R
   have : FiniteDimensional B R := Algebra.finite_of_essFiniteType_of_isAlgebraic
@@ -256,6 +272,17 @@ theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries
   · rw [hrange]
     exact hresκ
 
+/-- **Proposition 13.4.2(b)**, with the `W` of (a). Let `k` be perfect, let `Ω` be algebraically closed and let `K` be a function field in `Ω` of corank `0`, with `s = s(K)`. There are `W₁, …, W_s ∈ K` with `|W_l| = 1` and `θ ∈ K^h` with `|θ| ≤ 1` such that the absolute value is trivial on `κ₀ = k(W, θ)` and the residue field of `κ₀` is the residue field `κ_K` of `K`. The residue field `κ_K` is finitely generated over the perfect field `k`, so it is separably generated, and this is `exists_trivial_residueField_eq_of_isSeparablyGenerated`. -/
+theorem exists_trivial_residueField_eq [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)]
+    (hK : K.FG) (h0 : corank K = 0) :
+    ∃ (W : Fin (residueTrdeg K).toNat → HahnSeries ℝ κ) (θ : HahnSeries ℝ κ),
+      (∀ l, W l ∈ K ∧ absVal (W l) = 1) ∧ θ ∈ henselizationIn K ∧ absVal θ ≤ 1 ∧
+      (∀ c ∈ IntermediateField.adjoin k (Set.range W ∪ {θ}), c ≠ 0 → absVal c = 1) ∧
+      residueField (IntermediateField.adjoin k (Set.range W ∪ {θ})) = residueField K := by
+  have : Algebra.EssFiniteType k (residueField K) :=
+    IntermediateField.essFiniteType_iff.2 (fg_residueField hK h0)
+  exact exists_trivial_residueField_eq_of_isSeparablyGenerated hK h0
+
 variable (K) in
 /-- The normal form of **Proposition 13.4.2** for a subfield `K` of `Ω`, with `r = rr(K)` and `s = s(K)`: (a) `x_1, …, x_r` lie in `K` and their orders form a basis of the value group of `K`, and `W_1, …, W_s ∈ K` have `|W_l| = 1`, and (b) `κ₀ = k(W, θ)` for some `θ ∈ K^h` with `|θ| ≤ 1`, the absolute value is trivial on `κ₀`, and the residue field of `κ₀` is the residue field `κ_K` of `K`. So `κ₀` is the field of the book. The fields `fg` and `le_henselization` follow from `exists_eq_adjoin`, and are kept since the results below use them. The tuple `x` is indexed by `ℕ` from `0`, as in `gaussTower`, and only `x_0, …, x_{r-1}` matter. -/
 structure IsNormalForm (κ₀ : IntermediateField k (HahnSeries ℝ κ)) (x : ℕ → HahnSeries ℝ κ) :
@@ -272,10 +299,12 @@ structure IsNormalForm (κ₀ : IntermediateField k (HahnSeries ℝ κ)) (x : �
   absVal_eq_one : ∀ c ∈ κ₀, c ≠ 0 → absVal c = 1
   residueField_eq : residueField κ₀ = residueField K
 
-/-- **Proposition 13.4.2(a) and (b)**: for `k` perfect and `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` has a normal form, with `κ₀ = k(W, θ)` as in the book, from `exists_basis_valueGroup` and `exists_trivial_residueField_eq`. -/
-theorem exists_isNormalForm [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] (hK : K.FG)
-    (h0 : corank K = 0) : ∃ κ₀ x, IsNormalForm K κ₀ x := by
-  obtain ⟨W, θ, hW, hθK, hθ1, hκ, hres⟩ := exists_trivial_residueField_eq hK h0
+/-- **Proposition 13.4.2(a) and (b)**, for a residue field separably generated over `k`: for `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` whose residue field is separably generated over `k` has a normal form, with `κ₀ = k(W, θ)` as in the book, from `exists_basis_valueGroup` and `exists_trivial_residueField_eq_of_isSeparablyGenerated`. -/
+theorem exists_isNormalForm_of_isSeparablyGenerated [IsAlgClosed (HahnSeries ℝ κ)]
+    [Algebra.IsSeparablyGenerated k (residueField K)] (hK : K.FG) (h0 : corank K = 0) :
+    ∃ κ₀ x, IsNormalForm K κ₀ x := by
+  obtain ⟨W, θ, hW, hθK, hθ1, hκ, hres⟩ :=
+    exists_trivial_residueField_eq_of_isSeparablyGenerated hK h0
   have hκK : IntermediateField.adjoin k (Set.range W ∪ {θ}) ≤ henselizationIn K := by
     refine IntermediateField.adjoin_le_iff.2 ?_
     rintro _ (⟨i, rfl⟩ | h)
@@ -290,5 +319,12 @@ theorem exists_isNormalForm [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] (
     hκK, hκ, hres⟩
   rw [show Function.extend Fin.val y 0 i = y ⟨i, hi⟩ from hxy ⟨i, hi⟩]
   exact (hy _).1
+
+/-- **Proposition 13.4.2(a) and (b)**: for `k` perfect and `Ω` algebraically closed, a function field `K` in `Ω` of corank `0` has a normal form, with `κ₀ = k(W, θ)` as in the book. The residue field of `K` is finitely generated over the perfect field `k`, so it is separably generated, and this is `exists_isNormalForm_of_isSeparablyGenerated`. -/
+theorem exists_isNormalForm [PerfectField k] [IsAlgClosed (HahnSeries ℝ κ)] (hK : K.FG)
+    (h0 : corank K = 0) : ∃ κ₀ x, IsNormalForm K κ₀ x := by
+  have : Algebra.EssFiniteType k (residueField K) :=
+    IntermediateField.essFiniteType_iff.2 (fg_residueField hK h0)
+  exact exists_isNormalForm_of_isSeparablyGenerated hK h0
 
 end Singularity.Monomialization
