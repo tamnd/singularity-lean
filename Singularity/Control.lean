@@ -20,6 +20,7 @@ import Singularity.Control.LogCompletionFlat
 import Singularity.Control.LogPBasis
 import Singularity.Control.LogPBasisStalk
 import Singularity.Control.LogRegular
+import Singularity.Control.LogRegularCohenMacaulay
 import Singularity.Control.PBasisSpread
 import Singularity.Control.PositiveForm
 import Singularity.Control.Refinement
@@ -89,6 +90,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `isAdicComplete_varIdeal`: `R[[N]]` is complete and separated for the ideal of the variables.
 * `LogChart.isLogPBasis_of_essFiniteType`, `LogChart.isLogPBasis_stalk`: Theorem 9.1.4, Step 2, for a local domain essentially of finite type over an F-finite field, from Step 1 (`LogChart.flat_coordMap_comp_C`) and Theorem 3.2.4(d) (`finrank_frobenius_fractionRing_eq_pow`).
 * `hasLogLifting_stalk`, `existsUnique_isLogTaylorMap_stalk`: Theorem 9.1.4, the lifting property and the existence and uniqueness of log Taylor maps, at the local rings of a scheme of finite type over an F-finite field.
+* `IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay`, `isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt`: Proposition 9.1.2(b), a log regular local ring of characteristic `p` is a normal domain and Cohen-Macaulay; the Cohen-Macaulay part is the cited input `KatoLogRegularNormal`.
 * `LogChart.flat_monoMap`: Theorem 9.1.4, Step 1, a Noetherian local ring of characteristic `p` with a log chart is flat over `𝔽_p[Q]`.
 * `IsToricMonoid.exists_isToricCone`, `IsToricMonoid.isIntegrallyClosed`: the monoid `Q` of a log chart is the monoid `σ^∨ ∩ ℤ^r` of a cone without lines, so `A[Q]` is integrally closed for an integrally closed domain `A` (Proposition 6.4.4(3)), a step towards the normality in Theorem 6.3.5(1).
 * `LogChart.hasLogLifting_of_isLogPBasis`: Theorem 9.1.4, Step 3, the lifting property from a log `p`-basis (`LogChart.IsLogPBasis`, the relative Frobenius `F_*A ⊗_A R → R` is bijective).
