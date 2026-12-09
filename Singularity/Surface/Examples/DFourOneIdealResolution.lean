@@ -138,6 +138,7 @@ section Resolution
 variable {k : Type u} [Field k] {ω : k} {A : Type u} [CommRing A] [Algebra k A]
   [IsNoetherianRing A] {x y z : A} {W : Scheme.{u}} {w : W ⟶ Spec (CommRingCat.of A)}
 
+omit [IsNoetherianRing A] in
 /-- **`V(𝔪 J)` lies in the singular locus of `X`** (Proposition 2.5.2, first claim). -/
 theorem support_mul_idealJ_subset (hP : IsCubicPresentation k x y z)
     (hf : z ^ 2 + x ^ 3 + y ^ 3 = 0) :
@@ -146,6 +147,7 @@ theorem support_mul_idealJ_subset (hP : IsCubicPresentation k x y z)
   notMem_regularLocus hP hf P ((mul_idealJ_le_iff P).1 ((mem_support_specIdealSheaf _ P).1 hPs))
     ((mem_regularLocus_Spec_iff _ P).1 hreg)
 
+omit [IsNoetherianRing A] in
 /-- The boundary `w⁻¹(V(𝔪 J))` of `W` is the support of `𝔪 𝒪_W`. -/
 theorem coe_support_comap_maxIdeal_eq_preimage :
     (((specIdealSheaf (maxIdeal x y z)).comap w).support : Set W) =
