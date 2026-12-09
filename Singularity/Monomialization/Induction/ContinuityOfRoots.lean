@@ -141,11 +141,13 @@ theorem exists_isSeparable_valuation_sub_lt [IsAlgClosed K] {F : Type*} [Field F
   have hnat : gN.natDegree = m := natDegree_add_eq_left_of_degree_lt hlt
   have hsepN : gN.Separable := by
     rw [separable_def, derivative_add, hder, zero_add, derivative_C_mul_X]
-    exact (isUnit_C.2 (pow_ne_zero N hc0).isUnit).isCoprime_right
+    refine ⟨0, C (c ^ N)⁻¹, ?_⟩
+    rw [zero_mul, zero_add, ← C_mul, inv_mul_cancel₀ (pow_ne_zero N hc0), C_1]
   have hroot : (g.map (algebraMap F K)).IsRoot α := by
     rw [IsRoot.def, eval_map_algebraMap]
     exact minpoly.aeval F α
-  obtain ⟨β, hβ, hle⟩ := exists_isRoot_valuation_sub_pow_le v (hg.map _) (hmon.map _)
+  obtain ⟨β, hβ, hle⟩ := exists_isRoot_valuation_sub_pow_le v (hg.map (algebraMap F K))
+    (hmon.map (algebraMap F K))
     (by rw [natDegree_map, natDegree_map, hnat]) (by rw [natDegree_map, hnat]; omega)
     (IsAlgClosed.splits _) hroot
   rw [natDegree_map, hnat] at hle
@@ -162,6 +164,6 @@ theorem exists_isSeparable_valuation_sub_lt [IsAlgClosed K] {F : Type*} [Field F
       rw [hdiff]
       exact (gaussNorm_C_mul_X_le v _).trans_eq (by rw [Valuation.map_neg, map_pow, map_pow])
     refine lt_of_pow_lt_pow_left₀ m zero_le (hle.trans_lt ?_)
-    exact (mul_le_mul_right' hgn _).trans_lt hN
+    exact (mul_le_mul' hgn le_rfl).trans_lt hN
 
 end Singularity.Monomialization
