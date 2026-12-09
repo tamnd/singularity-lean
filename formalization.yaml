@@ -86657,3 +86657,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 over a perfect field of characteristic p (map node SG0V10040D) removes the theorem of Knaf and Kuhlmann (localUniformization_abhyankar) from a reduction of Volumes 5 and 9: Theorem 3.10 of the research note on LU^reg with an Abhyankar valuation v0, over an algebraically closed field of characteristic p, without the theorem of Knaf and Kuhlmann. It keeps the hypothesis LUIsoRankOneAbhyankar. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNilpotent_of_eq_mul_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: in a flat algebra over a domain, if a nilpotent element is x c with x nonzero, then c is nilpotent.'
+    - name: Singularity.Algebra.mul_left_cancel_algebraMap_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a nonzero element of a domain is a nonzerodivisor on a flat algebra.'
+    - name: Singularity.Algebra.exists_notMem_mul_eq_of_mem_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: if the elements of a prime p become multiples of an element pi after multiplying with elements outside p, then so do the elements of p C in an algebra C.'
+    - name: Singularity.Algebra.exists_notMem_mul_eq_pow_of_isNilpotent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the local step of the criterion of Nagata: for a nilpotent y of a flat algebra C with C / p C reduced, some element outside p multiplies y into each power of pi C.'
+    - name: Singularity.Algebra.isReduced_of_forall_exists_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the criterion of Nagata for analytic unramifiedness ([Mat80, Theorem 70], [Stacks, Lemma 10.162.12]), for a flat algebra C over a domain: if primes with discrete valuation local rings detect membership in x S and each C / p C is reduced, then C is reduced.'
+    - name: Singularity.Algebra.isDiscreteValuationRing_of_mem_minimalPrimes
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the local ring of a Noetherian integrally closed domain at a minimal prime over a nonzero principal ideal is a discrete valuation ring.'
+    - name: Singularity.Algebra.exists_uniformizer_of_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: for a prime p whose local ring is a discrete valuation ring, an element pi of the ring generates p up to elements outside p, and some power of pi is a multiple of a given nonzero x up to elements outside p.'
+    - name: Singularity.Algebra.isReduced_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: the criterion of Nagata over a Noetherian integrally closed domain: a flat algebra C is reduced when only 0 is divisible by every power of x and C / p C is reduced for each minimal prime p over x S.'
