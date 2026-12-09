@@ -18,6 +18,9 @@ This release proves Proposition 3.3.7 and Step 5 of Theorem 3.3.6, states Questi
 - Propositions 4.2.4(b) and 4.2.5 on affine charts: centres on Spec R, the function field of Spec R, and the stalk at the centre as the centre local ring (`isCenter_spec_iff`, `isCenter_spec_iff_valuationCenter`, `range_stalk_eq_centerLocalRing`) (#2456).
 - Proposition 2.5.2(d), the local computation: the orders of a monomial ideal along the prime divisors through a regular point, and the criterion `isIdealOfDivisor_of_monomial` (#2457).
 - Example 16.6.5, Steps 5 and 6: the supremum dist(U^p, l) and the MacLane degree 1 (#2461).
+- Example 16.1.4, remark: the ramified regime has no defect, l^h(tau)/l^h is an Artin-Schreier extension that is not immediate (`not_isArtinSchreierDefect_artinSchreierRoot`) (#2462).
+- Theorem 1.1.6 for excellent curves, under the cited result that excellent rings are Nagata: the normalization is finite and is a resolution (`isResolution_normalizationHom_of_isExcellent`, `exists_resolution_of_hasFiniteNormalization`) (#2463).
+- The diagonal Rees algebra of a homogeneous ideal is generated in degree 1, for Corollary 25.1.2(a) (#2465).
 
 ### Removed
 - The named input `HenselizationProperties` (#2460).
