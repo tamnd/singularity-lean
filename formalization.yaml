@@ -19323,8 +19323,8 @@ status:
       note: 'A Nagata ring: a Noetherian ring each of whose quotient domains is Japanese (Stacks, Tag 032R).'
     - name: Singularity.Algebra.excellent_isNagataRing
       kind: statement
-      status: known
-      note: 'An excellent ring is a Nagata ring (Matsumura, Section 32; EGA IV, Scholie 7.8.3), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). This is cited. The package does not prove it. This is a definition of a proposition.'
+      status: proved
+      note: 'An excellent ring is a Nagata ring (Matsumura, Section 32; EGA IV, Scholie 7.8.3), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). Proved as Singularity.Algebra.excellentIsNagataRing, through Singularity.Algebra.isNagataRing_of_isQuasiExcellent. This is a definition of a proposition.'
     - name: Singularity.Base.fcResolutionInDim_of_resolutionInDim
       kind: theorem
       status: proved
@@ -87113,6 +87113,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19 in characteristic p, and Volume 10, Theorem 6.2.4 for quasi-excellent rings of characteristic p ([Mat80, Theorem 78]): a quasi-excellent ring of characteristic p is a Nagata ring.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_charP_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): a complete Noetherian local domain of characteristic 0 whose residue field has characteristic p is Japanese, as a finite extension domain of a power series ring over a Cohen ring.'
+    - name: Singularity.Algebra.isJapanese_of_isAdicComplete_of_charZero_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Corollary 2 of Theorem 32.3]): a complete Noetherian local domain of characteristic 0 is Japanese.'
+    - name: Singularity.Algebra.isNagataRing_of_isAdicComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Corollary 2 of Theorem 32.3]): a complete Noetherian local ring is a Nagata ring, in every characteristic.'
+    - name: Singularity.Algebra.completeLocalNagataOf_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Stacks, Tag 032W]): the statement CompleteLocalNagataOf 0 holds, so every complete Noetherian local ring is a Nagata ring.'
+    - name: Singularity.Algebra.isNagataRing_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, and the first clause of Volume 10, Theorem 6.2.4 for an affine scheme ([Mat80, Theorem 78]): a quasi-excellent ring is a Nagata ring.'
+    - name: Singularity.Algebra.excellentIsNagataRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19: an excellent ring is a Nagata ring, which proves the cited statement Singularity.Algebra.excellent_isNagataRing.'
     - name: Singularity.Algebra.polynomialExpandMap
       kind: definition
       status: proved
