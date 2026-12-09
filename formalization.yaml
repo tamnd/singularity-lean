@@ -3927,6 +3927,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.3(b): the inverse of an isometric automorphism near the identity on k is near the identity on k.'
+    - name: Singularity.Charts.IsNearIdentityOn.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the remark after Definition 20.3.6 (map node SG0V10200N): the composite of an isometric automorphism near the identity on k with constant theta_g and an automorphism near the identity on k with constant theta_h is near the identity on k with constant max(theta_g, theta_h).'
+    - name: Singularity.Charts.IsNearIdentityOn.residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, the remark after Definition 20.3.6 (map node SG0V10200N): an automorphism of Ω near the identity on k induces the identity on k modulo the maximal ideal, the residue of g(c) is c.'
     - name: Singularity.Charts.FixesGround.symm
       kind: theorem
       status: proved

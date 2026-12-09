@@ -7,7 +7,7 @@ import Singularity.Charts.HensClosure
 /-!
 # Toric refinements and stability
 
-This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart, and proves Lemma 20.3.3(b) to (d): the inverse of a generic flow that is stable at a chart is a generic flow stable at the chart (`Charts.IsGenericFlow.symm`, `Charts.IsStableAt.symm`, `Charts.IsStableAt.symm_isGenericFlow`), stability at a toric refinement follows from the conditions on generators of (c) (`Charts.IsToricRefinement.isStableAt`), and a flow stable at a chart is stable at each of its toric refinements (`Charts.IsStableAt.toricRefinement`). Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
+This file states Definition 20.3.2 of Volume 10, the toric refinements of a monomial chart, and proves Lemma 20.3.3(b) to (d): the inverse of a generic flow that is stable at a chart is a generic flow stable at the chart (`Charts.IsGenericFlow.symm`, `Charts.IsStableAt.symm`, `Charts.IsStableAt.symm_isGenericFlow`), stability at a toric refinement follows from the conditions on generators of (c) (`Charts.IsToricRefinement.isStableAt`), and a flow stable at a chart is stable at each of its toric refinements (`Charts.IsStableAt.toricRefinement`). For Definition 20.3.6 it proves the remark that follows it: the inverse of an isometric automorphism near the identity on `k` is near the identity on `k` with the same constant (`Charts.IsNearIdentityOn.symm`), and so is a composite, with the larger constant (`Charts.IsNearIdentityOn.trans`). Stability of a generic flow at a chart (Definition 20.3.1) is `Charts.IsStableAt` in `Singularity.Statements.StableChart`, which Statement C uses. A toric refinement of a chart `C = (R; z; y; w)` with `r` monomial coordinates is a chart `C' = (R'; z'; y; w')` with the same non-monomial coordinates such that:
 
 * (T1) `z'_1, …, z'_r ∈ L` have `|z'_j| < 1`, and `z_i = ∏_j z'_j ^ M_ij` for a matrix `M ∈ ℕ^(r × r)` with `det M = ±1`;
 * (T2) `R'` is the local ring of `R[z']` at its centre `{f ∈ R[z'] : |f| < 1}`;
@@ -71,6 +71,20 @@ theorem IsNearIdentityOn.symm {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (h
   refine ⟨ϑ, hϑ, fun c => ?_⟩
   rw [← hg, map_sub, RingEquiv.apply_symm_apply, Valuation.map_sub_swap]
   exact hle c
+
+/-- The composite `g ∘ h` of an isometric automorphism `g` near the identity on `k` with constant `ϑ_g` and an automorphism `h` near the identity on `k` with constant `ϑ_h` is near the identity on `k` with constant `max(ϑ_g, ϑ_h)` (the remark after Definition 20.3.6): with `δ = h(c) - c`, `g(h(c)) - c = (g(c) - c) + g(δ)` and `|g(δ)| = |δ|`. -/
+theorem IsNearIdentityOn.trans {g h : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsIsometric g)
+    (hgk : IsNearIdentityOn k g) (hhk : IsNearIdentityOn k h) : IsNearIdentityOn k (h.trans g) := by
+  obtain ⟨ϑ₁, h₁, hle₁⟩ := hgk
+  obtain ⟨ϑ₂, h₂, hle₂⟩ := hhk
+  refine ⟨max ϑ₁ ϑ₂, max_lt h₁ h₂, fun c => ?_⟩
+  have e : (h.trans g) (algebraMap k (HahnSeries ℝ κ) c) - algebraMap k (HahnSeries ℝ κ) c =
+      (g (algebraMap k (HahnSeries ℝ κ) c) - algebraMap k (HahnSeries ℝ κ) c) +
+        g (h (algebraMap k (HahnSeries ℝ κ) c) - algebraMap k (HahnSeries ℝ κ) c) := by
+    rw [RingEquiv.trans_apply, map_sub]
+    ring
+  rw [e]
+  exact (Valuation.map_add _ _ _).trans (max_le_max (hle₁ c) ((hg _).trans_le (hle₂ c)))
 
 /-- The inverse of an automorphism fixing `k` fixes `k`. -/
 theorem FixesGround.symm {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (h : FixesGround k g) :

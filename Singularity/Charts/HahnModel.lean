@@ -22,6 +22,7 @@ Proposition 20.2.2(a) and (b) of Volume 10, for the model `Ω = κ((t^ℝ))` wit
 * `Charts.absVal_single_neg_log`: Theorem 5.2.5(c), `|t^{-log c}| = c` for every real `c > 0`.
 * `Charts.exists_absVal_eq`: every positive real number is the absolute value of an element of `Ω`.
 * `Charts.residueRingHom`, `Charts.residueRingHom_surjective`, `Charts.residueRingHom_eq_zero_iff`: the residue map from the valuation ring of `Ω` onto `κ`, with kernel the elements of absolute value less than `1`.
+* `Charts.IsNearIdentityOn.residue_eq`: an automorphism of `Ω` near the identity on `k` (Definition 20.3.6) induces the identity on `k` modulo the maximal ideal.
 -/
 
 open NNReal
@@ -51,6 +52,14 @@ theorem exists_absVal_eq {x : ℝ≥0} (hx : 0 < x) : ∃ f : HahnSeries ℝ κ,
 theorem residue_eq_zero_iff {f : HahnSeries ℝ κ} (hf : absVal f ≤ 1) : residue f = 0 ↔ absVal f < 1 :=
   ⟨fun h => lt_of_le_of_ne hf fun h1 => Monomialization.residue_ne_zero_of_absVal_eq_one h1 h,
     Monomialization.residue_eq_zero_of_absVal_lt_one⟩
+
+/-- An automorphism `g` of `Ω` near the identity on `k` induces the identity on `k` modulo the maximal ideal: the residue of `g(c)` is `c` for `c ∈ k` (the remark after Definition 20.3.6), since `|g(c) - c| < 1`. -/
+theorem IsNearIdentityOn.residue_eq {k : Type u} [Field k] [Algebra k κ]
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (h : IsNearIdentityOn k g) (c : k) :
+    residue (g (algebraMap k (HahnSeries ℝ κ) c)) = algebraMap k κ c := by
+  obtain ⟨ϑ, hϑ, hle⟩ := h
+  rw [Monomialization.residue_eq_of_absVal_sub_lt_one ((hle c).trans_lt hϑ),
+    HahnSeries.algebraMap_apply, Monomialization.residue_C]
 
 /-- The residue map from the valuation ring `{f : |f| ≤ 1}` of `Ω` to `κ`, `f ↦` its constant coefficient (Proposition 20.2.2(b)). -/
 noncomputable def residueRingHom : (absVal (κ := κ)).integer →+* κ where
