@@ -4,6 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.86 - 2026-12-09
+
+This release proves Theorem 6.1.3 for every scheme, the case of equality in Theorem 4.4.3 for discrete valuations of rank one, Proposition 14.1.4 (H7), Theorem 7.2.3(4) and Weyl duality (C1) of Section 6.4, names the remark after Proposition 9.3.7, and states Theorems 6.5.6 and 6.5.7 as cited results.
+
+### Added
+- Theorem 6.1.3 for every scheme: the blowup of any scheme along a quasi-coherent ideal sheaf of finite type exists, with no Noetherian hypothesis, and it commutes with flat base change (`exists_isUniversalBlowup_of_isFiniteTypeIdeal`, `schemeUniversalBlowup`, `isUniversalBlowup_schemeUniversalBlowupTo`, `IsUniversalBlowup.pullback_snd`, `Scheme/UniversalBlowupGlue.lean`) (#2401).
+- Theorem 4.4.3, the case of equality, for a discrete valuation of rank one whose integral closure in L is finite, and for L/K separable with no hypothesis (`sum_ramificationIndex_mul_inertiaDegree_eq_finrank`, `sum_ramificationIndex_mul_inertiaDegree_eq_finrank_of_isSeparable`, `Monomialization/Valuation/FundamentalEquality.lean`). The named hypothesis `FundamentalEquality` is removed (#2396).
+- Proposition 14.1.4 (H7): elements separable over F are dense among the algebraic ones (`exists_isSeparable_valuation_sub_lt`, `Induction/ContinuityOfRoots.lean`) (#2397).
+- Theorem 7.2.3(4): dim S = #P (`ringKrullDim_localization_weightPrime`), with `Algebra.isPrime_and_height_span_image` and `Algebra.ringKrullDim_localization_span_image` (#2399).
+- Fact (C1) of Section 6.4, Weyl's theorem: the dual of a rational polyhedral cone is rational polyhedral, and so is its cut by finitely many rational half spaces (`Toric.IsRationalPolyhedral.dual`, `Toric.IsRationalPolyhedral.inf_dual_cone`, `Scheme/ToricDual.lean`) (#2398).
+- The remark after Proposition 9.3.7: equivalent models have the same Gauss point (`taylorValueEq_of_isEquivalentAt`, `GaussPointOnLink.point_eq_of_isEquivalentAt`). Proposition 9.3.8 now uses them (#2395).
+- Theorems 6.5.6 and 6.5.7 as cited results in the form of the book (`LogRegularResolution`, `UnimodularTriangulationOfMultiple`) (#2400).
+
+### Changed
+- `Scheme/ToricDual.lean` reuses `Toric.toReal_zsmul` from `Frames/Toric/Multiplicity.lean` instead of declaring a second copy (#2402).
+
 ## 0.11.85 - 2026-12-09
 
 This release proves the resolving chart of step 9 of Example 16.5.5, Proposition 18.4.5 for any value group, Corollary 8.1.7 from plain OB_n(k), and Propositions 6.1.4 and 6.1.6 for every scheme.
