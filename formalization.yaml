@@ -80888,6 +80888,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.4 of the handbook, step (b): the local ring of the normalized blowup of the plane along (x, y^2) at the generic point of the curve x = y = 0 is log regular for the inverse image of (x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Toric.isNormalizedBlowup_monomialIdeal_planeBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Examples 9.3.4 and 9.3.9 of the handbook: the blowup of the plane along an integrally closed monomial ideal is the normalized blowup, its charts being the toric rings of the normal fan. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isNormalizedBlowup_specIdealSheaf_of_le_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Corollary 6.2.7 of the handbook on Spec A, used in Example 9.3.9: for A a domain of finite type over a field and nonzero ideals J <= I with I in the integral closure of J, a normalized blowup along I is one along J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.stepExp
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the exponents (2, 0) and (0, 3) of x^2 and y^3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.closureExp
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the exponents (2, 0), (1, 2) and (0, 3) of x^2, x y^2 and y^3. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJ
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the ideal J = (x^2, y^3) of k[x, y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJBar
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the ideal (x^2, x y^2, y^3) of k[x, y], the integral closure of J. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJ_ne_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: J is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJ_le_idealJBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: J lies in (x^2, x y^2, y^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.idealJBar_le_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: x y^2 is integral over J = (x^2, y^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.integralClosurePow_idealJBar_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: (x^2, x y^2, y^3) is integrally closed, by the value of the exponents at (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.integralClosurePow_idealJBar
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: every power of (x^2, x y^2, y^3) is integrally closed, by Proposition 6.4.6(3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.isNormalizedBlowup_idealJ
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the blowup of the plane along (x^2, x y^2, y^3) is the normalized blowup along J = (x^2, y^3). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.mem_normalCone_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the cone of the normal fan of (x^2, x y^2, y^3) at x^2 is the set of u >= 0 with 2 u_0 <= 3 u_1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.mem_normalCone_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the cone of the normal fan of (x^2, x y^2, y^3) at y^3 is the set of u >= 0 with 3 u_1 <= 2 u_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the monoid of the cone at x^2 is that of the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.monoid_normalCone_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the monoid of the cone at y^3 is that of the cone spanned by (1, 0) and (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.xChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the chart at x^2 of the normalized blowup of the plane along (x^2, y^3) is the toric ring of the cone spanned by (3, 2) and (0, 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.StepE6.yChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook: the chart at y^3 of the normalized blowup of the plane along (x^2, y^3) is the toric ring of the cone spanned by (1, 0) and (3, 2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.StepE6.not_isRegular_of_weight
       kind: theorem
       status: proved
