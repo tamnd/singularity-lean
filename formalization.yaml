@@ -2926,7 +2926,11 @@ status:
     - name: Singularity.exists_linkPoint_centre
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 (map node SG0V10080B): if the local rings of W are domains and the inverse image of pi on W is invertible, every point of W over the support of pi is the centre of a point of W^beth over a point of the link L(Y, pi). A.1.16 is proved (dominatingDVR_holds), so there is no named hypothesis.'
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 for a morphism with invertible inverse image (map node SG0V10080B), the form used by Proposition 12.1.2 and Lemma 12.3.2: if the local rings of W are domains and the inverse image of pi on W is invertible, every point of W over the support of pi is the centre of a point of W^beth over a point of the link L(Y, pi). A.1.16 is proved (dominatingDVR_holds), so there is no named hypothesis.'
+    - name: Singularity.IsBoundaryPair.exists_linkPoint_centre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Lemma 8.2.4(3) of Volume 10 in the form of the book (map node SG0V10080B): for a boundary pair (Y, pi) and the blowup W of Y along an ideal J with V(J) inside V(pi), every point of V(pi O_W) is the centre of a point of W^beth over a point of the link L(Y, pi). W is integral and V(pi O_W) is nowhere dense, so pi O_{W,y} is not zero; the seminorm from A.1.16 (dominatingDVR_holds) is normalized by the retraction of Proposition 7.3.6(3). No named hypothesis.'
     - name: Singularity.IntegralStrongResolutionFFiniteInDim.resolutionFFiniteInDim
       kind: theorem
       status: proved
