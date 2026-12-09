@@ -79912,3 +79912,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(2) (node SG0V100613), step: being the normalized blowup along I is local on the target, the converse of IsNormalizedBlowup.morphismRestrict. On a locally Noetherian X, if f is the normalized blowup along I over each open set of a cover, then f factors through the blowup along I, and the factor is a normalization over each open set by the uniqueness of blowups. With the glued ideal I'' this reduces X'' = Bl^nu_{I''} X to the charts U_sigma.'
+    - name: Singularity.Fan.regularSubdivision_resolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Corollary 6.5.4(1) (node SG0V100613): for a regular subdivision Sigma'' of Sigma with toric morphism f, X_Sigma'' is regular, f is proper and birational (an isomorphism over the dense torus, whose preimage is dense), an isomorphism over U_sigma for sigma in both fans, f^{-1}(T) = T, and f^{-1}(X - T) = X'' - T is an snc divisor.'
+    - name: Singularity.Fan.torus_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613), step: the torus of X_Sigma is the chart of the zero cone.'
+    - name: Singularity.Fan.isEmpty_toricVariety
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613), step: the toric variety of a fan with no cones is empty.'
+    - name: Singularity.Fan.dense_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613), step: the torus of X_Sigma is dense.'
+    - name: Singularity.Fan.preimage_torus_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613): the preimage of the torus under the toric morphism of a subdivision is the torus.'
+    - name: Singularity.Fan.nonempty_of_subdivides
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613), step: a subdivision of a fan with a cone has a cone.'
+    - name: Singularity.Fan.isIso_morphismRestrict_torus_of_subdivides
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Corollary 6.5.4(1) (node SG0V100613): the toric morphism of a subdivision is an isomorphism over the torus.'
