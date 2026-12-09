@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.87 - 2026-12-09
+
+This release proves Appendix A.6.4 (first claim), Proposition 24.7.1 in full, the last assertion of Proposition 23.2.10 and Step 1 of Proposition 6.4.6(2), and builds the toric variety of any fan.
+
+### Added
+- Appendix A.6.4, first claim: for a separable extension K/E and a reduced E-algebra A, A ⊗_E K is reduced (`reducedBaseChangeSeparable_holds`, `AllFields/ReducedBaseChange.lean`). The hypothesis `hred` is removed from `isReduced_of_isPullback_specOfSubfield` and `isVariety_baseChange_of_separable` (Theorem 23.1.4(1)) (#2408).
+- Proposition 24.7.1: each model X_j is the blowup of X along a finite set T with 1 ∈ T, so X_j → X is projective (`exists_finset_isRegularModel_chart`, `exists_mem_blowupModel`) (#2406).
+- Proposition 23.2.10, the last assertion: every X ×_A K is the base change of X ×_A κ(q) (`regularMap_baseChange`) (#2404).
+- Proposition 6.4.6(2), Step 1: the cones τ_j and their faces form a fan Σ_I subdividing σ (`Toric.isFan_normalFan`, `Toric.subdivides_normalFan`, `Scheme/ToricNormalFan.lean`) (#2405).
+- The toric variety X_Σ of any fan, with open-immersion charts covering it and U_σ ∩ U_σ' = U_{σ∩σ'}, and the toric morphism of a subdivision (`Fan`, `Fan.toricVariety`, `Fan.ι`, `Fan.openCover`, `Fan.opensRange_ι_inf`, `Fan.subdivisionMorphism`). `RegularFan` now extends `Fan` (#2407).
+
 ## 0.11.86 - 2026-12-09
 
 This release proves Theorem 6.1.3 for every scheme, the case of equality in Theorem 4.4.3 for discrete valuations of rank one, Proposition 14.1.4 (H7), Theorem 7.2.3(4) and Weyl duality (C1) of Section 6.4, names the remark after Proposition 9.3.7, and states Theorems 6.5.6 and 6.5.7 as cited results.
