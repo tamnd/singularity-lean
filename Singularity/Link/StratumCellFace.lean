@@ -12,14 +12,12 @@ import Singularity.Link.StratumCell
 
 Let `(X, π)` be an snc pair and `η` the generic point of a stratum `S`. This file collects the facts about the cell `Φ_S(Δ_S)` that the proof of the star subdivision in Proposition 7.6.5(3) of Volume 10 (node SG0V100712) uses.
 
-* The multiplicity `m_Z` of `π` along a component `Z` does not depend on the point of `Z` where it is read. If `c ⤳ x`, the local equations at `x` map to local equations at `c` of the components through `c`, and to units for the other components, so `π_c = (∏ z_i^{m_i(x)})`.
 * For distinct components `Z_1`, `Z_2`, the stalks satisfy `I_{Z_1} ∩ I_{Z_2} ⊆ I_{Z_1} I_{Z_2}`: their local equations are distinct primes of a regular system of parameters.
 * A point of the link that is the monomial point at `η` with weights `β ≥ 0` in local equations has `∑ m_i β_i = 1`, since `|π|_u = e^{-1}` and `π_η = (∏ z_i^{m_i})`.
 * A point `u` of the skeleton whose centre is a generization of `η` is the monomial point at `η` with the weights `α_i(u)`. The point `u` is `r(u)`, the monomial point at the stratum point `η_0` of its centre; the monomial point at `η` with the weights `α_i(u)` is also the monomial point at `η_0`, since the weights vanish exactly on the components through `η` that miss `η_0`.
 
 ## Main results
 
-* `Singularity.boundaryMultiplicity_eq_of_specializes`: `m_Z(c) = m_Z(x)` when `c ⤳ x` and `Z` passes through `c`.
 * `Singularity.stalkIdeal_componentIdeal_inf_le_mul`: `I_{Z_1} ∩ I_{Z_2} ⊆ I_{Z_1} I_{Z_2}` for distinct components.
 * `Singularity.IsLocalEquations.mem_stratumSimplex_of_isMonomialAt`: the weights of a monomial point of the link lie in the simplex `Δ_S`.
 * `Singularity.LinkPoint.isMonomialAt_of_mem_skeleton`: a point of the skeleton centred on a generization of `η` is the monomial point at `η` with the weights `α_i(u)`.
@@ -41,64 +39,6 @@ theorem stalkIdeal_componentIdeal_eq_top {Z : Set X} (hZ : IsClosed Z) {y : X} (
   rw [← SetLike.mem_coe, componentIdeal, Scheme.IdealSheafData.coe_support_vanishingIdeal]
   show y ∉ closure Z
   rwa [hZ.closure_eq]
-
-/-- The multiplicity of the boundary of an snc pair along a component `Z` is the same at all points of `Z`: if `c ⤳ x` and `Z` passes through `c`, then `m_Z(c) = m_Z(x)`. The specialization map sends local equations at `x` of the components through `c` to local equations at `c`, and the other local equations at `x` to units, so `π_c = (∏ z_i^{m_i(x)})`. -/
-theorem boundaryMultiplicity_eq_of_specializes (hπ : IsSncPair π) {c x : X} (h : c ⤳ x)
-    {Z : Set X} (hZ : Z ∈ componentsThrough π c) :
-    boundaryMultiplicity π c Z = boundaryMultiplicity π x Z := by
-  classical
-  obtain ⟨Tx, zx, hzx⟩ := hπ.exists_isLocalEquations x
-  obtain ⟨Tc, zc, hzc⟩ := hπ.exists_isLocalEquations c
-  have := hπ.isRegularScheme c
-  have := Algebra.isDomain_of_isRegularLocalRing (X.presheaf.stalk c)
-  let φ := (X.presheaf.stalkSpecializes h).hom
-  have hsub : Tc ⊆ Tx := fun D hD => by
-    have hD' : D ∈ componentsThrough π c := by
-      rw [← hzc.1]
-      exact hD
-    rw [← Finset.mem_coe, hzx.1]
-    exact ⟨hD'.1, h.mem_closed (isClosed_of_mem_boundaryComponents hD'.1) hD'.2⟩
-  have hmap : ∀ i : Tx, stalkIdeal (componentIdeal i.1) c = Ideal.span {φ (zx i)} := fun i => by
-    rw [stalkIdeal_eq_map_stalkSpecializes _ h, hzx.2 i, Ideal.map_span, Set.image_singleton]
-  let m : Set X → ℕ := fun D => boundaryMultiplicity π x D
-  let G : Set X → X.presheaf.stalk c := fun D =>
-    if hD : D ∈ Tx then φ (zx ⟨D, hD⟩) ^ m D else 1
-  let H : Set X → X.presheaf.stalk c := fun D =>
-    if hD : D ∈ Tc then zc ⟨D, hD⟩ ^ m D else 1
-  have hGH : ∀ D ∈ Tx, Associated (G D) (H D) := fun D hD => by
-    by_cases hDc : D ∈ Tc
-    · simp only [G, H, dite_eq_left hD, dite_eq_left hDc]
-      refine Associated.pow_pow ?_
-      rw [← Ideal.span_singleton_eq_span_singleton, ← hmap ⟨D, hD⟩, hzc.2 ⟨D, hDc⟩]
-    · simp only [G, H, dite_eq_left hD, dite_eq_right hDc]
-      refine associated_one_iff_isUnit.mpr (IsUnit.pow _ ?_)
-      rw [← Ideal.span_singleton_eq_top, ← hmap ⟨D, hD⟩]
-      have hD' : D ∈ componentsThrough π x := by
-        rw [← hzx.1]
-        exact hD
-      refine stalkIdeal_componentIdeal_eq_top (isClosed_of_mem_boundaryComponents hD'.1)
-        fun hcD => hDc ?_
-      rw [← Finset.mem_coe, hzc.1]
-      exact ⟨hD'.1, hcD⟩
-  have hπc : stalkIdeal π c = Ideal.span {∏ i : Tc, zc i ^ m i.1} := by
-    rw [stalkIdeal_eq_map_stalkSpecializes _ h, hzx.stalkIdeal_eq_span_prod_pow hπ, Ideal.map_span,
-      Set.image_singleton, Ideal.span_singleton_eq_span_singleton]
-    have h1 : φ (∏ i : Tx, zx i ^ boundaryMultiplicity π x i.1) = ∏ D ∈ Tx, G D := by
-      rw [map_prod, ← Finset.prod_coe_sort Tx]
-      refine Finset.prod_congr rfl fun i _ => ?_
-      simp only [G, dite_eq_left i.2, map_pow]
-      rfl
-    have h2 : ∏ i : Tc, zc i ^ m i.1 = ∏ D ∈ Tx, H D := by
-      rw [← Finset.prod_subset hsub fun D _ hD => by simp only [H, dite_eq_right hD],
-        ← Finset.prod_coe_sort Tc]
-      refine Finset.prod_congr rfl fun i _ => ?_
-      simp only [H, dite_eq_left i.2]
-    rw [h1, h2]
-    exact Associated.prod _ _ _ hGH
-  have hZT : Z ∈ Tc := by
-    rw [← Finset.mem_coe, hzc.1]
-    exact hZ
-  exact hzc.boundaryMultiplicity_eq hπ hπc ⟨Z, hZT⟩
 
 /-- For distinct components `Z_1` and `Z_2` of the boundary of an snc pair, the stalks of their ideals satisfy `I_{Z_1} ∩ I_{Z_2} ⊆ I_{Z_1} I_{Z_2}`. Off one of them the stalk of its ideal is the unit ideal. At a point of both, their local equations are, up to units, distinct members of a regular system of parameters, so they are primes and neither divides the other. -/
 theorem stalkIdeal_componentIdeal_inf_le_mul (hπ : IsSncPair π) {Z₁ Z₂ : Set X}
