@@ -16,6 +16,7 @@ This file proves the third claim of Theorem 7.5.3(1) of Volume 10: the skeleton 
 
 * `Singularity.monomialNorm_eq_of_associated`: the monomial seminorm does not change when the parameters are multiplied by units.
 * `Singularity.finite_maximal_isIrreducible`: a closed subset of a Noetherian space has finitely many maximal irreducible subsets.
+* `Singularity.setOf_maximal_isIrreducible_eq_image_closure`, `Singularity.boundaryComponents_eq_image_closure`: if a set, or the support of `π`, is the union of the closures of finitely many points, no one of which specializes to another, then its maximal irreducible subsets, or the components of the boundary, are these closures.
 * `Singularity.finite_setOf_isStratumPoint`: an snc pair on a Noetherian space has finitely many strata.
 * `Singularity.LinkPoint.isClosed_skeleton`: Theorem 7.5.3(1), the skeleton is closed.
 -/
@@ -72,11 +73,50 @@ theorem finite_maximal_isIrreducible {α : Type*} [TopologicalSpace α] [Noether
   rw [htZ.antisymm hZt] at ht
   exact ht
 
+/-- Let `s` be the union of the closures of the points of a finite set `T`, no point of which specializes to another. Then the maximal irreducible subsets of `s` are the closures of the points of `T`. An irreducible subset of `s` lies in one of these closures, and the closure of `x ∈ T` lies in the closure of `y ∈ T` only if `y` specializes to `x`, that is `y = x`. -/
+theorem setOf_maximal_isIrreducible_eq_image_closure {α : Type*} [TopologicalSpace α]
+    {s T : Set α} (hT : T.Finite) (hinc : ∀ x ∈ T, ∀ y ∈ T, x ⤳ y → x = y)
+    (hs : s = ⋃ x ∈ T, closure {x}) :
+    {Z | Maximal (fun Z => IsIrreducible Z ∧ Z ⊆ s) Z} = (fun x => closure {x}) '' T := by
+  classical
+  have hfin := hT.image fun x => closure ({x} : Set α)
+  have hsub : ∀ Z, IsIrreducible Z → Z ⊆ s → ∃ x ∈ T, Z ⊆ closure {x} := by
+    intro Z hZ hZs
+    obtain ⟨t, ht, hZt⟩ := isIrreducible_iff_sUnion_isClosed.mp hZ hfin.toFinset
+      (fun t ht => by
+        obtain ⟨x, -, rfl⟩ := hfin.mem_toFinset.mp ht
+        exact isClosed_closure)
+      (by rwa [hfin.coe_toFinset, Set.sUnion_image, ← hs])
+    obtain ⟨x, hx, rfl⟩ := hfin.mem_toFinset.mp ht
+    exact ⟨x, hx, hZt⟩
+  have hmax : ∀ x ∈ T, Maximal (fun Z => IsIrreducible Z ∧ Z ⊆ s) (closure {x}) := by
+    intro x hx
+    refine ⟨⟨isIrreducible_singleton.closure, ?_⟩, fun Z hZ hxZ => ?_⟩
+    · rw [hs]
+      exact Set.subset_biUnion_of_mem (u := fun x => closure {x}) hx
+    · obtain ⟨y, hy, hZy⟩ := hsub Z hZ.1 hZ.2
+      obtain rfl := hinc y hy x hx
+        (specializes_iff_mem_closure.mpr (hZy (hxZ (subset_closure rfl))))
+      exact hZy
+  ext Z
+  refine ⟨fun hZ => ?_, ?_⟩
+  · obtain ⟨x, hx, hZx⟩ := hsub Z hZ.1.1 hZ.1.2
+    exact ⟨x, hx, le_antisymm (hZ.2 (hmax x hx).1 hZx) hZx⟩
+  · rintro ⟨x, hx, rfl⟩
+    exact hmax x hx
+
 variable {X : Scheme.{u}} {π : X.IdealSheafData}
 
 /-- The boundary of a pair on a Noetherian space has finitely many components. -/
 theorem finite_boundaryComponents [NoetherianSpace X] : (boundaryComponents π).Finite :=
   finite_maximal_isIrreducible π.support.isClosed
+
+/-- Let the support of `π` be the union of the closures of the points of a finite set `T`, no point of which specializes to another. Then the components of the boundary are the closures of the points of `T`. -/
+theorem boundaryComponents_eq_image_closure {T : Set X} (hT : T.Finite)
+    (hinc : ∀ x ∈ T, ∀ y ∈ T, x ⤳ y → x = y)
+    (hs : (π.support : Set X) = ⋃ x ∈ T, closure {x}) :
+    boundaryComponents π = (fun x => closure {x}) '' T :=
+  setOf_maximal_isIrreducible_eq_image_closure hT hinc hs
 
 /-- The closure of the generic point `η` of a stratum is a maximal irreducible subset of `D_{T_η}`: an irreducible subset of `D_{T_η}` that contains it is connected and contains `η`, so it lies in the connected component through `η`. -/
 theorem IsStratumPoint.maximal_closure {η : X} (hη : IsStratumPoint π η) :

@@ -11656,10 +11656,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): a closed subset of a Noetherian space has finitely many maximal irreducible subsets.'
+    - name: Singularity.setOf_maximal_isIrreducible_eq_image_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the components of rho^{-1}(0): if s is the union of the closures of finitely many points, none a specialization of another, then the maximal irreducible subsets of s are these closures.'
     - name: Singularity.finite_boundaryComponents
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.5, proof of Theorem 7.5.3 (1): the boundary of a pair on a Noetherian space has finitely many components.'
+    - name: Singularity.boundaryComponents_eq_image_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 2.5.2 of the handbook (map node SG0V100207), the components of rho^{-1}(0): if the support of the boundary is the union of the closures of finitely many points, none a specialization of another, then the boundary components are these closures.'
     - name: Singularity.IsStratumPoint.maximal_closure
       kind: theorem
       status: proved
