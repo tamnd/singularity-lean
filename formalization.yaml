@@ -8434,7 +8434,19 @@ status:
     - name: Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook. On an integral locally Noetherian scheme with integrally closed local rings, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook. On an integral locally Noetherian scheme with integrally closed local rings, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J. For X not necessarily integral see IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain.'
+    - name: Singularity.integralClosurePow_le_pow_affineBasicOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook, the reduction to integral X. If every power of J(U) is integrally closed on an affine open U, the same holds on every basic open D(f) of U, since the integral closure commutes with localization.'
+    - name: Singularity.integralClosurePow_le_pow_comap_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook, the reduction to integral X. If every power of J(W) is integrally closed on an affine open W of X, the same holds for the inverse image of J on an open set V at an affine open of V with image W.'
+    - name: Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook, for X not necessarily integral. On a locally Noetherian scheme whose local rings are integrally closed domains, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J. The integral case over an integral open neighbourhood of each point, with the hypothesis passed to a basic open inside it. With exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent and comap_integralClosurePowSheaf_eq_pow, Proposition 6.2.9 rests only on Theorem 6.2.4.'
     - name: Singularity.IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow
       kind: theorem
       status: proved
