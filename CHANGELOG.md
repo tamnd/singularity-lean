@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.93 - 2026-12-09
+
+This release proves Proposition 3.3.7 and Step 5 of Theorem 3.3.6, states Question 25.2.4 and derives the monomialization field from it, proves the properties of the henselization and deletes the named input HenselizationProperties, proves the second claim of Corollary 6.5.4(3), the existence of Phi_S(alpha) at every stratum for Theorem 7.5.3, the affine charts of Propositions 4.2.4(b) and 4.2.5, the orders of a monomial ideal for Proposition 2.5.2(d), and Steps 5 and 6 of Example 16.6.5.
+
+### Added
+- Proposition 3.3.7: for a p-basis of k' extending that of k and X, X_k' integral of dimension n, Jac(A') = Jac(A) A' and Sing(X_k') is the preimage of Sing(X) (`absoluteJacobianIdeal_baseChange`, `compl_regularLocus_baseChange`) (#2459).
+- Theorem 3.3.6, Step 5: ht I = q - n for a prime I of k[T_1, ..., T_q] with dim P/I = n, and the integral case with minors of size q - n (`absoluteJacobianIdeal_eq_minorIdeal_card_sub`, `isRegularLocalRing_quotient_iff_rank_eq_card_sub`) (#2452).
+- Question 25.2.4 stated in Statements (`QuestionMonomializationFFinite`), with Statement M over every F-finite field from O, X, T, the cited inputs over perfect fields and the question (`rankOneMonomializationFFiniteInDim_of_question`), the question for n at most 2 (`questionMonomializationFFinite_of_le_two`) and Corollary 17.6.4 for any transcendence degree (#2455).
+- The properties of the henselization (Definition 4.5.1): an immediate henselian extension inside an algebraic closure (`exists_isImmediate_isHenselian`); Proposition 4.6.7(a) now takes no hypothesis (#2460).
+- Corollary 6.5.4(3), second claim: the toric resolution is the blowup along an ideal K with V(K) outside the regular locus (`Fan.exists_isBlowup_of_isNormalizedBlowup`), with the composite of normalized blowup sequences (`IsBlowupSequenceIn.comp_isNormalizedBlowup`) (#2453).
+- Theorem 7.5.3(1): at the generic point of a stratum the local equations are a regular system of parameters (`IsLocalEquations.isRegularSystemOfParameters_of_isStratumPoint`) (#2454), and Phi_S(alpha) exists at every stratum (`LinkPoint.exists_isMonomialAt_of_isStratumPoint_of_hom`) (#2458).
+- Propositions 4.2.4(b) and 4.2.5 on affine charts: centres on Spec R, the function field of Spec R, and the stalk at the centre as the centre local ring (`isCenter_spec_iff`, `isCenter_spec_iff_valuationCenter`, `range_stalk_eq_centerLocalRing`) (#2456).
+- Proposition 2.5.2(d), the local computation: the orders of a monomial ideal along the prime divisors through a regular point, and the criterion `isIdealOfDivisor_of_monomial` (#2457).
+- Example 16.6.5, Steps 5 and 6: the supremum dist(U^p, l) and the MacLane degree 1 (#2461).
+
+### Removed
+- The named input `HenselizationProperties` (#2460).
+
 ## 0.11.92 - 2026-12-09
 
 This release proves Theorem 3.3.4 for p-bases of any cardinality, Corollary 17.6.4 in the form of the book, Example 16.1.4 on the three regimes of an Artin-Schreier packet, the identification of the charts of the blowup scheme in Proposition 4.2.4(b), and the local equations of the boundary of an snc pair for Theorem 7.5.3, and adds projective base change and prime divisors for later chapters.
