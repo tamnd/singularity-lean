@@ -75816,6 +75816,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 3.6.3 (b) of the handbook. K(alpha) = K(alpha prime) if and only if a prime lies in K^p(a).'
+    - name: Singularity.finrank_adjoin_finset_eq_pow_card
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 3.1.4(d), last claim, of the handbook. If x^p lies in F for every x in a finite set s, and no element of s lies in the field generated over F by the others, then [F(s) : F] = p^|s|.'
+    - name: Singularity.finrank_eq_pow_card_of_minimal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.1.4(d), last claim, of the handbook. If L/K is purely inseparable of exponent at most 1 and s is a finite generating set of L/K that is minimal for inclusion, then [L : K] = p^|s|.'
     - name: Singularity.valuation_artinSchreier_root
       kind: theorem
       status: proved
