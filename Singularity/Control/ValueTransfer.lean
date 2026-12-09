@@ -11,7 +11,7 @@ import Singularity.Scheme.NormalizedBlowupLift
 /-!
 # The remark after Proposition 9.3.7
 
-This file proves the remark after Proposition 9.3.7 of Volume 10 of the handbook, `TaylorValueTransfer`, and with it Proposition 9.3.7, for an integral normal scheme `X` of finite type over an F-finite field `k` of characteristic `p`.
+This file proves the remark after Proposition 9.3.7 of Volume 10 of the handbook (`taylorValueTransfer`), and with it Proposition 9.3.7, for an integral normal scheme `X` of finite type over an F-finite field `k` of characteristic `p`.
 
 The remark says: if `t ▷_w s`, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w`. The book passes to the step `t' = step(t, s)`: there `s` is principal at the centre of `w` (Proposition 9.3.5), so `X_{t'} → X` factors through `X_s` near the centre (Proposition 6.2.5(2)), and `R_t → R_{t'}` is a log refinement (Proposition 9.1.2(c)). Then `|Tc_t(J)|_w = |Tc_{t'}(J)|_w ≤ |Tc_s(J)|_w` by Proposition 9.3.3 and Lemma 9.3.6.
 
@@ -33,7 +33,7 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`),
 * `IsAdmissible.stalkIdeal_le_radical`: `π ⊆ √J` at every stalk for an admissible `J`.
 * `PreservesGenericPoints.comp`: preserving generic points is stable under composition.
 * `IsNormalizedBlowup.isIntegral`: a normalized blowup of an integral normal scheme along an ideal whose support is nowhere dense is integral.
-* `taylorValueTransfer`: the remark after Proposition 9.3.7, `TaylorValueTransfer p π`.
+* `taylorValueTransfer`: the remark after Proposition 9.3.7, `|Tc_t(J)|_w ≤ |Tc_s(J)|_w` if `t ▷_w s`.
 * `controlsAt_trans_of_finiteType`: Proposition 9.3.7, transitivity of control.
 -/
 
@@ -151,14 +151,18 @@ theorem taylorCoeffIdeal_eq_span_mono [Fact p.Prime]
     (hasLogLifting_comap k hk h (fun y => (hnormal y).1) g π x C b hb)
     (natCast_eq_zero_stalk k h x) hb hτ J
 
-/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook: if `t ▷_w s`, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w`, in the form `TaylorValueTransfer p π`. Here `X` is an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, and `π` an ideal sheaf whose support is nowhere dense. Theorem 6.2.4 is proved (`exists_isNormalizedBlowup`). The inputs are Kato's result `KatoLogRefinement` and Appendix A.3.2 as `KatoChartNear p`, which give Proposition 9.3.5(1); Theorem 9.1.4 (`hasLogLifting_comap`), Lemma 9.1.6(3) and Lemma 9.1.8 (in characteristic `p`) are proved. The proof blows up the Taylor ideal of `s` on `X_t` and then `s`, as described in the module documentation. -/
+/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook: let `t`, `s` and `J` be ideal sheaves with `t` and `s` admissible and `w` a point of the link `L(X, π)`. If `t ▷_w s`, then `|Tc_t(J)|_w ≤ |Tc_s(J)|_w`. Here `|Tc_s(J)|_w ≤ c` is `TaylorValueLE p g π J w c` for a normalized blowup `g` of `s`, and the conclusion is the same bound on a normalized blowup of `t`. The scheme `X` is an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, and `π` an ideal sheaf whose support is nowhere dense. Theorem 6.2.4 is proved (`exists_isNormalizedBlowup`). The inputs are Kato's result `KatoLogRefinement` and Appendix A.3.2 as `KatoChartNear p`, which give Proposition 9.3.5(1); Theorem 9.1.4 (`hasLogLifting_comap`), Lemma 9.1.6(3) and Lemma 9.1.8 (in characteristic `p`) are proved. The proof blows up the Taylor ideal of `s` on `X_t` and then `s`, as described in the module documentation. -/
 theorem taylorValueTransfer [Fact p.Prime] [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X)) (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h]
     [QuasiCompact h]
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) : TaylorValueTransfer p π := by
-  intro t s J w ht hs _ hts Z g hg c hc
+    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) {t s J : X.IdealSheafData}
+    {w : LinkPoint X π} (ht : IsAdmissible π t) (hs : IsAdmissible π s)
+    (hts : ControlsAt p π t s w.toBethPoint) {Z : Scheme.{u}} {g : Z ⟶ X}
+    (hg : IsNormalizedBlowup g s) {c : ℝ} (hc : TaylorValueLE p g π J w.toBethPoint c) :
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsNormalizedBlowup f t ∧
+      TaylorValueLE p f π J w.toBethPoint c := by
   obtain ⟨Y, f, hf, w₁, hw₁, C, n, b, hb, τ, hτ, hle⟩ := id hts
   obtain ⟨w₀, hw₀, C₀, n₀, b₀, hb₀, τ₀, hτ₀, hc⟩ := hc
   refine ⟨Y, f, hf, w₁, hw₁, C, n, b, hb, τ, hτ, ?_⟩
@@ -343,15 +347,19 @@ theorem taylorValueTransfer [Fact p.Prime] [IsIntegral X] [IsNoetherian X]
         seminormIdeal_map_eq v₃.le_one (fun x => rfl) _
     _ ≤ c := hc
 
-/-- Proposition 9.3.7 of Volume 10 of the handbook (transitivity of control): if `t ▷_w s` and `s ▷_w J`, then `t ▷_w J`, for an integral normal scheme `X` of finite type over an F-finite field, from the inputs of `taylorValueTransfer`. -/
+/-- Proposition 9.3.7 of Volume 10 of the handbook (transitivity of control): if `t ▷_w s` and `s ▷_w J`, then `t ▷_w J`, for an integral normal Noetherian scheme `X` of finite type over an F-finite field, from the inputs of `taylorValueTransfer`, the remark after it. By the remark, `|Tc_t(J)|_w ≤ |Tc_s(J)|_w ≤ |J|_w`. -/
 theorem controlsAt_trans_of_finiteType [Fact p.Prime] [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X)) (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h]
     [QuasiCompact h]
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) {t s J : X.IdealSheafData} (ht : IsAdmissible π t) (hs : IsAdmissible π s)
-    (hJ : IsAdmissible π J) {w : LinkPoint X π} (hts : ControlsAt p π t s w.toBethPoint)
-    (hsJ : ControlsAt p π s J w.toBethPoint) : ControlsAt p π t J w.toBethPoint :=
-  controlsAt_trans (taylorValueTransfer hnormal hπ k hk h hR hCN) ht hs hJ hts hsJ
+    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) {t s J : X.IdealSheafData}
+    (ht : IsAdmissible π t) (hs : IsAdmissible π s) {w : LinkPoint X π}
+    (hts : ControlsAt p π t s w.toBethPoint) (hsJ : ControlsAt p π s J w.toBethPoint) :
+    ControlsAt p π t J w.toBethPoint := by
+  obtain ⟨Z, g, hg, hc⟩ := hsJ
+  rw [controls_iff_taylorValueLE] at hc
+  obtain ⟨Y, f, hf, hc'⟩ := taylorValueTransfer hnormal hπ k hk h hR hCN ht hs hts hg hc
+  exact ⟨Y, f, hf, (controls_iff_taylorValueLE f π J _).mpr hc'⟩
 
 end Singularity
