@@ -23,6 +23,7 @@ This release adds the Artin-Schreier extensions, Fitting ideals, the function fi
 - Remark 17.6.5 and Exercise 17.8.15: F_p((t)) is F-finite and not finitely generated over any perfect subfield (#2477)
 - Appendix A.6.8(a): a connected scheme with a rational point over a field is geometrically connected, so the named input is removed and Theorem 23.3.5 rests only on cited results (#2480)
 - Definition 20.3.6: composites of automorphisms near the identity on k, and their residues (#2469)
+- Corollary 25.1.2(a): the morphism from Proj of the diagonal Rees algebra to Proj A (#2484)
 
 ### Removed
 - The duplicate hilbertSamuel_self_eq lemmas, now stated once (#2466)
