@@ -21,6 +21,7 @@ This file proves Steps 4 to 6 of the proof of Proposition 22.3.2 of Volume 10. T
 * `RankOneMonomializationOver.ratRank`: Step 4. In transcendence degree at most two, the weak form of Statement M gives the form of the book.
 * `rankOneMonomializationRatRankOver_two`: Proposition 22.3.2, Statement `M_2(k)` in the form of the book.
 * `rankOneMonomializationRatRankOver_one`: Proposition 22.3.1, Statement `M_1(k)` in the form of the book.
+* `questionMonomializationFFinite_of_le_two`: Question 25.2.4 for `n ≤ 2`.
 
 ## The proof
 
@@ -420,5 +421,11 @@ theorem rankOneMonomializationRatRankOver_two (hL : LipmanSurfaceResolution.{u})
 theorem rankOneMonomializationRatRankOver_one (k : Type u) [Field k] :
     RankOneMonomializationRatRankOver k 1 :=
   (rankOneMonomializationOver_one k).ratRank (by norm_num)
+
+/-- Question 25.2.4 for `n ≤ 2`, from Propositions 22.3.1 and 22.3.2: Statement `M_n(k)` in the form of the book holds over every field when `n ≤ 2`, so in particular over the F-finite fields of the question. The book asks Question 25.2.4 only for `n ≥ 3`. The inputs are the cited theorems [Lip78] (`LipmanSurfaceResolution`) and [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`). -/
+theorem questionMonomializationFFinite_of_le_two (hL : LipmanSurfaceResolution.{u})
+    (hC : EmbeddedResolutionOfCurves.{u}) (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : n ≤ 2) :
+    QuestionMonomializationFFinite.{u} p n :=
+  fun k _ _ _ _ => (rankOneMonomializationRatRankOver_two hL hC k).mono hn
 
 end Singularity

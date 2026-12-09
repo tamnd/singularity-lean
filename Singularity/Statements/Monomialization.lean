@@ -22,6 +22,7 @@ The statement is used for F-finite ground fields `k`. Over a perfect ground fiel
 * `RankOneMonomializationRatRankOver k n`: the form of Statement M in the book, where the monomials involve only `rr(V)` members of the regular system of parameters.
 * `RankOneMonomializationFFiniteInDim p n`: Statement M over every F-finite field of characteristic `p`.
 * `RankOneMonomializationPerfectInDim p n`: Statement M over every perfect field of characteristic `p`.
+* `QuestionMonomializationFFinite p n`: Question 25.2.4, Statement M in the form of the book over the F-finite fields of characteristic `p` that are not finitely generated over a perfect subfield.
 
 ## The choices
 
@@ -30,6 +31,8 @@ The valuation ring has rank one in the sense of Mathlib (`Valuation.RankOne`): i
 The monomial is a Laurent monomial: the exponents are integers, and the elements of `Ψ` need not lie in `R`.
 
 The book (Statement M, node SG0V10010H) asks for a Laurent monomial in the first `r = rr(V)` members `x_1, ..., x_r` of the regular system of parameters. This is `RankOneMonomializationRatRankOver`, where these members form a subset `t` of `s` with `rr(V)` elements; the rational rank `rr(V)` is the dimension over `ℚ` of `ℚ ⊗[ℤ] Γ_V`. `RankOneMonomializationOver` is the weaker consequence that allows a monomial in all members of `s`, which is all that Chapters 8 to 12 use (`RankOneMonomializationRatRankOver.rankOneMonomializationOver`).
+
+Part IV proves Statement M over a perfect field from Statements O, X and T (Theorem 17.5.1), and over a field finitely generated over a perfect field by the shift (Theorem 17.6.3 and Corollary 17.6.4). Over the other F-finite fields, such as `𝔽_p((t))`, it is open even under these Statements (Remark 17.6.5), and the book records it as Question 25.2.4 (`QuestionMonomializationFFinite`). A field `k` is finitely generated over a perfect subfield when some subfield `F` of `k` is a perfect field and `k` is a function field over `F`.
 -/
 
 universe u
@@ -85,6 +88,20 @@ def RankOneMonomializationFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
 /-- Statement M over every perfect field of characteristic `p`, for function fields of transcendence degree at most `n`. -/
 def RankOneMonomializationPerfectInDim (p n : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p] [PerfectRing k p], RankOneMonomializationOver k n
+
+/-- Statement M in the form of the book in transcendence degree at most `n` gives it in transcendence degree at most `m` for `m ≤ n`. -/
+theorem RankOneMonomializationRatRankOver.mono {k : Type u} [Field k] {m n : ℕ}
+    (h : RankOneMonomializationRatRankOver k n) (hmn : m ≤ n) :
+    RankOneMonomializationRatRankOver k m :=
+  fun K _ _ hK htr => h K hK (htr.trans (by exact_mod_cast hmn))
+
+/-- **Question 25.2.4** (Statement M over F-finite fields), for function fields of transcendence degree at most `n`. Let `k` be an F-finite field of characteristic `p` that is not finitely generated over any perfect subfield, for instance `k = 𝔽_p((s))`. Does `M_n(k)` hold, in the form of the book?
+
+The book asks it for `n ≥ 3`; for `n ≤ 2` Statement M holds over every field (Propositions 22.3.1 and 22.3.2). A field finitely generated over a perfect subfield is reached by Corollary 17.6.4, so with Statements O, X and T over perfect fields this question is all that the field `monomialization` of `PatchedKernelsInDim` still needs (Remark 17.6.5). -/
+def QuestionMonomializationFFinite (p n : ℕ) [Fact p.Prime] : Prop :=
+  ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+    (∀ F : Subfield k, PerfectField F → ¬ IsFunctionField F k) →
+      RankOneMonomializationRatRankOver k n
 
 /-- Statement M over F-finite fields gives Statement M over perfect fields. -/
 theorem RankOneMonomializationFFiniteInDim.perfect {p n : ℕ} [Fact p.Prime]

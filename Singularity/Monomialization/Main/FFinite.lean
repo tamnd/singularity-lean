@@ -29,12 +29,16 @@ Corollary 17.6.4 says that over a field `k` finitely generated over a perfect fi
 * `monomialization_shift`: Theorem 17.6.3, for the weaker form `RankOneMonomializationOver`.
 * `monomializationRatRank_of_finiteType_over_perfect`: Corollary 17.6.4, for Statement M in the form of the book.
 * `monomialization_of_finiteType_over_perfect`: Corollary 17.6.4, for the weaker form `RankOneMonomializationOver`.
+* `monomializationRatRank_of_isFunctionField_of_perfect`: Corollary 17.6.4 with Statements O, X and T in every transcendence degree, as the book states it.
+* `rankOneMonomializationFFiniteInDim_of_question`: the field `monomialization` of `PatchedKernelsInDim`, Statement M over every F-finite field, from Statements O, X and T over perfect fields and Question 25.2.4.
 
 ## The choices
 
 The book asks that `F` be perfect. The proof of Theorem 17.6.3 does not use it, so `monomializationRatRank_shift` holds for every field `F`. The shift keeps the valuation ring `V` and the local ring at its center, so it holds for any property of that local ring (`exists_centerLocalRing_shift`), in particular for the book's form of Statement M and for the weaker form `RankOneMonomializationOver`. Corollary 17.6.4 keeps the inputs of Theorem 17.5.1 over `F` (`MonomializationInputs`) as a hypothesis.
 
 In Proposition 17.6.2(a), form (iii) is the linear independence of the `p`-monomials over `K̂^p`. It is the injectivity of `K ⊗_{K^p} K̂^p → K̂`, since the `p`-monomials are a basis of `K` over `K^p`. Form (iv) is `PreservesPIndep p K K̂`, the separability of Definition 3.2.2 in the form of Mac Lane's criterion. Form (ii) uses `Module.finrank`, which is `0` for an infinite degree. That case does not arise, since the `p`-monomials span `K̂` over `K̂^p`.
+
+Statement M over every F-finite field, the field `monomialization` of `PatchedKernelsInDim`, does not follow from Statements O, X and T by this section: an F-finite field such as `𝔽_p((t))` is not finitely generated over a perfect subfield, and the book leaves Statement M over such fields open (Remark 17.6.5, Question 25.2.4, `QuestionMonomializationFFinite`). `rankOneMonomializationFFiniteInDim_of_question` says that Question 25.2.4 is the only missing piece.
 
 Proposition 17.6.2(b), absolute thickness of a valuation of a function field of transcendence degree `1` over an F-finite field, is `Curve.isAbsolutelyThick_of_trdeg_eq_one` in `Singularity/Monomialization/Main/FFiniteCurve.lean`.
 -/
@@ -217,6 +221,33 @@ theorem monomialization_of_finiteType_over_perfect {p n r : ℕ} [Fact p.Prime] 
     (hT : StatementT F (n + r)) (h : MonomializationInputs p (n + r) F) :
     RankOneMonomializationOver k n :=
   (monomializationRatRank_of_finiteType_over_perfect F k hk hr hOX hT h).rankOneMonomializationOver
+
+/-- Corollary 17.6.4 for every field finitely generated over a perfect field, with Statements O, X and T in every transcendence degree, as the book states it. Let `F` be a perfect field of characteristic `p` and `k ⊇ F` a field finitely generated over `F`. If Statements O and X hold over `F` in every transcendence degree `d ≥ 1` and Statement T holds over `F` in every transcendence degree, then `M_n(k)` holds in the form of the book for every `n`. The transcendence degree `r` of `k` over `F` is finite, and `monomializationRatRank_of_finiteType_over_perfect` applies. The cited inputs of Theorem 17.5.1 over `F` (`h`) are a hypothesis. -/
+theorem monomializationRatRank_of_isFunctionField_of_perfect {p : ℕ} [Fact p.Prime] (n : ℕ)
+    (F k : Type u) [Field F] [PerfectField F] [CharP F p] [Field k] [Algebra F k]
+    (hk : IsFunctionField F k) (hOX : ∀ d, 1 ≤ d → StatementO F p d ∧ StatementX F p d)
+    (hT : ∀ m, StatementT F m) (h : ∀ m, MonomializationInputs p m F) :
+    RankOneMonomializationRatRankOver k n :=
+  monomializationRatRank_of_finiteType_over_perfect F k hk
+    (Cardinal.cast_toNat_of_lt_aleph0 (trdeg_lt_aleph0_of_isFunctionField hk)).symm
+    (fun d hd _ => hOX d hd) (hT _) (h _)
+
+/-- **The field `monomialization` of `PatchedKernelsInDim` from Question 25.2.4.** Assume Statements O and X in every transcendence degree `d ≥ 1` and Statement T in every transcendence degree over every perfect field of characteristic `p`, with the cited inputs of Theorem 17.5.1. Then a positive answer to Question 25.2.4 for `n` (`QuestionMonomializationFFinite p n`) gives Statement M over every F-finite field of characteristic `p` (`RankOneMonomializationFFiniteInDim p n`).
+
+An F-finite field `k` is either finitely generated over a perfect subfield `F`, and then Corollary 17.6.4 gives `M_n(k)` (`monomializationRatRank_of_isFunctionField_of_perfect`), or it is not, and then Question 25.2.4 asks for `M_n(k)`. The book leaves Question 25.2.4 open (Remark 17.6.5), so this is all that Part IV gives for the field. -/
+theorem rankOneMonomializationFFiniteInDim_of_question {p n : ℕ} [Fact p.Prime]
+    (hOX : ∀ (F : Type u) [Field F] [PerfectField F] [CharP F p],
+      ∀ d, 1 ≤ d → StatementO F p d ∧ StatementX F p d)
+    (hT : ∀ (F : Type u) [Field F] [PerfectField F] [CharP F p], ∀ m, StatementT F m)
+    (h : ∀ (F : Type u) [Field F] [PerfectField F] [CharP F p], ∀ m, MonomializationInputs p m F)
+    (hQ : QuestionMonomializationFFinite.{u} p n) : RankOneMonomializationFFiniteInDim.{u} p n := by
+  intro k _ _ hk
+  by_cases hfg : ∃ F : Subfield k, PerfectField F ∧ IsFunctionField F k
+  · obtain ⟨F, _, hFk⟩ := hfg
+    have : CharP F p := (algebraMap F k).charP (algebraMap F k).injective p
+    exact (monomializationRatRank_of_isFunctionField_of_perfect n F k hFk (hOX F) (hT F)
+      (h F)).rankOneMonomializationOver
+  · exact (hQ k hk fun F hF hFk => hfg ⟨F, hF, hFk⟩).rankOneMonomializationOver
 
 section AbsolutelyThick
 
