@@ -72065,6 +72065,78 @@ status:
       kind: statement
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3 of the handbook, the main theorem of ramification theory, as a named input, in the parts that Corollaries 4.5.4 and 4.5.5 use: over a henselian field and for L/K finite Galois, the ramification field is defectless over K, its value group has index prime to p over that of K, its residue field is separable over that of K, and over it L has p-power degree, a p-group of value groups and a purely inseparable residue extension. The book cites it as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. Proved as Singularity.Monomialization.ramificationTheory. This is a definition of a proposition.'
+    - name: Singularity.Monomialization.residueAut
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the decomposition group acts on the residue field of w by automorphisms over the image of the residue field of K, sending sigma to the map taking the residue of a to the residue of sigma(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAut_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the automorphism given by sigma is the action of sigma on the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_ker_residueAut_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: an element of the decomposition group acts trivially on the residue field of w if and only if it lies in the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ker_residueAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the kernel of the action of the decomposition group on the residue field of w is the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.algHom_ext_of_eqOn_residueImage
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: for L/K finite Galois, two embeddings of the residue field of w over that of K that agree on the residue field of the ramification field K^V are equal, since the residue field of w is purely inseparable over it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutRestrict
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the restriction of an automorphism of the residue field of w to the residue field of K^V, as an embedding into an algebraic closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutRestrict_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: for L/K finite Galois, an automorphism of the residue field of w over that of K is determined by its restriction to the residue field of K^V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.index_inertiaGroup_eq_finSepDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the index of the inertia group in G is the separable degree of the residue field of K^V over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_decompositionSubgroup_of_isHenselian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, every element of G lies in the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.natCard_range_residueAut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the image of G in the automorphism group of the residue extension has as many elements as the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, the homomorphism from G to the automorphisms of the residue field of w over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ker_residueAutHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field, the kernel of the homomorphism from G to the automorphisms of the residue extension is the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.finite_and_natCard_residueAut_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the automorphism group of the residue extension is finite, with at most as many elements as the index of the inertia group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAut_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, every automorphism of the residue field of w over that of K comes from the decomposition group. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.normal_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, the residue field of w is normal over that of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.residueAutHom_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, every automorphism of the residue field of w over that of K comes from G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: over a henselian field and for L/K finite Galois, G modulo the inertia group is isomorphic to the automorphism group of the residue field of w over that of K [EP, Theorem 5.2.7]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.inertiaQuotientEquiv_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.5.3(a) of the handbook, the Galois group modulo inertia: the isomorphism sends the class of sigma to the action of sigma on the residue field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame
       kind: definition
       status: proved
