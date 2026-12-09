@@ -4,6 +4,9 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+- Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
+
 ## 0.11.124 - 2026-12-10
 
 Appendix A.1.19 is proved in characteristic p: quasi-excellent rings of characteristic p are Nagata rings. Theorem 4.3.3 is proved in rank one over any field of characteristic p, and Example 7.5.6 is complete at every closed point.
