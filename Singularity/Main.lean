@@ -279,6 +279,7 @@ import Singularity.Charts.Examples
 import Singularity.MainTheorem
 import Singularity.AllFields.ResolutionOver
 import Singularity.AllFields.BaseChange
+import Singularity.AllFields.BlowupBaseChange
 import Singularity.AllFields.ClosureIntersection
 import Singularity.AllFields.FFiniteToAllFields
 import Singularity.AllFields.FU
