@@ -56,17 +56,6 @@ theorem nsmul_mem_monoid_iff {σ : PointedCone ℝ (Fin r → ℝ)} {n : ℕ} (h
   · rw [e]
     exact mul_nonneg hpos.le (h u hu)
 
-/-- Clearing denominators: finitely many rationals become integers after multiplication by a common positive integer. -/
-theorem exists_intCast_eq_nat_mul {α : Type*} (T : Finset α) (c : α → ℚ) :
-    ∃ d : ℕ, 0 < d ∧ ∃ z : α → ℤ, ∀ i ∈ T, (z i : ℚ) = d * c i := by
-  classical
-  refine ⟨∏ i ∈ T, (c i).den, Finset.prod_pos fun i _ => (c i).den_pos,
-    fun i => (c i).num * ∏ j ∈ T.erase i, ((c j).den : ℤ), fun i hi => ?_⟩
-  have h1 := Finset.mul_prod_erase T (fun j => ((c j).den : ℚ)) hi
-  simp only [Int.cast_mul, Int.cast_prod, Int.cast_natCast, Nat.cast_prod]
-  rw [← h1, ← Rat.mul_den_eq_num]
-  ring
-
 /-- **Proposition 6.4.4(1)**, the step behind "`S_σ` generates `M`": the dual of a cone without lines has a lattice point in its interior. For each nonzero generator `u`, Farkas' lemma gives a rational form `m_u ≥ 0` on the generators with `m_u(u) > 0`, since `-u ∉ σ`. A multiple of the sum of the `m_u` is an integer vector positive at every nonzero generator. -/
 theorem exists_mem_interior_dual {σ : PointedCone ℝ (Fin r → ℝ)} (hσ : IsToricCone σ) :
     ∃ m₀ : Fin r → ℤ, toReal m₀ ∈ interior (dual σ : Set (Fin r → ℝ)) := by

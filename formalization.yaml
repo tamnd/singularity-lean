@@ -10047,10 +10047,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): tau is the face sigma meet m-perp of sigma for a lattice point m of sigma dual meet M.'
-    - name: Singularity.Toric.IsRegular.isLatticeFace
+    - name: Singularity.Toric.IsFace.isLatticeFace
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 7.5.4(3): every face of a regular cone is cut out by a lattice point, the sum of the dual basis vectors b_i^* over the generators b_i on which the cutting form is positive.'
+      note: 'Milestone M1, issue #1431. Volume 10, Section 6.4 and Proposition 6.4.4 (node SG0V10060X): every face of a rational polyhedral cone is cut out by a lattice point, a rational form cutting it out times a common denominator of its coordinates. So U_tau is the basic open set D(chi^m) of U_sigma for every face tau of sigma.'
     - name: Singularity.Toric.isLocalization_faceHom
       kind: theorem
       status: proved
