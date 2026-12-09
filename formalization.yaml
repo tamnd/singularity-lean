@@ -9956,6 +9956,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 2.5.2(d) of Volume 10, a criterion: on a locally Noetherian regular scheme, an ideal sheaf whose stalks are a unit times a monomial in a regular system of parameters, with the exponent of each parameter equal to the multiplicity in D of the prime divisor it cuts out, is the invertible ideal of D.'
+    - name: Singularity.boundaryDualGraph
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 2.5.2(c) of Volume 10, the dual graph of the boundary of an ideal sheaf: the vertices are the components of the support, and two different components are joined by an edge when they meet.'
+    - name: Singularity.ordAt_eq_zero_of_notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. The order of an ideal sheaf along a prime divisor whose generic point is outside the support is zero.'
+    - name: Singularity.ordAt_eq_boundaryMultiplicity
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 2.5.2(d) of Volume 10 for snc pairs: at the generic point of a prime divisor on a component Z of the boundary, the order of pi is the multiplicity of pi along Z of Definition 7.5.1, so pi is the invertible ideal of the sum of the components with these multiplicities.'
     - name: Singularity.IsNormalizedBlowup.mem_pullbackIdealAt_pow_of_forall_isReesPoint
       kind: theorem
       status: proved
