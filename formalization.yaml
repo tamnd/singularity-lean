@@ -73880,10 +73880,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the point at infinity is a section of W(E) -> Spec F. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.ConnectedRationalPointGeometricallyConnected
-      kind: statement
-      status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV): a connected scheme over a field k with a k-rational point is geometrically connected. A cited result, used for Step 2 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+    - name: Singularity.geometricallyConnected_of_connectedSpace_of_section
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV): a connected scheme over a field k with a k-rational point is geometrically connected. A cited result of the book, proved here; used for Step 2 of the proof of Proposition 23.3.5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isNilpotent_of_forall_algHom_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV), a step of the proof: the Nullstellensatz, an element of a finitely generated algebra over an algebraically closed field k that vanishes at every k-point is nilpotent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIdempotentElem_tensorProduct_eq_zero_or_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV), a step of the proof: over an algebraically closed field k the tensor product of two domains has no idempotents other than 0 and 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.geometricallyConnected_SpecMap_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV), a step of the proof: over an algebraically closed field k, every morphism Spec K -> Spec k from the spectrum of a field is geometrically connected. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.connectedSpace_pullback_of_isIntegralHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(a) of the handbook (Stacks Tag 04KV), a step of the proof: if X is connected over k with a k-rational point and Spec k'' -> Spec k is integral, then X_k'' is connected. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ProperDimOneIsProjective
       kind: statement
       status: known
@@ -73939,7 +73955,7 @@ status:
     - name: Singularity.exists_isPullback_of_isClosed_range
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Step 2: a connected open and closed subscheme of Y_Omega is the base change of a connected component D of Y, which is geometrically connected by the cited input A.6.8(a). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Step 2: a connected open and closed subscheme of Y_Omega is the base change of a connected component D of Y, which is geometrically connected by Appendix A.6.8(a), proved as geometricallyConnected_of_connectedSpace_of_section. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_variableChange_of_isPullback
       kind: theorem
       status: proved
@@ -73947,7 +73963,7 @@ status:
     - name: Singularity.exists_weierstrassModels_of_isPullback
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 1 to 4: a model X0 over k0 of W(J1) + W(J2) gives Weierstrass equations E1, E2 over an algebraically closed k with Ci . Ei_Omega = Ji_Omega, from the cited inputs A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 1 to 4: a model X0 over k0 of W(J1) + W(J2) gives Weierstrass equations E1, E2 over an algebraically closed k with Ci . Ei_Omega = Ji_Omega, from A.6.4 and A.6.8(a), both proved, and the cited inputs A.6.8(b), (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ellipticPair
       kind: definition
       status: proved
@@ -73959,7 +73975,7 @@ status:
     - name: Singularity.InfLaurent.not_descends_ellipticPair
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from the cited inputs A.6.4, A.6.8(a) to (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from A.6.4 and A.6.8(a), both proved, and the cited inputs A.6.8(b), (c) and A.6.9(c) to (f). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved

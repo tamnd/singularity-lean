@@ -311,6 +311,7 @@ import Singularity.AllFields.FUExamples
 import Singularity.AllFields.FieldOfDefinition
 import Singularity.AllFields.FiniteType
 import Singularity.AllFields.GenusOne
+import Singularity.AllFields.GeometricallyConnected
 import Singularity.AllFields.KrullDimBaseChange
 import Singularity.AllFields.NoDescent
 import Singularity.AllFields.NoDescentSteps
