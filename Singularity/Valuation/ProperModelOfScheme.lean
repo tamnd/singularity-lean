@@ -20,7 +20,9 @@ The map from the scheme of `𝒜` to `X` is glued from the maps `Spec A ⟶ Spec
 * `chartMap`, `fractionSpec_chartMap`, `chartMap_comp`, `stalkSubalgebra_chartMap`: for a subalgebra `A` of `K` that is the chart of a nonempty affine open set `U`, the open immersion `Spec A ⟶ X`. It restricts to the map of the generic point on `Spec K`, it lies over `k`, and the local ring in `K` of the image of a prime `P` of `A` is `A_P`.
 * `ProperModel.schemeHom`, `ProperModel.chartι_schemeHom`, `ProperModel.schemeHom_comp`: if every chart of a proper model `𝒜` is the chart of a nonempty affine open set of `X`, the map of the scheme of `𝒜` to `X` over `k` glued from these open immersions.
 * `ProperModel.localRing_eq_stalkSubalgebra`, `ProperModel.schemeHom_injective`, `ProperModel.schemeHom_surjective`, `ProperModel.isIso_schemeHom`, `ProperModel.schemeIso`: the local ring of a point of the scheme of `𝒜` is the local ring of its image in `X`, and the map is an isomorphism.
-* `exists_iso_properModel`: **a proper integral scheme over `k` with function field `K` is isomorphic over `k` to the scheme of a proper model of Zariski and Samuel**, and the isomorphism preserves the local rings in `K`.
+* `exists_iso_properModel`: **a proper integral scheme over `k` with function field `K` is isomorphic over `k` to the scheme of a proper model of Zariski and Samuel**, and the isomorphism preserves the local rings in `K` and is the identity on `K`.
+* `genericMap_eq_of_eq`, `isKMap_of_genericMap_comp`: a map of integral schemes whose composite with the map `Spec K ⟶ W` of the generic point is the map `Spec K ⟶ X` of the generic point is the identity on `K`, in the form `T8ModelSchemeData.IsKMap` of the Target T8 files.
+* `ProperModel.fractionSpec_chartι`, `ProperModel.genericMap_schemeHom`, `ProperModel.isKMap_schemeHom`: the map of the scheme of `𝒜` to `X` is the identity on `K`.
 
 ## The choices
 
@@ -28,9 +30,9 @@ The Target T8 files take the universe of `k` and `K` to be the universe of the s
 
 The Target T8 files import modules of the archive, so this file is not part of the main line, and the files of `Singularity/Monomialization` cannot import it.
 
-## What is not proved
+## The identity on `K`
 
-We do not show that the isomorphism is the identity on the function fields, through the identification `e` of the function field of `X` with `K` and the identification of the function field of the scheme of `𝒜` with `K`. The equality of the local rings in `K` (`ProperModel.localRing_eq_stalkSubalgebra`) is the form of this statement that we use.
+Proposition 4.2.5 compares models by `k`-morphisms that induce the identity of `K`. The isomorphism is the identity on `K`: its composite with the map `Spec K ⟶ Scheme 𝒜` of the generic point, through the identification of the function field of the scheme of `𝒜` with `K`, is the map `Spec K ⟶ X` of the generic point through `e` (`ProperModel.genericMap_schemeHom`). Equivalently, it maps the generic point to the generic point, and the map of function fields commutes with the identifications with `K` (`ProperModel.isKMap_schemeHom`).
 
 ## References
 
@@ -155,6 +157,76 @@ theorem stalkSubalgebra_chartMap {U : X.Opens} (hU : IsAffineOpen U) [Nonempty U
     (congrArg _ (PrimeSpectrum.ext (Ideal.ext fun _ => Iff.rfl)))
 
 end Chart
+
+/-! ### Maps that are the identity on `K` -/
+
+section KMap
+
+open T8SchemeCharts T8TraceIdeal
+
+/-- The map `Spec K ⟶ W` of the generic point goes through the stalk at any point `x` equal to the generic point, with the values in `K` of this stalk. -/
+theorem genericMap_eq_of_eq {W : Scheme.{u}} [IsIntegral W] (eW : W.functionField ≃+* K) {x : W}
+    (h : genericPoint W = x) :
+    genericMap eW = Spec.map (CommRingCat.ofHom (stalkValue eW x)) ≫ W.fromSpecStalk x := by
+  subst h
+  rw [genericMap]
+  congr 2
+  ext z
+  exact (T8BridgeScheme.stalkValue_genericPoint eW z).symm
+
+/-- **A map that is the identity on `K` at the generic point is a `K`-map.** Let `σ : W ⟶ X` be a map of integral schemes, with isomorphisms `eW` and `e` of their function fields with `K`. If `σ` takes the map `Spec K ⟶ W` of the generic point of `W` to the map `Spec K ⟶ X` of the generic point of `X`, then `σ` is the identity in `K` on all stalks. -/
+theorem isKMap_of_genericMap_comp {W X : Scheme.{u}} [IsIntegral W] [IsIntegral X]
+    (eW : W.functionField ≃+* K) (e : X.functionField ≃+* K) (σ : W ⟶ X)
+    (h : genericMap eW ≫ σ = genericMap e) :
+    T8ModelSchemeData.IsKMap (stalkValue eW) (stalkValue e) σ := by
+  have hW : IsLocalHom (σ.stalkMap (genericPoint W) ≫ CommRingCat.ofHom eW.toRingHom).hom := by
+    refine ⟨fun a ha => ?_⟩
+    have h₀ : IsUnit ((σ.stalkMap (genericPoint W)).hom a) :=
+      (MulEquiv.isUnit_map eW.toMulEquiv).1 ha
+    exact IsLocalHom.map_nonunit (f := (σ.stalkMap (genericPoint W)).hom) a h₀
+  have hX : IsLocalHom (CommRingCat.ofHom e.toRingHom).hom :=
+    ⟨fun a ha => (MulEquiv.isUnit_map e.toMulEquiv).1 ha⟩
+  have h₁ : genericMap eW ≫ σ = (SpecToEquivOfLocalRing X (CommRingCat.of K)).symm
+      ⟨σ (genericPoint W), σ.stalkMap (genericPoint W) ≫ CommRingCat.ofHom eW.toRingHom, hW⟩ := by
+    rw [SpecToEquivOfLocalRing_symm_apply, genericMap, Category.assoc,
+      ← Scheme.SpecMap_stalkMap_fromSpecStalk σ, ← Category.assoc, ← Spec.map_comp]
+    rfl
+  have h₂ : genericMap e = (SpecToEquivOfLocalRing X (CommRingCat.of K)).symm
+      ⟨genericPoint X, CommRingCat.ofHom e.toRingHom, hX⟩ := by
+    rw [SpecToEquivOfLocalRing_symm_apply, genericMap]
+    rfl
+  obtain ⟨hx, hf⟩ := SpecToEquivOfLocalRing_eq_iff.1
+    ((SpecToEquivOfLocalRing X (CommRingCat.of K)).symm.injective (h₁.symm.trans (h.trans h₂)))
+  have hx' : σ (genericPoint W) = genericPoint X := hx
+  refine T8BridgeScheme.isKMap_of_genericPoint eW e σ fun y => ?_
+  have hy := congrArg (fun φ => φ.hom y) hf
+  dsimp only at hy
+  rw [T8BridgeScheme.stalkValue_genericPoint, ← T8ModelSchemeCenter.values_stalkCongr (stalkValue e) hx' y,
+    T8BridgeScheme.stalkValue_genericPoint]
+  exact hy
+
+/-- **The generic point of the scheme of a proper model.** The map `Spec K ⟶ Spec A ⟶ 𝒜.scheme` of a chart `A` is the map of the generic point of the scheme of `𝒜`, through the isomorphism `𝒜.functionFieldEquiv hA` of its function field with `K`. -/
+theorem ProperModel.fractionSpec_chartι (𝒜 : ProperModel k K) {A : Subalgebra k K}
+    (hA : A ∈ 𝒜.charts) : fractionSpec A ≫ 𝒜.chartι hA = genericMap (𝒜.functionFieldEquiv hA) := by
+  have hgen : genericPoint 𝒜.scheme = 𝒜.chartι hA (T8ModelSchemeSeparated.zeroPrime A) :=
+    T8ModelSchemeSeparated.genericPoint_modelScheme _ ⟨A, hA⟩
+  have h₁ : stalkValue (𝒜.functionFieldEquiv hA) (𝒜.chartι hA (T8ModelSchemeSeparated.zeroPrime A)) =
+      (T8ModelSchemeData.specValues A (T8ModelSchemeSeparated.zeroPrime A)).comp
+        ((𝒜.chartι hA).stalkMap (T8ModelSchemeSeparated.zeroPrime A)).hom :=
+    RingHom.ext fun y =>
+      (RingHom.congr_fun (T8ModelSchemeCenter.stalkValue_eq_modelValues _ _ _) y).trans
+        (T8ModelSchemeMaps.isKMap_modelChartι _ ⟨A, hA⟩ _ y).symm
+  rw [genericMap_eq_of_eq _ hgen, h₁, CommRingCat.ofHom_comp, CommRingCat.ofHom_hom, Spec.map_comp,
+    Category.assoc, Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc]
+  congr 1
+  rw [Spec.fromSpecStalk_eq, ← Spec.map_comp, fractionSpec]
+  congr 1
+  ext a
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom]
+  rw [T8ModelSchemeData.specValues_germ]
+  simp
+
+end KMap
 
 /-! ### The isomorphism with the scheme of a proper model -/
 
@@ -285,6 +357,17 @@ noncomputable def schemeIso [IsSeparated f] : 𝒜.scheme ≅ X :=
 theorem schemeIso_hom_comp [IsSeparated f] : (𝒜.schemeIso hk h𝒜).hom ≫ f = 𝒜.toSpec :=
   schemeHom_comp hk 𝒜 h𝒜
 
+/-- **The map is the identity on `K`.** It takes the map `Spec K ⟶ 𝒜.scheme` of the generic point, through the isomorphism `𝒜.functionFieldEquiv hA` of the function field of the scheme of `𝒜` with `K`, to the map `Spec K ⟶ X` of the generic point, through `e`. -/
+theorem genericMap_schemeHom [IsSeparated f] {A : Subalgebra k K} (hA : A ∈ 𝒜.charts) :
+    genericMap (𝒜.functionFieldEquiv hA) ≫ 𝒜.schemeHom hk h𝒜 = genericMap e := by
+  rw [← 𝒜.fractionSpec_chartι hA, Category.assoc, chartι_schemeHom, fractionSpec_modelChartMap]
+
+/-- **The map is a `K`-map.** It is the identity in `K` on all stalks, for the values through `𝒜.functionFieldEquiv hA` and through `e`. -/
+theorem isKMap_schemeHom [IsSeparated f] {A : Subalgebra k K} (hA : A ∈ 𝒜.charts) :
+    T8ModelSchemeData.IsKMap (T8TraceIdeal.stalkValue (𝒜.functionFieldEquiv hA))
+      (T8TraceIdeal.stalkValue e) (𝒜.schemeHom hk h𝒜) :=
+  isKMap_of_genericMap_comp _ _ _ (genericMap_schemeHom hk 𝒜 h𝒜 hA)
+
 end ProperModel
 
 /-! ### Every proper scheme comes from a proper model -/
@@ -298,7 +381,11 @@ include he in
 /-- **A proper scheme over `k` is the scheme of a proper model.** Let `X` be an integral scheme, proper over `k`, with function field identified with `K` over `k`. Then there are a proper model `𝒜` of Zariski and Samuel and an isomorphism of its scheme with `X` over `k`, and the local ring in `K` of each point of the scheme of `𝒜` is the local ring in `K` of its image. -/
 theorem exists_iso_properModel [IsProper f] :
     ∃ (𝒜 : ProperModel k K) (φ : 𝒜.scheme ≅ X), φ.hom ≫ f = 𝒜.toSpec ∧
-      ∀ x : 𝒜.scheme, 𝒜.localRing x = T8SchemeCharts.stalkSubalgebra k e (φ.hom x) := by
+      (∀ x : 𝒜.scheme, 𝒜.localRing x = T8SchemeCharts.stalkSubalgebra k e (φ.hom x)) ∧
+      ∀ (A : Subalgebra k K) (hA : A ∈ 𝒜.charts),
+        T8SchemeCharts.genericMap (𝒜.functionFieldEquiv hA) ≫ φ.hom = T8SchemeCharts.genericMap e ∧
+        T8ModelSchemeData.IsKMap (T8TraceIdeal.stalkValue (𝒜.functionFieldEquiv hA))
+          (T8TraceIdeal.stalkValue e) φ.hom := by
   obtain ⟨𝒜, t, -, h𝒜⟩ := exists_properModel_of_isProper f e he
   have hk := isCompatible_of_schemeFieldMap he
   have h𝒜' : ∀ A ∈ 𝒜.charts, ∃ (U : X.Opens) (_ : IsAffineOpen U) (_ : Nonempty U),
@@ -308,7 +395,8 @@ theorem exists_iso_properModel [IsProper f] :
     have : Nonempty (U.1 : X.Opens) := ⟨⟨_, U.2⟩⟩
     exact ⟨U.1, U.1.2, this, (sectionChart_eq_chart f e he U.2).symm.trans hU⟩
   exact ⟨𝒜, 𝒜.schemeIso hk h𝒜', 𝒜.schemeIso_hom_comp hk h𝒜',
-    𝒜.localRing_eq_stalkSubalgebra hk h𝒜'⟩
+    𝒜.localRing_eq_stalkSubalgebra hk h𝒜', fun A hA =>
+      ⟨𝒜.genericMap_schemeHom hk h𝒜' hA, 𝒜.isKMap_schemeHom hk h𝒜' hA⟩⟩
 
 end Exists
 
