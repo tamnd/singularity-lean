@@ -9912,6 +9912,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the weights along the components through a stratum point eta of a point of the skeleton centred on a generization of eta lie in the simplex of the stratum.'
+    - name: Singularity.coe_support_comap_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the support of the pullback of the ideal of a set Z is the preimage of the closure of Z.'
+    - name: Singularity.comap_componentIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): if Z′ lies over Z, the pullback of the ideal of Z lies in the ideal of Z′.'
+    - name: Singularity.LinkPoint.componentWeight_eq_zero_of_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the weight of a point of the link along a closed set off its centre is 0.'
+    - name: Singularity.IsBlowup.surjective_of_isStratumPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the blowup of an snc pair along a stratum is onto.'
+    - name: Singularity.strictTransform_subset_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the strict transform of a component D lies over D.'
+    - name: Singularity.IsBlowup.exists_mem_strictTransform_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the strict transform of a component of the boundary has a point off the exceptional divisor E.'
+    - name: Singularity.IsBlowup.subset_closure_image_strictTransform
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a component D of the boundary lies in the closure of the image of its strict transform.'
+    - name: Singularity.IsBlowup.injOn_strictTransform
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): distinct components of the boundary have distinct strict transforms.'
+    - name: Singularity.IsBlowup.strictTransform_mem_boundaryComponents
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): the strict transform of a component of the boundary of X is a component of the boundary of the blowup W.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_exceptional
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): at every point y of E, the multiplicity m_E is the sum of the m_D over the components D through the stratum, read at the image of y.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_strictTransform
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): at every point y of the strict transform of a component D, its multiplicity is m_D, read at the image of y.'
+    - name: Singularity.IsBlowup.componentWeight_comap_ge
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): for a point v of the link of W, the weight of its restriction along D is at least the weight of v along the strict transform of D, plus the weight of v along E when D passes through the stratum.'
+    - name: Singularity.IsBlowup.componentWeight_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): for a point v of the link of W, the weight of its restriction along a component D is the weight of v along the strict transform of D, plus the weight of v along E when D passes through the stratum.'
+    - name: Singularity.IsBlowup.exists_notMem_strictTransform
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (3): a point of the exceptional divisor E lies off the strict transform of some component through the stratum.'
     - name: Singularity.componentsThrough_eq_of_isGenericPoint
       kind: theorem
       status: proved
