@@ -76632,6 +76632,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.4(b) of the handbook, the centre on the blowup scheme: the stalk of the blowup at the centre of V in the chart D+(g_j t), mapped to K, is the local ring centerLocalRing V B[g_1/g_j, ..., g_m/g_j], the localization of the chart at m_V meet B[J/g_j]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.fromSpecStalk_comp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: a morphism g from X to Spec R, composed after the map from the spectrum of the stalk at x, is the spectrum of the map from R to the stalk given by the global sections. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.schemeFieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the map from k to the function field of X given by the structure morphism f, the germ at the generic point of the pullback of c.'
+    - name: Singularity.Monomialization.fromSpecStalk_genericPoint_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: at the generic point, the structure morphism is the map from the spectrum of the function field to Spec k given by schemeFieldMap f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.germ_appLE_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the image in K of the pullback of c in k to an open set that contains the generic point is c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sectionChart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the chart of an open set U that contains the generic point, the image in K of the sections over U, as a k-subalgebra of K.'
+    - name: Singularity.Monomialization.mem_sectionChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the elements of the chart of U are the images in K of the sections over U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isAffineModel_sectionChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: for X locally of finite type over k, the chart of an affine open set that contains the generic point is a finitely generated k-algebra with fraction field K, an affine model of K/k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.schemeValuationSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the valuation ring of the function field of X given by a valuation ring V of K through the isomorphism e.'
+    - name: Singularity.Monomialization.mem_schemeValuationSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: an element z of the function field lies in schemeValuationSubring e V if and only if e z lies in V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sectionChart_le_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: a point V of ZR(K/k) contains the chart of an affine open set U if and only if V has a centre on X in U. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.sectionChart_subset_centerLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: for X separated over k, if V contains the charts of two affine open sets U and U'', the chart of U lies in the local ring of the chart of U'' at the centre of V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_isCenter_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: for X proper over k, every point V of ZR(K/k) has a centre on X, by the valuative criterion of Theorem 4.2.3(b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_finset_affineOpens
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: a quasi-compact integral scheme is covered by finitely many affine open sets that contain the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.schemeCharts
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: the charts of a finite set of affine open sets of X that contain the generic point.'
+    - name: Singularity.Monomialization.mem_schemeCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: a subalgebra lies in schemeCharts f e he t if and only if it is the chart of an open set in t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isProperModel_schemeCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: for X integral and proper over k with function field K, the charts of a finite affine cover of X form a proper model of K/k in the sense of Zariski and Samuel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_properModel_of_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme side: every integral scheme X proper over k with function field K gives a proper model of K/k in the sense of Zariski and Samuel, whose charts are the charts of a finite affine cover of X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_isPseudoCauchy_isPseudoLimit
       kind: theorem
       status: proved
