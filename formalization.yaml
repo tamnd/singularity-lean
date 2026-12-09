@@ -7935,6 +7935,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.1.6 of Volume 10, powers: the blowup along J is the blowup along J^(n+1).'
+    - name: Singularity.IsBlowup.isBlowup_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 4, Theorem 1.1.2(3) with an ideal sheaf on the open set: the restriction of the blowup of X along D to the preimage of an open set U is the blowup of U along D O_U. Used for Proposition 6.2.5(3) of Volume 10 over a normal scheme.'
+    - name: Singularity.IsBlowup.isIntegral_preimage
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. The preimage under a blowup of an integral open set on which the support of D is nowhere dense is integral. Used for Proposition 6.2.5(3) of Volume 10 over a normal scheme.'
     - name: Singularity.IsBlowup.isBlowup_comp_of_comap_eq
       kind: theorem
       status: proved
