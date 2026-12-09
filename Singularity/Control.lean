@@ -76,6 +76,7 @@ import Singularity.Control.CrossingBlowup
 import Singularity.Control.CrossingBlowupVertex
 import Singularity.Control.CrossingBlowupTube
 import Singularity.Control.CrossingBlowupPoints
+import Singularity.Control.CuspPoint
 import Singularity.Control.ATwoLink
 import Singularity.Control.ValueTransfer
 import Singularity.Control.ValidLocus
