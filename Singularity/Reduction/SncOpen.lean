@@ -46,8 +46,8 @@ theorem exists_forall_isRegularSystemOfParameters_of_isSncAt {k : Type u} [Field
     (hx : IsSncAt (stalkIdeal D x)) :
     ∃ V : W.affineOpens, ∃ z : Finset Γ(W, V.1), (∀ a ∈ z, x ∉ W.basicOpen a) ∧
       ∃ U : W.Opens, x ∈ U ∧ ∃ hUV : U ≤ V.1, ∀ (y : W) (hy : y ∈ U),
-        stalkIdeal D y = span {(W.presheaf.germ V.1 y (hUV hy)).hom
-          (∏ a ∈ z.filter (fun a => y ∉ W.basicOpen a), a)} ∧
+        stalkIdeal D y = span {∏ a ∈ z.filter (fun a => y ∉ W.basicOpen a),
+          (W.presheaf.germ V.1 y (hUV hy)).hom a} ∧
         Set.InjOn (W.presheaf.germ V.1 y (hUV hy)).hom (z.filter (fun a => y ∉ W.basicOpen a)) ∧
         ∃ s : Finset (W.presheaf.stalk y), IsRegularSystemOfParameters s ∧
           (z.filter (fun a => y ∉ W.basicOpen a)).image (W.presheaf.germ V.1 y (hUV hy)).hom ⊆ s := by
@@ -114,12 +114,12 @@ theorem exists_forall_isRegularSystemOfParameters_of_isSncAt {k : Type u} [Field
     rw [map_prod]
     refine Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one fun a ha => ?_
     exact (W.mem_basicOpen a y hyV).mp (not_not.mp (Finset.mem_filter.mp ha).2)
-  change stalkIdeal D y = span {gy _}
+  change stalkIdeal D y = span {∏ a ∈ _, gy a}
   rw [stalkIdeal_eq_map_germ D V hyV]
   change (D.ideal V).map gy = _
-  rw [h₁, Ideal.map_span, Set.image_singleton,
+  rw [show (D.ideal V).map gy = (span {∏ a ∈ z, a}).map gy from h₁, Ideal.map_span, Set.image_singleton,
     ← Finset.prod_filter_mul_prod_filter_not z (fun a => y ∉ W.basicOpen a), map_mul,
-    Ideal.span_singleton_mul_right_unit hunit]
+    Ideal.span_singleton_mul_right_unit hunit, map_prod]
 
 /-- **Lemma 8.1.2(1), openness.** Let `W` be a scheme locally of finite type over a field. An ideal sheaf `D` on `W` that is snc at a point `x` is snc at every point of a neighbourhood of `x`. -/
 theorem exists_isOpen_forall_isSncAt {k : Type u} [Field k] (f : W ⟶ Spec (.of k))
@@ -131,8 +131,8 @@ theorem exists_isOpen_forall_isSncAt {k : Type u} [Field k] (f : W ⟶ Spec (.of
   refine ⟨U, hxU, fun y hy => ?_⟩
   obtain ⟨hD, hinj, s, hs, hsub⟩ := h y hy
   refine ⟨s, hs, _, hsub, ?_⟩
-  rw [Finset.prod_image hinj, ← map_prod]
-  convert hD
+  rw [Finset.prod_image hinj]
+  exact hD
 
 /-- **Lemma 8.1.2(1), openness.** On a scheme locally of finite type over a field, the set of points at which an ideal sheaf is snc is open. -/
 theorem isOpen_setOf_isSncAt {k : Type u} [Field k] (f : W ⟶ Spec (.of k))
