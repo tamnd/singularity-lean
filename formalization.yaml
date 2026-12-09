@@ -78951,143 +78951,143 @@ status:
     - name: Singularity.Monomialization.fractionSpec
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec K to Spec C of the inclusion of a k-subalgebra C of K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec K to Spec C of the inclusion of a k-subalgebra C of K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isDominant_fractionSpec
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec K to Spec C is dominant, since the inclusion of C in K is injective. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec K to Spec C is dominant, since the inclusion of C in K is injective. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ext_of_fractionSpec
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): two maps from Spec C to a separated scheme that agree on Spec K are equal. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): two maps from Spec C to a separated scheme that agree on Spec K are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.fractionSpec_incl
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for A contained in C, the map from Spec K to Spec C followed by the map from Spec C to Spec A is the map from Spec K to Spec A. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): for A contained in C, the map from Spec K to Spec C followed by the map from Spec C to Spec A is the map from Spec K to Spec A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isSeparated_scheme_of_isSeparated
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a scheme that is separated over k is separated. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a scheme that is separated over k is separated. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isCompatible_of_schemeFieldMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the condition on the isomorphism of the function field with K used for the charts of a scheme is the compatibility condition of Target T8. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the condition on the isomorphism of the function field with K used for the charts of a scheme is the compatibility condition of Target T8. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.sectionChart_eq_chart
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the chart of an open set that contains the generic point is the chart of Target T8, the image in K of the sections. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the chart of an open set that contains the generic point is the chart of Target T8, the image in K of the sections. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.chartMap
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the open immersion from Spec A to X, for a subalgebra A of K that is the chart of a nonempty affine open set of X. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the open immersion from Spec A to X, for a subalgebra A of K that is the chart of a nonempty affine open set of X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isOpenImmersion_chartMap
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec A to X of a chart is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec A to X of a chart is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.fractionSpec_chartMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): on Spec K, the map from Spec A to X of a chart is the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): on Spec K, the map from Spec A to X of a chart is the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.chartMap_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec A to X of a chart, followed by the structure morphism of X, is the map from Spec A to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec A to X of a chart, followed by the structure morphism of X, is the map from Spec A to Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.stalkSubalgebra_chartMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring in K of the image of a prime P of the chart A is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring in K of the image of a prime P of the chart A is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelChartMap
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for a proper model whose charts are charts of nonempty affine open sets of X, the open immersion from Spec A to X of a chart A, through a chosen open set. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): for a proper model whose charts are charts of nonempty affine open sets of X, the open immersion from Spec A to X of a chart A, through a chosen open set. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isOpenImmersion_modelChartMap
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec A to X of a chart of the model is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec A to X of a chart of the model is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.fractionSpec_modelChartMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): on Spec K, the map from Spec A to X of a chart of the model is the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): on Spec K, the map from Spec A to X of a chart of the model is the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelChartMap_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from Spec A to X of a chart of the model lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from Spec A to X of a chart of the model lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.stalkSubalgebra_modelChartMap
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring in K of the image of a prime P of a chart A of the model is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring in K of the image of a prime P of a chart A of the model is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.modelChartMap_pullback_condition
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the maps to X of two charts of the model agree on their overlap Spec of the join of the charts, since both restrict to the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the maps to X of two charts of the model agree on their overlap Spec of the join of the charts, since both restrict to the map of the generic point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeHom
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the proper model to X, glued from the open immersions of the charts. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the proper model to X, glued from the open immersions of the charts. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.chartι_schemeHom
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): on the chart Spec A, the map from the scheme of the model to X is the open immersion of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): on the chart Spec A, the map from the scheme of the model to X is the open immersion of the chart. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeHom_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.localRing_eq_stalkSubalgebra
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring in K of a point of the scheme of the model is the local ring in K of its image in X. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the local ring in K of a point of the scheme of the model is the local ring in K of its image in X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeHom_injective
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X is injective, since a point of the scheme of the model is determined by its local ring. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X is injective, since a point of the scheme of the model is determined by its local ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isOpenImmersion_schemeHom
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X is an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isProper_schemeHom
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X is proper, since the scheme of the model is proper over k and X is separated over k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X is proper, since the scheme of the model is proper over k and X is separated over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeHom_surjective
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X is surjective, since its image is open, closed and not empty in the irreducible space X. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X is surjective, since its image is open, closed and not empty in the irreducible space X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isIso_schemeHom
       kind: instance
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme of the model to X is an isomorphism. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map from the scheme of the model to X is an isomorphism. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeIso
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the isomorphism of the scheme of the model with X. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the isomorphism of the scheme of the model with X. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.schemeIso_hom_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the isomorphism of the scheme of the model with X lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the isomorphism of the scheme of the model with X lies over Spec k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_iso_properModel
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): every integral scheme X proper over k with function field K is isomorphic over k to the scheme of a proper model of K/k in the sense of Zariski and Samuel, and the isomorphism preserves the local rings in K and is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): every integral scheme X proper over k with function field K is isomorphic over k to the scheme of a proper model of K/k in the sense of Zariski and Samuel, and the isomorphism preserves the local rings in K and is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.genericMap_eq_of_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map Spec K to W of the generic point of an integral scheme W, through an identification of its function field with K, is the map through the local ring at any point equal to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map Spec K to W of the generic point of an integral scheme W, through an identification of its function field with K, is the map through the local ring at any point equal to the generic point. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isKMap_of_genericMap_comp
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a map of integral schemes whose composite with the map Spec K to W of the generic point is the map Spec K to X of the generic point is the identity on K: it maps the generic point to the generic point, and the map of function fields commutes with the identifications with K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): a map of integral schemes whose composite with the map Spec K to W of the generic point is the map Spec K to X of the generic point is the identity on K: it maps the generic point to the generic point, and the map of function fields commutes with the identifications with K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.fractionSpec_chartι
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map Spec K to Spec A of a chart A of a proper model, followed by the inclusion of the chart in the scheme of the model, is the map of the generic point of that scheme. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map Spec K to Spec A of a chart A of a proper model, followed by the inclusion of the chart in the scheme of the model, is the map of the generic point of that scheme. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.genericMap_schemeHom
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map of the scheme of the proper model to X, composed with the map Spec K to the scheme of the generic point, is the map Spec K to X of the generic point: the map is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map of the scheme of the proper model to X, composed with the map Spec K to the scheme of the generic point, is the map Spec K to X of the generic point: the map is the identity on K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.ProperModel.isKMap_schemeHom
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map of the scheme of the proper model to X is the identity on K, in the form T8ModelSchemeData.IsKMap. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, a proper scheme over k is the scheme of a proper model of Zariski and Samuel (through the gluing of Target T8): the map of the scheme of the proper model to X is the identity on K, in the form T8ModelSchemeData.IsKMap. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
