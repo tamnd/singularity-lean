@@ -7871,6 +7871,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the projectivity of the toric morphism: assuming the covering half of Proposition 6.4.4(6) (Singularity.Fan.RegularLocusCovered) and Corollary 6.5.4(2) for star subdivisions (Singularity.Fan.StarSubdivisionIsNormalizedBlowup), the toric morphism from the last fan of a star sequence to X_Sigma is the blowup along an ideal sheaf whose support misses the regular locus, and it is projective.'
+    - name: Singularity.Fan.isSncDivisor_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary for a regular fan: assuming Proposition 6.4.4(7) for regular cones (Singularity.Fan.BoundaryLogChartFree), the ideal sheaf of the complement of the torus of X_Sigma is an snc divisor when every cone of Sigma is regular, by Proposition 6.3.4.'
+    - name: Singularity.toric_resolution_isSncDivisor_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary: assuming Proposition 6.4.4(7) for regular cones (Singularity.Fan.BoundaryLogChartFree), the complement of the torus in the regular subdivision X_Sigma'' is an snc divisor.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
