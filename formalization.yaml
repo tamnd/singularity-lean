@@ -2039,6 +2039,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the radius of the translation along the Hahn series point y is the absolute value of x.'
+    - name: Singularity.Tschirnhausen.cubic_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.2: in characteristic 2, f(x, y + a) = y^2 + x y + (a^2 + x a + x^3) for f = y^2 + x y + x^3 over k[[x]], so no translation in y removes the term x y.'
+    - name: Singularity.Tschirnhausen.coeff_one_cubic_comp_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.2: in characteristic 2, the coefficient of y in f(x, u y + a) is u x, nonzero for u a unit.'
+    - name: Singularity.Tschirnhausen.X_mul_derivative_cubic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.2: in characteristic 2, y times the y-derivative of f is x y.'
+    - name: Singularity.Tschirnhausen.cubic_comp_X_sub_half
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.1.2: if 2 is nonzero in the field k, the Tschirnhausen substitution y -> y - x/2 gives f(x, y - x/2) = y^2 + (x^3 - x^2/4).'
     - name: Singularity.CorankOne.translation_isApproximateAdditiveFlow
       kind: theorem
       status: proved
