@@ -71112,6 +71112,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 11: pot(l'', u, psi'') <= 1 for l'' = k(w, U).'
+    - name: Singularity.Monomialization.natDegree_X_pow_sub_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: X^p - (aX + b) has degree p for 1 < p.'
+    - name: Singularity.Monomialization.monic_X_pow_sub_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: X^p - (aX + b) is monic for 1 < p.'
+    - name: Singularity.Monomialization.map_inclusion_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: psi over l^h is Y^p - (u^p Y + u^(p-1)).'
+    - name: Singularity.Monomialization.map_map_inclusion_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: psi over l^h, mapped to Omega, is psi over Omega.'
+    - name: Singularity.Monomialization.monic_inclusion_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: psi over l^h is monic of degree p.'
+    - name: Singularity.Monomialization.minpoly_sigma_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: psi is the minimal polynomial of sigma = us over l^h, given that s has degree p over l^h (Example 16.1.5, step 3).'
+    - name: Singularity.Monomialization.irreducible_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: psi is irreducible over l^h.'
+    - name: Singularity.Monomialization.minpoly_root_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: every zero of psi has minimal polynomial psi over l^h.'
+    - name: Singularity.Monomialization.natDegree_minpoly_root_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: every zero of psi has degree p over l^h.'
+    - name: Singularity.Monomialization.rootDegreeSum_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: rds(l, psi) = p^2.'
+    - name: Singularity.Monomialization.measure_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 3: mu(l, U, psi) = (2p, p^2).'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
