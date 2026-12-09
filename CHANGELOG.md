@@ -4,6 +4,16 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.105 - 2026-12-09
+
+This release completes Proposition 4.2.5 with the identity on the function field, proves the gluing step of Proposition 6.4.6(2), adds the inertia character and the p-group part of Theorem 4.5.3 in any characteristic, and proves that elements with a regular quotient of the right dimension extend to a regular system of parameters.
+
+### Added
+- Proposition 4.2.5: the isomorphism of proper models is the identity on the function field (#2607)
+- Proposition 6.4.6(2), Step 3: the blowup of U_sigma along a monomial ideal whose powers are integrally closed is the toric variety of Sigma_I (#2606)
+- Theorem 4.5.3: the inertia character, G^V is normal in G^T with abelian quotient of order prime to p, and G^V is a p-group (#2608)
+- Elements with a regular quotient of the right dimension extend to a regular system of parameters, for Proposition 2.5.2(c) (#2605)
+
 ## 0.11.104 - 2026-12-09
 
 This release proves Kaplansky's uniqueness theorem A.4.15 and removes it from the named inputs of the main theorems. It also proves Proposition 6.4.4 over a field in full, Proposition 2.5.2(b), the group part of Theorem 4.5.3, the J-2 part of Theorem 3.4.5, Lemma 8.1.2(1), Appendix A.6.1 for affine schemes, and Proposition 6.2.10 for quasi-excellent schemes under Theorem 6.2.4.
