@@ -394,6 +394,7 @@ import Singularity.Scheme.IdealChartBaseLocal
 import Singularity.Scheme.BlowupStratumSnc
 import Singularity.Scheme.BlowupStratumScheme
 import Singularity.Scheme.BlowupStratumGowardTransfer
+import Singularity.Scheme.BlowupStratumGowardLocal
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricBlowupChart
 import Singularity.Scheme.ToricBlowupGlue
