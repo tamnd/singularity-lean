@@ -78060,6 +78060,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part (Stacks Tags 07EQ and 0381): for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A, A_P is regular if and only if (A tensor_(K_0) K)_Q is regular. Proved from exists_isRegularSystemOfParameters_tensorProduct and flat descent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.RegularParametersAscend
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: a homomorphism R -> S of local rings carries regular systems of parameters if R is regular exactly when S is, and the image of a regular system of parameters of R has as many elements and is part of a regular system of parameters of S.'
+    - name: Singularity.isRegularSystemOfParameters_image_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: a ring isomorphism of local rings carries a regular system of parameters to one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.regularParametersAscend_respectsIso
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: RegularParametersAscend respects isomorphisms of rings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.regularParametersAscend_localRingHom_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, ring part in the form used for schemes: for K / K_0 separable, A essentially of finite type over K_0 and a prime Q of A tensor_(K_0) K over the prime P of A, the map A_P -> (A tensor_(K_0) K)_Q carries regular systems of parameters. Proved from isRegularLocalRing_localization_tensorProduct_iff and exists_isRegularSystemOfParameters_tensorProduct. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.regularLocus_compl_eq_preimage_of_regularParametersAscend
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: if each stalk map of q : X -> Y carries regular systems of parameters, then Sing X = q^(-1)(Sing Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isSncDivisor_comap_of_regularParametersAscend
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: if each stalk map of q : X -> Y carries regular systems of parameters, then the inverse image of an snc divisor on Y is an snc divisor on X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_iso_preimage_affineOpen_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K with X_0 locally of finite type over E and an affine open V of X_0, the isomorphism q^(-1)(V) = Spec (Gamma(V) tensor_E K) carries the restriction of q to the map induced by Gamma(V) -> Gamma(V) tensor_E K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.regularParametersAscend_stalkMap_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, scheme form: for X = X_0 x_E K with X_0 locally of finite type over E, the stalk maps of the projection q carry regular systems of parameters if the maps A_P -> (A tensor_E K)_Q of finitely generated E-algebras A do, by an affine chart and Scheme.arrowStalkMapSpecIso. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.separableGeometricallyRegular_of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.3 of the handbook, the consequence for schemes: for K / K_0 separable and X_0 locally of finite type over K_0, the base change X = X_0 x_(K_0) K satisfies Sing X = q^(-1)(Sing X_0), and the inverse image of an snc divisor is an snc divisor. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ReducedBaseChangeSeparable
       kind: statement
       status: proved
