@@ -9704,6 +9704,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (1), m_{D''} = m_D: on a blowup, the multiplicity of the inverse image of the boundary along the strict transform D'' of D, at the generic point of D'', is the multiplicity along D at its image.'
+    - name: Singularity.stratumChart_exceptional
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), the chart algebra: let A be the localization of the chart B = R[(x_0, ..., x_k)/x_0] at a prime over the maximal ideal of a regular local ring R with regular system of parameters x_0, ..., x_{d-1}, and suppose the maximal ideal of A is the radical of x_0 A. Then d = k + 1, the maximal ideal of A is x_0 A, and each x_i is x_0 times a unit of A.'
+    - name: Singularity.stalkIdeal_vanishingIdeal_of_isGenericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712): the stalk of the ideal of a closed set at its generic point is the maximal ideal.'
+    - name: Singularity.eq_of_maximalIdeal_le_stalkIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712): a point x of the closure of a point eta at which the stalk of the ideal of the closure of eta contains the maximal ideal is eta.'
+    - name: Singularity.IsBlowup.boundaryMultiplicity_preimage_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Section 7.6, proof of Proposition 7.6.5 (node SG0V100712), part (1), m_E = sum of m_D: on the blowup of an snc pair along a stratum with generic point eta, the multiplicity of the inverse image of the boundary along the exceptional set E, at a generic point of E, is the sum of the multiplicities m_D over the components D through eta.'
     - name: Singularity.eraseVarsQuotient
       kind: definition
       status: proved
