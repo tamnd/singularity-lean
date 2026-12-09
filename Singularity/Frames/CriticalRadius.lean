@@ -121,9 +121,6 @@ include hρ₀ hρ₀Λ h₀
 theorem criticalRadius_pos : 0 < criticalRadius θ Λ J z :=
   hρ₀.trans_le (le_criticalRadius hρ₀ hρ₀Λ h₀)
 
-theorem criticalRadius_le : criticalRadius θ Λ J z ≤ Λ :=
-  csSup_le (s := {ρ | 0 < ρ ∧ ρ ≤ Λ ∧ FlowBounded θ ρ J z}) ⟨ρ₀, hρ₀, hρ₀Λ, h₀⟩ fun _ h => h.2.1
-
 /-- The critical radius is a maximum: `N_{J,z}(ρ_J(z)) = |J|_z`. -/
 theorem flowBounded_criticalRadius : FlowBounded θ (criticalRadius θ Λ J z) J z := by
   refine flowBounded_of_forall_lt (criticalRadius_pos hρ₀ hρ₀Λ h₀) fun ρ hρ hlt => ?_

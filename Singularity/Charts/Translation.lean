@@ -223,11 +223,6 @@ theorem radius_le_absVal_y (hσ : IsRegularLocalChart L C) {j : Fin C.c}
     h.radius ≤ absVal (C.y j) := by
   simpa [Chart.coord, Chart.normalizer] using h.radius_le hσ
 
-/-- The radius of a translation along a non-monomial coordinate is less than `1`. -/
-theorem radius_lt_one_of_y (hσ : IsRegularLocalChart L C) {j : Fin C.c}
-    (h : IsCoordinateTranslation L C (Sum.inr (Sum.inl j)) α) : h.radius < 1 :=
-  (h.radius_le_absVal_y hσ).trans_lt (ENNReal.coe_lt_one_iff.2 (hσ.absVal_y_lt_one j))
-
 /-- The translation is norm-nonincreasing at its radius: the supremum is attained. For `r(α) = 0` this is the trivial case `ρ = 0`. -/
 theorem isNormNonincreasingAt_radius (h : IsCoordinateTranslation L C l α) :
     IsNormNonincreasingAt L α h.radius.toNNReal := by

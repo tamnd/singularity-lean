@@ -113,11 +113,6 @@ theorem IsUniversalBlowup.isUniversalBlowupOver_top (hf : IsUniversalBlowup f D)
     IsUniversalBlowupOver f D ⊤ :=
   ⟨by simp, hf.invertible, fun T g _ hg => hf.universal T g hg⟩
 
-/-- The blowup over the open set `X` is the blowup of `X`. -/
-theorem IsUniversalBlowupOver.isUniversalBlowup_of_top (hf : IsUniversalBlowupOver f D ⊤) :
-    IsUniversalBlowup f D :=
-  ⟨hf.invertible, fun T g hg => hf.universal T g (by simp) hg⟩
-
 /-- The morphism of the universal property over `U`. -/
 noncomputable def IsUniversalBlowupOver.lift (hf : IsUniversalBlowupOver f D U) {T : Scheme.{u}}
     (g : T ⟶ X) (hr : Set.range g ⊆ (U : Set X)) (hg : IsInvertibleInverseImage g D) : T ⟶ Y :=

@@ -212,10 +212,6 @@ def supportSubfield (G : AddSubgroup ℝ) : Subfield (HahnSeries ℝ k) where
     obtain ⟨s, -, rfl⟩ := support_embDomain_subset hr
     exact s.2
 
-theorem mem_supportSubfield {G : AddSubgroup ℝ} {f : HahnSeries ℝ k} :
-    f ∈ supportSubfield k G ↔ f.support ⊆ G :=
-  Iff.rfl
-
 end Support
 
 section Euler
@@ -239,9 +235,6 @@ def unitDenom : AddSubgroup ℝ where
     exact ⟨-a, b, hb, by push_cast; ring⟩
 
 variable {k}
-
-theorem mem_unitDenom {r : ℝ} : r ∈ unitDenom k ↔ ∃ (a : ℤ) (b : ℕ), (b : k) ≠ 0 ∧ r = a / b :=
-  Iff.rfl
 
 /-- The reduction `ℤ_(p) → k` is well defined. -/
 theorem intCast_div_eq_of_eq {a a' : ℤ} {b b' : ℕ} (hb : (b : k) ≠ 0) (hb' : (b' : k) ≠ 0)
