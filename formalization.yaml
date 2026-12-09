@@ -64249,6 +64249,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is not open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossShear_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the substitution f(x, y) to f(x, z - x) fixes constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eval₂_crossShear
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for every ring map phi out of k[x, y], evaluating q = f(x, z - x) at x = phi(x) and z = phi(x + y) gives phi(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_eq_sum_crossShear
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: every polynomial f(x, y) is q(x, x + y) for q = f(x, z - x), so under any ring map phi, phi(f) is the sum of the terms phi(c_m) phi(x)^(m_0) phi(x + y)^(m_1) over the monomials m of q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminorm_map_C_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: a multiplicative seminorm bounded by 1 takes the value 1 at the image of a nonzero constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seminorm_map_monomial_term
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for a multiplicative seminorm v bounded by 1 and a monomial m of q, the term c_m a^(m_0) b^(m_1) has value v(a)^(m_0) v(b)^(m_1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.prod_crossRadii_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the product of the radii of w_0 over a monomial m is e^(-(m_0 + m_1)/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.crossSeminorm_zero_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value at w_(1/2) = w_0 of a polynomial q(x, z) whose monomials all have degree at least d is at most e^(-d/2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.pow_mul_pow_lt_pow_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for 0 at most s < r and e nonzero, r^a s^(j + e) < r^(a + e) s^j when s^j is positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_of_mul_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: if a b = r^2 for a, b at least 0, and c is at most r where c = max(a, b) whenever a and b differ, then a = b = r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.planeValue
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the value |q|_w of a polynomial q at a point w of the link of the affine plane with the boundary x y.'
+    - name: Singularity.planeGerm
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: the ring map from k[x, y] to the local ring at the centre of a point w of the link of the affine plane.'
+    - name: Singularity.planeValue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value |q|_w is the seminorm of w at the germ of q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.planeValue_nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value |q|_w is at least 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.continuous_planeValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: for every polynomial q, the value of q is continuous on the link (Proposition 7.3.4(1)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.planeValue_crossPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: the value of q at the point w_t is the monomial seminorm of q(x, z - x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.planeValue_X_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook, a step: at a point w of the link of the affine plane with the boundary x y with |x + y|_w at most e^(-1/2), |x|_w = |y|_w = e^(-1/2), since |x|_w |y|_w = e^(-1) and |x + y|_w = max(|x|_w, |y|_w) when these differ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.planeValue_le_crossPoint_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: if |x|_w and |x + y|_w are at most e^(-1/2) at a point w of the link of the affine plane with the boundary x y, then |f|_w is at most |f| at w_(1/2) for every polynomial f. Each term c_m x^(m_0) (x + y)^(m_1) of f = q(x, x + y) has value at most e^(-(m_0 + m_1)/2) at w, and the value at w_(1/2) is the largest of these numbers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_interior_setOf_planeValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: every point w other than w_(1/2) of the link of the affine plane with the boundary x y with |x + y|_w at least e^(-1/2) is interior to the set of such points. The book argues with the blowup of the origin. Here the neighbourhood is {v : |g|_v < |x|_v^(n_0) |x + y|_v^(n_1)}, where g is the part of lowest degree of q = f(x, z - x) for a polynomial f with |f|_w < |f| at w_(1/2), and n is the monomial of g of lowest degree in z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.interior_visibleSet_sumSquareIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 9.4.6 of the handbook: for k F-finite of characteristic p, the interior of the visible set of J = (x + y, x^2) for I = O on the link of the affine plane with the boundary x y is the visible set minus the skeleton point w_(1/2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pSubring_bot
       kind: theorem
       status: proved
