@@ -76524,6 +76524,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): each valuation V of ZR(K/k) has exactly one centre on the scheme in the sense of Definition 4.2.1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.exists_center_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): each point of the scheme is the centre of a valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.localRing_chartι
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the local ring of the point of the chart Spec A given by a prime P is the localization of A at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.mem_range_chartι_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): a point of the scheme lies in the chart Spec A if and only if A lies in its local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isOpen_setOf_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): for a in K, the set of the points of the scheme whose local ring contains a is open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.continuous_toModelPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme to the points of the model is continuous. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.isOpenMap_toModelPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the map from the scheme to the points of the model is open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.ProperModel.modelPointHomeomorph
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.2.5 of the handbook, the scheme of a proper model of Zariski and Samuel (outside the main line, through the gluing of Target T8): the underlying space of the scheme of a proper model is homeomorphic to the space of points of the model. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.dominates_iff_of_isLocalization
       kind: theorem
       status: proved
