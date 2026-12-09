@@ -133,14 +133,14 @@ theorem coe_dualGen_equivFin {l : Fin r} (hl : l ∈ U) :
   rw [Equiv.symm_apply_apply]
 
 /-- `⟨ε_i, ∑_{l ∈ U} b_l⟩ = 1` for `i ∈ U`. -/
-theorem dualVec_dotProduct_sum {i : Fin r} (hi : i ∈ U) : dualVec b i ⬝ᵥ ∑ l ∈ U, b l = 1 := by
+theorem dualVec_dotProduct_sum_eq_one {i : Fin r} (hi : i ∈ U) : dualVec b i ⬝ᵥ ∑ l ∈ U, b l = 1 := by
   rw [dotProduct_sum, Finset.sum_eq_single i
     (fun l _ hl => by rw [dualVec_dotProduct, Pi.single_eq_of_ne hl]) (fun h => absurd hi h),
     dualVec_dotProduct, Pi.single_eq_same]
 
 theorem dualGen_dotProduct_sum (j : Fin U.card) :
     (dualGen b t U j : Fin r → ℤ) ⬝ᵥ ∑ l ∈ U, b l = 1 :=
-  dualVec_dotProduct_sum b (U.equivFin.symm j).2
+  dualVec_dotProduct_sum_eq_one b (U.equivFin.symm j).2
 
 /-- `⟨ε_i, ∑_{l ∈ t} c_l b_l⟩ = c_i` for `i ∈ t`. -/
 theorem toReal_dualVec_dotProduct_sum {i : Fin r} (hi : i ∈ t) (c : Fin r → ℝ) :
@@ -170,7 +170,7 @@ theorem toReal_sum_notMem_cone_erase {i : Fin r} (hi : i ∈ U) :
     rw [toReal_dotProduct, dualVec_dotProduct, Pi.single_eq_of_ne (Finset.mem_erase.1 hl).1,
       Int.cast_zero]
   have h0 := dotProduct_eq_zero_of_mem_cone hz h
-  rw [toReal_dotProduct, dualVec_dotProduct_sum b hi, Int.cast_one] at h0
+  rw [toReal_dotProduct, dualVec_dotProduct_sum_eq_one b hi, Int.cast_one] at h0
   exact one_ne_zero h0
 
 /-- The vectors `v` and `b_l`, `l ∈ t`, `l ≠ i`, are linearly independent for `i ∈ U ⊆ t`. -/
@@ -284,7 +284,7 @@ theorem single_mem_monomialIdeal_dualGen_pow (n : ℕ) :
     obtain ⟨y, hy, e⟩ := single_eq_mul_dualGen b k hl x hxl
     rw [e, pow_succ]
     refine Ideal.mul_mem_mul (ih y ?_) (single_mem_monomialIdeal k _ _)
-    rw [hy, sub_dotProduct, dualVec_dotProduct_sum b hl]
+    rw [hy, sub_dotProduct, dualVec_dotProduct_sum_eq_one b hl]
     omega
 
 /-- **Theorem 6.4.5(3)**, the powers on a regular chart: every power of `I = (χ^{ε_i} : i ∈ U)` is integrally closed. Both `I^n` and its integral closure are the elements whose exponents `m` all have `⟨m, v⟩ ≥ n`, `v = ∑_{i ∈ U} b_i`. -/
@@ -367,7 +367,7 @@ theorem normalCone_dualGen (hUt : U ⊆ t) {i₀ : Fin r} (hi₀ : i₀ ∈ U) :
     rcases Finset.mem_insert.1 hw with rfl | hw
     · refine ⟨toReal_sum_mem_cone b hUt, fun l => ?_⟩
       rw [coe_dualGen_equivFin b hi₀, toReal_dotProduct, toReal_dotProduct,
-        dualVec_dotProduct_sum b hi₀, dualGen_dotProduct_sum]
+        dualVec_dotProduct_sum_eq_one b hi₀, dualGen_dotProduct_sum]
     · obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hw
       obtain ⟨hl0, hlt⟩ := Finset.mem_erase.1 hl
       refine ⟨subset_cone (Finset.mem_image_of_mem b hlt), fun l' => ?_⟩
