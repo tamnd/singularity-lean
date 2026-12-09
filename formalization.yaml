@@ -8214,7 +8214,7 @@ status:
     - name: Singularity.Toric.isDomain_toricRing
       kind: instance
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: k[S_sigma] is a domain. Normality and dim U_sigma = r are not formalized: they need the normality argument of the book and [Har, Chapter I, Theorem 1.8A].'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 3: A[S_sigma] is a domain for a domain A. Normality and dim U_sigma = r are not formalized: they need the normality argument of the book and [Har, Chapter I, Theorem 1.8A].'
     - name: Singularity.Toric.isNoetherianRing_toricRing
       kind: theorem
       status: proved
@@ -8267,6 +8267,122 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse and part 6 need [Har, Chapter I, Theorem 1.8A]; parts 5 and 7 need X_Sigma for a general fan, which the library builds only for regular fans. These are not formalized.'
+    - name: Singularity.Toric.IsNewtonPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: m(u) >= h(u) = min_j a_j(u) for all u in sigma.'
+    - name: Singularity.Toric.newtonPolyhedron
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the Newton polyhedron P = conv(a_1, ..., a_q) + sigma dual.'
+    - name: Singularity.Toric.exists_le_of_mem_newtonPolyhedron
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: P is contained in {m : m(u) >= h(u) on sigma}.'
+    - name: Singularity.Toric.mem_newtonPolyhedron_of_nsmul_sub_sum_mem_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: if d m = sum_j n_j a_j + w with sum_j n_j = d >= 1 and w in S_sigma, then m is in P.'
+    - name: Singularity.Toric.toReal_mem_cone_of_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: a nonnegative rational combination of the generators of sigma lies in sigma.'
+    - name: Singularity.Toric.toReal_mem_cone_of_forall_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: an integer vector nonnegative on S_sigma lies in sigma, by Farkas lemma.'
+    - name: Singularity.Toric.exists_rep_or_exists_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: Farkas lemma in Q^(1+r) for the vectors (1, a_j), (0, w) and the point (1, m).'
+    - name: Singularity.Toric.exists_nsmul_sub_sum_mem_monoid
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, the rational vertex step: a lattice point m with m(u) >= h(u) on sigma has d m = sum_j n_j a_j + w with sum_j n_j = d >= 1 and w in S_sigma.'
+    - name: Singularity.Toric.toReal_mem_newtonPolyhedron_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1 at lattice points: m in P if and only if m(u) >= h(u) on sigma.'
+    - name: Singularity.Toric.exists_dotProduct_eq_strongDual
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: a continuous linear form on R^r is a dot product.'
+    - name: Singularity.Toric.nonneg_of_forall_lt_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: if u < a + t b for all t >= 0, then b >= 0.'
+    - name: Singularity.Toric.isClosed_dual
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: the dual cone is closed.'
+    - name: Singularity.Toric.mem_cone_of_forall_dual
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: duality (C1), a point nonnegative on the dual of a rational polyhedral cone lies in the cone, by the separation theorem.'
+    - name: Singularity.Toric.convex_newtonPolyhedron
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: P is convex.'
+    - name: Singularity.Toric.isClosed_newtonPolyhedron
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: P is closed, as the sum of a compact convex set and a closed cone.'
+    - name: Singularity.Toric.mem_newtonPolyhedron_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: P = {m in M_R : m(u) >= h(u) for all u in sigma}, by the separation theorem and duality.'
+    - name: Singularity.Toric.weightIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: the elements of A[S_sigma] of weight at least c for the monomial valuation v_U.'
+    - name: Singularity.Toric.weightIdeal_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: every element has weight at least 0.'
+    - name: Singularity.Toric.weightIdeal_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: the weight ideals decrease in c.'
+    - name: Singularity.Toric.single_mem_weightIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: the weight of a monomial.'
+    - name: Singularity.Toric.mul_mem_weightIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: v_U(f g) >= v_U(f) + v_U(g).'
+    - name: Singularity.Toric.pow_mem_weightIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: v_U(f^n) >= n v_U(f).'
+    - name: Singularity.Toric.le_of_mem_support_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: if all exponents of f have weight at most c, those of f^n have weight at most n c.'
+    - name: Singularity.Toric.pow_not_mem_weightIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: v_U(f^n) = n v_U(f), since A[S_sigma] is a domain.'
+    - name: Singularity.Toric.monomialIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the monomial ideal (chi^(a_1), ..., chi^(a_q)) of A[S_sigma].'
+    - name: Singularity.Toric.monomialIdeal_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1, step: if tau + a_j(U) >= 0 for all j, then v_U(I^i) >= -i tau.'
+    - name: Singularity.Toric.single_mem_integralClosure_of_isNewtonPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: for a lattice point m of P, chi^m is integral over I.'
+    - name: Singularity.Toric.isNewtonPoint_of_mem_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: every exponent of an element of the integral closure of I lies in P.'
+    - name: Singularity.Toric.mem_integralClosure_monomialIdeal_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.6 (node SG0V10060Z), part 1: the integral closure of I is the span of the chi^m with m in P, over a domain A. Part 2 needs Weyl''s theorem that the dual of a rational polyhedral cone is rational polyhedral, X_Sigma for fans that are not regular, normality of A[S_sigma] and Proposition 6.2.9(1); part 3 needs Zariski''s product theorem [ZS2, Appendix 5] and part 2. These are not formalized.'
     - name: Singularity.isNowhereDense_union_image
       kind: theorem
       status: proved

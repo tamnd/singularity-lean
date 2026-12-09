@@ -173,8 +173,9 @@ theorem isLocalization_faceHom_bot {σ : PointedCone ℝ (Fin r → ℝ)} (hσ :
 
 variable (k)
 
-/-- **Proposition 6.4.4(3)**: `k[S_σ]` is a domain, since `S_σ ⊆ ℤ^r` has unique sums. -/
-instance isDomain_toricRing (σ : PointedCone ℝ (Fin r → ℝ)) : IsDomain (toricRing k σ) := by
+/-- **Proposition 6.4.4(3)**: `A[S_σ]` is a domain for a domain `A`, since `S_σ ⊆ ℤ^r` has unique sums. For `A = k` this is `toricRing k σ`. -/
+instance isDomain_toricRing (A : Type*) [CommRing A] [IsDomain A] (σ : PointedCone ℝ (Fin r → ℝ)) :
+    IsDomain (AddMonoidAlgebra A (monoid σ)) := by
   have : UniqueSums (monoid σ) := UniqueSums.of_injective_addHom (monoid σ).subtype.toAddHom
     (fun _ _ h => Subtype.ext h) inferInstance
   exact NoZeroDivisors.to_isDomain _
