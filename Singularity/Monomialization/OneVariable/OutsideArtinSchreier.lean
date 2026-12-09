@@ -35,7 +35,7 @@ The book takes `k` algebraically closed, `l = k(x)` with `|x| = e^{-1}`, `τ = �
 
 ## What is not proved
 
-Steps 1 to 3, that `(l, U)` is a state with `δ = |x|^{1 - 1/p}`, the potential `p` and the Krasner pair `(x^{p-1}, 1)` in case W-out, are in `OneVariable/OutsideArtinSchreierState.lean`, the residual polynomial `1 - Z` and the residual count of step 7 in `OneVariable/OutsideArtinSchreierCount.lean`, and the reduced polynomial over `l'` with `pot' = 0` of step 7 and the new state of step 10 with its measure `(0, 1)` in `OneVariable/OutsideArtinSchreierReduced.lean`. In step 2 the degree `p` extensions and `μ = (2p, p^2)`, in step 3 the Frobenius barycentre and step 4, the count from Corollary 16.3.3(b), are not formalized. In step 9 the residue `-f_m` of `ζ_2`, the regularity of the chart ring and the monomial denominators are not formalized.
+Steps 1 to 3, that `(l, U)` is a state with `δ = |x|^{1 - 1/p}`, the potential `p` and the Krasner pair `(x^{p-1}, 1)` in case W-out, are in `OneVariable/OutsideArtinSchreierState.lean`, the residual polynomial `1 - Z` and the residual count of step 7 in `OneVariable/OutsideArtinSchreierCount.lean`, and the reduced polynomial over `l'` with `pot' = 0` of step 7 and the new state of step 10 with its measure `(0, 1)` in `OneVariable/OutsideArtinSchreierReduced.lean`, and the residue `-f_m` of `ζ_2` and the monomial chart `R` of step 9 in `OneVariable/OutsideArtinSchreierChart.lean`. In step 2 the degree `p` extensions and `μ = (2p, p^2)`, in step 3 the Frobenius barycentre and step 4, the count from Corollary 16.3.3(b), are not formalized. In step 9 the resolving chart, condition (iv) and the monomial denominators are not formalized.
 -/
 
 open NNReal

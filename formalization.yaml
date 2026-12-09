@@ -70533,6 +70533,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 10: the new state with the polynomial psi1(Z + Z_0) has measure (0, 1), so it is not a unit start.'
+    - name: Singularity.Monomialization.algebraicIndependent_div_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 6: zeta = U^p / x^(p-1) and x1 = x / U are algebraically independent over k.'
+    - name: Singularity.Monomialization.transcendental_ground_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: x1 = x / U is transcendental over k.'
+    - name: Singularity.Monomialization.secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: zeta_2 = (zeta - Z_0) / x1^(p(m+1)) equals zeta^(m+1) (f^p - f) x^(-m) / (1 - x1^(p-1)).'
+    - name: Singularity.Monomialization.absVal_pow_sub_self_mul_single_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the element (f^p - f) t^(-m) has absolute value 1 when f has order m at least 1, used in Example 16.5.5 of the handbook.'
+    - name: Singularity.Monomialization.residue_pow_sub_self_mul_single_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10: the residue of (f^p - f) t^(-m) is minus the leading coefficient of f when f has order m at least 1, used in Example 16.5.5 of the handbook.'
+    - name: Singularity.Monomialization.absVal_one_sub_pow_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: |1 - x1^(p-1)| = 1.'
+    - name: Singularity.Monomialization.absVal_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: |zeta_2| = 1.'
+    - name: Singularity.Monomialization.residue_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: the residue of zeta_2 is -f_m.'
+    - name: Singularity.Monomialization.transcendental_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: zeta_2 + c is transcendental over k[x1] for c in k.'
+    - name: Singularity.Monomialization.adjoin_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: k(x1, zeta_2 + c) = k(x, U) = l(U).'
+    - name: Singularity.Monomialization.isMonomialChart_secondCoord_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 9: the ring R = k[x1, zeta_2] localized at (x1, zeta_2 + f_m), with monomial coordinate x1 and corank coordinate zeta_2 + f_m, is a monomial chart of l(U).'
     - name: Singularity.Monomialization.card_roots_filter_absVal_sub_lt_one
       kind: theorem
       status: proved
