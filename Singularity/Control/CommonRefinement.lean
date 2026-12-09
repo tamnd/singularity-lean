@@ -32,6 +32,8 @@ For (b), `R'_l` is log regular by Proposition 9.3.3, the remark after Propositio
 * `preservesGenericPoints_ι`: on an irreducible scheme, the inclusion of an open subscheme preserves generic points.
 * `exists_lift_nhds_of_pullbackIdealAt_eq_span`: Proposition 6.2.5(2) near a point at which the inverse image is principal.
 * `norm_taylorCoeffIdeal_le_of_controlsAt`: the remark after Proposition 9.3.7 for given data, `|Tc_t(J)|_w ≤ |Tc_s(J)|_w` if `t ▷_w s`.
+* `taylorValueEq_of_isEquivalentAt`: the remark after Proposition 9.3.7 for equivalent models, `|Tc_s(J)|_w = |Tc_t(J)|_w` for every `J` if `s ∼_w t`.
+* `GaussPointOnLink.point_eq_of_isEquivalentAt`: the remark after Proposition 9.3.7, equivalent models have the same Gauss point, `η_s(w) = η_t(w)` if `s ∼_w t`.
 * `exists_isLogRefinement_step_prod`: the step along a finite family of admissible ideals is an admissible log refinement with the property `IsStepAt` for each ideal of the family.
 * `exists_commonLogRefinement`: Proposition 9.3.8, common log refinements, with the factorization near the centres through the normalized blowups along `s_l` and `s_m`.
 -/
@@ -183,6 +185,52 @@ theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsInteg
   rw [norm_taylorCoeffIdeal_eq_of_liesOver (fun x => (hnormal x).2) k hk h hπ ht hf₁ hf hw₁ hw'
     C₁ hb₁ hτ₁ C' hb' hτ' J]
   exact hle
+
+/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook, for equivalent models: if
+`s ∼_w t` with `s` and `t` admissible, then `|Tc_s(J)|_w = |Tc_t(J)|_w` for every ideal sheaf `J`,
+for all normalized blowups along `s` and `t`, points over `w` and data at their centres. Both
+inequalities are the remark (`norm_taylorCoeffIdeal_le_of_controlsAt`). The inputs are those of
+`taylorValueTransfer`: Kato's result `KatoLogRefinement` and Appendix A.3.2 as `KatoChartNear p`. -/
+theorem taylorValueEq_of_isEquivalentAt {p : ℕ} [Fact p.Prime] [IsIntegral X] [IsNoetherian X]
+    (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
+    (k : Type u) [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
+    {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
+    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) {s t : X.IdealSheafData}
+    (hs : IsAdmissible π s) (ht : IsAdmissible π t) {w : LinkPoint X π}
+    (hst : IsEquivalentAt p π s t w.toBethPoint) (J : X.IdealSheafData) :
+    TaylorValueEq p π s t J w.toBethPoint :=
+  fun _ _ hf₁ _ hw₁ C₁ _ _ hb₁ _ hτ₁ _ _ hf₂ _ hw₂ C₂ _ _ hb₂ _ hτ₂ =>
+    le_antisymm
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hR hCN hs ht hst.1 hf₁ hf₂ hw₁
+        hw₂ C₁ hb₁ hτ₁ C₂ hb₂ hτ₂)
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hR hCN ht hs hst.2 hf₂ hf₁ hw₂
+        hw₁ C₂ hb₂ hτ₂ C₁ hb₁ hτ₁)
+
+/-- **Equivalent models have the same Gauss point** (the remark after Proposition 9.3.7 of
+Volume 10 of the handbook). Let `s` and `t` be admissible with `s ∼_w t`. Then both are good at `w`
+and `η_s(w) = η_t(w)` for the Gauss point `G` of Section 9.2. By the remark after Proposition 9.3.7
+in both directions (`taylorValueEq_of_isEquivalentAt`), `|Tc_s(J)|_w = |Tc_t(J)|_w` for every `J`,
+that is `|J|_{η_s(w)} = |J|_{η_t(w)}` by Proposition 9.2.2(4), and Theorem 7.3.7
+(`LinkPoint.eq_of_idealNorm_eq`) gives `η_s(w) = η_t(w)`. The inputs are those of
+`taylorValueTransfer`: Kato's result `KatoLogRefinement` and Appendix A.3.2 as `KatoChartNear p`. -/
+theorem GaussPointOnLink.point_eq_of_isEquivalentAt {p : ℕ} [Fact p.Prime] [IsIntegral X]
+    [IsNoetherian X]
+    (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
+    (k : Type u) [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
+    {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
+    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) (G : GaussPointOnLink p π)
+    {s t : X.IdealSheafData} (hs : IsAdmissible π s) (ht : IsAdmissible π t) {w : LinkPoint X π}
+    (hst : IsEquivalentAt p π s t w.toBethPoint) :
+    G.point s w hs hst.1.isGoodAt = G.point t w ht hst.2.isGoodAt := by
+  obtain ⟨Zs, gs, hgs, ws, hws, Cs, ns, bs, hbs, τs, hτs, -⟩ := id hst.1
+  obtain ⟨Zt, gt, hgt, wt, hwt, Ct, nt, bt, hbt, τt, hτt, -⟩ := id hst.2
+  refine LinkPoint.eq_of_idealNorm_eq fun J _ => ?_
+  rw [G.idealNorm_eq_norm_taylorCoeffIdeal s w hs _ J hgs hws Cs hbs hτs,
+    G.idealNorm_eq_norm_taylorCoeffIdeal t w ht _ J hgt hwt Ct hbt hτt]
+  exact taylorValueEq_of_isEquivalentAt hnormal k hk h hπ hR hCN hs ht hst J Zs gs hgs ws hws Cs
+    ns bs hbs τs hτs Zt gt hgt wt hwt Ct nt bt hbt τt hτt
 
 /-- The step along a finite family, from the proof of Proposition 9.3.8 of Volume 10 of the handbook. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, `s` an admissible ideal sheaf and `J_m` finitely many admissible ideal sheaves. There is an admissible log refinement `s'` of `s` such that every normalized blowup along `s'` has the property `IsStepAt` for `s` and each `J_m` at every point of the link.
 
@@ -508,10 +556,7 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
           G.idealNorm_eq_norm_taylorCoeffIdeal (s m) w (hs m) _ J hgm hwm Cm hbm hτm]
         exact (heqm J).1
     have e₃ : G.point (s l) w (hs l) hlm₁.isGoodAt = G.point (s m) w (hs m) hlm₂.isGoodAt :=
-      LinkPoint.eq_of_idealNorm_eq fun J hJ => by
-        rw [G.idealNorm_eq_norm_taylorCoeffIdeal (s l) w (hs l) _ J hgl hwl Cl hbl hτl,
-          G.idealNorm_eq_norm_taylorCoeffIdeal (s m) w (hs m) _ J hgm hwm Cm hbm hτm]
-        exact key J hJ
+      G.point_eq_of_isEquivalentAt hnormal k hk h hπ hR hCN (hs l) (hs m) ⟨hlm₁, hlm₂⟩
     have e₁₂ := e₁.trans (e₃.trans e₂.symm)
     refine ⟨e₁₂, e₂.trans e₃.symm, e₃, ?_⟩
     intro J Y₁ f₁ hf₁ w₁ hw₁ C₁ n₁ b₁ hb₁ τ₁ hτ₁ Y₂ f₂ hf₂ w₂ hw₂ C₂ n₂ b₂ hb₂ τ₂ hτ₂
