@@ -302,6 +302,7 @@ import Singularity.Scheme.BlowupChartPresentation
 import Singularity.Scheme.BlowupSequenceComposite
 import Singularity.Scheme.SncLogRegular
 import Singularity.Scheme.BlowupStratumChart
+import Singularity.Scheme.BlowupStratumRegular
 import Singularity.Scheme.ToricAffine
 import Singularity.Scheme.ToricMonomialIdeal
 import Singularity.Scheme.ToricSupportIdeal
