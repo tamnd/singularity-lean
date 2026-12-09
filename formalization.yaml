@@ -85889,3 +85889,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Section 31]): a complete Noetherian local domain of characteristic p is Japanese.'
+    - name: Singularity.swapVars
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the exchange x <-> y of the variables of k[x, y].'
+    - name: Singularity.swapPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the image f -> |f(y, x)|_w of a point w of the link of (A^2, (xy)) under the exchange x <-> y.'
+    - name: Singularity.planeValue_swapPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the value of the exchanged point at f is the value of w at f(y, x).'
+    - name: Singularity.continuous_swapPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the exchange x <-> y is continuous on the link.'
+    - name: Singularity.segmentSeminorm_swapVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the value of w_a at f(y, x) is the value of w_{1 - a} at f.'
+    - name: Singularity.swapPoint_segmentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the exchange x <-> y sends w_a to w_{1 - a}.'
+    - name: Singularity.fibreBranchZero
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the branch B_q = {w : |y|_w = e^{-1}, |g(x)|_w < 1} of the fibre over w_0.'
+    - name: Singularity.fibreForm_one_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the form G_g for a = 1, (i, j) = (1, 0), is g(y).'
+    - name: Singularity.swapPoint_mem_fibreBranchZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the exchange sends the branch B_q over w_1 into the branch B_q over w_0.'
+    - name: Singularity.segmentPoint_zero_mem_closure_fibreBranchZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: w_0 lies in the closure of the branch B_q at every closed point q of D_2 minus O.'
+    - name: Singularity.fibreBranchZero_nonempty
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Example 7.5.6(7) of the handbook, the endpoint w_0: the branch B_q at every closed point q of D_2 minus O is nonempty.'
