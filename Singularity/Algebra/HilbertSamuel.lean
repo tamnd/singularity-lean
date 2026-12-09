@@ -20,6 +20,7 @@ The order of an element `f` of `R` with respect to `I` is the largest `n` with `
 * `hilbertSamuel_zero`, `hilbertSamuel_succ`, `hilbertSamuel_mono`: the value at 0, the recursion `χ(n + 1) = χ(n) + ℓ(I^n M / I^(n+1) M)` and the monotony.
 * `hilbertSamuel_anti`: a larger ideal gives a smaller function.
 * `hilbertSamuel_ne_top`: if `R` is Noetherian, `M` is finite and `I` contains a power of a maximal ideal `m` with `I ≤ m`, then each value is finite.
+* `hilbertSamuel_self_eq`: `χ(n) = ℓ(R / I^n)` for `M = R`.
 * `hilbertSamuel_self_one`: `ℓ(R / m) = 1` for a maximal ideal `m`.
 * `le_order_iff`, `order_add`, `order_mul`, `order_eq_top_iff`, `order_eq_zero_iff`: the laws of the order.
 -/
@@ -148,6 +149,10 @@ theorem hilbertSamuel_ne_top [IsNoetherianRing R] [Module.Finite R M] (m : Ideal
     [m.IsMaximal] {k : ℕ} (hk : m ^ k ≤ I) (n : ℕ) : hilbertSamuel I M n ≠ ⊤ :=
   ne_top_of_le_ne_top (hilbertSamuel_ne_top_of_isMaximal M m (k * n))
     (hilbertSamuel_le_of_pow_le M hk n)
+
+/-- The Hilbert-Samuel function of `R` itself: `χ(n) = ℓ(R / I^n)`. -/
+theorem hilbertSamuel_self_eq (n : ℕ) : hilbertSamuel I R n = length R (R ⧸ I ^ n) := by
+  rw [hilbertSamuel, Ideal.smul_eq_mul, Ideal.mul_top]
 
 /-- For a maximal ideal `m` of `R`, `ℓ(R / m) = 1`. -/
 theorem hilbertSamuel_self_one (m : Ideal R) [m.IsMaximal] : hilbertSamuel m R 1 = 1 := by

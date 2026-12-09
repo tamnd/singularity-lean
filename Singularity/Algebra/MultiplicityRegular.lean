@@ -237,11 +237,6 @@ section Length
 
 variable {R : Type u} [CommRing R]
 
-/-- The Hilbert-Samuel function of `R` itself: `χ(n) = ℓ(R / I^n)`. -/
-theorem hilbertSamuel_self_eq (I : Ideal R) (n : ℕ) :
-    hilbertSamuel I R n = length R (R ⧸ I ^ n) := by
-  rw [hilbertSamuel, smul_eq_mul, Ideal.mul_top]
-
 /-- Let `a ∈ I` with `(I^(n+1) : a) = I^n`. Then
 `ℓ(R / I^(n+1)) = ℓ(R / I^n) + ℓ(R / ((a) + I^(n+1)))`. -/
 theorem length_quotient_pow_succ {a : R} {I : Ideal R} (haI : a ∈ I) {n : ℕ}

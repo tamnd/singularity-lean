@@ -140,7 +140,7 @@ theorem natCast_le_ringKrullDim_of_pow_le_length {c k : ℕ} (hc : 1 ≤ c)
     rw [bot_sup_eq] at hne
     have h2 := h n hn
     rw [← ENat.natCast_toNat hne, Nat.cast_le] at h2
-    rw [hilbertSamuel_self_eq_length, ← pow_mul, one_mul]
+    rw [hilbertSamuel_self_eq, ← pow_mul, one_mul]
     exact_mod_cast (Nat.pow_le_pow_left (Nat.le_succ n) k).trans h2
   obtain ⟨P, hP, hPe⟩ := (isEventuallyPolynomial_mul_pow 1 k).of_le hpoly
     (Eventually.of_forall fun n => by positivity) hle

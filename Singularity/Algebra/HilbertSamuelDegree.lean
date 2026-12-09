@@ -135,11 +135,6 @@ theorem hilbertSamuel_quotient_eq (I J : Ideal R) (n : ℕ) :
   rw [hilbertSamuel, h]
   exact (Submodule.quotientQuotientEquivQuotientSup J (I ^ n)).length_eq
 
-/-- The Hilbert-Samuel function of `R` is `n ↦ ℓ(R / I^n)`. -/
-theorem hilbertSamuel_self_eq_length (I : Ideal R) (n : ℕ) :
-    hilbertSamuel I R n = length R (R ⧸ I ^ n) := by
-  rw [hilbertSamuel, Ideal.smul_eq_mul, Ideal.mul_top]
-
 /-- Let `m` be a maximal ideal of a Noetherian ring. Then `ℓ(R / (J + m^n))` is finite. -/
 theorem length_quotient_sup_pow_ne_top [IsNoetherianRing R] (m : Ideal R) [m.IsMaximal]
     (J : Ideal R) (n : ℕ) : length R (R ⧸ (J ⊔ m ^ n)) ≠ ⊤ := by
@@ -350,7 +345,7 @@ theorem ringKrullDim_le_of_isEventuallyPolynomial_hilbertSamuel_maximalIdeal {d 
   have h' : IsEventuallyPolynomial
       (fun n => ((hilbertSamuel (maximalIdeal R) (R ⧸ (⊥ : Ideal R)) n).toNat : ℤ)) (d + 1) := by
     refine h.congr (Eventually.of_forall fun n => ?_)
-    rw [hilbertSamuel_quotient_eq, hilbertSamuel_self_eq_length, bot_sup_eq]
+    rw [hilbertSamuel_quotient_eq, hilbertSamuel_self_eq, bot_sup_eq]
   unfold ringKrullDim Order.krullDim
   refine iSup_le fun q => ?_
   have := length_add_one_le_of_isEventuallyPolynomial (d + 1) ⊥ q bot_le h'
