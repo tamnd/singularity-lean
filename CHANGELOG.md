@@ -4,6 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.104 - 2026-12-09
+
+This release proves Kaplansky's uniqueness theorem A.4.15 and removes it from the named inputs of the main theorems. It also proves Proposition 6.4.4 over a field in full, Proposition 2.5.2(b), the group part of Theorem 4.5.3, the J-2 part of Theorem 3.4.5, Lemma 8.1.2(1), Appendix A.6.1 for affine schemes, and Proposition 6.2.10 for quasi-excellent schemes under Theorem 6.2.4.
+
+### Added
+- Appendix A.4.15, Kaplansky's uniqueness theorem: Steps 2 to 5 and the theorem (#2596)
+- Proposition 6.4.4(7) for any cone: the local ring of X_Sigma at every point has a log chart of rank dim tau_x for the boundary, so 6.4.4 is proved over a field (#2599)
+- Proposition 2.5.2(b): the blowup W of z^2 + x^3 + y^3 along mJ is regular in characteristic 2 (#2595)
+- Theorem 4.5.3, the group part: over a henselian field G^T and G^V are normal, and K^T and K^V are Galois over K (#2597)
+- Theorem 3.4.5, the J-2 part: an F-finite Noetherian ring is J-2 (#2589)
+- Lemma 8.1.2(1): the snc locus is open (#2592), and I_D restricted to U is (z_1...z_r) with regular components on U (#2593)
+- Appendix A.6.1 for affine schemes: SchemeOverFilteredUnion for Spec A (#2602)
+- Proposition 6.2.10 for quasi-excellent schemes, under Theorem 6.2.4 (#2590)
+- Example 7.5.6: the coordinate cross (A^2, x y) is an snc pair (#2591)
+- Example 16.1.5, step 4: the Artin-Schreier generator over E_0^h(lambda) and its defect (#2594)
+
+### Changed
+- The KaplanskyUniqueness hypothesis is dropped from MonomializationInputs and every theorem that took it (#2600)
+- formalization.yaml: IsStepAt and LogChart.HasLogLifting are recorded as proved properties, not cited inputs (#2601)
+
 ## 0.11.103 - 2026-12-09
 
 This release proves Theorem 7.5.3, the snc link theorem, in full. It also proves Corollary 6.5.4(3) for every star sequence, closes the morphism part of Proposition 4.2.5 and brings its scheme models into the main line, proves Proposition 6.4.4(6) at a point and Lemma 11.1.2(1), and adds two more steps of Kaplansky's theorem A.4.15.
