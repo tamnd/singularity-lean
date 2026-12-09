@@ -74880,6 +74880,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 7: dist(T, E_0) = |u^(1/p)|. Assumes the facts on s of Example 16.1.5, nu(chi) > 0 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.adjoin_pair_normalizedVar_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: k(b, U/b) = k(b, U) for b nonzero, so the exchanged field k(w, T) is k(w, U).'
+    - name: Singularity.Monomialization.algebraicIndepOn_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: u, w and U are algebraically independent over k. Assumes the facts on s of Example 16.1.5, chi transcendental over E_0 and Omega algebraically closed.'
+    - name: Singularity.Monomialization.transcendental_exchange_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: u is transcendental over l prime = k(w, U). Same assumptions as algebraicIndepOn_defectExample.'
+    - name: Singularity.Monomialization.trdeg_exchange_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: l prime = k(w, U) has transcendence degree 2 over k. Same assumptions as algebraicIndepOn_defectExample.'
+    - name: Singularity.Monomialization.isState_exchange_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 8: (l prime, u) is a state for l prime = k(w, U). Assumes the facts on s of Example 16.1.5, chi in H transcendental over E_0 and Omega algebraically closed.'
     - name: Singularity.Monomialization.eq_of_multiset_prod_eq_pow
       kind: theorem
       status: proved
