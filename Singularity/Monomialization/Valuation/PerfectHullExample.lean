@@ -15,7 +15,7 @@ import Singularity.Valuation.T1HenselExtension
 
 Proposition 4.7.5 of Volume 10 of the handbook, for the fields of the book. `Valuation/PerfectHullDefect.lean` proves the proposition from the hypotheses `IsE3Datum`, from `v` henselian on `K` and from `Γ̃` archimedean. This file constructs the fields of the book and checks these hypotheses for them.
 
-Let `k` be a field of characteristic `p` and `Ω` an algebraically closed field over `k`, with a valuation ring `W` that is trivial on `k` and has archimedean values, and let `x ∈ Ω` with `0 < w(x)`. Let `x^{1/p^m}` be compatible `p`-power roots of `x` in `Ω` (`Singularity.Monomialization.e3Root`), `L = ⋃_m k(x^{1/p^m})` (`Singularity.Monomialization.e3Union`), and `L^h` the henselization of `L` in `Ω` (`Singularity.Monomialization.e3Hens`, the field `Singularity.henselizationOver` of Target T1). For `ϑ ∈ Ω` with `ϑ^p - ϑ = x⁻¹`, the hypotheses `IsE3Datum` hold for `L^h`, so Proposition 4.7.5(a)-(d) hold for `L^h(ϑ) / L^h`, with only the named input `RamificationTheory` of `Valuation/PerfectHullDefect.lean` in (c) and (d).
+Let `k` be a field of characteristic `p` and `Ω` an algebraically closed field over `k`, with a valuation ring `W` that is trivial on `k` and has archimedean values, and let `x ∈ Ω` with `0 < w(x)`. Let `x^{1/p^m}` be compatible `p`-power roots of `x` in `Ω` (`Singularity.Monomialization.e3Root`), `L = ⋃_m k(x^{1/p^m})` (`Singularity.Monomialization.e3Union`), and `L^h` the henselization of `L` in `Ω` (`Singularity.Monomialization.e3Hens`, the field `Singularity.henselizationOver` of Target T1). For `ϑ ∈ Ω` with `ϑ^p - ϑ = x⁻¹`, the hypotheses `IsE3Datum` hold for `L^h`, so Proposition 4.7.5(a)-(d) hold for `L^h(ϑ) / L^h`.
 
 The book takes `k` perfect, `Ω` an algebraic closure of `k(x)` and `w` an extension of the `x`-adic valuation. Then `L` is the perfect hull of `k(x)`. `Singularity.Monomialization.exists_e3Valuation` constructs such a `w` on the algebraic closure of `RatFunc k`, and `Singularity.Monomialization.exists_e3` states the proposition for it. The proof does not use that `k` is perfect.
 
@@ -331,7 +331,7 @@ theorem e3_distanceCut_eq (hk : ∀ a : k, a ≠ 0 → W.valuation (algebraMap k
   exact (isE3Datum p hk hx0 hx1 harch hϑ).distanceCut_eq
 
 /-- **Proposition 4.7.5(c) for the fields of the book.** `L^h(ϑ) / L^h` is an Artin-Schreier defect extension with `d = p`. -/
-theorem e3_isArtinSchreierDefectExtension (hR : RamificationTheory.{u})
+theorem e3_isArtinSchreierDefectExtension
     (hk : ∀ a : k, a ≠ 0 → W.valuation (algebraMap k Ω a) = 1) (hx0 : x ≠ 0)
     (hx1 : W.valuation x < 1)
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
@@ -345,11 +345,11 @@ theorem e3_isArtinSchreierDefectExtension (hR : RamificationTheory.{u})
     charP_of_injective_algebraMap (algebraMap (e3Union k p x) (e3Hens k p W x)).injective p
   have := archimedean_valueHull harch
   have := henselianLocalRing_henselizationOver (F := e3Union k p x) W
-  exact (isE3Datum p hk hx0 hx1 harch hϑ).isArtinSchreierDefectExtension hR
+  exact (isE3Datum p hk hx0 hx1 harch hϑ).isArtinSchreierDefectExtension
     (isHenselian_of_henselianLocalRing W)
 
 /-- **Proposition 4.7.5(d) for the fields of the book.** `L^h(ϑ) / L^h` is an independent Artin-Schreier defect extension. -/
-theorem e3_isIndependentDefectExtension (hR : RamificationTheory.{u})
+theorem e3_isIndependentDefectExtension
     (hk : ∀ a : k, a ≠ 0 → W.valuation (algebraMap k Ω a) = 1) (hx0 : x ≠ 0)
     (hx1 : W.valuation x < 1)
     (harch : ∀ e y : Ω, W.valuation e < 1 → y ≠ 0 → ∃ n : ℕ, W.valuation e ^ n < W.valuation y)
@@ -361,7 +361,7 @@ theorem e3_isIndependentDefectExtension (hR : RamificationTheory.{u})
     charP_of_injective_algebraMap (algebraMap (e3Union k p x) (e3Hens k p W x)).injective p
   have := archimedean_valueHull harch
   have := henselianLocalRing_henselizationOver (F := e3Union k p x) W
-  exact (isE3Datum p hk hx0 hx1 harch hϑ).isIndependentDefectExtension hR
+  exact (isE3Datum p hk hx0 hx1 harch hϑ).isIndependentDefectExtension
     (isHenselian_of_henselianLocalRing W)
 
 omit [CharP k p] in
@@ -427,7 +427,7 @@ theorem exists_e3Valuation : ∃ W : ValuationSubring (AlgebraicClosure (RatFunc
 variable (p : ℕ) [Fact p.Prime] [CharP k p]
 
 /-- **Proposition 4.7.5 for the fields of the book.** Let `k` have characteristic `p`, `Ω` the algebraic closure of `k(x)`, and `W` the valuation ring of `Singularity.Monomialization.exists_e3Valuation`, extending the `x`-adic valuation. Let `L = ⋃_m k(x^{1/p^m})`, `L^h` its henselization in `Ω`, and `ϑ` a root of `T^p - T - x⁻¹`. Then the hypotheses `IsE3Datum` hold, which give (a) and (b), `dist(ϑ, L^h) = 0^-`, `d = p` (c), and `L^h(ϑ) / L^h` is an independent Artin-Schreier defect extension (d). -/
-theorem exists_e3 (hR : RamificationTheory.{u}) :
+theorem exists_e3 :
     ∃ W : ValuationSubring (AlgebraicClosure (RatFunc k)),
       W.comap (algebraMap (RatFunc k) _) =
         ((Polynomial.idealX k).valuation (RatFunc k)).valuationSubring ∧
@@ -446,8 +446,8 @@ theorem exists_e3 (hR : RamificationTheory.{u}) :
     (_root_.map_ne_zero _).2 RatFunc.X_ne_zero
   refine ⟨W, hW, fun ϑ hϑ => ⟨isE3Datum p hk hx0 hx1 harch hϑ,
     e3_distanceCut_eq p hk hx0 hx1 harch hϑ,
-    (e3_isArtinSchreierDefectExtension p hR hk hx0 hx1 harch hϑ).2,
-    e3_isIndependentDefectExtension p hR hk hx0 hx1 harch hϑ⟩⟩
+    (e3_isArtinSchreierDefectExtension p hk hx0 hx1 harch hϑ).2,
+    e3_isIndependentDefectExtension p hk hx0 hx1 harch hϑ⟩⟩
 
 end RatFunc
 

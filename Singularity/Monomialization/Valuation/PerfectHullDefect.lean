@@ -18,7 +18,7 @@ The proof of the book uses only the following facts about the fields, and the Le
 * each `c ∈ K` is close to some `c' ∈ F m`: `w(c - c') > 0` (the book's embedding of `L^h` into the completion of `L`);
 * `ϑ^p - ϑ = (t 0)⁻¹`.
 
-Parts (a) and (b) are proved from these hypotheses alone, and the distance in (b) needs `Γ̃` archimedean (the book's `Γ̃ = ℚ`). Parts (c) and (d) also take `v` henselian on `K` and the named input `RamificationTheory` (Theorem 4.5.3, cited in the book as Appendix A.4.12), for Theorem 4.4.4. The fields of the book satisfy these hypotheses: `Valuation/PerfectHullExample.lean` constructs `L`, its henselization and the roots `x^{1/p^m}` inside the algebraic closure of `k(x)` and proves `IsE3Datum` for them, with the density of the henselization in place of the embedding into the completion.
+Parts (a) and (b) are proved from these hypotheses alone, and the distance in (b) needs `Γ̃` archimedean (the book's `Γ̃ = ℚ`). Parts (c) and (d) also take `v` henselian on `K`, and use Theorem 4.4.4, from Theorem 4.5.3 (`ramificationTheory`, cited in the book as Appendix A.4.12). The fields of the book satisfy these hypotheses: `Valuation/PerfectHullExample.lean` constructs `L`, its henselization and the roots `x^{1/p^m}` inside the algebraic closure of `k(x)` and proves `IsE3Datum` for them, with the density of the henselization in place of the embedding into the completion.
 
 ## Main results
 
@@ -262,8 +262,8 @@ theorem distanceCut_eq [Archimedean (ValueHull W)] (h : IsE3Datum K W p t F ϑ) 
     obtain ⟨m, hm⟩ := h.exists_lt_hullVal hγ
     exact ⟨_, hm.le⟩
 
-/-- **Proposition 4.7.5(c).** If `v` is henselian on `K` and `Γ̃` is archimedean, then `K(ϑ) / K` is an Artin-Schreier defect extension: `[K(ϑ) : K] = p`, `e = f = 1`, and `d = p`. The proof is the book's: `d` is a power of `p` by Theorem 4.4.4, from the named input `RamificationTheory`, and `d = 1` would give a largest element of `w(ϑ - K)` by Corollary 4.4.8. -/
-theorem isArtinSchreierDefectExtension (hR : RamificationTheory.{u})
+/-- **Proposition 4.7.5(c).** If `v` is henselian on `K` and `Γ̃` is archimedean, then `K(ϑ) / K` is an Artin-Schreier defect extension: `[K(ϑ) : K] = p`, `e = f = 1`, and `d = p`. The proof is the book's: `d` is a power of `p` by Theorem 4.4.4, from Theorem 4.5.3, and `d = 1` would give a largest element of `w(ϑ - K)` by Corollary 4.4.8. -/
+theorem isArtinSchreierDefectExtension
     (hV : IsHenselian (W.comap (algebraMap K L))) [Archimedean (ValueHull W)]
     (h : IsE3Datum K W p t F ϑ) :
     IsArtinSchreierDefectExtension K W p ϑ ∧
@@ -285,7 +285,7 @@ theorem isArtinSchreierDefectExtension (hR : RamificationTheory.{u})
     unfold IsExtension
     rw [ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
   have himm := isImmediate_of_defect_eq_pow hp.out.one_lt hfin
-    (exists_defect_eq_pow_of_isHenselian hR _ hV p _ hext)
+    (exists_defect_eq_pow_of_isHenselian _ hV p _ hext)
     (IntermediateField.mem_adjoin_simple_self K ϑ) hϑK fun c₀ => by
       obtain ⟨m, hm⟩ := h.exists_lt_hullVal (h.hullVal_sub_neg c₀).2
       exact ⟨_, hm⟩
@@ -294,10 +294,10 @@ theorem isArtinSchreierDefectExtension (hR : RamificationTheory.{u})
   simp
 
 /-- **Proposition 4.7.5(d).** If `v` is henselian on `K` and `Γ̃` is archimedean, then `K(ϑ) / K` is an independent Artin-Schreier defect extension: its distance is `0^- = {0}^-`. -/
-theorem isIndependentDefectExtension (hR : RamificationTheory.{u})
+theorem isIndependentDefectExtension
     (hV : IsHenselian (W.comap (algebraMap K L))) [Archimedean (ValueHull W)]
     (h : IsE3Datum K W p t F ϑ) : IsIndependentDefectExtension K W p ϑ := by
-  refine ⟨(h.isArtinSchreierDefectExtension hR hV).1, ⊥, ?_, ?_⟩
+  refine ⟨(h.isArtinSchreierDefectExtension hV).1, ⊥, ?_, ?_⟩
   · rw [AddSubgroup.coe_bot]
     exact Set.ordConnected_singleton
   · rw [h.distanceCut_eq]

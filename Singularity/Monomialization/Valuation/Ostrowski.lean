@@ -5,14 +5,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.Normal.Closure
 import Singularity.Monomialization.Valuation.Multiplicativity
-import Singularity.Monomialization.Valuation.Ramification
+import Singularity.Monomialization.Valuation.RamificationTheorem
 
 /-!
 # Ostrowski's lemma
 
 Theorem 4.4.4 of Volume 10 of the handbook. Let `(K, v)` be a henselian valued field with residue characteristic exponent `p`. For every finite extension `L / K`, `[L : K] = d e f` with `d = d(L / K) = p^ν`.
 
-The book proves it in Section 4.5 as Corollary 4.5.5, in four steps. Step 1 treats purely inseparable extensions directly. Step 2 treats Galois extensions with the main theorem of ramification theory, Theorem 4.5.3, which the book cites as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. Mathlib does not have it, and it is the named input `RamificationTheory` of `Singularity/Monomialization/Valuation/Ramification.lean`. Step 3 treats separable extensions with a Galois closure, and Step 4 the general case with the separable closure. Each step uses Proposition 4.4.5, `defect_mul`.
+The book proves it in Section 4.5 as Corollary 4.5.5, in four steps. Step 1 treats purely inseparable extensions directly. Step 2 treats Galois extensions with the main theorem of ramification theory, Theorem 4.5.3, which the book cites as Appendix A.4.12 [EP, Theorems 5.2.7, 5.2.9 and 5.3.3]. It is the statement `RamificationTheory` of `Singularity/Monomialization/Valuation/Ramification.lean`, proved as `ramificationTheory` in `Singularity/Monomialization/Valuation/RamificationTheorem.lean`. Step 3 treats separable extensions with a Galois closure, and Step 4 the general case with the separable closure. Each step uses Proposition 4.4.5, `defect_mul`.
 
 ## Main results
 
@@ -22,7 +22,7 @@ The book proves it in Section 4.5 as Corollary 4.5.5, in four steps. Step 1 trea
 * `Singularity.Monomialization.exists_defect_eq_pow_of_isHenselian`: Theorem 4.4.4, for every finite extension.
 * `Singularity.Monomialization.isDefectless_of_charZero`: if `v` is henselian and `κ_v` has characteristic `0`, every finite extension of `K` is defectless.
 
-All of them except Step 1 take `RamificationTheory` as a hypothesis.
+All of them except Step 1 use `ramificationTheory`.
 
 ## Choices
 
@@ -171,20 +171,20 @@ section Henselian
 
 variable {K L : Type u} [Field K] [Field L] [Algebra K L]
 
-/-- **Corollary 4.5.5, Step 2: Galois extensions.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois with the extension `w` of `v`. Given the named input `RamificationTheory`, the defect `d(L / K)` is a power of `p`. By Theorem 4.5.3 and Proposition 4.4.5, `d(L / K) = d(L / K^V)` for the ramification field `K^V`, and `[L : K^V]`, `e(L / K^V)` and `f(L / K^V)` are powers of `p`. -/
-theorem exists_defect_eq_pow_of_isGalois (hR : RamificationTheory.{u}) [FiniteDimensional K L]
+/-- **Corollary 4.5.5, Step 2: Galois extensions.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite Galois with the extension `w` of `v`. Then the defect `d(L / K)` is a power of `p`. By Theorem 4.5.3 and Proposition 4.4.5, `d(L / K) = d(L / K^V)` for the ramification field `K^V`, and `[L : K^V]`, `e(L / K^V)` and `f(L / K^V)` are powers of `p`. -/
+theorem exists_defect_eq_pow_of_isGalois [FiniteDimensional K L]
     [IsGalois K L] (V : ValuationSubring K) (hV : IsHenselian V) (p : ℕ)
     [ExpChar (ResidueField V) p] (W : ValuationSubring L) (hW : IsExtension V W) :
     ∃ ν : ℕ, defect K W = (p : ℚ) ^ ν := by
-  obtain ⟨hd, ⟨a, ha⟩, hΓ, hκ, -, -⟩ := hR K L V hV p W hW
+  obtain ⟨hd, ⟨a, ha⟩, hΓ, hκ, -, -⟩ := ramificationTheory K L V hV p W hW
   have : ExpChar (ResidueField W) p := hW.expChar_residueField p
   obtain ⟨ν, hν⟩ := exists_defect_eq_pow_of_isPGroup W p ha hΓ hκ
   have hd' : defect K (W.comap (algebraMap (ramificationField K W) L)) = 1 := hd
   refine ⟨ν, ?_⟩
   rw [defect_mul (L := ramificationField K W) K W, hν, hd', mul_one]
 
-/-- **Corollary 4.5.5, Step 3: separable extensions.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite separable with the extension `w` of `v`. Given the named input `RamificationTheory`, the defect `d(L / K)` is a power of `p`. Let `N` be a Galois closure of `L / K` and `u` the extension of `w` to `N`. By Step 2 for `N / K` and for `N / L`, and Proposition 4.4.5, `p^a = d(N / K) = d(N / L) d(L / K) = p^b d(L / K)`. -/
-theorem exists_defect_eq_pow_of_isSeparable (hR : RamificationTheory.{u}) [FiniteDimensional K L]
+/-- **Corollary 4.5.5, Step 3: separable extensions.** Let `(K, v)` be henselian with residue characteristic exponent `p`, and `L / K` finite separable with the extension `w` of `v`. Then the defect `d(L / K)` is a power of `p`. Let `N` be a Galois closure of `L / K` and `u` the extension of `w` to `N`. By Step 2 for `N / K` and for `N / L`, and Proposition 4.4.5, `p^a = d(N / K) = d(N / L) d(L / K) = p^b d(L / K)`. -/
+theorem exists_defect_eq_pow_of_isSeparable [FiniteDimensional K L]
     [Algebra.IsSeparable K L] (V : ValuationSubring K) (hV : IsHenselian V) (p : ℕ)
     [ExpChar (ResidueField V) p] (W : ValuationSubring L) (hW : IsExtension V W) :
     ∃ ν : ℕ, defect K W = (p : ℚ) ^ ν := by
@@ -194,17 +194,17 @@ theorem exists_defect_eq_pow_of_isSeparable (hR : RamificationTheory.{u}) [Finit
   have hW' : IsHenselian W := hV.of_isAlgebraic hW
   obtain ⟨U, hU, -⟩ := hW' N inferInstance
   have : ExpChar (ResidueField W) p := hW.expChar_residueField p
-  obtain ⟨a, ha⟩ := exists_defect_eq_pow_of_isGalois hR V hV p U (hW.trans hU)
-  obtain ⟨b, hb⟩ := exists_defect_eq_pow_of_isGalois hR W hW' p U hU
+  obtain ⟨a, ha⟩ := exists_defect_eq_pow_of_isGalois V hV p U (hW.trans hU)
+  obtain ⟨b, hb⟩ := exists_defect_eq_pow_of_isGalois W hW' p U hU
   have h := defect_mul (L := L) K U
   rw [hU, ha, hb] at h
   exact exists_eq_pow_of_pow_eq_pow_mul (expChar_pos (ResidueField V) p) (one_le_defect K W) h
 
-/-- **Theorem 4.4.4, Ostrowski's lemma**, Corollary 4.5.5 of the book. Let `(K, v)` be a henselian valued field with residue characteristic exponent `p`, and `L / K` a finite extension, with the unique extension `w` of `v` to `L`. Given the named input `RamificationTheory`, the defect `d(L / K)` is a power `p^ν` of `p`. This is Step 4 of the book: with the separable closure `L_s` of `K` in `L`, `d(L / K) = d(L / L_s) d(L_s / K)`, and Steps 1 and 3 apply to the two factors. -/
-theorem exists_defect_eq_pow_of_isHenselian (hR : RamificationTheory.{u}) [FiniteDimensional K L]
+/-- **Theorem 4.4.4, Ostrowski's lemma**, Corollary 4.5.5 of the book. Let `(K, v)` be a henselian valued field with residue characteristic exponent `p`, and `L / K` a finite extension, with the unique extension `w` of `v` to `L`. Then the defect `d(L / K)` is a power `p^ν` of `p`. This is Step 4 of the book: with the separable closure `L_s` of `K` in `L`, `d(L / K) = d(L / L_s) d(L_s / K)`, and Steps 1 and 3 apply to the two factors. -/
+theorem exists_defect_eq_pow_of_isHenselian [FiniteDimensional K L]
     (V : ValuationSubring K) (hV : IsHenselian V) (p : ℕ) [ExpChar (ResidueField V) p]
     (W : ValuationSubring L) (hW : IsExtension V W) : ∃ ν : ℕ, defect K W = (p : ℚ) ^ ν := by
-  obtain ⟨a, ha⟩ := exists_defect_eq_pow_of_isSeparable hR V hV p _
+  obtain ⟨a, ha⟩ := exists_defect_eq_pow_of_isSeparable V hV p _
     (hW.comap (L := separableClosure K L))
   obtain ⟨b, hb⟩ := exists_defect_eq_pow_of_isPurelyInseparable (K := separableClosure K L)
     (ringExpChar K) W
@@ -213,11 +213,11 @@ theorem exists_defect_eq_pow_of_isHenselian (hR : RamificationTheory.{u}) [Finit
   · exact ⟨a, by rw [Nat.cast_one, one_pow, one_mul]⟩
   · exact ⟨b + a, by rw [pow_add]⟩
 
-/-- **Theorem 4.4.4, residue characteristic zero.** Let `(K, v)` be henselian with residue field of characteristic `0`. Given the named input `RamificationTheory`, every finite extension of `K` is defectless. -/
-theorem isDefectless_of_charZero (hR : RamificationTheory.{u}) (V : ValuationSubring K)
+/-- **Theorem 4.4.4, residue characteristic zero.** Let `(K, v)` be henselian with residue field of characteristic `0`. Then every finite extension of `K` is defectless. -/
+theorem isDefectless_of_charZero (V : ValuationSubring K)
     (hV : IsHenselian V) [CharZero (ResidueField V)] : IsDefectless V := by
   intro L _ _ _ W hW
-  obtain ⟨ν, hν⟩ := exists_defect_eq_pow_of_isHenselian hR V hV 1 W hW
+  obtain ⟨ν, hν⟩ := exists_defect_eq_pow_of_isHenselian V hV 1 W hW
   rw [IsDefectlessExtension, hν, Nat.cast_one, one_pow]
 
 end Henselian

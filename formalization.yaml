@@ -71448,19 +71448,19 @@ status:
     - name: Singularity.Monomialization.IsTame.isDefectlessExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: a tame finite Galois extension of a henselian field is defectless, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: a tame finite Galois extension of a henselian field is defectless, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame.finrank_eq
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, [L : K] = ef, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, [L : K] = ef, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame.coprime_ramificationIndex
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, e is prime to the residue characteristic exponent, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, e is prime to the residue characteristic exponent, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsTame.isSeparable_residueField
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, the residue field extension is separable, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.4 of the handbook: for a tame finite Galois extension of a henselian field, the residue field extension is separable, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_defect_eq_pow
       kind: theorem
       status: proved
@@ -71496,19 +71496,19 @@ status:
     - name: Singularity.Monomialization.exists_defect_eq_pow_of_isGalois
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 2: over a henselian field the defect of a finite Galois extension is a power of p, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 2: over a henselian field the defect of a finite Galois extension is a power of p, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_defect_eq_pow_of_isSeparable
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 3: over a henselian field the defect of a finite separable extension is a power of p, given the named input RamificationTheory, by Step 2 for a Galois closure N over K and over L. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Corollary 4.5.5 of the handbook, Step 3: over a henselian field the defect of a finite separable extension is a power of p, from Theorem 4.5.3 (ramificationTheory), by Step 2 for a Galois closure N over K and over L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_defect_eq_pow_of_isHenselian
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, Ostrowski lemma, by Corollary 4.5.5, Step 4: over a henselian field with residue characteristic exponent p the defect of a finite extension is a power of p, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, Ostrowski lemma, by Corollary 4.5.5, Step 4: over a henselian field with residue characteristic exponent p the defect of a finite extension is a power of p, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isDefectless_of_charZero
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.4.4 of the handbook, residue characteristic zero: a henselian field with residue field of characteristic 0 is defectless, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.isImmediate_of_isAlgClosed_residueField
       kind: theorem
       status: proved
@@ -71604,7 +71604,7 @@ status:
     - name: Singularity.Monomialization.isAlgebraicallyMaximal_of_charZero
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, The remark after Proposition 4.6.7 of the handbook: a henselian field with residue field of characteristic 0 is algebraically maximal, given the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, The remark after Proposition 4.6.7 of the handbook: a henselian field with residue field of characteristic 0 is algebraically maximal, from Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.cutAdd
       kind: definition
       status: proved
@@ -71772,7 +71772,7 @@ status:
     - name: Singularity.Monomialization.isDependentDefectExtension_of_pow_mem
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(c) of the handbook, of Kuhlmann: an immediate purely inseparable K(eta)/K of degree p and b with (p - 1) v(b) + w(eta) > p dist(eta, K) give a dependent Artin-Schreier defect extension K(theta)/K with theta^p - theta = (eta/b)^p, with its value and distance. The proof uses Theorem 4.4.4, so it takes the named input RamificationTheory, Theorem 4.5.3, which the book cites as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.7.3(c) of the handbook, of Kuhlmann: an immediate purely inseparable K(eta)/K of degree p and b with (p - 1) v(b) + w(eta) > p dist(eta, K) give a dependent Artin-Schreier defect extension K(theta)/K with theta^p - theta = (eta/b)^p, with its value and distance. The proof uses Theorem 4.4.4, which follows from Theorem 4.5.3 (ramificationTheory), cited by the book as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_range_of_pow_mem
       kind: theorem
       status: proved
@@ -72196,11 +72196,11 @@ status:
     - name: Singularity.Monomialization.IsE3Datum.isArtinSchreierDefectExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook: L^h(theta)/L^h has degree p, e = f = 1 and d = p, so it is an Artin-Schreier defect extension. The proof uses Theorem 4.4.4, so it takes the named input RamificationTheory, Theorem 4.5.3, which the book cites as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook: L^h(theta)/L^h has degree p, e = f = 1 and d = p, so it is an Artin-Schreier defect extension. The proof uses Theorem 4.4.4, which follows from Theorem 4.5.3 (ramificationTheory), cited by the book as Appendix A.4.12. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsE3Datum.isIndependentDefectExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook: L^h(theta)/L^h is an independent Artin-Schreier defect extension, with distance 0^-. The proof takes the named input RamificationTheory through Proposition 4.7.5(c). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook: L^h(theta)/L^h is an independent Artin-Schreier defect extension, with distance 0^-. The proof uses Theorem 4.5.3 (ramificationTheory) through Proposition 4.7.5(c). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.mem_of_comap_eq_of_henselian
       kind: theorem
       status: proved
@@ -72288,11 +72288,11 @@ status:
     - name: Singularity.Monomialization.e3_isArtinSchreierDefectExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook for the fields of the book: L^h(theta)/L^h is an Artin-Schreier defect extension with d = p. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(c) of the handbook for the fields of the book: L^h(theta)/L^h is an Artin-Schreier defect extension with d = p. The proof uses Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.e3_isIndependentDefectExtension
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook for the fields of the book: L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(d) of the handbook for the fields of the book: L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof uses Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_pow_sub_eq
       kind: theorem
       status: proved
@@ -72304,7 +72304,7 @@ status:
     - name: Singularity.Monomialization.exists_e3
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) to (d) of the handbook for the fields of the book: for the algebraic closure of k(x) with the valuation of exists_e3Valuation, L^h and theta with theta^p - theta = 1/x satisfy IsE3Datum, dist(theta, L^h) = 0^-, d = p, and L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof takes the named input RamificationTheory. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 4.7.5(a) to (d) of the handbook for the fields of the book: for the algebraic closure of k(x) with the valuation of exists_e3Valuation, L^h and theta with theta^p - theta = 1/x satisfy IsE3Datum, dist(theta, L^h) = 0^-, d = p, and L^h(theta)/L^h is an independent Artin-Schreier defect extension. The proof uses Theorem 4.5.3 (ramificationTheory). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsBigFieldConstants
       kind: definition
       status: proved
