@@ -22,7 +22,8 @@ The proof follows the book. Take `γ_1, ..., γ_r` in `Γ_v`, independent over `
 ## Main results
 
 * `Singularity.Monomialization.card_le_length_quotient`: a chain of elements of `R`, ordered by value, gives a lower bound on a length.
-* `Singularity.Monomialization.natCast_le_ringKrullDim_of_pow_le_length`: if `ℓ(R / 𝔪^(c n)) ≥ (n + 1)^k` for all `n ≥ 1`, then `k ≤ dim R`.
+* `Singularity.Monomialization.natCast_le_ringKrullDim_of_pow_le_length`: if `ℓ(R / 𝔪^(c (n + 1))) ≥ (n + 2)^k` for all large `n`, then `k ≤ dim R`.
+* `Singularity.Monomialization.exists_forall_card_mul_pow_le_length`: the count of Case B, with multipliers in distinct cosets of values and with residues linearly independent over the residues of the monomials. The case of equality in `Singularity/Valuation/Abhyankar/LocalEquality.lean` uses the multipliers.
 * `Singularity.Monomialization.natCast_add_le_ringKrullDim_of_forall_exists`, `Singularity.Monomialization.rank_add_trdeg_le_of_forall_exists`: Case B.
 * `Singularity.Monomialization.rank_add_trdeg_le_of_exists`: Case A, from the inequality in lower dimension.
 * `Singularity.Monomialization.rank_add_trdeg_le_of_ringKrullDim_le`: the induction on the dimension, `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n` when `dim R ≤ n`.
@@ -56,6 +57,15 @@ theorem valuation_lt_pow_of_mem_pow (v : Valuation R Γ₀) {J : Ideal R} {g : �
     have hg : g ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le h2)
     rw [map_mul, pow_succ _ (n + 1)]
     exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos h1 h2.le zero_le (zero_lt_iff.mpr hg)
+
+/-- Let `v` be a valuation on `R`, and let `I` and `J` be ideals with `v(a) < g` on `I` and `v(a) < h` on `J`. Then `v(a) < g h` on `I J`. -/
+theorem valuation_lt_mul_of_mem_mul (v : Valuation R Γ₀) {I J : Ideal R} {g h : Γ₀}
+    (hI : ∀ a ∈ I, v a < g) (hJ : ∀ a ∈ J, v a < h) : ∀ a ∈ I * J, v a < g * h := by
+  intro a ha
+  refine Submodule.mul_induction_on ha (fun x hx y hy => ?_) (fun x y hx hy => v.map_add_lt hx hy)
+  rw [map_mul]
+  exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos (hI x hx) (hJ y hy).le zero_le
+    (zero_le.trans_lt (hJ y hy))
 
 /-- **The chain of values.** Let `v` be a valuation on `R` with `v ≤ 1`, let `e_t` for `t ∈ T` be elements of `R` with `v(e_t) ≠ 0`, and let `I` be an ideal. Assume that `v(e_t - y - w) ≥ v(e_t)` for each `w ∈ I` and each `y` in the ideal of the `e_{t'}` with `t' ≠ t` of the same value. Then `|T| ≤ ℓ(R / I)`. For the proof, add to `I` an element `e_t` of least value, and use induction on `T`. -/
 theorem card_le_length_quotient (v : Valuation R Γ₀) (hv : ∀ a, v a ≤ 1) {ι : Type*}
@@ -123,9 +133,10 @@ section Growth
 variable {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 
 open Singularity.Algebra in
-/-- **The growth of the lengths.** Let `(R, 𝔪)` be a Noetherian local ring and let `c ≥ 1`. If `ℓ(R / 𝔪^(c n)) ≥ (n + 1)^k` for all `n ≥ 1`, then `k ≤ dim R`. The Hilbert-Samuel function of `𝔪^c` is eventually a polynomial of degree `dim R`, and `n^k` is not bounded by a polynomial of smaller degree. -/
+/-- **The growth of the lengths.** Let `(R, 𝔪)` be a Noetherian local ring and let `c ≥ 1`. If `ℓ(R / 𝔪^(c (n + 1))) ≥ (n + 2)^k` for all large `n`, then `k ≤ dim R`. The Hilbert-Samuel function of `𝔪^c` is eventually a polynomial of degree `dim R`, and `n^k` is not bounded by a polynomial of smaller degree. -/
 theorem natCast_le_ringKrullDim_of_pow_le_length {c k : ℕ} (hc : 1 ≤ c)
-    (h : ∀ n, 1 ≤ n → (((n + 1) ^ k : ℕ) : ℕ∞) ≤ Module.length R (R ⧸ maximalIdeal R ^ (c * n))) :
+    (h : ∀ᶠ n in atTop, (((n + 2) ^ k : ℕ) : ℕ∞) ≤
+      Module.length R (R ⧸ maximalIdeal R ^ (c * (n + 1)))) :
     (k : WithBot ℕ∞) ≤ ringKrullDim R := by
   obtain ⟨d, hd⟩ := exists_ringKrullDim_eq_natCast R
   rw [hd]
@@ -135,13 +146,15 @@ theorem natCast_le_ringKrullDim_of_pow_le_length {c k : ℕ} (hc : 1 ≤ c)
     (k := c) le_rfl (Ideal.pow_le_self (by omega)) d).mpr hd.le
   have hle : ∀ᶠ n : ℕ in atTop,
       (1 : ℤ) * (n : ℤ) ^ k ≤ ((hilbertSamuel (maximalIdeal R ^ c) R n).toNat : ℤ) := by
-    refine eventually_atTop.mpr ⟨1, fun n hn => ?_⟩
-    have hne := length_quotient_sup_pow_ne_top (maximalIdeal R) ⊥ (c * n)
+    obtain ⟨a, ha⟩ := eventually_atTop.mp h
+    refine eventually_atTop.mpr ⟨a + 1, fun n hn => ?_⟩
+    obtain ⟨n, rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
+    have hne := length_quotient_sup_pow_ne_top (maximalIdeal R) ⊥ (c * (n + 1))
     rw [bot_sup_eq] at hne
-    have h2 := h n hn
+    have h2 := ha n (by omega)
     rw [← ENat.natCast_toNat hne, Nat.cast_le] at h2
     rw [hilbertSamuel_self_eq, ← pow_mul, one_mul]
-    exact_mod_cast (Nat.pow_le_pow_left (Nat.le_succ n) k).trans h2
+    exact_mod_cast (Nat.pow_le_pow_left (Nat.le_succ (n + 1)) k).trans h2
   obtain ⟨P, hP, hPe⟩ := (isEventuallyPolynomial_mul_pow 1 k).of_le hpoly
     (Eventually.of_forall fun n => by positivity) hle
   have hPX : (X ^ k : ℚ[X]) = P := eq_of_eventually_eval_eq (hPe.mono fun n hn => by
@@ -159,15 +172,21 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] (V : ValuationSubring K)
   [Algebra R V] [IsScalarTower R V K] [IsLocalHom (algebraMap R V)]
 
-omit [IsDomain R] in
-/-- **Case B of Step 3.** Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that each nonzero `z ∈ R` has `v(𝔪^N) > v(z)` for some `N`. Let `γ_1, ..., γ_r` in `Γ_v` be independent over `ℤ`, and `β_1, ..., β_s` in `κ_v` be algebraically independent over `R/𝔪`. Then `r + s ≤ dim R`. -/
-theorem natCast_add_le_ringKrullDim_of_forall_exists
+omit [IsDomain R] [IsNoetherianRing R] in
+/-- **Case B of Step 3, the count.** Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that each nonzero `z ∈ R` has `v(𝔪^N) > v(z)` for some `N`. Let `γ_1, ..., γ_r` in `Γ_v` be independent over `ℤ`, and `β_1, ..., β_s` in `κ_v` be algebraically independent over `R/𝔪`. Then there is `c ≥ 1` with the following property. Let `η_1, ..., η_M` in `Γ_v` lie in distinct cosets of the subgroup that the `γ_i` generate, and let `θ_1, ..., θ_m` in `κ_v` be linearly independent over the polynomials in the `β_j`. Then `ℓ(R / 𝔪^(c (n + 1))) ≥ M m (n + 2)^(r + s)` for all large `n`. The elements are `x_j u_l e_κ`, with `v(x_j) = η_j`, `u_l` a unit of `O_v` of residue `θ_l`, and `e_κ` the monomials of the book. The constant `c` does not depend on the `η_j` and the `θ_l`. -/
+theorem exists_forall_card_mul_pow_le_length
     (hB : ∀ z : R, z ≠ 0 → ∃ N : ℕ, ∀ w ∈ maximalIdeal R ^ N,
       V.valuation (algebraMap R K w) < V.valuation (algebraMap R K z))
     {ι σ : Type*} [Fintype ι] [Fintype σ] (γ : ι → V.ValueGroupˣ)
     (hγ : LinearIndependent ℤ (fun i => Additive.ofMul (γ i)))
     (β : σ → ResidueField V) (hβ : AlgebraicIndependent (ResidueField R) β) :
-    ((Fintype.card ι + Fintype.card σ : ℕ) : WithBot ℕ∞) ≤ ringKrullDim R := by
+    ∃ c : ℕ, 1 ≤ c ∧ ∀ (M m : ℕ) (η : Fin M → V.ValueGroupˣ),
+      Function.Injective (fun j => (QuotientGroup.mk (η j) :
+        V.ValueGroupˣ ⧸ Subgroup.closure (Set.range γ))) →
+      ∀ θ : Fin m → ResidueField V, (∀ p : Fin m → MvPolynomial σ (ResidueField R),
+        ∑ l, MvPolynomial.aeval β (p l) * θ l = 0 → ∀ l, p l = 0) →
+      ∀ᶠ n in atTop, ((M * m * (n + 2) ^ (Fintype.card ι + Fintype.card σ) : ℕ) : ℕ∞) ≤
+        Module.length R (R ⧸ maximalIdeal R ^ (c * (n + 1))) := by
   classical
   -- Elements `g_i` of `K` of value `γ_i`, and units `b_j` of `O_v` of residue `β_j`.
   choose g hg using fun i => V.valuation_surjective (γ i : V.ValueGroup)
@@ -202,8 +221,43 @@ theorem natCast_add_le_ringKrullDim_of_forall_exists
     simp only [z, map_prod, map_mul, hGd] at this
     exact Finset.prod_ne_zero_iff.mpr (fun k _ => mul_ne_zero (mul_ne_zero hd0 (hf0 k)) hd0) this
   obtain ⟨N, hN⟩ := hB z hz0
-  refine natCast_le_ringKrullDim_of_pow_le_length (c := N + 1) (by omega) fun n hn => ?_
-  obtain ⟨n, rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
+  refine ⟨N + 1, by omega, fun M m η hη θ hθ => ?_⟩
+  -- Elements `x_j` of `K` of value `η_j`, and units `u_l` of `O_v` of residue `θ_l`.
+  choose x hx using fun j => V.valuation_surjective (η j : V.ValueGroup)
+  choose u hu using fun l => residue_surjective (R := V) (θ l)
+  have hθ0 : ∀ l, θ l ≠ 0 := by
+    intro l h0
+    have := hθ (fun l' => if l' = l then 1 else 0) (by
+      rw [Finset.sum_eq_single l (fun l' _ hl' => by simp [hl']) (by simp)]
+      simp [h0]) l
+    simp at this
+  have hvu : ∀ l, V.valuation (u l : K) = 1 := fun l => (V.valuation_eq_one_iff (u l)).mp
+    ((residue_ne_zero_iff_isUnit (u l)).mp (by rw [hu]; exact hθ0 l))
+  have hx0 : ∀ j, x j ≠ 0 := fun j h => (η j).ne_zero (by rw [← hx j, h, map_zero])
+  have hu0 : ∀ l, (u l : K) ≠ 0 := fun l h => by simpa [h] using hvu l
+  -- A common denominator `D'`, with `H_τ = D' x_j u_l` for `τ = (j, l)`.
+  obtain ⟨⟨D', hD'⟩, hDh⟩ := IsLocalization.exist_integer_multiples (nonZeroDivisors R)
+    Finset.univ fun τ : Fin M × Fin m => x τ.1 * (u τ.2 : K)
+  choose H hH using fun τ => RingHom.mem_rangeS.mp (hDh τ (Finset.mem_univ τ))
+  have hd0' : algebraMap R K D' ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hD'
+  have hHd : ∀ τ : Fin M × Fin m,
+      algebraMap R K (H τ) = algebraMap R K D' * (x τ.1 * (u τ.2 : K)) := fun τ => by
+    rw [hH τ, Algebra.smul_def]
+  have hvH : ∀ τ : Fin M × Fin m,
+      w (H τ) = V.valuation (algebraMap R K D') * (η τ.1 : V.ValueGroup) := fun τ => by
+    rw [hw, hHd, map_mul, map_mul, hx, hvu, mul_one]
+  have hH0 : ∀ τ : Fin M × Fin m, algebraMap R K (H τ) ≠ 0 := fun τ => by
+    rw [hHd]
+    exact mul_ne_zero hd0' (mul_ne_zero (hx0 _) (hu0 _))
+  -- The element `Z = ∏ H_τ` and the exponent `N'` of the hypothesis.
+  set Z : R := ∏ τ, H τ
+  have hZ0 : Z ≠ 0 := by
+    intro h
+    have : algebraMap R K Z = 0 := by rw [h, map_zero]
+    rw [map_prod] at this
+    exact Finset.prod_ne_zero_iff.mpr (fun τ _ => hH0 τ) this
+  obtain ⟨N', hN'⟩ := hB Z hZ0
+  refine eventually_atTop.mpr ⟨N', fun n hn => ?_⟩
   -- The monomials `e_κ` and their values.
   set e : (ι ⊕ σ → Fin (n + 2)) → R := fun κ => ∏ k, G k ^ (κ k : ℕ) * D ^ (n + 1 - κ k)
   have hpow : ∀ (x : K) (a : Fin (n + 2)), (algebraMap R K D * x) ^ (a : ℕ) *
@@ -215,22 +269,22 @@ theorem natCast_add_le_ringKrullDim_of_forall_exists
     simp only [e, map_prod, map_mul, map_pow, hGd, hpow]
     simp only [Finset.prod_mul_distrib, Fintype.prod_sum_type]
     rfl
-  set C := V.valuation (∏ _k : ι ⊕ σ, algebraMap R K D ^ (n + 1))
+  obtain ⟨C, hCdef⟩ : ∃ C, V.valuation (∏ _k : ι ⊕ σ, algebraMap R K D ^ (n + 1)) = C :=
+    ⟨_, rfl⟩
   have hC : C ≠ 0 := by
-    rw [Ne, Valuation.zero_iff]
+    rw [← hCdef, Ne, Valuation.zero_iff]
     exact Finset.prod_ne_zero_iff.mpr fun _ _ => pow_ne_zero _ hd0
+  have hvg : ∀ κ : ι ⊕ σ → Fin (n + 2), V.valuation (∏ i, g i ^ (κ (.inl i) : ℕ)) =
+      ((∏ i, γ i ^ (κ (.inl i) : ℕ) : V.ValueGroupˣ) : V.ValueGroup) := fun κ => by
+    simp only [map_prod, map_pow, hg, Units.coe_prod, Units.val_pow_eq_pow_val]
   have hve : ∀ κ, w (e κ) = C * ((∏ i, γ i ^ (κ (.inl i) : ℕ) : V.ValueGroupˣ) : V.ValueGroup) :=
     fun κ => by
-      have h1 : V.valuation (∏ i, g i ^ (κ (.inl i) : ℕ)) =
-          ((∏ i, γ i ^ (κ (.inl i) : ℕ) : V.ValueGroupˣ) : V.ValueGroup) := by
-        simp only [map_prod, map_pow, hg, Units.coe_prod, Units.val_pow_eq_pow_val]
       have h2 : V.valuation (∏ j, (b j : K) ^ (κ (.inr j) : ℕ)) = 1 := by
         simp only [map_prod, map_pow, hvb, one_pow, Finset.prod_const_one]
-      rw [hw, he, map_mul, map_mul, h1, h2, mul_one]
-  have hinj : ∀ κ κ', w (e κ) = w (e κ') → ∀ i, κ (.inl i) = κ' (.inl i) := by
-    intro κ κ' hκ i
-    rw [hve, hve] at hκ
-    have h1 := Units.val_injective (mul_left_cancel₀ hC hκ)
+      rw [hw, he, map_mul, map_mul, hvg, h2, mul_one, hCdef]
+  have hinj : ∀ κ κ' : ι ⊕ σ → Fin (n + 2), (∏ i, γ i ^ (κ (.inl i) : ℕ)) =
+      ∏ i, γ i ^ (κ' (.inl i) : ℕ) → ∀ i, κ (.inl i) = κ' (.inl i) := by
+    intro κ κ' h1 i
     have h2 := injective_prod_pow_of_linearIndependent hγ
       (a₁ := Finsupp.equivFunOnFinite.symm fun i => (κ (.inl i) : ℕ))
       (a₂ := Finsupp.equivFunOnFinite.symm fun i => (κ' (.inl i) : ℕ)) (by
@@ -238,59 +292,90 @@ theorem natCast_add_le_ringKrullDim_of_forall_exists
           Finsupp.coe_equivFunOnFinite_symm]
         exact h1)
     exact Fin.ext (by simpa using DFunLike.congr_fun h2 i)
-  -- Two combinations of monomials of the same value differ by a unit of `O_v`.
-  have hkey : ∀ κ (l : (ι ⊕ σ → Fin (n + 2)) →₀ R), l κ = 1 →
-      (∀ κ' ∈ l.support, ∀ i, κ' (.inl i) = κ (.inl i)) →
-      w (Finsupp.linearCombination R e l) = w (e κ) := by
-    intro κ l hl hsupp
-    set S : V := ∑ κ' ∈ l.support, algebraMap R V (l κ') * ∏ j, b j ^ (κ' (.inr j) : ℕ)
-    have hSK : (S : K) = ∑ κ' ∈ l.support,
-        algebraMap R K (l κ') * ∏ j, (b j : K) ^ (κ' (.inr j) : ℕ) := by
+  -- The elements `E_(τ, κ) = H_τ e_κ` and their values.
+  set E : (Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2)) → R := fun t => H t.1 * e t.2
+  have hvE : ∀ t : (Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2)), w (E t) =
+      V.valuation (algebraMap R K D') * C *
+        ((η t.1.1 * ∏ i, γ i ^ (t.2 (.inl i) : ℕ) : V.ValueGroupˣ) : V.ValueGroup) := fun t => by
+    rw [show E t = H t.1 * e t.2 from rfl, map_mul, hvH, hve, Units.val_mul, mul_mul_mul_comm]
+  have hinjE : ∀ t t' : (Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2)), w (E t) = w (E t') →
+      t.1.1 = t'.1.1 ∧ ∀ i, t.2 (.inl i) = t'.2 (.inl i) := by
+    intro t t' htt
+    rw [hvE, hvE] at htt
+    have h1 := Units.val_injective (mul_left_cancel₀
+      (mul_ne_zero ((Valuation.ne_zero_iff _).mpr hd0') hC) htt)
+    have hj : t.1.1 = t'.1.1 := by
+      refine hη (QuotientGroup.eq.mpr ?_)
+      rw [show (η t.1.1)⁻¹ * η t'.1.1 = (∏ i, γ i ^ (t.2 (.inl i) : ℕ)) *
+          (∏ i, γ i ^ (t'.2 (.inl i) : ℕ))⁻¹ by
+        rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, h1, mul_inv_cancel_right]]
+      refine Subgroup.mul_mem _ ?_ (Subgroup.inv_mem _ ?_) <;>
+        exact Subgroup.prod_mem _ fun i _ => Subgroup.pow_mem _ (Subgroup.subset_closure (Set.mem_range_self i)) _
+    refine ⟨hj, hinj t.2 t'.2 ?_⟩
+    rw [hj] at h1
+    exact mul_left_cancel h1
+  -- Two combinations of elements of the same value differ by a unit of `O_v`.
+  have hkey : ∀ t (l : ((Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2))) →₀ R), l t = 1 →
+      (∀ t' ∈ l.support, t'.1.1 = t.1.1 ∧ ∀ i, t'.2 (.inl i) = t.2 (.inl i)) →
+      w (Finsupp.linearCombination R E l) = w (E t) := by
+    intro t l hl hsupp
+    set S : V := ∑ t' ∈ l.support,
+      algebraMap R V (l t') * u t'.1.2 * ∏ j, b j ^ (t'.2 (.inr j) : ℕ)
+    have hSK : (S : K) = ∑ t' ∈ l.support,
+        algebraMap R K (l t') * (u t'.1.2 : K) * ∏ j, (b j : K) ^ (t'.2 (.inr j) : ℕ) := by
       change V.subtype S = _
       simp only [S, map_sum, map_mul, map_prod, map_pow, IsScalarTower.algebraMap_apply R V K]
       rfl
-    have hS : algebraMap R K (Finsupp.linearCombination R e l) =
-        (∏ _k : ι ⊕ σ, algebraMap R K D ^ (n + 1)) *
-          (∏ i, g i ^ (κ (.inl i) : ℕ)) * (S : K) := by
+    have hS : algebraMap R K (Finsupp.linearCombination R E l) =
+        algebraMap R K D' * x t.1.1 * (∏ _k : ι ⊕ σ, algebraMap R K D ^ (n + 1)) *
+          (∏ i, g i ^ (t.2 (.inl i) : ℕ)) * (S : K) := by
       rw [hSK, Finsupp.linearCombination_apply, Finsupp.sum, map_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun κ' hκ' => ?_
-      rw [smul_eq_mul, map_mul, he κ']
-      simp only [hsupp κ' hκ']
+      refine Finset.sum_congr rfl fun t' ht' => ?_
+      rw [smul_eq_mul, show E t' = H t'.1 * e t'.2 from rfl, map_mul, map_mul, hHd, he]
+      simp only [(hsupp t' ht').1, (hsupp t' ht').2]
       ring
     have hSu : IsUnit S := by
       rw [← residue_ne_zero_iff_isUnit]
-      set P : MvPolynomial σ (ResidueField R) := ∑ κ' ∈ l.support,
-        MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm fun j => (κ' (.inr j) : ℕ))
-          (residue R (l κ'))
-      have hPS : MvPolynomial.aeval β P = residue V S := by
-        simp only [P, S, map_sum, map_mul, map_prod, map_pow, MvPolynomial.aeval_monomial, hb,
+      obtain ⟨P, hP⟩ : ∃ P : Fin m → MvPolynomial σ (ResidueField R), ∀ c, P c =
+          ∑ t' ∈ l.support with t'.1.2 = c,
+            MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm fun j => (t'.2 (.inr j) : ℕ))
+              (residue R (l t')) := ⟨_, fun _ => rfl⟩
+      have hPS : ∑ c, MvPolynomial.aeval β (P c) * θ c = residue V S := by
+        simp only [S, map_sum]
+        rw [← Finset.sum_fiberwise l.support (fun t' => t'.1.2)]
+        refine Finset.sum_congr rfl fun c _ => ?_
+        rw [hP, map_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun t' ht' => ?_
+        obtain ⟨-, rfl⟩ := Finset.mem_filter.mp ht'
+        simp only [map_mul, map_prod, map_pow, MvPolynomial.aeval_monomial, hb, hu,
           ResidueField.algebraMap_residue]
-        refine Finset.sum_congr rfl fun κ' _ => ?_
         rw [Finsupp.prod_fintype _ _ (fun j => pow_zero _)]
-        simp
-      have hP1 : P.coeff (Finsupp.equivFunOnFinite.symm fun j => (κ (.inr j) : ℕ)) = 1 := by
-        rw [MvPolynomial.coeff_sum, Finset.sum_eq_single κ]
+        simp only [Finsupp.coe_equivFunOnFinite_symm]
+        ring
+      have hP1 : (P t.1.2).coeff (Finsupp.equivFunOnFinite.symm fun j => (t.2 (.inr j) : ℕ)) =
+          1 := by
+        rw [hP, MvPolynomial.coeff_sum, Finset.sum_eq_single t]
         · simp only [MvPolynomial.coeff_monomial, ↓reduceIte, hl, map_one]
-        · intro κ' hκ' hne
+        · intro t' ht' hne
           rw [MvPolynomial.coeff_monomial, ite_eq_right_iff]
           intro heq
           exfalso
-          apply hne
-          funext k
+          obtain ⟨ht's, ht'2⟩ := Finset.mem_filter.mp ht'
+          obtain ⟨h1, h2⟩ := hsupp t' ht's
+          refine hne (Prod.ext (Prod.ext h1 ht'2) (funext fun k => ?_))
           rcases k with i | j
-          · exact hsupp κ' hκ' i
+          · exact h2 i
           · exact Fin.ext (by simpa using DFunLike.congr_fun heq j)
         · intro h
-          exact absurd (Finsupp.mem_support_iff.mpr (by rw [hl]; exact one_ne_zero)) h
-      have hP : P ≠ 0 := by
-        intro hP0
-        rw [hP0] at hP1
-        simp at hP1
-      rw [← hPS]
-      exact fun h => hP ((injective_iff_map_eq_zero _).mp hβ P h)
-    rw [hw, hw, hS, he κ, map_mul, map_mul, map_mul, map_mul, (V.valuation_eq_one_iff S).mp hSu,
-      map_prod (V.valuation) (fun j => (b j : K) ^ (κ (.inr j) : ℕ))]
-    simp [hvb]
+          exact (h (Finset.mem_filter.mpr
+            ⟨Finsupp.mem_support_iff.mpr (by rw [hl]; exact one_ne_zero), rfl⟩)).elim
+      intro h0
+      rw [hθ P (by rw [hPS, h0]) t.1.2] at hP1
+      simp at hP1
+    rw [hvE, hw, hS]
+    simp only [map_mul]
+    rw [(V.valuation_eq_one_iff S).mp hSu, mul_one, hx, hCdef, hvg, Units.val_mul]
+    ac_rfl
   -- The cofactor of `e_κ` in `z^(n + 1)`.
   have hcof : ∀ κ, e κ * ∏ k, G k ^ (n + 1 - κ k) * D ^ (κ k : ℕ) = z ^ (n + 1) := by
     intro κ
@@ -300,41 +385,67 @@ theorem natCast_add_le_ringKrullDim_of_forall_exists
     calc G k ^ (κ k : ℕ) * D ^ (n + 1 - κ k) * (G k ^ (n + 1 - κ k) * D ^ (κ k : ℕ))
         = G k ^ ((κ k : ℕ) + (n + 1 - κ k)) * D ^ ((κ k : ℕ) + (n + 1 - κ k)) := by ring
       _ = (G k * D) ^ (n + 1) := by rw [Nat.add_sub_of_le hle, mul_pow]
-  -- The elements of `𝔪^((N + 1)(n + 1))` have value less than each `w(e_κ)`.
-  have hdeep : ∀ κ, ∀ a ∈ maximalIdeal R ^ ((N + 1) * (n + 1)), w a < w (e κ) := by
-    intro κ a ha
-    have hmem : a ∈ (maximalIdeal R ^ N) ^ (n + 1) := by
-      rw [← pow_mul]
-      exact Ideal.pow_le_pow_right (Nat.mul_le_mul_right _ (Nat.le_succ N)) ha
-    refine lt_of_lt_of_le (valuation_lt_pow_of_mem_pow w (g := w z) (fun a ha => hN a ha) n a hmem) ?_
-    rw [← map_pow, ← hcof κ, map_mul]
-    exact mul_le_of_le_one_right' (hw1 _)
-  have hcard : (Finset.univ : Finset (ι ⊕ σ → Fin (n + 2))).card =
-      (n + 1 + 1) ^ (Fintype.card ι + Fintype.card σ) := by
+  -- The elements of `𝔪^((N + 1)(n + 1))` have value less than each `w(E_t)`.
+  have hdeep : ∀ t : (Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2)),
+      ∀ a ∈ maximalIdeal R ^ ((N + 1) * (n + 1)), w a < w (E t) := by
+    intro t a ha
+    have hmem : a ∈ maximalIdeal R ^ N' * (maximalIdeal R ^ N) ^ (n + 1) := by
+      rw [← pow_mul, ← pow_add]
+      exact Ideal.pow_le_pow_right (by nlinarith) ha
+    refine lt_of_lt_of_le (valuation_lt_mul_of_mem_mul w (g := w Z) (h := w z ^ (n + 1))
+      (fun a ha => hN' a ha) (valuation_lt_pow_of_mem_pow w (g := w z) (fun a ha => hN a ha) n)
+      a hmem) ?_
+    rw [show E t = H t.1 * e t.2 from rfl, map_mul]
+    refine mul_le_mul' ?_ ?_
+    · rw [show Z = H t.1 * ∏ τ ∈ Finset.univ.erase t.1, H τ from
+        (Finset.mul_prod_erase _ _ (Finset.mem_univ _)).symm, map_mul]
+      exact mul_le_of_le_one_right' (hw1 _)
+    · rw [← map_pow, ← hcof t.2, map_mul]
+      exact mul_le_of_le_one_right' (hw1 _)
+  have hcard : (Finset.univ : Finset ((Fin M × Fin m) × (ι ⊕ σ → Fin (n + 2)))).card =
+      M * m * (n + 2) ^ (Fintype.card ι + Fintype.card σ) := by
     simp [Finset.card_univ, Fintype.card_sum]
   rw [← hcard]
-  refine card_le_length_quotient w hw1 e Finset.univ _ (fun κ _ => ?_) (fun κ _ a ha y hy => ?_)
-  · rw [hve]
-    exact mul_ne_zero hC (Units.ne_zero _)
+  refine card_le_length_quotient w hw1 E Finset.univ _ (fun t _ => ?_) (fun t _ a ha y hy => ?_)
+  · rw [hvE]
+    exact mul_ne_zero (mul_ne_zero ((Valuation.ne_zero_iff _).mpr hd0') hC) (Units.ne_zero _)
   obtain ⟨l, hl, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination R).mp hy
-  have hlκ : l κ = 0 := (Finsupp.mem_supported' R l).mp hl κ fun h => h.2.1 rfl
-  have hsub : Finsupp.linearCombination R e (Finsupp.single κ 1 - l) =
-      e κ - Finsupp.linearCombination R e l := by
+  have hlt : l t = 0 := (Finsupp.mem_supported' R l).mp hl t fun h => h.2.1 rfl
+  have hsub : Finsupp.linearCombination R E (Finsupp.single t 1 - l) =
+      E t - Finsupp.linearCombination R E l := by
     rw [map_sub, Finsupp.linearCombination_single, one_smul]
-  have h1 := hkey κ (Finsupp.single κ 1 - l) (by simp [hlκ]) (by
-    intro κ' hκ' i
-    by_cases hκκ' : κ' = κ
-    · rw [hκκ']
-    have hlκ' : l κ' ≠ 0 := by
+  have h1 := hkey t (Finsupp.single t 1 - l) (by simp [hlt]) (by
+    intro t' ht'
+    by_cases htt' : t' = t
+    · rw [htt']
+      exact ⟨rfl, fun _ => rfl⟩
+    have hlt' : l t' ≠ 0 := by
       intro h0
-      apply Finsupp.mem_support_iff.mp hκ'
-      simp [Ne.symm hκκ', h0]
-    have hmem : κ' ∈ {t' | t' ∈ Finset.univ ∧ t' ≠ κ ∧ w (e t') = w (e κ)} := by
+      apply Finsupp.mem_support_iff.mp ht'
+      simp [Ne.symm htt', h0]
+    have hmem : t' ∈ {t'' | t'' ∈ Finset.univ ∧ t'' ≠ t ∧ w (E t'') = w (E t)} := by
       by_contra hn
-      exact hlκ' ((Finsupp.mem_supported' R l).mp hl κ' hn)
-    exact hinj κ' κ hmem.2.2 i)
+      exact hlt' ((Finsupp.mem_supported' R l).mp hl t' hn)
+    exact hinjE t' t hmem.2.2)
   rw [hsub] at h1
-  rw [Valuation.map_sub_eq_of_lt_left _ (h1 ▸ hdeep κ a ha), h1]
+  rw [Valuation.map_sub_eq_of_lt_left _ (h1 ▸ hdeep t a ha), h1]
+
+omit [IsDomain R] in
+/-- **Case B of Step 3.** Let `(R, 𝔪)` be a Noetherian local domain with fraction field `K`, and let `v` be a valuation of `K` that dominates `R`. Assume that each nonzero `z ∈ R` has `v(𝔪^N) > v(z)` for some `N`. Let `γ_1, ..., γ_r` in `Γ_v` be independent over `ℤ`, and `β_1, ..., β_s` in `κ_v` be algebraically independent over `R/𝔪`. Then `r + s ≤ dim R`. This is `Singularity.Monomialization.exists_forall_card_mul_pow_le_length` with `M = m = 1`. -/
+theorem natCast_add_le_ringKrullDim_of_forall_exists
+    (hB : ∀ z : R, z ≠ 0 → ∃ N : ℕ, ∀ w ∈ maximalIdeal R ^ N,
+      V.valuation (algebraMap R K w) < V.valuation (algebraMap R K z))
+    {ι σ : Type*} [Fintype ι] [Fintype σ] (γ : ι → V.ValueGroupˣ)
+    (hγ : LinearIndependent ℤ (fun i => Additive.ofMul (γ i)))
+    (β : σ → ResidueField V) (hβ : AlgebraicIndependent (ResidueField R) β) :
+    ((Fintype.card ι + Fintype.card σ : ℕ) : WithBot ℕ∞) ≤ ringKrullDim R := by
+  obtain ⟨c, hc, h⟩ := exists_forall_card_mul_pow_le_length V hB γ hγ β hβ
+  refine natCast_le_ringKrullDim_of_pow_le_length hc ?_
+  have h1 := h 1 1 (fun _ => 1) (fun a b _ => Subsingleton.elim a b) (fun _ => 1) (fun p hp l => by
+    rw [Subsingleton.elim l 0]
+    simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, mul_one] at hp
+    exact (injective_iff_map_eq_zero _).mp hβ _ hp)
+  simpa only [one_mul] using h1
 
 omit [IsDomain R] in
 /-- **Case B of Step 3, with cardinals.** Under the hypothesis of Case B, if `dim R ≤ n`, then `rk Γ_v + trdeg_{R/𝔪} κ_v ≤ n`, with the rank over `ℤ`. A linearly independent set and an algebraically independent set are finite, by `Singularity.Monomialization.natCast_add_le_ringKrullDim_of_forall_exists`, and their sizes add up to at most `n`. -/
