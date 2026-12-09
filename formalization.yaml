@@ -73598,11 +73598,11 @@ status:
     - name: Singularity.Monomialization.one_lt_absVal_kuhlmannS_sub
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: nu(s - c) < 0 for every c in E_0^h, given fact 4 of Example 16.1.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: nu(s - c) < 0 for every c in E_0^h, by fact 4 of Example 16.1.2.'
     - name: Singularity.Monomialization.distance_kuhlmannS
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: sup nu(s - E_0^h) = 0, given fact 4 of Example 16.1.2.'
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 2: sup nu(s - E_0^h) = 0, by fact 4 of Example 16.1.2.'
     - name: Singularity.Monomialization.natDegree_minpoly_sigma_of_absVal_sub
       kind: theorem
       status: proved
@@ -73707,6 +73707,126 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 3: E_0^h(s)/E_0^h has defect p.'
+    - name: Singularity.Monomialization.kuhlmannLambda
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: the element lambda = u^(1/(p-1)) of Omega.'
+    - name: Singularity.Monomialization.kuhlmannTheta
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: the Artin-Schreier generator theta = s/lambda.'
+    - name: Singularity.Monomialization.kuhlmannGroupF
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: the group Z[1/p] + Z/(p-1), the value group of F.'
+    - name: Singularity.Monomialization.kuhlmannLambda_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda is not zero.'
+    - name: Singularity.Monomialization.kuhlmannLambda_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda^n = u^(n/(p-1)) for an integer n.'
+    - name: Singularity.Monomialization.kuhlmannTheta_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: s = theta lambda.'
+    - name: Singularity.Monomialization.kuhlmannLambda_pow_sub_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda^(p-1) = u.'
+    - name: Singularity.Monomialization.kuhlmannLambda_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda^p = u lambda.'
+    - name: Singularity.Monomialization.kuhlmannTheta_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: theta^p - theta = u^(-2) lambda^(-1).'
+    - name: Singularity.Monomialization.kuhlmannF
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: the field F = E_0^h(lambda).'
+    - name: Singularity.Monomialization.henselizationIn_le_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: E_0^h lies in F.'
+    - name: Singularity.Monomialization.kuhlmannLambda_mem_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda lies in F.'
+    - name: Singularity.Monomialization.single_one_mem_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: u lies in F.'
+    - name: Singularity.Monomialization.exists_monic_aeval_kuhlmannLambda
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda is a root of the monic polynomial X^(p-1) - u over E_0^h.'
+    - name: Singularity.Monomialization.isIntegral_kuhlmannLambda
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: lambda is integral over E_0^h.'
+    - name: Singularity.Monomialization.finrank_kuhlmannF_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: [F : E_0^h] is at most p - 1.'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: every element of F is algebraic over E_0^h.'
+    - name: Singularity.Monomialization.isHenselianIn_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F is henselian, as an algebraic extension of E_0^h.'
+    - name: Singularity.Monomialization.isHenselian_kuhlmannF
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F is henselian in the sense of Definition 4.5.1.'
+    - name: Singularity.Monomialization.kuhlmannTheta_pow_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: theta^p - theta lies in F.'
+    - name: Singularity.Monomialization.kuhlmannTheta_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: theta is not in F, by the degree bound [F : E_0^h] at most p - 1 < p.'
+    - name: Singularity.Monomialization.hahnField_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: the Hahn field k((t^G)) grows with G.'
+    - name: Singularity.Monomialization.single_mem_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: u^g lies in k((t^G)) for g in G.'
+    - name: Singularity.Monomialization.kuhlmannF_le_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F lies in k((t^G)) for G = Z[1/p] + Z/(p-1).'
+    - name: Singularity.Monomialization.kuhlmannTheta_mem_hahnField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: theta lies in k((t^G)) for G = Z[1/p] + Z/(p-1).'
+    - name: Singularity.Monomialization.exists_mem_kuhlmannF_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: every element of Z[1/p] + Z/(p-1) is the order of a non-zero element of F.'
+    - name: Singularity.Monomialization.isImmediate_adjoin_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F(theta)/F is immediate.'
+    - name: Singularity.Monomialization.isArtinSchreierDefect_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F(theta)/F is an Artin-Schreier defect extension.'
+    - name: Singularity.Monomialization.finrank_adjoin_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: [F(theta) : F] = p.'
+    - name: Singularity.Monomialization.defect_adjoin_kuhlmannTheta
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.1.5 of the handbook: step 4: F(theta)/F has defect p.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved

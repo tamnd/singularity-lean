@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Examples.KuhlmannDefect
 import Singularity.Monomialization.OneVariable.Barycentre
 import Singularity.Monomialization.OneVariable.InsideDefectIrreducible
 
@@ -11,10 +12,10 @@ import Singularity.Monomialization.OneVariable.InsideDefectIrreducible
 Example 16.1.5 of Volume 10 of the handbook, steps 1 to 3. Let `E_0 = k(u, w)`, `H = k((u^{ℤ[1/p]}))` and `η = u^{-1/p}` be as in Example 16.1.2 (`kuhlmannBase`, `kuhlmannH`, `kuhlmannEta`), with `u = t`.
 
 * Step 1: the exponents `β_0 = -1/p` and `β_{j+1} = (1 + β_j)/p` lie in `ℤ[1/p]`, increase strictly and stay below `1/(p - 1)` (`kuhlmannBeta`, `kuhlmannBeta_mem_zInvP`, `kuhlmannBeta_lt`, `kuhlmannBeta_strictMono`). So `s = ∑_j u^{β_j}` is a series of `H` (`kuhlmannS`, `kuhlmannS_mem_kuhlmannH`), and in characteristic `p`, `s^p = u^{-1} + us`, `ν(s) = -1/p` and `ν(s - η) ≥ β_1 > 0` (`kuhlmannS_pow`, `order_kuhlmannS`, `absVal_kuhlmannS_sub_kuhlmannEta_lt_one`).
-* Step 2: by fact 4 of Example 16.1.2, `ν(s - c) = ν(η - c) < 0` for every `c ∈ E_0^h`, and `sup ν(s - E_0^h) = 0` (`absVal_kuhlmannS_sub`, `one_lt_absVal_kuhlmannS_sub`, `distance_kuhlmannS`).
+* Step 2: by fact 4 of Example 16.1.2 (`kuhlmannBaseDefect`, for `Ω` algebraically closed), `ν(s - c) = ν(η - c) < 0` for every `c ∈ E_0^h`, and `sup ν(s - E_0^h) = 0` (`absVal_kuhlmannS_sub`, `one_lt_absVal_kuhlmannS_sub`, `distance_kuhlmannS`).
 * Step 3: for `Ω` algebraically closed, if `s^p = u^{-1} + us` and `ν(s - c) < 0` for every `c ∈ E_0^h`, then `ψ_s = X^p - uX - u^{-1}` is the minimal polynomial of `s` over `E_0^h`, so it is irreducible and `s` has degree `p` (`natDegree_minpoly_sigma_of_absVal_sub`, `natDegree_minpoly_of_absVal_sub`, `minpoly_of_absVal_sub`, `natDegree_minpoly_kuhlmannS`, `minpoly_kuhlmannS`).
 
-So the hypothesis `hsdeg` of `OneVariable/InsideDefectIrreducible.lean` holds, and for `s` of step 1 the facts on `s` used in Example 16.6.5 hold, given fact 4 of Example 16.1.2 (`measure_defectExample_kuhlmannS`).
+So the hypothesis `hsdeg` of `OneVariable/InsideDefectIrreducible.lean` holds, and for `s` of step 1 the facts on `s` used in Example 16.6.5 hold (`measure_defectExample_kuhlmannS`).
 
 ## Main results
 
@@ -24,11 +25,11 @@ So the hypothesis `hsdeg` of `OneVariable/InsideDefectIrreducible.lean` holds, a
 
 ## Choices
 
-Step 3 of the book takes the trace of a factor of `ψ_s` of degree `m < p`. Here the same average is the Frobenius barycentre of Proposition 15.3.4 with `q = 1`, applied to a factor of `ψ = Y^p - u^p Y - u^{p-1}` with the zero `σ = us`, whose zeros `σ + nλ` are known from `OneVariable/InsideDefectState.lean`; this needs `Ω` algebraically closed. Fact 4 of Example 16.1.2 is the hypothesis `KuhlmannBaseDefect`, as in `Examples/KuhlmannBase.lean`.
+Step 3 of the book takes the trace of a factor of `ψ_s` of degree `m < p`. Here the same average is the Frobenius barycentre of Proposition 15.3.4 with `q = 1`, applied to a factor of `ψ = Y^p - u^p Y - u^{p-1}` with the zero `σ = us`, whose zeros `σ + nλ` are known from `OneVariable/InsideDefectState.lean`; this needs `Ω` algebraically closed. Fact 4 of Example 16.1.2 is `kuhlmannBaseDefect` of `Examples/KuhlmannDefect.lean`, which also needs `Ω` algebraically closed.
 
 ## What is not proved
 
-That `E_0^h(s)/E_0^h` is separable and immediate, so of defect `p`, in step 3, is in `OneVariable/DependentDefectImmediate.lean`. Not proved here: the Artin-Schreier generator `ϑ = s/λ` over `F = E_0^h(λ)` and the defect of `F(ϑ)/F` of step 4; the dependence of step 5. Fact 4 of Example 16.1.2 itself is a hypothesis.
+Nothing of steps 1 to 3 is left open. That `E_0^h(s)/E_0^h` is separable and immediate, so of defect `p`, in step 3, is in `OneVariable/DependentDefectImmediate.lean`. Step 4, the Artin-Schreier generator `ϑ = s/λ` over `F = E_0^h(λ)` and the defect of `F(ϑ)/F`, is in `OneVariable/DependentDefectGenerator.lean`. Not proved here: the dependence of step 5.
 -/
 
 open NNReal HahnSeries Polynomial
@@ -259,16 +260,18 @@ theorem absVal_kuhlmannS_sub {c : HahnSeries ℝ κ} (hc : 1 < absVal (kuhlmannE
   exact absVal.map_add_eq_of_lt_right (absVal_kuhlmannS_sub_kuhlmannEta_lt_one.trans hc)
 
 omit [CharP κ p] in
-/-- **Example 16.1.5, step 2.** Given fact 4 of Example 16.1.2, `ν(s - c) < 0` for every `c ∈ E_0^h`. -/
-theorem one_lt_absVal_kuhlmannS_sub (hD : KuhlmannBaseDefect k κ p) :
+/-- **Example 16.1.5, step 2.** For `Ω` algebraically closed, `ν(s - c) < 0` for every `c ∈ E_0^h`, by fact 4 of Example 16.1.2 (`kuhlmannBaseDefect`). -/
+theorem one_lt_absVal_kuhlmannS_sub [IsAlgClosed (HahnSeries ℝ κ)] :
     ∀ c ∈ henselizationIn (kuhlmannBase k κ p), 1 < absVal (kuhlmannS κ p - c) := fun c hc => by
+  have hD : KuhlmannBaseDefect k κ p := kuhlmannBaseDefect
   rw [absVal_kuhlmannS_sub (hD.2.2.2.2.1 c hc)]
   exact hD.2.2.2.2.1 c hc
 
 omit [CharP κ p] in
-/-- Example 16.1.5, step 2: given fact 4 of Example 16.1.2, `sup ν(s - E_0^h) = 0`, that is, `dist(s, E_0^h) = 1`. -/
-theorem distance_kuhlmannS (hD : KuhlmannBaseDefect k κ p) :
+/-- Example 16.1.5, step 2: for `Ω` algebraically closed, `sup ν(s - E_0^h) = 0`, that is, `dist(s, E_0^h) = 1`, by fact 4 of Example 16.1.2. -/
+theorem distance_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     distance (henselizationIn (kuhlmannBase k κ p)) (kuhlmannS κ p) = 1 := by
+  have hD : KuhlmannBaseDefect k κ p := kuhlmannBaseDefect
   rw [← hD.2.2.2.2.2, distance, distance]
   exact congrArg iInf (funext fun c => absVal_kuhlmannS_sub (hD.2.2.2.2.1 c c.2))
 
@@ -413,25 +416,23 @@ theorem minpoly_of_absVal_sub [IsAlgClosed (HahnSeries ℝ κ)]
     Polynomial.map_mul, Polynomial.map_C]
   rfl
 
-/-- **Example 16.1.5, step 3, for the series of step 1.** For `Ω` algebraically closed and given fact 4 of Example 16.1.2, `s = ∑_j u^{β_j}` has degree `p` over `E_0^h`. -/
-theorem natDegree_minpoly_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)]
-    (hD : KuhlmannBaseDefect k κ p) :
+/-- **Example 16.1.5, step 3, for the series of step 1.** For `Ω` algebraically closed, `s = ∑_j u^{β_j}` has degree `p` over `E_0^h`. -/
+theorem natDegree_minpoly_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     (minpoly (henselizationIn (kuhlmannBase k κ p)) (kuhlmannS κ p)).natDegree = p :=
-  natDegree_minpoly_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub hD)
+  natDegree_minpoly_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub (k := k))
 
-/-- Example 16.1.5, step 3, for the series of step 1: for `Ω` algebraically closed and given fact 4 of Example 16.1.2, `ψ_s = X^p - uX - u^{-1}` is the minimal polynomial of `s` over `E_0^h`. -/
-theorem minpoly_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] (hD : KuhlmannBaseDefect k κ p) :
+/-- Example 16.1.5, step 3, for the series of step 1: for `Ω` algebraically closed, `ψ_s = X^p - uX - u^{-1}` is the minimal polynomial of `s` over `E_0^h`. -/
+theorem minpoly_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] :
     (minpoly (henselizationIn (kuhlmannBase k κ p)) (kuhlmannS κ p)).map
         (algebraMap (henselizationIn (kuhlmannBase k κ p)) (HahnSeries ℝ κ)) =
       X ^ p - (Polynomial.C (single 1 1) * X + Polynomial.C (single 1 1)⁻¹) :=
-  minpoly_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub hD)
+  minpoly_of_absVal_sub rfl kuhlmannS_pow (one_lt_absVal_kuhlmannS_sub (k := k))
 
-/-- Example 16.6.5 of Volume 10, step 3, for the series `s` of Example 16.1.5: for `Ω` algebraically closed and given fact 4 of Example 16.1.2, `μ(l, U, ψ) = (2p, p^2)` for `U = u(s + χ)` with `ν(χ) > 0`. -/
-theorem measure_defectExample_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)]
-    (hD : KuhlmannBaseDefect k κ p) {χ U : HahnSeries ℝ κ}
+/-- Example 16.6.5 of Volume 10, step 3, for the series `s` of Example 16.1.5: for `Ω` algebraically closed, `μ(l, U, ψ) = (2p, p^2)` for `U = u(s + χ)` with `ν(χ) > 0`. -/
+theorem measure_defectExample_kuhlmannS [IsAlgClosed (HahnSeries ℝ κ)] {χ U : HahnSeries ℝ κ}
     (hU : U = single 1 1 * (kuhlmannS κ p + χ)) (hχ : 0 < χ.order) :
     measure (kuhlmannBase k κ p) U (defectExamplePoly k κ p) = toLex (2 * p, p ^ 2) :=
-  measure_defectExample rfl kuhlmannS_pow order_kuhlmannS (one_lt_absVal_kuhlmannS_sub hD)
-    (natDegree_minpoly_kuhlmannS hD) hU hχ
+  measure_defectExample rfl kuhlmannS_pow order_kuhlmannS (one_lt_absVal_kuhlmannS_sub (k := k))
+    (natDegree_minpoly_kuhlmannS (k := k)) hU hχ
 
 end Singularity.Monomialization
