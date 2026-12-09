@@ -424,6 +424,7 @@ import Singularity.Scheme.SmoothRegular
 import Singularity.Scheme.RegularSmooth
 import Singularity.Scheme.RegularLocusJ2
 import Singularity.Algebra.ExcellenceCores
+import Singularity.Algebra.FrobeniusFibreRegular
 import Singularity.Algebra.NagataStepOne
 import Singularity.Algebra.GenericFormalFibre
 import Singularity.Algebra.DedekindGRing

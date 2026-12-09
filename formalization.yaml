@@ -86281,3 +86281,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 (Steps 1 and 2 of Stacks, Tag 0334): given the one element case NagataAdjoinJapanese, a finite type algebra over a Nagata ring is a Nagata ring.'
+    - name: Singularity.Algebra.FrobeniusPushforward.algebraOver
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: F_* B as an A-algebra through A -> B -> F_* B, a local instance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.algebraPushforward
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: F_* B as an F_* A-algebra through A -> B, a local instance. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.isScalarTower_algebraOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the scalar tower A -> B -> F_* B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.isScalarTower_algebraPushforward
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the scalar tower A -> F_* A -> F_* B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.isScalarTower_algebraOver_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the scalar tower A -> B -> F_* D for a tower A -> B -> D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.isScalarTower_algebraPushforward_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the scalar tower F_* A -> F_* B -> F_* D for a tower A -> B -> D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusPushforward.isScalarTower_algebraOver_algebraPushforward
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the scalar tower A -> F_* B -> F_* D for a tower A -> B -> D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.linearRelativeFrobenius
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the relative Frobenius T tensor_R F_* R -> F_* T, a T-linear map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.linearRelativeFrobenius_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: the relative Frobenius sends t tensor a to t^p a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isPushout_of_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: if the relative Frobenius of R -> T is bijective, the square of R -> T and the Frobenius maps is a pushout. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_frobenius_tensorProduct_of_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: if the relative Frobenius of R -> T is bijective and the Frobenius of C is flat, then the Frobenius of T tensor_R C is flat. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularRing_tensorProduct_of_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: if the relative Frobenius of R -> T is bijective, then T tensor_R C is regular for each field C over R with T tensor_R C Noetherian. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularAlgebra_of_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook (map node SG0V10030R), a step of the G-ring half: if the relative Frobenius of R -> T is bijective and T is Noetherian and flat over R, then T is a regular R-algebra. The axioms are propext, Classical.choice and Quot.sound.'
