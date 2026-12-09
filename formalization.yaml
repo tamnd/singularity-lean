@@ -70742,6 +70742,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 4: given facts 2 and 3 of Example 16.1.2, the Krasner pair is in case W-in.'
+    - name: Singularity.Monomialization.absVal_pow_le_of_one_le_order
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5: a series chi of order at least 1 has |chi^p| at most |u|.'
+    - name: Singularity.Monomialization.absVal_lt_absVal_pow_sub_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5: |U^p - c| > |u|^(p+1) for every c in l, so the supremum is not attained.'
+    - name: Singularity.Monomialization.distance_pow_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5: dist(U^p, l) = |u|^(p+1).'
+    - name: Singularity.Monomialization.absVal_pow_succ_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 5: |u|^(p+1) = |u^(1 + 1/p)|^p, so lambda_1 = 1 + 1/p.'
+    - name: Singularity.Monomialization.absVal_sub_root_pow_le_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: |U - z|^p is at most |U^p - u^(p-1)| for the zeros z of psi near U.'
+    - name: Singularity.Monomialization.map_defectExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: psi over Omega is Y^p - u^p Y - u^(p-1).'
+    - name: Singularity.Monomialization.defectExamplePoly_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: psi is not zero.'
+    - name: Singularity.Monomialization.card_roots_filter_le_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: all p zeros of psi lie in D(U, r) when |U^p - u^(p-1)| is at most r^p.'
+    - name: Singularity.Monomialization.macLaneDegree_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: the MacLane degree m(psi, u^(p-1), r) is 1 in the range of Corollary 16.3.3(a).'
+    - name: Singularity.Monomialization.pot_eq_mul_macLaneDegree_defectExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.6.5 of the handbook: step 6: pot(l, U, psi) = p m(psi, u^(p-1), r), the closed disc count.'
     - name: Singularity.Monomialization.fst_measure
       kind: lemma
       status: proved
