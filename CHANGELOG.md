@@ -11,6 +11,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.134 - 2026-12-10
+
+Theorem 4.3.3 (Knaf and Kuhlmann: Abhyankar valuations admit local uniformization) is proved in every characteristic. Also the openness step of Kato's chart theorem in characteristic p.
+
+### Added
+- Theorem 4.3.3 in every characteristic: the named statement localUniformization_abhyankar is proved as localUniformization_abhyankar_holds (#2870).
+- Appendix A.3.2, openness step: constructible bad sets and the neighbourhood lemma (EGA IV 1.10.1), the regular stratum locus and the dimension condition are constructible (#2869).
+- Appendix A.3.2, step 3: the log chart of a stratum (#2872).
+
+### Changed
+- formalization.yaml lists localUniformization_abhyankar as proved (#2870).
+
 ## 0.11.133 - 2026-12-10
 
 The curve hypothesis is gone from the main theorem in dimensions two and three: Propositions 22.3.2, 22.3.4 and Corollary 22.3.5 now use the proved embedded resolution of curves. Proposition 9.1.2(c) is proved in characteristic p: the normalized blowup along boundary sections is a log refinement.
