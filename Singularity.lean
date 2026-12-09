@@ -342,6 +342,7 @@ import Singularity.Scheme.NormalizedBlowupCompositeNormal
 import Singularity.Scheme.ReesPoints
 import Singularity.Algebra.HeightOneColon
 import Singularity.Scheme.ReesValuations
+import Singularity.Scheme.ReesValuationsMinimal
 import Singularity.Scheme.WeilDivisor
 import Singularity.Scheme.WeilDivisorMonomial
 import Singularity.Scheme.WeilDivisorSnc
