@@ -4,6 +4,31 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.94 - 2026-12-09
+
+This release adds the Artin-Schreier extensions, Fitting ideals, the function field of a blowup, the basic properties of toric varieties, the closed and disjoint cells of the skeleton in Theorem 7.5.3(1), and the F-finite field F_p((t)) of Remark 17.6.5. It also removes duplicate and unused declarations.
+
+### Added
+- Definition 3.6.1: the Artin-Schreier map and Artin-Schreier extensions (#2475)
+- Definition 3.3.3: Fitting ideals of a finite module (#2478)
+- Theorem 3.3.6: the Jacobian ideal of a p-basis equals the Fitting ideal of the differentials (Jac = Fitt) (#2481)
+- Proposition 3.3.7, Fitting form: Fitting ideals of the differentials under base change of a p-basis (#2482)
+- Proposition 4.2.4(b): the blowup of a domain along a nonzero ideal is integral, and its function field is K (#2479)
+- Proposition 2.5.2(c)(d), step 3: the boundary of an snc pair as a divisor, and its dual graph (#2470)
+- Toric varieties over a field are integral, Noetherian, of finite type and normal (#2471)
+- Theorem 7.5.3(1): the cells of an snc pair are closed embeddings (#2473), and the open cells of the skeleton are disjoint (#2474)
+- Proposition 7.5.4(3), step 1: the toric morphism of a fan inside a cone is a model if it is proper (#2467)
+- Example 16.1.4 and Example 16.6.5, step 4: l(U)/l is immediate in the dependent row (#2468)
+- Example 17.2.6(1): the distance from the corank one point to the algebraic closure of k(x) is |x| (#2472)
+- Remark 17.6.5 and Exercise 17.8.15: F_p((t)) is F-finite and not finitely generated over any perfect subfield (#2477)
+- Appendix A.6.8(a): a connected scheme with a rational point over a field is geometrically connected, so the named input is removed and Theorem 23.3.5 rests only on cited results (#2480)
+- Definition 20.3.6: composites of automorphisms near the identity on k, and their residues (#2469)
+
+### Removed
+- The duplicate hilbertSamuel_self_eq lemmas, now stated once (#2466)
+- 20 unused helper declarations (#2476)
+- The second copy of the instance Fan.isReduced_toricVariety, which broke the umbrella build (#2483)
+
 ## 0.11.93 - 2026-12-09
 
 This release proves Proposition 3.3.7 and Step 5 of Theorem 3.3.6, states Question 25.2.4 and derives the monomialization field from it, proves the properties of the henselization and deletes the named input HenselizationProperties, proves the second claim of Corollary 6.5.4(3), the existence of Phi_S(alpha) at every stratum for Theorem 7.5.3, the affine charts of Propositions 4.2.4(b) and 4.2.5, the orders of a monomial ideal for Proposition 2.5.2(d), and Steps 5 and 6 of Example 16.6.5.
