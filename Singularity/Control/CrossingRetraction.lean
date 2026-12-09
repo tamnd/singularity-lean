@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.CrossingSegment
+import Singularity.Control.CrossingSnc
 import Singularity.Link.MonomialMax
 import Singularity.Link.RetractionSkeleton
 
@@ -30,11 +31,11 @@ It remains to see that `w_a` is the monomial point at `η` with these weights (`
 * `Singularity.stalkIdeal_componentIdeal_planeAxis`: the axis `V(x_i)` has local equation `x_i`.
 * `Singularity.isMonomialAt_of_mem_monomialIdeal`: a criterion for `w_a` to be a monomial point.
 * `Singularity.isRetraction_segmentPoint`: Example 7.5.6(1), `r(w) = w_{a(w)}`.
-* `Singularity.eq_segmentPoint_of_isRetraction`: if `(𝔸², x y)` is an snc pair, then `w_{a(w)}` is the only image of `w`.
+* `Singularity.eq_segmentPoint_of_isRetraction`: `w_{a(w)}` is the only image of `w`.
 
 ## Choices
 
-The proof does not use the snc condition (`IsSncPair`) for `(𝔸², x y)`, which is not proved here. The uniqueness of `r(w)` (`LinkPoint.IsRetraction.unique`) needs it, so `Singularity.eq_segmentPoint_of_isRetraction` takes it as a hypothesis.
+The existence of `r(w)` does not use the snc condition (`IsSncPair`) for `(𝔸², x y)`. Its uniqueness (`LinkPoint.IsRetraction.unique`) does, and takes it from `Singularity.isSncPair_crossingIdeal`.
 -/
 
 open AlgebraicGeometry CategoryTheory MvPolynomial Topology
@@ -506,12 +507,13 @@ theorem isRetraction_segmentPoint
     rw [hv 0 h0, hv 1 h1, one_mul] at h
     exact (Real.exp_lt_one_iff.mpr (by norm_num : (-1 : ℝ) < 0)).ne' h
 
-/-- Example 7.5.6(1) with uniqueness: if `(𝔸², x y)` is an snc pair, then `w_{a(w)}` is the only point `u` with `r(w) = u` (`LinkPoint.IsRetraction.unique`). -/
-theorem eq_segmentPoint_of_isRetraction (hπ : IsSncPair (crossingIdeal k))
+/-- Example 7.5.6(1) with uniqueness: `w_{a(w)}` is the only point `u` with `r(w) = u` (`LinkPoint.IsRetraction.unique`, with the snc condition `isSncPair_crossingIdeal`). -/
+theorem eq_segmentPoint_of_isRetraction
     {w u : LinkPoint (Spec (.of (MvPolynomial (Fin 2) k))) (crossingIdeal k)}
     (hwu : w.IsRetraction u) : u = segmentPoint k (segmentParam w) :=
   LinkPoint.IsRetraction.unique
-    (Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin 2) k)))) hπ hwu
+    (Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin 2) k))))
+    (isSncPair_crossingIdeal k) hwu
     (isRetraction_segmentPoint w)
 
 end Retraction
