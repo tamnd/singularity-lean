@@ -773,6 +773,7 @@ import Singularity.Algebra.CoefficientFieldCharZero
 import Singularity.Algebra.CoefficientFieldLift
 import Singularity.Algebra.CoefficientFieldChange
 import Singularity.Algebra.FFiniteCompletion
+import Singularity.Algebra.FrobeniusCompletion
 import Singularity.Algebra.FFiniteRegularLocus
 import Singularity.Algebra.FFiniteNagata
 import Singularity.Algebra.CoefficientFieldPerfect

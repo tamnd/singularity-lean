@@ -82097,6 +82097,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, finiteness of normalization [Kunz76, Theorem 2.5]: an F-finite Noetherian ring of characteristic p is a Nagata ring. This is the part of Theorem 3.4.5 that the book uses. The G-ring part of Theorem 3.4.5 is not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.bijective_adicCompletion_tensorProduct_frobeniusPushforward
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, the Frobenius of the completion [Kunz76, Theorem 2.5]: for an F-finite Noetherian ring R of characteristic p and an ideal I, each additive map from the tensor product of the I-adic completion with F_*R to the completion sending t and a to t^p a is bijective. So the relative Frobenius of the completion is an isomorphism. This is the main step of the G-ring part of Theorem 3.4.5. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.FrobeniusCompletion.toCompletionHom_bijective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, a step of the Frobenius of the completion: for a Noetherian ring R of characteristic p and an ideal I, the I-adic completion of the R-module F_*R is the I-adic completion of R, since the filtration by the I^n F_*R is cofinal with the I-adic filtration. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: known
