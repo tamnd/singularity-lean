@@ -7994,11 +7994,19 @@ status:
     - name: Singularity.Fan.isSncDivisor_boundary
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary for a regular fan: assuming Proposition 6.4.4(7) for regular cones (Singularity.Fan.BoundaryLogChartFree), the ideal sheaf of the complement of the torus of X_Sigma is an snc divisor when every cone of Sigma is regular, by Proposition 6.3.4.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary for a regular fan: the ideal sheaf of the complement of the torus of X_Sigma is an snc divisor when every cone of Sigma is regular, by Proposition 6.4.4(7) for regular cones (Singularity.Fan.exists_logChart_boundary) and Proposition 6.3.4.'
     - name: Singularity.toric_resolution_isSncDivisor_boundary
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary: assuming Proposition 6.4.4(7) for regular cones (Singularity.Fan.BoundaryLogChartFree), the complement of the torus in the regular subdivision X_Sigma'' is an snc divisor.'
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 24.3.1 of the handbook (map node SG0000001T), the snc boundary: the complement of the torus in the regular subdivision X_Sigma'' is an snc divisor.'
+    - name: Singularity.Fan.exists_logChart_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 7, for regular cones, used in Theorem 24.3.1 of the handbook (map node SG0000001T): at a point of the chart U_sigma of a regular cone sigma, the local ring of X_Sigma has a log chart for the boundary with a free monoid.'
+    - name: Singularity.Fan.preimage_ι_torus
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 7, step: the chart U_sigma meets the torus in D(chi^m) when the face of sigma cut out by m is 0.'
     - name: Singularity.Algebra.exists_mul_mem_range_of_finite_integralClosure
       kind: theorem
       status: proved
@@ -9463,7 +9471,7 @@ status:
     - name: Singularity.Toric.IsRegular.isRegularScheme_toricScheme
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse is Singularity.Toric.isRegular_of_isRegularRing. Part 6 is Singularity.Fan.exists_isRegular_of_mem_regularLocus and Singularity.Fan.regularLocus_eq_iSup. Part 7 is not formalized.'
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 4: for sigma regular, U_sigma is regular. The converse is Singularity.Toric.isRegular_of_isRegularRing. Part 6 is Singularity.Fan.exists_isRegular_of_mem_regularLocus and Singularity.Fan.regularLocus_eq_iSup. Part 7 for regular cones is Singularity.Fan.exists_logChart_boundary.'
     - name: Singularity.Toric.mul_mem_supported
       kind: theorem
       status: proved
@@ -9720,6 +9728,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 6, on U_tau: if k[S_tau] is regular at a prime containing I_tau, then tau is regular.'
+    - name: Singularity.Toric.exists_regular_coordinates
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Proposition 6.4.4 (node SG0V10060X), part 7, for a regular cone sigma in k[S_sigma]: at a prime q, the coordinates chi^(epsilon_i) in q are part of a regular system of parameters of k[S_sigma]_q, and their product generates (chi^(m_0)) with sigma meeting m_0^perp in 0.'
     - name: Singularity.Toric.IsNewtonPoint
       kind: definition
       status: proved
