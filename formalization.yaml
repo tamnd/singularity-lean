@@ -19205,6 +19205,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 6.4.5 of the handbook, when [K : K^p] is finite.'
+    - name: Singularity.Algebra.map_finite_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 3.4.2(e) of the handbook: for a finite ring map phi, the map of power series rings induced by phi is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.frobenius_mvPowerSeries_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 3.4.2(e) of the handbook: if the Frobenius of a ring K is finite, so is the Frobenius of K[[x_1, ..., x_n]]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.pointChart_quadricCone_x
       kind: theorem
       status: proved
@@ -63861,6 +63869,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(a) of the handbook: a quotient of an F-finite ring is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.of_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(a) of the handbook: the image of an F-finite ring under a surjective ring map is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsFFinite.of_finite
       kind: theorem
       status: proved
@@ -63877,6 +63889,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(c) of the handbook: the polynomial ring A[x] over an F-finite ring A is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Proposition 3.4.2(e) of the handbook: the power series ring A[[x_1, ..., x_n]] over an F-finite ring A is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(e) of the handbook: the I-adic completion of an F-finite Noetherian ring is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsFFinite.adicCompletion_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Proposition 3.4.2(e) of the handbook: the completion of an F-finite Noetherian local ring is F-finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isPIndependent_image_iff
       kind: theorem
       status: proved

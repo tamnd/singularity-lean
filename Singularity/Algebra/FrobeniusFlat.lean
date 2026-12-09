@@ -22,9 +22,9 @@ open MvPowerSeries
 
 variable {σ K : Type*} [Field K] (p : ℕ) [CharP K p]
 
-/-- The ring `K[[x_1, ..., x_n]]` has characteristic `p` when `K` has characteristic `p`. -/
-theorem charP_mvPowerSeries : CharP (MvPowerSeries σ K) p :=
-  charP_of_injective_algebraMap (algebraMap K (MvPowerSeries σ K)).injective p
+/-- The ring `R[[x_1, ..., x_n]]` has characteristic `p` when `R` has characteristic `p`. -/
+theorem charP_mvPowerSeries {R : Type*} [CommRing R] [CharP R p] : CharP (MvPowerSeries σ R) p :=
+  charP_of_injective_algebraMap MvPowerSeries.C_injective p
 
 attribute [local instance] charP_mvPowerSeries
 
