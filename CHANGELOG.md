@@ -4,6 +4,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.75 - 2026-12-09
+
+This release proves Proposition 4.7.5 for the fields of the book and the chart of Example 16.5.4, and narrows the Mathlib imports of `Algebra/CompletionCores`.
+
+### Added
+- Proposition 4.7.5 for the fields of the book: the union L of the fields k(x^(1/p^m)) and its henselization L^h inside an algebraically closed Ω satisfy `IsE3Datum`, so parts (a) to (d) hold for L^h(θ) with θ^p - θ = 1/x (`isE3Datum`, `isHenselian_of_henselianLocalRing`, `exists_e3Valuation`, `exists_e3`, `Valuation/PerfectHullExample.lean`). The book's embedding into the completion is replaced by the density of the henselization. The only named input is `RamificationTheory`, in (c) and (d) (#2327).
+- Example 16.5.4, the chart: R = k[U, ζ_2] localized at (U, ζ_2 - f_m^p) is a monomial chart of l(U) (`OneVariable/OutsideRootChart.lean`), with the general `pointChart` and `isMonomialChart_pointChart` in `Charts/Examples/CorankOne.lean`. That this chart resolves is not yet in Lean (#2326).
+
+### Changed
+- `Algebra/CompletionCores.lean` imports the ten Mathlib modules it uses instead of all of Mathlib. `Algebra/CoefficientFieldGround`, `Flows/Known/Tame` and `Flows/MonomialPoint` import what they use directly, and the four `[-instance] HahnSeries.powerSeriesAlgebra` workarounds of #2115 are removed (#2328).
+
 ## 0.11.74 - 2026-12-09
 
 This release proves Corollary 18.2.6(c), parts (2) and (4) of Example 17.2.6, and Proposition 6.4.4(5) on an affine toric variety.
