@@ -30,7 +30,7 @@ For Theorem 3.3.5(c), apply the lemma to the maps `K[[T]]/(T)^{n+2} → K[[T]]/(
 
 ## What is not here
 
-The group law, Theorem 3.3.5(b), is proved in `Singularity/Flows/Taylor.lean` (`IsRingPBasis.taylor_comp` and `IsRingPBasis.coeff_taylor_coeff_taylor`). The Hasse derivatives `D_B^{(γ)}` of Definition 3.3.2 are the coefficients `coeff γ (taylor f)`; they are not given a separate name.
+The group law, Theorem 3.3.5(b), is proved in `Singularity/Flows/Taylor.lean` (`IsRingPBasis.taylor_comp` and `IsRingPBasis.coeff_taylor_coeff_taylor`). The Hasse derivatives `D_B^{(γ)}` of Definition 3.3.2 are the coefficients `coeff γ (taylor f)`; they are not given a separate name. Lemma 3.2.11 for a `p`-basis of any cardinality is `Singularity.IsPBasisSet.existsUnique_lift` in `Singularity/Monomialization/PBasis/RelativeFrobenius.lean`.
 -/
 
 open Finset Singularity.Algebra

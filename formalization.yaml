@@ -65537,6 +65537,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Theorem 18.2.4 of the handbook for a p-basis B of any cardinality: for power series P_b in K[[X_1, ..., X_r]] with constant term b there is exactly one ring map K to K[[X_1, ..., X_r]] that is the identity modulo (X_1, ..., X_r) and sends each b to P_b.'
+    - name: Singularity.IsPBasisSet.existsUnique_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Lemma 3.2.11 of the handbook for a p-basis B of any cardinality: for a surjection A to A1 of rings of characteristic p whose kernel has a^p = 0, a ring map from K to A1 with prescribed lifts of the images of the members of B lifts uniquely to A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.MainInputsOver
       kind: definition
       status: proved
