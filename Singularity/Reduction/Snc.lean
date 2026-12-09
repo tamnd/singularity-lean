@@ -165,8 +165,10 @@ theorem IsSncAt.map_ringEquiv {R T : Type*} [CommRing R] [CommRing T]
     IsSncAt (J.map e) := by
   classical
   obtain ⟨s, hs, t, hts, rfl⟩ := h
-  refine ⟨s.image e, hs.map_ringEquiv e, t.image e, Finset.image_subset_image hts, ?_⟩
+  have hs' := hs.map_ringEquiv e
+  rw [Finset.map_eq_image] at hs'
+  refine ⟨s.image e, hs', t.image e, Finset.image_subset_image hts, ?_⟩
   rw [Ideal.map_span, Set.image_singleton,
-      Finset.prod_image (fun a _ b _ hab => e.injective hab), map_prod]
+    Finset.prod_image (fun a _ b _ hab => e.injective hab), map_prod]
 
 end Singularity

@@ -86,11 +86,10 @@ theorem injOn_and_exists_isRegularSystemOfParameters_of_algEquiv {S S' : Type*} 
       ∃ s : Finset S', IsRegularSystemOfParameters s ∧ t.image (algebraMap A S') ⊆ s := by
   obtain ⟨hinj, s, hs, hts⟩ := h
   have hcomp : (e : S → S') ∘ algebraMap A S = algebraMap A S' := funext e.commutes
-  refine ⟨fun x hx y hy hxy => hinj hx hy (e.injective ?_), s.image e.toRingEquiv,
-    hs.map_ringEquiv e.toRingEquiv, ?_⟩
+  refine ⟨fun x hx y hy hxy => hinj hx hy (e.injective ?_), _, hs.map_ringEquiv e.toRingEquiv, ?_⟩
   · rw [e.commutes, e.commutes]
     exact hxy
-  · rw [← hcomp, ← Finset.image_image]
+  · rw [Finset.map_eq_image, ← hcomp, ← Finset.image_image]
     exact Finset.image_subset_image hts
 
 open scoped Classical in

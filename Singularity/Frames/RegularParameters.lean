@@ -57,11 +57,13 @@ theorem notMem_sq [IsNoetherianRing R] (hs : IsRegularSystemOfParameters s) {x :
   omega
 
 /-- A ring isomorphism carries a regular system of parameters to a regular system of parameters. -/
-theorem map_ringEquiv {T : Type*} [CommRing T] [IsLocalRing T] [DecidableEq T] (e : R ≃+* T)
-    (hs : IsRegularSystemOfParameters s) : IsRegularSystemOfParameters (s.image e) := by
+theorem map_ringEquiv {T : Type*} [CommRing T] [IsLocalRing T] (e : R ≃+* T)
+    (hs : IsRegularSystemOfParameters s) :
+    IsRegularSystemOfParameters (s.map e.toEquiv.toEmbedding) := by
   refine ⟨?_, ?_⟩
-  · rw [Finset.coe_image, ← Ideal.map_span, hs.1, IsLocalRing.map_ringEquiv_maximalIdeal]
-  · rw [Finset.card_image_of_injective _ e.injective, hs.2, ringKrullDim_eq_of_ringEquiv e]
+  · rw [Finset.coe_map, ← map_ringEquiv_maximalIdeal e, ← hs.1, Ideal.map_span]
+    rfl
+  · rw [Finset.card_map, ← ringKrullDim_eq_of_ringEquiv e, hs.2]
 
 /-- Let `R` be a Noetherian local ring. A finite set of at most `dim R` elements that generates the maximal ideal is a regular system of parameters: by Krull's height theorem `𝔪` needs at least `dim R` generators. -/
 theorem of_span_eq [IsNoetherianRing R] (hspan : Ideal.span (s : Set R) = maximalIdeal R)
