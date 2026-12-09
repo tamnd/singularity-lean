@@ -32,6 +32,8 @@ have the same values on the valuations that dominate `X` (part 2,
 
 * `Singularity.IsNormalizedBlowup.of_comap_eq`: two ideal sheaves with nowhere dense supports and
   the same inverse image on the normalized blowup `g` along `J` have the same normalized blowups.
+* `Singularity.IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul`: part 2 of Proposition 6.2.10,
+  the values of `J''_d` at a valuation that dominates a point of `X`.
 * `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp`: Proposition 6.2.10.
 -/
 
@@ -65,6 +67,36 @@ theorem IsNormalizedBlowup.of_comap_eq {k : Type u} [Field k] [IsIntegral X] [Is
     (fun z => by rw [← stalkIdeal_comap, h, stalkIdeal_comap]) hr'
   rw [← he]
   exact hr'.iso_hom_comp e
+
+/-- **Part 2 of Proposition 6.2.10 of Volume 10.** Let `X` be an integral locally Noetherian scheme
+whose local rings are integrally closed, `g : Z ⟶ X` the normalized blowup along an ideal sheaf `J`
+with nowhere dense support, and `J'` an ideal sheaf on `Z`. Let `J''` be an ideal sheaf on `X` with
+`J'' 𝒪_{Z,z} = (J 𝒪_{Z,z})^d J'_z` at every point `z` of `Z`, as in part 1. Let `O` be a valuation
+ring of the function field that dominates a point `x` of `X`. Then there is a point `z` of `Z` over
+`x` and a local map `ψ : 𝒪_{Z,z} ⟶ O` with `J''_x O = (J_x O)^d (J'_z O)`, that is,
+`v(J'') = d v(J) + v(J')` for the valuation `v` of `O`. The normalized blowup is proper and an
+isomorphism over the complement of the support of `J`, so `exists_map_stalkIdeal_eq_pow_mul`
+applies. -/
+theorem IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul [IsLocallyNoetherian X] [IsIntegral X]
+    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
+    (hJ : IsNowhereDense (J.support : Set X)) {g : Z ⟶ X} (hg : IsNormalizedBlowup g J)
+    {J' : Z.IdealSheafData} {J'' : X.IdealSheafData} {d : ℕ}
+    (h : ∀ z, pullbackIdealAt g J'' z = pullbackIdealAt g J z ^ d * stalkIdeal J' z) (x : X)
+    (O : ValuationSubring X.functionField)
+    (hO : ∀ r, algebraMap (X.presheaf.stalk x) X.functionField r ∈ O)
+    (hloc : IsLocalHom
+      ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict O.toSubring hO)) :
+    ∃ (z : Z) (ψ : Z.presheaf.stalk z ⟶ CommRingCat.of O), g z = x ∧ IsLocalHom ψ.hom ∧
+      (stalkIdeal J'' x).map
+          ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict O.toSubring hO) =
+        (stalkIdeal J x).map
+            ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict O.toSubring hO) ^ d *
+          (stalkIdeal J' z).map ψ.hom := by
+  have := hg.isIso_restrict_supportCompl hX
+  have := hg.isProper
+  have hU : ((supportCompl J : X.Opens) : Set X).Nonempty :=
+    (interior_eq_empty_iff_dense_compl.1 (J.support.isClosed.isNowhereDense_iff.1 hJ)).nonempty
+  exact Singularity.exists_map_stalkIdeal_eq_pow_mul g hU h x O hO hloc
 
 /-- **Proposition 6.2.10 of Volume 10.** Let `X` be an integral Noetherian scheme, locally of
 finite type over a field `k`, whose local rings are integrally closed. Let `g : Z ⟶ X` be the
