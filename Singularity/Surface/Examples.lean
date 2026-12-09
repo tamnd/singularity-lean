@@ -28,6 +28,7 @@ import Singularity.Surface.Examples.DFourOneIdealComponents
 import Singularity.Surface.Examples.DFourOneIdealFCharts
 import Singularity.Surface.Examples.DFourOneIdealECharts
 import Singularity.Surface.Examples.DFourOneIdealEComponent
+import Singularity.Surface.Examples.DFourOneIdealERegular
 import Singularity.Surface.Examples.DFourOneIdealInvertible
 import Singularity.Surface.Examples.DFourOneIdealOrder
 import Singularity.Surface.Examples.DFourOneIdealDivisor
@@ -74,6 +75,7 @@ This module collects the worked examples of Volume 4, Chapters 1 to 3 of the han
 * `Singularity.Surface.Examples.DFourOneIdealFCharts`: the charts `s` and `x` of `W` agree as morphisms on the open set `R ≠ 0`, and the lines of `F_j` on the two charts, parametrized by `t` and by `s`, agree on `Spec k[t, t⁻¹]` through `t` and `s ↦ t⁻¹` (Volume 10, Proposition 2.5.2(c)).
 * `Singularity.Surface.Examples.DFourOneIdealECharts`: the two charts `s` of `W`, in the orientations `(x, y)` and `(y, x)`, agree as morphisms on the open set `Y ≠ 0`, and the lines `R = 0` of `Ẽ` on the two charts, parametrized by `t` and by `u`, agree on `Spec k[t, t⁻¹]` through `t` and `u ↦ t⁻¹` (Volume 10, Proposition 2.5.2(c)).
 * `Singularity.Surface.Examples.DFourOneIdealEComponent`: the lines `R = 0` of the two charts `s` glue to a morphism `ℙ¹_k ⟶ W` whose image lies in the closure of `η_Ẽ`, the two lines are preimmersions over `Spec k`, and they meet away from `u = 0`, since the point `Y' = 0` of one chart is not on the other (Volume 10, Proposition 2.5.2(c)).
+* `Singularity.Surface.Examples.DFourOneIdealERegular`: the morphism `eLift : ℙ¹_k ⟶ W` is a closed immersion onto the closure of `η_Ẽ`, its kernel is the ideal sheaf of the reduced curve `Ẽ`, so `Ẽ ≅ ℙ¹_k` and `Ẽ` is regular (Volume 10, Proposition 2.5.2(c)).
 * `Singularity.Surface.Examples.DFourOneIdealInvertible`: the ideal sheaf `𝔪 𝒪_W` on the blowup `W` of `X` along `𝔪 J` is invertible (Volume 10, Proposition 2.5.2(d)).
 * `Singularity.Surface.Examples.DFourOneIdealOrder`: the orders of `𝔪 𝒪_W` along `Ẽ` and `F_i` are `2` and `1` (Volume 10, Proposition 2.5.2(d)).
 * `Singularity.Surface.Examples.DFourOneIdealDivisor`: `𝔪 𝒪_W` is the invertible ideal of the divisor `2 Ẽ + F_0 + F_1 + F_2` (Volume 10, Proposition 2.5.2(d)).

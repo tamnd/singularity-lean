@@ -27027,6 +27027,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 of the handbook (map node SG0V100207): a morphism from the projective line glued from two immersions over Spec k into a scheme separated over Spec k is a closed immersion, if every point of the second chart with the same image as a point of the first chart lies in D(X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isRegularScheme_of_iso
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): a scheme isomorphic to a regular scheme is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.ker_eLine
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the kernel of the parametrization k[Y, R] -> k[t] of the line R = 0 of E is the ideal (R). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.isClosedImmersion_eLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the morphism from the projective line to W glued from the lines R = 0 of the two charts s is a closed immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.range_eLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the image of the closed immersion from the projective line to W is the closure of the generic point eta_E of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.eReduced
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced exceptional curve E of W, the vanishing ideal sheaf of the closure of eta_E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.ker_eLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the kernel of the closed immersion from the projective line to W is the ideal sheaf of the reduced curve E, since the projective line is reduced. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.DFourOneIdeal.nonempty_iso_eReduced_and_isRegularScheme
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Example 2.5.1 and Proposition 2.5.2(c) of the handbook (map node SG0V100207): the reduced exceptional curve E of W is isomorphic to the projective line over k and is a regular scheme. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
