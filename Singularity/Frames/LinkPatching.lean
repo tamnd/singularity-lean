@@ -3,12 +3,13 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.OneBlowup
+import Singularity.Scheme.RegularLocus
 import Singularity.Statements.LinkPatching
 
 /-!
 # The patching at the link from global property (R)
 
-This file proves the field `linkPatching` of `PatchedKernelsInDim` from two statements of Volume 10: the inputs at the link give global property (R) for the trivial frames (Question 8.4.3 and Theorem 11.2.4), and Theorem 12.3.1. It also uses that the singular locus of a variety is closed, as the hypothesis `RegularLocusOpenOverFields` (see `Singularity.Statements.LinkPatching`).
+This file proves the field `linkPatching` of `PatchedKernelsInDim` from two statements of Volume 10: the inputs at the link give global property (R) for the trivial frames (Question 8.4.3 and Theorem 11.2.4), and Theorem 12.3.1. It also uses that the singular locus of a variety is closed (`regularLocus_isOpen_of_field`).
 
 ## Main results
 
@@ -43,24 +44,24 @@ theorem interior_compl_regularLocus (X : Scheme.{u}) [IsIntegral X] :
     ((genericPoint_spec X).mem_open_set_iff isOpen_interior).mpr ⟨x, Set.mem_univ x, hx⟩
   exact interior_subset hg (genericPoint_mem_regularLocus X)
 
-/-- Theorem 12.3.1 resolves integral varieties. If `k` is F-finite of characteristic `p` and every trivial link frame over `k` of dimension at most `n` has global property (R), then every integral variety over `k` of dimension at most `n` has a strong resolution. The boundary is the vanishing ideal of the singular locus, which is closed by `hopen`. -/
+/-- Theorem 12.3.1 resolves integral varieties. If `k` is F-finite of characteristic `p` and every trivial link frame over `k` of dimension at most `n` has global property (R), then every integral variety over `k` of dimension at most `n` has a strong resolution. The boundary is the vanishing ideal of the singular locus, which is closed by `regularLocus_isOpen_of_field`. -/
 theorem exists_isStrongResolution_of_globalR {p n : ℕ} [Fact p.Prime]
-    (hopen : RegularLocusOpenOverFields.{u}) (h : StrongResolutionOfGlobalRFFiniteInDim.{u} p n)
+    (h : StrongResolutionOfGlobalRFFiniteInDim.{u} p n)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsVariety X f] [IsIntegral X]
     (hX : topologicalKrullDim X ≤ n) :
     ∃ (W : Scheme.{u}) (π : W ⟶ X) (J : X.IdealSheafData), IsStrongResolution π J := by
   have : LocallyOfFiniteType f := IsVariety.finiteType
-  let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (hopen k X f).isClosed_compl⟩
+  let Z : TopologicalSpace.Closeds X := ⟨(regularLocus X)ᶜ, (regularLocus_isOpen_of_field X f).isClosed_compl⟩
   have hB : ((Scheme.IdealSheafData.vanishingIdeal Z).support : Set X) = (regularLocus X)ᶜ := by
     simp [Z]
   exact h.isStrongResolution k hk hR X f hX _ hB (by rw [hB]; exact interior_compl_regularLocus X)
 
 /-- The patching at the link from global property (R). If the inputs at the link give global property (R) for the trivial frames (Question 8.4.3 and Theorem 11.2.4), then Theorem 12.3.1 gives the field `linkPatching` of `PatchedKernelsInDim`. -/
 theorem linkPatchingInDim_of_globalR {p n : ℕ} [Fact p.Prime]
-    (hopen : RegularLocusOpenOverFields.{u}) (hR : LinkInputsGiveGlobalRFFiniteInDim.{u} p n)
+    (hR : LinkInputsGiveGlobalRFFiniteInDim.{u} p n)
     (h : StrongResolutionOfGlobalRFFiniteInDim.{u} p n) : LinkPatchingInDim.{u} p n :=
   fun hL k _ _ hk X f _ _ hX =>
-    exists_isStrongResolution_of_globalR hopen h k hk (hR hL k hk) X f hX
+    exists_isStrongResolution_of_globalR h k hk (hR hL k hk) X f hX
 
 end Singularity

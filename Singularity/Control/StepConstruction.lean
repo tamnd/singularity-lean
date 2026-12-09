@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.ChartEquiv
+import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.Step
 import Singularity.Link.Models
 import Singularity.Scheme.GenericPoints
@@ -18,12 +19,7 @@ Let `g₀ : Z₀ ⟶ X` be the normalized blowup along `s`, and let `𝔗₀` be
 
 Let `f : Y ⟶ X` be a normalized blowup along `s t`. Then `(s t) 𝒪_Y` is invertible, so `s 𝒪_Y` is invertible by fact (b) of the proof of Proposition 6.1.6, and `f` factors through every normalized blowup `g : Z ⟶ X` along `s` (Proposition 6.2.5(2)), say `f = q ≫ g`. Two normalized blowups along `s` are isomorphic over `X`, by the uniqueness in Proposition 6.2.5(2), and the transport of log charts along the isomorphism of local rings shows that `Tc_R(J) 𝒪_Y = 𝔗₀ 𝒪_Y`. So `(s t) 𝒪_Y = (s 𝒪_Y)^(d + 1) Tc_R(J) 𝒪_Y`, and fact (b) shows that `Tc_R(J) 𝒪_Y` is principal. Every point of `Z` over a point `w` of the link is the restriction along `q` of the given point of `Y` over `w`, because `g` is proper and an isomorphism off the support of `π` (Proposition 7.3.5).
 
-Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`). Proposition 6.2.10(1) and Proposition 9.3.5(1) enter as named hypotheses with the statements of the book.
-
-## Main definitions
-
-* `NormalizedBlowupComposition`: Proposition 6.2.10(1), the composition of normalized blowups, as a named hypothesis.
-* `TaylorIdealSheaf p π s J`: Proposition 9.3.5(1) with the extension `𝔗₀` of its proof, as a named hypothesis.
+Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`), and so is Proposition 6.2.10(1) for `X` locally of finite type over a field (`normalizedBlowupComposition`). The Taylor ideal `𝔗₀` is an argument here. Proposition 9.3.5(1) is proved in `Singularity.Control.TaylorLocus`, which puts the pieces together in `exists_isStepAt_of_finiteType`.
 
 ## Main results
 
@@ -33,7 +29,6 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`).
 * `isStepAt_of_pullbackIdealAt_eq_mul`: Proposition 9.3.5(2) when `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀ 𝔗'` with a further factor `𝔗'`, as in the proof of Proposition 9.3.8.
 * `isStepAt_of_pullbackIdealAt_eq`: Proposition 9.3.5(2), a normalized blowup along `s t` has the property `IsStepAt` at every point of the link.
 * `exists_step_of_isNormalizedBlowup`: Proposition 9.3.5(1) and (2) over a given normalized blowup along `s` and a given Taylor ideal on it.
-* `exists_isStepAt`: Proposition 9.3.5(1) and (2), the step exists and has the property `IsStepAt` at every point of the link.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -43,25 +38,6 @@ universe u
 namespace Singularity
 
 variable {X Y Z : Scheme.{u}}
-
-/-- Proposition 6.2.10(1) of Volume 10 of the handbook for the scheme `X`, the composition of normalized blowups, as a named hypothesis. Let `J` be an ideal sheaf on `X` whose support is nowhere dense, `g : Z ⟶ X` a normalized blowup along `J`, and `J'` an ideal sheaf on `Z` whose support is nowhere dense. There is `d₀` such that for every `d ≥ d₀` the ideal `J''_d = g_*(J^d J')` of `𝒪_X` satisfies `J''_d 𝒪_Z = (J 𝒪_Z)^d J'` and `V(J''_d) ⊆ V(J) ∪ g(V(J'))`. The book proves it when `X` is a normal quasi-excellent Noetherian scheme. Statements 2 to 4 of the proposition are not used here. -/
-def NormalizedBlowupComposition (X : Scheme.{u}) : Prop :=
-  ∀ J : X.IdealSheafData, IsNowhereDense (J.support : Set X) →
-    ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g J →
-    ∀ J' : Z.IdealSheafData, IsNowhereDense (J'.support : Set Z) →
-    ∃ d₀ : ℕ, ∀ d ≥ d₀, ∃ J'' : X.IdealSheafData,
-      (∀ z : Z, pullbackIdealAt g J'' z = pullbackIdealAt g J z ^ d * stalkIdeal J' z) ∧
-      (J''.support : Set X) ⊆ (J.support : Set X) ∪ g '' (J'.support : Set Z)
-
-/-- Proposition 9.3.5(1) of Volume 10 of the handbook with the extension `𝔗₀` from the proof of Proposition 9.3.5(2), as a named hypothesis for the ideals `s` and `J`. For every normalized blowup `g : Z ⟶ X` along `s` there is an ideal sheaf `𝔗₀` on `Z` that contains `J 𝒪_Z` and whose stalk at every log regular point `z` is the Taylor coefficient ideal `Tc_{𝒪_{Z,z}}(J)`, for every log chart for `π 𝒪_{Z,z}`, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map. The book proves it for `X` of finite type over an F-finite field of characteristic `p`, from Theorem 9.1.4 and Lemmas 9.1.5 and 9.1.6. The theorem `taylorIdealSheaf_of_locus` derives it from Proposition 9.3.5(1) in the form of the book, and `taylorIdealSheaf_of_finiteType` proves it for `X` of finite type over an F-finite field. -/
-def TaylorIdealSheaf (p : ℕ) (π s J : X.IdealSheafData) : Prop :=
-  ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∃ T : Z.IdealSheafData,
-    (∀ z : Z, pullbackIdealAt g J z ≤ stalkIdeal T z) ∧
-    ∀ (z : Z) (C : LogChart (Z.presheaf.stalk z) (pullbackIdealAt g π z)) (n : ℕ)
-      (b : Fin n → Z.presheaf.stalk z),
-      (∃ _ : ExpChar (ResidueField (Z.presheaf.stalk z)) p,
-        IsAbsolutePBasis p (fun m => residue _ (b m))) →
-      ∀ τ, IsLogTaylorMap C b τ → stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt g J z)
 
 /-- If `w'` lies over `w''` along `q` and `w''` lies over `w` along `g`, then `w'` lies over `w` along `q ≫ g`. -/
 theorem BethPoint.LiesOver.comp {q : Y ⟶ Z} {g : Z ⟶ X} {w' : BethPoint Y} {w'' : BethPoint Z}
@@ -272,12 +248,12 @@ theorem support_subset_preimage_of_pullbackIdealAt_le {Z₀ : Scheme.{u}} {g₀ 
   rw [eq_top_iff, ← h]
   exact hJT z
 
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step, over a given normalized blowup. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, `s` and `J` admissible ideals, `g₀ : Z₀ ⟶ X` a normalized blowup along `s`, and `𝔗₀` an ideal sheaf on `Z₀` that contains `J 𝒪_{Z₀}` and whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}`. Given Proposition 6.2.10(1), there are `d` and an ideal sheaf `t` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀` and `V(t) ⊆ V(s) ∪ g₀(V(𝔗₀))`, such that the step `s t` is admissible and every normalized blowup along `s t` has the property `IsStepAt` at every point of the link. -/
+/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step, over a given normalized blowup. Let `X` be an integral normal Noetherian scheme locally of finite type over a field `k`, `π` an ideal sheaf whose support is nowhere dense, `s` and `J` admissible ideals, `g₀ : Z₀ ⟶ X` a normalized blowup along `s`, and `𝔗₀` an ideal sheaf on `Z₀` that contains `J 𝒪_{Z₀}` and whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}`. By Proposition 6.2.10(1) (`normalizedBlowupComposition`), there are `d` and an ideal sheaf `t` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀` and `V(t) ⊆ V(s) ∪ g₀(V(𝔗₀))`, such that the step `s t` is admissible and every normalized blowup along `s t` has the property `IsStepAt` at every point of the link. -/
 theorem exists_step_of_isNormalizedBlowup [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hC : NormalizedBlowupComposition X)
-    {Z₀ : Scheme.{u}} {g₀ : Z₀ ⟶ X} (hg₀ : IsNormalizedBlowup g₀ s) {T : Z₀.IdealSheafData}
+    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (k : Type u) [Field k]
+    (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] {Z₀ : Scheme.{u}} {g₀ : Z₀ ⟶ X} (hg₀ : IsNormalizedBlowup g₀ s) {T : Z₀.IdealSheafData}
     (hJT : ∀ z : Z₀, pullbackIdealAt g₀ J z ≤ stalkIdeal T z)
     (hTτ : ∀ (z : Z₀) (C : LogChart (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z)) (n : ℕ)
       (b : Fin n → Z₀.presheaf.stalk z),
@@ -294,7 +270,7 @@ theorem exists_step_of_isNormalizedBlowup [IsIntegral X] [IsNoetherian X]
   have hTsupp := support_subset_preimage_of_pullbackIdealAt_le hJ hJT
   have hTN : IsNowhereDense (T.support : Set Z₀) :=
     ((hg₀.universalProperty hsN).1.2.isNowhereDense_preimage π.support.isClosed hπ).mono hTsupp
-  obtain ⟨d, hd⟩ := hC s hsN Z₀ g₀ hg₀ T hTN
+  obtain ⟨d, hd⟩ := normalizedBlowupComposition h (fun x => (hnormal x).2) s hsN Z₀ g₀ hg₀ T hTN
   obtain ⟨t, ht, htsupp⟩ := hd d le_rfl
   have htadm : IsAdmissible π t := by
     intro x hx
@@ -305,22 +281,5 @@ theorem exists_step_of_isNormalizedBlowup [IsIntegral X] [IsNoetherian X]
     (idealSheaf_support_mul_subset s t).trans (Set.union_subset hs htadm)
   exact ⟨t, d, ht, htsupp, hadm, fun Y f hf w =>
     isStepAt_of_pullbackIdealAt_eq hnormal hπ hs hg₀ hTτ ht hadm Y f hf w⟩
-
-/-- Proposition 9.3.5(1) and (2) of Volume 10 of the handbook, the step. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideals. Given Proposition 6.2.10(1) (which the book proves for quasi-excellent `X`) and Proposition 9.3.5(1), and with Propositions 6.2.5(1) and (2) proved, there is an admissible ideal `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link `L(X, π)`. When `s` has no normalized blowup the property holds for `s' = s`, since it quantifies over the normalized blowups along `s`. -/
-theorem exists_isStepAt [IsIntegral X] [IsNoetherian X]
-    (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
-    {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J)
-    (hC : NormalizedBlowupComposition X) (hT : TaylorIdealSheaf p π s J) :
-    ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
-      IsNormalizedBlowup f s' → ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint := by
-  by_cases hex : ∃ (Z₀ : Scheme.{u}) (g₀ : Z₀ ⟶ X), IsNormalizedBlowup g₀ s
-  swap
-  · exact ⟨s, hs, fun Y f _ w Z g hg => absurd ⟨Z, g, hg⟩ hex⟩
-  obtain ⟨Z₀, g₀, hg₀⟩ := hex
-  obtain ⟨T, hJT, hTτ⟩ := hT Z₀ g₀ hg₀
-  obtain ⟨t, -, -, -, hadm, hstep⟩ :=
-    exists_step_of_isNormalizedBlowup hnormal hπ hs hJ hC hg₀ hJT hTτ
-  exact ⟨s * t, hadm, hstep⟩
 
 end Singularity

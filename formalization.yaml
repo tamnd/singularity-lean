@@ -5787,14 +5787,6 @@ status:
       kind: statement
       status: open
       note: 'Milestone M2, issue #1432. Question 8.4.3 followed by Theorem 11.2.4: Statements M, F and C over F-finite fields give global property (R) for every trivial link frame of dimension at most n over every F-finite field. This is a definition of a proposition.'
-    - name: Singularity.RegularLocusOpenOverFields
-      kind: statement
-      status: proved
-      note: 'Milestone M2, issue #1432. The regular locus of a scheme locally of finite type over a field is open. The main line takes it as a hypothesis, and Singularity.regularLocusOpenOverFields proves it outside the main line. This is a definition of a proposition.'
-    - name: Singularity.regularLocusOpenOverFields
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Discharges RegularLocusOpenOverFields from regularLocus_isOpen_of_field.'
     - name: Singularity.genericPoint_mem_regularLocus
       kind: theorem
       status: proved
@@ -5810,11 +5802,7 @@ status:
     - name: Singularity.linkPatchingInDim_of_globalR
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. LinkInputsGiveGlobalRFFiniteInDim and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
-    - name: Singularity.LinkInputsGiveGlobalRFFiniteInDim.linkPatchingInDim
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. LinkInputsGiveGlobalRFFiniteInDim and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, with the openness of the regular locus discharged.'
+      note: 'Milestone M2, issue #1432. LinkInputsGiveGlobalRFFiniteInDim and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim.'
     - name: Singularity.LinkFrame.CubeFrame
       kind: definition
       status: proved
@@ -11179,7 +11167,7 @@ status:
     - name: Singularity.linkPatchingInDim_of_propertyRAt
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim, under the hypothesis RegularLocusOpenOverFields.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2: parts (a), (b) and (c) of Question 8.4.3, Statement P, the abstract patching theorem and Theorem 12.3.1 give the field linkPatching of PatchedKernelsInDim.'
     - name: Singularity.completeTransform
       kind: definition
       status: proved
@@ -63601,7 +63589,7 @@ status:
     - name: Singularity.IsStepAt
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) with Proposition 6.2.5 of the handbook: at a point over w on the step, the Taylor coefficient ideal of J on the model of s, computed with lifts of an absolute p-basis, becomes principal along a value preserving map of local rings. The theorem exists_isStepAt constructs a step with this property. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) with Proposition 6.2.5 of the handbook: at a point over w on the step, the Taylor coefficient ideal of J on the model of s, computed with lifts of an absolute p-basis, becomes principal along a value preserving map of local rings. The theorem exists_isStepAt_of_finiteType constructs a step with this property. This is a definition of a proposition.'
     - name: Singularity.isPrincipal_of_controlsAt
       kind: theorem
       status: proved
@@ -64310,18 +64298,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, the paragraph before Proposition 6.2.5 of the handbook: a morphism preserves generic points if it maps generic points of irreducible components to generic points of irreducible components. Defined in Singularity/Scheme/GenericPoints.lean.'
-    - name: Singularity.NormalizedBlowupComposition
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10(1) of the handbook, the composition of normalized blowups: for d at least some d0 the ideal p_*(J^d J2) pulls back to J^d J2 on the normalized blowup of J, with support inside V(J) and the image of V(J2). This is a definition of a proposition. It is proved for integral normal Noetherian schemes locally of finite type over a field by normalizedBlowupComposition.'
     - name: Singularity.normalizedBlowupComposition
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1) (NormalizedBlowupComposition) for an integral Noetherian scheme with integrally closed local rings, locally of finite type over a field: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
-    - name: Singularity.TaylorIdealSheaf
-      kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2): on a normalized blowup along s there is an ideal sheaf that contains the inverse image of J and whose stalk at every log regular point is the Taylor coefficient ideal of J. It follows from Proposition 9.3.5(1) by taylorIdealSheaf_of_locus, and taylorIdealSheaf_of_finiteType proves it for X of finite type over an F-finite field. This is a definition of a proposition.'
+      note: 'Milestone M2, issue #1432. Volume 10, Proposition 6.2.10(1), the composition of normalized blowups, for an integral Noetherian scheme with integrally closed local rings, locally of finite type over a field: from Proposition 6.2.9(3) (IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf) the normalized blowup is the blowup along the integral closure L of J^e with L O = (J O)^e, and the case of a blowup along a power (IsBlowup.exists_comap_compositeIdeal_eq_of_comap_eq_pow, support_compositeIdeal_subset) gives J2_d.'
     - name: Singularity.BethPoint.LiesOver.comp
       kind: theorem
       status: proved
@@ -64365,11 +64345,7 @@ status:
     - name: Singularity.exists_step_of_isNormalizedBlowup
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook on a given normalized blowup g0 along s with Taylor ideal T: an ideal t with the inverse image of t equal to a power of that of s times T, supported in that of s and the image of T, with s t admissible and every normalized blowup along s t a step, from NormalizedBlowupComposition.'
-    - name: Singularity.exists_isStepAt
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step: for admissible s and J there is an admissible ideal whose normalized blowups have the property IsStepAt at every point of the link, given NormalizedBlowupComposition and TaylorIdealSheaf, with Proposition 6.2.5 from IsNormalizedBlowup.universalProperty, with the remark after Definition 6.2.2 from IsNormalizedBlowup.isIso_restrict_supportCompl. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook on a given normalized blowup g0 along s with Taylor ideal T: an ideal t with the inverse image of t equal to a power of that of s times T, supported in that of s and the image of T, with s t admissible and every normalized blowup along s t a step, from normalizedBlowupComposition, for X locally of finite type over a field.'
     - name: Singularity.comap_bot_eq
       kind: theorem
       status: proved
@@ -64421,7 +64397,7 @@ status:
     - name: Singularity.taylorIdealSheaf_of_locus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(2) of the handbook: for Noetherian X the Taylor ideal on the log regular locus extends to an ideal sheaf on the normalized blowup that contains the inverse image of J, so TaylorIdealSheaf follows from Proposition 9.3.5(1) on the normalized blowups along s. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(2) of the handbook: for Noetherian X the Taylor ideal on the log regular locus extends to an ideal sheaf on the normalized blowup that contains the inverse image of J, from Proposition 9.3.5(1) on the normalized blowups along s. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.ne_bot
       kind: theorem
       status: proved
@@ -64481,11 +64457,11 @@ status:
     - name: Singularity.taylorIdealSheaf_of_finiteType
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2): TaylorIdealSheaf for a Noetherian scheme of finite type over an F-finite field, from exists_taylorIdeal_logRegularLocus on every normalized blowup along s and taylorIdealSheaf_of_locus. It uses KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2): the Taylor ideal sheaf on every normalized blowup along s, for a Noetherian scheme of finite type over an F-finite field, from exists_taylorIdeal_logRegularLocus on every normalized blowup along s and taylorIdealSheaf_of_locus. It uses KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isStepAt_of_finiteType
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, for an integral normal Noetherian scheme of finite type over an F-finite field, given NormalizedBlowupComposition, KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, for an integral normal Noetherian scheme of finite type over an F-finite field, from normalizedBlowupComposition and taylorIdealSheaf_of_finiteType, given KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsBlowup.morphismRestrict
       kind: theorem
       status: proved

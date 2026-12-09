@@ -321,7 +321,6 @@ import Singularity.Scheme.ToricSupportIdeal
 import Singularity.Scheme.FFiniteResolution
 import Singularity.Scheme.PatchedResolution
 import Singularity.Scheme.RegularLocus
-import Singularity.Scheme.LinkPatching
 import Singularity.Scheme.SmoothRegular
 import Singularity.Scheme.RegularSmooth
 import Singularity.Scheme.RegularLocusJ2

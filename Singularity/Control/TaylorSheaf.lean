@@ -8,7 +8,7 @@ import Singularity.Control.StepConstruction
 /-!
 # The Taylor ideal sheaf and its extension
 
-Proposition 9.3.5(1) of Volume 10 of the handbook gives, on the log regular locus `U` of a normalized blowup `X_s`, a coherent ideal `𝔗` whose stalk at every point `z ∈ U` is the Taylor coefficient ideal `Tc_{𝒪_{X_s,z}}(J)`. The proof of Proposition 9.3.5(2) extends it to the ideal `𝔗₀` of `𝒪_{X_s}` that contains `J 𝒪_{X_s}`. This file carries out that extension, so that the hypothesis `TaylorIdealSheaf` used by `exists_isStepAt` follows from Proposition 9.3.5(1) itself. Proposition 9.3.5(1) is proved in `Singularity.Control.TaylorLocus`, which also derives `TaylorIdealSheaf` (`taylorIdealSheaf_of_finiteType`).
+Proposition 9.3.5(1) of Volume 10 of the handbook gives, on the log regular locus `U` of a normalized blowup `X_s`, a coherent ideal `𝔗` whose stalk at every point `z ∈ U` is the Taylor coefficient ideal `Tc_{𝒪_{X_s,z}}(J)`. The proof of Proposition 9.3.5(2) extends it to the ideal `𝔗₀` of `𝒪_{X_s}` that contains `J 𝒪_{X_s}`. This file carries out that extension, which `exists_step_of_isNormalizedBlowup` takes as its Taylor ideal. Proposition 9.3.5(1) is proved in `Singularity.Control.TaylorLocus`, which also gives the extension for `X` of finite type over an F-finite field (`taylorIdealSheaf_of_finiteType`).
 
 The book takes for `𝔗₀` the kernel of `𝒪_{X_s} → j_*(𝒪_U/𝔗)`, where `j : U → X_s` is the inclusion. Here this kernel is the push-forward `𝔗.map j` of ideal sheaves, and `𝔗₀ = 𝔗.map j ⊔ J 𝒪_{X_s}`. The restriction of `𝔗.map j` to `U` is `𝔗` again because `j` is a quasi-compact open immersion, `X_s` being Noetherian. At a point of `U` the stalk of `𝔗₀` is `Tc(J) + J = Tc(J)`, by Lemma 9.1.5, and the inclusion `J 𝒪_{X_s} ⊆ 𝔗₀` holds by construction.
 
@@ -16,7 +16,7 @@ The book takes for `𝔗₀` the kernel of `𝒪_{X_s} → j_*(𝒪_U/𝔗)`, wh
 
 * `comap_map_of_isOpenImmersion`: the restriction to `U` of the push-forward of an ideal sheaf on `U` along a quasi-compact open immersion is the ideal sheaf itself.
 * `stalkIdeal_map_of_isOpenImmersion`: the stalks of the push-forward at the points of `U`.
-* `taylorIdealSheaf_of_locus`: `TaylorIdealSheaf` follows from Proposition 9.3.5(1) on the normalized blowups when `X` is Noetherian.
+* `taylorIdealSheaf_of_locus`: the ideal `𝔗₀` on every normalized blowup along `s`, from Proposition 9.3.5(1) on the normalized blowups when `X` is Noetherian.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -49,7 +49,7 @@ theorem stalkIdeal_map_of_isOpenImmersion {U : Scheme.{u}} (ι : U ⟶ Z) [IsOpe
   rw [stalkIdeal_comap]
   rfl
 
-/-- The extension in the proof of Proposition 9.3.5(2) of Volume 10 of the handbook: for a Noetherian scheme `X`, Proposition 9.3.5(1) on every normalized blowup along `s` gives `TaylorIdealSheaf`. The hypothesis `h` is Proposition 9.3.5(1) for the normalized blowups along `s`, which `exists_taylorIdeal_logRegularLocus` proves. For a normalized blowup `g : Z ⟶ X` along `s` with log regular locus `j : U ⟶ Z` and the ideal `𝔗` on `U`, the ideal `𝔗₀ = 𝔗.map j ⊔ J 𝒪_Z` contains `J 𝒪_Z`, and its stalk at a point of `U` is `Tc(J) + J = Tc(J)`. The data at a point of `Z` are transported to `U` along the isomorphism of local rings. -/
+/-- The extension in the proof of Proposition 9.3.5(2) of Volume 10 of the handbook: for a Noetherian scheme `X`, Proposition 9.3.5(1) on every normalized blowup `g : Z ⟶ X` along `s` gives an ideal sheaf `𝔗₀` on `Z` that contains `J 𝒪_Z` and whose stalk at every log regular point `z` is the Taylor coefficient ideal `Tc_{𝒪_{Z,z}}(J)`, for every log chart for `π 𝒪_{Z,z}`, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map. The hypothesis `h` is Proposition 9.3.5(1) for the normalized blowups along `s`, which `exists_taylorIdeal_logRegularLocus` proves. For a normalized blowup `g : Z ⟶ X` along `s` with log regular locus `j : U ⟶ Z` and the ideal `𝔗` on `U`, the ideal `𝔗₀ = 𝔗.map j ⊔ J 𝒪_Z` contains `J 𝒪_Z`, and its stalk at a point of `U` is `Tc(J) + J = Tc(J)`. The data at a point of `Z` are transported to `U` along the isomorphism of local rings. -/
 theorem taylorIdealSheaf_of_locus [IsNoetherian X] {p : ℕ} {π s J : X.IdealSheafData}
     (h : ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∃ U : Z.Opens,
       (U : Set Z) = logRegularLocus (π.comap g) ∧ ∃ T : U.toScheme.IdealSheafData,
@@ -60,7 +60,13 @@ theorem taylorIdealSheaf_of_locus [IsNoetherian X] {p : ℕ} {π s J : X.IdealSh
           IsAbsolutePBasis p (fun m => residue _ (b m))) →
         ∀ τ, IsLogTaylorMap C b τ →
           stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt (U.ι ≫ g) J z)) :
-    TaylorIdealSheaf p π s J := by
+    ∀ (Z : Scheme.{u}) (g : Z ⟶ X), IsNormalizedBlowup g s → ∃ T : Z.IdealSheafData,
+      (∀ z : Z, pullbackIdealAt g J z ≤ stalkIdeal T z) ∧
+      ∀ (z : Z) (C : LogChart (Z.presheaf.stalk z) (pullbackIdealAt g π z)) (n : ℕ)
+        (b : Fin n → Z.presheaf.stalk z),
+        (∃ _ : ExpChar (ResidueField (Z.presheaf.stalk z)) p,
+          IsAbsolutePBasis p (fun m => residue _ (b m))) →
+        ∀ τ, IsLogTaylorMap C b τ → stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt g J z) := by
   intro Z g hg
   have := hg.isLocallyNoetherian
   have := hg.isProper
