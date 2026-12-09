@@ -42,6 +42,7 @@ import Singularity.Monomialization.Valuation.RamificationNormal
 import Singularity.Monomialization.Valuation.RamificationResidueCharacter
 import Singularity.Monomialization.Valuation.RamificationResidueAut
 import Singularity.Monomialization.Valuation.RamificationResidueCount
+import Singularity.Monomialization.Valuation.RamificationTameQuotient
 import Singularity.Monomialization.Valuation.RamificationTheorem
 import Singularity.Monomialization.Valuation.SchemeModel
 import Singularity.Monomialization.Valuation.Structure
