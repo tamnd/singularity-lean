@@ -34,7 +34,7 @@ For Step 5, the polynomial ring `P` is a domain of finite type over `k` of dimen
 
 ## What is not proved
 
-The book defines `Jac(A)` as the Fitting ideal `Fitt_{n+δ}(Ω_A)` with `n = dim A` and identifies it with the ideal of `(q - n) × (q - n)` minors in Step 2 of the proof. Mathlib has no Fitting ideals, so this identification is not proved. Here `Jac(A)` is defined with minors of size `ht I`, and `ht I = q - n` is proved separately.
+The book defines `Jac(A)` as the Fitting ideal `Fitt_{n+δ}(Ω_A)` with `n = dim A` and identifies it with the ideal of `(q - n) × (q - n)` minors in Step 2 of the proof. Here `Jac(A)` is defined with minors of size `ht I`, and `ht I = q - n` is proved separately. The identification with `Fitt_{n+δ}(Ω_A)` is in `Singularity/Monomialization/PBasis/JacobianFitting.lean`.
 
 ## References
 
