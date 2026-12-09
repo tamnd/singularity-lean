@@ -85257,3 +85257,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat89, Section 32]): a complete Noetherian local domain whose residue field has characteristic 0 is Japanese.'
+    - name: Singularity.Algebra.isReduced_tensorProduct_of_isRegularAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: if C is a regular algebra over a domain R and L is a finite extension of the field of fractions of R, then C tensor L is reduced, since the generic fibre is geometrically regular.'
+    - name: Singularity.Algebra.isJapanese_of_isRegularAlgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a domain with a faithfully flat regular algebra that is a Nagata ring is Japanese.'
+    - name: Singularity.Algebra.isJapanese_of_isRegularAlgebra_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4: a Noetherian local domain R with R to its completion regular and the completion a Nagata ring is Japanese.'
+    - name: Singularity.Algebra.IsGRing.isJapanese_of_isNagataRing_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4 ([Mat80, Theorem 78]): a Noetherian local domain that is a G-ring and whose completion is a Nagata ring is Japanese.'
