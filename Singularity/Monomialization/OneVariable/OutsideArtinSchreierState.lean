@@ -36,7 +36,7 @@ The book takes `k` algebraically closed and `f ∈ x k[[x]]` transcendental over
 
 ## What is not proved
 
-In step 2, that each zero generates over `l^h` an extension of degree `p`, `rds = p^2` and `μ = (2p, p^2)`; in step 3, the Frobenius barycentre; and step 4, the count from Corollary 16.3.3(b). The residual polynomial and the residual count of step 7 are in `OneVariable/OutsideArtinSchreierCount.lean`, the reduced polynomial of step 7 and the new state of step 10 in `OneVariable/OutsideArtinSchreierReduced.lean`, the monomial chart of step 9 in `OneVariable/OutsideArtinSchreierChart.lean`, and the resolving chart of step 9 in `OneVariable/OutsideArtinSchreierResolving.lean`.
+In step 2, that each zero generates over `l^h` an extension of degree `p`, `rds = p^2` and `μ = (2p, p^2)`. The Frobenius barycentre of step 3 and the count of step 4 are in `OneVariable/OutsideArtinSchreierMacLane.lean`, the residual polynomial and the residual count of step 7 are in `OneVariable/OutsideArtinSchreierCount.lean`, the reduced polynomial of step 7 and the new state of step 10 in `OneVariable/OutsideArtinSchreierReduced.lean`, the monomial chart of step 9 in `OneVariable/OutsideArtinSchreierChart.lean`, and the resolving chart of step 9 in `OneVariable/OutsideArtinSchreierResolving.lean`.
 -/
 
 open NNReal HahnSeries Polynomial

@@ -77132,3 +77132,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Example 9.3.9 of the handbook, step (c): (x, y) = (x) on the chart of the cone spanned by (1, 1) and (0, 1). The identification of the second step with the toric surface of the subdivided fan is not formalized. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.map_artinSchreierExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: psi = Y^p - x^(p-1) Y - x^(p-1) read in Omega[Y].'
+    - name: Singularity.Monomialization.natDegree_artinSchreierExamplePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: psi has degree p.'
+    - name: Singularity.Monomialization.frobeniusBarycentre_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 3: the Frobenius barycentre of the zeros of psi with c = 0 and q = p is x^(p-1).'
+    - name: Singularity.Monomialization.card_roots_filter_le_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 4: for |x| <= r all p zeros of psi lie in the closed disc D(U, r).'
+    - name: Singularity.Monomialization.macLaneDegree_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 4: the MacLane degree m(psi, x^(p-1), r) is 1 for |x| <= r, |U^p - x^(p-1)| <= r^p and r < delta.'
+    - name: Singularity.Monomialization.exists_macLaneDegree_eq_one_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 4: the MacLane degree m(psi, x^(p-1), r) is 1 for every r near delta in the range of Corollary 16.3.3.'
+    - name: Singularity.Monomialization.pot_eq_mul_macLaneDegree_artinSchreierExample
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Example 16.5.5 of the handbook: step 4: pot(l, U, psi) = p m(psi, x^(p-1), r).'
