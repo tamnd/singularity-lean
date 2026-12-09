@@ -29,7 +29,7 @@ An Abhyankar valuation is `Singularity.IsAbhyankarValuation` of `Statements/Loca
 
 ## What is not proved
 
-Theorem 4.3.3 for Abhyankar valuations of higher rank over a perfect field, and Theorem 4.3.3 over an imperfect field, are not proved here.
+Theorem 4.3.3 over an imperfect field is not proved here. The case of higher rank over a perfect field of characteristic `p` is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP` (`Abhyankar/PerfectUniformization.lean`).
 -/
 
 open NNReal IsLocalRing TensorProduct

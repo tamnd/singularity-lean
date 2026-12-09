@@ -39664,6 +39664,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 9, Proposition 3.43.8 of the handbook, with the local uniformization of the coarsening as a hypothesis: if local uniformization over k holds in each transcendence degree less than n = trdeg_k K, Delta is the smallest nontrivial convex subgroup of the value group of V, Delta is not the whole group, and the coarsening V_Delta has local uniformization, then V has local uniformization. Steps (i) and (ii) and the gluing lemma.'
+    - name: Singularity.T6RankReduction.stepTwoField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook: the subfield E of the residue field of V_1 generated over k by the image of a subalgebra A of V_1.'
+    - name: Singularity.T6RankReduction.stepTwoRing
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook: the valuation ring W of E, the trace on E of the image of V in the residue field of V_1.'
+    - name: Singularity.T6RankReduction.isFunctionField_stepTwoField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook: the field E is a function field over k when A is finitely generated.'
+    - name: Singularity.T6RankReduction.algebraMap_mem_stepTwoRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook: the ring W contains k.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_stepTwoRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook: the ring W has local uniformization when local uniformization over k holds below the transcendence degree of the residue field of V_1.'
+    - name: Singularity.T6RankReduction.exists_regular_quotient_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Step (ii) of the proof of Proposition 3.43.8 of the handbook, with the local uniformization of W as a hypothesis.'
+    - name: Singularity.T6RankReduction.trdeg_residueField_coarsening_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, proof of Proposition 3.43.8 of the handbook: the residue field of the coarsening V_Delta has transcendence degree less than trdeg_k K, by the Abhyankar inequality.'
+    - name: Singularity.T6RankReduction.hasLocalUniformization_of_coarsening_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 9, Proposition 3.43.8 of the handbook, with the local uniformization of the coarsening and of the rings W of Step (ii) as hypotheses, where the model of Step (ii) may be asked to contain a given finite subset of V.'
     - name: Singularity.T6RankReduction.hasLocalUniformization_of_two_le_ringKrullDim
       kind: theorem
       status: proved
@@ -82757,6 +82789,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Remark 13.4.6 of the handbook, the rank one case of Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: an Abhyankar valuation ring of rank one has local uniformization.'
+    - name: Singularity.Monomialization.rationalRank_eq_add_rationalRank_reductionOfLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 3, Lemma 2.3.2 of the handbook: for valuation rings O in W of a field, the rational rank of O is the rational rank of W plus the rational rank of the image of O in the residue field of W.'
+    - name: Singularity.Monomialization.trdeg_residueField_reductionOfLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 3, Lemma 2.3.2 of the handbook: the residue fields of O and of its image in the residue field of W have the same transcendence degree over k.'
+    - name: Singularity.Monomialization.add_eq_and_add_eq_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: arithmetic of finite cardinals.'
+    - name: Singularity.Monomialization.isAbhyankarValuation_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: for valuation rings O in W of a field of finite transcendence degree over k, if O is an Abhyankar valuation then so are W and the image of O in the residue field of W.'
+    - name: Singularity.Monomialization.exists_valueGroup_comap_hom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: the map of value groups from the trace of O on a subfield to O, which sends the value of x to the value of its image.'
+    - name: Singularity.Monomialization.cardinalMk_le_rationalRank_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: values of elements of a subfield E that are linearly independent over Z bound the rational rank of the trace of O on E.'
+    - name: Singularity.Monomialization.cardinalMk_le_trdeg_residueField_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: elements of a subfield E with algebraically independent residues bound the residue transcendence degree of the trace of O on E.'
+    - name: Singularity.Monomialization.exists_finset_isAbhyankarValuation_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: for an Abhyankar valuation ring O of F/k with trdeg_k F finite, there is a finite subset Q of O such that the trace of O on each subfield E containing k and Q is an Abhyankar valuation of E/k.'
+    - name: Singularity.Monomialization.exists_finset_isAbhyankarValuation_stepTwoRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, proof of Theorem 4.3.3 over a perfect field: the valuation ring W of Step (ii) of the reduction to rank one is an Abhyankar valuation once the model contains a suitable finite subset of V.'
+    - name: Singularity.Monomialization.AbhyankarUniformizationInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 in one transcendence degree m: each Abhyankar valuation ring over k of each function field over k of transcendence degree m has local uniformization.'
+    - name: Singularity.Monomialization.abhyankarUniformizationInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p, in each transcendence degree: the induction of Theorem 13.5.2(a) kept inside Abhyankar valuations, with Remark 13.4.6 in rank one.'
+    - name: Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 4.3.3 (Knaf and Kuhlmann) over a perfect field k of characteristic p: every Abhyankar valuation ring of a function field over k, of any rank, has local uniformization.'
     - name: Singularity.valueClass
       kind: definition
       status: proved
