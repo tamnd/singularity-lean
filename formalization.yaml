@@ -78781,6 +78781,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (b), the bad locus of a curve on a regular surface: away from the center of a blowup, the bad locus of the reduced preimage is the preimage of the bad locus.'
+    - name: Singularity.length_le_length_of_forall_isUnit_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: a semilinear map along a ring map whose image meets every element up to a unit does not increase the length.'
+    - name: Singularity.branchDelta
+      kind: def
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant of a domain A in a ring K, the A-length of the quotient of the integral closure of A in K by A.'
+    - name: Singularity.branchDelta_congr
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant depends on K only up to an A-algebra isomorphism.'
+    - name: Singularity.branchDelta_eq_branchDelta_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant may be computed in any fraction field.'
+    - name: Singularity.branchDelta_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant vanishes exactly when A is integrally closed.'
+    - name: Singularity.branchDelta_eq_zero_iff_isDiscreteValuationRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: for a Noetherian local domain that is not a field, the delta invariant vanishes exactly when A is a discrete valuation ring.'
+    - name: Singularity.branchDelta_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: for a Noetherian domain of dimension at most 1 with finite normalization, the delta invariant is finite.'
+    - name: Singularity.exists_branchDelta_le_length
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the key estimate. For the localization B of a finite type A-algebra at a prime over the maximal ideal of A, with finite closed fibre, the integral closure of A in the algebra gives an A-submodule P between A and its normalization with delta(B) at most the length of the normalization over P, and P = A forces A to B to be bijective. The finiteness comes from the Main Theorem of Zariski.'
+    - name: Singularity.branchDelta_le_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant does not increase from a local domain A to such a localization B, as for the strict transform of a branch at a point over a blown up point.'
+    - name: Singularity.branchDelta_lt_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.2(a), towards [CJS20, Theorem 0.3], step (c), the delta invariant of a curve branch: the delta invariant drops strictly from A to such a localization B when it is finite, the maximal ideal of A is not principal and generates a principal ideal of B, as for the strict transform of a singular branch at a point over a blown up point.'
     - name: Singularity.exists_isIso_comp_restrict
       kind: theorem
       status: proved
