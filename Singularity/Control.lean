@@ -30,6 +30,7 @@ import Singularity.Control.StepPrincipal
 import Singularity.Control.StepRefinement
 import Singularity.Control.StepMonomial
 import Singularity.Control.NormalizedBlowupComposition
+import Singularity.Control.NormalizedBlowupStalk
 import Singularity.Control.ModelLifting
 import Singularity.Control.RefinementMap
 import Singularity.Control.TaylorLocus

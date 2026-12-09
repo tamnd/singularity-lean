@@ -84157,3 +84157,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof, the ring part: let B be an R-subalgebra of M^-1 R that contains T = R[t_i] and is integral over it, with integrally closed localizations at the primes over the maximal ideal of R, and let S be an integrally closed local domain over the local ring R, birational over R, with t_i = r_i/m_i, m_i w_i = r_i in S and every element of S a quotient of elements integral over R[w_i] by a unit. Then B embeds in S over R and S is the localization of B at the pullback of the maximal ideal of S, a prime over the maximal ideal of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_mem_adjoin_of_mem_span_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof: if z_j w_i = z_i in S, each x in the m-th power of the ideal (z_i) of R maps to z_j^m b with b in R[w_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIntegral_adjoin_of_mem_integralClosurePow
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof: in a domain S with z_j nonzero and z_j w_i = z_i, if x is integral over the n-th power of (z_i) and z_j^n y = x, then y is integral over R[w_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_stalk_data_of_isLocalization_idealChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof, for rings: let S be an integrally closed local domain that is a localization of the chart A[L/g] of the blowup along L, with J^d in L in the integral closure of J^d, and let z_i generate J R, R the localization of A under S, with J S principal and nonzero. Then R to S is injective, z_j w_i = z_i in S for some j with z_j nonzero, S is birational over R, and each element of S is e/u with u a unit and e, u integral over R[w_i]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_stalk_data
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook, step 4 of the proof, the scheme part: for the normalized blowup of an integral Noetherian scheme W with universally finite normalizations locally and normal local rings, along an ideal sheaf with nowhere dense support, and z_i generating the ideal at x in R, the map R to S to the local ring of a point over x is injective, z_j w_i = z_i in S for some j, S is birational over R, and each element of S is e/u with u a unit and e, u integral over R[w_i]. The proof uses Proposition 6.2.9(3) and the charts of the blowup. The axioms are propext, Classical.choice and Quot.sound.'
