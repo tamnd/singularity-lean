@@ -25,7 +25,7 @@ The zeros of `Φ_u` are treated over any algebraically closed field with a valua
 
 ## What is not proved
 
-The transcendence degree and the state `(l', u)` of step 8 are in `OneVariable/InsideDefectExchanged.lean`, and step 12 is in `OneVariable/InsideDefectExchangePoint.lean`. Whether `pot(l', u, ψ')` is `0` or `1`, discussed in step 13, is not decided.
+The transcendence degree and the state `(l', u)` of step 8 are in `OneVariable/InsideDefectExchanged.lean`, and step 12 is in `OneVariable/InsideDefectExchangePoint.lean`. For `p = 2`, `pot(l', u, ψ') = 0` of step 13 is in `OneVariable/InsideDefectHenselization.lean`. For `p ≥ 3`, whether `pot(l', u, ψ')` is `0` or `1` is not decided.
 -/
 
 open NNReal HahnSeries Polynomial

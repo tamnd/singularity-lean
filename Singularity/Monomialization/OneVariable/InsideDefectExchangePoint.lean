@@ -27,7 +27,7 @@ As in `OneVariable/InsideDefectRoots.lean`, the book's Newton polygon is replace
 
 ## What is not proved
 
-Step 13: for `p = 2`, `τ_0` lies in the henselization of `k(U)` and the new potential is `0`.
+Step 13 for `p = 2`, `τ_0 ∈ k(U)^h` and the new potential `0`, is in `OneVariable/InsideDefectHenselization.lean`. For `p ≥ 3` the book leaves step 13 open.
 -/
 
 open NNReal HahnSeries Polynomial
