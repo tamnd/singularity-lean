@@ -7,6 +7,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.125 - 2026-12-10
+
+Phase B of Theorem 6.2.4 advances: polynomial rings over Japanese domains are Japanese, and the Nagata property passes to finite algebras, quotients and localizations. Also the projective line, the D4 chart comparison along the exceptional curve, the invariant mu of a curve germ and the main step of the G-ring part of Theorem 3.4.5.
+
+### Added
+- Theorem 6.2.4, Phase B: a polynomial ring over a Noetherian Japanese domain is Japanese (IsJapanese.polynomial, #2819), and the Nagata property passes to finite algebras, quotients and localizations (#2822).
+- Theorem 3.4.5, G-ring part, main step: the Frobenius of the completion of an F-finite Noetherian ring (#2823).
+- The projective line over a field: charts, gluing of morphisms and regularity (Scheme/ProjectiveLine.lean, #2821).
+- Proposition 2.5.2(c): the two charts s of the D4 blowup agree along the reduced exceptional curve (#2818).
+- Embedded resolution of curves, step (d): the invariant mu of a curve germ (#2820).
+
 ## 0.11.124 - 2026-12-10
 
 Appendix A.1.19 is proved in characteristic p: quasi-excellent rings of characteristic p are Nagata rings. Theorem 4.3.3 is proved in rank one over any field of characteristic p, and Example 7.5.6 is complete at every closed point.
