@@ -98,17 +98,17 @@ theorem hasLocalUniformization_of_lmInDim {k κ : Type u} [Field k] [Field κ] [
   exact ⟨B, fun b => hBV b b.2, hB, hsA.trans fun x hx => hAB hx,
     isRegularLocalRing_localization_of_coe_eq_centerLocalRing _ hR⟩
 
-/-- **Corollary 17.5.2(a)**, local uniformization, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`, with the inputs of Theorem 17.5.1. Let `K/k` be a function field with `trdeg_k K ≤ n`, and let `V` be a valuation ring of `K` of rank one with `k ⊆ V`. Then `V` has local uniformization: every finite subset `S ⊆ V` lies in a finitely generated `k`-subalgebra `B ⊆ V` with fraction field `K` whose local ring at the center `m_V ∩ B` is regular.
+/-- **Corollary 17.5.2(a)**, local uniformization, for one `n`. Let `k` be a perfect field of characteristic `p`, and assume Statements O and X in transcendence degree `d` for `1 ≤ d ≤ n - 1` and Statement `T_n`. Let `K/k` be a function field with `trdeg_k K ≤ n`, and let `V` be a valuation ring of `K` of rank one with `k ⊆ V`. Then `V` has local uniformization: every finite subset `S ⊆ V` lies in a finitely generated `k`-subalgebra `B ⊆ V` with fraction field `K` whose local ring at the center `m_V ∩ B` is regular.
 
 This is Corollary 13.1.12 (`hasLocalUniformization_of_lmInDim`) in the big field of the proof of Theorem 17.5.1, where Corollary 17.4.2 gives `LM_m(Ω)` for `1 ≤ m ≤ n` (`exists_lmInDim_of_perfect`). -/
 theorem localUniformization_of_perfect {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [PerfectField k] [CharP k p]
     (hOX : ∀ d, 1 ≤ d → d ≤ n - 1 → StatementO k p d ∧ StatementX k p d)
-    (hT : StatementT k n) (h : MonomializationInputs p n k) {K : Type u} [Field K] [Algebra k K]
+    (hT : StatementT k n) {K : Type u} [Field K] [Algebra k K]
     (hK : IsFunctionField k K) (hn : Algebra.trdeg k K ≤ n) (V : ValuationSubring K)
     (hV : Nonempty V.valuation.RankOne) (hkV : ∀ c : k, algebraMap k K c ∈ V) :
     HasLocalUniformization k V := by
-  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT h
+  obtain ⟨κ, _, _, hE, hLM⟩ := exists_lmInDim_of_perfect k hOX hT
   exact hasLocalUniformization_of_lmInDim hE hLM hK hn V hV hkV
 
 end Monomialization

@@ -2,8 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Abhyankar.Defectless
 import Singularity.Monomialization.Abhyankar.NormalForm
-import Singularity.Monomialization.Abhyankar.Stability
 import Singularity.Monomialization.Induction.Relative
 
 /-!
@@ -11,7 +11,7 @@ import Singularity.Monomialization.Induction.Relative
 
 Proposition 13.4.2(d) and Corollary 13.4.4 of Volume 10 of the handbook. Let `K` be a function field in `Ω` of corank `0`, with `r = rr(K)`, and let `κ₀ ⊆ K^h` and `x₁, …, x_r ∈ K` be a normal form as in Proposition 13.4.2 (`IsNormalForm`): `κ₀ = k(W, θ)` is the field of the book, trivially valued with the residue field of `K`, and the orders of the `x_i` form a basis of the value group of `K`. Then `K_0 = κ₀(x₁, …, x_r)` lies in `K^h` and has the value group and the residue field of `K` (13.4.2(d)), and `K_0^h = K^h` (13.4.4).
 
-By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` and `K^h` agree, so for `a ∈ K^h` the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`. The field `K_0` is defectless by Theorem 13.4.3 (`isDefectlessIn_gaussTower`), so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. The element `a` is algebraic over `K_0`, since `K_0` contains `x` and elements `W` with algebraically independent residues, `r + s(K)` elements algebraically independent over `k`, and `trdeg_k K^h = trdeg_k K = r + s(K)`.
+By (H2), `K_0^h ⊆ K^h`. The value groups and residue fields of `K_0`, `K_0^h` and `K^h` agree, so for `a ∈ K^h` the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`. By Theorem 13.4.3 in the case that the book uses, `K_0^h` has no proper finite immediate extension in `Ω` (`mem_henselizationIn_gaussTower` of `Abhyankar/Defectless.lean`), so `L = K_0^h` and `a ∈ K_0^h`. The element `a` is algebraic over `K_0`, since `K_0` contains `x` and elements `W` with algebraically independent residues, `r + s(K)` elements algebraically independent over `k`, and `trdeg_k K^h = trdeg_k K = r + s(K)`.
 
 ## Main results
 
@@ -93,10 +93,10 @@ theorem isAlgebraic_of_le (hK : K.FG) (h0 : corank K = 0)
     (hEK : E ≤ henselizationIn K) {a : HahnSeries ℝ κ} (ha : a ∈ henselizationIn K) :
     IsAlgebraic E a := by
   obtain ⟨W, hW, hWres⟩ := exists_algebraicIndependent_residue h.fg
-  have hs : residueTrdeg κ₀ = residueTrdeg K := by
+  have hs : Charts.residueTrdeg κ₀ = Charts.residueTrdeg K := by
     have hset : residueSet κ₀ = residueSet K :=
       congrArg (fun E : IntermediateField k κ => (E : Set κ)) h.residueField_eq
-    rw [residueTrdeg, residueTrdeg, hset]
+    rw [Charts.residueTrdeg, Charts.residueTrdeg, hset]
   refine isAlgebraic_of_algebraicIndependent hEK
     (v := Sum.elim (fun i : Fin (ratRank K).toNat => x i) W) ?_
     (algebraicIndependent_sumElim (fun l => (hW l).2) hWres
@@ -108,8 +108,8 @@ theorem isAlgebraic_of_le (hK : K.FG) (h0 : corank K = 0)
       isAlgebraic_of_mem_henselizationIn hf).trans ?_
     rw [trdeg_eq_of_corank_eq_zero hK h0, Nat.card_sum, Nat.card_fin, Nat.card_fin, hs]
 
-/-- **Corollary 13.4.4**: in Proposition 13.4.2, `K^h = K_0^h`. By (H2), `K_0^h ⊆ K^h`. For `a ∈ K^h`, the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`, since `K_0`, `K_0^h` and `K^h` have the same value group and residue field. The field `K_0` is defectless by Theorem 13.4.3, so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. -/
-theorem henselizationIn_gaussTower_eq (hS : GeneralizedStability k κ) (hK : K.FG)
+/-- **Corollary 13.4.4**: in Proposition 13.4.2, `K^h = K_0^h`. By (H2), `K_0^h ⊆ K^h`. For `a ∈ K^h`, the finite extension `L = K_0^h(a)` of `K_0^h` has `e = f = 1`, since `K_0`, `K_0^h` and `K^h` have the same value group and residue field. The book shows that `K_0` is defectless by Theorem 13.4.3, so `[L : K_0^h] = ef = 1` and `a ∈ K_0^h`. Only the case `e = f = 1` is used, and it is proved (`mem_henselizationIn_gaussTower`). -/
+theorem henselizationIn_gaussTower_eq (hK : K.FG)
     (h0 : corank K = 0) :
     henselizationIn (gaussTower κ₀ x (ratRank K).toNat) = henselizationIn K := by
   set K₀ := gaussTower κ₀ x (ratRank K).toNat
@@ -124,27 +124,12 @@ theorem henselizationIn_gaussTower_eq (hS : GeneralizedStability k κ) (hK : K.F
     rw [residueField_henselizationIn, ← h.residueField_gaussTower]
     exact residueField_mono (le_henselizationIn K₀)
   have halg : IsAlgebraic H a := h.isAlgebraic_of_le hK h0 (le_henselizationIn K₀) hHK ha
-  -- `L = K_0^h(a)` is a finite extension of `K_0^h` with `e = f = 1`, so `L = K_0^h`.
+  -- `L = K_0^h(a)` has the value group and the residue field of `K_0^h`, so `a ∈ K_0^h`.
   set L := (IntermediateField.adjoin H {a}).restrictScalars k
-  have hHL : H ≤ L := fun c hc => (IntermediateField.mem_restrictScalars k).2
-    ((IntermediateField.adjoin H {a}).algebraMap_mem ⟨c, hc⟩)
   have hLK : L ≤ henselizationIn K := (IntermediateField.le_extendScalars_iff hHK _).1
     (IntermediateField.adjoin_simple_le_iff.2 ha)
-  have hfin : H.relfinrank L ≠ 0 := by
-    have : FiniteDimensional H (IntermediateField.adjoin H {a}) :=
-      IntermediateField.adjoin.finiteDimensional halg.isIntegral
-    have he : IntermediateField.extendScalars hHL = IntermediateField.adjoin H {a} :=
-      IntermediateField.ext fun _ => Iff.rfl
-    rw [IntermediateField.relfinrank_eq_finrank_of_le hHL, he]
-    exact Module.finrank_pos.ne'
-  have hdef : H.relfinrank L = (valueGroup H).relIndex (valueGroup L) *
-      (residueField H).relfinrank (residueField L) :=
-    isDefectlessIn_gaussTower hS h.absVal_eq_one h.linearIndependent L hHL hfin
-  rw [AddSubgroup.relIndex_eq_one.2 ((valueGroup_mono hLK).trans hval),
-    IntermediateField.relfinrank_eq_one_iff.2 ((residueField_mono hLK).trans hresle), one_mul,
-    IntermediateField.relfinrank_eq_one_iff] at hdef
-  exact hdef ((IntermediateField.mem_restrictScalars k).2
-    (IntermediateField.mem_adjoin_simple_self H a))
+  exact mem_henselizationIn_gaussTower h.absVal_eq_one h.linearIndependent halg
+    ((valueGroup_mono hLK).trans hval) ((residueField_mono hLK).trans hresle)
 
 end IsNormalForm
 
