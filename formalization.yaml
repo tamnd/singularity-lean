@@ -90114,6 +90114,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Appendix A.1.19, a step towards Volume 10, Theorem 6.2.4, the local birational case of the theorem of Nagata (Stacks, Tag 0334, Step 5): given CompleteLocalNagataOf n, for a normal Nagata domain R with n = 0, a nonzero x in its field of fractions and a maximal ideal m of R[x] containing x, the localization of R[x] at m is N-1. The proof applies the criterion of Nagata (Matsumura, Theorem 70) to the completion of R[x] at m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1
+      kind: statement
+      status: open
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: the local birational statement for rings in which a natural number n vanishes: for a normal Nagata domain R with n = 0, a nonzero x in its field of fractions and a maximal ideal m of R[x] containing x, the localization of R[x] at m is N-1. It follows from CompleteLocalNagataOf n. This is a definition of a proposition.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: being N-1 is invariant under ring isomorphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_isLocalization_atPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: two localizations of a domain at the same prime are both N-1 or both not. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: an integrally closed domain is N-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isIntegrallyClosed_adjoin_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: if R is a normal domain with field of fractions K and x in K is integral over R, then R[x] = R is integrally closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.module_finite_integralClosure_of_forall_isMaximal_of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: the local criterion for N-1 (Stacks, Tag 0333) with a fixed denominator: a Noetherian domain A with d nonzero such that every integral element has the form a / d^k, and with A_m N-1 for every maximal ideal m, is N-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.mem_ofField_powers_of_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: if d^k t lies in R, then t lies in the subring R_d of the field of fractions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_algebraMap_eq_pow_smul_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: for a normal domain R, d nonzero and an R-subalgebra T of R_d, every element integral over T has the form a / d^k with a in R, since R_d is normal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_monic_aeval_mem_of_isMaximal_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: the lemma of Zariski for R[x]: if m is a maximal ideal of R[x] over a maximal ideal of R, there is a monic f over R with f(x) in m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1.module_finite_localization_of_forall_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: given NagataBirationalLocalN1 n, for a normal Nagata domain R with n = 0, x = r / d in its field of fractions and a localization of R[x] at nonzero elements whose maximal ideals come from maximal ideals of R[x] containing some x - a with a in R, the localization is N-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1.module_finite_of_monic_aeval_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: given NagataBirationalLocalN1 n, for a normal Nagata domain R with n = 0, x in its field of fractions not integral over R, a maximal ideal m of R[x] and a monic f over R with f(x) in m that splits in a finite extension K'''' of the fraction field, the localization of R[x] at m is N-1, through the integral closure of R in K''''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1.module_finite_of_isMaximal_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: given NagataBirationalLocalN1 n, for a normal Nagata domain R with n = 0, x in its field of fractions and a maximal ideal m of R[x] over a maximal ideal of R, the localization of R[x] at m is N-1. The proof uses the lemma of Zariski, a splitting field of a monic f with f(x) in m and the integral closure R'''' of R in it, and the substitution x - alpha for a root alpha of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1.module_finite_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: given NagataBirationalLocalN1 n, for a normal Nagata domain R with n = 0, x in its field of fractions and any maximal ideal m of R[x], the localization of R[x] at m is N-1, by passing to R_p[x] with p the prime of R under m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalLocalN1.nagataBirationalN1
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: NagataBirationalLocalN1 n implies the birational case NagataBirationalN1 n: R[x] is N-1 for x in the field of fractions of a normal Nagata domain R with n = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.NagataBirationalN1.of_completeLocalNagata
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Theorem 6.2.4 and Appendix A.1.19, Step 5 of Stacks, Tag 0334, the birational case of the theorem of Nagata: CompleteLocalNagataOf n implies the birational case NagataBirationalN1 n. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsRegularMonomialIdealAt
       kind: definition
       status: proved
