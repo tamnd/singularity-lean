@@ -95164,7 +95164,7 @@ status:
     - name: Singularity.LinkFrame.surjective_of_isOpenImmersion
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: for an open immersion of integral schemes, a map of function fields extending the map of local rings at the generic point is onto.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: for an open immersion of the varieties of two frames, a map of function fields extending the maps of local rings is onto.'
     - name: Singularity.LinkFrame.ChainConditions.of_isOpenImmersion
       kind: theorem
       status: proved

@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.RingTheory.PowerSeries.Substitution
 import Singularity.Flows.Taylor
 import Singularity.Frames.ChainConditions
 import Singularity.Statements.CubeFrame
@@ -69,7 +70,8 @@ theorem groupLawVar_injective : Function.Injective groupLawVar := by
 
 /-- The series `S + T + c S T` in `K⟦S, T⟧`. -/
 noncomputable def groupLawSeries (c : K) : MvPowerSeries (Unit ⊕ Unit) K :=
-  X (Sum.inr ()) + X (Sum.inl ()) + C c * X (Sum.inr ()) * X (Sum.inl ())
+  MvPowerSeries.X (Sum.inr ()) + MvPowerSeries.X (Sum.inl ()) +
+    MvPowerSeries.C c * MvPowerSeries.X (Sum.inr ()) * MvPowerSeries.X (Sum.inl ())
 
 theorem groupLawSeries_eq (c : K) : groupLawSeries c =
     ((MvPolynomial.rename groupLawVar (groupLawPoly c) : MvPolynomial (Unit ⊕ Unit) K) :
@@ -83,7 +85,7 @@ theorem hasSubst_groupLawSeries (c : K) : PowerSeries.HasSubst (groupLawSeries c
   PowerSeries.HasSubst.of_constantCoeff_zero (constantCoeff_groupLawSeries c)
 
 /-- The exponent of `S^a T^b`. -/
-def groupLawIndex (a b : ℕ) : Unit ⊕ Unit →₀ ℕ :=
+noncomputable def groupLawIndex (a b : ℕ) : Unit ⊕ Unit →₀ ℕ :=
   (sumSplit Unit Unit).symm (Finsupp.single () b, Finsupp.single () a)
 
 theorem groupLawIndex_eq (a b : ℕ) :
@@ -118,14 +120,11 @@ theorem coeff_groupLawSeries_pow_eq_zero (c : K) {m a b : ℕ} (h : a + b < m) :
     have hd0 : d = 0 := (Finsupp.degree_eq_zero_iff d).1 (by omega)
     rw [hd0, coeff_zero_eq_constantCoeff_apply, constantCoeff_groupLawSeries]
   have hdeg : (groupLawIndex a b).degree = a + b := by
-    rw [groupLawIndex_eq, Finsupp.degree_add, Finsupp.degree_single, Finsupp.degree_single,
-      add_comm]
+    rw [groupLawIndex_eq, map_add, Finsupp.degree_single, Finsupp.degree_single, add_comm]
   calc ((groupLawIndex a b).degree : ℕ∞) = ((a + b : ℕ) : ℕ∞) := by rw [hdeg]
     _ < (m : ℕ∞) := by exact_mod_cast h
     _ = m • ((1 : ℕ) : ℕ∞) := by rw [nsmul_eq_mul, Nat.cast_one, mul_one]
-    _ ≤ m • (groupLawSeries c).order := by
-        rw [nsmul_eq_mul, nsmul_eq_mul]
-        exact mul_le_mul_left' h1 _
+    _ ≤ m • (groupLawSeries c).order := by gcongr
     _ ≤ (groupLawSeries c ^ m).order := le_order_pow m
 
 /-- The ring map `f ↦ θ^{(S)}(θ^{(T)}(f))`: `θ` applied to each coefficient of `θ(f)`, with `T = X (inl ())` and `S = X (inr ())`. -/
@@ -198,7 +197,7 @@ theorem isGroupLawCoaction_of_closure {θ : K →+* PowerSeries K} {c : K} {s : 
 /-- An element fixed by `θ` satisfies the coaction condition for every `c`. -/
 theorem iterFlow_eq_lawFlow_of_eq_C {θ : K →+* PowerSeries K} (c : K) {t : K}
     (ht : θ t = PowerSeries.C t) : iterFlow θ t = lawFlow θ c t := by
-  have hC : (PowerSeries.C t : PowerSeries K) = (C t : MvPowerSeries Unit K) := rfl
+  have hC : (PowerSeries.C t : PowerSeries K) = (MvPowerSeries.C t : MvPowerSeries Unit K) := rfl
   rw [iterFlow, lawFlow, RingHom.comp_apply, RingHom.comp_apply, ht, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, PowerSeries.coe_substAlgHom, PowerSeries.subst_C, extendCoeffwise,
     RingHom.comp_apply, hC, map_C, ← hC, ht, hC, sumFlatten_C_C]
@@ -206,8 +205,8 @@ theorem iterFlow_eq_lawFlow_of_eq_C {θ : K →+* PowerSeries K} (c : K) {t : K}
 /-- An element moved by the translation `t ↦ t + T` satisfies the coaction condition for the additive law. -/
 theorem iterFlow_eq_lawFlow_of_eq_C_add_X {θ : K →+* PowerSeries K} {t : K}
     (ht : θ t = PowerSeries.C t + PowerSeries.X) : iterFlow θ t = lawFlow θ 0 t := by
-  have hC : (PowerSeries.C t : PowerSeries K) = (C t : MvPowerSeries Unit K) := rfl
-  have hX : (PowerSeries.X : PowerSeries K) = (X () : MvPowerSeries Unit K) := rfl
+  have hC : (PowerSeries.C t : PowerSeries K) = (MvPowerSeries.C t : MvPowerSeries Unit K) := rfl
+  have hX : (PowerSeries.X : PowerSeries K) = (MvPowerSeries.X () : MvPowerSeries Unit K) := rfl
   rw [iterFlow, lawFlow, RingHom.comp_apply, RingHom.comp_apply, ht, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, PowerSeries.coe_substAlgHom,
     PowerSeries.subst_add (hasSubst_groupLawSeries 0), PowerSeries.subst_C,
@@ -263,25 +262,18 @@ theorem boundaryUnits_map {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X)
     simp only
     rw [← RingHom.comp_apply ι, ← RingHom.comp_apply ι, hι, RingHom.comp_apply,
       RingHom.comp_apply]
-  have hval : ∀ w : (Localization.subalgebra A.X.functionField
-      (PrimeSpectrum.comap φ q).asIdeal.primeCompl
-      (PrimeSpectrum.comap φ q).asIdeal.primeCompl_le_nonZeroDivisors)ˣ,
-      ((Units.map (Localization.subalgebra A.X.functionField _
-        (PrimeSpectrum.comap φ q).asIdeal.primeCompl_le_nonZeroDivisors).val.toMonoidHom w :
-          A.X.functionFieldˣ) : A.X.functionField) = ((w : _) : A.X.functionField) :=
-    fun _ => rfl
-  refine ⟨⟨⟨ι ((v : _) : A.X.functionField), hmem _ (v : _).2⟩,
-    ⟨ι ((v⁻¹ : _) : A.X.functionField), hmem _ (v⁻¹ : _).2⟩, ?_, ?_⟩, ?_⟩
-  · ext
-    simp only [MulMemClass.mk_mul_mk, OneMemClass.coe_one, ← map_mul]
-    rw [← Subalgebra.coe_mul, Units.mul_inv, Subalgebra.coe_one, map_one]
-  · ext
-    simp only [MulMemClass.mk_mul_mk, OneMemClass.coe_one, ← map_mul]
-    rw [← Subalgebra.coe_mul, Units.inv_mul, Subalgebra.coe_one, map_one]
-  · ext
-    simp only [MonoidHom.coe_coe, Units.coe_map, AlgHom.toMonoidHom_eq_coe]
-    rw [← hv]
-    rfl
+  have hvi : (v.val : A.X.functionField) * (v.inv : A.X.functionField) = 1 := by
+    simpa using congrArg Subtype.val v.val_inv
+  have hiv : (v.inv : A.X.functionField) * (v.val : A.X.functionField) = 1 := by
+    simpa using congrArg Subtype.val v.inv_val
+  refine ⟨⟨⟨ι (v.val : A.X.functionField), hmem _ v.val.2⟩,
+    ⟨ι (v.inv : A.X.functionField), hmem _ v.inv.2⟩,
+    Subtype.ext (by change ι _ * ι _ = 1; rw [← map_mul, hvi, map_one]),
+    Subtype.ext (by change ι _ * ι _ = 1; rw [← map_mul, hiv, map_one])⟩, ?_⟩
+  refine Units.ext ?_
+  change ι (v.val : A.X.functionField) = ι (u : A.X.functionField)
+  rw [← hv]
+  rfl
 
 /-- A boundary monomial of `A` at `h z` is carried by `ι` to a boundary monomial of `B` at `z`, when `ι` extends the map of local rings along `h` and the boundary of `B` at `z` is generated by the boundary of `A` at `h z`. -/
 theorem isBoundaryMonomialRatAt_map {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X)
@@ -296,7 +288,8 @@ theorem isBoundaryMonomialRatAt_map {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X)
       algebraMap _ B.X.functionField ((h.stalkMap z).hom a) := RingHom.congr_fun hι a
   refine ⟨(h.stalkMap z).hom a, ⟨Units.map ι.toMonoidHom u, boundaryUnits_map h ι z hι hπ hu, ?_⟩,
     ha.symm⟩
-  rw [Units.coe_map, MonoidHom.coe_coe, RingHom.coe_monoidHom, hua, ha]
+  change ι (u : A.X.functionField) = _
+  rw [hua, ha]
 
 end Boundary
 
@@ -355,23 +348,23 @@ theorem ChainConditions.of_restrict {A B : LinkFrame.{u} k} (hA : A.ChainConditi
   · rintro f ⟨g, rfl⟩
     exact iterFlow_map ι hθ (hflow i) g
 
-/-- For an open immersion of integral schemes, a map of function fields that extends the map of local rings at the generic point is onto. -/
-theorem surjective_of_isOpenImmersion {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    (h : Y ⟶ X) [IsOpenImmersion h] (ι : X.functionField →+* Y.functionField)
-    (hι : ι.comp (algebraMap (X.presheaf.stalk (h (genericPoint Y))) X.functionField) =
-      (algebraMap (Y.presheaf.stalk (genericPoint Y)) Y.functionField).comp
-        (h.stalkMap (genericPoint Y)).hom) :
+/-- For an open immersion of the varieties of two frames, a map of function fields that extends the maps of local rings is onto. -/
+theorem surjective_of_isOpenImmersion {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X) [IsOpenImmersion h]
+    (ι : A.X.functionField →+* B.X.functionField)
+    (hι : ∀ z, ι.comp (algebraMap (A.X.presheaf.stalk (h z)) A.X.functionField) =
+      (algebraMap (B.X.presheaf.stalk z) B.X.functionField).comp (h.stalkMap z).hom) :
     Function.Surjective ι := by
   intro y
-  have hid : algebraMap (Y.presheaf.stalk (genericPoint Y)) Y.functionField = RingHom.id _ := by
-    ext y
-    change (Y.presheaf.stalkSpecializes _).hom y = y
+  have hid : ∀ x : B.X.presheaf.stalk (genericPoint B.X),
+      (B.X.presheaf.stalkSpecializes (specializes_refl (genericPoint B.X))).hom x = x := by
+    intro x
     rw [TopCat.Presheaf.stalkSpecializes_refl]
     rfl
-  obtain ⟨b, hb⟩ := (ConcreteCategory.bijective_of_isIso (h.stalkMap (genericPoint Y))).2 y
-  refine ⟨algebraMap _ _ b, ?_⟩
-  rw [← RingHom.comp_apply, hι, RingHom.comp_apply, hid, RingHom.id_apply]
-  exact hb
+  obtain ⟨b, hb⟩ :=
+    (CategoryTheory.ConcreteCategory.bijective_of_isIso (h.stalkMap (genericPoint B.X))).2 y
+  have h1 := RingHom.congr_fun (hι (genericPoint B.X)) b
+  rw [RingHom.comp_apply, RingHom.comp_apply] at h1
+  exact ⟨_, h1.trans ((hid _).trans hb)⟩
 
 /-- **The chain conditions on open subsets.** The restriction `B` of a frame `A` with the chain conditions along an open immersion `h : X_B ⟶ X_A`, with the pulled back boundary and the chain of `A` carried along the map `ι` of function fields, has the chain conditions, given a torus expansion of `B` (every link frame has one, item PC.2). -/
 theorem ChainConditions.of_isOpenImmersion {A B : LinkFrame.{u} k} (hA : A.ChainConditions)
@@ -382,7 +375,7 @@ theorem ChainConditions.of_isOpenImmersion {A B : LinkFrame.{u} k} (hA : A.Chain
     (hlen : B.chainLength = A.chainLength)
     (hflow : ∀ i g, B.flow (Fin.cast hlen.symm i) (ι g) = PowerSeries.map ι (A.flow i g))
     (hτ : ∃ τ, B.IsTorusExpansion τ) : B.ChainConditions :=
-  hA.of_restrict h ι hι hπ (surjective_of_isOpenImmersion h ι (hι _)) hlen hflow hτ
+  hA.of_restrict h ι hι hπ (surjective_of_isOpenImmersion h ι hι) hlen hflow hτ
 
 end LinkFrame
 
