@@ -140,13 +140,14 @@ theorem resolvesIntegralAffine_two (hL : LipmanSurfaceResolution.{u}) :
     intro X f _ hX
     exact hL k X f (by simpa using hX))
 
-/-- Property (a) of Proposition 17.2.13 in dimension `3` over a field of characteristic `p > 0`,
-from the resolution of threefolds (Appendix A.7.3). -/
+/-- Property (a) of Proposition 17.2.13 in every dimension `n ≤ 3` over a field of characteristic
+`p > 0`, from the resolution of threefolds (Appendix A.7.3), which covers every dimension at most
+three. -/
 theorem resolvesIntegralAffine_three (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hCP : ThreefoldResolution.{u}) : ResolvesIntegralAffine k 3 :=
+    (hCP : ThreefoldResolution.{u}) {n : ℕ} (hn : n ≤ 3) : ResolvesIntegralAffine k n :=
   resolvesIntegralAffine_of_resolution (by
     intro X f _ hX
-    exact hCP k p X f (by simpa using hX))
+    exact hCP k p X f (by simpa using hX.trans (Nat.cast_le.2 hn : (_ : WithBot ℕ∞) ≤ _)))
 
 /-- Property (b) of Proposition 17.2.13 in dimension `3`, from embedded resolution on regular
 threefolds (Appendix A.7.2(b)). -/
@@ -234,13 +235,14 @@ theorem statementT_two [PerfectField k] (hL : LipmanSurfaceResolution.{u}) : Sta
 
 /-- **Corollary 17.2.14(b)**, the book's form. Over a perfect field `k` of characteristic `p > 0`,
 every function field `K` in `Ω` of transcendence degree at most `3` and positive corank has a
-terminal pair. No bounded derivations are needed. The proof uses the resolution of surfaces
-(Appendix A.7.1) in transcendence degree `2`, and the resolution of threefolds (Appendix A.7.3)
-and embedded resolution on regular threefolds (Appendix A.7.2(b)) in transcendence degree `3`,
-with Proposition 17.2.13. -/
+terminal pair. No bounded derivations are needed. The proof uses the resolution of threefolds
+(Appendix A.7.3), which covers every dimension at most three, and in transcendence degree `3`
+embedded resolution on regular threefolds (Appendix A.7.2(b)), with Proposition 17.2.13. It does
+not use the resolution of surfaces (Appendix A.7.1): in transcendence degree `2` the rational rank
+is `1`, so property (b) of Proposition 17.2.13 is not needed there. -/
 theorem exists_isTerminalPair_of_trdeg_le_three [PerfectField k] (p : ℕ) [Fact p.Prime]
-    [CharP k p] (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
-    (hE : EmbeddedResolutionOfDivisors.{u}) {κ : Type u} [Field κ] [Algebra k κ]
+    [CharP k p] (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
+    {κ : Type u} [Field κ] [Algebra k κ]
     (hκ : IsBigFieldConstants k κ)
     {K : IntermediateField k (HahnSeries ℝ κ)} (hK : IsFunctionFieldIn K)
     (h3 : Algebra.trdeg k K ≤ (3 : ℕ)) (hc : 0 < corank K) :
@@ -251,19 +253,20 @@ theorem exists_isTerminalPair_of_trdeg_le_three [PerfectField k] (p : ℕ) [Fact
     exact_mod_cast h3
   by_cases ht3 : t = 3
   · subst ht3
-    exact exists_isTerminalPair_of_resolves hκ hK hc ht (resolvesIntegralAffine_three p hCP)
-      (Or.inl (resolvesDivisors_three hE))
-  · exact exists_isTerminalPair_of_trdeg_le_two hL hκ hK
+    exact exists_isTerminalPair_of_resolves hκ hK hc ht
+      (resolvesIntegralAffine_three p hCP le_rfl) (Or.inl (resolvesDivisors_three hE))
+  · obtain ⟨h2', hr⟩ := trdeg_eq_two_of_corank_pos hK
       (by rw [ht]; exact_mod_cast (by omega : t ≤ 2)) hc
+    exact exists_isTerminalPair_of_resolves hκ hK hc h2'
+      (resolvesIntegralAffine_three p hCP (by norm_num)) (Or.inr hr)
 
 /-- **Corollary 17.2.14(b)** (Statement `T_3`). Over a perfect field `k` of characteristic `p > 0`,
 every function field in `Ω` of transcendence degree at most `3` and positive corank has a terminal
 pair. Statement `T_3` also assumes bounded derivations, which the proof does not use
 (`exists_isTerminalPair_of_trdeg_le_three`). -/
 theorem statementT_three [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hL : LipmanSurfaceResolution.{u}) (hCP : ThreefoldResolution.{u})
-    (hE : EmbeddedResolutionOfDivisors.{u}) : StatementT k 3 :=
-  fun _ _ _ hκ _ hK h3 hc _ => exists_isTerminalPair_of_trdeg_le_three p hL hCP hE hκ hK h3 hc
+    (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u}) : StatementT k 3 :=
+  fun _ _ _ hκ _ hK h3 hc _ => exists_isTerminalPair_of_trdeg_le_three p hCP hE hκ hK h3 hc
 
 end Monomialization
 
