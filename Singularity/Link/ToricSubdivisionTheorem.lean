@@ -94,9 +94,9 @@ theorem subdivisionTheorem (A : Type u) [CommRing A] :
         exact Set.mem_biUnion hσ (zero_mem σ)
       obtain ⟨τ, hτ, -⟩ := Set.mem_iUnion₂.1 h0
       exact ⟨F.bot_mem hσ, F'.bot_mem hτ⟩
-    · haveI := hA
+    · have := hA
       exact birational_subdivisionMorphism A hs.1 hτ
-  · haveI := hA
+  · have := hA
     refine ⟨isReesBlowup_orbitIdealSheaf_starSubdivision A h hF' τ hg rfl hreg, fun hN => ?_⟩
     have := hN
     exact isBlowup_orbitIdealSheaf_starSubdivision A h hF' τ hg rfl hreg
