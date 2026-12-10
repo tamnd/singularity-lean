@@ -33,7 +33,7 @@ The global parts of Lemma 5.1 are not formalized: that `A₀ ⊗[k₀] k` is a d
 ## Main results
 
 * `regularAscent_holds`: `RegularAscent` holds, from `Singularity.Algebra.isRegularLocalRing_of_flat_of_closedFibre`.
-* `isRegularLocalRing_of_regularAscent`: the local step of note 32, Lemma 5.1, from `RegularAscent`.
+* `isRegularLocalRing_of_regularAscent`: the local step of note 32, Lemma 5.1, with no hypothesis (it uses `regularAscent_holds`).
 * `isRegularLocalRing_iff_of_regularAscent`: with [Mat, Theorem 23.7 (i)], regularity of `A` and of `B` are equivalent when the closed fibre is regular.
 * `regularAscent_of_map_maximalIdeal`: the case of `RegularAscent` where `𝔪_A B = 𝔪_B`, proved with no hypothesis.
 
@@ -63,19 +63,19 @@ theorem regularAscent_holds : RegularAscent.{u} := by
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A] [IsLocalRing B]
   [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B] [IsLocalHom (algebraMap A B)]
 
-/-- **Separable base change, the local step** (note 32, Lemma 5.1). Assume `RegularAscent`. Let `A → B` be a flat local homomorphism of Noetherian local rings with `A` regular and a regular closed fibre `B ⧸ 𝔪_A B`. Then `B` is regular. In Lemma 5.1, `A = (A₀)_{𝔮₀}` is the local ring of the uniformizing model `A₀` over `k₀` at the centre, and `B = A_𝔮` is the local ring of `A = A₀ ⊗[k₀] k` at the centre. So `A` is a uniformizing model over `k`. -/
-theorem isRegularLocalRing_of_regularAscent (hasc : RegularAscent.{u}) (hA : IsRegularLocalRing A)
+/-- **Separable base change, the local step** (note 32, Lemma 5.1). Let `A → B` be a flat local homomorphism of Noetherian local rings with `A` regular and a regular closed fibre `B ⧸ 𝔪_A B`. Then `B` is regular. In Lemma 5.1, `A = (A₀)_{𝔮₀}` is the local ring of the uniformizing model `A₀` over `k₀` at the centre, and `B = A_𝔮` is the local ring of `A = A₀ ⊗[k₀] k` at the centre. So `A` is a uniformizing model over `k`. This is `RegularAscent`, proved as `regularAscent_holds`. -/
+theorem isRegularLocalRing_of_regularAscent (hA : IsRegularLocalRing A)
     (hfib : IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B))) :
     IsRegularLocalRing B :=
-  hasc A B hA hfib
+  regularAscent_holds A B hA hfib
 
-/-- **Regularity up and down along a regular closed fibre.** Assume `RegularAscent`. Let `A → B` be a flat local homomorphism of Noetherian local rings with a regular closed fibre `B ⧸ 𝔪_A B`. Then `A` is regular if and only if `B` is regular. The direction from `B` to `A` is [Mat, Theorem 23.7 (i)] (`Singularity.Algebra.isRegularLocalRing_of_flat`) and needs no hypothesis. -/
-theorem isRegularLocalRing_iff_of_regularAscent (hasc : RegularAscent.{u})
+/-- **Regularity up and down along a regular closed fibre.** Let `A → B` be a flat local homomorphism of Noetherian local rings with a regular closed fibre `B ⧸ 𝔪_A B`. Then `A` is regular if and only if `B` is regular. The direction from `B` to `A` is [Mat, Theorem 23.7 (i)] (`Singularity.Algebra.isRegularLocalRing_of_flat`) and needs no hypothesis. The direction from `A` to `B` is `RegularAscent`, proved as `regularAscent_holds`. -/
+theorem isRegularLocalRing_iff_of_regularAscent
     (hfib : IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B))) :
     IsRegularLocalRing A ↔ IsRegularLocalRing B := by
   constructor
   · intro hA
-    exact hasc A B hA hfib
+    exact regularAscent_holds A B hA hfib
   · intro hB
     exact Singularity.Algebra.isRegularLocalRing_of_flat (A := A) (B := B)
 
