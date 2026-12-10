@@ -24,9 +24,12 @@ regular everywhere (the hypothesis `hD`, the form of Kato [Kat94, (11.6)] that A
 `LogRegularResolutionCharP p` holds. The step from a log fan to the conclusion is
 `LogFanData.logRegularResolution`, with the regular exponents of `ConeComplex.hasRegularExponents`.
 
-The hypothesis `hD` is the same as in `toricResolutionOfLogRegularCharP_of_logFanData`. It is
-`nonempty_logFanData` (Theorem 12.1.3, Kato row 3, with Appendix A.3.2 from `katoChartNear`), so
-`LogRegularResolutionCharP p` holds outright (`logRegularResolutionCharP`). Theorem 6.5.6 for a
+The same argument works over any field `k` that is an algebra over a base field `𝕜` with at most
+one ring map to any ring (for example `𝔽_p` or `ℚ`): `logRegularResolution_of_logFanData` takes a
+log fan, and `logRegularResolution_of_chartNbhd` takes chart neighbourhoods of all log charts, from
+which `nonempty_logFanData_of_forall` builds the log fan. Over an F-finite field of characteristic
+`p` the chart neighbourhoods come from Appendix A.3.2 (`exists_chartNbhd`, through
+`katoChartNear`), so `LogRegularResolutionCharP p` holds outright (`logRegularResolutionCharP`). Theorem 6.5.6 for a
 general Noetherian scheme, `LogRegularResolution`, stays cited.
 
 ## Main definitions
@@ -36,10 +39,13 @@ general Noetherian scheme, `LogRegularResolution`, stays cited.
 
 ## Main results
 
+* `Singularity.logRegularResolution_of_logFanData`, `Singularity.logRegularResolution_of_chartNbhd`:
+  the conclusion of Theorem 6.5.6 for an integral scheme of finite type over a field over `𝕜`, from
+  a log fan or from chart neighbourhoods of all log charts.
 * `Singularity.logRegularResolutionCharP_of_logFanData`: `LogRegularResolutionCharP p` from log
   fans.
 * `Singularity.logRegularResolutionCharP`: `LogRegularResolutionCharP p` for each prime `p`, with
-  the log fans of `nonempty_logFanData`.
+  the chart neighbourhoods of `exists_chartNbhd`.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -70,18 +76,81 @@ def LogRegularResolutionCharP (p : ℕ) [Fact p.Prime] : Prop :=
           ∃ E : W'.IdealSheafData, (E.support : Set W') = f.base ⁻¹' (π.support : Set W) ∧
             IsSncDivisor E
 
+/-- **Theorem 6.5.6 over a field, from log fans.** Let `k` be a field that is an algebra over a
+base field `𝕜` with at most one ring map to any ring (for example `𝔽_p` or `ℚ`), `W` an integral
+scheme locally of finite type and quasi-compact over `k`, and `π` an ideal sheaf for which `W` is
+log regular at every point. If `W` has a log fan for `π` once its local rings are normal domains and
+`π ≠ 0` (`hD`, the form of Kato [Kat94, (11.6)] that A.3.2 gives), then the conclusion of Theorem
+6.5.6 holds for `W` and `π`.
+
+The scheme `W` is Noetherian and its local rings are `𝕜`-algebras through `k`, so they are normal
+domains, and `π ≠ 0` because the stalk of `π` at the generic point has a log chart
+(`LogChart.ne_bot`). A log fan for `π` and the regular exponents of its cone complex give the
+conclusion by `LogFanData.logRegularResolution`. -/
+theorem logRegularResolution_of_logFanData (𝕜 : Type*) [Field 𝕜]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] (k : Type u) [Field k] [Algebra 𝕜 k]
+    {W : Scheme.{u}} [IsIntegral W] (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    [QuasiCompact f] {π : W.IdealSheafData}
+    (hlog : ∀ w : W, IsLogRegular (W.presheaf.stalk w) (stalkIdeal π w))
+    (hD : (∀ w : W, IsDomain (W.presheaf.stalk w)) →
+      (∀ w : W, IsIntegrallyClosed (W.presheaf.stalk w)) → π ≠ ⊥ → Nonempty (LogFanData W π)) :
+    ∃ J : W.IdealSheafData,
+      (∀ w : W, ∃ (C : LogChart (W.presheaf.stalk w) (stalkIdeal π w))
+          (S : Set (W.presheaf.stalk w)),
+        (∀ g ∈ S, ∃ (v : (W.presheaf.stalk w)ˣ) (a : C.monoid), g = v * C.mono a) ∧
+          stalkIdeal J w = Ideal.span S) ∧
+      ∃ (W' : Scheme.{u}) (f : W' ⟶ W), IsNormalizedBlowup f J ∧ IsRegularScheme W' ∧
+        ∃ E : W'.IdealSheafData, (E.support : Set W') = f.base ⁻¹' (π.support : Set W) ∧
+          IsSncDivisor E := by
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
+  have : IsNoetherian W := {}
+  let _ : ∀ w : W, Algebra 𝕜 (W.presheaf.stalk w) := fun w =>
+    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ w trivial).hom.comp
+      (algebraMap 𝕜 k)).toAlgebra
+  have hπ0 : π ≠ ⊥ := by
+    rintro rfl
+    exact (hlog (genericPoint W)).some.ne_bot (stalkIdeal_bot _)
+  obtain ⟨D⟩ := hD (fun w => (hlog w).some.isDomain 𝕜)
+    (fun w => (hlog w).some.isIntegrallyClosed 𝕜) hπ0
+  exact D.logRegularResolution (.of_field f) 𝕜 D.K.hasRegularExponents
+
+/-- **Theorem 6.5.6 over a field, from chart neighbourhoods.** In the setting of
+`logRegularResolution_of_logFanData`, suppose that every log chart of a local ring of `W` has a
+chart neighbourhood once the local rings are normal domains and `π ≠ 0` (`hN`, which Appendix A.3.2
+gives through `katoChartNear`). Then the conclusion of Theorem 6.5.6 holds for `W` and `π`. The log
+fan is `nonempty_logFanData_of_forall`. Over an F-finite field of characteristic `p`, `hN` is
+`exists_chartNbhd`, which gives `logRegularResolutionCharP`. -/
+theorem logRegularResolution_of_chartNbhd (𝕜 : Type*) [Field 𝕜]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] (k : Type u) [Field k] [Algebra 𝕜 k]
+    {W : Scheme.{u}} [IsIntegral W] (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    [QuasiCompact f] {π : W.IdealSheafData}
+    (hlog : ∀ w : W, IsLogRegular (W.presheaf.stalk w) (stalkIdeal π w))
+    (hN : (∀ w : W, IsDomain (W.presheaf.stalk w)) →
+      (∀ w : W, IsIntegrallyClosed (W.presheaf.stalk w)) → π ≠ ⊥ →
+      ∀ (w : W) (C : LogChart (W.presheaf.stalk w) (stalkIdeal π w)), Nonempty (ChartNbhd π w C)) :
+    ∃ J : W.IdealSheafData,
+      (∀ w : W, ∃ (C : LogChart (W.presheaf.stalk w) (stalkIdeal π w))
+          (S : Set (W.presheaf.stalk w)),
+        (∀ g ∈ S, ∃ (v : (W.presheaf.stalk w)ˣ) (a : C.monoid), g = v * C.mono a) ∧
+          stalkIdeal J w = Ideal.span S) ∧
+      ∃ (W' : Scheme.{u}) (f : W' ⟶ W), IsNormalizedBlowup f J ∧ IsRegularScheme W' ∧
+        ∃ E : W'.IdealSheafData, (E.support : Set W') = f.base ⁻¹' (π.support : Set W) ∧
+          IsSncDivisor E := by
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
+  let _ : ∀ w : W, Algebra 𝕜 (W.presheaf.stalk w) := fun w =>
+    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ w trivial).hom.comp
+      (algebraMap 𝕜 k)).toAlgebra
+  exact logRegularResolution_of_logFanData 𝕜 k f hlog fun hd hn hπ0 =>
+    nonempty_logFanData_of_forall 𝕜 (hN hd hn hπ0) hlog
+
 /-- **Theorem 6.5.6 over an F-finite field of characteristic `p`, from log fans.** Suppose that
 every scheme of finite type over an F-finite field of characteristic `p` whose local rings are
 normal domains has a log fan for every nonzero ideal sheaf `π` for which it is log regular
 everywhere (`hD`, as in `toricResolutionOfLogRegularCharP_of_logFanData`). Then
-`LogRegularResolutionCharP p` holds.
-
-Let `W` be integral of finite type over `k` and log regular for `π` everywhere. Then `W` is
-Noetherian and its local rings have characteristic `p`, so they are normal domains, and `π ≠ 0`
-because the stalk of `π` at the generic point has a log chart (`LogChart.ne_bot`). A log fan for
-`π` and the regular exponents of its cone complex give the conclusion by
-`LogFanData.logRegularResolution`. The hypothesis `hD` is `nonempty_logFanData`, which gives
-`logRegularResolutionCharP`. -/
+`LogRegularResolutionCharP p` holds. This is `logRegularResolution_of_logFanData` with the base
+field `𝔽_p`. -/
 theorem logRegularResolutionCharP_of_logFanData {p : ℕ} [Fact p.Prime]
     (hD : ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
       ∀ {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f],
@@ -89,30 +158,20 @@ theorem logRegularResolutionCharP_of_logFanData {p : ℕ} [Fact p.Prime]
         (∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) →
         ∀ {π : W.IdealSheafData}, π ≠ ⊥ → (∀ x : W, IsLogRegularAt π x) →
           Nonempty (LogFanData W π)) :
-    LogRegularResolutionCharP.{u} p := by
-  intro k _ _ hk W _ f _ _ π hlog
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian W := {}
-  have hp : ∀ w : W, CharP (W.presheaf.stalk w) p := fun w =>
-    (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f w)
-  have hπ0 : π ≠ ⊥ := by
-    rintro rfl
-    exact (hlog (genericPoint W)).some.ne_bot (stalkIdeal_bot _)
-  obtain ⟨D⟩ := hD k hk f
-    (fun w => have := hp w; letI := ZMod.algebra (W.presheaf.stalk w) p
-      (hlog w).some.isDomain (ZMod p))
-    (fun w => have := hp w; letI := ZMod.algebra (W.presheaf.stalk w) p
-      (hlog w).some.isIntegrallyClosed (ZMod p)) hπ0 hlog
-  exact D.logRegularResolution (.of_field f) p hp D.K.hasRegularExponents
+    LogRegularResolutionCharP.{u} p := fun k _ _ hk _ _ f _ _ _ hlog =>
+  let _ := ZMod.algebra k p
+  logRegularResolution_of_logFanData (ZMod p) k f hlog fun hd hn hπ0 => hD k hk f hd hn hπ0 hlog
 
 /-- **Theorem 6.5.6 of Volume 10 over an F-finite field of characteristic `p`.** An integral scheme
 of finite type over an F-finite field of characteristic `p` that is log regular for `π` at every
 point has an ideal sheaf generated by boundary sections whose normalized blowup is regular, with the
-preimage of the support of `π` the support of an snc divisor. The log fans come from
-`nonempty_logFanData` (Theorem 12.1.3). -/
+preimage of the support of `π` the support of an snc divisor. This is
+`logRegularResolution_of_chartNbhd` with the base field `𝔽_p`, and the chart neighbourhoods of
+`exists_chartNbhd` (Appendix A.3.2 in characteristic `p`, `katoChartNear`). -/
 theorem logRegularResolutionCharP (p : ℕ) [Fact p.Prime] : LogRegularResolutionCharP.{u} p :=
-  logRegularResolutionCharP_of_logFanData fun k _ _ hk _ f _ _ hd hn _ hπ hreg =>
-    nonempty_logFanData k hk f hd hn hπ hreg
+  fun k _ _ hk _ _ f _ _ _ hlog =>
+    let _ := ZMod.algebra k p
+    logRegularResolution_of_chartNbhd (ZMod p) k f hlog fun hd hn hπ0 =>
+      exists_chartNbhd k hk f hd hn hπ0
 
 end Singularity
