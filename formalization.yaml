@@ -3354,7 +3354,7 @@ status:
     - name: Singularity.Wound.TowersAndMonicBases
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: unitriangular towers exist, their vanishing prefix subtowers are towers, and spans of bounded degree have monic triangular bases preserved under integral unitriangular substitutions. The proof is track A of item F32.'
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: unitriangular towers exist, their vanishing prefix subtowers are towers, and spans of bounded degree have monic triangular bases preserved under integral unitriangular substitutions. It is proved as Singularity.Wound.towersAndMonicBases.'
     - name: Singularity.Wound.CharacterVanishingOnStabilizer
       kind: definition
       status: proved
@@ -3519,6 +3519,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Finite orbits of wound stabilisers for algebra maps: if the relations of degree at most D of x are wound, w_i = Q_i(x) are independent over kappa, and every sigma in G acts on x by a lower unitriangular matrix and on w by a matrix over kappa, then each orbit G w_i is finite. Assumes UnitriangularNormLeOneOfWound p.'
+    - name: Singularity.Wound.revLex
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The lexicographic order for the reversed order on the variables, a monomial order on m variables.'
+    - name: Singularity.Wound.isIncreasingOnVariables_revLex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The order revLex m is increasing on the variables: X l < X a for l < a.'
+    - name: Singularity.Wound.belowDiagonal
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The positions strictly below the diagonal of an m by m matrix, as pairs of the distance to the diagonal and the column, in the lexicographic order; their enumeration lists the positions by increasing distance to the diagonal.'
+    - name: Singularity.Wound.mul_apply_rowOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. If two lower unitriangular matrices vanish at all positions before a position below the diagonal, the entry of their product there is the sum of their entries.'
+    - name: Singularity.Wound.fullTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The unipotent tower of all lower unitriangular m by m matrices, with the entries below the diagonal as coordinates listed by increasing distance to the diagonal.'
+    - name: Singularity.Wound.fullTower_points
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The points of the full tower over every algebra are the lower unitriangular matrices.'
+    - name: Singularity.Wound.UnipotentTower.add_eq_zero_of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. In a product equal to 1 of two points of a tower whose coordinates vanish before i, the coordinates at i are opposite.'
+    - name: Singularity.Wound.UnipotentTower.subtower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The subtower of a tower of length r + e, obtained by substituting 0 for the first r coordinates.'
+    - name: Singularity.Wound.UnipotentTower.subtower_points
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The points of the subtower are the points of the tower whose first r coordinates vanish.'
+    - name: Singularity.Wound.coeff_linearSubst_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A linear substitution with entries in a subring O keeps coefficients in O.'
+    - name: Singularity.Wound.monic_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. For a monomial order increasing on the variables, a lower unitriangular substitution keeps a monic polynomial monic with the same leading monomial.'
+    - name: Singularity.Wound.HasMonicTriangularBasisOver.map_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. An integral lower unitriangular substitution carries an integral monic triangular basis of a space to one of its image.'
+    - name: Singularity.Wound.hasMonicTriangularBasisOver_spanMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The span of the image of a set of bounded total degree under a ring map with values in O has a monic triangular basis over O, the image of a reduced echelon basis.'
+    - name: Singularity.Wound.towersAndMonicBases
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Proof of the input TowersAndMonicBases of the bound on wound transporters.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
