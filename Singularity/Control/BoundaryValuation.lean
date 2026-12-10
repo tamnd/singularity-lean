@@ -537,6 +537,7 @@ theorem exists_level {g : R} (hg : g ≠ 0) :
   have := Nat.find_spec hex
   rwa [show ((Nat.find hex - 1 : ℕ) : ℤ) + 1 = (Nat.find hex : ℕ) by omega]
 
+omit [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] in
 theorem level_spec {g : R} (hg : g ≠ 0) :
     g ∈ C.formIdeal ℓ (C.level ℓ g) ∧ g ∉ C.formIdeal ℓ (C.level ℓ g + 1) := by
   have h := exists_level hℓ 𝕜 hg
