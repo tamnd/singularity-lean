@@ -735,6 +735,70 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F18: a large valued field with an isometric embedding of K and a power series model at level j with fibre coordinates exist.'
+    - name: Singularity.Polydisc.HasValueAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the series f has the value y at the point z: its finite partial sums converge to y for the valuation.'
+    - name: Singularity.Polydisc.HasValueAt.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the value of a series at a point is unique.'
+    - name: Singularity.Polydisc.unitNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the sup norm of a series on the closed unit polydisc for a real valuation.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: an automorphism of the closed unit polydisc: integral coefficients, constant terms in the open unit disc and a linear part with unit determinant.'
+    - name: Singularity.Hull.BigIsometricExtension
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a large valued field Q over k with an isometric k-embedding of P.'
+    - name: Singularity.Hull.BigIsometricExtension.self
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a large valued field is a big isometric extension of itself.'
+    - name: Singularity.Hull.IsIsometryFixing
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: an automorphism that preserves absolute values and fixes a given set pointwise.'
+    - name: Singularity.Hull.IsTrivialOnGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: an automorphism g with |g(a) - a| < |a| for every nonzero a.'
+    - name: Singularity.Hull.PolydiscHull
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a polydisc hull of a subfield M over B0: restricted expansions ex(h) with constant term eta(h), constant on B0, homogeneous under automorphisms trivial on the graded ring, with sup norms invariant under isometries fixing eta(M).'
+    - name: Singularity.Hull.PolydiscHull.valuation_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: every coefficient of ex(h) has absolute value at most |eta(h)|.'
+    - name: Singularity.Hull.TangentSetting
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the tangent data at a level: fields P0, K prime and KK with orthonormal p-bases, Taylor maps, virtual coordinates and the base series with their norm, surjectivity and equivariance properties.'
+    - name: Singularity.Hull.TangentSetting.OrthonormalPreserved
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: orthonormal families of the closure of K prime[eta(K)] stay orthonormal over bounded series in the base variables.'
+    - name: Singularity.Hull.HullSetting
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a tangent setting with a polydisc hull of K over B0 and the cartesian square from the tangent polydisc to the hull polydisc.'
+    - name: Singularity.Hull.HullSetting.HasCountableHullParametrization
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: up to countably many choices and automorphisms trivial on the graded ring, every embedding close to eta and equal to eta on B0 is a point of the hull.'
+    - name: Singularity.Hull.OrthonormalFlagFrame
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a lower triangular matrix over K prime with diagonal in P0 and elements h_l of K whose vectors are orthonormal over K prime, present the closure of K prime[eta(K)] and have relations of bounded degree.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.valuation_vec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the vectors of an orthonormal flag frame have absolute value 1.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
