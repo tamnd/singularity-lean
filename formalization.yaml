@@ -27587,6 +27587,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cells of the log fan, given KatoChartNear p, a log regular scheme of finite type over an F-finite field with normal local rings has finitely many log stratum points.'
+    - name: Singularity.ChartNbhd.le_radical_stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, for s a generization of t and a chart neighbourhood of t, the stalk of pi at s lies in the radical of the image of every monomial of the chart at t.'
+    - name: Singularity.ChartNbhd.exists_unit_mul_stalkSpecializes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, for s a generization of t, the image at s of every monomial of the chart at t is a unit times a monomial of any chart at s, by Lemma 9.1.8.'
+    - name: Singularity.faceMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the additive map from the chart monoid at t to the chart monoid at s of a specialization, sending a to the exponent of the monomial that the image of e^a is a unit times.'
+    - name: Singularity.exists_unit_mul_faceMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the image at s of e^a is a unit times the monomial of the face map of a.'
+    - name: Singularity.faceMap_eq_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the face map is determined by its defining property.'
+    - name: Singularity.faceMap_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the face map kills a exactly when the image at s of e^a is a unit.'
+    - name: Singularity.faceMap_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the face map of a point to itself is the identity.'
+    - name: Singularity.faceMap_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the face maps compose along two specializations.'
+    - name: Singularity.faceMap_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, every face map is surjective.'
     - name: Singularity.map_sub_map_eq
       kind: theorem
       status: proved
