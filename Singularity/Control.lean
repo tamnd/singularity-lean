@@ -26,6 +26,7 @@ import Singularity.Control.LogChartNear
 import Singularity.Control.LogChartOpenCatenary
 import Singularity.Control.LogChartSpread
 import Singularity.Control.LogChartFlat
+import Singularity.Control.LogChartPolynomial
 import Singularity.Control.LogChartStratum
 import Singularity.Control.LogStratumPrime
 import Singularity.Control.LogConeComplex
