@@ -45,7 +45,7 @@ def IsNagataRing (A : Type u) [CommRing A] : Prop :=
   IsNoetherianRing A ∧ ∀ (D : Type u) [CommRing D] [IsDomain D] [Algebra A D],
     Function.Surjective (algebraMap A D) → IsJapanese D
 
-/-- An excellent ring is a Nagata ring ([Mat, Section 32], [EGA4-7, Scholie 7.8.3]), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). Let `A` be an excellent ring. Then `A` is a Nagata ring. In particular, for each prime `p` of `A`, the integral closure of `A/p` in its field of fractions is a finite module, and the normalization of a reduced excellent scheme is finite. This is a cited result, and the package does not prove it. -/
+/-- An excellent ring is a Nagata ring ([Mat, Section 32], [EGA4-7, Scholie 7.8.3]), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). Let `A` be an excellent ring. Then `A` is a Nagata ring. In particular, for each prime `p` of `A`, the integral closure of `A/p` in its field of fractions is a finite module, and the normalization of a reduced excellent scheme is finite. This is a cited result. `Singularity.Algebra.excellentIsNagataRing` in `Algebra/CompleteNagata.lean` proves it. -/
 def excellent_isNagataRing : Prop :=
   ∀ (A : Type u) [CommRing A], IsExcellent A → IsNagataRing A
 

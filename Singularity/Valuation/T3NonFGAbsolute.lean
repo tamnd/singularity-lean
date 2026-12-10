@@ -57,7 +57,7 @@ def NonFGStepDownAbsStatement (p m : ℕ) : Prop :=
 
 end Statement
 
-/-- **Part I of Theorem A11.1 for each valued field.** The statement `NonFGStepDownAbsStatement` for each prime `p`, each algebraically closed field `k` of characteristic `p` and each valued field `G` over `k`. This is a definition of a proposition. It is not proved here. -/
+/-- **Part I of Theorem A11.1 for each valued field.** The statement `NonFGStepDownAbsStatement` for each prime `p`, each algebraically closed field `k` of characteristic `p` and each valued field `G` over `k`. This is a definition of a proposition. `Singularity.T3Main.nonFGStepDownAbsProblem_holds` proves it. -/
 def NonFGStepDownAbsProblem (p m : ℕ) : Prop :=
   p.Prime → ∀ (k G : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field G] [Algebra k G]
     [Valued G ℝ≥0], NonFGStepDownAbsStatement k G p m

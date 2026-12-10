@@ -92,7 +92,7 @@ end Model
 
 /-- Local uniformization of Abhyankar valuations (Knaf-Kuhlmann [KK05], node SG0000001E): let `K` be a function field over a field `k` of any characteristic, and let `V` be an Abhyankar valuation of `K/k` whose residue field is separable over `k`. Then `V` has local uniformization.
 
-The theorem of [KK05] is stated for places of `K/k`, and a place is the same as a valuation subring. This file does not prove the statement. -/
+The theorem of [KK05] is stated for places of `K/k`, and a place is the same as a valuation subring. This file does not prove the statement. `Singularity.localUniformization_abhyankar_holds` in `Monomialization/Abhyankar/PerfectUniformization.lean` proves it. -/
 def localUniformization_abhyankar : Prop :=
   ∀ (k K : Type u) [Field k] [Field K] [Algebra k K], IsFunctionField k K →
     ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],

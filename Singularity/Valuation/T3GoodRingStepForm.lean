@@ -40,7 +40,7 @@ namespace Singularity
 
 open T3Assembly T3StepDerivationAlgebra T3LogDerivationModule
 
-/-- **Theorem 6.7.4 in the form of box D12.** Volume 9, Theorem 6.7.4 of the handbook, with Lemma 6.7.3, Proposition 7.5.34 and Lemma 7.5.7. Let `V` be a valuation subring of rank 1 of `K` with residue field `k`, and let `W` extend `V` to an algebraically closed field `Ω`. Let `R` be a good ring for `V` with parameters `ξ_1, ..., ξ_m` and `t`. Let `K/F` be a step of degree `p`, and let `D` be a derivation of `K` over `k` that kills `F`, with `J_R(D) = R`. Then HR(`F`) holds for the restriction of `V` to `F`. This is a definition of a proposition. It is not proved here. -/
+/-- **Theorem 6.7.4 in the form of box D12.** Volume 9, Theorem 6.7.4 of the handbook, with Lemma 6.7.3, Proposition 7.5.34 and Lemma 7.5.7. Let `V` be a valuation subring of rank 1 of `K` with residue field `k`, and let `W` extend `V` to an algebraically closed field `Ω`. Let `R` be a good ring for `V` with parameters `ξ_1, ..., ξ_m` and `t`. Let `K/F` be a step of degree `p`, and let `D` be a derivation of `K` over `k` that kills `F`, with `J_R(D) = R`. Then HR(`F`) holds for the restriction of `V` to `F`. This is a definition of a proposition. `Singularity.T3GoodRingStep.goodRingStepStatement` proves it. -/
 def GoodRingStepStatement (p m : ℕ) : Prop :=
   p.Prime → ∀ (k K Ω : Type u) [Field k] [Field K] [Algebra k K] [CharP K p] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]

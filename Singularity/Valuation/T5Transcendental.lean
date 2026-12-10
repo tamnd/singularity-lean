@@ -50,7 +50,7 @@ theorem propertyMSecondLevelTranscendental_holds (p : ℕ) :
   T5AssemblyDischarged.propertyMSecondLevelTranscendental_of_rationalFieldM
     (T4Final.rationalFieldM_holds p)
 
-/-- **The remaining hypotheses of the descent.** The two hypotheses of `Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses p` that are not proved: the exchange of the levels (box C1) and Corollaries P' and P''. -/
+/-- **The remaining hypotheses of the descent.** The two hypotheses of `Singularity.T5AssemblyDischarged.T5DescentOpenHypotheses p` that this file does not prove: the exchange of the levels (box C1) and Corollaries P' and P''. `Singularity.T5Descent.t5DescentRemainingHypotheses_holds` proves them. -/
 structure T5DescentRemainingHypotheses (p : ℕ) : Prop where
   /-- Lemma 3.57.3 for cell 1 (box C1). -/
   exchangeOfLevels : T5Assembly.ExchangeOfLevels.{u} p

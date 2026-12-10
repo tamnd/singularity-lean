@@ -324,7 +324,7 @@ universe u
 
 section Hypotheses
 
-/-- **The Frobenius reduction in the rational case for Target T1** (Volume 9, Definition 4.3.10 and Corollary 4.3.11 of the handbook, and the descent of Case 1 of Theorem 4.4.4). In the setting of `Singularity.T1CaseOne.CaseOneRational`, let the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B` be `w(ϖ)`, and let it not be a value of `B`. Then there are `c ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ - c)` such that `g` is the result of a Frobenius reduction at the weight `w(ϖ)` (`Singularity.IsFrobeniusDescent`). This is a named hypothesis. It is not proved. -/
+/-- **The Frobenius reduction in the rational case for Target T1** (Volume 9, Definition 4.3.10 and Corollary 4.3.11 of the handbook, and the descent of Case 1 of Theorem 4.4.4). In the setting of `Singularity.T1CaseOne.CaseOneRational`, let the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B` be `w(ϖ)`, and let it not be a value of `B`. Then there are `c ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ - c)` such that `g` is the result of a Frobenius reduction at the weight `w(ϖ)` (`Singularity.IsFrobeniusDescent`). This is a named hypothesis. `Singularity.T1RationalFrobenius.frobeniusDescentRational_holds` proves it. -/
 def FrobeniusDescentRational (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -340,7 +340,7 @@ def FrobeniusDescentRational (p r : ℕ) : Prop :=
           ∃ c ∈ L, ∃ g : (henselization W.valuation (adjoin k (Set.range z)))[X],
             aeval θ₀ g = (θ - c) ^ p - (θ - c) ∧ IsFrobeniusDescent W p θ₀ (W.valuation ϖ) g
 
-/-- **The tie theorem in the rational case for Target T1** (Volume 9, Theorem 4.4.2 of the handbook, in its top form). In the setting of `Singularity.T1CaseOne.CaseOneRational`, let the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B` be `w(ϖ)`, and let it not be a value of `B`. Then each representative `g ∈ B[X]` with `g(θ₀) = ℘(θ - c)` for some `c ∈ L` has `Singularity.IsTopTie` at the weight `w(ϖ)`. This is a named hypothesis. It is not proved. -/
+/-- **The tie theorem in the rational case for Target T1** (Volume 9, Theorem 4.4.2 of the handbook, in its top form). In the setting of `Singularity.T1CaseOne.CaseOneRational`, let the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B` be `w(ϖ)`, and let it not be a value of `B`. Then each representative `g ∈ B[X]` with `g(θ₀) = ℘(θ - c)` for some `c ∈ L` has `Singularity.IsTopTie` at the weight `w(ϖ)`. This is a named hypothesis. `Singularity.T2TameRootChange.tieRational_holds` proves it. -/
 def TieRational (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -356,7 +356,7 @@ def TieRational (p r : ℕ) : Prop :=
           ∀ c ∈ L, ∀ g : (henselization W.valuation (adjoin k (Set.range z)))[X],
             aeval θ₀ g = (θ - c) ^ p - (θ - c) → IsTopTie W p θ₀ (W.valuation ϖ) g
 
-/-- **The irrational case of Case 1 for Target T2** (Volume 9, Theorem 5.3.8, the proof, Case 1, for `λ ∉ QG'`). In the setting of `Singularity.T2DefectStep.CaseOneDichotomy`, let the values `w(θ₀ - b)` with `b` in the union base `B` have no greatest lower bound in the value group of `Ω`. Then there are `c ∈ L` and `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` and `f_1(θ₀) ≠ 0` such that for each `j ≥ 2` some `a ∈ B` has `β_j w(θ₀ - a)^(j - 1) < β_1`. This is a named hypothesis. It is not proved. -/
+/-- **The irrational case of Case 1 for Target T2** (Volume 9, Theorem 5.3.8, the proof, Case 1, for `λ ∉ QG'`). In the setting of `Singularity.T2DefectStep.CaseOneDichotomy`, let the values `w(θ₀ - b)` with `b` in the union base `B` have no greatest lower bound in the value group of `Ω`. Then there are `c ∈ L` and `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` and `f_1(θ₀) ≠ 0` such that for each `j ≥ 2` some `a ∈ B` has `β_j w(θ₀ - a)^(j - 1) < β_1`. This is a named hypothesis. `Singularity.T2CaseOneIrrational.unionCaseOneIrrational_holds` proves it. -/
 def UnionCaseOneIrrational (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -399,7 +399,7 @@ def UnionCaseOneRational (p r : ℕ) : Prop :=
             ∀ j ∈ Finset.Icc 1 f.natDegree,
               W.valuation (aeval θ₀ (hasseDeriv j f)) * W.valuation ϖ ^ j ≤ 1)
 
-/-- **The Frobenius reduction in the rational case for Target T2** (Volume 9, Corollary 4.3.11 of the handbook over the union base, and the descent of Case 1 of Theorem 5.3.8). In the setting of `UnionCaseOneRational`, there are `c ∈ L` and `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` such that `f` is the result of a Frobenius reduction at the weight `w(ϖ)` (`Singularity.IsFrobeniusDescent`). This is a named hypothesis. It is not proved. -/
+/-- **The Frobenius reduction in the rational case for Target T2** (Volume 9, Corollary 4.3.11 of the handbook over the union base, and the descent of Case 1 of Theorem 5.3.8). In the setting of `UnionCaseOneRational`, there are `c ∈ L` and `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` such that `f` is the result of a Frobenius reduction at the weight `w(ϖ)` (`Singularity.IsFrobeniusDescent`). This is a named hypothesis. `Singularity.T2RadicalBase.unionFrobeniusDescentRational_holds` proves it. -/
 def UnionFrobeniusDescentRational (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -418,7 +418,7 @@ def UnionFrobeniusDescentRational (p r : ℕ) : Prop :=
           ∃ c ∈ L, ∃ f : (unionBase k W ψ)[X], aeval θ₀ f = (θ - c) ^ p - (θ - c) ∧
             IsFrobeniusDescent W p θ₀ (W.valuation ϖ) f
 
-/-- **The tie theorem in the rational case for Target T2** (Volume 9, Theorem 5.3.7 of the handbook, in its top form). In the setting of `UnionCaseOneRational`, each representative `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` for some `c ∈ L` has `Singularity.IsTopTie` at the weight `w(ϖ)`. This is a named hypothesis. It is not proved. -/
+/-- **The tie theorem in the rational case for Target T2** (Volume 9, Theorem 5.3.7 of the handbook, in its top form). In the setting of `UnionCaseOneRational`, each representative `f ∈ B[X]` with `f(θ₀) = ℘(θ - c)` for some `c ∈ L` has `Singularity.IsTopTie` at the weight `w(ϖ)`. This is a named hypothesis. `Singularity.T2TameRootChange.unionTieRational_holds` proves it. -/
 def UnionTieRational (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]

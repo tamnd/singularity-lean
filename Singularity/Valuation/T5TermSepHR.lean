@@ -96,7 +96,7 @@ def SeparableCellTwo (p : ℕ) : Prop :=
 
 The handbook also says that `(x, s₁, s₂)` are data of Target T5 and that `L/N₂'` is immediate. These parts follow from the statement here (`isImmediateSecondLevel_fieldIn`). The proof in the handbook writes `L = h(F₂)` for a finitely generated field `F₂ ⊇ F`, and takes a `p`-basis `(x, s₁, s₂)` of `F₂` (Lemmas 3.55.4 and 3.55.5). Then `F₂/k(x, s₁, s₂)` is finite and separable.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5SepOpen.separableChangeOfBase_holds` proves it. -/
 def SeparableChangeOfBase (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -122,7 +122,7 @@ def SeparableChangeOfBase (p : ℕ) : Prop :=
 
 On paper: `F` and `K` are algebraic over each other, so `τ(K) = τ(F)`, and `τ(F) ∈ {1, 2}` (Lemma 9.51.4, part 2, and Proposition 9.8.6). If both distances are infinite, then `K ⊆ cl(∅)` (Lemma 9.8.2, parts 1 and 4), so `τ(K) = 0`. The handbook states the lemma for `τ(F) = 1`, and its proof does not use `τ(F) = 1`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean: the invariant `τ`, the closures `cl(S)` and Proposition 9.8.6 are not in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5SepOpen.notBothDistancesInfinite_holds` proves it. -/
 def NotBothDistancesInfinite (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

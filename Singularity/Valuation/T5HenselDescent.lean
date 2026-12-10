@@ -442,7 +442,7 @@ def ClassONTwoDisc (p : ℕ) : Prop :=
       ∀ (m : ℕ) (x : Fin m → F) (t₁ t₂ : F), IsClassOOneBiDisc k p V W x t₁ t₂ →
         HasPropertyM k V
 
-/-- **The statement (N2-cont)** (Volume 9, Section 9.62 of the handbook). M(`F`) holds for each field `F` of (O1-bi, cont). This is a definition of a proposition, not an axiom. It is open. -/
+/-- **The statement (N2-cont)** (Volume 9, Section 9.62 of the handbook). M(`F`) holds for each field `F` of (O1-bi, cont). This is a definition of a proposition, not an axiom. `Singularity.T5TauOnePDegree.classONTwoCont_holds` proves it, because (O1-bi, cont) is empty. -/
 def ClassONTwoCont (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

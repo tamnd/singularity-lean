@@ -171,7 +171,7 @@ def PropertyMSecondLevelAlgebraic (p : ℕ) : Prop :=
         IsAlgebraicApproximationType V (IntermediateField.adjoin k (insert t₁ (Set.range x))) t₂ →
           HasPropertyM k V
 
-/-- **Part T5-R in the case of transcendental type.** The statement `Singularity.PropertyMSecondLevel` for the elements `t₂` whose approximation type over `k(x, t₁)` is not algebraic. In the setting of Part T5-R this is the case of transcendental type, the case of Target T9. This is a definition of a proposition, not an axiom. The file does not prove it, and it does not prove that it follows from `Singularity.PropertyMPseudoLimitStep`. -/
+/-- **Part T5-R in the case of transcendental type.** The statement `Singularity.PropertyMSecondLevel` for the elements `t₂` whose approximation type over `k(x, t₁)` is not algebraic. In the setting of Part T5-R this is the case of transcendental type, the case of Target T9. This is a definition of a proposition, not an axiom. The file does not prove it, and it does not prove that it follows from `Singularity.PropertyMPseudoLimitStep`. `Singularity.T5Transcendental.propertyMSecondLevelTranscendental_holds` proves it. -/
 def PropertyMSecondLevelTranscendental (p : ℕ) : Prop :=
   p.Prime → ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     (V : ValuationSubring F), (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →

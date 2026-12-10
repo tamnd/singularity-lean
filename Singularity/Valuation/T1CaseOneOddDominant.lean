@@ -263,7 +263,7 @@ noncomputable def radicalComponent {B Ω : Type*} [CommRing B] [CommRing Ω] [Al
 
 section Hypotheses
 
-/-- **The values near `θ₀`** (Volume 9, Corollary 4.2.24 in cut form). This is a named hypothesis. It is not proved. In the irrational case, the value of each nonzero polynomial `G ∈ B[X]` is constant and nonzero near `θ₀`: some `U ≠ 0` and some `a₀ ∈ B` have `w(G(a)) = U` for each `a ∈ B` with `w(θ₀ - a) ≤ w(θ₀ - a₀)`. This is the hypothesis `hval` of `Singularity.exists_goodCentre_of_cut` for the base `B`. -/
+/-- **The values near `θ₀`** (Volume 9, Corollary 4.2.24 in cut form). This is a named hypothesis. `Singularity.T1CutTranscendental.cutValueConstant_holds` proves it for `p` prime. In the irrational case, the value of each nonzero polynomial `G ∈ B[X]` is constant and nonzero near `θ₀`: some `U ≠ 0` and some `a₀ ∈ B` have `w(G(a)) = U` for each `a ∈ B` with `w(θ₀ - a) ≤ w(θ₀ - a₀)`. This is the hypothesis `hval` of `Singularity.exists_goodCentre_of_cut` for the base `B`. -/
 def CutValueConstant (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -279,7 +279,7 @@ def CutValueConstant (p r : ℕ) : Prop :=
             fun a => W.valuation
               (algebraMap (henselization W.valuation (adjoin k (Set.range z))) Ω (G.eval a)) = U
 
-/-- **The distance of a component** (Volume 9, Lemmas A3.15 and A3.16, with Corollary 4.3.11 (1)). This is a named hypothesis. It is not proved. In the irrational case, let `s ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`, let `y_i ^ (p ^ n) = z_i`, and let `K_E = B(y)`. Let `g = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ K_E[X]`. Let `1 < ρ`, and let some `w(F(θ₀) - c)` with `c ∈ K_E` be less than `ρ ^ p`. Then for each component `C_a = y ^ a R_a` with `a ≠ 0`, some `w(C_a(θ₀) - e)` with `e ∈ K_E` is less than `ρ`. This is the hypothesis `hcomp` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. It has the form of the conclusion of `Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier`. -/
+/-- **The distance of a component** (Volume 9, Lemmas A3.15 and A3.16, with Corollary 4.3.11 (1)). This is a named hypothesis. `Singularity.T2RadicalBase.radicalComponentDistance_holds` proves it. In the irrational case, let `s ∈ L` and `g ∈ B[X]` with `g(θ₀) = ℘(θ) - ℘(s)`, let `y_i ^ (p ^ n) = z_i`, and let `K_E = B(y)`. Let `g = F + ℘(∑_a y ^ a R_a)` with `R_a ∈ B[X]` and `F ∈ K_E[X]`. Let `1 < ρ`, and let some `w(F(θ₀) - c)` with `c ∈ K_E` be less than `ρ ^ p`. Then for each component `C_a = y ^ a R_a` with `a ≠ 0`, some `w(C_a(θ₀) - e)` with `e ∈ K_E` is less than `ρ`. This is the hypothesis `hcomp` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. It has the form of the conclusion of `Singularity.exists_valuation_aeval_sub_lt_of_artinSchreier`. -/
 def RadicalComponentDistance (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -304,7 +304,7 @@ def RadicalComponentDistance (p r : ℕ) : Prop :=
               ∃ e ∈ henselization W.valuation (adjoin k (Set.range z)) ⊔ adjoin k (Set.range y),
                 W.valuation ((radicalComponent y R a).eval θ₀ - e) < ρ
 
-/-- **The Taylor weights near `θ₀`** (Volume 9, Lemma 4.2.26, the lower half, in cut form). This is a named hypothesis. It is not proved. In the irrational case, let `y_i ^ (p ^ n) = z_i` and `K_E = B(y)`. Let `G ∈ K_E[X]` and `e ∈ K_E`. Then some `a₃ ∈ B` has `w(G^[i](θ₀)) w(θ₀ - a₃) ^ i < w(G(θ₀) - e)` for each `1 ≤ i ≤ deg G`. This is the hypothesis `hadm` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. -/
+/-- **The Taylor weights near `θ₀`** (Volume 9, Lemma 4.2.26, the lower half, in cut form). This is a named hypothesis. `Singularity.T1CutTranscendental.cutTaylorBound_holds` proves it for `p` prime. In the irrational case, let `y_i ^ (p ^ n) = z_i` and `K_E = B(y)`. Let `G ∈ K_E[X]` and `e ∈ K_E`. Then some `a₃ ∈ B` has `w(G^[i](θ₀)) w(θ₀ - a₃) ^ i < w(G(θ₀) - e)` for each `1 ≤ i ≤ deg G`. This is the hypothesis `hadm` of `Singularity.isCutLinearlyDominant_of_negativeDescent_of_componentDistance` with `E = K_E`. -/
 def CutTaylorBound (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]

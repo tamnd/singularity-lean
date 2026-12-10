@@ -434,7 +434,7 @@ end Exchange
 
 The handbook states it for `K = K₀ = k(x)` and `Λ = Λ^{ac}(V)`, and its proof works for each subfield `K`. On `K(V)` the map `∂` is `d/dV`. The bound on `K(V)` is Lemma 9.4.2: write `y = c ∏ (V - aᵢ)^{±1}` with `aᵢ` algebraic over `K`; then `∂ y / y = ∑ ± 1/(V - aᵢ)`. The bound makes `∂` continuous, so it extends to the closure `L_V`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5EtaleExchange.completionDerivation_holds` proves it. -/
 def CompletionDerivation : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed (HahnSeries ℝ k)] (K : Subfield (HahnSeries ℝ k))
     (V : HahnSeries ℝ k) (Λ : ℝ),
@@ -445,7 +445,7 @@ def CompletionDerivation : Prop :=
 
 The handbook states it for `K = K₀ = k(x)`, and its proof works for each such subfield `K`. The proof approximates `ℓ` by `A(V)/C(V)` with `A, C ∈ K[Y]`, bounds the derivatives of `f` at `V` with Lemma 9.4.2, finds the root `V'` near `V` with Hensel's lemma (Lemma 10.9.3) in the complete field `L_V`, and gets `L_{V'} = L_V` from Lemma 9.10.2.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5EtaleExchange.etaleExchangeRoot_holds` proves it. -/
 def EtaleExchangeRoot : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed (HahnSeries ℝ k)] (K : Subfield (HahnSeries ℝ k))
     (V : HahnSeries ℝ k) (Λ : ℝ) (D : HahnSeries ℝ k → HahnSeries ℝ k),

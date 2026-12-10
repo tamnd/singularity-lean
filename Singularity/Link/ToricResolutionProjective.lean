@@ -124,7 +124,7 @@ theorem subdivisionMorphism_refl (F : Fan r) :
 
 /-- **Corollary 6.5.4(2)** of Volume 10 for one star subdivision, as a hypothesis. For every fan `Σ` and every primitive `v` in the support of `Σ`, the toric morphism `X_{Σ^*(v)} → X_Σ` is the normalized blowup of `X_Σ` along an ideal sheaf `I'` that is the unit ideal on the chart `U_σ` of every cone `σ ∈ Σ` not containing `v`, so that the support of `I'` misses `U_σ`.
 
-The book proves Corollary 6.5.4(2) for every subdivision `Σ'` projective over `Σ` with support function `φ`, with `I'` the unit ideal on `U_σ` when `φ = 0` on `σ`. The star subdivision is projective with the support function `φ_v` of (6.4.3) (Theorem 6.5.3(1)), which vanishes on the cones not containing `v`. The ideal sheaf `I'` is glued from the ideals `I'_σ` of `Singularity.Toric.supportIdeal`. This is not yet proved in Lean, and the results of this file take it as a hypothesis. -/
+The book proves Corollary 6.5.4(2) for every subdivision `Σ'` projective over `Σ` with support function `φ`, with `I'` the unit ideal on `U_σ` when `φ = 0` on `σ`. The star subdivision is projective with the support function `φ_v` of (6.4.3) (Theorem 6.5.3(1)), which vanishes on the cones not containing `v`. The ideal sheaf `I'` is glued from the ideals `I'_σ` of `Singularity.Toric.supportIdeal`. The results of this file take it as a hypothesis, and `Singularity.Fan.starSubdivisionIsNormalizedBlowup` in `Link/ToricStarBlowup.lean` proves it over every field. -/
 def StarSubdivisionIsNormalizedBlowup : Prop :=
   ∀ (r : ℕ) (F F' : Fan r) (v : Fin r → ℤ) (h : ∀ τ ∈ F'.cones, ∃ σ ∈ F.cones, τ ≤ σ),
     IsPrimitive v → toReal v ∈ support F.cones → F'.cones = starSubdivision F.cones v →
