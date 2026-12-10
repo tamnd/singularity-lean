@@ -14,7 +14,9 @@ Item PC.3b of the plan for the restated Statement P on issue #1432. A ball famil
 The conditions are proved one field of `ChainConditions` at a time. The torus expansion exists for every link frame (PC.2, `LinkFrame.exists_isTorusExpansion`). For the group law field:
 
 * A flow of the chain that is carried from the chain of `A` along an onto map of function fields is a coaction of the law carried along that map, and regular functions pull back. This is the argument of PC.3a.
-* A ball flow is defined through Theorem 3.3.5(c) of Volume 10 of the handbook (`IsRingPBasis.existsUnique_ringHom_mvPowerSeries`): a ring map `K → K⟦X⟧` with constant term the identity is determined by its values on the `p`-basis. The same uniqueness in two variables reduces the coaction condition `θ^{(S)} ∘ θ^{(T)} = θ(S + T + c S T)` to the members of the `p`-basis (`LinkFrame.isGroupLawCoaction_of_isRingPBasis`). If the flow fixes `T`, both sides send `x_j + ...` to `x_j + T S + T T'` for a translation, a coaction of the additive law (`c = 0`), and to `x_j (1 + T S)(1 + T T') = x_j (1 + T (S + T' + T S T'))` for a log translation, a coaction of `X + Y + T X Y` (`c = T`). So a log translation needs `T` to be regular at every point of the chart, as the members of a `p`-basis of regular functions on the chart are.
+* A ball flow is defined through Theorem 3.3.5(c) of Volume 10 of the handbook (`IsRingPBasis.existsUnique_ringHom_mvPowerSeries`): a ring map `K → K⟦X⟧` with constant term the identity is determined by its values on the `p`-basis. The same uniqueness in two variables reduces the coaction condition `θ^{(S)} ∘ θ^{(T)} = θ(S + T + c S T)` to the members of the `p`-basis (`LinkFrame.isGroupLawCoaction_of_isRingPBasis`). If the flow fixes `T`, both sides send `x_j + ...` to `x_j + T S + T T'` for a translation, a coaction of the additive law (`c = 0`), and to `x_j (1 + T S)(1 + T T') = x_j (1 + T (S + T' + T S T'))` for a log translation, a coaction of `X + Y + T X Y` (`c = T`). So a log translation needs `T` to be regular at every point of the chart.
+
+For the integrality field (PC.1f), the carried flows keep the level of the flows of `A` (`LinkFrame.isScaledIntegral_of_map`). The ball flows are integral when the `p`-basis is a local `p`-basis of the chart (`LinkFrame.IsLocalPBasis`), which also makes `T` regular. That a `p`-basis of the stalk at one point is a local `p`-basis on a neighbourhood is left to item PC.9.
 
 ## Main definitions
 
@@ -25,7 +27,7 @@ The conditions are proved one field of `ChainConditions` at a time. The torus ex
 
 * `LinkFrame.isGroupLawCoaction_of_isRingPBasis`: the coaction condition holds once it holds on a `p`-basis.
 * `LinkFrame.isGroupLawCoaction_translationFlow`, `LinkFrame.isGroupLawCoaction_logFlow`: the ball flows are coactions of `X + Y` and of `X + Y + T X Y`.
-* `LinkFrame.groupLaw_of_append`: the group law field for a carried chain followed by coactions.
+* `LinkFrame.groupLaw_of_append`, `LinkFrame.integral_of_append`: the group law field and the integrality field for a carried chain followed by coactions.
 * `LinkFrame.ChainConditions.of_append`, `LinkFrame.ChainConditions.of_ballFamily`: the chain conditions for a carried chain followed by coactions, and for a chain followed by a ball family on a chart.
 -/
 
@@ -217,6 +219,28 @@ theorem isGroupLawCoaction_logFlow {T : K} {j : ι} (hT : logFlow hx T j T = Pow
     exact iterFlow_eq_lawFlow_of_eq_C_mul (logFlow_coord_self hx T i) hT
   · exact iterFlow_eq_lawFlow_of_eq_C T (logFlow_coord_of_ne hx T hij)
 
+/-- If the members of the `p`-basis are the images of `y` under `φ : R → K`, a translation of radius `x_{j₀}` sends each `x_i` to a series with coefficients in `φ(R)`. -/
+theorem translationFlow_mem_range {R : Type*} [CommRing R] (φ : R →+* K) {y : ι → R}
+    (hy : ∀ i, φ (y i) = x i) (j₀ j i : ι) :
+    translationFlow hx (x j₀) j (x i) ∈ (PowerSeries.map φ).range := by
+  by_cases hij : i = j
+  · subst hij
+    rw [translationFlow_coord_self]
+    exact ⟨PowerSeries.C (y i) + PowerSeries.C (y j₀) * PowerSeries.X, by simp [hy]⟩
+  · rw [translationFlow_coord_of_ne hx _ hij]
+    exact ⟨PowerSeries.C (y i), by simp [hy]⟩
+
+/-- If the members of the `p`-basis are the images of `y` under `φ : R → K`, a log translation of radius `x_{j₀}` sends each `x_i` to a series with coefficients in `φ(R)`. -/
+theorem logFlow_mem_range {R : Type*} [CommRing R] (φ : R →+* K) {y : ι → R}
+    (hy : ∀ i, φ (y i) = x i) (j₀ j i : ι) :
+    logFlow hx (x j₀) j (x i) ∈ (PowerSeries.map φ).range := by
+  by_cases hij : i = j
+  · subst hij
+    rw [logFlow_coord_self]
+    exact ⟨PowerSeries.C (y i) * (1 + PowerSeries.C (y j₀) * PowerSeries.X), by simp [hy]⟩
+  · rw [logFlow_coord_of_ne hx _ hij]
+    exact ⟨PowerSeries.C (y i), by simp [hy]⟩
+
 end Coaction
 
 variable {k : Type u} [Field k]
@@ -245,20 +269,48 @@ theorem groupLaw_of_append {A B : LinkFrame.{u} k} (hA : A.ChainConditions)
     exact iterFlow_map ι hθ (hflow i) g
   | right j => exact hnew j
 
-/-- **The chain conditions for an appended chain.** The frame `B` of `LinkFrame.groupLaw_of_append`, whose chain is the chain of a frame `A` with the chain conditions carried along `ι`, followed by coactions of laws `X + Y + c X Y` with `c` regular at every point, has the chain conditions. The torus expansion exists for every link frame (PC.2). -/
+/-- **The integrality field for an appended chain.** Let `B` be a frame with a morphism `h : X_B ⟶ X_A` whose maps of local rings are onto, a map `ι : K_A → K_B` that extends them, and the boundary of `B` in the ideal generated by the boundary of `A`. If the chain of `B` is the chain of `A` carried along `ι` with the same radii, followed by `r` integral flows, and `A` has the chain conditions, then every flow of `B` is integral. -/
+theorem integral_of_append {A B : LinkFrame.{u} k} (hA : A.ChainConditions)
+    (h : B.X ⟶ A.X) (ι : A.X.functionField →+* B.X.functionField)
+    (hι : ∀ z, ι.comp (algebraMap (A.X.presheaf.stalk (h z)) A.X.functionField) =
+      (algebraMap (B.X.presheaf.stalk z) B.X.functionField).comp (h.stalkMap z).hom)
+    (hstalk : ∀ z, Function.Surjective (h.stalkMap z).hom)
+    (hbd : ∀ z, stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
+    {r : ℕ} (hlen : B.chainLength = A.chainLength + r)
+    (hflow : ∀ i g, B.flow (Fin.cast hlen.symm (Fin.castAdd r i)) (ι g) =
+      PowerSeries.map ι (A.flow i g))
+    (hrad : ∀ i, B.radius (Fin.cast hlen.symm (Fin.castAdd r i)) = A.radius i)
+    (hnew : ∀ j : Fin r, ∃ N, B.IsIntegralFlow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) N) :
+    ∀ i, ∃ N, B.IsIntegralFlow i N := by
+  intro j
+  obtain ⟨j, rfl⟩ : ∃ j', Fin.cast hlen.symm j' = j := ⟨Fin.cast hlen j, by simp⟩
+  cases j using Fin.addCases with
+  | left i =>
+    obtain ⟨N, hN, hint⟩ := hA.integral i
+    exact ⟨N, (hrad i).trans hN, isScaledIntegral_of_map h ι hι hstalk hbd (hflow i) hint⟩
+  | right j => exact hnew j
+
+/-- **The chain conditions for an appended chain.** The frame `B` of `LinkFrame.groupLaw_of_append`, whose chain is the chain of a frame `A` with the chain conditions carried along `ι` with the same radii, followed by integral coactions of laws `X + Y + c X Y` with `c` regular at every point, has the chain conditions, if the maps of local rings along `h` are onto and the boundary of `B` lies in the ideal generated by the boundary of `A`. The torus expansion exists for every link frame (PC.2). -/
 theorem ChainConditions.of_append {A B : LinkFrame.{u} k} (hA : A.ChainConditions)
     (h : B.X ⟶ A.X) (ι : A.X.functionField →+* B.X.functionField)
     (hι : ∀ z, ι.comp (algebraMap (A.X.presheaf.stalk (h z)) A.X.functionField) =
       (algebraMap (B.X.presheaf.stalk z) B.X.functionField).comp (h.stalkMap z).hom)
-    (hsurj : Function.Surjective ι) {r : ℕ} (hlen : B.chainLength = A.chainLength + r)
+    (hsurj : Function.Surjective ι) (hstalk : ∀ z, Function.Surjective (h.stalkMap z).hom)
+    (hbd : ∀ z, stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
+    {r : ℕ} (hlen : B.chainLength = A.chainLength + r)
     (hflow : ∀ i g, B.flow (Fin.cast hlen.symm (Fin.castAdd r i)) (ι g) =
       PowerSeries.map ι (A.flow i g))
+    (hrad : ∀ i, B.radius (Fin.cast hlen.symm (Fin.castAdd r i)) = A.radius i)
     (hnew : ∀ j : Fin r, ∃ c, (∀ z, B.IsRegularRatAt z c) ∧
-      IsGroupLawCoaction (B.flow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j))) c) :
+      IsGroupLawCoaction (B.flow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j))) c)
+    (hint : ∀ j : Fin r, ∃ N, B.IsIntegralFlow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) N) :
     B.ChainConditions :=
-  ⟨B.exists_isTorusExpansion, groupLaw_of_append hA h ι hι hsurj hlen hflow hnew⟩
+  ⟨B.exists_isTorusExpansion, groupLaw_of_append hA h ι hι hsurj hlen hflow hnew,
+    integral_of_append hA h ι hι hstalk hbd hlen hflow hrad hint⟩
 
-/-- **The chain conditions for an appended ball family.** Let `A` be a frame with the chain conditions, for instance a cube frame (`LinkFrame.CubeFrame.chainConditions`), and `B` a frame on a chart, an open subset of `X_A` through the open immersion `h`. Let `x` be a finite `p`-basis of `K_B` and `T = x_{j₀}` a member of it, regular at every point of the chart. If the chain of `B` is the chain of `A` carried along `ι`, followed by a ball family of radius `T`, one translation or log translation along each coordinate `x_{σ j} ≠ T`, then `B` has the chain conditions. -/
+/-- **The chain conditions for an appended ball family.** Let `A` be a frame with the chain conditions, for instance a cube frame (`LinkFrame.CubeFrame.chainConditions`), and `B` a frame on a chart, an open subset of `X_A` through the open immersion `h`, whose boundary lies in the ideal generated by the boundary of `A`. Let `x` be a finite `p`-basis of `K_B` that is a local `p`-basis of the chart (`LinkFrame.IsLocalPBasis`): at every point of the chart the `x_i` lift to germs `y_i` and every germ lies in `frobeniusAdjoin p y`. Let `T = x_{j₀}` be a member of it. If the chain of `B` is the chain of `A` carried along `ι` with the same radii, followed by a ball family of radius `T` with radii `e^(-N_j)`, one translation or log translation along each coordinate `x_{σ j} ≠ T`, then `B` has the chain conditions.
+
+The local `p`-basis is what makes the ball flows integral, and it gives the regularity of `T`. Regularity of the `x_i` alone is not enough. For `x = t^(p+1)` on the affine line in characteristic `p`, `x` is a `p`-basis of `k(t)`, regular everywhere, and `dx = t^p dt`. The translation `x ↦ x + X` has the derivation `θ_1 = t^(-p) d/dt` as its term of degree one, which sends the germ `t` to `t^(-p)`, not regular at `t = 0`. There the germ `t` is not in `frobeniusAdjoin p x`. A family of log coordinates is covered when the generators of the monoid are among the `x_i`. -/
 theorem ChainConditions.of_ballFamily {A B : LinkFrame.{u} k} (hA : A.ChainConditions)
     (h : B.X ⟶ A.X) [IsOpenImmersion h] (ι : A.X.functionField →+* B.X.functionField)
     (hι : ∀ z, ι.comp (algebraMap (A.X.presheaf.stalk (h z)) A.X.functionField) =
@@ -267,20 +319,33 @@ theorem ChainConditions.of_ballFamily {A B : LinkFrame.{u} k} (hA : A.ChainCondi
     (hflow : ∀ i g, B.flow (Fin.cast hlen.symm (Fin.castAdd r i)) (ι g) =
       PowerSeries.map ι (A.flow i g))
     {p : ℕ} [Fact p.Prime] [CharP B.X.functionField p] {n : Type*} [Fintype n] [DecidableEq n]
-    {x : n → B.X.functionField} (hx : IsRingPBasis p x) (j₀ : n) (σ : Fin r → n)
-    (hσ : ∀ j, σ j ≠ j₀) (hT : ∀ z, B.IsRegularRatAt z (x j₀))
+    {x : n → B.X.functionField} (hx : IsRingPBasis p x) (hloc : B.IsLocalPBasis p x) (j₀ : n)
+    (σ : Fin r → n) (hσ : ∀ j, σ j ≠ j₀)
     (hball : ∀ j, B.flow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) =
         translationFlow hx (x j₀) (σ j) ∨
-      B.flow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) = logFlow hx (x j₀) (σ j)) :
+      B.flow (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) = logFlow hx (x j₀) (σ j))
+    (hbd : ∀ z, stalkIdeal B.boundary z ≤ (stalkIdeal A.boundary (h z)).map (h.stalkMap z).hom)
+    (hrad : ∀ i, B.radius (Fin.cast hlen.symm (Fin.castAdd r i)) = A.radius i)
+    (hradNew : ∀ j, ∃ N : ℕ,
+      B.radius (Fin.cast hlen.symm (Fin.natAdd A.chainLength j)) = Real.exp (-(N : ℝ))) :
     B.ChainConditions := by
-  refine hA.of_append h ι hι (surjective_of_isOpenImmersion h ι hι) hlen hflow fun j => ?_
-  rcases hball j with hj | hj
-  · refine ⟨0, B.isRegularRatAt_zero, ?_⟩
-    rw [hj]
-    exact isGroupLawCoaction_translationFlow hx (translationFlow_coord_of_ne hx _ (hσ j).symm)
-  · refine ⟨x j₀, hT, ?_⟩
-    rw [hj]
-    exact isGroupLawCoaction_logFlow hx (logFlow_coord_of_ne hx _ (hσ j).symm)
+  refine hA.of_append h ι hι (surjective_of_isOpenImmersion h ι hι)
+    (fun z => (CategoryTheory.ConcreteCategory.bijective_of_isIso (h.stalkMap z)).2) hbd hlen hflow
+    hrad (fun j => ?_) fun j => ?_
+  · rcases hball j with hj | hj
+    · refine ⟨0, B.isRegularRatAt_zero, ?_⟩
+      rw [hj]
+      exact isGroupLawCoaction_translationFlow hx (translationFlow_coord_of_ne hx _ (hσ j).symm)
+    · refine ⟨x j₀, fun z => hloc.isRegularRatAt z j₀, ?_⟩
+      rw [hj]
+      exact isGroupLawCoaction_logFlow hx (logFlow_coord_of_ne hx _ (hσ j).symm)
+  · obtain ⟨N, hN⟩ := hradNew j
+    refine ⟨N, hN, ?_⟩
+    rcases hball j with hj | hj <;> rw [hj]
+    · exact hloc.isScaledIntegral (constantCoeff_translationFlow hx _ _)
+        (fun z _ hy i => translationFlow_mem_range hx _ hy j₀ (σ j) i) N
+    · exact hloc.isScaledIntegral (constantCoeff_logFlow hx _ _)
+        (fun z _ hy i => logFlow_mem_range hx _ hy j₀ (σ j) i) N
 
 end LinkFrame
 

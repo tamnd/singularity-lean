@@ -14,19 +14,23 @@ This file defines the class of link frames on which the proof of the restated St
 
 * `LinkFrame.IsGroupLawCoaction θ c`: the flow `θ` is a coaction of the formal group law `X + Y + c X Y`.
 * `LinkFrame.IsRegularRatAt z c`: the rational function `c` is regular at `z`.
-* `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion and every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` regular at every point.
+* `LinkFrame.IsScaledIntegral A θ N`, `LinkFrame.IsIntegralFlow A i N`: the flow `θ` is integral after scaling by `π^N`, and the flow `θ_i` is, with radius `Λ_i = e^(-N)`.
+* `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion, every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` regular at every point, and every flow is integral for some `N`.
 
 ## Main results
 
 * `LinkFrame.isTorusExpansion_C`: for a frame of torus rank `0` the constant map is the torus expansion.
 * `LinkFrame.isGaussOne_C`: a germ of norm `1` at the centre of `w` has Gauss norm `1` at `w`.
 * `LinkFrame.codimLE_trdeg`: a frame with a torus expansion has codimension at most `trdeg_k K` at every point of its link.
+* `LinkFrame.IsScaledIntegral.mono`: integrality after scaling by `π^N` passes to every `N' ≥ N`.
 * `LinkFrame.chainConditions_of_isTrivial`: the trivial frames satisfy the chain conditions.
 * `LinkFrame.ChainConditions.exists_codimLE`: every frame with the chain conditions has a codimension bound.
 
 ## The choices
 
 The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`. The constant `c` is asked to be zero or regular at every point, and zero is regular. A boundary monomial would be too strong: the constant `T` of a log translation is a coordinate of the chart, which need not be a boundary monomial. The codimension bounds below use the torus expansion only.
+
+The integrality field is the fallback of item PC.4s.1 on issue #1432. For every flow `θ_i` there is `N_i` with `Λ_i = e^(-N_i)` such that, at every point `x` and for a generator `a` of `π` at `x`, the series `∑_m a^(N_i m) θ_{i,m}(f) T^m` has coefficients in `𝒪_{X,x}` for every germ `f` at `x`. Since `|π|_w = e^(-1)` on the link, this is condition (C2) in algebraic form. It is stated for every generator `a`, as two generators differ by a unit. It passes to a larger `N_i` (`LinkFrame.IsScaledIntegral.mono`), with the radius lowered to `e^(-N_i)` (`LinkFrame.ChainConditions.withRadius`), which is how frames with other radii are brought into the class.
 
 The class may gain more conditions when the proofs of P5 to P8 need them (items PC.3 and PC.9 on issue #1432), as long as the trivial frames keep them and the constructions of the triple induction preserve them.
 -/
@@ -57,11 +61,32 @@ def IsRegularRatAt (z : A.X) (c : A.X.functionField) : Prop :=
 theorem isRegularRatAt_zero (z : A.X) : A.IsRegularRatAt z 0 :=
   ⟨0, map_zero _⟩
 
-/-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), and every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is regular at every point of `X`, for instance zero. -/
+/-- The ring map `θ : K → K⟦T⟧` is integral after scaling by `π^N`: for every point `x`, every generator `a` of the boundary `π` at `x`, every germ `f` at `x` and every `m`, the rational function `a^(N m) θ_m(f)` is regular at `x`. So the series `∑_m a^(N m) θ_m(f) T^m` has coefficients in `𝒪_{X,x}`. -/
+def IsScaledIntegral (θ : A.X.functionField →+* PowerSeries A.X.functionField) (N : ℕ) : Prop :=
+  ∀ (x : A.X) (a : A.X.presheaf.stalk x), stalkIdeal A.boundary x = Ideal.span {a} →
+    ∀ (f : A.X.presheaf.stalk x) (m : ℕ), A.IsRegularRatAt x
+      (algebraMap _ A.X.functionField a ^ (N * m) *
+        PowerSeries.coeff m (θ (algebraMap _ A.X.functionField f)))
+
+/-- The flow `θ_i` of the chain is integral of level `N`: its radius is `Λ_i = e^(-N)`, and it is integral after scaling by `π^N` (`IsScaledIntegral`). -/
+def IsIntegralFlow (i : Fin A.chainLength) (N : ℕ) : Prop :=
+  A.radius i = Real.exp (-(N : ℝ)) ∧ A.IsScaledIntegral (A.flow i) N
+
+/-- Integrality after scaling by `π^N` passes to every `N' ≥ N`: `a^(N' m) θ_m(f) = a^((N' - N) m) a^(N m) θ_m(f)`. -/
+theorem IsScaledIntegral.mono {A : LinkFrame.{u} k}
+    {θ : A.X.functionField →+* PowerSeries A.X.functionField} {N N' : ℕ}
+    (h : A.IsScaledIntegral θ N) (hN : N ≤ N') : A.IsScaledIntegral θ N' := by
+  intro x a ha f m
+  obtain ⟨r, hr⟩ := h x a ha f m
+  refine ⟨a ^ ((N' - N) * m) * r, ?_⟩
+  rw [map_mul, map_pow, hr, ← mul_assoc, ← pow_add, ← add_mul, Nat.sub_add_cancel hN]
+
+/-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is regular at every point of `X`, for instance zero, and every flow `θ_i` is integral of some level `N_i` (`IsIntegralFlow`): `Λ_i = e^(-N_i)`, and `θ_i` is integral after scaling by `π^(N_i)`. -/
 structure ChainConditions : Prop where
   exists_torusExpansion : ∃ τ, A.IsTorusExpansion τ
   groupLaw : ∀ i, ∃ c : A.X.functionField,
     (∀ z, A.IsRegularRatAt z c) ∧ IsGroupLawCoaction (A.flow i) c
+  integral : ∀ i, ∃ N : ℕ, A.IsIntegralFlow i N
 
 /-- For a frame of torus rank `0` the constant map `f ↦ f` is the torus expansion. -/
 theorem isTorusExpansion_C (h : A.rank = 0) : A.IsTorusExpansion MvPowerSeries.C := by
@@ -114,7 +139,7 @@ theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A
 /-- The trivial frames satisfy the chain conditions: the torus expansion is the constant map, and the chain is empty. -/
 theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by
   have : IsEmpty (Fin A.chainLength) := by rw [h.2]; infer_instance
-  exact ⟨⟨_, A.isTorusExpansion_C h.1⟩, isEmptyElim⟩
+  exact ⟨⟨_, A.isTorusExpansion_C h.1⟩, isEmptyElim, isEmptyElim⟩
 
 /-- Every frame with the chain conditions has codimension at most some `m` at every point of its link, namely `m = trdeg_k K` (`codimLE_trdeg`). -/
 theorem ChainConditions.exists_codimLE {A : LinkFrame.{u} k} (h : A.ChainConditions) :
