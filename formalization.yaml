@@ -88325,3 +88325,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 3, a regular support function from a regular projective subdivision: a subdivision of a complex of toric monoids into regular fans with compatible support functions phi_t gives a regular integral support function: for each cell t the forms D m, one for each cone of the fan of t, where m >= phi_t on sigma_t with equality exactly on that cone and D is a common denominator.'
+    - name: Singularity.ConeComplex.isRegular_map_incl
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: the face map R^{r_s} to R^{r_t} carries regular cones to regular cones: primitive linearly independent generators map to such generators, and a lattice point of the image parallelepiped is the image of one of the original.'
+    - name: Singularity.ConeComplex.Subdivision.carried_of_not_isRegular
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: if the fans of all cells w < c are regular, a cone of Sigma_c that is not regular lies in no image of sigma_w with w < c.'
+    - name: Singularity.ConeComplex.Subdivision.exists_isRegularFan_of_isSimplicialFan
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: if the fans of all cells w < c are regular and Sigma_c is simplicial, star subdivisions make Sigma_c regular and keep the fans of the cells not above c; the multiset of multiplicities drops at each step.'
+    - name: Singularity.ConeComplex.Subdivision.exists_isRegularFan_at
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: if the fans of all cells w < c are regular, star subdivisions make Sigma_c regular and keep the fans of the cells not above c: first the cones that are not simplicial, least dimension first, then the simplicial case.'
+    - name: Singularity.ConeComplex.exists_regular_subdivision
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: a finite complex of toric monoids has a projective subdivision by regular fans, compatible with the face maps, by induction on the cells whose lower cells are not all regular.'
+    - name: Singularity.ConeComplex.hasRegularSupport
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: a finite complex of toric monoids has a regular integral support function, the support function of a regular projective subdivision.'
+    - name: Singularity.ConeComplex.hasRegularExponents
+      kind: theorem
+      status: proved
+      note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: a finite complex of toric monoids has compatible exponents q^t whose normal fans on the cones sigma_t are regular, the combinatorial input of the toric step.'
