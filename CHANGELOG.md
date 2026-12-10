@@ -7,6 +7,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - New `Flows/Proof/Action/LiftPoint`, item F37 of the proof of Statement F, part 2a: limits of series in one variable over a spherically complete field, the point of a restricted series lift at a point of the closed unit disc as a ring map bounded and close to the inclusion with the given value of the lifted action, Gauss points over a set, and the non-null arc of a lift (`Arc.IsSeriesLimit`, `Arc.liftPoint`, `Arc.IsGaussPointOver`, `Arc.CurveSetting.isNonNullArc_arc`) (#3173)
+- New `Flows/Proof/Inputs`, item F42 of the proof of Statement F, part 2: the eleven inputs of the descent at one level (`Model.ExistsTopCoordinates`, `Model.ExistsIsometricLevel`, `Model.ExistsOrthonormalFrame`, `Model.FlowOfNotWound`, `Model.DeckPropertiesAtLevels`, `Model.FlowOfInfiniteDecks`, `Model.InvLevelOfDeckFinite`, `Model.FiniteZeroPairsOfWound`, `Model.FlatLevelOfFinitePairs`, `Model.WoundDichotomy`, `Model.NotWoundAtEnd`), bundled with the initial model in `Model.DescentInputs`, which gives `Model.ModelStep`, `Model.NoModelAtEnd` and Statement F over perfect fields (`Model.approximateAdditiveFlowPerfectInDim_of_inputs`).
+- New `Flows/Proof/Frame/Reduced`, item F29a of the proof of Statement F: the reduced relations of an orthonormal flag frame and wound frames (`Hull.OrthonormalFlagFrame.reducedRelations`, `Hull.OrthonormalFlagFrame.IsWound`).
 
 ## 0.11.169 - 2026-12-11
 

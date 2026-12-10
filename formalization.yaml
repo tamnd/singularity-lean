@@ -1055,6 +1055,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The three inputs over every perfect field of characteristic p give Statement F over every perfect field, with item F4.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.reducedRelations
+      kind: definition
+      status: proved
+      note: 'Item F29a of the plan for the proof of Statement F, milestone M4, issue #1434. The reduced relations of an orthonormal flag frame: the reductions to the residue field of K'' of the integral polynomials G with |G(x)| < 1, of total degree at most the degree bound N of the frame.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.IsWound
+      kind: definition
+      status: proved
+      note: 'Item F29a of the plan for the proof of Statement F, milestone M4, issue #1434. An orthonormal flag frame is wound when its reduced relations are wound over the residue field of K''. This depends only on the reduction ideal of the frame vectors.'
+    - name: Singularity.Hull.OrthonormalFlagFrame.IsWound.eq_map_C
+      kind: theorem
+      status: proved
+      note: 'Item F29a of the plan for the proof of Statement F, milestone M4, issue #1434. Lower unitriangular polynomial curves over a separable extension of the residue field that stabilize the reduced relations of a wound frame are constant.'
+    - name: Singularity.Model.ExistsTopCoordinates
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F22: over a large field, a model at level j with fibre coordinates has quotient coordinates of the kind top.'
+    - name: Singularity.Model.ExistsIsometricLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F26: a model with fibre coordinates and quotient coordinates of the kind kappa gives isometric level data of the kind kappa preserving orthonormality; deck properties pass to S0 and finiteness of deck transformations comes back.'
+    - name: Singularity.Model.ExistsOrthonormalFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F28: level data preserving orthonormality have an orthonormal flag frame.'
+    - name: Singularity.Model.FlowOfNotWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F41: an orthonormal flag frame of level data that is not wound gives a separating flow.'
+    - name: Singularity.Model.DeckPropertiesAtLevels
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties.'
+    - name: Singularity.Model.FlowOfInfiniteDecks
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F31: infinitely many deck transformations of S0 at level data of the kind top give a separating flow.'
+    - name: Singularity.Model.InvLevelOfDeckFinite
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F24: a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind inv.'
+    - name: Singularity.Model.FiniteZeroPairsOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F34: at level data of the kind inv, a wound frame forces finitely many points with the base value of the origin.'
+    - name: Singularity.Model.FlatLevelOfFinitePairs
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: a model with finitely many points over the base value of the origin has quotient coordinates of the kind flat.'
+    - name: Singularity.Model.WoundDichotomy
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F36: a wound frame of level data of the kind flat at level j + 1 gives a separating flow or a model at level j.'
+    - name: Singularity.Model.NotWoundAtEnd
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F33: at the level s < n of the state frame, frames of level data of the kind top are not wound.'
+    - name: Singularity.Model.DescentInputs
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The initial model and the eleven inputs at one level, bundled.'
+    - name: Singularity.Model.DescentInputs.modelStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The inputs give the step of the descent: top level data, finiteness of the deck transformations, level data of the kinds inv and flat, then the wound dichotomy.'
+    - name: Singularity.Model.DescentInputs.noModelAtEnd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The inputs give the end of the descent: a model at level s gives top level data with a wound frame, which the input F33 excludes.'
+    - name: Singularity.Model.approximateAdditiveFlowPerfectInDim_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). The inputs of the descent over every perfect field of characteristic p give Statement F over perfect fields in every dimension.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
