@@ -15,6 +15,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.138 - 2026-12-10
+
+Complete Noetherian local rings and quasi-excellent rings are Nagata in every characteristic, which proves the cited excellent_isNagataRing. The characteristic p toric step enters OneBlowupInputs, Kato row 3 gains the log fan ideal and regular support functions, and the Abhyankar case of local uniformization is no longer a hypothesis downstream.
+
+### Added
+
+- `FiniteNormalizationNagata`: the first clause of Theorem 6.2.4 in all characteristics from the two remaining inputs of the theorem of Nagata (A.1.19) (#2893).
+- `LogFanData.exists_isRegularMonomialIdealAt`, `LogFanData.toricResolution` and `LogFanData.logRegularResolution`: the ideal of a log fan with regular exponents gives the conclusions of Theorems 12.1.3 and 6.5.6 in characteristic p (#2895).
+- `ToricResolutionOfLogRegularCharP` and `OneBlowupInputs.of_charP`: the characteristic p toric step of Theorem 12.1.3 as the toricResolution field of OneBlowupInputs (#2896).
+- `CompleteNagataMixed` and `CompleteNagata`: complete Noetherian local rings are Nagata in every characteristic, quasi-excellent rings are Nagata, and `excellentIsNagataRing` proves the formerly cited excellent_isNagataRing (#2899).
+- `ConeComplex.Subdivision.hasRegularSupport`: a regular projective subdivision of a cone complex gives a regular support function (#2900).
+
+### Changed
+
+- `localUniformization_abhyankar` is no longer a hypothesis of the reductions in OpenCaseNonAbhyankar, OpenCaseRankOne, T7MonomialJacobianStep, TrdegTwoHard, T6PerfectCell, T7Assembly and T8LUReg (#2898).
+- 14 unused imports are removed from the main line, cutting rebuild cascades (#2897).
+- The statements manifest hash of ToricStep.lean is regenerated (#2901).
+
 ## 0.11.137 - 2026-12-10
 
 Log regular local rings of characteristic p are Cohen-Macaulay, closing the Cohen-Macaulay part of Theorem 6.3.5(1) in characteristic p. Theorem 6.2.4 in characteristic p is reduced to Step 5 of Stacks 0334, and Kato row 3 gains star subdivisions and the log fan data.
