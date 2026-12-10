@@ -62,6 +62,7 @@ import Singularity.Control.ToricMonoidNormal
 import Singularity.Control.ToricRetract
 import Singularity.Control.TaylorMonomialBasic
 import Singularity.Control.TaylorMonomial
+import Singularity.Control.TaylorValueTransfer
 import Singularity.Control.Transfer
 import Singularity.Control.TransferModel
 import Singularity.Control.Transitivity
