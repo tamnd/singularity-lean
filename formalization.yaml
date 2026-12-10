@@ -871,6 +871,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a lift is a pre-arc once it is non-null, has the group law at a generic pair and satisfies the isometry bound.'
+    - name: Singularity.Arc.IsSeriesLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the limit of a series in one variable at a point, as the limit of its partial sums.'
+    - name: Singularity.Arc.hasValueAtPoint_of_isSeriesLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a limit of partial sums is a value of the series when its terms tend to zero.'
+    - name: Singularity.Arc.exists_isSeriesLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a series whose terms tend to zero has a limit over a spherically complete field.'
+    - name: Singularity.Arc.IsSeriesLimit.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: limits of restricted series on the closed unit disc multiply.'
+    - name: Singularity.Arc.liftPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the point of a restricted series lift at a point of the closed unit disc, a ring map sending y to the limit of its lift.'
+    - name: Singularity.Arc.isBoundedCloseToInclusion_liftPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the point of a lift is bounded and close to the inclusion on the field K prime.'
+    - name: Singularity.Arc.hasResidueFlowAt_liftPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the lifted action has the value t at the point of a lift at t.'
+    - name: Singularity.Arc.IsGaussPointOver
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a Gauss point over a set: a point of absolute value 1 at which every polynomial over the generated field is at least each of its coefficients.'
+    - name: Singularity.Arc.valuation_coeff_le_liftPoint_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: at a Gauss point over N the higher coefficients of a lift at y are bounded by the distance of its point to y.'
+    - name: Singularity.Arc.CurveSetting.hasValueAtPoint_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the value of the arc of a lift at the scale times t is the point of the lift at t.'
+    - name: Singularity.Arc.CurveSetting.isNonNullArc_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a restricted series lift is non-null.'
     - name: Singularity.Polydisc.HasValuedSum
       kind: definition
       status: proved
