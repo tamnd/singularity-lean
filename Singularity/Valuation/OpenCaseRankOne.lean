@@ -314,13 +314,13 @@ theorem hasLocalUniformization_of_regularCenterInseparableStepRankOne (p n : ℕ
     exact ⟨x, hx, rfl⟩⟩
   exact h₂.mono Set.subset_union_right
 
-/-- **Local uniformization of a valuation of rank 1 over a perfect field, without `hout`.** Let `k` be a perfect field of characteristic `p`, let `K/k` be a function field with `trdeg_k K = n`, and let `V` be a valuation of `K/k` of rank 1. Assume Problem W and `MonomialInseparableStepRankOne p n k` over `k`, the theorem of Temkin, the theorem of Knaf and Kuhlmann, and local uniformization in each transcendence degree less than `n`. Then `V` has local uniformization.
+/-- **Local uniformization of a valuation of rank 1 over a perfect field, without `hout`.** Let `k` be a perfect field of characteristic `p`, let `K/k` be a function field with `trdeg_k K = n`, and let `V` be a valuation of `K/k` of rank 1. Assume Problem W and `MonomialInseparableStepRankOne p n k` over `k`, the theorem of Temkin, and local uniformization in each transcendence degree less than `n`. Then `V` has local uniformization.
 
-If the residue field of `V` is not algebraic over `k`, then the lower transcendence degrees give it (`hasLocalUniformization_of_residueTrdeg_ne_zero`). If it is algebraic and `V` is Abhyankar, then the theorem of Knaf and Kuhlmann gives it. If not, then `V` is a valuation of Problem W, and the route through the theorem of Temkin gives it. -/
+If the residue field of `V` is not algebraic over `k`, then the lower transcendence degrees give it (`hasLocalUniformization_of_residueTrdeg_ne_zero`). If it is algebraic and `V` is Abhyankar, then the theorem of Knaf and Kuhlmann gives it, and the library proves that theorem (`Singularity.localUniformization_abhyankar_holds`). If not, then `V` is a valuation of Problem W, and the route through the theorem of Temkin gives it. -/
 theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW (p n : ℕ) [Fact p.Prime]
     {k : Type u} [Field k] [CharP k p] [PerfectField k] (hW : ProblemW.{u} p n k)
     (hmono : MonomialInseparableStepRankOne.{u} p n k)
-    (htem : localUniformization_inseparable.{u}) (habh : localUniformization_abhyankar.{u})
+    (htem : localUniformization_inseparable.{u})
     (hlow : ∀ m < n, LocalUniformizationInDim.{u} p m)
     {K : Type u} [Field K] [Algebra k K] (hK : IsFunctionField k K)
     (htr : Algebra.trdeg k K = n) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
@@ -328,7 +328,8 @@ theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW (p n : ℕ) [F
   by_cases h0 : residueTrdeg k V = 0
   · have hVa : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).1 h0
     by_cases hA : IsAbhyankarValuation k V
-    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField habh hK V hA
+    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
+        localUniformization_abhyankar_holds hK V hA
     · exact hasLocalUniformization_of_regularCenterInseparableStepRankOne p n htem
         (regularCenterInseparableStepRankOne_of_foliated p n
           (foliatedLogMonomializationRankOne_of_problemW hW) hmono)
@@ -352,14 +353,14 @@ theorem localUniformizationInDim_lt_four (p : ℕ) (hp : p.Prime)
     exact htwo k K hK htr V
   · exact hthree p hp
 
-/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout`.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4 and `MonomialInseparableStepRankOne p 4 k`. Assume the theorem of Temkin, the theorem of Knaf and Kuhlmann, `LocalUniformizationTrdegTwo` and `localUniformization_three`. Then `LocalUniformizationPerfectInDim p 4` holds.
+/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout`.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4 and `MonomialInseparableStepRankOne p 4 k`. Assume the theorem of Temkin, `LocalUniformizationTrdegTwo` and `localUniformization_three`. Then `LocalUniformizationPerfectInDim p 4` holds.
 
 The reduction to rank 1 of Novacoski and Spivakovsky (`rankOneReductionOverField_holds`) asks for local uniformization of the valuations of rank 1 of function fields `K'/k` with `trdeg_k K' ≤ 4`. For `trdeg_k K' < 4` it holds for all valuations. For `trdeg_k K' = 4` it is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW`. -/
 theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction (p : ℕ) (hp : p.Prime)
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
     (hmono : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (htem : localUniformization_inseparable.{u}) (habh : localUniformization_abhyankar.{u})
+    (htem : localUniformization_inseparable.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u}) :
     LocalUniformizationPerfectInDim.{u} p 4 := by
   have : Fact p.Prime := ⟨hp⟩
@@ -373,7 +374,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction (p : �
   rcases hm4.lt_or_eq with hm4 | rfl
   · exact hlow m hm4 k K' hK' hm V'
   · exact hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW p 4 (hW k) (hmono k) htem
-      habh hlow hK' hm V' h1
+      hlow hK' hm V' h1
 
 /-- **The valuations of `hout` have local uniformization, without `hout`.** Let `k` be a perfect field of characteristic `p`, let `K/k` be a function field with `trdeg_k K = 4`, and let `V` be a valuation of `K/k` in the class of `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`: an algebraic residue field, not Abhyankar, and not in the class of Problem W. Then `V` has local uniformization, from the hypotheses of `localUniformizationPerfectInDim_four_of_problemW_rankOneReduction`.
 
@@ -383,15 +384,15 @@ theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReductio
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
     (hmono : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (htem : localUniformization_inseparable.{u}) (habh : localUniformization_abhyankar.{u})
+    (htem : localUniformization_inseparable.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     {k K : Type u} [Field k] [CharP k p] [PerfectField k] [Field K] [Algebra k K]
     (hK : IsFunctionField k K) (htr : Algebra.trdeg k K = 4) (V : ValuationSubring K)
     [Algebra k V] [IsScalarTower k V K] (_hV : Algebra.IsAlgebraic k (ResidueField V))
     (_hA : ¬ IsAbhyankarValuation k V) (_hO : ¬ IsOpenCaseValuation 4 k V) :
     HasLocalUniformization k V :=
-  localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp hW hmono htem habh htwo
-    hthree k K hK htr V
+  localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp hW hmono htem htwo hthree
+    k K hK htr V
 
 /-- **Resolution in dimension 4 from Problem W, without the outside hypothesis.** This is `resolutionDimFourCharP_of_problemW_nonAbhyankar` with two changes. The hypothesis `hout` is removed, through the reduction to rank 1 of Novacoski and Spivakovsky [NS14, Theorem 1.1], which is proved (`rankOneReductionOverField_holds`). The hypothesis `hmono` is weakened to `MonomialInseparableStepRankOne`. The library does not prove the hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction
@@ -400,7 +401,6 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
@@ -410,7 +410,7 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction
   rcases hn.lt_or_eq with hn | rfl
   · exact localUniformizationInDim_lt_four p hp htwo hthree n hn
   · exact hperf p hp (localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp
-      (hW p hp) (hmono p hp) htem habh htwo hthree)
+      (hW p hp) (hmono p hp) htem htwo hthree)
 
 /-- **The main reduction without the outside hypothesis, in the `Fund_4` form.** This is `resolutionDimFourCharP_of_problemW_rankOneReduction` with `hpatch` replaced by the four statements of `resolutionDimFourCharP_of_problemW_fund4`: `Fund_4` (open), the first half of Theorem 3.24.4 of Volume 9 (proved in the handbook), `StrongResolutionOfRegularModificationFour` and `ResolutionBaseChangeFour` (open as far as we know). The library does not prove the hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
@@ -419,7 +419,6 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepRankOne.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hfund : FundamentalTheoremFour.{u})
@@ -427,7 +426,7 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4
     (hstrong : StrongResolutionOfRegularModificationFour.{u})
     (hbase : ResolutionBaseChangeFour.{u}) :
     ResolutionDimFourCharP.{u} :=
-  resolutionDimFourCharP_of_problemW_rankOneReduction hW htem hmono habh hperf htwo hthree
+  resolutionDimFourCharP_of_problemW_rankOneReduction hW htem hmono hperf htwo hthree
     (resolution_of_localUniformization_four_of_fundamental hfund hreg hstrong hbase)
 
 /-- **The hypotheses of the previous main reduction give the new main reduction.** The hypotheses of `resolutionDimFourCharP_of_problemW_nonAbhyankar` without `hout` give `ResolutionDimFourCharP` through the new theorem. -/
@@ -437,14 +436,13 @@ example
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepResidueAlgebraic.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
     ResolutionDimFourCharP.{u} :=
   resolutionDimFourCharP_of_problemW_rankOneReduction hW htem
     (fun p hp k _ _ _ => monomialInseparableStepRankOne_of_residueAlgebraic (hmono p hp k))
-    habh hperf htwo hthree hpatch
+    hperf htwo hthree hpatch
 
 end Reduction
 

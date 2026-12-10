@@ -277,7 +277,7 @@ theorem hasRationalHenselianSubfield_stepFieldOver [hp : Fact p.Prime] [IsAlgClo
     Fin.succAbove_right_injective (injective_of_linearIndependent_pmon hp.out.one_lt hw.1
       (congrArg Subtype.val hab))
   have hcind : IsPIndependent k p (univ.image c) := by
-    refine (isPIndependent_image_iff hcinj).2
+    refine (T3PBasisBridge.isPIndependent_image_iff hcinj).2
       (T3RationalDense.linearIndependent_pmon_of_map (algebraMap (adjoin k (Set.range ζ)) G) c ?_)
     exact linearIndependent_pmon_comp hw.1 Fin.succAbove_right_injective
   have hcadj : ∀ i, c i ∈ Algebra.adjoin k (Set.range ζ') := fun i =>

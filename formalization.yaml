@@ -14511,7 +14511,7 @@ status:
     - name: Singularity.hasLocalUniformization_of_monomial_of_finrank_residueField_eq
       kind: theorem
       status: proved
-      note: If v extends v_0, [K:K_0] is finite, v_0 is trivial on k(y) and a monomial valuation of K_0 over k(y), and the residue extension is separable of degree [K:K_0], then v has local uniformization over k. This is Volume 5, Theorem 2.2.1 of the handbook (Knaf-Kuhlmann) in the case without ramification, defect and splitting. The general case (localUniformization_abhyankar) is not proved.
+      note: If v extends v_0, [K:K_0] is finite, v_0 is trivial on k(y) and a monomial valuation of K_0 over k(y), and the residue extension is separable of degree [K:K_0], then v has local uniformization over k. This is Volume 5, Theorem 2.2.1 of the handbook (Knaf-Kuhlmann) in the case without ramification, defect and splitting. The general case (localUniformization_abhyankar) is proved elsewhere, as localUniformization_abhyankar_holds.
     - name: Singularity.hasLocalUniformization_of_isMonomialValuation_of_finrank_residueField_eq
       kind: theorem
       status: proved
@@ -14623,7 +14623,7 @@ status:
     - name: Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_finrank_residueField_eq
       kind: theorem
       status: proved
-      note: Let v be an Abhyankar valuation of the function field K/k, and let K_0 = k(x, y) be a monomial subfield as in IsAbhyankarValuation.exists_isMonomialValuation_comap. If the residue extension of v over its restriction to K_0 is separable and its degree is the degree of K over K_0, then v has local uniformization over k (Volume 5, Theorem 2.2.1 of the handbook, the case of one extension with e = d = 1). The general theorem localUniformization_abhyankar is not proved.
+      note: Let v be an Abhyankar valuation of the function field K/k, and let K_0 = k(x, y) be a monomial subfield as in IsAbhyankarValuation.exists_isMonomialValuation_comap. If the residue extension of v over its restriction to K_0 is separable and its degree is the degree of K over K_0, then v has local uniformization over k (Volume 5, Theorem 2.2.1 of the handbook, the case of one extension with e = d = 1). The general theorem localUniformization_abhyankar is proved elsewhere, as localUniformization_abhyankar_holds.
     - name: Singularity.IsEtaleGenerator.centerSubring_closure_eq
       kind: theorem
       status: proved
@@ -22703,7 +22703,7 @@ status:
     - name: Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
       kind: theorem
       status: proved
-      note: 'Volume 5, Corollary 2.2.3 of the handbook, with the theorem of Knaf-Kuhlmann as a hypothesis.'
+      note: 'Volume 5, Corollary 2.2.3 of the handbook, with the theorem of Knaf-Kuhlmann as an argument. The theorem is proved (localUniformization_abhyankar_holds), but its file depends on this one, so every caller passes localUniformization_abhyankar_holds.'
     - name: Singularity.hasLocalUniformization_of_trdeg_eq_two_of_one_le
       kind: theorem
       status: proved
@@ -42788,7 +42788,7 @@ status:
     - name: Singularity.localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box B0. The theorem of Knaf and Kuhlmann (2005) gives the Abhyankar cell (n, 0) over an algebraically closed field. The residue field is algebraic over a perfect field, so it is separable. The theorem does not prove the cited statement.'
+      note: 'Target T6, issue #687, box B0. The theorem of Knaf and Kuhlmann (2005) gives the Abhyankar cell (n, 0) over an algebraically closed field. The residue field is algebraic over a perfect field, so it is separable. The theorem keeps localUniformization_abhyankar as an argument, because its statement file is fixed by the manifest; localUniformization_abhyankar_holds discharges the argument.'
     - name: Singularity.localUniformization_abhyankar_of_abhyankarInseparable
       kind: theorem
       status: proved
@@ -42828,7 +42828,7 @@ status:
     - name: Singularity.LocalUniformizationCellPerfect
       kind: statement
       status: open
-      note: 'Target T6, issue #687, box A4. The cell (r, s) over the perfect fields of characteristic p. Source: Volume 9, Section 2.7 of the handbook. This is a definition of a proposition, not an axiom. The cell (n, 0) follows from the cited theorem of Knaf and Kuhlmann. The cells of dimension 4 with s at least 1 are open.'
+      note: 'Target T6, issue #687, box A4. The cell (r, s) over the perfect fields of characteristic p. Source: Volume 9, Section 2.7 of the handbook. This is a definition of a proposition, not an axiom. The cell (n, 0) follows from the theorem of Knaf and Kuhlmann, which is proved (localUniformization_abhyankar_holds). The cells of dimension 4 with s at least 1 are open.'
     - name: Singularity.LocalUniformizationCellPerfect.of_cell
       kind: theorem
       status: proved
@@ -42840,11 +42840,11 @@ status:
     - name: Singularity.hasLocalUniformization_of_cell_of_perfectField
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box A4. Over a perfect field, localUniformization_abhyankar (cited, Knaf and Kuhlmann 2005) gives local uniformization of each valuation of the cell (n, 0). Volume 9, Chapter 13 of the handbook. The cited theorem is not proved.'
+      note: 'Target T6, issue #687, box A4. Over a perfect field, localUniformization_abhyankar (Knaf and Kuhlmann 2005, proved as localUniformization_abhyankar_holds) gives local uniformization of each valuation of the cell (n, 0). Volume 9, Chapter 13 of the handbook. The theorem has no hypothesis on Knaf and Kuhlmann.'
     - name: Singularity.localUniformizationCellPerfect_abhyankar_of_localUniformization_abhyankar
       kind: theorem
       status: proved
-      note: 'Target T6, issue #687, box A4. localUniformization_abhyankar (cited) gives LocalUniformizationCellPerfect p n 0. Volume 9, Chapter 13 of the handbook (the cell (4, 0) over a perfect field). The axioms are propext, Classical.choice and Quot.sound. The cited theorem is not proved.'
+      note: 'Target T6, issue #687, box A4. localUniformization_abhyankar (proved as localUniformization_abhyankar_holds) gives LocalUniformizationCellPerfect p n 0, with no hypothesis. Volume 9, Chapter 13 of the handbook (the cell (4, 0) over a perfect field). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.rankOneReductionOverField_holds
       kind: theorem
       status: proved
@@ -43183,7 +43183,7 @@ status:
     - name: Singularity.T0Statements.T0KernelsFour
       kind: statement
       status: open
-      note: 'Target T0, issue #702, box B0. The named statements of Target T0. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); rankOne, RankOneReductionInDim p 4 (Novacoski and Spivakovsky, proved in Lean by T6RankReduction.rankOneReductionInDim_holds, issue #687); cell40, the cell (4, 0) (cited from Knaf and Kuhlmann for a separable residue field, the rest is kernel G, issue #687); cell31, the cell (3, 1) (open, kernels K2 and G, issues #580, #673 and #687; the finitely generated part over an algebraically closed field is Target T1, proved); cell22 and cell13, the cells (2, 2) and (1, 3) (open, kernel K3, issues #676, #678, #677 and #685); patch, resolution_of_localUniformization_four (open, kernel P, Target T8, issue #686). This is a structure in Prop, not an axiom.'
+      note: 'Target T0, issue #702, box B0. The named statements of Target T0. Fields: twoDim, LocalUniformizationTrdegTwo (cited, Lipman); threeDim, localUniformization_three (cited, Cossart and Piltant); rankOne, RankOneReductionInDim p 4 (Novacoski and Spivakovsky, proved in Lean by T6RankReduction.rankOneReductionInDim_holds, issue #687); cell40, the cell (4, 0) (proved from Knaf and Kuhlmann, localUniformization_abhyankar_holds, for a separable residue field, the rest is kernel G, issue #687); cell31, the cell (3, 1) (open, kernels K2 and G, issues #580, #673 and #687; the finitely generated part over an algebraically closed field is Target T1, proved); cell22 and cell13, the cells (2, 2) and (1, 3) (open, kernel K3, issues #676, #678, #677 and #685); patch, resolution_of_localUniformization_four (open, kernel P, Target T8, issue #686). This is a structure in Prop, not an axiom.'
     - name: Singularity.T0Statements.T0KernelsFour.localUniformizationFour
       kind: theorem
       status: proved
@@ -45995,7 +45995,7 @@ status:
     - name: Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar
       kind: theorem
       status: proved
-      note: 'Target T7, issue #685, box A3, Volume IX, Theorem 11.7.4 of the handbook. For a prime p, the cited theorem of Knaf and Kuhlmann (localUniformization_abhyankar) gives Target T7 in the cell 2.'
+      note: 'Target T7, issue #685, box A3, Volume IX, Theorem 11.7.4 of the handbook. For a prime p, the theorem of Knaf and Kuhlmann (localUniformization_abhyankar, proved as localUniformization_abhyankar_holds) gives Target T7 in the cell 2, with no hypothesis.'
     - name: Singularity.T7Assembly.localUniformizationPthRootStepCellTwo_holds
       kind: theorem
       status: proved
@@ -55727,7 +55727,7 @@ status:
     - name: Singularity.T8LUReg.simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation
       kind: theorem
       status: proved
-      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note with an Abhyankar valuation v_0, from Theorem 3.8 and the named statement localUniformization_abhyankar of Knaf and Kuhlmann. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Target T8, issue #686, handbook Section 12.18, research note on LU^reg. Theorem 3.10 of the note with an Abhyankar valuation v_0, from Theorem 3.8. The theorem of Knaf and Kuhlmann (localUniformization_abhyankar) is proved (localUniformization_abhyankar_holds) and is not a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8LUReg.fundamentalOnProjective_of_luIsoRankOneAbhyankar
       kind: theorem
       status: proved
