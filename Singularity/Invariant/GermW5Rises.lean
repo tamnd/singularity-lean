@@ -474,6 +474,62 @@ theorem evalTerms_normalize (L : List Term) (y₀ y₁ y₂ z : R) :
     evalTerms (normalize L) y₀ y₁ y₂ z = evalTerms L y₀ y₁ y₂ z := by
   rw [evalTerms, evalTerms, sumTerms_normalize]
 
+theorem keysDistinct_iff (L : List Term) : keysDistinct L = true ↔ (L.map Term.key).Nodup := by
+  induction L with
+  | nil => simp [keysDistinct]
+  | cons m L ih =>
+    simp only [keysDistinct, Bool.and_eq_true, ih, List.map_cons, List.nodup_cons,
+      List.all_eq_true, bne_iff_ne, ne_eq, List.mem_map, not_exists, not_and]
+    exact and_congr_left' ⟨fun h x hx he => h x hx he.symm, fun h x hx he => h x hx he.symm⟩
+
+theorem key_of_mem_insertTerm (m : Term) : ∀ (L : List Term), ∀ x ∈ insertTerm m L,
+    x.key = m.key ∨ x.key ∈ L.map Term.key
+  | [], x, hx => by
+    rw [insertTerm, List.mem_singleton] at hx
+    exact Or.inl (by rw [hx]; rfl)
+  | m' :: L, x, hx => by
+    unfold insertTerm at hx
+    split_ifs at hx with hk h0
+    · exact Or.inr (List.mem_map_of_mem (List.mem_cons_of_mem _ hx))
+    · rcases List.mem_cons.1 hx with rfl | hx
+      · exact Or.inr (show m'.key ∈ (m' :: L).map Term.key from
+          List.mem_map_of_mem List.mem_cons_self)
+      · exact Or.inr (List.mem_map_of_mem (List.mem_cons_of_mem _ hx))
+    · rcases List.mem_cons.1 hx with rfl | hx
+      · exact Or.inr (List.mem_map_of_mem List.mem_cons_self)
+      · rcases key_of_mem_insertTerm m L x hx with h | h
+        · exact Or.inl h
+        · exact Or.inr (List.mem_cons_of_mem _ h)
+
+theorem nodup_insertTerm (m : Term) : ∀ L : List Term, (L.map Term.key).Nodup →
+    ((insertTerm m L).map Term.key).Nodup
+  | [], _ => by simp [insertTerm]
+  | m' :: L, h => by
+    rw [List.map_cons, List.nodup_cons] at h
+    unfold insertTerm
+    split_ifs with hk h0
+    · exact h.2
+    · rw [List.map_cons, List.nodup_cons]
+      exact h
+    · rw [List.map_cons, List.nodup_cons]
+      refine ⟨fun hm => ?_, nodup_insertTerm m L h.2⟩
+      obtain ⟨x, hx, hxk⟩ := List.mem_map.1 hm
+      rcases key_of_mem_insertTerm m L x hx with h' | h'
+      · exact hk (hxk ▸ h')
+      · exact h.1 (hxk ▸ h')
+
+/-- The keys of a list made by `normalize` are distinct, for each list. -/
+theorem keysDistinct_normalize (L : List Term) : keysDistinct (normalize L) = true := by
+  rw [keysDistinct_iff]
+  induction L with
+  | nil => simp [normalize]
+  | cons m L ih =>
+    show ((addTerm m (normalize L)).map Term.key).Nodup
+    unfold addTerm
+    split_ifs
+    · exact ih
+    · exact nodup_insertTerm m _ ih
+
 end Normalize
 
 /-! ### The terms of the strict transforms -/
@@ -573,6 +629,50 @@ theorem wellFormed_termsN₃ : wellFormed termsN₃ = true := by decide +kernel
 def shadowTerms (L : List Term) : List Term :=
   L.filter fun m => m.c == 0
 
+/-- The first half of `wellFormed`: `1 ≤ i ≤ 10` for each term. -/
+def iInRange (L : List Term) : Bool :=
+  L.all fun m => 1 ≤ m.i && m.i ≤ 10
+
+theorem wellFormed_of_keysDistinct {L : List Term} (h : iInRange L = true)
+    (hd : keysDistinct L = true) : wellFormed L = true := by
+  rw [show wellFormed L = (iInRange L && keysDistinct L) from rfl, h, hd, Bool.and_self]
+
+theorem keysDistinct_shadowTerms {L : List Term} (hd : keysDistinct L = true) :
+    keysDistinct (shadowTerms L) = true := by
+  rw [keysDistinct_iff] at hd ⊢
+  exact hd.sublist ((List.filter_sublist).map _)
+
+theorem keysDistinct_map_divY₀ {L : List Term} (h : divOK L = true)
+    (hd : keysDistinct L = true) : keysDistinct (L.map Term.divY₀) = true := by
+  rw [keysDistinct_iff] at hd ⊢
+  simp only [divOK, List.all_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  have he : (L.map Term.divY₀).map Term.key =
+      (L.map Term.key).map fun k => (k.1, k.2.1 - k.1, k.2.2) := by
+    simp only [List.map_map]
+    rfl
+  rw [he]
+  refine hd.map_on fun x hx y hy hxy => ?_
+  obtain ⟨m, hm, rfl⟩ := List.mem_map.1 hx
+  obtain ⟨m', hm', rfl⟩ := List.mem_map.1 hy
+  simp only [Term.key, Prod.mk.injEq] at hxy ⊢
+  have := (h m hm).1
+  have := (h m' hm').1
+  omega
+
+/-- `CheckN₄` with `iInRange` in place of `wellFormed`. The keys of the lists are distinct by
+`keysDistinct_normalize`, so the kernel does not compare the keys of the long lists in pairs. -/
+abbrev CheckN₄Range (l : ℕ) : Prop :=
+  (iInRange (termsN₄z l) = true ∧ phiCheck (termsN₄z l) (1, 1, 1) 2 1 = true ∧
+    level (termsN₄z l) 2 1 = [⟨10, 10, 10, 0, 1⟩, ⟨5, 5, 5, 0, (10 - 2 * (l ^ 2 % 5)) % 5⟩]) ∧
+  (iInRange (termsN₄ l) = true ∧ divOK (termsN₄ l) = true ∧
+    phiCheck (termsN₄ l) (1, 1, 1) 11 5 = true ∧ phiCheck (termsN₄ l) (1, 0, 0) 1 1 = true ∧
+    phiCheck (termsN₄ l) (0, 1, 0) 0 1 = true ∧ phiCheck (termsN₄ l) (0, 0, 1) 0 1 = true) ∧
+  (iInRange (shadowTerms (termsN₄ l)) = true ∧
+    phiCheck (shadowTerms (termsN₄ l)) (1, 1, 1) 11 5 = true) ∧
+  (iInRange (termsN₅ l) = true ∧
+    phiCheck (termsN₅ l) (1, 1, 1) 6 5 = true ∧ phiCheck (termsN₅ l) (1, 0, 0) 0 1 = true ∧
+    phiCheck (termsN₅ l) (0, 1, 0) 0 1 = true ∧ phiCheck (termsN₅ l) (0, 0, 1) 0 1 = true)
+
 /-- The checks on the lists over `N_3` for one value `λ'`, in one statement. The lists at `N_4` are
 long (`316` terms before the translation and `631` terms after it), so the kernel computes them once
 for each `λ'`. -/
@@ -588,13 +688,21 @@ abbrev CheckN₄ (l : ℕ) : Prop :=
     phiCheck (termsN₅ l) (1, 1, 1) 6 5 = true ∧ phiCheck (termsN₅ l) (1, 0, 0) 0 1 = true ∧
     phiCheck (termsN₅ l) (0, 1, 0) 0 1 = true ∧ phiCheck (termsN₅ l) (0, 0, 1) 0 1 = true)
 
-theorem checkN₄_one : CheckN₄ 1 := by decide +kernel
+theorem checkN₄_of_range {l : ℕ} (h : CheckN₄Range l) : CheckN₄ l := by
+  obtain ⟨⟨h₁, h₂, h₃⟩, ⟨h₄, h₅, h₆⟩, ⟨h₇, h₈⟩, ⟨h₉, h₁₀⟩⟩ := h
+  have hd : keysDistinct (termsN₄ l) = true := keysDistinct_normalize _
+  exact ⟨⟨wellFormed_of_keysDistinct h₁ (keysDistinct_normalize _), h₂, h₃⟩,
+    ⟨wellFormed_of_keysDistinct h₄ hd, h₅, h₆⟩,
+    ⟨wellFormed_of_keysDistinct h₇ (keysDistinct_shadowTerms hd), h₈⟩,
+    ⟨wellFormed_of_keysDistinct h₉ (keysDistinct_map_divY₀ h₅ hd), h₁₀⟩⟩
 
-theorem checkN₄_two : CheckN₄ 2 := by decide +kernel
+theorem checkN₄_one : CheckN₄ 1 := checkN₄_of_range (by decide +kernel)
 
-theorem checkN₄_three : CheckN₄ 3 := by decide +kernel
+theorem checkN₄_two : CheckN₄ 2 := checkN₄_of_range (by decide +kernel)
 
-theorem checkN₄_four : CheckN₄ 4 := by decide +kernel
+theorem checkN₄_three : CheckN₄ 3 := checkN₄_of_range (by decide +kernel)
+
+theorem checkN₄_four : CheckN₄ 4 := checkN₄_of_range (by decide +kernel)
 
 theorem checkN₄ {l : ℕ} (hl : l ∈ lams) : CheckN₄ l := by
   rcases mem_lams.mp hl with rfl | rfl | rfl | rfl
