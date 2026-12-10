@@ -3206,7 +3206,7 @@ status:
     - name: Singularity.Wound.CharacterVanishingOnStabilizer
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: for a wound span and a tower not inside its stabilizer, there is a character of the tower vanishing on the stabilizer and nonzero on the tower. The proof is track A of item F32.'
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: for a wound span and a tower not inside its stabilizer, there is a character of the tower vanishing on the stabilizer and nonzero on the tower. It is proved as Singularity.Wound.characterVanishingOnStabilizer.'
     - name: Singularity.Wound.UnitriangularNormLeOneOfWound
       kind: definition
       status: proved
@@ -3283,6 +3283,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Every slice of a polynomial in the span of the image of a finitely generated W lies in W.'
+    - name: Singularity.Wound.supportedLE
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The polynomials whose monomials are at most a given monomial for a monomial order, with supportedLT for the monomials below it.'
+    - name: Singularity.Wound.linearSubst_sub_mem_supportedLT
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. For a monomial order increasing on the variables, a lower unitriangular linear substitution changes a polynomial only below its leading monomial.'
+    - name: Singularity.Wound.IsReducedEchelon
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A reduced echelon family of polynomials: each member has coefficient one at its leading monomial, coefficient zero at the leading monomials of the others, and no monomials above its leading monomial.'
+    - name: Singularity.Wound.reduce
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The reduction modulo a reduced echelon family, which subtracts from a polynomial the combination of the family given by its coefficients at the leading monomials. Its kernel is the span of the family.'
+    - name: Singularity.Wound.exists_isReducedEchelon_of_boundedTotalDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The span of a set of polynomials of bounded total degree over a field has a reduced echelon basis.'
+    - name: Singularity.Wound.reducedSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The reduced substitution: the reduction modulo a reduced echelon basis of the linear substitution of a matrix in a member of the basis. It commutes with changes of coefficients.'
+    - name: Singularity.Wound.IsReducedEchelon.stabilizes_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A matrix stabilizes the span of a set of polynomials exactly when its reduced substitutions with respect to a reduced echelon basis of the span vanish.'
+    - name: Singularity.Wound.coeff_reducedSubst_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. If the reduced substitutions of h below the leading monomial of the member s0 vanish, then the coefficient at a monomial bounding the reduced substitution of g at s0 is additive in the product g h.'
+    - name: Singularity.Wound.coeff_reducedSubst_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. If the reduced substitutions of g below the member s0 vanish and g carries the span to a space with a monic triangular basis over a subring O, then the reduced substitution of g at s0 has coefficients in O.'
+    - name: Singularity.Wound.exists_reducedSubst_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. For a wound set, some reduced substitution at the generic point of a tower of positive length is nonzero.'
+    - name: Singularity.Wound.exists_character
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The coefficient at the leading monomial of the reduced substitution of the generic matrix at the member with least leading monomial among the nonzero ones is a character of the tower, nonzero on the tower, vanishing on the stabilizer and integral at points with an integral monic triangular basis.'
+    - name: Singularity.Wound.characterVanishingOnStabilizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Proof of the input CharacterVanishingOnStabilizer of the bound on wound transporters.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
