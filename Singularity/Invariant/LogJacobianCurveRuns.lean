@@ -147,9 +147,6 @@ theorem natCast_two_mul_add_one (k : ℕ) : ((2 * k + 1 : ℕ) : ZMod 2) = 1 := 
 theorem natCast_two_poly : ((2 : ℕ) : Poly) = 0 := by
   exact_mod_cast num2
 
-theorem natCast_four_poly : ((4 : ℕ) : Poly) = 0 := by
-  exact_mod_cast num4
-
 /-! ### Example 3.12.2: a run along the curve `x = z = 0` -/
 
 /-- The polynomial `g_k = x^4 y^(2k+1) + x^2 y^(3k+1) z^3` of Example 3.12.2. -/

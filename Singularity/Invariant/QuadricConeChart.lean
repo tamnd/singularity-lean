@@ -88,12 +88,6 @@ noncomputable def quadricConeShift : MvPolynomial (Fin 3) k ≃ₐ[k] MvPolynomi
     (by rw [quadricConeShiftHom_comp, neg_add_cancel, quadricConeShiftHom_zero])
     (by rw [quadricConeShiftHom_comp, add_neg_cancel, quadricConeShiftHom_zero])
 
-theorem quadricConeShift_X_zero : quadricConeShift k (X 0) = X 0 := by
-  simp [quadricConeShift, quadricConeShiftHom_X]
-
-theorem quadricConeShift_X_two : quadricConeShift k (X 2) = X 2 := by
-  simp [quadricConeShift, quadricConeShiftHom_X]
-
 /-- The automorphism sends `y_1` to `y_1 - z_1^2`. So in the `x`-chart the strict transform
 `V(y_1 - z_1^2)` and the exceptional divisor `V(x)` are the coordinate hyperplanes `V(y_2)` and
 `V(x)` of the coordinates `x, y_2 = y_1 - z_1^2, z_1`. -/

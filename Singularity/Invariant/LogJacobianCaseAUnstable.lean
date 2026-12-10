@@ -501,12 +501,6 @@ private theorem tcb_mem_ψ : monomial dr' 1 * dψ ∈ logJacobian dΔ' dgc := by
     linear_combination (-(X 0 ^ 3 * dψ)) * tcb_three]
   exact Ideal.mul_mem_left _ 2 (pderiv_mem_logJacobian (j := 1) (by decide) dgc)
 
-private theorem tcb_mem_Y' : monomial dr' 1 * X 1 ^ 3 ∈ logJacobian dΔ' dgc := by
-  rw [show monomial dr' 1 * X 1 ^ 3 = 2 * pderiv 2 dgc by
-    rw [tcb_monomial_r', tcb_pd2c]
-    linear_combination (-(X 0 ^ 3 * X 1 ^ 3)) * tcb_three]
-  exact Ideal.mul_mem_left _ 2 (pderiv_mem_logJacobian (j := 2) (by decide) dgc)
-
 /-- The parts of degree `3` of the generators of `Θ̃(G')` are in the span of `x^2 y` and `y^3`. -/
 private theorem tcb_gen' (s : MvPolynomial (Fin 3) (ZMod 3))
     (hs : s ∈ (fun i => ((dr' i : ℕ) : ZMod 3) • dG' + X i * pderiv i dG') '' (dΔ' : Set (Fin 3)) ∪

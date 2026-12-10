@@ -326,15 +326,6 @@ theorem map_markedTransform {P Q Q' : Type*} [CommRing P] [CommRing Q] [CommRing
   rw [← Ideal.map_map, map_eq_span_mul_markedTransform h, Ideal.map_mul, Ideal.map_span,
     Set.image_singleton, map_pow]
 
-omit [DecidableEq σ] in
-/-- After a ring map `ψ` with `ψ x ≠ 0`, the divisibility condition still holds. -/
-theorem map_comp_le_span {P Q Q' : Type*} [CommRing P] [CommRing Q] [CommRing Q']
-    (φ : P →+* Q) (ψ : Q →+* Q') {x : Q} {m : ℕ} {I : Ideal P}
-    (h : I.map φ ≤ Ideal.span {x ^ m}) : I.map (ψ.comp φ) ≤ Ideal.span {ψ x ^ m} := by
-  rw [← Ideal.map_map]
-  refine (Ideal.map_mono h).trans ?_
-  rw [Ideal.map_span, Set.image_singleton, map_pow]
-
 /-- The chart map commutes with a change of the coefficient ring. -/
 theorem map_comp_chartSubst {R' : Type*} [CommRing R'] (f : R →+* R') (S : Finset σ) (c : σ) :
     (MvPolynomial.map f).comp (chartSubst (R := R) S c).toRingHom =

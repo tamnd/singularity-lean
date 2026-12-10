@@ -850,32 +850,6 @@ theorem translate_one (s : k) (b : Coeffs k) (f : Expo) :
   translate_simp
   echo_close
 
-/-- (G2) for `j = 2` in characteristic `3`: `a_2 = b_2 + 2s b_1 (y_0 y_1)`. -/
-theorem translate_two (s : k) (b : Coeffs k) (f : Expo) :
-    translate s b 2 f = shiftBy b 2 0 f + 2 * s * shiftBy b 1 1 f := by
-  translate_simp
-  echo_close
-
-/-- (G2) for `j = 3` in characteristic `3`. -/
-theorem translate_three (s : k) (b : Coeffs k) (f : Expo) :
-    translate s b 3 f = shiftBy b 3 0 f + s * shiftBy b 2 1 f + s ^ 2 * shiftBy b 1 2 f +
-      2 * s ^ 3 * shiftBy b 0 3 f := by
-  translate_simp
-  echo_close
-
-/-- (G2) for `j = 4` in characteristic `3`: `a_4 = b_4 + s^3 b_1 (y_0 y_1)^3`. -/
-theorem translate_four (s : k) (b : Coeffs k) (f : Expo) :
-    translate s b 4 f = shiftBy b 4 0 f + s ^ 3 * shiftBy b 1 3 f := by
-  translate_simp
-  echo_close
-
-/-- (G2) for `j = 5` in characteristic `3`. -/
-theorem translate_five (s : k) (b : Coeffs k) (f : Expo) :
-    translate s b 5 f = shiftBy b 5 0 f + 2 * s * shiftBy b 4 1 f + s ^ 3 * shiftBy b 2 3 f +
-      2 * s ^ 4 * shiftBy b 1 4 f := by
-  translate_simp
-  echo_close
-
 /-! #### The coefficients at `N_1` from `ξ_0` -/
 
 /-- Lemma 3.62.3: under (A), `[a_3]_340(N_1) = 0`. -/

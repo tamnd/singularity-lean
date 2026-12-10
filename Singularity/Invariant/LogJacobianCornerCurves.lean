@@ -1026,10 +1026,6 @@ end Hyp
 
 section Finite
 
-/-- If `a < p` and `a + b ≥ p`, then the step `b ↦ a + b - p` makes `b` strictly smaller. -/
-theorem curveStep_lt {p a b : ℕ} (hap : a < p) (h : p ≤ a + b) : a + b - p < b := by
-  omega
-
 /-- If `a < p`, then each step of a sequence of the two charts where the curve has the order at
 least `p` makes `b + c` smaller by exactly `p - a`. -/
 theorem curveSeq_sum_succ {p a : ℕ} (hap : a < p) (b c : ℕ) (ch : ℕ → Bool) (k : ℕ)
@@ -1044,15 +1040,6 @@ theorem curveSeq_sum_succ {p a : ℕ} (hap : a < p) (b c : ℕ) (ch : ℕ → Bo
     omega
   · simp only [hc, ↓reduceIte] at hk ⊢
     omega
-
-/-- If `a < p`, then each step of a sequence of the two charts where the curve has the order at
-least `p` makes `b + c` strictly smaller. -/
-theorem curveSeq_sum_lt_of_lt {p a : ℕ} (hap : a < p) (b c : ℕ) (ch : ℕ → Bool) (k : ℕ)
-    (hk : curveStepOK p a (ch k) (curveSeq p a b c ch k)) :
-    (curveSeq p a b c ch (k + 1)).1 + (curveSeq p a b c ch (k + 1)).2 <
-      (curveSeq p a b c ch k).1 + (curveSeq p a b c ch k).2 := by
-  have := curveSeq_sum_succ hap b c ch k hk
-  omega
 
 /-- If `a < p` and the first `N` steps have the order at least `p` along the curve, then
 `b_N + c_N + N (p - a) = b + c`. -/

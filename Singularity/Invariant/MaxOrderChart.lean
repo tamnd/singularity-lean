@@ -45,10 +45,4 @@ theorem idealOrd_chartTransformIdeal_le (j : σ) (t : σ → k) {m : ℕ}
     exact Ideal.mem_map_of_mem _ hfI
   exact (idealOrd_le_ord hmem).trans (ord_le_of_pointChart hf hf')
 
-/-- Let `(I, m)` be a marked ideal with `ord I ≤ m` at the origin, and blow up the origin with order at least `m`, that is `m ≤ ord I`. Then the controlled transform of `(I, m)` in each chart has order at most `m` at the origin of the chart. -/
-theorem idealOrd_chartTransformIdeal_le_of_le (j : σ) (t : σ → k) {m : ℕ}
-    {I : Ideal (MvPolynomial σ k)} (hle : idealOrd I ≤ m) (hge : (m : ℕ∞) ≤ idealOrd I) :
-    idealOrd (chartTransformIdeal j t m I) ≤ m :=
-  idealOrd_chartTransformIdeal_le j t (le_antisymm hle hge)
-
 end Singularity

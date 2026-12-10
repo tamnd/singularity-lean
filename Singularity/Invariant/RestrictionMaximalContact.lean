@@ -96,13 +96,6 @@ theorem le_ordAtPoint_iff {a : σ → k} {f : MvPolynomial σ k} {n : ℕ} :
   rfl
 
 omit [DecidableEq σ] in
-/-- At the origin the order at a point is the order. -/
-theorem ordAtPoint_zero (f : MvPolynomial σ k) : ordAtPoint 0 f = ord f := by
-  have : translateBy (0 : σ → k) = AlgHom.id k _ :=
-    MvPolynomial.algHom_ext fun i => by simp [translateBy_X]
-  rw [ordAtPoint, this, AlgHom.id_apply]
-
-omit [DecidableEq σ] in
 theorem ordAtPointIdeal_anti (a : σ → k) {n n' : ℕ} (h : n ≤ n') :
     ordAtPointIdeal a n' ≤ ordAtPointIdeal a n :=
   Ideal.comap_mono (Ideal.pow_le_pow_right h)
@@ -405,12 +398,6 @@ theorem map_hyperplaneRestrict_centerChartTransformIdeal [IsDomain R] {T : Finse
   simp only [hyperplaneRestrict_X, hc, ↓reduceIte]
 
 variable {k : Type*} [Field k]
-
-/-- The restriction does not lower the order at the origin, a point of `S`. -/
-theorem ord_le_ord_hyperplaneRestrict (h : σ) (f : MvPolynomial σ k) :
-    ord f ≤ ord (hyperplaneRestrict h f) := by
-  refine ord_le_ord_aeval _ (fun i => ?_) f
-  split_ifs <;> simp
 
 /-- The restriction keeps the coefficients of the monomials without `x_h`. -/
 theorem coeff_hyperplaneRestrict {h : σ} {d : σ →₀ ℕ} (hd : d h = 0) (f : MvPolynomial σ k) :

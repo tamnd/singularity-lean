@@ -86,11 +86,6 @@ theorem map_mem_idealOfVars (h0 : ∀ i, constantCoeff (φ (X i)) = 0) {f : MvPo
   exact mem_idealOfVars_iff.mp hf
 
 omit [Fintype σ] [DecidableEq σ] in
-theorem map_mem_pow_idealOfVars (h0 : ∀ i, constantCoeff (φ (X i)) = 0) {n : ℕ}
-    {f : MvPolynomial σ k} (hf : f ∈ idealOfVars σ k ^ n) : φ f ∈ idealOfVars σ k ^ n :=
-  map_pow_idealOfVars_le h0 n (Ideal.mem_map_of_mem φ hf)
-
-omit [Fintype σ] [DecidableEq σ] in
 /-- Two endomorphisms that fix the origin agree modulo `𝔪`. -/
 theorem sub_mem_idealOfVars (hφ : ∀ i, constantCoeff (φ (X i)) = 0)
     (hψ : ∀ i, constantCoeff (ψ (X i)) = 0) (f : MvPolynomial σ k) :

@@ -241,12 +241,6 @@ theorem isHomogeneous_of_le_ord {m : ℕ} {q : MvPolynomial σ k} (h1 : (m : ℕ
   omega
 
 omit [DecidableEq σ] in
-theorem le_ord_homogeneousComponent (m : ℕ) (f : MvPolynomial σ k) :
-    (m : ℕ∞) ≤ ord (homogeneousComponent m f) := by
-  refine le_ord_iff.mpr fun d hd => ?_
-  rw [coeff_homogeneousComponent, ite_eq_right (by omega)]
-
-omit [DecidableEq σ] in
 /-- `ord (f - f_m) > m` if `ord f ≥ m`. -/
 theorem lt_ord_sub_homogeneousComponent {m : ℕ} {f : MvPolynomial σ k} (hf : (m : ℕ∞) ≤ ord f) :
     ((m + 1 : ℕ) : ℕ∞) ≤ ord (f - homogeneousComponent m f) := by

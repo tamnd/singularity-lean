@@ -308,15 +308,6 @@ theorem X_mul_pderiv_mem_logJacobianTangentSeries' (Δ : Finset σ) (i : σ)
   · exact X_mul_pderiv_mem_logJacobianTangentSeries hi g
   · exact X_mul_pderiv_mem_logJacobianTangentSeries_of_notMem hi i g
 
-omit [DecidableEq σ] in
-/-- `Θ_C(g) ⊆ Θ(g)` in `k[[x]]`. -/
-theorem logJacobianTangentSeries_le (Δ : Finset σ) (g : MvPowerSeries σ k) :
-    logJacobianTangentSeries Δ g ≤ logJacobianSeries Δ g := by
-  refine Ideal.span_le.mpr ?_
-  rintro s (⟨i, hi, rfl⟩ | ⟨⟨m, l⟩, hl, rfl⟩)
-  · exact X_mul_pderiv_mem_logJacobianSeries hi g
-  · exact Ideal.mul_mem_left _ _ (pderiv_mem_logJacobianSeries hl g)
-
 variable [DecidableEq k] [Fintype σ]
 
 omit [DecidableEq k] in
@@ -1247,15 +1238,6 @@ theorem residualOrderAlong_le_logJacobianOrder_add_one_of_paramsSeries
   rw [← (logJacobianOrder_cleanPart_eq_of_paramsSeries p hφ hg hc hG).2,
     ← residualOrderAlong_cleanPart p Δ G]
   exact residualOrderAlong_le_logJacobianOrder_add_one p (isClean_cleanPart p G)
-
-/-- The variables are a system of parameters adapted to each `Δ`. -/
-theorem isAdaptedParamsSeries_X : IsAdaptedParamsSeries Δ (X : σ → MvPowerSeries σ k) := by
-  refine ⟨⟨fun _ => 1, fun l _ => ⟨by simp, by simp⟩⟩, fun i => by simp, ?_⟩
-  have h1 : seriesLinearPart (X : σ → MvPowerSeries σ k) = 1 := by
-    ext i j
-    simp [seriesLinearPart, coeff_X, Matrix.one_apply, Finsupp.single_left_inj, eq_comm]
-  rw [h1, Matrix.det_one]
-  exact one_ne_zero
 
 /-- A polynomial system of parameters adapted to `E` is a system of parameters of `k[[x]]`
 adapted to `E`. -/

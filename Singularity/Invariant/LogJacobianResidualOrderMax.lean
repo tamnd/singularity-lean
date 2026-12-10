@@ -95,17 +95,6 @@ theorem adaptedResidualOrders_nonempty (Δ : Finset σ) (p : ℕ) (g : MvPolynom
     (adaptedResidualOrders Δ p g).Nonempty :=
   ⟨_, residualOrderAlong_add_pow_mem_adaptedResidualOrders Δ p g 0⟩
 
-/-- For `p ≠ 0`, the residual order of `z^p + g` in the given coordinates is in the set. -/
-theorem residualOrderAlong_mem_adaptedResidualOrders (Δ : Finset σ) {p : ℕ} (hp : p ≠ 0)
-    (g : MvPolynomial σ k) : residualOrderAlong Δ p g ∈ adaptedResidualOrders Δ p g := by
-  have h := residualOrderAlong_add_pow_mem_adaptedResidualOrders Δ p g 0
-  rwa [zero_pow hp, add_zero] at h
-
-/-- For `p ≠ 0`, the residual order in the given coordinates is at most `d^max`. -/
-theorem residualOrderAlong_le_residualOrderMax (Δ : Finset σ) {p : ℕ} (hp : p ≠ 0)
-    (g : MvPolynomial σ k) : residualOrderAlong Δ p g ≤ residualOrderMax Δ p g :=
-  le_sSup (residualOrderAlong_mem_adaptedResidualOrders Δ hp g)
-
 variable [DecidableEq σ] [Fintype σ] (p : ℕ) [CharP k p] {Δ : Finset σ} {g : MvPolynomial σ k}
 
 /-- **Corollary 3.8 of research note 03 in each adapted system of coordinates, lower bound**: for

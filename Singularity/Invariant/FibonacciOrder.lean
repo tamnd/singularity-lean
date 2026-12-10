@@ -43,15 +43,6 @@ theorem naiveCoeff_eq (m i : ℕ) : naiveCoeff m i = m + Nat.fib i := by
       omega
   exact (key i).1
 
-/-- The first two divisors have the coefficient `m + 1`, and the third one has the coefficient `m + 2`. -/
-theorem naiveCoeff_one_two_three (m : ℕ) :
-    naiveCoeff m 1 = m + 1 ∧ naiveCoeff m 2 = m + 1 ∧ naiveCoeff m 3 = m + 2 := by
-  have h3 : Nat.fib 3 = 2 := by
-    rw [show 3 = 1 + 2 from rfl, Nat.fib_add_two]
-    simp
-  rw [naiveCoeff_eq, naiveCoeff_eq, naiveCoeff_eq, h3]
-  simp
-
 /-- **Volume 2, Example 3.3.9 of the handbook**, the orders. The order of `I` at `E^i ∩ E^(i+1)` is `2m + F_(i+2)`. For `i = 1, 2, 3` this is `2m + 2`, `2m + 3` and `2m + 5`. -/
 theorem naiveCoeff_add (m i : ℕ) :
     naiveCoeff m i + naiveCoeff m (i + 1) = 2 * m + Nat.fib (i + 2) := by

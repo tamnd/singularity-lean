@@ -490,13 +490,6 @@ theorem exampleF_eq (x₀ x₁ x₂ : R) :
   linear_combination (x₀ * x₁ ^ 3 * x₂ ^ 2 + x₀ ^ 2 * x₁ * x₂ ^ 3 + x₀ ^ 3 * x₁ * x₂ ^ 2) *
     (three_eq_zero (R := R))
 
-/-- The polynomial `T` is `y_1^2 (y_2 - y_1) (1 + y_2)^2 - y_2^3` in characteristic `3`. Its part
-of degree `3` is `2y_1^3 + y_1^2 y_2 + 2y_2^3`, and it has no part of degree `0`, `1` or `2`. -/
-theorem exampleT_eq (y₁ y₂ : R) :
-    exampleT y₁ y₂ = y₁ ^ 2 * (y₂ - y₁) * (1 + y₂) ^ 2 - y₂ ^ 3 := by
-  unfold exampleT
-  linear_combination (y₂ ^ 3 + y₁ ^ 3 + y₁ ^ 3 * y₂ + y₁ ^ 3 * y₂ ^ 2) * (three_eq_zero (R := R))
-
 /-- The chart of `x_0` at `(λ_1, λ_2) = (1, 1)` in Example 3.40.10 of the handbook:
 `F(x_0, x_0 (1 + y_1), x_0 (1 + y_2)) = x_0^6 (2 + T)` in characteristic `3`. -/
 theorem exampleF_chart (x₀ y₁ y₂ : R) :
@@ -516,11 +509,6 @@ theorem exampleGerm_chart (x₀ y₁ y₂ z' : R) :
   unfold exampleGerm
   rw [exampleF_chart]
   ring
-
-/-- The coefficient `b_3 = 2 x_0^3 (2 + T)` of the strict transform is `x_0^3 + 2 x_0^3 T` in
-characteristic `3`. -/
-theorem example_b₃ (x₀ t : R) : 2 * x₀ ^ 3 * (2 + t) = x₀ ^ 3 + 2 * x₀ ^ 3 * t := by
-  linear_combination x₀ ^ 3 * (three_eq_zero (R := R))
 
 /-- The vertex of `z'` for the weight `(1, 1, 1)` is solvable:
 `z'^6 + x_0^3 z'^3 + x_0^6 = (z' - x_0)^6` in characteristic `3`. -/

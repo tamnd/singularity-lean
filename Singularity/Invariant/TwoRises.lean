@@ -177,14 +177,6 @@ def germN₃ (y₀ w₁ v Z : R) : R :=
       y₀ ^ 12 * w₁ ^ 6 * v ^ 8 + y₀ ^ 8 * w₁ ^ 5 * v ^ 4 * (1 + y₀ ^ 3 * v ^ 2) ^ 2 +
       germR₆ y₀ w₁ v) Z
 
-/-- The chart `z = t z'` of a sextic: `f(t z') = t^6 g(z')`, where `g` has the coefficients
-`a_i / t^i`. -/
-theorem sextic_chart (t a₂ a₃ a₅ a₆ z : R) :
-    sextic (t ^ 2 * a₂) (t ^ 3 * a₃) (t ^ 5 * a₅) (t ^ 6 * a₆) (t * z) =
-      t ^ 6 * sextic a₂ a₃ a₅ a₆ z := by
-  unfold sextic
-  ring
-
 /-- The chart of `x_0` at `x_1' = 0` with a general `x_2 = y_0 u`, before the translation:
 `W(y_0, y_0 y_1, y_0 u, y_0 z_1) = y_0^6 g(z_1)`. -/
 theorem germW_chart_pre (y₀ y₁ u z : R) :
@@ -211,12 +203,6 @@ theorem germN₂_chart_pre (y₀ w₁ v z : R) :
     germN₂ y₀ (y₀ * w₁) (y₀ * v) (y₀ * z) = y₀ ^ 6 * germN₃z y₀ w₁ v z := by
   unfold germN₂ germN₃z sextic
   ring
-
-/-- At `v = λ' + w_2` with `λ'^2 = 1`, the factor `v^2 - 1` is `2 λ' w_2 + w_2^2`, with a term
-`w_2` of nonzero coefficient. -/
-theorem sq_sub_one_of_sq_eq_one {l : R} (hl : l ^ 2 = 1) (w₂ : R) :
-    (l + w₂) ^ 2 - 1 = 2 * l * w₂ + w₂ ^ 2 := by
-  linear_combination hl
 
 end Germ
 
