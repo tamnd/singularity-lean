@@ -842,11 +842,19 @@ status:
     - name: Singularity.Model.ExistsHullOfModel
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20: over a large field, a model at level j with fibre coordinates has a polydisc hull of its subfield over the base field in n - j variables lying over the restriction of the model to the fibre, and a hull of K extending it.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20: over a large field, a model at level j with fibre coordinates has, after base change to a big isometric extension, a polydisc hull of its subfield over the base field in n - j variables lying over the restriction of the model to the fibre. Restated without the hull of K extending it, which need not hold for models on proper subfields.'
     - name: Singularity.Model.exists_hull_of_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20: at levels j at least n there are no fibre variables and the constant hulls are hulls of the model and of K.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20: at levels j at least n there are no fibre variables and the constant hull is a hull of the model.'
+    - name: Singularity.Model.exists_hull_baseChange_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: at levels j at least n the conclusion of ExistsHullOfModel holds with the large field itself as the big extension.'
+    - name: Singularity.Model.PowerSeriesModel.isBaseChange_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: a power series model mapped along the embedding of a big isometric extension is a base change of the model.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
