@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Terminal.BoundedSeries
 import Singularity.Flows.Terminal.Bridge
+import Singularity.Flows.Terminal.DoubleFlow
 import Singularity.Flows.Terminal.FlowContraction
 import Singularity.Flows.Terminal.HasseBound
 import Singularity.Flows.Terminal.Localization
@@ -19,6 +20,7 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 
 * `Singularity.Flows.Terminal.BoundedSeries`: power series with weighted coefficients bounded at a radius, and Newton's method for the overconvergence of a ring map `K → K[[σ]]` that is a contraction, the analytic engine of the answer to Question 19.3.5.
 * `Singularity.Flows.Terminal.FlowContraction`: an approximate additive flow `θ` and its iterate `θ^{(t)} ∘ θ^{(s)}` are contractions at the radius, so Newton's method applies to them, and every element of a field separable over `k(s)` is a simple root of a polynomial with coefficients in `k[s]`.
+* `Singularity.Flows.Terminal.DoubleFlow`: the double flow `θ^{(t)} ∘ θ^{(s)}` as the flow at `s + t` followed by a translation of a `p`-basis, so that the defect of additivity is a coefficient of the difference of two translated flows.
 * `Singularity.Flows.Terminal.Bridge`: a function field `L` in `Ω` over a perfect field, with positive corank and bounded derivations, satisfies the hypotheses of Statement F, which then gives an approximate additive flow of `L` over `k`.
 * `Singularity.Flows.Terminal.Overconvergent`: every approximate additive flow over a perfect field is overconvergent, with a finitely generated subalgebra of `K` with fraction field `K` that is stable under the coefficients of the flow and on which the double coefficients `θ_m θ_l` are bounded at a radius larger than `Λ`; this answers Question 19.3.5 (`Singularity.questionOverconvergent`).
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
