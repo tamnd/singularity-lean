@@ -4,7 +4,30 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.158 - 2026-12-10
+
+Finitely generated algebras over a field of characteristic 0 are G-rings, Theorems 12.1.3 and 6.5.6 are assembled over a base field from chart neighbourhoods, and schemes of finite type over a field get a quasi-excellent cover.
+
 ### Added
+
+- `Singularity.Algebra.isGRing_of_finiteType_of_charZero`: every finitely generated algebra over a field of characteristic 0 is a G-ring (Matsumura 32.6 in characteristic 0), with the Jacobian minor and formal fibre steps in `GRingCharZeroJacobian` and `GRingCharZeroFiniteType` (#3033).
+- `Scheme/QuasiExcellentCover`: for a morphism locally of finite type, sections over affine opens are quasi-excellent (excellent) once they are G-rings; over a field, an affine cover by quasi-excellent rings under a G-ring hypothesis (#3025).
+- `Control/LogChartOpenCatenary`: heights are additive in catenary Noetherian domains, and the good set of a log chart is constructible over a quasi-excellent catenary domain and open near good points over an excellent domain (#3031).
+- `toricResolution_of_chartNbhd` and `logRegularResolution_of_chartNbhd`: Theorems 12.1.3 and 6.5.6 over a base field k, from chart neighbourhoods of all log charts (#3032).
+
+### Changed
+
+- The LogFanResolution assembly takes a base field k (Z/p or Q) in place of a prime p; `toricResolutionOfLogRegularCharP` and `logRegularResolutionCharP` keep their statements (#3032).
+- LogBlowupChartTensor, LogBlowupChartAt, LogBlowupChartRegular and LogBlowupChartSnc take a base field k in place of `ZMod p` (#3030).
+- `localUniformizationCellAlgClosed_abhyankar_holds` (Volume 9, Theorem 13.7.5) holds for each p, so in characteristic 0 too (#3028).
+- The openness step of A.3.2 is split into `Face.isConstructible_goodSet_of_isConstructible`; `isConstructible_goodSet` keeps its statement (#3031).
+- The NoDescent docstring says Steps 3 and 4 of 23.3.5 use no cited input (#3029).
+
+### Removed
+
+- `T6Statements.localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar`, now covered by the outright theorem (#3028).
+
+### Details
 
 - Theorem 6.2.4, second clause, on schemes: a scheme locally of finite type over a field over which every algebra of finite type is a G-ring, as in characteristic 0, is covered by spectra of excellent rings, and over any field its rings of sections on affine opens are J-2 and universally catenary (`exists_isQuasiExcellent_sections_of_field`, `isExcellent_sections_of_field`, `isUniversallyCatenary_sections_of_field`, `Scheme/QuasiExcellentCover.lean`).
 - Appendix A.3.2, the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: heights are additive in a catenary Noetherian domain, so the height sets and the good set of a log chart are constructible (`height_eq_height_add_height_map_of_isCatenary`, `isConstructible_setOf_height_eq_height_map_add_of_isCatenary`, `Face.isConstructible_goodSet_of_isQuasiExcellent`, `Control/LogChartOpenCatenary.lean`).
