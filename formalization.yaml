@@ -95713,6 +95713,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for L finitely generated with bounded derivations, l in the henselization of L and W in L transcendental over l with every element of L a limit of elements of l(W), the henselizations of l(W) and L agree and trdeg l + 1 = trdeg L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_sub_sub_pow_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: iterated approximate division by W: if every x in A is, up to any d > 0, an element of l plus W x prime with x prime in A and the Gauss norm of W x prime at most that of x, then for every n, x is, up to any d > 0, an element of l(W) plus W^n x prime with the n-th power of the Gauss norm of W times the Gauss norm of x prime at most the Gauss norm of x, by the Gauss lemma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.mem_limitClosure_of_approxDvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: under approximate division by W at a radius where |W| is less than the Gauss norm of W, every element of A is a limit of elements of l(W): the remainder W^n x prime has absolute value at most (|W| over the Gauss norm of W)^n times the Gauss norm of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.henselization_adjoinOne_eq_of_approxDvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: item T6c: for L finitely generated with bounded derivations, a family with constant term the identity, A with fraction field L, W in A with |W| less than its Gauss norm at a radius where A converges, l in the henselization of L with W transcendental over l, and approximate division by W from A to l, the henselizations of l(W) and L agree and trdeg l + 1 = trdeg L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.toAlgHom
       kind: definition
       status: proved

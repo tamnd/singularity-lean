@@ -5,13 +5,17 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.RingTheory.Unramified.Field
 import Singularity.Charts.Henselization
+import Singularity.Flows.Terminal.Bridge
+import Singularity.Flows.Terminal.SliceResidue
 import Singularity.Monomialization.Chart.GaussInvariants
 import Singularity.Monomialization.Thick.Basic
 
 /-!
-# Separability of the slice coefficient field
+# Density and separability of the slice coefficient field
 
 A step of item T6 of the route from Statement F to Statement T (Question 25.2.2 of Volume 10 of the handbook, Section 19.3), part T6c. Let `L` be a subfield of `Ω`, finitely generated over `k`, with bounded derivations, and let `M` be a subfield of `L^h` such that every element of `L` is a limit of elements of `M`. Then every element of `L` is separable algebraic over `M`, so `M^h = L^h` and `M` and `L` have the same transcendence degree over `k`. With `M = l(W)` for a subfield `l ⊆ L^h` and an element `W ∈ L` transcendental over `l`, this gives `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L`.
+
+The density hypothesis comes from approximate division by `W`. Let `θ` be a family with `θ_0 = id`, `A` a `k`-subalgebra of `L` with fraction field `L` and `W ∈ A`, and `ρ` a radius at which the elements of `A` converge, with `|W| < ‖θ(W)‖_ρ`. If every `x ∈ A` is, up to any `δ > 0`, the sum of an element of `l` and a multiple `W x'` with `x' ∈ A` and `‖θ(W x')‖_ρ ≤ ‖θ(x)‖_ρ`, then dividing `n` times writes `x` as an element of `l(W)` plus `W^n x'` with `‖θ(W)‖_ρ^n ‖θ(x')‖_ρ ≤ ‖θ(x)‖_ρ`, by the Gauss lemma. So `|W^n x'| ≤ (|W| / ‖θ(W)‖_ρ)^n ‖θ(x)‖_ρ` tends to `0`, and every element of `A`, hence of `L`, is a limit of elements of `l(W)`.
 
 The proof that `L` is separable over `M` goes through derivations. Let `N = M(L)`. As `N` is finitely generated over `M`, it is separable over `M` as soon as every derivation `D` of `N` over `M` vanishes: then the module of Kähler differentials of `N` over `M` is zero, and `N` is formally unramified over `M`. Restricted to `L`, the derivation `D` is a derivation of `L` over `k` with values in `Ω`; writing it through a basis of the Kähler differentials of `L` over `k` and using that `L` has bounded derivations gives `|D g| ≤ C |g|` on `L`. The same bound holds on `N ⊆ L^h`: for `y ∈ N` with minimal polynomial `P` over `L`, differentiating `P(y) = 0` and `P(a)` for `a ∈ L` close to `y`, and using `P'(y) ≠ 0`, gives `|D y| ≤ C |y|`. Finally an element `y` of `N` is a limit of elements `c ∈ M`, and `D y = D (y - c)` is at most `C |y - c|`, so `D y = 0`.
 
@@ -21,6 +25,8 @@ The proof that `L` is separable over `M` goes through derivations. Let `N = M(L)
 * `Singularity.Monomialization.IsDerivationOn.absVal_le_of_mem_henselization`: the bound extends to the elements of `L^h` in the domain of the derivation.
 * `Singularity.Monomialization.isSeparable_of_le_limitClosure`: every element of `L` is separable over a subfield `M ⊆ L^h` whose limits contain `L`.
 * `Singularity.Monomialization.henselization_adjoinOne_eq_of_le_limitClosure`: for `l ⊆ L^h` and `W ∈ L` transcendental over `l`, with every element of `L` a limit of elements of `l(W)`, `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L`.
+* `Singularity.Monomialization.mem_limitClosure_of_approxDvd`: under approximate division by `W`, every element of `A` is a limit of elements of `l(W)`.
+* `Singularity.Monomialization.henselization_adjoinOne_eq_of_approxDvd`: item T6c, `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L` under approximate division by `W`.
 -/
 
 open Polynomial
@@ -383,5 +389,114 @@ theorem henselization_adjoinOne_eq_of_le_limitClosure
   have t2 := trdeg_eq_of_isAlgebraic (le_sup_right : L ≤ adjoinOne l W ⊔ L)
     fun y hy => (mem_henselizationField.1 (hNL hy)).1.isIntegral.isAlgebraic
   rw [← trdeg_adjoinOne_of_transcendental hWl, ← t1, t2]
+
+section Density
+
+open Filter Topology
+
+variable {L l : IntermediateField k (HahnSeries ℝ κ)} {θ : L →+* PowerSeries L} {ρ : ℝ≥0}
+  {A : Subalgebra k L} {W : L}
+
+/-- Iterated approximate division by `W`. If every `x ∈ A` is, up to any `δ > 0`, the sum of an element of `l` and a multiple `W x'` with `x' ∈ A` and `‖θ(W x')‖_ρ ≤ ‖θ(x)‖_ρ`, then for every `n` the element `x` is, up to any `δ > 0`, the sum of an element of `l(W)` and a multiple `W^n x'` with `‖θ(W)‖_ρ^n ‖θ(x')‖_ρ ≤ ‖θ(x)‖_ρ`. -/
+theorem exists_sub_sub_pow_mul_le
+    (hconv : ∀ g ∈ A, Tendsto (fun m : ℕ => absValIn L (PowerSeries.coeff m (θ g)) * ρ ^ m)
+      atTop (𝓝 0))
+    (hWA : W ∈ A)
+    (hdiv : ∀ x ∈ A, ∀ δ : ℝ≥0, 0 < δ → ∃ y ∈ l, ∃ x' ∈ A,
+      absVal ((x : HahnSeries ℝ κ) - y - (W : HahnSeries ℝ κ) * (x' : HahnSeries ℝ κ)) ≤ δ ∧
+        familyGaussNorm (absValIn L) θ ρ (W * x') ≤ familyGaussNorm (absValIn L) θ ρ x)
+    (n : ℕ) {x : L} (hx : x ∈ A) {δ : ℝ≥0} (hδ : 0 < δ) :
+    ∃ z ∈ adjoinOne l (W : HahnSeries ℝ κ), ∃ x' ∈ A,
+      absVal ((x : HahnSeries ℝ κ) - z - (W : HahnSeries ℝ κ) ^ n * (x' : HahnSeries ℝ κ)) ≤ δ ∧
+        familyGaussNorm (absValIn L) θ ρ W ^ n * familyGaussNorm (absValIn L) θ ρ x' ≤
+          familyGaussNorm (absValIn L) θ ρ x := by
+  induction n generalizing x δ with
+  | zero => exact ⟨0, zero_mem _, x, hx, by simp, by simp⟩
+  | succ n ih =>
+    obtain ⟨z, hz, x', hx', h1, h2⟩ := ih hx hδ
+    have ha : 0 < absVal (W : HahnSeries ℝ κ) ^ n + 1 := add_pos_of_nonneg_of_pos zero_le one_pos
+    obtain ⟨y, hy, x'', hx'', h3, h4⟩ := hdiv x' hx' _ (div_pos hδ ha)
+    refine ⟨z + (W : HahnSeries ℝ κ) ^ n * y,
+      add_mem hz (mul_mem (pow_mem mem_adjoinOne_self n) (le_adjoinOne l _ hy)), x'', hx'', ?_, ?_⟩
+    · have e : (x : HahnSeries ℝ κ) - (z + (W : HahnSeries ℝ κ) ^ n * y) -
+          (W : HahnSeries ℝ κ) ^ (n + 1) * (x'' : HahnSeries ℝ κ) =
+          ((x : HahnSeries ℝ κ) - z - (W : HahnSeries ℝ κ) ^ n * (x' : HahnSeries ℝ κ)) +
+            (W : HahnSeries ℝ κ) ^ n *
+              ((x' : HahnSeries ℝ κ) - y - (W : HahnSeries ℝ κ) * (x'' : HahnSeries ℝ κ)) := by
+        ring
+      rw [e]
+      refine (absVal.map_add _ _).trans (max_le h1 ?_)
+      rw [map_mul, map_pow]
+      calc absVal (W : HahnSeries ℝ κ) ^ n *
+            absVal ((x' : HahnSeries ℝ κ) - y - (W : HahnSeries ℝ κ) * (x'' : HahnSeries ℝ κ)) ≤
+            (absVal (W : HahnSeries ℝ κ) ^ n + 1) *
+              (δ / (absVal (W : HahnSeries ℝ κ) ^ n + 1)) := by
+            gcongr
+            exact le_add_of_nonneg_right zero_le
+        _ = δ := mul_div_cancel₀ δ ha.ne'
+    · rw [pow_succ, mul_assoc, ← familyGaussNorm_mul (hconv W hWA) (hconv x'' hx'')]
+      exact (mul_le_mul_of_nonneg_left h4 zero_le).trans h2
+
+/-- **Density.** Under approximate division by `W` at a radius `ρ` with `|W| < ‖θ(W)‖_ρ`, every element of `A` is a limit of elements of `l(W)`: dividing `n` times leaves a remainder `W^n x'` with `|W^n x'| ≤ (|W| / ‖θ(W)‖_ρ)^n ‖θ(x)‖_ρ`, which tends to `0`. -/
+theorem mem_limitClosure_of_approxDvd
+    (hθ0 : ∀ g, PowerSeries.constantCoeff (θ g) = g)
+    (hconv : ∀ g ∈ A, Tendsto (fun m : ℕ => absValIn L (PowerSeries.coeff m (θ g)) * ρ ^ m)
+      atTop (𝓝 0))
+    (hWA : W ∈ A) (hWρ : absValIn L W < familyGaussNorm (absValIn L) θ ρ W)
+    (hdiv : ∀ x ∈ A, ∀ δ : ℝ≥0, 0 < δ → ∃ y ∈ l, ∃ x' ∈ A,
+      absVal ((x : HahnSeries ℝ κ) - y - (W : HahnSeries ℝ κ) * (x' : HahnSeries ℝ κ)) ≤ δ ∧
+        familyGaussNorm (absValIn L) θ ρ (W * x') ≤ familyGaussNorm (absValIn L) θ ρ x)
+    {x : L} (hx : x ∈ A) :
+    (x : HahnSeries ℝ κ) ∈ limitClosure (adjoinOne l (W : HahnSeries ℝ κ)) := by
+  intro ε hε
+  have hF : 0 < familyGaussNorm (absValIn L) θ ρ W := lt_of_le_of_lt zero_le hWρ
+  have hq : absValIn L W / familyGaussNorm (absValIn L) θ ρ W < 1 := (div_lt_one hF).2 hWρ
+  have ht := (NNReal.tendsto_pow_atTop_nhds_zero_of_lt_one hq).mul_const
+    (familyGaussNorm (absValIn L) θ ρ x)
+  rw [zero_mul] at ht
+  obtain ⟨n, hn⟩ := (ht.eventually (gt_mem_nhds hε)).exists
+  obtain ⟨z, hz, x', hx', h1, h2⟩ := exists_sub_sub_pow_mul_le hconv hWA hdiv n hx (half_pos hε)
+  refine ⟨z, hz, ?_⟩
+  have e : (x : HahnSeries ℝ κ) - z =
+      ((x : HahnSeries ℝ κ) - z - (W : HahnSeries ℝ κ) ^ n * (x' : HahnSeries ℝ κ)) +
+        (W : HahnSeries ℝ κ) ^ n * (x' : HahnSeries ℝ κ) := by
+    ring
+  rw [e]
+  refine (absVal.map_add _ _).trans_lt (max_lt (h1.trans_lt (half_lt_self hε)) ?_)
+  have hx'le : absValIn L x' ≤ familyGaussNorm (absValIn L) θ ρ x' :=
+    le_familyGaussNorm_self (hθ0 x') (hconv x' hx').bddAbove_range
+  calc absVal ((W : HahnSeries ℝ κ) ^ n * (x' : HahnSeries ℝ κ)) =
+        (absValIn L W / familyGaussNorm (absValIn L) θ ρ W) ^ n *
+          (familyGaussNorm (absValIn L) θ ρ W ^ n * absValIn L x') := by
+        rw [map_mul, map_pow, div_pow, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero n hF.ne'),
+          absValIn_apply, absValIn_apply]
+    _ ≤ (absValIn L W / familyGaussNorm (absValIn L) θ ρ W) ^ n *
+          familyGaussNorm (absValIn L) θ ρ x :=
+        mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left hx'le zero_le).trans h2) zero_le
+    _ < ε := hn
+
+/-- **Item T6c.** Let `L` be finitely generated over `k` with bounded derivations, `θ` a family with `θ_0 = id`, `A` a `k`-subalgebra of `L` whose fractions give `L`, `W ∈ A`, and `ρ` a radius at which the elements of `A` converge, with `|W| < ‖θ(W)‖_ρ`. Let `l ⊆ L^h` be a subfield over which `W` is transcendental, and suppose that every `x ∈ A` is, up to any `δ > 0`, the sum of an element of `l` and a multiple `W x'` with `x' ∈ A` and `‖θ(W x')‖_ρ ≤ ‖θ(x)‖_ρ`. Then `l(W)^h = L^h` and `trdeg_k l + 1 = trdeg_k L`. -/
+theorem henselization_adjoinOne_eq_of_approxDvd (hB : HasBoundedDerivations L) (hL : L.FG)
+    (hθ0 : ∀ g, PowerSeries.constantCoeff (θ g) = g)
+    (hA : ∀ g : L, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ g = a / b)
+    (hconv : ∀ g ∈ A, Tendsto (fun m : ℕ => absValIn L (PowerSeries.coeff m (θ g)) * ρ ^ m)
+      atTop (𝓝 0))
+    (hWA : W ∈ A) (hWρ : absValIn L W < familyGaussNorm (absValIn L) θ ρ W)
+    (hlL : (l : Set (HahnSeries ℝ κ)) ⊆ Charts.henselization L)
+    (hWl : Transcendental l (W : HahnSeries ℝ κ))
+    (hdiv : ∀ x ∈ A, ∀ δ : ℝ≥0, 0 < δ → ∃ y ∈ l, ∃ x' ∈ A,
+      absVal ((x : HahnSeries ℝ κ) - y - (W : HahnSeries ℝ κ) * (x' : HahnSeries ℝ κ)) ≤ δ ∧
+        familyGaussNorm (absValIn L) θ ρ (W * x') ≤ familyGaussNorm (absValIn L) θ ρ x) :
+    Charts.henselization (adjoinOne l (W : HahnSeries ℝ κ)) = Charts.henselization L ∧
+      Algebra.trdeg k l + 1 = Algebra.trdeg k L := by
+  refine henselization_adjoinOne_eq_of_le_limitClosure hB hL hlL W.2 hWl fun g hg => ?_
+  obtain ⟨a, ha, b, hb, -, hab⟩ := hA ⟨g, hg⟩
+  have hg' : g = (a : HahnSeries ℝ κ) / b :=
+    (congrArg Subtype.val hab).trans (IntermediateField.coe_div L a b)
+  rw [hg']
+  exact div_mem (mem_limitClosure_of_approxDvd hθ0 hconv hWA hWρ hdiv ha)
+    (mem_limitClosure_of_approxDvd hθ0 hconv hWA hWρ hdiv hb)
+
+end Density
 
 end Singularity.Monomialization
