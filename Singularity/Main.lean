@@ -131,6 +131,7 @@ import Singularity.Frames.ChainConditionsOpen
 import Singularity.Frames.StableMonomial
 import Singularity.Frames.StableLift
 import Singularity.Frames.ChainConditionsRound
+import Singularity.Frames.ChainConditionsClosure
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
