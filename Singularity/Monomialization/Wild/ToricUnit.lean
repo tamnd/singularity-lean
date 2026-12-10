@@ -77,7 +77,7 @@ theorem toricExp_toricExpInv (c : (Fin r → ℤ) × ℤ) : toricExp g e m (tori
   refine Prod.ext (funext fun i => ?_) ?_
   · rcases eq_or_ne i m with rfl | hi
     · simp only [toricExp, toricExpInv, Function.update_self]
-      ring
+      linear_combination β i * hAB
     · simp only [toricExp, toricExpInv, Function.update_self, Function.update_of_ne hi, ht]
       ring
   · simpa only [toricExp, toricExpInv, Function.update_self] using ht
@@ -93,8 +93,7 @@ def toricExpEquiv : ℤ × (Fin r → ℤ) ≃+ (Fin r → ℤ) × ℤ where
     · rcases eq_or_ne i m with rfl | hi
       · simp only [toricExp, Prod.fst_add, Prod.snd_add, Pi.add_apply, Function.update_self]
         ring
-      · simp only [toricExp, Prod.fst_add, Prod.snd_add, Pi.add_apply, Function.update_self,
-          Function.update_of_ne hi]
+      · simp only [toricExp, Prod.fst_add, Prod.snd_add, Pi.add_apply, Function.update_of_ne hi]
         ring
     · simp only [toricExp, Prod.fst_add, Prod.snd_add, Pi.add_apply]
       ring
@@ -106,7 +105,7 @@ theorem toricExpInv_zero_fst (t : ℤ) : toricExpInv g e m (0, t) = t • ((e : 
   · simp [toricExpInv, mul_comm]
   · rcases eq_or_ne i m with rfl | hi
     · simp [toricExpInv]
-    · simp [toricExpInv, Function.update_of_ne hi]
+    · simp [toricExpInv]
 
 end Exponents
 
@@ -170,7 +169,7 @@ theorem adjMonomial_eq_newCoord :
     ext i
     rcases eq_or_ne i m with rfl | hi
     · simp
-    · simp [Pi.single_apply, hi]
+    · simp [hi]
   rw [adjMonomial, h, zMonomial_zsmul, zMonomial_single, newCoord]
 
 theorem adjMonomial_zero_fst (α : Fin C.r → ℤ) : adjMonomial C u (0, α) = zMonomial C α := by
@@ -189,7 +188,7 @@ theorem toricZMonomial_mul_zpow (hz : ∀ i, C.z i ≠ 0) (hu : u ≠ 0) (β : F
     · rcases eq_or_ne i m with rfl | hi
       · simp [toricExpInv]
         ring
-      · simp [toricExpInv, Function.update_of_ne hi, Pi.single_apply, hi]
+      · simp [toricExpInv, hi]
         ring
   rw [hv, adjMonomial_add hu hz, adjMonomial_add hu hz, adjMonomial_zsmul, adjMonomial_zsmul,
     adjMonomial_eq_newCoord, adjMonomial_zero_fst, toricZMonomial_eq_mul_update]
