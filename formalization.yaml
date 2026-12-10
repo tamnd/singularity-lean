@@ -94485,3 +94485,75 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: every frame with the chain conditions has a codimension bound.'
+    - name: Singularity.familyGaussNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Gauss norm sup_m |theta_m g| rho^m of the family theta_m at the radius rho.'
+    - name: Singularity.IsIndexZero
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an element g has index zero at rho when g is nonzero and |theta_m g| rho^m < |g| for every m > 0.'
+    - name: Singularity.IsGenericRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a radius rho is generic for v when |a| rho^i = |b| rho^j with a nonzero forces i = j.'
+    - name: Singularity.IsConvergentStableFamily
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a convergent stable family at rho on a subalgebra A: theta_0 is the identity, the terms tend to 0 on A, A is kept, the group law holds up to c < 1 times the Gauss norm, elements of index zero of A are units of A, and some nonzero element of A is not of index zero.'
+    - name: Singularity.le_familyGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: each term |theta_m g| rho^m of a bounded family is at most the Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.familyGaussNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a bound on every term bounds the Gauss norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_familyGaussNorm_self
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: when theta_0 is the identity, |g| is at most the Gauss norm of a bounded family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_eq_familyGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for terms tending to 0 the Gauss norm is attained by some term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_max_familyGaussNorm_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: each term of theta(g + h) is at most the maximum of the Gauss norms of g and h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.familyGaussNorm_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Gauss norm is ultrametric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.le_familyGaussNorm_mul_familyGaussNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: each term of theta(g h) is at most the product of the Gauss norms of g and h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.familyGaussNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Gauss norm is submultiplicative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsIndexZero.le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for an element of index zero every term |theta_m g| rho^m is at most |g|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsIndexZero.familyGaussNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an element of index zero has Gauss norm |g|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsIndexZero.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a product of elements of index zero has index zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isGenericRadius_of_forall_pow_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a radius rho > 0 no positive power of which is a value of v is generic for v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isGenericRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if v takes countably many values, every open interval of radii contains a generic radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.countable_range_absVal_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a subfield of Omega finitely generated over k has countably many absolute values. The axioms are propext, Classical.choice and Quot.sound.'
