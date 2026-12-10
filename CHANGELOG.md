@@ -4,7 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.167 - 2026-12-10
+
+Work on the open link inputs advances on all fronts: about twenty steps toward Statement F (large valued fields, bounded series, the formal inverse function theorem, Ax-Sen-Tate in the large field), the first steps toward Statement C (model field, formal flows and their radius, fullness, stable toric refinement in corank 0), packet counts for Statement M, and the first frame gluing and patching leaves of Statement P. Theorems 12.1.3 and 6.5.6 no longer need integrality.
+
 ### Added
+
+- Statement F: large valued fields and spherical completeness, the Hahn field as a large valued field, orthonormal p-bases, embedding a valued function field, residues and Gauss formulas, isometric automorphisms, counting bounds for a graded p-basis, sup norms, evaluation and substitution of bounded series, reduction of restricted series, the formal inverse function theorem, the Ax-Sen-Tate bound, wound spaces and truncated monomials (F3, F5 to F14, F27, F30 part 1, F39; #3081, #3085, #3089, #3091, #3092, #3095, #3098, #3100, #3102, #3104, #3106, #3107, #3108, #3110, #3111).
+- Statement C: the model field and embeddings near the identity (Definitions 20.2.1 and 20.3.6), additive polynomials, formal flows and their radius, equivalent forms of fullness, and stable toric refinement in corank 0 (SC0 to SC2, SC5, SC8a; #3080, #3084, #3087, #3093, #3094, #3109).
+- Statement M: the unit monomial in toric coordinates and the packet count and packet degree at the radius sigma^(1/q) (O2, W6; #3082, #3105, #3112).
+- Statement P: the lexicographic induction hypothesis with Theorem 11.2.4 derived from it, the normalized PL function and the sum of two models (P.b1, P.b2), a valuative point of the link of a closure frame (P.d1), and base change of the normalized blowup of a cube frame (P.a1) (#3086, #3090, #3096, #3097, #3099, #3103).
+- Definition 11.1.1, T-varieties and graded pairs (#3083); faithful flatness of completions along a flat local map (#3079); the normalized trace over a henselian field (#3101).
+
+### Changed
+
+- Theorems 12.1.3 and 6.5.6 no longer assume integrality: they glue over irreducible components (#3088).
+- The IsFU entry names Definition 1.6.2, and stale docstrings point at the theorems that prove them (#3077, #3078).
+
+### Details
 
 - New `Flows/Proof/Unwind/Truncated`, first part of item F30 of the proof of Statement F: a polynomial of degree less than p in each variable that vanishes on linearly independent additive maps is zero, and a polynomial in additive maps whose Frobenius powers are linearly independent is zero if it vanishes everywhere (`Unwind.eq_zero_of_eval_addMonoidHom`, `Unwind.eq_zero_of_eval_frobenius`, `Unwind.adjoin_le_digitSpan`).
 - New `Flows/Proof/Polydisc/Inverse`, item F8 of the proof of Statement F: the formal inverse function theorem for power series with invertible linear part, with the norm bound `|h_i|_r ≤ r_i` of the inverse of `X + e` when `|e_i|_r ≤ r_i` (`Polydisc.subst_inverse`, `Polydisc.subst_inverse_left`, `Polydisc.gaussNorm_inverse_le`, `Polydisc.inverseLinear_spec`) (#3110).
