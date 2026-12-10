@@ -4,6 +4,20 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.162 - 2026-12-10
+
+The theorem of Ostrowski for immediate simple extensions is proved, face charts of the localizations of a log chart exist in characteristic 0, and the yaml records the proved and refuted Volume 9 hypotheses.
+
+### Added
+
+- `T5SettingS.ostrowskiImmediate_holds`: OstrowskiImmediate (Volume 3, Theorem 3.1.4) for an algebraically closed Omega, from Theorem 4.4.4 of Volume 10; in the archive, `ostrowskiDvdCase_holds` (#3026).
+- `LogChart.isFaceChart_localization_of_charZero` and `isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero`: Kato (7.1), the ring level input of Appendix A.3.2, for a Noetherian ring containing Q (#3051).
+
+### Changed
+
+- formalization.yaml: CompleteNormalCompletion, ModelRestriction, KummerRegularStatement, TameKummerDescentStatement and WeakPrincipalizationProjBridgeFour are proved; the notes of ExchangeUnrestricted, AlgebraicTypeTermination and SecondLevelExchange name their refutations, the last two under HenselizationRelAlgClosed (#3052).
+- `SettingS.exists_eq_prime_pow` (Proposition 3.59.4, part 6) no longer needs OstrowskiImmediate (#3026).
+
 ## 0.11.161 - 2026-12-10
 
 No characteristic p theorem binds KatoChartNear any more, Volume 9 Corollary 9.99.15 drops (SEP-NG) at tau = 1, and a seventh dead code sweep.
