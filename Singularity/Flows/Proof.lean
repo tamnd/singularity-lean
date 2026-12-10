@@ -12,9 +12,10 @@ import Singularity.Flows.Proof.Polydisc
 import Singularity.Flows.Proof.RankBounds
 import Singularity.Flows.Proof.Reduction
 import Singularity.Flows.Proof.Unwind
+import Singularity.Flows.Proof.Wound
 
 /-!
 # The proof of Statement F
 
-The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: the Ax-Sen-Tate bound in the large field (`Proof/Action.lean`), large valued fields (`Proof/Large.lean`), big extensions, polydisc hulls, tangent and hull settings and orthonormal flag frames at a level of the descent (`Proof/Level.lean`), virtual coordinates, the state frame of the descent and power series models (`Proof/Model.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`), wound spaces of polynomials for the frames (`Proof/Frame.lean`), orthogonal and orthonormal `p`-bases of spherically complete fields (`Proof/PBasis.lean`), the counting bounds for the two parts of a graded `p`-basis by the rational rank and the residue transcendence degree (`Proof/RankBounds.lean`), the reduction of Statement F over perfect fields to the internal statement (`Proof/Reduction.lean`), and the independence of truncated monomials in additive maps for the additive unwinding (`Proof/Unwind.lean`).
+The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: the Ax-Sen-Tate bound in the large field (`Proof/Action.lean`), large valued fields (`Proof/Large.lean`), big extensions, polydisc hulls, tangent and hull settings and orthonormal flag frames at a level of the descent (`Proof/Level.lean`), virtual coordinates, the state frame of the descent and power series models (`Proof/Model.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`), wound spaces of polynomials for the frames (`Proof/Frame.lean`), orthogonal and orthonormal `p`-bases of spherically complete fields (`Proof/PBasis.lean`), the counting bounds for the two parts of a graded `p`-basis by the rational rank and the residue transcendence degree (`Proof/RankBounds.lean`), the reduction of Statement F over perfect fields to the internal statement (`Proof/Reduction.lean`), the independence of truncated monomials in additive maps for the additive unwinding (`Proof/Unwind.lean`), and the `p`-th root chart for wound frames (`Proof/Wound.lean`).
 -/
