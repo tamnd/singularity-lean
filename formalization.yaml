@@ -85512,6 +85512,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a finitely generated algebra over a field of characteristic 0 is quasi-excellent, since it is finitely generated over the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let S be a localization of A at a submonoid, let P be a prime of S and let Q be the prime of A under P. If S_P to its completion is regular, then so is A_Q to its completion, since S_P is a localization of A at Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_forall_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): a ring is a G-ring if each prime Q misses a submonoid M such that a localization at M is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_polynomial_of_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let Q be a prime of A[X] and p = Q ∩ A. If A_p[X]_Q'' to its completion is regular for every prime Q'' of A_p[X] over the maximal ideal of A_p, then A[X]_Q to its completion is regular, since A_p[X] is the localization of A[X] at the image of the complement of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_polynomial_of_forall_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): A[X] is a G-ring if A_p[X]_Q'' to its completion is regular for every prime p of A and every prime Q'' of A_p[X] over the maximal ideal of A_p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_polynomial_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then A[X] is a G-ring for every Noetherian G-ring A over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_mvPolynomial_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then A[X_1, ..., X_n] is a G-ring for every Noetherian G-ring A over R, by induction on n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_finiteType_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then every finitely generated algebra over a Noetherian G-ring over R is a G-ring, as a quotient of a polynomial ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsQuasiExcellent.of_finiteType_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then every finitely generated algebra over a quasi-excellent ring over R is quasi-excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsExcellent.of_finiteType_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then every finitely generated algebra over an excellent ring over R is excellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
