@@ -25,7 +25,7 @@ If `P_k ≠ 0`, then `n_{k,0} ≠ 0` and `|n_{k,i}| σ^i < |n_{k,0}|` for `i > 0
 * `pow_eq_expand_powCoeffs`: `P^q = P^{(q)}(X^q)` in characteristic `p`.
 * `qAdicCoeff_pow_eq_comp`: `P_k^q = ∑_i n_{k,i} G^i`.
 * `pow_eq_sum_packetPoly_comp`: `ψ^q = Φ(G)`.
-* `coeff_zero_packetPoly_ne_zero` and `absVal_coeff_packetPoly_mul_lt`: if `P_k ≠ 0`, then `n_{k,0} ≠ 0` and `|n_{k,i}| σ^i < |n_{k,0}|` for `i > 0`.
+* `packetPoly_coeff_lt`: if `P_k ≠ 0`, then `n_{k,0} ≠ 0` and `|n_{k,i}| σ^i < |n_{k,0}|` for `i > 0`.
 * `card_roots_filter_pow_le`: `ψ` has `q m` zeros `z` with `|z - T|^q ≤ σ`.
 * `packetDegree_eq_macLaneDegree`: `m` is the MacLane degree `m(ψ, a, σ^{1/q})` of Definition 16.3.1.
 
