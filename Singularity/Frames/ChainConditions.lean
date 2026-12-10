@@ -13,7 +13,8 @@ This file defines the class of link frames on which the proof of the restated St
 ## Main definitions
 
 * `LinkFrame.IsGroupLawCoaction θ c`: the flow `θ` is a coaction of the formal group law `X + Y + c X Y`.
-* `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion and every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` zero or a boundary monomial at every point.
+* `LinkFrame.IsRegularRatAt z c`: the rational function `c` is regular at `z`.
+* `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion and every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` regular at every point.
 
 ## Main results
 
@@ -25,7 +26,7 @@ This file defines the class of link frames on which the proof of the restated St
 
 ## The choices
 
-The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`.
+The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`. The constant `c` is asked to be zero or regular at every point, and zero is regular. A boundary monomial would be too strong: the constant `T` of a log translation is a coordinate of the chart, which need not be a boundary monomial. The codimension bounds below use the torus expansion only.
 
 The class may gain more conditions when the proofs of P5 to P8 need them (items PC.3 and PC.9 on issue #1432), as long as the trivial frames keep them and the constructions of the triple induction preserve them.
 -/
@@ -48,15 +49,19 @@ def IsGroupLawCoaction {K : Type*} [CommRing K] (θ : K →+* PowerSeries K) (c 
 
 variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
 
-/-- The rational function `c` is a boundary monomial at `z`: it is the image of a germ at `z` that is a boundary monomial (`IsBoundaryMonomialAt`). -/
-def IsBoundaryMonomialRatAt (z : A.X) (c : A.X.functionField) : Prop :=
-  ∃ a : A.X.presheaf.stalk z, A.IsBoundaryMonomialAt z a ∧ algebraMap _ _ a = c
+/-- The rational function `c` is regular at `z`: it is the image of a germ at `z`. -/
+def IsRegularRatAt (z : A.X) (c : A.X.functionField) : Prop :=
+  ∃ a : A.X.presheaf.stalk z, algebraMap _ _ a = c
 
-/-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), and every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is zero or a boundary monomial at every point of `X`. -/
+/-- The rational function `0` is regular at every point. -/
+theorem isRegularRatAt_zero (z : A.X) : A.IsRegularRatAt z 0 :=
+  ⟨0, map_zero _⟩
+
+/-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), and every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is regular at every point of `X`, for instance zero. -/
 structure ChainConditions : Prop where
   exists_torusExpansion : ∃ τ, A.IsTorusExpansion τ
   groupLaw : ∀ i, ∃ c : A.X.functionField,
-    (∀ z, c = 0 ∨ A.IsBoundaryMonomialRatAt z c) ∧ IsGroupLawCoaction (A.flow i) c
+    (∀ z, A.IsRegularRatAt z c) ∧ IsGroupLawCoaction (A.flow i) c
 
 /-- For a frame of torus rank `0` the constant map `f ↦ f` is the torus expansion. -/
 theorem isTorusExpansion_C (h : A.rank = 0) : A.IsTorusExpansion MvPowerSeries.C := by
