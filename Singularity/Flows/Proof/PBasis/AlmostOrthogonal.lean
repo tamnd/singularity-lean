@@ -259,8 +259,8 @@ theorem valuation_pow_mul_prod_le_of_tower (τ : ℕ → K) (E : ℕ → Subfiel
   induction i with
   | zero =>
     intro _ a α
+    refine le_of_eq ?_
     rw [Fintype.sum_unique, Subsingleton.elim α default, pow_zero, one_mul]
-    exact le_rfl
   | succ i ih =>
     intro hi a α
     have hiN : i < N := hi
