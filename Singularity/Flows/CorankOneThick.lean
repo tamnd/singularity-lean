@@ -10,13 +10,15 @@ import Singularity.Monomialization.Main.FFinite
 /-!
 # The corank one point is thick
 
-This file proves Example 18.4.8 of Volume 10: over an F-finite field `k` of characteristic `p`, the corank one point `v` of `K = k(x)(y)` of Example 18.3.9 is absolutely thick.
+This file proves Example 18.4.8 of Volume 10: over an F-finite field `k` of characteristic `p`, the corank one point `v` of `K = k(x)(y)` of Example 18.3.9 is absolutely thick, and it is not an Abhyankar valuation.
 
 Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K` (`Singularity.CorankOne.isPBasis_pointBasis`), with dual derivations `∂_b` for `b ∈ B_k`, `∂_x` and `∂_y`. By Proposition 18.4.4 (`Singularity.Monomialization.isAbsolutelyThick_tfae`) it is enough to bound each of them. The point `y ↦ ∑_m x^{q_m}` embeds `K` into the Hahn field `k((x^ℝ))` (`Singularity.CorankOne.pointEmbed`), and `v` is the absolute value of this field restricted to `K` (`Singularity.CorankOne.pointValuation_apply`).
 
 * `∂_y` is the first coefficient of the translation along `y`, so `|∂_y g| ≤ |x|⁻¹ |g|` by Step 3 of Example 18.3.9 (`Singularity.CorankOne.pointValuation_pBasisPartial_y_le`).
 * For `b ∈ B_k`, the derivation `∂_b` of `k` acts on the coefficients of a Hahn series (`Singularity.CorankOne.coeffwise`). This is a derivation of the Hahn field that agrees with `∂_b` on `B`, so it extends `∂_b` by the uniqueness in Theorem 3.3.4(a) (`Singularity.CorankOne.addMonoidHom_eq_of_leibniz`). It does not enlarge supports, so `|∂_b g| ≤ |g|`.
-* The Euler operator `E(∑_r a_r x^r) = ∑_r \bar r a_r x^r` is defined on the series with exponents in `ℤ_(p)` (`Singularity.CorankOne.euler`), which contain `K`. It is a derivation there, it does not enlarge supports, and it agrees with `x ∂_x + E(y) ∂_y` on `B`. So `|x| |∂_x g| ≤ max(|g|, |E(y)| |∂_y g|)`, which bounds `∂_x`.
+* The Euler operator `E(∑_r a_r x^r) = ∑_r \bar r a_r x^r` is defined on the series with exponents in `ℤ_(p)` (`Singularity.CorankOne.euler`), which contain `K`. It is a derivation there, it does not enlarge supports, and it agrees with `x ∂_x + E(y) ∂_y` on `B`. So `|x| |∂_x g| ≤ max(|g|, |E(y)| |∂_y g|)`, which bounds `∂_x`. With `|x| = e^{-1}` and `|E(y)| ≤ |y| = e^{-q_0}`, this is `|∂_x g| ≤ e^{1 + 1/ℓ_0} |g|`, the book's constant `e^{1 + 1/ℓ_1}` (the sequence starts at `ℓ_0` here).
+
+The point `v` is not Abhyankar. Its value group embeds in `ℝ` with image `G = ∑_m (1/ℓ_m)ℤ ⊆ ℚ` (`Singularity.CorankOne.exists_addMonoidHom_valueGroup`), so `rr(v) = 1`, and its residue field is `k`, so `s(v) = 0`. Since `trdeg_k K = 2`, `cork(v) = 1`.
 
 ## Main definitions
 
@@ -25,6 +27,7 @@ Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K`
 * `Singularity.CorankOne.euler`: the Euler operator `∑_r a_r x^r ↦ ∑_r \bar r a_r x^r`.
 * `Singularity.CorankOne.pointEmbed`: the embedding of `K` in `k((x^ℝ))` given by the corank one point.
 * `Singularity.CorankOne.pointBasis`: the `p`-basis `B_k ∪ {x, y}` of `K`.
+* `Singularity.CorankOne.pointZariskiRiemann`: the point `v` of the Zariski-Riemann space `ZR(K/k)`.
 
 ## Main results
 
@@ -34,9 +37,13 @@ Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K`
 * `Singularity.CorankOne.pointValuation_pBasisPartial_y_le`: Example 18.4.8, `|∂_y g| ≤ |x|⁻¹ |g|`.
 * `Singularity.CorankOne.pointValuation_pBasisPartial_const_le`: Example 18.4.8, `|∂_b g| ≤ |g|` for `b ∈ B_k`.
 * `Singularity.CorankOne.pointValuation_pBasisPartial_x_le`: Example 18.4.8, `∂_x` is bounded.
+* `Singularity.CorankOne.pointValuation_pBasisPartial_x_le_exp`: Example 18.4.8, `|∂_x g| ≤ e^{1 + 1/ℓ_0} |g|`.
 * `Singularity.CorankOne.isAbsolutelyThick_pointValuation`: Example 18.4.8, the corank one point is absolutely thick over every F-finite field `k`.
-
-The book's constants `e`, `e^{1 + 1/ℓ_1}` and `1` are not tracked for `∂_x`; the proof gives a constant for `∂_x` from the constant for `∂_y`.
+* `Singularity.CorankOne.rank_int_le_one_of_injective`: a group embedded in `ℝ` with values in `ℚ` has rank at most `1` over `ℤ`.
+* `Singularity.CorankOne.valuationRationalRank_pointValuation`: Example 18.3.9, `rr(v) = 1`.
+* `Singularity.CorankOne.valuationResidueTrdeg_pointZariskiRiemann`: Example 18.3.9, `s(v) = 0`.
+* `Singularity.CorankOne.valuationCorank_pointZariskiRiemann`: Example 18.3.9, `cork(v) = 1`.
+* `Singularity.CorankOne.not_isAbhyankarValuation_pointZariskiRiemann`: Example 18.4.8, the corank one point is not an Abhyankar valuation (Definition 4.3.1).
 -/
 
 open Polynomial HahnSeries NNReal Singularity.Algebra
@@ -664,6 +671,30 @@ theorem pointValuation_pBasisPartial_x_le (κ : Type u) [Field κ] [IsAlgClosed 
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
+omit [Algebra (ZMod p) k] in
+/-- Example 18.4.8, `∂_x` with the book's constant: `|∂_x g| ≤ e^{1 + 1/ℓ_1} |g|`, where the book's `ℓ_1` is `ℓ 0` here. Since `|x| = e^{-1}` and `|E(y)| ≤ |y| = e^{-q_0}` with `q_0 = 1 - 1/ℓ_0`, the constant of `Singularity.CorankOne.pointValuation_pBasisPartial_x_le` is at most `e · max(1, e^{-q_0} e) = e · e^{1/ℓ_0}`. -/
+theorem pointValuation_pBasisPartial_x_le_exp (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ]
+    (hchar : ∀ m, (ℓ m : k) ≠ 0) (g : RatFunc (RatFunc k)) :
+    pointValuation κ k hℓ hprime (pBasisPartial hB ⟨_, x_mem_pointBasis⟩ g) ≤
+      (Real.exp (1 + (ℓ 0 : ℝ)⁻¹)).toNNReal * pointValuation κ k hℓ hprime g := by
+  have hx : ∀ (F : Type u) [Field F],
+      (absVal (single (1 : ℝ) (1 : F)))⁻¹ = (Real.exp 1).toNNReal := fun F _ => by
+    rw [absVal_of_ne_zero (single_ne_zero one_ne_zero), order_single one_ne_zero,
+      ← Real.toNNReal_inv, ← Real.exp_neg, neg_neg]
+  have hy : absVal (euler k (tail k (expo_strictMono hℓ hprime) 0)) ≤
+      (Real.exp (-expo ℓ 0)).toNNReal :=
+    (absVal_euler_le _).trans_eq (by rw [absVal_of_ne_zero (tail_ne_zero _ 0), order_tail])
+  refine (pointValuation_pBasisPartial_x_le hℓ hprime hB κ hchar g).trans
+    (mul_le_mul' ?_ le_rfl)
+  rw [hx k, hx κ, Real.exp_add, Real.toNNReal_mul (Real.exp_pos 1).le]
+  refine mul_le_mul' le_rfl (max_le ?_ ?_)
+  · rw [← Real.toNNReal_one]
+    exact Real.toNNReal_le_toNNReal (Real.one_le_exp (by positivity))
+  · refine (mul_le_mul' hy le_rfl).trans_eq ?_
+    rw [← Real.toNNReal_mul (Real.exp_pos _).le, ← Real.exp_add, expo]
+    congr 2
+    ring
+
 end Partials
 
 /-- **Example 18.4.8.** Let `k` be an F-finite field of characteristic `p`, let `ℓ_0 < ℓ_1 < ⋯` be primes that are nonzero in `k`, and let `κ ⊇ k` be algebraically closed. The corank one point `v` of `K = k(x)(y)` of Example 18.3.9 is absolutely thick: the dual derivations of the `p`-basis `B_k ∪ {x, y}` are bounded, so `v` is thick by Proposition 18.4.4. -/
@@ -689,6 +720,99 @@ theorem isAbsolutelyThick_pointValuation {κ k : Type u} [Field κ] [IsAlgClosed
       (one_mul _).symm⟩
   · exact ⟨_, pointValuation_pBasisPartial_x_le hℓ hprime hB κ hchar⟩
   · exact ⟨_, pointValuation_pBasisPartial_y_le hℓ hprime hB κ⟩
+
+section Abhyankar
+
+/-- A group `A` with an injective map `f : A → ℝ` with values in `ℚ` has rank at most `1` over `ℤ`. For `f a = q` and `f b = r`, the integers `r.num q.den` and `q.num r.den` give `(r.num q.den) a = (q.num r.den) b`, so two elements are never independent. -/
+theorem rank_int_le_one_of_injective {A : Type*} [AddCommGroup A] (f : A →+ ℝ)
+    (hf : Function.Injective f) (hq : ∀ a, ∃ q : ℚ, f a = q) : Module.rank ℤ A ≤ 1 := by
+  classical
+  refine (rank_le (n := 1) fun s hs => ?_).trans_eq Nat.cast_one
+  by_contra h
+  obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.1 (not_le.1 h)
+  have hli : LinearIndependent ℤ ![a, b] := by
+    have h2 := hs.comp ![⟨a, ha⟩, ⟨b, hb⟩] fun i j hij => by
+      fin_cases i <;> fin_cases j <;> simp_all [Subtype.ext_iff, eq_comm]
+    convert h2 using 1
+    ext i
+    fin_cases i <;> rfl
+  obtain ⟨q, hqa⟩ := hq a
+  obtain ⟨r, hrb⟩ := hq b
+  have hq' : (q : ℝ) = q.num / q.den := by exact_mod_cast (Rat.num_div_den q).symm
+  have hr' : (r : ℝ) = r.num / r.den := by exact_mod_cast (Rat.num_div_den r).symm
+  have hqd : (q.den : ℝ) ≠ 0 := Nat.cast_ne_zero.2 q.den_nz
+  have hrd : (r.den : ℝ) ≠ 0 := Nat.cast_ne_zero.2 r.den_nz
+  obtain ⟨h1, -⟩ := LinearIndependent.pair_iff.1 hli (r.num * q.den) (-(q.num * r.den)) (hf (by
+    rw [map_add, map_zsmul, map_zsmul, hqa, hrb, map_zero, zsmul_eq_mul, zsmul_eq_mul, hq', hr']
+    push_cast
+    field_simp
+    ring))
+  have hr0 : r = 0 := Rat.num_eq_zero.1 ((mul_eq_zero.1 h1).resolve_right
+    (Int.natCast_ne_zero.2 q.den_nz))
+  refine hli.ne_zero 1 (hf ?_)
+  show f b = f 0
+  rw [hrb, hr0, Rat.cast_zero, map_zero]
+
+variable {κ : Type*} [Field κ] [IsAlgClosed κ] {k : Type*} [Field k] [Algebra k κ] {ℓ : ℕ → ℕ}
+  (hℓ : StrictMono ℓ) (hprime : ∀ m, (ℓ m).Prime)
+
+variable (κ k) in
+/-- The corank one point `v` as a point of the Zariski-Riemann space `ZR(K/k)`: its valuation ring contains the constants `k`. -/
+noncomputable def pointZariskiRiemann : ZariskiRiemann k (RatFunc (RatFunc k)) :=
+  ZariskiRiemann.mk (pointValuation κ k hℓ hprime).valuationSubring fun a => by
+    rw [IsScalarTower.algebraMap_apply k (RatFunc k) (RatFunc (RatFunc k))]
+    exact (constHom κ k hℓ hprime a).2
+
+omit [IsAlgClosed κ] in
+/-- Example 18.3.9, `s(v) = 0`: the residue field of `v` is `k` (`Singularity.CorankOne.bijective_residue_constHom`), which has transcendence degree `0` over `k`. -/
+theorem valuationResidueTrdeg_pointZariskiRiemann :
+    Monomialization.valuationResidueTrdeg (pointZariskiRiemann κ k hℓ hprime) = 0 := by
+  let _ : Algebra k (pointZariskiRiemann κ k hℓ hprime).toValuationSubring :=
+    RingHom.toAlgebra (constHom κ k hℓ hprime)
+  have : IsScalarTower k (pointZariskiRiemann κ k hℓ hprime).toValuationSubring
+      (RatFunc (RatFunc k)) :=
+    IsScalarTower.of_algebraMap_eq fun a =>
+      IsScalarTower.algebraMap_apply k (RatFunc k) (RatFunc (RatFunc k)) a
+  rw [Monomialization.valuationResidueTrdeg_eq, trdeg_eq_zero_iff]
+  refine ⟨fun r => ?_⟩
+  obtain ⟨a, rfl⟩ := (bijective_residue_constHom (κ := κ) (k := k) hℓ hprime).2 r
+  exact isAlgebraic_algebraMap a
+
+variable (hchar : ∀ m, (ℓ m : k) ≠ 0)
+include hchar
+
+/-- Example 18.3.9, `rr(v) = 1`: the value group `Γ_v ≅ G = ∑_m (1/ℓ_m)ℤ` (`Singularity.CorankOne.exists_addMonoidHom_valueGroup`) is a nonzero subgroup of `ℚ`. -/
+theorem valuationRationalRank_pointValuation :
+    Monomialization.valuationRationalRank (pointValuation κ k hℓ hprime).valuationSubring = 1 := by
+  obtain ⟨f, hf, hr⟩ := exists_addMonoidHom_valueGroup (κ := κ) hℓ hprime hchar
+  rw [Monomialization.valuationRationalRank, (TensorProduct.isBaseChange ℤ _ ℚ).rank_eq]
+  refine le_antisymm (rank_int_le_one_of_injective f hf fun a => ?_) ?_
+  · obtain ⟨x, y, -, hxy⟩ := valueGroup_le_unitDenom hchar ((hr _).2 ⟨a, rfl⟩)
+    exact ⟨x / y, by rw [hxy]; push_cast; rfl⟩
+  · obtain ⟨a₁, ha₁⟩ := (hr 1).1 (one_mem_valueGroup hprime)
+    have hinj : Function.Injective (LinearMap.toSpanSingleton ℤ _ a₁) := fun m n hmn => by
+      have h := congrArg f hmn
+      rw [LinearMap.toSpanSingleton_apply, LinearMap.toSpanSingleton_apply, map_zsmul, map_zsmul,
+        ha₁, zsmul_eq_mul, zsmul_eq_mul, mul_one, mul_one] at h
+      exact_mod_cast h
+    have h := LinearMap.lift_rank_le_of_injective _ hinj
+    rwa [Module.rank_self, Cardinal.lift_one, Cardinal.lift_uzero] at h
+
+/-- Example 18.3.9, `cork(v) = 1`: `cork(v) = trdeg_k K - rr(v) - s(v) = 2 - 1 - 0`. -/
+theorem valuationCorank_pointZariskiRiemann :
+    Monomialization.valuationCorank (pointZariskiRiemann κ k hℓ hprime) = 1 := by
+  rw [Monomialization.valuationCorank, trdeg_ratFunc_ratFunc,
+    valuationResidueTrdeg_pointZariskiRiemann]
+  erw [valuationRationalRank_pointValuation hℓ hprime hchar]
+  simp
+
+/-- **Example 18.4.8, the corank one point is not Abhyankar.** For primes `ℓ_0 < ℓ_1 < ⋯` that are nonzero in `k`, the corank one point `v` of `K = k(x)(y)` has `cork(v) = 1`, so it is not an Abhyankar valuation (Definition 4.3.1). -/
+theorem not_isAbhyankarValuation_pointZariskiRiemann :
+    ¬ Monomialization.IsAbhyankarValuation (pointZariskiRiemann κ k hℓ hprime) := by
+  rw [Monomialization.IsAbhyankarValuation, valuationCorank_pointZariskiRiemann hℓ hprime hchar]
+  exact one_ne_zero
+
+end Abhyankar
 
 end CorankOne
 

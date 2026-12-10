@@ -2418,11 +2418,39 @@ status:
     - name: Singularity.CorankOne.pointValuation_pBasisPartial_x_le
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: d_x is bounded, through the Euler operator on series with exponents in Z_(p). The book constants for d_x are not tracked.'
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: d_x is bounded, through the Euler operator on series with exponents in Z_(p). The constant is made explicit in Singularity.CorankOne.pointValuation_pBasisPartial_x_le_exp.'
+    - name: Singularity.CorankOne.pointValuation_pBasisPartial_x_le_exp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: |d_x g| <= e^(1 + 1/l_1) |g|, from |x| = e^(-1) and |E(y)| <= |y| = e^(-q_1).'
     - name: Singularity.CorankOne.isAbsolutelyThick_pointValuation
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: over an F-finite field k the corank one point of Example 18.3.9 is thick.'
+    - name: Singularity.CorankOne.rank_int_le_one_of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: a group embedded in R with values in Q has rank at most 1 over Z.'
+    - name: Singularity.CorankOne.pointZariskiRiemann
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: the corank one point as a point of the Zariski-Riemann space ZR(K/k).'
+    - name: Singularity.CorankOne.valuationResidueTrdeg_pointZariskiRiemann
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: s(v) = 0, since the residue field of the corank one point is k.'
+    - name: Singularity.CorankOne.valuationRationalRank_pointValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: rr(v) = 1, since the value group is a nonzero subgroup of Q.'
+    - name: Singularity.CorankOne.valuationCorank_pointZariskiRiemann
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.3.9: cork(v) = 2 - 1 - 0 = 1 for the corank one point.'
+    - name: Singularity.CorankOne.not_isAbhyankarValuation_pointZariskiRiemann
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 18.4.8: the corank one point is not an Abhyankar valuation (Definition 4.3.1).'
     - name: Singularity.IsApproximateFlow.leadingIndex_frobeniusTwist
       kind: theorem
       status: proved
@@ -2535,6 +2563,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: minus the logarithm of the valuation of a nonzero element is its order.'
+    - name: Singularity.CorankOne.exists_addMonoidHom_valueGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Volume 10, Example 19.2.8: the map minus log embeds the value group of the corank one point in the reals with image G.'
     - name: Singularity.CorankOne.frobeniusValueNumber_eq_one
       kind: theorem
       status: proved
