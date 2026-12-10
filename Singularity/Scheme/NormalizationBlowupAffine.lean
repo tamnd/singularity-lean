@@ -47,8 +47,7 @@ variable {X Y : Scheme.{u}}
 theorem morphismRestrict_eq_isoSpec (f : Y ⟶ X) [IsAffineHom f] (W : X.affineOpens) :
     f ∣_ W.1 = (W.2.preimage f).isoSpec.hom ≫ Spec.map (f.app W.1) ≫ W.2.isoSpec.inv := by
   rw [← cancel_mono W.1.ι, ← cancel_epi (W.2.preimage f).isoSpec.inv, morphismRestrict_ι]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc, IsAffineOpen.isoSpec_inv_ι,
-    IsAffineOpen.isoSpec_inv_ι_assoc]
+  simp only [Category.assoc, Iso.inv_hom_id_assoc, IsAffineOpen.isoSpec_inv_ι_assoc]
   rw [Scheme.Hom.app_eq_appLE]
   exact (IsAffineOpen.SpecMap_appLE_fromSpec f W.2 (W.2.preimage f) le_rfl).symm
 
