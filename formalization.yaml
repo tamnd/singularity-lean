@@ -339,6 +339,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F5: the sup norm on the bounded series is ultrametric.'
+    - name: Singularity.Polydisc.polydisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: the closed polydisc of radii r in a normed field.'
+    - name: Singularity.Polydisc.eval
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: the value of a power series at a point, the sum of its terms a_t x^t.'
+    - name: Singularity.Polydisc.summable_evalTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: over a complete ultrametric field, the terms a_t x^t of a restricted series at a point of the polydisc are summable.'
+    - name: Singularity.Polydisc.norm_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: the value of a restricted series at a point of the polydisc is at most its sup norm.'
+    - name: Singularity.Polydisc.eval_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: on polynomials the evaluation is the usual one.'
+    - name: Singularity.Polydisc.eval_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: the value of a product of restricted series is the product of the values.'
+    - name: Singularity.Polydisc.evalRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: evaluation at a point of the polydisc as a ring map from the restricted series.'
+    - name: Singularity.Polydisc.norm_eval_sub_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: if x and y differ by at most delta r_i in each coordinate, the values of f differ by at most delta times its sup norm.'
+    - name: Singularity.Polydisc.continuousOn_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: a restricted series is continuous on the closed polydisc.'
+    - name: Singularity.Polydisc.eval_mem_polydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: a polynomial map whose coordinates have sup norm at most r_i maps the polydisc of radii r prime into that of radii r.'
+    - name: Singularity.Polydisc.continuousOn_eval_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F6: the composite of a restricted series with a polynomial map between polydiscs is continuous.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved

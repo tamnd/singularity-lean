@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Polydisc.Eval
 import Singularity.Flows.Proof.Polydisc.SupNorm
 
 /-!
@@ -9,5 +10,6 @@ import Singularity.Flows.Proof.Polydisc.SupNorm
 
 Part B of the plan for Statement F: power series in several variables over a complete ultrametric
 field, on closed polydiscs. The sup norm and the bounded and restricted series are in
-`Polydisc/SupNorm.lean` (item F5).
+`Polydisc/SupNorm.lean` (item F5), and the evaluation of restricted series at the points of the
+polydisc is in `Polydisc/Eval.lean` (item F6).
 -/
