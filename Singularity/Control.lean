@@ -21,6 +21,7 @@ import Singularity.Control.LogBlowupChartRegular
 import Singularity.Control.LogBlowupChartAt
 import Singularity.Control.LogChartFace
 import Singularity.Control.LogChartFaceQuot
+import Singularity.Control.KatoChartNearCharP
 import Singularity.Control.LogChartNear
 import Singularity.Control.LogChartSpread
 import Singularity.Control.LogChartFlat
@@ -127,6 +128,7 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `isOpen_logRegularLocus`: the log regular locus is open (Proposition 9.1.2(a)), given Appendix A.3.2 with the openness of A.3.1(b) as the named hypothesis `KatoChartNear`.
 * `katoLogRegularLocusOpen_of_katoChartNear`: Theorem 6.3.5(2) in characteristic `p`, the log regular locus of any scheme of finite type over an F-finite field is open, given `KatoChartNear`.
 * `katoChartNear`, `katoLogRegularLocusOpen`: Appendix A.3.2 (`KatoChartNear p`) and Theorem 6.3.5(2) in characteristic `p` are proved, for schemes of finite type over an F-finite field.
+* `isOpen_logRegularLocus_charP`, `exists_taylorIdeal_logRegularLocus_charP`, `exists_isStepAt_of_finiteType_charP`, `isOpen_logRegularLocus_comap_charP`, `isClosed_validLocus_charP`: Propositions 9.1.2(a), 9.3.5(1), the step of 9.3.5 and 9.4.2(a) with no hypothesis, from `katoChartNear`. The forms without the suffix lie in the import closure of `katoChartNear` and take `KatoChartNear p`.
 * `LogChart.level`, `LogChart.level_mul`: the valuations `v_λ` of a log regular local ring containing a field for the forms `λ` positive on `Q ∖ 0`, from Step 1 of the proof of Theorem 9.1.4.
 * `LogChart.exists_eq_unit_mul_mono`, `LogChart.exists_isInteriorElement_of_eq_span`: Lemma 9.1.8, for a local ring of characteristic `p`. The book assumes that `R` contains a field. The volume uses the lemma only in characteristic `p`.
 * `isAdicComplete_varIdeal`: `R[[N]]` is complete and separated for the ideal of the variables.

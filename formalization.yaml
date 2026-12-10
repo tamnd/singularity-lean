@@ -70167,7 +70167,7 @@ status:
     - name: Singularity.isOpen_logRegularLocus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook: the log regular locus is open, given Appendix A.3.2 with the openness of A.3.1(b), KatoChartNear, as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook: the log regular locus is open, given Appendix A.3.2 with the openness of A.3.1(b), KatoChartNear, as a hypothesis. It lies in the import closure of katoChartNear, so it keeps the hypothesis; the form with no hypothesis is isOpen_logRegularLocus_charP. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.taylorCoeffIdeal_mono
       kind: theorem
       status: proved
@@ -72075,7 +72075,7 @@ status:
     - name: Singularity.exists_taylorIdeal_logRegularLocus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, Proposition 9.3.5(1) itself: on the log regular locus U of a Noetherian normal scheme of finite type over an F-finite field there is an ideal sheaf whose stalk at every point of U is the Taylor coefficient ideal of J, for every log chart, every lift of an absolute p-basis and every log Taylor map. It uses KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, Proposition 9.3.5(1) itself: on the log regular locus U of a Noetherian normal scheme of finite type over an F-finite field there is an ideal sheaf whose stalk at every point of U is the Taylor coefficient ideal of J, for every log chart, every lift of an absolute p-basis and every log Taylor map. It uses KatoChartNear. It lies in the import closure of katoChartNear, so it keeps the hypothesis; the form with no hypothesis is exists_taylorIdeal_logRegularLocus_charP. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.taylorIdealSheaf_of_finiteType
       kind: theorem
       status: proved
@@ -72083,7 +72083,7 @@ status:
     - name: Singularity.exists_isStepAt_of_finiteType
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, for an integral normal Noetherian scheme of finite type over an F-finite field, from normalizedBlowupComposition and taylorIdealSheaf_of_finiteType, given KatoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, for an integral normal Noetherian scheme of finite type over an F-finite field, from normalizedBlowupComposition and taylorIdealSheaf_of_finiteType, given KatoChartNear. It lies in the import closure of katoChartNear, so it keeps the hypothesis; the form with no hypothesis is exists_isStepAt_of_finiteType_charP. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsBlowup.morphismRestrict
       kind: theorem
       status: proved
@@ -72239,7 +72239,7 @@ status:
     - name: Singularity.isOpen_logRegularLocus_comap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim: the log regular locus U of a normalized blowup X_I for the pullback of pi is open, for X locally Noetherian of finite type over an F-finite field and pi with nowhere dense support, by Proposition 9.1.2(a), which the book cites from Kato and Niziol; it rests on the hypothesis KatoChartNear, the cited Kato chart result of Appendix A.3.2 with the openness of A.3.1(b). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim: the log regular locus U of a normalized blowup X_I for the pullback of pi is open, for X locally Noetherian of finite type over an F-finite field and pi with nowhere dense support, by Proposition 9.1.2(a), which the book cites from Kato and Niziol; it rests on the hypothesis KatoChartNear, the cited Kato chart result of Appendix A.3.2 with the openness of A.3.1(b). It lies in the import closure of katoChartNear, so it keeps the hypothesis; the form with no hypothesis is isOpen_logRegularLocus_comap_charP. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.validLocus_eq_setOf_liesOver
       kind: theorem
       status: proved
@@ -72247,7 +72247,7 @@ status:
     - name: Singularity.isClosed_validLocus
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook: the valid locus Val(I) is closed in the link, for an integral normal locally Noetherian scheme of finite type over an F-finite field, pi with nowhere dense support and I admissible, by Proposition 7.3.8(2) for the model X_I, given KatoChartNear (the cited Kato chart result of Appendix A.3.2). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook: the valid locus Val(I) is closed in the link, for an integral normal locally Noetherian scheme of finite type over an F-finite field, pi with nowhere dense support and I admissible, by Proposition 7.3.8(2) for the model X_I, given KatoChartNear (the cited Kato chart result of Appendix A.3.2). It lies in the import closure of katoChartNear, so it keeps the hypothesis; the form with no hypothesis is isClosed_validLocus_charP. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.setOf_liesOver_centre_mem_support_eq
       kind: theorem
       status: proved
@@ -91212,6 +91212,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Theorem 6.3.5(2) (node SG0V10060Q) in characteristic p, item A.3.1(b) of Appendix A: the named statement KatoLogRegularLocusOpen p holds, from katoChartNear and katoLogRegularLocusOpen_of_katoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_logRegularLocus_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (first sentence) over an F-finite field of characteristic p with no hypothesis: the log regular locus is open. It is isOpen_logRegularLocus with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_taylorIdeal_logRegularLocus_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook over an F-finite field of characteristic p with no hypothesis: the Taylor ideal sheaf on the log regular locus. It is exists_taylorIdeal_logRegularLocus with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isStepAt_of_finiteType_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) and (2) of the handbook, the step, over an F-finite field of characteristic p with no hypothesis. It is exists_isStepAt_of_finiteType with Appendix A.3.2 proved (katoChartNear); the form with the Taylor ideal is exists_step_taylorIdeal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isOpen_logRegularLocus_comap_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook, the first claim, over an F-finite field of characteristic p with no hypothesis: the log regular locus of a normalized blowup for the pullback of pi is open. It is isOpen_logRegularLocus_comap with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isClosed_validLocus_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.4.2(a) of the handbook over an F-finite field of characteristic p with no hypothesis: the valid locus Val(I) is closed in the link. It is isClosed_validLocus with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsReesBlowupChart
       kind: definition
       status: proved
