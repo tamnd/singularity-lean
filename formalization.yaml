@@ -20161,7 +20161,7 @@ status:
     - name: Singularity.Algebra.exists_surjective_mvPowerSeries_residueField
       kind: theorem
       status: proved
-      note: 'Volume 1, Corollary 4.4.8 of the handbook, with a coefficient field as a hypothesis.'
+      note: 'Volume 1, Corollary 4.4.8 of the handbook, with a coefficient field as a hypothesis. The form with no such hypothesis is Singularity.cohen_quotient.'
     - name: Singularity.Algebra.mem_span_X_image_of_coeff_eq_zero
       kind: theorem
       status: proved
@@ -20181,7 +20181,7 @@ status:
     - name: Singularity.Algebra.nonempty_algEquiv_mvPowerSeries_of_isRegularLocalRing
       kind: theorem
       status: proved
-      note: 'Volume 1, Theorem 4.4.7 of the handbook, with a coefficient field as a hypothesis. This is map node SG0000000P in this case.'
+      note: 'Volume 1, Theorem 4.4.7 of the handbook, with a coefficient field as a hypothesis. This is map node SG0000000P in this case. The form with no such hypothesis is Singularity.cohen_structure.'
     - name: Singularity.Algebra.exists_mul_eq_one_of_maximal
       kind: theorem
       status: proved
@@ -20262,6 +20262,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.7 of the handbook, the Cohen structure theorem for a complete regular local ring that contains a field. This is map node SG0000000P.'
+    - name: Singularity.exists_coefficientField
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Theorem 4.4.4 of the handbook for each complete local ring that contains a field, in both characteristics: there is a field K with a ring map K to R whose composite with the residue map is surjective. In characteristic p the field is the residue field, through a section of the residue map, since each field of characteristic p is formally smooth over F_p.'
+    - name: Singularity.cohen_quotient
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Corollary 4.4.8 of the handbook: each complete Noetherian local ring that contains a field is a quotient of a power series ring over its residue field in e variables, where e is the embedding dimension.'
     - name: Singularity.not_formallySmooth_of_retraction_of_eq
       kind: theorem
       status: proved
