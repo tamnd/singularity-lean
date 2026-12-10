@@ -98,7 +98,7 @@ theorem subdivisionTheorem (A : Type u) [CommRing A] :
       exact birational_subdivisionMorphism A hs.1 hτ
   · haveI := hA
     refine ⟨isReesBlowup_orbitIdealSheaf_starSubdivision A h hF' τ hg rfl hreg, fun hN => ?_⟩
-    haveI := hN
+    have := hN
     exact isBlowup_orbitIdealSheaf_starSubdivision A h hF' τ hg rfl hreg
 
 end Fan
