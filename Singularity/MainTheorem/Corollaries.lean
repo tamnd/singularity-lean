@@ -18,8 +18,8 @@ This file proves Corollaries 22.2.1, 22.2.2 and 22.2.3 of Volume 10, log resolut
 ## Main results
 
 * `IsStrongResolutionOfPair.exists_isIso_compl`: a strong resolution of `(X, B)` is an isomorphism over `X ∖ B`.
-* `ResolutionConclusionsOver.logResolution`, `logResolution_of_statements`: Corollary 22.2.1.
-* `ResolutionConclusionsOver.monomialPrincipalization`, `monomialPrincipalization_of_statements`: Corollary 22.2.2.
+* `ResolutionConclusionsOver.logResolution`, `logResolution_of_statements`, `logResolution_of_statements_charP`: Corollary 22.2.1.
+* `ResolutionConclusionsOver.monomialPrincipalization`, `monomialPrincipalization_of_statements`, `monomialPrincipalization_of_statements_charP`: Corollary 22.2.2.
 * `IsSmoothWithComponents.of_isRegularScheme`: a regular scheme of finite type over a perfect field is smooth, and so are the components of an snc divisor on it.
 * `resolution_of_perfect`: Corollary 22.2.3.
 
@@ -27,7 +27,7 @@ This file proves Corollaries 22.2.1, 22.2.2 and 22.2.3 of Volume 10, log resolut
 
 A closed nowhere dense subset `E` of `X` is a closed set `E : TopologicalSpace.Closeds X` with `interior E = ∅`. In a Noetherian scheme this says that `E` contains no generic point of an irreducible component, the definition of the book.
 
-The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and the input of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`): the result A.3.4 that the book cites. A.3.2 and A.3.3 ([Kat94, (10.3)]) are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`). As there, `k` is F-finite of characteristic `p`.
+The corollaries carry the hypotheses of `resolution_of_statements`: the hypotheses `MainInputsOver p n k` of the book, and the input of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`): the result A.3.4 that the book cites. A.3.2 and A.3.3 ([Kat94, (10.3)]) are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`). As there, `k` is F-finite of characteristic `p`. Over a field of characteristic `p` the input of Theorem 12.3.1 is proved (`OneBlowup.OneBlowupInputs.of_charP`), and Corollaries 22.2.1 and 22.2.2 have forms with the suffix `_charP` that take no `hin`.
 
 Corollary 22.2.3 says that in each of the conclusions of Theorem 22.1.1 and Corollaries 22.2.1 and 22.2.2 the scheme `W` is smooth over `k` and every irreducible component of the snc divisor is smooth over `k`. In each of them `W` is regular and proper over a variety, and the divisor has simple normal crossings, and this is all the proof of the book uses. So `resolution_of_perfect` states the conclusions of Theorem 22.1.1, from which Corollaries 22.2.1 and 22.2.2 follow, together with smoothness for every regular `W` proper over a variety over `k` and every snc divisor on it. This form implies the book's. The regularity of the components is Lemma 8.1.2(1) (`isRegularScheme_subscheme_of_isSncDivisor`).
 -/
@@ -127,6 +127,19 @@ theorem logResolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Fie
               IsSncDivisor D :=
   (resolution_of_statements k hk h hin).logResolution X f hX E hE
 
+/-- Corollary 22.2.1 in characteristic `p`: `logResolution_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem logResolution_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k) (X : Scheme.{u})
+    (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n)
+    (E : TopologicalSpace.Closeds X) (hE : interior (E : Set X) = ∅) :
+    ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
+      (regularLocus X)ᶜ ⊆ (J.support : Set X) ∧ (J.support : Set X) ⊆ (regularLocus X)ᶜ ∪ E ∧
+        IsBlowup σ J ∧ IsRegularScheme W ∧
+          (∃ U : X.Opens, (U : Set X) = ((regularLocus X)ᶜ ∪ E)ᶜ ∧ IsIso (σ ∣_ U)) ∧
+            ∃ D : W.IdealSheafData, (D.support : Set W) = σ.base ⁻¹' ((regularLocus X)ᶜ ∪ E) ∧
+              IsSncDivisor D :=
+  logResolution_of_statements k hk h (.of_charP p) X f hX E hE
+
 /-- Corollary 22.2.2, monomial principalization. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Let `X` be a reduced separated scheme of finite type over `k` with `dim X ≤ n`, let `I` be a coherent ideal with `V(I)` nowhere dense, and let `E ⊆ X` be a closed nowhere dense subset, possibly empty. Put `B = V(I) ∪ E ∪ Sing X`. Then there is a coherent ideal `J` with `V(J) ⊆ B` such that, with `σ : W = Bl_J X → X` and `D = σ⁻¹(B)`:
 
 1. `W` is regular, `D` is an snc divisor, and `σ` is an isomorphism over `X ∖ B`;
@@ -148,6 +161,22 @@ theorem monomialPrincipalization_of_statements {p n : ℕ} [Fact p.Prime] (k : T
               (D.support : Set W) = σ.base ⁻¹' ((I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ) ∧
                 IsSncDivisor D ∧ ∀ w : W, IsMonomialIn (stalkIdeal D w) (pullbackIdealAt σ I w) :=
   (resolution_of_statements k hk h hin).monomialPrincipalization X f hX I hI E hE
+
+/-- Corollary 22.2.2 in characteristic `p`: `monomialPrincipalization_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem monomialPrincipalization_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k) (X : Scheme.{u})
+    (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) (I : X.IdealSheafData)
+    (hI : interior (I.support : Set X) = ∅) (E : TopologicalSpace.Closeds X)
+    (hE : interior (E : Set X) = ∅) :
+    ∃ (W : Scheme.{u}) (σ : W ⟶ X) (J : X.IdealSheafData),
+      (J.support : Set X) ⊆ (I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ ∧ IsBlowup σ J ∧
+        IsRegularScheme W ∧
+          (∃ U : X.Opens, (U : Set X) = ((I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ)ᶜ ∧
+            IsIso (σ ∣_ U)) ∧ IsInvertibleInverseImage σ I ∧
+            ∃ D : W.IdealSheafData,
+              (D.support : Set W) = σ.base ⁻¹' ((I.support : Set X) ∪ E ∪ (regularLocus X)ᶜ) ∧
+                IsSncDivisor D ∧ ∀ w : W, IsMonomialIn (stalkIdeal D w) (pullbackIdealAt σ I w) :=
+  monomialPrincipalization_of_statements k hk h (.of_charP p) X f hX I hI E hE
 
 /-- The scheme `W` is smooth over `k` along `g : W ⟶ Spec k`, and every irreducible component of the support of `D`, with its reduced structure, is smooth over `k`. -/
 def IsSmoothWithComponents {k : Type u} [Field k] {W : Scheme.{u}} (g : W ⟶ Spec (.of k))

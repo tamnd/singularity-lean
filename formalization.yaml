@@ -82372,10 +82372,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 (map node SG0V102203), log resolution, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+    - name: Singularity.logResolution_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.1 of Volume 10 over an F-finite field of characteristic p, as logResolution_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.monomialPrincipalization_of_statements
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 (map node SG0V102204), monomial principalization, under the hypotheses of Theorem 22.1.1. As in resolution_of_statements, the inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+    - name: Singularity.monomialPrincipalization_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.2 of Volume 10 over an F-finite field of characteristic p, as monomialPrincipalization_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.isRegularScheme_subscheme_of_isSncDivisor
       kind: theorem
       status: proved

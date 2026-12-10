@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+- Corollaries 22.2.1 and 22.2.2 over an F-finite field of characteristic p with no input of Theorem 12.3.1, from `OneBlowup.OneBlowupInputs.of_charP` (`logResolution_of_statements_charP`, `monomialPrincipalization_of_statements_charP`, `MainTheorem/Corollaries.lean`).
+
 ## 0.11.158 - 2026-12-10
 
 Finitely generated algebras over a field of characteristic 0 are G-rings, Theorems 12.1.3 and 6.5.6 are assembled over a base field from chart neighbourhoods, and schemes of finite type over a field get a quasi-excellent cover.
