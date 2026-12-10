@@ -439,6 +439,166 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F7: over a complete ultrametric field, f(g)(x) = f(g(x)) for restricted f and g_i with zero constant terms and |g_i| <= r_i, at every point x of the polydisc of radii rho.'
+    - name: Singularity.Polydisc.coeff_eq_zero_of_le_order
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a series of order at least k has zero coefficients in degrees below k.'
+    - name: Singularity.Polydisc.le_order_mul_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: orders add under multiplication, in the form used for the contraction estimate.'
+    - name: Singularity.Polydisc.le_order_add_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a lower bound on the orders of two series bounds the order of their sum.'
+    - name: Singularity.Polydisc.le_order_of_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a lower bound on the order may be decreased.'
+    - name: Singularity.Polydisc.le_order_mul_sub_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the product step of the contact estimate: if P agrees with Q to order m + p - 1 and P prime with Q prime to order m + p prime - 1, then the products agree to order m + p + p prime - 1.'
+    - name: Singularity.Polydisc.le_order_pow_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: if x and y have zero constant terms and agree to order m >= 1, then their k-th powers agree to order m + k - 1.'
+    - name: Singularity.Polydisc.le_order_prod_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: if the a_i and b_i have zero constant terms and agree to order m >= 1, then the monomials a^d and b^d agree to order m + |d| - 1.'
+    - name: Singularity.Polydisc.le_order_subst_sub_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: contraction: if e has order at least 2 and a agrees with b to order m >= 1, then e(a) agrees with e(b) to order m + 1.'
+    - name: Singularity.Polydisc.two_le_order_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: substituting series with zero constant terms into a series of order at least 2 gives a series of order at least 2.'
+    - name: Singularity.Polydisc.constantCoeff_eq_zero_of_two_le_order
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a series of order at least 2 has zero constant term.'
+    - name: Singularity.Polydisc.inverseApprox
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the approximations h_0 = X, h_(k+1) = X - e(h_k) of the inverse of X + e.'
+    - name: Singularity.Polydisc.inverseApprox_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the first approximation is X.'
+    - name: Singularity.Polydisc.inverseApprox_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the recursion h_(k+1) = X - e(h_k).'
+    - name: Singularity.Polydisc.constantCoeff_inverseApprox
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the approximations have zero constant terms.'
+    - name: Singularity.Polydisc.le_order_inverseApprox_succ_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: consecutive approximations agree to order k + 1.'
+    - name: Singularity.Polydisc.coeff_inverseApprox_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the coefficient of exponent u of h_n does not depend on n >= |u|.'
+    - name: Singularity.Polydisc.inverse
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse of X + e for substitution, when each e_i has order at least 2, as the coefficientwise limit of the approximations.'
+    - name: Singularity.Polydisc.coeff_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the coefficients of the inverse are those of the approximations of large index.'
+    - name: Singularity.Polydisc.constantCoeff_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse has zero constant terms.'
+    - name: Singularity.Polydisc.hasSubst_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse can be substituted.'
+    - name: Singularity.Polydisc.le_order_inverse_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse agrees with the n-th approximation to order n.'
+    - name: Singularity.Polydisc.inverse_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse h satisfies h = X - e(h).'
+    - name: Singularity.Polydisc.subst_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: formal inverse function theorem, right inverse: (X + e)(h) = X.'
+    - name: Singularity.Polydisc.constantCoeff_X_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: X_i + e_i has zero constant term when e_i has order at least 2.'
+    - name: Singularity.Polydisc.two_le_order_inverse_sub_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse is X plus a series of order at least 2.'
+    - name: Singularity.Polydisc.subst_inverse_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: formal inverse function theorem, left inverse: h(X + e) = X.'
+    - name: Singularity.Polydisc.eq_inverse_of_subst_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the right inverse of X + e with zero constant terms is unique.'
+    - name: Singularity.Polydisc.gaussNorm_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the sup norm of -f is that of f.'
+    - name: Singularity.Polydisc.isGaussBounded_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the variables are bounded on every polydisc.'
+    - name: Singularity.Polydisc.gaussNorm_inverseApprox_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: if |e_i|_r <= r_i, every approximation h_k is bounded with |h_k,i|_r <= r_i.'
+    - name: Singularity.Polydisc.gaussNorm_inverse_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: norm bound of the inverse: if |e_i|_r <= r_i, the inverse h of X + e is bounded with |h_i|_r <= r_i.'
+    - name: Singularity.Polydisc.gaussNorm_inverse_sub_X_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: norm bound of the inverse: if |e_i|_r <= r_i, then |h_i - X_i|_r <= |e_i|_r.'
+    - name: Singularity.Polydisc.linearSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the linear substitution X_i to the sum of M_ij X_j of a square matrix M.'
+    - name: Singularity.Polydisc.constantCoeff_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a linear substitution has zero constant terms.'
+    - name: Singularity.Polydisc.hasSubst_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: a linear substitution can be substituted.'
+    - name: Singularity.Polydisc.subst_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: substituting a into the linear form of row i of M gives the sum of M_ij a_j.'
+    - name: Singularity.Polydisc.subst_linearSubst_linearSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: composing the linear substitutions of M and N gives that of MN.'
+    - name: Singularity.Polydisc.linearSubst_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the linear substitution of the identity matrix is X.'
+    - name: Singularity.Polydisc.inverseLinear
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: the inverse of a series g with invertible linear part, built from the inverse matrix N and the inverse of g(NX).'
+    - name: Singularity.Polydisc.inverseLinear_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F8: formal inverse function theorem for series with invertible linear part M, MN = NM = 1: inverseLinear N g is a two sided inverse of g for substitution, with zero constant terms.'
     - name: Singularity.Polydisc.isDomain_gaussRestricted
       kind: theorem
       status: proved

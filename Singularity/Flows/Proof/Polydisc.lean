@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Polydisc.Eval
+import Singularity.Flows.Proof.Polydisc.Inverse
 import Singularity.Flows.Proof.Polydisc.Reduction
 import Singularity.Flows.Proof.Polydisc.Subst
 import Singularity.Flows.Proof.Polydisc.SupNorm
@@ -14,7 +15,8 @@ Part B of the plan for Statement F: power series in several variables over a com
 field, on closed polydiscs. The sup norm and the bounded and restricted series are in
 `Polydisc/SupNorm.lean` (item F5), the evaluation of restricted series at the points of the polydisc
 is in `Polydisc/Eval.lean` (item F6), the substitution of bounded series into bounded series is in
-`Polydisc/Subst.lean` (item F7), and the reduction of restricted series of norm at most `1` to
-polynomials over the residue field, with the Tate algebra a domain, is in `Polydisc/Reduction.lean`
-(item F9).
+`Polydisc/Subst.lean` (item F7), the formal inverse function theorem with the norm bound of the
+inverse is in `Polydisc/Inverse.lean` (item F8), and the reduction of restricted series of norm at
+most `1` to polynomials over the residue field, with the Tate algebra a domain, is in
+`Polydisc/Reduction.lean` (item F9).
 -/
