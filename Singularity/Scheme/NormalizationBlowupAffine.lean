@@ -131,7 +131,7 @@ theorem IsNormalization.exists_isBlowup [IsIntegral X]
   have := hX.isLocallyNoetherian
   have := hν.isFinite
   obtain ⟨D, hD, hW⟩ := hν.exists_le_conductorSheaf hX
-  choose W hxW a ha hDW using hW
+  choose W a hxW ha hDW using hW
   refine ⟨(D.comap ν).map ν, fun hJ => ?_, isBlowup_of_iSup_eq_top (fun x => (W x).1) ?_
     fun x => hν.isBlowup_restrict_map_comap hD (W x) (ha x) (hDW x)⟩
   · obtain x : X := Nonempty.some inferInstance
