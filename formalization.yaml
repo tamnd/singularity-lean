@@ -799,6 +799,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20a: the vectors of an orthonormal flag frame have absolute value 1.'
+    - name: Singularity.Arc.coeff_pow_char_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the coefficient of index p^n m of f^(p^n) is the p^n-th power of the coefficient of index m of f.'
+    - name: Singularity.Arc.eq_C_of_forall_exists_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a power series that is a p^e-th power for every e is constant.'
+    - name: Singularity.Arc.IsAffinoidPresentation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a closed subring containing K prime whose elements are values at finitely many generators of restricted series with coefficients in K prime bounded by the absolute value.'
+    - name: Singularity.Arc.IsLiftOfGaAction
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a family of maps on the curve ring that lifts an action of the additive group on its reduction, trivial on K prime and not trivial on the ring.'
+    - name: Singularity.Arc.IsRestrictedSeriesLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a ring map from the curve ring to power series that lifts the action, with restricted images in N bounded by the absolute value and small higher coefficients on K prime.'
+    - name: Singularity.Arc.ExistsRestrictedSeriesLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the existence of restricted series lifts over a spherically complete field, the hypothesis proved by item F37L.'
+    - name: Singularity.Arc.CurveSetting
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a valued curve setting: a large field with an isometric embedding of K, fields P0, K prime and N, an affinoid curve ring with a lift of an action, a scale and the compatibility with isometries.'
+    - name: Singularity.Arc.IsConvergentArc
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: an arc with constant terms the embedding whose scaled coefficients tend to 0 and are smaller than the absolute value.'
+    - name: Singularity.Arc.IsNonNullArc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: an arc whose values at some point of the disc of its radius are not close to the embedding.'
+    - name: Singularity.Arc.HasGroupLawAtGenericPair
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the values of an arc at the sum of a generic pair are close to its values at the second point moved by an isometry.'
+    - name: Singularity.Arc.PreArc
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a convergent, non-null arc with the group law at a generic pair, fields between the image of K and N, a tensor norm condition, coefficients near the image, a small coefficient set and the isometry bound.'
+    - name: Singularity.Arc.PreArcWithLargeResidueField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a pre-arc with large residue field exists.'
+    - name: Singularity.Arc.CurveSetting.exists_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a curve setting has a restricted series lift, given the existence of restricted series lifts.'
+    - name: Singularity.Arc.CurveSetting.lift_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: a restricted series lift is constant on the perfect field P0.'
+    - name: Singularity.Arc.CurveSetting.arc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a restricted series lift, obtained by composing with the embedding and rescaling by the scale.'
+    - name: Singularity.Arc.CurveSetting.isConvergentArc_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a restricted series lift is convergent of radius the absolute value of the scale.'
+    - name: Singularity.Arc.CurveSetting.isSmallSet_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the image of K and the coefficients of the arc of a lift form a set smaller than the residue field.'
+    - name: Singularity.Arc.CurveSetting.preArcWithLargeResidueField_of_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a lift is a pre-arc once it is non-null, has the group law at a generic pair and satisfies the isometry bound.'
     - name: Singularity.HasSeparatingFlow
       kind: definition
       status: proved
