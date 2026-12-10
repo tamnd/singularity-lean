@@ -735,6 +735,42 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F18: a large valued field with an isometric embedding of K and a power series model at level j with fibre coordinates exist.'
+    - name: Singularity.Model.IsWeightBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. A tuple of power series without constant terms whose coefficient of X^u has absolute value at most c^|u|.'
+    - name: Singularity.Model.IsAlmostAutomorphism
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. A c-automorphism: a substitution bounded with weight c with an inverse substitution bounded with weight c.'
+    - name: Singularity.Model.IsAlmostUnitary
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. A matrix unitary up to c: it and an inverse have entries of absolute value at most c.'
+    - name: Singularity.Model.IsTaylorChart
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. A c-chart over eta at tau: Theta(tau_i) = eta(tau_i)(1 + X_i), constant terms eta, coefficients of X^u bounded by c^|u| |h|, and every map with constant terms eta is Theta followed by the substitution X_i to Psi(tau_i)/eta(tau_i) - 1.'
+    - name: Singularity.Model.ExistsInitialStateFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 1: under the hypotheses of InitialModel there is a state frame t, s with s at most rr(v) + trdeg of the residue field.'
+    - name: Singularity.Model.ExistsTaylorCharts
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 2: for a state frame, an isometric embedding eta into a valued field and c > 1 there is a c-chart over eta.'
+    - name: Singularity.Model.VirtualCoordinatesOfCharts
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 3: a map that is Theta(U) for a c-chart Theta and a c-automorphism U, for every c > 1, is a system of virtual coordinates.'
+    - name: Singularity.Model.ExistsLimitLinearPart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 4: over a spherically complete field onto all values, a family of matrices A_c with A_d = A_c M for d at most c, M unitary up to c, has a limit B = A_c M_c with M_c unitary up to c for every c.'
+    - name: Singularity.Model.ExistsLimitSubstitution
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 5: over a spherically complete field onto all values, a family of substitutions D_c with D_d = D_c(T) for d at most c, T a c-automorphism, has a limit G = D_c(U_c) with U_c a c-automorphism for every c.'
     - name: Singularity.Polydisc.HasValueAt
       kind: definition
       status: proved
