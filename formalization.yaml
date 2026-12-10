@@ -91092,6 +91092,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X as before, X has universally finite normalizations locally, through the first clause of Theorem 6.2.4 and the quasi-excellent cover. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_isLocalization_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, in characteristic 0 with no hypothesis: a localization of an algebra of finite type over a field of characteristic 0 is excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isGRing_sections_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, in characteristic 0 with no hypothesis: for X locally of finite type over a field of characteristic 0, the sections on each affine open form a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isExcellent_sections_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, in characteristic 0 with no hypothesis: for X locally of finite type over a field of characteristic 0, the sections on each affine open form an excellent ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isQuasiExcellent_sections_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, in characteristic 0 with no hypothesis: a scheme locally of finite type over a field of characteristic 0 is covered by affine opens whose rings of sections are quasi-excellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogFanData.exists_isRegularMonomialIdealAt
       kind: theorem
       status: proved
@@ -91284,6 +91300,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: for an excellent domain, the good set is a neighbourhood of every prime all of whose generizations are good. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isConstructible_goodSet_of_isLocalization_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step in characteristic 0: for a domain that is a localization of an algebra of finite type over a field of characteristic 0, hence excellent, the good set is constructible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.goodSet_mem_nhds_of_isLocalization_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step in characteristic 0: for such a domain, the good set is a neighbourhood of every prime all of whose generizations are good. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isFaceChart_localization
       kind: theorem
       status: proved
