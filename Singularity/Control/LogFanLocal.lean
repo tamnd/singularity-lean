@@ -11,17 +11,24 @@ Handbook: Volume 10, Theorem 12.1.3 (the toric step, item A.3.4 of Appendix A), 
 
 Let `W` be a scheme of finite type over an F-finite field of characteristic `p` whose local rings are integrally closed domains, and `π ≠ 0` an ideal sheaf on `W`. The toric step builds a cone complex out of charts at the points of `W`. This file makes the charts local. A log chart `C = (Q, e)` at `x` spreads, by Appendix A.3.2 (`KatoChartNear`), to an affine neighbourhood `V` of `x`: a multiplicative map `a ↦ e^a` from `Q` to the sections on `V` with germs the monomials of `C` at `x`, such that at every `z ∈ V` the ring `𝒪_{W,z}` is log regular for `π`, the stalk `π_z` lies in the radical of every `e^a 𝒪_{W,z}`, and every nonzero `g ∈ 𝒪_{W,z}` with `π_z ⊆ √(g)` is a unit times a germ of some `e^a`. This is `Singularity.ChartNbhd`. When `W` is quasi-compact, finitely many of these neighbourhoods cover `W`.
 
+The cells of the fan are indexed by the log strata of `W`. A point `η` is a log stratum point (`Singularity.IsLogStratumPoint`) if no proper generization `y ⤳ η` keeps every boundary germ at `η` a nonunit. On a chart neighbourhood, a boundary germ at `η` is a unit times a germ of some `e^a`, and the units among the `e^a` are controlled by finitely many generators of `Q`. So the log stratum points in `V` are the maximal points of finitely many closed sets `Y_S`, cut out by the vanishing of the generators outside `S`. A Noetherian sober space has finitely many such maximal points, hence a quasi-compact log regular `W` has finitely many log stratum points.
+
 The radical condition does not come from A.3.2 itself. It comes from the radical condition at `x`, `π_x ⊆ √(e^{a₀})` for an interior element `a₀` of `Q`, which holds near `x` because `π` is locally finitely generated (`Singularity.exists_isAffineOpen_stalkIdeal_le_radical`). For an interior `a₀` a power of `e^{a₀}` is a multiple of every `e^a`, so the condition holds for every `a ∈ Q`.
 
 ## Main definitions
 
 * `Singularity.ChartNbhd π x C`: an affine neighbourhood of `x` with a spread of the chart `C` as above.
+* `Singularity.IsLogStratumPoint π η`: no proper generization of `η` keeps every boundary germ at `η` a nonunit.
 
 ## Main results
 
 * `Singularity.exists_isAffineOpen_stalkIdeal_le_radical`: on a locally Noetherian scheme, `π_x ⊆ √(g)` spreads to `π_z ⊆ √(g)` for `z` in an affine neighbourhood of `x`.
 * `Singularity.exists_chartNbhd`: every log chart at a point has a chart neighbourhood, given `KatoChartNear`.
 * `Singularity.exists_finite_chartNbhd`: on a log regular `W`, finitely many chart neighbourhoods cover `W`.
+* `Singularity.finite_setOf_maximal_specializes`: in a Noetherian sober space, a closed set has finitely many points maximal for generization.
+* `Singularity.ChartNbhd.eq_of_specializes`: a generization `y ⤳ η` of a log stratum point `η` in `V` on which every unit `e^a` at `y` stays a unit at `η` is `η` itself.
+* `Singularity.ChartNbhd.finite_setOf_isLogStratumPoint`: a chart neighbourhood holds finitely many log stratum points.
+* `Singularity.finite_setOf_isLogStratumPoint`: a quasi-compact log regular `W` has finitely many log stratum points.
 -/
 
 open AlgebraicGeometry CategoryTheory
