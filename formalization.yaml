@@ -95101,14 +95101,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the flow is a coaction of the formal group law X + Y + c X Y, stated coefficientwise as a finite sum.'
-    - name: Singularity.LinkFrame.IsBoundaryMonomialRatAt
+    - name: Singularity.LinkFrame.IsRegularRatAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a rational function is the image of a boundary monomial at the point.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a rational function is regular at the point: it is the image of a germ there. Relaxed from a boundary monomial in item PC.3b.'
+    - name: Singularity.LinkFrame.isRegularRatAt_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the rational function 0 is regular at every point.'
     - name: Singularity.LinkFrame.ChainConditions
       kind: structure
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the class of frames of the restated Statement P: a torus expansion exists and every flow of the chain is a group law coaction with c zero or a boundary monomial at every point.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the class of frames of the restated Statement P: a torus expansion exists and every flow of the chain is a group law coaction with c regular at every point, for instance zero. Item PC.3b relaxed c from a boundary monomial to a regular function, since the constant of a log translation is a coordinate of the chart; the codimension bounds use the torus expansion only.'
     - name: Singularity.LinkFrame.isTorusExpansion_C
       kind: theorem
       status: proved
@@ -95517,14 +95521,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a flow carried from a coaction along a field map satisfies the coaction condition on the image.'
-    - name: Singularity.LinkFrame.boundaryUnits_map
+    - name: Singularity.LinkFrame.isRegularRatAt_map
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a unit off the boundary at the image point is carried to a unit off the boundary when the boundary is pulled back.'
-    - name: Singularity.LinkFrame.isBoundaryMonomialRatAt_map
-      kind: theorem
-      status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a boundary monomial is carried to a boundary monomial when the boundary is pulled back.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a regular rational function is carried to a regular rational function along a map of function fields that extends the maps of local rings.'
     - name: Singularity.LinkFrame.CubeFrame.chainConditions
       kind: theorem
       status: proved
@@ -95532,7 +95532,7 @@ status:
     - name: Singularity.LinkFrame.ChainConditions.of_restrict
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields, the pulled back boundary and the carried chain, has the chain conditions.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields and the carried chain, has the chain conditions.'
     - name: Singularity.LinkFrame.surjective_of_isOpenImmersion
       kind: theorem
       status: proved
@@ -95541,6 +95541,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions.'
+    - name: Singularity.LinkFrame.iterFlow_eq_lawFlow_of_eq_C_add_C_mul_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a flow sending t to t + T X and fixing T satisfies the additive coaction condition at t.'
+    - name: Singularity.LinkFrame.iterFlow_eq_lawFlow_of_eq_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a flow sending t to t (1 + T X) and fixing T satisfies the coaction condition of X + Y + T X Y at t.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_of_isRingPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: by Theorem 3.3.5(c) of Volume 10, the coaction condition holds once it holds on a finite p-basis.'
+    - name: Singularity.LinkFrame.ballFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the ring map from K to K[[X]] with constant term the identity and given values on a finite p-basis.'
+    - name: Singularity.LinkFrame.translationFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the translation of radius T along a member x_j of a p-basis: x_j goes to x_j + T X, the other members are fixed.'
+    - name: Singularity.LinkFrame.logFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the log translation of radius T along a member x_j of a p-basis: x_j goes to x_j (1 + T X), the other members are fixed.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_translationFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a translation flow that fixes its radius is a coaction of the additive law X + Y.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_logFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a log translation flow that fixes its radius T is a coaction of the law X + Y + T X Y.'
+    - name: Singularity.LinkFrame.groupLaw_of_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the group law field of the chain conditions for a chain carried along an onto map of function fields and followed by coactions with regular constants.'
+    - name: Singularity.LinkFrame.ChainConditions.of_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame whose chain is a carried chain of a frame with the chain conditions followed by coactions with regular constants has the chain conditions.'
+    - name: Singularity.LinkFrame.ChainConditions.of_ballFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame on a chart whose chain is the carried chain of a frame with the chain conditions followed by a ball family of translations and log translations of radius a regular member of a p-basis has the chain conditions.'
     - name: Singularity.IsApproximateAdditiveFlow.isSeriesContraction
       kind: theorem
       status: proved

@@ -54,7 +54,8 @@ theorem substAlgHom_groupLawSeries_C (c a : K) :
   rw [PowerSeries.coe_substAlgHom, PowerSeries.subst_C]
 
 theorem substAlgHom_groupLawSeries_X (c : K) :
-    PowerSeries.substAlgHom (hasSubst_groupLawSeries c) PowerSeries.X = groupLawSeries c := by
+    PowerSeries.substAlgHom (hasSubst_groupLawSeries c) (PowerSeries.X : PowerSeries K) =
+      groupLawSeries c := by
   rw [PowerSeries.coe_substAlgHom, PowerSeries.subst_X (hasSubst_groupLawSeries c)]
 
 theorem extendCoeffwise_powerSeries_C (θ : K →+* PowerSeries K) (a : K) :
@@ -64,8 +65,9 @@ theorem extendCoeffwise_powerSeries_C (θ : K →+* PowerSeries K) (a : K) :
   rfl
 
 theorem extendCoeffwise_powerSeries_X (θ : K →+* PowerSeries K) :
-    extendCoeffwise (σ := Unit) θ PowerSeries.X = X (Sum.inl ()) := by
-  change sumFlatten (map θ (X ())) = _
+    extendCoeffwise (σ := Unit) θ (PowerSeries.X : PowerSeries K) =
+      (MvPowerSeries.X (Sum.inl ()) : MvPowerSeries (Unit ⊕ Unit) K) := by
+  change sumFlatten (map θ (MvPowerSeries.X ())) = _
   rw [map_X, sumFlatten_X]
 
 theorem sumFlatten_comp_C_powerSeries_C (a : K) :
@@ -73,7 +75,8 @@ theorem sumFlatten_comp_C_powerSeries_C (a : K) :
   sumFlatten_C_C a
 
 theorem sumFlatten_comp_C_powerSeries_X :
-    (sumFlatten.comp C) PowerSeries.X = (X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) K) :=
+    (sumFlatten.comp C) (PowerSeries.X : PowerSeries K) =
+      (MvPowerSeries.X (Sum.inr ()) : MvPowerSeries (Unit ⊕ Unit) K) :=
   sumFlatten_C_X ()
 
 theorem constantCoeff_iterFlow {θ : K →+* PowerSeries K}
@@ -91,7 +94,8 @@ theorem constantCoeff_lawFlow {θ : K →+* PowerSeries K}
   rw [groupLawIndex_eq, Finsupp.single_zero, Finsupp.single_zero, add_zero,
     coeff_zero_eq_constantCoeff_apply] at h
   rw [h, Finset.sum_range_one, pow_zero, PowerSeries.coeff_zero_eq_constantCoeff_apply, hθ,
-    Finsupp.single_zero, Finsupp.single_zero, add_zero, MvPolynomial.coeff_zero_one, mul_one]
+    Finsupp.single_zero, Finsupp.single_zero, add_zero]
+  simp
 
 /-- A translation `t ↦ t + T X` with `T` fixed satisfies the coaction condition for the additive law at `t`. -/
 theorem iterFlow_eq_lawFlow_of_eq_C_add_C_mul_X {θ : K →+* PowerSeries K} {t T : K}
