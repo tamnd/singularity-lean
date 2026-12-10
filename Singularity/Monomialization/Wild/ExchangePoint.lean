@@ -42,7 +42,7 @@ The radius is `ρ = |∂_i a|`, the absolute value of the Jacobian determinant, 
 
 ## What is not proved
 
-The field part of the claim, a primitive element `c'` of `F(w_0, θ_0)` over `F` that is an isolated simple zero of its minimal polynomial, is the second part of item W8. The evaluation `R_S → Ω` of the book is given here only through the polynomials: `P = T^q Q` and `|Q| = 1` at the new point, where `a = P/Q` at `(z, θ)`.
+The field part of the claim, a primitive element `c'` of `F(w_0, θ_0)` over `F` that is an isolated simple zero of its minimal polynomial, is in `Wild/ExchangePrimitive.lean`. The evaluation `R_S → Ω` of the book is given here only through the polynomials: `P = T^q Q` and `|Q| = 1` at the new point, where `a = P/Q` at `(z, θ)`.
 -/
 
 open NNReal MvPolynomial
