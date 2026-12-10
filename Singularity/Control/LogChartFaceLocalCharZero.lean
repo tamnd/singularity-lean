@@ -27,6 +27,9 @@ is of finite type over the field `κ` of characteristic 0 (Matsumura 32.6,
   when `𝔭` contains no monomial and `R` contains `ℚ`.
 * `LogChart.isFaceChart_localization_of_charZero`: the localizations of a log chart of a Noetherian
   local ring that contains `ℚ` are face charts.
+* `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero_residueField`,
+  `LogChart.isFaceChart_localization_of_charZero_residueField`: the same two results for a
+  Noetherian local ring whose residue field has characteristic 0, which contains `ℚ`.
 -/
 
 open IsLocalRing
@@ -91,6 +94,30 @@ theorem isFaceChart_localization_of_charZero [Algebra ℚ R] [IsNoetherianRing R
   radical_eq := by
     obtain ⟨a₀, h₀, -⟩ := C.radical_eq
     exact ⟨⟨a₀, h₀.1⟩, Face.isInteriorElement_quotProj h₀, radical_map_eq_of_isInteriorElement h₀ _⟩
+
+/-- **A log regular local ring is regular off its boundary, in equal characteristic 0** (a step of
+the proof of Appendix A.3.2 of Volume 10 of the handbook). Let `R` be a Noetherian local ring whose
+residue field has characteristic 0, with a log chart `C`, and `𝔭` a prime of `R` that contains no
+monomial `e^a`. Then `R_𝔭` is a regular local ring. Such a ring contains `ℚ`
+(`nonempty_algebraRat_of_charZero_residueField`), so this is
+`isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero`. -/
+theorem isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero_residueField
+    [IsNoetherianRing R] [CharZero (ResidueField R)] (𝔭 : Ideal R) [𝔭.IsPrime]
+    (h𝔭 : ∀ a, C.mono a ∉ 𝔭) : IsRegularLocalRing (Localization.AtPrime 𝔭) := by
+  obtain ⟨_⟩ := nonempty_algebraRat_of_charZero_residueField R
+  exact C.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero 𝔭 h𝔭
+
+/-- **A log chart localizes to a face chart in equal characteristic 0** (Kato [Kat94, (7.1)] at the
+ring level). For a log chart `C = (Q, e)` of a Noetherian local ring `R` whose residue field has
+characteristic 0 and a prime `𝔭` of `R`, the images of the `e^a` in `R_𝔭` form a face chart along
+the face `C.face 𝔭`. Such a ring contains `ℚ` (`nonempty_algebraRat_of_charZero_residueField`), so
+this is `isFaceChart_localization_of_charZero`. -/
+theorem isFaceChart_localization_of_charZero_residueField [IsNoetherianRing R]
+    [CharZero (ResidueField R)] (𝔭 : Ideal R) [𝔭.IsPrime] :
+    IsFaceChart (fun a => algebraMap R (Localization.AtPrime 𝔭) (C.mono a)) (C.face 𝔭)
+      (P.map (algebraMap R (Localization.AtPrime 𝔭))) := by
+  obtain ⟨_⟩ := nonempty_algebraRat_of_charZero_residueField R
+  exact C.isFaceChart_localization_of_charZero 𝔭
 
 end LogChart
 
