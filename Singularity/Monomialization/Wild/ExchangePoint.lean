@@ -399,15 +399,18 @@ theorem IsRegularLocalChart.absVal_logDual_le_partialCoord [DecidableEq C.Idx]
 /-- **Lemma 13.3.3(c) as polynomials.** For a regular local chart and `a ∈ R` there are `θ ∈ R`
 and polynomials `G, P, Q` over `k` in the variables `Option C.Idx` with `G(z, θ) = 0`,
 `|∂_Y G(z, θ)| = 1`, `|Q(z, θ)| = 1` and `P(z, θ) = a Q(z, θ)`, and every polynomial takes a value
-in `R` at `(z, θ)`. Here `G` is a monic polynomial in `Y` over `k[z]` with root `θ`. -/
+in `R` at `(z, θ)`. Here `G = polyOption g` is a monic polynomial in `Y` over `k[z]` with root `θ`,
+and `R` is the local ring of `k[z, θ]`. -/
 theorem IsRegularLocalChart.exists_etale_system (hC : IsRegularLocalChart L C)
     {a : HahnSeries ℝ κ} (ha : a ∈ C.ring) :
     ∃ θ ∈ C.ring, ∃ G P Q : MvPolynomial (Option C.Idx) k,
       aeval (etalePoint C θ) G = 0 ∧ absVal (aeval (etalePoint C θ) (pderiv none G)) = 1 ∧
       absVal (aeval (etalePoint C θ) Q) = 1 ∧
       aeval (etalePoint C θ) P = a * aeval (etalePoint C θ) Q ∧
-      ∀ f : MvPolynomial (Option C.Idx) k, aeval (etalePoint C θ) f ∈ C.ring := by
-  obtain ⟨θ, hθ, fθ, -, hf0, hf1, hR⟩ := IsRegularLocalChart.exists_monic_root hC
+      (∀ f : MvPolynomial (Option C.Idx) k, aeval (etalePoint C θ) f ∈ C.ring) ∧
+      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
+      ∃ g : Polynomial (MvPolynomial C.Idx k), G = polyOption g ∧ (g.map (aeval C.coord).toRingHom).Monic := by
+  obtain ⟨θ, hθ, fθ, hfm, hf0, hf1, hR⟩ := IsRegularLocalChart.exists_monic_root hC
   -- the coefficients of `fθ` are polynomials in `z`
   let φ : MvPolynomial C.Idx k →ₐ[k] Algebra.adjoin k (Set.range C.coord) :=
     MvPolynomial.aeval (R := k) fun m => (⟨C.coord m, Algebra.subset_adjoin ⟨m, rfl⟩⟩ :
@@ -443,7 +446,8 @@ theorem IsRegularLocalChart.exists_etale_system (hC : IsRegularLocalChart L C)
   obtain ⟨P, rfl⟩ := (AlgHom.mem_range _).1 hp
   obtain ⟨Q, rfl⟩ := (AlgHom.mem_range _).1 hs
   have hQ0 : aeval (etalePoint C θ) Q ≠ 0 := fun h => by simp [h] at hQ
-  refine ⟨θ, hθ, polyOption g, P, Q, ?_, ?_, hQ, (div_mul_cancel₀ _ hQ0).symm, hmem⟩
+  refine ⟨θ, hθ, polyOption g, P, Q, ?_, ?_, hQ, (div_mul_cancel₀ _ hQ0).symm, hmem, hR, g, rfl,
+    hmap ▸ hfm.map _⟩
   · rw [aeval_polyOption, hxs, hxn, ← hmap, Polynomial.eval_map, ← Polynomial.aeval_def]
     exact hf0
   · rw [pderiv_none_polyOption, aeval_polyOption, hxs, hxn, ← Polynomial.derivative_map, ← hmap,
@@ -527,6 +531,10 @@ theorem IsRegularLocalChart.exists_exchangePoint [DecidableEq C.Idx]
       aeval (etalePoint C θ) G = 0 ∧ absVal (aeval (etalePoint C θ) (pderiv none G)) = 1 ∧
       absVal (aeval (etalePoint C θ) Q) = 1 ∧
       aeval (etalePoint C θ) P = a * aeval (etalePoint C θ) Q ∧
+      (∀ f : MvPolynomial (Option C.Idx) k, aeval (etalePoint C θ) f ∈ C.ring) ∧
+      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
+      (∃ g : Polynomial (MvPolynomial C.Idx k), G = polyOption g ∧
+        (g.map (aeval C.coord).toRingHom).Monic) ∧
       ∃ w₀ θ₀ : HahnSeries ℝ κ,
         aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) G = 0 ∧
         aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) P =
@@ -542,7 +550,7 @@ theorem IsRegularLocalChart.exists_exchangePoint [DecidableEq C.Idx]
           vecAbs (v - ![w₀, θ₀]) < 1 → absVal (v 1 - θ₀) ≤ absVal (v 0 - w₀)) ∧
         IsSeparable (insideExchangedField C T i) w₀ ∧
         IsSeparable (insideExchangedField C T i) θ₀ := by
-  obtain ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem⟩ :=
+  obtain ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem, hring, hg⟩ :=
     IsRegularLocalChart.exists_etale_system hC ha
   set ρ := absVal (IsRegularLocalChart.partialCoord hC i a : HahnSeries ℝ κ) with hρ
   have hωρ : ω ≤ ρ := hω.trans (IsRegularLocalChart.absVal_logDual_le_partialCoord hC i a)
@@ -568,7 +576,7 @@ theorem IsRegularLocalChart.exists_exchangePoint [DecidableEq C.Idx]
     (mul_le_mul_of_nonneg_right hωρ zero_le).trans (hb.trans_eq hPx)
   have hv : vecAbs (![w₀, θ₀] - ![C.coord i, θ]) < ω :=
     lt_of_mul_lt_mul_left (hb'.trans_lt (hσ.trans_eq (sq ω))) zero_le
-  refine ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, w₀, θ₀, h0, h1, ?_, hb', ?_, ?_,
+  refine ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem, hring, hg, w₀, θ₀, h0, h1, ?_, hb', ?_, ?_,
     fun v hv0 hv1 hne => hωρ.trans (hiso v hv0 hv1 hne), hbr, hs0, hs1⟩
   · rw [← hQ]
     exact Valuation.map_eq_of_sub_lt _ ((hmv Q).trans_le (hρ1.trans hQ.ge))

@@ -219,6 +219,10 @@ theorem IsRegularLocalChart.exists_exchangeField [IsAlgClosed (HahnSeries ℝ κ
       aeval (etalePoint C θ) G = 0 ∧ absVal (aeval (etalePoint C θ) (pderiv none G)) = 1 ∧
       absVal (aeval (etalePoint C θ) Q) = 1 ∧
       aeval (etalePoint C θ) P = a * aeval (etalePoint C θ) Q ∧
+      (∀ f : MvPolynomial (Option C.Idx) k, aeval (etalePoint C θ) f ∈ C.ring) ∧
+      C.ring = localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) ∧
+      (∃ g : Polynomial (MvPolynomial C.Idx k), G = polyOption g ∧
+        (g.map (aeval C.coord).toRingHom).Monic) ∧
       ∃ w₀ θ₀ : HahnSeries ℝ κ,
         aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) G = 0 ∧
         aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) P =
@@ -242,8 +246,8 @@ theorem IsRegularLocalChart.exists_exchangeField [IsAlgClosed (HahnSeries ℝ κ
           ∀ r ∈ (minpoly (insideExchangedField C T i) (aeval ![w₀, θ₀] q₀)).aroots
               (HahnSeries ℝ κ), r ≠ aeval ![w₀, θ₀] q₀ →
             ω ≤ absVal (r - aeval ![w₀, θ₀] q₀) := by
-  obtain ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, w₀, θ₀, h0, h1, hQ1, hb, hw, hθw, hiso, hbr, hs0,
-    hs1⟩ := IsRegularLocalChart.exists_exchangePoint hC ha i hω hT q hσ
+  obtain ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem, hring, hg, w₀, θ₀, h0, h1, hQ1, hb, hw, hθw,
+    hiso, hbr, hs0, hs1⟩ := IsRegularLocalChart.exists_exchangePoint hC ha i hω hT q hσ
   have hω0 : 0 < ω := by
     rw [pos_iff_ne_zero]
     rintro rfl
@@ -261,7 +265,7 @@ theorem IsRegularLocalChart.exists_exchangeField [IsAlgClosed (HahnSeries ℝ κ
   obtain ⟨q₀, hq₀⟩ := exists_exchangePrimitive i (insideExchangedField C T i)
     (pow_mem (mem_insideExchangedField_self i) q) (fun j hj => coord_mem_insideExchangedField hj)
     hw1 hθ1 h0 h1 hω0 hω1 hiso hbr hs0 hs1
-  exact ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, w₀, θ₀, h0, h1, hQ1, hb, hw, hθw, hiso, hbr, hs0, hs1,
-    q₀, hq₀⟩
+  exact ⟨θ, hθ, G, P, Q, hG, hGY, hQ, hPQ, hmem, hring, hg, w₀, θ₀, h0, h1, hQ1, hb, hw, hθw, hiso,
+    hbr, hs0, hs1, q₀, hq₀⟩
 
 end Singularity.Monomialization
