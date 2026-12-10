@@ -3,11 +3,12 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Level.DeckDefs
+import Singularity.Flows.Proof.Level.Hull
 import Singularity.Flows.Proof.Level.HullDefs
 import Singularity.Flows.Proof.Level.LevelData
 
 /-!
 # Levels of the descent
 
-Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), and the data at a level of the descent (`Level/LevelData.lean`).
+Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), the homogeneity of polydisc hulls (`Level/Hull.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), and the data at a level of the descent (`Level/LevelData.lean`).
 -/
