@@ -85,7 +85,7 @@ noncomputable def polyMonoidEquiv : polyMonoid Q m ≃+ (Fin m →₀ ℕ) × Q 
   invFun x := ⟨Fin.append (x.2 : Fin d → ℤ) fun j => (x.1 j : ℤ),
     ⟨by simpa using x.2.2, fun j => by simp⟩⟩
   left_inv w := Subtype.ext <| funext fun k => Fin.addCases (fun i => by simp)
-    (fun j => by simp [Int.toNat_of_nonneg (w.2.2 j)]) k
+    (fun j => by simpa using w.2.2 j) k
   right_inv x := Prod.ext (Finsupp.ext fun j => by simp) (Subtype.ext <| funext fun i => by simp)
   map_add' a b := Prod.ext (Finsupp.ext fun j => by simp [Int.toNat_add (a.2.2 j) (b.2.2 j)])
     (Subtype.ext <| funext fun i => by simp)
@@ -114,13 +114,13 @@ theorem isToricMonoid_polyMonoid (hQ : IsToricMonoid Q) : IsToricMonoid (polyMon
         simp [appendHom_apply]⟩)
       (fun i => w (Fin.castAdd m i)) (by rw [hQ.closure_eq_top]; trivial)
     have h2 := key ((appendHom d m).comp (AddMonoidHom.inr _ _)) (orthantMonoid m)
-      (by rintro _ ⟨b, hb, rfl⟩; exact ⟨by simpa [appendHom_apply] using Q.zero_mem, fun j => by
+      (by rintro _ ⟨b, hb, rfl⟩; exact ⟨by simp [appendHom_apply]; exact Q.zero_mem, fun j => by
         simpa [appendHom_apply] using hb j⟩)
       (fun j => w (Fin.natAdd d j)) (by rw [(isToricMonoid_orthantMonoid m).closure_eq_top]; trivial)
     have hw : w = (appendHom d m).comp (AddMonoidHom.inl _ _) (fun i => w (Fin.castAdd m i)) +
-        (appendHom d m).comp (AddMonoidHom.inr _ _) (fun j => w (Fin.natAdd d j)) := by
-      rw [← map_add]
-      exact Fin.append_castAdd_natAdd.symm
+        (appendHom d m).comp (AddMonoidHom.inr _ _) (fun j => w (Fin.natAdd d j)) :=
+      funext fun k => Fin.addCases (fun i => by simp [appendHom_apply])
+        (fun j => by simp [appendHom_apply]) k
     rw [hw]
     exact add_mem h1 h2
   saturated n w hn h := by
@@ -139,17 +139,21 @@ theorem isInteriorElement_polyMonoid {a₀ : Fin d → ℤ} (h : IsInteriorEleme
   obtain ⟨n, hn⟩ := h.2 _ hb.1
   let M := ∑ j, (b (Fin.natAdd d j)).toNat
   refine ⟨M + n, ⟨?_, fun j => ?_⟩⟩
-  · have : (fun i => ((M + n) • Fin.append a₀ (fun _ => (1 : ℤ)) - b) (Fin.castAdd m i)) =
+  · have : (fun i => ((M + n) • Fin.append a₀ (fun _ => (1 : ℤ)) - b : Fin (d + m) → ℤ)
+        (Fin.castAdd m i)) =
         M • a₀ + (n • a₀ - fun i => b (Fin.castAdd m i)) := by
       ext i
       simp only [Pi.sub_apply, Pi.smul_apply, Fin.append_left, Pi.add_apply, add_smul]
       abel
     rw [this]
     exact Q.add_mem (Q.nsmul_mem h.1 M) hn
-  · have hle : b (Fin.natAdd d j) ≤ M :=
-      (Int.self_le_toNat _).trans (by exact_mod_cast Finset.single_le_sum
-        (f := fun j => (b (Fin.natAdd d j)).toNat) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j))
-    simp only [Pi.sub_apply, Pi.smul_apply, Fin.append_right, smul_eq_mul, mul_one, sub_nonneg]
+  · have hle : (b (Fin.natAdd d j)).toNat ≤ M :=
+      Finset.single_le_sum (f := fun j => (b (Fin.natAdd d j)).toNat) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_univ j)
+    have h1 : b (Fin.natAdd d j) ≤ (b (Fin.natAdd d j)).toNat := by omega
+    have h2 : ((b (Fin.natAdd d j)).toNat : ℤ) ≤ M := by exact_mod_cast hle
+    show 0 ≤ ((M + n) • Fin.append a₀ (fun _ => (1 : ℤ)) - b) (Fin.natAdd d j)
+    rw [Pi.sub_apply, Pi.smul_apply, Fin.append_right, nsmul_eq_mul, mul_one]
     push_cast
     omega
 
@@ -169,33 +173,30 @@ noncomputable def polyMap : AddMonoidAlgebra 𝕜 (polyMonoid C.monoid m) →+* 
     ((curryAlgEquiv 𝕜 (A := 𝕜) (M := Fin m →₀ ℕ) (N := C.monoid)).toRingEquiv.toRingHom.comp
       (domCongr 𝕜 𝕜 (polyMonoidEquiv C.monoid m)).toRingEquiv.toRingHom)
 
-theorem polyMap_single_one (w : polyMonoid C.monoid m) :
-    C.polyMap 𝕜 φ (single w 1) = φ (MvPolynomial.C (C.mono (polyMonoidEquiv C.monoid m w).2)) *
-      φ (MvPolynomial.monomial (polyMonoidEquiv C.monoid m w).1 1) := by
-  rw [← map_mul, MvPolynomial.C_mul_monomial, mul_one, ← monoMap_single_one 𝕜,
-    ← MvPolynomial.map_monomial]
-  simp [polyMap, MvPolynomial.single_eq_monomial]
-
 theorem polyMap_symm_single_one (x : (Fin m →₀ ℕ) × C.monoid) :
     C.polyMap 𝕜 φ (single ((polyMonoidEquiv C.monoid m).symm x) 1) =
       φ (MvPolynomial.C (C.mono x.2)) * φ (MvPolynomial.monomial x.1 1) := by
-  rw [polyMap_single_one, AddEquiv.apply_symm_apply]
+  obtain ⟨v, a⟩ := x
+  rw [← map_mul, MvPolynomial.C_mul_monomial, mul_one, ← monoMap_single_one 𝕜,
+    ← MvPolynomial.map_monomial]
+  simp [polyMap, MvPolynomial.single_eq_monomial]
 
 /-- **`R'` is flat over `𝕜[Q × ℕ^m]`** when `φ` is flat. The map `𝕜[Q][t] → R[t]` is the base change of the flat map `𝕜[Q] → R` (`flat_monoMap`). -/
 theorem flat_polyMap [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R]
     (hφ : φ.Flat) : (C.polyMap 𝕜 φ).Flat := by
   let _ : Algebra (AddMonoidAlgebra 𝕜 C.monoid) R := (C.monoMap 𝕜).toAlgebra
+  let _ := MvPolynomial.algebraMvPolynomial (σ := Fin m) (R := AddMonoidAlgebra 𝕜 C.monoid) (S := R)
   have : Module.Flat (AddMonoidAlgebra 𝕜 C.monoid) R :=
     RingHom.flat_algebraMap_iff.mp (C.flat_monoMap 𝕜)
   have : Module.Flat (MvPolynomial (Fin m) (AddMonoidAlgebra 𝕜 C.monoid)) (MvPolynomial (Fin m) R) :=
     Module.Flat.isBaseChange (R := AddMonoidAlgebra 𝕜 C.monoid)
       (S := MvPolynomial (Fin m) (AddMonoidAlgebra 𝕜 C.monoid)) (M := R)
-      (N := MvPolynomial (Fin m) R) (h := Algebra.IsPushout.out)
+      (MvPolynomial (Fin m) R) Algebra.IsPushout.out
   have h1 : (MvPolynomial.map (σ := Fin m) (C.monoMap 𝕜)).Flat :=
     RingHom.flat_algebraMap_iff.mpr this
-  exact (hφ.comp h1).comp ((RingHom.Flat.of_bijective (domCongr 𝕜 𝕜
-    (polyMonoidEquiv C.monoid m)).bijective).comp
-    (RingHom.Flat.of_bijective (curryAlgEquiv 𝕜 (A := 𝕜) (M := Fin m →₀ ℕ) (N := C.monoid)).bijective))
+  exact ((RingHom.Flat.of_bijective (domCongr 𝕜 𝕜 (polyMonoidEquiv C.monoid m)).bijective).comp
+    (RingHom.Flat.of_bijective
+      (curryAlgEquiv 𝕜 (A := 𝕜) (M := Fin m →₀ ℕ) (N := C.monoid)).bijective)).comp (h1.comp hφ)
 
 /-- **The boundary ideal of `ψ'` is `I_Q R' + (t)`.** A monomial `e^a t^v` with `(a, v) ≠ 0` lies in `I_Q R'` if `a ≠ 0` and in `(t_i)` if `v_i ≠ 0`. Conversely the `e^a`, `a ≠ 0`, and the `t_i` are such monomials. -/
 theorem flatBoundaryIdeal_polyMap : flatBoundaryIdeal (C.polyMap 𝕜 φ) =
@@ -206,6 +207,7 @@ theorem flatBoundaryIdeal_polyMap : flatBoundaryIdeal (C.polyMap 𝕜 φ) =
   · refine Ideal.span_le.2 ?_
     rintro _ ⟨⟨w, hw⟩, rfl⟩
     obtain ⟨⟨v, a⟩, rfl⟩ := (polyMonoidEquiv C.monoid m).symm.surjective w
+    dsimp only
     rw [polyMap_symm_single_one]
     by_cases ha : a = 0
     · subst ha
@@ -280,7 +282,7 @@ theorem exists_polyMap_radical (P' : Ideal R')
   have hmon : (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm fun _ : Fin m => 1) (1 : R)) =
       ∏ i, MvPolynomial.X i := by
     have : (Finsupp.equivFunOnFinite.symm fun _ : Fin m => 1) = ∑ i, Finsupp.single i 1 :=
-      Finsupp.ext fun j => by simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
+      Finsupp.ext fun j => by simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
     rw [this, MvPolynomial.monomial_sum_one]
     rfl
   rw [hw, polyMap_symm_single_one, hmon, map_prod, hP', ← Ideal.span_singleton_mul_span_singleton,
