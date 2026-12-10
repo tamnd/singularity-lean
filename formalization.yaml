@@ -2531,6 +2531,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. A spherically complete field of characteristic p with a rank one valuation, every value a p-th power and a finite p-basis of the residue field has an orthonormal p-basis.'
+    - name: Singularity.IsInitialFormPBasis.card_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F15 of the plan for the proof of Statement F. An initial-form p-basis has e''(v) = dim Gamma_v / p Gamma_v elements tau_i, since their values form a basis of Gamma_v / p Gamma_v.'
+    - name: Singularity.IsInitialFormPBasis.card_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F15 of the plan for the proof of Statement F. Over a perfect field k, an initial-form p-basis has at most rr(v) + s(v) elements, the rational rank plus the residue transcendence degree.'
+    - name: Singularity.exists_isInitialFormPBasis_card_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F15 of the plan for the proof of Statement F. For a function field over an F-finite field k and a valuation with rr(v) + s(v) < trdeg_k K, there is an initial-form p-basis with fewer than trdeg_k K + pdeg k elements, from the positivity of the Frobenius defect.'
+    - name: Singularity.exists_isInitialFormPBasis_card_lt_of_perfectRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F15 of the plan for the proof of Statement F. Over a perfect field k, under the hypothesis rr(v) + s(v) < trdeg_k K of Statement F, there is an initial-form p-basis with fewer than trdeg_k K elements.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
