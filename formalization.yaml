@@ -81485,6 +81485,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: if A g_m + B e = 1, every monomial u^n x^alpha is a monomial in the toric coordinates times a power of zeta.'
+    - name: Singularity.Monomialization.powCoeffs
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the polynomial P^(q), the coefficients of P raised to the q-th power.'
+    - name: Singularity.Monomialization.coeff_powCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the coefficients of P^(q) are the q-th powers of those of P.'
+    - name: Singularity.Monomialization.powCoeffs_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: in characteristic p, P^(q) is the image of P under the j-th power of Frobenius, for q = p^j.'
+    - name: Singularity.Monomialization.pow_eq_expand_powCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: in characteristic p, P^q = P^(q)(X^q) for q = p^j.'
+    - name: Singularity.Monomialization.gaussIndex_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: (H10) for powers, the index of P^n at r is n times the index of P.'
+    - name: Singularity.Monomialization.packetPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the Taylor expansion P_k^(q)(a + Y) = sum_i n_(k,i) Y^i of P_k^(q) at a, for the q-adic coefficient P_k of psi at a.'
+    - name: Singularity.Monomialization.packetWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the weight V_k = |n_(k,0)| sigma^(qk).'
+    - name: Singularity.Monomialization.packetDegree
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the packet degree m, the largest k with V_k maximal.'
+    - name: Singularity.Monomialization.qAdicCoeff_pow_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: in characteristic p, P_k^q = sum_i n_(k,i) G^i with G = X^q - a.'
+    - name: Singularity.Monomialization.pow_eq_sum_packetPoly_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: in characteristic p, psi^q = Phi(G) with Phi(Y) = sum_(k,i) n_(k,i) Y^(i + qk).'
+    - name: Singularity.Monomialization.qAdicShift_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: in characteristic p with b_0^q = a, P_k(b_0 + Z)^q = sum_i n_(k,i) Z^(qi).'
+    - name: Singularity.Monomialization.coe_coeff_zero_packetPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: n_(k,0) = P_k(b_0)^q for b_0^q = a.'
+    - name: Singularity.Monomialization.packetWeight_eq_macLaneWeight_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: at sigma = r^q the weight V_k is the q-th power of the weight |P_k(b_0)| r^(qk) of Definition 16.3.1.'
+    - name: Singularity.Monomialization.packetDegree_eq_macLaneDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: at sigma = r^q the packet degree is the MacLane degree m(psi, a, r) of Definition 16.3.1.'
+    - name: Singularity.Monomialization.gaussIndex_qAdicShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the index at r of P_k(b_0 + Z) is 0 when the zeros of P_k are more than r away from b_0, by Theorem 5.3.3(b).'
+    - name: Singularity.Monomialization.packetPoly_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: if P_k is non-zero with zeros more than r > 0 away from b_0, then n_(k,0) is non-zero and |n_(k,i)| r^(qi) < |n_(k,0)| for i > 0.'
+    - name: Singularity.Monomialization.exists_root_of_lt_absVal_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the setting of the packet count: a q-th root b_0 of a with |T - b_0|^q = sigma, the disc |z - T|^q <= sigma equal to D(b_0, |T - b_0|), and the zeros of polynomials of degree less than q more than |T - b_0| away from b_0.'
+    - name: Singularity.Monomialization.packetPoly_coeff_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: if sigma = |T^q - a| > 0 and every zero tau of a non-zero polynomial over F of degree less than q has sigma < |T - tau|^q, then for P_k non-zero n_(k,0) is non-zero and |n_(k,i)| sigma^i < |n_(k,0)| for i > 0. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.card_roots_filter_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the packet count, under the hypotheses on T and sigma > 0, psi has q m zeros z with |z - T|^q <= sigma, counted with multiplicity, where m is the packet degree. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved
