@@ -96389,6 +96389,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a smaller radius r and a constant below 1 such that |W| stays below the Gauss norm of W at r and the Gauss norm at r of each g in the ideal of the slice is at most that constant times its Gauss norm at rho.'
+    - name: Singularity.TeichmullerSection.step
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Teichmueller step, sending psi to the map y to the sum over beta of psi(e_beta y)^p U^beta, for the coefficients e_beta y of y along a p-basis u.'
+    - name: Singularity.TeichmullerSection.iter
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the iterates of the Teichmueller step from a section s.'
+    - name: Singularity.TeichmullerSection.Data
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the hypotheses of the Teichmueller section: an almost orthogonal p-basis with constant gamma, a rate gamma^2 L^(p-1) below 1, lifts U with N(U_i) at most w(u_i), and a section s that is additive, multiplicative and a fixed point of the step up to L.'
+    - name: Singularity.TeichmullerSection.Data.iter_succ_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the iterates form a Cauchy sequence: N(s_(n+1)(y) - s_n(y)) is at most L q^n w(y).'
+    - name: Singularity.TeichmullerSection.Data.exists_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Teichmueller section: in a complete valued field the iterates converge to a ring map j with j(u_i) equal to the image of U_i, at distance at most L q^n w(y) from the n-th iterate, and with |j(y)| at most w(y).'
+    - name: Singularity.TeichmullerSection.Data.eq_of_forall_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the limit map fixes the elements with compatible p^e-th roots for every e, such as the elements of a perfect subfield.'
+    - name: Singularity.TeichmullerSection.iter_section
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6b. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: if pi composed with s is the identity and pi(U_i) = u_i, then pi composed with every iterate is the identity.'
     - name: Singularity.LinkFrame.groupLawPoly
       kind: definition
       status: proved
