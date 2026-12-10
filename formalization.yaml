@@ -91412,10 +91412,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (first sentence) over an F-finite field of characteristic p with no hypothesis: the log regular locus is open. It is isOpen_logRegularLocus with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_affineOpen_taylorCoeffIdeal_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, the local form, over an F-finite field of characteristic p with no hypothesis: near a log regular point there are an affine open V and an ideal of its sections whose germs generate the Taylor coefficient ideal of J. It is exists_affineOpen_taylorCoeffIdeal with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_taylorIdeal_of_forall_isLogRegularAt_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, the proof of Proposition 9.3.5(1) of the handbook, for a scheme that is log regular everywhere, over an F-finite field of characteristic p with no hypothesis. It is exists_taylorIdeal_of_forall_isLogRegularAt with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_taylorIdeal_logRegularLocus_charP
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook over an F-finite field of characteristic p with no hypothesis: the Taylor ideal sheaf on the log regular locus. It is exists_taylorIdeal_logRegularLocus with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.taylorIdealSheaf_of_finiteType_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5(1) of the handbook with the extension from the proof of 9.3.5(2), over an F-finite field of characteristic p with no hypothesis: the Taylor ideal sheaf on every normalized blowup along s. It is taylorIdealSheaf_of_finiteType with Appendix A.3.2 proved (katoChartNear). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_isStepAt_of_finiteType_charP
       kind: theorem
       status: proved
