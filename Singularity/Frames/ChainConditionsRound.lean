@@ -103,7 +103,8 @@ theorem iterFlow_eq_lawFlow_of_eq_C_add_C_mul_X {θ : K →+* PowerSeries K} {t 
     (hT : θ T = PowerSeries.C T) : iterFlow θ t = lawFlow θ 0 t := by
   simp only [iterFlow_apply, lawFlow_apply, ht, hT, map_add, map_mul, extendCoeffwise_powerSeries_C,
     extendCoeffwise_powerSeries_X, sumFlatten_comp_C_powerSeries_C, sumFlatten_comp_C_powerSeries_X,
-    substAlgHom_groupLawSeries_C, substAlgHom_groupLawSeries_X, groupLawSeries, map_zero]
+    substAlgHom_groupLawSeries_C, substAlgHom_groupLawSeries_X]
+  simp only [groupLawSeries, map_zero, zero_mul, add_zero]
   ring
 
 /-- A log translation `t ↦ t (1 + T X)` with `T` fixed satisfies the coaction condition for the law `X + Y + T X Y` at `t`. -/
@@ -112,8 +113,8 @@ theorem iterFlow_eq_lawFlow_of_eq_C_mul {θ : K →+* PowerSeries K} {t T : K}
     (hT : θ T = PowerSeries.C T) : iterFlow θ t = lawFlow θ T t := by
   simp only [iterFlow_apply, lawFlow_apply, ht, hT, map_add, map_mul, map_one,
     extendCoeffwise_powerSeries_C, extendCoeffwise_powerSeries_X, sumFlatten_comp_C_powerSeries_C,
-    sumFlatten_comp_C_powerSeries_X, substAlgHom_groupLawSeries_C, substAlgHom_groupLawSeries_X,
-    groupLawSeries]
+    sumFlatten_comp_C_powerSeries_X, substAlgHom_groupLawSeries_C, substAlgHom_groupLawSeries_X]
+  simp only [groupLawSeries]
   ring
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p] {ι : Type*} [Fintype ι] [DecidableEq ι] {x : ι → K}
