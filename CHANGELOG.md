@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- New `Flows/Proof/Polydisc/Eval`, item F6 of the proof of Statement F: the evaluation `f(x) = ∑ a_t x^t` of a restricted power series at a point of the closed polydisc over a complete ultrametric field, as a ring map that is bounded by the sup norm and continuous (`Polydisc.evalRingHom`, `Polydisc.continuousOn_eval`).
 - New `Flows/Proof/Polydisc/SupNorm`, item F5 of the proof of Statement F: the sup norm of power series in several variables on a polydisc, the ring of bounded series, and the Gauss lemma `|fg|_r = |f|_r |g|_r` for bounded series in finitely many variables (`Polydisc.gaussNorm_mul_of_isGaussBounded`) (#3092).
 
 ## 0.11.166 - 2026-12-10
