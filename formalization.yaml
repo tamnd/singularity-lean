@@ -88425,3 +88425,11 @@ status:
       kind: theorem
       status: proved
       note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), finite complexes of toric monoids: a finite complex of toric monoids has compatible exponents q^t whose normal fans on the cones sigma_t are regular, the combinatorial input of the toric step.'
+    - name: Singularity.isLogRegularAt_of_notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), R3-6 step 3: a point off the support of pi with regular local ring is log regular for pi, since the stalk of pi is the unit ideal (isLogRegular_top).'
+    - name: Singularity.toricResolutionOfLogRegularCharP_of_logFanData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203; Kato A.3.4), R3-6 step 3: ToricResolutionOfLogRegularCharP p, proved modulo one explicit hypothesis, the log fan of a scheme of finite type over an F-finite field of characteristic p that is log regular everywhere (the binders of the coming exists_logFanData, from KatoChartNear p); the regular exponents come from ConeComplex.hasRegularExponents. Kato A.3.4 in general stays cited.'
