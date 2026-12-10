@@ -4,7 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.166 - 2026-12-10
+
+Finitely generated algebras over a G-ring containing a field of characteristic 0 are G-rings, quasi-excellent and excellent, the completions of A[X]_Q and of its completed form agree when Q lies over the maximal ideal, two slow modules build faster, and 40 unused declarations are gone.
+
 ### Added
+
+- `IsGRing.of_finiteType_of_charZero`, `IsQuasiExcellent.of_finiteType_of_charZero` and `IsExcellent.of_finiteType_of_charZero`: a finitely generated algebra over a G-ring containing a field of characteristic 0 is a G-ring, and the same for quasi-excellent and excellent rings (#3073).
+- New `Algebra/PolynomialCompletionComparison`: the completions of A[X]_Q and of the completed form at Q' agree when Q lies over the maximal ideal (#3071).
+
+### Changed
+
+- `DFourOneIdealLocal` and `DFourOneLinkCentre` build faster, through helper lemmas for the chart cases and a germ lemma for `sectionValue_lift` (#3074, #3075).
+- Dead code sweep 8 removes 40 unused declarations from `Singularity/Valuation`, T6 to T9 (#3072).
+
+### Details
 
 - Finitely generated algebras over a G-ring containing a field of characteristic 0 are G-rings (`Algebra/FiniteTypeGRingCharZero.lean`): Matsumura, Theorem 32.4, in characteristic 0 (`IsGRing.of_finiteType_of_charZero`), with `IsQuasiExcellent.of_finiteType_of_charZero` and `IsExcellent.of_finiteType_of_charZero`, so clause 2 of Theorem 6.2.4 of Volume 10 holds with no G-ring hypothesis for rings containing a field of characteristic 0.
 
