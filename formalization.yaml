@@ -95693,6 +95693,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if K is the fraction field of A, it is the fraction field of the localization of A at the elements of index zero.'
+    - name: Singularity.sumSplit_symm_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the exponent of s^l t^m in K[[s, t]] under the splitting of exponents.'
+    - name: Singularity.translationSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t, X_i -> epsilon_i from K[[u, X_i]] to K[[s, t]].'
+    - name: Singularity.constantCoeff_translationSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t, X_i -> epsilon_i has no constant terms when no epsilon_i has one.'
+    - name: Singularity.hasSubst_translationSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the substitution u -> s + t, X_i -> epsilon_i is admissible when no epsilon_i has a constant term.'
+    - name: Singularity.translatedFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the translated flow Phi_epsilon(g) = sum over m and I of D^(I)(theta_m g) (s + t)^m epsilon^I, the flow at s + t followed by the translation of the variables of a Taylor map by epsilon.'
+    - name: Singularity.translatedFlow_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the value of the translated flow as a substitution in the coefficientwise extension of the Taylor map.'
+    - name: Singularity.constantCoeff_translatedFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the translated flow has constant term the identity.'
+    - name: Singularity.subst_inl_extendCoeffwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: setting the variables of the Taylor map to zero in its coefficientwise extension gives back the series, when the Taylor map has constant term the identity.'
+    - name: Singularity.translatedFlow_zero_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for epsilon = 0 the translated flow is the flow at s + t, Phi_0(g) = theta(g)(s + t).'
+    - name: Singularity.IsRingPBasis.doubleFlow_eq_translatedFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the double flow theta^(t) o theta^(s) and the translated flow agree on a finite p-basis, they are equal, by the uniqueness in Theorem 3.3.5(c).'
+    - name: Singularity.coeff_doubleFlow_sub_choose
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the double flow is the translated flow Phi_epsilon, the defect theta_m theta_l g - C(m + l, l) theta_(m + l) g is the coefficient of s^l t^m in Phi_epsilon(g) - Phi_0(g). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
