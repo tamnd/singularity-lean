@@ -49,7 +49,7 @@ Part T5-R alone is equivalent to three statements that are also open in the hand
 
 These named statements are proved in the handbook or in the literature, but not in Lean (formalization-open). The main assembly does not use them. Some side results below take them as hypotheses:
 
-* `Singularity.T5ExchangeFailure.HenselizationRelAlgClosed` (Theorem 9.4.10, part A4, Kuhlmann).
+* `Singularity.T5ExchangeFailure.HenselizationRelAlgClosed` (Theorem 9.4.10, part A4, a result of the handbook itself).
 * `Singularity.T5FirstLevel.DenseImmediateRoot` (Lemma 9.59.2, part 2, from the Artin-Schreier defect of Theorem 9.44.2).
 * `Singularity.T5FirstLevel.CompletionRootClosed` (Corollary 9.59.5, part 1, from Corollary 9.24.8).
 * `Singularity.T5FirstCoordinate.SeparableOverFirstLevelOfGenerator` (Proposition 9.59.13, part 1).
