@@ -400,6 +400,7 @@ import Singularity.AllFields.WeierstrassBaseChange
 import Singularity.AllFields.WeierstrassFunctionFieldTranslation
 import Singularity.AllFields.WeierstrassPlaces
 import Singularity.AllFields.WeierstrassIntegral
+import Singularity.AllFields.WeierstrassProjFunctionField
 import Singularity.AllFields.WeierstrassCoordinateRingIso
 import Singularity.AllFields.WeierstrassSigmaTwist
 import Singularity.AllFields.OutsideFU
