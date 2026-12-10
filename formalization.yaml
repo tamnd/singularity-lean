@@ -93841,3 +93841,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Corollary 21.1.5: Statement C gives positive radii to the translations of its data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PushStep
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3, Part 4: the corank step, every configuration of positive corank has a configuration of smaller corank whose conclusions give conclusions of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.conclusionsUpToCorank_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3, Part 4: with the corank step, conclusions up to corank c give conclusions up to corank c + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.configurationsHaveConclusions_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3: conclusions in corank 0 and the corank step give conclusions for every configuration. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pushStep_of_relation
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3, Part 4: the corank step from existence of pushes of smaller corank (moves 1 to 3) and descent of conclusions (moves 4 and 5) along a relation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartWith_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3: over an F-finite field, positive radii of the translations, conclusions in corank 0 and the corank step give Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartPerfectInDim_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Definition 21.1.1 and Section 21.3: positive radii, conclusions in corank 0 and the corank step over perfect fields give the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFFiniteInDim_of_pushStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3: positive radii, conclusions in corank 0 and the corank step over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
