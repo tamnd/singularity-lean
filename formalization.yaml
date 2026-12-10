@@ -83149,6 +83149,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4, for a Krasner pair (a, j) of a state (l, U) in case W-in: with F = l(a), delta = dist(U, l), q = p^j and sigma_0 = |U^q - a| there are c, b in F with R = |b| = |U - c| >= delta, c = 0 or |U - c| < |U|, sigma_0 R^q < delta^(2q), and for T = (U - c)/b, a'' = (a - c^q)/b^q, omega = (delta/R)^q, sigma = sigma_0/R^q: |T| = 1, |a''| <= 1, F(T) = F(U), sigma < omega^2, |a'' - g^p| >= omega for g in F, the root separation hypothesis of the packet count, and at most pot(F, U, psi) zeros of psi(bY + c) with |tau - T|^q <= sigma. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_exchangeSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: Newton''s method on the exchange system G(x with x_i replaced by X_0; X_1) = 0, P = t Q at a point x with |x| <= 1, G(x) = 0, |dG/dY(x)| = 1, Jacobian determinant of absolute value rho and |P(x) - t Q(x)| < rho^2: a zero (w_0, theta_0) with rho |(w_0, theta_0) - (x_i, x_Y)| <= |P(x) - t Q(x)|, the only zero at distance less than rho, the branch inequality |theta - theta_0| <= |w - w_0| for the zeros (w, theta) of G near it, and w_0, theta_0 separable over every subfield containing t and the x_j for j distinct from i (Proposition 14.1.4 and the Jacobian criterion).'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_etale_system
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: Lemma 13.3.3(c) as polynomials: for a regular local chart and a in R there are theta in R and polynomials G, P, Q over k with G(z, theta) = 0, |dG/dY(z, theta)| = 1, |Q(z, theta)| = 1 and P(z, theta) = a Q(z, theta).'
+    - name: Singularity.Monomialization.IsRegularLocalChart.absVal_exchangeJac
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the Jacobian determinant of the exchange system at (z_i, theta) is -G_Y (Q d_i a + (a - t) d_i Q), of absolute value |d_i a| (partial derivative in z_i) when |t - a| < |d_i a|.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.absVal_logDual_le_partialCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the log-dual derivation is bounded by the partial derivative: |d_i(f)| <= |df/dz_i|.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_exchangePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the exchange point: for a regular local chart, a in R, an index i with |d_i(a)| >= omega and T with |T| <= 1 and sigma = |T^q - a| < omega^2, there are an etale generator theta and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) = 0, P = T^q Q with |Q| = 1 there, omega |(w_0, theta_0) - (z_i, theta)| <= sigma, the only zero at distance less than omega, with the branch inequality and with w_0, theta_0 separable over k(z_j : j distinct from i)(T).'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
