@@ -28548,10 +28548,18 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, an affine neighbourhood V of x with a multiplicative map a to e^a from the chart monoid to the sections on V, with germs at x the monomials of the chart, such that every point of V is log regular, the stalk of pi lies in the radical of every e^a, and every boundary section is a unit times a germ of some e^a.'
+    - name: Singularity.nonempty_chartNbhd_of_spread
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, in any characteristic, a log chart at a point spread to sections on a neighbourhood as in the conclusion of Appendix A.3.2 has a chart neighbourhood.'
     - name: Singularity.exists_chartNbhd
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, by Appendix A.3.2 (katoChartNear p), every log chart at a point of a scheme of finite type over an F-finite field with normal local rings has a chart neighbourhood.'
+    - name: Singularity.exists_finite_chartNbhd_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, in any characteristic, on a quasi-compact log regular scheme on which every log chart has a chart neighbourhood, finitely many chart neighbourhoods of charts at points cover the scheme.'
     - name: Singularity.exists_finite_chartNbhd
       kind: theorem
       status: proved
@@ -28584,6 +28592,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cells of the log fan, a chart neighbourhood holds finitely many log stratum points.'
+    - name: Singularity.finite_setOf_isLogStratumPoint_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cells of the log fan, in any characteristic, a locally Noetherian quasi-compact log regular scheme on which every log chart has a chart neighbourhood has finitely many log stratum points.'
     - name: Singularity.finite_setOf_isLogStratumPoint
       kind: theorem
       status: proved
