@@ -95217,6 +95217,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a subfield of Omega finitely generated over k has countably many absolute values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.tendsto_zero_of_forall_eventually_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: terms in NNReal that are eventually below every positive epsilon tend to 0.'
+    - name: Singularity.valuation_sum_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if |f i| r <= B for every i in a finite set, then |sum f i| r <= B.'
+    - name: Singularity.constantCoeff_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if theta_0 g = g, then theta_0 of the inverse of g is the inverse of g.'
+    - name: Singularity.isIndexZero_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the element 1 has index zero.'
+    - name: Singularity.mul_coeff_succ_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the recursion g theta_{n+1}(1/g) = - sum_{i+j=n} theta_{i+1}(g) theta_j(1/g) for the coefficients of the series of 1/g.'
+    - name: Singularity.coeff_succ_inv_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a bound B on the products |theta_{i+1} g| rho^{i+1} |theta_j(1/g)| rho^j with i + j = n gives |theta_{n+1}(1/g)| rho^{n+1} <= B |1/g|.'
+    - name: Singularity.IsIndexZero.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the inverse of an element of index zero has index zero.'
+    - name: Singularity.IsIndexZero.exists_gap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an element of index zero whose terms tend to 0 has a gap kappa < 1, with |theta_m g| rho^m <= kappa |g| for every m > 0.'
+    - name: Singularity.IsIndexZero.tendsto_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: when the terms of an element g of index zero tend to 0, so do the terms of 1/g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.tendsto_mul_of_tendsto
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the terms of a product tend to 0 when the terms of both factors do.'
+    - name: Singularity.coeff_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the coefficients theta_m(1/g) lie in every subring containing 1/g and every theta_m(g).'
+    - name: Singularity.indexZeroLocalization
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the localization of a k-subalgebra A of K at its elements of index zero, the quotients a / s with a, s in A and s of index zero.'
+    - name: Singularity.mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: membership in the localization at the elements of index zero.'
+    - name: Singularity.le_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: A lies in its localization at the elements of index zero.'
+    - name: Singularity.inv_mem_indexZeroLocalization_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the inverse of an element of index zero of A lies in the localization.'
+    - name: Singularity.coeff_mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if A is stable under every theta_m, so is its localization at the elements of index zero.'
+    - name: Singularity.tendsto_of_mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the terms |theta_m g| rho^m tend to 0 for every g in A, the same holds on the localization of A at the elements of index zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.inv_mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the localization of A at the elements of index zero contains the inverse of each of its elements of index zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_eq_div_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if K is the fraction field of A, it is the fraction field of the localization of A at the elements of index zero.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
