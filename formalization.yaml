@@ -8311,6 +8311,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), parts 1 to 5 over a commutative ring A, as one statement: parts 1 and 2, part 3 (A[S_sigma] is Noetherian, a domain, integrally closed when A is), the isomorphism of part 4, and part 5.'
+    - name: Singularity.Fan.subdivisionTheorem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.4.5 of the handbook (node SG0V10060Y) over a commutative ring A, as one statement bundled from the theorems of each part: (1) the star subdivision at a primitive v in |Sigma| is a fan subdividing Sigma, its cones inside sigma are the faces of sigma if v is not in sigma and the faces of <G, v>, G a facet of sigma missing v, otherwise, and phi_v = n / n(v) on <G, v>; (2) for Sigma' subdividing Sigma, each cone of Sigma is the union of the cones of Sigma' inside it, f^-1(U_sigma) is the union of the charts of those cones, f is proper, the zero cone lies in both fans, f is the identity over each chart U_sigma with sigma in both fans, and f is birational when A is a domain; (3) for A a domain, the star subdivision at the sum of the primitive generators of tau, every cone containing tau regular, is the blowup along I_tau, glued from Proj of Rees algebras, and with the universal property when A is also Noetherian.'
     - name: Singularity.Toric.exists_logChart_localization
       kind: theorem
       status: proved
