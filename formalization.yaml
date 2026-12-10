@@ -94497,6 +94497,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: every frame with the chain conditions has a codimension bound.'
+    - name: Singularity.IsWeightFamily.exists_ringHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.2: for an independent weight family whose sum has the whole field as field of fractions, there is a ring map f ↦ f ∏ (1 + X_i)^(ℓ_i) on each weight piece.'
+    - name: Singularity.LinkFrame.exists_isTorusExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.2: every link frame has a torus expansion.'
+    - name: Singularity.LinkFrame.codimLE_trdeg'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.2: every link frame has codimension at most trdeg_k K at every point of its link.'
+    - name: Singularity.LinkFrame.codimLE_n_add_j
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.2: every link frame has codimension at most n(A) + j(A) at every point of its link.'
     - name: Singularity.familyGaussNorm
       kind: definition
       status: proved
