@@ -30,6 +30,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.144 - 2026-12-10
+
+Theorem 6.3.5(1) gets its first part in equal characteristic 0, Proposition 23.3.5 cites one input fewer because the genus one Weierstrass model now takes a proper curve, and a second dead code sweep removes 19 unused declarations.
+
+### Added
+
+- `formallySmooth_rat_of_field`, `formallySmooth_int_of_field`, `LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero` and `IsLogRegular.isDomain_isIntegrallyClosed_of_charZero`: every field of characteristic 0 is formally smooth over Q and over Z, and a log regular ring with residue field of characteristic 0 is a normal domain, the first part of Theorem 6.3.5(1) in equal characteristic 0 (#2947).
+
+### Changed
+
+- `GenusOneWeierstrassModel` takes `IsProper f` in place of `IsProjectiveHom f`, and the cited input `ProperDimOneIsProjective` (Appendix A.6.8(b)) is removed (#2944).
+
+### Removed
+
+- 19 unused declarations from Alteration, Charts, Control, Frames and Patching (#2946).
+
 ## 0.11.143 - 2026-12-10
 
 Proposition 12.1.4 and Theorem 12.3.1 are proved in characteristic p with no hypotheses, Theorem 8.5.1 now rests on Statement P alone, and Problems 11.9.8 and 11.9.9 and Proposition 3.50.7 (2 gives 1) are proved with no hypothesis.
