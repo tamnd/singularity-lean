@@ -80504,7 +80504,7 @@ status:
     - name: Singularity.Monomialization.StatementXIn
       kind: statement
       status: open
-      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.6.4 of the handbook, Statement X, the inside step, in transcendence degree d in one big field. This is a definition of a proposition.'
+      note: 'Milestone M3, issue #1433. Volume 10, Statement 16.6.4 of the handbook, Statement X, the inside step, in transcendence degree d in one big field, with the data h, A and Psi quantified before the new state (restated in #1433, item R1). This is a definition of a proposition.'
     - name: Singularity.Monomialization.StatementX
       kind: statement
       status: open
