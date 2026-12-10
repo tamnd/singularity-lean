@@ -935,6 +935,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F21a: the relations of the kinds top, inv and flat get coarser in this order.'
+    - name: Singularity.Polydisc.hasseDeriv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the divided derivative of a multivariate power series.'
+    - name: Singularity.Polydisc.hasseDeriv_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the divided derivative of order 0 is the identity.'
+    - name: Singularity.Hull.IsHullOver
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: a polydisc hull lies over a family of series, up to a unit polydisc automorphism fixing the origin.'
+    - name: Singularity.Model.baseField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the base field k(t_0, ..., t_{j-1}) at level j.'
+    - name: Singularity.Model.LevelData
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the data at a level of the descent: a second large field with a model and quotient coordinates, a hull setting, the generic point, the fields Kj and KKj with orthonormal p-bases, the model over P with quotient coordinates, the Taylor maps and the hull square.'
+    - name: Singularity.Model.LevelData.toHullSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the hull setting of a level.'
+    - name: Singularity.Model.LevelData.Kj_le_KK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the field Kj of a level lies in the field KK of its hull setting.'
+    - name: Singularity.Model.LevelData.valuation_uj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21b: the members of the orthonormal p-basis of Kj have absolute value 1.'
     - name: Singularity.HasSeparatingFlow
       kind: definition
       status: proved
