@@ -14707,6 +14707,10 @@ status:
       kind: theorem
       status: proved
       note: The monomial valuation [v; X, γ] is multiplicative (Lemma 3.3.2 of Volume 3 of the handbook).
+    - name: Singularity.monomialValuation_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). If γ ≠ 0, then the support of the monomial valuation is 0.'
     - name: Singularity.keyPolynomial_X_of_forall_eq
       kind: theorem
       status: proved
@@ -14715,6 +14719,22 @@ status:
       kind: theorem
       status: proved
       note: The expansion of a polynomial in powers of a monic polynomial of positive degree, used to define the augmented valuation of Definition 3.3.4.
+    - name: Singularity.divByMonic_X_eq_divX
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). Division by X is divX.'
+    - name: Singularity.coeff_iterate_divX
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). The coefficients of divX applied j times.'
+    - name: Singularity.expansionCoeff_X
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). The X-expansion of f has the coefficients C (f.coeff j).'
+    - name: Singularity.augmentedValuationFun_X
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). If μ extends v, then the augmentation [μ; X, γ] is the monomial valuation [v; X, γ].'
     - name: Singularity.KeyPolynomial.augmentedValuationFun_mul
       kind: theorem
       status: proved
@@ -14723,6 +14743,10 @@ status:
       kind: theorem
       status: proved
       note: The inequality μ ≤ [μ; φ, γ] in additive notation (Theorem 3.3.5 (2) of Volume 3 of the handbook).
+    - name: Singularity.augmentedValuation_self_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Theorem 3.3.5 of the handbook. Theorem 3.3.5 (2): if γ < μ φ, then the augmented valuation differs from μ at φ. In additive notation, μ′(φ) = γ > μ(φ).'
     - name: Singularity.isMuMinimal_iff
       kind: theorem
       status: proved
@@ -14795,6 +14819,10 @@ status:
       kind: theorem
       status: proved
       note: The limit principle of MacLane. If the value group of ν is discrete of rank 1 and the values μₙ(f) increase strictly while μₙ(f) < ν(f), then μₙ(f) = ν(f) for all large n if ν(f) is finite.
+    - name: Singularity.macLaneChain_succ_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Section 3.3 of the handbook (node SG0000000Z). If μᵢ ≠ ν, then μᵢ₊₁ is the augmentation [μᵢ; φᵢ, ν φᵢ].'
     - name: Singularity.eventually_le_of_succ_lt
       kind: theorem
       status: proved
@@ -19850,6 +19878,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Lemma 2.2.1 of the handbook, the equality of the value groups.'
+    - name: Singularity.valuation_adjoin_unique
+      kind: theorem
+      status: proved
+      note: 'The uniqueness in Volume 3, Lemma 2.2.1 of the handbook. If vL(c) ∏ γ_i^{a_i} equals vL(c′) ∏ γ_i^{b_i} with c, c′ nonzero in K and a, b ∈ ℤ^(ι), then a = b and vL(c) = vL(c′).'
     - name: Singularity.linearIndependent_and_disjoint_valueGroup
       kind: theorem
       status: proved
@@ -20630,6 +20662,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Example 3.2.13 of the handbook, the point blowup.'
+    - name: Singularity.Lipman.mem_iInf_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Proposition 2.2.2 of the handbook. Proposition 2.2.2, intersection step. An intersection of subalgebras of K that are integrally closed in K is integrally closed in K.'
     - name: Singularity.Lipman.moduleFinite_integralClosure_of_subalgebra
       kind: theorem
       status: proved
@@ -20642,10 +20678,74 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Example 2.3.14 of the handbook, the degree of the exceptional curve.'
+    - name: Singularity.cubicCone_three_finrank_z
+      kind: theorem
+      status: proved
+      note: 'On the chart Z ≠ 0, the scheme C ∩ V_+(X_0) of y^2 z - x^3 - x z^2 is k[Y]/(Y^2), of dimension 2 (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_three_finrank_y
+      kind: theorem
+      status: proved
+      note: 'On the chart Y ≠ 0, the scheme C ∩ V_+(X_0) of y^2 z - x^3 - x z^2 is k[Z]/(Z), of dimension 1. Together with Singularity.cubicCone_three_finrank_z, the degree is 2 + 1 = 3, since the two points (0 : 0 : 1) and (0 : 1 : 0) lie in one chart each (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_fermat_yChart
+      kind: theorem
+      status: proved
+      note: 'The y-chart of the blowup of the cone over the Fermat cubic (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_fermat_zChart
+      kind: theorem
+      status: proved
+      note: 'The z-chart of the blowup of the cone over the Fermat cubic (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_three_yChart
+      kind: theorem
+      status: proved
+      note: 'The y-chart of the blowup of the cone over y^2 z - x^3 - x z^2 (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_three_zChart
+      kind: theorem
+      status: proved
+      note: 'The z-chart of the blowup of the cone over y^2 z - x^3 - x z^2 (Volume 4, Example 2.3.14, part 3 of the handbook).'
+    - name: Singularity.cubicCone_fermat_euler
+      kind: theorem
+      status: proved
+      note: 'The Euler relation x F_x + y F_y + z F_z = 3 F for F = x^3 + y^3 + z^3 (Volume 4, Example 2.3.14, part 1 of the handbook).'
+    - name: Singularity.cubicCone_three_euler
+      kind: theorem
+      status: proved
+      note: 'The Euler relation x F_x + y F_y + z F_z = 3 F for F = y^2 z - x^3 - x z^2, with F_x = -3 x^2 - z^2, F_y = 2 y z and F_z = y^2 - 2 x z (Volume 4, Example 2.3.14, part 1 of the handbook).'
+    - name: Singularity.cubicCone_fermat_partials_eq_zero
+      kind: theorem
+      status: proved
+      note: 'In a domain with 3 ≠ 0, the partial derivatives 3 x^2, 3 y^2, 3 z^2 of x^3 + y^3 + z^3 vanish only at the origin (Volume 4, Example 2.3.14, part 1 of the handbook).'
+    - name: Singularity.cubicCone_three_partials_eq_zero
+      kind: theorem
+      status: proved
+      note: 'In a domain of characteristic 3, a common zero of F = y^2 z - x^3 - x z^2 and of its partial derivatives -3 x^2 - z^2, 2 y z, y^2 - 2 x z is the origin (Volume 4, Example 2.3.14, part 1 of the handbook). The derivative 2 y z is not needed.'
+    - name: Singularity.cubicCone_three_yChart_regular
+      kind: theorem
+      status: proved
+      note: 'In characteristic 3, z - x^3 - x z^2 and its partial derivatives -3 x^2 - z^2, 1 - 2 x z generate the unit ideal. This is the chart Y ≠ 0 of C (Volume 4, Example 2.3.14, parts 1 and 3 of the handbook).'
+    - name: Singularity.cubicCone_three_zChart_regular
+      kind: theorem
+      status: proved
+      note: 'In characteristic 3, y^2 - x^3 - x and its partial derivatives -3 x^2 - 1, 2 y generate the unit ideal. This is the chart Z ≠ 0 of C (Volume 4, Example 2.3.14, parts 1 and 3 of the handbook).'
+    - name: Singularity.cubicCone_fermat_charThree
+      kind: theorem
+      status: proved
+      note: 'In characteristic 3, the Fermat cubic is a cube: x^3 + y^3 + z^3 = (x + y + z)^3. So its cone is not reduced (Volume 4, the remark after Example 2.3.14 of the handbook).'
+    - name: Singularity.cubicCone_three_charTwo_singular
+      kind: theorem
+      status: proved
+      note: 'In characteristic 2, the cubic y^2 z - x^3 - x z^2 and its partial derivatives vanish at (1 : 0 : 1). So this curve is singular in characteristic 2 (Volume 4, the remark after Example 2.3.14 of the handbook).'
+    - name: Singularity.cubicCone_fermat_zero_of_eq
+      kind: theorem
+      status: proved
+      note: 'In a domain, a point of C ∩ V_+(X_0) for the Fermat cubic has Z ≠ 0: if Y^3 + Z^3 = 0 and Z = 0, then Y = 0 (Volume 4, Example 2.3.14, part 3 of the handbook).'
     - name: Singularity.blowupCurve_finrank
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3.'
+    - name: Singularity.blowupCurve_length_count
+      kind: theorem
+      status: proved
+      note: 'The count of lengths in Lemma 3.1.7, part 3. With s = 1 + ... + (m-1), we have (m - 1) m - s = s and 2 s = m (m - 1) (Volume 4, Lemma 3.1.7, part 3 of the handbook).'
     - name: Singularity.blowupCurve_length_adjoinRoot
       kind: theorem
       status: proved
@@ -22197,14 +22297,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: z is a nonzerodivisor of k[x, y, z]/(xy - z^(m+1)).'
+    - name: Singularity.reesChartMap_monomial
+      kind: theorem
+      status: proved
+      note: 'The map S → R_f sends a t^n to a / f^n (Volume 4, Definition 1.1.1 of the handbook).'
+    - name: Singularity.reesChartMap_monomial_one_self
+      kind: theorem
+      status: proved
+      note: 'For f ∈ I, the map S → R_f sends the element f t of degree 1 to 1 (Volume 4, Definition 1.1.1 of the handbook).'
     - name: Singularity.range_reesChartMap
       kind: theorem
       status: proved
       note: 'Volume 4, Definition 1.1.1 of the handbook, the chart of the Rees algebra.'
+    - name: Singularity.le_awaySaturation
+      kind: theorem
+      status: proved
+      note: 'The saturation contains 𝔞 (Volume 4, Definition 1.1.4 of the handbook).'
+    - name: Singularity.mem_awaySaturation_of_mul_mem
+      kind: theorem
+      status: proved
+      note: 'The element g is a nonzerodivisor modulo (𝔞 : g^∞) (Volume 4, Definition 1.1.4 of the handbook).'
     - name: Singularity.mem_chartStrictTransform_iff
       kind: theorem
       status: proved
       note: 'Volume 4, Definition 1.1.4 of the handbook, the strict transform in a chart.'
+    - name: Singularity.algebraMap_idealChart_injective
+      kind: theorem
+      status: proved
+      note: 'Over a domain R and for f ≠ 0, the map R → R[I/f] is injective. So the chart is a ring between R and the function field (Volume 4, proof of Corollary 1.2.5 of the handbook).'
     - name: Singularity.awaySaturation_span_pow_mul_eq_span
       kind: theorem
       status: proved
@@ -22381,6 +22501,10 @@ status:
       kind: definition
       status: proved
       note: 'Volume 4, Definition 2.1.3 of the handbook, without the hypotheses of excellence.'
+    - name: Singularity.r1PushforwardVanishes_of_subsingleton
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Definition 2.1.3 of the handbook. If each group H^1(f⁻¹ V, O_Y) is 0, then R^1 f_* O_Y = 0.'
     - name: Singularity.tangentDerivations_X_eq_span
       kind: theorem
       status: proved
@@ -22869,6 +22993,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Theorem 3.1.4 of the handbook, with one prime above.'
+    - name: Singularity.exists_pow_mul_eq_finrank_of_primesOver_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Theorem 3.1.4 of the handbook. Theorem 3.1.4 with one prime above p, in the form n = q ^ ν * e * f. Here ν = 0 for each q, because the defect is 1.'
     - name: Singularity.ramificationIdx_mul_inertiaDeg_eq_finrank_of_isLocalRing
       kind: theorem
       status: proved
@@ -22877,6 +23005,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Theorem 3.1.4 of the handbook, the Dedekind form with one prime above.'
+    - name: Singularity.ramificationIdx_mul_inertiaDeg_eq_finrank_fractionRing_of_isLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 3, Theorem 3.1.4 of the handbook. Theorem 3.1.4 over a Dedekind domain when S is local, for example a discrete valuation ring: e * f = [L : K] for the maximal ideal of S over a maximal ideal p of R.'
     - name: Singularity.abhyankar_local_of_isDiscreteValuationRing
       kind: theorem
       status: proved
@@ -23569,6 +23701,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Remark 1.1.10 of the handbook, the numerical part.'
+    - name: Singularity.cuspPairChainMatrix
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 3.1.10 of the handbook. The chain E_1, E_4, E_2, E_5, E_3 of Example 3.1.10, with self-intersections -3, -1, -4, -1, -2.'
+    - name: Singularity.cuspPairChainMatrix_isPrincipalRelation
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 3.1.10 of the handbook. Example 3.1.10, part 3, numerically: div(f) = C_1 + C_2 + 4E_1 + 7E_2 + 8E_3 + 12E_4 + 16E_5, with C_1 on E_4 and C_2 on E_5, satisfies the principal relation.'
+    - name: Singularity.aFourMatrix_isPrincipalRelation_x
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Definition 2.3.8 of the handbook. The function x has order m - i = 4, 3, 2, 1 along E_i, and div(x) has the component 5 L with L the strict transform of {x = z = 0}, which meets E_1.'
     - name: Singularity.isNormalModification_id
       kind: theorem
       status: proved
@@ -23597,6 +23741,70 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Lemma 3.1.2 (2) of the handbook.'
+    - name: Singularity.QuadricConeRing
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The coordinate ring k[x, y, z]/(xy - z^2) of the quadric cone.'
+    - name: Singularity.quadricConeChartU_quadricCone
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The chart map of the chart U sends the equation of the quadric cone to zero.'
+    - name: Singularity.quadricConeChartV_quadricCone
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The chart map of the chart V sends the equation of the quadric cone to zero.'
+    - name: Singularity.quadricCone_span_le_ker_chartU
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The ideal of the quadric cone is in the kernel of the chart map of U.'
+    - name: Singularity.quadricCone_span_le_ker_chartV
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The ideal of the quadric cone is in the kernel of the chart map of V.'
+    - name: Singularity.quadricConeToU
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The map from the ring of the cone to the polynomial ring k[x, z_1] of the chart U.'
+    - name: Singularity.quadricConeToV
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The map from the ring of the cone to the polynomial ring k[y, z_2] of the chart V.'
+    - name: Singularity.quadricConeOverlap_mul_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. In the ring of the overlap, a polynomial ring in two variables localized away from the second variable, that variable times its inverse is 1.'
+    - name: Singularity.quadricConeGlue_X_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The gluing map sends z_2 to the inverse of z_1.'
+    - name: Singularity.quadricConeGlue_comp_chartV
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The two charts agree on the overlap: the map from the cone through V and the gluing map is the map from the cone through U and the localization.'
+    - name: Singularity.isUnit_quadricConeGlue_X_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The image of z_2 under the gluing map is a unit.'
+    - name: Singularity.quadricConeGlueAway
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The gluing map, extended to the open set z_2 ≠ 0 of V.'
+    - name: Singularity.quadricConeGlueAway_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The gluing map extended to the open set where z_2 is not zero agrees with the gluing map on the polynomial ring.'
+    - name: Singularity.quadricConeGlueAway_inv
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The extended gluing map sends the inverse of z_2 to z_1.'
+    - name: Singularity.quadricConeGlueAway_comp_self
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The gluing map is an involution. So it is an isomorphism k[y, z_2, z_2^{-1}] ≅ k[x, z_1, z_1^{-1}], and the two charts are glued along z_1 ≠ 0 by z_2 = z_1^{-1} and y = x z_1^2.'
+    - name: Singularity.quadricConeGlueEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 4, Example 2.3.7 (2) of the handbook. The gluing isomorphism of the overlap.'
     - name: Singularity.quadricConeGlue_exceptional_generator
       kind: theorem
       status: proved
@@ -24926,6 +25134,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Proposition 2.3.10, part 1 of the handbook. The chart x = s^(m-i) t^(m-1-i), y = s^i t^(i+1), z = st satisfies xy = z^m in each commutative ring.'
+    - name: Singularity.aChain_chart_s_mul
+      kind: theorem
+      status: proved
+      note: 'On the chart U_i, s_i y = z^(i+1). This is s_i = z^(i+1)/y (Volume 4, Proposition 2.3.10, part 1 of the handbook).'
+    - name: Singularity.aChain_chart_t_mul
+      kind: theorem
+      status: proved
+      note: 'On the chart U_i, t_i z^i = y. This is t_i = y/z^i (Volume 4, Proposition 2.3.10, part 1 of the handbook).'
     - name: Singularity.aChain_glue_x
       kind: theorem
       status: proved
@@ -24946,6 +25162,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Example 1.2.7, part 2 of the handbook. The map x to st, y to s, z to t^2 sends x^2 - y^2 z to 0.'
+    - name: Singularity.whitneyNormalization_X1_mul
+      kind: theorem
+      status: proved
+      note: 't ν(y) = ν(x), so t = x/y in the function field (Volume 4, Example 1.2.7, part 2 of the handbook).'
+    - name: Singularity.whitneyNormalization_X1_sq
+      kind: theorem
+      status: proved
+      note: 't^2 = ν(z), so t is integral over the image of ν (Volume 4, Example 1.2.7, part 2 of the handbook).'
     - name: Singularity.whitney_exists_eq_add_mul
       kind: theorem
       status: proved
@@ -25014,6 +25238,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Example 3.1.10, part 1 of the handbook. The curves y^2 = x^3 and y^2 = x^5 meet only at the origin where 1 - x^2 is not 0, in each ring without zero divisors.'
+    - name: Singularity.cuspPair_chart_two_y
+      kind: theorem
+      status: proved
+      note: 'The second blowup, chart y_1 = x y_2: the strict transform (y_1^2 - x)(y_1^2 - x^3) is x^3 (x y_2^2 - 1)(y_2^2 - x) (Volume 4, Example 3.1.10, part 2 of the handbook).'
+    - name: Singularity.cuspPair_chart_two_x
+      kind: theorem
+      status: proved
+      note: 'The second blowup, chart x = y_1 x_2: the strict transform (y_1^2 - x)(y_1^2 - x^3) is y_1^3 (y_1 - x_2)(1 - y_1 x_2^3) (Volume 4, Example 3.1.10, part 2 of the handbook).'
+    - name: Singularity.cuspPair_order_two
+      kind: theorem
+      status: proved
+      note: 'The order of f along E_2 is 7, and along E_1 it is 4: with x = y_1 x_2 and y = y_1^2 x_2, f = y_1^7 x_2^4 (y_1 - x_2)(1 - y_1 x_2^3) (Volume 4, Example 3.1.10, part 4 of the handbook).'
+    - name: Singularity.cuspPair_order_three
+      kind: theorem
+      status: proved
+      note: 'The order of f along E_3 is 8, and along E_2 it is 7: with x = y_2 x_3 and y = y_2^3 x_3^2, f = y_2^8 x_3^7 (y_2^3 x_3 - 1)(y_2 - x_3) (Volume 4, Example 3.1.10, part 4 of the handbook).'
+    - name: Singularity.cuspPair_order_four
+      kind: theorem
+      status: proved
+      note: 'The order of f along E_4 is 12, and along E_2 it is 7: the blowup at P with the chart y_1 = x_2 w gives x = x_2^2 w and y = x_2^3 w^2, and f = x_2^12 w^7 (w - 1)(1 - w x_2^4) (Volume 4, Example 3.1.10, part 4 of the handbook).'
     - name: Singularity.cuspPair_order_five
       kind: theorem
       status: proved
