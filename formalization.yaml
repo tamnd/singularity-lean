@@ -8895,6 +8895,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For v not in S, a stable ideal Xi of X_(S + v) in G(A) is the sum over i <= K of Xi_i O t_v^i, so |Xi|_z = max over i <= K of |Xi_i|_w |t_v|_z^i at every point z of L_(S + v) over w in L_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.gaussNorm_mul_of_isNonarchimedean
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The Gauss norm of radius c >= 0 of a non-archimedean multiplicative seminorm on R is multiplicative on R[t]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.gaussPolySeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The Gauss seminorm sum a_i t^i to max_i v(a_i) c^i on R[t], a multiplicative seminorm for a non-archimedean multiplicative seminorm v on R and c >= 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.seminorm_eq_one_iff_isUnit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The norm at a point of X^beth of a germ at the centre is 1 exactly when the germ is a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.gaussPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The Gauss point of radius 0 <= sigma <= 1 over a point w of X^beth centred at c: the point of Spec O_(X,c)[t] given by the Gauss seminorm for the seminorm of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.liesOver_gaussPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The Gauss point over w lies over w along the map Spec O_(X,c)[t] to X. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussMap
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The map Spec O_(X_S,c)[t] to X_T over X with the coordinates t_u of X_S for u in S and t for the other variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.gaussMap_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For a map q of cube frames from X_T to X_S, the map Spec O_(X_S,c)[t] to X_T lifts Spec O_(X_S,c)[t] to X_S along q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_liesOver_coordNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For a map q of cube frames from X_T to X_S and v in T but not in S, over every point w of the link of A_S and for every 0 <= sigma <= 1 there is a point u of the link of A_T with |t_v|_u = sigma, the restriction of the Gauss point of radius sigma over w. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
