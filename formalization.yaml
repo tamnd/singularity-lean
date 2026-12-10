@@ -91404,6 +91404,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Kato (7.1) at the ring level: for a log chart of an F-finite Noetherian local ring of characteristic p and a prime p of it, the images of the e^a in the localization at p form a face chart along the face of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isFaceChart_localization_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), Kato (7.1) at the ring level in characteristic 0: for a log chart of a Noetherian local ring R that contains Q and a prime p of R, the images of the monomials in R_p form a face chart along the face of p. This is the hypothesis hface of exists_chartNear_of_isFaceChart and exists_chartNbhd_of_isFaceChart over the base field Q. The proof is the one of LogChart.isFaceChart_localization with Q in place of ZMod p.'
+    - name: Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, a step of the proof of Appendix A.3.2 (KatoChartNear) in characteristic 0: a Noetherian local ring R that contains Q with a log chart is regular at each prime that contains no monomial. The residue field of the completion has characteristic 0, so the monoid algebra over it is a G-ring by Matsumura 32.6 in characteristic 0 (isGRing_of_finiteType_of_charZero), and the G-ring core isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing applies.'
     - name: Singularity.exists_chartNear_of_isFaceChart
       kind: theorem
       status: proved
