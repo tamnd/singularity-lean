@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Surface.Embedded.CurveOnSurface
 import Singularity.Surface.Embedded.Length
 import Singularity.Surface.Embedded.Delta
+import Singularity.Surface.Embedded.ChartLength
 import Singularity.Surface.Embedded.Multiplicity
 import Singularity.Surface.Embedded.ContactChart
 import Singularity.Surface.Embedded.OtherPairs
