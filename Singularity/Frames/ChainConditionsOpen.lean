@@ -200,7 +200,7 @@ theorem iterFlow_eq_lawFlow_of_eq_C {θ : K →+* PowerSeries K} (c : K) {t : K}
   have hC : (PowerSeries.C t : PowerSeries K) = (MvPowerSeries.C t : MvPowerSeries Unit K) := rfl
   rw [iterFlow, lawFlow, RingHom.comp_apply, RingHom.comp_apply, ht, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, PowerSeries.coe_substAlgHom, PowerSeries.subst_C, extendCoeffwise,
-    RingHom.comp_apply, hC, map_C, ← hC, ht, hC, sumFlatten_C_C]
+    RingHom.comp_apply, hC, map_C, ht, hC, sumFlatten_C_C]
 
 /-- An element moved by the translation `t ↦ t + T` satisfies the coaction condition for the additive law. -/
 theorem iterFlow_eq_lawFlow_of_eq_C_add_X {θ : K →+* PowerSeries K} {t : K}
@@ -211,8 +211,9 @@ theorem iterFlow_eq_lawFlow_of_eq_C_add_X {θ : K →+* PowerSeries K} {t : K}
     RingHom.coe_coe, PowerSeries.coe_substAlgHom,
     PowerSeries.subst_add (hasSubst_groupLawSeries 0), PowerSeries.subst_C,
     PowerSeries.subst_X (hasSubst_groupLawSeries 0), extendCoeffwise, RingHom.comp_apply,
-    map_add, hC, hX, map_C, map_X, ← hC, ht, hC, hX, map_add, map_add, sumFlatten_C_C,
-    sumFlatten_C_X, sumFlatten_X, groupLawSeries, map_zero, zero_mul, zero_mul, add_zero]
+    map_add, hC, hX, map_C, map_X, ht, hC, hX]
+  simp only [map_add, sumFlatten_C_C, sumFlatten_C_X, sumFlatten_X, groupLawSeries, map_zero,
+    zero_mul, add_zero]
   ring
 
 /-- A flow `θ'` of a field `L` that is carried from a coaction `θ` of `K` along `ι : K → L` satisfies the coaction condition at the image of `K`, for the image of `c`. -/
@@ -263,9 +264,9 @@ theorem boundaryUnits_map {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X)
     rw [← RingHom.comp_apply ι, ← RingHom.comp_apply ι, hι, RingHom.comp_apply,
       RingHom.comp_apply]
   have hvi : (v.val : A.X.functionField) * (v.inv : A.X.functionField) = 1 := by
-    simpa using congrArg Subtype.val v.val_inv
+    exact congrArg Subtype.val v.val_inv
   have hiv : (v.inv : A.X.functionField) * (v.val : A.X.functionField) = 1 := by
-    simpa using congrArg Subtype.val v.inv_val
+    exact congrArg Subtype.val v.inv_val
   refine ⟨⟨⟨ι (v.val : A.X.functionField), hmem _ v.val.2⟩,
     ⟨ι (v.inv : A.X.functionField), hmem _ v.inv.2⟩,
     Subtype.ext (by change ι _ * ι _ = 1; rw [← map_mul, hvi, map_one]),
@@ -322,9 +323,9 @@ theorem CubeFrame.chainConditions {A : LinkFrame.{u} k} {S : Finset Patching.Var
     · have hu := C.translation_coord v u
       by_cases huv : u = v
       · subst huv
-        rw [if_pos rfl] at hu
+        simp only [↓reduceIte] at hu
         exact iterFlow_eq_lawFlow_of_eq_C_add_X hu
-      · rw [if_neg huv, add_zero] at hu
+      · simp only [huv, ↓reduceIte, add_zero] at hu
         exact iterFlow_eq_lawFlow_of_eq_C _ hu
 
 /-- **The chain conditions on restrictions.** Let `B` be a frame with a morphism `h : X_B ⟶ X_A` and a map `ι : K_A → K_B` onto `K_B` that extends the maps of local rings along `h`, such that the boundary of `B` is the pullback of the boundary of `A` and the chain of `B` is the chain of `A` carried along `ι`. If `A` has the chain conditions and `B` has a torus expansion (every link frame has one, item PC.2), then `B` has the chain conditions. -/
