@@ -77,10 +77,10 @@ theorem seriesTerm_X_pow_le (q n : ℕ) : seriesTerm v ρ (X ^ q : K⟦X⟧) n �
 theorem seriesTerm_mul_le {f g : K⟦X⟧} {a b : ℝ≥0} (hf : ∀ r, seriesTerm v ρ f r ≤ a)
     (hg : ∀ r, seriesTerm v ρ g r ≤ b) (n : ℕ) : seriesTerm v ρ (f * g) n ≤ a * b := by
   rw [seriesTerm, PowerSeries.coeff_mul]
-  have key : ∀ x ∈ Finset.antidiagonal n,
+  have key : ∀ x ∈ _root_.Finset.antidiagonal n,
       v (PowerSeries.coeff x.1 f * PowerSeries.coeff x.2 g) * ρ ^ n ≤ a * b := by
     intro x hx
-    rw [Finset.mem_antidiagonal] at hx
+    rw [_root_.Finset.mem_antidiagonal] at hx
     rw [map_mul, ← hx, pow_add]
     calc v (PowerSeries.coeff x.1 f) * v (PowerSeries.coeff x.2 g) * (ρ ^ x.1 * ρ ^ x.2)
         = seriesTerm v ρ f x.1 * seriesTerm v ρ g x.2 := by simp only [seriesTerm]; ring
@@ -123,11 +123,11 @@ theorem seriesTerm_mul_sub_lt {f g : K⟦X⟧} {i j : ℕ} (hρ : 0 < ρ)
       seriesTerm v ρ f i * seriesTerm v ρ g j := by
   have hρn : 0 < ρ ^ n := pow_pos hρ n
   have hP : 0 < seriesTerm v ρ f i * seriesTerm v ρ g j := mul_pos hfi hgj
-  have hterm : ∀ x ∈ Finset.antidiagonal n, x ≠ (i, j) →
+  have hterm : ∀ x ∈ _root_.Finset.antidiagonal n, x ≠ (i, j) →
       v (PowerSeries.coeff x.1 f * PowerSeries.coeff x.2 g) <
         seriesTerm v ρ f i * seriesTerm v ρ g j / ρ ^ n := by
     intro x hx hne
-    rw [Finset.mem_antidiagonal] at hx
+    rw [_root_.Finset.mem_antidiagonal] at hx
     rw [lt_div_iff₀ hρn, map_mul, ← hx, pow_add]
     have e : v (PowerSeries.coeff x.1 f) * v (PowerSeries.coeff x.2 g) * (ρ ^ x.1 * ρ ^ x.2) =
         seriesTerm v ρ f x.1 * seriesTerm v ρ g x.2 := by
@@ -146,14 +146,14 @@ theorem seriesTerm_mul_sub_lt {f g : K⟦X⟧} {i j : ℕ} (hρ : 0 < ρ)
         _ < _ := mul_lt_mul_of_pos_right (hf _ h1) hgj
   rw [← lt_div_iff₀ hρn, PowerSeries.coeff_mul]
   split_ifs with hn
-  · have hmem : (i, j) ∈ Finset.antidiagonal n := by simp [hn]
+  · have hmem : (i, j) ∈ _root_.Finset.antidiagonal n := by simp [hn]
     rw [← Finset.add_sum_erase _ _ hmem]
     simp only [add_sub_cancel_left]
     exact v.map_sum_lt (div_pos hP hρn).ne' fun x hx =>
       hterm x (Finset.mem_of_mem_erase hx) (Finset.ne_of_mem_erase hx)
   · rw [sub_zero]
     refine v.map_sum_lt (div_pos hP hρn).ne' fun x hx => hterm x hx fun h => hn ?_
-    rw [Finset.mem_antidiagonal, h] at hx
+    rw [_root_.Finset.mem_antidiagonal, h] at hx
     exact hx.symm
 
 /-- A sequence of terms below `C` that tends to `0` is bounded by some `β < C`. -/
@@ -235,7 +235,7 @@ theorem familyGaussNorm_eq_of_dominant {g : K} {i : ℕ}
   exact le_antisymm (familyGaussNorm_le_of_flowTerm_le hall) (le_ciSup ⟨_, by rintro _ ⟨m, rfl⟩; exact hall m⟩ i)
 
 /-- In characteristic `p` a non-zero integer has absolute value `1`. -/
-theorem valuation_natCast_eq_one (p : ℕ) [hp : Fact p.Prime] [CharP K p] {n : ℕ}
+theorem valuation_natCast_eq_one_of_ne_zero (p : ℕ) [hp : Fact p.Prime] [CharP K p] {n : ℕ}
     (hn : (n : K) ≠ 0) : v (n : K) = 1 := by
   have hfr : (n : K) ^ p = n := by
     have := map_natCast (frobenius K p) n
@@ -398,7 +398,7 @@ theorem exists_pow_dominant (p : ℕ) [hp : Fact p.Prime] [CharP K p] :
       rw [hqr]
       exact lt_mul_of_one_lt_right hpa (by omega)
     have hC : v (((Nat.find hex).choose (p ^ a) : ℕ) : K) = 1 := by
-      refine valuation_natCast_eq_one p ?_
+      refine valuation_natCast_eq_one_of_ne_zero p ?_
       rw [Ne, CharP.cast_eq_zero_iff K p]
       intro hd
       have hmod := choose_prime_pow_mul_modEq p a r
@@ -514,7 +514,6 @@ theorem reduce_step (p : ℕ) [Fact p.Prime] [CharP K p] {a q : ℕ} (hqa : q = 
     rw [seriesTerm, PowerSeries.coeff_mul_X_pow']
     split_ifs with hn
     · rw [flowTerm_def, mul_assoc, ← pow_add, Nat.sub_add_cancel hn]
-      rfl
     · rw [map_zero, zero_mul]
   have hPle : ∀ n, seriesTerm v ρ (θ (coeff (q * M) (θ h)) * X ^ (q * M)) n ≤
       max (flowTerm v θ ρ h n) (c * B) := by
@@ -543,12 +542,10 @@ theorem reduce_step (p : ℕ) [Fact p.Prime] [CharP K p] {a q : ℕ} (hqa : q = 
       have hPc : PowerSeries.coeff (q * M + r) (θ (coeff (q * M) (θ h)) * X ^ (q * M)) =
           coeff r (θ (coeff (q * M) (θ h))) := by
         rw [coeff_mul_X_pow', ite_eq_left hn, Nat.add_sub_cancel_left]
-        rfl
       have hv : seriesTerm v ρ
           (θ h - θ (coeff (q * M) (θ h)) * X ^ (q * M)) (q * M + r) =
           v (coeff r (θ (coeff (q * M) (θ h))) - coeff (q * M + r) (θ h)) * ρ ^ (q * M + r) := by
         rw [seriesTerm, map_sub, hPc, Valuation.map_sub_swap]
-        rfl
       rw [hv]
       exact he.trans ((mul_le_mul_of_nonneg_left hsup zero_le).trans hcδ)
   have hflow : ∀ n, flowTerm v θ ρ (coeff (q * M) (θ h) * u ^ M) n ≤
