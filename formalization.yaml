@@ -35663,6 +35663,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook. For a prime p, each valuation of rank 1 with residue field k and rational rank r of a function field of transcendence degree r + 1 over k has the property M, with no condition on Gamma/p Gamma and no named hypothesis."
+    - name: Singularity.T3Main.hrWith_fieldFn_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1, with no named hypothesis. This is T3RankOneDefectless.hrWith_fieldFn_of_temkinOver_holds with TemkinSplitDiscOver discharged by T3Main.temkinSplitDiscOver_holds."
+    - name: Singularity.T3Main.exists_isDenseCoordinates_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook, in a complete field, with no named hypothesis. This is T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne with TemkinSplitDiscOver, KnafKuhlmannTrivialBaseRankOne and StepByPthRootProblem discharged by their proofs."
+    - name: Singularity.T3Main.hasRationalHenselianSubfield_of_isAnalyticCompletion_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook, with Theorem 7.4.19 and Lemma 7.2.3: HR in the case d = r + 1, with no named hypothesis. This is T3HRLargeProof.hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne with TemkinSplitDiscOver, KnafKuhlmannTrivialBaseRankOne and StepByPthRootProblem discharged by their proofs."
     - name: Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds
       kind: theorem
       target: G4.1
