@@ -251,6 +251,7 @@ import Singularity.Link.ToricSubdivisionProjective
 import Singularity.Link.ToricResolutionSnc
 import Singularity.Link.ToricLogChart
 import Singularity.Link.ToricBasicProperties
+import Singularity.Link.ToricSubdivisionTheorem
 import Singularity.Link.ToricRegularSubdivision
 import Singularity.Link.ToricResolutionModel
 import Singularity.Link.ToricResolutionPair
