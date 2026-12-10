@@ -58,17 +58,28 @@ theorem weierstrassDehomogenize_lift (p : Polynomial (Polynomial F)) :
       (by simp [weierstrassLift, weierstrassDehomogenize])
   exact congr($h p)
 
+theorem weierstrassDehomogenize_X_zero :
+    weierstrassDehomogenize (X 0 : MvPolynomial (Fin 3) F) = Polynomial.C Polynomial.X :=
+  aeval_X _ _
+
+theorem weierstrassDehomogenize_X_one :
+    weierstrassDehomogenize (X 1 : MvPolynomial (Fin 3) F) = Polynomial.X :=
+  aeval_X _ _
+
+theorem weierstrassDehomogenize_X_two :
+    weierstrassDehomogenize (X 2 : MvPolynomial (Fin 3) F) = 1 :=
+  aeval_X _ _
+
 variable (E : WeierstrassCurve F)
 
 /-- The dehomogenization of the homogeneous Weierstrass cubic `G` is the affine Weierstrass
 polynomial. -/
 theorem weierstrassDehomogenize_polynomial :
     weierstrassDehomogenize E.toProjective.polynomial = E.toAffine.polynomial := by
-  simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.Affine.polynomial,
-    weierstrassDehomogenize, map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C,
-    Polynomial.algebraMap_apply, Polynomial.algebraMap_eq, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Polynomial.C_add,
-    Polynomial.C_mul, Polynomial.C_pow]
+  simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.Affine.polynomial, map_sub,
+    map_add, map_mul, map_pow, weierstrassDehomogenize_X_zero, weierstrassDehomogenize_X_one,
+    weierstrassDehomogenize_X_two, weierstrassDehomogenize, aeval_C, Polynomial.algebraMap_apply,
+    Polynomial.algebraMap_eq, Polynomial.C_add, Polynomial.C_mul, Polynomial.C_pow]
   ring
 
 /-- A homogeneous polynomial whose dehomogenization is `0` is `0`. -/
@@ -109,7 +120,7 @@ theorem mem_span_of_X_two_pow_mul_mem {p : MvPolynomial (Fin 3) F} (e : ℕ)
     have h' := ih (p := X 2 * p) (by rwa [← mul_assoc, ← pow_succ])
     obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.mp h'
     obtain ⟨t', rfl⟩ := ((X_prime (σ := Fin 3) (R := F) (i := 2)).dvd_or_dvd
-      ⟨p, ht.symm⟩).resolve_right (not_X_two_dvd_polynomial E)
+      ⟨p, ht⟩).resolve_right (not_X_two_dvd_polynomial E)
     refine Ideal.mem_span_singleton'.mpr ⟨t', mul_left_cancel₀ (X_ne_zero (2 : Fin 3)) ?_⟩
     rw [← ht]
     ring
@@ -133,22 +144,20 @@ theorem mem_span_of_isHomogeneous {p : MvPolynomial (Fin 3) F} {d : ℕ} (hp : p
       fun k _ hk ↦ homogeneousComponent_eq_zero k q (by simp at hk; omega)]
     exact sum_homogeneousComponent q
   have hρH : weierstrassDehomogenize H = h := by
-    have h2 : weierstrassDehomogenize (X 2 : MvPolynomial (Fin 3) F) = 1 := by
-      simp [weierstrassDehomogenize]
-    simp only [H, map_sum, map_mul, map_pow, h2, one_pow, one_mul]
+    simp only [H, map_sum, map_mul, map_pow, weierstrassDehomogenize_X_two, one_pow, one_mul]
     rw [← map_sum, hq, weierstrassDehomogenize_lift]
   have hG := isHomogeneous_weierstrassPolynomial E
   have hr : (X 2 ^ (N + 3 - d) * p - E.toProjective.polynomial * H).IsHomogeneous (N + 3) := by
     have h1 : (X 2 ^ (N + 3 - d) * p).IsHomogeneous (N + 3) := by
-      simpa [show N + 3 - d + d = N + 3 by omega] using (isHomogeneous_X_pow (R := F) 2 _).mul hp
+      have h := (isHomogeneous_X_pow (R := F) (2 : Fin 3) (N + 3 - d)).mul hp
+      rwa [Nat.sub_add_cancel (by omega : d ≤ N + 3)] at h
     have h2 : (E.toProjective.polynomial * H).IsHomogeneous (N + 3) := by
-      simpa [add_comm] using hG.mul hH
+      have h := hG.mul hH
+      rwa [add_comm] at h
     exact (mem_homogeneousSubmodule _ _).mp (Submodule.sub_mem _
       ((mem_homogeneousSubmodule _ _).mpr h1) ((mem_homogeneousSubmodule _ _).mpr h2))
   have h0 := eq_zero_of_isHomogeneous_of_weierstrassDehomogenize hr (by
-    have h2 : weierstrassDehomogenize (X 2 : MvPolynomial (Fin 3) F) = 1 := by
-      simp [weierstrassDehomogenize]
-    rw [map_sub, map_mul, map_mul, map_pow, h2, one_pow, one_mul, hρH,
+    rw [map_sub, map_mul, map_mul, map_pow, weierstrassDehomogenize_X_two, one_pow, one_mul, hρH,
       weierstrassDehomogenize_polynomial, hh, sub_self])
   refine mem_span_of_X_two_pow_mul_mem E (N + 3 - d) (Ideal.mem_span_singleton'.mpr ⟨H, ?_⟩)
   rw [mul_comm H]
@@ -173,7 +182,7 @@ theorem isPrime_weierstrassIdeal : (weierstrassIdeal E).toIdeal.IsPrime := by
       rw [htop]
       exact Submodule.mem_top)
     rw [map_one] at h1
-    exact hprime.not_unit (isUnit_of_dvd_one h1)
+    exact hprime.not_isUnit (isUnit_of_dvd_one h1)
   · have h := dvd_weierstrassDehomogenize_of_mem_span E hxy
     rw [map_mul] at h
     rcases hprime.dvd_or_dvd h with h | h
@@ -190,9 +199,7 @@ theorem isIntegral_weierstrassProj : IsIntegral (weierstrassProj E) := by
     (mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X F 2)
   refine isIntegral_proj _ (quotientGrading.mk_mem _ hZ) one_pos fun h0 ↦ ?_
   have h := dvd_weierstrassDehomogenize_of_mem_span E (Ideal.Quotient.eq_zero_iff_mem.mp h0)
-  have h2 : weierstrassDehomogenize (X 2 : MvPolynomial (Fin 3) F) = 1 := by
-    simp [weierstrassDehomogenize]
-  rw [h2] at h
+  rw [weierstrassDehomogenize_X_two] at h
   exact E.toAffine.irreducible_polynomial.not_isUnit (isUnit_of_dvd_one h)
 
 end Singularity
