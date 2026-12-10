@@ -189,12 +189,4 @@ noncomputable def nodeChartEquiv (g : MvPolynomial (Option σ) k) :
         simp [nodeChartImage, nodeChartOfPoly, nodeChartBack]
       | t i => simp [nodeChartImage, nodeChartOfPoly, nodeChartBack])
 
-theorem nodeChartEquiv_t₁ (g : MvPolynomial (Option σ) k) :
-    nodeChartEquiv g (Ideal.Quotient.mk _ (X .t₁)) = X .u * X .s := by
-  simp [nodeChartEquiv, nodeChartToPoly_mk, nodeChartImage]
-
-theorem nodeChartEquiv_v (g : MvPolynomial (Option σ) k) :
-    nodeChartEquiv g (Ideal.Quotient.mk _ (X .v)) = X .s * aeval nodeChartSmallT g := by
-  simp [nodeChartEquiv, nodeChartToPoly_mk, nodeChartImage]
-
 end Singularity.Algebra

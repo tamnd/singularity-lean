@@ -158,12 +158,6 @@ theorem crossRatio_mulVec (M : Matrix (Fin 2) (Fin 2) K) (hM : M.det ≠ 0)
     show M.det * p1Bracket b a * (M.det * p1Bracket d c) =
       (M.det * M.det) * (p1Bracket b a * p1Bracket d c) by ring, mul_div_mul_left _ _ hk]
 
-/-- The Plücker relation between the six brackets of four vectors. -/
-theorem p1Bracket_plucker (a b c d : Fin 2 → K) :
-    p1Bracket a b * p1Bracket c d - p1Bracket a c * p1Bracket b d +
-      p1Bracket a d * p1Bracket b c = 0 := by
-  simp only [p1Bracket]; ring
-
 /-- The cross-ratio of four distinct points is finite: its denominator is not `0`. -/
 theorem crossRatio_den_ne_zero {a b c d : Fin 2 → K} (hab : p1Bracket a b ≠ 0)
     (hcd : p1Bracket c d ≠ 0) : p1Bracket b a * p1Bracket d c ≠ 0 := by

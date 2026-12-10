@@ -74,11 +74,6 @@ noncomputable def eulerDerivation (L : IntermediateField k (HahnSeries ℝ κ))
       Algebra.smul_def, IntermediateField.algebraMap_apply, IntermediateField.algebraMap_apply]
     ring
 
-theorem eulerDerivation_apply {L : IntermediateField k (HahnSeries ℝ κ)}
-    (hL : ∀ g ∈ L, g.support ⊆ unitDenom κ) (g : L) :
-    eulerDerivation L hL g = euler κ (g : HahnSeries ℝ κ) :=
-  rfl
-
 /-- `|x|⁻¹ = e` for `x = t`. -/
 theorem inv_absVal_x : (absVal (single (1 : ℝ) (1 : κ)))⁻¹ = (Real.exp 1).toNNReal := by
   rw [absVal_of_ne_zero (single_ne_zero one_ne_zero), order_single one_ne_zero,

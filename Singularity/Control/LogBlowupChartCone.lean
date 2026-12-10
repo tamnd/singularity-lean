@@ -54,10 +54,6 @@ def faceCone (σ : PointedCone ℝ (Fin r → ℝ)) (F : AddSubmonoid (Fin r →
     change toReal c ⬝ᵥ ((t : ℝ) • u) = 0
     rw [dotProduct_smul, hu.2 c hc, smul_zero]⟩
 
-theorem mem_faceCone {σ : PointedCone ℝ (Fin r → ℝ)} {F : AddSubmonoid (Fin r → ℤ)}
-    {u : Fin r → ℝ} : u ∈ faceCone σ F ↔ u ∈ σ ∧ ∀ c ∈ F, toReal c ⬝ᵥ u = 0 :=
-  Iff.rfl
-
 theorem faceCone_le (σ : PointedCone ℝ (Fin r → ℝ)) (F : AddSubmonoid (Fin r → ℤ)) :
     faceCone σ F ≤ σ :=
   fun _ hu => hu.1

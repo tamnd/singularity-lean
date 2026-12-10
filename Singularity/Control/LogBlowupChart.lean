@@ -244,15 +244,6 @@ theorem isLocMono_locMono (c : Fin C.rank → ℤ) :
   obtain ⟨q₁, q₂, h⟩ := C.exists_sub_eq c
   exact ⟨q₁, q₂, C.locMono_mul_eq q₁ q₂ h⟩
 
-/-- A monomial of the localization in the sense of `IsLocMono` is some `e^c`. -/
-theorem exists_eq_locMono_of_isLocMono {y : Localization C.monoSubmonoid}
-    (hy : C.IsLocMono (Localization C.monoSubmonoid) y) : ∃ c, y = C.locMono c := by
-  obtain ⟨q₁, q₂, h⟩ := hy
-  refine ⟨q₁ - q₂, ?_⟩
-  have hu := IsLocalization.map_units (Localization C.monoSubmonoid)
-    (⟨C.mono q₂, q₂, rfl⟩ : C.monoSubmonoid)
-  exact ((hu.mul_left_inj).1 ((C.locMono_mul_eq q₁ q₂ rfl).trans h.symm)).symm
-
 /-- The subalgebra `R[e^c : c ∈ N]` of the localization of `R` at the monomials. -/
 noncomputable def monoAlg (N : AddSubmonoid (Fin C.rank → ℤ)) :
     Subalgebra R (Localization C.monoSubmonoid) :=
