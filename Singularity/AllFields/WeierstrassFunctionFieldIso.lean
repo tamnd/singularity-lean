@@ -48,11 +48,12 @@ theorem exists_variableChange_of_functionField_algEquiv {F : Type u} [Field F] [
     simpa [V] using hmem
   rcases eq_placeAtInfinity_or_eq_placeAt V hF hV with h | ⟨x₀, y₀, h, hP⟩
   · exact exists_variableChange_of_algEquiv ψ fun f ↦ by
-      rw [← ValuationSubring.mem_comap, ← h]
-      rfl
+      change f ∈ V ↔ _
+      rw [h]
   · obtain ⟨τ, hτ⟩ := exists_algEquiv_placeAt h
     refine exists_variableChange_of_algEquiv (τ.symm.trans ψ) fun f ↦ ?_
-    rw [AlgEquiv.trans_apply, ← hτ, AlgEquiv.apply_symm_apply, ← hP]
-    rfl
+    rw [AlgEquiv.trans_apply]
+    change τ.symm f ∈ V ↔ _
+    rw [hP, ← hτ, AlgEquiv.apply_symm_apply]
 
 end Singularity
