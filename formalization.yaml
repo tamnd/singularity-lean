@@ -27587,6 +27587,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cells of the log fan, given KatoChartNear p, a log regular scheme of finite type over an F-finite field with normal local rings has finitely many log stratum points.'
+    - name: Singularity.map_sub_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, a monoid map takes equal differences in the lattice to equal differences.'
+    - name: Singularity.extendHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the additive map on Z^r extending a monoid map from a monoid Q with Q - Q = Z^r.'
+    - name: Singularity.linearExtend
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the linear map on Z^r extending a monoid map from a monoid Q with Q - Q = Z^r.'
+    - name: Singularity.linearExtend_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the linear extension of a monoid map agrees with it on the monoid.'
+    - name: Singularity.addMonoidHom_ext_of_closure_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, two additive maps on Z^r that agree on a monoid Q with Q - Q = Z^r are equal.'
+    - name: Singularity.linearExtend_unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the linear extension is the only linear map that agrees with the monoid map on the monoid.'
+    - name: Singularity.rank_eq_of_addEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, isomorphic monoids in Z^m and Z^r that generate their lattices have m = r.'
+    - name: Singularity.injective_of_surjective_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, a surjective linear map Z^n to Z^m with n = m is injective.'
+    - name: Singularity.mem_lattice_of_map_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, a surjective linear map Z^r to Z^m vanishing on a face F of a toric monoid with m + rank (F - F) = r has kernel F - F.'
+    - name: Singularity.isInteriorElement_of_addEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, an element whose image under a monoid isomorphism is interior is interior.'
+    - name: Singularity.LogChart.forall_exists_unit_mul_of_le_radical
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, in characteristic p, if the log ideal lies in the radical of g^a0 for an interior a0, every g^a of a multiplicative map from a toric monoid is a unit times a monomial of the chart.'
+    - name: Singularity.LogChart.expHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, in characteristic p, the monoid map Q to Q'' of a multiplicative map a to g^a whose values are units times monomials, with g^a a unit times the monomial of its image.'
+    - name: Singularity.LogChart.exists_unit_mul_expHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, g^a is a unit times the monomial of the image of a under the canonical monoid map.'
+    - name: Singularity.LogChart.expHom_eq_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the image of a under the canonical monoid map is the only exponent b with g^a a unit times e^b.'
+    - name: Singularity.LogChart.expHom_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the canonical monoid map sends a to 0 exactly when g^a is a unit.'
+    - name: Singularity.LogChart.isFaceOf_bot_of_addEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, the trivial face of a monoid isomorphic to the monoid of a log chart is a face.'
+    - name: Singularity.LogChart.chartIdeal_bot_addEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, along a monoid isomorphism the ideal of the trivial face is the boundary ideal of the chart.'
+    - name: Singularity.LogChart.isFaceChart_bot_of_addEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, a log chart of a Noetherian local ring composed with an isomorphism from a toric monoid is a face chart along the trivial face.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
