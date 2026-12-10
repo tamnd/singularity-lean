@@ -771,6 +771,30 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Step 5: over a spherically complete field onto all values, a family of substitutions D_c with D_d = D_c(T) for d at most c, T a c-automorphism, has a limit G = D_c(U_c) with U_c a c-automorphism for every c.'
+    - name: Singularity.Model.IsCostBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: the series f is a finite combination of the Phi(h_s) with coefficients a_s and |a_s| |eta(h_s)| at most M.'
+    - name: Singularity.Model.coeff_prod_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: a monomial U^d in series without constant terms has no terms of degree below the degree of d.'
+    - name: Singularity.Model.valuation_coeff_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: the coefficients of a c-chart followed by a c-bounded substitution are at most c^(2|u|) |eta(h)|.'
+    - name: Singularity.Model.isCostBounded_of_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: if Phi is a chart at tau followed by U, then U_i = Phi(tau_i)/eta(tau_i) - 1 has cost 1.'
+    - name: Singularity.Model.isVirtualCoordinates_of_forall_chart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: a map that is a c-chart followed by a c-automorphism for every c > 1 is a system of virtual coordinates.'
+    - name: Singularity.Model.virtualCoordinatesOfCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 3: step 3 of the initial model holds.'
     - name: Singularity.Model.transition
       kind: definition
       status: proved
