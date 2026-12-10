@@ -140,7 +140,7 @@ theorem hrWith_fieldFn_holds (hm : 0 < m)
     (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
         (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
-    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
       ∃ (y : Fin m → Ω) (T' : Ω),
         HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
@@ -158,14 +158,14 @@ theorem exists_isDenseCoordinates_holds {K : Type*} [Field K] [CharP K p] (hm : 
     (φ : K →+* Ω) {F : IntermediateField k Ω} (hF : F.toSubfield = φ.fieldRange) (hFfg : F.FG)
     {z : Fin m → K} {t : K}
     (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤)
-    (hK : pDegree K p = p ^ (m + 1)) (hz0 : ∀ i, z i ≠ 0)
+    (hK : T3CompletionDegree.pDegree K p = p ^ (m + 1)) (hz0 : ∀ i, z i ≠ 0)
     (hfree : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring fun i => φ (z i))
     (hind : AlgebraicIndependent k (pairFamily (fun i => φ (z i)) (φ t)))
     (hsep : ∀ a ∈ F, IsSeparable (adjoin k (insert (φ t) (Set.range fun i => φ (z i)))) a)
     (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k (fun i => φ (z i)),
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
         (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
-    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
     ∃ ζ : Fin (m + 1) → Ω, IsDenseCoordinates k φ.fieldRange.topologicalClosure ζ :=
   T3HRLargeProof.exists_isDenseCoordinates_of_temkin_rankOne (temkinSplitDiscOver_holds p)
     T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds
