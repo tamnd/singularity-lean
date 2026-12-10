@@ -403,6 +403,7 @@ import Singularity.AllFields.WeierstrassIntegral
 import Singularity.AllFields.WeierstrassProjFunctionField
 import Singularity.AllFields.WeierstrassCoordinateRingIso
 import Singularity.AllFields.WeierstrassPlaceTranslation
+import Singularity.AllFields.WeierstrassFunctionFieldIso
 import Singularity.AllFields.WeierstrassSigmaTwist
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PowerSeriesHull
