@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.LogChartNear
+import Singularity.Control.LogFanResolution
 import Singularity.Frames.ComponentGlue
 import Singularity.Frames.ComponentNormalization
 import Singularity.Frames.NormalModel
@@ -14,7 +15,7 @@ import Singularity.Frames.TrivialFrames
 /-!
 # Steps 1 to 5 of the proof of Theorem 12.3.1 over the components
 
-This file proves Theorem 12.3.1 of Volume 10 for a pair `(X, B)` over a field `k` from global property (R) of the trivial frames of `(X, B)` (`HasGlobalRTrivialFrames`), and so `OneBlowupMonomialInDim` from that of all trivial frames of bounded dimension, Kato's result `KatoChartNear` and the cited result `ToricResolutionOfLogRegularCharP` (A.3.4). Proposition 9.1.2(c) is proved in characteristic `p` (`katoLogRefinement_of_field`). Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`).
+This file proves Theorem 12.3.1 of Volume 10 for a pair `(X, B)` over a field `k` from global property (R) of the trivial frames of `(X, B)` (`HasGlobalRTrivialFrames`), and so `OneBlowupMonomialInDim` from that of all trivial frames of bounded dimension, Kato's result `KatoChartNear` and Theorem 12.1.3 in characteristic `p` (`ToricResolutionOfLogRegularCharP`, A.3.4), both proved in characteristic `p`. Proposition 9.1.2(c) is proved in characteristic `p` (`katoLogRefinement_of_field`). Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`).
 
 The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`exists_regular_model` and `IsNormalizedBlowup.exists_oneNormalizedBlowup`), which factors as in Theorem 12.3.1(3), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof. The blowup `W` is the disjoint union of the open pieces `W_Z`, so the factorizations on the `W_Z` give part (3) for `W`.
 
@@ -22,7 +23,7 @@ The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `
 
 * `Singularity.IsStableFactorization`: the factorization of Theorem 12.3.1(3) on one component.
 * `Singularity.HasGlobalRTrivialFrames`: global property (R) of the trivial frames of a pair `(X, B)` (Definition 12.1.1), the hypothesis of Theorem 12.3.1.
-* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p`: `KatoChartNear` for Proposition 9.3.5(1) and `ToricResolutionOfLogRegularCharP`, Theorem 12.1.3 for integral schemes of finite type over an F-finite field of characteristic `p`. `OneBlowup.OneBlowupInputs.of_charP` builds them from the second, with `katoChartNear` for the first.
+* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p`: `KatoChartNear` for Proposition 9.3.5(1) and `ToricResolutionOfLogRegularCharP`, Theorem 12.1.3 for integral schemes of finite type over an F-finite field of characteristic `p`. Both are proved, so `OneBlowup.OneBlowupInputs.of_charP` builds them with no hypotheses, from `katoChartNear` and `toricResolutionOfLogRegularCharP`.
 
 ## Main results
 
@@ -238,18 +239,16 @@ theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k
 
 namespace OneBlowup
 
-/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p`. The first is the input of the proof of Proposition 9.3.5(1) (`exists_taylorIdeal_logRegularLocus`), and the second that of Step 4 (`exists_regular_model`); the book cites these results. The first is proved in characteristic `p` (`katoChartNear`), and `OneBlowupInputs.of_charP` fills it. Proposition 9.1.2(c), the input of Step 3, is proved in characteristic `p` (`katoLogRefinement_of_field`). -/
+/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p`. The first is the input of the proof of Proposition 9.3.5(1) (`exists_taylorIdeal_logRegularLocus`), and the second that of Step 4 (`exists_regular_model`); the book cites these results. Both are proved in characteristic `p` (`katoChartNear`, `toricResolutionOfLogRegularCharP`), and `OneBlowupInputs.of_charP` fills them. Proposition 9.1.2(c), the input of Step 3, is proved in characteristic `p` (`katoLogRefinement_of_field`). -/
 structure OneBlowupInputs (p : ℕ) [Fact p.Prime] : Prop where
   /-- Charts spread out, A.3.2 of Appendix A of Volume 10 (Kato, Nizioł), with the openness of A.3.1(b). The book cites it, and it is proved in characteristic `p` (`katoChartNear`). -/
   katoChartNear : KatoChartNear.{u} p
-  /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme, for an integral scheme of finite type over an F-finite field of characteristic `p`, the case Step 4 uses. The book cites it. -/
+  /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme, for an integral scheme of finite type over an F-finite field of characteristic `p`, the case Step 4 uses. The book cites it, and it is proved in characteristic `p` (`toricResolutionOfLogRegularCharP`). -/
   toricResolution : ToricResolutionOfLogRegularCharP.{u} p
 
-/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` (`OneBlowupInputs`) from Theorem 12.1.3 over F-finite fields of characteristic `p` (`ToricResolutionOfLogRegularCharP`). A.3.2 is proved in characteristic `p` (`katoChartNear`), so Theorem 12.1.3 is the one input that the main theorems use in characteristic `p`. -/
-theorem OneBlowupInputs.of_charP {p : ℕ} [Fact p.Prime]
-    (hT : ToricResolutionOfLogRegularCharP.{u} p) :
-    OneBlowupInputs.{u} p :=
-  ⟨Singularity.katoChartNear p, hT⟩
+/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` (`OneBlowupInputs`), with no hypotheses: A.3.2 is proved in characteristic `p` (`katoChartNear`), and so is Theorem 12.1.3 over F-finite fields of characteristic `p` (`toricResolutionOfLogRegularCharP`). -/
+theorem OneBlowupInputs.of_charP (p : ℕ) [Fact p.Prime] : OneBlowupInputs.{u} p :=
+  ⟨Singularity.katoChartNear p, Singularity.toricResolutionOfLogRegularCharP p⟩
 
 /-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p` from its inputs (`OneBlowupInputs`): global property (R) of the trivial link frames over `k` in dimension at most `n` gives `OneBlowupMonomialInDim n k`. -/
 theorem OneBlowupInputs.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] (h : OneBlowupInputs.{u} p)
