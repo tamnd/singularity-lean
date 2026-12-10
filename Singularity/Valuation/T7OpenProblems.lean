@@ -31,6 +31,7 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`: given the rational case `Singularity.T3Assembly.RationalM`, Problem 11.9.9 is equivalent to the form M of Target T7 for the wild fields (Volume 9, Theorem 11.8.7).
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne`: the half of Target T3 on the property M gives Problem 11.9.9.
 * `Singularity.T7OpenProblems.goodRingTowerBase_holds` and `Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds`: Problems 11.9.8 and 11.9.9 hold for each prime `p`, with no hypothesis.
+* `Singularity.T7OpenProblems.exists_goodRing_iff_hasPropertyM_holds`, `Singularity.T7OpenProblems.hasPropertyM_of_propertyMPthRootStep_holds`, `Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff_holds`, `Singularity.T7OpenProblems.propertyMRamifiedRadicalStep_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepRamified_holds` and `Singularity.T7OpenProblems.propertyMPthRootStep_iff_defect_holds`: the results above with the rational case and the form M of Target T7 put in, with no named hypothesis.
 * `Singularity.T7OpenProblems.hasPropertyM_of_pow_eq`: the field of a step `z ^ p = a` over a field of the class has the property M, with no hypothesis on `K` (Lemma 11.8.1, part 4, and Theorem 7.14.1, part 1).
 * `Singularity.T7OpenProblems.propertyMPthRootStep_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepWild_holds` and `Singularity.T7OpenProblems.propertyMObstructedStep_holds`: the form M of Target T7 (Definition 11.8.2), its case D (Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M), its form for the wild fields, and Problem 11.29.17 in the form M hold for each `p` and each `r`, with no hypothesis. They are solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields. The form for the wild fields needs only Theorem 7.14.1, part 1.
 
@@ -498,6 +499,55 @@ theorem propertyMObstructedStep_holds (p r : ℕ) : PropertyMObstructedStep.{u} 
   exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
 
 end FormM
+
+/-! ### The results above with no named hypothesis -/
+
+section NoHypothesis
+
+/-- **A good ring is the property M** (Volume 9, Proposition 3.50.7 and Lemma 3.50.6 of the handbook). This is `exists_goodRing_iff_hasPropertyM` with the rational case `Singularity.T3Assembly.RationalM`, proved in Lean as `Singularity.T3RankOneDefectless.rationalM_holds`. There is no named hypothesis. -/
+theorem exists_goodRing_iff_hasPropertyM_holds {p m : ℕ} {k K : Type u} [Field k] [IsAlgClosed k]
+    [CharP k p] [Field K] [Algebra k K] {V : ValuationSubring K} [Algebra k V]
+    [IsScalarTower k V K] [Fact p.Prime] (hV : IsInT7Class k (m + 1) V)
+    (hr : rationalRank V = m) :
+    (∃ (A : Subalgebra k K) (x : Fin m → A) (t : A), IsGoodRing V A x t) ↔ HasPropertyM k V :=
+  exists_goodRing_iff_hasPropertyM T3RankOneDefectless.rationalM_holds hV hr
+
+section Tower
+
+attribute [local instance] isScalarTower_intermediateField
+
+/-- **The property M goes up a purely inseparable tower in the class** (Volume 9, Proposition 11.8.5, part 3, of the handbook). This is `hasPropertyM_of_propertyMPthRootStep` with the form M of Target T7, proved in Lean as `Singularity.T7OpenProblems.propertyMPthRootStep_holds`. There is no named hypothesis. -/
+theorem hasPropertyM_of_propertyMPthRootStep_holds {p m : ℕ} [Fact p.Prime] {k F : Type u}
+    [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F] {V : ValuationSubring F}
+    [Algebra k V] [IsScalarTower k V F] (hV : IsInT7Class k (m + 1) V)
+    (hr : rationalRank V = m) {K : Type u} [Field K] [Algebra k K] [Algebra K F]
+    [IsScalarTower k K F] [FiniteDimensional K F] [IsPurelyInseparable K F]
+    (h : HasPropertyM k (V.comap (algebraMap K F))) : HasPropertyM k V :=
+  hasPropertyM_of_propertyMPthRootStep (propertyMPthRootStep_holds p m) hV hr h
+
+end Tower
+
+variable {p m : ℕ} [Fact p.Prime]
+
+/-- **Problem 11.9.9 is the form M of Target T7 for the wild fields** (Volume 9, Theorem 11.8.7 of the handbook). This is `goodRingPthRootStepDefect_iff` with the rational case, proved in Lean as `Singularity.T3RankOneDefectless.rationalM_holds`. There is no named hypothesis. -/
+theorem goodRingPthRootStepDefect_iff_holds :
+    GoodRingPthRootStepDefect.{u} p m ↔ PropertyMPthRootStepWild.{u} p m :=
+  goodRingPthRootStepDefect_iff T3RankOneDefectless.rationalM_holds
+
+/-- **The ramified radical step keeps the property M** (Volume 9, Lemma 3.50.10 of the handbook for `ℓ = p`). This is `Singularity.T7GoodRing.propertyMRamifiedRadicalStep` with the rational case, proved in Lean as `Singularity.T3RankOneDefectless.rationalM_holds`. There is no named hypothesis. -/
+theorem propertyMRamifiedRadicalStep_holds : PropertyMRamifiedRadicalStep.{u} p m :=
+  T7GoodRing.propertyMRamifiedRadicalStep p m T3RankOneDefectless.rationalM_holds
+
+/-- **Case R of the step of Target T7** (Volume 9, Proposition 11.8.3 of the handbook). This is `Singularity.T7GoodRing.propertyMPthRootStepRamified` with the rational case, proved in Lean as `Singularity.T3RankOneDefectless.rationalM_holds`. There is no named hypothesis. -/
+theorem propertyMPthRootStepRamified_holds : PropertyMPthRootStepRamified.{u} p m :=
+  T7GoodRing.propertyMPthRootStepRamified p m T3RankOneDefectless.rationalM_holds
+
+/-- **The step of Target T7 is the step of case D** (Volume 9, Theorem 11.8.7 of the handbook). This is `Singularity.T7GoodRing.propertyMPthRootStep_iff_defect` with the rational case, proved in Lean as `Singularity.T3RankOneDefectless.rationalM_holds`. There is no named hypothesis. -/
+theorem propertyMPthRootStep_iff_defect_holds :
+    PropertyMPthRootStep.{u} p m ↔ PropertyMPthRootStepDefect.{u} p m :=
+  T7GoodRing.propertyMPthRootStep_iff_defect p m T3RankOneDefectless.rationalM_holds
+
+end NoHypothesis
 
 end T7OpenProblems
 
