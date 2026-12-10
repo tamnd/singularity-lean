@@ -5,6 +5,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ## Unreleased
 
 ### Added
+- Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: the places of the function field F(E) of a Weierstrass curve E. The place at infinity and the place at a nonsingular affine point, and over an algebraically closed field, for E elliptic, every proper valuation subring of F(E) containing F is one of them (`placeAtInfinity`, `placeAt`, `eq_placeAtInfinity_or_eq_placeAt`, `AllFields/WeierstrassPlaces.lean`).
 
 - Proposition 23.3.5, a second step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve W over an algebraically closed field F and a point P over F, the translation by P as an automorphism of the function field F(W) over F, sending x and y to the coordinates of G + P for the generic point G (`translateFunctionField`, `map_translateFunctionField_genericPoint`, `AllFields/WeierstrassFunctionFieldTranslation.lean`).
 

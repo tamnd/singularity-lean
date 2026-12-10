@@ -84664,6 +84664,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the translation by P carries the generic point G to G + P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.infinityValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the valuation of the function field F(E) of a Weierstrass curve E at the point at infinity O, the valuation at infinity of F(x) applied to the norm from F[x, y] to F[x]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.placeAtInfinity
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the place of F(E) at the point at infinity O, as a valuation subring of F(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.algebraMap_mk_X_notMem_placeAtInfinity
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the class of x in F(E) is not in the place at infinity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.algebraMap_mem_placeAtInfinity
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the constants F lie in the place at infinity of F(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.evalAt
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): evaluation of the coordinate ring F[x, y] of E at a nonsingular affine point P = (x0, y0), a ring map to F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.affinePointIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the maximal ideal of F[x, y] at a nonsingular affine point P, the kernel of evaluation at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuationRing_localRingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the local ring of F[x, y] at a nonsingular affine point is a valuation ring, since its maximal ideal is principal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.placeAt
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the place of F(E) at a nonsingular affine point P, the local ring of F[x, y] at P as a valuation subring of F(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_placeAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): f lies in the place at P if and only if f b = a for some a and b in F[x, y] with b not vanishing at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_eq_affinePointIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): over an algebraically closed field F, every nonzero prime ideal of the coordinate ring of an elliptic curve over F is the ideal of a nonsingular affine point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_placeAtInfinity_or_eq_placeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): over an algebraically closed field F, every valuation subring of F(E) other than F(E) that contains F is the place at infinity or the place at a nonsingular affine point, for E elliptic. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
