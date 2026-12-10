@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Flows/Proof/Polydisc/SupNorm`, item F5 of the proof of Statement F: the sup norm of power series in several variables on a polydisc, the ring of bounded series, and the Gauss lemma `|fg|_r = |f|_r |g|_r` for bounded series in finitely many variables (`Polydisc.gaussNorm_mul_of_isGaussBounded`).
+
 ## 0.11.166 - 2026-12-10
 
 Finitely generated algebras over a G-ring containing a field of characteristic 0 are G-rings, quasi-excellent and excellent, the completions of A[X]_Q and of its completed form agree when Q lies over the maximal ideal, two slow modules build faster, and 40 unused declarations are gone.
