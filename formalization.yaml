@@ -3143,6 +3143,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If v is absolutely thick and K embeds isometrically in an algebraically closed valued field, then for every c > 1 each finite p-basis can be perturbed unitriangularly to a c-near-orthogonal p-basis.'
+    - name: Singularity.IsNearOrthogonalPBasis.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. A c-near-orthogonal p-basis is d-near-orthogonal for every d >= c.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_coeff_taylor_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. Along a c-near-orthogonal p-basis tau with c >= 1, the Hasse derivatives satisfy |D^(I) g| |tau|^I <= (c^2)^|I| |g| for every multi-index I, including I = 0.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_map_coeff_taylor_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. For an isometric map into L and h_i in L with |h_i| <= r |tau_i|, the term D^(I) g h^I of the Taylor expansion at h has size at most (c^2 r)^|I| |g|.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_map_coeff_taylor_mul_prod_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. If moreover c^2 r < 1, every term D^(I) g h^I with I nonzero of the Taylor expansion of a nonzero g is smaller than |g|.'
+    - name: Singularity.IsNearOrthogonalPBasis.tendsto_valuation_map_coeff_taylor_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. If c^2 r < 1, the terms D^(I) g h^I of the Taylor expansion tend to 0 along the cofinite filter on multi-indices.'
+    - name: Singularity.IsAbsolutePBasis.exists_taylor_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. If v is absolutely thick and K embeds isometrically in an algebraically closed valued field, then for every c > 1 each finite p-basis has a c-near-orthogonal unitriangular perturbation tau with |D^(I) g| |tau|^I <= c^|I| |g| for all g and I.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
