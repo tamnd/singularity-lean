@@ -15,6 +15,7 @@ Target T3 is the wild case of corank one. Let `k` be an algebraically closed fie
 
 ## Main results
 
+* `Singularity.T3Main.typeFourSplitStatement_holds`: Theorem C (Volume 9, Theorem 7.13.36), `T3TypeFourSplit.TypeFourSplitStatement p`, with both sentences of the conclusion, for each `p`.
 * `Singularity.T3Main.temkinTypeFourSplit_holds`: the field form of the theorem of Temkin, `T3QuotedInputs.TemkinTypeFourSplit p` (Volume 9, Theorem 7.13.36, [Tem13, Theorem 3.2.3] in field form), for each `p`.
 * `Singularity.T3Main.temkinSplitDiscOver_holds`: `T3QuotedInputs.TemkinSplitDiscOver p` (Volume 9, Theorem 7.4.13, [Tem13, Theorem 3.2.6] in field form), for each `p`.
 * `Singularity.T3Main.t3Hypotheses_holds`: the four fields of `T3Assembly.T3Hypotheses p r`.
@@ -57,6 +58,14 @@ open T3QuotedInputs
 theorem temkinTypeFourSplit_holds (p : ℕ) : TemkinTypeFourSplit.{u} p :=
   T3TameKummer.temkinTypeFourSplit_of_generator
     (T3TypeFourGenerator.typeFourGeneratorStatement_holds p)
+
+/-- **Theorem C** (Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, and [Tem13, Theorem 3.2.3] in field form). The statement `T3TypeFourSplit.TypeFourSplitStatement p`, with both sentences of the conclusion, holds for each `p`. This is `T3TypeFourSplit.typeFourSplitStatement_of_parts` with the five parts of Theorem B proved: `T3TameKummer.kummerRegularStatement_holds`, `T3TypeFourGenerator.typeFourGeneratorStatement_holds`, `T3TameClosureType.tameClosedStatement_holds`, `T3TameClosureType.tameTypeFourStatement_holds` and `T3TameKummer.tameKummerDescentStatement_holds`. -/
+theorem typeFourSplitStatement_holds (p : ℕ) : T3TypeFourSplit.TypeFourSplitStatement.{u} p :=
+  T3TypeFourSplit.typeFourSplitStatement_of_parts (T3TameKummer.kummerRegularStatement_holds p)
+    (T3TypeFourGenerator.typeFourGeneratorStatement_holds p)
+    (T3TameClosureType.tameClosedStatement_holds p)
+    (T3TameClosureType.tameTypeFourStatement_holds p)
+    (T3TameKummer.tameKummerDescentStatement_holds p)
 
 /-- **The split disc** (Volume 9, Theorem 7.4.13 and Theorem 7.4.47, part 2, of the handbook, and [Tem13, Theorem 3.2.6] in field form). The statement `TemkinSplitDiscOver p` holds for each `p`. This is `T3TameKummer.temkinSplitDiscOver_of_generator` with Theorem A. -/
 theorem temkinSplitDiscOver_holds (p : ℕ) : TemkinSplitDiscOver.{u} p :=
