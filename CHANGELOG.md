@@ -4,7 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.159 - 2026-12-10
+
+Finitely generated algebras over a field of characteristic 0 are excellent with no G-ring hypothesis, schemes locally of finite type over such a field get a quasi-excellent affine cover, and Matsumura 32.4 is reduced to one polynomial step over a local G-ring.
+
 ### Added
+
+- `Singularity.Algebra.isExcellent_of_finiteType_of_charZero` and `isQuasiExcellent_of_finiteType_of_charZero`, with the finite type over finite type forms: clause 2 of Theorem 6.2.4 over a field of characteristic 0 (#3035).
+- `isExcellent_of_isLocalization_of_finiteType_of_charZero`, `isGRing_sections_of_charZero`, `isExcellent_sections_of_charZero`, `exists_isQuasiExcellent_sections_of_charZero`, and the char 0 forms of the good set results of a log chart, all with no G-ring hypothesis (#3037).
+- `GRingFiniteType`: `IsGRingAt`, `isGRing_iff`, and the reduction of Matsumura 32.4 to the pointwise polynomial step over a Noetherian local G-ring, with `isGRing_of_finiteType_of_isLocalRing` and `IsQuasiExcellent.of_finiteType_of_isLocalRing` / `IsExcellent.of_finiteType_of_isLocalRing` (#3039).
+
+### Changed
+
+- formalization.yaml lists the char 0 G-ring and excellence results (#3036).
+
+### Removed
+
+- 30 unused declarations from Singularity/Valuation, the T3 and first T5 files (#3038).
+
+### Details
 
 - In characteristic 0 with no G-ring hypothesis: a localization of an algebra of finite type over a field is excellent (`isExcellent_of_isLocalization_of_finiteType_of_charZero`), a scheme locally of finite type over a field has excellent sections on affine opens and an affine cover by quasi-excellent rings (`isExcellent_sections_of_charZero`, `exists_isQuasiExcellent_sections_of_charZero`), and the good set of a log chart is constructible and open near good points over a localization of such an algebra (`Face.isConstructible_goodSet_of_isLocalization_of_charZero`, `Face.goodSet_mem_nhds_of_isLocalization_of_charZero`).
 
