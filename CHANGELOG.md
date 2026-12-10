@@ -11,7 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
-- Statement F: the existence of hulls of a model (`Model.ExistsHullOfModel`) now gives the hull after base change to a big isometric extension and no longer claims a hull of K extending it, which need not hold for models on proper subfields; the levels at least n are re-proved (`Model.exists_hull_baseChange_of_le`, `Model.PowerSeriesModel.isBaseChange_map`).
+- Statement F: the existence of hulls of a model (`Model.ExistsHullOfModel`) now gives the hull after base change to a big isometric extension and no longer claims a hull of K extending it, which need not hold for models on proper subfields; the levels at least n are re-proved (`Model.exists_hull_baseChange_of_le`, `Model.PowerSeriesModel.isBaseChange_map`) (#3197).
 
 ## 0.11.170 - 2026-12-11
 
