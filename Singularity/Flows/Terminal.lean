@@ -7,6 +7,7 @@ import Singularity.Flows.Terminal.Bridge
 import Singularity.Flows.Terminal.HasseBound
 import Singularity.Flows.Terminal.Ranks
 import Singularity.Flows.Terminal.StableFamily
+import Singularity.Flows.Terminal.Weierstrass
 
 /-!
 # From Statement F to Statement T
@@ -18,4 +19,5 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
 * `Singularity.Flows.Terminal.Ranks`: a finite set of elements of a function field `L` whose approximations in a subfield `l ⊆ L^h` force `l` to have the rational rank and the residue transcendence degree of `L`.
 * `Singularity.Flows.Terminal.StableFamily`: the Gauss norm of the family `θ_m` at a radius `ρ`, elements of index zero, convergent stable families, and the choice of a radius outside the divisible hull of the value group.
+* `Singularity.Flows.Terminal.Weierstrass`: a convergent stable family in characteristic `p` has a Weierstrass divisor, whose dominant index is a power of `p`.
 -/
