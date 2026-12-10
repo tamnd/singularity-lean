@@ -1,0 +1,122 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Mathlib.Algebra.MvPolynomial.Basic
+import Singularity.Statements.LinkCodim
+
+/-!
+# The chain conditions on a link frame
+
+This file defines the class of link frames on which the proof of the restated Statement P (`FramePatchingCodimOver`, route change on issue #1432) runs, and proves the two facts about it that the triple induction needs at the start: the trivial frames are in the class, and every frame of the class has codimension at most `trdeg_k K` at every point of its link.
+
+## Main definitions
+
+* `LinkFrame.IsGroupLawCoaction θ c`: the flow `θ` is a coaction of the formal group law `X + Y + c X Y`.
+* `LinkFrame.ChainConditions A`: the frame `A` has a torus expansion and every flow of its chain is a coaction of a formal group law `X + Y + c X Y` with `c` zero or a boundary monomial at every point.
+
+## Main results
+
+* `LinkFrame.isTorusExpansion_C`: for a frame of torus rank `0` the constant map is the torus expansion.
+* `LinkFrame.isGaussOne_C`: a germ of norm `1` at the centre of `w` has Gauss norm `1` at `w`.
+* `LinkFrame.codimLE_trdeg`: a frame with a torus expansion has codimension at most `trdeg_k K` at every point of its link.
+* `LinkFrame.chainConditions_of_isTrivial`: the trivial frames satisfy the chain conditions.
+* `LinkFrame.ChainConditions.exists_codimLE`: every frame with the chain conditions has a codimension bound.
+
+## The choices
+
+The chain of a `LinkFrame` is a list of ring maps `θ_i : K → K⟦T⟧` with no group law (see `Singularity/Statements/Frame.lean`). The argument for Statement P uses chains of coactions of formal group laws, as they come from ball families of a given radius: the translation `y ↦ y + T X` is a coaction of the additive law `X + Y`, and `e ↦ e (1 + T X)` in log coordinates is a coaction of the law `X + Y + T X Y`. The coaction is stated coefficientwise, as a finite sum: `θ_a(θ_b(f)) = ∑_m θ_m(f) [S^a T^b] (S + T + c S T)^m`.
+
+The class may gain more conditions when the proofs of P5 to P8 need them (items PC.3 and PC.9 on issue #1432), as long as the trivial frames keep them and the constructions of the triple induction preserve them.
+-/
+
+open AlgebraicGeometry
+
+universe u
+
+namespace Singularity
+
+namespace LinkFrame
+
+/-- The ring map `θ : K → K⟦T⟧` is a coaction of the formal group law `X + Y + c X Y`: for every `f` and all `a, b`, the coefficient `θ_a(θ_b(f))` is `∑_m θ_m(f)` times the coefficient of `S^a T^b` in `(S + T + c S T)^m`. Only `m ≤ a + b` contribute. -/
+def IsGroupLawCoaction {K : Type*} [CommRing K] (θ : K →+* PowerSeries K) (c : K) : Prop :=
+  ∀ f (a b : ℕ), PowerSeries.coeff a (θ (PowerSeries.coeff b (θ f))) =
+    ∑ m ∈ Finset.range (a + b + 1), PowerSeries.coeff m (θ f) *
+      ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c * MvPolynomial.X 0 *
+          MvPolynomial.X 1 : MvPolynomial (Fin 2) K) ^ m).coeff
+        (Finsupp.single 0 a + Finsupp.single 1 b)
+
+variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+
+/-- The rational function `c` is a boundary monomial at `z`: it is the image of a germ at `z` that is a boundary monomial (`IsBoundaryMonomialAt`). -/
+def IsBoundaryMonomialRatAt (z : A.X) (c : A.X.functionField) : Prop :=
+  ∃ a : A.X.presheaf.stalk z, A.IsBoundaryMonomialAt z a ∧ algebraMap _ _ a = c
+
+/-- The chain conditions on the frame `A`, the class of the restated Statement P: `A` has a torus expansion (`IsTorusExpansion`), and every flow `θ_i` of its chain is a coaction of a formal group law `X + Y + c_i X Y` (`IsGroupLawCoaction`) where `c_i` is zero or a boundary monomial at every point of `X`. -/
+structure ChainConditions : Prop where
+  exists_torusExpansion : ∃ τ, A.IsTorusExpansion τ
+  groupLaw : ∀ i, ∃ c : A.X.functionField,
+    (∀ z, c = 0 ∨ A.IsBoundaryMonomialRatAt z c) ∧ IsGroupLawCoaction (A.flow i) c
+
+/-- For a frame of torus rank `0` the constant map `f ↦ f` is the torus expansion. -/
+theorem isTorusExpansion_C (h : A.rank = 0) : A.IsTorusExpansion MvPowerSeries.C := by
+  have : IsEmpty (Fin A.rank) := by rw [h]; infer_instance
+  intro ℓ f _
+  simp [Finset.univ_eq_empty]
+
+/-- A germ `a` of norm `1` at the centre of `w` has Gauss norm `1` at `w`: the constant power series `a` has `GaussLE` at most `1`, and not at most any `c < 1`. -/
+theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.seminorm a = 1) :
+    A.IsGaussOne w (MvPowerSeries.C (algebraMap _ A.X.functionField a)) := by
+  have hzero : ∀ c : ℝ, c / ∏ i, A.radius i ^
+      (Finsupp.sumFinsuppEquivProdFinsupp (0 : Fin A.rank ⊕ Fin A.chainLength →₀ ℕ)).2 i = c := by
+    intro c
+    simp
+  simp only [IsGaussOne, GaussLE, BethPoint.NormLE]
+  refine ⟨fun d => ?_, fun c hc h => ?_⟩
+  · by_cases hd : d = 0
+    · subst hd
+      rw [MvPowerSeries.coeff_zero_C, hzero]
+      exact ⟨a, 1, by rw [map_one]; exact one_pos, by rw [map_one, mul_one], by
+        rw [map_one, mul_one]; exact w.le_one a⟩
+    · rw [MvPowerSeries.coeff_C]
+      simp only [hd, ↓reduceIte]
+      have hpos : 0 < 1 / ∏ i, A.radius i ^ (Finsupp.sumFinsuppEquivProdFinsupp d).2 i :=
+        one_div_pos.mpr (Finset.prod_pos fun i _ => pow_pos (A.radius_pos i) _)
+      exact ⟨0, 1, by rw [map_one]; exact one_pos, by rw [zero_mul, map_zero], by
+        rw [map_zero, map_one, mul_one]; exact hpos.le⟩
+  · obtain ⟨a', b', hb, heq, hle⟩ := h 0
+    rw [MvPowerSeries.coeff_zero_C, ← map_mul] at heq
+    rw [hzero] at hle
+    have hab : a * b' = a' := IsFractionRing.injective _ A.X.functionField heq
+    rw [← hab, map_mul, ha] at hle
+    exact absurd (le_of_mul_le_mul_right hle hb) (not_le.mpr hc)
+
+/-- A frame with a torus expansion `τ` has codimension at most `trdeg_k K` at every point of its link: take no pairs of boundary monomials (`ρ = 0`). -/
+theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField}
+    (hτ : A.IsTorusExpansion τ) :
+    A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) := by
+  intro w
+  simp only [CodimLEAt]
+  refine ⟨τ, hτ, 0, Fin.elim0, Fin.elim0, Fin.elim0, Fin.elim0, by simp, fun i => i.elim0, fun i => i.elim0,
+    fun D q ⟨α, hα⟩ _ => ?_⟩
+  have hα0 : α = 0 := Subsingleton.elim _ _
+  subst hα0
+  rw [Finset.sum_subset (s₂ := {0}) (by intro β _; simp [Subsingleton.elim β 0]) fun β _ hβ => by
+    simp only [MvPolynomial.mem_support_iff, not_not] at hβ
+    simp [hβ]]
+  simpa using A.isGaussOne_C w _ hα
+
+/-- The trivial frames satisfy the chain conditions: the torus expansion is the constant map, and the chain is empty. -/
+theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by
+  have : IsEmpty (Fin A.chainLength) := by rw [h.2]; infer_instance
+  exact ⟨⟨_, A.isTorusExpansion_C h.1⟩, isEmptyElim⟩
+
+/-- Every frame with the chain conditions has codimension at most some `m` at every point of its link, namely `m = trdeg_k K` (`codimLE_trdeg`). -/
+theorem ChainConditions.exists_codimLE {A : LinkFrame.{u} k} (h : A.ChainConditions) :
+    ∃ m, A.CodimLE m := by
+  obtain ⟨τ, hτ⟩ := h.exists_torusExpansion
+  exact ⟨_, A.codimLE_trdeg hτ⟩
+
+end LinkFrame
+
+end Singularity

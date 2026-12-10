@@ -120,6 +120,7 @@ import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
 import Singularity.Frames.ReductionLex
 import Singularity.Frames.ReductionCodim
+import Singularity.Frames.ChainConditions
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
