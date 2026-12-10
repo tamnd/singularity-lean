@@ -16,7 +16,8 @@ field of characteristic `0` this holds by `Singularity.Algebra.isGRing_of_finite
 ([Mat89, Theorem 32.6]). As a field is excellent (`Singularity.Algebra.isExcellent_of_field`),
 every finitely generated algebra over a field of characteristic `0` is excellent, with no
 hypothesis. The same holds for a finitely generated algebra over a finitely generated algebra over
-such a field.
+such a field, and for a localization of a finitely generated algebra over such a field
+(Theorem 5.2.8 of Volume 10, part 1).
 
 ## Main results
 
@@ -26,6 +27,8 @@ such a field.
 * `Singularity.Algebra.isExcellent_of_finiteType_of_finiteType_of_charZero`,
   `Singularity.Algebra.isQuasiExcellent_of_finiteType_of_finiteType_of_charZero`: the same for a
   finitely generated algebra over a finitely generated algebra over such a field.
+* `Singularity.Algebra.isExcellent_of_isLocalization_of_finiteType_of_charZero`: a localization of a
+  finitely generated algebra over a field of characteristic `0` is excellent.
 
 ## What is not proved
 
@@ -68,5 +71,13 @@ theorem isQuasiExcellent_of_finiteType_of_finiteType_of_charZero (K : Type u) [F
     [Algebra K B] [IsScalarTower K A B] [Algebra.FiniteType K A] [Algebra.FiniteType A B] :
     IsQuasiExcellent B :=
   (isExcellent_of_finiteType_of_finiteType_of_charZero K A B).isQuasiExcellent
+
+/-- Let `K` be a field of characteristic `0`, let `B` be a finitely generated `K`-algebra and let
+`L` be a localization of `B`. Then `L` is excellent. -/
+theorem isExcellent_of_isLocalization_of_finiteType_of_charZero (K : Type u) [Field K]
+    [CharZero K] {B : Type u} [CommRing B] [Algebra K B] [Algebra.FiniteType K B]
+    (M : Submonoid B) (L : Type u) [CommRing L] [Algebra B L] [IsLocalization M L] :
+    IsExcellent L :=
+  (isExcellent_of_finiteType_of_charZero K B).of_isLocalization M L
 
 end Singularity.Algebra

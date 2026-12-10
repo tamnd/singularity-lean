@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- In characteristic 0 with no G-ring hypothesis: a localization of an algebra of finite type over a field is excellent (`isExcellent_of_isLocalization_of_finiteType_of_charZero`), a scheme locally of finite type over a field has excellent sections on affine opens and an affine cover by quasi-excellent rings (`isExcellent_sections_of_charZero`, `exists_isQuasiExcellent_sections_of_charZero`), and the good set of a log chart is constructible and open near good points over a localization of such an algebra (`Face.isConstructible_goodSet_of_isLocalization_of_charZero`, `Face.goodSet_mem_nhds_of_isLocalization_of_charZero`).
+
 ## 0.11.158 - 2026-12-10
 
 Finitely generated algebras over a field of characteristic 0 are G-rings, Theorems 12.1.3 and 6.5.6 are assembled over a base field from chart neighbourhoods, and schemes of finite type over a field get a quasi-excellent cover.
