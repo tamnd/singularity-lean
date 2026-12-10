@@ -194,7 +194,7 @@ instance : IsDomain (MvPolynomial (Fin 3) F ⧸ (weierstrassIdeal E).toIdeal) :=
   Ideal.Quotient.isDomain _
 
 /-- **`W(E)` is an integral scheme.** -/
-theorem isIntegral_weierstrassProj : IsIntegral (weierstrassProj E) := by
+instance isIntegral_weierstrassProj : IsIntegral (weierstrassProj E) := by
   have hZ : (X 2 : MvPolynomial (Fin 3) F) ∈ homogeneousSubmodule (Fin 3) F 1 :=
     (mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X F 2)
   refine isIntegral_proj _ (quotientGrading.mk_mem _ hZ) one_pos fun h0 ↦ ?_
