@@ -21,15 +21,18 @@ open MvPolynomial
 
 namespace Singularity
 
-variable {k Ω : Type*} [Field k] [IsAlgClosed k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω]
+variable {k Ω : Type*} [Field k] [IsAlgClosed k] [Field Ω] [Algebra k Ω]
 
-/-- An element of `Ω` outside `k` is transcendental over `k`. -/
+/-- For `k` algebraically closed, an element of a field `Ω ⊇ k` outside `k` is transcendental over
+`k`. -/
 theorem transcendental_of_not_mem_range {x : Ω} (hx : x ∉ Set.range (algebraMap k Ω)) :
     Transcendental k x := by
   intro halg
   have hint : IsIntegral k x := halg.isIntegral
   exact hx (minpoly.mem_range_of_degree_eq_one k x
     (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hint)))
+
+variable [IsAlgClosed Ω]
 
 /-- The automorphism of `k[t]` with `X i₀ ↦ X i₀ + 1` that fixes the other variables. -/
 noncomputable def mvPolynomialShift {ι : Type*} [DecidableEq ι] (i₀ : ι) :
@@ -56,10 +59,12 @@ theorem exists_algEquiv_apply_ne {x : Ω} (hx : x ∉ Set.range (algebraMap k Ω
   refine ⟨AlgEquiv.ofRingEquiv (f := σ₀) fun c ↦ ?_, ?_⟩
   · rw [IsScalarTower.algebraMap_apply k A Ω, hσ₀, AlgEquiv.commutes]
   · have hx₀ : algebraMap A Ω (ht.1.aevalEquiv (X i₀)) = x := by
-      simp [i₀, AlgebraicIndependent.algebraMap_aevalEquiv]
+      change ((ht.1.aevalEquiv (X i₀) : A) : Ω) = x
+      rw [AlgebraicIndependent.aevalEquiv_apply_coe, aeval_X]
+    have he : e (ht.1.aevalEquiv (X i₀)) = ht.1.aevalEquiv (X i₀ + 1) := by
+      simp [e, mvPolynomialShift]
     have hσx : σ₀ x = x + 1 := by
-      rw [← hx₀, hσ₀]
-      simp [e, i₀, mvPolynomialShift, AlgebraicIndependent.algebraMap_aevalEquiv]
+      rw [← hx₀, hσ₀, he, map_add, map_one, map_add, map_one]
     simp [hσx]
 
 /-- An element of `Ω` fixed by every automorphism of `Ω` over `k` lies in `k`. -/
