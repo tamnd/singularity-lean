@@ -9566,8 +9566,8 @@ status:
       note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it in general. For log regular local rings of characteristic p all three parts are proved: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. No theorem of the package takes it as a hypothesis; it stays cited for the general case, including mixed characteristic. This is a definition of a proposition.'
     - name: Singularity.KatoLogRegularLocusOpen
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 2, and item A.3.1(b) of Appendix A, in characteristic p: for a scheme of finite type over an F-finite field and an ideal sheaf on it, the log regular locus is open. This is cited, and the book finds no numbered source for it. The package does not prove it. For normal schemes it also follows from the named hypothesis KatoChartNear (isOpen_logRegularLocus), and for all schemes of finite type over k it follows from KatoChartNear p (katoLogRegularLocusOpen_of_katoChartNear). This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 2, and item A.3.1(b) of Appendix A, in characteristic p: for a scheme of finite type over an F-finite field and an ideal sheaf on it, the log regular locus is open. This is cited, and the book finds no numbered source for it. Proved as Singularity.katoLogRegularLocusOpen, from katoChartNear. For normal schemes it also follows from the named hypothesis KatoChartNear (isOpen_logRegularLocus), and for all schemes of finite type over k it follows from KatoChartNear p (katoLogRegularLocusOpen_of_katoChartNear). This is a definition of a proposition.'
     - name: Singularity.mem_span_C_mul_X_sub_C_of_C_mul_mem
       kind: theorem
       status: proved
@@ -68255,8 +68255,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Definition 9.1.1 of the handbook: the log regular locus of a scheme for an ideal sheaf.'
     - name: Singularity.KatoChartNear
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, charts spread out [Kat94, (7.1), (11.6)], with the openness of A.3.1(b) for the log structure of a chart: a log chart at a point of a normal scheme of finite type over an F-finite field extends to sections on a neighbourhood V_0, and on a smaller neighbourhood V every point is log regular for the ideal sheaf and every boundary section of its local ring is a unit times a monomial e^a of the chart. The package does not prove it, and the main line takes it as a named hypothesis. The book cites it and does not prove it. This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, charts spread out [Kat94, (7.1), (11.6)], with the openness of A.3.1(b) for the log structure of a chart: a log chart at a point of a normal scheme of finite type over an F-finite field extends to sections on a neighbourhood V_0, and on a smaller neighbourhood V every point is log regular for the ideal sheaf and every boundary section of its local ring is a unit times a monomial e^a of the chart. The book cites it and does not prove it. Proved as Singularity.katoChartNear, in characteristic p. This is a definition of a proposition.'
     - name: Singularity.isOpen_logRegularLocus
       kind: theorem
       status: proved
@@ -88705,3 +88705,67 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203; Kato A.3.4), R3-6 step 3: ToricResolutionOfLogRegularCharP p, proved modulo one explicit hypothesis, the log fan of a scheme of finite type over an F-finite field of characteristic p that is log regular everywhere (the binders of the coming exists_logFanData, from KatoChartNear p); the regular exponents come from ConeComplex.hasRegularExponents. Kato A.3.4 in general stays cited.'
+    - name: Singularity.exists_isInteriorElement_of_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: a finitely generated submonoid of Z^r has an interior element, the sum of a finite set of generators. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isInteriorElement_quotProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: an interior element of Q maps to an interior element of Q / F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.ofPrime
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the face F(q) of a multiplicative map a -> e^a at a prime q, generated by the a in Q with e^a not in q.'
+    - name: Singularity.Face.mem_ofPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: a is in F(q) exactly when a is in Q and e^a is not in q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.coe_mem_ofPrime_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: an a in Q is in F(q) exactly when e^a is not in q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isFaceOf_ofPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: F(q) is a face of Q, since q is prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.chartIdeal_ofPrime_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the ideal I_{Q \ F(q)} lies in q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.ofPrime_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: for a face F of Q with an interior element a_1, F(q) = F exactly when I_{Q \ F} lies in q and e^{a_1} is not in q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.goodSet
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the good set of a multiplicative map a -> e^a: the primes q at which (A / I_{Q \ F(q)})_q is regular and ht q = ht (q / I_{Q \ F(q)}) + rank (Q / F(q)).'
+    - name: Singularity.Face.mem_goodSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: q is good exactly when T / I_{Q \ F(q)} T is regular of dimension c with c + rank (Q / F(q)) = dim T, for T the localization at q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isFaceChart_of_mem_goodSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: at a good prime q, with the e^a nonzero divisors and the radical condition, a -> e^a is a face chart of the localization along F(q). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isConstructible_goodSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: for a domain of finite type over a field and a finitely generated Q, the good set is constructible: it is a finite union over the faces of Q of constructible sets (J-2 and the dimension formula). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.goodSet_mem_nhds
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the good set is a neighbourhood of every prime all of whose generizations are good (EGA IV 1.10.1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isFaceChart_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Kato (7.1) at the ring level: for a log chart of an F-finite Noetherian local ring of characteristic p and a prime p of it, the images of the e^a in the localization at p form a face chart along the face of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.katoChartNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the named hypothesis KatoChartNear p holds. The chart spreads out to an integral affine open, every generization of the point is a good prime, so the good set contains an open neighbourhood V, and at every point of V the local ring has a face chart, hence the log chart LogChart.ofFace, and every boundary section is u e^a by Lemma 9.1.8. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.katoLogRegularLocusOpen
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Theorem 6.3.5(2) (node SG0V10060Q) in characteristic p, item A.3.1(b) of Appendix A: the named statement KatoLogRegularLocusOpen p holds, from katoChartNear and katoLogRegularLocusOpen_of_katoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
