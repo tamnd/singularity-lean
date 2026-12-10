@@ -4,11 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T5SettingSRoot
 import Singularity.Valuation.DominantIndexPower
+import Singularity.Valuation.T5OstrowskiImmediate
 
 /-!
 # The theorem of Ostrowski for immediate extensions and part 6 of Proposition 3.59.4
 
-This file is about the open hypothesis `Singularity.T5SettingS.OstrowskiImmediate` of `Singularity.Valuation.T5SettingSRoot`. It proves part 6 of Proposition 3.59.4 of Volume 9 of the handbook without this hypothesis, and it proves the theorem of Ostrowski for immediate simple extensions when the degree is prime to the residue characteristic. The case where the residue characteristic divides the degree stays open. It is the named statement `OstrowskiDvdCase`.
+This file is about the hypothesis `Singularity.T5SettingS.OstrowskiImmediate` of `Singularity.Valuation.T5SettingSRoot`. It proves part 6 of Proposition 3.59.4 of Volume 9 of the handbook without this hypothesis, and it proves the theorem of Ostrowski for immediate simple extensions when the degree is prime to the residue characteristic, by the mean of the conjugates. The case where the residue characteristic divides the degree is the named statement `OstrowskiDvdCase`. It holds (`ostrowskiDvdCase_holds`), since `Singularity.Valuation.T5OstrowskiImmediate` proves the full theorem of Ostrowski (`Singularity.T5SettingS.ostrowskiImmediate_holds`) from Theorem 4.4.4 of Volume 10.
 
 The field `Ω` is algebraically closed, `W` is a valuation subring of `Ω`, and `p` is the characteristic exponent of the residue field of `W`. The values are in multiplicative notation: a smaller value means that two elements are nearer.
 
@@ -22,15 +23,15 @@ The field `Ω` is algebraically closed, `W` is a valuation subring of `Ω`, and 
 * `exists_best_approximation` and `mem_of_best_approximation`: parts 1 and 2.
 * `mem_of_valuation_natDegree_eq_one` and `natDegree_minpoly_eq_one`: part 3, the theorem of Ostrowski when `p` does not divide the degree.
 * `ostrowskiImmediate_of_charZero`: the theorem of Ostrowski (`OstrowskiImmediate 1 K W`) when the residue field has characteristic `0`.
-* `OstrowskiDvdCase`: the open case `p ∣ m` of the theorem of Ostrowski, as a named statement.
+* `OstrowskiDvdCase`: the case `p ∣ m` of the theorem of Ostrowski, as a named statement.
 * `ostrowskiImmediate_of_dvdCase`: `OstrowskiDvdCase K W` gives `OstrowskiImmediate p K W` with `p` the characteristic exponent of the residue field.
+* `ostrowskiDvdCase_holds`: `OstrowskiDvdCase K W` holds, from `Singularity.T5SettingS.ostrowskiImmediate_holds`.
 * `SettingS.valuation_choose_ne_one`: in Setting S, `v(C(d, i)) ≠ 1` for each `0 < i < d`.
 * `SettingS.exists_eq_prime_pow_holds`: part 6 of Proposition 3.59.4 without a hypothesis. In Setting S, `d = p ^ e` with `e ≥ 1`.
 
-## What is not proved
+## Remarks
 
-* The theorem of Ostrowski is not proved when the residue characteristic `p` is prime and divides the degree. This case is the open statement `OstrowskiDvdCase`. So `OstrowskiImmediate` stays open for a residue field of prime characteristic. A proof needs more theory of the ramification of henselian fields, for example the fact that a tame extension of a henselian field has no defect.
-* `ostrowskiImmediate_holds` is not in this file, because the theorem of Ostrowski is not proved in general.
+* The proof of `ostrowskiImmediate_holds` in `Singularity.Valuation.T5OstrowskiImmediate` uses the multiplicativity of the defect (Theorem 4.4.4 of Volume 10), not the mean of the conjugates. So the parts 1 to 3 of this file are not needed for it, and they give a second proof when `p` does not divide the degree.
 
 ## References
 
@@ -317,11 +318,11 @@ theorem ostrowskiImmediate_of_charZero [CharZero (IsLocalRing.ResidueField W)] :
 
 end General
 
-/-! ### The open case -/
+/-! ### The case `p ∣ m` -/
 
-/-- **The open case of the theorem of Ostrowski.** Let `p` be the characteristic exponent of the residue field of `W`. For each henselian intermediate field `H` of `Ω/K` and each `x` integral over `H` with `H(x)/H` immediate, if `p` divides the degree of `x` over `H`, then this degree is a power of `p`.
+/-- **The case `p ∣ m` of the theorem of Ostrowski.** Let `p` be the characteristic exponent of the residue field of `W`. For each henselian intermediate field `H` of `Ω/K` and each `x` integral over `H` with `H(x)/H` immediate, if `p` divides the degree of `x` over `H`, then this degree is a power of `p`.
 
-This statement is open in this project. It is a named statement, not an axiom, and no theorem of this project assumes it except `ostrowskiImmediate_of_dvdCase`. The case where `p` does not divide the degree is proved (`natDegree_minpoly_eq_one`), and in residue characteristic `0` the full theorem is proved (`ostrowskiImmediate_of_charZero`). -/
+It is a named statement, not an axiom, and it holds (`ostrowskiDvdCase_holds`). The case where `p` does not divide the degree is proved here by the mean of the conjugates (`natDegree_minpoly_eq_one`), and in residue characteristic `0` the full theorem follows (`ostrowskiImmediate_of_charZero`). -/
 structure OstrowskiDvdCase (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     (W : ValuationSubring Ω) : Prop where
   /-- A degree divisible by `p` is a power of `p`. -/
@@ -330,7 +331,7 @@ structure OstrowskiDvdCase (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Algebr
       ringExpChar (IsLocalRing.ResidueField W) ∣ (minpoly H x).natDegree →
         ∃ e : ℕ, (minpoly H x).natDegree = ringExpChar (IsLocalRing.ResidueField W) ^ e
 
-/-- **The reduction to the open case.** The open case `OstrowskiDvdCase K W` gives the theorem of Ostrowski `OstrowskiImmediate p K W`, with `p` the characteristic exponent of the residue field of `W`. If `p` does not divide the degree, then the degree is `1 = p ^ 0` (`natDegree_minpoly_eq_one`). -/
+/-- **The reduction to the case `p ∣ m`.** The statement `OstrowskiDvdCase K W` gives the theorem of Ostrowski `OstrowskiImmediate p K W`, with `p` the characteristic exponent of the residue field of `W`. If `p` does not divide the degree, then the degree is `1 = p ^ 0` (`natDegree_minpoly_eq_one`). -/
 theorem ostrowskiImmediate_of_dvdCase {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     [IsAlgClosed Ω] {W : ValuationSubring Ω} (h : OstrowskiDvdCase K W) :
     OstrowskiImmediate (ringExpChar (IsLocalRing.ResidueField W)) K W where
@@ -338,6 +339,12 @@ theorem ostrowskiImmediate_of_dvdCase {K Ω : Type*} [Field K] [Field Ω] [Algeb
     by_cases hp : ringExpChar (IsLocalRing.ResidueField W) ∣ (minpoly H x).natDegree
     · exact h.natDegree_minpoly H hH x hx hI hp
     · exact ⟨0, by rw [pow_zero]; exact natDegree_minpoly_eq_one W hH hx hI hp⟩
+
+/-- **The case `p ∣ m` holds.** It is a special case of the theorem of Ostrowski `Singularity.T5SettingS.ostrowskiImmediate_holds`, proved from Theorem 4.4.4 of Volume 10. -/
+theorem ostrowskiDvdCase_holds {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
+    (W : ValuationSubring Ω) : OstrowskiDvdCase K W where
+  natDegree_minpoly H hH x hx hI _ :=
+    (ostrowskiImmediate_holds (K := K) W).natDegree_minpoly H hH x hx hI
 
 /-! ### Part 6 of Proposition 3.59.4 -/
 

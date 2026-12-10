@@ -31667,12 +31667,20 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 5 of the handbook. In Setting S, for each root eta of g the extension E^h(eta)/E^h is immediate, and its degree is d (SettingS.finrank_adjoin).'
     - name: Singularity.T5SettingS.OstrowskiImmediate
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski, from [Kuh-book]). An immediate simple extension of a henselian field has a degree that is a power of p. A named hypothesis, not an axiom. It is not proved. Singularity.T5Ostrowski.ostrowskiImmediate_of_charZero proves it when the residue field has characteristic 0, and Singularity.T5Ostrowski.ostrowskiImmediate_of_dvdCase reduces it to the open statement Singularity.T5Ostrowski.OstrowskiDvdCase.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski, from [Kuh-book]). An immediate simple extension of a henselian field has a degree that is a power of p. A named hypothesis, not an axiom. Proved as Singularity.T5SettingS.ostrowskiImmediate_holds when Omega is algebraically closed and p is the characteristic exponent of the residue field, from Theorem 4.4.4 of Volume X.'
     - name: Singularity.T5SettingS.SettingS.exists_eq_prime_pow
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension. The form with no hypothesis is Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds.'
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume IX, Proposition 3.59.4, part 6 of the handbook. In Setting S, with the named hypothesis OstrowskiImmediate, d = p^e with e at least 1, so E^h(eta)/E^h is a defect extension. The hypothesis holds for p the characteristic exponent of the residue field (Singularity.T5SettingS.ostrowskiImmediate_holds). The form with no hypothesis is also Singularity.T5Ostrowski.SettingS.exists_eq_prime_pow_holds.'
+    - name: Singularity.T5SettingS.isImmediate_of_isImmediateOver
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). If L/H is immediate in the sense of IsImmediateOver, then the restriction of W to L has e(L/H) = f(L/H) = 1 over H.'
+    - name: Singularity.T5SettingS.ostrowskiImmediate_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). For Omega algebraically closed, OstrowskiImmediate p K W holds with p the characteristic exponent of the residue field of W: an immediate simple extension H(x)/H of a henselian intermediate field has degree a power of p. From Theorem 4.4.4 of Volume X (Monomialization.exists_defect_eq_pow_of_isHenselian) with e = f = 1, and Monomialization.isHenselian_of_henselianLocalRing.'
     - name: Singularity.T5Ostrowski.valuation_le_sum_of_ne
       archive: true
       kind: theorem
@@ -31751,13 +31759,18 @@ status:
     - name: Singularity.T5Ostrowski.OstrowskiDvdCase
       archive: true
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case where the residue characteristic divides the degree. If H is henselian, H(x)/H is immediate and the characteristic exponent p of the residue field divides the degree of x over H, then the degree is a power of p. A named statement, not an axiom. It is not proved.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski), the case where the residue characteristic divides the degree. If H is henselian, H(x)/H is immediate and the characteristic exponent p of the residue field divides the degree of x over H, then the degree is a power of p. A named statement, not an axiom. Proved as Singularity.T5Ostrowski.ostrowskiDvdCase_holds.'
     - name: Singularity.T5Ostrowski.ostrowskiImmediate_of_dvdCase
       archive: true
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). OstrowskiDvdCase K W gives T5SettingS.OstrowskiImmediate p K W with p the characteristic exponent of the residue field. The case of a degree prime to p is natDegree_minpoly_eq_one.'
+    - name: Singularity.T5Ostrowski.ostrowskiDvdCase_holds
+      archive: true
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Level 7, box G2, Volume III, Theorem 3.1.4 of the handbook (Ostrowski). OstrowskiDvdCase K W holds for Omega algebraically closed, from T5SettingS.ostrowskiImmediate_holds.'
     - name: Singularity.T5Ostrowski.SettingS.exists_eventually_valuation_hasseDeriv_eq
       archive: true
       kind: theorem

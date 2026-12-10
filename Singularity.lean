@@ -1147,6 +1147,7 @@ import Singularity.Valuation.T5FrobeniusGrading
 import Singularity.Valuation.T5OneStep
 import Singularity.Valuation.T5SettingS
 import Singularity.Valuation.T5SettingSRoot
+import Singularity.Valuation.T5OstrowskiImmediate
 import Singularity.Valuation.T5SettingSKrasner
 import Singularity.Valuation.T5SettingSDescent
 import Singularity.Valuation.T5HRPolynomial
