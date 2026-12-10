@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Singularity.Flows.Terminal.Localization
 import Singularity.Flows.Terminal.Weierstrass
 
 /-!
@@ -130,9 +131,6 @@ theorem familyGaussNorm_mul {g h : K} {r : ℝ≥0}
                 mul_le_mul_of_nonneg_left hbh zero_le
             _ < _ := mul_lt_mul_of_pos_right (hi' _ h1) hhpos
   rw [Valuation.map_add_eq_of_lt_left _ hrest, hmain]
-
-theorem isIndexZero_one {ρ : ℝ≥0} : IsIndexZero v θ ρ 1 :=
-  ⟨one_ne_zero, fun m hm => by simp [map_one, coeff_one, hm.ne']⟩
 
 end GaussLemma
 
