@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Flows/Proof/Action/LiftPoint`, item F37 of the proof of Statement F, part 2a: limits of series in one variable over a spherically complete field, the point of a restricted series lift at a point of the closed unit disc as a ring map bounded and close to the inclusion with the given value of the lifted action, Gauss points over a set, and the non-null arc of a lift (`Arc.IsSeriesLimit`, `Arc.liftPoint`, `Arc.IsGaussPointOver`, `Arc.CurveSetting.isNonNullArc_arc`) (#PR)
+
 ## 0.11.169 - 2026-12-11
 
 Question 19.3.5 is answered: approximate additive flows are overconvergent. Statement C is restated over F-finite fields with thick charts, and its corank step now has the form of the book. Statement F over perfect fields reduces, through the descent over the levels of power series models, to three inputs. Statement P now has torus expansions for every link frame, the chain conditions on cube frames and open subsets, and stability as integral closure. Statement X now quantifies h, A and Psi before the new state.
