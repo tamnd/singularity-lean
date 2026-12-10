@@ -23,7 +23,7 @@ Throughout, `t : Fin n → K`, `s` is a state frame of `(K, v)` (`Singularity.Mo
 * `FlowOfInfiniteDecks`: infinitely many deck transformations at a level of the kind `top` give a separating flow.
 * `InvLevelOfDeckFinite`: a model with the deck properties and finitely many deck transformations has quotient coordinates of the kind `inv`.
 * `FiniteZeroPairsOfWound`: at a level of the kind `inv` with a wound frame, finitely many points have the base value of the origin.
-* `FlatLevelOfFinitePairs`: a model in which finitely many points have the base value of the origin has quotient coordinates of the kind `flat`.
+* `FlatLevelOfFinitePairs`: at level data of the kind `inv`, if finitely many points have the base value of the origin, the model `S` has quotient coordinates of the kind `flat`.
 * `WoundDichotomy`: a wound frame at a level `j + 1` of the kind `flat` gives a separating flow or a model at level `j`.
 * `NotWoundAtEnd`: at the level `s` of the state frame, frames of level data of the kind `top` are not wound.
 
@@ -137,16 +137,22 @@ def FiniteZeroPairsOfWound : Prop :=
         ∀ F : OrthonormalFlagFrame Y.T.toTangentSetting, F.IsWound →
           {a | Y.S.SameBaseValue hj 0 a}.Finite
 
-/-- **Levels of the kind `flat`** (item F25). Over a large field, a model with fibre coordinates in
-which finitely many points have the base value of the origin has quotient coordinates of the kind
-`flat`. -/
+/-- **Levels of the kind `flat`** (item F25). At level data of the kind `inv` whose model `S₀` has
+the deck properties and whose tangent setting preserves orthonormality, if finitely many points
+have the base value of the origin for the model `S`, then `S` has quotient coordinates of the kind
+`flat`.
+
+The statement is for level data, not for an arbitrary model: for an arbitrary model nothing ties
+the base map near the origin to the base map elsewhere, and a base map such as
+`(x, y) ↦ (x, y (x - c))` with `0 < |c| < 1` has a finite fibre over the origin and an infinite
+fibre over `(c, 0)`, while the fibres of quotient coordinates are finite. -/
 def FlatLevelOfFinitePairs : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j →
-    ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
-      IsLargeValuedField k w → (∀ g, w (η g) = v g) →
-      ∀ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates →
-        {a | S.SameBaseValue hj 0 a}.Finite → S.HasQuotientCoordinates hj .flat
+    ∀ (P : Type u) [Field P] [Algebra k P] [ExpChar P p] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      (∀ g, w (η g) = v g) → ∀ Y : LevelData p w η t j hj .inv,
+        Y.S₀.DeckProperties hj → Y.T.toTangentSetting.OrthonormalPreserved →
+        {a | Y.S.SameBaseValue hj 0 a}.Finite → Y.S.HasQuotientCoordinates hj .flat
 
 /-- **The wound dichotomy** (item F36). A wound orthonormal flag frame of level data of the kind
 `flat` at level `j + 1` gives a separating flow or a model at level `j`. -/
@@ -247,8 +253,7 @@ theorem modelStep : ModelStep k p := by
   obtain ⟨Q₃, _, _, _, w₃, η₃, Y₃, hη₃, hO₃, -, -⟩ :=
     h.existsIsometricLevel K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ Y₂.T.isLarge hη₂ Y₂.S .flat
       Y₂.hasFibreCoordinates
-      (h.flatLevelOfFinitePairs K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ Y₂.T.isLarge hη₂ Y₂.S
-        Y₂.hasFibreCoordinates hpairs)
+      (h.flatLevelOfFinitePairs K v t s (j + 1) hj hfr hsj' Q₂ w₂ η₂ hη₂ Y₂ (hd₂ hD₁) hO₂ hpairs)
       (fun e => by cases e)
   obtain ⟨F₃, hF₃⟩ := h.exists_isWound hfr hsj' hb hη₃ Y₃ hO₃
   exact (h.woundDichotomy K v t s j hj hfr hsj Q₃ w₃ η₃ hη₃ Y₃ F₃ hO₃ hF₃).resolve_left hb

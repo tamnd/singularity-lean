@@ -10,6 +10,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - New `Flows/Proof/Inputs`, item F42 of the proof of Statement F, part 2: the eleven inputs of the descent at one level (`Model.ExistsTopCoordinates`, `Model.ExistsIsometricLevel`, `Model.ExistsOrthonormalFrame`, `Model.FlowOfNotWound`, `Model.DeckPropertiesAtLevels`, `Model.FlowOfInfiniteDecks`, `Model.InvLevelOfDeckFinite`, `Model.FiniteZeroPairsOfWound`, `Model.FlatLevelOfFinitePairs`, `Model.WoundDichotomy`, `Model.NotWoundAtEnd`), bundled with the initial model in `Model.DescentInputs`, which gives `Model.ModelStep`, `Model.NoModelAtEnd` and Statement F over perfect fields (`Model.approximateAdditiveFlowPerfectInDim_of_inputs`) (#3174).
 - New `Flows/Proof/Frame/Reduced`, item F29a of the proof of Statement F: the reduced relations of an orthonormal flag frame and wound frames (`Hull.OrthonormalFlagFrame.reducedRelations`, `Hull.OrthonormalFlagFrame.IsWound`) (#3174).
 
+### Changed
+
+- Statement F: the input F25 of the descent (`Model.FlatLevelOfFinitePairs`) is stated for level data of the kind `inv` instead of an arbitrary model, where it fails; the step of the descent is re-proved with it (#3184).
+
 ## 0.11.169 - 2026-12-11
 
 Question 19.3.5 is answered: approximate additive flows are overconvergent. Statement C is restated over F-finite fields with thick charts, and its corank step now has the form of the book. Statement F over perfect fields reduces, through the descent over the levels of power series models, to three inputs. Statement P now has torus expansions for every link frame, the chain conditions on cube frames and open subsets, and stability as integral closure. Statement X now quantifies h, A and Psi before the new state.

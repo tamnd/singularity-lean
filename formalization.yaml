@@ -1138,7 +1138,7 @@ status:
     - name: Singularity.Model.FlatLevelOfFinitePairs
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: a model with finitely many points over the base value of the origin has quotient coordinates of the kind flat.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F25: at level data of the kind inv whose model S0 has the deck properties and whose tangent setting preserves orthonormality, finitely many points with the base value of the origin give quotient coordinates of the kind flat for the model S. Restated from an arbitrary model, where it fails: a base map (x, y) -> (x, y (x - c)) with 0 < |c| < 1 has a finite fibre over the origin and an infinite one over (c, 0).'
     - name: Singularity.Model.WoundDichotomy
       kind: definition
       status: proved
