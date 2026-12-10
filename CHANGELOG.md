@@ -4,6 +4,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.157 - 2026-12-10
+
+Proposition 23.3.5 is proved with no cited input, the theorem of Ostrowski holds for each henselian valued field, and Chapter 9 results lose KatoChartNear in characteristic p.
+
+### Added
+
+- `AllFields/WeierstrassFunctionFieldIso`: over an algebraically closed field, an isomorphism of the function fields of two elliptic curves comes from a change of coordinates (`exists_variableChange_of_functionField_algEquiv`). With it, Proposition 23.3.5 needs neither Appendix A.6.9 nor A.6.8(b), (c) (#3012).
+- `Valuation/OstrowskiTheorem`: `finrank_eq_pow_mul_ramificationIndex_mul_inertiaDegree` (Volume 3, Theorem 3.1.4, [L : K] = p^ν e f) and `ramificationIndex_mul_inertiaDegree_eq_finrank_of_not_dvd` (Corollary 3.2.2), for each henselian valued field (#3009).
+- `Control/KatoChartNearCharP`: Propositions 9.1.2(a), 9.3.5(1), the step of 9.3.5 and 9.4.2(a) with no KatoChartNear hypothesis in characteristic p (#3023).
+
+### Changed
+
+- `NoDescentSteps.exists_variableChange_of_isPullback` (Steps 3 and 4 of 23.3.5) goes through the j-invariant and the new function field result in place of the cited inputs (#3012).
+
+### Removed
+
+- `Valuation/KnafKuhlmannCharP.lean` and its nine `_of_charP` theorems, weaker copies of the originals since KK05 is proved in every characteristic (#3024).
+
 ## 0.11.156 - 2026-12-10
 
 Propositions 22.3.2 and 22.3.4 and Corollary 22.3.5 no longer take the resolution of surfaces, Corollary 17.2.14(b) drops it as well, and the stratum charts and log fan layer of the Kato chain now work over any base field.
