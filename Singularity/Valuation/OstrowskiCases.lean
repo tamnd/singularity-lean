@@ -39,7 +39,8 @@ is 1, and `n = e * f`, so `n = p ^ ν * e * f` with `ν = 0`.
   example the integral closure of a complete discrete valuation ring, this is the case of a
   complete discretely valued field.
 
-The theorem for a general henselian field is not proved. In particular, the case of a defect
+The theorem for a general henselian field is in `Singularity/Valuation/OstrowskiTheorem.lean`
+(`Singularity.finrank_eq_pow_mul_ramificationIndex_mul_inertiaDegree`). The case of a defect
 `p ^ ν` with `ν > 0` does not occur here. The fact that the integral closure of a complete
 discrete valuation ring in a finite extension is local is not proved here. It is a hypothesis.
 

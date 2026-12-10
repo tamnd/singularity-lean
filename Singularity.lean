@@ -627,6 +627,7 @@ import Singularity.Valuation.DefectlessDistance
 import Singularity.Valuation.DefectlessBestApproximation
 import Singularity.Valuation.RatFuncPlaces
 import Singularity.Valuation.OstrowskiCases
+import Singularity.Valuation.OstrowskiTheorem
 import Singularity.Valuation.KeyPolynomial
 import Singularity.Valuation.MixedRadixValue
 import Singularity.Valuation.MixedRadixBasis
