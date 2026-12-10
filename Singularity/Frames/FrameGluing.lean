@@ -146,20 +146,21 @@ theorem exists_rat_level (ψ : G.sys.PLFun S) {x y : ℝ} (hxy : x < y) :
   have hd' : (0 : ℝ) < d := Nat.cast_pos.2 hd
   refine ⟨c, d, a, b, hxc, hcy, hd, ha, hb, h, fun z => ?_, fun z => ?_⟩
   · have hpb := idealNorm_pos hb (G.cubeLink S z).1
-    rw [h z, mul_le_iff_le_one_left hpb, Real.exp_le_one_iff, mul_nonpos_iff_pos_imp_nonpos]
+    rw [h z, mul_le_iff_le_one_left hpb, ← Real.exp_zero, Real.exp_le_exp]
     constructor
-    · intro hz _
-      linarith
     · intro hz
-      linarith [hz hd']
+      exact mul_nonpos_of_nonneg_of_nonpos hd'.le (by linarith)
+    · intro hz
+      by_contra hc
+      linarith [mul_pos hd' (sub_pos.2 (not_le.1 hc))]
   · have hpb := idealNorm_pos hb (G.cubeLink S z).1
-    rw [h z, mul_lt_iff_lt_one_left hpb, Real.exp_lt_one, mul_neg_iff]
+    rw [h z, mul_lt_iff_lt_one_left hpb, ← Real.exp_zero, Real.exp_lt_exp]
     constructor
     · intro hz
-      exact Or.inl ⟨hd', by linarith⟩
-    · rintro (⟨-, hz⟩ | ⟨hz, -⟩)
-      · linarith
-      · linarith
+      exact mul_neg_of_pos_of_neg hd' (by linarith)
+    · intro hz
+      by_contra hc
+      linarith [mul_nonneg hd'.le (sub_nonneg.2 (not_lt.1 hc))]
 
 end FrameSystem
 
