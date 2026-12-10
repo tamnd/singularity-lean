@@ -35,7 +35,7 @@ The proof follows the book. The positive answer to Question 8.4.3 gives property
 
 As in the book, `k` is F-finite of characteristic `p`: Theorem 12.3.1 uses it through Proposition 9.3.5(1).
 
-One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputs p`, the inputs of Theorem 12.3.1 that the main line does not prove: the results A.3.2, A.3.3 ([Kat94, (10.3)], Proposition 9.1.2(c)) and A.3.4 that the book cites. Lemma 9.1.8, which the book also takes from Kato, is proved for rings of characteristic `p`, the only case the volume uses. The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
+One hypothesis of `resolution_of_statements` is not a hypothesis of the book: `OneBlowup.OneBlowupInputs p`, the inputs of Theorem 12.3.1 that the main line does not prove: the results A.3.2 and A.3.4 that the book cites. Lemma 9.1.8 and A.3.3 ([Kat94, (10.3)], Proposition 9.1.2(c)), which the book also takes from Kato, are proved in characteristic `p`, the only case the volume uses (`katoLogRefinement_of_field`). The singular locus of a variety is closed by `regularLocus_isOpen_of_field` (EGA IV 7.8.3).
 
 Step 2 of Theorem 22.1.3 is Theorem 17.5.1 for one `n`, `Monomialization.monomialization_of_perfect`. It has no named input: the case of Theorem 13.4.3 [Kuh10, Theorem 1.1] that its proof uses is proved (`Monomialization.mem_henselizationIn_gaussTower`). Theorem 22.1.4 has the same over `F`, with Corollary 17.6.4 (`Monomialization.monomialization_of_finiteType_over_perfect`) in place of Theorem 17.5.1 and the shift of Statement F, Theorem 19.2.5 (`ApproximateAdditiveFlowOver.shift`).
 
@@ -100,7 +100,7 @@ theorem oneBlowupMonomialInDim_of_mainInputsOver {p n : ℕ} [Fact p.Prime] {k :
 
 /-- Theorem 22.1.1, resolution over F-finite fields, conditional form. Let `k` be an F-finite field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n` (together `MainInputsOver p n k`). Then conclusions (1), (2) and (3) hold over `k` (`ResolutionConclusionsOver n k`).
 
-A further hypothesis is the inputs of Theorem 12.3.1 that the main line does not prove (`hin`): the results A.3.2, A.3.3 ([Kat94, (10.3)], Proposition 9.1.2(c)) and A.3.4 that the book cites. Lemma 9.1.8, which the book also takes from Kato, is proved for rings of characteristic `p`, the only case the volume uses. -/
+A further hypothesis is the inputs of Theorem 12.3.1 that the main line does not prove (`hin`): the results A.3.2 and A.3.4 that the book cites. Lemma 9.1.8 and A.3.3 ([Kat94, (10.3)], Proposition 9.1.2(c)), which the book also takes from Kato, are proved in characteristic `p`, the only case the volume uses (`katoLogRefinement_of_field`). -/
 theorem resolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : MainInputsOver p n k) (hin : OneBlowup.OneBlowupInputs.{u} p) :
     ResolutionConclusionsOver n k :=
