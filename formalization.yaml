@@ -79425,6 +79425,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W4. Volume 10, Proposition 14.1.4 (H6) of the handbook, as used in the inside case (Section 16.6): Newton''s method for a square system over a henselian field F: there is a common zero theta with |J(a)| |theta - a| <= |G(a)|, theta in F^m and |J(theta)| = |J(a)|, and it is the only common zero with |theta - a| < |J(a)|.'
+    - name: Singularity.Monomialization.eq_of_absVal_add_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W3 (infinite k). Volume 10, Section 16.6 of the handbook, the third claim after Statement 16.6.4, separating polynomials: if max(|d_0|, |d_1|) >= rho, at most one lambda in k has |d_0 + lambda d_1| < rho.'
+    - name: Singularity.Monomialization.exists_separatingLinear_of_infinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W3 (infinite k). Volume 10, Section 16.6 of the handbook, the third claim after Statement 16.6.4, separating polynomials: for k infinite, Q in Omega^2 and finitely many P with max_nu |P_nu - Q_nu| >= rho, some q = X_0 + lambda X_1 has |q(P) - q(Q)| >= rho for every P.'
+    - name: Singularity.Monomialization.exists_separatingPoly_of_infinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W3 (infinite k). Volume 10, Section 16.6 of the handbook, the third claim after Statement 16.6.4, separating polynomials: for k infinite, Q in Omega^2 and finitely many P with max_nu |P_nu - Q_nu| >= rho, some q in k[X_0, X_1] has |q(P) - q(Q)| >= rho for every P.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
