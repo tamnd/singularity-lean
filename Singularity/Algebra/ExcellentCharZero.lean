@@ -45,7 +45,7 @@ namespace Singularity.Algebra
 /-- **Finitely generated algebras over a field of characteristic `0` are excellent.** -/
 theorem isExcellent_of_finiteType_of_charZero (K : Type u) [Field K] [CharZero K] (B : Type u)
     [CommRing B] [Algebra K B] [Algebra.FiniteType K B] : IsExcellent B :=
-  (isExcellent_of_field K).of_finiteType B isGRing_of_finiteType_of_charZero
+  (isExcellent_of_field K).of_finiteType B (isGRing_of_finiteType_of_charZero (K := K))
 
 /-- **Finitely generated algebras over a field of characteristic `0` are quasi-excellent.** This
 is the second clause of Theorem 6.2.4 of Volume 10 over a field of characteristic `0`. -/
