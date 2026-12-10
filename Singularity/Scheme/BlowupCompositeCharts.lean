@@ -3,8 +3,11 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Scheme.BlowupCompositeBound
-import Singularity.Surface.Blowup.ExceptionalPoints
 import Singularity.Surface.Blowup.UniversalOpen
+import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-!
 # Proposition 6.1.7(1): the charts of a blowup

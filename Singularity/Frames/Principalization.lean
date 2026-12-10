@@ -4,7 +4,8 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.BoundarySection
 import Singularity.Frames.LogRegularModel
-import Singularity.Frames.OneBlowupMain
+import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
+import Mathlib.RingTheory.Ideal.UFD
 
 /-!
 # Control everywhere gives principalization

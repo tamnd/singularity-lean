@@ -5,7 +5,6 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.SeparableClosure
 import Mathlib.RingTheory.Valuation.RamificationGroup
-import Singularity.Monomialization.Valuation.Basic
 
 /-!
 # Extensions, henselization, defect and immediate extensions
