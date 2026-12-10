@@ -4203,6 +4203,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Over a perfect field k, for K finitely generated with bounded derivations and a convergent, non-null arc with the group law at a generic pair over an isometric embedding in an algebraically closed field, with coefficients near eta(K), the valued field (K, v) has a separating flow.'
+    - name: Singularity.Arc.ExistsLimitIsometry
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The limit isometry in a large field of characteristic p: for isometric automorphisms H_n fixing a field F of countable transcendence degree, elements a_j and an ultrafilter U on the naturals, one isometric automorphism h fixing F has |h(a_j) - a_j| equal to the limit along U of |H_n(a_j) - a_j| for every j.'
+    - name: Singularity.Arc.AxSenTateInLargeField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Theorem 5.3.7 in a large field of characteristic p: if every isometric automorphism fixing a field F of countable transcendence degree moves tau by at most r, then tau is within every r'' > r of some alpha with alpha^(p^e) in F.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
