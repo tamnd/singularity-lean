@@ -83549,6 +83549,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the exchange point: for a regular local chart, a in R, an index i with |d_i(a)| >= omega and T with |T| <= 1 and sigma = |T^q - a| < omega^2, there are an etale generator theta and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) = 0, P = T^q Q with |Q| = 1 there, omega |(w_0, theta_0) - (z_i, theta)| <= sigma, the only zero at distance less than omega, with the branch inequality and with w_0, theta_0 separable over k(z_j : j distinct from i)(T).'
+    - name: Singularity.Monomialization.exists_primitive_of_isolated
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 2). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), the field part, without thickness: for a common zero u with |u| <= 1 and separable coordinates of a finite family of polynomials in two variables over a subfield F of the algebraically closed field Omega, isolated at radius rho with 0 < rho <= 1 and with the branch inequality |v_1 - u_1| <= |v_0 - u_0| for common zeros v with |v - u| < 1, a separating polynomial q over k (item W3) gives c = q(u) with F(c) = F(u_0, u_1), c separable over F, |c| <= 1, and every other zero of the minimal polynomial of c over F at distance at least rho from c.'
+    - name: Singularity.Monomialization.exists_exchangePrimitive
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 2). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), the field part, without thickness: the same for a zero (w_0, theta_0) of the exchange system G = 0, P = t Q over a subfield F containing t and the x_j for j distinct from i: c'' = q_0(w_0, theta_0) with F(c'') = F(w_0, theta_0), separable over F, an isolated simple zero at radius rho of its minimal polynomial over F.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_exchangeField
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W8 (part 2). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), the field part, without thickness: the exchange point with its primitive element: the conclusions of IsRegularLocalChart.exists_exchangePoint together with q_0 over k such that c'' = q_0(w_0, theta_0) has F(c'') = F(w_0, theta_0) for F = k(z_j : j distinct from i)(T), is separable over F, has |c''| <= 1, and every other zero of its minimal polynomial over F is at distance at least omega from c''.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
