@@ -4,7 +4,28 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.160 - 2026-12-10
+
+Example 18.4.8 is proved in full, OneBlowupInputs is gone so each characteristic p main theorem has one name, charts spread out over any base field from face charts, and stages G1 and G2 of Matsumura 32.4 are done in characteristic 0.
+
 ### Added
+
+- `Singularity.CorankOne.pointValuation_pBasisPartial_x_le_exp` and `not_isAbhyankarValuation_pointZariskiRiemann`, with the value group and residue field computation of the point: Example 18.4.8 in full (#3044).
+- `exists_chartNear_of_isFaceChart` and `exists_chartNbhd_of_isFaceChart`: Appendix A.3.2 and the chart neighbourhoods of Theorem 12.1.3 over a base field, from face charts of the localizations (#3042).
+- `GeomRegularBaseChange`: separable base change and descent of regularity, and `IsGeometricallyRegular.tensorProduct_of_charZero` (Matsumura 32.4, stage G2 in characteristic 0) (#3041).
+- `RegularMapCharZero`: regular maps compose, descend along faithfully flat maps and localize in characteristic 0 (Matsumura 32.1, stage G1) (#3045).
+
+### Changed
+
+- `katoChartNear` and `exists_chartNbhd` are the F_p cases of the base field forms, with unchanged statements (#3042).
+- Each characteristic p main theorem has one name with no input of Theorem 12.3.1, with the suffix `_charP` where a general form exists (for example `resolution_charP`, `resolution_of_perfect_charP`); `OneBlowup.strongResolutionOfGlobalR_of_inputs` is now `OneBlowup.strongResolutionOfGlobalR` (#3043).
+- `exists_addMonoidHom_valueGroup` is a separate theorem in CorankOneFrobenius (#3044).
+
+### Removed
+
+- `OneBlowup.OneBlowupInputs`, `OneBlowupInputs.of_charP` and `Singularity/MainTheorem/CharP.lean`, whose theorems moved to Conditional, Corollaries and AllFields/FU (#3043).
+
+### Details
 
 - Geometric regularity under a finitely generated field extension (`Algebra/GeomRegularBaseChange.lean`): a separable base change `B ⊗_k K` of a regular ring is regular when it is Noetherian, regularity descends along it, and over a field of characteristic 0 the ring `K ⊗_k B` is geometrically regular over a finitely generated extension `K` if and only if `B` is geometrically regular over `k` (`IsGeometricallyRegular.tensorProduct_of_charZero`).
 
