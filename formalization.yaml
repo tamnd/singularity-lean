@@ -6699,6 +6699,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.6: if the patching system of a frame satisfies P1 to P8, the frame has global property (R), by the abstract patching theorem (Theorem 10.2.1).'
+    - name: Singularity.Patching.PatchingSystem.PLFun.shift
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). The PL function psi - c for a rational c, the difference of psi and the constant c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.PLFun.eval_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). The value of psi - c is the value of psi minus c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.visPL_subset_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). A model sees a PL function only where it is valid (V1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.visPL_shift
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). A model sees psi - c exactly where it sees psi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.GluingAtZero
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). P1 for bands x <= psi <= y with x < 0 < y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Patching.PatchingSystem.gluing_of_gluingAtZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). P1 follows from P1 for bands around level 0, by a rational level c in (x, y) and the PL function psi - c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.exists_mul_eval_eq_log_sub_log
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). A PL function on L_S of the patching system of a frame is (1/d)(log |a| - log |b|) for stable ideals a, b of the cube frame A_S and a positive integer d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.exists_idealNorm_eq_exp_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). For a rational level c, |a| = exp(d (psi - c)) |b| on L_S for stable ideals a, b of A_S and a positive integer d (the shift by c is the power of pi of the book). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.exists_rat_level
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). The normalized PL function: for x < y there are a rational level c in (x, y), d > 0 and stable a, b of A_S with |a| = exp(d (psi - c)) |b|, so psi <= c exactly where |a| <= |b| and psi < c exactly where |a| < |b|. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.seminorm_add_le_max
       kind: theorem
       status: proved
