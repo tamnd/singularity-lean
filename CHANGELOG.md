@@ -31,6 +31,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.145 - 2026-12-10
+
+Problem 11.29.17 and Problem 2.8.19 in the form M are proved with no hypothesis, and Proposition 23.3.5 no longer takes Appendix A.6.8 as a separate input.
+
+### Added
+
+- `T7OpenProblems.hasPropertyM_of_pow_eq`, `propertyMPthRootStep_holds`, `propertyMPthRootStepDefect_holds`, `propertyMPthRootStepWild_holds` and `propertyMObstructedStep_holds`: the step field of a pth root has property M, so Problem 11.29.17 and Problem 2.8.19 in the form M hold, by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields (#2950).
+
+### Changed
+
+- `GenusOneWeierstrassModel` asks for genus 1 after a base change to a field extension, and the cited input `GenusBaseChange` (Appendix A.6.8(c)) is removed (#2948).
+
 ## 0.11.144 - 2026-12-10
 
 Theorem 6.3.5(1) gets its first part in equal characteristic 0, Proposition 23.3.5 cites one input fewer because the genus one Weierstrass model now takes a proper curve, and a second dead code sweep removes 19 unused declarations.
