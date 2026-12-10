@@ -30,9 +30,9 @@ many residues. As in `Level/HullDefs.lean`, absolute values are given by real va
   uncountably many residues.
 
 * Existence. `Singularity.Model.ExistsHullOfModel` is the existence of hulls for a model with
-  fibre coordinates over a large field, for its subfield and for `K` over the base field, lying
-  over the restriction of the model to the fibre. It is an input of the descent until it is
-  proved. Existence needs hypotheses: with `M = B₀` and `m ≥ 1`, every `ex(h)` is a constant, so
+  fibre coordinates over a large field: after base change to a big isometric extension, its
+  subfield has a hull over the base field lying over the restriction of the model to the fibre.
+  It is an input of the descent until it is proved. Existence needs hypotheses: with `M = B₀` and `m ≥ 1`, every `ex(h)` is a constant, so
   no variable lies in their span and there is no hull. In no variables the constant expansion is
   a hull (`Singularity.Hull.PolydiscHull.const`), which settles the levels `j ≥ n`.
 
@@ -57,7 +57,10 @@ many residues. As in `Level/HullDefs.lean`, absolute values are given by real va
   as combinations of the `ex(h)`, and the orbits of these combinations.
 * `Singularity.Hull.PolydiscHull.exists_uncountable_orbit`: each variable has an orbit with
   uncountably many residues.
-* `Singularity.Model.exists_hull_of_le`: hulls of models exist at the levels `j ≥ n`.
+* `Singularity.Model.exists_hull_of_le` and `Singularity.Model.exists_hull_baseChange_of_le`:
+  hulls of models exist at the levels `j ≥ n`.
+* `Singularity.Model.PowerSeriesModel.isBaseChange_map`: a model mapped to a big extension is a
+  base change.
 -/
 
 open MvPowerSeries NNReal
@@ -407,51 +410,76 @@ open Hull PowerSeriesModel
 variable (k : Type u) [Field k] (p : ℕ)
 
 /-- **Hulls of a model** (item F20, part 2). Over a large field, a model `S` at level `j` with
-fibre coordinates has a polydisc hull of its subfield `M` over the base field
-`k(t_0, ..., t_{j-1})` in `n - j` variables, which lies over the restriction of the virtual
-coordinates `Φ` of `S` to the fibre over the origin (`Singularity.Hull.IsHullOver`), and a
-polydisc hull of `K` over the base field in `n - j` variables extending it.
+fibre coordinates has, after passing to a big isometric extension `E` and the base change `S'` of
+`S` to `E`, a polydisc hull of its subfield `M` over the base field `k(t_0, ..., t_{j-1})` in
+`n - j` variables, which lies over the restriction of the virtual coordinates of `S'` to the fibre
+over the origin (`Singularity.Hull.IsHullOver`).
 
 The hypotheses matter: with `M = B₀` and `m ≥ 1`, every `ex(h)` is a constant, so no variable is
 in their span and `M` has no hull over `B₀` in `m` variables. Here `M` contains `t_j, ..., t_{n-1}`,
-which are algebraically independent over the base field. For `j ≥ n` there are no fibre variables
-and the constant hulls work (`Singularity.Model.exists_hull_of_le`). -/
+which are algebraically independent over the base field. Two stronger forms are not claimed. A
+hull over `P` itself would need more than the model gives, and a hull of `K` extending the hull of
+`M` would force the fibre restriction of `Φ(g^(p^a))` to be a `p^a`-th power for every `g ∈ K`,
+which a model on a proper subfield `M` need not satisfy. The level data take the hull of `K` from
+their hull setting instead. For `j ≥ n` there are no fibre variables and the constant hulls work
+(`Singularity.Model.exists_hull_baseChange_of_le`). -/
 def ExistsHullOfModel : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       IsLargeValuedField k w → (∀ g, w (η g) = v g) →
       ∀ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates →
-        ∃ (H : PolydiscHull w η S.M (baseField k t j) (n - j))
-          (HK : PolydiscHull w η ⊤ (baseField k t j) (n - j)),
-          (∃ (e : Fin (n - j) ≃ FibreIndex n j)
-            (Ψ : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P), IsHullOver w H Ψ ∧
-              ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S.Φ h)) ∧
-          ∀ h : S.M, HK.ex ⟨h, trivial⟩ = H.ex h
+        ∃ (E : BigIsometricExtension k w) (S' : PowerSeriesModel p E.val (E.i.comp η) t j)
+          (H : PolydiscHull E.val (E.i.comp η) S'.M (baseField k t j) (n - j)),
+          S.IsBaseChange E S' ∧ ∃ (e : Fin (n - j) ≃ FibreIndex n j)
+            (Ψ : S'.M →ₐ[k] MvPowerSeries (Fin (n - j)) E.Q), IsHullOver E.val H Ψ ∧
+              ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S'.Φ h)
 
 variable {k p}
 
-/-- At a level `j ≥ n` there are no fibre variables, and the constant expansions are hulls of the
-model and of `K` over the base field, over the restriction of the virtual coordinates of the
-model to the fibre. -/
+/-- The model `S` mapped along the embedding of a big isometric extension `E` is a base change of
+`S` to `E`. -/
+theorem PowerSeriesModel.isBaseChange_map {K P : Type u} [Field K] [Field P] [Algebra k K]
+    [Algebra k P] {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
+    (S : PowerSeriesModel p w η t j) (E : BigIsometricExtension k w) :
+    S.IsBaseChange E (S.map E.i E.val_i) := by
+  refine ⟨rfl, fun h h' hh => ?_⟩
+  obtain rfl : h' = h := Subtype.ext hh
+  exact mapAlgHom_apply _ _
+
+/-- At a level `j ≥ n` there are no fibre variables, and the constant expansion is a hull of the
+model over the base field, over the restriction of the virtual coordinates of the model to the
+fibre. -/
 theorem exists_hull_of_le {K P : Type u} [Field K] [Field P] [Algebra k K] [Algebra k P]
     {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} (hj : n ≤ j)
     (S : PowerSeriesModel p w η t j) :
-    ∃ (H : PolydiscHull w η S.M (baseField k t j) (n - j))
-      (HK : PolydiscHull w η ⊤ (baseField k t j) (n - j)),
-      (∃ (e : Fin (n - j) ≃ FibreIndex n j)
-        (Ψ : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P), IsHullOver w H Ψ ∧
-          ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S.Φ h)) ∧
-      ∀ h : S.M, HK.ex ⟨h, trivial⟩ = H.ex h := by
-  haveI : IsEmpty (Fin (n - j)) := ⟨fun l => by have := l.2; omega⟩
-  haveI : IsEmpty (FibreIndex n j) := ⟨fun l => by have := l.1.2; have := l.2; omega⟩
-  refine ⟨PolydiscHull.const, PolydiscHull.const, ⟨Equiv.equivOfIsEmpty _ _,
-    constEx η S.M (n - j), ⟨X, ⟨fun a => isEmptyElim a, fun a => isEmptyElim a, ?_⟩,
-      fun l => isEmptyElim l, fun h => congrFun subst_self _⟩, fun h I => ?_⟩, fun h => rfl⟩
+    ∃ (H : PolydiscHull w η S.M (baseField k t j) (n - j)) (e : Fin (n - j) ≃ FibreIndex n j)
+      (Ψ : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P), IsHullOver w H Ψ ∧
+        ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S.Φ h) := by
+  have : IsEmpty (Fin (n - j)) := ⟨fun l => by have := l.2; omega⟩
+  have : IsEmpty (FibreIndex n j) := ⟨fun l => by have := l.1.2; have := l.2; omega⟩
+  refine ⟨PolydiscHull.const, Equiv.equivOfIsEmpty _ _, constEx η S.M (n - j),
+    ⟨X, ⟨fun a => isEmptyElim a, fun a => isEmptyElim a, ?_⟩, fun l => isEmptyElim l,
+      fun h => congrFun subst_self _⟩, fun h I => ?_⟩
   · rw [Matrix.det_isEmpty, map_one]
   · obtain rfl : I = 0 := Subsingleton.elim _ _
     rw [Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply, constEx_apply, constantCoeff_C, S.constantCoeff_Φ]
+
+/-- At a level `j ≥ n`, over a large field, the conclusion of `Singularity.Model.ExistsHullOfModel`
+holds with the large field itself as the big extension and the model mapped to it as the base
+change. -/
+theorem exists_hull_baseChange_of_le {K P : Type u} [Field K] [Field P] [Algebra k K]
+    [Algebra k P] {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} (hj : n ≤ j)
+    (hP : IsLargeValuedField k w) (S : PowerSeriesModel p w η t j) :
+    ∃ (E : BigIsometricExtension k w) (S' : PowerSeriesModel p E.val (E.i.comp η) t j)
+      (H : PolydiscHull E.val (E.i.comp η) S'.M (baseField k t j) (n - j)),
+      S.IsBaseChange E S' ∧ ∃ (e : Fin (n - j) ≃ FibreIndex n j)
+        (Ψ : S'.M →ₐ[k] MvPowerSeries (Fin (n - j)) E.Q), IsHullOver E.val H Ψ ∧
+          ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S'.Φ h) := by
+  let E := BigIsometricExtension.self hP
+  obtain ⟨H, hH⟩ := exists_hull_of_le hj (S.map E.i E.val_i)
+  exact ⟨E, S.map E.i E.val_i, H, S.isBaseChange_map E, hH⟩
 
 end Model
 
