@@ -9063,6 +9063,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For a map q of cube frames from X_T to X_S and v in T but not in S, over every point w of the link of A_S and for every 0 <= sigma <= 1 there is a point u of the link of A_T with |t_v|_u = sigma, the restriction of the Gauss point of radius sigma over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.slice_term_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). On the slice sigma^N beta^M = alpha^M, the i-th term of the cleared substitution with the constant S(sigma) / sigma^i in place of |Xi_i|_w, where S(sigma) = max_l x_l sigma^l, equals the maximum of the terms x_l^N alpha^(M l) beta^(M (K - l)), if sigma > 0 or i = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_slice_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For 0 <= alpha <= beta and each term i of the cleared substitution there is a radius 0 <= sigma <= 1, positive unless i = 0, at which the term with the constant S(sigma) / sigma^i is at most the norm of the substitution. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isGradedBy_inf_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The elements of a graded subgroup R that a weight preserving map with injective weight map sends into a graded subgroup form a subgroup graded by the weights. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mul_pow_mem_stalkIdeal_of_mem_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A germ g of the coefficient ideal Xi_n at q(z) gives the germ q^* g t^n of Xi at z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_sup_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). If |a|_w <= |b|_w then |a + b|_w = |b|_w. The proof uses b'' = a + b in place of b; on the slice |a|_w < |b|_w, so |b''|_w = |b|_w there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.NormLE.of_comap_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). If w'' lies over w with a map kappa of function fields extending the map of local rings, a bound |kappa(y) s|_w'' <= c with |s|_w'' > 0 gives |y|_w <= c / |s|_w'', provided y has some bound at w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariant.sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The sum of two invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariant.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The product of two invariant ideals is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsInvariant.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Every power of an invariant ideal is invariant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The bound of a stable ideal with a constant c in place of |J|_w: |theta_(i,m)(f)|_w Lambda_i^m <= c for every germ f of J at the centre of w and every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStable.coeffBound
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A stable ideal J has the coefficient bound with the constant |J|_w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffBound_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The unit ideal has the coefficient bound with the constant 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The constant of a coefficient bound is nonnegative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A coefficient bound holds for every larger constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Two ideals with coefficient bound c give their sum the bound c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Coefficient bounds c and c'' give the product the bound c c''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A coefficient bound c gives the n-th power the bound c^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CoeffBound.sup'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A finite sum of ideals with coefficient bound c has the bound c. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_flow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Each flow of A_S is the restriction of a flow of A_T with the same radius that fixes t_v for v in T but not in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isInvariant_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The coefficient ideals Xi_n = (Xi : t_v^n) of an invariant ideal Xi of X_T are invariant on A_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.support_coeffIdeal_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The coefficient ideals Xi_n have their support in the boundary of A_S if Xi has its support in the boundary of A_T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.normLE_coeff_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). At a point u over w with |t_v|_u = sigma, the germs of Xi_n satisfy |theta_(i,m)(g)|_w Lambda_i^m <= |Xi|_u / sigma^n, if sigma > 0 or n = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.coeffBound_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The coefficient ideal Xi_n has the coefficient bound with the constant |Xi|_u / |t_v|_u^n at each point u over w, if |t_v|_u > 0 or n = 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable_sliceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The stability of r: for T = S plus v, a stable ideal Xi = sum Xi_i t_v^i of X_T and stable ideals a, b of A_S, the cleared substitution r = sum Xi_i^N a^(M i) b''^(M (K - i)) with b'' = a + b is stable on A_S, although the Xi_i need not be stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.isStable_sliceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The stability of r on the cube frames of the patching system G(A). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved

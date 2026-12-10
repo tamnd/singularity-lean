@@ -84,8 +84,10 @@ theorem exists_slice_radius {x : ℕ → ℝ} (hx : ∀ i, 0 ≤ x i) {α β : �
     simp only [pow_zero, one_mul]
   by_cases h0 : α = 0 ∧ 0 < M ∧ 0 < i
   · refine ⟨1, zero_le_one, le_rfl, .inl one_pos, ?_⟩
-    rw [h0.1, zero_pow (Nat.mul_ne_zero h0.2.1.ne' h0.2.2.ne'), mul_zero, zero_mul]
-    exact (hterm i).trans (Finset.le_sup' _ hmem)
+    rw [show α ^ (M * i) = 0 by rw [h0.1]; exact zero_pow (Nat.mul_ne_zero h0.2.1.ne' h0.2.2.ne'),
+      mul_zero, zero_mul]
+    exact (hterm i).trans
+      (Finset.le_sup' (fun l => x l ^ N * α ^ (M * l) * β ^ (M * (K - l))) hmem)
   obtain ⟨σ, hσ₀, hσ₁, hσi, h⟩ : ∃ σ : ℝ, 0 ≤ σ ∧ σ ≤ 1 ∧ (0 < σ ∨ i = 0) ∧
       σ ^ N * β ^ M = α ^ M := by
     rcases hβ.eq_or_lt with hβ0 | hβ0
@@ -172,7 +174,9 @@ theorem NormLE.of_comap_mul [IsIntegral X] [IsIntegral Y] {f : Y ⟶ X} {w : Bet
     {y : X.functionField} {c₀ : ℝ} (h₀ : (w.comap f).NormLE y c₀)
     {s : Y.presheaf.stalk w.centre} (hs : 0 < w.seminorm s) {c : ℝ}
     (h : w.NormLE (κ y * algebraMap _ _ s) c) : (w.comap f).NormLE y (c / w.seminorm s) := by
-  obtain ⟨a', b', hb', hy, -⟩ := h₀
+  obtain ⟨a', b', hb', hy, -⟩ : ∃ a' b' : X.presheaf.stalk (f w.centre),
+      0 < (w.comap f).seminorm b' ∧ y * algebraMap _ X.functionField b' = algebraMap _ _ a' ∧
+        (w.comap f).seminorm a' ≤ c₀ * (w.comap f).seminorm b' := h₀
   obtain ⟨A', B', hB', hyA, hA'⟩ := h
   refine ⟨a', b', hb', hy, ?_⟩
   have hκ' (x : X.presheaf.stalk (f w.centre)) : κ (algebraMap _ _ x) =
@@ -269,7 +273,8 @@ theorem mul (hI : A.CoeffBound i w I c) (hJ : A.CoeffBound i w J c') :
   rw [coeff_mul]
   refine BethPoint.NormLE.sum (div_nonneg hc (pow_nonneg (A.radius_pos i).le _)) fun p hp => ?_
   convert (hI g hg p.1).mul (hJ h hh p.2) using 1
-  rw [← Finset.mem_antidiagonal.1 hp, pow_add]
+  have hp' : p.1 + p.2 = m := by simpa using hp
+  rw [← hp', pow_add]
   ring
 
 theorem pow (h : A.CoeffBound i w J c) : ∀ n : ℕ, A.CoeffBound i w (J ^ n) (c ^ n)
@@ -333,7 +338,7 @@ theorem Restricts.exists_flow_eq (hq : C'.Restricts C q)
         by_cases hus : (u : Patching.Var) = s
         · simp [Subtype.ext_iff, hus]
         · simp [Subtype.ext_iff, hus]
-    · rw [C'.translation_coord, if_neg fun hvs => hv (by rw [hvs]; exact s.2), add_zero]
+    · rw [C'.translation_coord, ite_eq_right fun hvs => hv (by rw [hvs]; exact s.2), add_zero]
 
 /-- The coefficient ideals `Ξ_n = (Ξ : t_v^n) ∩ 𝒪_{X_S}` of an invariant ideal `Ξ` of `X_T` are invariant. On the torus stable affine open set `U = U_x × 𝔸^S` of `A_S`, whose preimage under `q` is the torus stable affine open set `V` of `A_T` at a point over `x`, a section `g` lies in `Ξ_n` exactly when `q^* g t_v^n` lies in `Ξ`. The map `F ↦ κ(F) t_v^n` sends the weight `(ℓ, a)` of `K_S` to the weight `(ℓ, a' + n e_v)` of `K_T`, where `a'` extends `a` by `0`, and the sections of `Ξ` on `V` are graded. -/
 theorem Restricts.isInvariant_coeffIdeal (hq : C'.Restricts C q) (v : T)
@@ -389,7 +394,8 @@ theorem Restricts.isInvariant_coeffIdeal (hq : C'.Restricts C q) (v : T)
       C'.weightEquiv.symm (0, fun u => if u = v then (n : ℤ) else 0), fun μ₁ μ₂ h => ?_,
       fun μ y hy => ?_⟩
     · have h' := C'.weightEquiv.symm.injective (add_right_cancel h)
-      refine C.weightEquiv.injective (Prod.ext (congrArg Prod.fst h') (funext fun s => ?_))
+      have h1 : (C.weightEquiv μ₁).1 = (C.weightEquiv μ₂).1 := by simpa using congrArg Prod.fst h'
+      refine C.weightEquiv.injective (Prod.ext h1 (funext fun s => ?_))
       have := congrFun (congrArg Prod.snd h') ⟨s, hST s.2⟩
       simpa using this
     · rw [← C.weightEquiv.symm_apply_apply μ] at hy
@@ -512,7 +518,7 @@ theorem Restricts.isStable_sliceIdeal (hq : C'.Restricts C q) {v : T}
       exact hmul ih hJ
   refine ⟨Finset.sup'_induction _ _ (fun _ h₁ _ h₂ => h₁.sup h₂) fun l _ =>
       (((hq.isInvariant_coeffIdeal v hΞ.1 l).pow N).mul (ha.1.pow _)).mul (hab.1.pow _),
-    Finset.sup'_induction _ _ (p := fun J => (J.support : Set C.frame.X) ⊆ C.frame.boundary.support)
+    Finset.sup'_induction _ _ (p := fun J : C.frame.X.IdealSheafData => (J.support : Set C.frame.X) ⊆ C.frame.boundary.support)
       (fun _ h₁ _ h₂ y hy => h₁ (Scheme.IdealSheafData.support_antitone le_sup_left hy))
       fun l _ => hmul (hmul (hpow (hq.support_coeffIdeal_subset v hΞ.2.1 l) N)
         (hpow ha.2.1 _)) (hpow hab.2.1 _),
