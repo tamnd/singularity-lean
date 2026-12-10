@@ -33,7 +33,7 @@ namespace Singularity.Algebra
 theorem exists_sub_algebraMap_mem_maximalIdeal_adicCompletion (B : Type*) [CommRing B]
     [IsLocalRing B] [IsNoetherianRing B] (c : AdicCompletion (maximalIdeal B) B) :
     ∃ b : B, c - algebraMap B _ b ∈ maximalIdeal (AdicCompletion (maximalIdeal B) B) := by
-  obtain ⟨y, hy⟩ := (AdicCompletion.residueField_map_bijective B).2 (residue c)
+  obtain ⟨y, hy⟩ := (AdicCompletion.residueField_map_bijective B).2 (residue _ c)
   obtain ⟨b, rfl⟩ := residue_surjective y
   refine ⟨b, ?_⟩
   rw [← residue_eq_zero_iff, map_sub, ← hy, ResidueField.map_residue, sub_self]
@@ -49,10 +49,12 @@ theorem map_maximalIdeal_adicCompletionRingHom :
     (maximalIdeal (AdicCompletion (maximalIdeal B) B)).map
       (adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le) =
         maximalIdeal (AdicCompletion (maximalIdeal C) C) := by
-  rw [AdicCompletion.maximalIdeal_eq_map (R := B), Ideal.map_map,
-    AdicCompletion.maximalIdeal_eq_map (R := C), ← h, Ideal.map_map]
-  congr 1
-  exact RingHom.ext fun b => adicCompletionRingHom_algebraMap _ _ _ h.le b
+  have hc : (adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le).comp
+      (algebraMap B (AdicCompletion (maximalIdeal B) B)) =
+        (algebraMap C (AdicCompletion (maximalIdeal C) C)).comp (algebraMap B C) :=
+    RingHom.ext fun b => adicCompletionRingHom_algebraMap _ _ _ h.le b
+  rw [AdicCompletion.maximalIdeal_eq_map (R := B), Ideal.map_map, hc, ← Ideal.map_map, h,
+    AdicCompletion.maximalIdeal_eq_map (R := C)]
 
 /-- Let `B → C` be a map of Noetherian local rings with `m_B C = m_C`. Then the map `B̂ → Ĉ` of the completions is local. -/
 theorem isLocalHom_adicCompletionRingHom :
@@ -99,7 +101,6 @@ theorem flat_quotientMap_pow_adicCompletionRingHom [Module.Flat B C] (n : ℕ) :
       RingEquiv.ofBijective_apply, RingEquiv.trans_apply, Ideal.quotientMap_mk,
       Ideal.Quotient.algebraMap_quotient_map_quotient, Ideal.quotEquivOfEq_mk]
     rw [adicCompletionRingHom_algebraMap]
-    rfl
   have hg : Ideal.quotientMap _ φ Ideal.le_comap_map =
       (e₂.toRingHom.comp (algebraMap (B ⧸ maximalIdeal B ^ n)
         (C ⧸ (maximalIdeal B ^ n).map (algebraMap B C)))).comp e₁.symm.toRingHom := by
@@ -114,7 +115,7 @@ theorem flat_quotientMap_pow_adicCompletionRingHom [Module.Flat B C] (n : ℕ) :
 theorem flat_adicCompletionRingHom [Module.Flat B C] :
     (adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le).Flat := by
   set φ := adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le
-  letI := φ.toAlgebra
+  let _ := φ.toAlgebra
   have := isNoetherianRing_adicCompletion (maximalIdeal B)
   have := isNoetherianRing_adicCompletion (maximalIdeal C)
   show Module.Flat _ _
@@ -136,7 +137,7 @@ theorem faithfullyFlat_adicCompletionRingHom [Module.Flat B C] :
     RingHom.FaithfullyFlat
       (adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le) := by
   set φ := adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le
-  letI := φ.toAlgebra
+  let _ := φ.toAlgebra
   have : Module.Flat _ _ := flat_adicCompletionRingHom h
   have : IsLocalHom (algebraMap (AdicCompletion (maximalIdeal B) B)
       (AdicCompletion (maximalIdeal C) C)) := isLocalHom_adicCompletionRingHom h
