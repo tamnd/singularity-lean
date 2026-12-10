@@ -4,7 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.168 - 2026-12-11
+
+The main theorem over a perfect field now rests on a restated Statement P that patches frames by the codimension at points of the link, so Question 8.4.3 is no longer an input. Statement F over a perfect field reduces to an internal statement about separating flows, and Statement C reduces to configurations with an induction on the corank. Work on Statement M continues with Newton's method, separating polynomials and the outside and inside wild cases.
+
 ### Added
+
+- Statement P: the restated form with the codimension at points of the link, used by a new parallel version of the main theorem, and the chain conditions on a link frame with trivial frames in the class (PC.1; #3124, #3136).
+- Statement F: the reduction over perfect fields to the internal statement, virtual coordinates and power series models, almost orthogonal p-bases and their Hasse derivative bounds, big extensions and polydisc hulls, triangular frames, and the p-th root chart for wound frames (F4, F16 to F18, F20a, F32 part 1, F35 part 1; #3118, #3123, #3126, #3128, #3131, #3134, #3135).
+- Statement C: extension and transport of formal flows, configurations and the reduction of Statement C to them, and the induction on the corank (SC4, SC7, SC9; #3116, #3117, #3121).
+- Statement M: Newton's method for a square system over a henselian field, separating polynomials over an infinite field, almost orthogonal Taylor expansions at a p-th root, the normalization of the inside wild case, and the residue section of the outside case (W2 part 1, W3 part 1, W4, W7, O1; #3115, #3119, #3120, #3127, #3130).
+- From bounded derivations to Statement F: the bridge, an almost orthogonal separating p-basis with the Hasse bound, and a finite set that determines the ranks (T1, T3, T7; #3122, #3125, #3133).
+
+### Changed
+
+- The entry for the delta invariant cites Volume 4, Corollary 3.1.14 (#3114).
+
+### Details
 
 - New `Charts/Proof/CorankStep`, item SC9 of the proof of Statement C: the corank step as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect form of Statement C from positive radii, corank `0` and the step (`Charts.PushStep`, `Charts.configurationsHaveConclusions_of_pushStep`, `Charts.pushStep_of_relation`, `Charts.stableChartPerfectInDim_of_pushStep`).
 - New `Charts/Proof/Configuration`, item SC7 of the proof of Statement C: configurations, the data of Statement C with formal flows in place of coordinate translations, with their conclusions and their corank, the reduction of Statement C and of its perfect form to configurations and positive radii of the translations (which Statement C implies), and the strong induction on the corank (`Charts.Configuration`, `Charts.Configuration.Conclusion.IsConclusion`, `Charts.stableChartPerfectInDim_of_configurationsHaveConclusions`, `Charts.configurationsHaveConclusions_of_step`).
@@ -12,9 +28,6 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - New `Charts/Proof/FormalFlowExtension`, item SC4 of the proof of Statement C: a formal flow of `L` has exactly one extension to `L(a)` that fixes an algebraically independent tuple `a`, with the same cap and law; along a Gauss tuple of positive radii it keeps the radius and tightness (Lemma 21.1.8(a)); and a formal flow moves along an isometric isomorphism of subfields with the same radius (`Charts.FormalFlow.existsUnique_extension`, `Charts.FormalFlow.extendTuple`, `Charts.FormalFlow.radius_extendTuple`, `Charts.FormalFlow.transport`, `Charts.FormalFlow.radius_transport`). The entries of formalization.yaml for item SC2 (`Charts/Proof/FormalFlow`), which #3084 did not add, are added here.
 - New `Flows/Proof/Model/Defs`, item F18 of the proof of Statement F: virtual coordinates, the state frame of the descent (field, thickness, separability, grading, level) and power series models at level `j` with fibre coordinates (`Model.IsVirtualCoordinates`, `Model.StateFrame`, `Model.PowerSeriesModel`, `Model.ExistsPowerSeriesModel`) (#3118).
 - New `Flows/Proof/Level/HullDefs`, item F20a of the proof of Statement F: big isometric extensions, polydisc hulls, the tangent and hull settings at a level of the descent, and orthonormal flag frames (`Hull.BigIsometricExtension`, `Hull.PolydiscHull`, `Hull.TangentSetting`, `Hull.HullSetting`, `Hull.OrthonormalFlagFrame`) (#3131).
-
-### Fixed
-
 - The notes and docstrings of the count of the delta invariant cite Volume 4, Corollary 3.1.14, the number in the handbook, in place of Corollary 3.1.9.
 
 ## 0.11.167 - 2026-12-10
