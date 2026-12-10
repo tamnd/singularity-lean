@@ -31,6 +31,7 @@ The handbook gets the strict chain of the values `κ_i = ν(F^{[i]}(Z))` from Le
 * `main_step`: **Steps 2 to 5 of the proof of Theorem 9.41.4.**
 * `chain`: the induction on the degree.
 * `caseBAt_LD` and `caseBEveryPrimeStatement`: **Theorem 9.41.4.**
+* `mem_of_pow_mem_LD` and `exists_orderTop_not_mem_LD`: **Corollary 9.41.5, parts 2 and 1**, with no named hypothesis.
 
 ## What is not proved
 
@@ -882,5 +883,23 @@ theorem caseBEveryPrimeStatement (p : ℕ) [Fact p.Prime] : CaseBEveryPrimeState
   have := Fintype.ofFinite ι
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   exact caseBAt_LD bΓ hδ ha hH0 hH2 hΔ
+
+/-- **Corollary 9.41.5, part 2.** Assume (H0) and (H2), and let `Δ` be admissible. If `x ∈ H_Δ` and `x^p ∈ L_Δ`, then `x ∈ L_Δ`. This is `T5CaseBEveryPrime.mem_of_pow_mem_of_statement` with Theorem 9.41.4 (`caseBEveryPrimeStatement`). -/
+theorem mem_of_pow_mem_LD {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] [IsAlgClosed k]
+    {ι : Type} [Finite ι] {Γ₀ : AddSubgroup ℝ} (bΓ : Module.Basis ι ℤ Γ₀) {δ : ℕ → ℝ}
+    (hδ : IsExponentSeq Γ₀ δ) {a : ℕ → k} (ha : ∀ n, a n ≠ 0) (hH0 : H0 Γ₀ p δ) (hH2 : H2 Γ₀ p δ)
+    {Δ : AddSubgroup ℝ} (hΔ : IsAdmissible Γ₀ p Δ) {x : HahnSeries ℝ k} (hx : x ∈ HD k Δ)
+    (hxp : x ^ p ∈ LD Δ (ySeries p hδ a)) : x ∈ LD Δ (ySeries p hδ a) :=
+  mem_of_pow_mem_of_statement (caseBEveryPrimeStatement p) bΓ hδ ha hH0 hH2 hΔ hx hxp
+
+/-- **Corollary 9.41.5, part 1.** Assume (H0) and (H2), and let `Δ` be admissible. If `y ∉ L_Δ` and `y^{p^s} ∈ L_Δ`, then `L_Δ(y)` has an element of value outside `Δ`. So `L_Δ` has no proper immediate purely inseparable algebraic extension. This is `T5CaseBEveryPrime.exists_orderTop_not_mem_of_statement` with Theorem 9.41.4 (`caseBEveryPrimeStatement`). -/
+theorem exists_orderTop_not_mem_LD {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p]
+    [IsAlgClosed k] {ι : Type} [Finite ι] {Γ₀ : AddSubgroup ℝ} (bΓ : Module.Basis ι ℤ Γ₀)
+    {δ : ℕ → ℝ} (hδ : IsExponentSeq Γ₀ δ) {a : ℕ → k} (ha : ∀ n, a n ≠ 0) (hH0 : H0 Γ₀ p δ)
+    (hH2 : H2 Γ₀ p δ) {Δ : AddSubgroup ℝ} (hΔ : IsAdmissible Γ₀ p Δ) {y : HahnSeries ℝ k}
+    (hy : y ∉ LD Δ (ySeries p hδ a)) {s : ℕ} (hs : y ^ p ^ s ∈ LD Δ (ySeries p hδ a)) :
+    ∃ z ∈ Subfield.closure (insert y (LD Δ (ySeries p hδ a) : Set (HahnSeries ℝ k))),
+      ∃ m : ℝ, m ∉ Δ ∧ z.orderTop = m :=
+  exists_orderTop_not_mem_of_statement (caseBEveryPrimeStatement p) bΓ hδ ha hH0 hH2 hΔ hy hs
 
 end Singularity.T5CaseBProof
