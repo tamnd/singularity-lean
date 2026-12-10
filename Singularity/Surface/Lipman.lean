@@ -9,6 +9,7 @@ import Singularity.Surface.Lipman.NormalRationalCores
 import Singularity.Surface.Lipman.BlowupRationalCore
 import Singularity.Surface.Lipman.IsolatedSingular
 import Singularity.Surface.Lipman.NormalSurface
+import Singularity.Surface.Lipman.NormalSurfaceExcellent
 
 /-!
 # The theorem of Lipman and rational singularities
@@ -24,4 +25,5 @@ This module collects the files on the theorem of Lipman on surfaces and on ratio
 * `Singularity.Surface.Lipman.BlowupRationalCore`: the ring theoretic cores of blowups, normalization and rational singularities (Definitions 1.1.1, 1.1.4 and 1.2.1, Example 2.2.4, Lemma 2.3.9, part 2, and the ring steps of Lemmas 2.1.5, 2.1.8 and 2.2.5).
 * `Singularity.Surface.Lipman.IsolatedSingular`: the singular points of a normal surface form a finite set of closed points, for an affine scheme (Lemma 1.2.3 and Theorem 1.2.4).
 * `Singularity.Surface.Lipman.NormalSurface`: the same results for Noetherian schemes, and the finiteness of the normalization of an integral scheme that is locally of finite type over a field (Theorem 1.2.2, part 1, Lemma 1.2.3 and Theorem 1.2.4).
+* `Singularity.Surface.Lipman.NormalSurfaceExcellent`: the openness of the regular locus of an excellent scheme, and Theorem 1.2.4 for each normal excellent surface with no hypothesis (the last sentence of Theorem 1.2.4).
 -/

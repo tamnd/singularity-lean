@@ -39,7 +39,7 @@ The normalization of an integral scheme `X` is the relative normalization of `X`
 * Theorem 1.2.2, part 1, for a reduced scheme with several irreducible components. The normalization is then the disjoint union of the normalizations of the components. This file treats one integral scheme.
 * Theorem 1.2.2, part 2, for excellent schemes. Mathlib has no excellent rings and no Nagata rings, so the finiteness of the normalization of an excellent scheme is not in Lean. The equality `dim X^ν = dim X` and the excellence of `X^ν` are not in Lean either.
 * That `X^ν` is normal, that is, each local ring of `X^ν` is an integrally closed domain. Mathlib has no class for normal schemes.
-* The last claim of Theorem 1.2.4, that `Reg(X)` is open for each excellent surface. The theorems of this file take the openness of `Reg(X)` as a hypothesis. For a scheme that is locally of finite type over a field, `Singularity.regularLocus_isOpen_of_field` gives this hypothesis.
+* The theorems of this file take the openness of `Reg(X)` as a hypothesis. For an excellent scheme, `Singularity.regularLocus_isOpen_of_isExcellentScheme` in `Singularity/Surface/Lipman/NormalSurfaceExcellent.lean` gives it, and `Singularity.finite_isClosed_compl_regularLocus_of_isExcellentScheme` there is the last claim of Theorem 1.2.4, for each normal excellent surface. For a scheme that is locally of finite type over a field, `Singularity.regularLocus_isOpen_of_field` gives it.
 
 ## References
 
