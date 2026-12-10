@@ -87,8 +87,8 @@ theorem isValuative_of_kernelPoint_eq_genericPoint [IsIntegral X] (w : BethPoint
     refine hne ?_
     rw [h]
     exact ((genericPoint_spec X).mem_open_set_iff (X.basicOpen _).isOpen).2
-      (Set.nonempty_iff_ne_empty.2 fun he => hne' (by ext1; exact he))
-  rw [Scheme.basicOpen_eq_bot_iff] at hbot
+      (by simpa using (TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 hne')
+  rw [basicOpen_eq_bot_iff] at hbot
   rw [hbot, map_zero]
 
 /-- If `w'` lies over `w` for `f`, then `w'^s` lies over `w^s`. -/
@@ -123,9 +123,11 @@ theorem eq_genericPoint_of_map_eq {y : C.frame.X}
     change C.ν y ∈ U
     rw [hν]
     exact hη
-  have := (C.ν ∣_ U).isOpenEmbedding.injective (a₁ := ⟨y, hyU⟩) (a₂ := ⟨_, hη⟩)
-    (Subtype.ext (by rw [morphismRestrict_base_coe, morphismRestrict_base_coe]; exact hν))
-  exact congrArg Subtype.val this
+  let a : (C.ν ⁻¹ᵁ U : Scheme.{u}) := ⟨y, hyU⟩
+  let b : (C.ν ⁻¹ᵁ U : Scheme.{u}) := ⟨genericPoint C.frame.X, hη⟩
+  have hab : (C.ν ∣_ U) a = (C.ν ∣_ U) b :=
+    Subtype.ext (by rw [morphismRestrict_base_coe, morphismRestrict_base_coe]; exact hν)
+  exact congrArg Subtype.val ((C.ν ∣_ U).isOpenEmbedding.injective hab)
 
 /-- The morphism `Spec κ(ξ_w) ⟶ X` of a point `w` whose kernel point is the image of the generic point `η` of `Ỹ` factors through `Ỹ`: the residue field of `X` at `ξ` maps onto, hence isomorphically to, the residue field of `Ỹ` at `η`. -/
 theorem exists_comp_eq_toSpecField (w : BethPoint A.X)
@@ -136,10 +138,10 @@ theorem exists_comp_eq_toSpecField (w : BethPoint A.X)
   set η := genericPoint C.frame.X
   have hbij : Function.Bijective (g.residueFieldMap η).hom := by
     refine ⟨(g.residueFieldMap η).hom.injective, fun y => ?_⟩
-    obtain ⟨b, rfl⟩ := IsLocalRing.residue_surjective y
+    obtain ⟨b, rfl⟩ := C.frame.X.residue_surjective η y
     obtain ⟨a, rfl⟩ := C.stalkMap_genericPoint_surjective b
-    exact ⟨IsLocalRing.residue _ a, by
-      rw [← CommRingCat.comp_apply, ← Scheme.Hom.residue_residueFieldMap]; rfl⟩
+    exact ⟨A.X.residue _ a, by
+      rw [← CommRingCat.comp_apply, Scheme.Hom.residue_residueFieldMap, CommRingCat.comp_apply]⟩
   have key : ∀ p : Σ x : A.X, A.X.residueField x ⟶ CommRingCat.of w.ValuationField,
       p.1 = g η → ∃ i : Spec (.of w.ValuationField) ⟶ C.frame.X,
         i ≫ g = Spec.map p.2 ≫ A.X.fromSpecResidueField p.1 := by
@@ -203,10 +205,10 @@ theorem exists_isValuative_liesOver (w : A.Link)
     refine C.boundary_support hY ?_
     change (C.ν ≫ C.ideal.subschemeι) w₀.centre ∈ A.boundary.support
     rw [hw₀.1]
-    refine BethPoint.idealNorm_lt_one_iff.1 ?_
+    refine w.toBethPoint.idealNorm_lt_one_iff.1 ?_
     rw [hπ]
     exact Real.exp_lt_one_of_neg (by norm_num)
-  have hlt : w₀.idealNorm C.frame.boundary < 1 := BethPoint.idealNorm_lt_one_iff.2 hcentre
+  have hlt : w₀.idealNorm C.frame.boundary < 1 := w₀.idealNorm_lt_one_iff.2 hcentre
   have hpos : 0 < w₀.idealNorm C.frame.boundary := by
     obtain ⟨a, ha, hspan⟩ := C.frame.boundary_invertible w₀.centre
     have hmem : a ∈ stalkIdeal C.frame.boundary w₀.centre := hspan ▸ Ideal.mem_span_singleton_self a
