@@ -106,13 +106,6 @@ theorem WeakLogMonomializationAlong.foliatedLogMonomializationAlong {p : ℕ} (h
   obtain ⟨A', hAA', hA'V, hA', hreg', f', hf', hmon⟩ := h A hAV hA hreg f hfA hnot
   exact ⟨A', hAA', hA'V, hA', hreg', f', hf', hmon.isFoliatedMonomial hp E⟩
 
-/-- **Foliated log monomialization is the condition along each valuation.** `FoliatedLogMonomialization p n k` says that `FoliatedLogMonomializationAlong p k V` holds for each valuation `V` of each extension `E` of `k` with `trdeg_k E = n`. -/
-theorem foliatedLogMonomialization_iff_along (n : ℕ) :
-    FoliatedLogMonomialization.{u} p n k ↔
-      ∀ (E : Type u) [Field E] [Algebra k E], Algebra.trdeg k E = n →
-        ∀ V : ValuationSubring E, FoliatedLogMonomializationAlong p k V :=
-  Iff.rfl
-
 end Along
 
 section Truncated
@@ -211,12 +204,6 @@ theorem IsOneDependentValuation.rank_lt (h : IsOneDependentValuation n k V) :
   rw [hm] at h1 ⊢
   norm_cast at h1 ⊢
   omega
-
-variable {n k V} in
-/-- **A valuation of Statement 5 with rank 1 is a valuation of Statement 3.** -/
-theorem IsOneDependentValuation.isOpenCaseValuation (h : IsOneDependentValuation n k V)
-    (hrk : ringKrullDim V = 1) : IsOpenCaseValuation n k V :=
-  ⟨hrk, h.2, h.rank_lt⟩
 
 end Classes
 

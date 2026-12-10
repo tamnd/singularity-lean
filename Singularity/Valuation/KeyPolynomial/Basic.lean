@@ -136,16 +136,6 @@ theorem mul {f' g' : K[X]} (hf : MuEquiv μ f f') (hg : MuEquiv μ g g') :
 
 end MuEquiv
 
-/-- The polynomial `φ` `μ`-divides `φ * h` if `μ (φ * h) ≠ 0`. -/
-theorem muDvd_mul_self {φ h : K[X]} (h0 : μ (φ * h) ≠ 0) : MuDvd μ φ (φ * h) :=
-  ⟨h, MuEquiv.refl h0⟩
-
-/-- If `φ` `μ`-divides `f`, then `φ` `μ`-divides each polynomial that is `μ`-equivalent to `f`. -/
-theorem MuDvd.of_muEquiv {φ f g : K[X]} (hf : MuDvd μ φ f) (hfg : MuEquiv μ f g) :
-    MuDvd μ φ g := by
-  obtain ⟨h, hh⟩ := hf
-  exact ⟨h, hfg.symm.trans hh⟩
-
 /-- No polynomial `μ`-divides `0`. -/
 theorem not_muDvd_zero (φ : K[X]) : ¬ MuDvd μ φ 0 := by
   rintro ⟨h, hh⟩
@@ -463,13 +453,6 @@ theorem expansionCoeff_add (f g : K[X]) (j : ℕ) :
   | succ j ih =>
     rw [expansionCoeff_succ, expansionCoeff_succ, expansionCoeff_succ, add_divByMonic, ih]
 
-/-- The coefficients of the expansion of `-f` are the negatives of the coefficients of `f`. -/
-theorem expansionCoeff_neg (f : K[X]) (j : ℕ) :
-    expansionCoeff φ (-f) j = -expansionCoeff φ f j := by
-  induction j generalizing f with
-  | zero => exact neg_modByMonic f φ
-  | succ j ih => rw [expansionCoeff_succ, expansionCoeff_succ, neg_divByMonic, ih]
-
 /-- If `φ` is monic, then each coefficient of the expansion has degree less than the degree of `φ`. -/
 theorem degree_expansionCoeff_lt (hφ : φ.Monic) (f : K[X]) (j : ℕ) :
     (expansionCoeff φ f j).degree < φ.degree :=
@@ -626,11 +609,6 @@ theorem augmentedValuationFun_add_le_max (hφ : φ.Monic) (hd : 0 < φ.natDegree
     _ = max (μ (expansionCoeff φ f j) * γ ^ j) (μ (expansionCoeff φ g j) * γ ^ j) :=
         max_mul _ _ _
     _ ≤ _ := max_le_max (le_augmentedValuationFun hφ hd f j) (le_augmentedValuationFun hφ hd g j)
-
-/-- The augmented value of `-f` is the augmented value of `f`. -/
-theorem augmentedValuationFun_neg (f : K[X]) :
-    augmentedValuationFun μ φ γ (-f) = augmentedValuationFun μ φ γ f := by
-  simp only [augmentedValuationFun, natDegree_neg, expansionCoeff_neg, Valuation.map_neg]
 
 /-- The value of `f` is at most its value for the augmentation `[μ; φ, μ φ]`. In additive notation, `μ(f)` is at least the minimum of `μ(aⱼ) + jμ(φ)`. -/
 theorem map_le_augmentedValuationFun (hφ : φ.Monic) (hd : 0 < φ.natDegree) (f : K[X]) :

@@ -253,21 +253,6 @@ theorem exists_chart_mem_centerSubring [DecidableEq ι] [Algebra k V] [IsScalarT
   exact laurentMonomial_mem_chartAlgebra hx hCB
     (hEC a (Finset.mem_biUnion.mpr ⟨⟨z, hz⟩, Finset.mem_univ _, ha⟩))
 
-/-- **The valuation ring of `k(x)` is the union of the chart rings.** Each element of `k(x) ∩ V` lies in the localization of `k[u]` at the center of `V` for some chart. -/
-theorem exists_chart_mem_centerSubring_single [DecidableEq ι] [Algebra k V]
-    [IsScalarTower k V K] {x : ι → K} (hx : ∀ i, x i ≠ 0)
-    (hind : ∀ a : ι → ℤ, V.valuation (laurentMonomial x a) = 1 → a = 0) {z : K}
-    (hzx : z ∈ IntermediateField.adjoin k (Set.range x)) (hz : z ∈ V) :
-    ∃ B C : Matrix ι ι ℤ, B * C = 1 ∧ C * B = 1 ∧
-      (∀ l, V.valuation (laurentMonomial x (B l)) < 1) ∧
-        z ∈ centerSubring V (chartAlgebra k x B).toSubring := by
-  classical
-  obtain ⟨B, C, hBC, hCB, hpos, h⟩ := exists_chart_mem_centerSubring hx hind {z}
-    fun w hw => by
-      rw [Finset.mem_singleton.mp hw]
-      exact ⟨hzx, hz⟩
-  exact ⟨B, C, hBC, hCB, hpos, h z (Finset.mem_singleton_self z)⟩
-
 variable (k) in
 /-- **The blowups that order a finite set of monomials** (Volume 9, Lemma 4.6.10 of the handbook, the total order). Let the values of the nonzero elements `x_1, ..., x_m` be linearly independent over `ℤ`, and let `D` be a finite set of exponents. Then there is a chart such that the monomials `x^a`, `a ∈ D`, are totally ordered by divisibility in `k[u]`: for `a, a' ∈ D`, one of `x^{a'} / x^a` and `x^a / x^{a'}` lies in `k[u]`. Also each `x^a` with `a ∈ D` and `v(x^a) ≤ 1` lies in `k[u]`. -/
 theorem exists_chart_totallyOrdered [DecidableEq ι] {x : ι → K} (hx : ∀ i, x i ≠ 0)

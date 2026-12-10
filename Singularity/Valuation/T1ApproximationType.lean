@@ -632,12 +632,6 @@ theorem exists_isGLB_iff :
 
 end ImmediateOver
 
-/-- **The form of `T1TieLink` gives the form of `T1DistanceLink`.** If `w Λ` is the greatest lower bound of the values `w (t - a)`, then `ℓ = w Λ` satisfies the hypothesis `hℓ`. -/
-theorem le_valuation_sub_of_isGLB {ℓ : W.ValueGroup}
-    (h : IsGLB (Set.range fun a : K => W.valuation (t - algebraMap K F a)) ℓ) (a : K) :
-    ℓ ≤ W.valuation (t - algebraMap K F a) :=
-  h.1 ⟨a, rfl⟩
-
 /-- **The real endpoint exists** (the corrected endpoint). Let `F` be immediate over `K`, let `t ∉ K`, and let the value group be `MulArchimedean`. Then there is an order embedding `φ` of the value group with zero into `ℝ≥0`, and the real endpoint is the greatest lower bound of the real values `φ (w (t - a))`. It is not attained. -/
 theorem ImmediateOver.exists_realEndpoint [MulArchimedean W.ValueGroup]
     (hL : ImmediateOver v W.valuation) (ht : t ∉ Set.range (algebraMap K F)) :

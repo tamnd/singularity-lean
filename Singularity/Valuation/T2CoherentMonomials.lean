@@ -479,11 +479,6 @@ theorem exists_pow_div_eq_one {p : ℕ} {Λ : AddSubgroup (Additive Γ₀ˣ)}
   rw [div_pow, ← hf.map_nsmul ha, ← hf'.map_nsmul ha, heq _ hNa,
     div_self (hf'.ne_zero (G.nsmul_mem ha N))]
 
-/-- The quotient of two coherent systems on `G` is multiplicative on `G` and has the value `1`. -/
-theorem valuation_div_eq_one (hf : IsMonomialSection v G f) (hf' : IsMonomialSection v G f')
-    {a : Additive Γ₀ˣ} (ha : a ∈ G) : v (f a / f' a) = 1 := by
-  rw [map_div₀, hf.valuation_eq a ha, hf'.valuation_eq a ha, div_self (Units.ne_zero _)]
-
 /-- **The change of a coherent system by a character** (the research notes, stage T2.2, Lemma B4.1). If `f` is a coherent system on `G` and `χ` is multiplicative on `G` with `v (χ a) = 1`, then `f χ` is a coherent system on `G`. -/
 theorem mul (hf : IsMonomialSection v G f) {χ : Additive Γ₀ˣ → K}
     (hχ : ∀ a ∈ G, ∀ b ∈ G, χ (a + b) = χ a * χ b) (hχv : ∀ a ∈ G, v (χ a) = 1) :

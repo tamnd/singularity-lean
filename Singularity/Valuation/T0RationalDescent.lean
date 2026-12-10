@@ -91,10 +91,6 @@ theorem toField_tmul_one (h : Function.Surjective (algebraMap K (ResidueField S)
   change fieldEquiv h (residueMap K L S (l ⊗ₜ 1)) = l
   simp [fieldEquiv, residueMap]
 
-theorem toField_surjective (h : Function.Surjective (algebraMap K (ResidueField S))) :
-    Function.Surjective (toField h (L := L)) :=
-  fun l => ⟨l ⊗ₜ 1, toField_tmul_one h l⟩
-
 theorem ker_toField_eq (h : Function.Surjective (algebraMap K (ResidueField S))) :
     RingHom.ker (toField h (L := L)) = RingHom.ker (residueMap K L S) := by
   ext x

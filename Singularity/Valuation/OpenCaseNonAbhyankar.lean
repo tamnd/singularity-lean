@@ -169,13 +169,6 @@ theorem foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCase
     FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar.{u} p n k :=
   fun E _ _ htr V _ _ hV _ hO => h E htr V hV hO
 
-/-- **The new hypothesis is weaker than the original one.** `FoliatedLogMonomializationOutsideOpenCase p n k` gives `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar p n k`. -/
-theorem foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCase
-    (h : FoliatedLogMonomializationOutsideOpenCase.{u} p n k) :
-    FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar.{u} p n k :=
-  foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCaseAlgebraic
-    (foliatedLogMonomializationOutsideOpenCaseAlgebraic_of_outsideOpenCase h)
-
 /-- **Problem W and the new hypothesis give foliated log monomialization for valuations that are not Abhyankar.** Let `V` be a valuation of `E/k` with an affine model `A ⊆ V`. Then `k ⊆ V`. If `V` is a valuation of Statement 3, then Problem W gives the new model. If not, then `V` is not an Abhyankar valuation, and `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar` gives it. -/
 theorem foliatedLogMonomializationNonAbhyankar_of_problemW (hW : ProblemW.{u} p n k)
     (hout : FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar.{u} p n k) :

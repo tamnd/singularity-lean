@@ -483,9 +483,6 @@ noncomputable def centreRing (A : Subalgebra k (K k)) : Subring (K k) where
     rintro _ ⟨a, ha, s, hs, hs0, rfl⟩
     exact ⟨-a, A.neg_mem ha, s, hs, hs0, (neg_div _ _).symm⟩
 
-theorem mem_centreRing {A : Subalgebra k (K k)} {z : K k} :
-    z ∈ centreRing A ↔ ∃ a ∈ A, ∃ s ∈ A, v s = 0 ∧ z = a / s := Iff.rfl
-
 theorem mem_centreRing_of_mem {A : Subalgebra k (K k)} {a : K k} (ha : a ∈ A) :
     a ∈ centreRing A :=
   ⟨a, ha, 1, A.one_mem, AddValuation.map_one _, (div_one a).symm⟩
