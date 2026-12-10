@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.155 - 2026-12-10
+
+The one-blowup inputs lose their unused KatoChartNear field, and the dead code sweep removes 25 more unused declarations.
+
+### Changed
+
+- `OneBlowup.OneBlowupInputs` has the single field `toricResolution`; `OneBlowupInputs.of_charP` is `⟨toricResolutionOfLogRegularCharP p⟩`, and its callers are unchanged. Frames/OneBlowupGlue.lean no longer imports Control.LogChartNear (#3014).
+
+### Removed
+
+- The field `OneBlowupInputs.katoChartNear`, which no proof read after #2990 (#3014).
+- 25 unused declarations from 19 files of Singularity/Valuation, with no statement change (dead code sweep 5, #3013).
+
 ## 0.11.154 - 2026-12-10
 
 Volume 1, Theorem 4.4.4 and Corollary 4.4.8 hold for each complete local ring that contains a field, the log chart lemmas work over a base field instead of the prime field 𝔽_p, and the small dimension, compactification and local uniformization theorems have characteristic p forms with no input of Theorem 12.3.1.
