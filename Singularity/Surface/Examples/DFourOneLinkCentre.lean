@@ -67,7 +67,7 @@ noncomputable def chartSeminorm : MulRingSeminorm (idealChart I a) :=
       (blowupSchemeChartSections ha).toRingHom)
 
 theorem chartSeminorm_le_one (r : idealChart I a) : chartSeminorm v ha hc r ≤ 1 :=
-  v.le_one _
+  (comapSeminorm_apply _ _ r).trans_le (v.le_one _)
 
 theorem chartSeminorm_eq_sectionValue (r : idealChart I a) :
     chartSeminorm v ha hc r =
@@ -141,6 +141,15 @@ theorem eq_of_chartIdealOf_eq {P P' : blowupScheme I} (hP : P ∈ blowupSchemeCh
 
 end Chart
 
+/-- The germ of the global section `b` of the blowup, written as the pullback of `b` along the
+blowup map. -/
+theorem germ_blowupGlobalSection {A : Type u} [CommRing A] (I : Ideal A) (x : blowupScheme I)
+    (b : A) :
+    (blowupScheme I).presheaf.germ ⊤ x trivial (blowupGlobalSection I b) =
+      (blowupScheme I).presheaf.germ (blowupSchemeToSpec I ⁻¹ᵁ ⊤) x trivial
+        ((blowupSchemeToSpec I).app ⊤ ((Scheme.ΓSpecIso (CommRingCat.of A)).inv b)) :=
+  rfl
+
 /-! ### Rings with a residue field `k` -/
 
 section Residue
@@ -186,7 +195,7 @@ theorem sectionValue_lift
   have hL := BethPoint.liesOver_comap (blowupSchemeToSpec _) (LinkPoint.lift hp w).toBethPoint
   rw [← LinkPoint.comap_toBethPoint, LinkPoint.comap_lift] at hL
   obtain ⟨_, hL⟩ := hL
-  rw [sectionValue_top_eq, linkValue, sectionValue_top_eq]
+  rw [sectionValue_top_eq, linkValue, sectionValue_top_eq, germ_blowupGlobalSection]
   exact hL ⊤ trivial (toSection k b)
 
 /-- On a chart of `X_1` that contains the reduction of `w`, the value of `b ∈ A` is `|b|_w`. -/
