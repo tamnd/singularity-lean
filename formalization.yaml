@@ -2483,6 +2483,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F11 of the plan for the proof of Statement F. If kappa is algebraically closed with uncountable transcendence degree over k, the Hahn field kappa((t^R)) is a large valued field over k.'
+    - name: Singularity.linearIndependent_of_sum_smul_ne_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F3 of the plan for the proof of Statement F. Elements of a torsion-free abelian group whose combinations with coefficients 0 to p - 1, not all zero, are never p times an element are linearly independent over Z.'
+    - name: Singularity.card_le_rank_of_sum_smul_ne_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F3 of the plan for the proof of Statement F. A family of elements as in linearIndependent_of_sum_smul_ne_smul has at most dim_Q (Q ⊗ Γ) members, which bounds the value part of a graded p-basis by the rational rank.'
+    - name: Singularity.algebraicIndependent_of_isPIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F3 of the plan for the proof of Statement F. Over a perfect field k, a finite p-independent subset of a field over k is algebraically independent over k.'
+    - name: Singularity.card_le_trdeg_of_isPIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F3 of the plan for the proof of Statement F. Over a perfect field k, a finite p-independent subset of a field L has at most trdeg_k L elements, which bounds the residue part of a graded p-basis by the residue transcendence degree.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
