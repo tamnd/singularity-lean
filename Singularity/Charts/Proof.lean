@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.Proof.AdditivePolynomial
 import Singularity.Charts.Proof.FormalFlow
+import Singularity.Charts.Proof.RadiusProperties
 
 /-!
 # The proof of Statement C
@@ -12,4 +13,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 
 * `Singularity.Charts.Proof.AdditivePolynomial`: additive polynomials in characteristic `p`. The root set of a separable `p`-polynomial is a finite subgroup, each finite subgroup `W` is the root set of exactly one monic separable `p`-polynomial `P_W`, such polynomials are surjective over an algebraically closed field, and the absolute values of `P_W` and of the roots.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
+* `Singularity.Charts.Proof.RadiusProperties`: the radius of a formal flow as a maximum, its invariance under isometric transport, its semicontinuity under transport that keeps finitely many absolute values, and its behaviour under a Gauss extension.
 -/
