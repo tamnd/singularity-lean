@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Flows/Proof/Level/Terminal`, item F22 of the proof of Statement F: the variables are a quotient polydisc and an Artin-Schreier tower of height `0`, so every power series model has quotient coordinates of the kind `top`, which proves the input `Model.ExistsTopCoordinates` of the descent (`Model.existsTopCoordinates`, `Model.PowerSeriesModel.hasQuotientCoordinates_top`) (#3205)
+
 ## 0.11.171 - 2026-12-11
 
 Statement C now has its corank 0 case for configurations whose flows have polynomial models, and the false form without that hypothesis is gone. Statement F gains the pre-arc theorem from restricted series lifts, the inputs of the bound on wound transporters, and the step statements of the initial model and of the existence of lifts; three of its inputs are restated so that they hold. Statement M gains the exchanged field, reduced polynomials and the new state of the outside case.
