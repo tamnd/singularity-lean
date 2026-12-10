@@ -29,6 +29,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.143 - 2026-12-10
+
+Proposition 12.1.4 and Theorem 12.3.1 are proved in characteristic p with no hypotheses, Theorem 8.5.1 now rests on Statement P alone, and Problems 11.9.8 and 11.9.9 and Proposition 3.50.7 (2 gives 1) are proved with no hypothesis.
+
+### Added
+
+- `HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP` and `ToricResolutionOver`: Proposition 12.1.4 over an F-finite field of characteristic p, with no cited input (#2941).
+- Theorem 12.3.1 in characteristic p with no hypotheses (#2942).
+- `goodRingTowerBase_holds`, `goodRingPthRootStepDefect_holds` and `propertyMOfGoodRing_holds`: Problems 11.9.8 and 11.9.9 and Proposition 3.50.7 (2 gives 1), with no hypothesis (#2943).
+
+### Changed
+
+- Theorem 8.5.1 takes only Statement P, and the forms of Theorem 8.5.2 no longer take `OneBlowupInputs` (#2942).
+- Stale notes in formalization.yaml for items (d) to (j) are corrected (#2943).
+
 ## 0.11.142 - 2026-12-10
 
 The characteristic p toric step of Theorem 12.1.3 is proved with no hypotheses, so OneBlowupInputs holds outright in characteristic p. Theorem 6.5.6 is proved outright over an F-finite field of characteristic p, Theorem 6.4.5(3) holds over any domain, the birational case of the theorem of Nagata (Stacks 0334, Step 5) is proved, and Proposition 20.2.4 is no longer a hypothesis of Lemma 21.1.7.
