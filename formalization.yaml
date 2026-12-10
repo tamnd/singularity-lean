@@ -90912,6 +90912,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.6 of the handbook (node SG0V100615), R3-6 step 2: in the same setting, a log fan whose cone complex has regular exponents gives the conclusion of Theorem 6.5.6. The general theorem stays cited.'
+    - name: Singularity.LogFanData.exists_isRegularMonomialIdealAt_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), R3-6 step 2: on a Noetherian scheme, a log fan gives an ideal sheaf that is a regular monomial ideal at every point. This is LogFanData.exists_isRegularMonomialIdealAt with the regular exponents of ConeComplex.hasRegularExponents put in, with no hypothesis on the exponents. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogFanData.toricResolution_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203): on an integral Noetherian scheme in characteristic p with universally finite normalizations locally, a log fan gives the conclusion of Theorem 12.1.3. This is LogFanData.toricResolution with ConeComplex.hasRegularExponents put in. Kato A.3.4 in general stays cited. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogFanData.logRegularResolution_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.6 of the handbook (node SG0V100615): in the same setting, a log fan gives the conclusion of Theorem 6.5.6. This is LogFanData.logRegularResolution with ConeComplex.hasRegularExponents put in. The general theorem stays cited. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogRegularResolutionCharP
       kind: statement
       status: proved
