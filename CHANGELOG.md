@@ -4,7 +4,25 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.149 - 2026-12-10
+
+The first pieces of the proof that finitely generated algebras over a field of characteristic 0 are G-rings are in: derivations extend to localizations and adic completions, and the G-ring property follows from regular formal fibres of the polynomial rings. Corollary 9.41.5 of Volume 9 drops its last named hypothesis, Corollary 2.2.3 of Volume 5 moves next to the theorem of Knaf and Kuhlmann, and the first step of a proof of Proposition 23.3.5 without Appendix A.6.9 is proved.
+
 ### Added
+
+- `localizationDerivation`, `adicCompletionDerivation`, `localizationPDeriv` and `completionPDeriv`: a derivation extends to each localization and each adic completion, over any ring, and the partial derivatives of a polynomial ring extend to k[x]_P and its completion (#2978).
+- `isGeometricallyRegular_of_isRegularRing_of_charZero`, `isRegularAlgebra_of_isRegularLocalRing_quotient_of_charZero`, `isGRing_of_formalFibre_of_charZero` and `isGRing_of_finiteType_of_formalFibre`: a finitely generated algebra over a field of characteristic 0 is a G-ring if the formal fibres of the polynomial rings have regular local rings (#2979).
+- `mem_range_of_forall_algEquiv_apply_eq`: for algebraically closed fields k inside Ω, the elements of Ω fixed by every automorphism over k lie in k, the first step of Proposition 23.3.5 without Appendix A.6.9 (#2980).
+- `T5CaseBProof.mem_of_pow_mem_LD` and `exists_orderTop_not_mem_LD`: Corollary 9.41.5 of Volume 9, parts 1 and 2, with no named hypothesis, in the archive (#2975).
+- Theorem 7.4.19, Theorem 7.4.27, part 4, and Proposition 3.50.7 of Volume 9 with no named hypothesis (#2974, released in 0.11.148 without an entry here).
+
+### Changed
+
+- `hasLocalUniformization_of_isAbhyankarValuation_of_fg` and `_of_perfectField` (Corollary 2.2.3 of Volume 5) move to Abhyankar/PerfectUniformization.lean and no longer take `localUniformization_abhyankar`, which breaks an import cycle (#2977).
+- The entries filed under Unreleased move to Details below, and from now on each release takes them over. Apart from those for #2975 to #2980, they were released in 0.11.140 to 0.11.148 and are summed up in those sections.
+
+### Details
+
 - G-rings over a field of characteristic 0 from the formal fibres: a finitely generated algebra over a field of characteristic 0 is a G-ring if the formal fibres of the polynomial rings have regular local rings (`isGRing_of_finiteType_of_formalFibre`), with the steps that regular rings over such a field are geometrically regular and that regular local rings of the fibres make a flat Noetherian algebra regular (`Singularity/Algebra/GRingCharZeroFiniteType.lean`).
 - Derivations of a localization and of an adic completion: a derivation `D` of a `k`-algebra `A` extends to each localization of `A` (`localizationDerivation`) and to each adic completion of `A` (`adicCompletionDerivation`), and the partial derivatives of `k[x_i : i ∈ σ]` extend to the local ring at a prime and to its completion (`localizationPDeriv`, `completionPDeriv`), for Matsumura, Theorem 32.4 over a field of characteristic 0 (`Singularity/Algebra/DerivationCompletion.lean`).
 - Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for algebraically closed fields k ⊆ Ω, the elements of Ω fixed by every automorphism of Ω over k are those of k (`mem_range_of_forall_algEquiv_apply_eq`, `exists_algEquiv_apply_ne`, `AllFields/AutFixedField.lean`).
@@ -30,15 +48,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5 (Kunz): an F-finite Noetherian ring of characteristic p is universally catenary and excellent (`isUniversallyCatenary_of_isFFinite`, `isExcellent_of_isFFinite`, `Algebra/FFiniteExcellent.lean`). The named input `KunzExcellence` is now proved as `kunzExcellence` (#2835).
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
-
-### Changed
 - Proposition 6.2.11(3) (`IsNormalization.exists_isBlowup`) no longer takes the cited input FiniteIsProjectiveHom (Appendix A.2.3, a finite morphism is projective): it is proved by gluing Proposition 6.2.11(1) over an affine open cover where an ideal sheaf inside the conductor is principal, and it moves to `Scheme/NormalizationBlowupAffine.lean`.
 - Proposition 23.3.5: the cited input GenusOneWeierstrassModel (Appendix A.6.9(d)) now asks for genus 1 after a base change to a field extension, so it also packages the first equality of Appendix A.6.8(c), the genus under field extension (Hartshorne, Proposition III.9.3). The named input GenusBaseChange is removed, and its hypothesis is dropped from exists_variableChange_of_isPullback, exists_weierstrassModels_of_isPullback and InfLaurent.not_descends_ellipticPair.
 - Proposition 23.3.5: the cited input GenusOneWeierstrassModel (Appendix A.6.9(d)) now takes a proper curve in place of a projective one, so it packages Appendix A.6.8(b), proper curves are projective (Stacks, Tag 0A26). The named input ProperDimOneIsProjective is removed, and its hypothesis is dropped from exists_variableChange_of_isPullback, exists_weierstrassModels_of_isPullback and InfLaurent.not_descends_ellipticPair.
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
-
-### Removed
 - The cited input `FiniteIsProjectiveHom` (Appendix A.2.3), which no proof uses any more.
 
 ## 0.11.148 - 2026-12-10
