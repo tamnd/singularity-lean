@@ -12,12 +12,13 @@ import Singularity.Charts.LargeExtension
 
 Proposition 20.2.4 of Volume 10 of the handbook. Let `k` have characteristic `p` and `κ ⊇ k` be algebraically closed, with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Then the model `Ω = κ((t^ℝ))` is large over `k` (Definition 20.2.3(b)), and an isometric automorphism of `Ω` can be prescribed on a small subfield `F` and on a finite Gauss tuple over it.
 
-These are the fields `κ` over which Statement C, `Charts.StableChartWith`, is quantified. So for `k` of characteristic `p` the model is large for every `κ` in its range, and `isLarge_model` discharges the hypothesis `IsLarge k κ` of Lemma 21.1.7 (`Charts.IsGenericFlow.exists_extend` and the other results of `Singularity/Charts/GaussFlow.lean`) there.
+These are the fields `κ` over which Statement C, `Charts.StableChartWith`, is quantified. So for `k` of characteristic `p` the model is large for every `κ` in its range, and `isLarge_model` discharges the hypothesis `IsLarge k κ` of Lemma 21.1.7 (`Charts.IsGenericFlow.exists_extend` and the other results of `Singularity/Charts/GaussFlow.lean`) there. The results with the `_model` suffix below are Lemma 21.1.7(b) and (c) with that hypothesis filled, as the book states them.
 
 ## Main results
 
 * `Charts.isLarge_model`: Proposition 20.2.4(a) and (b), the model is large.
 * `Charts.IsLarge.exists_isIsometric_of_isGaussTuple`: Proposition 20.2.4(c), for any large model.
+* `Charts.IsGenericFlow.exists_extend_model`, `Charts.IsGenericFlow.exists_extend_fixing_model`, `Charts.exists_isTorusFlow_model` and `Charts.exists_isTorusFlow_of_isGaussTuple_model`: Lemma 21.1.7(b) and (c) in the model, with no hypothesis `IsLarge k κ`.
 
 ## The proof
 
@@ -70,5 +71,74 @@ theorem exists_isIsometric_of_isGaussTuple
     ∃ j : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsIsometric j ∧ (∀ f : F, j f = σ f) ∧
       ∀ i, j (a i) = a' i :=
   (isLarge_model h0 h1).exists_isIsometric_of_isGaussTuple hF ha hc ha'
+
+section GenericFlow
+
+/-! ### Lemma 21.1.7(b) and (c) in the model
+
+The results of `Singularity/Charts/GaussFlow.lean` take the hypothesis `IsLarge k κ`, Definition 20.2.3(b). The book states Lemma 21.1.7 for the model `Ω`, which is large by Proposition 20.2.4. These are those results with `IsLarge k κ` filled by `isLarge_model`. -/
+
+open Monomialization
+
+variable {F : IntermediateField k (HahnSeries ℝ κ)} {ι : Type*}
+  {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+
+/-- **Lemma 21.1.7(b)** (Volume 10), in the model, with Proposition 20.2.4 proved. Let `k` have characteristic `p`, the standing convention, and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `trdeg_k F ≤ ℵ₀`, `a` a Gauss tuple of radius `1` over `F` and `g` a generic flow over `(F, a)`, for a class of isometric automorphisms closed under composition on the right with isometric automorphisms that fix `k`. Let `b` be a finite Gauss tuple of positive radii `c` over `F(a)`, and `ε_i ∈ F(a)^h` with `|ε_i| = 1`. Then `a` is a Gauss tuple of radius `1` over `F(b)`, and there is a generic flow `g'` over `(F(b), a)` that agrees with `g` on `F(a)^h` and has `g'(b_i) = ε_i b_i` for every `i`. -/
+theorem IsGenericFlow.exists_extend_model
+    {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+    (hF : Algebra.trdeg k F ≤ ℵ₀) (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} (ha : IsGaussTuple F a fun _ => 1)
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsGenericFlow G F a g) [Finite ι]
+    {b : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hc : ∀ i, 0 < c i)
+    (hb : IsGaussTuple (adjoinTuple F a) b c) {ε : ι → HahnSeries ℝ κ}
+    (hε : ∀ i, ε i ∈ henselization (adjoinTuple F a)) (hε1 : ∀ i, absVal (ε i) = 1) :
+    IsGaussTuple (adjoinTuple F b) a (fun _ => 1) ∧
+      ∃ g', IsGenericFlow G (adjoinTuple F b) a g' ∧
+        (∀ x ∈ henselization (adjoinTuple F a), g' x = g x) ∧ ∀ i, g' (b i) = ε i * b i :=
+  hg.exists_extend (isLarge_model h0 h1) hF hGiso hG ha hc hb hε hε1
+
+/-- **Lemma 21.1.7(c), a generic flow extends** (Volume 10), in the model, with Proposition 20.2.4 proved. Under the hypotheses of `Charts.IsGenericFlow.exists_extend_model`, every generic flow `g` over `(F, a)` extends to a generic flow over `(F(b), a)` that agrees with `g` on `F(a)^h` and fixes every `b_i`. -/
+theorem IsGenericFlow.exists_extend_fixing_model
+    {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+    (hF : Algebra.trdeg k F ≤ ℵ₀) (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    {N : ℕ} {a : Fin N → HahnSeries ℝ κ} (ha : IsGaussTuple F a fun _ => 1)
+    {g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ} (hg : IsGenericFlow G F a g) [Finite ι]
+    {b : ι → HahnSeries ℝ κ} {c : ι → ℝ≥0} (hc : ∀ i, 0 < c i)
+    (hb : IsGaussTuple (adjoinTuple F a) b c) :
+    ∃ g', IsGenericFlow G (adjoinTuple F b) a g' ∧
+      (∀ x ∈ henselization (adjoinTuple F a), g' x = g x) ∧ ∀ i, g' (b i) = b i :=
+  hg.exists_extend_fixing (isLarge_model h0 h1) hF hGiso hG ha hc hb
+
+/-- **Lemma 21.1.7(c), torus flows** (Volume 10), in the model, with Proposition 20.2.4 proved. Let `k` have characteristic `p` and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `F` be a subfield of `Ω` with `trdeg_k F ≤ ℵ₀`, `a` a Gauss tuple of radius `1` over `F` and `b` a Gauss tuple of positive radii over `F(a)`, for a class of isometric automorphisms that contains the identity and is closed under composition on the right with isometric automorphisms that fix `k`. Then for every `i` and `l` there is a generic flow over `(F(b), a)` that is a torus flow for `b_i` over `F` with `b_i ↦ b_i (1 + a_l)`. -/
+theorem exists_isTorusFlow_model
+    {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+    (hF : Algebra.trdeg k F ≤ ℵ₀) (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+    (ha : IsGaussTuple F a fun _ => 1) {j : ℕ} {b : Fin j → HahnSeries ℝ κ} {c : Fin j → ℝ≥0}
+    (hc : ∀ i, 0 < c i) (hb : IsGaussTuple (adjoinTuple F a) b c) (i : Fin j) (l : Fin N) :
+    ∃ g, IsGenericFlow G (adjoinTuple F b) a g ∧ IsTorusFlow F b i a g ∧
+      g (b i) = b i * (1 + a l) :=
+  exists_isTorusFlow (isLarge_model h0 h1) hF hGiso hG hG1 ha hc hb i l
+
+/-- **Lemma 21.1.7(c)** (Volume 10), as in the book, in the model, with Proposition 20.2.4 proved. Let `k` have characteristic `p` and `κ ⊇ k` be algebraically closed with transcendence degree over `k` larger than `ℵ₀` and than `#k`. Let `K₀` be a subfield of `Ω` with `trdeg_k K₀ ≤ ℵ₀`, `T` a Gauss tuple of positive radii over `K₀`, `K = K₀(T)` and `a` a Gauss tuple of radius `1` over `K`. Then for every `i` and `l` there is a generic flow over `(K, a)` that is a torus flow for `T_i` over `K₀` with `T_i ↦ T_i (1 + a_l)`. -/
+theorem exists_isTorusFlow_of_isGaussTuple_model
+    {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
+    (h0 : ℵ₀ < Algebra.trdeg k κ) (h1 : #k < Algebra.trdeg k κ)
+    (hF : Algebra.trdeg k F ≤ ℵ₀) (hGiso : ∀ g, G g → IsIsometric g)
+    (hG : ∀ g τ, G g → IsIsometric τ → FixesGround k τ → G (τ.trans g))
+    (hG1 : G (RingEquiv.refl _)) {j : ℕ} {T : Fin j → HahnSeries ℝ κ} {c : Fin j → ℝ≥0}
+    (hc : ∀ i, 0 < c i) (hT : IsGaussTuple F T c) {N : ℕ} {a : Fin N → HahnSeries ℝ κ}
+    (ha : IsGaussTuple (adjoinTuple F T) a fun _ => 1) (i : Fin j) (l : Fin N) :
+    ∃ g, IsGenericFlow G (adjoinTuple F T) a g ∧ IsTorusFlow F T i a g ∧
+      g (T i) = T i * (1 + a l) :=
+  exists_isTorusFlow_of_isGaussTuple (isLarge_model h0 h1) hF hGiso hG hG1 hc hT ha i l
+
+end GenericFlow
 
 end Singularity.Charts
