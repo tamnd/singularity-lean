@@ -5,6 +5,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ## Unreleased
 
 ### Added
+- Theorem 12.3.1 over F-finite fields of characteristic p with no hypotheses (`OneBlowup.strongResolutionOfGlobalR`, `GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), and Theorem 8.5.1 from Statement P alone (`oneBlowup_of_framePatching`, `Frames/ReductionMain.lean`).
 - Theorem 6.2.4, Step 5 of Stacks, Tag 0334: the local birational statement gives the birational case of the theorem of Nagata, so `CompleteLocalNagataOf n` implies `NagataBirationalN1 n` (`NagataBirationalLocalN1.nagataBirationalN1`, `NagataBirationalN1.of_completeLocalNagata`, `Algebra/NagataBirational.lean`).
 - Lemma 21.1.7(b) and (c) in the model, with Proposition 20.2.4 proved: for k of characteristic p and κ algebraically closed with transcendence degree over k larger than ℵ₀ and #k, generic flows extend and torus flows exist with no hypothesis IsLarge k κ, which isLarge_model fills (`IsGenericFlow.exists_extend_model`, `IsGenericFlow.exists_extend_fixing_model`, `exists_isTorusFlow_model`, `exists_isTorusFlow_of_isGaussTuple_model`, `Charts/ModelLarge.lean`).
 - Proposition 12.1.4 over an F-finite field of characteristic p with no cited input (`HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP`, `Frames/ToricModel.lean`): the proof takes Theorem 12.1.3 only over the ground field (`ToricResolutionOver`), which `toricResolutionOfLogRegularCharP` proves there. Kato's general A.3.4 stays cited outside that setting.
@@ -25,6 +26,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
 ### Changed
+- Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
 ## 0.11.142 - 2026-12-10

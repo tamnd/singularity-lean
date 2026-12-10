@@ -7106,10 +7106,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 12.3.1, one blowup from global property (R), for a general ideal with V(J) inside B: Steps 6 and 7 of the proof, by Proposition 12.2.6 and Lemma 12.3.3, from the output of Steps 1 to 5, which are hypotheses.'
-    - name: Singularity.oneBlowup_of_propertyRAt_of_inputs
+    - name: Singularity.GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Theorem 8.5.1 with Theorem 12.3.1: Statement P and OneBlowupInputs give ReductionFFiniteInDim.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.3.1 (map node SG0V10120A) over an F-finite field k of characteristic p, in dimension at most n, with no hypotheses: global property (R) of the trivial link frames over k of dimension at most n gives OneBlowupMonomialInDim n k. The inputs A.3.2 and Theorem 12.1.3 in characteristic p are filled by OneBlowupInputs.of_charP p (katoChartNear, toricResolutionOfLogRegularCharP), and Proposition 9.1.2(c) is proved in characteristic p (katoLogRefinement_of_field). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.OneBlowup.strongResolutionOfGlobalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.3.1 (map node SG0V10120A) over F-finite fields of characteristic p with no hypotheses: StrongResolutionOfGlobalRFFiniteInDim p n, from strongResolutionOfGlobalR_of_inputs and OneBlowupInputs.of_charP p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.oneBlowup_of_framePatching
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 8.5.1 (map node SG0V10080N) from Statement P alone: Statement P, the abstract patching theorem (Theorem 11.2.4) and Theorem 12.3.1, proved in characteristic p (OneBlowup.strongResolutionOfGlobalR), give ReductionFFiniteInDim p n. It replaces oneBlowup_of_propertyRAt_of_inputs, which also took the inputs of Theorem 12.3.1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.interior_compl_regularLocus_of_isReduced
       kind: theorem
       status: proved
@@ -7125,7 +7133,7 @@ status:
     - name: Singularity.oneBlowup_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Corollary 8.5.2, first part, over the F-finite field k of characteristic p: Statements M_n(k), F_n(k) and C_n(k) with parts (a), (b) and (c) of Question 8.4.3 for k, Statement P_n(k) and the inputs of Theorem 12.3.1 give OB_n(k). As in the book, the statements are assumed for k alone: Theorem 11.2.4 and Theorem 12.3.1 are used over k.'
+      note: 'Milestone M2, issue #1432. Corollary 8.5.2, first part, over the F-finite field k of characteristic p: Statements M_n(k), F_n(k) and C_n(k) with parts (a), (b) and (c) of Question 8.4.3 for k, and Statement P_n(k) give OB_n(k); the inputs of Theorem 12.3.1 are proved in characteristic p and no longer hypotheses (OneBlowupInputs.of_charP). As in the book, the statements are assumed for k alone: Theorem 11.2.4 and Theorem 12.3.1 are used over k.'
     - name: Singularity.exists_isStrongResolution_of_statements
       kind: theorem
       status: proved
@@ -7133,7 +7141,7 @@ status:
     - name: Singularity.linkPatchingInDim_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2 at each F-finite field: parts (a), (b) and (c) of Question 8.4.3, Statement P and the inputs of Theorem 12.3.1 over every F-finite field of characteristic p give LinkPatchingInDim.'
+      note: 'Milestone M2, issue #1432. The field linkPatching of PatchedKernelsInDim from Corollary 8.5.2 at each F-finite field: parts (a), (b) and (c) of Question 8.4.3, and Statement P over every F-finite field of characteristic p give LinkPatchingInDim; the inputs of Theorem 12.3.1 are proved in characteristic p and no longer hypotheses.'
     - name: Singularity.BethPoint.norm_le_one
       kind: theorem
       status: proved
