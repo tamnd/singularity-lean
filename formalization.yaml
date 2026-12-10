@@ -2419,6 +2419,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Woundness is invariant under a lower unitriangular linear change of coordinates over k.'
+    - name: Singularity.HahnField.exists_forall_le_orderTop_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F11 of the plan for the proof of Statement F. In a Hahn field R((t^Gamma)), a family of balls {x : gamma <= ord(x - c)} that meet pairwise has a common point, built coefficient by coefficient.'
+    - name: Singularity.Charts.isSphericallyComplete_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F11 of the plan for the proof of Statement F. The Hahn field kappa((t^R)) with the absolute value exp(-ord) is spherically complete.'
+    - name: Singularity.Charts.absVal_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F11 of the plan for the proof of Statement F. Every nonnegative real number is the absolute value of an element of kappa((t^R)).'
+    - name: Singularity.Charts.isLargeValuedField_absVal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F11 of the plan for the proof of Statement F. If kappa is algebraically closed with uncountable transcendence degree over k, the Hahn field kappa((t^R)) is a large valued field over k.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
