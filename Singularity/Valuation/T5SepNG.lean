@@ -128,7 +128,7 @@ def SeparableNoGoodPair (p : ℕ) : Prop :=
 
 /-- **(SEP-NG) at `τ = 1`** ((SEP-NG)`_{τ=1}`, Definition 9.99.1, part 3, and Question 9.99.18 of the handbook, Volume 9, Section 9.99). The statement `SeparableNoGoodPair` for the NG bases with `τ = 1` (`Singularity.T5ClassO.HasTauOne`). The field `F_ex` of Theorem 9.71.8 is such a base (Example 9.99.5), so the statement is not vacuous.
 
-This is a definition of a proposition, not an axiom. It is open in the handbook. -/
+This is a definition of a proposition, not an axiom. Question 9.99.18 asks for it, and Theorem 9.112.9 of the handbook proves it. `Singularity.T5PerfectDensity.separableNoGoodPairTauOne_holds` proves it in Lean. -/
 def SeparableNoGoodPairTauOne (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -211,7 +211,7 @@ def HenselianRationalBothInfinite (p : ℕ) : Prop :=
 
 On paper: `F` lies in the completion `K̂₀`, so `N₂` does too ((R6) of Section 9.60). The compositum of `L` and `K̂₀` is finite and immediate over `K̂₀`, and `K̂₀` has no proper immediate algebraic extension (Lemma 9.99.11, or Theorem 6.23.8 for `m ≥ 2`, so (M1) of Section 3.55 and [Kuh10]). So `L ⊆ K̂₀`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean: the completion `K̂₀` and Lemma 9.99.11 are not in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5SepOpen.immediateInClosureOfDenseBase_holds` proves it. -/
 def ImmediateInClosureOfDenseBase (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
@@ -232,7 +232,7 @@ def ImmediateInClosureOfDenseBase (p : ℕ) : Prop :=
 
 On paper: `F' = C(t₁, t₂, θ₁, ..., θᵣ)` with `L = N₂(θ₁, ..., θᵣ)` lies in the completion of `C`, and it is separable over `C`. Kuhlmann's theorem [ER2, Theorem 2.3] (Theorem 2.6.7 of the handbook) gives a separating transcendence basis `(T₁, T₂)` of `F'/C` with `F' ⊆ C(T₁, T₂)^h`.
 
-This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+This is a definition of a proposition, not an axiom. `Singularity.T5SepOpen.henselianRationalOfClosure_holds` proves it. -/
 def HenselianRationalOfClosure (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

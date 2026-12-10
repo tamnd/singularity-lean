@@ -108,7 +108,7 @@ theorem removalStepProj_of_removalStep (h : RemovalStep k K) : RemovalStepProj k
 
 end Definitions
 
-/-- Box S5b. Over an algebraically closed field `k` of characteristic `p`, `Princ_4^w(k)` gives `WeakPrincipalizationFourModel k K` for each function field `K` of dimension 4 over `k`. This is known mathematics, but the project does not prove it: the translation of the models of Zariski into schemes is not formalized. The docstring of the file gives the proof. -/
+/-- Box S5b. Over an algebraically closed field `k` of characteristic `p`, `Princ_4^w(k)` gives `WeakPrincipalizationFourModel k K` for each function field `K` of dimension 4 over `k`. This is known mathematics. The docstring of the file gives the proof, and `Singularity.T8BridgeNagataFree.weakPrincipalizationModelBridge` proves it. -/
 def WeakPrincipalizationModelBridge (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = 4 → WeakPrincipalizationFour k →

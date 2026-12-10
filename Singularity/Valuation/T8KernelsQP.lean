@@ -24,7 +24,7 @@ The route uses no theorem of Nagata. Its place is taken by one known statement, 
 ## Main definitions
 
 * `WeakPrincipalizationFourModelProj k K`: the model form of K1 with a projective normal model `X` and a projective normal output.
-* `WeakPrincipalizationProjBridge k K`: K1 over `k` gives the model form. Known mathematics, a hypothesis.
+* `WeakPrincipalizationProjBridge k K`: K1 over `k` gives the model form. Known mathematics, proved in dimension 4 (`T8RegularLocalUFD.weakPrincipalizationProjBridge`).
 * `RemovalStepProjective k K`: Step 5 of Theorem 12.7.13 with projective models `V_2`, `V_3` and `V_4`.
 * `IsCutkoskyDataProjective`: the data of Construction 12.7.11 with projective models `V_2` and `V_3`.
 * `KernelTwoProjective k K`: the kernel K2, Conjecture 12.8.19, over the field `k`. Open.
@@ -48,7 +48,7 @@ Step 5 uses projectivity three times. `V_3` is projective, so the ideal of its c
 
 A projective normal model is `IsProjectiveNormal k Y T` of `Singularity/Valuation/T8RemovalModel.lean`: the normalization of the projective closure of `Spec k[T]`, with `1 ∈ T`. Over any field this is the usual notion: embed a normal projective variety by the sections `s_0, ..., s_n` of a very ample sheaf, and take `T = {s_i / s_0}`.
 
-The bridge `WeakPrincipalizationProjBridge` is a named hypothesis, like `T8Completion.NagataCompactification`. Its proof translates the models of Zariski into schemes. Let `X` be projective and normal, `Ũ ⊆ X` regular and open, and `I` the fractional ideal of `F` on `Ũ`. Then `Ũ` is quasi-projective, and K1 gives a projective `σ : W → Ũ`. By Lemma 12.7.6, `σ` is the blowup of an ideal `J` with `V(J)` in the non-principal locus `N`. By Lemma 12.7.7, part 2, `J` extends to `J̄` on `X` with `V(J̄) ⊆ N̄`. The normalization of the blowup of `J̄` is projective [Har77, II.7.10], equal to `W` over `Ũ` and to `X` outside `N̄`. Mathlib has no blowups and no projective morphisms, so the project does not prove this.
+The bridge `WeakPrincipalizationProjBridge` is a named hypothesis of the theorems of this file. Its proof translates the models of Zariski into schemes. Let `X` be projective and normal, `Ũ ⊆ X` regular and open, and `I` the fractional ideal of `F` on `Ũ`. Then `Ũ` is quasi-projective, and K1 gives a projective `σ : W → Ũ`. By Lemma 12.7.6, `σ` is the blowup of an ideal `J` with `V(J)` in the non-principal locus `N`. By Lemma 12.7.7, part 2, `J` extends to `J̄` on `X` with `V(J̄) ⊆ N̄`. The normalization of the blowup of `J̄` is projective [Har77, II.7.10], equal to `W` over `Ũ` and to `X` outside `N̄`. Mathlib has no blowups and no projective morphisms, so the project does not follow this proof. It proves the bridge in dimension 4 on the models of Zariski: `T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD` uses the factoriality of regular local rings, and `T8RegularLocalUFD.regularLocalUFD` proves this factoriality, so `T8RegularLocalUFD.weakPrincipalizationProjBridge` has no hypothesis other than the dimension.
 
 ## References
 
@@ -92,7 +92,7 @@ def WeakPrincipalizationFourModelProj : Prop :=
 variable (k K) in
 /-- **The projective bridge** (box S5b in the projective form). The kernel K1 over `k` (`WeakPrincipalizationFourQP k`) gives the model form `WeakPrincipalizationFourModelProj k K`.
 
-For a function field `K` of dimension 4 over `k` this is known mathematics: Lemmas 12.7.6, 12.7.7 and 12.7.9 of Volume 9, [Har77, II.7.10, II.7.17 and Exercise II.5.15], the finiteness of the normalization and the factoriality of regular local rings. The docstring of the file gives the proof. The project does not prove it, because Mathlib has no blowups and no projective morphisms. It uses no theorem of Nagata. -/
+For a function field `K` of dimension 4 over `k` this is known mathematics: Lemmas 12.7.6, 12.7.7 and 12.7.9 of Volume 9, [Har77, II.7.10, II.7.17 and Exercise II.5.15], the finiteness of the normalization and the factoriality of regular local rings. The docstring of the file gives the proof. It uses no theorem of Nagata. `Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridge` proves it for every function field `K` of dimension 4 over every field `k`, with no hypothesis. For `K` of another dimension it is not proved, and the proof of Target T8 does not need it. -/
 def WeakPrincipalizationProjBridge : Prop :=
   WeakPrincipalizationFourQP k → WeakPrincipalizationFourModelProj k K
 
@@ -325,7 +325,7 @@ def KernelTwoFourProjective (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = 4 → KernelTwoProjective k K
 
-/-- The projective bridge (`WeakPrincipalizationProjBridge`) for each function field of dimension 4 over each field of characteristic `p`. This is known mathematics, and not a gap in the proof. The docstring of the file gives the proof. It is a hypothesis of the theorems below. -/
+/-- The projective bridge (`WeakPrincipalizationProjBridge`) for each function field of dimension 4 over each field of characteristic `p`. This is known mathematics, and not a gap in the proof. The docstring of the file gives the proof. It is a hypothesis of the theorems below, and `Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridgeFour` proves it for each `p` with no hypothesis. -/
 def WeakPrincipalizationProjBridgeFour (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = 4 → WeakPrincipalizationProjBridge k K

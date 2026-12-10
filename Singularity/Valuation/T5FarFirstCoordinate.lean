@@ -250,7 +250,7 @@ def GoodPairOfSecondGeneratorSep (p : ℕ) : Prop :=
               (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange) →
             IsGoodOver W (firstLevel k W (algebraMap F Ω ∘ x) s₁) s
 
-/-- **Proposition 9.24.26, part 2, at the base `N₁`** (Volume 9 of the handbook). Let the data be data of T5-R with `λ₁ < ∞`, and let `L ⊇ N₁` be a finite immediate extension of `N₁`. Then there is `V ∈ L`, transcendental over `K₀`, with `L = h(k(x, V))`. It is relative to Theorem 4.1.2. This is a definition of a proposition, not an axiom. It is not proved in Lean. -/
+/-- **Proposition 9.24.26, part 2, at the base `N₁`** (Volume 9 of the handbook). Let the data be data of T5-R with `λ₁ < ∞`, and let `L ⊇ N₁` be a finite immediate extension of `N₁`. Then there is `V ∈ L`, transcendental over `K₀`, with `L = h(k(x, V))`. It is relative to Theorem 4.1.2. This is a definition of a proposition, not an axiom. `Singularity.T5FirstLevelExtension.firstLevelOfFiniteExtension_holds` proves it. -/
 def FirstLevelOfFiniteExtension (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]

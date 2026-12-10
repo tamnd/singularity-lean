@@ -216,7 +216,7 @@ theorem HasRegularCharts.hasFullCharts {V : ValuationSubring K} {g : Fin r → A
 
 end FullChart
 
-/-- **The step of the charts** (Volume 9, Theorem 5.13.10, the step from `n` to `n + 1` in the proof, steps (a) to (g)). In the setting of `Singularity.T2ChainM.ChainCharts`, if the full charts of level `n` exist, then the full charts of level `n + 1` exist. The proof in the handbook uses Lemma 5.13.7 (a monomial transform of a regular local ring is regular) with [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. This is a named hypothesis: it is not proved here. -/
+/-- **The step of the charts** (Volume 9, Theorem 5.13.10, the step from `n` to `n + 1` in the proof, steps (a) to (g)). In the setting of `Singularity.T2ChainM.ChainCharts`, if the full charts of level `n` exist, then the full charts of level `n + 1` exist. The proof in the handbook uses Lemma 5.13.7 (a monomial transform of a regular local ring is regular) with [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. This is a named hypothesis. It holds: `Singularity.T2ChartStep.chartStep_of_monomialTransform` derives it from Lemma 5.13.7, which `Singularity.T2MonomialTransform.monomialTransform` proves. -/
 def ChartStep (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K]
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],

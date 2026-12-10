@@ -93,7 +93,7 @@ def PropertyMPthRootStepDefect (p r : ℕ) : Prop :=
               z ^ p = algebraMap K L a → Algebra.adjoin K {z} = ⊤ →
                 ∀ W : ValuationSubring L, W.comap (algebraMap K L) = V → HasPropertyM k W
 
-/-- **The ramified radical step keeps the property M** (Volume 9, Lemma 3.50.10 of the handbook for `ℓ = p`, with Proposition 3.50.7). In the setting of `Singularity.PropertyMPthRootStep`, let `g ∈ K` such that the value of `g` is not the value of a `p`-th power, that is `ν(g) ∉ pΓ` in additive notation. Let `L = K[z]` with `z ^ p = g`. If `K` has the property M, then `L` has the property M. The handbook proves Lemma 3.50.10 for good rings, and Proposition 3.50.7 says that a good ring is the same as the property M. This is a definition of a proposition, not an axiom. It is a result of the handbook with cited input, and it is open in Lean. -/
+/-- **The ramified radical step keeps the property M** (Volume 9, Lemma 3.50.10 of the handbook for `ℓ = p`, with Proposition 3.50.7). In the setting of `Singularity.PropertyMPthRootStep`, let `g ∈ K` such that the value of `g` is not the value of a `p`-th power, that is `ν(g) ∉ pΓ` in additive notation. Let `L = K[z]` with `z ^ p = g`. If `K` has the property M, then `L` has the property M. The handbook proves Lemma 3.50.10 for good rings, and Proposition 3.50.7 says that a good ring is the same as the property M. This is a definition of a proposition, not an axiom. It is a result of the handbook with cited input. `Singularity.T7RadicalStepM.propertyMRamifiedRadicalStep` proves it for `p` prime. -/
 def PropertyMRamifiedRadicalStep (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →

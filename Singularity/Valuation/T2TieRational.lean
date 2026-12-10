@@ -213,7 +213,7 @@ end Base
 
 section Hypotheses
 
-/-- **The tame base change over the union base** (Volume 9, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the root base of `(n₀ d)⁻¹G`). In the setting of `Singularity.T2CaseOneRational.UnionTieRational`, let `d > 0` be prime to `p`, and let `ψ'(u) ^ d = ψ(u)` for each `u`. Then there is a field `L' ⊇ L` such that `θ₀` is a coordinate of `L'` over the union base `B'` of `ψ'`, `L'(θ)/L'` is a defect step, and the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B'` is still `w(ϖ)`. This is a named hypothesis. It is not proved. -/
+/-- **The tame base change over the union base** (Volume 9, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the root base of `(n₀ d)⁻¹G`). In the setting of `Singularity.T2CaseOneRational.UnionTieRational`, let `d > 0` be prime to `p`, and let `ψ'(u) ^ d = ψ(u)` for each `u`. Then there is a field `L' ⊇ L` such that `θ₀` is a coordinate of `L'` over the union base `B'` of `ψ'`, `L'(θ)/L'` is a defect step, and the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ B'` is still `w(ϖ)`. This is a named hypothesis. `Singularity.T2TameRootChange.unionTameRootChange_holds` proves it. -/
 def UnionTameRootChange (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
@@ -232,7 +232,7 @@ def UnionTameRootChange (p r : ℕ) : Prop :=
             IsGLB (Set.range fun b : unionBase k W ψ' => W.valuation (θ₀ - algebraMap _ Ω b))
               (W.valuation ϖ)
 
-/-- **The tame base change over the T1 base** (Volume 9, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots `y_i = z_i ^ (1 / d)`). In the setting of `Singularity.T2CaseOneRational.TieRational`, let `d > 0` be prime to `p`, and let `y_i ^ d = z_i` for each `i`. Then there is a field `L' ⊇ L` such that `θ₀` is a coordinate of `L'` over `k(y)^h`, `L'(θ)/L'` is a defect step, and the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ k(y)^h` is still `w(ϖ)`. This is a named hypothesis. It is not proved. -/
+/-- **The tame base change over the T1 base** (Volume 9, Lemma 4.3.1 (1) and Lemma 4.3.4 of the handbook, for the roots `y_i = z_i ^ (1 / d)`). In the setting of `Singularity.T2CaseOneRational.TieRational`, let `d > 0` be prime to `p`, and let `y_i ^ d = z_i` for each `i`. Then there is a field `L' ⊇ L` such that `θ₀` is a coordinate of `L'` over `k(y)^h`, `L'(θ)/L'` is a defect step, and the greatest lower bound of the values `w(θ₀ - b)` with `b ∈ k(y)^h` is still `w(ϖ)`. This is a named hypothesis. `Singularity.T2TameRootChange.tameRootChange_holds` proves it. -/
 def TameRootChange (p r : ℕ) : Prop :=
   ∀ (k K Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K] [Field Ω]
     [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω] [IsScalarTower k K Ω]

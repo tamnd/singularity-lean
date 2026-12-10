@@ -701,7 +701,7 @@ theorem exists_valuation_sub_lt_one {k K : Type*} [Field k] [Field K] [Algebra k
 open scoped Classical in
 /-- **A monomial transform of a regular local ring** (Volume 9, Lemma 5.13.7 of the handbook). Let `A ⊆ F` be a regular local ring of dimension `m + 1`, essentially of finite type over `k`, with the residue field `k` and the fraction field `F`, dominated by `V`, with the regular system of parameters `η_0, η_1, ..., η_m` (the index `none` is `η_0`). Let `z'_q = η^{W_q}` and `s = η^ρ` be Laurent monomials, with `η_i = z'^{B_i} s^{θ_i}` and `B_i ∈ ℕ^m \ {0}`. Let `v(z'_q) < 1`, `c ∈ k^×` and `v(s - c) < 1`. Then there is a regular local ring `A' ⊇ A` of dimension `m + 1`, with the same properties, with the regular system of parameters `z'_1, ..., z'_m, s - c`, and with `m_A A' ⊆ (z') A'`.
 
-The handbook asks that `W_1, ..., W_m, ρ` is a basis of `ℤ^{m + 1}`. This follows from `η_i = z'^{B_i} s^{θ_i}`, because the `η_i` are algebraically independent. The handbook proves the lemma with flatness, with [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. These results are not in the project. This is a named hypothesis: it is not proved here. -/
+The handbook asks that `W_1, ..., W_m, ρ` is a basis of `ℤ^{m + 1}`. This follows from `η_i = z'^{B_i} s^{θ_i}`, because the `η_i` are algebraically independent. The handbook proves the lemma with flatness, with [Mat, Theorems 14.4, 15.1, 17.8, 23.1 and 23.7]. This is a named hypothesis. `Singularity.T2MonomialTransform.monomialTransform` proves it. -/
 def MonomialTransform : Prop :=
   ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (V : ValuationSubring F)
     (A : Subalgebra k F) (m : ℕ) (η : Option (Fin m) → A),
