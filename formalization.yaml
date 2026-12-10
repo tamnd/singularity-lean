@@ -95156,11 +95156,11 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.chainConditions
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a cube frame A_S of a frame with the chain conditions has the chain conditions, given a torus expansion.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a cube frame A_S of a frame with the chain conditions has the chain conditions.'
     - name: Singularity.LinkFrame.ChainConditions.of_restrict
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields, the pulled back boundary and the carried chain, has the chain conditions, given a torus expansion.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields, the pulled back boundary and the carried chain, has the chain conditions.'
     - name: Singularity.LinkFrame.surjective_of_isOpenImmersion
       kind: theorem
       status: proved
@@ -95168,4 +95168,4 @@ status:
     - name: Singularity.LinkFrame.ChainConditions.of_isOpenImmersion
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions, given a torus expansion.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions.'
