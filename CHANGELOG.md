@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- New `Flows/Proof/Unwind/Truncated`, first part of item F30 of the proof of Statement F: a polynomial of degree less than p in each variable that vanishes on linearly independent additive maps is zero, and a polynomial in additive maps whose Frobenius powers are linearly independent is zero if it vanishes everywhere (`Unwind.eq_zero_of_eval_addMonoidHom`, `Unwind.eq_zero_of_eval_frobenius`, `Unwind.adjoin_le_digitSpan`).
 - New `Flows/Proof/Polydisc/Inverse`, item F8 of the proof of Statement F: the formal inverse function theorem for power series with invertible linear part, with the norm bound `|h_i|_r ≤ r_i` of the inverse of `X + e` when `|e_i|_r ≤ r_i` (`Polydisc.subst_inverse`, `Polydisc.subst_inverse_left`, `Polydisc.gaussNorm_inverse_le`, `Polydisc.inverseLinear_spec`) (#3110).
 - New `Flows/Proof/Polydisc/Subst`, item F7 of the proof of Statement F: the substitution `f(g)` of bounded series into a bounded series, with the bound `|f(g)|_ρ ≤ |f|_r` and the identity `f(g)(x) = f(g(x))` for restricted series (`Polydisc.gaussNorm_subst_le`, `Polydisc.eval_subst`) (#3106).
 - New `Flows/Proof/Polydisc/Eval`, item F6 of the proof of Statement F: the evaluation `f(x) = ∑ a_t x^t` of a restricted power series at a point of the closed polydisc over a complete ultrametric field, as a ring map that is bounded by the sup norm and continuous (`Polydisc.evalRingHom`, `Polydisc.continuousOn_eval`) (#3102).
