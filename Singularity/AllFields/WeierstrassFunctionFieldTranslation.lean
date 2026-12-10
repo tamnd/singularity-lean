@@ -51,10 +51,13 @@ theorem algebraMap_mk_C_C (a : F) :
 /-- The point `(x, y)` of `W` over `F(W)` satisfies the Weierstrass equation. -/
 theorem equation_functionFieldXY :
     (W⁄W.FunctionField).Equation (functionFieldX W) (functionFieldY W) := by
-  have h := congrArg (algebraMap W.CoordinateRing W.FunctionField)
-    (AdjoinRoot.mk_self : CoordinateRing.mk W W.polynomial = 0)
-  simp only [WeierstrassCurve.Affine.polynomial, map_sub, map_add, map_mul, map_pow, map_zero,
-    Polynomial.C_mul, Polynomial.C_add, Polynomial.C_pow, algebraMap_mk_C_C] at h
+  have h : algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W
+      (X ^ 2 + C (C W.a₁ * X + C W.a₃) * X - C (X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆))) =
+      0 := by
+    rw [← map_zero (algebraMap W.CoordinateRing W.FunctionField)]
+    exact congrArg _ AdjoinRoot.mk_self
+  simp only [Polynomial.C_sub, Polynomial.C_add, Polynomial.C_mul, Polynomial.C_pow, map_sub,
+    map_add, map_mul, map_pow, algebraMap_mk_C_C] at h
   rw [equation_iff]
   simp only [functionFieldX, functionFieldY, WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁,
     WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
@@ -62,9 +65,10 @@ theorem equation_functionFieldXY :
   linear_combination h
 
 /-- The class of `X` is not a constant. -/
-theorem functionFieldX_not_mem_range : functionFieldX W ∉ Set.range (algebraMap F W.FunctionField) := by
+theorem functionFieldX_not_mem_range :
+    functionFieldX W ∉ Set.range (algebraMap F W.FunctionField) := by
   rintro ⟨c, hc⟩
-  apply CoordinateRing.XClass_ne_zero W c
+  apply CoordinateRing.XClass_ne_zero (W' := W) c
   apply IsFractionRing.injective W.CoordinateRing W.FunctionField
   simp only [CoordinateRing.XClass, Polynomial.C_sub, map_sub, map_zero, algebraMap_mk_C_C]
   rw [← functionFieldX, hc, sub_self]
@@ -73,6 +77,66 @@ theorem functionFieldX_not_mem_range : functionFieldX W ∉ Set.range (algebraMa
 instance isElliptic_baseChange [W.IsElliptic] (L : Type*) [Field L] [Algebra F L] :
     (W⁄L).IsElliptic :=
   inferInstanceAs (WeierstrassCurve.map W (algebraMap F L)).IsElliptic
+
+/-- Over an algebraically closed field every `x` is the `x`-coordinate of a point. -/
+theorem exists_equation [IsAlgClosed F] (c : F) : ∃ d, (W⁄F).Equation c d := by
+  obtain ⟨d, hd⟩ := IsAlgClosed.exists_root
+    (C 1 * X ^ 2 + C ((W⁄F).a₁ * c + (W⁄F).a₃) * X +
+      C (-(c ^ 3 + (W⁄F).a₂ * c ^ 2 + (W⁄F).a₄ * c + (W⁄F).a₆)))
+    (by rw [degree_quadratic one_ne_zero]; norm_num)
+  refine ⟨d, (equation_iff _ _).mpr ?_⟩
+  simp only [IsRoot.def, eval_add, eval_mul, eval_C, eval_pow, eval_X] at hd
+  linear_combination hd
+
+/-- The homomorphism `F[W] → L` over `F` that sends `X` and `Y` to a solution `(u, v)` of the
+Weierstrass equation over `L`. -/
+def evalAlgHom {L : Type*} [Field L] [Algebra F L] {u v : L} (h : (W⁄L).Equation u v) :
+    W.CoordinateRing →ₐ[F] L :=
+  AdjoinRoot.liftAlgHom W.polynomial (Polynomial.aeval u) v (by
+    rw [equation_iff] at h
+    simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
+      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆] at h
+    simp only [WeierstrassCurve.Affine.polynomial, eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow,
+      eval₂_X, eval₂_C, RingHom.coe_coe, map_add, map_mul, map_pow, aeval_X, aeval_C]
+    linear_combination h)
+
+section EvalAlgHom
+
+variable {L : Type*} [Field L] [Algebra F L] {u v : L} (h : (W⁄L).Equation u v)
+
+theorem evalAlgHom_mk_C_X : evalAlgHom W h (CoordinateRing.mk W (C X)) = u := by
+  simp [evalAlgHom]
+
+theorem evalAlgHom_mk_X : evalAlgHom W h (CoordinateRing.mk W X) = v := by
+  simp [evalAlgHom]
+
+/-- If `u` is transcendental over `F`, then `X ↦ u`, `Y ↦ v` is injective on `F[W]`: its kernel
+meets `F[X]` in zero, and `F[W]` is finite over `F[X]`. -/
+theorem evalAlgHom_injective (hu : Transcendental F u) : Function.Injective (evalAlgHom W h) := by
+  have : Module.Finite F[X] W.CoordinateRing := .of_basis (CoordinateRing.basis W)
+  have hk : (RingHom.ker (evalAlgHom W h)).under F[X] = ⊥ := by
+    refine eq_bot_iff.mpr fun p hp ↦ ?_
+    have hp' : aeval u p = 0 := by
+      simpa [Ideal.under, Ideal.mem_comap, RingHom.mem_ker, AdjoinRoot.algebraMap_eq,
+        evalAlgHom] using hp
+    exact (Ideal.mem_bot).mpr ((transcendental_iff_injective.mp hu).eq_iff' (map_zero _) |>.mp hp')
+  have hb := Ideal.eq_bot_of_under_eq_bot hk
+  refine (injective_iff_map_eq_zero _).mpr fun a ha ↦ ?_
+  have : a ∈ RingHom.ker (evalAlgHom W h) := RingHom.mem_ker.mpr ha
+  rwa [hb, Ideal.mem_bot] at this
+
+end EvalAlgHom
+
+/-- Two endomorphisms of `F(W)` over `F` that agree on `x` and `y` are equal. -/
+theorem algHom_ext_functionField {φ ψ : W.FunctionField →ₐ[F] W.FunctionField}
+    (hx : φ (functionFieldX W) = ψ (functionFieldX W))
+    (hy : φ (functionFieldY W) = ψ (functionFieldY W)) : φ = ψ := by
+  have h : φ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField) =
+      ψ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField) := by
+    refine AdjoinRoot.algHom_ext' (Polynomial.algHom_ext ?_) hy
+    exact hx
+  exact AlgHom.toRingHom_injective
+    (IsFractionRing.ringHom_ext (A := W.CoordinateRing) fun a ↦ congr($h a))
 
 variable [W.IsElliptic]
 
@@ -126,16 +190,6 @@ theorem translatePoint_ne_zero (P : (W⁄F).Point) : translatePoint W P ≠ 0 :=
   rw [map_neg]
   exact add_eq_zero_iff_eq_neg.mp h
 
-/-- Over an algebraically closed field every `x` is the `x`-coordinate of a point. -/
-theorem exists_equation [IsAlgClosed F] (c : F) : ∃ d, (W⁄F).Equation c d := by
-  obtain ⟨d, hd⟩ := IsAlgClosed.exists_root
-    (C 1 * X ^ 2 + C ((W⁄F).a₁ * c + (W⁄F).a₃) * X +
-      C (-(c ^ 3 + (W⁄F).a₂ * c ^ 2 + (W⁄F).a₄ * c + (W⁄F).a₆)))
-    (by rw [degree_quadratic one_ne_zero]; norm_num)
-  refine ⟨d, (equation_iff _ _).mpr ?_⟩
-  simp only [IsRoot.def, eval_add, eval_mul, eval_C, eval_pow, eval_X] at hd
-  linear_combination hd
-
 /-- The `x`-coordinate of `G + P` is not a constant. -/
 theorem pointX_translatePoint_not_mem_range [IsAlgClosed F] (P : (W⁄F).Point) :
     pointX (translatePoint W P) ∉ Set.range (algebraMap F W.FunctionField) := by
@@ -152,52 +206,14 @@ theorem pointX_translatePoint_not_mem_range [IsAlgClosed F] (P : (W⁄F).Point) 
   · exact genericPoint_ne_baseChange W _ (hG Q h)
   · exact genericPoint_ne_baseChange W _ (hG (-Q) (by rw [h, map_neg]))
 
-/-- The homomorphism `F[W] → L` over `F` that sends `X` and `Y` to a solution `(u, v)` of the
-Weierstrass equation over `L`. -/
-def evalAlgHom {L : Type*} [Field L] [Algebra F L] {u v : L} (h : (W⁄L).Equation u v) :
-    W.CoordinateRing →ₐ[F] L :=
-  AdjoinRoot.liftAlgHom W.polynomial (Polynomial.aeval u) v (by
-    rw [equation_iff] at h
-    simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
-      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆] at h
-    simp only [WeierstrassCurve.Affine.polynomial, eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow,
-      eval₂_X, eval₂_C, AlgHom.coe_toRingHom, RingHom.coe_coe, map_add, map_mul, map_pow, aeval_X, aeval_C]
-    linear_combination h)
-
-section EvalAlgHom
-
-variable {L : Type*} [Field L] [Algebra F L] {u v : L} (h : (W⁄L).Equation u v)
-
-theorem evalAlgHom_mk_C_X : evalAlgHom W h (CoordinateRing.mk W (C X)) = u := by
-  simp [evalAlgHom]
-
-theorem evalAlgHom_mk_X : evalAlgHom W h (CoordinateRing.mk W X) = v := by
-  simp [evalAlgHom]
-
-/-- If `u` is transcendental over `F`, then `X ↦ u`, `Y ↦ v` is injective on `F[W]`: its kernel
-meets `F[X]` in zero, and `F[W]` is finite over `F[X]`. -/
-theorem evalAlgHom_injective (hu : Transcendental F u) : Function.Injective (evalAlgHom W h) := by
-  have : Module.Finite F[X] W.CoordinateRing := .of_basis (CoordinateRing.basis W)
-  have hk : (RingHom.ker (evalAlgHom W h)).under F[X] = ⊥ := by
-    refine eq_bot_iff.mpr fun p hp ↦ ?_
-    have hp' : aeval u p = 0 := by
-      simpa [Ideal.under, Ideal.mem_comap, RingHom.mem_ker, AdjoinRoot.algebraMap_eq,
-        evalAlgHom] using hp
-    exact (Ideal.mem_bot).mpr ((transcendental_iff_injective.mp hu).eq_iff' (map_zero _) |>.mp hp')
-  have hb := Ideal.eq_bot_of_under_eq_bot hk
-  refine (injective_iff_map_eq_zero _).mpr fun a ha ↦ ?_
-  have : a ∈ RingHom.ker (evalAlgHom W h) := RingHom.mem_ker.mpr ha
-  rwa [hb, Ideal.mem_bot] at this
-
-end EvalAlgHom
-
-variable [IsAlgClosed F]
-
 theorem equation_translatePoint (P : (W⁄F).Point) :
     (W⁄W.FunctionField).Equation (pointX (translatePoint W P)) (pointY (translatePoint W P)) :=
   (nonsingular_pointX (translatePoint_ne_zero W P)).1
 
-/-- The endomorphism `X ↦ u`, `Y ↦ v` of `F(W)` over `F`, for `(u, v)` the coordinates of `G + P`. -/
+variable [IsAlgClosed F]
+
+/-- The endomorphism `X ↦ u`, `Y ↦ v` of `F(W)` over `F`, for `(u, v)` the coordinates of
+`G + P`. -/
 def translateAlgHom (P : (W⁄F).Point) : W.FunctionField →ₐ[F] W.FunctionField :=
   IsFractionRing.liftAlgHom (evalAlgHom_injective W (equation_translatePoint W P)
     (transcendental_of_not_mem_range (pointX_translatePoint_not_mem_range W P)))
@@ -219,17 +235,6 @@ theorem map_translateAlgHom_genericPoint (P : (W⁄F).Point) :
     Point.map (W' := W) (translateAlgHom W P) (genericPoint W) = translatePoint W P := by
   rw [genericPoint, Point.map_some, eq_some_pointX (translatePoint_ne_zero W P)]
   simp only [translateAlgHom_functionFieldX, translateAlgHom_functionFieldY]
-
-/-- Two endomorphisms of `F(W)` over `F` that agree on `x` and `y` are equal. -/
-theorem algHom_ext_functionField {φ ψ : W.FunctionField →ₐ[F] W.FunctionField}
-    (hx : φ (functionFieldX W) = ψ (functionFieldX W))
-    (hy : φ (functionFieldY W) = ψ (functionFieldY W)) : φ = ψ := by
-  have h : φ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField) =
-      ψ.comp (IsScalarTower.toAlgHom F W.CoordinateRing W.FunctionField) := by
-    refine AdjoinRoot.algHom_ext' (Polynomial.algHom_ext ?_) hy
-    exact hx
-  exact AlgHom.coe_ringHom_injective
-    (IsFractionRing.ringHom_ext (A := W.CoordinateRing) fun a ↦ congr($h a))
 
 /-- The translation by `-P` undoes the translation by `P`. -/
 theorem translateAlgHom_neg_comp (P : (W⁄F).Point) :
