@@ -32,7 +32,7 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne`: the half of Target T3 on the property M gives Problem 11.9.9.
 * `Singularity.T7OpenProblems.goodRingTowerBase_holds` and `Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds`: Problems 11.9.8 and 11.9.9 hold for each prime `p`, with no hypothesis.
 * `Singularity.T7OpenProblems.hasPropertyM_of_pow_eq`: the field of a step `z ^ p = a` over a field of the class has the property M, with no hypothesis on `K` (Lemma 11.8.1, part 4, and Theorem 7.14.1, part 1).
-* `Singularity.T7OpenProblems.propertyMPthRootStep_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepWild_holds` and `Singularity.T7OpenProblems.propertyMObstructedStep_holds`: the form M of Target T7 (Definition 11.8.2), its case D (Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M), its form for the wild fields, and Problem 11.29.17 in the form M hold for each `p` and each `r`, with no hypothesis. They are solved by Theorem 7.14.1, part 1.
+* `Singularity.T7OpenProblems.propertyMPthRootStep_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepWild_holds` and `Singularity.T7OpenProblems.propertyMObstructedStep_holds`: the form M of Target T7 (Definition 11.8.2), its case D (Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M), its form for the wild fields, and Problem 11.29.17 in the form M hold for each `p` and each `r`, with no hypothesis. They are solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields. The form for the wild fields needs only Theorem 7.14.1, part 1.
 
 The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. The form M of Target T7 and its cases are solved by Theorem 7.14.1, part 1, and the theorems of the last section prove them with no hypothesis.
 -/
@@ -477,12 +477,12 @@ theorem hasPropertyM_of_pow_eq {p r : ℕ} {k K L : Type u} [Field k] [IsAlgClos
   · rw [pow_zero, eq_comm, map_eq_one_iff _ (algebraMap K L).injective] at hz
     exact (ha 1 (by rw [pow_zero, hz])).elim
 
-/-- **The form M of Target T7 holds** (Volume 9, Definition 11.8.2 of the handbook, solved by Theorem 7.14.1, part 1). `Singularity.PropertyMPthRootStep p r` holds for each `p` and each `r`. The proof does not use that `K` has the property M (`hasPropertyM_of_pow_eq`). -/
+/-- **The form M of Target T7 holds** (Volume 9, Definition 11.8.2 of the handbook, solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields). `Singularity.PropertyMPthRootStep p r` holds for each `p` and each `r`. The proof does not use that `K` has the property M (`hasPropertyM_of_pow_eq`). -/
 theorem propertyMPthRootStep_holds (p r : ℕ) : PropertyMPthRootStep.{u} p r := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha L _ _ _ _ z hz hL W hW
   exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
 
-/-- **The form M of Target T7 in case D holds** (Volume 9, Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M, of the handbook, solved by Theorem 7.14.1, part 1). `Singularity.PropertyMPthRootStepDefect p r` holds for each `p` and each `r`. -/
+/-- **The form M of Target T7 in case D holds** (Volume 9, Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M, of the handbook, solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields). `Singularity.PropertyMPthRootStepDefect p r` holds for each `p` and each `r`. -/
 theorem propertyMPthRootStepDefect_holds (p r : ℕ) : PropertyMPthRootStepDefect.{u} p r := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha _ L _ _ _ _ z hz hL W hW
   exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
@@ -492,7 +492,7 @@ theorem propertyMPthRootStepWild_holds (p m : ℕ) : PropertyMPthRootStepWild.{u
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ _ a ha L _ _ _ _ z hz hL W hW
   exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
 
-/-- **Problem 11.29.17 holds in the form M** (Volume 9, Problem 11.29.17 of the handbook, solved by Theorem 7.14.1, part 1). Each obstructed step of case D keeps the property M: `Singularity.PropertyMObstructedStep p r` holds for each `p` and each `r`. The proof does not use that the step is obstructed, nor that `K` has the property M (`hasPropertyM_of_pow_eq`). By Proposition 3.50.7 the property M of `L` is the same as a good ring of `L` (`exists_goodRing_of_hasPropertyM`), the conclusion of the handbook. -/
+/-- **Problem 11.29.17 holds in the form M** (Volume 9, Problem 11.29.17 of the handbook, solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields). Each obstructed step of case D keeps the property M: `Singularity.PropertyMObstructedStep p r` holds for each `p` and each `r`. The proof does not use that the step is obstructed, nor that `K` has the property M (`hasPropertyM_of_pow_eq`). By Proposition 3.50.7 the property M of `L` is the same as a good ring of `L` (`exists_goodRing_of_hasPropertyM`), the conclusion of the handbook. -/
 theorem propertyMObstructedStep_holds (p r : ℕ) : PropertyMObstructedStep.{u} p r := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha _ _ L _ _ _ _ z hz hL W hW
   exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW

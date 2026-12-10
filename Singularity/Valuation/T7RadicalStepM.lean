@@ -37,7 +37,7 @@ The proof does not use Proposition 3.50.5, Proposition 3.50.7 or Theorem 3.47.2.
 
 ## Case D
 
-This file does not prove case D of the step of Target T7 (`Singularity.PropertyMPthRootStepDefect`), the defect case. It is solved by Theorem 7.14.1, part 1, and proved in Lean in `Singularity.Valuation.T7OpenProblems` (`Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`).
+This file does not prove case D of the step of Target T7 (`Singularity.PropertyMPthRootStepDefect`), the defect case. It is solved by Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields, and proved in Lean in `Singularity.Valuation.T7OpenProblems` (`Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`).
 
 ## References
 
