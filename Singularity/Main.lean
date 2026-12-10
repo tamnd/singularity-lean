@@ -72,6 +72,7 @@ import Singularity.Scheme.ProjectiveBirationalAffine
 import Singularity.Scheme.ProjHomogeneousIdealSheaf
 import Singularity.Scheme.ProjHypersurfaceAvoid
 import Singularity.Scheme.NormalizationConductorHypersurface
+import Singularity.Scheme.NormalizationBlowupAffine
 import Singularity.Scheme.ProjectiveBirationalChart
 import Singularity.Scheme.ProjectiveBirationalGlue
 import Singularity.Scheme.ProjectiveBirationalGlobal
