@@ -56,7 +56,8 @@ noncomputable def groupLawPoly (c : K) : MvPolynomial (Fin 2) K :=
 
 /-- The coaction condition, with the polynomial named `groupLawPoly`. -/
 theorem isGroupLawCoaction_iff_coeff (θ : K →+* PowerSeries K) (c : K) :
-    IsGroupLawCoaction θ c ↔ ∀ f (a b : ℕ), PowerSeries.coeff a (θ (PowerSeries.coeff b (θ f))) =
+    IsGroupLawCoaction θ c ↔ ∀ f (a b : ℕ),
+      PowerSeries.coeff a (θ (PowerSeries.coeff b (θ f))) =
       ∑ m ∈ Finset.range (a + b + 1), PowerSeries.coeff m (θ f) *
         (groupLawPoly c ^ m).coeff (Finsupp.single 0 a + Finsupp.single 1 b) :=
   Iff.rfl
@@ -288,8 +289,8 @@ theorem isBoundaryMonomialRatAt_map {A B : LinkFrame.{u} k} (h : B.X ⟶ A.X)
   obtain ⟨a, ⟨u, hu, hua⟩, rfl⟩ := hc
   have ha : ι (algebraMap _ A.X.functionField a) =
       algebraMap _ B.X.functionField ((h.stalkMap z).hom a) := RingHom.congr_fun hι a
-  refine ⟨(h.stalkMap z).hom a, ⟨Units.map ι.toMonoidHom u, boundaryUnits_map h ι z hι hπ hu, ?_⟩,
-    ha.symm⟩
+  refine ⟨(h.stalkMap z).hom a,
+    ⟨Units.map ι.toMonoidHom u, boundaryUnits_map h ι z hι hπ hu, ?_⟩, ha.symm⟩
   change ι (u : A.X.functionField) = _
   rw [hua, ha]
 
