@@ -260,7 +260,9 @@ theorem valuation_pow_mul_prod_le_of_tower (τ : ℕ → K) (E : ℕ → Subfiel
   | zero =>
     intro _ a α
     refine le_of_eq ?_
-    rw [Fintype.sum_unique, Subsingleton.elim α default, pow_zero, one_mul]
+    rw [Fintype.sum_unique, pow_zero, one_mul]
+    exact congrArg (fun β : Fin 0 → Fin p => v (a β ^ p * ∏ j : Fin 0, τ j ^ (β j : ℕ)))
+      (Subsingleton.elim _ _)
   | succ i ih =>
     intro hi a α
     have hiN : i < N := hi
