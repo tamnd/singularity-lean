@@ -60,10 +60,6 @@ def awaySubalgebra (R : Subalgebra k K) {w : K} (hw : w ∈ R) : Subalgebra k K 
   zero_mem' := ⟨0, by rw [mul_zero]; exact R.zero_mem⟩
   algebraMap_mem' c := ⟨0, by rw [pow_zero, one_mul]; exact R.algebraMap_mem c⟩
 
-theorem mem_awaySubalgebra {R : Subalgebra k K} {w : K} (hw : w ∈ R) {x : K} :
-    x ∈ awaySubalgebra R hw ↔ ∃ e : ℕ, w ^ e * x ∈ R :=
-  Iff.rfl
-
 theorem le_awaySubalgebra {R : Subalgebra k K} {w : K} (hw : w ∈ R) : R ≤ awaySubalgebra R hw :=
   fun x hx => ⟨0, by rwa [pow_zero, one_mul]⟩
 

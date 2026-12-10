@@ -107,10 +107,6 @@ def localSubalgebra (P : PrimeSpectrum A) : Subalgebra k K where
   zero_mem' := ⟨0, 1, one_not_mem A P, by simp⟩
   algebraMap_mem' c := ⟨algebraMap k A c, 1, one_not_mem A P, by simp⟩
 
-theorem mem_localSubalgebra {P : PrimeSpectrum A} {z : K} :
-    z ∈ localSubalgebra A P ↔ ∃ a s : A, s ∉ P.asIdeal ∧ z = a / s :=
-  Iff.rfl
-
 /-- A chart `A` is contained in its local ring at each prime. -/
 theorem le_localSubalgebra (P : PrimeSpectrum A) : A ≤ localSubalgebra A P :=
   fun a ha => ⟨⟨a, ha⟩, 1, one_not_mem A P, by simp⟩

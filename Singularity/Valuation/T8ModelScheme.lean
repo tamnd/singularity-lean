@@ -207,16 +207,6 @@ theorem isRegularScheme_spec_iff_forall_valuation (A : Subalgebra k K) :
     obtain ⟨V, h, rfl⟩ := exists_centerPoint_eq A P
     exact hA V h
 
-/-- The scheme `Spec A` is regular if and only if, for each valuation subring `V` of `K` that contains `A`, the local ring of `A` at the center of `V`, as a subalgebra of `K`, is a regular local ring. -/
-theorem isRegularScheme_spec_iff_forall_centerLocalSubalgebra (A : Subalgebra k K) :
-    IsRegularScheme (Spec (CommRingCat.of A)) ↔
-      ∀ V : ValuationSubring K, (∀ a : A, (a : K) ∈ V) →
-        IsRegularLocalRing (centerLocalSubalgebra V A) := by
-  rw [isRegularScheme_spec_iff_forall_valuation]
-  refine forall_congr' fun V => forall_congr' fun h => ?_
-  rw [← isRegularLocalRing_stalk_centerPoint_iff,
-    isRegularLocalRing_stalk_centerPoint_iff_centerLocalSubalgebra]
-
 end Center
 
 /-! ### The structure morphism -/

@@ -599,11 +599,6 @@ theorem trace_partialD (hB : IsPBasis k p B) (y : E) (b : B) :
   rw [derivation_map_pSubring_mul (KaehlerDifferential.D k L) ⟨_, h1⟩, map_smul,
     Finsupp.smul_apply, smul_eq_mul, trace_mul_algebraMap, mul_comm]
 
-theorem partialD_algebraMap_trace (hB : IsPBasis k p B) (y : E) (b : B) :
-    partialD hB (algebraMap L E (Algebra.trace L E y)) b =
-      algebraMap L E (Algebra.trace L E (partialD hB y b)) := by
-  rw [partialD_algebraMap, trace_partialD]
-
 /-- The coordinates of `d Tr(ε a)` when `∂_b a = μ c_b`. -/
 theorem repr_D_trace_mul (hB : IsPBasis k p B) {a μ : E} {c : B → L}
     (hc : ∀ b, partialD hB a b = μ * algebraMap L E (c b)) {ε : E}

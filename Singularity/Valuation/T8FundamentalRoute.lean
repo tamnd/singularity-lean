@@ -62,7 +62,6 @@ namespace Singularity.T8FundamentalRoute
 
 open T8Statements T8Models T8Join T8Reductions
 
-
 /-! ### The weak patching condition in the language of models -/
 
 section Route
@@ -193,18 +192,6 @@ theorem FundamentalOn.mono {M₀ M₁ : Set (Subalgebra k K)} {N₀ N₁ : Set (
     (h : FundamentalOn M₀ M₁ N₀) (hN : N₁ ⊆ N₀) : FundamentalOn M₀ M₁ N₁ := by
   obtain ⟨W, hW, hW₀, hW₁, hreg⟩ := h
   exact ⟨W, hW, hW₀, hW₁, fun V hV => hreg V (hN hV)⟩
-
-/-- The conclusion of `Fund_n` for `K/k` is `(Fund_4)(N₀)` for the set of all valuations, for each pair of complete normal models. -/
-theorem fundamentalPair_iff :
-    FundamentalPair k K ↔ ∀ M₀ M₁ : Set (Subalgebra k K), IsCompleteNormalModel k M₀ →
-      IsCompleteNormalModel k M₁ → FundamentalOn M₀ M₁ Set.univ := by
-  constructor
-  · intro h M₀ M₁ h₀ h₁
-    obtain ⟨W, hW, hW₀, hW₁, hreg⟩ := h M₀ M₁ h₀ h₁
-    exact ⟨W, hW, hW₀, hW₁, fun V _ => hreg V⟩
-  · intro h M₀ M₁ h₀ h₁
-    obtain ⟨W, hW, hW₀, hW₁, hreg⟩ := h M₀ M₁ h₀ h₁
-    exact ⟨W, hW, hW₀, hW₁, fun V => hreg V (Set.mem_univ V)⟩
 
 /-- Two complete normal models are dominated by a third one: the normal completion of their join. -/
 theorem exists_isCompleteNormalModel_dominating (hN : CompleteNormalCompletion k K)
@@ -439,12 +426,6 @@ def KernelTwoFinite : Prop :=
   ∀ V₀ V₁ : Set (Subalgebra k K), IsCompleteNormalModel k V₀ → IsCompleteNormalModel k V₁ →
     ∀ N₀ : Finset (ValuationSubring K), ∃ V₂ V₃ : Set (Subalgebra k K),
       IsCutkoskyData V₀ V₁ V₂ V₃ ∧ WeakPatchingCondition V₀ V₁ V₂ V₃ (N₀ : Set (ValuationSubring K))
-
-/-- K2 gives its form for finite sets. -/
-theorem kernelTwoFinite_of_kernelTwo (h : KernelTwo k K) : KernelTwoFinite k K := by
-  intro V₀ V₁ h₀ h₁ N₀
-  obtain ⟨V₂, V₃, hdat, hA⟩ := h V₀ V₁ h₀ h₁
-  exact ⟨V₂, V₃, hdat, hA.mono (Set.subset_univ _)⟩
 
 /-- Proposition 12.1.12 of Volume 9 for one function field: with normal completions, Step 5 and K2 give the conclusion of `Fund_n`. -/
 theorem fundamentalPair_of_kernelTwo (hN : CompleteNormalCompletion k K) (hR : RemovalStep k K)

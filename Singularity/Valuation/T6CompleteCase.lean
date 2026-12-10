@@ -424,10 +424,6 @@ variable {E E' : Type*} [Field E] [Field E']
 noncomputable def unitsValuation (A : ValuationSubring E) : Eˣ →* A.ValueGroupˣ :=
   Units.map A.valuation.toMonoidWithZeroHom.toMonoidHom
 
-theorem coe_unitsValuation (A : ValuationSubring E) (x : Eˣ) :
-    (unitsValuation A x : A.ValueGroup) = A.valuation (x : E) :=
-  rfl
-
 theorem unitsValuation_surjective (A : ValuationSubring E) :
     Function.Surjective (unitsValuation A) := by
   intro γ

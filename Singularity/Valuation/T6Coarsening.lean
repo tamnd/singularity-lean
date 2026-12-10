@@ -278,10 +278,6 @@ noncomputable instance algebraCoarsening (H : Subgroup V.ValueGroupˣ) :
   ((ValuationSubring.inclusion V (coarsening V H) (le_coarsening V H)).comp
     (algebraMap k V)).toAlgebra
 
-theorem coe_algebraMap_coarsening (H : Subgroup V.ValueGroupˣ) (c : k) :
-    ((algebraMap k (coarsening V H) c : coarsening V H) : K) = ((algebraMap k V c : V) : K) :=
-  rfl
-
 instance isScalarTower_coarsening [Algebra k K] [IsScalarTower k V K]
     (H : Subgroup V.ValueGroupˣ) : IsScalarTower k (coarsening V H) K :=
   IsScalarTower.of_algebraMap_eq fun c => IsScalarTower.algebraMap_apply k V K c

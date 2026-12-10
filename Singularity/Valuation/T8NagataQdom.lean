@@ -74,25 +74,6 @@ theorem QuasiDominates.mono_left {W W₀ X : Set (Subalgebra k K)} (h : QuasiDom
     (hW₀ : W₀ ⊆ W) : QuasiDominates W₀ X :=
   fun V A hA C hC => h V A hA C (hW₀ hC)
 
-/-- Quasi-domination goes down to subsets of the target. -/
-theorem QuasiDominates.mono_right {W X X₀ : Set (Subalgebra k K)} (h : QuasiDominates W X)
-    (hX₀ : X₀ ⊆ X) : QuasiDominates W X₀ :=
-  fun V A hA => h V A (hX₀ hA)
-
-/-- Quasi-domination is stable under the union of the sources. -/
-theorem QuasiDominates.union_left {W₁ W₂ X : Set (Subalgebra k K)}
-    (h₁ : QuasiDominates W₁ X) (h₂ : QuasiDominates W₂ X) : QuasiDominates (W₁ ∪ W₂) X := by
-  rintro V A hA C (hC | hC)
-  · exact h₁ V A hA C hC
-  · exact h₂ V A hA C hC
-
-/-- Quasi-domination is stable under the union of the targets. -/
-theorem QuasiDominates.union_right {W X₁ X₂ : Set (Subalgebra k K)}
-    (h₁ : QuasiDominates W X₁) (h₂ : QuasiDominates W X₂) : QuasiDominates W (X₁ ∪ X₂) := by
-  rintro V A (hA | hA)
-  · exact h₁ V A hA
-  · exact h₂ V A hA
-
 /-- **Vojta, Lemma 2.2 (d).** Quasi-domination goes up along a domination `W' → W`. Let `V` contain a chart `A` of `X` and a chart `D` of `W'`. The domination gives a chart `C` of `W` in the local ring of `D` at the center of `V`. Then `V` contains `C`, and `A` lies in the local ring of `C`, which lies in the local ring of `D`. -/
 theorem QuasiDominates.of_modelDominates_left {W W' X : Set (Subalgebra k K)}
     (h : QuasiDominates W X) (hW' : ModelDominates W' W) : QuasiDominates W' X := by
@@ -130,13 +111,6 @@ theorem isModel_union_of_hasLocalRingsIn {X M : Set (Subalgebra k K)} (hX : IsMo
     (hM : IsModel k M) (hXM : HasLocalRingsIn X M) : IsModel k (X ∪ M) :=
   let h := quasiDominates_of_hasLocalRingsIn hM hXM
   isModel_union_of_quasiDominates hX hM h.1 h.2
-
-/-- If `X` has its local rings in the model `M`, then `X ∪ M` has its local rings in `M`. So the union adds no new local ring. -/
-theorem hasLocalRingsIn_union {X M : Set (Subalgebra k K)} (hXM : HasLocalRingsIn X M) :
-    HasLocalRingsIn (X ∪ M) M := by
-  rintro D (hD | hD) V hDV
-  · exact hXM D hD V hDV
-  · exact ⟨D, hD, hDV, rfl⟩
 
 /-- **The union trick.** Let `X` be a model with its local rings in a complete model `M`. Then `X ∪ M` is a complete model that contains `X` as a set of charts. This turns each compactification of `X` up to local rings into a compactification in the sense of `T8Completion.NagataCompactification`. -/
 theorem nagata_of_hasLocalRingsIn {X M : Set (Subalgebra k K)} (hX : IsModel k X)

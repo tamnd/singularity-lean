@@ -110,10 +110,6 @@ theorem monomialUnit_add {m : ℕ} (x : Fin m → Kˣ) (n n' : Fin m → ℤ) :
 theorem monomialUnit_zero {m : ℕ} (x : Fin m → Kˣ) : monomialUnit x 0 = 1 := by
   simp [monomialUnit]
 
-theorem monomialUnit_neg {m : ℕ} (x : Fin m → Kˣ) (n : Fin m → ℤ) :
-    monomialUnit x (-n) = (monomialUnit x n)⁻¹ := by
-  simp only [monomialUnit, Pi.neg_apply, zpow_neg, Finset.prod_inv_distrib]
-
 /-- **The monomial twist `φ_n`** of Lemma 11.63.2: the automorphism of `K(t)` over `K` with `t ↦ x^n t`. -/
 noncomputable def monoTwist {m : ℕ} (x : Fin m → Kˣ) (n : Fin m → ℤ) :
     RatFunc K ≃ₐ[K] RatFunc K :=

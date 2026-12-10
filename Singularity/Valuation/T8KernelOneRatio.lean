@@ -264,10 +264,6 @@ theorem two_le_vy {a a' b n₁ n₂ : ℤ} (hb : 2 * b = 3 * a) (ha : 0 < a) (ha
   have h2 : 2 ≤ a := by omega
   nlinarith
 
-/-- A ray on the cusp plane with `a = 0` has `b = 0`. -/
-theorem cusp_eq_zero {a b : ℤ} (hb : 2 * b = 3 * a) (ha : a = 0) : b = 0 := by
-  omega
-
 /-- **Lemma 12.10 of the note, the conclusion.** If `2 v(H) ≤ 15 v(y)` and `v(y) > 0`, then `v(H) < 8 v(y)`. This is the order hypothesis of Corollary 11.3 with `b = 8`. -/
 theorem vH_lt_eight_mul {a a' b b' n₁ n₂ vH : ℤ} (hb : 2 * b = 3 * a) (hb' : 2 * b' = 3 * a')
     (hH : vH ≤ 5 * (n₁ * b + n₂ * b')) (hy : 0 < n₁ * a + n₂ * a') :

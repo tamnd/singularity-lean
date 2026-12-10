@@ -401,11 +401,6 @@ noncomputable def awayChartEquiv {C : Subalgebra k K} (hC : projectiveChart k T 
       fun y => (exists_awayEval_eq hs hs0 (hC ▸ y.2 : (y : K) ∈ projectiveChart k T s)).elim
         fun z hz => ⟨z, Subtype.ext hz⟩⟩
 
-theorem coe_awayChartEquiv {C : Subalgebra k K} (hC : projectiveChart k T s = C)
-    (z : HomogeneousLocalization.Away (projGrade k T) (degOne hs)) :
-    (awayChartEquiv hs hs0 hC z : K) = awayEval (projEval_degOne_ne hs hs0) z :=
-  rfl
-
 /-- The isomorphism `S_(s t) ≃ k[x/s : x ∈ T]` is compatible with the maps from `k`. -/
 theorem awayChartEquiv_fromZeroRingHom {C : Subalgebra k K} (hC : projectiveChart k T s = C)
     (r : k) :
@@ -504,13 +499,6 @@ noncomputable def awayJoinEquiv {D : Subalgebra k K}
       fun y => (exists_awayEval_mul_eq hs hs0 hs' hs0'
         (hD ▸ y.2 : (y : K) ∈ projectiveChart k T s ⊔ projectiveChart k T s')).elim
           fun z hz => ⟨z, Subtype.ext hz⟩⟩
-
-theorem coe_awayJoinEquiv {D : Subalgebra k K}
-    (hD : projectiveChart k T s ⊔ projectiveChart k T s' = D)
-    (z : HomogeneousLocalization.Away (projGrade k T) (degOne hs * degOne hs')) :
-    (awayJoinEquiv hs hs0 hs' hs0' hD z : K) =
-      awayEval (projEval_degOne_mul_ne hs hs0 hs' hs0') z :=
-  rfl
 
 /-- The isomorphism `S_(s t s' t) ≃ D` is compatible with the map from `S_(s t)`. -/
 theorem awayJoinEquiv_awayMap_left {C D : Subalgebra k K} (hC : projectiveChart k T s = C)

@@ -145,15 +145,6 @@ theorem bexp_E9 {p j : ℤ} (h : 12 * j + 8 ≤ p) : bexp p (6 * j + 4) (9 * j +
   simp only [min_def]
   split_ifs <;> omega
 
-/-- The cusp rays `μ_j`, `E3_j` and `E9_j` are on the cusp plane `2b = 3a`, and `T(μ_j) = μ_{j+1}`. -/
-theorem cusp_rays (j : ℤ) :
-    2 * (3 * j) = 3 * (2 * j) ∧ 2 * (6 * j + 3) = 3 * (4 * j + 2) ∧
-      2 * (9 * j + 6) = 3 * (6 * j + 4) ∧
-      (2 * j + 2 * 1 * 1, 3 * j + 3 * 1 * 1) = (2 * (j + 1), 3 * (j + 1)) := by
-  refine ⟨by ring, by ring, by ring, ?_⟩
-  simp only [Prod.mk.injEq]
-  constructor <;> ring
-
 /-! ### The reduction (Lemma 12.4) -/
 
 /-- The reduction of an exponent pair `(x, u)`: subtract `2` from both entries while both are at least `2`. This is the effect of the `m = 2` steps of Lemma 12.4 of the note. -/

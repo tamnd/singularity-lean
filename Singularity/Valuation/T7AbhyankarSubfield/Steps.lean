@@ -185,12 +185,6 @@ theorem b3_support_det (p : ℤ) : det2 (![3 * p, 0] - ![0, 0]) (![0, 3 * p] - !
   simp [det2]
   ring
 
-/-- A set of three points with `det(b - a, c - a) ≠ 0` does not lie on a line `e₀ + ℤ n`. -/
-theorem not_mem_line_of_det2_ne_zero {a b c : Fin 2 → ℤ} (h : det2 (b - a) (c - a) ≠ 0)
-    (e₀ n : Fin 2 → ℤ) :
-    ¬ ((∃ j : ℤ, a = e₀ + j • n) ∧ (∃ j : ℤ, b = e₀ + j • n) ∧ (∃ j : ℤ, c = e₀ + j • n)) :=
-  fun ⟨ha, hb, hc⟩ => h (det2_eq_zero_of_mem_line ha hb hc)
-
 end Lattice
 
 /-! ### Laurent monomials in `x₂, x₃` (Theorem 11.54.2, part 3, and Corollary 11.54.5, part 2) -/
