@@ -3,7 +3,6 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Examples.KuhlmannBase
-import Singularity.Monomialization.Examples.KuhlmannField
 import Singularity.Monomialization.OneVariable.InsideDefect
 import Singularity.Monomialization.OneVariable.KrasnerValues
 import Singularity.Monomialization.OneVariable.OutsideArtinSchreierState

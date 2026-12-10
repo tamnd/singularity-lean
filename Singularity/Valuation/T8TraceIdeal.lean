@@ -3,7 +3,6 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T8ModelSchemeSeparated
-import Singularity.Valuation.T8PrincipalPoles
 
 /-!
 # The trace ideal of a finite set of fractions

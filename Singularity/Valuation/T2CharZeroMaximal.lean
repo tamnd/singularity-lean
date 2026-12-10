@@ -4,7 +4,6 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.T2ConjugateSwap
 import Singularity.Valuation.T2FiniteChainM
-import Singularity.Valuation.T2UnionPerturbation
 
 /-!
 # Algebraic maximality in residue characteristic 0

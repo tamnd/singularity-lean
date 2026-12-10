@@ -7,7 +7,6 @@ import Mathlib.Algebra.FreeAlgebra.Cardinality
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 import Mathlib.RingTheory.FiniteLength
 import Singularity.Charts.Examples.CorankOne
-import Singularity.Charts.IsometricEmbedding
 
 /-!
 # Independence of series survives a change of coefficients
