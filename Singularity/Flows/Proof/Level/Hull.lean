@@ -355,7 +355,7 @@ variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k
 theorem unitNorm_C {Q σ : Type*} [Field Q] (v : Valuation Q ℝ≥0) (x : Q) :
     unitNorm v (C x : MvPowerSeries σ Q) = v x := by
   unfold unitNorm
-  rw [gaussNorm_C fun _ => one_pos]
+  rw [gaussNorm_C (r := 1) fun _ => one_pos]
   rfl
 
 variable (η M m) in
@@ -418,7 +418,7 @@ which are algebraically independent over the base field. For `j ≥ n` there are
 and the constant hulls work (`Singularity.Model.exists_hull_of_le`). -/
 def ExistsHullOfModel : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s j : ℕ) (hj : j ≤ n), StateFrame k p v t s → s ≤ j →
+    (t : Fin n → K) (s j : ℕ), StateFrame k p v t s → s ≤ j →
     ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       IsLargeValuedField k w → (∀ g, w (η g) = v g) →
       ∀ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates →
