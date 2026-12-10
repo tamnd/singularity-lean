@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- New `Statements/StableChartThick`, item SC23 of the plan for Statement C: the restated Statement C over an F-finite field of the SC22 proposal, with p-basis charts, coordinate translations as ring maps, the sharp henselization `F^♯_k` and its local version `D^♯`, flows near the identity on `k` that preserve `K(a)^♯_k`, sharp stability, thickness and LM at thick embeddings (`StableChartThickOver`, `StableChartThickFFiniteInDim`). Definitions only; no consumer changes.
 - New `Charts/Proof/Visibility`, item SC8c of the proof of Statement C: clause (3c) of a solution from a witness of tightness in the chart ring of absolute value `1` or among the coordinates `z_i` (`Charts.visible_of_hasChartTightWitness`), slack elements of a ring map with constant coefficient the identity (`Charts.IsSlackAt`), the reduction of any witness to these shapes for a monomial witness and for a monomial chart with `c = 0` (`Charts.IsRegularLocalChart.hasChartTightWitness_of_isMonomial`, `Charts.IsTightAt.hasChartTightWitness`), and tightness of the extension to `K(u)` with clause (3c) of a solution (`Charts.isTightAt_adjoinTuple`, `Charts.Datum.Solution.visible_of_isTightAt`).
 
 ## 0.11.168 - 2026-12-11

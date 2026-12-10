@@ -17,6 +17,7 @@ import Singularity.Statements.Fundamental
 import Singularity.Statements.Principalization
 import Singularity.Statements.PrincipalizationQP
 import Singularity.Statements.StableChart
+import Singularity.Statements.StableChartThick
 import Singularity.Statements.LinkInputs
 import Singularity.Statements.PatchedKernels
 import Singularity.Statements.Patching
