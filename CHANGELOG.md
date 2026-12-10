@@ -9,6 +9,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - New `Charts/Proof/FormalFlowExtension`, item SC4 of the proof of Statement C: a formal flow of `L` has exactly one extension to `L(a)` that fixes an algebraically independent tuple `a`, with the same cap and law; along a Gauss tuple of positive radii it keeps the radius and tightness (Lemma 21.1.8(a)); and a formal flow moves along an isometric isomorphism of subfields with the same radius (`Charts.FormalFlow.existsUnique_extension`, `Charts.FormalFlow.extendTuple`, `Charts.FormalFlow.radius_extendTuple`, `Charts.FormalFlow.transport`, `Charts.FormalFlow.radius_transport`). The entries of formalization.yaml for item SC2 (`Charts/Proof/FormalFlow`), which #3084 did not add, are added here.
 - New `Flows/Proof/Model/Defs`, item F18 of the proof of Statement F: virtual coordinates, the state frame of the descent (field, thickness, separability, grading, level) and power series models at level `j` with fibre coordinates (`Model.IsVirtualCoordinates`, `Model.StateFrame`, `Model.PowerSeriesModel`, `Model.ExistsPowerSeriesModel`) (#3118).
 
+### Fixed
+
+- The notes and docstrings of the count of the delta invariant cite Volume 4, Corollary 3.1.14, the number in the handbook, in place of Corollary 3.1.9.
+
 ## 0.11.167 - 2026-12-10
 
 Work on the open link inputs advances on all fronts: about twenty steps toward Statement F (large valued fields, bounded series, the formal inverse function theorem, Ax-Sen-Tate in the large field), the first steps toward Statement C (model field, formal flows and their radius, fullness, stable toric refinement in corank 0), packet counts for Statement M, and the first frame gluing and patching leaves of Statement P. Theorems 12.1.3 and 6.5.6 no longer need integrality.

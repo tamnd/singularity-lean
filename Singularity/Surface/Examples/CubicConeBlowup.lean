@@ -64,7 +64,7 @@ Lemma 3.1.7 (the blowup of a point of a curve on a smooth surface), parts 1, 2 a
 In Example 2.3.14: the cohomology `H^1(C, O_C)`, the regularity and normality of the
 schemes, the gluing of the charts, the identification of the conormal sheaf with `O_C(1)`, and
 part 4. In Lemma 3.1.7: the scheme statements, the inclusions `O ⊆ O' ⊆ Õ`, the lengths of the
-modules, parts 4 and 5. Theorem 3.1.8 and Corollary 3.1.9 are not proved.
+modules, parts 4 and 5. Theorem 3.1.8 and Corollary 3.1.14 are not proved.
 -/
 
 namespace Singularity

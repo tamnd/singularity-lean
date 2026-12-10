@@ -22341,11 +22341,11 @@ status:
     - name: Singularity.length_quotient_eq_sum_choose_add
       kind: theorem
       status: proved
-      note: 'Volume 4, Corollary 3.1.9 of the handbook, for lengths. A chain of submodules with steps of length m_i choose 2 gives the sum formula.'
+      note: 'Volume 4, Corollary 3.1.14 of the handbook, for lengths. A chain of submodules with steps of length m_i choose 2 gives the sum formula.'
     - name: Singularity.length_quotient_eq_sum_of_blowups
       kind: theorem
       status: proved
-      note: 'Volume 4, Corollary 3.1.9 of the handbook, for lengths. If the last length is 0, the first length is the sum of the m_i choose 2.'
+      note: 'Volume 4, Corollary 3.1.14 of the handbook, for lengths. If the last length is 0, the first length is the sum of the m_i choose 2.'
     - name: Singularity.blowups_le_length
       kind: theorem
       status: proved
@@ -25344,7 +25344,7 @@ status:
     - name: Singularity.delta_eq_sum_of_blowups
       kind: theorem
       status: proved
-      note: 'Volume 4, Corollary 3.1.9 of the handbook, with Lemma 3.1.7 (5) as a hypothesis.'
+      note: 'Volume 4, Corollary 3.1.14 of the handbook, with Lemma 3.1.7 (5) as a hypothesis.'
     - name: Singularity.sInf_linWeight_projPolyhedron
       kind: theorem
       status: proved
