@@ -31236,7 +31236,7 @@ status:
     - name: Singularity.T5Assembly.SecondLevelExchange
       kind: statement
       status: refuted
-      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. Not proved. The plan marks it as the hardest step. It is false at tau = 1: the field F_ex of handbook Theorem 9.71.8 (Section 9.79 of the handbook, in preparation) is a counterexample. Results that take it as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
+      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds), and SLE gives (TERM) (Proposition H8.5). The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange (from Singularity.T5ExchangeFailure.not_secondLevelExchange). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the literature, open in Lean). Results that take SLE as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
     - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
       kind: statement
       status: proved
@@ -31248,7 +31248,7 @@ status:
     - name: Singularity.T5Assembly.AlgebraicTypeTermination
       kind: statement
       status: refuted
-      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. Not proved. It is false at tau = 1: the field F_ex of handbook Theorem 9.71.8 (Section 9.79 of the handbook, in preparation) is a counterexample. Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
+      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds). It lies in cell 4 and has no henselian good pair. The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination (from Singularity.T5ExchangeFailure.not_algebraicTypeTermination, with the cell 4 form not_algebraicTypeTerminationCellFour). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the literature, open in Lean). Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5Assembly.PurelyInseparableSecondLevel
       kind: statement
       status: open
@@ -37972,8 +37972,8 @@ status:
       note: "Volume 9, Theorem 7.4.47, part 2, and Theorem 7.13.36 of the handbook. TemkinSplitDiscOver p from the one named hypothesis hA."
     - name: Singularity.T3TypeFourSplit.KummerRegularStatement
       kind: statement
-      status: known
-      note: "Volume 9, Lemma 7.13.33, part 1, of the handbook, with Lemma 7.4.39. For a base k and a closed field K of type 4 over k with k algebraically closed in K, each Kummer field M over k is algebraically closed in K sup M. The hypothesis hreg of exists_generator. It is a definition, not an axiom."
+      status: proved
+      note: 'Volume 9, Lemma 7.13.33, part 1, of the handbook, with Lemma 7.4.39. For a base k and a closed field K of type 4 over k with k algebraically closed in K, each Kummer field M over k is algebraically closed in K sup M. The hypothesis hreg of exists_generator. It is a definition, not an axiom. Proved for each p as Singularity.T3TameKummer.kummerRegularStatement_holds (Lemma 7.4.39, part 2).'
     - name: Singularity.T3TypeFourSplit.TypeFourGeneratorStatement
       kind: statement
       status: proved
@@ -37988,8 +37988,8 @@ status:
       note: "Volume 9, Lemma 7.13.33, part 3, of the handbook. K_m is one-dimensional of type 4 over k_m. The hypothesis htype of exists_generator. It is a definition, not an axiom."
     - name: Singularity.T3TypeFourSplit.TameKummerDescentStatement
       kind: statement
-      status: known
-      note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case (Step 4 of Theorem 7.13.35). If K sup M is the closure of M(Y) for a Kummer field M over k, then K is the closure of k(T) for some T in K. The hypothesis hdesc of exists_generator. It is a definition, not an axiom."
+      status: proved
+      note: 'Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case (Step 4 of Theorem 7.13.35). If K sup M is the closure of M(Y) for a Kummer field M over k, then K is the closure of k(T) for some T in K. The hypothesis hdesc of exists_generator. It is a definition, not an axiom. Proved for each p as Singularity.T3TameKummer.tameKummerDescentStatement_holds.'
     - name: Singularity.T3TypeFourSplit.TypeFourSplitStatement
       kind: statement
       status: proved
@@ -40019,7 +40019,7 @@ status:
     - name: Singularity.T1DescentAssembly.HenselizationDense
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 4.5.1 of the handbook, the density of a field in its henselization, in the setting of Target T1. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Lemma 4.5.1 of the handbook, the density of a field in its henselization, in the setting of Target T1. A named hypothesis. Proved for each p and r as Singularity.T1HenselizationDense.henselizationDense_holds. The status stays open under the rule for named proof steps: this is the lemma in the setting of Target T1 only, not the lemma of the book.'
     - name: Singularity.T1DescentAssembly.PBasisExists
       kind: statement
       status: open
@@ -41292,7 +41292,7 @@ status:
     - name: Singularity.T2Assembly.T2Hypotheses
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. For a prime p each hypothesis is proved in its own module, and Singularity.T2Proof.t2Hypotheses_holds collects them. For p = 0 the six others (CompleteChoice, ChainExists, TameDescent, Perturbation, MonomialChange and FiniteChainM) are proved in T2CharZeroMaximal, T2CharZeroComplete and T2CharZeroChain, and Singularity.T2CharZero.t2Hypotheses_zero collects them.'
+      note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The fourteen named hypotheses of the assembly: Proposition 3.55.7 part 1, Lemma 3.55.11, Lemma 3.55.18 with Proposition 3.55.19, Lemma 3.55.15 part 4, Propositions 5.4.9, 5.4.10 and 5.4.12, Lemma 5.4.3, Lemma 5.5.1 part 2, Theorem 5.5.3 step 2, Lemma 5.5.2 with Theorem 5.5.3 step 4, Lemma 5.5.6 with Proposition 5.5.8, Proposition 5.9.2 with Lemma 5.9.3, and Theorem 5.10.3. For a prime p each hypothesis is proved in its own module, and Singularity.T2Proof.t2Hypotheses_holds collects them. For p = 0 the six others (CompleteChoice, ChainExists, TameDescent, Perturbation, MonomialChange and FiniteChainM) are proved in T2CharZeroMaximal, T2CharZeroComplete and T2CharZeroChain, and Singularity.T2CharZero.t2Hypotheses_zero collects them. Not flipped: the Lean statement is proved for a prime p and for p = 0 (the case p = 0 in the archive), not for the other values of p, and it is a named bundle of proof steps.'
     - name: Singularity.T2Assembly.exists_valuation_sub_lt
       kind: theorem
       status: proved
@@ -41324,7 +41324,7 @@ status:
     - name: Singularity.T2Perturbation.UnionBaseMaximal
       kind: statement
       status: open
-      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for Target T2. The union base B = h(k(x^G)) is algebraically maximal. This is kernel K1 in the form that Lemma 5.4.3 uses. For a prime p, Singularity.T2UnionPerturbation.unionBaseMaximal_holds proves it.'
+      note: 'Volume IX, Lemma 5.4.1, part 3 of the handbook, for Target T2. The union base B = h(k(x^G)) is algebraically maximal. This is kernel K1 in the form that Lemma 5.4.3 uses. Proved for a prime p as Singularity.T2UnionPerturbation.unionBaseMaximal_holds and for p = 0 as Singularity.T2CharZeroMaximal.unionBaseMaximal_zero. The status stays open, because the Lean statement is not proved for the other values of p (which the setting of Target T2 does not use) and it is a named proof step.'
     - name: Singularity.T2Perturbation.IsCoordinateOver.of_perturbation
       kind: theorem
       status: proved
@@ -41821,7 +41821,7 @@ status:
     - name: Singularity.T2CaseOneRational.TieRational
       kind: statement
       status: open
-      note: 'Volume IX, Theorem 4.4.2 of the handbook in its top form, in the rational case off the values of Target T1. A named hypothesis. It is not proved.'
+      note: 'Volume IX, Theorem 4.4.2 of the handbook in its top form, in the rational case off the values of Target T1. A named hypothesis. Proved for each p and r as Singularity.T2TameRootChange.tieRational_holds, from Singularity.T2TameRootChange.tameRootChange_holds. The status stays open under the rule for named proof steps: this is one case of the theorem, not the theorem of the book.'
     - name: Singularity.T2CaseOneRational.caseOneRational_of_frobeniusDescent
       kind: theorem
       status: proved
@@ -42775,12 +42775,12 @@ status:
       status: proved
     - name: Singularity.T8Reductions.CompleteNormalCompletion
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box E8. Each model of Zariski X has a normal completion: a complete normal model that is the normalization of a compactification of X. Known: the theorem of Nagata on compactification [Nag62] and the finiteness of the normalization [ZS60].'
+      status: proved
+      note: 'Target T8, issue #686, box E8. Each model of Zariski X has a normal completion: a complete normal model that is the normalization of a compactification of X. Known: the theorem of Nagata on compactification [Nag62] and the finiteness of the normalization [ZS60]. Proved as Singularity.T8BridgeNagataFree.completeNormalCompletion, from Singularity.T8Nagata.nagataCompactification, with no hypothesis on k or K (for k and K in one universe, as for T8Completion.NagataCompactification).'
     - name: Singularity.T8Reductions.ModelRestriction
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, box E8. The open set of a model W above a model S, where the rational map W to S is defined, is a model that is proper and birational over S. Known: the domain of definition of a rational map is open [EGA I, Proposition 7.2.1].'
+      status: proved
+      note: 'Target T8, issue #686, box E8. The open set of a model W above a model S, where the rational map W to S is defined, is a model that is proper and birational over S. Known: the domain of definition of a rational map is open [EGA I, Proposition 7.2.1]. Proved as Singularity.T8Completion.modelRestriction for each field extension K/k, by the compactness of ZR(K/k).'
     - name: Singularity.T8Reductions.isRegularModel_of_forall
       kind: theorem
       status: proved
@@ -55590,7 +55590,7 @@ status:
     - name: Singularity.T5ExchangeForms.ExchangeUnrestricted
       kind: statement
       status: refuted
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-un) of Definition 9.71.1. This is a definition of a proposition, not an axiom. It is false for each prime p (T5ExchangeFailureHahn.not_exchangeUnrestricted_holds).'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. (EX-un) of Definition 9.71.1. This is a definition of a proposition, not an axiom. The statement is false for each prime p (Volume 9, Proposition 9.71.2, part 5): the field F_ex of Theorem 9.71.8 is a counterexample. The counterexample theorem is Singularity.T5ExchangeFailureHahn.not_exchangeUnrestricted_holds, with no hypothesis, from Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds.'
     - name: Singularity.T5ExchangeForms.ExchangeClassONOne
       kind: statement
       status: open
@@ -57162,7 +57162,7 @@ status:
     - name: Singularity.T8KernelsQP.WeakPrincipalizationProjBridge
       kind: statement
       status: known
-      note: 'Target T8, issue #686, the projective bridge (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). WeakPrincipalizationFourQP k gives WeakPrincipalizationFourModelProj k K. Known: an admissible projective modification over a regular open set of a projective model extends to a projective modification of the model [Har77, II.7.10]. No theorem of Nagata. This is a definition of a proposition. Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD proves it from RegularLocalUFD k K when trdeg_k K = 4 (step B7).'
+      note: 'Target T8, issue #686, the projective bridge (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). WeakPrincipalizationFourQP k gives WeakPrincipalizationFourModelProj k K. Known: an admissible projective modification over a regular open set of a projective model extends to a projective modification of the model [Har77, II.7.10]. No theorem of Nagata. This is a definition of a proposition. Proved when trdeg_k K = 4, the only case that the project uses, as Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridge (Singularity.T8BridgeProj.weakPrincipalizationProjBridge_of_regularLocalUFD with Singularity.T8RegularLocalUFD.regularLocalUFD). For other transcendence degrees it is not proved, so the status stays known.'
     - name: Singularity.T8KernelsQP.RemovalStepProjective
       kind: statement
       status: open
@@ -57229,8 +57229,8 @@ status:
       note: 'Target T8, issue #686, kernel K2 (Volume 9, Conjecture 12.8.19). KernelTwoProjective for each function field of dimension 4 over every algebraically closed field of characteristic p. Open.'
     - name: Singularity.T8KernelsQP.WeakPrincipalizationProjBridgeFour
       kind: statement
-      status: known
-      note: 'Target T8, issue #686, the projective bridge for each function field of dimension 4 over every field of characteristic p. Known. This is a definition of a proposition. The package does not prove it.'
+      status: proved
+      note: 'Target T8, issue #686, the projective bridge for each function field of dimension 4 over every field of characteristic p. Known (Volume 9, Lemmas 12.7.6, 12.7.7 and 12.7.9). This is a definition of a proposition. Proved for each p as Singularity.T8RegularLocalUFD.weakPrincipalizationProjBridgeFour, from Singularity.T8RegularLocalUFD.regularLocalUFD.'
     - name: Singularity.T8KernelsQP.kernelTwoFourProjective_of_allFields
       kind: theorem
       status: proved
