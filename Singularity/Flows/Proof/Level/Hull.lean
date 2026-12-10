@@ -304,7 +304,7 @@ theorem PolydiscHull.exists_coord (l : Fin m) :
     by_cases hl : l' = l
     · subst hl
       simpa [z] using hζ
-    · simp [z, Pi.single_apply, hl]
+    · simp [z, hl]
   obtain ⟨g, hg, hval, -⟩ := H.exists_equiv E z hz
   refine ⟨g, hg, ?_⟩
   have hsum : HasValueAt E.val z
