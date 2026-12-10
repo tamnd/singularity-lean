@@ -95185,3 +95185,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a convergent stable family in characteristic p has a Weierstrass divisor.'
+    - name: Singularity.LinkFrame.groupLawPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the polynomial X_0 + X_1 + c X_0 X_1 of the group law coaction condition.'
+    - name: Singularity.LinkFrame.groupLawSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the series S + T + c S T in two variables.'
+    - name: Singularity.LinkFrame.iterFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the ring map f to theta^(S)(theta^(T)(f)), applying the flow to each coefficient of the flow of f.'
+    - name: Singularity.LinkFrame.lawFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the ring map f to theta(f)(S + T + c S T).'
+    - name: Singularity.LinkFrame.eqLocusSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the subfield on which two ring maps from a field agree.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the group law coaction condition is the equality of the two ring maps iterFlow and lawFlow.'
+    - name: Singularity.LinkFrame.isGroupLawCoaction_of_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the group law coaction condition holds once it holds on a set of generators of the field.'
+    - name: Singularity.LinkFrame.iterFlow_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a flow carried from a coaction along a field map satisfies the coaction condition on the image.'
+    - name: Singularity.LinkFrame.boundaryUnits_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a unit off the boundary at the image point is carried to a unit off the boundary when the boundary is pulled back.'
+    - name: Singularity.LinkFrame.isBoundaryMonomialRatAt_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a boundary monomial is carried to a boundary monomial when the boundary is pulled back.'
+    - name: Singularity.LinkFrame.CubeFrame.chainConditions
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a cube frame A_S of a frame with the chain conditions has the chain conditions.'
+    - name: Singularity.LinkFrame.ChainConditions.of_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields, the pulled back boundary and the carried chain, has the chain conditions.'
+    - name: Singularity.LinkFrame.surjective_of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: for an open immersion of the varieties of two frames, a map of function fields extending the maps of local rings is onto.'
+    - name: Singularity.LinkFrame.ChainConditions.of_isOpenImmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions.'
