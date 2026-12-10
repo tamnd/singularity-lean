@@ -84580,6 +84580,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from A.6.4 and A.6.8(a), both proved, and the cited inputs A.6.9(c) to (f), with A.6.8(b) and (c) in A.6.9(d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.transcendental_of_not_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for algebraically closed fields k in Omega, an element of Omega outside k is transcendental over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mvPolynomialShift
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the automorphism of the polynomial ring k[t] that sends X_i0 to X_i0 + 1 and fixes the other variables. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algEquiv_apply_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for algebraically closed fields k in Omega, an element of Omega outside k is moved by an automorphism of Omega over k: it lies in a transcendence basis t, and the shift X_i0 -> X_i0 + 1 of k[t] extends to Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_range_of_forall_algEquiv_apply_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for algebraically closed fields k in Omega, an element of Omega fixed by every automorphism of Omega over k lies in k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
