@@ -156,6 +156,27 @@ theorem map_maxIdeal_eq_span_of_dvd {R S : Type*} [CommRing R] [CommRing S] (ψ 
   rw [span_le, Set.singleton_subset_iff]
   exact mem_maxIdeal_x
 
+/-- The values of `E ∘ g ∘ f` at `ι c`, `a`, `b` and `z`, for `f b = f a u` and `f z = f a v`. -/
+theorem ringEquiv_comp_values {k A B C D : Type*} [Semiring k] [CommRing A] [CommRing B]
+    [CommRing C] [CommRing D] (ι : k →+* A) (f : A →+* B) (g : B →+* C) (E : C ≃+* D)
+    {a b z : A} {u v : B} (hb : f b = f a * u) (hz : f z = f a * v) {T : k → D} {X Y Z : D}
+    (hk : ∀ c, E (g ((f.comp ι) c)) = T c) (hX : E (g (f a)) = X) (hY : E (g u) = Y)
+    (hZ : E (g v) = Z) :
+    (∀ c, (E : C →+* D).comp (g.comp f) (ι c) = T c) ∧ (E : C →+* D).comp (g.comp f) a = X ∧
+      (E : C →+* D).comp (g.comp f) b = X * Y ∧ (E : C →+* D).comp (g.comp f) z = X * Z := by
+  refine ⟨hk, hX, ?_, ?_⟩
+  · rw [RingHom.comp_apply, RingHom.comp_apply, hb, map_mul, map_mul]
+    exact congrArg₂ (· * ·) hX hY
+  · rw [RingHom.comp_apply, RingHom.comp_apply, hz, map_mul, map_mul]
+    exact congrArg₂ (· * ·) hX hZ
+
+/-- A property of one of the three entries of `![u, v, s]` holds for `u`, for `v` or for `s`. -/
+theorem exists_fin_three_or {B : Type*} {p : B → Prop} {u v s : B} (h : ∃ i, p (![u, v, s] i)) :
+    p u ∨ p v ∨ p s := by
+  obtain ⟨i, h⟩ := h
+  fin_cases i
+  exacts [Or.inl h, Or.inr (Or.inl h), Or.inr (Or.inr h)]
+
 /-! ### The charts of `W` -/
 
 section Cubic
@@ -236,12 +257,9 @@ theorem isOpenChartAt_cases {W : Scheme.{u}} {w : W ⟶ Spec (CommRingCat.of A)}
         idealChartDiv hz a, 1 + idealChartDiv hb a ^ 3] i))).comp (algebraMap A Bₐ))) :
     IsOpenChartAt w P (idealChart Qₐ (algebraMap A Bₐ a)) ψ₁ ∨
       IsOpenChartAt w P (idealChart Qₐ (idealChartDiv hz a)) ψ₂ ∨
-        IsOpenChartAt w P (idealChart Qₐ (1 + idealChartDiv hb a ^ 3)) ψ₃ := by
-  obtain ⟨i, h⟩ := h
-  fin_cases i
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr h)
+        IsOpenChartAt w P (idealChart Qₐ (1 + idealChartDiv hb a ^ 3)) ψ₃ :=
+  exists_fin_three_or (p := fun g => IsOpenChartAt w P (idealChart Qₐ g)
+    ((algebraMap Bₐ (idealChart Qₐ g)).comp (algebraMap A Bₐ))) h
 
 /-- The charts of `W` over the chart `A[M/a]` of `X_1`, for `(a, b)` equal to `(x, y)` or
 `(y, x)`: each point lies on an open chart `Spec C ⟶ W` with `C` one of the rings of the charts
@@ -267,23 +285,14 @@ theorem isOpenChartAt_models (hP : IsCubicPresentation k a b z) (hM : M = maxIde
   have hz' := algebraMap_eq_mul_idealChartDiv (x := a) hz
   rcases h with h | h | h
   · obtain ⟨E, hEk, hEX, hEy, hEz, -⟩ := exists_ringEquiv_idealChart_X₁ hB
-    refine Or.inl ⟨_, h.ringEquiv E, fun c => ?_, ?_, ?_, ?_⟩
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEk c
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEX
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hb', map_mul, hEX, hEy]
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hz', map_mul, hEX, hEz]
+    exact Or.inl ⟨_, h.ringEquiv E,
+      ringEquiv_comp_values (algebraMap k A) (algebraMap A Bₐ) _ E hb' hz' hEk hEX hEy hEz⟩
   · obtain ⟨E, hEk, hEX, hEy, hEz, -⟩ := exists_ringEquiv_idealChart_z₁ hB
-    refine Or.inr (Or.inl ⟨_, h.ringEquiv E, fun c => ?_, ?_, ?_, ?_⟩)
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEk c
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEX
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hb', map_mul, hEX, hEy]
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hz', map_mul, hEX, hEz]
+    exact Or.inr (Or.inl ⟨_, h.ringEquiv E,
+      ringEquiv_comp_values (algebraMap k A) (algebraMap A Bₐ) _ E hb' hz' hEk hEX hEy hEz⟩)
   · obtain ⟨E, hEk, hEX, hEy, hEz, -⟩ := exists_ringEquiv_idealChart_s hB
-    refine Or.inr (Or.inr ⟨_, h.ringEquiv E, fun c => ?_, ?_, ?_, ?_⟩)
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEk c
-    · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEX
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hb', map_mul, hEX, hEy]
-    · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, hz', map_mul, hEX, hEz]
+    exact Or.inr (Or.inr ⟨_, h.ringEquiv E,
+      ringEquiv_comp_values (algebraMap k A) (algebraMap A Bₐ) _ E hb' hz' hEk hEX hEy hEz⟩)
 
 /-- The chart `B[Q/s]` of `W` over the chart `B = A[M/a]` of `X_1` is an open chart
 `Spec k[Y, R] ⟶ W` with `a ↦ -(1 + Y^3) R^2`, `b ↦ a Y` and `z ↦ a (1 + Y^3) R`. -/
@@ -296,11 +305,9 @@ theorem isOpenChart_s_model (hP : IsCubicPresentation k a b z) (hM : M = maxIdea
           ψ z = -((1 + X 0 ^ 3) * X 1 ^ 2) * ((1 + X 0 ^ 3) * X 1) := by
   have hB := isChartX hP hM hb hz hf
   obtain ⟨E, hEk, hEX, hEy, hEz, -⟩ := exists_ringEquiv_idealChart_s hB
-  refine ⟨_, h.ringEquiv E, fun c => ?_, ?_, ?_, ?_⟩
-  · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEk c
-  · simpa only [RingHom.comp_apply, RingEquiv.coe_toRingHom] using hEX
-  · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, algebraMap_eq_mul_idealChartDiv (x := a) hb, map_mul, hEX, hEy]
-  · simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom, algebraMap_eq_mul_idealChartDiv (x := a) hz, map_mul, hEX, hEz]
+  exact ⟨_, h.ringEquiv E, ringEquiv_comp_values (algebraMap k A) (algebraMap A Bₐ) _ E
+    (algebraMap_eq_mul_idealChartDiv (x := a) hb) (algebraMap_eq_mul_idealChartDiv (x := a) hz)
+    hEk hEX hEy hEz⟩
 
 end XChart
 
