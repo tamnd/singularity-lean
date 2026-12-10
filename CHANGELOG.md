@@ -33,6 +33,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.146 - 2026-12-10
+
+Theorem 6.2.4 is proved: every quasi-excellent Noetherian ring has finite normalization, and the characteristic p forms of Theorems 6.2.4, 6.2.9(3) and 6.2.10 take no hypotheses. Hochster's theorem for toric monoid algebras is proved in characteristic 0, and the first two steps of a direct proof of Proposition 6.2.11(3) without Appendix A.2.3 are in.
+
+### Added
+
+- `finiteNormalizationOverQuasiExcellent` and `nagataBirationalN1_of_prime`: Theorem 6.2.4, finite normalization over quasi-excellent rings, proved outright (#2955).
+- `LogChart.isCohenMacaulayLocalRing_localization_degIdeal_of_charZero`: Hochster's theorem for K[Q + N^c] over a field of characteristic 0, at the ideal of monomials of positive degree (#2954).
+- `exists_homogeneous_mem_of_notMem_closure` and `exists_homogeneous_mem_of_isPreimmersion`: a hypersurface through a closed set avoiding a point, for Proposition 6.2.11(3) (#2953).
+- `IsNormalization.exists_le_conductorSheaf`: a locally principal ideal sheaf inside the conductor of a normalization, for Proposition 6.2.11(3) (#2956).
+
+### Changed
+
+- The characteristic p forms of Theorems 6.2.4, 6.2.9(3) and 6.2.10 no longer take `NagataBirationalN1` (#2955).
+- `CohenMacaulayFlat` allows the two rings to live in different universes (#2954).
+- The notes on the form M of Target T7 name Theorem 7.14.1, part 1, with Theorem 5.1.1 for the tame fields (#2952).
+
 ## 0.11.145 - 2026-12-10
 
 Problem 11.29.17 and Problem 2.8.19 in the form M are proved with no hypothesis, and Proposition 23.3.5 no longer takes Appendix A.6.8 as a separate input.
