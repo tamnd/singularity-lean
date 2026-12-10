@@ -93961,3 +93961,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC9). Volume 10, Section 21.3: positive radii, conclusions in corank 0 and the corank step over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.cardinalMk_le_ratRank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a Q-independent set of values of nonzero elements of a subfield l has at most rr(l) elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.cardinalMk_le_residueTrdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an algebraically independent family of residues of elements of absolute value at most 1 of a subfield l has at most s(l) members. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.absVal_eq_of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an element t with |t - s| < |s| has the absolute value of s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_finset_determining_ranks_of_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a subfield L finitely generated over k, a finite set S of nonzero elements of L such that every subfield l whose elements are limits of elements of L and which approximates each element of S has rr(l) = rr(L) and s(l) = s(L). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_finset_determining_ranks
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a function field L in Omega, a finite set S of nonzero elements of L such that every function field l contained in the henselization of L which approximates each element of S has the rational rank and the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
