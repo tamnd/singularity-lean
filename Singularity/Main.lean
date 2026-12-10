@@ -78,7 +78,6 @@ import Singularity.Scheme.QuasiProjectiveNoetherian
 import Singularity.Scheme.UniversalBlowup
 import Singularity.Scheme.UniversalBlowupGlue
 import Singularity.Scheme.UniversalBlowupProduct
-import Singularity.Scheme.NormalizedBlowupProjective
 import Singularity.Scheme.HypersurfaceSmooth
 import Singularity.Patching
 import Singularity.Control
