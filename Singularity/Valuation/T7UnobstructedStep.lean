@@ -22,14 +22,14 @@ The setting is the setting of `Singularity.PropertyMPthRootStep`: `k` is an alge
 * `Singularity.T7UnobstructedStep.IsTypeM`: an element of type M on a good ring (Definition 11.29.2, part 2). It is `u x ^ b` with a unit `u` and `b ∉ p ℤ ^ m`.
 * `Singularity.T7UnobstructedStep.IsTypeT`: an element of type T on a good ring (Definition 11.29.2, part 3), in the form used in the proof of Lemma 11.29.5, part 3. The ring `A` has a structure of a good ring in which `g` is one of the parameters.
 * `Singularity.T7UnobstructedStep.IsUnobstructedStep`: the step is unobstructed (Definition 11.29.2, part 4). There is a good ring of `K` and an element `g ∈ K ^ p (a) \ K ^ p` of type M or of type T on it.
-* `Singularity.PropertyMObstructedStep`: the form M of Target T7 for the obstructed steps of case D. This is Problem 11.29.17 in the form M. It is a named statement, not an axiom, and it is open.
+* `Singularity.PropertyMObstructedStep`: the form M of Target T7 for the obstructed steps of case D. This is Problem 11.29.17 in the form M. It is a named statement, not an axiom. It is solved by Theorem 7.14.1, part 1, and for each `p` it is proved in Lean as `Singularity.T7OpenProblems.propertyMObstructedStep_holds`.
 
 ## Main results
 
 * `Singularity.T7UnobstructedStep.adjoin_eq_top_of_pow_eq`, `Singularity.T7UnobstructedStep.exists_pow_eq_of_memPthAdjoin`, `Singularity.T7UnobstructedStep.memPthAdjoin_of_pow_eq` and `Singularity.T7UnobstructedStep.exists_pow_eq_adjoin_eq_top_iff`: **Lemma 11.29.1**, statements 1 and 2 are equivalent. For `g ∈ K`, the element `g` is not a `p`-th power and has a `p`-th root `η` with `K[η] = L` if and only if `g ∈ K ^ p (a) \ K ^ p`. So the step depends only on the field `K ^ p (a)`.
 * `Singularity.T7UnobstructedStep.exists_isGoodRing_of_pow_eq_param`: **Lemma 11.29.5, parts 2 and 3**, the chart of type T. Let `A` be a good ring of `K` with parameters `(x, t)`, and let `η ^ ℓ = t` with `ℓ > 0` and `L = K[η]`. Then `L` has a good ring with the parameters `(x, η)` that contains `A`.
 * `Singularity.T7UnobstructedStep.hasPropertyM_of_isUnobstructedStep`: **Theorem 11.29.6** in the form M. If the step is unobstructed, then `L` has the property M. There is no hypothesis on the case of the step and no hypothesis that `K` has the property M.
-* `Singularity.T7UnobstructedStep.propertyMPthRootStepDefect_of_obstructed`, `Singularity.T7UnobstructedStep.propertyMPthRootStep_of_obstructed` and `Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed`: the form M of Target T7 holds if and only if `PropertyMObstructedStep` holds. So the open part of Target T7 in the form M is exactly the obstructed steps of case D.
+* `Singularity.T7UnobstructedStep.propertyMPthRootStepDefect_of_obstructed`, `Singularity.T7UnobstructedStep.propertyMPthRootStep_of_obstructed` and `Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed`: the form M of Target T7 holds if and only if `PropertyMObstructedStep` holds. So the form M of Target T7 comes down to the obstructed steps of case D.
 
 ## The proof
 
@@ -45,7 +45,7 @@ The chart of type T. The ring `A'` is the localization of the `k`-algebra genera
 * The definition of type T in the handbook asks for a regular system of parameters `(g, y_2, ..., y_{m+1})` whose values span a `ℚ`-vector space of dimension `m`. The proof of Lemma 11.29.5, part 3, chooses `m` of these elements with linearly independent values as `x'` and the remaining element as `t'`. The Lean definition `IsTypeT` is this good structure. The equivalence of the two forms is not in Lean.
 * Lemma 11.29.5, part 1 (an element of `m_A \ m_A ^ 2` is not a `p`-th power), and the fact that an element of type M is not a `p`-th power, are not in Lean. The Lean definition of an unobstructed step asks that the generator `g` is not a `p`-th power, as Definition 11.29.2, part 4, does.
 * Lemma 11.29.3 (the lattice), Theorem 11.29.8 (the fibration), Corollary 11.29.9, Proposition 11.29.10 (the descent) and the examples of Section 11.29 are not in Lean.
-* The obstructed steps of case D (`Singularity.PropertyMObstructedStep`, Problem 11.29.17) stay open. They are the open core of Target T7 in the form M.
+* This module does not prove the obstructed steps of case D (`Singularity.PropertyMObstructedStep`, Problem 11.29.17). They are proved in `Singularity.Valuation.T7OpenProblems` (`Singularity.T7OpenProblems.propertyMObstructedStep_holds`), by Theorem 7.14.1, part 1: each field of the class has the property M.
 
 ## References
 
@@ -560,7 +560,7 @@ end T7UnobstructedStep
 
 section Statements
 
-/-- **The obstructed step of case D in the form M** (Volume 9, Problem 11.29.17 of the handbook, in the form M). This is the statement `Singularity.PropertyMPthRootStepDefect` for the steps that are obstructed in the sense of Definition 11.29.2 (`Singularity.T7UnobstructedStep.IsUnobstructedStep`). The handbook states the problem for a wild field with `r = 3` and `d(L) = 4`. This statement asks it for each `r`. This is a definition of a proposition, not an axiom. It is open. -/
+/-- **The obstructed step of case D in the form M** (Volume 9, Problem 11.29.17 of the handbook, in the form M). This is the statement `Singularity.PropertyMPthRootStepDefect` for the steps that are obstructed in the sense of Definition 11.29.2 (`Singularity.T7UnobstructedStep.IsUnobstructedStep`). The handbook states the problem for a wild field with `r = 3` and `d(L) = 4`. This statement asks it for each `r`. This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1: each field of the class has the property M (`Singularity.PropertyMWildCorankOne` and `Singularity.PropertyMTameCorankOne`), so `L` has the property M for `W`. For each `p` it is proved in Lean as `Singularity.T7OpenProblems.propertyMObstructedStep_holds`. -/
 def PropertyMObstructedStep (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
@@ -591,7 +591,7 @@ theorem propertyMPthRootStep_of_obstructed (p r : ℕ) [Fact p.Prime]
   (T7RadicalStepM.propertyMPthRootStep_iff_defect p r).mpr
     (propertyMPthRootStepDefect_of_obstructed p r h)
 
-/-- **The open part of the form M of Target T7 is the obstructed step** (Volume 9, Theorem 11.8.7, Theorem 11.29.6 and Problem 11.29.17 of the handbook). For each prime `p`, the form M of Target T7 holds if and only if the obstructed steps of case D keep the property M. It needs no named input. -/
+/-- **The form M of Target T7 comes down to the obstructed step** (Volume 9, Theorem 11.8.7, Theorem 11.29.6 and Problem 11.29.17 of the handbook). For each prime `p`, the form M of Target T7 holds if and only if the obstructed steps of case D keep the property M. It needs no named input. -/
 theorem propertyMPthRootStep_iff_obstructed (p r : ℕ) [Fact p.Prime] :
     PropertyMPthRootStep.{u} p r ↔ PropertyMObstructedStep.{u} p r := by
   refine ⟨fun h => ?_, propertyMPthRootStep_of_obstructed p r⟩

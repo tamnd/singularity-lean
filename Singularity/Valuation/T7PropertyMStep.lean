@@ -41,7 +41,7 @@ The rational base. Let the values of `u_1, ..., u_r` generate the value group of
 * This file proves case R only from the named statement `PropertyMRamifiedRadicalStep` (Lemma 3.50.10 with Proposition 3.50.7). The module `Singularity.Valuation.T7RadicalStepM` proves that statement with no hypothesis, so case R keeps the property M with no hypothesis (`Singularity.T7RadicalStepM.propertyMPthRootStepRamified`).
 * Good rings (Definition 3.50.1) are not defined in Lean. So the parts of Propositions 2.8.17 and 2.8.18 on good rings are not in Lean: case R keeps a good ring, the Frobenius twist of a good ring (Proposition 2.8.17, parts 1 and 2), and a good ring of the field above in Proposition 2.8.18. Proposition 3.50.7 (M is the same as a good ring) is not in Lean.
 * The proof of Proposition 2.8.18 in the handbook uses Volume 5, Theorem 4.8.6. The Lean proof uses Target T1 in place of it, as Theorem 11.7.5 of the handbook does. The Lean statement does not ask that `u, x` are algebraically independent, that the values of `u` are linearly independent, or that `F = E(θ)`.
-* The form M of Target T7 in case D for a value group that is not finitely generated (Problem 2.8.19) is open. It is open for the wild fields of cell 4 with `r ≥ 3`.
+* The form M of Target T7 in case D for a value group that is not finitely generated (Problem 2.8.19) is not proved in this file. It is solved by Theorem 7.14.1, part 1, and proved in Lean for each `p` in `Singularity.Valuation.T7OpenProblems` (`Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`).
 * Local uniformization in characteristic `p` in dimension 4 or more is open. This file does not prove it.
 
 ## References
@@ -58,7 +58,7 @@ namespace Singularity
 
 section Statements
 
-/-- **The form M of Target T7** (Volume 9, Definition 11.8.2 of the handbook). Let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Assume that `K` has the property M for `V`. Let `a ∈ K` not be a `p`-th power, let `L = K[z]` with `z ^ p = a`, and let `W` be the valuation subring of `L` over `V`. Then `L` has the property M for `W`. This is a definition of a proposition, not an axiom. It is open for `r ≥ 3` and `p` prime. -/
+/-- **The form M of Target T7** (Volume 9, Definition 11.8.2 of the handbook). Let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` of transcendence degree `r + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `r`. Assume that `K` has the property M for `V`. Let `a ∈ K` not be a `p`-th power, let `L = K[z]` with `z ^ p = a`, and let `W` be the valuation subring of `L` over `V`. Then `L` has the property M for `W`. This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1, and proved in Lean for each `p` as `Singularity.T7OpenProblems.propertyMPthRootStep_holds`. -/
 def PropertyMPthRootStep (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →
@@ -81,7 +81,7 @@ def PropertyMPthRootStepRamified (p r : ℕ) : Prop :=
               z ^ p = algebraMap K L a → Algebra.adjoin K {z} = ⊤ →
                 ∀ W : ValuationSubring L, W.comap (algebraMap K L) = V → HasPropertyM k W
 
-/-- **The form M of Target T7 in case D**: the statement `Singularity.PropertyMPthRootStep` for the elements `a` such that `A(a)` has no largest element in additive notation. Then the step is immediate. This is Volume 9, Problem 2.8.19 of the handbook for the property M (Theorem 11.8.7, statement 2). This is a definition of a proposition, not an axiom. It is open for `r ≥ 3` and `p` prime when the value group is not finitely generated. -/
+/-- **The form M of Target T7 in case D**: the statement `Singularity.PropertyMPthRootStep` for the elements `a` such that `A(a)` has no largest element in additive notation. Then the step is immediate. This is Volume 9, Problem 2.8.19 of the handbook for the property M (Theorem 11.8.7, statement 2). This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1, and proved in Lean for each `p` as `Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`. -/
 def PropertyMPthRootStepDefect (p r : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (r + 1 : ℕ) →

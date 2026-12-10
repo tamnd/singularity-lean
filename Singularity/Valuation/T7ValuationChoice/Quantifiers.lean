@@ -10,13 +10,13 @@ import Singularity.Valuation.T7Statements
 
 This module is part of the work on Target T7 (issue #685), Level 7, box B7. It formalizes Proposition 11.63.1 of Section 11.63 of Volume 9 of the handbook, "Choosing the valuation and the second order tie".
 
-The proposition is about the order of the quantifiers in three Props: Target T7, `Singularity.LocalUniformizationPthRootStep`, Target T7 with a regular center, `Singularity.RegularCenterPthRootStep`, and the open part of the form M, `Singularity.PropertyMObstructedStep`. In each of them the binder of the valuation `V` comes before the binder of the element `a`. This module makes this precise. It defines the step over one valuation, and it shows that each of the three Props is the statement "for each field of the class and each valuation `V` that satisfies the hypotheses on `V`, the step over `V` holds".
+The proposition is about the order of the quantifiers in three Props: Target T7, `Singularity.LocalUniformizationPthRootStep`, Target T7 with a regular center, `Singularity.RegularCenterPthRootStep`, and the obstructed part of the form M, `Singularity.PropertyMObstructedStep`. In each of them the binder of the valuation `V` comes before the binder of the element `a`. This module makes this precise. It defines the step over one valuation, and it shows that each of the three Props is the statement "for each field of the class and each valuation `V` that satisfies the hypotheses on `V`, the step over `V` holds".
 
 ## Main results
 
 * `PthRootStepFor`, `PthRootStepAt`, `localUniformizationPthRootStep_iff_forall_at` (Proposition 11.63.1, part 1, Target T7): Target T7 is the statement that the step holds over each valuation `V` of the class with local uniformization, and the step over `V` is a statement for each `a ∈ K \ K^p`.
 * `RegularCenterStepFor`, `RegularCenterStepAt`, `regularCenterPthRootStep_iff_forall_at` (Proposition 11.63.1, part 1, Target T7 with a regular center): the same, with no hypothesis on `V` beyond the class.
-* `ObstructedStepFor`, `ObstructedStepAt`, `propertyMObstructedStep_iff_forall_at`, `propertyMPthRootStep_iff_forall_at` (Proposition 11.63.1, part 1, the form M): the same for the open Prop `Singularity.PropertyMObstructedStep`. Here the hypotheses on `a` depend on `V`. With `Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed` this gives the form M of Target T7, `Singularity.PropertyMPthRootStep`, in the same shape.
+* `ObstructedStepFor`, `ObstructedStepAt`, `propertyMObstructedStep_iff_forall_at`, `propertyMPthRootStep_iff_forall_at` (Proposition 11.63.1, part 1, the form M): the same for the Prop `Singularity.PropertyMObstructedStep`, which `Singularity.T7OpenProblems.propertyMObstructedStep_holds` proves for each `p`. Here the hypotheses on `a` depend on `V`. With `Singularity.T7UnobstructedStep.propertyMPthRootStep_iff_obstructed` this gives the form M of Target T7, `Singularity.PropertyMPthRootStep`, in the same shape.
 * `forall_valuation_of_localUniformizationPthRootStep`, `forall_valuation_of_regularCenterPthRootStep`, `forall_valuation_of_propertyMObstructedStep` (Proposition 11.63.1, part 2): for a fixed field `K` and a fixed element `a`, each Prop gives the step for `a` over each valuation of `K` that satisfies its hypotheses.
 * `not_forall_of_exists` (Proposition 11.63.1, part 1, the last sentence): the rule "if `P` holds for one `V` with `H(V)`, then `P` holds for each `V` with `H(V)`" is false in general. So a proof for one chosen valuation does not by itself prove a statement of the form above.
 
@@ -109,7 +109,7 @@ theorem forall_valuation_of_regularCenterPthRootStep {p n : ℕ}
 
 end RegularCenter
 
-/-! ### The open part of the form M -/
+/-! ### The obstructed part of the form M -/
 
 section PropertyM
 
@@ -126,7 +126,7 @@ def ObstructedStepAt (V : ValuationSubring K) : Prop :=
   ∀ a : K, (∀ b : K, b ^ p ≠ a) → ¬ HasBestPthPowerApproximation p V a →
     ¬ T7UnobstructedStep.IsUnobstructedStep k p r V a → ObstructedStepFor p k K V a
 
-/-- **Proposition 11.63.1, part 1, for the open part of the form M.** The Prop `Singularity.PropertyMObstructedStep p r` holds if and only if, for each field `K` of the class and each valuation `V` of `K` of rank one with residue field `k`, rational rank `r` and the property M, the obstructed step over `V` holds. -/
+/-- **Proposition 11.63.1, part 1, for the obstructed part of the form M.** The Prop `Singularity.PropertyMObstructedStep p r` holds if and only if, for each field `K` of the class and each valuation `V` of `K` of rank one with residue field `k`, rational rank `r` and the property M, the obstructed step over `V` holds. -/
 theorem propertyMObstructedStep_iff_forall_at (p r : ℕ) :
     PropertyMObstructedStep.{u} p r ↔
       ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
@@ -147,7 +147,7 @@ theorem propertyMPthRootStep_iff_forall_at (p r : ℕ) [Fact p.Prime] :
   (T7UnobstructedStep.propertyMPthRootStep_iff_obstructed p r).trans
     (propertyMObstructedStep_iff_forall_at p r)
 
-/-- **Proposition 11.63.1, part 2, for the open part of the form M.** Fix the field `K` and the element `a`. The Prop `Singularity.PropertyMObstructedStep p r` gives the step for `a` over each valuation `V` of `K` of the class with rational rank `r` and the property M, for which `a` has no best approximation and the step is obstructed. -/
+/-- **Proposition 11.63.1, part 2, for the obstructed part of the form M.** Fix the field `K` and the element `a`. The Prop `Singularity.PropertyMObstructedStep p r` gives the step for `a` over each valuation `V` of `K` of the class with rational rank `r` and the property M, for which `a` has no best approximation and the step is obstructed. -/
 theorem forall_valuation_of_propertyMObstructedStep {p r : ℕ}
     (h : PropertyMObstructedStep.{u} p r) (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p]
     [Field K] [Algebra k K] (hK : IsFunctionField k K) (htr : Algebra.trdeg k K = (r + 1 : ℕ))
