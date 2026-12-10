@@ -21089,7 +21089,7 @@ status:
     - name: Singularity.blowupCurve_length_quotient_eq_choose
       kind: theorem
       status: proved
-      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The length of O prime over O is m(m-1)/2, with the chart facts as hypotheses.'
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The length of O prime over O is m(m-1)/2, with the chart facts as hypotheses. The chart facts are proved on the chart in Singularity.Algebra.blowupCurve_chart_lengths, which applies this theorem with no named hypothesis.'
     - name: Singularity.length_quotient_pow_smul_eq_mul
       kind: theorem
       status: proved
@@ -21101,7 +21101,7 @@ status:
     - name: Singularity.blowupCurve_length_eq_choose_add
       kind: theorem
       status: proved
-      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form. The length of M over O is m(m-1)/2 plus the length of M over O prime, with the chart facts as hypotheses.'
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form. The length of M over O is m(m-1)/2 plus the length of M over O prime, with the chart facts as hypotheses. The chart facts are proved on the chart in Singularity.Algebra.blowupCurve_chart_length_eq_choose_add, which gives part 5 with no named hypothesis.'
     - name: Singularity.length_quotient_sup_eq_length_quotient_map
       kind: theorem
       status: proved
@@ -21117,7 +21117,7 @@ status:
     - name: Singularity.blowupCurve_multiplicity_le
       kind: theorem
       status: proved
-      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4, in a length form. Each multiplicity of the strict transform over P is at most m, with the decomposition over the points as a hypothesis.'
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4, in a length form. Each multiplicity of the strict transform over P is at most m, with the decomposition over the points as a hypothesis. Part 4 as the book states it is Singularity.Algebra.div_pow_notMem_maximalIdeal_atPrime_pow_succ, on the local rings of the chart R[m/x] at the points of E, with no named hypothesis.'
     - name: Singularity.length_quotient_eq_one_iff_eq_maximalIdeal
       kind: theorem
       status: proved
@@ -22222,6 +22222,94 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, part 4. For a regular local ring of dimension 2 with m = (x, y) and f of order m, the strict transform f/x^m has order at most m in the local ring of the chart R[m/x] at each point of E.'
+    - name: Singularity.Algebra.chartPolynomial
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The dehomogenization P(1, T) of a polynomial P in two variables, as a polynomial in T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.natDegree_chartPolynomial_le
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. If P is homogeneous of degree a, then P(1, T) has degree at most a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.coeff_chartPolynomial_self
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The coefficient of T^a in P(1, T) is the coefficient of v^a in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.coeff_single_notMem_maximalIdeal
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. If f = P(u, v) with P homogeneous of degree a and f is not in (u) + m^(a+1), then the coefficient of v^a in P is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.algebraMap_x_mul_quadraticChartY
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. In the chart R[m/u], u times t = v/u is v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.chartCurve
+      kind: definition
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The ring O prime = B/(f prime) of the strict transform of C = V(f) in the chart B = R[m/u] of the blowup. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.algebraMap_chartCurve_apply
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The map from R to O prime is the map to B followed by the quotient map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.smul_chartCurve_mk
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The action of r in R on O prime is the multiplication by the image of r in B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.notMem_span_of_notMem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. If f is not in (u) + m^(m+1), then f is not in (u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.notMem_pow_of_notMem_sup
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. If f is not in (u) + m^(m+1), then f is not in m^(m+1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_quadraticStrictTransform_eq_aeval
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. For f in m^m and not in (u) + m^(m+1), the strict transform f prime = f/u^m is G(t) with G of degree at most m whose coefficient of T^m is a unit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.quadraticChartResidue_aeval
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The image of G(t) in B/(u) = k[T] is the reduction of G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.chartCurve_span_pow_eq_top
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The ring O prime is spanned over R by 1, t, ..., t^(m-1), with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.algebraMap_chartCurve_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The kernel of R to O prime is (f), so O = R/(f) is a subring of O prime, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isSMulRegular_chartCurve
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 2. The element u is a nonzerodivisor on O prime, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.length_chartCurve_quotient_smul
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The quotient O prime/u O prime is k[T]/(f_m(1, T)) and has length m over R, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.pow_smul_top_chartCurve_eq_map
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. In O prime, u^(m-1) O prime is m^(m-1) O, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.algebraMap_mem_pow_smul_top_iff
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The image of r in O prime lies in u^(m-1) O prime if and only if r is in (f) + m^(m-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.length_chartCurve_quotient_range
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. The length of O prime/O over R is m(m-1)/2, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.length_quotient_map_chartCurve
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form. For an R-module M that contains O prime, the length of M/O is m(m-1)/2 plus the length of M/O prime, with no hypothesis on O prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.blowupCurve_chart_lengths
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3, as the book states it for m = (u, v) and dim R = 2. The length of O prime/u O prime is m, the kernel of R to O prime is (f), and the length of O prime/O is m(m-1)/2, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.blowupCurve_chart_length_eq_choose_add
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Lemma 3.1.7 of the handbook, part 5, in a module form, for m = (u, v) and dim R = 2. For an R-module M that contains O prime, the length of M/O is m(m-1)/2 plus the length of M/O prime, with no named hypothesis. The decomposition of the length of the normalization over O prime as a sum of the delta invariants at the points Q is not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.algebraMap_quotient_span_atPrime_surjective
       kind: theorem
       status: proved

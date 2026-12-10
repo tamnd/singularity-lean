@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Surface.Embedded.CurveOnSurface
 import Singularity.Surface.Embedded.Length
 import Singularity.Surface.Embedded.Delta
+import Singularity.Surface.Embedded.ChartLength
 import Singularity.Surface.Embedded.Multiplicity
 import Singularity.Surface.Embedded.ContactChart
 import Singularity.Surface.Embedded.OtherPairs
@@ -27,6 +28,7 @@ This module collects the files on the embedded resolution of curves on regular s
 
 * `Singularity.Surface.Embedded.CurveOnSurface`: a regular curve on a regular surface is given by one equation, and the blowup of a regular local ring along a regular subvariety of codimension 1 is the identity.
 * `Singularity.Surface.Embedded.Length`: the lengths `ℓ(O'/uO') = m` and `ℓ(O'/O) = m(m-1)/2` in the blowup of a point of a curve (Lemma 3.1.7, part 3).
+* `Singularity.Surface.Embedded.ChartLength`: the chart facts of Lemma 3.1.7, parts 2, 3 and 5 on the chart `R[𝔪/x]/(f')` of the blowup: `O'` is generated over `R` by `1, t, ..., t^(m-1)`, `ℓ(O'/xO') = m`, `R/(f) → O'` is injective and `ℓ(O'/O) = m(m-1)/2`, with no named hypothesis.
 * `Singularity.Surface.Embedded.Delta`: the delta invariant under the blowup of a point of a curve (Lemma 3.1.7, part 5), and the counts of Theorem 3.1.8, part 1 and Corollary 3.1.9.
 * `Singularity.Surface.Embedded.Multiplicity`: the multiplicity of the strict transform of a curve (Lemma 3.1.7, part 4), and the contacts of the components in the algebra of Theorem 3.1.8, part 2.
 * `Singularity.Surface.Embedded.ContactChart`: the contact of two components in the chart of a blowup (Theorem 3.1.8, part 2, Step 3).
