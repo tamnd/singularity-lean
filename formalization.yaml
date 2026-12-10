@@ -85869,6 +85869,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G3 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a Noetherian local G-ring A over a field of characteristic 0, with completion A^, and a prime Q'' of A^[X] over the prime Q of A[X], the map A[X]_Q to A^[X]_Q'' is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.adicCompletionRingEquivOfFaithfullyFlat
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G4 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a faithfully flat map B to C, an ideal I of B with J = IC, and every element of C congruent modulo J to an element of B, the I-adic completion of B is isomorphic to the J-adic completion of C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.adicCompletionLocalizationPolynomialRingEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G4 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a Noetherian local ring A with maximal ideal m and completion A^, a prime Q of A[X] with Q meet A = m, and a prime Q'' of A^[X] over Q, the completions of A[X]_Q and A^[X]_Q'' are isomorphic, compatibly with the map A[X]_Q to A^[X]_Q''. Here Q'' = Q A^[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsGRing.isGRingAt_polynomial_of_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G4 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a Noetherian local G-ring A over a field of characteristic 0, with completion A^, if A^[X]_Q'' to its completion is regular for every prime Q'' of A^[X] over the maximal ideal of A^, then A[X]_Q to its completion is regular for every prime Q of A[X] over the maximal ideal of A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved

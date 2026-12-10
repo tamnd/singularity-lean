@@ -485,6 +485,7 @@ import Singularity.Algebra.GRingJacobianCompletion
 import Singularity.Algebra.GRingCompleteFiniteType
 import Singularity.Algebra.RegularMapCharZero
 import Singularity.Algebra.RegularBaseChangeCharZero
+import Singularity.Algebra.PolynomialCompletionComparison
 import Singularity.Algebra.DedekindJ2
 import Singularity.Algebra.CompleteUniversallyCatenary
 import Singularity.Algebra.FiniteTypeCatenary
