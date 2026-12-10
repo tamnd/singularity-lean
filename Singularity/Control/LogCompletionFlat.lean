@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Mathlib.Algebra.CharP.MixedCharZero
 import Singularity.Algebra.CoefficientFieldSmooth
 import Singularity.Algebra.Completion
 import Singularity.Algebra.CompletionCores
@@ -240,6 +241,7 @@ theorem exists_extMap_of_section [IsNoetherianRing R] {ℓ : Fin C.rank → ℤ}
   simp [ι]
   rfl
 
+include 𝕜 in
 /-- **The map `θ : κ[Q ⊕ ℕ^c] → R̂` of Step 1 of Theorem 9.1.4** when `R` contains a field `𝕜`: `exists_extMap_of_section` with the coefficient field of `exists_residue_section`. -/
 theorem exists_extMap [IsNoetherianRing R] {ℓ : Fin C.rank → ℤ}
     (hℓ : ∀ a ∈ C.monoid, a ≠ 0 → 0 < ℓ ⬝ᵥ a) :
