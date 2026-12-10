@@ -92669,3 +92669,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): the absolute value of a nonzero root x of a nonzero p-polynomial is a break radius, two of the terms v(a_i) v(x)^(p^i) attain their maximum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isGreatest_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2, and Remark 21.1.6(a) (map node SG0V102108): the radius of a formal flow is the largest rho at most the cap at which the flow is norm-nonincreasing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_lt_of_radius_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Remark 21.1.6(a) (map node SG0V102106): above the radius and below the cap some f and e at least 1 give |coeff_e alpha(f)| s^e > |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.not_isTightAt_radius_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Definition 20.1.7(d) for formal flows, Section 21.3, Part 2 (map node SG0V102108): a flow that is not tight at its radius r has |coeff_e alpha(f)| r^e < |f| for every f nonzero and e at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPushforward
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2 (map node SG0V102108): a flow of a second subfield is the pushforward of a flow of L along a k-algebra map Q from L when the caps agree and the flow of Q f is Q applied to the flow of f, coefficientwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPushforward.radius_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2 (map node SG0V102108): along an isometric map the radius of a pushforward is at most the radius of the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPushforward.radius_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2 (map node SG0V102108): radii are invariant under transport by isometric isomorphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPushforward.isTightAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2 (map node SG0V102108): tightness is invariant under transport by isometric isomorphisms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_finset_radius_lt_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2, semicontinuity (map node SG0V102108): for a flow of positive radius r and g > 1 there is a finite set S such that every pushforward along a map keeping the absolute values on S has radius less than g r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_finset_radius_le_of_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Section 21.3, Part 2, semicontinuity (map node SG0V102108): for a flow tight at its radius r there is a finite set S such that every pushforward along a map keeping the absolute values on S has radius at most r. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_eq_of_extendsTo_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Lemma 21.1.8(a) for formal flows (map node SG0V102106): an extension of a formal flow to L(u) that fixes a Gauss tuple u has the same radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isTightAt_of_extendsTo_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Lemma 21.1.8(a) for formal flows (map node SG0V102106): an extension of a formal flow to L(u) that fixes a Gauss tuple u is tight wherever the flow is. The axioms are propext, Classical.choice and Quot.sound.'
