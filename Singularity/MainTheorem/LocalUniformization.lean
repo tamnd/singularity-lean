@@ -17,8 +17,7 @@ This file proves Corollary 22.2.5 of Volume 10, local uniformization for valuati
 * `IsRegularSystemOfParameters.exists_eq_unit_mul_prod_pow`: a nonzero divisor of a monomial in part of a regular system of parameters is a unit times a monomial in that part.
 * `exists_monomial_of_isIso_over`: the conclusion of Statement M from a regular model on which a common multiple of the numerators and denominators divides a monomial at each point, Steps 4 and 5 of the proof of Corollary 22.2.5.
 * `pullbackIdealAt_ofIdealTop_span`: the inverse image at a point of the ideal sheaf on `Spec R` of one global section.
-* `ResolutionConclusionsOver.localUniformization`, `localUniformization_of_statements`: Corollary 22.2.5.
-* `localUniformization_of_statements_charP`: Corollary 22.2.5 in characteristic `p`, with no `hin`, from `OneBlowup.OneBlowupInputs.of_charP`.
+* `ResolutionConclusionsOver.localUniformization`, `localUniformization_of_statements_charP`: Corollary 22.2.5.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -204,19 +203,7 @@ end ResolutionConclusionsOver
 1. There is a finitely generated `A`-algebra `B ⊆ V` with fraction field `K` whose local ring `B_{𝔪_V ∩ B}` at the centre of `V` is regular.
 2. For every finite set `Ψ ⊆ Kˣ`, the algebra `B` in (1) can be chosen so that, for some regular system of parameters `z_1, …, z_d` of `R = B_{𝔪_V ∩ B}`, every `ψ ∈ Ψ` is a unit of `R` times a Laurent monomial in `z_1, …, z_d`.
 
-The statement gives (2), and (1) is its case `Ψ = ∅`. The algebra `A` is an affine model (`IsAffineModel`), so `K` is a function field over `k`, and `k ⊆ A ⊆ V`; these hypotheses of the book are not repeated. The algebra `B` is an affine model of `K/k` with `A ⊆ B`, which is the same as a finitely generated `A`-algebra with fraction field `K`. The local ring `R` is a subring of `K`, as in `RankOneMonomializationOver`. The monomials are in the whole regular system of parameters, the weaker form of Statement M of Section 8.3, as the book remarks. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 (`hin`) are a named hypothesis. -/
-theorem localUniformization_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
-    [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
-    (hin : OneBlowup.OneBlowupInputs.{u} p) {K : Type u} [Field K] [Algebra k K]
-    (hK : Algebra.trdeg k K ≤ n) (V : ValuationSubring K) (A : Subalgebra k K)
-    (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
-    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧ (∀ b ∈ B, b ∈ V) ∧
-      (R : Set K) = centerLocalRing V B ∧
-      ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
-        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x :=
-  (resolution_of_statements k hk h hin).localUniformization hK V A hA hAV Ψ hΨ
-
-/-- Corollary 22.2.5 in characteristic `p`: `localUniformization_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+The statement gives (2), and (1) is its case `Ψ = ∅`. The algebra `A` is an affine model (`IsAffineModel`), so `K` is a function field over `k`, and `k ⊆ A ⊆ V`; these hypotheses of the book are not repeated. The algebra `B` is an affine model of `K/k` with `A ⊆ B`, which is the same as a finitely generated `A`-algebra with fraction field `K`. The local ring `R` is a subring of `K`, as in `RankOneMonomializationOver`. The monomials are in the whole regular system of parameters, the weaker form of Statement M of Section 8.3, as the book remarks. There is no other hypothesis, as in `resolution_charP`. -/
 theorem localUniformization_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
     [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
     {K : Type u} [Field K] [Algebra k K]
@@ -226,6 +213,6 @@ theorem localUniformization_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : 
       (R : Set K) = centerLocalRing V B ∧
       ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
         ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x :=
-  localUniformization_of_statements k hk h (.of_charP p) hK V A hA hAV Ψ hΨ
+  (resolution_charP k hk h).localUniformization hK V A hA hAV Ψ hΨ
 
 end Singularity

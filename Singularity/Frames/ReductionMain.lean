@@ -9,15 +9,15 @@ import Singularity.Reduction.OneBlowupResolution
 /-!
 # The reduction theorem and its corollary
 
-This file proves Theorem 12.3.1 of Volume 10 over F-finite fields of characteristic `p` with no hypotheses, Theorem 8.5.1 from Statement P alone, and Corollary 8.5.2: Statements `M_n(k)`, `F_n(k)` and `C_n(k)` give `OB_n(k)`, and every variety of dimension at most `n` over the F-finite field `k` has a strong resolution by one blowup along an ideal with the singular locus as support.
+This file proves Theorem 12.3.1 of Volume 10 over all F-finite fields of characteristic `p` at once with no hypotheses, Theorem 8.5.1 from Statement P alone, and Corollary 8.5.2: Statements `M_n(k)`, `F_n(k)` and `C_n(k)` give `OB_n(k)`, and every variety of dimension at most `n` over the F-finite field `k` has a strong resolution by one blowup along an ideal with the singular locus as support.
 
 Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6, and as in the book it assumes the statements for the field `k` alone. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as Theorem 11.2.4 over `k` (`hasGlobalR_of_hasPropertyRAt_over`) with Statement `P_n(k)`, and Theorem 12.3.1 over `k` (`GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`). Corollary 8.1.6 is `OneBlowupInDim.exists_resolution` of `Singularity/Reduction/OneBlowupResolution.lean`, applied to `OB_n(k)` of Definition 8.1.3, which the monomial form of Theorem 8.5.1 contains (`OneBlowupMonomialInDim.oneBlowupInDim`).
 
-The input of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`) is Theorem 12.1.3 in characteristic `p`, which is proved (`toricResolutionOfLogRegularCharP`), and A.3.2 and Proposition 9.1.2(c) are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`). So `OneBlowup.OneBlowupInputs.of_charP` fills it, and Theorem 12.3.1 over F-finite fields of characteristic `p`, Theorem 8.5.1 and Corollary 8.5.2 take none of them.
+The results of Kato that Theorem 12.3.1 uses, Theorem 12.1.3, A.3.2 and Proposition 9.1.2(c), are proved in characteristic `p` (`toricResolutionOfLogRegularCharP`, `katoChartNear`, `katoLogRefinement_of_field`). So Theorem 12.3.1 over F-finite fields of characteristic `p` (`GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), Theorem 8.5.1 and Corollary 8.5.2 take none of them.
 
 ## Main results
 
-* `OneBlowup.strongResolutionOfGlobalR`, `GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`: Theorem 12.3.1 over F-finite fields of characteristic `p`, with no hypotheses.
+* `OneBlowup.strongResolutionOfGlobalR`: Theorem 12.3.1 over all F-finite fields of characteristic `p`, with no hypotheses.
 * `oneBlowup_of_framePatching`: Theorem 8.5.1 from Statement P alone.
 * `OneBlowupMonomialInDim.oneBlowupInDim`: the monomial form of `OB_n(k)` gives `OB_n(k)`.
 * `oneBlowup_of_statements`: Corollary 8.5.2, Statements `M_n(k)`, `F_n(k)` and `C_n(k)` give `OB_n(k)`.
@@ -31,16 +31,10 @@ universe u
 
 namespace Singularity
 
-/-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p`, in dimension at most `n`, with no hypotheses: global property (R) of the trivial link frames over `k` of dimension at most `n` gives `OneBlowupMonomialInDim n k`. The inputs of the proof, A.3.2 and Theorem 12.1.3 in characteristic `p`, are proved (`OneBlowup.OneBlowupInputs.of_charP`). -/
-theorem GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP {p n : ℕ} [Fact p.Prime] {k : Type u}
-    [Field k] [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k) :
-    OneBlowupMonomialInDim.{u} n k :=
-  (OneBlowup.OneBlowupInputs.of_charP p).oneBlowupMonomialInDim hk hR
-
 /-- **Theorem 12.3.1** of Volume 10 over F-finite fields of characteristic `p`, with no hypotheses (`StrongResolutionOfGlobalRFFiniteInDim`): for every F-finite field `k` of characteristic `p`, global property (R) of the trivial link frames over `k` of dimension at most `n` gives `OneBlowupMonomialInDim n k`. -/
 theorem OneBlowup.strongResolutionOfGlobalR (p n : ℕ) [Fact p.Prime] :
     StrongResolutionOfGlobalRFFiniteInDim.{u} p n :=
-  OneBlowup.strongResolutionOfGlobalR_of_inputs (OneBlowup.OneBlowupInputs.of_charP p)
+  fun _ _ _ hk hR => GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP hk hR
 
 /-- **Theorem 8.5.1** of Volume 10 from Statement P alone: Statement P, the abstract patching theorem (Theorem 11.2.4) and Theorem 12.3.1 (`OneBlowup.strongResolutionOfGlobalR`, proved in characteristic `p`) give `ReductionFFiniteInDim p n`. -/
 theorem oneBlowup_of_framePatching {p n : ℕ} [Fact p.Prime] (hP : FramePatchingInDim.{u} p n) :
