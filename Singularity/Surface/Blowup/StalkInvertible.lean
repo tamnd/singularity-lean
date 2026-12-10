@@ -2,10 +2,26 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Scheme.BlowupSequence
 import Singularity.Surface.Blowup.Exceptional
 import Singularity.Surface.Blowup.IdealChartLocal
 import Singularity.Scheme.LocallyPrincipal
+import Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent
+import Mathlib.FieldTheory.FinTrdeg
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.RingTheory.NoetherNormalization
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import Mathlib.RingTheory.RegularLocalRing.Polynomial
+import Mathlib.RingTheory.LocalProperties.ProjectiveDimension
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Square
+import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.RingTheory.Regular.ProjectiveDimension
+import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+import Mathlib.RingTheory.Localization.Free
+import Mathlib.RingTheory.Unramified.Field
+import Mathlib.RingTheory.TensorProduct.Pi
+import Mathlib.RingTheory.RingHom.Flat
+import Mathlib.FieldTheory.TranscendentalSeparable
 
 /-!
 # The inverse image of an ideal on an affine scheme, at the stalks

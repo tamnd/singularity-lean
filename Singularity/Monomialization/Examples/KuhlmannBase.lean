@@ -4,9 +4,9 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Charts.HahnPerfect
 import Singularity.Charts.IsometricEmbedding
-import Singularity.Monomialization.OneVariable.Defect
 import Singularity.Monomialization.OneVariable.Measure
 import Singularity.Monomialization.OneVariable.Smallness
+import Mathlib.GroupTheory.DivisibleHull
 
 /-!
 # Kuhlmann's base field

@@ -7,7 +7,6 @@ import Singularity.Frames.Toric.StarCones
 import Singularity.Link.SkeletonClosed
 import Singularity.Link.ToricCone
 import Singularity.Link.ToricIdealSheaf
-import Singularity.Link.ToricResolution
 import Singularity.Link.ToricResolutionPair
 import Singularity.Scheme.ToricRegularOrbit
 

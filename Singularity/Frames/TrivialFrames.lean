@@ -6,7 +6,6 @@ import Singularity.Frames.GlobalR
 import Singularity.Frames.GradedPair
 import Singularity.Frames.PropertyRCases
 import Singularity.Scheme.Dimension
-import Singularity.Statements.OneBlowup
 
 /-!
 # The trivial frames of a pair

@@ -5,7 +5,6 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import Singularity.Algebra.GradedMonoidAlgebra
 import Singularity.Algebra.Regular
-import Singularity.Algebra.RegularSystem
 import Singularity.Control.LogCompletionFlat
 import Singularity.Control.TaylorMonomialBasic
 

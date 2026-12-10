@@ -2,9 +2,10 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Algebra.ExtCriterion
 import Singularity.Algebra.Regular
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+import Mathlib.RingTheory.Regular.ProjectiveDimension
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # The converse of the theorem of Serre
