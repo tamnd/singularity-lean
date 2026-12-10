@@ -98,8 +98,9 @@ theorem IsNormalizedBlowup.isIso_restrict_of_isInvertibleInverseImage [IsLocally
     rw [IsNowhereDense, hS, closure_univ, interior_univ] at this
     exact Set.univ_nonempty.ne_empty this
   obtain ⟨t, htW, htV⟩ := nonempty_preirreducible_inter W.isOpen V.isOpen hW hVne
+  let x : W.toScheme := ⟨t, htW⟩
   have hne : ((q ⁻¹ᵁ (W ⊓ V) : Y.Opens) : Set Y).Nonempty :=
-    ⟨k ⟨t, htW⟩, show q (k ⟨t, htW⟩) ∈ W ⊓ V by rw [hkq]; exact ⟨htW, htV⟩⟩
+    ⟨k x, show q (k x) ∈ W ⊓ V by rw [hkq]; exact ⟨htW, htV⟩⟩
   exact isIso_morphismRestrict_of_comp_eq_ι q W k hk
     (((q ⁻¹ᵁ (W ⊓ V)).isOpen.dense hne).mono hsub)
 
