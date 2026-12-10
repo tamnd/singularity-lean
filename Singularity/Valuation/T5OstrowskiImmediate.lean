@@ -73,17 +73,17 @@ theorem ostrowskiImmediate_holds [IsAlgClosed Ω] :
   natDegree_minpoly H hH x hx hI := by
     unfold IsHenselianIn at hH
     rw [ValuationSubring.valuationSubring_valuation] at hH
-    haveI := hH
+    have := hH
     have hV := Monomialization.isHenselian_of_henselianLocalRing (E := H) W
-    haveI : FiniteDimensional H (adjoin H {x}) := adjoin.finiteDimensional hx
+    have : FiniteDimensional H (adjoin H {x}) := adjoin.finiteDimensional hx
     have hext : Monomialization.IsExtension (W.comap (algebraMap H Ω))
         (W.comap (algebraMap (adjoin H {x}) Ω)) := by
       unfold Monomialization.IsExtension
       rw [ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
     obtain ⟨q, hq⟩ := ExpChar.exists (IsLocalRing.ResidueField (W.comap (algebraMap H Ω)))
-    haveI := hext.expChar_residueField q
+    have := hext.expChar_residueField q
     have hextW : Monomialization.IsExtension (W.comap (algebraMap (adjoin H {x}) Ω)) W := rfl
-    haveI := hextW.expChar_residueField q
+    have := hextW.expChar_residueField q
     rw [ringExpChar.eq (IsLocalRing.ResidueField W) q]
     obtain ⟨ν, hν⟩ := Monomialization.exists_defect_eq_pow_of_isHenselian _ hV q _ hext
     obtain ⟨he, hf⟩ := isImmediate_of_isImmediateOver W hI
