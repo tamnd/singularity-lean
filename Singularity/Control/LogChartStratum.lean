@@ -9,10 +9,10 @@ import Singularity.Control.LogChartFlat
 /-!
 # The log chart of a stratum
 
-Let `C = (Q, e)` be a log chart of a Noetherian local ring `R` of characteristic `p`, `𝔭` a prime of `R`, `F = {a ∈ Q : e^a ∉ 𝔭}` its face and `I = I_{Q \ F}` the ideal of the stratum of `𝔭` (`LogChart.stratumIdeal`). The stratum ring `S = R / I` has a log chart of its own, with monoid `F` in the coordinates of its lattice (`Face.monoid F`) and monomials the images of the `e^a`, `a ∈ F` (`LogChart.stratumChart`). This is a step of the proof of Appendix A.3.2 (`KatoChartNear`) of Volume 10 of the handbook for schemes of finite type over a field of characteristic `p`: the regularity of `S` at the points of the open stratum follows from that of `𝔽_p[F]` (Kato [Kat94, (7.1)]).
+Let `C = (Q, e)` be a log chart of a Noetherian local ring `R` that contains a field `𝕜` (the prime field `𝔽_p` or `ℚ`), `𝔭` a prime of `R`, `F = {a ∈ Q : e^a ∉ 𝔭}` its face and `I = I_{Q \ F}` the ideal of the stratum of `𝔭` (`LogChart.stratumIdeal`). The stratum ring `S = R / I` has a log chart of its own, with monoid `F` in the coordinates of its lattice (`Face.monoid F`) and monomials the images of the `e^a`, `a ∈ F` (`LogChart.stratumChart`). This is a step of the proof of Appendix A.3.2 (`KatoChartNear`) of Volume 10 of the handbook for schemes of finite type over a field: the regularity of `S` at the points of the open stratum follows from that of `𝕜[F]` (Kato [Kat94, (7.1)]).
 
 * For a face `F` of `Q` and a ring `k`, `k[Q] / J_F ≅ k[F]`, where `J_F` is spanned by the monomials `t^a` with `a ∉ F` (`Face.algQuotEquiv`). The map `k[Q] → k[F]` sends `t^a` to `t^a` for `a ∈ F` and to `0` otherwise; it is a ring map because `a + b ∈ F` exactly when `a, b ∈ F`.
-* `R` is flat over `𝔽_p[Q]` (`LogChart.flat_monoMap`) and `J_F R = I`, so `S = R ⊗ 𝔽_p[Q] / J_F` is flat over `𝔽_p[F]` (`LogChart.flat_stratumMap`).
+* `R` is flat over `𝕜[Q]` (`LogChart.flat_monoMap`) and `J_F R = I`, so `S = R ⊗ 𝕜[Q] / J_F` is flat over `𝕜[F]` (`LogChart.flat_stratumMap`).
 * `S / I_F = R / I_Q` is regular, and `LogChart.ofFlat` gives the chart.
 * A finitely generated monoid, in particular a toric monoid, has an interior element, the sum of its generators (`exists_isInteriorElement_of_fg`, `IsToricMonoid.exists_isInteriorElement`).
 
@@ -21,16 +21,18 @@ Let `C = (Q, e)` be a log chart of a Noetherian local ring `R` of characteristic
 * `Face.monoIdeal k Q F`: the ideal `J_F` of `k[Q]` spanned by the `t^a`, `a ∉ F`.
 * `Face.algProj hF k`, `Face.algSect hF k`: the maps `k[Q] → k[F]` and `k[F] → k[Q]`.
 * `Face.algQuotEquiv hF k`: `k[Q] / J_F ≅ k[F]`.
-* `LogChart.stratumMap C p 𝔭`: the map `𝔽_p[F] → R / I`, `t^a ↦ e^a`.
-* `LogChart.stratumChart C p 𝔭`: the log chart of `R / I` with monoid `F`.
+* `LogChart.stratumMap C 𝕜 𝔭`: the map `𝕜[F] → R / I`, `t^a ↦ e^a`.
+* `LogChart.stratumChart C 𝕜 𝔭`: the log chart of `R / I` with monoid `F`.
 
 ## Main results
 
-* `LogChart.flat_stratumMap`: `R / I` is flat over `𝔽_p[F]`.
+* `LogChart.flat_stratumMap`: `R / I` is flat over `𝕜[F]`.
 * `LogChart.flatBoundaryIdeal_stratumMap`: the boundary ideal of `R / I` is the image of `I_Q`.
 -/
 
 namespace Singularity
+
+universe u
 
 open IsLocalRing AddMonoidAlgebra
 
@@ -203,7 +205,7 @@ end Face
 
 namespace LogChart
 
-variable {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P) (p : ℕ)
+variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P)
   (𝔭 : Ideal R) [𝔭.IsPrime]
 
 /-- The ring `R / I_{Q \ F}` of the stratum of `𝔭` is a local ring. -/
@@ -223,45 +225,43 @@ theorem isToricMonoid_face :
     IsToricMonoid (Face.monoid (C.face 𝔭)) :=
   Face.isToricMonoid_monoid C.isToric (C.isFaceOf_face 𝔭)
 
-variable [CharP R p]
-
-attribute [local instance 10] ZMod.algebra
+variable (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R]
 
 /-- `J_F R = I_{Q \ F}`. -/
 theorem map_monoIdeal_face :
-    (Face.monoIdeal (ZMod p) C.monoid (C.face 𝔭)).map (C.monoMap (ZMod p)) = C.stratumIdeal 𝔭 := by
+    (Face.monoIdeal 𝕜 C.monoid (C.face 𝔭)).map (C.monoMap 𝕜) = C.stratumIdeal 𝔭 := by
   rw [Face.monoIdeal, Ideal.map_span, ← Set.range_comp]
   exact congrArg Ideal.span
-    (congrArg Set.range (funext fun a => monoMap_single_one (C := C) (ZMod p) _))
+    (congrArg Set.range (funext fun a => monoMap_single_one (C := C) 𝕜 _))
 
-/-- The map `𝔽_p[F] → R / I_{Q \ F}`, `t^a ↦ e^a`. -/
+/-- The map `𝕜[F] → R / I_{Q \ F}`, `t^a ↦ e^a`. -/
 noncomputable def stratumMap :
-    AddMonoidAlgebra (ZMod p) (Face.monoid (C.face 𝔭)) →+* R ⧸ C.stratumIdeal 𝔭 :=
-  (Ideal.Quotient.mk _).comp ((C.monoMap (ZMod p)).comp (Face.algSect (C.isFaceOf_face 𝔭)))
+    AddMonoidAlgebra 𝕜 (Face.monoid (C.face 𝔭)) →+* R ⧸ C.stratumIdeal 𝔭 :=
+  (Ideal.Quotient.mk _).comp ((C.monoMap 𝕜).comp (Face.algSect (C.isFaceOf_face 𝔭)))
 
 theorem stratumMap_single_one (x : Face.monoid (C.face 𝔭)) :
-    C.stratumMap p 𝔭 (single x 1) =
+    C.stratumMap 𝕜 𝔭 (single x 1) =
       Ideal.Quotient.mk _ (C.mono (Face.inclHom (C.isFaceOf_face 𝔭) x)) := by
   simp only [stratumMap, RingHom.coe_comp, Function.comp_apply, Face.algSect_single,
     monoMap_single_one]
 
-/-- **`R / I_{Q \ F}` is flat over `𝔽_p[F]`**: it is `R ⊗ 𝔽_p[Q] / J_F`, with `R` flat over `𝔽_p[Q]` and `𝔽_p[Q] / J_F ≅ 𝔽_p[F]`. -/
-theorem flat_stratumMap [Fact p.Prime] [IsNoetherianRing R] : (C.stratumMap p 𝔭).Flat := by
-  let A := AddMonoidAlgebra (ZMod p) C.monoid
-  let J := Face.monoIdeal (ZMod p) C.monoid (C.face 𝔭)
-  let _ : Algebra A R := (C.monoMap (ZMod p)).toAlgebra
-  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap (ZMod p))
+/-- **`R / I_{Q \ F}` is flat over `𝕜[F]`**: it is `R ⊗ 𝕜[Q] / J_F`, with `R` flat over `𝕜[Q]` and `𝕜[Q] / J_F ≅ 𝕜[F]`. -/
+theorem flat_stratumMap [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] : (C.stratumMap 𝕜 𝔭).Flat := by
+  let A := AddMonoidAlgebra 𝕜 C.monoid
+  let J := Face.monoIdeal 𝕜 C.monoid (C.face 𝔭)
+  let _ : Algebra A R := (C.monoMap 𝕜).toAlgebra
+  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap 𝕜)
   have : Module.Flat (A ⧸ J) (R ⧸ J.map (algebraMap A R)) :=
     Module.Flat.of_linearEquiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor R J).toLinearEquiv
   have h1 : (algebraMap (A ⧸ J) (R ⧸ J.map (algebraMap A R))).Flat :=
     RingHom.flat_algebraMap_iff.mpr this
-  have h2 : (Ideal.quotEquivOfEq (C.map_monoIdeal_face p 𝔭)).toRingHom.Flat :=
+  have h2 : (Ideal.quotEquivOfEq (C.map_monoIdeal_face 𝕜 𝔭)).toRingHom.Flat :=
     RingHom.Flat.of_bijective (Ideal.quotEquivOfEq _).bijective
-  have h3 : (Face.algQuotEquiv (k := ZMod p) (C.isFaceOf_face 𝔭)).symm.toRingHom.Flat :=
+  have h3 : (Face.algQuotEquiv (k := 𝕜) (C.isFaceOf_face 𝔭)).symm.toRingHom.Flat :=
     RingHom.Flat.of_bijective (Face.algQuotEquiv _).symm.bijective
-  have e : C.stratumMap p 𝔭 = (Ideal.quotEquivOfEq (C.map_monoIdeal_face p 𝔭)).toRingHom.comp
+  have e : C.stratumMap 𝕜 𝔭 = (Ideal.quotEquivOfEq (C.map_monoIdeal_face 𝕜 𝔭)).toRingHom.comp
       ((algebraMap (A ⧸ J) (R ⧸ J.map (algebraMap A R))).comp
-        (Face.algQuotEquiv (k := ZMod p) (C.isFaceOf_face 𝔭)).symm.toRingHom) := by
+        (Face.algQuotEquiv (k := 𝕜) (C.isFaceOf_face 𝔭)).symm.toRingHom) := by
     refine RingHom.ext fun x => ?_
     simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
       RingEquiv.coe_toRingHom, Face.algQuotEquiv_symm_apply, stratumMap]
@@ -271,7 +271,7 @@ theorem flat_stratumMap [Fact p.Prime] [IsNoetherianRing R] : (C.stratumMap p �
 
 /-- The images of the `e^a`, `a ∈ F ∖ 0`, lie in the maximal ideal of `R / I_{Q \ F}`. -/
 theorem stratumMap_single_mem_maximalIdeal (x : Face.monoid (C.face 𝔭)) (hx : x ≠ 0) :
-    C.stratumMap p 𝔭 (single x 1) ∈ maximalIdeal (R ⧸ C.stratumIdeal 𝔭) := by
+    C.stratumMap 𝕜 𝔭 (single x 1) ∈ maximalIdeal (R ⧸ C.stratumIdeal 𝔭) := by
   rw [stratumMap_single_one, ← IsLocalRing.map_maximalIdeal_of_surjective _
     Ideal.Quotient.mk_surjective]
   refine Ideal.mem_map_of_mem _ ((mem_maximalIdeal _).2 (C.not_isUnit _ fun h => hx ?_))
@@ -281,10 +281,10 @@ theorem stratumMap_single_mem_maximalIdeal (x : Face.monoid (C.face 𝔭)) (hx :
 
 /-- The boundary ideal of `R / I_{Q \ F}` for the monoid `F` is the image of `I_Q`. -/
 theorem flatBoundaryIdeal_stratumMap :
-    flatBoundaryIdeal (C.stratumMap p 𝔭) = C.boundaryIdeal.map (Ideal.Quotient.mk _) := by
+    flatBoundaryIdeal (C.stratumMap 𝕜 𝔭) = C.boundaryIdeal.map (Ideal.Quotient.mk _) := by
   refine le_antisymm (Ideal.span_le.2 ?_) ?_
   · rintro _ ⟨⟨x, hx⟩, rfl⟩
-    show C.stratumMap p 𝔭 (single x 1) ∈ _
+    show C.stratumMap 𝕜 𝔭 (single x 1) ∈ _
     rw [stratumMap_single_one]
     refine Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨⟨_, fun h => hx ?_⟩, rfl⟩)
     exact Subtype.ext (Face.emb_injective _ (by
@@ -298,14 +298,14 @@ theorem flatBoundaryIdeal_stratumMap :
     · have hc : Face.coord hF ≠ 0 := fun h => ha (by
         rw [← Face.inclHom_coord (C.isFaceOf_face 𝔭) hF, h, map_zero])
       refine Ideal.subset_span ⟨⟨_, hc⟩, ?_⟩
-      show C.stratumMap p 𝔭 (single (Face.coord hF) 1) = _
+      show C.stratumMap 𝕜 𝔭 (single (Face.coord hF) 1) = _
       rw [stratumMap_single_one, Face.inclHom_coord]
     · rw [Ideal.Quotient.eq_zero_iff_mem.2 ((mono_mem_stratumIdeal_iff a).2 hF)]
       exact zero_mem _
 
 /-- `(R / I_{Q \ F}) / I_F = R / I_Q` is a regular local ring. -/
 theorem isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap [IsNoetherianRing R] :
-    IsRegularLocalRing ((R ⧸ C.stratumIdeal 𝔭) ⧸ flatBoundaryIdeal (C.stratumMap p 𝔭)) := by
+    IsRegularLocalRing ((R ⧸ C.stratumIdeal 𝔭) ⧸ flatBoundaryIdeal (C.stratumMap 𝕜 𝔭)) := by
   have := C.isRegularLocalRing_quotient_boundaryIdeal
   have e := (DoubleQuot.quotQuotEquivQuotSup (C.stratumIdeal 𝔭) C.boundaryIdeal).trans
     (Ideal.quotEquivOfEq (sup_eq_right.2 (C.stratumIdeal_le_boundaryIdeal 𝔭)))
@@ -318,24 +318,24 @@ noncomputable def stratumInterior : Face.monoid (C.face 𝔭) :=
 
 /-- The boundary ideal `(e^{a₀})` of the chart of the stratum. -/
 noncomputable def stratumBoundary : Ideal (R ⧸ C.stratumIdeal 𝔭) :=
-  Ideal.span {C.stratumMap p 𝔭 (single (C.stratumInterior 𝔭) 1)}
+  Ideal.span {C.stratumMap 𝕜 𝔭 (single (C.stratumInterior 𝔭) 1)}
 
-/-- **The log chart of a stratum.** For a log chart `C = (Q, e)` of a Noetherian local ring `R` of characteristic `p` and a prime `𝔭` with face `F`, the ring `R / I_{Q \ F}` of the stratum of `𝔭` has the log chart with monoid `F` (in the coordinates of its lattice) and monomials the images of the `e^a`, `a ∈ F`. -/
-noncomputable def stratumChart [Fact p.Prime] [IsNoetherianRing R] :
-    LogChart (R ⧸ C.stratumIdeal 𝔭) (C.stratumBoundary p 𝔭) :=
-  ofFlat (ψ := C.stratumMap p 𝔭) (C.stratumMap_single_mem_maximalIdeal p 𝔭)
-    (C.isToricMonoid_face 𝔭) (C.flat_stratumMap p 𝔭)
-    (C.isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap p 𝔭) _
+/-- **The log chart of a stratum.** For a log chart `C = (Q, e)` of a Noetherian local ring `R` that contains a field `𝕜` and a prime `𝔭` with face `F`, the ring `R / I_{Q \ F}` of the stratum of `𝔭` has the log chart with monoid `F` (in the coordinates of its lattice) and monomials the images of the `e^a`, `a ∈ F`. -/
+noncomputable def stratumChart [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] :
+    LogChart (R ⧸ C.stratumIdeal 𝔭) (C.stratumBoundary 𝕜 𝔭) :=
+  ofFlat (ψ := C.stratumMap 𝕜 𝔭) (C.stratumMap_single_mem_maximalIdeal 𝕜 𝔭)
+    (C.isToricMonoid_face 𝔭) (C.flat_stratumMap 𝕜 𝔭)
+    (C.isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap 𝕜 𝔭) _
     ⟨_, (C.isToricMonoid_face 𝔭).exists_isInteriorElement.choose_spec, rfl⟩
 
-theorem stratumChart_monoid [Fact p.Prime] [IsNoetherianRing R] :
-    (C.stratumChart p 𝔭).monoid = Face.monoid (C.face 𝔭) :=
+theorem stratumChart_monoid [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] :
+    (C.stratumChart 𝕜 𝔭).monoid = Face.monoid (C.face 𝔭) :=
   rfl
 
-theorem stratumChart_mono [Fact p.Prime] [IsNoetherianRing R] (x : Face.monoid (C.face 𝔭)) :
-    (C.stratumChart p 𝔭).mono x =
+theorem stratumChart_mono [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] (x : Face.monoid (C.face 𝔭)) :
+    (C.stratumChart 𝕜 𝔭).mono x =
       Ideal.Quotient.mk _ (C.mono (Face.inclHom (C.isFaceOf_face 𝔭) x)) :=
-  C.stratumMap_single_one p 𝔭 x
+  C.stratumMap_single_one 𝕜 𝔭 x
 
 end LogChart
 
