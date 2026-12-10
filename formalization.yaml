@@ -19319,12 +19319,17 @@ status:
       archive: true
       kind: theorem
       status: proved
-      note: 'Theorem 1.1.6 of Volume 10 (node SG0V100102) for an integral excellent locally Noetherian scheme of dimension at most 1: the normalization is finite and is a resolution. It rests on the cited result Singularity.Algebra.excellent_isNagataRing, which is a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Theorem 1.1.6 of Volume 10 (node SG0V100102) for an integral excellent locally Noetherian scheme of dimension at most 1: the normalization is finite and is a resolution. It uses that an excellent ring is a Nagata ring, Singularity.Algebra.excellentIsNagataRing (Appendix A.1.19), so it has no hypothesis beyond those of the book. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Curves.exists_resolution_of_isExcellent
       archive: true
       kind: theorem
       status: proved
-      note: 'Theorem 1.1.6 of Volume 10 (node SG0V100102) in the form of the book: a reduced excellent Noetherian scheme of dimension at most 1 (each point has an affine neighbourhood with an excellent ring of sections, Definition 1.1.2) has a finite normalization, and the disjoint union of the normalizations of its irreducible components is a resolution. It rests on the cited result Singularity.Algebra.excellent_isNagataRing, which is a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Theorem 1.1.6 of Volume 10 (node SG0V100102) in the form of the book: a reduced excellent Noetherian scheme of dimension at most 1 (each point has an affine neighbourhood with an excellent ring of sections, Definition 1.1.2) has a finite normalization, and the disjoint union of the normalizations of its irreducible components is a resolution. It uses that an excellent ring is a Nagata ring, Singularity.Algebra.excellentIsNagataRing (Appendix A.1.19), so it has no hypothesis beyond those of the book. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Curves.isResolution_reducedNormalizationHom_of_isExcellent
+      archive: true
+      kind: theorem
+      status: proved
+      note: 'Theorem 1.1.6 of Volume 10 (node SG0V100102) in the form of the book: for a reduced excellent Noetherian scheme X of dimension at most 1, the normalization, the disjoint union of the normalizations of the irreducible components, is finite, is a normalization and is a resolution. It uses that an excellent ring is a Nagata ring, Singularity.Algebra.excellentIsNagataRing (Appendix A.1.19), so it has no hypothesis beyond those of the book. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.IsJapanese
       kind: definition
       status: proved
@@ -19336,7 +19341,7 @@ status:
     - name: Singularity.Algebra.excellent_isNagataRing
       kind: statement
       status: proved
-      note: 'An excellent ring is a Nagata ring (Matsumura, Section 32; EGA IV, Scholie 7.8.3), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). Proved as Singularity.Algebra.excellentIsNagataRing, through Singularity.Algebra.isNagataRing_of_isQuasiExcellent. This is a definition of a proposition.'
+      note: 'An excellent ring is a Nagata ring (Matsumura, Section 32; EGA IV, Scholie 7.8.3), cited in Volume 10 after Definition 1.1.2 (node SG00000030) and in Step 1 of the proof of Theorem 1.1.6 (node SG0V100102). Proved as Singularity.Algebra.excellentIsNagataRing, through Singularity.Algebra.isNagataRing_of_isQuasiExcellent, and used so in the theorems of Singularity/Curves/Excellent.lean for Theorem 1.1.6. This is a definition of a proposition.'
     - name: Singularity.Base.fcResolutionInDim_of_resolutionInDim
       kind: theorem
       status: proved
