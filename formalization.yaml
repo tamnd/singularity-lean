@@ -94729,3 +94729,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): the clause visible of a solution at l from tightness of the translation at the radius of S.ℓ l, for a monomial chart with c = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): the weighted coefficients |f_alpha| rho^|alpha| of a power series in the variables sigma over a valued field are at most B, with |alpha| the total degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOverconvergent
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): a power series is overconvergent at the radius Lambda when its weighted coefficients are bounded at some radius rho > Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eventually_seriesBdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): a bound a at Lambda > 0 and some bound at rho_1 > Lambda give the bound b at every radius close to Lambda on the right, for any b > a, uniformly in the series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_eq_of_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): the coefficient recursion of a root W without constant term of sum G_i W^i = 0, where G_1 has constant term u: u W_alpha = -(G_0 + (G_1 - u) T + sum G_(i+2) T^(i+2))_alpha with T the truncation of W below the degree of alpha. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesBdd_of_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): the recursion bounds the root: if G_0 is bounded by |u| r, G_1 - u by |u| and the G_(i+2) by M with M r <= |u| at a radius rho, then W is bounded by r <= 1 at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_coeffSubring_of_sum_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): the recursion keeps the coefficients of the root in a subring containing those of the G_i, u and u^(-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeriesContraction
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): a ring map Phi from K to K[[sigma]] is a contraction at Lambda > 0: it keeps constant terms, Phi(g) - g is bounded at Lambda by some s < |g| for g nonzero, and the weighted coefficients of Phi(g) at Lambda tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsSeriesContraction.isOverconvergent_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): Newton method for overconvergence: for a contraction Phi at Lambda, a simple root g of a polynomial F over K whose coefficients c have Phi(c) overconvergent at Lambda has Phi(g) overconvergent at Lambda. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_coeffSubring_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): Newton method for coefficients: if Phi keeps constant terms, g is a simple root of F, the coefficients of the Phi(c) for the coefficients c of F lie in a subring S, g lies in S and the inverse of the derivative of F at g lies in S, then the coefficients of Phi(g) lie in S. The axioms are propext, Classical.choice and Quot.sound.'
