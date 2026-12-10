@@ -70,6 +70,7 @@ import Singularity.Scheme.ProjectiveClosure
 import Singularity.Scheme.ProjectiveBaseChange
 import Singularity.Scheme.ProjectiveBirationalAffine
 import Singularity.Scheme.ProjHomogeneousIdealSheaf
+import Singularity.Scheme.ProjHypersurfaceAvoid
 import Singularity.Scheme.ProjectiveBirationalChart
 import Singularity.Scheme.ProjectiveBirationalGlue
 import Singularity.Scheme.ProjectiveBirationalGlobal

@@ -11844,6 +11844,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.1.9: a projective birational morphism from an integral scheme onto an integral scheme X quasi-projective over a Noetherian ring is the blowup along a nonzero ideal sheaf. The ideal sheaf is the inverse image on X of the ideal sheaf of Proj A cut out by homogeneous F_j of one degree with F_j / Q the values of T_j / T_k at the generic point.'
+    - name: Singularity.exists_homogeneous_mem_of_notMem_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: a point of Proj A outside the closure of a set t has a homogeneous element of A lying in every prime of t and not in the point.'
+    - name: Singularity.exists_homogeneous_mem_of_isPreimmersion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: for an immersion of X into Proj A, a closed set S of X and a point outside S, some homogeneous element of A lies in the primes of the images of the points of S and not in the prime of the image of the point.'
     - name: Singularity.IsNormalization.exists_isBlowup
       kind: theorem
       status: proved
