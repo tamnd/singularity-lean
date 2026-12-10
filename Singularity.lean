@@ -1214,6 +1214,7 @@ import Singularity.Valuation.T5ExactDistance
 import Singularity.Valuation.T5ExchangeStep
 import Singularity.Valuation.T5ExchangeOneStep
 import Singularity.Valuation.T5ExchangeTransType
+import Singularity.Valuation.T5RationalType
 import Singularity.Valuation.T5ExchangeData
 import Singularity.Valuation.T5LambdaTwoInfinite
 import Singularity.Valuation.T5TermSepHR
