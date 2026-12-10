@@ -84836,6 +84836,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the projective Weierstrass scheme W(E) is integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldEquivOfIsOpenImmersion
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an open immersion of irreducible schemes identifies their function fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldEquivOfIsOpenImmersion_germ
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the identification of function fields along an open immersion is compatible with germs. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldEquivOfIsOpenImmersion_appTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the identification of function fields along an open immersion is compatible with the maps from the global sections of a common base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartAeval
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the map F[X_0, X_1] to F[X][Y] with X_0 to X and X_1 to Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartAeval_projDehomogenize
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): setting Z = 1 and then X_0 = X, X_1 = Y is the dehomogenization of the Weierstrass cubic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartPolyEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ring isomorphism F[X_0, X_1] to F[X][Y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartPolyEquiv_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ring isomorphism F[X_0, X_1] to F[X][Y] fixes the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartPolyEquiv_projDehomogenize
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ring isomorphism F[X_0, X_1] to F[X][Y] after setting Z = 1 is the dehomogenization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mk_X_two_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the class of Z has degree 1 in the homogeneous coordinate ring of W(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartRing
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ring of the chart Z ≠ 0 of W(E). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.span_polynomial_eq_map_weierstrassIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): setting Z = 1 sends the homogeneous Weierstrass ideal to the ideal of the affine equation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ring of the chart Z ≠ 0 of W(E) is the affine coordinate ring of E. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChartEquiv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the isomorphism of the chart ring with the affine coordinate ring is compatible with F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassChart
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the chart Z ≠ 0 of W(E) as an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassFunctionFieldEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the function field of W(E) is the function field F(E) of the affine curve. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassFunctionFieldEquiv_appTop
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the identification of the function field of W(E) with F(E) is compatible with F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldAlgEquivOfIso
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism W(E) ≅ W(E2) over Spec F gives an F-algebra isomorphism of F(E) and F(E2). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.infinityValuation
       kind: definition
       status: proved

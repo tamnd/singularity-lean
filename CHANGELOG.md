@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Proposition 23.3.5, a further step towards proving Steps 3 and 4 without Appendix A.6.9: the function field of the projective Weierstrass scheme W(E) is the function field F(E) of the affine curve, through the chart Z ≠ 0, so an isomorphism W(E) ≅ W(E') over F gives an F-algebra isomorphism F(E) ≃ F(E') (`weierstrassFunctionFieldEquiv`, `functionFieldAlgEquivOfIso`, `AllFields/WeierstrassProjFunctionField.lean`).
+
 ## 0.11.152 - 2026-12-10
 
 Corollaries of the Volume 9 Targets T1, T3, T5 and T7 now hold with no named hypothesis, and Theorems 12.1.3 and 6.5.6 from a log fan no longer assume regular exponents.
