@@ -10,7 +10,7 @@ import Singularity.Surface.Lipman.Cores
 
 Handbook: Volume 4, Section 3.1 (Embedded resolution and history).
 
-This file proves the length form of Volume 4, Lemma 3.1.7, part 5 of the handbook, and it uses it to prove the count of Theorem 3.1.8, part 1, and of Corollary 3.1.9 without Lemma 3.1.7, part 5 as a hypothesis.
+This file proves the length form of Volume 4, Lemma 3.1.7, part 5 of the handbook, and it uses it to prove the count of Theorem 3.1.8, part 1, and of Corollary 3.1.14 without Lemma 3.1.7, part 5 as a hypothesis.
 
 Let `R` be a regular local ring of dimension `2`, let `O = R/(f)` be the local ring of the curve, let `O'` be the ring of the chart of the blowup and let `Õ` be the normalization. The handbook proves `O ⊆ O' ⊆ Õ` and `δ_P(C) = ℓ(Õ/O) = ℓ(O'/O) + ℓ(Õ/O') = m(m-1)/2 + ℓ(Õ/O')`. Here `M` is an `R`-module (in the handbook `M = Õ`), and `O`, `O'` are submodules of `M`. All lengths are over `R`. Since `R → O` is surjective, a length over `O` is the same as the length over `R`.
 
@@ -20,7 +20,7 @@ A chain of blowups over `P` gives a chain of submodules `N 0 ≤ N 1 ≤ ... ≤
 
 * `Singularity.blowupCurve_length_eq_choose_add`: Lemma 3.1.7, part 5, in a module form. Let `O ≤ O'` be submodules of `M`, and let `O'` and `O` satisfy the hypotheses of `Singularity.blowupCurve_length_quotient_eq_choose`. Then `ℓ(M/O) = m(m-1)/2 + ℓ(M/O')`.
 * `Singularity.length_quotient_eq_sum_choose_add`: for a chain of submodules with `ℓ(N (i+1)/N i) = (m i).choose 2`, `ℓ(M/N 0) = ∑ (m i).choose 2 + ℓ(M/N n)`.
-* `Singularity.length_quotient_eq_sum_of_blowups`: if also `ℓ(M/N n) = 0`, then `ℓ(M/N 0) = ∑ (m i).choose 2`. This is Corollary 3.1.9 for lengths.
+* `Singularity.length_quotient_eq_sum_of_blowups`: if also `ℓ(M/N n) = 0`, then `ℓ(M/N 0) = ∑ (m i).choose 2`. This is Corollary 3.1.14 for lengths.
 * `Singularity.blowups_le_length`: if each `m i` is at least `2`, then `n ≤ ℓ(M/N 0)`. This is the count of Theorem 3.1.8, part 1.
 * `Singularity.blowupCurve_delta_step`: if `ℓ(M/N 0)` is finite, then the natural numbers `δ i = ℓ(M/N i)` satisfy `δ i = m_i(m_i - 1)/2 + δ (i+1)`. This is the hypothesis of `Singularity.delta_eq_sum_add` and `Singularity.blowups_le_delta`, now proved from the lengths.
 * `Singularity.blowups_le_length_toNat`: the bound `n ≤ δ 0` of `Singularity.blowups_le_delta` with `δ 0 = ℓ(M/N 0)`.
@@ -43,7 +43,7 @@ section Chain
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- Let `N 0 ≤ N 1 ≤ ... ≤ N n` be submodules of `M` with `ℓ(N (i+1)/N i) = (m i).choose 2`. Then `ℓ(M/N 0) = ∑_{i < n} (m i).choose 2 + ℓ(M/N n)`. With `M = Õ` and `N i` the ring of the `i`-th strict transform, this is the count of the proof of Corollary 3.1.9 (Volume 4 of the handbook). -/
+/-- Let `N 0 ≤ N 1 ≤ ... ≤ N n` be submodules of `M` with `ℓ(N (i+1)/N i) = (m i).choose 2`. Then `ℓ(M/N 0) = ∑_{i < n} (m i).choose 2 + ℓ(M/N n)`. With `M = Õ` and `N i` the ring of the `i`-th strict transform, this is the count of the proof of Corollary 3.1.14 (Volume 4 of the handbook). -/
 theorem length_quotient_eq_sum_choose_add (N : ℕ → Submodule R M) (m : ℕ → ℕ) {n : ℕ}
     (hle : ∀ i < n, N i ≤ N (i + 1))
     (hstep : ∀ i < n,
@@ -60,7 +60,7 @@ theorem length_quotient_eq_sum_choose_add (N : ℕ → Submodule R M) (m : ℕ �
       hstep j (by omega), sum_range_succ]
     exact (add_assoc _ _ _).symm
 
-/-- **Corollary 3.1.9 for lengths** (Volume 4 of the handbook). If also `ℓ(M/N n) = 0`, that is, the last ring is the normalization, then `ℓ(M/N 0) = ∑_{i < n} (m i).choose 2`. -/
+/-- **Corollary 3.1.14 for lengths** (Volume 4 of the handbook). If also `ℓ(M/N n) = 0`, that is, the last ring is the normalization, then `ℓ(M/N 0) = ∑_{i < n} (m i).choose 2`. -/
 theorem length_quotient_eq_sum_of_blowups (N : ℕ → Submodule R M) (m : ℕ → ℕ) {n : ℕ}
     (hle : ∀ i < n, N i ≤ N (i + 1))
     (hstep : ∀ i < n,

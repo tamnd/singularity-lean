@@ -73,12 +73,12 @@ Remark 2.3.3 (the surfaces `xy = z^p` in characteristic `p`).
 * `Singularity.X_pow_sub_C_eq_sub_pow`: in characteristic `p`, if `z^p = a`, then
   `T^p - a = (T - z)^p`. So the extension is purely inseparable.
 
-Theorem 3.1.8, part 1, and Corollary 3.1.9 (the count of `δ`).
+Theorem 3.1.8, part 1, and Corollary 3.1.14 (the count of `δ`).
 
 * `Singularity.delta_eq_sum_add`: if each blowup lowers `δ` by `m(m - 1)/2` (Lemma 3.1.7,
   part 5), then `δ_0 = ∑ m_i (m_i - 1)/2 + δ_n`.
 * `Singularity.delta_eq_sum_of_blowups`: if `δ_n = 0`, then `δ_0 = ∑ m_i (m_i - 1)/2`. This is
-  Corollary 3.1.9, given Lemma 3.1.7, part 5.
+  Corollary 3.1.14, given Lemma 3.1.7, part 5.
 * `Singularity.blowups_le_delta`: if each center has multiplicity at least `2`, then the number
   of blowups is at most `δ_0`.
 * `Singularity.exists_iterate_eq_zero_le`: if a step lowers a natural number invariant while it
@@ -352,7 +352,7 @@ theorem delta_eq_sum_add {δ m : ℕ → ℕ} {n : ℕ}
     rw [ih (by omega), hstep j (by omega), sum_range_succ]
     ring
 
-/-- Corollary 3.1.9, given Lemma 3.1.7, part 5: if `δ_n = 0` at the end, then
+/-- Corollary 3.1.14, given Lemma 3.1.7, part 5: if `δ_n = 0` at the end, then
 `δ_0 = ∑_{i < n} m_i (m_i - 1)/2`. -/
 theorem delta_eq_sum_of_blowups {δ m : ℕ → ℕ} {n : ℕ}
     (hstep : ∀ i < n, δ i = m i * (m i - 1) / 2 + δ (i + 1)) (hend : δ n = 0) :
