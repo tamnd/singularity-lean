@@ -150,7 +150,7 @@ theorem hrWith_fieldFn_of_temkinOver_holds (hT : TemkinSplitDiscOver.{u} p) (hm 
     (htor : ∀ a ∈ F, a ≠ 0 → ∃ N : ℕ, 0 < N ∧ ∃ b ∈ genField k x,
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a ^ N) =
         (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation b)
-    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ u : Fin m → Ω, (∀ i, u i ^ p ^ n = x i) →
       ∃ (y : Fin m → Ω) (T' : Ω),
         HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
@@ -166,12 +166,12 @@ theorem hr_tfae_holds (hm : 0 < m)
     (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
     {F : IntermediateField k Ω} (hFfg : F.FG)
-    (hd : pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) :
     List.TFAE
       [∃ (y : Fin m → Ω) (t : Ω),
           HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y t,
-        ∃ (x : Fin m → Ω) (t : Ω) (n : ℕ), IsAdmissible k F x t ∧ CondG p F x n,
-        ∃ (x : Fin m → Ω) (t : Ω), IsAdmissible k F x t ∧ CondG p F x 0] :=
+        ∃ (x : Fin m → Ω) (t : Ω) (n : ℕ), T3HRCriterionSplit.IsAdmissible k F x t ∧ CondG p F x n,
+        ∃ (x : Fin m → Ω) (t : Ω), T3HRCriterionSplit.IsAdmissible k F x t ∧ CondG p F x 0] :=
   T3RankOneDim.hr_tfae_rankOne knafKuhlmannTrivialBaseRankOne_holds hm hk hres hFfg hd
 
 end Main

@@ -59,7 +59,7 @@ The rational rank is the cardinal `Singularity.rationalRank V`, as in `Singulari
 
 Each cell statement is `Singularity.LocalUniformizationPthRootStep p n` with one more hypothesis: the condition of the cell. So each cell statement is the restriction of Target T7 to the pairs of the cell, and Target T7 gives each cell statement. The conditions on `n` (`n ≤ 3` and `n ≥ 4`) are part of the hypothesis of the cell, as in Definition 11.1.4.
 
-The plan of #685 asks for the theorem of Knaf and Kuhlmann as a field of `T7Hypotheses` for the cell 2. On main the cell 2 has a proof with no hypothesis, by Theorem 13.7.5 (box A3 of #687). So the cell 2 is not a field. The form with the theorem of Knaf and Kuhlmann is the theorem `localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar`.
+The plan of #685 asks for the theorem of Knaf and Kuhlmann as a field of `T7Hypotheses` for the cell 2. On main the cell 2 has a proof with no hypothesis, by Theorem 13.7.5 (box A3 of #687). So the cell 2 is not a field. The form with the theorem of Knaf and Kuhlmann is the theorem `localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar`. The library proves that theorem (`Singularity.localUniformization_abhyankar_holds`), so this form has no hypothesis either.
 
 ## What is not proved
 
@@ -242,12 +242,12 @@ theorem localUniformizationPthRootStepCellOne_of_cited (hp : p.Prime)
   exact hasLocalUniformization_of_step hK htr V hV hres hz hL W hW fun hL' htrL _ _ _ _ =>
     localUniformizationInDim_lt_four p hp htwo hthree n (by omega) k L hL' htrL W
 
-/-- **Target T7 in the cell 2, from the theorem of Knaf and Kuhlmann (A3).** Let `p` be a prime. The theorem of Knaf and Kuhlmann [KK05, Theorem 1.1] (`Singularity.localUniformization_abhyankar`, cited) gives Target T7 in the cell 2 (Volume 9, Theorem 11.7.4). After the step, `W` has the rational rank `n` and residue field `k`, so it is an Abhyankar valuation. The theorem `localUniformizationPthRootStepCellTwo_holds` gives the same statement with no hypothesis. -/
-theorem localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar [Fact p.Prime]
-    (h : localUniformization_abhyankar.{u}) : LocalUniformizationPthRootStepCellTwo.{u} p n := by
+/-- **Target T7 in the cell 2, from the theorem of Knaf and Kuhlmann (A3).** Let `p` be a prime. The theorem of Knaf and Kuhlmann [KK05, Theorem 1.1] (`Singularity.localUniformization_abhyankar`, proved as `Singularity.localUniformization_abhyankar_holds`) gives Target T7 in the cell 2 (Volume 9, Theorem 11.7.4). After the step, `W` has the rational rank `n` and residue field `k`, so it is an Abhyankar valuation. The theorem `localUniformizationPthRootStepCellTwo_holds` gives the same statement with no hypothesis. -/
+theorem localUniformizationPthRootStepCellTwo_of_localUniformization_abhyankar [Fact p.Prime] :
+    LocalUniformizationPthRootStepCellTwo.{u} p n := by
   intro k K _ _ _ _ _ hK htr V _ _ hV hres hc _ a _ L _ _ _ _ z hz hL W hW
   exact hasLocalUniformization_of_step hK htr V hV hres hz hL W hW fun hL' htrL _ hresW hrW _ =>
-    hasLocalUniformization_of_cell_of_perfectField h hL' htrL W
+    hasLocalUniformization_of_cell_of_perfectField hL' htrL W
       (residueTrdeg_eq_zero_of_surjective W hresW) (hrW.trans hc.2)
 
 /-- **Target T7 in the cell 2, with no hypothesis.** For a prime `p` and each `n`, Target T7 holds in the cell 2. After the step, `W` lies in the cell `(n, 0)` over the algebraically closed field `k`. Volume 9, Theorem 13.7.5 (`Singularity.localUniformizationCellAlgClosed_abhyankar_holds`) gives local uniformization of `W` with no hypothesis. -/

@@ -9,18 +9,18 @@ import Singularity.Valuation.T8LUReg
 /-!
 # The reductions of Volumes 5 and 9 without the theorem of Knaf and Kuhlmann
 
-Several reductions of the library take the theorem of Knaf and Kuhlmann [KK05] (`Singularity.localUniformization_abhyankar`) as a hypothesis. They use it only for Abhyankar valuations of function fields over a perfect field of characteristic `p`. Over such a field the library proves local uniformization of Abhyankar valuations, of any rank, without the hypothesis that the residue field is separably generated (`Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP`, Theorem 4.3.3 of Volume 10 of the handbook over a perfect field). This file removes the hypothesis from these reductions.
+Several reductions of the library took the theorem of Knaf and Kuhlmann [KK05] (`Singularity.localUniformization_abhyankar`) as a hypothesis. They use it only for Abhyankar valuations of function fields over a perfect field of characteristic `p`. Over such a field the library proves local uniformization of Abhyankar valuations, of any rank, without the hypothesis that the residue field is separably generated (`Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP`, Theorem 4.3.3 of Volume 10 of the handbook over a perfect field). This file removed the hypothesis from these reductions in characteristic `p`. The library now proves the theorem of Knaf and Kuhlmann in every characteristic (`Singularity.localUniformization_abhyankar_holds` in `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`), and the reductions themselves no longer take it as a hypothesis. The theorems of this file stay as the forms in characteristic `p` whose proof does not use `localUniformization_abhyankar`.
 
 ## Main results
 
 * `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP`: Corollary 2.2.3 of Volume 5 over a perfect field of characteristic `p`, without the theorem of Knaf and Kuhlmann.
-* `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP`, `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP`, `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction_of_charP`, `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_of_charP` and `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4_of_charP`: the theorems of `Singularity/Valuation/OpenCaseRankOne.lean` without `habh`.
-* `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar_of_charP` and `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar_of_charP`: the theorems of `Singularity/Valuation/OpenCaseNonAbhyankar.lean` without `habh`.
+* `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP`, `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP`, `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction_of_charP`, `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_of_charP` and `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4_of_charP`: the theorems of `Singularity/Valuation/OpenCaseRankOne.lean`, proved without `localUniformization_abhyankar`.
+* `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar_of_charP` and `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar_of_charP`: the theorems of `Singularity/Valuation/OpenCaseNonAbhyankar.lean`, proved without `localUniformization_abhyankar`.
 * `Singularity.T8LUReg.simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation_of_charP`: Theorem 3.10 of the research note on `LU^reg`, with an Abhyankar valuation `v₀`, over an algebraically closed field of characteristic `p`, without the theorem of Knaf and Kuhlmann.
 
 ## What is not proved
 
-The theorem of Knaf and Kuhlmann in characteristic 0 is not proved here, so `localUniformization_abhyankar` itself stays open. The other hypotheses of the reductions (Problem W, the theorem of Temkin, the monomial step, the theorem of Cossart and Piltant and the patching statements) are not proved either. The theorem of `T8LUReg` keeps the hypothesis `LUIsoRankOneAbhyankar` (Theorem 3.8 of the note).
+This file does not treat characteristic 0. The theorem of Knaf and Kuhlmann in characteristic 0, and so `localUniformization_abhyankar` itself, is proved in `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`. The other hypotheses of the reductions (Problem W, the theorem of Temkin, the monomial step, the theorem of Cossart and Piltant and the patching statements) are not proved either. The theorem of `T8LUReg` keeps the hypothesis `LUIsoRankOneAbhyankar` (Theorem 3.8 of the note).
 
 ## References
 
@@ -48,7 +48,7 @@ end Corollary
 
 section RankOne
 
-/-- **Local uniformization of a valuation of rank 1 over a perfect field, without the theorem of Knaf and Kuhlmann.** This is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW` without `habh`. The Abhyankar case is `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP`. -/
+/-- **Local uniformization of a valuation of rank 1 over a perfect field, without the theorem of Knaf and Kuhlmann.** This is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW`, proved without `localUniformization_abhyankar`. The Abhyankar case is `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP`. -/
 theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP (p n : ℕ)
     [Fact p.Prime] {k : Type u} [Field k] [CharP k p] [PerfectField k] (hW : ProblemW.{u} p n k)
     (hmono : MonomialInseparableStepRankOne.{u} p n k)
@@ -69,7 +69,7 @@ theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP (p n 
         ((isBelowAbhyankar_iff_not_isAbhyankarValuation V hVa).2 hA) h1
   · exact hasLocalUniformization_of_residueTrdeg_ne_zero hlow hK htr V h0
 
-/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout` and without the theorem of Knaf and Kuhlmann.** This is `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction` without `habh`. -/
+/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout` and without the theorem of Knaf and Kuhlmann.** This is `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction`, proved without `localUniformization_abhyankar`. -/
 theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP (p : ℕ)
     (hp : p.Prime)
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
@@ -91,7 +91,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_cha
   · exact hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_charP p 4 (hW k) (hmono k)
       htem hlow hK' hm V' h1
 
-/-- **The valuations of `hout` have local uniformization, without the theorem of Knaf and Kuhlmann.** This is `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction` without `habh`. The hypotheses `_hV`, `_hA` and `_hO` of the class are not used. -/
+/-- **The valuations of `hout` have local uniformization, without the theorem of Knaf and Kuhlmann.** This is `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction`, proved without `localUniformization_abhyankar`. The hypotheses `_hV`, `_hA` and `_hO` of the class are not used. -/
 theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction_of_charP
     (p : ℕ) (hp : p.Prime)
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
@@ -107,7 +107,7 @@ theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReductio
   localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP p hp hW hmono htem
     htwo hthree k K hK htr V
 
-/-- **Resolution in dimension 4 from Problem W, without the outside hypothesis and without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction` without `habh`. The library does not prove the other hypotheses, and this theorem does not prove resolution in dimension 4. -/
+/-- **Resolution in dimension 4 from Problem W, without the outside hypothesis and without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction`, proved without `localUniformization_abhyankar`. The library does not prove the other hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction_of_charP
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -125,7 +125,7 @@ theorem resolutionDimFourCharP_of_problemW_rankOneReduction_of_charP
   · exact hperf p hp (localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_charP
       p hp (hW p hp) (hmono p hp) htem htwo hthree)
 
-/-- **The main reduction without the outside hypothesis, in the `Fund_4` form, without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4` without `habh`. The library does not prove the other hypotheses, and this theorem does not prove resolution in dimension 4. -/
+/-- **The main reduction without the outside hypothesis, in the `Fund_4` form, without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4`, proved without `localUniformization_abhyankar`. The library does not prove the other hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction_fund4_of_charP
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -146,7 +146,7 @@ end RankOne
 
 section NonAbhyankar
 
-/-- **Local uniformization in transcendence degree 4 over perfect fields, with the Abhyankar valuations removed from the hypothesis, without the theorem of Knaf and Kuhlmann.** This is `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar` without `habh`. -/
+/-- **Local uniformization in transcendence degree 4 over perfect fields, with the Abhyankar valuations removed from the hypothesis, without the theorem of Knaf and Kuhlmann.** This is `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar`, proved without `localUniformization_abhyankar`. -/
 theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar_of_charP (p : ℕ)
     (hp : p.Prime)
     (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
@@ -172,7 +172,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar_of_charP (
   · exact hasLocalUniformization_of_residueTrdeg_ne_zero
       (localUniformizationInDim_lt_four p hp htwo hthree) hK htr V h0
 
-/-- **Resolution in dimension 4 from Problem W, with the Abhyankar valuations removed from the outside hypothesis, without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar` without `habh`, so it has the hypotheses of `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic` with a weaker outside hypothesis. The library does not prove these hypotheses, and this theorem does not prove resolution in dimension 4. -/
+/-- **Resolution in dimension 4 from Problem W, with the Abhyankar valuations removed from the outside hypothesis, without the theorem of Knaf and Kuhlmann.** This is `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar`, proved without `localUniformization_abhyankar`, so it has the hypotheses of `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic` with a weaker outside hypothesis. The library does not prove these hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_nonAbhyankar_of_charP
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)

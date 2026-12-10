@@ -27,7 +27,7 @@ The proof is short. The map `K₀v₀ → Kv` is injective. Its image contains t
 
 ## What is not proved
 
-The file does not prove `Singularity.localUniformization_abhyankar`. The only hypothesis of `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_finrank_residueField_eq` that is still open is the equality `[Kv : K₀v₀] = [K : K₀]`. Here `e = 1`, so by the fundamental inequality this equality says that the defect of `K/K₀` is 1 and that `v` is the only extension of `v₀` to `K`. The second fact is false in general. The proof in the handbook replaces `K₀` by its henselization and uses the generalized stability theorem of Kuhlmann (Volume 5, Theorem 2.2.2) for the defect. The henselization and this theorem are not in the library.
+The file does not prove `Singularity.localUniformization_abhyankar`. The library proves that statement by another route (`Singularity.localUniformization_abhyankar_holds` in `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`). The only hypothesis of `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_finrank_residueField_eq` that is still open is the equality `[Kv : K₀v₀] = [K : K₀]`. Here `e = 1`, so by the fundamental inequality this equality says that the defect of `K/K₀` is 1 and that `v` is the only extension of `v₀` to `K`. The second fact is false in general. The proof in the handbook replaces `K₀` by its henselization and uses the generalized stability theorem of Kuhlmann (Volume 5, Theorem 2.2.2) for the defect. The henselization and this theorem are not in the library.
 
 ## References
 

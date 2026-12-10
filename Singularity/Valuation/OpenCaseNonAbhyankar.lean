@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Abhyankar.PerfectUniformization
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.OpenCaseResidueAlgebraic
 import Singularity.Valuation.UniformizationCorollaries
@@ -11,7 +12,7 @@ import Singularity.Valuation.UniformizationCorollaries
 
 The theorem `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic` of `Singularity/Valuation/OpenCaseResidueAlgebraic.lean` has the hypothesis `FoliatedLogMonomializationOutsideOpenCaseAlgebraic p 4 k`. It asks for foliated log monomialization along each valuation `V` with a residue field that is algebraic over `k` and that is not in the class of Problem W. This class contains the Abhyankar valuations: the valuations of rational rank 4 with an algebraic residue field.
 
-This file removes the Abhyankar valuations from the hypothesis. It replaces them by the theorem of Knaf and Kuhlmann [KK05] (`localUniformization_abhyankar`). That theorem is a published result, but the library does not prove it. It is an explicit hypothesis here.
+This file removes the Abhyankar valuations from the hypothesis. It replaces them by the theorem of Knaf and Kuhlmann [KK05] (`localUniformization_abhyankar`). The library proves that theorem (`Singularity.localUniformization_abhyankar_holds` in `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`), so it is not a hypothesis here.
 
 The argument has two parts.
 
@@ -31,12 +32,12 @@ The argument has two parts.
 * `Singularity.IsBelowAbhyankar.comap`: the property passes to a subfield with the same transcendence degree.
 * `Singularity.ringKrullDim_ne_one_of_outsideOpenCaseNonAbhyankar`: each valuation of the new hypothesis has a rank that is not 1.
 * `Singularity.foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCaseAlgebraic`: the new hypothesis is weaker than the old one.
-* `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar`: local uniformization in transcendence degree 4 over perfect fields, from the new hypothesis and the theorem of Knaf and Kuhlmann.
+* `Singularity.localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar`: local uniformization in transcendence degree 4 over perfect fields, from the new hypothesis. The theorem of Knaf and Kuhlmann is proved, so it is not a hypothesis.
 * `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar`: the main reduction with the new hypothesis.
 
 ## What is not proved
 
-The hypotheses of `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar` are not proved. The new theorem has one more hypothesis than `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic`: the theorem of Knaf and Kuhlmann, `localUniformization_abhyankar`. This is a published theorem [KK05], but the library does not prove it. So the gain is a split of the old open hypothesis into a published part (`localUniformization_abhyankar`) and a smaller open part (`FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`). The file does not show that the new hypothesis and `localUniformization_abhyankar` give the old hypothesis: the theorem of Knaf and Kuhlmann gives local uniformization, not foliated log monomialization. It shows that they give the statement that the main reduction needs, `LocalUniformizationPerfectInDim p 4`. This file does not prove resolution in dimension 4.
+The hypotheses of `Singularity.resolutionDimFourCharP_of_problemW_nonAbhyankar` are not proved. The new theorem has the same hypotheses as `Singularity.resolutionDimFourCharP_of_problemW_residueAlgebraic`, with a weaker outside hypothesis. The part of the old outside hypothesis for the Abhyankar valuations is replaced by the theorem of Knaf and Kuhlmann, `localUniformization_abhyankar`, which the library proves (`Singularity.localUniformization_abhyankar_holds`). So the gain is a smaller open part (`FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`). The file does not show that the new hypothesis and `localUniformization_abhyankar` give the old hypothesis: the theorem of Knaf and Kuhlmann gives local uniformization, not foliated log monomialization. It shows that they give the statement that the main reduction needs, `LocalUniformizationPerfectInDim p 4`. This file does not prove resolution in dimension 4.
 
 The open part contains the valuations of rank not 1 with a residue field that is algebraic over `k` and a rational rank less than 4. This file proves only that the rank is not 1. On paper, in transcendence degree 4, the rank is 2 or 3: the rank is not 0 because the residue field is algebraic, and the rank is at most the rational rank, which is less than 4. The file `Singularity/Valuation/OpenCaseRankOne.lean` removes this hypothesis from the main reduction with the reduction to rank 1 of Novacoski and Spivakovsky.
 
@@ -311,7 +312,7 @@ theorem hasLocalUniformization_of_regularCenterInseparableStepNonAbhyankar (p n 
     exact ⟨x, hx, rfl⟩⟩
   exact h₂.mono Set.subset_union_right
 
-/-- **Local uniformization in transcendence degree 4 over perfect fields, with the Abhyankar valuations removed from the hypothesis.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4, `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar p 4 k` and `MonomialInseparableStepResidueAlgebraic p 4 k`. Assume the theorem of Temkin, the theorem of Knaf and Kuhlmann (`localUniformization_abhyankar`), `LocalUniformizationTrdegTwo` and `localUniformization_three`. Then `LocalUniformizationPerfectInDim p 4` holds.
+/-- **Local uniformization in transcendence degree 4 over perfect fields, with the Abhyankar valuations removed from the hypothesis.** Fix a prime `p`. Assume, for each perfect field `k` of characteristic `p`, Problem W in transcendence degree 4, `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar p 4 k` and `MonomialInseparableStepResidueAlgebraic p 4 k`. Assume the theorem of Temkin, `LocalUniformizationTrdegTwo` and `localUniformization_three`. The theorem of Knaf and Kuhlmann (`localUniformization_abhyankar`) is not a hypothesis: the library proves it (`Singularity.localUniformization_abhyankar_holds`). Then `LocalUniformizationPerfectInDim p 4` holds.
 
 Let `V` be a valuation of `K/k`. If the residue field of `V` is not algebraic over `k`, then local uniformization in transcendence degree at most 3 gives local uniformization of `V` (`hasLocalUniformization_of_residueTrdeg_ne_zero`). If it is algebraic over `k` and `V` is an Abhyankar valuation, then the theorem of Knaf and Kuhlmann gives it. If it is algebraic over `k` and `V` is not an Abhyankar valuation, then the theorem of Temkin and the step of degree `p` give it. -/
 theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar (p : ℕ) (hp : p.Prime)
@@ -321,7 +322,6 @@ theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar (p : ℕ) 
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepResidueAlgebraic.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u}) :
     LocalUniformizationPerfectInDim.{u} p 4 := by
   have : Fact p.Prime := ⟨hp⟩
@@ -329,7 +329,8 @@ theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar (p : ℕ) 
   by_cases h0 : residueTrdeg k V = 0
   · have hVa : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).1 h0
     by_cases hA : IsAbhyankarValuation k V
-    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField habh hK V hA
+    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
+        localUniformization_abhyankar_holds hK V hA
     · exact hasLocalUniformization_of_regularCenterInseparableStepNonAbhyankar p 4 htem
         (regularCenterInseparableStepNonAbhyankar_of_foliated p 4
           (foliatedLogMonomializationNonAbhyankar_of_problemW (hW k) (hout k)) (hmono k))
@@ -343,7 +344,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar (p : ℕ) 
       exact htwo k K hK htr V
     · exact hthree p hp
 
-/-- **Resolution in dimension 4 from Problem W, with the Abhyankar valuations removed from the outside hypothesis.** This is `resolutionDimFourCharP_of_problemW_residueAlgebraic` with `FoliatedLogMonomializationOutsideOpenCaseAlgebraic` replaced by the weaker `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`, and with one added hypothesis: the theorem of Knaf and Kuhlmann, `localUniformization_abhyankar`. That theorem is published [KK05], but the library does not prove it. The other hypotheses are the same. The library does not prove these hypotheses, and this theorem does not prove resolution in dimension 4. -/
+/-- **Resolution in dimension 4 from Problem W, with the Abhyankar valuations removed from the outside hypothesis.** This is `resolutionDimFourCharP_of_problemW_residueAlgebraic` with `FoliatedLogMonomializationOutsideOpenCaseAlgebraic` replaced by the weaker `FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`, The other hypotheses are the same. The theorem of Knaf and Kuhlmann (`localUniformization_abhyankar`) is used for the Abhyankar valuations, and the library proves it (`Singularity.localUniformization_abhyankar_holds`), so it is not a hypothesis. The library does not prove these hypotheses, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_nonAbhyankar
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -352,7 +353,6 @@ theorem resolutionDimFourCharP_of_problemW_nonAbhyankar
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepResidueAlgebraic.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
@@ -366,9 +366,9 @@ theorem resolutionDimFourCharP_of_problemW_nonAbhyankar
     exact htwo k K hK htr V
   · exact hthree p hp
   · exact hperf p hp (localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar p hp
-      (hW p hp) (hout p hp) htem (hmono p hp) habh htwo hthree)
+      (hW p hp) (hout p hp) htem (hmono p hp) htwo hthree)
 
-/-- **The previous main reduction, with the theorem of Knaf and Kuhlmann, gives the hypotheses of the new one.** The hypotheses of `resolutionDimFourCharP_of_problemW_residueAlgebraic`, together with `localUniformization_abhyankar`, give the hypotheses of `resolutionDimFourCharP_of_problemW_nonAbhyankar`. -/
+/-- **The previous main reduction gives the hypotheses of the new one.** The hypotheses of `resolutionDimFourCharP_of_problemW_residueAlgebraic` give the hypotheses of `resolutionDimFourCharP_of_problemW_nonAbhyankar`. -/
 example
     (hW : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       ProblemW.{u} p 4 k)
@@ -377,7 +377,6 @@ example
     (htem : localUniformization_inseparable.{u})
     (hmono : ∀ p : ℕ, p.Prime → ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k],
       MonomialInseparableStepResidueAlgebraic.{u} p 4 k)
-    (habh : localUniformization_abhyankar.{u})
     (hperf : LocalUniformizationOfPerfectFour.{u})
     (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
     (hpatch : resolution_of_localUniformization_four.{u}) :
@@ -386,7 +385,7 @@ example
     (fun p hp k _ _ _ =>
       foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCaseAlgebraic
         (hout p hp k))
-    htem hmono habh hperf htwo hthree hpatch
+    htem hmono hperf htwo hthree hpatch
 
 end Reduction
 

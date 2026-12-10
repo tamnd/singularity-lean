@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Abhyankar.PerfectUniformization
 import Singularity.Valuation.T8FiniteFundamental
 import Singularity.Valuation.UniformizationCorollaries
 
@@ -198,15 +199,17 @@ theorem simultaneous_of_luIsoRankOneAbhyankar (h38 : LUIsoRankOneAbhyankar.{u}) 
   simultaneous_of_regularPreservingLU_of_le hK h₀ hN₁
     (fun V hV => regularPreservingLU_of_hasLUIso (h38 k K hK V (hA V hV))) hN₂
 
-/-- **Theorem 3.10 of the note, with an Abhyankar valuation `v₀`.** Assume Theorem 3.8 (`LUIsoRankOneAbhyankar`) and the theorem of Knaf and Kuhlmann (`localUniformization_abhyankar`, [KK05, Theorem 1.1]), and let `k` be algebraically closed. Let `v₀` be an Abhyankar valuation of any rank. Then the conclusion of `simultaneous_of_luIsoRankOneAbhyankar` holds. The field `k` is perfect, so `v₀` has local uniformization (`Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField`). -/
+/-- **Theorem 3.10 of the note, with an Abhyankar valuation `v₀`.** Assume Theorem 3.8 (`LUIsoRankOneAbhyankar`), and let `k` be algebraically closed. The theorem of Knaf and Kuhlmann (`localUniformization_abhyankar`, [KK05, Theorem 1.1]) is not a hypothesis: the library proves it (`Singularity.localUniformization_abhyankar_holds`). Let `v₀` be an Abhyankar valuation of any rank. Then the conclusion of `simultaneous_of_luIsoRankOneAbhyankar` holds. The field `k` is perfect, so `v₀` has local uniformization (`Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField`). -/
 theorem simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation
-    (h38 : LUIsoRankOneAbhyankar.{u}) (HKK : localUniformization_abhyankar.{u}) [IsAlgClosed k]
+    (h38 : LUIsoRankOneAbhyankar.{u}) [IsAlgClosed k]
     (hK : IsFunctionField k K) {v₀ : ValuationSubring K} [Algebra k v₀] [IsScalarTower k v₀ K]
     (hv₀ : IsAbhyankarValuation k v₀) {N₁ N₂ : Set (ValuationSubring K)} (hN₁ : N₁.Finite)
     (hA : ∀ V ∈ N₁, IsRankOneAbhyankar k V) (hN₂ : ∀ U ∈ N₂, ∃ V ∈ insert v₀ N₁, V ≤ U) :
     Simultaneous k (insert v₀ N₁ ∪ N₂) :=
   simultaneous_of_luIsoRankOneAbhyankar h38 hK
-    (hasLocalUniformization_of_isAbhyankarValuation_of_perfectField HKK hK v₀ hv₀) hN₁ hA hN₂
+    (hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
+      localUniformization_abhyankar_holds hK v₀ hv₀)
+    hN₁ hA hN₂
 
 /-- **Theorem 3.10 of the note, the consequence for `Fund_4`.** Under the hypotheses of `simultaneous_of_luIsoRankOneAbhyankar`, `Fund_4(N₀)` holds for `N₀ = {v₀} ∪ N₁ ∪ N₂` and each pair of projective normal models (Theorem 3.3 of the research note on `Fund_4`, `T8FiniteFundamental.fundamentalOnProjective_of_simultaneous`). It holds for each smaller set too (`T8FiniteFundamental.FundamentalOnProjective.mono`). -/
 theorem fundamentalOnProjective_of_luIsoRankOneAbhyankar (h38 : LUIsoRankOneAbhyankar.{u})

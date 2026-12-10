@@ -36,7 +36,10 @@ library does not prove. In the second case the theorem is an explicit hypothesis
   Proposition 1.4.5 and of Corollary 1.4.6. If each affine model inside `𝒪_v` lies in a regular
   affine model inside `𝒪_v`, then `v` has local uniformization.
 * `hasLocalUniformization_of_isAbhyankarValuation_of_perfectField`: Corollary 2.2.3, with the
-  theorem of Knaf-Kuhlmann (`localUniformization_abhyankar`) as a hypothesis.
+  theorem of Knaf-Kuhlmann (`localUniformization_abhyankar`) as an argument. The library proves
+  that theorem (`Singularity.localUniformization_abhyankar_holds` in
+  `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`), but that file depends on
+  this one, so the argument stays here and each caller passes the proved theorem.
 * `hasLocalUniformization_of_trdeg_eq_two_of_one_le`: Proposition 3.1.2 for the valuations whose
   residue field is not algebraic over `k`.
 
@@ -55,7 +58,8 @@ library does not prove. In the second case the theorem is an explicit hypothesis
 * Volume 5, Corollary 1.4.6: the theorem of Hironaka, and the passage from a resolution of a
   model to an affine regular model around the center of `v`, are not proved. The hypothesis
   `AffineResolution` stands for both.
-* Volume 5, Corollary 2.2.3: the theorem of Knaf-Kuhlmann is a hypothesis.
+* Volume 5, Corollary 2.2.3: the theorem of Knaf-Kuhlmann is an argument in this file. It is
+  proved elsewhere in the library (`Singularity.localUniformization_abhyankar_holds`).
 * Volume 5, Proposition 3.1.2: the valuations with a residue field algebraic over `k` are not
   covered. They need the resolution of surfaces of Lipman.
 * Volume 5, Proposition 4.1.2: the theorem of Temkin in the form with smooth points, the
@@ -291,7 +295,9 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
 /-- Volume 5, Corollary 2.2.3, when the residue field is known to be finitely generated. If `k`
 is perfect, then a finitely generated residue field is separably generated over `k`, so the
-theorem of Knaf-Kuhlmann applies. The theorem of Knaf-Kuhlmann is a hypothesis. -/
+theorem of Knaf-Kuhlmann applies. The theorem of Knaf-Kuhlmann is the argument `H`. It is
+proved as `Singularity.localUniformization_abhyankar_holds`, but the file of that proof depends
+on this file, so the argument stays. -/
 theorem hasLocalUniformization_of_isAbhyankarValuation_of_fg (H : localUniformization_abhyankar.{u})
     [PerfectField k] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V]
     [IsScalarTower k V K] (hV : IsAbhyankarValuation k V)
@@ -303,7 +309,9 @@ theorem hasLocalUniformization_of_isAbhyankarValuation_of_fg (H : localUniformiz
 Knaf-Kuhlmann holds (`localUniformization_abhyankar`), then each Abhyankar valuation of a
 function field `K/k` has local uniformization. The residue field is finitely generated over `k`
 by Volume 3, Corollary 2.2.4 (`Singularity.IsAbhyankarValuation.fg_residueField`). The theorem
-of Knaf-Kuhlmann is a hypothesis, and it is not proved. -/
+of Knaf-Kuhlmann is the argument `H`. The library proves it
+(`Singularity.localUniformization_abhyankar_holds`), but the file of that proof depends on this
+file, so the argument stays and each caller passes the proved theorem. -/
 theorem hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
     (H : localUniformization_abhyankar.{u}) [PerfectField k] (hK : IsFunctionField k K)
     (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
