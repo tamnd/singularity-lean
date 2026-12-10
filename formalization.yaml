@@ -97213,3 +97213,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: (C3) for an integral flow: if g^(N m) theta_m(g) lies in (g), then |theta_m(g)|_w e^(-N m) <= |pi|_w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSmall
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): a family of Hahn series over any index type is small if only finitely many terms have absolute value at least ε for each ε > 0; such a family is summable (IsSmall.family). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSmall.hsum_fiberSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): summing a small family first along the fibers of a map and then over the base gives its sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSmall.hsum_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): an additive isometry of Ω commutes with sums of small families. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.lawCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the coefficient m_n(e, d) of s^e t^d in (s + t + c s t)^n, which vanishes unless e, d ≤ n ≤ e + d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.sum_map_lawCoeff_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the binomial identity Σ_{e, d} m_n(e, d) x^e y^d = (x + y + c x y)^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.coeff_subst_lawSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the coefficient of s^e t^d in the substitution of the law s + t + c s t into a power series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coeff_coeff_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the law of a formal flow at the coefficient of s^e t^d: coeff_d α(coeff_e α(f)) = Σ_{n ≤ e + d} coeff_n α(f) m_n(e, d). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeComp
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the realization Q_{b''''}(f) with Q_{b''} applied coefficientwise, Σ_e Q_{b''}(coeff_e α(f)) b''''^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_law_eq_hsum
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): for |b''|, |b''''| ≤ ρ on a ball of realization, Q_{b'''' + b'' + c b'''' b''}(f) is the sum of the triple family coeff_n α(f) m_n(e, d) b''''^e b''^d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeComp_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): the group law: for |b''|, |b''''| ≤ ρ on a ball of realization, Σ_e Q_{b''}(coeff_e α(f)) b''''^e = Q_{b'''' + b'' + c b'''' b''}(f). The book takes (b'', b'''') a Gauss pair; only the bounds are used. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.map_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): for |b''|, |b''''| ≤ ρ on a ball of realization and an isometric automorphism g of Ω with g = Q_{b''} on L and g(b'''') = b'''', g(Q_{b''''}(f)) = Q_{b'''' + b'' + c b'''' b''}(f). The axioms are propext, Classical.choice and Quot.sound.'
