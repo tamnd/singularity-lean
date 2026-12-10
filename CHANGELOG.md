@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Finitely generated algebras over a complete local ring containing Q are G-rings (`Algebra/GRingCompleteFiniteType.lean`): Jacobian minors pass from a regular ring to its polynomial rings (`hasJacobianMinorsAt_polynomial`, `hasJacobianMinorsAt_mvPolynomial`), so a finitely generated algebra over a complete Noetherian local ring whose residue field has characteristic 0 is a G-ring (`isGRing_of_finiteType_of_isAdicComplete_of_charZero`); stage G5 of Matsumura 32.4 in characteristic 0, for complete local rings.
+
 ## 0.11.164 - 2026-12-10
 
 Complete Noetherian local rings whose residue field has characteristic 0 are G-rings (stage G5 of the Matsumura 32.4 plan, parts 1 and 2), the steps of the theorem of Nagata hold for every n, and Step 0 and Lemma 9.4.7 of Theorem 9.4.10 part A4 are proved.
