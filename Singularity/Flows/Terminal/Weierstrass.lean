@@ -77,10 +77,10 @@ theorem seriesTerm_X_pow_le (q n : ℕ) : seriesTerm v ρ (X ^ q : K⟦X⟧) n �
 theorem seriesTerm_mul_le {f g : K⟦X⟧} {a b : ℝ≥0} (hf : ∀ r, seriesTerm v ρ f r ≤ a)
     (hg : ∀ r, seriesTerm v ρ g r ≤ b) (n : ℕ) : seriesTerm v ρ (f * g) n ≤ a * b := by
   rw [seriesTerm, PowerSeries.coeff_mul]
-  have key : ∀ x ∈ _root_.Finset.antidiagonal n,
+  have key : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal n,
       v (PowerSeries.coeff x.1 f * PowerSeries.coeff x.2 g) * ρ ^ n ≤ a * b := by
     intro x hx
-    rw [_root_.Finset.mem_antidiagonal] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [map_mul, ← hx, pow_add]
     calc v (PowerSeries.coeff x.1 f) * v (PowerSeries.coeff x.2 g) * (ρ ^ x.1 * ρ ^ x.2)
         = seriesTerm v ρ f x.1 * seriesTerm v ρ g x.2 := by simp only [seriesTerm]; ring
@@ -123,11 +123,11 @@ theorem seriesTerm_mul_sub_lt {f g : K⟦X⟧} {i j : ℕ} (hρ : 0 < ρ)
       seriesTerm v ρ f i * seriesTerm v ρ g j := by
   have hρn : 0 < ρ ^ n := pow_pos hρ n
   have hP : 0 < seriesTerm v ρ f i * seriesTerm v ρ g j := mul_pos hfi hgj
-  have hterm : ∀ x ∈ _root_.Finset.antidiagonal n, x ≠ (i, j) →
+  have hterm : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal n, x ≠ (i, j) →
       v (PowerSeries.coeff x.1 f * PowerSeries.coeff x.2 g) <
         seriesTerm v ρ f i * seriesTerm v ρ g j / ρ ^ n := by
     intro x hx hne
-    rw [_root_.Finset.mem_antidiagonal] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [lt_div_iff₀ hρn, map_mul, ← hx, pow_add]
     have e : v (PowerSeries.coeff x.1 f) * v (PowerSeries.coeff x.2 g) * (ρ ^ x.1 * ρ ^ x.2) =
         seriesTerm v ρ f x.1 * seriesTerm v ρ g x.2 := by
@@ -146,14 +146,14 @@ theorem seriesTerm_mul_sub_lt {f g : K⟦X⟧} {i j : ℕ} (hρ : 0 < ρ)
         _ < _ := mul_lt_mul_of_pos_right (hf _ h1) hgj
   rw [← lt_div_iff₀ hρn, PowerSeries.coeff_mul]
   split_ifs with hn
-  · have hmem : (i, j) ∈ _root_.Finset.antidiagonal n := by simp [hn]
+  · have hmem : (i, j) ∈ Finset.HasAntidiagonal.antidiagonal n := by simp [hn]
     rw [← Finset.add_sum_erase _ _ hmem]
     simp only [add_sub_cancel_left]
     exact v.map_sum_lt (div_pos hP hρn).ne' fun x hx =>
       hterm x (Finset.mem_of_mem_erase hx) (Finset.ne_of_mem_erase hx)
   · rw [sub_zero]
     refine v.map_sum_lt (div_pos hP hρn).ne' fun x hx => hterm x hx fun h => hn ?_
-    rw [_root_.Finset.mem_antidiagonal, h] at hx
+    rw [Finset.HasAntidiagonal.mem_antidiagonal, h] at hx
     exact hx.symm
 
 /-- A sequence of terms below `C` that tends to `0` is bounded by some `β < C`. -/
