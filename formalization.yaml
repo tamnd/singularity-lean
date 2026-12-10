@@ -2863,6 +2863,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Woundness is invariant under a lower unitriangular linear change of coordinates over k.'
+    - name: Singularity.Wound.BoundedTotalDegree
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A set of polynomials has bounded total degree when one bound N works for all its members.'
+    - name: Singularity.Wound.totalDegree_linearSubst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A linear substitution of the variables does not raise the total degree.'
+    - name: Singularity.Wound.BoundedTotalDegree.span_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A set of polynomials over a field of bounded total degree spans a finite dimensional space.'
+    - name: Singularity.Wound.isWound_span_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A set of polynomials is wound exactly when its span is wound.'
+    - name: Singularity.Wound.initialReductions
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The initial reductions of a matrix M and a set I of polynomials over a valued field: the residues of the polynomials G with coefficients of absolute value at most 1 such that the substitution of M into G lies in the span of I. They form a subspace over the residue field.'
+    - name: Singularity.Wound.boundedTotalDegree_initialReductions
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. If M has a right inverse and I has bounded total degree, then the initial reductions of M and I have bounded total degree.'
+    - name: Singularity.Wound.TriangularFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Triangular frames of Section 19.3: a perfect subfield P0 on which the valuation takes every value, an orthonormal p-basis u, a subfield B, a lower triangular matrix M with nonzero diagonal entries in P0, and a set I of polynomials over B of bounded total degree.'
+    - name: Singularity.Wound.TriangularFrame.IsWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A triangular frame is wound when its initial reductions are wound over the residue field.'
+    - name: Singularity.Wound.TriangularFrame.IsWound.eq_map_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. For a wound triangular frame, every lower unitriangular polynomial curve over a separable extension of the residue field that stabilizes the initial reductions is constant: the bridge from wound frames to the woundness of item F27.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
