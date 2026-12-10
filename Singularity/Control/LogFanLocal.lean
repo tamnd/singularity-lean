@@ -156,7 +156,22 @@ theorem nonempty_chartNbhd_of_spread [IsLocallyNoetherian W] {π : W.IdealSheafD
   · obtain ⟨u, a, rfl⟩ := (hV z (hBp z hz).2).2 g hg hle
     exact ⟨u, a, by rw [hgerm z hz a]⟩
 
-/-- **Every log chart has a chart neighbourhood**, by Appendix A.3.2 (`katoChartNear`). `katoChartNear` spreads the chart `C` at `x` to sections `e^a` on an open `V₀` and gives an open `V ⊆ V₀` on which the points are log regular and the boundary sections are units times monomials, and `nonempty_chartNbhd_of_spread` turns this into a chart neighbourhood. -/
+/-- **Every log chart has a chart neighbourhood, over a field, from the face charts of the localizations**, by Appendix A.3.2 (`exists_chartNear_of_isFaceChart`). Here `k` is a field over a base field `𝕜` with at most one ring map to any ring (for example `𝔽_p` or `ℚ`), and `hface` says that for every prime `𝔭` of the local ring `R` at `x` the images of the `e^a` in `R_𝔭` form a face chart along `C.face 𝔭` (Kato (7.1) at the ring level). The chart `C` spreads to sections `e^a` on an open `V₀`, with an open `V ⊆ V₀` on which the points are log regular and the boundary sections are units times monomials, and `nonempty_chartNbhd_of_spread` turns this into a chart neighbourhood. -/
+theorem exists_chartNbhd_of_isFaceChart (𝕜 : Type*) [Field 𝕜]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] (k : Type u) [Field k] [Algebra 𝕜 k]
+    (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
+    {π : W.IdealSheafData} (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x))
+    (hface : ∀ (𝔭 : Ideal (W.presheaf.stalk x)) [𝔭.IsPrime],
+      IsFaceChart (fun a => algebraMap (W.presheaf.stalk x) (Localization.AtPrime 𝔭) (C.mono a))
+        (C.face 𝔭)
+        ((stalkIdeal π x).map (algebraMap (W.presheaf.stalk x) (Localization.AtPrime 𝔭)))) :
+    Nonempty (ChartNbhd π x C) := by
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  obtain ⟨V₀, hx₀, e₀, he, he₀, hadd, V, hxV, hVV₀, hV⟩ :=
+    exists_chartNear_of_isFaceChart 𝕜 k f hd C hface
+  exact nonempty_chartNbhd_of_spread hx₀ he he₀ hadd hxV hVV₀ hV
+
+/-- **Every log chart has a chart neighbourhood**, by Appendix A.3.2 (`katoChartNear`). `katoChartNear` spreads the chart `C` at `x` to sections `e^a` on an open `V₀` and gives an open `V ⊆ V₀` on which the points are log regular and the boundary sections are units times monomials, and `nonempty_chartNbhd_of_spread` turns this into a chart neighbourhood. Over a general base field this is `exists_chartNbhd_of_isFaceChart`. -/
 theorem exists_chartNbhd {p : ℕ} [Fact p.Prime]
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))

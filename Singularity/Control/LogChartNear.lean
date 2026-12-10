@@ -339,19 +339,40 @@ theorem LogChart.isFaceChart_localization {R : Type u} [CommRing R] [IsLocalRing
 
 /-! ### Charts spread out -/
 
-/-- **Charts spread out (Appendix A.3.2)**, for schemes of finite type over an F-finite field of
-characteristic `p`. The chart spreads out to an integral affine open `V₀ = Spec A`. Every
-generization of `x` is a good prime of `A`, since the localizations of the local ring at `x` have
-face charts, so the good set contains an open neighbourhood `V` of `x`. At every point of `V` the
-local ring has a face chart, hence the log chart `LogChart.ofFace`, and by Lemma 9.1.8 every
-boundary section is `u e^a`. -/
-theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
-  unfold KatoChartNear
-  intro k _ _ hk W f _ _ hd _ π _ x C
+/-- **Charts spread out (Appendix A.3.2) over a field, from the face charts of the
+localizations.** Let `k` be a field that is an algebra over a base field `𝕜` with at most one ring
+map to any ring (for example `𝔽_p` or `ℚ`), `W` a scheme locally of finite type over `k` whose local
+rings are domains, and `C = (Q, e)` a log chart of the local ring `R` of `W` at `x` for `π`. Suppose
+that for every prime `𝔭` of `R` the images of the `e^a` in `R_𝔭` form a face chart along
+`C.face 𝔭` (`hface`, Kato [Kat94, (7.1)] at the ring level). Then the conclusion of A.3.2 holds at
+`x`: the chart spreads out to an integral affine open `V₀ = Spec A`, every generization of `x` is a
+good prime of `A`, so the good set contains an open neighbourhood `V` of `x`, and at every point of
+`V` the local ring has a face chart, hence the log chart `LogChart.ofFace`, and by Lemma 9.1.8
+every boundary section is `u e^a`. Over an F-finite field of characteristic `p`, `hface` is
+`LogChart.isFaceChart_localization`, which gives `katoChartNear`. -/
+theorem exists_chartNear_of_isFaceChart (𝕜 : Type*) [Field 𝕜]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] (k : Type u) [Field k] [Algebra 𝕜 k]
+    {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (hd : ∀ x : W, IsDomain (W.presheaf.stalk x)) {π : W.IdealSheafData} {x : W}
+    (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x))
+    (hface : ∀ (𝔭 : Ideal (W.presheaf.stalk x)) [𝔭.IsPrime],
+      IsFaceChart (fun a => algebraMap (W.presheaf.stalk x) (Localization.AtPrime 𝔭) (C.mono a))
+        (C.face 𝔭)
+        ((stalkIdeal π x).map (algebraMap (W.presheaf.stalk x) (Localization.AtPrime 𝔭)))) :
+    ∃ (V₀ : W.Opens) (hx : x ∈ V₀) (e : C.monoid → Γ(W, V₀)),
+      (∀ a, (W.presheaf.germ V₀ x hx).hom (e a) = C.mono a) ∧ e 0 = 1 ∧
+      (∀ a b, e (a + b) = e a * e b) ∧
+      ∃ V : W.Opens, x ∈ V ∧ ∃ hV : V ≤ V₀, ∀ (z : W) (hz : z ∈ V), IsLogRegularAt π z ∧
+        ∀ g : W.presheaf.stalk z, g ≠ 0 → stalkIdeal π z ≤ (Ideal.span {g}).radical →
+          ∃ (u : (W.presheaf.stalk z)ˣ) (a : C.monoid),
+            g = u * (W.presheaf.germ V₀ z (hV hz)).hom (e a) := by
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  let _ : ∀ z : W, Algebra 𝕜 (W.presheaf.stalk z) := fun z =>
+    ((W.presheaf.germ ⊤ z trivial).hom.comp (f.appTop.hom.comp
+      ((Scheme.ΓSpecIso (.of k)).inv.hom.comp (algebraMap 𝕜 k)))).toAlgebra
   obtain ⟨V₀, hx₀, hV₀, -, _, e, he, he0, hadd, hrad, hnz⟩ :=
     C.exists_spread_integral hd ⊤ trivial
-  -- `Γ(W, V₀)` is an F-finite domain of finite type over `k`.
+  -- `Γ(W, V₀)` is a domain of finite type over `k`.
   let φ : k →+* Γ(W, V₀) := (f.appLE ⊤ V₀ le_top).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
   have hφ : φ.FiniteType := by
     refine RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f
@@ -360,9 +381,6 @@ theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
   let _ : Algebra k Γ(W, V₀) := φ.toAlgebra
   have : Algebra.FiniteType k Γ(W, V₀) := hφ
   have : IsNoetherianRing Γ(W, V₀) := IsLocallyNoetherian.component_noetherian ⟨V₀, hV₀⟩
-  have : CharP Γ(W, V₀) p := charP_of_injective_algebraMap (algebraMap k _).injective p
-  have hA : IsFFinite Γ(W, V₀) p :=
-    IsFFinite.of_finiteType ((isFFiniteField_iff_isFFinite k p).1 hk)
   obtain ⟨a₀, h₀, -⟩ := C.radical_eq
   -- Every generization of `x` is good.
   let 𝔮 : PrimeSpectrum Γ(W, V₀) := hV₀.primeIdealOf ⟨x, hx₀⟩
@@ -372,9 +390,6 @@ theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
       TopCat.Presheaf.algebra_section_stalk W.presheaf ⟨x, hx₀⟩
     have : IsLocalization.AtPrime (W.presheaf.stalk x) 𝔮.asIdeal :=
       hV₀.isLocalization_stalk ⟨x, hx₀⟩
-    have : CharP (W.presheaf.stalk x) p :=
-      (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
-    have hR : IsFFinite (W.presheaf.stalk x) p := hA.localization 𝔮.asIdeal.primeCompl _
     have hdisj : Disjoint (𝔮.asIdeal.primeCompl : Set Γ(W, V₀)) y.asIdeal :=
       Set.disjoint_left.2 fun a ha ha' => ha (hy ha')
     let 𝔭 := y.asIdeal.map (algebraMap Γ(W, V₀) (W.presheaf.stalk x))
@@ -399,7 +414,7 @@ theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
         fun a => algebraMap (W.presheaf.stalk x) (Localization.AtPrime 𝔭) (C.mono a) := by
       funext a
       rw [IsScalarTower.algebraMap_apply Γ(W, V₀) (W.presheaf.stalk x), hgerm]
-    have hfc := C.isFaceChart_localization p hR 𝔭
+    have hfc := hface 𝔭
     rw [Face.mem_goodSet_iff he0 hadd y (Localization.AtPrime 𝔭), hF, hfun]
     exact ⟨hfc.isRegular, hfc.dim_eq⟩
   -- The open `V`: the image of the interior of the good set.
@@ -426,7 +441,7 @@ theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
   let L := LogChart.ofFace C.isToric hfc
   refine ⟨⟨L⟩, fun g _ hg => ?_⟩
   -- Its boundary sections are `u e^a` (Lemma 9.1.8).
-  obtain ⟨u, ⟨_, hb⟩, rfl⟩ := L.exists_eq_unit_mul_mono (natCast_eq_zero_stalk k f _) hg
+  obtain ⟨u, ⟨_, hb⟩, rfl⟩ := L.exists_eq_unit_mul_mono_of_field 𝕜 hg
   obtain ⟨a, ha, rfl⟩ := AddSubmonoid.mem_map.1 hb
   obtain ⟨v, hv, hev⟩ := LogChart.ofFace_mono_eq_unit_mul C.isToric hfc ⟨a, ha⟩
   have hev' : algebraMap Γ(W, V₀) (W.presheaf.stalk (hV₀.fromSpec y)) (e ⟨a, ha⟩) =
@@ -434,6 +449,40 @@ theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
   refine ⟨u * hv.unit⁻¹, ⟨a, ha⟩, ?_⟩
   change _ = _ * algebraMap Γ(W, V₀) (W.presheaf.stalk (hV₀.fromSpec y)) (e ⟨a, ha⟩)
   rw [hev', Units.val_mul, mul_assoc, ← mul_assoc _ v, IsUnit.val_inv_mul, one_mul]
+
+/-- **Charts spread out (Appendix A.3.2)**, for schemes of finite type over an F-finite field of
+characteristic `p`. This is `exists_chartNear_of_isFaceChart` with the base field `𝔽_p`. The face
+charts of the localizations of the local ring `R` at `x` come from Kato (7.1) at the ring level
+(`LogChart.isFaceChart_localization`), since `R` is F-finite: it is a localization of the ring of
+an affine open, which is of finite type over the F-finite field `k`. -/
+theorem katoChartNear (p : ℕ) [Fact p.Prime] : KatoChartNear.{u} p := by
+  unfold KatoChartNear
+  intro k _ _ hk W f _ _ hd _ π _ x C
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  let _ := ZMod.algebra k p
+  refine exists_chartNear_of_isFaceChart (ZMod p) k f hd C fun 𝔭 _ => ?_
+  obtain ⟨V₀, hx₀, hV₀, -, _, -⟩ := C.exists_spread_integral hd ⊤ trivial
+  -- `Γ(W, V₀)` is an F-finite domain of finite type over `k`.
+  let φ : k →+* Γ(W, V₀) := (f.appLE ⊤ V₀ le_top).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
+  have hφ : φ.FiniteType := by
+    refine RingHom.FiniteType.comp (HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f
+      ‹_› ⟨⊤, isAffineOpen_top _⟩ ⟨V₀, hV₀⟩ le_top) ?_
+    exact RingHom.FiniteType.of_surjective _ fun y => ⟨(Scheme.ΓSpecIso (.of k)).hom y, by simp⟩
+  let _ : Algebra k Γ(W, V₀) := φ.toAlgebra
+  have : Algebra.FiniteType k Γ(W, V₀) := hφ
+  have : IsNoetherianRing Γ(W, V₀) := IsLocallyNoetherian.component_noetherian ⟨V₀, hV₀⟩
+  have : CharP Γ(W, V₀) p := charP_of_injective_algebraMap (algebraMap k _).injective p
+  have hA : IsFFinite Γ(W, V₀) p :=
+    IsFFinite.of_finiteType ((isFFiniteField_iff_isFFinite k p).1 hk)
+  -- The local ring at `x` is a localization of `Γ(W, V₀)`, so it is F-finite.
+  let 𝔮 : PrimeSpectrum Γ(W, V₀) := hV₀.primeIdealOf ⟨x, hx₀⟩
+  let _ : Algebra Γ(W, V₀) (W.presheaf.stalk x) :=
+    TopCat.Presheaf.algebra_section_stalk W.presheaf ⟨x, hx₀⟩
+  have : IsLocalization.AtPrime (W.presheaf.stalk x) 𝔮.asIdeal :=
+    hV₀.isLocalization_stalk ⟨x, hx₀⟩
+  have : CharP (W.presheaf.stalk x) p :=
+    (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
+  exact C.isFaceChart_localization p (hA.localization 𝔮.asIdeal.primeCompl _) 𝔭
 
 /-- **Theorem 6.3.5(2) in characteristic `p`** (item A.3.1(b) of Appendix A): the log regular
 locus of a scheme of finite type over an F-finite field of characteristic `p` is open, from

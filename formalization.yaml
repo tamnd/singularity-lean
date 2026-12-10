@@ -28560,6 +28560,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, in any characteristic, a log chart at a point spread to sections on a neighbourhood as in the conclusion of Appendix A.3.2 has a chart neighbourhood.'
+    - name: Singularity.exists_chartNbhd_of_isFaceChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), local charts of the toric step, over any field that is an algebra over a base field with at most one ring map to any ring (F_p or Q), by Appendix A.3.2 (exists_chartNear_of_isFaceChart): a log chart at a point of a scheme locally of finite type over the field with domain local rings, whose localizations at all primes are face charts, has a chart neighbourhood. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_chartNbhd
       kind: theorem
       status: proved
@@ -91392,10 +91396,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Kato (7.1) at the ring level: for a log chart of an F-finite Noetherian local ring of characteristic p and a prime p of it, the images of the e^a in the localization at p form a face chart along the face of p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_chartNear_of_isFaceChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], over any field k that is an algebra over a base field with at most one ring map to any ring (F_p or Q), for a scheme locally of finite type over k whose local rings are domains, from the ring-level input that the localizations of the log chart at every prime are face charts (Kato (7.1)): the conclusion of A.3.2 holds at the point. The chart spreads out to an integral affine open, every generization is a good prime, so the good set contains an open neighbourhood V, and every boundary section at a point of V is u e^a by Lemma 9.1.8 over the base field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.katoChartNear
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the named hypothesis KatoChartNear p holds. The chart spreads out to an integral affine open, every generization of the point is a good prime, so the good set contains an open neighbourhood V, and at every point of V the local ring has a face chart, hence the log chart LogChart.ofFace, and every boundary section is u e^a by Lemma 9.1.8. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the named hypothesis KatoChartNear p holds, from exists_chartNear_of_isFaceChart over F_p with the face charts of LogChart.isFaceChart_localization, since the local rings are F-finite. The chart spreads out to an integral affine open, every generization of the point is a good prime, so the good set contains an open neighbourhood V, and at every point of V the local ring has a face chart, hence the log chart LogChart.ofFace, and every boundary section is u e^a by Lemma 9.1.8. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.katoLogRegularLocusOpen
       kind: theorem
       status: proved
