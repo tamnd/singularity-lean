@@ -84776,6 +84776,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism of F(E) and F(E2) over an algebraically closed field F that preserves the place at infinity comes from a change of coordinates C with C E = E2, for E and E2 elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPullback_weierstrassBaseChange_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for a ring automorphism s of a field O and a Weierstrass equation E2 over O, the cubic W(s E2) of the equation with coefficients s(a_i) is the pullback of W(E2) along Spec s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.spec_map_comp_specOfSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an automorphism s of a field O over a subfield k, Spec s composed with Spec O -> Spec k is Spec O -> Spec k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_iso_weierstrassProj_map_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for fields k in O, a Weierstrass equation E2 over O with W(E2) the base change of a scheme D over k, and an automorphism s of O over k, there is an isomorphism W(s E2) -> W(E2) over O. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
