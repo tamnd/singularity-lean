@@ -27,7 +27,7 @@ The values are in multiplicative notation: a larger additive value is a smaller 
 * Proposition 9.79.12, part 1: `u ∈ F \ E` is not algebraic over `E`. This needs that `E` is relatively algebraically closed in `E(t₂)`, which is not in Lean. The results here take the transcendence of `ι u` over `E` as a hypothesis.
 * Proposition 9.79.16, the step `B ⊆ E^ac ∩ F = E` and the step from `B` to `E` with Lemma 3.45.8.
 * The Frobenius ladder of Proposition 9.79.11, the oblique bases of Propositions 9.79.17 to 9.79.24, and the remarks. The discrete step of Proposition 9.79.23, part 1, is `Singularity.T5MAscent.not_strictMono_mem_zmultiples`.
-* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`). The construction of `F_ex` (`ExchangeFailureFieldExists`) and Theorem 9.8.4 (`TwoAgainstOne`) are proved in `Singularity.T5ExchangeFailureHahn` and `Singularity.T5TwoAgainstOne`, and `Singularity.T5Unconditional` states the results of this file without them.
+* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`), the construction of `F_ex` (`ExchangeFailureFieldExists`) and Theorem 9.8.4 (`TwoAgainstOne`). They are proved in `Singularity.T5HenselRelAlg`, `Singularity.T5ExchangeFailureHahn` and `Singularity.T5TwoAgainstOne`, and `Singularity.T5Unconditional` states the results of this file without them.
 
 ## References
 

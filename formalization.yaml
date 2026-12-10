@@ -31236,7 +31236,7 @@ status:
     - name: Singularity.T5Assembly.SecondLevelExchange
       kind: statement
       status: refuted
-      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds), and SLE gives (TERM) (Proposition H8.5). The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange (from Singularity.T5ExchangeFailure.not_secondLevelExchange). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the handbook itself, open in Lean). Results that take SLE as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
+      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds), and SLE gives (TERM) (Proposition H8.5). The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange (from Singularity.T5ExchangeFailure.not_secondLevelExchange). It takes no named hypothesis: Theorem 9.4.10, part A4 (HenselizationRelAlgClosed, a result of the handbook itself) is proved in Singularity.T5HenselRelAlg.henselizationRelAlgClosed_holds. Results that take SLE as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
     - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
       kind: statement
       status: proved
@@ -31248,7 +31248,7 @@ status:
     - name: Singularity.T5Assembly.AlgebraicTypeTermination
       kind: statement
       status: refuted
-      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds). It lies in cell 4 and has no henselian good pair. The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination (from Singularity.T5ExchangeFailure.not_algebraicTypeTermination, with the cell 4 form not_algebraicTypeTerminationCellFour). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the handbook itself, open in Lean). Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
+      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds). It lies in cell 4 and has no henselian good pair. The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination (from Singularity.T5ExchangeFailure.not_algebraicTypeTermination, with the cell 4 form not_algebraicTypeTerminationCellFour). It takes no named hypothesis: Theorem 9.4.10, part A4 (HenselizationRelAlgClosed, a result of the handbook itself) is proved in Singularity.T5HenselRelAlg.henselizationRelAlgClosed_holds. Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5Assembly.PurelyInseparableSecondLevel
       kind: statement
       status: open
@@ -55726,8 +55726,8 @@ status:
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. The data of T5-R with λ₁ < ∞ and the properties (F1) to (F4) of F_ex (Theorem 9.71.8, parts 3, 5 and 6, and Theorem 9.71.9, part 4).'
     - name: Singularity.T5ExchangeFailure.HenselizationRelAlgClosed
       kind: statement
-      status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the handbook itself, not of the literature: the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. Not in Lean. This is a definition of a proposition, not an axiom.'
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the handbook itself, not of the literature: the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. This is a definition of a proposition, not an axiom. It is proved for each p by Singularity.T5HenselRelAlg.henselizationRelAlgClosed_holds.'
     - name: Singularity.T5HenselAlgebraic.mem_of_isAlgebraic_of_mem_adjoin
       kind: theorem
       status: proved
@@ -55740,6 +55740,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. Step 0 of the proof. If η is transcendental over B, then an element of h(B(η)) that is algebraic over B and a limit of elements of B lies in h(B). The Krasner step over h(B) is Singularity.mem_henselizationOver_of_isValuationLimit. The proof uses only propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HenselRelAlg.mem_henselization_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. If the value group is archimedean and η has a finite distance from B and a transcendental approximation type over B, then each element of h(B(η)) algebraic over B lies in h(B). The proof is that of the handbook: Step 0 for a limit of elements of B, and otherwise Lemma 9.4.7 (Singularity.IsTranscendentalPseudoLimit.exists_isTranscendentalPseudoLimit_of_mem_sup) for an element of B(η) near z. The proof uses only propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HenselRelAlg.henselizationRelAlgClosed_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. The named statement Singularity.T5ExchangeFailure.HenselizationRelAlgClosed holds for each p, with no hypothesis. The proof uses only propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
       kind: statement
       status: proved
@@ -62849,43 +62857,43 @@ status:
     - name: Singularity.T5Unconditional.ExchangeFailure.not_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isHenselianGoodPair with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.not_exists_isHenselianGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_exists_isHenselianGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_exists_isHenselianGoodPair with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.not_isGeneratingGoodPair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isGeneratingGoodPair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_isGeneratingGoodPair with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.isAlgebraicApproximationType
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isAlgebraicApproximationType with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isAlgebraicApproximationType with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.isCellFour
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isCellFour with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isCellFour with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.isClassO_iff_not_isDescentDatum
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isClassO_iff_not_isDescentDatum with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.isClassO_iff_not_isDescentDatum with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_classOOneBiClosed
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_classONOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classONOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_classONOne with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_exchangeClassONOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_of_exchangeOnClassO
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.not_exchangeUnrestricted
       kind: theorem
       status: proved
@@ -62897,15 +62905,15 @@ status:
     - name: Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTerminationCellFour
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTerminationCellFour with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTerminationCellFour with TwoAgainstOne, ExchangeFailureFieldExists and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. So the statement is refuted with no hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTermination with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_algebraicTypeTermination with TwoAgainstOne, ExchangeFailureFieldExists and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. So the statement is refuted with no hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_secondLevelExchange with TwoAgainstOne and ExchangeFailureFieldExists removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeFailure.not_secondLevelExchange with TwoAgainstOne, ExchangeFailureFieldExists and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. So the statement is refuted with no hypothesis. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeCellFour.memClosure_of_transcendental
       kind: theorem
       status: proved
@@ -62917,15 +62925,15 @@ status:
     - name: Singularity.T5Unconditional.ExchangeCellFour.not_isExchangePair
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.not_isExchangePair with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.not_isExchangePair with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeCellFour.terminationInstance_iff_hasPropertyM
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.terminationInstance_iff_hasPropertyM with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.terminationInstance_iff_hasPropertyM with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne with TwoAgainstOne removed from the hypotheses, because TwoAgainstOne is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne with TwoAgainstOne and HenselizationRelAlgClosed removed from the hypotheses, because these statements are proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5Unconditional.ExchangeCellFour.isAlgebraic_of_isDescentDatum
       kind: theorem
       status: proved

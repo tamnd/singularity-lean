@@ -11,6 +11,7 @@ import Singularity.Valuation.T5FirstCoordinate
 import Singularity.Valuation.T5CoefficientCriterion
 import Singularity.Valuation.HahnAlgClosed.Consequences
 import Singularity.Valuation.EtaleExchange.ExchangeFailureHolds
+import Singularity.Valuation.T5HenselRelAlg
 
 /-!
 # Target T5 with the proved named statements removed
@@ -20,6 +21,7 @@ This file is a step to Target T5 of the milestone S13 (issue #678). Some named s
 * `TwoAgainstOne` (Theorem 9.8.4, `Singularity.T5TwoAgainstOne.twoAgainstOne_holds`).
 * `ExchangeFailureFieldExists` (the field `F_ex` of Theorem 9.71.8, `Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds`), with the steps `CriterionPartThree`, `CompletionDerivation`, `EtaleExchangeRoot`, `ClosureFormFails`, `FirstGeneratorTranscendental`, `AlgebraicPartInfiniteSecond` (`algebraicPartInfiniteSecond_holds` below), `AlgebraicPartSeparable`, `AlgebraicPartLinearDisjoint`, `SeparablePartDegree`, `SecondLevelTowerDegree`, `FiniteOverClosedIsClosed`, `FirstLevelAlgebraicDistance`, `SecondLevelImmediate` and `FirstGeneratorInPowerField`.
 * `HahnAlgClosed` (`Singularity.T5HahnAlgClosed.hahnAlgClosed`).
+* `HenselizationRelAlgClosed` (Theorem 9.4.10, part A4, `Singularity.T5HenselRelAlg.henselizationRelAlgClosed_holds`).
 * `FullPDegreeTauOneEmpty` (`Singularity.T5TauOnePDegree.fullPDegreeTauOneEmpty_holds`) and `BoundedPartialDerivations` (`Singularity.T5GoodPairPDegree`).
 
 This file states the main results of the files that use these statements, with the proved statements removed from the hypotheses. The old theorems are not changed. The T5 dependency tree then shows only the statements that are really open.
@@ -49,7 +51,6 @@ Part T5-R alone is equivalent to three statements that are also open in the hand
 
 These named statements are proved in the handbook or in the literature, but not in Lean (formalization-open). The main assembly does not use them. Some side results below take them as hypotheses:
 
-* `Singularity.T5ExchangeFailure.HenselizationRelAlgClosed` (Theorem 9.4.10, part A4, a result of the handbook itself).
 * `Singularity.T5FirstLevel.DenseImmediateRoot` (Lemma 9.59.2, part 2, from the Artin-Schreier defect of Theorem 9.44.2).
 * `Singularity.T5FirstLevel.CompletionRootClosed` (Corollary 9.59.5, part 1, from Corollary 9.24.8).
 * `Singularity.T5FirstCoordinate.SeparableOverFirstLevelOfGenerator` (Proposition 9.59.13, part 1).
@@ -65,7 +66,7 @@ The statements `SecondLevelExchange`, `AlgebraicTypeTermination` and `AlgebraicT
 * `algebraicPartInfiniteSecond_holds`: Theorem 9.71.9, part 3, for `F_ex`, with no hypothesis.
 * `ExchangeFailure.criterion_first`, `ExchangeFailure.isExchangeFailureField` and `ExchangeFailure.hasPropertyM_baseField`: Theorem 9.58.2, part 1, with `i = 1`, the field `F_ex` of a setting, and the base field of box D1 (Theorem 3.47.2, part 3), with no named hypothesis.
 * `hasPropertyM_of_isKindOne` and `propertyMClassOG_iff`: Theorem 9.66.6, part 3, and Corollary 9.77.4, part 1, with (N1) and (N2-disc).
-* The results of `Singularity.T5HenselDescent`, `Singularity.T5ContinuousBiClosed`, `Singularity.T5ExchangeTauOne`, `Singularity.T5ExchangeForms`, `Singularity.T5KindsTwoToFour`, `Singularity.T5TauAlgebraic`, `Singularity.T5ExchangeFailure`, `Singularity.T5ExchangeCellFour`, `Singularity.T5FirstLevel`, `Singularity.T5FarFirstCoordinate`, `Singularity.T5FirstCoordinate` and `Singularity.T5CoefficientCriterion` with `TwoAgainstOne`, `ExchangeFailureFieldExists` and `HahnAlgClosed` removed, each in a namespace with the name of its file.
+* The results of `Singularity.T5HenselDescent`, `Singularity.T5ContinuousBiClosed`, `Singularity.T5ExchangeTauOne`, `Singularity.T5ExchangeForms`, `Singularity.T5KindsTwoToFour`, `Singularity.T5TauAlgebraic`, `Singularity.T5ExchangeFailure`, `Singularity.T5ExchangeCellFour`, `Singularity.T5FirstLevel`, `Singularity.T5FarFirstCoordinate`, `Singularity.T5FirstCoordinate` and `Singularity.T5CoefficientCriterion` with `TwoAgainstOne`, `ExchangeFailureFieldExists`, `HahnAlgClosed` and `HenselizationRelAlgClosed` removed, each in a namespace with the name of its file.
 
 ## References
 
@@ -73,6 +74,8 @@ The statements `SecondLevelExchange`, `AlgebraicTypeTermination` and `AlgebraicT
 -/
 
 open IntermediateField
+
+open Singularity.T5HenselRelAlg (henselizationRelAlgClosed_holds)
 
 namespace Singularity
 
@@ -670,93 +673,93 @@ variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Fiel
   [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ}
   {x : Fin m → F} {t₁ t₂ : F}
 
-/-- `T5ExchangeFailure.not_isHenselianGoodPair` with `TwoAgainstOne` discharged. -/
-theorem not_isHenselianGoodPair (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.not_isHenselianGoodPair` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_isHenselianGoodPair (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) {a b : Ω}
     (hP : IsHenselianGoodPair k W x a b) :
     False :=
   T5ExchangeFailure.not_isHenselianGoodPair (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (hP := hP)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (hP := hP)
 
-/-- `T5ExchangeFailure.not_exists_isHenselianGoodPair` with `TwoAgainstOne` discharged. -/
-theorem not_exists_isHenselianGoodPair (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.not_exists_isHenselianGoodPair` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_exists_isHenselianGoodPair (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) :
     ¬ ∃ a b : Ω, IsHenselianGoodPair k W x a b :=
   T5ExchangeFailure.not_exists_isHenselianGoodPair (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
 
-/-- `T5ExchangeFailure.not_isGeneratingGoodPair` with `TwoAgainstOne` discharged. -/
-theorem not_isGeneratingGoodPair (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.not_isGeneratingGoodPair` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_isGeneratingGoodPair (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) (u v : F) :
     ¬ IsGeneratingGoodPair k V x u v :=
   T5ExchangeFailure.not_isGeneratingGoodPair (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (u := u) (v := v)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (u := u) (v := v)
 
-/-- `T5ExchangeFailure.isAlgebraicApproximationType` with `TwoAgainstOne` discharged. -/
-theorem isAlgebraicApproximationType (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.isAlgebraicApproximationType` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem isAlgebraicApproximationType (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) :
     IsAlgebraicApproximationType V (adjoin k (insert t₁ (Set.range x))) t₂ :=
   T5ExchangeFailure.isAlgebraicApproximationType (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
 
-/-- `T5ExchangeFailure.isCellFour` with `TwoAgainstOne` discharged. -/
-theorem isCellFour (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.isCellFour` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem isCellFour (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) :
     IsRationalSecondLevel k V x t₁ t₂ ∧ HasFiniteDistance V (adjoin k (Set.range x)) t₁ ∧
       IsAlgebraicApproximationType V (adjoin k (insert t₁ (Set.range x))) t₂ ∧ ∀ u v : F, ¬
       IsGeneratingGoodPair k V x u v :=
-  T5ExchangeFailure.isCellFour (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4)
+  T5ExchangeFailure.isCellFour (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p)
     (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
 
-/-- `T5ExchangeFailure.isClassO_iff_not_isDescentDatum` with `TwoAgainstOne` discharged. -/
-theorem isClassO_iff_not_isDescentDatum (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.isClassO_iff_not_isDescentDatum` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem isClassO_iff_not_isDescentDatum (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) :
     IsClassO k V W x t₁ t₂ ↔ ¬ IsDescentDatum k F W :=
   T5ExchangeFailure.isClassO_iff_not_isDescentDatum (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE)
 
-/-- `T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed` with `TwoAgainstOne` discharged. -/
-theorem hasPropertyM_of_classOOneBiClosed (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem hasPropertyM_of_classOOneBiClosed (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂)
     (h : ClassOOneBiClosed.{u} p) :
     HasPropertyM k V :=
   T5ExchangeFailure.hasPropertyM_of_classOOneBiClosed
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk)
     (hV := hV) (hE := hE) (h := h)
 
-/-- `T5ExchangeFailure.hasPropertyM_of_classONOne` with `TwoAgainstOne` discharged. -/
-theorem hasPropertyM_of_classONOne (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.hasPropertyM_of_classONOne` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem hasPropertyM_of_classONOne (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) (h : ClassONOne.{u} p) :
     HasPropertyM k V :=
   T5ExchangeFailure.hasPropertyM_of_classONOne (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (h := h)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (h := h)
 
-/-- `T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne` with `TwoAgainstOne` discharged. -/
-theorem hasPropertyM_of_exchangeClassONOne (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem hasPropertyM_of_exchangeClassONOne (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂)
     (h : ExchangeClassONOne.{u} p) :
     HasPropertyM k V :=
   T5ExchangeFailure.hasPropertyM_of_exchangeClassONOne
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk)
     (hV := hV) (hE := hE) (h := h)
 
-/-- `T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO` with `TwoAgainstOne` discharged. -/
-theorem hasPropertyM_of_exchangeOnClassO (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem hasPropertyM_of_exchangeOnClassO (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂)
     (h : ExchangeOnClassO.{u} p) :
     HasPropertyM k V :=
   T5ExchangeFailure.hasPropertyM_of_exchangeOnClassO (hTA := T5TwoAgainstOne.twoAgainstOne_holds p)
-    (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (h := h)
+    (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (h := h)
 
 end
 
@@ -776,26 +779,25 @@ theorem not_exchangeAll (hp : p.Prime) :
   T5ExchangeFailure.not_exchangeAll (hp := hp)
     (hex := T5ExchangeFailureHahn.exchangeFailureFieldExists_holds hp)
 
-/-- `T5ExchangeFailure.not_algebraicTypeTerminationCellFour` with `TwoAgainstOne` and `ExchangeFailureFieldExists` discharged. -/
-theorem not_algebraicTypeTerminationCellFour (hp : p.Prime)
-    (hA4 : HenselizationRelAlgClosed.{u} p) :
+/-- `T5ExchangeFailure.not_algebraicTypeTerminationCellFour` with `TwoAgainstOne`, `ExchangeFailureFieldExists` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_algebraicTypeTerminationCellFour (hp : p.Prime) :
     ¬ AlgebraicTypeTerminationCellFour.{u} p :=
   T5ExchangeFailure.not_algebraicTypeTerminationCellFour (hp := hp)
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p)
     (hex := T5ExchangeFailureHahn.exchangeFailureFieldExists_holds hp)
 
-/-- `T5ExchangeFailure.not_algebraicTypeTermination` with `TwoAgainstOne` and `ExchangeFailureFieldExists` discharged. -/
-theorem not_algebraicTypeTermination (hp : p.Prime) (hA4 : HenselizationRelAlgClosed.{u} p) :
+/-- `T5ExchangeFailure.not_algebraicTypeTermination` with `TwoAgainstOne`, `ExchangeFailureFieldExists` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_algebraicTypeTermination (hp : p.Prime) :
     ¬ AlgebraicTypeTermination.{u} p :=
   T5ExchangeFailure.not_algebraicTypeTermination (hp := hp)
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p)
     (hex := T5ExchangeFailureHahn.exchangeFailureFieldExists_holds hp)
 
-/-- `T5ExchangeFailure.not_secondLevelExchange` with `TwoAgainstOne` and `ExchangeFailureFieldExists` discharged. -/
-theorem not_secondLevelExchange (hp : p.Prime) (hA4 : HenselizationRelAlgClosed.{u} p) :
+/-- `T5ExchangeFailure.not_secondLevelExchange` with `TwoAgainstOne`, `ExchangeFailureFieldExists` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_secondLevelExchange (hp : p.Prime) :
     ¬ SecondLevelExchange.{u} p :=
   T5ExchangeFailure.not_secondLevelExchange (hp := hp)
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p)
     (hex := T5ExchangeFailureHahn.exchangeFailureFieldExists_holds hp)
 
 end
@@ -846,33 +848,33 @@ theorem memClosure_baseIn_of_transcendental (hp : p.Prime) (hW : W.comap (algebr
     (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hp := hp) (hW := hW) (hk := hk) (hV := hV)
     (hd := hd) (hF1 := hF1) (hF2 := hF2) (hut := hut) (hv := hv)
 
-/-- `T5ExchangeCellFour.not_isExchangePair` with `TwoAgainstOne` discharged. -/
-theorem not_isExchangePair (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeCellFour.not_isExchangePair` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem not_isExchangePair (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) (u : F) (v : Ω) :
     ¬ IsExchangePair k W x u v :=
-  T5ExchangeCellFour.not_isExchangePair (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4)
+  T5ExchangeCellFour.not_isExchangePair (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p)
     (hp := hp) (hW := hW) (hk := hk) (hV := hV) (hE := hE) (u := u) (v := v)
 
-/-- `T5ExchangeCellFour.terminationInstance_iff_hasPropertyM` with `TwoAgainstOne` discharged. -/
-theorem terminationInstance_iff_hasPropertyM (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime)
+/-- `T5ExchangeCellFour.terminationInstance_iff_hasPropertyM` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
+theorem terminationInstance_iff_hasPropertyM (hp : p.Prime)
     (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
     (hV : ringKrullDim V = 1) (hE : IsExchangeFailureField k V W x t₁ t₂) :
     (IsClassO k V W x t₁ t₂ → HasTauOne k W x t₁ t₂ → ∃ a b : Ω, IsHenselianGoodPair k W x a b) ↔
       HasPropertyM k V :=
   T5ExchangeCellFour.terminationInstance_iff_hasPropertyM
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk)
     (hV := hV) (hE := hE)
 
-/-- `T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne` with `TwoAgainstOne` discharged. -/
+/-- `T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne` with `TwoAgainstOne` and `HenselizationRelAlgClosed` discharged. -/
 theorem hasPropertyM_of_terminationClassOTauOne
     (hT : T5ClassO.AlgebraicTypeTerminationClassOTauOne.{u} p)
-    (hA4 : HenselizationRelAlgClosed.{u} p) (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
+    (hp : p.Prime) (hW : W.comap (algebraMap F Ω) = V)
     (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
     (hE : IsExchangeFailureField k V W x t₁ t₂) :
     HasPropertyM k V :=
   T5ExchangeCellFour.hasPropertyM_of_terminationClassOTauOne (hT := hT)
-    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := hA4) (hp := hp) (hW := hW) (hk := hk)
+    (hTA := T5TwoAgainstOne.twoAgainstOne_holds p) (hA4 := henselizationRelAlgClosed_holds p) (hp := hp) (hW := hW) (hk := hk)
     (hV := hV) (hE := hE)
 
 /-- `T5ExchangeCellFour.isAlgebraic_of_isDescentDatum` with `TwoAgainstOne` discharged. -/
