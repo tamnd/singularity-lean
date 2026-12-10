@@ -84664,6 +84664,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the translation by P carries the generic point G to G + P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization F[X, Y, Z] to F[X][Y] sending Z to 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassLift
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the map F[X][Y] to F[X, Y, Z] sending X and Y to X and Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization undoes the lift from F[X][Y]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization sends X to X. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize_X_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization sends Y to Y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize_X_two
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization sends Z to 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.weierstrassDehomogenize_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the dehomogenization of the homogeneous Weierstrass cubic G is the affine Weierstrass polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_zero_of_isHomogeneous_of_weierstrassDehomogenize
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a homogeneous polynomial in X, Y, Z whose dehomogenization is 0 is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.not_X_two_dvd_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Z does not divide the homogeneous Weierstrass cubic G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_span_of_X_two_pow_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): if a power of Z times p lies in (G), then p lies in (G). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_span_of_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): a homogeneous polynomial whose dehomogenization is divisible by the affine Weierstrass polynomial lies in (G). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.dvd_weierstrassDehomogenize_of_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the affine Weierstrass polynomial divides the dehomogenization of every element of (G). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isPrime_weierstrassIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the ideal (G) of F[X, Y, Z] is prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isIntegral_weierstrassProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the projective Weierstrass scheme W(E) is integral. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.infinityValuation
       kind: definition
       status: proved

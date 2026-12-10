@@ -79,7 +79,7 @@ theorem weierstrassDehomogenize_polynomial :
   simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.Affine.polynomial, map_sub,
     map_add, map_mul, map_pow, weierstrassDehomogenize_X_zero, weierstrassDehomogenize_X_one,
     weierstrassDehomogenize_X_two, MvPolynomial.algHom_C, Polynomial.algebraMap_apply,
-    Polynomial.algebraMap_eq, Polynomial.C_add, Polynomial.C_mul, Polynomial.C_pow]
+    Polynomial.algebraMap_eq]
   ring
 
 /-- A homogeneous polynomial whose dehomogenization is `0` is `0`. -/

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Proposition 23.3.5, a third step towards proving Steps 3 and 4 without Appendix A.6.9: for a Weierstrass equation E over a field F, the homogeneous Weierstrass cubic generates a prime ideal of F[X, Y, Z], so the projective Weierstrass scheme W(E) is integral (`isPrime_weierstrassIdeal`, `isIntegral_weierstrassProj`, `AllFields/WeierstrassIntegral.lean`).
+
 ## 0.11.150 - 2026-12-10
 
 The headline theorems of Volume 10 hold in characteristic p with only the open Statements and Question 8.4.3 as hypotheses: Theorems 1.6.4, 1.6.5, 1.6.6 and 22.1.4 no longer take any cited result of Kato. The Jacobian criterion with a bound on the height is in, translations of the function field of an elliptic curve give the second step of Proposition 23.3.5 without Appendix A.6.9, and GermW5Rises builds much faster.
