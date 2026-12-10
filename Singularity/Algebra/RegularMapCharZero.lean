@@ -127,6 +127,7 @@ theorem map_maximalIdeal_quotient [IsLocalRing (L ⧸ I)] :
       ((maximalIdeal L).map (algebraMap L M)).map (Ideal.Quotient.mk (I.map (algebraMap L M))) := by
   rw [← map_maximalIdeal_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective,
     Ideal.map_map, Ideal.map_map]
+  congr 1
 
 variable [IsNoetherianRing M] [Module.Flat L M]
 
