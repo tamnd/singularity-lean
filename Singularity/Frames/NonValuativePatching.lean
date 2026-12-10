@@ -141,7 +141,7 @@ theorem exists_comp_eq_toSpecField (w : BethPoint A.X)
     obtain ⟨b, rfl⟩ := C.frame.X.residue_surjective η y
     obtain ⟨a, rfl⟩ := C.stalkMap_genericPoint_surjective b
     exact ⟨A.X.residue _ a, by
-      rw [← CommRingCat.comp_apply, Scheme.Hom.residue_residueFieldMap, CommRingCat.comp_apply]⟩
+      rw [← CommRingCat.comp_apply, Scheme.residue_residueFieldMap, CommRingCat.comp_apply]⟩
   have key : ∀ p : Σ x : A.X, A.X.residueField x ⟶ CommRingCat.of w.ValuationField,
       p.1 = g η → ∃ i : Spec (.of w.ValuationField) ⟶ C.frame.X,
         i ≫ g = Spec.map p.2 ≫ A.X.fromSpecResidueField p.1 := by
@@ -207,7 +207,7 @@ theorem exists_isValuative_liesOver (w : A.Link)
     rw [hw₀.1]
     refine w.toBethPoint.idealNorm_lt_one_iff.1 ?_
     rw [hπ]
-    exact Real.exp_lt_one_of_neg (by norm_num)
+    exact Real.exp_lt_one_iff.2 (by norm_num)
   have hlt : w₀.idealNorm C.frame.boundary < 1 := w₀.idealNorm_lt_one_iff.2 hcentre
   have hpos : 0 < w₀.idealNorm C.frame.boundary := by
     obtain ⟨a, ha, hspan⟩ := C.frame.boundary_invertible w₀.centre
