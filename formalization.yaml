@@ -15127,6 +15127,10 @@ status:
       kind: theorem
       status: proved
       note: The log-Jacobian ideal does not change when a p-th power is added to g (Lemma 3.1.2 of Volume 7 of the handbook).
+    - name: Singularity.logJacobian_C_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7 of the handbook. Θ(c g) = Θ(g) for a unit c of k.'
     - name: Singularity.logJacobian_monomial_mul
       kind: theorem
       status: proved
@@ -15363,6 +15367,14 @@ status:
       kind: theorem
       status: proved
       note: For the center at the origin (S is all of sigma), the x_j-chart of the blowup of the center is the chart of the point blowup.
+    - name: Singularity.centerDivisor_univ
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.4 of the handbook. For the full center, the divisor of the center chart is the divisor of the blowup chart.'
+    - name: Singularity.centerUnit_univ
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.4 of the handbook. For the full center, the unit of the center chart is the unit of the blowup chart.'
     - name: Singularity.pderiv_centerChart_of_notMem
       kind: theorem
       status: proved
@@ -15451,6 +15463,10 @@ status:
       kind: theorem
       status: proved
       note: Let m be a unit and let a_(m-1) = 0. Then f has order at least m at b if and only if b_z = 0 and each a_i has order at least m - i at b_x.
+    - name: Singularity.pointChart_some_eq_pointChartZ
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7 of the handbook. If the translation of z is 0, the chart of x_j of k[z, x] is the chart pointChartZ of Singularity/Invariant/Residual.lean: z ↦ x_j z.'
     - name: Singularity.tschirnhausen_pointChart
       kind: theorem
       status: proved
@@ -19021,6 +19037,10 @@ status:
       kind: theorem
       status: proved
       note: Corollary 3.7.3 of Volume 7, Section 3.7 of the handbook. Let d = ord G and let l be a free coordinate with a derivative of the initial form of G along x_l other than 0. If rho(g'_c) = d - 1, then the vector of the chart lies in the directrix of this derivative.
+    - name: Singularity.nearPointExample_tangent
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.7.4 of the handbook. Example 3.7.4, case A. For g = x^3 y^2 + x^4 and E = V(x), the element x^r x = x ∂_x g is in Θ₀(g), and the order of Θ₀(g) is 4 = |r| + ρ(g).'
     - name: Singularity.nearPointExample_not_mem_directrix
       kind: theorem
       status: proved
@@ -19045,6 +19065,10 @@ status:
       kind: theorem
       status: proved
       note: Proposition 3.8.2 of Volume 7, Section 3.8 of the handbook, the form with the codimension. Under the same hypotheses, tau_rho(g) <= tau_rho(g'_c).
+    - name: Singularity.tauRhoExample_hyp
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.8.3 of the handbook. Example 3.8.3, the data. Over 𝔽₂, the polynomial g = x y z^2 + y^2 z + x z^2 is not 0, is clean for p = 2, has order at least 2, and in the x-chart at the origin it goes to x^2 g′ with g′ = x^2 y z^2 + x y^2 z + x z^2.'
     - name: Singularity.tauRhoExample_cases
       kind: theorem
       status: proved
@@ -19157,6 +19181,10 @@ status:
       kind: theorem
       status: proved
       note: Volume 7, Section 3.8 of the handbook, the form with the codimension. tau_rho(g) <= tau~(g).
+    - name: Singularity.logJacobianFullDirectrixCodim_eq_of_ne
+      kind: theorem
+      status: proved
+      note: 'τ̃(g) = τ_ρ(g) in case B (Volume 7, Section 3.8 of the handbook).'
     - name: Singularity.finrank_logJacobianFullDirectrix_cleanPart_le_logJacobianDirectrix
       kind: theorem
       status: proved
@@ -19938,14 +19966,46 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 6.4.9 of the handbook, for the ring k[t^2, t^3].'
+    - name: Singularity.Algebra.nodeChartNodeIdeal
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The ideal of the node relation u v - t₁ g.'
+    - name: Singularity.Algebra.nodeChart_relation_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The node relation is in J: u v - t₁ g = u (v - s g) - g (t₁ - u s).'
+    - name: Singularity.Algebra.nodeChartNodeIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The ideal of the node relation is contained in the ideal of the first chart ring.'
+    - name: Singularity.Algebra.nodeChartFromNode
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The algebra map from P[s] = k[u, v, s, t₁, t] / (u v - t₁ g) to the chart ring.'
     - name: Singularity.Algebra.nodeChartEquiv
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.1.5 of the handbook, the first chart as a quotient.'
+    - name: Singularity.Algebra.nodeChartTwo_relation_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The node relation is in J₂: u v - t₁ g = v (u - t₁ s) + t₁ (s v - g).'
+    - name: Singularity.Algebra.nodeChartNodeIdeal_le_two
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The ideal of the node relation is contained in the ideal of the second chart ring.'
+    - name: Singularity.Algebra.nodeChartTwoFromNode
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The algebra map from P[s] = k[u, v, s, t₁, t] / (u v - t₁ g) to the second chart ring.'
     - name: Singularity.Algebra.nodeChartTwoEquiv
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.1.5 of the handbook, the second chart as a quotient.'
+    - name: Singularity.Algebra.nodeChartTwoNodeMap
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.5 of the handbook. The composite algebra map from P[s] to C₂ = k[s, v, t₁, t] / (s v - g). It sends u to t₁ s.'
     - name: Singularity.Algebra.free_and_finrank_frobeniusPush
       kind: theorem
       status: proved
@@ -20480,6 +20540,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Lemma 2.3.3 of the handbook: let φ : S → T be a ring map, let M be a prime ideal of T, let D be a derivation of T, and let p ≥ 2. Suppose that the image of h in T_M lies in (M T_M)^p and that D h = φ f′. Then f′ lies in the contraction of M to S.'
+    - name: Singularity.exists_free_localizedModule_away_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Generic freeness, the second step in the proof of Volume 8, Lemma 1.1.5 of the handbook.'
     - name: Singularity.exists_etale_away_algebraMap_iff_isSeparable
       kind: theorem
       status: proved
@@ -21190,14 +21254,54 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 4, Lemma 3.1.7 of the handbook, part 3. For f in m^m the ring R/((f) + m^(m-1)) has length m choose 2.'
+    - name: Singularity.Algebra.nodeBlowupChartUHom_v
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart u we have v = u t₁′ t₂′ c.'
+    - name: Singularity.Algebra.nodeBlowupChartUHom_t₁
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart u we have t₁ = u t₁′.'
+    - name: Singularity.Algebra.nodeBlowupChartUHom_t₂
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart u we have t₂ = u t₂′.'
     - name: Singularity.Algebra.nodeBlowupQ_t₁_isRegular
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t1.'
+    - name: Singularity.Algebra.nodeBlowupChartTHom_u
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₁ we have u = t₁ u′.'
+    - name: Singularity.Algebra.nodeBlowupChartTHom_v
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₁ we have v = t₁ v′.'
+    - name: Singularity.Algebra.nodeBlowupChartTHom_t₂
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₁ we have t₂ = t₁ t₂′.'
+    - name: Singularity.Algebra.nodeBlowupChartTHom_Z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₁ the function t₁ t₂ d of Z is t₁² t₂′ d.'
     - name: Singularity.Algebra.nodeBlowupChartVEquiv
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart v. The chart P[I/v] is isomorphic to a polynomial ring in three variables over R.'
+    - name: Singularity.Algebra.nodeBlowupChartVHom_u
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart v we have u = v t₁′ t₂′ c.'
+    - name: Singularity.Algebra.nodeBlowupChartVHom_t₁
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart v we have t₁ = v t₁′.'
+    - name: Singularity.Algebra.nodeBlowupChartVHom_t₂
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart v we have t₂ = v t₂′.'
     - name: Singularity.Algebra.nodeBlowupChartVHom_Z
       kind: theorem
       status: proved
@@ -21206,6 +21310,18 @@ status:
       kind: definition
       status: proved
       note: 'Volume 8, Proposition 2.4.3 of the handbook, the chart t2. The chart P[I/t2] is isomorphic to the ring R[u, v, t, s]/(uv - s c).'
+    - name: Singularity.Algebra.nodeBlowupChartT₂Hom_u
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₂ we have u = t₂ u′.'
+    - name: Singularity.Algebra.nodeBlowupChartT₂Hom_v
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₂ we have v = t₂ v′.'
+    - name: Singularity.Algebra.nodeBlowupChartT₂Hom_t₁
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.4.3 of the handbook. In the chart t₂ we have t₁ = t₂ t′.'
     - name: Singularity.Algebra.nodeBlowupChartT₂Hom_Z
       kind: theorem
       status: proved
@@ -22222,6 +22338,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (3), the inclusion, in the x_j-chart of the blowup of the origin.'
+    - name: Singularity.deJongAlteration_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Lemma 2.3.1 of the handbook. The theorem of de Jong is the statement DeJongSolution for all pairs (X, Z).'
     - name: Singularity.DeJongSolution.of_isAlteration
       kind: theorem
       status: proved
@@ -22262,6 +22382,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Lemma 2.3.2 of the handbook, the topological core.'
+    - name: Singularity.finrank_tensorProduct_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Lemma 2.3.5 of the handbook. Lemma 2.3.5, the generic fibre: the degree of E ⊗[K] L over E is [L : K].'
+    - name: Singularity.isField_tensorProduct_of_isDomain
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Lemma 2.3.5 of the handbook. Lemma 2.3.5, the generic fibre: if E ⊗[K] L is a domain, then it is a field. This is the case where Y′ ×_Y X is integral.'
     - name: Singularity.isSeparable_of_tensorProduct_equiv
       kind: theorem
       status: proved
@@ -22645,6 +22773,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Corollary 4.4.17 of the handbook, the first direction in the polynomial model.'
+    - name: Singularity.crossRatio_std
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Example 2.2.3 of the handbook. The cross-ratio of 0, 1, ∞, λ is λ.'
+    - name: Singularity.p1Bracket_std_ne_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Example 2.2.3 of the handbook. Example 2.2.3. The four points 0, 1, ∞, λ are pairwise distinct if and only if λ lies in U = P¹ \ {0, 1, ∞}, that is λ ≠ 0 and λ ≠ 1.'
+    - name: Singularity.crossRatio_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Example 2.2.3 of the handbook. The cross-ratio depends only on the four points of P¹: scaling the vectors by nonzero scalars does not change it.'
     - name: Singularity.exists_mulVec_of_crossRatio_eq
       kind: theorem
       status: proved
@@ -22745,6 +22885,22 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Example 4.4.22 of the handbook in the polynomial chart. The ideal J_{D'}(pi f) is not principal."
+    - name: Singularity.adjoinRoot_node_rel
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.2 of the handbook. In R[v]/(a v - b) we have a v = b.'
+    - name: Singularity.isUnit_of_isUnit_adjoinRoot_node
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.2 of the handbook. In R[v]/(a v - b), if b is a unit, then a is a unit.'
+    - name: Singularity.adjoinRoot_node_mem_of_mem_left
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.2 of the handbook. In R[v]/(a v - b), an ideal that contains a contains b.'
+    - name: Singularity.adjoinRoot_node_mem_of_mem_right
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Proposition 2.1.2 of the handbook. In R[v]/(a v - b), an ideal that contains v contains b.'
     - name: Singularity.isDomain_node_polynomialModel
       kind: theorem
       status: proved
@@ -22753,10 +22909,58 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Example 2.1.6 of the handbook, the ring is a domain.'
+    - name: Singularity.curveNode_t_mem_of_u_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook: a prime ideal of P_n that contains u contains t.'
+    - name: Singularity.curveNode_t_mem_of_v_mem
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook: a prime ideal of P_n that contains v contains t.'
+    - name: Singularity.curveNodeOrigin
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 8, Example 2.1.6 of the handbook. The ideal (u, v, t) of the origin in k[u, t][v].'
+    - name: Singularity.curveNodePoly_mem_origin_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook: for n ≥ 2, the equation uv - t^n lies in the square of the ideal (u, v, t) of the origin. Its linear part is 0.'
+    - name: Singularity.isUnit_u_fibre
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook: for c ≠ 0, in the fibre k[u, v]/(uv - c^n) the function u is a unit. So the fibre is the torus 𝔾_m, with coordinate u.'
+    - name: Singularity.curveNode_chart_t
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook, the chart t of the blowup of the origin: with u = t u′ and v = t v′, the equation uv - t^(n+2) is t^2 (u′v′ - t^n).'
+    - name: Singularity.curveNode_chart_u
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.6 of the handbook, the chart u of the blowup of the origin: the values t = u t′ and v = u^(n+1) t′^(n+2) satisfy uv = t^(n+2).'
     - name: Singularity.isDomain_divisorNode
       kind: theorem
       status: proved
       note: 'Volume 8, Example 2.1.7 of the handbook, the ring is a domain.'
+    - name: Singularity.divisorNodePoly_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.7 of the handbook: for i ≠ j in s, the equation uv - ∏ t_l lies in the square of the ideal (u, v, t_i, t_j). So Q_r is not regular along the subspace u = v = t_i = t_j = 0.'
+    - name: Singularity.divisorNode_chart
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 2.1.7 of the handbook, the chart of the blowup of (u, t_1): with u = u′ t_1, the equation uv - t_1 g is t_1 (u′v - g).'
+    - name: Singularity.finrank_inseparableField
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 1.2.4 of the handbook: [k(a^{1/p}) : k] = p.'
+    - name: Singularity.root_pow_inseparableField
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 8, Example 1.2.4 of the handbook. The root b = a^{1/p} satisfies b^p = a.'
+    - name: Singularity.isPurelyInseparable_inseparableField
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 1.2.4 of the handbook: k(a^{1/p})/k is purely inseparable.'
     - name: Singularity.not_isSeparable_inseparableField
       kind: theorem
       status: proved
@@ -22765,6 +22969,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Example 1.2.4 of the handbook, the curve is integral.'
+    - name: Singularity.span_inseparableCurve_point
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 1.2.4 of the handbook: in k[x, y]/(y^2 - x^p + a) the ideal (x^p - a, y) is generated by y, since x^p - a = y^2.'
+    - name: Singularity.inseparableCurve_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Example 1.2.4 of the handbook, the singular point. Let K be a ring of prime characteristic p and b ∈ K. In K[x, y] the polynomial y^2 - (x^p - b^p) lies in the square of the ideal (x - b, y).'
     - name: Singularity.Algebra.isRegularLocalRing_quotient_iff_samuelMultiplicity_eq_one
       kind: theorem
       status: proved
@@ -23097,6 +23309,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 1.2.3 of the handbook, the degree 1 step.'
+    - name: Singularity.isEmpty_algHom_of_one_lt_finrank
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 1.3.4 of the handbook, second claim, in field form: if [L : K] > 1, then there is no K-algebra map L → K.'
     - name: Singularity.bijective_algebraMap_of_finrank_eq_one
       kind: theorem
       status: proved
@@ -23129,6 +23345,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Proposition 3.1.7 of the handbook, the invariants of the Galois action.'
+    - name: Singularity.isField_tensorProduct_of_isDomain'
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Proposition 3.1.7 of the handbook, part 1, in algebraic form: if F ⊗[K] L is a domain, it is a field. This is Singularity.isField_tensorProduct_of_isDomain of Lemma 2.3.5.'
     - name: Singularity.not_dvd_finrank_fixedField_sylow_of_isPurelyInseparable
       kind: theorem
       status: proved
@@ -89502,3 +89722,91 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the formalization of Volume 5, Theorem 4.3.14 of the handbook. The toric case from the monomial step. For a prime p, the monomial step MonomialInseparableStep p n k gives the toric case ToricInseparableStep p n k. Put θ = z and f = x₀ * ∏ x ∈ s \ {x₀}, x ^ r x, which is monomial modulo p-th powers by Singularity.isMonomialModPow_mul_prod.'
+    - name: Singularity.primeDivisor_chartPointIdeal
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.2 of the handbook. At a k-rational point t, the new divisor of the maximal ideal of t is the new divisor blowupDivisor Δ j t of the library.'
+    - name: Singularity.CornerCurves.orderGAlong_curvePoly_xz
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.21 of the handbook. ν^G_C = a for C = V(x, z) (Example 3.13.21). If p ∤ a, the order of G along V(x, z) is a + c - c = a.'
+    - name: Singularity.CornerCurves.logJacobianOrder_curve_z_translate
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.21 of the handbook. The z-chart of V(x, z) with a translation (Example 3.13.21). This is logJacobianOrder_curve_y_translate with y and z exchanged.'
+    - name: Singularity.CornerCurves.logJacobianOrder_curve_xz_origin
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.21 of the handbook. The origin of the x-chart of V(x, z) (Example 3.13.21). This is logJacobianOrder_curve_x_origin with y and z exchanged.'
+    - name: Singularity.CornerCurves.logJacobianOrder_curve_xz_translate
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.21 of the handbook. The x-chart of V(x, z) with a translation (Example 3.13.21). This is logJacobianOrder_curve_x_translate with y and z exchanged.'
+    - name: Singularity.CornerRuns.lt_ord_cornerM
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.15 of the handbook. The order of the corner monomial cornerM p mu lam is greater than p.'
+    - name: Singularity.CornerRuns.ord_residualFactor_cornerPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.15 of the handbook. The order d of G = x^p + y^m z^l is p.'
+    - name: Singularity.CornerRuns.cornerRun_two
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.13.15 of the handbook. Example 3.13.15 for p = 2.'
+    - name: Singularity.eq_or_eq_add_one_of_mem_adaptedResidualOrders
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.1 of the handbook. Corollary 3.8 of research note 03 in each adapted system of coordinates: for a clean g ≠ 0, each residual order in the adapted coordinates is ρ or ρ + 1.'
+    - name: Singularity.newtonPolyhedron_add_orthant
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.3 of the handbook. The Newton polyhedron is stable under adding the positive orthant.'
+    - name: Singularity.newtonPolyhedron_eq_convexHull
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.3 of the handbook. N(f) is the convex hull of the support plus the orthant, and also the convex hull of the support moved by the orthant.'
+    - name: Singularity.newtonPolyhedron_add_subset
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.3 of the handbook. The Newton polyhedron of a sum lies in the convex hull of the union of the two polyhedra.'
+    - name: Singularity.mem_support_initialForm
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.3 of the handbook. The support of the initial form is the set of exponents of f of the smallest weight: the face of the Newton polyhedron on which v ↦ ∑ w_i v_i is smallest.'
+    - name: Singularity.initialForm_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 3.3 of the handbook. The initial form of a nonzero polynomial for a weight vector is not zero.'
+    - name: Singularity.ord_eq_iInf_degree
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 1.1 of the handbook. The order is the smallest total degree of a monomial of the support.'
+    - name: Singularity.ord_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 1.1 of the handbook. The order of a power f^n is n times the order of f.'
+    - name: Singularity.ord_prod
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Section 1.1 of the handbook. The order of a finite product of polynomials is the sum of their orders.'
+    - name: Singularity.OriginRuns.exG_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.14.9 of the handbook. The residual factor of Example 3.14.9 is x_4^p + x_1 x_2 x_3 x_4^(p-2).'
+    - name: Singularity.OriginRuns.exPoly_start
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.14.9 of the handbook. The start of Example 3.14.9: g = x_1 x_4^p + x_1^2 x_2 x_3 x_4^(p-2).'
+    - name: Singularity.Translations.chartMat_mul_chartInv
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.15.18 and Section 3.16 of the handbook. The chart matrix times its inverse matrix is the identity.'
+    - name: Singularity.Translations.chartMat_mul_expMat_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.15.18 and Section 3.16 of the handbook. The exponents at P_m come from the exponents at P_{m+1} by the exponent matrix of the chart: expMat ch m = chartMat (ch m) * expMat ch (m + 1).'
+    - name: Singularity.Translations.nVec_eq_mVec_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 7, Example 3.15.18 and Section 3.16 of the handbook. n_m = M_m - (1, 1), that is N_m = M_m / (y_N z_N).'
