@@ -83,6 +83,7 @@ import Singularity.Control.GaussUnique
 import Singularity.Control.BoundaryControl
 import Singularity.Control.LogRefinement
 import Singularity.Control.LogRefinementControl
+import Singularity.Control.NormalizedBlowupLocalIso
 import Singularity.Control.PrimeBranches
 import Singularity.Control.ThreeLines
 import Singularity.Control.ThreeLinesValid
