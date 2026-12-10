@@ -144,11 +144,10 @@ theorem resolvingChartsExist_of_statements [PerfectField k] [IsAlgClosed κ]
     exact hK.resolvingChartsExist hLMl hOa
   · -- Step 5: case W-in.
     have hWin : IsCaseWIn l U a j := ⟨hj, fun c hc => not_not.1 fun h' => hW ⟨c, hc, h'⟩⟩
-    obtain ⟨l', U', ψ', hs', hd', hU'1, hψ', hpot, htr⟩ := hX l U hs hd ψ hψ a j hK hWin hLM
-    have hRC' := IH l' U' hs' hd' ψ' hψ'
-      (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt' hp hn0 hU'1 hpot))
     intro g hg A hA Ψ hΨ
-    obtain ⟨g', A', Ψ', hg', hA', hΨ', himp⟩ := htr g hg A hA Ψ hΨ
-    exact himp (hRC' g' hg' A' hA' Ψ' hΨ')
+    obtain ⟨l', U', ψ', hs', hd', hU'1, hψ', hpot, g', A', Ψ', hg', hA', hΨ', himp⟩ :=
+      hX l U hs hd ψ hψ a j hK hWin hLM g hg A hA Ψ hΨ
+    exact himp (IH l' U' hs' hd' ψ' hψ'
+      (measure_lt_of_fst_lt (fst_measure_lt_of_absVal_lt' hp hn0 hU'1 hpot)) g' hg' A' hA' Ψ' hΨ')
 
 end Singularity.Monomialization

@@ -131,7 +131,7 @@ theorem statementOIn_of_lmInDim_succ {p d : ℕ} (hp : 0 < p) (hLM : LMInDim k �
 /-- **Corollary 17.3.5(b)**: `LM_{d+1}(Ω)` gives Statement X in transcendence degree `d`. For a state `(l, U)` with `trdeg_k l = d`, take `l' = l`, `U' = cU` with `c ∈ l`, `0 < |c| < 1`, and `ψ' = 1`, so `pot(l, cU, 1) = 0`; for (ii) take `h' = 0`, `A' = A` and `Ψ' = Ψ`, since Proposition 17.3.4 gives the conclusion of the implication. The hypothesis `LM_d(Ω)` and the case condition W-in are not used. -/
 theorem statementXIn_of_lmInDim_succ {p d : ℕ} (hLM : LMInDim k κ (d + 1)) :
     StatementXIn k κ p d := by
-  intro l U hs hd ψ hψ a j _ _ _
+  intro l U hs hd ψ hψ a j _ _ _ h hh A hA Ψ hΨ
   obtain ⟨c, hc, hc0, hc1⟩ : ∃ c ∈ l, c ≠ 0 ∧ absVal c < 1 := by
     obtain ⟨f, hf, h0, h1⟩ := hs.isFunctionFieldIn.2
     have hf0 : f ≠ 0 := fun h => h0 (by rw [h, map_zero])
@@ -143,8 +143,7 @@ theorem statementXIn_of_lmInDim_succ {p d : ℕ} (hLM : LMInDim k κ (d + 1)) :
     rw [map_mul]
     exact mul_lt_one_of_nonneg_of_lt_one_left zero_le hc1 hs.absVal_le_one
   refine ⟨l, c * U, 1, ⟨hs.isFunctionFieldIn, fun ha => hs.transcendental ?_, ?_, ?_, Or.inl hcU⟩,
-    hd, hcU, one_ne_zero, by simp [pot], fun h hh A hA Ψ hΨ =>
-      ⟨0, A, Ψ, isSmallIntegral_zero l _, hA, hΨ, fun _ => ?_⟩⟩
+    hd, hcU, one_ne_zero, by simp [pot], 0, A, Ψ, isSmallIntegral_zero l _, hA, hΨ, fun _ => ?_⟩
   · exact isAlgebraic_of_mem_adjoinOne ha (by rw [heq]; exact mem_adjoinOne_self)
   · rw [heq, hs.ratRank_eq]
   · rw [heq, hs.residueTrdeg_eq]
