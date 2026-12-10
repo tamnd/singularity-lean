@@ -53,7 +53,7 @@ theorem ballLimitCoeff_eq (hB : ∀ b ∈ B, ∀ b' ∈ B, min b.2 b'.2 ≤ (b.1
     {b : HahnSeries Γ R × WithTop Γ} (hb : b ∈ B) {g : Γ} (hg : (g : WithTop Γ) < b.2) :
     ballLimitCoeff B g = b.1.coeff g := by
   have hex : ∃ b ∈ B, (g : WithTop Γ) < b.2 := ⟨b, hb, hg⟩
-  rw [ballLimitCoeff, dif_pos hex]
+  rw [ballLimitCoeff, dite_eq_left hex]
   exact coeff_eq_of_lt_of_lt hB hex.choose_spec.1 hb hex.choose_spec.2 hg
 
 /-- The support of the common point is well ordered: a strictly decreasing sequence in it starts below the radius of some ball, so it lies in the support of the centre of that ball. -/
@@ -64,7 +64,7 @@ theorem isWF_support_ballLimitCoeff
   intro f hf hmem
   have hex : ∃ b ∈ B, ((f 0 : Γ) : WithTop Γ) < b.2 := by
     by_contra hne
-    exact hmem 0 (by rw [ballLimitCoeff, dif_neg hne])
+    exact hmem 0 (by rw [ballLimitCoeff, dite_eq_right hne])
   obtain ⟨b, hb, hg⟩ := hex
   refine Set.isWF_iff_no_descending_seq.1 b.1.isWF_support f hf fun n => ?_
   have hn : ((f n : Γ) : WithTop Γ) < b.2 :=
