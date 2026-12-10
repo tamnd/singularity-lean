@@ -20202,6 +20202,14 @@ status:
       kind: theorem
       status: proved
       note: 'Each field of characteristic p is formally smooth over F_p. The proof does not use a p-basis.'
+    - name: Singularity.Algebra.formallySmooth_rat_of_field
+      kind: theorem
+      status: proved
+      note: 'Each field of characteristic 0 is formally smooth over Q: it is separably algebraic over Q(s) for a transcendence basis s. Used for the coefficient field in Theorem 6.3.5(1) of Volume 10 in equal characteristic 0.'
+    - name: Singularity.Algebra.formallySmooth_int_of_field
+      kind: theorem
+      status: proved
+      note: 'Each field of characteristic 0 is formally smooth over Z, for any Z-algebra structure, through Q as a localization of Z. Used for the coefficient field in Theorem 6.3.5(1) of Volume 10 in equal characteristic 0.'
     - name: Singularity.Algebra.nonempty_ringEquiv_mvPowerSeries_of_charP
       kind: theorem
       status: proved
@@ -70954,6 +70962,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is an integrally closed domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a normal domain since k[Q + N^c] is, and both properties descend to R. Moreover R is Cohen-Macaulay if k[Q + N^c] localized at its monomial ideal is, for every field k of characteristic p (isCohenMacaulayLocalRing_of_map_degIdeal_eq, then descent along R -> R-hat by isCohenMacaulayLocalRing_iff_of_flat). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) of the handbook (node SG0V10060Q) in equal characteristic 0, up to the toric input: a Noetherian local ring whose residue field has characteristic 0 with a log chart is a domain, integrally closed if k[Q + N^c] is for every field k, and Cohen-Macaulay if k[Q + N^c] localized at its monomial ideal is, for every field k of characteristic 0. Same steps as in characteristic p, with the coefficient field of LogChart.exists_extMap_of_charZero.'
     - name: Singularity.LogChart.isDomain
       kind: theorem
       status: proved
@@ -70970,6 +70982,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) of the handbook (node SG0V100902) at the points of a scheme locally of finite type over a field of characteristic p: a local ring that is log regular for an ideal sheaf is a normal domain and Cohen-Macaulay, with no cited input. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsLogRegular.isDomain_isIntegrallyClosed_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) and Theorem 6.3.5(1) of the handbook (nodes SG0V100902 and SG0V10060Q) in equal characteristic 0, domain and normality: a Noetherian local ring whose residue field has characteristic 0 and that is log regular is a normal domain. The Cohen-Macaulay part in this case still needs Hochster for k[Q + N^c] in characteristic 0.'
     - name: Singularity.nonneg_dotProduct_of_mem_closure
       kind: theorem
       status: proved
@@ -89842,6 +89858,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a Noetherian local ring R of characteristic p with a log chart and a form l positive on Q minus 0, a coefficient field k of the completion of R gives a map k[Q + N^c] -> completion of R, e^(a, 0) to e^a, that maps the monomials of positive degree onto the maximal ideal and is onto the residue field (Step 1 of Theorem 9.1.4). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_extMap_of_section
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902): for a Noetherian local ring R with a log chart, a form l positive on Q minus 0 and any section of the residue map of the completion of R, the map k[Q + N^c] -> completion of R, e^(a, 0) to e^a, maps the monomials of positive degree onto the maximal ideal and is onto the residue field. The common step of LogChart.exists_extMap and LogChart.exists_extMap_of_charZero.'
+    - name: Singularity.LogChart.exists_extMap_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902) when the residue field of R has characteristic 0: the map k[Q + N^c] -> completion of R of LogChart.exists_extMap_of_section, with a coefficient field over Z (Singularity.Algebra.formallySmooth_int_of_field).'
+    - name: Singularity.charZero_residueField_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. If the residue field of a Noetherian local ring R has characteristic 0, so does the residue field of its completion: each positive integer is a unit of R, hence of the completion. Used by LogChart.exists_extMap_of_charZero for Theorem 6.3.5(1) of Volume 10 in equal characteristic 0.'
     - name: Singularity.isLocalization_away_mapDomain
       kind: theorem
       status: proved

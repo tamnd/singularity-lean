@@ -304,7 +304,7 @@ theorem formallySmooth_rat_of_field (L : Type*) [Field L] [CharZero L] :
 /-- Each field `L` of characteristic `0` is formally smooth over `ℤ`: it is formally smooth over `ℚ` (`formallySmooth_rat_of_field`), and `ℚ` is a localization of `ℤ`. -/
 theorem formallySmooth_int_of_field (L : Type*) [Field L] [CharZero L] [inst : Algebra ℤ L] :
     Algebra.FormallySmooth ℤ L := by
-  obtain rfl : inst = algebraInt L := Subsingleton.elim _ _
+  obtain rfl : inst = Ring.toIntAlgebra L := Subsingleton.elim _ _
   have := formallySmooth_rat_of_field L
   have : Algebra.FormallySmooth ℤ ℚ :=
     Algebra.FormallySmooth.of_isLocalization (nonZeroDivisors ℤ)
