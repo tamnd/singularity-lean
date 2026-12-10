@@ -53161,6 +53161,16 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Theorem 9.41.4: CaseBEveryPrimeStatement p for every prime p.'
+    - name: Singularity.T5CaseBProof.mem_of_pow_mem_LD
+      archive: true
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 2, with no named hypothesis: if x is in H_Delta and x^p is in L_Delta, then x is in L_Delta. This is T5CaseBEveryPrime.mem_of_pow_mem_of_statement with CaseBEveryPrimeStatement discharged by caseBEveryPrimeStatement.'
+    - name: Singularity.T5CaseBProof.exists_orderTop_not_mem_LD
+      archive: true
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.41 of the handbook. Corollary 9.41.5, part 1, with no named hypothesis: if y is not in L_Delta and y^(p^s) is in L_Delta, then L_Delta(y) has an element of value outside Delta. This is T5CaseBEveryPrime.exists_orderTop_not_mem_of_statement with CaseBEveryPrimeStatement discharged by caseBEveryPrimeStatement.'
     - name: Singularity.T5SwapLemma.AlgebraicPointCondition
       kind: definition
       status: proved
