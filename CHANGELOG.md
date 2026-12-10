@@ -4,7 +4,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.164 - 2026-12-10
+
+Complete Noetherian local rings whose residue field has characteristic 0 are G-rings (stage G5 of the Matsumura 32.4 plan, parts 1 and 2), the steps of the theorem of Nagata hold for every n, and Step 0 and Lemma 9.4.7 of Theorem 9.4.10 part A4 are proved.
+
 ### Added
+
+- `HasJacobianMinorsAt`, `hasJacobianMinorsAt_of_height_le` and `hasJacobianMinorsAt_mvPowerSeries`: Jacobian minors at the primes of a power series ring over a field of characteristic 0 (#3057).
+- `isGRing_of_hasJacobianMinorsAt`, `isGRing_mvPowerSeries_of_charZero` and `isGRing_of_isAdicComplete_of_charZero`: a complete Noetherian local ring whose residue field has characteristic 0 is a G-ring (#3061).
+- `completeLocalNagataOf_holds`, `nagataBirationalLocalN1_holds`, `nagataBirationalN1_holds`, `nagataAdjoinJapaneseOf_holds` and `nagataAdjoinJapanese_holds`: the steps of the theorem of Nagata (Appendix A.1.19) hold for every n (#3060).
+- `mem_of_isAlgebraic_of_mem_adjoin`, `isSeparable_of_isAlgebraic` and `mem_henselization_of_isValuationLimit`: Step 0 of Theorem 9.4.10 part A4 (#3062).
+- `IsTranscendentalPseudoLimit.exists_isTranscendentalPseudoLimit_div`, `_of_mem_adjoin` and `_of_mem_sup`: Lemma 9.4.7 for eta not dense, in the form of sequences (#3063).
+
+### Changed
+
+- formalization.yaml: Theorem 12.3.1 (finite case in dimension 3) and Corollary 4.5.6 of Volume 9 open to proved; Theorem 6.2.4 and MonomialInseparableStep known to proved; KangarooPathConjecture open to refuted; notes on T1Descent and on NormalizedTraceValuationLe, which is false as stated for p = 0 in mixed characteristic (#3059).
+
+### Details
 
 - Jacobian minors at the primes of a power series ring (`Algebra/GRingJacobianMinors.lean`): `K[[X_1, ..., X_n]]` over a field of characteristic 0 has Jacobian minors for the partial derivatives at every prime (`hasJacobianMinorsAt_mvPowerSeries`), from a general height criterion and the chain rule for power series maps; stage G5 of Matsumura 32.4 in characteristic 0.
 - Complete local rings containing Q are G-rings (`Algebra/GRingJacobianCompletion.lean`): a regular algebra over a field of characteristic 0 with Jacobian minors at every prime is a G-ring (`isGRing_of_hasJacobianMinorsAt`), so `K[[X_1, ..., X_n]]` is a G-ring (`isGRing_mvPowerSeries_of_charZero`), and so is every complete Noetherian local ring whose residue field has characteristic 0 (`isGRing_of_isAdicComplete_of_charZero`); stage G5 of Matsumura 32.4 in characteristic 0.
