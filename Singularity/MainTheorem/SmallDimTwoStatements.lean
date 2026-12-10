@@ -192,7 +192,7 @@ theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p
   haveI := hκ.1
   haveI : ExpChar k p := ExpChar.prime Fact.out
   have hp : p.Prime := Fact.out
-  refine lm_of_statements hp.two_le (fun d hd hd' => ?_) (statementT_three p hL hCP hE κ hκ)
+  refine lm_of_statements hp.two_le (fun d hd hd' => ?_) (statementT_three p hCP hE κ hκ)
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · have htwo := localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution hL
     exact ⟨statementOIn_one htwo hp.pos, statementXIn_one htwo p⟩
@@ -205,7 +205,7 @@ theorem monomialization_three_of_statementO_two {p : ℕ} [Fact p.Prime] [CharP 
     (hCP : ThreefoldResolution.{u}) (hE : EmbeddedResolutionOfDivisors.{u})
     (hO : StatementO k p 2) (hX : StatementX k p 2) : RankOneMonomializationOver k 3 := by
   have hp : p.Prime := Fact.out
-  refine monomialization_of_perfect k (fun d hd hd' => ?_) (statementT_three p hL hCP hE)
+  refine monomialization_of_perfect k (fun d hd hd' => ?_) (statementT_three p hCP hE)
   obtain rfl | rfl : d = 1 ∨ d = 2 := by omega
   · have htwo := localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution hL
     exact ⟨statementO_one k htwo hp.pos, statementX_one k htwo p⟩
