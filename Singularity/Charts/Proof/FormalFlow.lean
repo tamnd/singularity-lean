@@ -135,10 +135,10 @@ theorem isNormNonincreasingAt_zero : IsNormNonincreasingAt L F.toAlgHom 0 :=
 theorem isNormNonincreasingAt_iff {ρ : ℝ≥0} (hρ : ρ ≤ F.cap) :
     IsNormNonincreasingAt L F.toAlgHom ρ ↔ ρ ≤ F.radius := by
   rw [← ENNReal.coe_le_coe, coe_radius, le_min_iff, ENNReal.coe_le_coe, ← F.isIsometricAt_iff]
-  refine ⟨fun h => ⟨hρ, HasseSchmidtMap.le_radius h⟩, fun ⟨-, h⟩ => ?_⟩
+  refine ⟨fun h => ⟨hρ, HasseSchmidtMap.le_radius h⟩, fun h => ?_⟩
   rcases eq_or_ne ρ 0 with rfl | hρ0
   · exact HasseSchmidtMap.isIsometricAt_zero _ _
-  · exact HasseSchmidtMap.isIsometricAt_of_le_radius (pos_iff_ne_zero.2 hρ0) h
+  · exact HasseSchmidtMap.isIsometricAt_of_le_radius (pos_iff_ne_zero.2 hρ0) h.2
 
 /-- The flow is norm-nonincreasing at its radius. -/
 theorem isNormNonincreasingAt_radius : IsNormNonincreasingAt L F.toAlgHom F.radius :=
@@ -219,7 +219,7 @@ section Translation
 variable {L : IntermediateField k (HahnSeries ℝ κ)} {C : Chart k κ}
 
 /-- The law constant of the translation along the coordinate `ξ_l`: `1` along a monomial coordinate, for the multiplicative law `s + t + st`, and `0` otherwise, for the additive law `s + t` (Lemma 20.1.8(c)). -/
-def Chart.lawConst (L : IntermediateField k (HahnSeries ℝ κ)) : C.Idx → L
+noncomputable def Chart.lawConst (L : IntermediateField k (HahnSeries ℝ κ)) : C.Idx → L
   | Sum.inl _ => 1
   | Sum.inr _ => 0
 
@@ -250,7 +250,7 @@ theorem IsCoordinateTranslation.hasLaw {p : ℕ} [Fact p.Prime] [CharP k p]
   · exact (HasseSchmidtMap.hasLaw_zero_iff _).2 (h.isIterative hk hC)
 
 /-- Over an F-finite field `k`, a coordinate translation `α` along a coordinate of a regular local chart, with a cap in `(0, 1)`, is a formal flow. -/
-def IsCoordinateTranslation.toFormalFlow {p : ℕ} [Fact p.Prime] [CharP k p]
+noncomputable def IsCoordinateTranslation.toFormalFlow {p : ℕ} [Fact p.Prime] [CharP k p]
     (hk : IsFFiniteField k p) (hC : IsRegularLocalChart L C)
     (h : IsCoordinateTranslation L C l α) (cap : ℝ≥0) (cap_pos : 0 < cap) (cap_lt_one : cap < 1) :
     FormalFlow L where
