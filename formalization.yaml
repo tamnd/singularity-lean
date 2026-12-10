@@ -891,6 +891,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over every perfect field implies Statement F over every perfect field.'
+    - name: Singularity.Model.InitialModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The first input of the descent: a state frame t, s with s at most rr(v) + s(v) and a power series model at the top level n = trdeg_k K.'
+    - name: Singularity.Model.ModelStep
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The step of the descent: without a separating flow, for s <= j < n a power series model at level j + 1 gives one at level j.'
+    - name: Singularity.Model.NoModelAtEnd
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The end of the descent: without a separating flow and with s < n, there is no power series model at level s.'
+    - name: Singularity.Model.existsPowerSeriesModel_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). Under the step, a power series model at the top level n gives one at every level j with s <= j <= n, by downward induction.'
+    - name: Singularity.Model.separatingFlowOver_of_descent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The three inputs over k give the internal statement SeparatingFlowOver over k: s < n from s <= rr(v) + s(v) < trdeg_k K, then the step lowers the top model to level s, which the end excludes.'
+    - name: Singularity.Model.approximateAdditiveFlowPerfectInDim_of_descent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (first half, the descent skeleton). The three inputs over every perfect field of characteristic p give Statement F over every perfect field, with item F4.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
