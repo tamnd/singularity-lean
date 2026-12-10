@@ -23,6 +23,7 @@ import Singularity.Control.LogChartFace
 import Singularity.Control.LogChartFaceQuot
 import Singularity.Control.KatoChartNearCharP
 import Singularity.Control.LogChartNear
+import Singularity.Control.LogChartOpenCatenary
 import Singularity.Control.LogChartSpread
 import Singularity.Control.LogChartFlat
 import Singularity.Control.LogChartStratum

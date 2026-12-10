@@ -100,7 +100,7 @@ section Height
 variable {A : Type u} [CommRing A]
 
 /-- For `I ⊆ 𝔭`, the height of `𝔭 / I` in `A / I` is the height of `𝔭` in the poset `V(I)`. -/
-private lemma height_map_mk_eq_height (I : Ideal A) (P : PrimeSpectrum A) (h : I ≤ P.asIdeal) :
+theorem height_map_mk_eq_height (I : Ideal A) (P : PrimeSpectrum A) (h : I ≤ P.asIdeal) :
     (P.asIdeal.map (Ideal.Quotient.mk I)).height =
       Order.height (⟨P, show (I : Set A) ⊆ P.asIdeal from h⟩ : zeroLocus (I : Set A)) := by
   have hP : (P.asIdeal.map (Ideal.Quotient.mk I)).IsPrime :=
