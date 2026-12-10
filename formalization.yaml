@@ -3543,6 +3543,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input AdditiveNormalForm of the bound on wound transporters, putting the live variables of a reduced form first.'
+    - name: Singularity.Wound.additivePolyEval_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. An additive polynomial expression is additive in its arguments.'
+    - name: Singularity.Wound.exists_eq_sum_X_pow_of_additive
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. A one variable additive polynomial over a field of characteristic p is a sum of monomials of degree a power of p.'
+    - name: Singularity.Wound.UnipotentTower.IsCharacter.aeval_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. A character of a unipotent tower changes sign under inversion.'
+    - name: Singularity.Wound.UnipotentTower.build_points
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The tower assembled from a section of characters and a kernel tower has the same points as the original tower.'
+    - name: Singularity.Wound.UnipotentTower.build_ξ_castAdd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The first coordinates of the tower assembled from a section of characters are those characters.'
     - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
       kind: theorem
       status: proved
