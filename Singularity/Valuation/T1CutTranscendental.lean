@@ -299,7 +299,7 @@ theorem cutValueConstant_holds (p r : ℕ) [Fact p.Prime] : CutValueConstant.{u}
   intro k K Ω _ _ _ _ _ _ _ _ _ _ _ V _ _ W hS z L θ₀ hz hC hirr G hG
   exact cutEventually_valuation_eval_eq_of_isAlgebraicallyMaximalIn
     (isAlgebraicallyMaximalIn_henselization_of_isT1Setting p hS
-      (hC.algebraicIndependent.comp _ (Option.some_injective _)) hz)
+      (hC.algebraicIndependent.comp some (Option.some_injective _)) hz)
     (exists_lt_of_not_isGLB_range hirr) hG
 
 /-- **The Taylor weights near `θ₀`** (Volume 9, Lemma 4.2.26, the lower half, in cut form). For a prime `p`, the hypothesis `CutTaylorBound p r` holds. The `p ^ n`-th power of each element of `K_E = B(y)` lies in `B`, so `Singularity.exists_valuation_hasseDeriv_mul_pow_lt_sub_of_isAlgebraicallyMaximalIn` applies with the algebraically maximal base `B`. -/
@@ -313,7 +313,7 @@ theorem cutTaylorBound_holds (p r : ℕ) [Fact p.Prime] : CutTaylorBound.{u} p r
     ⟨⟨_, pow_mem_of_mem_sup (by rintro _ ⟨i, rfl⟩; rw [hy i]; exact mem_base i) hc⟩, rfl⟩
   obtain ⟨a, ha⟩ := exists_valuation_hasseDeriv_mul_pow_lt_sub_of_isAlgebraicallyMaximalIn
     (isAlgebraicallyMaximalIn_henselization_of_isT1Setting p hS
-      (hC.algebraicIndependent.comp _ (Option.some_injective _)) hz)
+      (hC.algebraicIndependent.comp some (Option.some_injective _)) hz)
     (exists_lt_of_not_isGLB_range hirr) G (fun j => hpow _ (hG j)) e (hpow e he)
   exact ⟨_, ⟨a, rfl⟩, ha⟩
 
