@@ -2499,6 +2499,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F3 of the plan for the proof of Statement F. Over a perfect field k, a finite p-independent subset of a field L has at most trdeg_k L elements, which bounds the residue part of a graded p-basis by the residue transcendence degree.'
+    - name: Singularity.exists_eq_sum_pow_mul_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. In a spherically complete field of characteristic p with a rank one valuation, finitely many elements m_j whose combinations sum_j a_j^p m_j dominate their components and approximate every element span K over K^p.'
+    - name: Singularity.IsOrthogonalPBasis.comp_equiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. An orthogonal p-basis stays orthogonal after reindexing.'
+    - name: Singularity.IsInitialFormPBasis.isOrthogonalPBasis_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. In a spherically complete field with a rank one valuation, the members of an initial-form p-basis (Section 19.3) form an orthogonal p-basis: the monomials span K over K^p.'
+    - name: Singularity.exists_isOrthogonalPBasis_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. A spherically complete field of characteristic p with a rank one valuation, Gamma_v / p Gamma_v finite and a finite p-basis of the residue field has an orthogonal p-basis.'
+    - name: Singularity.IsOrthonormalPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. An orthonormal p-basis: an orthogonal p-basis whose members have absolute value 1, so that |sum_I a_I^p tau^I| = max_I |a_I|^p.'
+    - name: Singularity.IsOrthonormalPBasis.valuation_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. For an orthonormal p-basis, the absolute value of sum_I a_I^p tau^I is the maximum of the |a_I|^p.'
+    - name: Singularity.isOrthonormalPBasis_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. In a spherically complete field of characteristic p with a rank one valuation in which every value is a p-th power, lifts of a finite p-basis of the residue field form an orthonormal p-basis.'
+    - name: Singularity.exists_isOrthonormalPBasis_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. A spherically complete field of characteristic p with a rank one valuation, every value a p-th power and a finite p-basis of the residue field has an orthonormal p-basis.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
