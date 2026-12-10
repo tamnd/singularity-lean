@@ -8,6 +8,7 @@ import Singularity.MainTheorem.CenterLift
 import Singularity.MainTheorem.CenterRing
 import Singularity.MainTheorem.Compactification
 import Singularity.MainTheorem.Conditional
+import Singularity.MainTheorem.ConditionalCodim
 import Singularity.MainTheorem.Corollaries
 import Singularity.MainTheorem.Inputs
 import Singularity.MainTheorem.LocalUniformization

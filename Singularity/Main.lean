@@ -34,6 +34,8 @@ import Singularity.Statements.Toric
 import Singularity.Statements.LinkPatching
 import Singularity.Statements.Reduction
 import Singularity.Statements.FramePatchingLex
+import Singularity.Statements.LinkCodim
+import Singularity.Statements.FramePatchingCodim
 import Singularity.Statements.FramePatching
 import Singularity.Statements.Excellent
 import Singularity.Scheme.OneBlowup
@@ -117,6 +119,7 @@ import Singularity.Frames.OneBlowup
 import Singularity.Frames.LinkPatching
 import Singularity.Frames.Reduction
 import Singularity.Frames.ReductionLex
+import Singularity.Frames.ReductionCodim
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
