@@ -383,6 +383,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F6: the composite of a restricted series with a polynomial map between polydiscs is continuous.'
+    - name: Singularity.Polydisc.isGaussBounded_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the series 1 is bounded on every polydisc.'
+    - name: Singularity.Polydisc.gaussNorm_prod_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: a finite product of bounded series is bounded, with sup norm at most the product of the sup norms.'
+    - name: Singularity.Polydisc.gaussNorm_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the sup norm of a power of a bounded series is at most the power of its sup norm.'
+    - name: Singularity.Polydisc.gaussNorm_prod_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: if |g_i| <= r_i on the polydisc of radii rho, then g^d is bounded there with |g^d| <= r^d.'
+    - name: Singularity.Polydisc.exists_gaussTerm_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: each term of the substitution f(g) is at most v(a_d) times the term of the same exponent of g^d, for some d.'
+    - name: Singularity.Polydisc.gaussTerm_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the terms of f(g) are at most the sup norm of f on the polydisc of radii r.'
+    - name: Singularity.Polydisc.IsGaussBounded.subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the substitution of bounded series g_i with zero constant terms and |g_i| <= r_i into a series bounded on the polydisc of radii r is bounded.'
+    - name: Singularity.Polydisc.gaussNorm_subst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the substitution f(g) satisfies |f(g)| <= |f|_r when the g_i have zero constant terms and |g_i| <= r_i.'
+    - name: Singularity.Polydisc.finite_setOf_le_mul_gaussTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: for restricted f and g_i with |g_i| <= r_i, only finitely many pairs of exponents (d, u) give a term v(a_d) v([S^u] g^d) rho^u at least epsilon.'
+    - name: Singularity.Polydisc.IsGaussRestricted.subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the substitution of restricted series g_i with zero constant terms and |g_i| <= r_i into a restricted series is restricted.'
+    - name: Singularity.Polydisc.eval_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the value at a point of the polydisc of a finite product of restricted series is the product of the values.'
+    - name: Singularity.Polydisc.eval_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: the value of g^d at a point x of the polydisc is g(x)^d.'
+    - name: Singularity.Polydisc.eval_mem_polydisc_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: if |g_i| <= r_i, then g maps the polydisc of radii rho into that of radii r.'
+    - name: Singularity.Polydisc.eval_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F7: over a complete ultrametric field, f(g)(x) = f(g(x)) for restricted f and g_i with zero constant terms and |g_i| <= r_i, at every point x of the polydisc of radii rho.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
