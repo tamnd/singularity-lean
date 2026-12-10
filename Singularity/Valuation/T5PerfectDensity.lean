@@ -19,6 +19,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 * `perfectDensityOfClosure_holds`: the statement `PerfectDensityOfClosure p` holds. Each `z ∈ N'` is a limit of elements `b ∈ Ω` with `b ^ (p ^ e) ∈ A` for some `e`.
 * `separableNoGoodPairTauOne_holds`: the statement `SeparableNoGoodPairTauOne p` holds.
 * `targetT5HR_of_sep_of_coordinateStep`, `targetT5_of_sep_of_coordinateStep`, `targetT5HR_of_sep_of_completion` and `targetT5_of_sep_of_completion`: the four top theorems of `Singularity.Valuation.T5FirstLevelExtension` without the hypothesis `PerfectDensityOfClosure`.
+* `targetT5HR_of_sep_of_closureCoordinateIn` and `targetT5_of_sep_of_closureCoordinateIn`: the two top theorems of `Singularity.Valuation.T5SepOpen` without the hypothesis `SeparableNoGoodPairTauOne`.
 * `exists_isHenselizationIn_of_isAlgebraic_holds` and `exists_isHenselizationIn_of_isInClosure_holds`: Theorem 9.112.6 with `i = 2` and Theorem 9.112.9 for one order, with no named hypothesis.
 
 ## The proof
@@ -296,6 +297,22 @@ theorem targetT5_of_sep_of_completion {p : ℕ}
     PropertyMSecondLevel.{u} p ∧ HenselianRationalTargetT5.{u} p :=
   targetT5_of_sep_of_completion_of_perfectDensityOfClosure hO2 hN1 hN2 hCC hS h₂
     (perfectDensityOfClosure_holds p)
+
+/-- **T5-HR from (SEP), (SEP-NG) at `τ = 2` and `ClosureCoordinateIn`** (Volume 9, Corollary 9.99.15, (b) implies (a), of the handbook). This is `Singularity.T5SepOpen.targetT5HR_of_sep_of_in` with (SEP-NG) at `τ = 1` discharged by `separableNoGoodPairTauOne_holds`. `ClosureCoordinateIn` follows from `CompletionCoordinateIn` (`Singularity.T5ClosureCoordinate.closureCoordinateIn_of_completionCoordinateIn`). The hypotheses are not proved. -/
+theorem targetT5HR_of_sep_of_closureCoordinateIn {p : ℕ}
+    (hCCI : T5SepOpen.ClosureCoordinateIn.{u} p)
+    (hS : T5TermSepHR.SeparableCellTwo.{u} p) (h₂ : SeparableNoGoodPairTauTwo.{u} p) :
+    HenselianRationalTargetT5.{u} p :=
+  T5SepOpen.targetT5HR_of_sep_of_in hCCI hS h₂ (separableNoGoodPairTauOne_holds p)
+
+/-- **Target T5 from (SEP), (SEP-NG) at `τ = 2`, `ClosureCoordinateIn` and the open statements of T5-R.** This is `Singularity.T5SepOpen.targetT5_of_sep_of_in` with (SEP-NG) at `τ = 1` discharged by `separableNoGoodPairTauOne_holds`. This is not a proof of Target T5: the hypotheses are not proved. -/
+theorem targetT5_of_sep_of_closureCoordinateIn {p : ℕ}
+    (hO2 : T5ClassO.ClassOTwoEmpty.{u} p) (hN1 : T5TauAlgebraic.ClassONOneCl.{u} p)
+    (hN2 : T5HenselDescent.ClassONTwoDisc.{u} p)
+    (hCCI : T5SepOpen.ClosureCoordinateIn.{u} p)
+    (hS : T5TermSepHR.SeparableCellTwo.{u} p) (h₂ : SeparableNoGoodPairTauTwo.{u} p) :
+    PropertyMSecondLevel.{u} p ∧ HenselianRationalTargetT5.{u} p :=
+  T5SepOpen.targetT5_of_sep_of_in hO2 hN1 hN2 hCCI hS h₂ (separableNoGoodPairTauOne_holds p)
 
 end Top
 
