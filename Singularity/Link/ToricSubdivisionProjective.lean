@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Frames.Toric.StarSubdivision
 import Singularity.Link.ToricResolutionProjective
+import Singularity.Link.ToricStarBlowup
 
 /-!
 # Toric morphisms of sequences of star subdivisions are projective
@@ -25,9 +26,11 @@ centre.
 
 * By Corollary 6.5.4(2) for one star subdivision, each `f_{i+1} : X_{Σ_{i+1}} → X_{Σ_i}` is the
   normalized blowup along an ideal sheaf `I'_i` that is the unit ideal on the chart of each cone
-  not containing `v_i`. This is the named hypothesis
+  not containing `v_i`. This is the statement
   `Singularity.Fan.StarSubdivisionIsNormalizedBlowup` of
-  `Singularity.Link.ToricResolutionProjective`, and it is the only input not proved in Lean.
+  `Singularity.Link.ToricResolutionProjective`, proved over every field as
+  `Singularity.Fan.starSubdivisionIsNormalizedBlowup`. So the results of this file have no
+  hypothesis on `k`.
 * The cone `{0}` does not contain `v_i ≠ 0`, so `I'_i` is the unit ideal on the torus `U_{0}`, a
   nonempty open subset of the irreducible space `X_{Σ_i}`. So the support of `I'_i` is nowhere
   dense (`Singularity.Fan.isNowhereDense_support_of_disjoint_bot`).
@@ -75,13 +78,13 @@ theorem isNowhereDense_support_of_disjoint_bot (F : Fan r) [Nonempty F.cones]
     (F.ι k ⟨⊥, hbot⟩).opensRange.isOpen hne hU
   exact Set.disjoint_left.1 (hJ ⟨⊥, hbot⟩ rfl) (interior_subset hy₁) hy₂
 
-/-- **The toric morphism of a sequence of star subdivisions is a blowup**, assuming Corollary
-6.5.4(2) for one star subdivision (`Singularity.Fan.StarSubdivisionIsNormalizedBlowup`). Let
+/-- **The toric morphism of a sequence of star subdivisions is a blowup**, by Corollary 6.5.4(2)
+for one star subdivision (`Singularity.Fan.starSubdivisionIsNormalizedBlowup`). Let
 `Σ_0, …, Σ_n` be fans, each cone of `Σ_{i+1}` lying in a cone of `Σ_i`, with
 `Σ_{i+1} = Σ_i^*(v_i)` for a primitive `v_i` in the support of `Σ_i`, and assume that `Σ_n` has a
 cone. Then the toric morphism `π_n : X_{Σ_n} → X_{Σ_0}` is the blowup of `X_{Σ_0}` along an ideal
 sheaf `K`. -/
-theorem exists_isBlowup_of_starSubdivisions (H : StarSubdivisionIsNormalizedBlowup k)
+theorem exists_isBlowup_of_starSubdivisions
     (Fs : ℕ → Fan r) (hsub : ∀ i, ∀ τ ∈ (Fs (i + 1)).cones, ∃ σ ∈ (Fs i).cones, τ ≤ σ)
     (v : ℕ → Fin r → ℤ) (n : ℕ)
     (hstep : ∀ i < n, IsPrimitive (v i) ∧ toReal (v i) ∈ support (Fs i).cones ∧
@@ -120,7 +123,8 @@ theorem exists_isBlowup_of_starSubdivisions (H : StarSubdivisionIsNormalizedBlow
           subdivisionMorphism k (hsub i) ≫ subdivisionMorphism k (subdivision_zero Fs hsub i) :=
         (subdivisionMorphism_comp k _ _).symm
       obtain ⟨hvi, hvF, hnext⟩ := hstep i hin
-      obtain ⟨I, hI, hIσ⟩ := H r (Fs i) (Fs (i + 1)) (v i) (hsub i) hvi hvF hnext
+      obtain ⟨I, hI, hIσ⟩ :=
+        starSubdivisionIsNormalizedBlowup k r (Fs i) (Fs (i + 1)) (v i) (hsub i) hvi hvF hnext
       -- The support of `I'_i` misses the torus, since `v_i ≠ 0` is not in the cone `{0}`.
       have hJ : IsNowhereDense (I.support : Set ((Fs i).toricVariety k)) :=
         isNowhereDense_support_of_disjoint_bot k (Fs i) fun σ hσ => hIσ σ fun h => by
@@ -132,19 +136,18 @@ theorem exists_isBlowup_of_starSubdivisions (H : StarSubdivisionIsNormalizedBlow
   obtain ⟨K, -, hK⟩ := (key n le_rfl).exists_isBlowup
   exact ⟨K, hK⟩
 
-/-- **The toric morphism of a sequence of star subdivisions is projective**, assuming Corollary
-6.5.4(2) for one star subdivision (`Singularity.Fan.StarSubdivisionIsNormalizedBlowup`). With the
-hypotheses of `Singularity.Fan.exists_isBlowup_of_starSubdivisions`, the toric morphism
+/-- **The toric morphism of a sequence of star subdivisions is projective**, over every field `k`.
+With the hypotheses of `Singularity.Fan.exists_isBlowup_of_starSubdivisions`, the toric morphism
 `π_n : X_{Σ_n} → X_{Σ_0}` is projective: it is a blowup, and a blowup of a locally Noetherian scheme
 is projective (Proposition 6.1.4(1)). -/
-theorem isLocallyProjective_of_starSubdivisions (H : StarSubdivisionIsNormalizedBlowup k)
+theorem isLocallyProjective_of_starSubdivisions
     (Fs : ℕ → Fan r) (hsub : ∀ i, ∀ τ ∈ (Fs (i + 1)).cones, ∃ σ ∈ (Fs i).cones, τ ≤ σ)
     (v : ℕ → Fin r → ℤ) (n : ℕ)
     (hstep : ∀ i < n, IsPrimitive (v i) ∧ toReal (v i) ∈ support (Fs i).cones ∧
       (Fs (i + 1)).cones = starSubdivision (Fs i).cones (v i))
     (hne : (Fs n).cones.Nonempty) :
     IsLocallyProjective (subdivisionMorphism k (subdivision_zero Fs hsub n)) := by
-  obtain ⟨K, hK⟩ := exists_isBlowup_of_starSubdivisions k H Fs hsub v n hstep hne
+  obtain ⟨K, hK⟩ := exists_isBlowup_of_starSubdivisions k Fs hsub v n hstep hne
   exact hK.isLocallyProjective
 
 end Fan
