@@ -95433,6 +95433,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a function field L in Omega, a finite set S of nonzero elements of L such that every function field l contained in the henselization of L which approximates each element of S has the rational rank and the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.le_of_forall_le_max_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if X is at most max B (K e) for all small e > 0, then X is at most B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_absVal_sum_sub_sum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a finite sum of terms c_i a^i is Lipschitz in a near each point y of Omega, for |a - y| at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.exists_absVal_eval_sub_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a polynomial over Omega is Lipschitz near each point, for |a - y| at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn
+      kind: structure
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a map from Omega to Omega that is additive and satisfies the Leibniz rule on a subfield N and vanishes on k.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield vanishes at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield vanishes at 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_sub_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield N is additive on differences of elements of N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield is k-linear. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield N commutes with finite sums of elements of N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the derivation of a^n is n a^(n - 1) times the derivation of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.map_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Leibniz expansion of the derivation of Q(a) for a polynomial Q with coefficients in N: the sum of the derivations of the coefficients times powers of a, plus Q prime (a) times the derivation of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.HasBoundedDerivations.exists_absVal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for L finitely generated over k with bounded derivations, every derivation of L over k with values in Omega is bounded, through a basis of the Kaehler differentials of L over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.exists_absVal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation on a subfield containing L, with L finitely generated with bounded derivations, is bounded on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.IsDerivationOn.absVal_le_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a derivation bounded by C on L is bounded by C on the elements of its domain that lie in the henselization of L, by differentiating the minimal polynomial over L, which is separable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.isSeparable_of_le_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for L finitely generated with bounded derivations and a subfield M of the henselization of L whose limits contain L, every element of L is separable over M: every derivation of M(L) over M vanishes, so M(L) is formally unramified over M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Monomialization.henselization_adjoinOne_eq_of_le_limitClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6c of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for L finitely generated with bounded derivations, l in the henselization of L and W in L transcendental over l with every element of L a limit of elements of l(W), the henselizations of l(W) and L agree and trdeg l + 1 = trdeg L. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.toAlgHom
       kind: definition
       status: proved
