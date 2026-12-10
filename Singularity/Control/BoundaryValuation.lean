@@ -544,11 +544,13 @@ theorem level_spec {g : R} (hg : g ≠ 0) :
   rw [level, dite_eq_left h]
   exact h.choose_spec
 
+omit [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] in
 /-- `g ∈ J_λ(t)` implies `t ≤ v_λ(g)`. -/
 theorem le_level {g : R} (hg : g ≠ 0) {t : ℤ} (h : g ∈ C.formIdeal ℓ t) : t ≤ C.level ℓ g := by
   by_contra hlt
   exact (level_spec hℓ 𝕜 hg).2 (formIdeal_anti (by omega) h)
 
+omit [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] in
 /-- `v_λ(g) = t` when `g ∈ J_λ(t)` and `g ∉ J_λ(t + 1)`. -/
 theorem level_eq {g : R} {t : ℤ} (h : g ∈ C.formIdeal ℓ t) (h' : g ∉ C.formIdeal ℓ (t + 1)) :
     C.level ℓ g = t := by
