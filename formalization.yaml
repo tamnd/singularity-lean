@@ -55712,6 +55712,18 @@ status:
       kind: statement
       status: open
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the handbook itself, not of the literature: the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. Not in Lean. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5HenselAlgebraic.mem_of_isAlgebraic_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. Section 9.4, Exercise 5: if η is transcendental over B, then B is algebraically closed in B(η). The proof uses only propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HenselAlgebraic.isSeparable_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. Step 0 of the proof, the separability. If B is algebraically closed in E, then an element separable over E and algebraic over B is separable over B. So an element of h(B(η)) algebraic over B is separable over B. The proof uses only propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5HenselAlgebraic.mem_henselization_of_isValuationLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 9.4.10, part A4, of the handbook. Step 0 of the proof. If η is transcendental over B, then an element of h(B(η)) that is algebraic over B and a limit of elements of B lies in h(B). The Krasner step over h(B) is Singularity.mem_henselizationOver_of_isValuationLimit. The proof uses only propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
       kind: statement
       status: proved
