@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Singularity.Flows.DerivationBasis
 import Singularity.Flows.NearOrthogonal
 import Singularity.Valuation.HenselizationClosure
+import Singularity.Valuation.DominantIndexPower
 import Singularity.Valuation.T1HenselInvariance
 
 /-!
@@ -26,7 +27,7 @@ This file is item F16 of the proof of Statement F (issue #1434). Let `v` be a ra
 
 ## Proof
 
-The distance lemma. Let `E^h` be the henselization of `E` in `Ω`. Every element `h` of `E^h` is a limit of elements of `E` (density, `Singularity.henselizationOver_le_valuationClosure`), so `|t - h| ≥ δ` as well; if `t = h` then `t` is separable and purely inseparable over `E`, so `t ∈ E`. Let `r` be a root of `G`. Its minimal polynomial `q` over `E^h` has degree `m < p`, so it is separable, and its roots `r_l` are the conjugates of `r` over the henselian field `E^h`. Hence `|r_l^p - t^p| = |r^p - t^p|` (`Singularity.valuation_aeval_eq_of_isConjRoot`), that is, `|t - r_l| = |t - r|`. The mean `h = (∑_l r_l) / m` lies in `E^h`, and `|m| = 1` since `m` is a nonzero element of the prime field. So `δ ≤ |t - h| = |∑_l (t - r_l)| ≤ |t - r|`.
+The distance lemma. Let `E^h` be the henselization of `E` in `Ω`. Every element `h` of `E^h` is a limit of elements of `E` (density, `Singularity.henselizationOver_le_valuationClosure`), so `|t - h| ≥ δ` as well; if `t = h` then `t` is separable and purely inseparable over `E`, so `t ∈ E`. Let `r` be a root of `G`. Its minimal polynomial `q` over `E^h` has degree `m < p`, so it is separable, and its roots `r_l` are the conjugates of `r` over the henselian field `E^h`. Hence `|r_l^p - t^p| = |r^p - t^p|` (`Singularity.valuation_aeval_eq_of_isConjRoot`), that is, `|t - r_l| = |t - r|`. The mean `h = (∑_l r_l) / m` lies in `E^h`, and `|m| = 1` since `m` is a nonzero element of the prime field (`Singularity.valuation_natCast_eq_one`). So `δ ≤ |t - h| = |∑_l (t - r_l)| ≤ |t - r|`.
 
 The coefficient bound. Write `G = a ∏_l (X - r_l)` over `Ω`. Each root satisfies `|s| ≤ c |s - r_l|` and `|r_l| ≤ max (|s|, |s - r_l|) ≤ c |s - r_l|`. An induction on the number of factors gives `|G_j| |s|^j ≤ |a| ∏_l c |s - r_l| = c^m |G(s)|`.
 
@@ -120,18 +121,6 @@ theorem le_valuation_sub_of_mem_henselizationOver (E : Subfield Ω) {t h : Ω} (
       exact w.map_add _ _
     exact absurd (h1.trans (h2.trans (max_le le_rfl hc'.le))) (not_le.2 hlt)
 
-/-- A natural number `0 < m < p` has value `1`: it is a nonzero element of the prime field, so `m^(p - 1) = 1`. -/
-theorem valuation_natCast_eq_one {m : ℕ} (hm0 : 0 < m) (hmp : m < p) : w (m : Ω) = 1 := by
-  have hp1 : p - 1 ≠ 0 := (Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt).ne'
-  have hmZ : (m : ZMod p) ≠ 0 := by
-    rw [Ne, ZMod.natCast_eq_zero_iff_dvd]
-    exact Nat.not_dvd_of_pos_of_lt hm0 hmp
-  have hpow : (m : Ω) ^ (p - 1) = 1 := by
-    rw [← map_natCast (ZMod.castHom (dvd_refl p) Ω), ← map_pow,
-      ZMod.pow_card_sub_one_eq_one hmZ, map_one]
-  refine (pow_left_inj₀ zero_le' zero_le_one hp1).1 ?_
-  rw [one_pow, ← map_pow, hpow, map_one]
-
 /-- **The distance lemma.** Let `E` be a subfield of `Ω` and `t^p ∈ E`. If every element of `E` has distance at least `δ` from `t`, then so has every root `r` of a nonzero polynomial `G` over `E` of degree less than `p`. -/
 theorem le_valuation_sub_of_isRoot (E : Subfield Ω) {t r : Ω} (htp : t ^ p ∈ E) {δ : ℝ≥0}
     (hδ : ∀ e ∈ E, δ ≤ w (t - e)) {G : Ω[X]} (hG : G ≠ 0) (hGE : ∀ j, G.coeff j ∈ E)
@@ -212,7 +201,8 @@ theorem le_valuation_sub_of_isRoot (E : Subfield Ω) {t r : Ω} (htp : t ^ p ∈
   have hδh := le_valuation_sub_of_mem_henselizationOver w E htp hδ (h := algebraMap H Ω h₀) h₀.2
   calc δ ≤ w (t - algebraMap H Ω h₀) := hδh
     _ = w ((m : Ω) * (t - algebraMap H Ω h₀)) := by
-      rw [map_mul, valuation_natCast_eq_one w hm0 hqdeg, one_mul]
+      rw [map_mul, valuation_natCast_eq_one w (Fact.out : p.Prime)
+        (Nat.not_dvd_of_pos_of_lt hm0 hqdeg), one_mul]
     _ ≤ w (t - r) := by
       rw [hh₀]
       exact hle s hdist

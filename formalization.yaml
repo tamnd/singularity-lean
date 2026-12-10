@@ -3087,6 +3087,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F30 of the plan for the proof of Statement F. If the Frobenius powers chi_l^(p^j) of additive maps chi_l are linearly independent, a polynomial in the chi_l that vanishes everywhere is zero, by the base p digits of the exponents.'
+    - name: Singularity.exists_valuationSubring_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The values of a valuation in the nonnegative reals form an archimedean group, in the form used by the density of the henselization.'
+    - name: Singularity.valuation_coeff_prod_X_sub_C_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If |s| and |r| are at most b(r) for each r in a multiset S, then the coefficients of the product of the X - r satisfy |P_j| |s|^j at most the product of the b(r).'
+    - name: Singularity.mem_of_mem_henselizationOver_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. An element of the henselization of E whose p-th power lies in E lies in E.'
+    - name: Singularity.le_valuation_sub_of_mem_henselizationOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If t^p lies in E and every element of E has distance at least delta from t, then so has every element of the henselization of E.'
+    - name: Singularity.le_valuation_sub_of_isRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The distance lemma: if t^p lies in E and every element of E has distance at least delta from t, then so has every root of a nonzero polynomial over E of degree less than p.'
+    - name: Singularity.valuation_coeff_mul_pow_le_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The coefficient bound: if moreover |s| is at most c delta with c at least 1, then |G_j| |s|^j is at most c^(p - 1) |G(s)| for each polynomial G over E of degree less than p.'
+    - name: Singularity.valuation_pow_mul_prod_le_of_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The coefficient bounds along a tower of subfields combine into the bound of near-orthogonality.'
+    - name: Singularity.pBasisLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The level K^p(sigma_j : j < i) of the tower of a finite family sigma.'
+    - name: Singularity.pow_mem_pBasisLevel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The p-th powers lie in every level.'
+    - name: Singularity.mem_pBasisLevel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The member sigma_j lies in the levels above j.'
+    - name: Singularity.pBasisLevel_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. The levels increase.'
+    - name: Singularity.IsAbsolutePBasis.exists_pos_le_valuation_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If v is absolutely thick, the distance from sigma_i to the level K^p(sigma_j : j < i) is positive.'
+    - name: Singularity.IsAbsolutePBasis.exists_sub_mem_valuation_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If v is absolutely thick and c > 1, sigma_i minus an almost nearest point of its level has distance at least rho from the level and value at most c rho.'
+    - name: Singularity.IsAbsolutePBasis.exists_isNearOrthogonalPBasis_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F16 of the plan for the proof of Statement F. If v is absolutely thick and K embeds isometrically in an algebraically closed valued field, then for every c > 1 each finite p-basis can be perturbed unitriangularly to a c-near-orthogonal p-basis.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
