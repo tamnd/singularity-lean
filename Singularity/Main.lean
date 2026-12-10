@@ -426,6 +426,7 @@ import Singularity.Valuation.ProperModelLimit
 import Singularity.Valuation.ProperModelOfScheme
 import Singularity.Valuation.SchemeModelLimit
 import Singularity.Valuation.SchemeModelDirected
+import Singularity.Frames.NonValuativePatching
 
 /-!
 # The main line
