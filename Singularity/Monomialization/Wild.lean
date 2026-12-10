@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Monomialization.Wild.AlmostOrthogonal
 import Singularity.Monomialization.Wild.DualDerivation
+import Singularity.Monomialization.Wild.ExchangedFieldOut
 import Singularity.Monomialization.Wild.NewtonSquare
 import Singularity.Monomialization.Wild.Normalize
 import Singularity.Monomialization.Wild.PacketCount
@@ -17,5 +18,5 @@ import Singularity.Monomialization.Wild.ToricUnit
 /-!
 # The wild cases of the one variable step
 
-Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the residue section of a chart (`Wild/ResidueSection.lean`) and the unit monomial in toric coordinates (`Wild/ToricUnit.lean`) for the outside case, and for the inside case the normalization `T = (U - c)/b` (`Wild/Normalize.lean`), the packet count of zeros at the radius `σ^{1/q}` (`Wild/PacketCount.lean`), with its degree under a ring map into power series (`Wild/PacketDegree.lean`), Newton's method for a square system over a henselian field (`Wild/NewtonSquare.lean`), separating polynomials (`Wild/SeparatingPoly.lean`) with the residue level facts for a finite field (`Wild/SeparatingResidue.lean`), and almost orthogonal Taylor expansions in a degree `p` step (`Wild/AlmostOrthogonal.lean`, `Wild/PRootExpansion.lean`), with the bound `dist(a, l^p) ≤ max_j |d_j(a)|` by the log-dual derivations of a chart (`Wild/DualDerivation.lean`).
+Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the residue section of a chart (`Wild/ResidueSection.lean`), the unit monomial in toric coordinates (`Wild/ToricUnit.lean`) and the exchanged field (`Wild/ExchangedFieldOut.lean`) for the outside case, and for the inside case the normalization `T = (U - c)/b` (`Wild/Normalize.lean`), the packet count of zeros at the radius `σ^{1/q}` (`Wild/PacketCount.lean`), with its degree under a ring map into power series (`Wild/PacketDegree.lean`), Newton's method for a square system over a henselian field (`Wild/NewtonSquare.lean`), separating polynomials (`Wild/SeparatingPoly.lean`) with the residue level facts for a finite field (`Wild/SeparatingResidue.lean`), and almost orthogonal Taylor expansions in a degree `p` step (`Wild/AlmostOrthogonal.lean`, `Wild/PRootExpansion.lean`), with the bound `dist(a, l^p) ≤ max_j |d_j(a)|` by the log-dual derivations of a chart (`Wild/DualDerivation.lean`).
 -/
