@@ -95961,6 +95961,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3a) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the double flow is the translated flow Phi_epsilon, the defect theta_m theta_l g - C(m + l, l) theta_(m + l) g is the coefficient of s^l t^m in Phi_epsilon(g) - Phi_0(g). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.finset_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a finite product of power series bounded at a radius is bounded by the product of the bounds.'
+    - name: Singularity.valuation_coeff_subst_sub_subst_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a coefficient of the difference f(a) - f(b) of two substitutions is bounded term by term in the monomials of f.'
+    - name: Singularity.seriesBdd_translatedFlow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: given the Hasse bound |D^(I) h| |tau|^I <= c^(2|I|) |h|, translations epsilon_i bounded by xi |tau_i| at the radius rho with c^2 xi <= 1, and terms |theta_m g| rho^m bounded by B, the difference Phi_epsilon(g) - Phi_0(g) is bounded by c^2 xi B at rho.'
+    - name: Singularity.valuation_defect_le_of_doubleFlow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if the double flow is the translated flow Phi_epsilon under the hypotheses of seriesBdd_translatedFlow_sub, then |theta_m theta_l g - C(m + l, l) theta_(m + l) g| rho^(m + l) <= c^2 xi B.'
+    - name: Singularity.IsNearOrthogonalPBasis.almostAdditive_of_doubleFlow_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a c-near-orthogonal p-basis tau, c >= 1, and small translations epsilon_i (bounded by xi |tau_i| at rho, c^2 xi <= 1) with the double flow equal to Phi_epsilon on tau, the defect satisfies |theta_m theta_l g - C(m + l, l) theta_(m + l) g| rho^(m + l) <= c^2 xi times the Gauss norm of theta g at rho, the bound almostAdditive of a convergent stable family. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
