@@ -835,6 +835,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20: each variable has an orbit with uncountably many residues under automorphisms trivial on the graded ring.'
+    - name: Singularity.Hull.PolydiscHull.const
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: in no variables the constant expansion h to eta(h) is a polydisc hull of every subfield over every subfield.'
+    - name: Singularity.Model.ExistsHullOfModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: over a large field, a model at level j with fibre coordinates has a polydisc hull of its subfield over the base field in n - j variables lying over the restriction of the model to the fibre, and a hull of K extending it.'
+    - name: Singularity.Model.exists_hull_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: at levels j at least n there are no fibre variables and the constant hulls are hulls of the model and of K.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
