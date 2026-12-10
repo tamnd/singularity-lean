@@ -6887,6 +6887,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item P.b1 (Question 11.3.4). The normalized PL function: for x < y there are a rational level c in (x, y), d > 0 and stable a, b of A_S with |a| = exp(d (psi - c)) |b|, so psi <= c exactly where |a| <= |b| and psi < c exactly where |a| < |b|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). Two points of an affine open set V that lie in the same basic open sets of sections over V are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.LiesOver.map_kernelPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). If a point v lies over w for f, then f maps the kernel point of v to the kernel point of w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.isValuative_of_kernelPoint_eq_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). A point of the Berkovich space of an integral scheme whose kernel point is the generic point is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.LiesOver.rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). If a point v lies over w, then v^s lies over w^s for s > 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.IsValuative.rpowPos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). A power w^s, s > 0, of a valuative point is valuative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.eq_genericPoint_of_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). The only point of the normalization of Y over the image of its generic point is the generic point, since the normalization is an isomorphism over a dense open subset of Y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.exists_comp_eq_toSpecField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). For a point w whose kernel point is the image of the generic point of the normalization of Y, the morphism from the spectrum of the residue field of w factors through the normalization: the residue fields at the generic points agree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.exists_liesOver_kernelPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). Such a point w lifts, by the valuative criterion for the finite morphism from the normalization of Y to X, to a point over w whose kernel point is the generic point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.exists_isValuative_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item P.d1 (Question 11.4.2). A point w of the link of A with support xi, for a closure frame Z along the closure Y of xi, gives a valuative point of the link of Z over w^s for some s > 0, the rescaling with |pi_Z| = e^(-1). The hypothesis that w is not valuative is not needed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.seminorm_add_le_max
       kind: theorem
       status: proved
