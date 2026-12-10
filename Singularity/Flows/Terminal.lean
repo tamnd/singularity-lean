@@ -8,6 +8,7 @@ import Singularity.Flows.Terminal.DefectBound
 import Singularity.Flows.Terminal.DoubleFlow
 import Singularity.Flows.Terminal.FlowContraction
 import Singularity.Flows.Terminal.HasseBound
+import Singularity.Flows.Terminal.Jacobian
 import Singularity.Flows.Terminal.Localization
 import Singularity.Flows.Terminal.Overconvergent
 import Singularity.Flows.Terminal.Ranks
@@ -29,6 +30,7 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.Bridge`: a function field `L` in `Ω` over a perfect field, with positive corank and bounded derivations, satisfies the hypotheses of Statement F, which then gives an approximate additive flow of `L` over `k`.
 * `Singularity.Flows.Terminal.Overconvergent`: every approximate additive flow over a perfect field is overconvergent, with a finitely generated subalgebra of `K` with fraction field `K` that is stable under the coefficients of the flow and on which the double coefficients `θ_m θ_l` are bounded at a radius larger than `Λ`; this answers Question 19.3.5 (`Singularity.questionOverconvergent`).
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
+* `Singularity.Flows.Terminal.Jacobian`: the Jacobian `∂_j θ(τ_i)` of a flow along a `p`-basis, the chain rule `∂ θ(g) = ∑_k θ(∂_k g) ∂ θ(τ_k)` for derivations applied coefficientwise, the factorization of the Jacobian of the double flow, and the Hasse bound `|∂_j a| |τ_j| ≤ c^2 |a|`.
 * `Singularity.Flows.Terminal.Localization`: the inverse of an element of index zero, and the localization of a subalgebra at its elements of index zero, which keeps the convergence and the `θ`-stability of a stable family.
 * `Singularity.Flows.Terminal.Ranks`: a finite set of elements of a function field `L` whose approximations in a subfield `l ⊆ L^h` force `l` to have the rational rank and the residue transcendence degree of `L`.
 * `Singularity.Flows.Terminal.SliceDensity`: a subfield `M` of `L^h` whose limits contain a finitely generated `L` with bounded derivations has `L` separable over it, so `l(W)^h = L^h` and `trdeg l + 1 = trdeg L` for the coefficient field `l` of a slice and its variable `W`; approximate division by `W` gives the density.
