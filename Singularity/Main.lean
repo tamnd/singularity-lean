@@ -285,6 +285,7 @@ import Singularity.Monomialization.Abhyankar
 import Singularity.Monomialization.Induction
 import Singularity.Monomialization.OneVariable
 import Singularity.Monomialization.Thick
+import Singularity.Monomialization.Wild
 import Singularity.Monomialization.Examples
 import Singularity.Monomialization.Statements
 import Singularity.Monomialization.Main

@@ -80993,6 +80993,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Definition 16.5.3 of the handbook: (d), when F = k(x, y, W) zeta is transcendental over the exchanged field l prime_0.'
+    - name: Singularity.Monomialization.toricExpEquiv
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: the change of exponents from (u, x) to the toric coordinates x prime and the unit monomial zeta is an additive bijection of Z x Z^r onto Z^r x Z, so it is unimodular.'
+    - name: Singularity.Monomialization.toricZMonomial_mul_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: x prime^beta zeta^c = u^n x^alpha for (n, alpha) the inverse exponents of (beta, c).'
+    - name: Singularity.Monomialization.adjMonomial_eq_toricZMonomial_mul_zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: if A g_m + B e = 1, every monomial u^n x^alpha is a monomial in the toric coordinates times a power of zeta.'
+    - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: if |zeta| = 1, then |u^n x^alpha| is the absolute value of the corresponding monomial in the toric coordinates.'
+    - name: Singularity.Monomialization.absVal_toricZMonomial_eq_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: if |u^n x^alpha| = 1 only on Z(e, -g) (Lemma 16.5.2), two monomials in the toric coordinates have the same absolute value only when their exponents agree, so the values of the toric coordinates form a basis of Gamma_S + Z|u|.'
+    - name: Singularity.Monomialization.isMonomial_adjMonomial_of_toric
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O2. Volume 10, Section 16.5 of the handbook, the unit monomial in toric coordinates for any r: in a chart in which the toric coordinates are monomials and zeta is a unit, every monomial u^n x^alpha is a monomial, in particular u and the old coordinates x_i.'
     - name: Singularity.Monomialization.eq_pow_mul_inv_of_secondCoord
       kind: theorem
       status: proved
