@@ -74,7 +74,8 @@ theorem exists_sub_algebraMap_mem_pow (hJ : I.map (algebraMap B C) = J)
 theorem quotientMap_pow_bijective [Module.FaithfullyFlat B C] (hJ : I.map (algebraMap B C) = J)
     (hres : ∀ c : C, ∃ b : B, c - algebraMap B C b ∈ J) (n : ℕ) :
     Function.Bijective (Ideal.quotientMap (I := I ^ n) (J ^ n) (algebraMap B C)
-      (Ideal.map_le_iff_le_comap.1 (by rw [Ideal.map_pow]; exact Ideal.pow_right_mono hJ.le n))) := by
+      (Ideal.map_le_iff_le_comap.1
+        (by rw [Ideal.map_pow]; exact Ideal.pow_right_mono hJ.le n))) := by
   refine ⟨Ideal.quotientMap_injective' ?_, fun y => ?_⟩
   · rw [← hJ, ← Ideal.map_pow, Ideal.comap_map_eq_self_of_faithfullyFlat]
   · obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -97,7 +98,8 @@ theorem adicCompletionRingHom_bijective {R S : Type*} [CommRing R] [CommRing S] 
     simp only [e, RingEquiv.ofBijective_apply, Ideal.quotientMap_mk, Ideal.Quotient.factorPow,
       Ideal.Quotient.factor_mk]
   refine ⟨fun x y hxy => AdicCompletion.ext_evalₐ fun n => (h n).1 ?_, fun y => ?_⟩
-  · rw [← evalₐ_adicCompletionRingHom I J f hf, ← evalₐ_adicCompletionRingHom I J f hf, hxy]
+  · rw [← evalₐ_adicCompletionRingHom I J f hf, ← evalₐ_adicCompletionRingHom I J f hf,
+      hxy]
   · have hG : ∀ {m n : ℕ} (hle : m ≤ n), (Ideal.Quotient.factorPow I hle).comp
         ((e n).symm.toRingHom.comp (AdicCompletion.evalₐ J n).toRingHom) =
           (e m).symm.toRingHom.comp (AdicCompletion.evalₐ J m).toRingHom := by
@@ -169,6 +171,7 @@ omit [IsNoetherianRing A] [Q.IsPrime] in
 theorem comap_eq_of_liesOver [Q'.LiesOver Q] : Q'.comap (algebraMap A[X] _) = Q :=
   (Ideal.LiesOver.over (P := Q') (p := Q)).symm
 
+omit [Q.IsPrime] in
 /-- Let `Q` be a prime of `A[X]` with `Q ∩ A = m`, and let `Q'` be a prime of `Â[X]` over `Q`. Then `Q' = Q Â[X]`: every element of `Q'` is the image of an element of `A[X]`, which lies in `Q`, modulo `Q Â[X]`. -/
 theorem map_eq_of_liesOver [Q'.LiesOver Q] (hQ : Q.comap C = maximalIdeal A) :
     Q.map (algebraMap A[X] _) = Q' := by
@@ -185,6 +188,7 @@ theorem map_eq_of_liesOver [Q'.LiesOver Q] (hQ : Q.comap C = maximalIdeal A) :
   have := add_mem hh (Ideal.mem_map_of_mem (algebraMap A[X] _) this)
   rwa [sub_add_cancel] at this
 
+omit [Q.IsPrime] in
 /-- Let `Q'` be a prime of `Â[X]` over the prime `Q` of `A[X]`, with `Q ∩ A = m`. Then `Q' ∩ Â` is the maximal ideal of `Â`, since it is a prime containing `m Â`. -/
 theorem comap_C_eq_maximalIdeal_of_liesOver [Q'.IsPrime] [Q'.LiesOver Q]
     (hQ : Q.comap C = maximalIdeal A) :
@@ -230,27 +234,30 @@ theorem exists_sub_algebraMap_mem_maximalIdeal_localization (hQ : Q.comap C = ma
       (algebraMap A[X] _ p) = algebraMap (AdicCompletion (maximalIdeal A) A)[X] _
         (algebraMap A[X] (AdicCompletion (maximalIdeal A) A)[X] p) := fun p => by
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
+  obtain ⟨φh, hφh⟩ :
+      ∃ x, algebraMap A[X] (AdicCompletion (maximalIdeal A) A)[X] h = x := ⟨_, rfl⟩
+  obtain ⟨φt, hφt⟩ :
+      ∃ x, algebraMap A[X] (AdicCompletion (maximalIdeal A) A)[X] t = x := ⟨_, rfl⟩
   have hx : algebraMap (Localization.AtPrime Q) (Localization.AtPrime Q')
       (IsLocalization.mk' (Localization.AtPrime Q) h (⟨t, htQ⟩ : Q.primeCompl)) *
-        algebraMap _ (Localization.AtPrime Q') (algebraMap A[X] _ t) =
-      algebraMap _ (Localization.AtPrime Q') (algebraMap A[X] _ h) := by
-    rw [← hι, ← hι, ← map_mul, IsLocalization.mk'_spec]
+        algebraMap _ (Localization.AtPrime Q') φt =
+      algebraMap _ (Localization.AtPrime Q') φh := by
+    rw [← hφt, ← hφh, ← hι, ← hι, ← map_mul, IsLocalization.mk'_spec]
+  rw [hφh] at hh
+  rw [hφt] at ht htQ'
   have hc := IsLocalization.mk'_spec (Localization.AtPrime Q') g s
   have hu := IsLocalization.map_units (Localization.AtPrime Q') s
-  have hv : IsUnit (algebraMap _ (Localization.AtPrime Q') (algebraMap A[X] _ t)) :=
+  have hv : IsUnit (algebraMap _ (Localization.AtPrime Q') φt) :=
     IsLocalization.map_units (Localization.AtPrime Q') (⟨_, htQ'⟩ : Q'.primeCompl)
   refine (Ideal.mul_unit_mem_iff_mem _ hu).1 ((Ideal.mul_unit_mem_iff_mem _ hv).1 ?_)
   have heq : (IsLocalization.mk' (Localization.AtPrime Q') g s -
       algebraMap (Localization.AtPrime Q) (Localization.AtPrime Q')
         (IsLocalization.mk' (Localization.AtPrime Q) h (⟨t, htQ⟩ : Q.primeCompl))) *
-      algebraMap _ (Localization.AtPrime Q') (s : (AdicCompletion (maximalIdeal A) A)[X]) *
-      algebraMap _ (Localization.AtPrime Q') (algebraMap A[X] _ t) =
-      algebraMap _ (Localization.AtPrime Q') ((g - algebraMap A[X] _ h) * algebraMap A[X] _ t -
-        algebraMap A[X] _ h * (s - algebraMap A[X] _ t)) := by
+      algebraMap _ (Localization.AtPrime Q') s.1 * algebraMap _ (Localization.AtPrime Q') φt =
+      algebraMap _ (Localization.AtPrime Q') ((g - φh) * φt - φh * (s.1 - φt)) := by
     simp only [map_sub, map_mul]
-    linear_combination
-      algebraMap _ (Localization.AtPrime Q') (algebraMap A[X] _ t) * hc -
-        algebraMap _ (Localization.AtPrime Q') (s : (AdicCompletion (maximalIdeal A) A)[X]) * hx
+    linear_combination algebraMap _ (Localization.AtPrime Q') φt * hc -
+      algebraMap _ (Localization.AtPrime Q') s.1 * hx
   rw [heq, ← Localization.AtPrime.map_eq_maximalIdeal]
   exact Ideal.mem_map_of_mem _
     (sub_mem (Ideal.mul_mem_right _ _ (hle hh)) (Ideal.mul_mem_left _ _ (hle ht)))
