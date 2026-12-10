@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Jacobian minors at the primes of a power series ring (`Algebra/GRingJacobianMinors.lean`): `K[[X_1, ..., X_n]]` over a field of characteristic 0 has Jacobian minors for the partial derivatives at every prime (`hasJacobianMinorsAt_mvPowerSeries`), from a general height criterion and the chain rule for power series maps; stage G5 of Matsumura 32.4 in characteristic 0.
+
 ## 0.11.163 - 2026-12-10
 
 The characteristic 0 torus theorem now covers local rings whose residue field has characteristic 0, regular maps are stable under base change of finite type in characteristic 0 (stage G3 of the Matsumura 32.4 plan), and Theorem 9.4.10 part A4 is credited to the handbook.
