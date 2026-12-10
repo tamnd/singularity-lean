@@ -3287,6 +3287,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F17 of the plan for the proof of Statement F. If v is absolutely thick and K embeds isometrically in an algebraically closed valued field, then for every c > 1 each finite p-basis has a c-near-orthogonal unitriangular perturbation tau with |D^(I) g| |tau|^I <= c^|I| |g| for all g and I.'
+    - name: Singularity.Polydisc.two_le_order_sub_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. A power series minus its constant term and its linear part has order at least 2.'
+    - name: Singularity.Polydisc.coeff_single_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The linear coefficients of a substitution by series without constant terms are given by the chain rule: the matrix of linear parts multiplies.'
+    - name: Singularity.LineFlows.pthRootSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. Over a perfect field of characteristic p, the series whose coefficient at I is the p-th root of the coefficient of f at pI, so that its p-th power keeps exactly the monomials of f with all exponents divisible by p.'
+    - name: Singularity.LineFlows.valuation_coeff_sub_pthRootSeries_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. If every coefficient of every partial derivative of f is at most B, then every coefficient of f minus the p-th power of pthRootSeries f is at most B.'
+    - name: Singularity.LineFlows.valuation_det_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The determinant of a square matrix whose entries have valuation at most 1 has valuation at most 1.'
+    - name: Singularity.LineFlows.exists_pthRootChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The p-th root chart: if f has Gauss norm at most 1 on the unit polydisc, a nonzero linear coefficient a in the variable X_i, and all coefficients of its partial derivatives at most |a|, then there are a coordinate change c with coefficients at most 1, no constant terms, X_m kept for m different from i and unit linear determinant, and a series g with Gauss norm at most 1 and nonzero linear coefficient in X_i, such that g^p is f after c followed by X_i to X_i^p.'
+    - name: Singularity.LineFlows.exists_pthRootChart_of_isLargeValuedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The p-th root chart of exists_pthRootChart over the algebraically closed field P of a large valued field of characteristic p, where P is perfect of characteristic p.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
