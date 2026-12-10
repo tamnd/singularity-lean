@@ -99,8 +99,11 @@ theorem logRegularResolutionCharP_of_logFanData {p : ℕ} [Fact p.Prime]
   have hπ0 : π ≠ ⊥ := by
     rintro rfl
     exact (hlog (genericPoint W)).some.ne_bot (stalkIdeal_bot _)
-  obtain ⟨D⟩ := hD k hk f (fun w => have := hp w; (hlog w).some.isDomain p)
-    (fun w => have := hp w; (hlog w).some.isIntegrallyClosed p) hπ0 hlog
+  obtain ⟨D⟩ := hD k hk f
+    (fun w => have := hp w; letI := ZMod.algebra (W.presheaf.stalk w) p
+      (hlog w).some.isDomain (ZMod p))
+    (fun w => have := hp w; letI := ZMod.algebra (W.presheaf.stalk w) p
+      (hlog w).some.isIntegrallyClosed (ZMod p)) hπ0 hlog
   exact D.logRegularResolution (.of_field f) p hp D.K.hasRegularExponents
 
 /-- **Theorem 6.5.6 of Volume 10 over an F-finite field of characteristic `p`.** An integral scheme

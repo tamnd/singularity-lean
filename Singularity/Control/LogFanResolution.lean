@@ -169,7 +169,8 @@ theorem IsNormalizedBlowup.isRegularScheme_and_isSncDivisor [IsIntegral W] [IsNo
     IsRegularScheme W' ∧ IsSncDivisor (π.comap ρ).radical := by
   have hW : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x) := fun x => by
     have := hp x
-    exact (h x).choose.isIntegrallyClosed p
+    let _ := ZMod.algebra (W.presheaf.stalk x) p
+    exact (h x).choose.isIntegrallyClosed (ZMod p)
   have h𝔞 := (isNowhereDense_support_of_isRegularMonomialIdealAt h).mono
     (support_subset_of_isRegularMonomialIdealAt h)
   have key : ∀ x' : W', IsRegularLocalRing (W'.presheaf.stalk x') ∧
@@ -392,8 +393,11 @@ theorem toricResolutionOfLogRegularCharP_of_logFanData {p : ℕ} [Fact p.Prime]
     obtain ⟨a, ha, h⟩ := hπ (genericPoint Y)
     rw [stalkIdeal_bot, eq_comm, Ideal.span_singleton_eq_bot] at h
     exact zero_notMem_nonZeroDivisors (h ▸ ha)
-  obtain ⟨D⟩ := hD k hk f (fun y => have := hp y; (hlog' y).some.isDomain p)
-    (fun y => have := hp y; (hlog' y).some.isIntegrallyClosed p) hπ0 hlog'
+  obtain ⟨D⟩ := hD k hk f
+    (fun y => have := hp y; letI := ZMod.algebra (Y.presheaf.stalk y) p
+      (hlog' y).some.isDomain (ZMod p))
+    (fun y => have := hp y; letI := ZMod.algebra (Y.presheaf.stalk y) p
+      (hlog' y).some.isIntegrallyClosed (ZMod p)) hπ0 hlog'
   exact D.toricResolution (.of_field f) p hp D.K.hasRegularExponents
 
 /-- **Theorem 12.1.3** of Volume 10 (Kato [Kat94, (10.4)], item A.3.4 of Appendix A) for an

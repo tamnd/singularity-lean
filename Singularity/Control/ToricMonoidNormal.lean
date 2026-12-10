@@ -11,7 +11,7 @@ import Singularity.Scheme.ToricNormal
 /-!
 # The monoid of a log chart is the monoid of a toric cone
 
-Let `Q ⊆ ℤ^r` be a toric monoid in the sense of `IsToricMonoid`: finitely generated, saturated, and generating `ℤ^r` as a group. This file shows that `Q = σ^∨ ∩ ℤ^r` for a cone `σ` of Definition 6.4.1(1) of Volume 10 of the handbook, so that `A[Q]` is an integrally closed domain for an integrally closed domain `A` (Proposition 6.4.4(3)). This is the first step towards the normality part of Theorem 6.3.5(1) (Kato [Kat94, Theorem 4.1]) in characteristic `p`: the completion of a log regular ring is the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal.
+Let `Q ⊆ ℤ^r` be a toric monoid in the sense of `IsToricMonoid`: finitely generated, saturated, and generating `ℤ^r` as a group. This file shows that `Q = σ^∨ ∩ ℤ^r` for a cone `σ` of Definition 6.4.1(1) of Volume 10 of the handbook, so that `A[Q]` is an integrally closed domain for an integrally closed domain `A` (Proposition 6.4.4(3)). This is the first step towards the normality part of Theorem 6.3.5(1) (Kato [Kat94, Theorem 4.1]) in equal characteristic: the completion of a log regular ring is the completion of `κ[Q ⊕ ℕ^c]` at its monomial ideal.
 
 ## The proof
 
@@ -26,7 +26,7 @@ Mathlib has neither Gordan's lemma for cones, nor the Minkowski-Weyl theorem, no
 * `IsToricMonoid.exists_isToricCone`: `Q = σ^∨ ∩ ℤ^r` for a cone `σ` without lines.
 * `IsToricMonoid.isIntegrallyClosed`: `A[Q]` is integrally closed for an integrally closed domain `A`.
 * `IsToricMonoid.isIntegrallyClosed_prod`: so is `A[Q ⊕ ℕ^c]`, the polynomial ring in `c` variables over `A[Q]`.
-* `LogChart.isIntegrallyClosed`: the normality part of Theorem 6.3.5(1) in characteristic `p`: a Noetherian local ring of characteristic `p` with a log chart is integrally closed.
+* `LogChart.isIntegrallyClosed`: the normality part of Theorem 6.3.5(1) in equal characteristic: a Noetherian local ring that contains a field and has a log chart is integrally closed.
 -/
 
 open scoped Matrix
@@ -181,11 +181,11 @@ theorem isIntegrallyClosed_prod (A : Type*) [CommRing A] [IsDomain A] [IsIntegra
 
 end IsToricMonoid
 
-/-- **The normality part of Theorem 6.3.5(1) in characteristic `p`** (Volume 10 of the handbook; Kato [Kat94, Theorem 4.1]). A Noetherian local ring of characteristic `p` with a log chart is integrally closed. The ring `κ[Q ⊕ ℕ^c]` is integrally closed (`IsToricMonoid.isIntegrallyClosed_prod`), and normality passes to `R` through the completions (`LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed`). -/
+/-- **The normality part of Theorem 6.3.5(1) in equal characteristic** (Volume 10 of the handbook; Kato [Kat94, Theorem 4.1]). A Noetherian local ring that contains a field `𝕜` and has a log chart is integrally closed. The ring `κ[Q ⊕ ℕ^c]` is integrally closed (`IsToricMonoid.isIntegrallyClosed_prod`), and normality passes to `R` through the completions (`LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay`). -/
 theorem LogChart.isIntegrallyClosed {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R}
-    (C : LogChart R P) (p : ℕ) [Fact p.Prime] [CharP R p] [IsNoetherianRing R] :
+    (C : LogChart R P) (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R] [IsNoetherianRing R] :
     IsIntegrallyClosed R :=
-  (C.flat_monoMap_and_isDomain_and_isIntegrallyClosed p).2.2.1 fun K =>
+  (C.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay 𝕜).2.1 fun K =>
     IsToricMonoid.isIntegrallyClosed_prod K C.isToric C.dim
 
 end Singularity

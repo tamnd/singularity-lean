@@ -70503,15 +70503,15 @@ status:
     - name: Singularity.LogChart.monoMap_single
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the chart map Z/p[Q] to R sends c X^a to c e^a. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the chart map k[Q] to R, for a ring k with a map to R, sends c X^a to c e^a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.monoMap_single_one
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the chart map Z/p[Q] to R sends X^a to e^a. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: the chart map k[Q] to R sends X^a to e^a. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.monoMap_mem_monoIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: an element of Z/p[Q] supported on S maps into the monomial ideal of S. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of the proof of Theorem 9.1.4 of the handbook: an element of k[Q] supported on S maps into the monomial ideal of S. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.exists_relation
       kind: theorem
       status: proved
@@ -70599,7 +70599,7 @@ status:
     - name: Singularity.LogChart.exists_eq_unit_mul_mono_of_mul_eq
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook, proof: for R of characteristic p, a divisor g of a monomial e^b is a unit times a monomial, from the valuations v_l. Deviation: the book assumes that R contains a field, and Lean covers the characteristic p case, the only one the volume uses. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook, proof: for R containing a field k whose ring maps to any ring are unique (Z/p or Q, so R contains a field as in the book), a divisor g of a monomial e^b is a unit times a monomial, from the valuations v_l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.exists_eq_unit_mul_mono
       kind: theorem
       status: proved
@@ -70608,10 +70608,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook: for R of characteristic p, the exponent of a boundary section is unique. Deviation: the book assumes that R contains a field, and Lean covers the characteristic p case, the only one the volume uses. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LogChart.eq_of_unit_mul_mono_eq_of_charP
+    - name: Singularity.LogChart.eq_of_unit_mul_mono_eq_of_field
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook: for R of characteristic p, u e^a = u'' e^b forces a = b, from the valuations v_l. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook: for R containing a field k whose ring maps to any ring are unique (Z/p or Q), u e^a = u2 e^b forces a = b, from the valuations v_l. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.span_eq_span_mono
       kind: theorem
       status: proved
@@ -71223,23 +71223,19 @@ status:
     - name: Singularity.LogChart.monoMap
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the ring map F_p[Q] -> R, e^a -> e^a. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LogChart.flat_monoMap_and_isDomain_and_isIntegrallyClosed
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: the ring map k[Q] -> R, e^a -> e^a, for a ring k with a map to R, usually a prime field Z/p or Q contained in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, and Theorem 6.3.5(1) (node SG0V10060Q) in characteristic p, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q] and is an integrally closed domain. The completion of the completion of R is isomorphic to the completion of k[Q + N^c] at its monomial ideal, a normal domain since k[Q + N^c] is, and both properties descend to R. Moreover R is Cohen-Macaulay if k[Q + N^c] localized at its monomial ideal is, for every field k of characteristic p (isCohenMacaulayLocalRing_of_map_degIdeal_eq, then descent along R -> R-hat by isCohenMacaulayLocalRing_iff_of_flat). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) of the handbook (node SG0V10060Q) in equal characteristic 0, up to the toric input: a Noetherian local ring whose residue field has characteristic 0 with a log chart is a domain, integrally closed if k[Q + N^c] is for every field k, and Cohen-Macaulay if k[Q + N^c] localized at its monomial ideal is, for every field k of characteristic 0. Same steps as in characteristic p, with the coefficient field of LogChart.exists_extMap_of_charZero.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) of the handbook (node SG0V10060Q) in equal characteristic, up to the toric input: a Noetherian local ring R containing a field k with a log chart is a domain, integrally closed if K[Q + N^c] is for every field K, and Cohen-Macaulay if K[Q + N^c] localized at its monomial ideal is, for every field K over k. The completion of the completion of R is flat over the completion of K[Q + N^c] at its monomial ideal with the same maximal ideal, for the coefficient field K of LogChart.exists_extMap (isCohenMacaulayLocalRing_of_map_degIdeal_eq), and the properties descend to R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isDomain
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the domain part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is a domain (Kato, Toric singularities, Theorem 4.1, for this part). The normality part is LogChart.isIntegrallyClosed and the Cohen-Macaulay part is in IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the domain part, in equal characteristic: a Noetherian local ring containing a field that is log regular is a domain (Kato, Toric singularities, Theorem 4.1, for this part). The normality part is LogChart.isIntegrallyClosed and the Cohen-Macaulay part is in IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isIntegrallyClosed
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the normality part, in characteristic p: a Noetherian local ring of characteristic p that is log regular is integrally closed (Kato, Toric singularities, Theorem 4.1, for this part). The Cohen-Macaulay part is in IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and item A.3.1(a) of Appendix A, the normality part, in equal characteristic: a Noetherian local ring containing a field that is log regular is integrally closed (Kato, Toric singularities, Theorem 4.1, for this part). The Cohen-Macaulay part is in IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay
       kind: theorem
       status: proved
@@ -71283,7 +71279,7 @@ status:
     - name: Singularity.LogChart.flat_monoMap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a Noetherian local ring R of characteristic p with a log chart is flat over F_p[Q]. The completion of R is flat over k[Q + N^c] for a coefficient field k (flat_of_map_degIdeal_eq), k[Q + N^c] is flat over F_p[Q], and the completion is faithfully flat over R. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 9.1.4, Step 1, of the handbook: a Noetherian local ring R containing a field k whose ring maps to any ring are unique (Z/p or Q) with a log chart is flat over k[Q]. The completion of R is flat over K[Q + N^c] for a coefficient field K over k (flat_of_map_degIdeal_eq), K[Q + N^c] is flat over k[Q], and the completion is faithfully flat over R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.flat_coordMap_comp_C
       kind: theorem
       status: proved
@@ -90499,19 +90495,19 @@ status:
     - name: Singularity.LogChart.exists_extMap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a Noetherian local ring R of characteristic p with a log chart and a form l positive on Q minus 0, a coefficient field k of the completion of R gives a map k[Q + N^c] -> completion of R, e^(a, 0) to e^a, that maps the monomials of positive degree onto the maximal ideal and is onto the residue field (Step 1 of Theorem 9.1.4). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902): for a Noetherian local ring R containing a field k with a log chart and a form l positive on Q minus 0, a coefficient field K of the completion of R over k gives a map K[Q + N^c] -> completion of R, e^(a, 0) to e^a, that maps the monomials of positive degree onto the maximal ideal and is onto the residue field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.exists_extMap_of_section
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902): for a Noetherian local ring R with a log chart, a form l positive on Q minus 0 and any section of the residue map of the completion of R, the map k[Q + N^c] -> completion of R, e^(a, 0) to e^a, maps the monomials of positive degree onto the maximal ideal and is onto the residue field. The common step of LogChart.exists_extMap and LogChart.exists_extMap_of_charZero.'
-    - name: Singularity.LogChart.exists_extMap_of_charZero
+      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902): for a Noetherian local ring R with a log chart, a form l positive on Q minus 0 and any section of the residue map of the completion of R, the map K[Q + N^c] -> completion of R, e^(a, 0) to e^a, maps the monomials of positive degree onto the maximal ideal and is onto the residue field. The step of LogChart.exists_extMap after the choice of the section. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_residue_section
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Step 1 of Theorem 9.1.4 of the handbook (node SG0V100902) when the residue field of R has characteristic 0: the map k[Q + N^c] -> completion of R of LogChart.exists_extMap_of_section, with a coefficient field over Z (Singularity.Algebra.formallySmooth_int_of_field).'
-    - name: Singularity.charZero_residueField_adicCompletion
+      note: 'Milestone M1, issue #1431. Coefficient fields of the completion of a Noetherian local ring R containing a field k (Volume 1, Theorem 4.4.4 of the handbook): the residue field of the completion has a ring section. The prime field of k is Z/p or Q, the residue field is formally smooth over it (Singularity.Algebra.formallySmooth_zmod_of_field, Singularity.Algebra.formallySmooth_int_of_field), and the section lifts. Used by LogChart.exists_extMap. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.nonempty_algebraRat_of_charZero_residueField
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. If the residue field of a Noetherian local ring R has characteristic 0, so does the residue field of its completion: each positive integer is a unit of R, hence of the completion. Used by LogChart.exists_extMap_of_charZero for Theorem 6.3.5(1) of Volume 10 in equal characteristic 0.'
+      note: 'Milestone M1, issue #1431. A local ring whose residue field has characteristic 0 is a Q-algebra: every positive integer lies outside the maximal ideal and is a unit (EqualCharZero.nonempty_algebraRat_iff). This gives the base field Q for Theorem 6.3.5(1) of Volume 10 in equal characteristic 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isLocalization_away_mapDomain
       kind: theorem
       status: proved

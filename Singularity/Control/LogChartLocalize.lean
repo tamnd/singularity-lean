@@ -211,6 +211,8 @@ section Dimension
 
 variable (p : ℕ) [Fact p.Prime] [CharP R p] [IsNoetherianRing R]
 
+attribute [local instance 10] ZMod.algebra
+
 include p
 
 /-- **The dimension count of `R_𝔭`** (the dimension part of [Kat94, (7.1)]). Let `d` be the rank of the face `F` of `𝔭`. Then `R_𝔭 / I_{Q \ F} R_𝔭` has finite dimension `c` and `dim R_𝔭 = c + r - d`. The proof applies going down twice: to `𝔽_p[Q] → R_𝔭`, flat since `R` is flat over `𝔽_p[Q]` (`LogChart.flat_monoMap`), and to its base change `𝔽_p[F] ≅ 𝔽_p[Q] / J_F → R_𝔭 / J_F R_𝔭 = R_𝔭 / I_{Q \ F} R_𝔭`. The two fibres agree, and the heights of the primes below the maximal ideals differ by `r - d` (`IsToricMonoid.height_add_eq_of_surjective`). -/
@@ -225,9 +227,9 @@ theorem exists_ringKrullDim_quotient_map_stratumIdeal :
   let hF := C.isFaceOf_face 𝔭
   have : AddMonoid.FG C.monoid := (AddMonoid.fg_iff_addSubmonoid_fg _).2 C.isToric.fg
   have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing (ZMod p) A
-  let _ : Algebra A T := ((algebraMap R T).comp (C.monoMap p)).toAlgebra
+  let _ : Algebra A T := ((algebraMap R T).comp (C.monoMap (ZMod p))).toAlgebra
   have : Module.Flat A T := RingHom.flat_algebraMap_iff.mp
-    (RingHom.Flat.comp (C.flat_monoMap p) (RingHom.flat_algebraMap_iff.mpr inferInstance))
+    (RingHom.Flat.comp (C.flat_monoMap (ZMod p)) (RingHom.flat_algebraMap_iff.mpr inferInstance))
   have hJ : J.map (algebraMap A T) = (C.stratumIdeal 𝔭).map (algebraMap R T) := by
     rw [← C.map_monoIdeal_face p 𝔭, Ideal.map_map]
     rfl

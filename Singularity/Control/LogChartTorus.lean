@@ -206,7 +206,8 @@ theorem isRegularLocalRing_localization_of_forall_mono_notMem (p : ℕ) [Fact p.
     (h𝔭 : ∀ a, C.mono a ∉ 𝔭) : IsRegularLocalRing (Localization.AtPrime 𝔭) := by
   obtain ⟨a₀, h₀, -⟩ := C.radical_eq
   obtain ⟨ℓ, hℓ⟩ := C.exists_pos_dotProduct
-  obtain ⟨θ, hθ, hmap, hres, hdim⟩ := C.exists_extMap p hℓ
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
+  obtain ⟨θ, hθ, hmap, hres, hdim⟩ := C.exists_extMap (ZMod p) hℓ
   let Rh := AdicCompletion (maximalIdeal R) R
   let Th := AdicCompletion (maximalIdeal Rh) Rh
   let K := ResidueField Rh
@@ -222,7 +223,6 @@ theorem isRegularLocalRing_localization_of_forall_mono_notMem (p : ℕ) [Fact p.
   have hf : f.Flat :=
     (RingHom.flat_algebraMap_iff.2 inferInstance).comp (RingHom.flat_algebraMap_iff.2 inferInstance)
   -- The residue field `κ` of `R̂` is an F-finite field of characteristic `p`.
-  let _ : Algebra (ZMod p) R := ZMod.algebra R p
   have : CharP K p := charP_of_injective_algebraMap (algebraMap (ZMod p) K).injective p
   have hK : IsFFinite K p :=
     hR.of_surjective ((ResidueField.map (algebraMap R Rh)).comp (residue R))

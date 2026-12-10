@@ -180,6 +180,7 @@ theorem forall_exists_unit_mul_of_le_radical {e : Q → R} (he0 : e 0 = 1)
     (hP : P ≤ (Ideal.span {e ⟨a₀, h₀.1⟩}).radical) (a : Q) :
     ∃ (u : Rˣ) (b : C.monoid), e a = u * C.mono b := by
   have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
   have hpow : ∀ (n : ℕ) (x : Q), e (n • x) = e x ^ n := fun n x => by
     induction n with
     | zero => rw [zero_smul, pow_zero, he0]
@@ -191,7 +192,7 @@ theorem forall_exists_unit_mul_of_le_radical {e : Q → R} (he0 : e 0 = 1)
     have h1 : e a * e ⟨_, hn⟩ = ↑(u₀ ^ n) * C.mono (n • b₀) := by
       rw [← hadd, ← hsum, hpow, h, C.mono_nsmul, Units.val_pow_eq_pow_val, mul_pow]
     rw [mul_left_comm, h1, ← mul_assoc, Units.inv_mul, one_mul]
-  exact C.exists_eq_unit_mul_mono_of_mul_eq p hmul
+  exact C.exists_eq_unit_mul_mono_of_mul_eq (ZMod p) hmul
 
 variable {e : Q → R} (he0 : e 0 = 1) (hadd : ∀ a b, e (a + b) = e a * e b)
   (he : ∀ a, ∃ (u : Rˣ) (b : C.monoid), e a = u * C.mono b)
