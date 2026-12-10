@@ -93672,7 +93672,7 @@ status:
     - name: Singularity.Charts.Configuration.IsConfiguration
       kind: structure
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration; (H5) is the structure of a formal flow. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.2: the hypotheses (H1) to (H4) and (H6) of Statement C on a configuration; (H5) is the structure of a formal flow with positive radius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.Configuration.IsConfiguration.fg_field
       kind: theorem
       status: proved
@@ -93748,12 +93748,20 @@ status:
     - name: Singularity.Charts.stableChartWith_of_configurationsHaveConclusions
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Section 21.1: over an F-finite field, conclusions for all configurations give Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Section 21.1: over an F-finite field, positive radii of the translations of data and conclusions for all configurations give Statement C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartPerfectInDim_of_configurationsHaveConclusions
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.1: conclusions for all configurations over perfect fields give the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Definition 21.1.1: positive radii of the translations and conclusions for all configurations over perfect fields give the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartFFiniteInDim_of_configurationsHaveConclusions
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Section 21.1: conclusions for all configurations over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Section 21.1: positive radii of the translations and conclusions for all configurations over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.TranslationsHavePositiveRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Question 21.3.1: the coordinate translations of the data of Statement C have positive radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.translationsHavePositiveRadius_of_stableChartWith
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7). Volume 10, Corollary 21.1.5: Statement C gives positive radii to the translations of its data. The axioms are propext, Classical.choice and Quot.sound.'

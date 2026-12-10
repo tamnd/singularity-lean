@@ -10,11 +10,13 @@ import Singularity.Charts.Proof.FormalFlowExtension
 
 The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the corank. A datum of Statement C (Definition 21.1.2) does not survive the induction step. After its translations `α_l` are pushed along new Gauss variables, they are no longer coordinate translations of regular local charts: they become rescaled maps `f ↦ α_l(f)(u X)`. Section 21.3, Part 2 notes that these maps keep the properties the proof uses. They are formal flows (`Charts.FormalFlow`), so the induction runs over data whose translations are formal flows. This file calls such data configurations.
 
-**Configurations.** A configuration (`Charts.Configuration`) has the shape of a datum of Statement C (`Charts.Datum`). In place of the charts `σ_l`, the directions, the translations `α_l` and the caps, it has formal flows `α_l` of `K = K₀(T)`, and each formal flow carries its own cap. Its hypotheses (`Charts.Configuration.IsConfiguration`) are (H1) to (H4) and (H6) of Statement C. Hypothesis (H5), that each `α_l` is a coordinate translation with a cap in `(0, 1)`, becomes the structure of a formal flow.
+**Configurations.** A configuration (`Charts.Configuration`) has the shape of a datum of Statement C (`Charts.Datum`). In place of the charts `σ_l`, the directions, the translations `α_l` and the caps, it has formal flows `α_l` of `K = K₀(T)`, and each formal flow carries its own cap. Its hypotheses (`Charts.Configuration.IsConfiguration`) are (H1) to (H4) and (H6) of Statement C. Hypothesis (H5), that each `α_l` is a coordinate translation with a cap in `(0, 1)`, becomes the structure of a formal flow, together with (H5'): each `α_l` has positive radius.
+
+**Why (H5') is needed.** A configuration with a formal flow of radius `0` has no conclusion: clause (3)(a) asks `c_b < γ s` at every `s > 0` at which `α_l` is not norm-nonincreasing, which is every `s > 0`, so `c_b = 0`. Formal flows of radius `0` exist. On `k(x)` with `|x| < 1`, the map `f ↦ f(x + φ(X))` with the additive series `φ = Σ_i x^(-p^(2i)) X^(p^i)` is a formal flow with law `s + t`, and its coefficients `x^(-p^(2i))` of `X^(p^i)` force the radius to be `0`. For a coordinate translation, positivity is Question 21.3.1, and Statement C implies it (Corollary 21.1.5, `Charts.translationsHavePositiveRadius_of_stableChartWith`). So the reduction takes it as the hypothesis `Charts.TranslationsHavePositiveRadius`, and loses nothing.
 
 **Conclusions.** A conclusion of a configuration (`Charts.Configuration.Conclusion`, `Charts.Configuration.Conclusion.IsConclusion`) is a solution in the sense of Definition 21.1.2. The cap of `α_l` is the cap of the formal flow, and the radius condition (3)(a) is read off the formal flow. The extension `α'_l` to `K(u)` is part of the data, as in `Charts.Datum.Solution`. By item SC4 it is the extension `Charts.FormalFlow.extendTuple` (`Charts.Configuration.Conclusion.IsConclusion.α'_eq`).
 
-**The reduction.** Over an F-finite field a coordinate translation with a cap in `(0, 1)` is a formal flow (`Charts.IsCoordinateTranslation.toFormalFlow`). So a datum gives a configuration with the same field, flows, constant, model and finite set (`Charts.Datum.toConfiguration`). A conclusion of that configuration is a solution of the datum, field for field (`Charts.Configuration.Conclusion.IsConclusion.toSolution`). Hence, if every configuration has a conclusion, Statement C holds (`Charts.stableChartWith_of_configurationsHaveConclusions`), and the same holds for its perfect form (`Charts.stableChartPerfectInDim_of_configurationsHaveConclusions`).
+**The reduction.** Over an F-finite field a coordinate translation with a cap in `(0, 1)` is a formal flow (`Charts.IsCoordinateTranslation.toFormalFlow`). So a datum gives a configuration with the same field, flows, constant, model and finite set (`Charts.Datum.toConfiguration`). A conclusion of that configuration is a solution of the datum, field for field (`Charts.Configuration.Conclusion.IsConclusion.toSolution`). Hence, if the translations of data have positive radius and every configuration has a conclusion, Statement C holds (`Charts.stableChartWith_of_configurationsHaveConclusions`), and the same holds for its perfect form (`Charts.stableChartPerfectInDim_of_configurationsHaveConclusions`).
 
 **The corank.** The corank of a configuration is `cork(K(a))` (`Charts.Configuration.corank`). It equals `cork(K)`, by Lemma 20.2.9(a) (`Charts.Configuration.IsConfiguration.corank_eq`). The induction on the corank is `Charts.configurationsHaveConclusions_of_step`. Its base is the statement for corank `0` (item SC8d), and its step goes from corank at most `c` to corank at most `c + 1` (item SC9).
 
@@ -26,6 +28,7 @@ The proof of Statement C (Volume 10, Chapter 21) runs by strong induction on the
 * `Charts.ConfigurationsHaveConclusions`, `Charts.ConclusionsUpToCorank`: every configuration has a conclusion, and the same up to a corank.
 * `Charts.Datum.toConfiguration`, `Charts.Datum.isConfiguration_toConfiguration`: a datum as a configuration.
 * `Charts.Configuration.Conclusion.IsConclusion.toSolution`: a conclusion gives a solution.
+* `Charts.TranslationsHavePositiveRadius`, `Charts.translationsHavePositiveRadius_of_stableChartWith`: positive radii of the translations of data, which Statement C implies.
 * `Charts.stableChartWith_of_configurationsHaveConclusions`, `Charts.stableChartPerfectInDim_of_configurationsHaveConclusions`: the reduction of Statement C to configurations.
 * `Charts.configurationsHaveConclusions_of_step`: the strong induction on the corank.
 
@@ -88,6 +91,7 @@ def corank (X : Configuration k κ) : ℕ :=
 * (H2) `T` is algebraically independent over `K₀`, and `K = K₀(T)` is full.
 * (H3) `N ≥ 1` and `a` is a Gauss tuple of radius `1` over `K`.
 * (H4) each `g_t` is a generic flow over `(K, a)` with a group law, and for each `i ≤ j` some `g_t` is a torus flow for `T_i` over `K₀`.
+* (H5') each formal flow `α_l` has positive radius.
 * (H6) `γ > 1`, `A` is an affine model of `K`, and `Ψ` is a finite set of non-zero elements of `K`. -/
 structure IsConfiguration (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) (n : ℕ)
     (X : Configuration k κ) : Prop where
@@ -101,6 +105,7 @@ structure IsConfiguration (G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → P
   flow : ∀ t, IsGenericFlow G X.field X.a (X.g t)
   groupLaw : ∀ t, HasGroupLaw X.field X.a (X.g t)
   torus : ∀ i, ∃ t, IsTorusFlow X.K₀ X.T i X.a (X.g t)
+  radius_pos : ∀ l, 0 < (X.α l).radius
   one_lt_γ : 1 < X.γ
   model : IsAffineModelIn X.field X.A
   Ψ_mem : ∀ ψ ∈ X.Ψ, ψ ∈ X.field ∧ ψ ≠ 0
@@ -263,8 +268,10 @@ theorem α_toConfiguration (l : Fin D.m) :
 theorem cap_toConfiguration (l : Fin D.m) : ((D.toConfiguration hk hD).α l).cap = D.cap l :=
   rfl
 
-/-- The configuration of a datum satisfies the hypotheses of a configuration. -/
-theorem isConfiguration_toConfiguration : (D.toConfiguration hk hD).IsConfiguration G n where
+/-- The configuration of a datum satisfies the hypotheses of a configuration, when the translations of the datum have positive radius. -/
+theorem isConfiguration_toConfiguration
+    (hpos : ∀ l, ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt D.field (D.α l) s) :
+    (D.toConfiguration hk hD).IsConfiguration G n where
   fg := hD.fg
   trdeg_le := hD.trdeg_le
   lm := hD.lm
@@ -275,6 +282,10 @@ theorem isConfiguration_toConfiguration : (D.toConfiguration hk hD).IsConfigurat
   flow := hD.flow
   groupLaw := hD.groupLaw
   torus := hD.torus
+  radius_pos l := by
+    obtain ⟨s, hs, hnn⟩ := hpos l
+    exact lt_of_lt_of_le (lt_min (hD.cap_pos l) hs)
+      (((D.toConfiguration hk hD).α l).min_cap_le_radius hnn)
   one_lt_γ := hD.one_lt_γ
   model := hD.model
   Ψ_mem := hD.Ψ_mem
@@ -326,31 +337,62 @@ end Configuration.Conclusion
 
 /-! ### The reduction of Statement C to configurations -/
 
-/-- **The reduction.** Over an F-finite field `k`, if every configuration has a conclusion, then Statement C holds over `k` for the class `G`: a datum is a configuration (`Charts.Datum.toConfiguration`), and a conclusion of it is a solution (`Charts.Configuration.Conclusion.IsConclusion.toSolution`). -/
+variable (k) in
+/-- The translations of data of Statement C have positive radius: each `α_l` is norm-nonincreasing at some `s > 0`. This is Question 21.3.1 for the fields of Statement C. -/
+def TranslationsHavePositiveRadius (n : ℕ)
+    (G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop) :
+    Prop :=
+  ∀ (κ : Type u) [Field κ] [IsAlgClosed κ] [Algebra k κ],
+    Cardinal.aleph0 < Algebra.trdeg k κ → Cardinal.mk k < Algebra.trdeg k κ →
+      ∀ D : Datum k κ, D.IsDatum (G κ) n →
+        ∀ l, ∃ s : ℝ≥0, 0 < s ∧ IsNormNonincreasingAt D.field (D.α l) s
+
+/-- Statement C gives positive radii to the translations of its data (Corollary 21.1.5): the radius `c > 0` of the variable of `α_l` in a solution has `c < γ s` at every `s > 0` at which `α_l` is not norm-nonincreasing, and `s = c / γ` is not such a point. -/
+theorem translationsHavePositiveRadius_of_stableChartWith {n : ℕ}
+    {G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (h : StableChartWith k n G) : TranslationsHavePositiveRadius k n G := by
+  intro κ _ _ _ h₀ hcard D hD l
+  obtain ⟨S, hS⟩ := h κ h₀ hcard D hD
+  by_contra H
+  push Not at H
+  have hγ : 0 < D.γ := zero_lt_one.trans hD.one_lt_γ
+  have hc := hS.radius_pos (S.ℓ l)
+  have hs : 0 < S.c (S.ℓ l) / D.γ := div_pos hc hγ
+  have hlt := hS.radius l _ hs (H _ hs)
+  rw [mul_div_cancel₀ _ hγ.ne'] at hlt
+  exact lt_irrefl _ hlt
+
+/-- **The reduction.** Over an F-finite field `k`, if the translations of data have positive radius and every configuration has a conclusion, then Statement C holds over `k` for the class `G`: a datum is a configuration (`Charts.Datum.toConfiguration`), and a conclusion of it is a solution (`Charts.Configuration.Conclusion.IsConclusion.toSolution`). Both hypotheses are necessary: the first by `Charts.translationsHavePositiveRadius_of_stableChartWith`. -/
 theorem stableChartWith_of_configurationsHaveConclusions {p : ℕ} [Fact p.Prime] [CharP k p]
     (hk : IsFFiniteField k p) {n : ℕ}
     {G : ∀ (κ : Type u) [Field κ] [Algebra k κ], (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
-    (h : ConfigurationsHaveConclusions k n G) : StableChartWith k n G := by
+    (hpos : TranslationsHavePositiveRadius k n G) (h : ConfigurationsHaveConclusions k n G) :
+    StableChartWith k n G := by
   intro κ _ _ _ h₀ hcard D hD
-  obtain ⟨S, hS⟩ := h κ h₀ hcard (D.toConfiguration hk hD) (Datum.isConfiguration_toConfiguration hk hD)
+  obtain ⟨S, hS⟩ := h κ h₀ hcard (D.toConfiguration hk hD)
+    (Datum.isConfiguration_toConfiguration hk hD (hpos κ h₀ hcard D hD))
   exact ⟨S.toSolution, hS.toSolution⟩
 
-/-- The reduction for the perfect form: if over every perfect field of characteristic `p` every configuration in transcendence degree `n`, with generic flows that fix `k`, has a conclusion, then `StableChartPerfectInDim p n` holds. -/
+/-- The reduction for the perfect form: if over every perfect field of characteristic `p` the translations of data have positive radius and every configuration in transcendence degree `n`, with generic flows that fix `k`, has a conclusion, then `StableChartPerfectInDim p n` holds. -/
 theorem stableChartPerfectInDim_of_configurationsHaveConclusions {p n : ℕ} [Fact p.Prime]
+    (hpos : ∀ (k : Type u) [Field k] [CharP k p] [PerfectRing k p],
+      TranslationsHavePositiveRadius k n (groundFixingFlows k))
     (h : ∀ (k : Type u) [Field k] [CharP k p] [PerfectRing k p],
       ConfigurationsHaveConclusions k n (groundFixingFlows k)) :
     StableChartPerfectInDim.{u} p n := by
   intro k _ _ _
   exact stableChartWith_of_configurationsHaveConclusions (isFFiniteField_of_perfectRing k p)
-    (h k)
+    (hpos k) (h k)
 
-/-- The reduction for the F-finite form: if over every F-finite field of characteristic `p` every configuration in transcendence degree `n`, with generic flows near the identity on `k`, has a conclusion, then `StableChartFFiniteInDim p n` holds. -/
+/-- The reduction for the F-finite form: if over every F-finite field of characteristic `p` the translations of data have positive radius and every configuration in transcendence degree `n`, with generic flows near the identity on `k`, has a conclusion, then `StableChartFFiniteInDim p n` holds. -/
 theorem stableChartFFiniteInDim_of_configurationsHaveConclusions {p n : ℕ} [Fact p.Prime]
+    (hpos : ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
+      TranslationsHavePositiveRadius k n (nearIdentityFlows k))
     (h : ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p →
       ConfigurationsHaveConclusions k n (nearIdentityFlows k)) :
     StableChartFFiniteInDim.{u} p n := by
   intro k _ _ hk
-  exact stableChartWith_of_configurationsHaveConclusions hk (h k hk)
+  exact stableChartWith_of_configurationsHaveConclusions hk (hpos k hk) (h k hk)
 
 end
 
