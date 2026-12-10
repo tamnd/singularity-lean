@@ -67,6 +67,7 @@ variable {P σ : Type*} [Field P] {w : Valuation P ℝ≥0}
 /-- Values are additive. -/
 theorem HasValueAt.add {z : σ → P} {f g : MvPowerSeries σ P} {y y' : P}
     (hf : HasValueAt w z f y) (hg : HasValueAt w z g y') : HasValueAt w z (f + g) (y + y') := by
+  classical
   intro ε hε
   obtain ⟨S, hS⟩ := hf ε hε
   obtain ⟨S', hS'⟩ := hg ε hε
@@ -213,7 +214,8 @@ theorem PolydiscHull.unitNorm_ex (h : M) : unitNorm w (H.ex h) = w (η h) := by
   refine le_antisymm (gaussNorm_le_of_forall_le (by positivity) fun u => ?_) ?_
   · rw [gaussTerm_one]
     exact_mod_cast H.valuation_coeff_le h u
-  · have := ((H.isUnitRestricted h).isGaussBounded fun _ => one_pos).gaussTerm_le 0
+  · have hb : IsUnitBounded w (H.ex h) := (H.isUnitRestricted h).isGaussBounded fun _ => one_pos
+    have := IsGaussBounded.gaussTerm_le hb 0
     rwa [gaussTerm_one, coeff_zero_eq_constantCoeff_apply, H.constantCoeff_ex] at this
 
 variable {H}
