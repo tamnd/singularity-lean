@@ -3027,6 +3027,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The bound on wound transporters follows from the four inputs, by strong induction on the length of a unipotent tower containing the transporter.'
+    - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. An infinite set lies in an ultrafilter that is finer than the cofinite filter.'
+    - name: Singularity.Wound.evalGermId_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Evaluation of polynomials in one variable at the identity germ of an ultrapower along an ultrafilter finer than the cofinite filter is injective, since a nonzero polynomial has finitely many roots.'
+    - name: Singularity.Wound.exists_generic_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32c of the plan for the proof of Statement F. Generic points: if a coordinate takes infinitely many values on a set S of points of a finite power of a field, then for every element t of an algebraically closed extension that is transcendental, there is a point with that coordinate equal to t at which every polynomial vanishing on S vanishes. Proved with an ultrapower and the Zariski lemma.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
