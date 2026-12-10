@@ -2603,6 +2603,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. In the setting of Statement F, a function field of characteristic p with a real absolute value whose valuation ring contains k embeds isometrically into a large valued field over k.'
+    - name: Singularity.Charts.distance_le_of_forall_aeval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. In kappa((t^R)) of characteristic p, if E is closed under p-th roots and every root of the minimal polynomial of x over E is within r of x, then dist(x, E) <= r.'
+    - name: Singularity.Charts.distance_le_of_forall_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. In kappa((t^R)) of characteristic p, for M inside E with E closed under p-th roots, if every conjugate of x over M is within r of x, then dist(x, E) <= r.'
+    - name: Singularity.Charts.mem_perfectClosure_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. The perfect closure of a subfield M in kappa((t^R)) is closed under p-th roots.'
+    - name: Singularity.Charts.distance_perfectClosure_le_of_forall_isConjRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. Ax''s bound in characteristic p with constant 1: if every conjugate of x over M is within r of x, then dist(x, M^perf) <= r.'
+    - name: Singularity.Charts.IsModelField.forall_distance_perfectClosure_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. Theorem 5.3.7 for a family of elements, for a field kappa of Definition 20.2.1: elements moved by at most r by every isometric automorphism fixing M lie within r of M^perf.'
+    - name: Singularity.Charts.IsModelField.distance_perfectClosure_eq_sSup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F39 of the plan for the proof of Statement F. Theorem 5.3.7 for a field kappa of Definition 20.2.1: dist(tau, M^perf) is the supremum of |g(tau) - tau| over the isometric automorphisms g fixing M.'
     - name: Singularity.LargeField.res
       kind: definition
       status: proved
