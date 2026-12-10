@@ -25817,7 +25817,15 @@ status:
     - name: Singularity.finite_isClosed_compl_regularLocus
       kind: theorem
       status: proved
-      note: 'Volume 4, Theorem 1.2.4 of the handbook, for schemes. If Reg(X) is open, the singular locus of a normal Noetherian scheme of dimension at most 2 is a finite set of closed points. The openness of Reg(X) for excellent surfaces is not proved.'
+      note: 'Volume 4, Theorem 1.2.4 of the handbook, for schemes. If Reg(X) is open, the singular locus of a normal Noetherian scheme of dimension at most 2 is a finite set of closed points. The openness of Reg(X) for excellent schemes is regularLocus_isOpen_of_isExcellentScheme, and the excellent case is finite_isClosed_compl_regularLocus_of_isExcellentScheme.'
+    - name: Singularity.regularLocus_isOpen_of_isExcellentScheme
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.4 of the handbook, the openness input. The regular locus of an excellent scheme is open, since each affine open ring is excellent and so J-1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.finite_isClosed_compl_regularLocus_of_isExcellentScheme
+      kind: theorem
+      status: proved
+      note: 'Volume 4, Theorem 1.2.4 of the handbook, last sentence, for schemes. The singular locus of a normal excellent Noetherian scheme of dimension at most 2 is a finite set of closed points of dimension 2, with no hypothesis on Reg(X). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.cuspPair_inter
       kind: theorem
       status: proved
