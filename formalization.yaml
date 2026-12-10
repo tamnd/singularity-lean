@@ -24381,6 +24381,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 8, Lemma 2.1.3 of the handbook, with the regularity of A[[u, v]] as a hypothesis.'
+    - name: Singularity.Algebra.isRegularLocalRing_mvPowerSeries_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 8, the input of Lemma 2.1.3 of the handbook [Mat89, Theorem 19.5]: if A is a regular local ring and the set of variables is finite, then A[[X]] is a regular local ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_iff_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Lemma 2.1.3 of the handbook, as in the book, with no hypothesis: for a regular local ring A and h in the maximal ideal, A[[u, v]]/(uv - h) is regular if and only if h is not in the square of the maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_X_mul_X_sub_C_monomial_iff_of_isRegularLocalRing
+      kind: theorem
+      status: proved
+      note: 'Volume 8, Corollary 2.1.4 of the handbook, as in the book, with no hypothesis: for a regular local ring A and h a unit times a monomial in a minimal set of generators of the maximal ideal, A[[u, v]]/(uv - h) is regular if and only if the exponents add up to 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.valuation_chartEval_inv_div_lt_one_iff
       kind: theorem
       status: proved
