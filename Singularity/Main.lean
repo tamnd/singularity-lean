@@ -96,6 +96,7 @@ import Singularity.Frames.CubeMaps
 import Singularity.Frames.CubeVariety
 import Singularity.Frames.CubeNormalizedBlowup
 import Singularity.Frames.CubeLogRegular
+import Singularity.Frames.CubeControlBaseChange
 import Singularity.Frames.CubeField
 import Singularity.Frames.CubeFlow
 import Singularity.Frames.CubeFlowBound

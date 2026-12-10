@@ -97257,3 +97257,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC6d). Volume 10, Section 21.3, Part 1(d): for |b''|, |b''''| ≤ ρ on a ball of realization and an isometric automorphism g of Ω with g = Q_{b''} on L and g(b'''') = b'''', g(Q_{b''''}(f)) = Q_{b'''' + b'' + c b'''' b''}(f). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegular_stalk_of_iso
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, along an isomorphism: for an isomorphism of W with A(n; V) and a point w of W over a point of V whose local ring is Noetherian, contains a prime field and is log regular for P, the local ring of W at w is log regular for every ideal with the radical of the product of P O and the pullbacks of all the t_v. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegular_stalk_of_isPullback
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, for a base change W of the projection A(n; Z) to Z along V to Z: the local ring of W at w is log regular for every ideal with the radical of the product of P O and the pullbacks of all the t_v, when the local ring of V below w is Noetherian, contains a prime field and is log regular for P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.BethPoint.rpowPos_comap_rpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6, rescaled points: the restriction along f of the power w^a, raised to the power b/a, is the power b of the restriction of w. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.prod_eq_prod_mul_prod_sdiff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6, coordinates of cube frames: a product over a finite set T of variables is the product over S, a subset of T, times the product over T minus S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.stalkIdeal_cubeBoundary_sdiff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6, boundaries of cube frames: for a map q of cube frames from X_T to X_S, the boundary of the cube A_T is the pullback along q of the boundary of the cube A_S times the coordinates t_v for v in T minus S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.cubeControlBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6: LinkFrame.CubeControlBaseChange holds for every link frame over an F-finite field of characteristic p. Control between cube frames is preserved by the base change X_T over X_S: the normalized blowup of X_T is the base change of that of X_S, its local rings are log regular by Statement P(a2), and Lemma 9.3.6 compares the Taylor coefficient ideals. The axioms are propext, Classical.choice and Quot.sound.'
