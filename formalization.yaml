@@ -8543,6 +8543,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). On the slice N l_v = M (log |a| - log |b|) of L_(S + v) over w in L_S, |r|_w = |b|_w^(M K) |Xi|_z^N for Xi = sum Xi_i O t_v^i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.map_colon_singleton_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Localization commutes with the colon (I : x) by one element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.colonIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The ideal sheaf (J : t) of the sections g with g t in J, for a global section t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_colonIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). g is a section of (J : t) if and only if g t is a section of J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.colonIdeal_pow_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). (J : t^n) is contained in (J : t^m) for n <= m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mul_ofIdealTop_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). If I is contained in (J : t^n), then I t^n is contained in J. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The coefficient ideal Xi_n = (Xi : t^n) meet O_Y on Y for a map q : X -> Y: the push forward of (Xi : t^n). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_coeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For q affine, g is a section of Xi_n on U if and only if q^* g t^n is a section of Xi on the preimage of U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.coeffIdeal_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The coefficient ideals Xi_n increase with n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.comap_coeffIdeal_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Xi_n O_X t^n is contained in Xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_forall_le_of_monotone
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). An increasing sequence of ideal sheaves on a quasi-compact locally noetherian scheme has a term containing all of them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.disjoint_biSup_of_iSupIndep
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). Sums of independent additive subgroups over disjoint sets of indices are disjoint. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_of_isGradedBy_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For a graded subgroup S and a map f on the weights, if x lies in the weights over n, y in the other weights and x + y in S, then x lies in S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sectionsToFunctionField_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The map from the sections on an open set of an integral scheme to the function field is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.exists_eq_eval₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). On U x A^S, U affine, every section of X_S is a polynomial in the coordinates t_v with coefficients pulled back from U. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.isAffineHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A map of cube frames is affine. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.reesIdeal_coeffIdeal_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The sum over i <= K of Xi_i O t_v^i is contained in Xi for the coefficient ideals Xi_i = (Xi : t_v^i) meet O. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.sectionsToFunctionField_monomial_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). A monomial b t^d on U_x x A^T lies in the sum of the weights (l, a) of the torus with a_v = d_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_monomial_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For T = S + v, a monomial b t^d on U_x x A^T is q^* g t_v^(d_v) for a section g of X_S on U_x x A^S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.ideal_stableOpen_le_reesIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). The sections of an invariant ideal Xi of X_(S + v) on U_x x A^(S + v) lie in the sum over i <= K of Xi_i O t_v^i once the coefficient ideals are constant from K on: the part of degree n in t_v of a section of Xi lies in Xi as Xi is graded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.eq_reesIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). An ideal Xi of X_(S + v) invariant under the torus is the sum over i <= K of Xi_i O t_v^i for the coefficient ideals Xi_i = (Xi : t_v^i) meet O_(X_S) and some K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_idealNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). An invariant ideal Xi of X_(S + v) has |Xi|_u = max over i <= K of |Xi_i|_w |t_v|_u^i at every point u of the link over w, for the coefficient ideals Xi_i = (Xi : t_v^i) meet O_(X_S). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.exists_idealNorm_cubeIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5b (P.c2, Question 11.3.5). For v not in S, a stable ideal Xi of X_(S + v) in G(A) is the sum over i <= K of Xi_i O t_v^i, so |Xi|_z = max over i <= K of |Xi_i|_w |t_v|_z^i at every point z of L_(S + v) over w in L_S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
