@@ -2367,6 +2367,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F10 of the plan for the proof of Statement F. A large valued field over k has uncountable transcendence degree over k.'
+    - name: Singularity.Wound.IsLowerUnitriangular
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. A square matrix is lower unitriangular if it is lower triangular with ones on the diagonal; such matrices form a group (mul, inv).'
+    - name: Singularity.Wound.linearSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. The linear substitution X_a to sum_l g_al X_l of a square matrix g on polynomials in m variables; substituting g h is substituting g and then h (linearSubst_mul).'
+    - name: Singularity.Wound.Stabilizes
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. A matrix g over L stabilizes a set J of polynomials over k if its linear substitution maps the L-span of the image of J into itself.'
+    - name: Singularity.Wound.IsWoundOver
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. A set J of polynomials over k is wound over a k-algebra L if every lower unitriangular polynomial curve gamma(t) over L[t] with gamma(0) = 1 that stabilizes J is the constant curve 1.'
+    - name: Singularity.Wound.IsWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. A set J of polynomials over k is wound if it is wound over the separable closure of k.'
+    - name: Singularity.Wound.IsWoundOver.eq_map_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. If a finite set J is wound over the field L, every lower unitriangular polynomial curve gamma(t) over L[t] that stabilizes J is constant, equal to gamma(0).'
+    - name: Singularity.Wound.IsWoundOver.eq_map_C_of_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. The same constancy of stabilizing curves when the k-span of J is finite dimensional.'
+    - name: Singularity.Wound.Stabilizes.inv_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Over a field, the inverse of a lower unitriangular matrix that stabilizes a finite set J also stabilizes J.'
+    - name: Singularity.Wound.isWoundOver_congr_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Woundness of J depends only on the k-span of J.'
+    - name: Singularity.Wound.isWoundOver_of_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. In at most one variable every set of polynomials is wound.'
+    - name: Singularity.Wound.IsWoundOver.of_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Woundness over a k-algebra descends along an injective map of k-algebras into it.'
+    - name: Singularity.Wound.IsWound.isWoundOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. A wound set is wound over every separable algebraic extension of k, in particular over k itself.'
+    - name: Singularity.Wound.isWoundOver_image_linearSubst_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F27 of the plan for the proof of Statement F. Woundness is invariant under a lower unitriangular linear change of coordinates over k.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
