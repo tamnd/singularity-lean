@@ -299,19 +299,22 @@ theorem LogChart.isFaceChart_localization {R : Type u} [CommRing R] [IsLocalRing
   isUnit_iff := C.isUnit_algebraMap_mono_iff 𝔭
   mem_nonZeroDivisors := C.algebraMap_mono_mem_nonZeroDivisors 𝔭
   isRegular := by
+    let _ : Algebra (ZMod p) R := ZMod.algebra R p
     let I := C.stratumIdeal 𝔭
     have : CharP (R ⧸ I) p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (by
       rw [← map_natCast (Ideal.Quotient.mk I), CharP.cast_eq_zero, map_zero])
-    have h𝔭 : ∀ a, (C.stratumChart p 𝔭).mono a ∉ 𝔭.map (Ideal.Quotient.mk I) := fun a h => by
-      rw [show (C.stratumChart p 𝔭).mono a = _ from C.stratumChart_mono p 𝔭 a,
-        Ideal.mem_quotient_iff_mem (C.stratumIdeal_le 𝔭)] at h
-      exact (C.coe_mem_face_iff _).1 (Face.mem_monoid.1 a.2) h
-    have := (C.stratumChart p 𝔭).isRegularLocalRing_localization_of_forall_mono_notMem p
+    have h𝔭 : ∀ a, (C.stratumChart (ZMod p) 𝔭).mono a ∉ 𝔭.map (Ideal.Quotient.mk I) :=
+      fun a h => by
+        rw [show (C.stratumChart (ZMod p) 𝔭).mono a = _ from C.stratumChart_mono (ZMod p) 𝔭 a,
+          Ideal.mem_quotient_iff_mem (C.stratumIdeal_le 𝔭)] at h
+        exact (C.coe_mem_face_iff _).1 (Face.mem_monoid.1 a.2) h
+    have := (C.stratumChart (ZMod p) 𝔭).isRegularLocalRing_localization_of_forall_mono_notMem p
       (hR.quotient I) (𝔭.map (Ideal.Quotient.mk I)) h𝔭
     rw [Face.chartIdeal, C.span_algebraMap_mono_eq_map_stratumIdeal 𝔭]
     exact IsRegularLocalRing.of_ringEquiv (C.stratumLocalizationEquiv 𝔭).symm
   dim_eq := by
-    obtain ⟨c, hc, hdim⟩ := C.exists_ringKrullDim_quotient_map_stratumIdeal 𝔭 p
+    let _ : Algebra (ZMod p) R := ZMod.algebra R p
+    obtain ⟨c, hc, hdim⟩ := C.exists_ringKrullDim_quotient_map_stratumIdeal 𝔭 (ZMod p)
     have hr := Face.quotRank_add_rank C.isToric (C.isFaceOf_face 𝔭)
     have hle := Face.rank_le (C.face 𝔭)
     refine ⟨c, ?_, ?_⟩

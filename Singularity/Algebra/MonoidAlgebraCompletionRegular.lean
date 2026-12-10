@@ -15,14 +15,14 @@ Let `K` be a field and `M` a finitely generated commutative monoid with a gradin
 
 The general step is flat ascent: if `B` is a regular `A`-algebra and `P` is a prime of `B` over `p`, then `A_p → B_P` is flat and local, and its closed fibre is a local ring of the fibre `κ(p) ⊗_A B`, which is regular. So `B_P` is regular when `A_p` is.
 
-This is used for Kato's generization statement (7.1) in characteristic `p`, in the proof of Appendix A.3.2 of Volume 10 of the handbook.
+This is used for Kato's generization statement (7.1) in equal characteristic, in the proof of Appendix A.3.2 of Volume 10 of the handbook.
 
 ## Main results
 
 * `exists_adicCompletionRingEquiv_of_map_degIdeal_eq`: the isomorphism `Ŝ ≅ T̂`, compatible with the maps from `K[M]`.
 * `isRegularLocalRing_localization_of_isRegularAlgebra`: for a regular `A`-algebra `B` and a prime `P` of `B` over `p`, `B_P` is regular when `A_p` is.
 * `isRegularLocalRing_localization_adicCompletion_of_isGRing`: the same for the completion of a local ring of a G-ring.
-* `isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing`, `isRegularLocalRing_localization_of_map_degIdeal_eq`: `T̂_P` is regular when `K[M]_p` is, for `K[M]` a G-ring, or `K` an F-finite field.
+* `isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing`: `T̂_P` is regular when `K[M]_p` is, for `K[M]` a G-ring.
 -/
 
 open IsLocalRing AddMonoidAlgebra Algebra.TensorProduct
@@ -197,23 +197,5 @@ theorem isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing {K : Type 
       rw [he]
     exact isRegularLocalRing_localization_of_eq hc
   exact IsRegularLocalRing.of_ringEquiv (Localization.localRingEquiv (P.comap e) P e rfl)
-
-/-- **The completion of `T` is regular at the primes over regular points of `K[M]`, for `K` F-finite.** The case of `isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing` where `K` is an F-finite field of characteristic `p`: then `K[M]` is F-finite, so a G-ring. -/
-theorem isRegularLocalRing_localization_of_map_degIdeal_eq {K : Type u} {M : Type} {ι : Type*}
-    {T : Type u} [Field K] [AddCommMonoid M] [AddMonoid.FG M] [Fintype ι] (deg : M →+ ℕ)
-    (hdeg : ∀ m, deg m = 0 → m = 0) (φ : M →+ (ι → ℤ)) (hφ : Function.Injective φ) [CommRing T]
-    [IsLocalRing T] [IsNoetherianRing T] (θ : AddMonoidAlgebra K M →+* T)
-    (hmap : (degIdeal deg 1).map θ = maximalIdeal T) (hres : ∀ t : T, ∃ x, t - θ x ∈ maximalIdeal T)
-    (hdim : (Fintype.card ι : WithBot ℕ∞) ≤ ringKrullDim T) {p : ℕ} [Fact p.Prime] [CharP K p]
-    (hK : IsFFinite K p) (P : Ideal (AdicCompletion (maximalIdeal T) T)) [P.IsPrime]
-    (hP : IsRegularLocalRing (Localization.AtPrime
-      (P.comap ((algebraMap T (AdicCompletion (maximalIdeal T) T)).comp θ)))) :
-    IsRegularLocalRing (Localization.AtPrime P) := by
-  have : IsNoetherianRing (AddMonoidAlgebra K M) :=
-    Algebra.FiniteType.isNoetherianRing K (AddMonoidAlgebra K M)
-  have : CharP (AddMonoidAlgebra K M) p :=
-    charP_of_injective_algebraMap (algebraMap K (AddMonoidAlgebra K M)).injective p
-  exact isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing deg hdeg φ hφ θ hmap hres
-    hdim (isGRing_of_isFFinite (hK.of_finiteType (B := AddMonoidAlgebra K M))) P hP
 
 end Singularity.Algebra

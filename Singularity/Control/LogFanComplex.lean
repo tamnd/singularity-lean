@@ -73,7 +73,8 @@ theorem rank_add_rank_face_generizationPrime {s t : W} (h : s ⤳ t) :
   let _ := (W.presheaf.stalkSpecializes h).hom.toAlgebra
   have := isLocalization_stalkSpecializes h
   have : CharP (W.presheaf.stalk t) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (hp t)
-  refine (C t).rank_add_rank_face_of_isLocalization (generizationPrime h) (C s) p
+  let _ := ZMod.algebra (W.presheaf.stalk t) p
+  refine (C t).rank_add_rank_face_of_isLocalization (generizationPrime h) (C s) (ZMod p)
     (fun a => ?_) (fun b => ?_)
   · obtain ⟨u, hu⟩ := exists_unit_mul_faceMap hp N h a
     exact ⟨u, _, hu⟩
@@ -91,7 +92,8 @@ theorem isLogStratumPoint_iff_generizationPrime {η t : W} (h : η ⤳ t) :
   constructor
   · intro hst
     have : CharP (W.presheaf.stalk t) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (hp t)
-    have := (C t).isPrime_stratumIdeal p (generizationPrime h)
+    let _ := ZMod.algebra (W.presheaf.stalk t) p
+    have := (C t).isPrime_stratumIdeal (ZMod p) (generizationPrime h)
     obtain ⟨y, hy, hgy⟩ := exists_generizationPrime_eq t ((C t).stratumIdeal (generizationPrime h))
     have hyη : y ⤳ η := (generizationPrime_le_iff hy h).1 (hgy.le.trans ((C t).stratumIdeal_le _))
     have hyη' : y = η := by
@@ -207,8 +209,9 @@ noncomputable def logFanComplex (hfin : {η : W | IsLogStratumPoint π η}.Finit
     exact rank_add_rank_face_generizationPrime hp N h
   exists_map_of_isFace t F hF := by
     have : CharP (W.presheaf.stalk t.1) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (hp t.1)
-    obtain ⟨𝔭, h𝔭, hF𝔭⟩ := (C t.1).exists_isPrime_face_eq p hF
-    have := (C t.1).isPrime_stratumIdeal p 𝔭
+    let _ := ZMod.algebra (W.presheaf.stalk t.1) p
+    obtain ⟨𝔭, h𝔭, hF𝔭⟩ := (C t.1).exists_isPrime_face_eq (ZMod p) hF
+    have := (C t.1).isPrime_stratumIdeal (ZMod p) 𝔭
     obtain ⟨s, h, hs⟩ := exists_generizationPrime_eq t.1 ((C t.1).stratumIdeal 𝔭)
     have hst : IsLogStratumPoint π s := (isLogStratumPoint_iff_generizationPrime hp N h).2
       (hs.trans ((C t.1).stratumIdeal_congr (((C t.1).face_stratumIdeal 𝔭).symm.trans
@@ -232,7 +235,8 @@ theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}
   have hprime : ∀ z : W, ((C z).stratumIdeal (maximalIdeal (W.presheaf.stalk z))).IsPrime :=
     fun z =>
       have : CharP (W.presheaf.stalk z) p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (hp z)
-      (C z).isPrime_stratumIdeal p _
+      letI := ZMod.algebra (W.presheaf.stalk z) p
+      (C z).isPrime_stratumIdeal (ZMod p) _
   choose η hη hgp using fun z : W =>
     have := hprime z
     exists_generizationPrime_eq z ((C z).stratumIdeal (maximalIdeal (W.presheaf.stalk z)))
