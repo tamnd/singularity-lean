@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Finitely generated algebras over a G-ring containing a field of characteristic 0 are G-rings (`Algebra/FiniteTypeGRingCharZero.lean`): Matsumura, Theorem 32.4, in characteristic 0 (`IsGRing.of_finiteType_of_charZero`), with `IsQuasiExcellent.of_finiteType_of_charZero` and `IsExcellent.of_finiteType_of_charZero`, so clause 2 of Theorem 6.2.4 of Volume 10 holds with no G-ring hypothesis for rings containing a field of characteristic 0.
+
 ## 0.11.165 - 2026-12-10
 
 Theorems 12.1.3 and 6.5.6 hold over a field of characteristic 0, finitely generated algebras over complete local rings are G-rings in characteristic 0 and excellent in characteristic p with an F-finite residue field, the chart facts of Lemma 3.1.7 are proved, and the Jacobson correspondence in degree p is proved.

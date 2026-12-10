@@ -483,6 +483,7 @@ import Singularity.Algebra.GRingFiniteType
 import Singularity.Algebra.GRingJacobianMinors
 import Singularity.Algebra.GRingJacobianCompletion
 import Singularity.Algebra.GRingCompleteFiniteType
+import Singularity.Algebra.FiniteTypeGRingCharZero
 import Singularity.Algebra.RegularMapCharZero
 import Singularity.Algebra.RegularBaseChangeCharZero
 import Singularity.Algebra.PolynomialCompletionComparison
