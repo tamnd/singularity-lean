@@ -72,7 +72,9 @@ is integrally closed, since it has the log chart `LogBlowup.chartAt`. -/
 theorem isIntegrallyClosed_localization
     (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) :
     IsIntegrallyClosed (Localization.AtPrime 𝔮) :=
-  (chartAt C q j 𝔮 p h𝔮 (P.map (algebraMap R (Localization.AtPrime 𝔮))) rfl).isIntegrallyClosed p
+  letI := ZMod.algebra (Localization.AtPrime 𝔮) p
+  (chartAt C q j 𝔮 p h𝔮 (P.map (algebraMap R (Localization.AtPrime 𝔮))) rfl).isIntegrallyClosed
+    (ZMod p)
 
 /-- If the monoid `Q'` of the chart of `(B_j)_𝔮` is free, then `(B_j)_𝔮` is a regular local ring
 (Proposition 6.3.4(2)). -/

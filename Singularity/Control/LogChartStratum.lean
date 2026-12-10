@@ -225,16 +225,19 @@ theorem isToricMonoid_face :
 
 variable [CharP R p]
 
+attribute [local instance 10] ZMod.algebra
+
 /-- `J_F R = I_{Q \ F}`. -/
 theorem map_monoIdeal_face :
-    (Face.monoIdeal (ZMod p) C.monoid (C.face 𝔭)).map (C.monoMap p) = C.stratumIdeal 𝔭 := by
+    (Face.monoIdeal (ZMod p) C.monoid (C.face 𝔭)).map (C.monoMap (ZMod p)) = C.stratumIdeal 𝔭 := by
   rw [Face.monoIdeal, Ideal.map_span, ← Set.range_comp]
-  exact congrArg Ideal.span (congrArg Set.range (funext fun a => monoMap_single_one (C := C) p _))
+  exact congrArg Ideal.span
+    (congrArg Set.range (funext fun a => monoMap_single_one (C := C) (ZMod p) _))
 
 /-- The map `𝔽_p[F] → R / I_{Q \ F}`, `t^a ↦ e^a`. -/
 noncomputable def stratumMap :
     AddMonoidAlgebra (ZMod p) (Face.monoid (C.face 𝔭)) →+* R ⧸ C.stratumIdeal 𝔭 :=
-  (Ideal.Quotient.mk _).comp ((C.monoMap p).comp (Face.algSect (C.isFaceOf_face 𝔭)))
+  (Ideal.Quotient.mk _).comp ((C.monoMap (ZMod p)).comp (Face.algSect (C.isFaceOf_face 𝔭)))
 
 theorem stratumMap_single_one (x : Face.monoid (C.face 𝔭)) :
     C.stratumMap p 𝔭 (single x 1) =
@@ -246,8 +249,8 @@ theorem stratumMap_single_one (x : Face.monoid (C.face 𝔭)) :
 theorem flat_stratumMap [Fact p.Prime] [IsNoetherianRing R] : (C.stratumMap p 𝔭).Flat := by
   let A := AddMonoidAlgebra (ZMod p) C.monoid
   let J := Face.monoIdeal (ZMod p) C.monoid (C.face 𝔭)
-  let _ : Algebra A R := (C.monoMap p).toAlgebra
-  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap p)
+  let _ : Algebra A R := (C.monoMap (ZMod p)).toAlgebra
+  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap (ZMod p))
   have : Module.Flat (A ⧸ J) (R ⧸ J.map (algebraMap A R)) :=
     Module.Flat.of_linearEquiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor R J).toLinearEquiv
   have h1 : (algebraMap (A ⧸ J) (R ⧸ J.map (algebraMap A R))).Flat :=

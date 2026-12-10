@@ -199,11 +199,13 @@ theorem faceLocMono_zero : faceLocMono (zero_mem (faceLocMonoid C q j 𝔮)) = 1
 
 variable (p : ℕ) [CharP R p]
 
+attribute [local instance 10] ZMod.algebra
+
 /-- The ring map `𝔽_p[P_j + L] → (R / I_Q)[L]`, `t^c ↦ [c ∈ L] t^c`. -/
 noncomputable def faceLatticeHom :
     AddMonoidAlgebra (ZMod p) (faceLocMonoid C q j 𝔮) →+*
       AddMonoidAlgebra (R ⧸ C.boundaryIdeal) (faceLattice C q j 𝔮) :=
-  liftNCRingHom ((algebraMap R _).comp (ZMod.castHom dvd_rfl R))
+  liftNCRingHom ((algebraMap R _).comp (algebraMap (ZMod p) R))
     (faceLatticeChar C q j 𝔮 (R ⧸ C.boundaryIdeal)) fun _ _ => Commute.all _ _
 
 variable {C q j 𝔮} in
@@ -216,7 +218,7 @@ theorem faceLatticeHom_single {c : Fin C.rank → ℤ} (hc : c ∈ faceLocMonoid
 theorem faceLatticeHom_comp (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) :
     (faceLatticeHom C q j 𝔮 p).comp
         (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion (monoid_le_faceLocMonoid C q j 𝔮))) =
-      (algebraMap R _).comp (C.monoMap p) := by
+      (algebraMap R _).comp (C.monoMap (ZMod p)) := by
   refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun a => ?_)
   · simp [faceLatticeHom, monoMap_single, C.mono_zero]
   · rw [RingHom.comp_apply, RingHom.comp_apply, mapDomainRingHom_apply, mapDomain_single,
@@ -278,12 +280,12 @@ variable [Fact p.Prime] [IsNoetherianRing R]
 /-- The `R`-algebra map `R ⊗_{𝔽_p[Q]} 𝔽_p[P_j + L] → (R / I_Q)[L]`, `r ⊗ t^c ↦ [c ∈ L] r t^c`. -/
 noncomputable def faceLocTensorHom
     (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) :
-    letI := (C.monoMap p).toAlgebra
+    letI := (C.monoMap (ZMod p)).toAlgebra
     letI := (mapDomainRingHom (ZMod p)
       (AddSubmonoid.inclusion (monoid_le_faceLocMonoid C q j 𝔮))).toAlgebra
     R ⊗[AddMonoidAlgebra (ZMod p) C.monoid] AddMonoidAlgebra (ZMod p) (faceLocMonoid C q j 𝔮) →ₐ[R]
       AddMonoidAlgebra (R ⧸ C.boundaryIdeal) (faceLattice C q j 𝔮) :=
-  letI := (C.monoMap p).toAlgebra
+  letI := (C.monoMap (ZMod p)).toAlgebra
   letI := (mapDomainRingHom (ZMod p)
     (AddSubmonoid.inclusion (monoid_le_faceLocMonoid C q j 𝔮))).toAlgebra
   Algebra.TensorProduct.lift (S := R) (A := R)
@@ -300,7 +302,7 @@ include p in
 noncomputable def faceLocQuotientHom
     (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) :
     faceLocAlg C q j 𝔮 →ₐ[R] AddMonoidAlgebra (R ⧸ C.boundaryIdeal) (faceLattice C q j 𝔮) :=
-  letI := (C.monoMap p).toAlgebra
+  letI := (C.monoMap (ZMod p)).toAlgebra
   letI := (mapDomainRingHom (ZMod p)
     (AddSubmonoid.inclusion (monoid_le_faceLocMonoid C q j 𝔮))).toAlgebra
   (faceLocTensorHom C q j 𝔮 p h𝔮).comp
@@ -312,7 +314,7 @@ theorem faceLocQuotientHom_faceLocMono
     (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) {c : Fin C.rank → ℤ}
     (hc : c ∈ faceLocMonoid C q j 𝔮) :
     faceLocQuotientHom C q j 𝔮 p h𝔮 (faceLocMono hc) = faceLatticeFun C q j 𝔮 _ c := by
-  let _ := (C.monoMap p).toAlgebra
+  let _ := (C.monoMap (ZMod p)).toAlgebra
   let _ := (mapDomainRingHom (ZMod p)
     (AddSubmonoid.inclusion (monoid_le_faceLocMonoid C q j 𝔮))).toAlgebra
   have e : faceLocMono hc = C.monoAlgEquiv p (monoid_le_faceLocMonoid C q j 𝔮)

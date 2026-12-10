@@ -134,6 +134,8 @@ section CharP
 
 variable (p : ℕ) [Fact p.Prime] [CharP R p] [IsNoetherianRing R]
 
+attribute [local instance 10] ZMod.algebra
+
 include p
 
 /-- **The strata are prime.** For a log chart of a Noetherian local ring of characteristic `p` and a prime `𝔭`, the ideal `I_{Q \ F_𝔭}` of the stratum of `𝔭` is prime: `R / I_{Q \ F_𝔭}` has a log chart with monoid `F_𝔭` (`LogChart.stratumChart`), so it is a domain. -/
@@ -141,20 +143,20 @@ theorem isPrime_stratumIdeal (𝔭 : Ideal R) [𝔭.IsPrime] : (C.stratumIdeal �
   have : CharP (R ⧸ C.stratumIdeal 𝔭) p :=
     (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (by
       rw [← map_natCast (Ideal.Quotient.mk (C.stratumIdeal 𝔭)), CharP.cast_eq_zero, map_zero])
-  have : IsDomain (R ⧸ C.stratumIdeal 𝔭) := (C.stratumChart p 𝔭).isDomain p
+  have : IsDomain (R ⧸ C.stratumIdeal 𝔭) := (C.stratumChart p 𝔭).isDomain (ZMod p)
   exact (Ideal.Quotient.isDomain_iff_prime _).1 this
 
 /-- **Every face is the face of a prime.** For a face `F` of `Q` there is a prime `𝔭` of `R` with `{a ∈ Q : e^a ∉ 𝔭} = F`: by going down for the flat map `𝔽_p[Q] → R`, a prime of `R` lies over the prime `J_F` of `𝔽_p[Q]`. -/
 theorem exists_isPrime_face_eq {F : AddSubmonoid (Fin C.rank → ℤ)} (hF : IsFaceOf F C.monoid) :
     ∃ (𝔭 : Ideal R) (_ : 𝔭.IsPrime), C.face 𝔭 = F := by
   let A := AddMonoidAlgebra (ZMod p) C.monoid
-  let _ : Algebra A R := (C.monoMap p).toAlgebra
-  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap p)
+  let _ : Algebra A R := (C.monoMap (ZMod p)).toAlgebra
+  have : Module.Flat A R := RingHom.flat_algebraMap_iff.mp (C.flat_monoMap (ZMod p))
   have : (Face.monoIdeal (ZMod p) C.monoid F).IsPrime := Face.isPrime_monoIdeal hF
   have hJ : Face.monoIdeal (ZMod p) C.monoid F ≤ (maximalIdeal R).under A := by
     refine Ideal.span_le.2 ?_
     rintro _ ⟨⟨a, ha⟩, rfl⟩
-    change C.monoMap p (single a 1) ∈ maximalIdeal R
+    change C.monoMap (ZMod p) (single a 1) ∈ maximalIdeal R
     rw [monoMap_single_one]
     refine (mem_maximalIdeal _).2 (C.not_isUnit a fun h => ha ?_)
     rw [h, ZeroMemClass.coe_zero]
@@ -170,12 +172,12 @@ theorem exists_isPrime_face_eq {F : AddSubmonoid (Fin C.rank → ℤ)} (hF : IsF
     refine hc' ?_
     have h := (Face.single_mem_monoIdeal_iff (k := ZMod p) hF ⟨c, hc⟩).2 hcF
     rw [hlo.over] at h
-    rw [← monoMap_single_one (C := C) p]
+    rw [← monoMap_single_one (C := C) (ZMod p)]
     exact h
   · intro hcF
     refine ⟨hF.le hcF, fun h => ?_⟩
     have h' : single (⟨c, hF.le hcF⟩ : C.monoid) (1 : ZMod p) ∈ 𝔭.under A := by
-      change C.monoMap p _ ∈ 𝔭
+      change C.monoMap (ZMod p) _ ∈ 𝔭
       rwa [monoMap_single_one]
     rw [← hlo.over] at h'
     exact (Face.single_mem_monoIdeal_iff hF _).1 h' hcF
