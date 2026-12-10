@@ -91048,6 +91048,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause for rings in all characteristics, given CompleteLocalNagataOf 0: the named statement FiniteNormalizationOverQuasiExcellent, since CompleteLocalNagataOf 0 gives NagataBirationalN1 0 (Step 5 of Stacks, Tag 0334). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isQuasiExcellent_sections_of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for f : X -> Y locally of finite type and affine opens U of X and V of Y with f(U) in V, if the sections on V form a quasi-excellent ring and the sections on U form a G-ring, then the sections on U form a quasi-excellent ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isExcellent_sections_of_locallyOfFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: the same with excellent in place of quasi-excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algebra_finiteType_sections
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X locally of finite type over a field k, the sections on an affine open form a k-algebra of finite type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isUniversallyCatenary_sections_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X locally of finite type over a field, the sections on an affine open form a Noetherian, J-2 and universally catenary ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isExcellent_sections_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X locally of finite type over a field k over which every algebra of finite type is a G-ring (characteristic 0, Matsumura Theorem 32.4, a hypothesis here), the sections on each affine open form an excellent ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isQuasiExcellent_sections_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X as before, X is covered by affine opens whose rings of sections are quasi-excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.of_field_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Theorem 6.2.4 (node SG0V10060C), second clause, scheme-level glue for schemes of finite type over a field of characteristic 0: for X as before, X has universally finite normalizations locally, through the first clause of Theorem 6.2.4 and the quasi-excellent cover. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogFanData.exists_isRegularMonomialIdealAt
       kind: theorem
       status: proved
