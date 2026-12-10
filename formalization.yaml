@@ -291,6 +291,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Definition 18.3.1(ii): the Gauss norm of power series of finite norm is multiplicative.'
+    - name: Singularity.Polydisc.IsGaussBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: a power series in several variables is bounded on the polydisc of radii r when its terms v(a_t) r^t are bounded.'
+    - name: Singularity.Polydisc.gaussTerm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: each term of a product of bounded series is at most the product of their sup norms.'
+    - name: Singularity.Polydisc.IsGaussBounded.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: the bounded series are closed under products.'
+    - name: Singularity.Polydisc.gaussNorm_le_of_le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: a series bounded on a polydisc has a smaller sup norm on every smaller polydisc.'
+    - name: Singularity.Polydisc.gaussNorm_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: the sup norm of C a times f is v(a) times the sup norm of f.'
+    - name: Singularity.Polydisc.gaussNorm_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: the sup norm of the monomial a T^n is v(a) r^n.'
+    - name: Singularity.Polydisc.IsGaussBounded.isGaussRestricted_mul_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: with finitely many variables, a series bounded on a polydisc is restricted on the polydisc shrunk by any s < 1.'
+    - name: Singularity.Polydisc.gaussNorm_mul_of_isGaussBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: with finitely many variables, the sup norm is multiplicative on bounded series (the Gauss lemma).'
+    - name: Singularity.Polydisc.gaussNorm_pow_of_isGaussBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: with finitely many variables, the sup norm of a power of a bounded series is the power of its sup norm.'
+    - name: Singularity.Polydisc.gaussBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: the series bounded on a polydisc, as a subring of the power series ring containing the restricted series.'
+    - name: Singularity.Polydisc.gaussBoundedSeminorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: with finitely many variables, the sup norm on the bounded series as a multiplicative seminorm.'
+    - name: Singularity.Polydisc.isNonarchimedean_gaussBoundedSeminorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F5: the sup norm on the bounded series is ultrametric.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved

@@ -1,0 +1,13 @@
+/-
+Copyright (c) 2026 The singularity authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Singularity.Flows.Proof.Polydisc.SupNorm
+
+/-!
+# Polydisc analysis for the proof of Statement F
+
+Part B of the plan for Statement F: power series in several variables over a complete ultrametric
+field, on closed polydiscs. The sup norm and the bounded and restricted series are in
+`Polydisc/SupNorm.lean` (item F5).
+-/
