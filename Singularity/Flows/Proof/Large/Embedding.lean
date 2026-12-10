@@ -86,10 +86,10 @@ theorem valuation_algebraMap_eq_one_of_isScalarTower (v : Valuation K ℝ≥0)
     exact (Valuation.mem_valuationSubring_iff v _).1 (algebraMap k v.valuationSubring c).2
   have h1 : v (algebraMap k K c) * v (algebraMap k K c⁻¹) = 1 := by
     rw [← map_mul, ← map_mul, mul_inv_cancel₀ hc, map_one, map_one]
-  refine le_antisymm (hle c) (not_lt.1 fun hlt => ?_)
-  have h2 := mul_lt_one_of_nonneg_of_lt_one_left (zero_le _) hlt (hle c⁻¹)
-  rw [h1] at h2
-  exact lt_irrefl _ h2
+  refine le_antisymm (hle c) ?_
+  have h2 : v (algebraMap k K c) * v (algebraMap k K c⁻¹) ≤ v (algebraMap k K c) :=
+    mul_le_of_le_one_right zero_le (hle c⁻¹)
+  rwa [h1] at h2
 
 /-- A function field over `k` has countable transcendence degree over `k`. -/
 theorem IsFunctionField.trdeg_le_aleph0 (hK : IsFunctionField k K) : Algebra.trdeg k K ≤ ℵ₀ := by
