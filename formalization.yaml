@@ -28164,6 +28164,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the monoid face maps of the cone complex are the given monoid maps.'
+    - name: Singularity.LogChart.face_eq_face_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the face of a log chart at a prime depends only on the prime.'
+    - name: Singularity.coe_mem_face_generizationPrime_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, an element of the monoid at t lies in the face cut out by a generization s exactly when its face map to s vanishes.'
+    - name: Singularity.kerFace_faceMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the kernel face of the face map of a specialization is the face cut out by the generization.'
+    - name: Singularity.rank_add_rank_face_generizationPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the rank of the chart at a generization plus the rank of the face it cuts out is the rank of the chart at the specialization, in characteristic p.'
+    - name: Singularity.isLogStratumPoint_iff_generizationPrime
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, a generization is the generic point of a log stratum exactly when its prime is its own stratum ideal, in characteristic p.'
+    - name: Singularity.specializes_of_generizationPrime_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, a generic point of a log stratum specializing to z specializes to the generic point of the stratum of z.'
+    - name: Singularity.bijective_faceMap_of_face_eq_bot
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the face map of a generization cutting out the trivial face is bijective.'
+    - name: Singularity.exists_unit_mul_germ_ofBijective_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the germs of the pulled back charts agree up to units along the face maps.'
+    - name: Singularity.stratumPointOrder
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the specialization order on the generic points of the log strata.'
+    - name: Singularity.logFanComplex
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the cone complex of the generic points of the log strata with the face maps, in characteristic p.'
+    - name: Singularity.nonempty_logFanData_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data from log charts and chart neighbourhoods with finitely many log strata, in characteristic p.'
+    - name: Singularity.exists_logFanData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data of a log regular scheme of finite type over an F-finite field of characteristic p with normal local rings, given Appendix A.3.2 (KatoChartNear). Kato''s general A.3.4 stays cited outside that setting.'
+    - name: Singularity.nonempty_logFanData
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data of a log regular scheme of finite type over an F-finite field of characteristic p with normal local rings, with Appendix A.3.2 from katoChartNear. Kato''s general A.3.4 stays cited outside that setting.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
