@@ -34,9 +34,11 @@ existence of `G` is a statement about series over a spherically complete field.
    a family of invertible matrices `A_c`, `1 < c ≤ c₀`, with `A_{c'} = A_c M` for a matrix `M`
    that is unitary up to `c` whenever `c' ≤ c`, has a limit `B = A_c M_c` with `M_c` unitary up
    to `c` for every `c`.
-5. `Singularity.Model.ExistsLimitSubstitution`. The same for substitutions: a family `D_c` with
-   `D_{c'} = D_c(T)` for a `c`-automorphism `T` has a limit `G = D_c(U_c)` with `U_c` a
-   `c`-automorphism for every `c`. It follows from step 4 degree by degree.
+5. `Singularity.Model.ExistsLimitSubstitution`. The same for substitutions, with a loss: a family
+   `D_c` with `D_{c'} = D_c(T)` for a `c`-automorphism `T` has a limit `G` such that for every `c`
+   there are `1 < c' ≤ c` and a `c`-automorphism `U` with `G = D_{c'}(U)`. The bound is lossy since
+   `c`-automorphisms are not closed under composition, so `G` is compared with some `D_{c'}`
+   instead of with `D_c` itself.
 
 The assembly takes a large field from item F12, the transitions `D_c` from a `c₀`-chart to the
 `c`-charts, the limit `G` of step 5 and `Φ = Θ₀(G)`, and checks step 3.
@@ -156,8 +158,10 @@ def ExistsLimitLinearPart : Prop :=
 
 /-- **Step 5: the limit substitution.** Let `(P, w)` be spherically complete with `w` onto `ℝ≥0`,
 `c₀ > 1`, and `D_c` tuples of series in `n` variables with `D_{c₀} = X` and `D_{c'} = D_c(T)` for a
-`c`-automorphism `T` whenever `1 < c' ≤ c ≤ c₀`. Then there is a tuple `G` with `G = D_c(U_c)` for
-a `c`-automorphism `U_c`, for every `1 < c ≤ c₀`. -/
+`c`-automorphism `T` whenever `1 < c' ≤ c ≤ c₀`. Then there is a tuple `G` such that for every
+`1 < c ≤ c₀` there are `1 < c' ≤ c` and a `c`-automorphism `U` with `G = D_{c'}(U)`. The bound is
+lossy: the composite of two `c`-automorphisms is only a `c²`-automorphism, so `G` need not be
+`D_c(U)` for a `c`-automorphism `U`, and the statement allows a smaller `c'`. -/
 def ExistsLimitSubstitution : Prop :=
   ∀ (P : Type u) [Field P] (w : Valuation P ℝ≥0), IsSphericallyComplete w →
     Function.Surjective w → ∀ (n : ℕ) (c₀ : ℝ≥0), 1 < c₀ →
@@ -165,7 +169,8 @@ def ExistsLimitSubstitution : Prop :=
       (∀ c c' : ℝ≥0, 1 < c' → c' ≤ c → c ≤ c₀ →
         ∃ T, IsAlmostAutomorphism w c T ∧ ∀ i, D c' i = subst T (D c i)) →
       ∃ G : Fin n → MvPowerSeries (Fin n) P, ∀ c : ℝ≥0, 1 < c → c ≤ c₀ →
-        ∃ U, IsAlmostAutomorphism w c U ∧ ∀ i, G i = subst U (D c i)
+        ∃ c' : ℝ≥0, 1 < c' ∧ c' ≤ c ∧
+          ∃ U, IsAlmostAutomorphism w c U ∧ ∀ i, G i = subst U (D c' i)
 
 end Props
 

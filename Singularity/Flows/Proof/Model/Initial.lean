@@ -220,29 +220,33 @@ theorem initialModel_of_steps (h1 : ExistsInitialStateFrame k p) (h2 : ExistsTay
       · rw [subst_transition hT.hasSubst eT, (hΘ c' hc').transition_self]
       · rw [subst_transition hV.hasSubst eV, (hΘ c hc).transition_self]
       · exact (subst_transition (τ := τ c₀) hT.hasSubst eT i).symm
-  obtain ⟨U₀, hU₀, hGU₀⟩ := hG c₀ hc₀ le_rfl
-  have hGeq : G = U₀ := by
+  have hD : ∀ c, 1 < c → IsWeightBounded w c (D c) := fun c hc =>
+    isWeightBounded_transition (τ := τ c₀) (hΘ c hc) (hΘ c₀ hc₀).ne_zero
+  have hGs : HasSubst G := by
+    obtain ⟨c', hc', -, U, hU, hGU⟩ := hG c₀ hc₀ le_rfl
+    convert (hD c' hc').hasSubst.comp hU.1.hasSubst using 1
     funext i
-    rw [hGU₀ i]
-    change subst U₀ (transition η (τ c₀) (Θ c₀) i) = U₀ i
-    rw [(hΘ c₀ hc₀).transition_self, subst_X hU₀.1.hasSubst]
-  have hGs : HasSubst G := hGeq ▸ hU₀.1.hasSubst
+    rw [hGU i, coe_substAlgHom]
   let Φ : K →ₐ[k] MvPowerSeries (Fin n) P :=
     ((substAlgHom (R := P) hGs).restrictScalars k).comp (Θ c₀)
   have hΦ : ∀ h, Φ h = subst G (Θ c₀ h) := fun h => by
     simp [Φ, coe_substAlgHom]
+  have hle : ∀ c, 1 < c → c ≤ c₀ → ∃ (τ' : Fin n → K) (Θ' : K →ₐ[k] MvPowerSeries (Fin n) P)
+      (U : Fin n → MvPowerSeries (Fin n) P), IsTaylorChart w η c τ' Θ' ∧
+        IsAlmostAutomorphism w c U ∧ ∀ h, Φ h = subst U (Θ' h) := fun c hc hcc₀ => by
+    obtain ⟨c', hc', hc'c, U, hU, hGU⟩ := hG c hc hcc₀
+    refine ⟨τ c', Θ c', U, (hΘ c' hc').mono hc'c, hU, fun h => ?_⟩
+    rw [hΦ, (hΘ c₀ hc₀).eq_subst_transition (hΘ c' hc').constantCoeff_eq h,
+      subst_comp_subst_apply (hD c' hc').hasSubst hU.1.hasSubst]
+    congr 1
+    funext i
+    exact hGU i
   have hvc : IsVirtualCoordinates p w η Φ := by
     refine h3 K P w η Φ fun c hc => ?_
     rcases le_total c c₀ with hcc₀ | hc₀c
-    · obtain ⟨U, hU, hGU⟩ := hG c hc hcc₀
-      have hD := isWeightBounded_transition (τ := τ c₀) (hΘ c hc) (hΘ c₀ hc₀).ne_zero
-      refine ⟨τ c, Θ c, U, hΘ c hc, hU, fun h => ?_⟩
-      rw [hΦ, (hΘ c₀ hc₀).eq_subst_transition (hΘ c hc).constantCoeff_eq h,
-        subst_comp_subst_apply hD.hasSubst hU.1.hasSubst]
-      congr 1
-      funext i
-      exact hGU i
-    · exact ⟨τ c₀, Θ c₀, G, (hΘ c₀ hc₀).mono hc₀c, hGeq ▸ hU₀.mono hc₀c, hΦ⟩
+    · exact hle c hc hcc₀
+    · obtain ⟨τ', Θ', U, hΘ', hU, hΦU⟩ := hle c₀ hc₀ le_rfl
+      exact ⟨τ', Θ', U, hΘ'.mono hc₀c, hU.mono hc₀c, hΦU⟩
   exact ⟨P, inferInstance, inferInstance, w, η, hP, hη, PowerSeriesModel.top hvc,
     (PowerSeriesModel.top hvc).hasFibreCoordinates_top⟩
 
