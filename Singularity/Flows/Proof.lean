@@ -5,9 +5,10 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Frame
 import Singularity.Flows.Proof.Large
 import Singularity.Flows.Proof.Polydisc
+import Singularity.Flows.Proof.RankBounds
 
 /-!
 # The proof of Statement F
 
-The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: large valued fields (`Proof/Large.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`) and wound spaces of polynomials for the frames (`Proof/Frame.lean`).
+The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: large valued fields (`Proof/Large.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`), wound spaces of polynomials for the frames (`Proof/Frame.lean`), and the counting bounds for the two parts of a graded `p`-basis by the rational rank and the residue transcendence degree (`Proof/RankBounds.lean`).
 -/
