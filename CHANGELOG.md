@@ -4,7 +4,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.150 - 2026-12-10
+
+The headline theorems of Volume 10 hold in characteristic p with only the open Statements and Question 8.4.3 as hypotheses: Theorems 1.6.4, 1.6.5, 1.6.6 and 22.1.4 no longer take any cited result of Kato. The Jacobian criterion with a bound on the height is in, translations of the function field of an elliptic curve give the second step of Proposition 23.3.5 without Appendix A.6.9, and GermW5Rises builds much faster.
+
 ### Added
+
+- `resolution_charP`, `resolution_of_perfect_charP`, `resolution_of_perfect_of_statements_charP`, `resolution_of_finiteType_over_perfect_charP` and `resolution_of_FU_charP` in Singularity/MainTheorem/CharP.lean: Theorems 1.6.4 (22.1.1), 1.6.5 (22.2.3), 22.1.3, 22.1.4 and 1.6.6 (23.2.2(b)) in characteristic p, whose only hypotheses are the open Statements M (or O, X and T), F, C and P and Question 8.4.3 (a), (b) and (c) (#2981).
+- `translateFunctionField` and `map_translateFunctionField_genericPoint`: for an elliptic curve W over an algebraically closed field and a point P, translation by P as an automorphism of the function field, sending the generic point G to G + P (#2983).
+- `isRegularLocalRing_quotient_of_derivations_of_height_le`: the Jacobian criterion with a bound on the height, an input of the G-ring theorem in characteristic 0 (#2984).
+
+### Changed
+
+- `isRegularLocalRing_mvPowerSeries` and its companions move to CohenRegular.lean, so the main line can use them (#2984).
+- In GermW5Rises the kernel no longer compares all pairs of keys of the 316 and 631 term lists; lemmas prove the keys distinct, and the module needs about half the time and memory (#2985).
+
+### Details
 
 - Proposition 23.3.5, a second step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve W over an algebraically closed field F and a point P over F, the translation by P as an automorphism of the function field F(W) over F, sending x and y to the coordinates of G + P for the generic point G (`translateFunctionField`, `map_translateFunctionField_genericPoint`, `AllFields/WeierstrassFunctionFieldTranslation.lean`).
 
