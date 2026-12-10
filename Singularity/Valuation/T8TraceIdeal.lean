@@ -222,12 +222,6 @@ theorem isInvertibleAt_map_traceIdeal_iff [IsLocalRing B] (S : Submonoid A) [Alg
   rw [map_traceIdeal_of_isLocalization S φ ψ hcomp hψ F, traceIdeal_eq_top_of_isPrincipalIn ψ h]
   exact ⟨1, one_mem _, Ideal.span_singleton_one.symm⟩
 
-/-- An ideal `I` with `IsInvertibleAt I` is not zero. -/
-theorem ne_bot_of_isInvertibleAt [Nontrivial B] {I : Ideal B} (h : IsInvertibleAt I) : I ≠ ⊥ := by
-  obtain ⟨x, hx, rfl⟩ := h
-  rw [Ne, Ideal.span_singleton_eq_bot]
-  exact nonZeroDivisors.ne_zero hx
-
 end Algebra
 
 /-! ### The form for models -/

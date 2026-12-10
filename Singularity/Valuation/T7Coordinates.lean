@@ -198,10 +198,6 @@ theorem isCoordinateFamily_mvPolynomial_sub (a : σ → k) :
       (fun i => X i - C (a i)) :=
   (isCoordinateFamily_mvPolynomial σ k p).sub_const _ fun _ _ => pderiv_C
 
-/-- **The variables are a `p`-basis of the polynomial ring.** -/
-theorem isRingPBasis_X : IsRingPBasis p (X : σ → MvPolynomial σ k) :=
-  (isCoordinateFamily_mvPolynomial σ k p).isRingPBasis
-
 end MvPolynomial
 
 section Localization

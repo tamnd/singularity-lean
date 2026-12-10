@@ -102,10 +102,6 @@ def RemovalStepProj : Prop :=
         (∀ c : C, (c : K) ∈ V) → (∀ d : D, (d : K) ∈ V) →
           centerLocalRing V C = centerLocalRing V D
 
-/-- `RemovalStep` gives `RemovalStepProj`: the projective form is a special case. -/
-theorem removalStepProj_of_removalStep (h : RemovalStep k K) : RemovalStepProj k K :=
-  fun V₂ V₃ U h₂ h₃ _ hU hUV hUreg => h V₂ V₃ U h₂ h₃ hU hUV hUreg
-
 end Definitions
 
 /-- Box S5b. Over an algebraically closed field `k` of characteristic `p`, `Princ_4^w(k)` gives `WeakPrincipalizationFourModel k K` for each function field `K` of dimension 4 over `k`. This is known mathematics, but the project does not prove it: the translation of the models of Zariski into schemes is not formalized. The docstring of the file gives the proof. -/
@@ -247,12 +243,6 @@ def KernelTwoProj : Prop :=
     ∃ V₂ V₃ : Set (Subalgebra k K), IsCutkoskyDataProj V₀ V₁ V₂ V₃ ∧
       WeakPatchingCondition V₀ V₁ V₂ V₃ Set.univ
 
-/-- K2 in the projective form gives K2. -/
-theorem kernelTwo_of_kernelTwoProj (h : KernelTwoProj k K) : KernelTwo k K := by
-  intro V₀ V₁ h₀ h₁
-  obtain ⟨V₂, V₃, hdat, hA⟩ := h V₀ V₁ h₀ h₁
-  exact ⟨V₂, V₃, hdat.toIsCutkoskyData, hA⟩
-
 /-- Proposition 12.1.12 of Volume 9 for one function field: `RemovalStepProj` and K2 in the projective form give the conclusion of `Fund_n`. -/
 theorem fundamentalPair_of_kernelTwoProj (hR : RemovalStepProj k K) (h2 : KernelTwoProj k K) :
     FundamentalPair k K := fun V₀ V₁ h₀ h₁ => by
@@ -279,12 +269,6 @@ theorem principalizationGivesRemovalProj_of_bridge {p : ℕ}
 def KernelTwoFourProj (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = 4 → KernelTwoProj k K
-
-/-- K2 in the projective form gives K2. -/
-theorem kernelTwoFour_of_kernelTwoFourProj {p : ℕ} (h : KernelTwoFourProj.{u} p) :
-    KernelTwoFour.{u} p := by
-  intro k K _ _ _ _ _ hK htr
-  exact kernelTwo_of_kernelTwoProj (h k K hK htr)
 
 /-- Proposition 12.1.12 of Volume 9: K1, Step 5 in the projective form and K2 in the projective form give `Fund_4`, with no hypothesis on completions. -/
 theorem fundamentalTheoremInDim_of_kernelTwoProj {p : ℕ}

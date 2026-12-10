@@ -59,11 +59,6 @@ variable (k) in
 def IsCompleteModel (M : Set (Subalgebra k K)) : Prop :=
   IsModel k M ∧ ∀ V : ValuationSubring K, (∀ c : k, algebraMap k K c ∈ V) → HasCenterOn V M
 
-/-- A complete normal model is a complete model. -/
-theorem isCompleteModel_of_isCompleteNormalModel {M : Set (Subalgebra k K)}
-    (hM : IsCompleteNormalModel k M) : IsCompleteModel k M :=
-  ⟨isModel_of_isCompleteNormalModel hM, fun _ hV => hasCenterOn_of_isCompleteNormalModel hM hV⟩
-
 /-- The point `(C, P)` of a model `X`, given by a chart `C` of `X` and a prime `P` of `C`, lies in the fundamental locus of the rational map `X ⇢ Y`: no chart `D` of `Y` is contained in the local ring `C_P`, as a subset of `K`. The elements of `C_P` are the fractions `a / s` with `a` and `s` in `C` and `s ∉ P`. -/
 def IsInFundamentalLocus (Y : Set (Subalgebra k K)) (C : Subalgebra k K) (P : Ideal C) : Prop :=
   ¬ ∃ D ∈ Y, ∀ d ∈ D, ∃ a s : C, s ∉ P ∧ d = (a : K) / s

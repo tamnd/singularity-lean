@@ -89,11 +89,6 @@ noncomputable instance algebraCenterSubring (V : ValuationSubring K) (A : Subalg
     Algebra k (centerSubring V A.toSubring) :=
   ((algebraMap k K).codRestrict _ fun c => le_centerSubring _ (A.algebraMap_mem c)).toAlgebra
 
-theorem coe_algebraMap_centerSubring (V : ValuationSubring K) (A : Subalgebra k K) (c : k) :
-    ((algebraMap k (centerSubring V A.toSubring) c : centerSubring V A.toSubring) : K) =
-      algebraMap k K c :=
-  rfl
-
 /-- **The local ring at the center is a localization.** Let `B → T_A` be a ring map that is injective, whose image in `K` is `A`, and let `M` be the elements of `B` whose images have the value `1`. Then `T_A` is the localization of `B` at `M`. -/
 theorem isLocalization_centerSubring {B : Type*} [CommRing B] {V : ValuationSubring K}
     {A : Subring K} [Algebra B (centerSubring V A)]
@@ -471,50 +466,6 @@ variable {p n : ℕ} {k : Type v} [Field k]
 theorem monomialInseparableStepRankOne_of_prime [Fact p.Prime] [CharP k p] :
     MonomialInseparableStepRankOne.{u} p n k :=
   monomialInseparableStepRankOne_of_residueAlgebraic monomialInseparableStepResidueAlgebraic_of_prime
-
-/-- **Foliated log monomialization gives the step of degree `p`, for the valuations of rank 1 of the route**, without the hypothesis `MonomialInseparableStepRankOne`. This is `Singularity.regularCenterInseparableStepRankOne_of_foliated` with `Singularity.monomialInseparableStepRankOne_of_prime`. -/
-theorem regularCenterInseparableStepRankOne_of_foliated_of_prime (p n : ℕ) [Fact p.Prime]
-    {k : Type v} [Field k] [CharP k p] (hfol : FoliatedLogMonomializationRankOne.{u} p n k) :
-    RegularCenterInseparableStepRankOne.{u} p n k :=
-  regularCenterInseparableStepRankOne_of_foliated p n hfol monomialInseparableStepRankOne_of_prime
-
-/-- **Local uniformization of a valuation of rank 1 over a perfect field**, without `hout` and without the hypothesis `MonomialInseparableStepRankOne`. This is `Singularity.hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW` with `Singularity.monomialInseparableStepRankOne_of_prime`. -/
-theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW_of_prime (p n : ℕ)
-    [Fact p.Prime] {k : Type u} [Field k] [CharP k p] [PerfectField k] (hW : ProblemW.{u} p n k)
-    (htem : localUniformization_inseparable.{u})
-    (hlow : ∀ m < n, LocalUniformizationInDim.{u} p m)
-    {K : Type u} [Field K] [Algebra k K] (hK : IsFunctionField k K)
-    (htr : Algebra.trdeg k K = n) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
-    (h1 : ringKrullDim V = 1) : HasLocalUniformization k V :=
-  hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW p n hW
-    monomialInseparableStepRankOne_of_prime htem hlow hK htr V h1
-
-/-- **Local uniformization in transcendence degree 4 over perfect fields, without `hout`**, and without the hypothesis `MonomialInseparableStepRankOne`. This is `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction` with `Singularity.monomialInseparableStepRankOne_of_prime`. -/
-theorem localUniformizationPerfectInDim_four_of_problemW_rankOneReduction_of_prime (p : ℕ)
-    (hp : p.Prime)
-    (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
-    (htem : localUniformization_inseparable.{u})
-    (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u}) :
-    LocalUniformizationPerfectInDim.{u} p 4 :=
-  have : Fact p.Prime := ⟨hp⟩
-  localUniformizationPerfectInDim_four_of_problemW_rankOneReduction p hp hW
-    (fun _ _ _ _ => monomialInseparableStepRankOne_of_prime) htem htwo hthree
-
-/-- **The valuations of `hout` have local uniformization**, without `hout` and without the hypothesis `MonomialInseparableStepRankOne`. This is `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction` with `Singularity.monomialInseparableStepRankOne_of_prime`. -/
-theorem hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction_of_prime
-    (p : ℕ) (hp : p.Prime)
-    (hW : ∀ (k : Type u) [Field k] [CharP k p] [PerfectField k], ProblemW.{u} p 4 k)
-    (htem : localUniformization_inseparable.{u})
-    (htwo : LocalUniformizationTrdegTwo.{u}) (hthree : localUniformization_three.{u})
-    {k K : Type u} [Field k] [CharP k p] [PerfectField k] [Field K] [Algebra k K]
-    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K = 4) (V : ValuationSubring K)
-    [Algebra k V] [IsScalarTower k V K] (hV : Algebra.IsAlgebraic k (ResidueField V))
-    (hA : ¬ IsAbhyankarValuation k V) (hO : ¬ IsOpenCaseValuation 4 k V) :
-    HasLocalUniformization k V :=
-  have : Fact p.Prime := ⟨hp⟩
-  hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction p hp hW
-    (fun _ _ _ _ => monomialInseparableStepRankOne_of_prime) htem htwo hthree hK htr V hV hA
-    hO
 
 /-- **Resolution in dimension 4 from Problem W, without the outside hypothesis**, and without the hypothesis `MonomialInseparableStepRankOne`. This is `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction` with `Singularity.monomialInseparableStepRankOne_of_prime`. The other hypotheses stay. The library does not prove them, and this theorem does not prove resolution in dimension 4. -/
 theorem resolutionDimFourCharP_of_problemW_rankOneReduction_of_prime

@@ -253,16 +253,6 @@ theorem eq_modelCenter_of_dominates (A' : M) {V : ValuationSubring K} {x : model
   obtain ⟨h, hP⟩ := eq_centerPoint_of_dominates hrange hV
   exact ⟨h, by rw [modelCenter, ← hP]⟩
 
-/-- If `V` dominates the stalk at a point `x` of the chart `Spec A`, then `A ⊆ V` and the stalk at `x` is the local ring of `A` at the center of `V`. -/
-theorem range_stalkValue_of_dominates (A' : M) {V : ValuationSubring K} {x : modelScheme hM}
-    (hV : Dominates V (stalkValue (modelFunctionFieldEquiv hM A') x)) (A : M)
-    {y : Spec (CommRingCat.of (A : Subalgebra k K))} (hy : modelChartι hM A y = x) :
-    ∃ _ : ∀ a : (A : Subalgebra k K), (a : K) ∈ V,
-      ((stalkValue (modelFunctionFieldEquiv hM A') x).range : Set K) =
-        centerLocalRing V (A : Subalgebra k K) := by
-  obtain ⟨h, rfl⟩ := eq_modelCenter_of_dominates hM A' hV A hy
-  exact ⟨h, range_stalkValue_modelCenter hM A' A V h⟩
-
 /-- **The dominated points are the centers.** A valuation ring `V` dominates the stalk at a point `x` of the scheme of a model if and only if `x` is the center of `V` on a chart `A ⊆ V`. -/
 theorem dominates_iff_exists_eq_modelCenter (A' : M) {V : ValuationSubring K}
     {x : modelScheme hM} :

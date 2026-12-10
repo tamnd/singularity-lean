@@ -108,17 +108,6 @@ theorem isPseudoCauchyFamily_nat_iff {c : ℕ → K} :
     IsPseudoCauchyFamily V c ↔ IsPseudoCauchySeq V c :=
   Iff.rfl
 
-/-- For `Λ = ℕ`, a limit of a family is a limit of a sequence. -/
-theorem isPseudoLimitFamily_nat_iff {c : ℕ → K} {t : K} :
-    IsPseudoLimitFamily V c t ↔ IsPseudoLimit V c t :=
-  Iff.rfl
-
-/-- For `Λ = ℕ`, the transcendental type of a family is the transcendental type of a sequence. -/
-theorem isTranscendentalTypeFamily_nat_iff {E F : Type*} [Field E] [Field F] [Algebra E F]
-    {W : ValuationSubring F} {c : ℕ → E} :
-    IsTranscendentalTypeFamily W c ↔ IsTranscendentalType W c :=
-  Iff.rfl
-
 end Nat
 
 section Cofinal

@@ -179,11 +179,6 @@ theorem isCompleteNormalModel_iff {M : Set (Subalgebra k K)} :
   ⟨fun h => ⟨isModel_of_isCompleteNormalModel h, fun A hA => (h.2.1 A hA).2, h.2.2.1⟩,
     fun ⟨hM, hI, hC⟩ => ⟨hM.2.1, fun A hA => ⟨hM.2.2.1 A hA, hI A hA⟩, hC, hM.2.2.2⟩⟩
 
-/-- A complete normal model that dominates a model `M` is proper and birational over `M`. -/
-theorem isProperBirational_of_isCompleteNormalModel {W M : Set (Subalgebra k K)}
-    (hW : IsCompleteNormalModel k W) (hWM : ModelDominates W M) : IsProperBirational W M :=
-  ⟨hWM, fun _ hV => hW.2.2.1 _ (algebraMap_mem_of_hasCenterOn hV)⟩
-
 /-! ### Open submodels and normal completions -/
 
 /-- Each local ring of `Y` at the center of a valuation is a local ring of `W`: for each chart `D` of `Y` and each valuation `V ⊇ D`, there is a chart `C ⊆ V` of `W` with the same local ring at the center of `V`. For a model `Y`, this says that `Y` is an open subscheme of `W`, up to the identity of `K`. -/
@@ -469,13 +464,6 @@ end Model
 
 /-! ### The statements over algebraically closed fields -/
 
-/-- `Fund_n` is the conclusion `FundamentalPair k K` for each algebraically closed field `k` of characteristic `p` and each function field `K` of dimension `n` over `k`. -/
-theorem fundamentalTheoremInDim_iff {p n : ℕ} :
-    FundamentalTheoremInDim.{u} p n ↔
-      ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
-        IsFunctionField k K → Algebra.trdeg k K = n → FundamentalPair k K :=
-  Iff.rfl
-
 /-- `PatchFour p` over algebraically closed fields (Conjecture 2.9.7 of Volume 9 for an algebraically closed field `k`). This is the target of the assembly A1 of milestone S16. It is open for each prime `p`. -/
 def PatchFourAlgClosed (p : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
@@ -491,18 +479,6 @@ def TwoModelsFourAlgClosed (p : ℕ) : Prop :=
         ∃ Y : Set (Subalgebra k K), IsModel k Y ∧ IsProperBirational Y S ∧ ModelDominates Y X₁ ∧
           ModelDominates Y X₂ ∧ ∀ V : ValuationSubring K,
             HasRegularCenterOn V X₁ ∨ HasRegularCenterOn V X₂ → HasRegularCenterOn V Y
-
-/-- `PatchFour p` gives `PatchFour p` over algebraically closed fields. -/
-theorem patchFourAlgClosed_of_patchFour {p : ℕ} (h : PatchFour.{u} p) :
-    PatchFourAlgClosed.{u} p := by
-  intro k K _ _ _ _ _ hK htr M hM hLU
-  exact h k K hK htr M hM hLU
-
-/-- `TwoModelsFour p` gives `TwoModelsFour p` over algebraically closed fields. -/
-theorem twoModelsFourAlgClosed_of_twoModelsFour {p : ℕ} (h : TwoModelsFour.{u} p) :
-    TwoModelsFourAlgClosed.{u} p := by
-  intro k K _ _ _ _ _ hK htr S X₁ X₂ hS hX₁ hX₂ h₁ h₂
-  exact h k K hK htr S X₁ X₂ hS hX₁ hX₂ h₁ h₂
 
 /-- Box E8 (Proposition 12.1.7 of Volume 9). `Fund_4` gives `PatchFour p` over algebraically closed fields, with the two known statements `CompleteNormalCompletion` and `ModelRestriction`. The compactness is proved (`exists_finset_of_isModel`). -/
 theorem patchFourAlgClosed_of_fundamentalTheoremInDim {p : ℕ}

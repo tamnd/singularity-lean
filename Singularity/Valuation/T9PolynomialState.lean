@@ -123,10 +123,6 @@ theorem map_mem_extension (a : S) : ι a ∈ extension W ι t := by
   have h := evalMap_mem_extension W ι t (C a)
   rwa [evalMap_C] at h
 
-theorem mem_extension_self : t ∈ extension W ι t := by
-  have h := evalMap_mem_extension W ι t X
-  rwa [evalMap_X] at h
-
 variable {W ι t}
 
 /-- The image of a unit of `S` is a unit of `R'` (rule (D)). -/

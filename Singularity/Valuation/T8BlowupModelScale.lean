@@ -153,12 +153,6 @@ theorem IsScaledAtCenters.trans {X : Set (Subalgebra k K)}
   obtain ⟨u', hu', hspan'⟩ := h' V C hC hCV
   exact ⟨u' * u, mul_ne_zero hu' hu, by rw [hspan', hspan, smul_smul]⟩
 
-/-- The ideal sheaf `C ↦ u C · I C` is `I` up to a factor, if each `u C` is not zero. -/
-theorem isScaledAtCenters_image_mul [DecidableEq K] (X : Set (Subalgebra k K))
-    (I : Subalgebra k K → Finset K) {u : Subalgebra k K → K} (hu : ∀ C ∈ X, u C ≠ 0) :
-    IsScaledAtCenters X I fun C => (I C).image (u C * ·) :=
-  fun _ C hC _ => ⟨u C, hu C hC, spanAt_image_mul (I C) (hu C hC)⟩
-
 /-- **The key step.** Let `C ⊆ V`, let `g ∈ S` be nonzero, and let `g' ∈ S'` be nonzero of minimal value in `S'`. Let `u ≠ 0`, and let the ideal that `S'` generates at the center of `V` on `C` be `u` times the ideal that `S` generates. Then the chart `k[h/g' : h ∈ S']` is in the local ring of the chart `C ⊔ k[h/g : h ∈ S]` at the center of `V`. The file docstring gives the proof. -/
 theorem projectiveChart_le_centerLocalSubalgebra {V : ValuationSubring K} {C : Subalgebra k K}
     (hCV : ∀ c : C, (c : K) ∈ V) {S S' : Finset K} {g g' u : K} (hg : g ∈ S) (hg0 : g ≠ 0)

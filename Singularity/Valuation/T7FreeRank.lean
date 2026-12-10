@@ -192,24 +192,6 @@ theorem freeRank_prod_pi [Module.IsTorsionFree ℤ A] (hA : Module.rank ℤ A < 
     freeRank (A × (Fin s → ℤ)) = freeRank A + s := by
   rw [freeRank_prod hA (by simp), freeRank_pi]
 
-theorem rank_prod_lt {A : Type u} {B : Type v} [AddCommGroup A] [AddCommGroup B]
-    (hA : Module.rank ℤ A < ℵ₀) (hB : Module.rank ℤ B < ℵ₀) :
-    Module.rank ℤ (A × B) < ℵ₀ := by
-  let e : B ≃ₗ[ℤ] LinearMap.ker (LinearMap.fst ℤ A B) :=
-    (LinearEquiv.ofInjective _ LinearMap.inr_injective).trans
-      (LinearEquiv.ofEq _ _ (LinearMap.ker_fst ℤ A B).symm)
-  have h1 := LinearMap.lift_rank_eq_of_surjective (f := LinearMap.fst ℤ A B)
-    LinearMap.fst_surjective
-  have h3 : Module.rank ℤ (LinearMap.ker (LinearMap.fst ℤ A B)) < ℵ₀ := by
-    have h := e.lift_rank_eq
-    have h' : Cardinal.lift.{max u v} (Module.rank ℤ B) < ℵ₀ := Cardinal.lift_lt_aleph0.mpr hB
-    rw [h] at h'
-    exact Cardinal.lift_lt_aleph0.mp h'
-  have h4 : Cardinal.lift.{u} (Module.rank ℤ (A × B)) < ℵ₀ := by
-    rw [h1]
-    exact Cardinal.add_lt_aleph0 (Cardinal.lift_lt_aleph0.mpr hA) (Cardinal.lift_lt_aleph0.mpr h3)
-  exact Cardinal.lift_lt_aleph0.mp h4
-
 /-- A group with an injective map to a torsion-free group of finite rational rank is torsion-free of finite rational rank. -/
 theorem of_injective [Module.IsTorsionFree ℤ B] (hB : Module.rank ℤ B < ℵ₀) (f : A →ₗ[ℤ] B)
     (hf : Function.Injective f) : Module.IsTorsionFree ℤ A ∧ Module.rank ℤ A < ℵ₀ :=
@@ -782,9 +764,6 @@ theorem divisible_zInv : IsDivisibleBy (ZInv ℓ) ℓ := fun x =>
 /-- **Theorem 11.51.5, part 3, the first factor** (Volume 9 of the handbook). A homomorphism `ℤ[1/ℓ] → ℤ` is `0`, so `h(ℤ[1/ℓ]) = 0`. -/
 theorem freeRank_zInv (hℓ : 2 ≤ ℓ) : freeRank (ZInv ℓ) = 0 :=
   freeRank_eq_zero_of_divisible hℓ divisible_zInv
-
-theorem subsingleton_dual_pi_zInv (hℓ : 2 ≤ ℓ) (m : ℕ) : Subsingleton (Dual ℤ (Fin m → ZInv ℓ)) :=
-  subsingleton_dual_of_divisible hℓ (divisible_pi fun _ => divisible_zInv)
 
 variable {p : ℕ} [Fact p.Prime]
 
