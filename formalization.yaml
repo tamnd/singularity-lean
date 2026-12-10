@@ -82221,6 +82221,106 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4, for a Krasner pair (a, j) of a state (l, U) in case W-in: with F = l(a), delta = dist(U, l), q = p^j and sigma_0 = |U^q - a| there are c, b in F with R = |b| = |U - c| >= delta, c = 0 or |U - c| < |U|, sigma_0 R^q < delta^(2q), and for T = (U - c)/b, a'' = (a - c^q)/b^q, omega = (delta/R)^q, sigma = sigma_0/R^q: |T| = 1, |a''| <= 1, F(T) = F(U), sigma < omega^2, |a'' - g^p| >= omega for g in F, the root separation hypothesis of the packet count, and at most pot(F, U, psi) zeros of psi(bY + c) with |tau - T|^q <= sigma. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.residueSectionCoord
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the coordinates (0, y, W) of a chart, with the monomial coordinates set to 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.residueSectionCoord_inl
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the monomial coordinates of (0, y, W) are 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.residueSectionCoord_inr
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the other coordinates of (0, y, W) are y and W. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.sectionRing
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the residue section B, the local ring at the centre of k[y, W, theta_1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.expansionRing
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the ring T of the expansion, the local ring at the centre of k[z, theta, theta_1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.range_residueCoord_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the coordinates y and W are coordinates of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.sectionRing_le_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: B is contained in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the generators z, theta and theta_1 lie in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coord_mem_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the coordinates lie in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.z_mem_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the monomial coordinates lie in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjoin_coord_le_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: k[z] is contained in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_mem_expansionRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the elements of T have absolute value at most 1 when the coordinates, theta and theta_1 do. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_sum_z_mul_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: a sum of x_i h_i with |h_i| <= 1 has absolute value less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coord_sub_residueSectionCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the difference of the coordinates and (0, y, W) as a sum of x_i h_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_sub_aeval_residueSectionCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: P(x, y, W) - P(0, y, W) is a sum of x_i h_i with h_i in any k-subalgebra containing the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_residueSectionCoord_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: P(0, y, W) lies in k[y, W]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eval_map_sub_eval_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: a polynomial over k[X_z] and its specialization at X_x = 0 differ at a point a of T by a sum of x_i H_i with H_i in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_specialization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the specialization G_0 of the monic G along x_1 ... x_r = 0 has coefficients in k[y, W] and a root theta_1 with |theta - theta_1| < 1 and |G_0 prime(theta_1)| = 1, and theta - theta_1 is a sum of x_i h_i with h_i in T. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_expansion_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: every element of T is g_0 plus a sum of x_i h_i with g_0 in B and h_i in T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eval_monomial_add_single
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: x^(alpha + e_i) = x^alpha x_i for the evaluation of monomials. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eval_monomial_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: the evaluation of a monomial a X^alpha is a x^alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_expansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: every element of T is c(x) + e(x) with c a polynomial over B and e a polynomial over T with monomials of total degree at least N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_eval_le_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: a polynomial with coefficients of absolute value at most 1 and monomials of total degree at least N has absolute value at most rho^N at x when |x_i| <= rho <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_absVal_sub_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: every element of T is approximated to any precision by c(x) with c a polynomial over B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_residueSection
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O1. Volume 10, Section 16.5 of the handbook, the residue section of a chart, the first claim after Statement 16.5.6: for a regular local chart with a standard etale presentation (z, theta, G), the specialization G_0 of G along x_1 ... x_r = 0 has a simple root theta_1 with |theta - theta_1| < 1, and every element of R is approximated to any precision by c(x) with c a polynomial over the local ring of k[y, W, theta_1]. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved
