@@ -809,13 +809,6 @@ theorem germW₅_chart_NAt (lam : ℕ) (y₀ y₁ y₂ Z : R) :
     linear_combination (-(y₀ * y₁)) * (five_eq_zero (R := R))
   rw [h, germW₅_chart_NzAt, termsNAt, evalTerms_normalize, evalTerms_translateList]
 
-/-- The chart of step (a) over `ξ_0` at `x_2' = 1`, before the translation. -/
-theorem germW₅_chart_Nz (y₀ y₁ y₂ z : R) :
-    germW₅ y₀ (y₀ * y₁) (y₀ * (1 + y₂)) (y₀ * z) = y₀ ^ 10 * germNz y₀ y₁ y₂ z := by
-  have h := germW₅_chart_NzAt (R := R) 1 y₀ y₁ y₂ z
-  rw [Nat.cast_one, termsNzAt_one] at h
-  exact h
-
 /-- The step (a) from `ξ_0` to `N`: the chart of `x_0` at `x_1' = 0`, `x_2' = 1`, and the
 translation `z' = Z - y_0 y_1`. -/
 theorem germW₅_chart_N (y₀ y₁ y₂ Z : R) :
@@ -1424,19 +1417,6 @@ theorem sigma_N₄ {l : ℕ} (hl : l ∈ lams) : phi (ptsOf (shadowN₄ l)) 1 = 
 theorem tau_ξ₀_N :
     GermVRises.tau (zData (ptsOf polyW₅) {0, 2}) (zData (ptsOf polyN) {0}) = 197 / 90 := by
   rw [GermVRises.tau, ω_ξ₀, zData_N]
-  norm_num
-
-/-- The value `τ = 6/5 + 1/5 = 7/5` of the step `N_0 → N_1`. -/
-theorem tau_N₀_N₁ :
-    GermVRises.tau (zData (ptsOf polyN₀) {0}) (zData (ptsOf polyN₁) {0}) = 7 / 5 := by
-  rw [GermVRises.tau, ω_N₀, zData_N₁]
-  norm_num
-
-/-- The value `τ = 17/15 + 1/5 + 1/3 = 5/3` of the step `N_1 → N_2`. -/
-theorem tau_N₁_N₂ :
-    GermVRises.tau (zData (ptsOf polyN₁) {0}) (zData (ptsOf polyN₂) {0, 2}) = 5 / 3 := by
-  rw [GermVRises.tau, ω_N₁, zData_N₂]
-  simp
   norm_num
 
 /-- The value `τ = 16/15 + 3/5 + 1/3 = 2` of the step `N_2 → N_3`. It is equal to `δ(N_3)`, so
