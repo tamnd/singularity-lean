@@ -77,6 +77,11 @@ The named hypothesis FiniteNormalizationOverQuasiExcellent is gone everywhere, t
 
 - Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve E over an algebraically closed field F and an affine point P of E, a translation of the function field F(E) carries the place at P onto the place at infinity (`exists_algEquiv_placeAt`, `AllFields/WeierstrassPlaceTranslation.lean`).
 - Proposition 23.3.5, a further step towards proving Steps 3 and 4 without Appendix A.6.9: the function field of the projective Weierstrass scheme W(E) is the function field F(E) of the affine curve, through the chart Z ≠ 0, so an isomorphism W(E) ≅ W(E') over F gives an F-algebra isomorphism F(E) ≃ F(E') (`weierstrassFunctionFieldEquiv`, `functionFieldAlgEquivOfIso`, `AllFields/WeierstrassProjFunctionField.lean`).
+- `exists_variableChange_of_functionField_algEquiv` in AllFields/WeierstrassFunctionFieldIso.lean: an isomorphism of the function fields of two elliptic curves over an algebraically closed field comes from a change of coordinates.
+
+### Changed
+
+- Proposition 23.3.5 (`InfLaurent.not_descends_ellipticPair`) is now proved with no cited input. Steps 3 and 4 (`exists_variableChange_of_isPullback`) go through the j-invariant: every automorphism of Ω over k fixes j(E'), since the twist of W(E') is again D ×_k Ω and isomorphic function fields give a change of coordinates. `exists_variableChange_of_isPullback`, `exists_weierstrassModels_of_isPullback` and `InfLaurent.not_descends_ellipticPair` no longer take `WeierstrassGenusOneCurve`, `GenusOneWeierstrassModel`, `WeierstrassIsoVariableChange` and `WeierstrassTranslation`, which stay in AllFields/GenusOne.lean as the statements of Appendix A.6.9.
 
 ## 0.11.152 - 2026-12-10
 

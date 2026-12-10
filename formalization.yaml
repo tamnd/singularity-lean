@@ -84763,19 +84763,19 @@ status:
     - name: Singularity.WeierstrassGenusOneCurve
       kind: statement
       status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(c) of the handbook (Silverman Proposition III.3.1(c) and Theorem II.5.4(a)): over an algebraically closed field the cubic of a Weierstrass equation with nonzero discriminant is integral of dimension 1 with dim H^0(Omega^1) = 1. A cited result, used for Steps 2 and 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(c) of the handbook (Silverman Proposition III.3.1(c) and Theorem II.5.4(a)): over an algebraically closed field the cubic of a Weierstrass equation with nonzero discriminant is integral of dimension 1 with dim H^0(Omega^1) = 1. A cited result of the book. The proof of Proposition 23.3.5 no longer uses it. This is a definition of a proposition.'
     - name: Singularity.GenusOneWeierstrassModel
       kind: statement
       status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(b), A.6.8(c) and A.6.9(d) of the handbook (Stacks Tag 0A26, Hartshorne Proposition III.9.3 and Silverman Proposition III.3.1(a)): a smooth proper integral scheme of dimension 1 over an algebraically closed field with a rational point O, whose base change to a field extension Omega has genus 1, is isomorphic to the cubic of a Weierstrass equation with nonzero discriminant, by an isomorphism carrying O to the point at infinity. The genus is dim H^0(Omega^1), which is dim H^1(O) by Serre duality, Appendix A.6.8(d). It takes properness and genus 1 after base change, so it packages A.6.8(b), proper curves are projective (Stacks Tag 0A26), and A.6.8(c), the genus under field extension (flat base change, Hartshorne Proposition III.9.3). A cited result, used for Step 3 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.8(b), A.6.8(c) and A.6.9(d) of the handbook (Stacks Tag 0A26, Hartshorne Proposition III.9.3 and Silverman Proposition III.3.1(a)): a smooth proper integral scheme of dimension 1 over an algebraically closed field with a rational point O, whose base change to a field extension Omega has genus 1, is isomorphic to the cubic of a Weierstrass equation with nonzero discriminant, by an isomorphism carrying O to the point at infinity. The genus is dim H^0(Omega^1), which is dim H^1(O) by Serre duality, Appendix A.6.8(d). It takes properness and genus 1 after base change, so it packages A.6.8(b), proper curves are projective (Stacks Tag 0A26), and A.6.8(c), the genus under field extension (flat base change, Hartshorne Proposition III.9.3). A cited result of the book. The proof of Proposition 23.3.5 no longer uses it. This is a definition of a proposition.'
     - name: Singularity.WeierstrassIsoVariableChange
       kind: statement
       status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(e) of the handbook (Silverman Proposition III.3.1(b)): over an algebraically closed field, an isomorphism between the cubics of two Weierstrass equations with nonzero discriminant that carries the point at infinity to the point at infinity is a change of Weierstrass coordinates. A cited result, used for Step 4 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(e) of the handbook (Silverman Proposition III.3.1(b)): over an algebraically closed field, an isomorphism between the cubics of two Weierstrass equations with nonzero discriminant that carries the point at infinity to the point at infinity is a change of Weierstrass coordinates. A cited result of the book. The proof of Proposition 23.3.5 no longer uses it. This is a definition of a proposition.'
     - name: Singularity.WeierstrassTranslation
       kind: statement
       status: known
-      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(f) of the handbook (Silverman Example III.4.7): translations of an elliptic curve are automorphisms, in the form that some automorphism of W(E) over F carries a given rational point to the point at infinity. A cited result, used for Step 4 of the proof of Proposition 23.3.5. This is a definition of a proposition.'
+      note: 'Milestone M7, issue #1437. Volume 10, Appendix A.6.9(f) of the handbook (Silverman Example III.4.7): translations of an elliptic curve are automorphisms, in the form that some automorphism of W(E) over F carries a given rational point to the point at infinity. A cited result of the book. The proof of Proposition 23.3.5 no longer uses it. This is a definition of a proposition.'
     - name: Singularity.mem_of_inverse
       kind: theorem
       status: proved
@@ -84811,11 +84811,11 @@ status:
     - name: Singularity.exists_variableChange_of_isPullback
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 3 and 4: a scheme D over an algebraically closed k with D_Omega isomorphic to W(E'') has a Weierstrass equation E over k with C . E_Omega = E'' for a change of coordinates C, from A.6.4, proved, and the cited inputs A.6.9(c) to (f), with A.6.8(b) and (c) in A.6.9(d). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 3 and 4: a scheme D over an algebraically closed k with D_Omega isomorphic to W(E'') has a Weierstrass equation E over k with C . E_Omega = E'' for a change of coordinates C. Every automorphism of Omega over k fixes j(E''), since the twist of W(E'') is again D_Omega and isomorphic function fields give a change of coordinates, so j(E'') lies in k. It uses no cited input. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.exists_weierstrassModels_of_isPullback
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 1 to 4: a model X0 over k0 of W(J1) + W(J2) gives Weierstrass equations E1, E2 over an algebraically closed k with Ci . Ei_Omega = Ji_Omega, from A.6.4 and A.6.8(a), both proved, and the cited inputs A.6.9(c) to (f), with A.6.8(b) and (c) in A.6.9(d). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Steps 1 to 4: a model X0 over k0 of W(J1) + W(J2) gives Weierstrass equations E1, E2 over an algebraically closed k with Ci . Ei_Omega = Ji_Omega, from A.6.8(a), proved, with no cited input. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ellipticPair
       kind: definition
       status: proved
@@ -84827,7 +84827,7 @@ status:
     - name: Singularity.InfLaurent.not_descends_ellipticPair
       kind: theorem
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from A.6.4 and A.6.8(a), both proved, and the cited inputs A.6.9(c) to (f), with A.6.8(b) and (c) in A.6.9(d). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): Proposition 23.3.5: X = W(s) + W(a0) has no model over an F-finite subfield k0 of K with K / k0 separable, from A.6.8(a), proved, with no cited input. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.transcendental_of_not_mem_range
       kind: theorem
       status: proved
@@ -85092,6 +85092,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve E over an algebraically closed field F and an affine point P, some automorphism t of F(E) over F has t f in the place at infinity if and only if f is in the place at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_variableChange_of_functionField_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): over an algebraically closed field F, an F-algebra isomorphism F(E) = F(E'') of the function fields of two elliptic curves comes from a change of coordinates C . E = E''. The place at infinity of E'' pulls back to the place at infinity of E or the place at an affine point, which a translation moves to the place at infinity. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isPullback_weierstrassBaseChange_ringEquiv
       kind: theorem
       status: proved
