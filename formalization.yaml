@@ -84880,6 +84880,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook, the universally catenary part [Kunz76, Proposition 2.3]: an F-finite Noetherian ring of characteristic p is universally catenary. A finitely generated algebra over it is Noetherian and F-finite, hence catenary by isCatenary_of_isFFinite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.localizationDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of a derivation D of a k-algebra A to a localization S of A. The localization is formally etale over A, so the derivation is the composite of the base change of the map from the differentials of A given by D with the universal derivation of S.'
+    - name: Singularity.Algebra.localizationDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of D to a localization of A maps the image of a to the image of D a.'
+    - name: Singularity.Algebra.mem_pow_smul_top_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): an element of A lies in the ideal I ^ n times the unit ideal, the ideal in the definition of the I-adic completion, exactly when it lies in I ^ n.'
+    - name: Singularity.Algebra.mk_eq_val_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): a lift to A of the term of index n of an element of the I-adic completion is a lift of the term of index m for each m at most n.'
+    - name: Singularity.Algebra.adicCompletionDerivationAux
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the term of index n of the extension of a derivation D to the I-adic completion: the class of D a for a lift a of the term of index n + 1.'
+    - name: Singularity.Algebra.adicCompletionDerivationAux_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the term of index n of the extension of D to the I-adic completion is the class of D a for every lift a of the term of index n + 1, since D maps I ^ (n + 1) into I ^ n.'
+    - name: Singularity.Algebra.adicCompletionDerivationFun
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of a derivation D of A to the I-adic completion of A, as a map: the terms are compatible.'
+    - name: Singularity.Algebra.adicCompletionDerivationFun_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the term of index n of the map adicCompletionDerivationFun is the class of D a for a lift a of the term of index n + 1.'
+    - name: Singularity.Algebra.adicCompletionDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of a k-derivation D of A to a k-derivation of the I-adic completion of A, for each ideal I. Additivity, k-linearity and the Leibniz rule are checked term by term on lifts.'
+    - name: Singularity.Algebra.adicCompletionDerivation_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the term of index n of the extension of D to the I-adic completion at x is the class of D a for a lift a of the term of index n + 1 of x.'
+    - name: Singularity.Algebra.adicCompletionDerivation_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of D to the I-adic completion maps the image of a to the image of D a.'
+    - name: Singularity.Algebra.adicCompletionDerivation_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the extension of D to the I-adic completion maps the image of a under the algebra map to the image of D a.'
+    - name: Singularity.Algebra.localizationPDeriv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the partial derivative with respect to x_i on the local ring of the polynomial ring k[x] at a prime P.'
+    - name: Singularity.Algebra.localizationPDeriv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the partial derivative with respect to x_i on the local ring of k[x] at P extends the partial derivative of polynomials.'
+    - name: Singularity.Algebra.completionPDeriv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the partial derivative with respect to x_i on the completion of the local ring of k[x] at a prime P, the extension by continuity of the partial derivative of the local ring.'
+    - name: Singularity.Algebra.completionPDeriv_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the partial derivative with respect to x_i on the completion of the local ring of k[x] at P extends the partial derivative of polynomials.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
