@@ -15,6 +15,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.139 - 2026-12-10
+
+The characteristic p toric step of Theorem 12.1.3 now rests on one statement, the existence of a log fan, and Kato row 3 gains regular subdivisions of toric complexes with no hypotheses, chart neighbourhoods, a finite cover and finitely many log stratum points. Log regular local rings of characteristic p are Cohen-Macaulay downstream, and the log chart passes to localizations.
+
+### Added
+
+- `exists_regular_subdivision`, `hasRegularSupport` and `hasRegularExponents`: a complex of toric monoids has a regular projective subdivision, with no hypotheses (#2902).
+- `LogFanLocal`: chart neighbourhoods of a log regular scheme and a finite cover by them (#2906).
+- `LogChartLocalize`: the log chart at a localization, a step of A.3.2 (Kato (7.1)) in characteristic p (#2888).
+- `toricResolutionOfLogRegularCharP_of_logFanData`: the characteristic p toric step of Theorem 12.1.3 from the existence of a log fan alone (#2908).
+- `finite_setOf_isLogStratumPoint`: given KatoChartNear p, a log regular scheme of finite type over an F-finite field of characteristic p with normal local rings has finitely many log stratum points (#2909).
+
+### Changed
+
+- No theorem takes KatoLogRegularNormal any more, and the records of Theorem 6.3.5(1) cover the characteristic p case (#2905).
+
 ## 0.11.138 - 2026-12-10
 
 Complete Noetherian local rings and quasi-excellent rings are Nagata in every characteristic, which proves the cited excellent_isNagataRing. The characteristic p toric step enters OneBlowupInputs, Kato row 3 gains the log fan ideal and regular support functions, and the Abhyankar case of local uniformization is no longer a hypothesis downstream.
