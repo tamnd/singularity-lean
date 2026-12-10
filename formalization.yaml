@@ -40410,7 +40410,7 @@ status:
     - name: Singularity.localUniformizationCellAlgClosed_abhyankar_holds
       kind: theorem
       status: proved
-      note: 'Target T6 of milestone S15 (issue #687, box A3), Volume IX, Theorem 13.7.5 of the handbook. For each prime p and each n, LocalUniformizationCellAlgClosed p n 0 holds with no hypothesis. Local uniformization in characteristic p in dimension 4 or more is not proved.'
+      note: 'Target T6 of milestone S15 (issue #687, box A3), Volume IX, Theorem 13.7.5 of the handbook. For each p and each n, LocalUniformizationCellAlgClosed p n 0 holds with no hypothesis, so in characteristic 0 too. For a prime p the proof is box B6.4; otherwise k has characteristic 0 and localUniformization_abhyankar_holds (Knaf and Kuhlmann) gives it. Local uniformization in characteristic p in dimension 4 or more is not proved.'
     - name: Singularity.monomialAlgebraicallyMaximal_holds
       kind: theorem
       status: proved
@@ -44494,10 +44494,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B0. The complete case gives the Abhyankar cell (n, 0) over an algebraically closed field. The theorem does not prove the cited complete case.'
-    - name: Singularity.localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar
-      kind: theorem
-      status: proved
-      note: 'Target T6, issue #687, box B0. The theorem of Knaf and Kuhlmann (2005) gives the Abhyankar cell (n, 0) over an algebraically closed field. The residue field is algebraic over a perfect field, so it is separable. The theorem keeps localUniformization_abhyankar as an argument, because its statement file is fixed by the manifest; localUniformization_abhyankar_holds discharges the argument.'
     - name: Singularity.localUniformization_abhyankar_of_abhyankarInseparable
       kind: theorem
       status: proved
