@@ -192,7 +192,7 @@ theorem exists_derivationMatrix_det_not_mem (Q : Ideal (MvPolynomial σ k)) [Q.I
       have hci := congrFun hc i
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, v, grad] at hci
       simp only [hy, map_sub, map_sum, Derivation.leibniz, smul_eq_mul, map_add, map_mul,
-        (hres x).mpr hx, hresf, hra, mul_zero, zero_mul, add_zero]
+        (hres x).mpr hx, hresf, hra, zero_mul, add_zero]
       rw [← hci, Finset.mul_sum, sub_eq_zero]
       exact Finset.sum_congr rfl fun j _ => by ring
     have hmem := algebraMap_mem_maximalIdeal_sq_of_pderiv_mem Q hyQ hdy

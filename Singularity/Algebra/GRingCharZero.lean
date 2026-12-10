@@ -69,8 +69,9 @@ theorem isRegularLocalRing_formalFibre_mvPolynomial (P : Ideal (MvPolynomial σ 
   -- The fibre ideal is the extension of `Q`.
   have hfib : (𝔔.comap (algebraMap L B)).map (algebraMap L (Localization.AtPrime 𝔔)) =
       Q.map (algebraMap (MvPolynomial σ k) (Localization.AtPrime 𝔔)) := by
-    conv_lhs => rw [← IsLocalization.map_comap P.primeCompl L (𝔔.comap (algebraMap L B))]
-    rw [← hQ, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
+    conv_lhs => rw [← IsLocalization.map_under P.primeCompl L (𝔔.comap (algebraMap L B))]
+    rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
+    exact congrArg _ hQ.symm
   obtain ⟨r, f, N, s, hf, hs, hsQ, hdet⟩ := exists_derivationMatrix_det_not_mem Q
   -- The extended derivations.
   let F : Fin r → B := fun j => algebraMap (MvPolynomial σ k) B (f j)
@@ -79,8 +80,8 @@ theorem isRegularLocalRing_formalFibre_mvPolynomial (P : Ideal (MvPolynomial σ 
   have hδ : ∀ l g, δ l (algebraMap (MvPolynomial σ k) B g) =
       algebraMap (MvPolynomial σ k) B ((∑ i, N i l • pderiv i) g) := by
     intro l g
-    simp only [δ, derivation_sum_apply, Derivation.smul_apply, smul_eq_mul,
-      completionPDeriv_algebraMap, map_sum, map_mul]
+    simp only [δ, derivation_sum_apply, Derivation.smul_apply, smul_eq_mul, map_sum, map_mul]
+    exact Finset.sum_congr rfl fun i _ => congrArg _ (completionPDeriv_algebraMap P i g)
   have hM : derivationMatrix δ F = (algebraMap (MvPolynomial σ k) B).mapMatrix
       (derivationMatrix (fun l => ∑ i, N i l • pderiv i) f) := by
     ext j l
@@ -96,8 +97,8 @@ theorem isRegularLocalRing_formalFibre_mvPolynomial (P : Ideal (MvPolynomial σ 
   have : IsRegularLocalRing B := (isRegularLocalRing_adicCompletion_iff L).mpr inferInstance
   have : IsRegularLocalRing (Localization.AtPrime 𝔔) := isRegularLocalRing_localization 𝔔
   have hreg := isRegularLocalRing_quotient_of_derivations 𝔔 F (adjugateDerivation δ F)
-    (fun j => hf j) (fun i j hij => by rw [adjugateDerivation_apply, if_neg (ne_of_lt hij)])
-    (fun i => by rw [adjugateDerivation_apply, if_pos rfl]; exact hdet')
+    (fun j => hf j) (fun i j hij => by simp [adjugateDerivation_apply, ne_of_lt hij])
+    (fun i => by simpa [adjugateDerivation_apply] using hdet')
   -- The ideal `(f) L̂_𝔔` is `Q L̂_𝔔`.
   have hspan : (span (Set.range f)).map (algebraMap (MvPolynomial σ k) (Localization.AtPrime 𝔔)) =
       (span (Set.range F)).map (algebraMap B (Localization.AtPrime 𝔔)) := by
@@ -123,6 +124,6 @@ theorem isRegularLocalRing_formalFibre_mvPolynomial (P : Ideal (MvPolynomial σ 
 theorem isGRing_of_finiteType_of_charZero {K A : Type u} [Field K] [CharZero K] [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] : IsGRing A :=
   isGRing_of_finiteType_of_formalFibre fun _ P _ 𝔔 _ =>
-    isRegularLocalRing_formalFibre_mvPolynomial P 𝔔
+    isRegularLocalRing_formalFibre_mvPolynomial (k := K) (σ := Fin _) P 𝔔
 
 end Singularity.Algebra
