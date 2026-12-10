@@ -10,13 +10,15 @@ import Singularity.Monomialization.Main.FFinite
 /-!
 # The corank one point is thick
 
-This file proves Example 18.4.8 of Volume 10: over an F-finite field `k` of characteristic `p`, the corank one point `v` of `K = k(x)(y)` of Example 18.3.9 is absolutely thick.
+This file proves Example 18.4.8 of Volume 10: over an F-finite field `k` of characteristic `p`, the corank one point `v` of `K = k(x)(y)` of Example 18.3.9 is absolutely thick, and it is not an Abhyankar valuation.
 
 Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K` (`Singularity.CorankOne.isPBasis_pointBasis`), with dual derivations `∂_b` for `b ∈ B_k`, `∂_x` and `∂_y`. By Proposition 18.4.4 (`Singularity.Monomialization.isAbsolutelyThick_tfae`) it is enough to bound each of them. The point `y ↦ ∑_m x^{q_m}` embeds `K` into the Hahn field `k((x^ℝ))` (`Singularity.CorankOne.pointEmbed`), and `v` is the absolute value of this field restricted to `K` (`Singularity.CorankOne.pointValuation_apply`).
 
 * `∂_y` is the first coefficient of the translation along `y`, so `|∂_y g| ≤ |x|⁻¹ |g|` by Step 3 of Example 18.3.9 (`Singularity.CorankOne.pointValuation_pBasisPartial_y_le`).
 * For `b ∈ B_k`, the derivation `∂_b` of `k` acts on the coefficients of a Hahn series (`Singularity.CorankOne.coeffwise`). This is a derivation of the Hahn field that agrees with `∂_b` on `B`, so it extends `∂_b` by the uniqueness in Theorem 3.3.4(a) (`Singularity.CorankOne.addMonoidHom_eq_of_leibniz`). It does not enlarge supports, so `|∂_b g| ≤ |g|`.
-* The Euler operator `E(∑_r a_r x^r) = ∑_r \bar r a_r x^r` is defined on the series with exponents in `ℤ_(p)` (`Singularity.CorankOne.euler`), which contain `K`. It is a derivation there, it does not enlarge supports, and it agrees with `x ∂_x + E(y) ∂_y` on `B`. So `|x| |∂_x g| ≤ max(|g|, |E(y)| |∂_y g|)`, which bounds `∂_x`.
+* The Euler operator `E(∑_r a_r x^r) = ∑_r \bar r a_r x^r` is defined on the series with exponents in `ℤ_(p)` (`Singularity.CorankOne.euler`), which contain `K`. It is a derivation there, it does not enlarge supports, and it agrees with `x ∂_x + E(y) ∂_y` on `B`. So `|x| |∂_x g| ≤ max(|g|, |E(y)| |∂_y g|)`, which bounds `∂_x`. With `|x| = e^{-1}` and `|E(y)| ≤ |y| = e^{-q_0}`, this is `|∂_x g| ≤ e^{1 + 1/ℓ_0} |g|`, the book's constant `e^{1 + 1/ℓ_1}` (the sequence starts at `ℓ_0` here).
+
+The point `v` is not Abhyankar. Its value group embeds in `ℝ` with image `G = ∑_m (1/ℓ_m)ℤ ⊆ ℚ` (`Singularity.CorankOne.exists_addMonoidHom_valueGroup`), so `rr(v) = 1`, and its residue field is `k`, so `s(v) = 0`. Since `trdeg_k K = 2`, `cork(v) = 1`.
 
 ## Main definitions
 
@@ -25,6 +27,7 @@ Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K`
 * `Singularity.CorankOne.euler`: the Euler operator `∑_r a_r x^r ↦ ∑_r \bar r a_r x^r`.
 * `Singularity.CorankOne.pointEmbed`: the embedding of `K` in `k((x^ℝ))` given by the corank one point.
 * `Singularity.CorankOne.pointBasis`: the `p`-basis `B_k ∪ {x, y}` of `K`.
+* `Singularity.CorankOne.pointZariskiRiemann`: the point `v` of the Zariski-Riemann space `ZR(K/k)`.
 
 ## Main results
 
@@ -34,9 +37,13 @@ Let `B_k` be a `p`-basis of `k`. Then `B = B_k ∪ {x, y}` is a `p`-basis of `K`
 * `Singularity.CorankOne.pointValuation_pBasisPartial_y_le`: Example 18.4.8, `|∂_y g| ≤ |x|⁻¹ |g|`.
 * `Singularity.CorankOne.pointValuation_pBasisPartial_const_le`: Example 18.4.8, `|∂_b g| ≤ |g|` for `b ∈ B_k`.
 * `Singularity.CorankOne.pointValuation_pBasisPartial_x_le`: Example 18.4.8, `∂_x` is bounded.
+* `Singularity.CorankOne.pointValuation_pBasisPartial_x_le_exp`: Example 18.4.8, `|∂_x g| ≤ e^{1 + 1/ℓ_0} |g|`.
 * `Singularity.CorankOne.isAbsolutelyThick_pointValuation`: Example 18.4.8, the corank one point is absolutely thick over every F-finite field `k`.
-
-The book's constants `e`, `e^{1 + 1/ℓ_1}` and `1` are not tracked for `∂_x`; the proof gives a constant for `∂_x` from the constant for `∂_y`.
+* `Singularity.CorankOne.rank_int_le_one_of_injective`: a group embedded in `ℝ` with values in `ℚ` has rank at most `1` over `ℤ`.
+* `Singularity.CorankOne.valuationRationalRank_pointValuation`: Example 18.3.9, `rr(v) = 1`.
+* `Singularity.CorankOne.valuationResidueTrdeg_pointZariskiRiemann`: Example 18.3.9, `s(v) = 0`.
+* `Singularity.CorankOne.valuationCorank_pointZariskiRiemann`: Example 18.3.9, `cork(v) = 1`.
+* `Singularity.CorankOne.not_isAbhyankarValuation_pointZariskiRiemann`: Example 18.4.8, the corank one point is not an Abhyankar valuation (Definition 4.3.1).
 -/
 
 open Polynomial HahnSeries NNReal Singularity.Algebra
