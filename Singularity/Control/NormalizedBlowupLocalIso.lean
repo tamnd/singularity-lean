@@ -36,7 +36,7 @@ theorem Ideal.eq_span_singleton_of_map_eq {R R' : Type*} [CommRing R] [IsLocalRi
     refine le_antisymm (fun a ha => ?_) (Ideal.mul_le.2 fun x hx c hc => ?_)
     · obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 (hA ha)
       have hc : c ∈ C := Submodule.mem_colon_singleton.2 ha
-      rw [mul_comm]
+      rw [mul_comm c g]
       exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self g) hc
     · obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.1 hx
       have h := A.mul_mem_left d (Submodule.mem_colon_singleton.1 hc)
@@ -44,9 +44,8 @@ theorem Ideal.eq_span_singleton_of_map_eq {R R' : Type*} [CommRing R] [IsLocalRi
       rw [show d * g * c = d * (c * g) by ring]
       exact h
   have hCmap : C.map φ = ⊤ := by
-    rw [hAC, Ideal.map_mul, Ideal.map_span, Set.image_singleton,
-      ← Ideal.mul_top (Ideal.span {φ g})] at hmap
-    exact (Ideal.span_singleton_mul_right_inj hg).1 (by rwa [Ideal.mul_top] at hmap ⊢)
+    rw [hAC, Ideal.map_mul, Ideal.map_span, Set.image_singleton] at hmap
+    exact (Ideal.span_singleton_mul_right_inj hg).1 (hmap.trans (Ideal.mul_top _).symm)
   have hC : C = ⊤ := by
     by_contra hC
     have hle : C.map φ ≤ maximalIdeal R' := Ideal.map_le_iff_le_comap.2 fun c hc =>
@@ -85,9 +84,9 @@ theorem IsNormalizedBlowup.isIso_restrict_of_isInvertibleInverseImage [IsLocally
     rfl
   have hsub : ((q ⁻¹ᵁ (W ⊓ V) : Y.Opens) : Set Y) ⊆ Set.range k := by
     intro y hy
-    have hyW : q y ∈ W := hy.1
-    refine ⟨⟨q y, hyW⟩, hinj _ _ ?_ hy.2 (hkq _)⟩
-    show q (k ⟨q y, hyW⟩) ∈ V
+    let x : W.toScheme := ⟨q y, hy.1⟩
+    refine ⟨x, hinj _ _ ?_ hy.2 (hkq x)⟩
+    show q (k x) ∈ V
     rw [hkq]
     exact hy.2
   have hVne : (V : Set T).Nonempty := by
