@@ -71,7 +71,7 @@ theorem isRegularLocalRing_formalFibre_mvPolynomial (P : Ideal (MvPolynomial σ 
       Q.map (algebraMap (MvPolynomial σ k) (Localization.AtPrime 𝔔)) := by
     conv_lhs => rw [← IsLocalization.map_under P.primeCompl L (𝔔.comap (algebraMap L B))]
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
-    exact congrArg _ hQ.symm
+    exact (congrArg (Ideal.map (algebraMap (MvPolynomial σ k) (Localization.AtPrime 𝔔))) hQ).symm
   obtain ⟨r, f, N, s, hf, hs, hsQ, hdet⟩ := exists_derivationMatrix_det_not_mem Q
   -- The extended derivations.
   let F : Fin r → B := fun j => algebraMap (MvPolynomial σ k) B (f j)
