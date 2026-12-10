@@ -17,6 +17,7 @@ All three parts are proved in characteristic `p`, with no cited input: `LogChart
 
 * `IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay`: Proposition 9.1.2(b) for a Noetherian local ring of characteristic `p`.
 * `isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt`: Proposition 9.1.2(b) at the local rings of a scheme locally of finite type over a field of characteristic `p`.
+* `IsLogRegular.isDomain_isIntegrallyClosed_of_charZero`: a log regular Noetherian local ring whose residue field has characteristic `0` is a normal domain. The Cohen-Macaulay part in this case reduces to Hochster's theorem for `κ[Q ⊕ ℕ^c]` over fields `κ` of characteristic `0` (`LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero`).
 -/
 
 open AlgebraicGeometry
@@ -45,5 +46,13 @@ theorem isDomain_isIntegrallyClosed_isCohenMacaulay_of_isLogRegularAt
   have : CharP (W.presheaf.stalk x) p :=
     (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
   exact IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay p hx
+
+/-- **Proposition 9.1.2(b) and Theorem 6.3.5(1) in equal characteristic `0`, domain and normality** (Volume 10 of the handbook; Kato [Kat94, Theorem 4.1]). A Noetherian local ring `R` whose residue field has characteristic `0` and that is log regular for an ideal `P` is a normal domain. The coefficient field of the completion is a section over `ℤ` (`LogChart.exists_extMap_of_charZero`), and the rest is as in characteristic `p`: `LogChart.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero` with `IsToricMonoid.isIntegrallyClosed_prod`. -/
+theorem IsLogRegular.isDomain_isIntegrallyClosed_of_charZero {R : Type u} [CommRing R]
+    [IsLocalRing R] [IsNoetherianRing R] [CharZero (IsLocalRing.ResidueField R)] {P : Ideal R}
+    (h : IsLogRegular R P) : IsDomain R ∧ IsIntegrallyClosed R := by
+  obtain ⟨C⟩ := h
+  have H := C.isDomain_and_isIntegrallyClosed_and_isCohenMacaulay_of_charZero
+  exact ⟨H.1, H.2.1 fun K => IsToricMonoid.isIntegrallyClosed_prod K C.isToric C.dim⟩
 
 end Singularity
