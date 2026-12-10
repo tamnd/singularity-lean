@@ -1227,6 +1227,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F22: over a large field, a model at level j with fibre coordinates has quotient coordinates of the kind top.'
+    - name: Singularity.Model.existsTopCoordinates
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F22: the input ExistsTopCoordinates of the descent holds: every model at level j has quotient coordinates of the kind top, without fibre coordinates or a large field.'
+    - name: Singularity.Model.PowerSeriesModel.isQuotientCoordinates_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F22: the variables X and the base map are quotient coordinates of the kind top for every power series model.'
+    - name: Singularity.Model.PowerSeriesModel.hasQuotientCoordinates_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F22: every power series model has quotient coordinates of the kind top.'
+    - name: Singularity.Polydisc.isQuotientPolydisc_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F22: the variables form a quotient polydisc: the Jacobian is 1, every bounded series is f(X) times 1, and the Frobenius condition holds with exponent 0.'
+    - name: Singularity.Polydisc.isArtinSchreierTower_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F22: the variables are an automorphism of the closed unit polydisc fixing the origin, hence an Artin-Schreier tower of height 0.'
     - name: Singularity.Model.ExistsIsometricLevel
       kind: definition
       status: proved

@@ -6,9 +6,10 @@ import Singularity.Flows.Proof.Level.DeckDefs
 import Singularity.Flows.Proof.Level.Hull
 import Singularity.Flows.Proof.Level.HullDefs
 import Singularity.Flows.Proof.Level.LevelData
+import Singularity.Flows.Proof.Level.Terminal
 
 /-!
 # Levels of the descent
 
-Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), the homogeneity of polydisc hulls (`Level/Hull.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), and the data at a level of the descent (`Level/LevelData.lean`).
+Part F of the proof of Statement F: big isometric extensions, polydisc hulls, tangent and hull settings, and orthonormal flag frames at a level of the descent (`Level/HullDefs.lean`), the homogeneity of polydisc hulls (`Level/Hull.lean`), deck transformations and quotient coordinates of power series models (`Level/DeckDefs.lean`), the data at a level of the descent (`Level/LevelData.lean`), and top quotient coordinates (`Level/Terminal.lean`).
 -/
