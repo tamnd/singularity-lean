@@ -85901,6 +85901,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G4 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a Noetherian local G-ring A over a field of characteristic 0, with completion A^, if A^[X]_Q'' to its completion is regular for every prime Q'' of A^[X] over the maximal ideal of A^, then A[X]_Q to its completion is regular for every prime Q of A[X] over the maximal ideal of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.flat_adicCompletionRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Lemma 6.4.3 (flatness from flatness modulo powers) applied to completions, a step toward Theorem 12.1.3 in characteristic p without F-finiteness: for a flat map B to C of Noetherian local rings with m_B C = m_C, the map of completions B^ to C^ is flat. Modulo the n-th power of the maximal ideal it is the base change of B to C to B/m_B^n, so Lemma 6.4.3 applies. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.faithfullyFlat_adicCompletionRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Lemma 6.4.3 (flatness from flatness modulo powers) applied to completions, a step toward Theorem 12.1.3 in characteristic p without F-finiteness: for a flat map B to C of Noetherian local rings with m_B C = m_C, the map of completions B^ to C^ is faithfully flat, since it is flat and local. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved

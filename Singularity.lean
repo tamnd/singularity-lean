@@ -269,6 +269,7 @@ import Singularity.Algebra.StablyFreeResolution
 import Singularity.Algebra.RegularUFDLocal
 import Singularity.Algebra.LocallyPrincipalIdeal
 import Singularity.Algebra.RegularUFD
+import Singularity.Algebra.AdicCompletionFlat
 import Singularity.Algebra.AdjoinRootRegular
 import Singularity.Algebra.RegularLocus
 import Singularity.Algebra.Jacobian
