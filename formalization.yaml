@@ -81729,6 +81729,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W6. Volume 10, the inside wild case of the one variable step: the packet count, under the hypotheses on T and sigma > 0, psi has q m zeros z with |z - T|^q <= sigma, counted with multiplicity, where m is the packet degree. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.IsGaussDominant
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the power series f has Gauss norm N > 0 at the radius r, attained at the degree d and at no larger index, so that the norm of f at r is N and d_r f = d.'
+    - name: Singularity.Monomialization.IsGaussDominant.unique
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the Gauss norm and the degree at r are unique.'
+    - name: Singularity.Monomialization.isGaussDominant_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the power series 1 has norm 1 and degree 0.'
+    - name: Singularity.Monomialization.IsGaussDominant.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: norms multiply and degrees add for a product of power series.'
+    - name: Singularity.Monomialization.IsGaussDominant.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the n-th power of f has norm N^n and degree n d.'
+    - name: Singularity.Monomialization.isGaussDominant_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: a finite sum has the norm and degree of a summand of largest norm whose degree is larger than that of every other summand of the same norm.'
+    - name: Singularity.Monomialization.exists_isGaussDominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: a power series that converges at r and has a coefficient of positive weight has a Gauss norm and a degree at r.'
+    - name: Singularity.Monomialization.IsGaussDominant.of_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: if f converges at r and f^n has degree 0 for some n > 0, then f has degree 0 and a norm M with M^n equal to the norm of f^n.'
+    - name: Singularity.Monomialization.packetWeight_le_packetDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the weights V_k are at most V_m for the packet degree m, and less than V_m for k > m when V_m > 0. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.isGaussDominant_map_packetDegree
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the packet degree under a ring map H from A[X] into power series, A a subring of F containing a and the coefficients of psi: if H(G) has norm sigma and degree e > 0 at r, every non-zero n_{k,i} has norm |n_{k,i}| and degree 0 under H, and every H(P_k) converges at r, then H(psi) has degree e m at r and its norm N has N^q = V_m. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved

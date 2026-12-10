@@ -39,7 +39,7 @@ Let `b_0 ∈ Ω` with `b_0^q = a` and `r = |T - b_0|`, so `r^q = |T^q - a| = σ`
 
 ## What is not proved
 
-The degree statement for a ring map `H` from a subring of `F[X]` into power series over a complete valued field, which reads off `d_r H(ψ) = e m` from the same dominance, is not stated here.
+Everything stated is proved. The degree statement for a ring map `H` from a subring of `F[X]` into power series, which reads off `d_r H(ψ) = e m` from the same dominance, is `isGaussDominant_map_packetDegree` in `Wild/PacketDegree.lean`.
 -/
 
 open NNReal Polynomial
