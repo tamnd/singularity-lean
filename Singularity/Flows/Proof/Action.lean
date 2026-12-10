@@ -7,8 +7,10 @@ import Singularity.Flows.Proof.Action.ArcGroupLaw
 import Singularity.Flows.Proof.Action.AxSenTate
 import Singularity.Flows.Proof.Action.Closeness
 import Singularity.Flows.Proof.Action.Fibre
+import Singularity.Flows.Proof.Action.GenericPBasis
 import Singularity.Flows.Proof.Action.GroupLaw
 import Singularity.Flows.Proof.Action.LiftPoint
+import Singularity.Flows.Proof.Action.PBasisLocalization
 import Singularity.Flows.Proof.Action.PreArc
 import Singularity.Flows.Proof.Action.RestrictedLiftDefs
 import Singularity.Flows.Proof.Action.StabiliseDefs
@@ -17,5 +19,5 @@ import Singularity.Flows.Proof.Action.TaylorArc
 /-!
 # From a polynomial action to a flow
 
-Part I of the proof of Statement F: the bound of Ax, Sen and Tate in the large field (`Action/AxSenTate.lean`), curve settings, restricted series lifts and the arc of a lift (`Action/Fibre.lean`), the points of a lift and the non-null arc (`Action/LiftPoint.lean`), closeness of points and composition of flows (`Action/Closeness.lean`), the group law of the arc of a lift (`Action/GroupLaw.lean`), the isometry bound and the pre-arc of a curve setting (`Action/PreArc.lean`), the steps of the existence of restricted series lifts (`Action/RestrictedLiftDefs.lean`), the Taylor perturbation bound for ring maps into power series along a p-basis (`Action/TaylorArc.lean`), the flow near an arc with coefficients near the field (`Action/ArcFlow.lean`), almost additivity from the group law with the separating flow of an arc (`Action/ArcGroupLaw.lean`), and the large field steps of the uniform stabilisation (`Action/StabiliseDefs.lean`).
+Part I of the proof of Statement F: the bound of Ax, Sen and Tate in the large field (`Action/AxSenTate.lean`), curve settings, restricted series lifts and the arc of a lift (`Action/Fibre.lean`), the points of a lift and the non-null arc (`Action/LiftPoint.lean`), closeness of points and composition of flows (`Action/Closeness.lean`), the group law of the arc of a lift (`Action/GroupLaw.lean`), the isometry bound and the pre-arc of a curve setting (`Action/PreArc.lean`), the steps of the existence of restricted series lifts (`Action/RestrictedLiftDefs.lean`), a generic p-basis of a domain of finite type (`Action/GenericPBasis.lean`) and step 1, a p-basis of an invariant localization (`Action/PBasisLocalization.lean`), the Taylor perturbation bound for ring maps into power series along a p-basis (`Action/TaylorArc.lean`), the flow near an arc with coefficients near the field (`Action/ArcFlow.lean`), almost additivity from the group law with the separating flow of an arc (`Action/ArcGroupLaw.lean`), and the large field steps of the uniform stabilisation (`Action/StabiliseDefs.lean`).
 -/

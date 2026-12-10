@@ -959,6 +959,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 4: on a subring with an orthonormal p-basis, a map into restricted series that is a ring map up to eps < 1 and close to the constants on a perfect field onto all values is within eps of a ring map with restricted images of Gauss norm |y|.'
+    - name: Singularity.Arc.exists_generic_pBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. A domain of finite type over a field of characteristic p with a finite p-basis has a family w, p-independent over the p-th powers, and d not 0 with d^(p e) y = sum_I w^I c_I^p for every y.'
+    - name: Singularity.Arc.gaInvariants
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. The subalgebra of the invariants g with gamma(g) = g of an action gamma of the additive group.'
+    - name: Singularity.Arc.exists_slice
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. A nontrivial action of the additive group has S with gamma(S) not constant and an invariant a not 0 such that every a^N g is a polynomial in S with invariant coefficients.'
+    - name: Singularity.Arc.existsPBasisLocalizationOfGaAction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 1 holds: the proof of Singularity.Arc.ExistsPBasisLocalizationOfGaAction p, from a slice of the action and a generic p-basis of the invariants.'
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
