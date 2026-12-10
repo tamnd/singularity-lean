@@ -24,11 +24,13 @@ The radical condition does not come from A.3.2 itself. It comes from the radical
 ## Main results
 
 * `Singularity.exists_isAffineOpen_stalkIdeal_le_radical`: on a locally Noetherian scheme, `π_x ⊆ √(g)` spreads to `π_z ⊆ √(g)` for `z` in an affine neighbourhood of `x`.
+* `Singularity.nonempty_chartNbhd_of_spread`: a log chart spread to a neighbourhood as in the conclusion of Appendix A.3.2 has a chart neighbourhood, in any characteristic.
 * `Singularity.exists_chartNbhd`: every log chart at a point has a chart neighbourhood, by Appendix A.3.2 (`katoChartNear`).
 * `Singularity.exists_finite_chartNbhd`: on a log regular `W`, finitely many chart neighbourhoods cover `W`.
 * `Singularity.finite_setOf_maximal_specializes`: in a Noetherian sober space, a closed set has finitely many points maximal for generization.
 * `Singularity.ChartNbhd.eq_of_specializes`: a generization `y ⤳ η` of a log stratum point `η` in `V` on which every unit `e^a` at `y` stays a unit at `η` is `η` itself.
 * `Singularity.ChartNbhd.finite_setOf_isLogStratumPoint`: a chart neighbourhood holds finitely many log stratum points.
+* `Singularity.exists_finite_chartNbhd_of_forall`, `Singularity.finite_setOf_isLogStratumPoint_of_forall`: the finite cover and the finiteness of log strata from chart neighbourhoods of all log charts, in any characteristic.
 * `Singularity.finite_setOf_isLogStratumPoint`: a quasi-compact log regular `W` has finitely many log stratum points.
 -/
 
@@ -105,15 +107,16 @@ structure ChartNbhd (π : W.IdealSheafData) (x : W)
       ∃ (u : (W.presheaf.stalk z)ˣ) (a : C.monoid),
         g = u * (W.presheaf.germ V z hz).hom (e (Multiplicative.ofAdd a))
 
-/-- **Every log chart has a chart neighbourhood**, by Appendix A.3.2 (`katoChartNear`). `katoChartNear` spreads the chart `C` at `x` to sections `e^a` on an open `V₀` and gives an open `V ⊆ V₀` on which the points are log regular and the boundary sections are units times monomials. The radical condition `π_x ⊆ √(e^{a₀})` for an interior element `a₀` spreads to an affine open (`exists_isAffineOpen_stalkIdeal_le_radical`), and an affine open inside both carries the restricted chart. -/
-theorem exists_chartNbhd {p : ℕ} [Fact p.Prime]
-    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
-    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData}
-    (hπ : π ≠ ⊥) (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) :
+/-- **A spread chart has a chart neighbourhood.** Let `C` be a log chart at `x`, spread to sections `e^a` on an open `V₀` with germs `C.mono a` at `x`, and let `V ⊆ V₀` be an open containing `x` on which the points are log regular and the boundary sections are units times germs of the `e^a`. This is the conclusion of Appendix A.3.2 (`KatoChartNear`) at `x`, and it does not involve the characteristic. The radical condition `π_x ⊆ √(e^{a₀})` for an interior element `a₀` spreads to an affine open (`exists_isAffineOpen_stalkIdeal_le_radical`), and an affine open inside both carries the restricted chart. -/
+theorem nonempty_chartNbhd_of_spread [IsLocallyNoetherian W] {π : W.IdealSheafData} {x : W}
+    {C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)} {V₀ : W.Opens} (hx₀ : x ∈ V₀)
+    {e₀ : C.monoid → Γ(W, V₀)} (he : ∀ a, (W.presheaf.germ V₀ x hx₀).hom (e₀ a) = C.mono a)
+    (he₀ : e₀ 0 = 1) (hadd : ∀ a b, e₀ (a + b) = e₀ a * e₀ b) {V : W.Opens} (hxV : x ∈ V)
+    (hVV₀ : V ≤ V₀) (hV : ∀ (z : W) (hz : z ∈ V), IsLogRegularAt π z ∧
+      ∀ g : W.presheaf.stalk z, g ≠ 0 → stalkIdeal π z ≤ (Ideal.span {g}).radical →
+        ∃ (u : (W.presheaf.stalk z)ˣ) (a : C.monoid),
+          g = u * (W.presheaf.germ V₀ z (hVV₀ hz)).hom (e₀ a)) :
     Nonempty (ChartNbhd π x C) := by
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
-  obtain ⟨V₀, hx₀, e₀, he, he₀, hadd, V, hxV, hVV₀, hV⟩ := (katoChartNear p) k hk W f hd hn π hπ x C
   obtain ⟨a₀, h₀, -⟩ := C.radical_eq
   have hx' : stalkIdeal π x ≤
       (Ideal.span {(W.presheaf.germ V₀ x hx₀).hom (e₀ ⟨a₀, h₀.1⟩)}).radical := by
@@ -153,7 +156,34 @@ theorem exists_chartNbhd {p : ℕ} [Fact p.Prime]
   · obtain ⟨u, a, rfl⟩ := (hV z (hBp z hz).2).2 g hg hle
     exact ⟨u, a, by rw [hgerm z hz a]⟩
 
-/-- **Finitely many chart neighbourhoods cover a log regular scheme**, by Appendix A.3.2 (`katoChartNear`). Every point `x` has a log chart `C x` and a chart neighbourhood `N x` of it (`exists_chartNbhd`). The scheme `W` is quasi-compact, being quasi-compact over a field, so finitely many of the neighbourhoods cover it. -/
+/-- **Every log chart has a chart neighbourhood**, by Appendix A.3.2 (`katoChartNear`). `katoChartNear` spreads the chart `C` at `x` to sections `e^a` on an open `V₀` and gives an open `V ⊆ V₀` on which the points are log regular and the boundary sections are units times monomials, and `nonempty_chartNbhd_of_spread` turns this into a chart neighbourhood. -/
+theorem exists_chartNbhd {p : ℕ} [Fact p.Prime]
+    (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
+    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData}
+    (hπ : π ≠ ⊥) (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)) :
+    Nonempty (ChartNbhd π x C) := by
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
+  obtain ⟨V₀, hx₀, e₀, he, he₀, hadd, V, hxV, hVV₀, hV⟩ := (katoChartNear p) k hk W f hd hn π hπ x C
+  exact nonempty_chartNbhd_of_spread hx₀ he he₀ hadd hxV hVV₀ hV
+
+/-- **Finitely many chart neighbourhoods cover a quasi-compact log regular scheme** on which every log chart has a chart neighbourhood. Every point `x` has a log chart `C x` and a chart neighbourhood `N x` of it, and finitely many of the neighbourhoods cover the quasi-compact `W`. -/
+theorem exists_finite_chartNbhd_of_forall [CompactSpace W] {π : W.IdealSheafData}
+    (hN : ∀ (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)),
+      Nonempty (ChartNbhd π x C))
+    (hreg : ∀ x : W, IsLogRegularAt π x) :
+    ∃ (C : ∀ x : W, LogChart (W.presheaf.stalk x) (stalkIdeal π x))
+      (N : ∀ x : W, ChartNbhd π x (C x)) (s : Finset W), ∀ z : W, ∃ x ∈ s, z ∈ (N x).V := by
+  let C : ∀ x : W, LogChart (W.presheaf.stalk x) (stalkIdeal π x) :=
+    fun x => Classical.choice (hreg x)
+  let N : ∀ x : W, ChartNbhd π x (C x) := fun x => (hN x (C x)).some
+  obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x => ((N x).V : Set W))
+    (fun x => (N x).V.isOpen) (fun z _ => Set.mem_iUnion.2 ⟨z, (N z).mem⟩)
+  refine ⟨C, N, s, fun z => ?_⟩
+  obtain ⟨x, hx, hz⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ z))
+  exact ⟨x, hx, hz⟩
+
+/-- **Finitely many chart neighbourhoods cover a log regular scheme**, by Appendix A.3.2 (`katoChartNear`). Every log chart has a chart neighbourhood (`exists_chartNbhd`), and the scheme `W` is quasi-compact, being quasi-compact over a field. -/
 theorem exists_finite_chartNbhd {p : ℕ} [Fact p.Prime]
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
@@ -162,15 +192,7 @@ theorem exists_finite_chartNbhd {p : ℕ} [Fact p.Prime]
     ∃ (C : ∀ x : W, LogChart (W.presheaf.stalk x) (stalkIdeal π x))
       (N : ∀ x : W, ChartNbhd π x (C x)) (s : Finset W), ∀ z : W, ∃ x ∈ s, z ∈ (N x).V := by
   have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
-  let C : ∀ x : W, LogChart (W.presheaf.stalk x) (stalkIdeal π x) :=
-    fun x => Classical.choice (hreg x)
-  let N : ∀ x : W, ChartNbhd π x (C x) :=
-    fun x => (exists_chartNbhd k hk f hd hn hπ x (C x)).some
-  obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x => ((N x).V : Set W))
-    (fun x => (N x).V.isOpen) (fun z _ => Set.mem_iUnion.2 ⟨z, (N z).mem⟩)
-  refine ⟨C, N, s, fun z => ?_⟩
-  obtain ⟨x, hx, hz⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ z))
-  exact ⟨x, hx, hz⟩
+  exact exists_finite_chartNbhd_of_forall (exists_chartNbhd k hk f hd hn hπ) hreg
 
 /-! ### Log stratum points -/
 
@@ -285,7 +307,21 @@ theorem finite_setOf_isLogStratumPoint [TopologicalSpace.NoetherianSpace W] :
 
 end ChartNbhd
 
-/-- **Finitely many log strata**, by Appendix A.3.2 (`katoChartNear`). On a log regular scheme `W` of finite type over an F-finite field with normal local rings, the generic points of the log strata for `π` form a finite set. Finitely many chart neighbourhoods cover `W` (`exists_finite_chartNbhd`), `W` is Noetherian, and each chart neighbourhood contains finitely many of these points (`ChartNbhd.finite_setOf_isLogStratumPoint`). -/
+/-- **Finitely many log strata on a quasi-compact log regular scheme** on which every log chart has a chart neighbourhood. Finitely many chart neighbourhoods cover `W` (`exists_finite_chartNbhd_of_forall`), `W` is Noetherian, and each chart neighbourhood contains finitely many generic points of log strata (`ChartNbhd.finite_setOf_isLogStratumPoint`). -/
+theorem finite_setOf_isLogStratumPoint_of_forall [IsLocallyNoetherian W] [CompactSpace W]
+    {π : W.IdealSheafData}
+    (hN : ∀ (x : W) (C : LogChart (W.presheaf.stalk x) (stalkIdeal π x)),
+      Nonempty (ChartNbhd π x C))
+    (hreg : ∀ x : W, IsLogRegularAt π x) :
+    {η : W | IsLogStratumPoint π η}.Finite := by
+  have : IsNoetherian W := {}
+  obtain ⟨C, N, s, hs⟩ := exists_finite_chartNbhd_of_forall hN hreg
+  refine (s.finite_toSet.biUnion fun x _ => (N x).finite_setOf_isLogStratumPoint).subset
+    fun η hη => ?_
+  obtain ⟨x, hx, hηx⟩ := hs η
+  exact Set.mem_iUnion₂.2 ⟨x, hx, hηx, hη⟩
+
+/-- **Finitely many log strata**, by Appendix A.3.2 (`katoChartNear`). On a log regular scheme `W` of finite type over an F-finite field with normal local rings, the generic points of the log strata for `π` form a finite set: every log chart has a chart neighbourhood (`exists_chartNbhd`), and `W` is locally Noetherian and quasi-compact (`finite_setOf_isLogStratumPoint_of_forall`). -/
 theorem finite_setOf_isLogStratumPoint {p : ℕ} [Fact p.Prime]
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (f : W ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
@@ -294,12 +330,7 @@ theorem finite_setOf_isLogStratumPoint {p : ℕ} [Fact p.Prime]
     {η : W | IsLogStratumPoint π η}.Finite := by
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian W := {}
-  obtain ⟨C, N, s, hs⟩ := exists_finite_chartNbhd k hk f hd hn hπ hreg
-  refine (s.finite_toSet.biUnion fun x _ => (N x).finite_setOf_isLogStratumPoint).subset
-    fun η hη => ?_
-  obtain ⟨x, hx, hηx⟩ := hs η
-  exact Set.mem_iUnion₂.2 ⟨x, hx, hηx, hη⟩
+  exact finite_setOf_isLogStratumPoint_of_forall (exists_chartNbhd k hk f hd hn hπ) hreg
 
 end Strata
 
