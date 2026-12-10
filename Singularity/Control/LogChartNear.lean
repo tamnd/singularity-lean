@@ -237,14 +237,16 @@ theorem isFaceChart_of_mem_goodSet [IsNoetherianRing A] {𝔮 : PrimeSpectrum A}
   dim_eq := ((mem_goodSet_iff h0 hadd 𝔮 T).1 h𝔮).2
   radical_eq := ⟨⟨a₀, ha₀.1⟩, isInteriorElement_quotProj ha₀, hP⟩
 
-variable (k : Type u) [Field k] [Algebra k A] [Algebra.FiniteType k A]
-include k
-
-/-- **The good set is constructible**, for a domain `A` of finite type over a field. It is the
-union over the finitely many faces `F` of `Q` of the sets of primes `𝔮 ⊇ I_{Q \ F}` with
+/-- **The good set is constructible** as soon as the two kinds of sets it is made of are. It is
+the union over the finitely many faces `F` of `Q` of the sets of primes `𝔮 ⊇ I_{Q \ F}` with
 `e^{a_F} ∉ 𝔮`, `a_F` an interior element of `F`, on which `(A / I_{Q \ F})_𝔮` is regular and the
 height condition holds. -/
-theorem isConstructible_goodSet [IsDomain A] (hQ : Q.FG) : IsConstructible (goodSet e) := by
+theorem isConstructible_goodSet_of_isConstructible (hQ : Q.FG)
+    (hreg : ∀ (I : Ideal A) (f : A), IsConstructible
+      (comap (Ideal.Quotient.mk I) '' Algebra.regularLocus (A ⧸ I) ∩ basicOpen f))
+    (hht : ∀ (I : Ideal A) (r : ℕ), IsConstructible {𝔮 : PrimeSpectrum A | I ≤ 𝔮.asIdeal ∧
+      𝔮.asIdeal.height = (𝔮.asIdeal.map (Ideal.Quotient.mk I)).height + r}) :
+    IsConstructible (goodSet e) := by
   classical
   have hfin : Finite {F // IsFaceOf F Q} := (IsFaceOf.finite_setOf hQ).to_subtype
   let a₁ : {F // IsFaceOf F Q} → Fin r → ℤ := fun F =>
@@ -269,9 +271,17 @@ theorem isConstructible_goodSet [IsDomain A] (hQ : Q.FG) : IsConstructible (good
       subst hE
       exact ⟨hreg, hht⟩
   rw [heq]
-  exact IsConstructible.iUnion fun F =>
-    (isConstructible_image_regularLocus_inter_basicOpen k _ _).inter
-      (isConstructible_setOf_height_eq_height_map_add k _ _)
+  exact IsConstructible.iUnion fun F => (hreg _ _).inter (hht _ _)
+
+variable (k : Type u) [Field k] [Algebra k A] [Algebra.FiniteType k A]
+include k
+
+/-- **The good set is constructible**, for a domain `A` of finite type over a field: the regular
+sets are constructible by J-2 and the height sets by the dimension formula. -/
+theorem isConstructible_goodSet [IsDomain A] (hQ : Q.FG) : IsConstructible (goodSet e) :=
+  isConstructible_goodSet_of_isConstructible h0 hadd hQ
+    (isConstructible_image_regularLocus_inter_basicOpen k)
+    (isConstructible_setOf_height_eq_height_map_add k)
 
 /-- **The good set is a neighbourhood** of every prime all of whose generizations are good. -/
 theorem goodSet_mem_nhds [IsDomain A] (hQ : Q.FG) (x : PrimeSpectrum A)

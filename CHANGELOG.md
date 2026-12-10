@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Theorem 6.2.4, second clause, on schemes: a scheme locally of finite type over a field over which every algebra of finite type is a G-ring, as in characteristic 0, is covered by spectra of excellent rings, and over any field its rings of sections on affine opens are J-2 and universally catenary (`exists_isQuasiExcellent_sections_of_field`, `isExcellent_sections_of_field`, `isUniversallyCatenary_sections_of_field`, `Scheme/QuasiExcellentCover.lean`).
+- Appendix A.3.2, the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: heights are additive in a catenary Noetherian domain, so the height sets and the good set of a log chart are constructible (`height_eq_height_add_height_map_of_isCatenary`, `isConstructible_setOf_height_eq_height_map_add_of_isCatenary`, `Face.isConstructible_goodSet_of_isQuasiExcellent`, `Control/LogChartOpenCatenary.lean`).
 
 ## 0.11.157 - 2026-12-10
 

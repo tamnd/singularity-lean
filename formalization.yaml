@@ -91208,6 +91208,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: the good set is a neighbourhood of every prime all of whose generizations are good (EGA IV 1.10.1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isConstructible_goodSet_of_isConstructible
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: the good set of a multiplicative map e on Q, for Q finitely generated, is constructible as soon as the regular sets and the height sets of the ring are constructible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LTSeries.covBy_of_length_eq_height
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: in a preorder, each step of a series of length height x ending at x is a covering relation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LTSeries.isMin_head_of_length_eq_height
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: in a preorder, a series of length height x ending at x starts at a minimal element. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.height_eq_height_add_one_of_covBy_of_isCatenary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: in a catenary Noetherian domain, height q = height p + 1 when the prime q covers the prime p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.height_eq_height_add_height_map_of_isCatenary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: in a catenary Noetherian domain, height P = height q + height (P / q) for primes q contained in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_image_regularLocus_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: for a quasi-excellent ring A and an ideal I, the primes p containing I with (A / I)_p regular form a constructible set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_image_regularLocus_inter_basicOpen_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: the same intersected with a basic open set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isConstructible_setOf_height_eq_height_map_add_of_isCatenary
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: for a catenary Noetherian domain A, an ideal I and a natural number r, the primes p containing I with height p = height (p / I) + r form a constructible set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.isConstructible_goodSet_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: for a quasi-excellent catenary domain and a finitely generated Q, the good set is constructible. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Face.goodSet_mem_nhds_of_isExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), the openness step over a quasi-excellent catenary domain in place of a domain of finite type over a field: for an excellent domain, the good set is a neighbourhood of every prime all of whose generizations are good. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isFaceChart_localization
       kind: theorem
       status: proved
