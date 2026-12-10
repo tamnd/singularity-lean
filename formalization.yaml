@@ -2983,6 +2983,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. For a wound triangular frame, every lower unitriangular polynomial curve over a separable extension of the residue field that stabilizes the initial reductions is constant: the bridge from wound frames to the woundness of item F27.'
+    - name: Singularity.Wound.UnipotentTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A unipotent tower of length n in m by m lower unitriangular matrices: a polynomial parametrization S by n coordinates with polynomial coordinate functions, closed under products and inverses, where products add the first nonzero coordinate.'
+    - name: Singularity.Wound.UnipotentTower.IsCharacter
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A polynomial in the matrix entries is a character of a unipotent tower when it is additive on the points of the tower over every algebra.'
+    - name: Singularity.Wound.additivePolyEval
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The value of a sum of additive polynomials, the sum over l of the sums over i of alpha l i times y l to the power p^i.'
+    - name: Singularity.Wound.IsAnisotropic
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. A family of additive polynomials is anisotropic when the sum of their principal parts has no nonzero zero over the base field.'
+    - name: Singularity.Wound.CharacterSplitting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: a character of a tower that vanishes on no lower step is a sum of additive polynomials with anisotropic principal part in the first coordinates, after a change of tower. The proof is track B of item F32.'
+    - name: Singularity.Wound.AnisotropicNormPreserving
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: for an anisotropic principal part over a field with an orthonormal p-basis, the value of the principal part dominates every term. The proof is track B of item F32.'
+    - name: Singularity.Wound.TowersAndMonicBases
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: unitriangular towers exist, their vanishing prefix subtowers are towers, and spans of bounded degree have monic triangular bases preserved under integral unitriangular substitutions. The proof is track A of item F32.'
+    - name: Singularity.Wound.CharacterVanishingOnStabilizer
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. Input for the bound on wound transporters: for a wound span and a tower not inside its stabilizer, there is a character of the tower vanishing on the stabilizer and nonzero on the tower. The proof is track A of item F32.'
+    - name: Singularity.Wound.UnitriangularNormLeOneOfWound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The bound on wound transporters: a lower unitriangular matrix carrying one embedding of a wound span of bounded degree onto another has entries of norm at most one.'
+    - name: Singularity.Wound.valuation_le_one_of_additivePolyEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. If the principal part of a sum of additive polynomials with integral coefficients dominates every term and the sum is integral, then every argument is integral.'
+    - name: Singularity.Wound.unitriangularNormLeOneOfWound_of_inputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32 of the plan for the proof of Statement F. The bound on wound transporters follows from the four inputs, by strong induction on the length of a unipotent tower containing the transporter.'
     - name: Singularity.HahnField.exists_forall_le_orderTop_sub
       kind: theorem
       status: proved
