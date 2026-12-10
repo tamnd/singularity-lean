@@ -31236,7 +31236,7 @@ status:
     - name: Singularity.T5Assembly.SecondLevelExchange
       kind: statement
       status: refuted
-      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds), and SLE gives (TERM) (Proposition H8.5). The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange (from Singularity.T5ExchangeFailure.not_secondLevelExchange). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the literature, open in Lean). Results that take SLE as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
+      note: 'The statement SLE of the plan of Target T5. If the approximation type of t2 is algebraic and the distance of t1 from k(x) is finite, then there is an exchange pair. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds), and SLE gives (TERM) (Proposition H8.5). The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_secondLevelExchange (from Singularity.T5ExchangeFailure.not_secondLevelExchange). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the handbook itself, open in Lean). Results that take SLE as a hypothesis are vacuous. The live forms are T5CellThree.WeakSecondLevelExchange and T5Exchange.ExchangeOnClassO.'
     - name: Singularity.T5Assembly.SecondLevelExchangeOneStep
       kind: statement
       status: proved
@@ -31248,7 +31248,7 @@ status:
     - name: Singularity.T5Assembly.AlgebraicTypeTermination
       kind: statement
       status: refuted
-      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds). It lies in cell 4 and has no henselian good pair. The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination (from Singularity.T5ExchangeFailure.not_algebraicTypeTermination, with the cell 4 form not_algebraicTypeTerminationCellFour). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the literature, open in Lean). Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
+      note: 'HR4 of the plan of Target T5. If t2 is of algebraic type over the henselization of k(x, t1), then new coordinates t1 prime and t2 prime give N2 as a henselization, with t2 prime dense or of transcendental type. The statement is false at tau = 1 for each prime p: the field F_ex of Volume 9, Theorem 9.71.8 of the handbook is a counterexample (Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds). It lies in cell 4 and has no henselian good pair. The counterexample theorem is Singularity.T5Unconditional.ExchangeFailure.not_algebraicTypeTermination (from Singularity.T5ExchangeFailure.not_algebraicTypeTermination, with the cell 4 form not_algebraicTypeTerminationCellFour). It still takes HenselizationRelAlgClosed (Theorem 9.4.10, part A4, a result of the handbook itself, open in Lean). Results that take it as a hypothesis are vacuous. The live forms are T5HenselDescent.AlgebraicTypeTerminationTauTwo and T5ClassO.AlgebraicTypeTerminationClassOTauOne.'
     - name: Singularity.T5Assembly.PurelyInseparableSecondLevel
       kind: statement
       status: open
@@ -55711,7 +55711,7 @@ status:
     - name: Singularity.T5ExchangeFailure.HenselizationRelAlgClosed
       kind: statement
       status: open
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the literature. This is a definition of a proposition, not an axiom.'
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, a field where exchange fails. Theorem 9.4.10, part A4: h(B) is relatively algebraically closed in h(B(η)) if η has a finite distance from B and a transcendental type over B. A result of the handbook itself, not of the literature: the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. Not in Lean. This is a definition of a proposition, not an axiom.'
     - name: Singularity.T5ExchangeFailure.ExchangeFailureFieldExists
       kind: statement
       status: proved

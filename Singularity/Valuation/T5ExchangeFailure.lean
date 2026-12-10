@@ -35,7 +35,7 @@ together with the data of T5-R and `λ₁ < ∞` (Theorem 9.71.8, part 4). The s
 ## What is not proved
 
 * The construction of `F_ex` and the proofs of (F1) to (F4) (Theorems 9.71.8 to 9.71.10) are not in this file. They are in the hypothesis `ExchangeFailureFieldExists`. This statement is proved in `Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_holds`.
-* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`). These are results of the literature. Theorem 9.8.4 is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`). Theorem 9.4.10, part A4, is not in Lean. `Singularity.T5Unconditional` states the results of this file with `HenselizationRelAlgClosed` as the only named hypothesis.
+* Theorem 9.4.10, part A4 (`HenselizationRelAlgClosed`), and Theorem 9.8.4 (`Singularity.T5HenselDescent.TwoAgainstOne`). Part A4 is a result of the handbook itself, not of the literature: the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. Theorem 9.8.4 is proved in `Singularity.T5TwoAgainstOne` (`twoAgainstOne_holds`). Theorem 9.4.10, part A4, is not in Lean. `Singularity.T5Unconditional` states the results of this file with `HenselizationRelAlgClosed` as the only named hypothesis.
 * The step from the degree statement `[A(E) : N(E)] = ∞` to (F3). It uses `h(E(a)) = N(E)(a)` for `a` algebraic over `E`.
 
 ## References
@@ -107,7 +107,7 @@ end Defs
 
 /-- **The henselization is relatively algebraically closed** (Volume 9, Theorem 9.4.10, part A4, of the handbook). Let the distance of `η` from `B` be finite, and let the approximation type of `η` over `B` be transcendental. Then `h(B)` is relatively algebraically closed in `h(B(η))`: each element of `h(B(η))` that is algebraic over `B` lies in `h(B)`.
 
-This is a definition of a proposition, not an axiom. It is a result of the literature (Kuhlmann, on immediate extensions of transcendental type). It is not in Lean. -/
+This is a definition of a proposition, not an axiom. It is a result of the handbook itself (Theorem 9.4.10, part A4), not of the literature; the handbook takes only part A3 of Theorem 9.4.10 from [KV, Lemmas 10.2 and 10.6, with Corollary 8.3]. It is not in Lean. -/
 def HenselizationRelAlgClosed (p : ℕ) : Prop :=
   p.Prime → ∀ (k F Ω : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
     [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
