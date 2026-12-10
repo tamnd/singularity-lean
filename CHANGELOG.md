@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for fields k ⊆ Ω, a Weierstrass equation E' over Ω whose cubic W(E') is the base change of a scheme over k, and an automorphism σ of Ω over k, the cubic W(σ E') of the twisted equation is isomorphic to W(E') over Ω (`exists_iso_weierstrassProj_map_of_isPullback`, `AllFields/WeierstrassSigmaTwist.lean`).
 - Proposition 23.3.5, a third step towards proving Steps 3 and 4 without Appendix A.6.9: for a Weierstrass equation E over a field F, the homogeneous Weierstrass cubic generates a prime ideal of F[X, Y, Z], so the projective Weierstrass scheme W(E) is integral (`isPrime_weierstrassIdeal`, `isIntegral_weierstrassProj`, `AllFields/WeierstrassIntegral.lean`).
 
 ### Changed

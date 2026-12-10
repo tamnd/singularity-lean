@@ -401,6 +401,7 @@ import Singularity.AllFields.WeierstrassFunctionFieldTranslation
 import Singularity.AllFields.WeierstrassPlaces
 import Singularity.AllFields.WeierstrassIntegral
 import Singularity.AllFields.WeierstrassCoordinateRingIso
+import Singularity.AllFields.WeierstrassSigmaTwist
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PowerSeriesHull
 import Singularity.AllFields.PClosure
