@@ -2531,6 +2531,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F14 of the plan for the proof of Statement F. A spherically complete field of characteristic p with a rank one valuation, every value a p-th power and a finite p-basis of the residue field has an orthonormal p-basis.'
+    - name: Singularity.Charts.exists_isModelField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. Over every field k there is an algebraically closed field kappa whose transcendence degree over k exceeds aleph_0 and the cardinality of k (Definition 20.2.1).'
+    - name: Singularity.Charts.IsModelField.isLargeValuedField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. The model kappa((t^R)) over a field kappa of Definition 20.2.1 is a large valued field over k.'
+    - name: Singularity.Charts.IsModelField.exists_algHom_absVal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. In characteristic p, a field of countable transcendence degree over k with a real absolute value trivial on k embeds isometrically into the model kappa((t^R)) (Proposition 20.2.2(c)).'
+    - name: Singularity.valuation_algebraMap_eq_one_of_isScalarTower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. A real absolute value whose valuation ring contains k is trivial on k.'
+    - name: Singularity.IsFunctionField.trdeg_le_aleph0
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. A function field over k has countable transcendence degree over k.'
+    - name: Singularity.exists_isLargeValuedField_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. In characteristic p, a field of countable transcendence degree over k with a real absolute value trivial on k embeds isometrically into a large valued field over k.'
+    - name: Singularity.exists_isLargeValuedField_algHom_of_isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. In the setting of Statement F, a function field of characteristic p with a real absolute value whose valuation ring contains k embeds isometrically into a large valued field over k.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
