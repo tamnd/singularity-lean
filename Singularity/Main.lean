@@ -333,6 +333,7 @@ import Singularity.Flows.TwistLeading
 import Singularity.Flows.Questions
 import Singularity.Flows.Known
 import Singularity.Flows.Proof
+import Singularity.Flows.Terminal
 import Singularity.Charts.Large
 import Singularity.Charts.GaussTuple
 import Singularity.Charts.GaussExtension
