@@ -83932,7 +83932,7 @@ status:
     - name: Singularity.Monomialization.IsRegularLocalChart.exists_etale_system
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: Lemma 13.3.3(c) as polynomials: for a regular local chart and a in R there are theta in R and polynomials G, P, Q over k with G(z, theta) = 0, |dG/dY(z, theta)| = 1, |Q(z, theta)| = 1 and P(z, theta) = a Q(z, theta).'
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: Lemma 13.3.3(c) as polynomials: for a regular local chart and a in R there are theta in R and polynomials G, P, Q over k with G(z, theta) = 0, |dG/dY(z, theta)| = 1, |Q(z, theta)| = 1 and P(z, theta) = a Q(z, theta). It also records that every polynomial in (z, theta) over k lies in R, that R is the local ring of k[z, theta], and that G comes from a polynomial in Y over k[z] that is monic over k[z] (used by item W9).'
     - name: Singularity.Monomialization.IsRegularLocalChart.absVal_exchangeJac
       kind: theorem
       status: proved
@@ -83944,7 +83944,7 @@ status:
     - name: Singularity.Monomialization.IsRegularLocalChart.exists_exchangePoint
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the exchange point: for a regular local chart, a in R, an index i with |d_i(a)| >= omega and T with |T| <= 1 and sigma = |T^q - a| < omega^2, there are an etale generator theta and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) = 0, P = T^q Q with |Q| = 1 there, omega |(w_0, theta_0) - (z_i, theta)| <= sigma, the only zero at distance less than omega, with the branch inequality and with w_0, theta_0 separable over k(z_j : j distinct from i)(T).'
+      note: 'Milestone M3, issue #1433, item W8 (part 1). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), without thickness: the exchange point: for a regular local chart, a in R, an index i with |d_i(a)| >= omega and T with |T| <= 1 and sigma = |T^q - a| < omega^2, there are an etale generator theta and a zero (w_0, theta_0) of G(z with z_i replaced by w_0; theta_0) = 0, P = T^q Q with |Q| = 1 there, omega |(w_0, theta_0) - (z_i, theta)| <= sigma, the only zero at distance less than omega, with the branch inequality and with w_0, theta_0 separable over k(z_j : j distinct from i)(T). It also records that every polynomial in (z, theta) over k lies in R, that R is the local ring of k[z, theta], and that G comes from a polynomial in Y over k[z] that is monic over k[z] (used by item W9).'
     - name: Singularity.Monomialization.exists_primitive_of_isolated
       kind: theorem
       status: proved
@@ -83956,7 +83956,103 @@ status:
     - name: Singularity.Monomialization.IsRegularLocalChart.exists_exchangeField
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item W8 (part 2). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), the field part, without thickness: the exchange point with its primitive element: the conclusions of IsRegularLocalChart.exists_exchangePoint together with q_0 over k such that c'' = q_0(w_0, theta_0) has F(c'') = F(w_0, theta_0) for F = k(z_j : j distinct from i)(T), is separable over F, has |c''| <= 1, and every other zero of its minimal polynomial over F is at distance at least omega from c''.'
+      note: 'Milestone M3, issue #1433, item W8 (part 2). Volume 10, Section 16.6 of the handbook, the inside wild case, the second claim after Statement 16.6.4 (the exchange point), the field part, without thickness: the exchange point with its primitive element: the conclusions of IsRegularLocalChart.exists_exchangePoint together with q_0 over k such that c'' = q_0(w_0, theta_0) has F(c'') = F(w_0, theta_0) for F = k(z_j : j distinct from i)(T), is separable over F, has |c''| <= 1, and every other zero of its minimal polynomial over F is at distance at least omega from c''. It also records that every polynomial in (z, theta) over k lies in R, that R is the local ring of k[z, theta], and that G comes from a polynomial in Y over k[z] that is monic over k[z] (used by item W9).'
+    - name: Singularity.Monomialization.coeff_exchangeSystem_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the coefficients of the exchange system over the closed unit ball lie in every subfield containing t and the x_j for j distinct from i.'
+    - name: Singularity.Monomialization.exchangeSolution_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: Proposition 14.1.4 (H6) for the exchange system: its zero (w_0, theta_0) near (x_i, x_Y) lies in the henselization of every subfield containing t and all the x_o.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.absVal_logDual_le_normalizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: |d_i(a)| <= |nu_i| for a in R, with nu_i the normalizer of the coordinate.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exchangePoint_mem_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchange point of a regular local chart lies in the henselization of every subfield containing T, theta and the coordinates.'
+    - name: Singularity.Monomialization.exchangedFieldIn
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchanged field l'' = F(w_0, theta_0) for F = k(z_j : j distinct from i)(T).'
+    - name: Singularity.Monomialization.insideExchangedField_le_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: F is contained in l''.'
+    - name: Singularity.Monomialization.left_mem_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: w_0 lies in l''.'
+    - name: Singularity.Monomialization.right_mem_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: theta_0 lies in l''.'
+    - name: Singularity.Monomialization.exchangedFieldIn_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: l'' = k(w_0, theta_0, T, z_j : j distinct from i).'
+    - name: Singularity.Monomialization.isAlgebraic_of_mem_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: l'' is algebraic over F when w_0 and theta_0 are integral over F.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.algebraicIndependent_option_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the coordinates of a regular local chart of L and an element T transcendental over L are algebraically independent over k.'
+    - name: Singularity.Monomialization.trdeg_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: trdeg_k l'' = trdeg_k L.'
+    - name: Singularity.Monomialization.transcendental_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: U'' = (z_i - w_0)/varpi is transcendental over l'' for varpi in l'' nonzero.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_mem_exchangedFieldIn_order_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: each monomial coordinate z_j has an element of l'' with the same order (w_0 in place of z_i when |w_0 - z_i| < |nu_i|).'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_mem_exchangedFieldIn_residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: each residue coordinate W_j has an element of l'' of absolute value at most 1 with the same residue (w_0 in place of z_i when |w_0 - z_i| < |nu_i|).'
+    - name: Singularity.Monomialization.adjoinOne_exchangedFieldIn_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: l''(U'') lies in L(T)^h when l'' does and varpi lies in l''.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exchangedFieldIn_le_henselizationIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: l'' lies in the henselization L(T)^h, by Newton''s method for the exchange system.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.adjoinOne_le_henselizationIn_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: L(T) lies in l''(U'')^h: z_i = w_0 + varpi U'' and Hensel''s lemma for G(z; Y) near theta_0 puts the etale generator theta in l''(U'')^h, and R is the local ring of k[z, theta].'
+    - name: Singularity.Monomialization.IsRegularLocalChart.henselizationIn_adjoinOne_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: L(T)^h = l''(U'')^h.'
+    - name: Singularity.Monomialization.IsMonomialChart.ratRank_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: rr(l'') = rr(L) for a monomial chart of L and a state (L, T).'
+    - name: Singularity.Monomialization.IsMonomialChart.residueTrdeg_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: s(l'') = s(L) for a monomial chart of L and a state (L, T).'
+    - name: Singularity.Monomialization.IsMonomialChart.isFunctionFieldIn_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: l'' is a function field in Omega.'
+    - name: Singularity.Monomialization.IsMonomialChart.isState_exchangedFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: (l'', U'') is a state with |U''| < 1 for U'' = (z_i - w_0)/varpi, varpi in l'' with |z_i - w_0| < |varpi|.'
+    - name: Singularity.Monomialization.IsMonomialChart.exists_exchangedState
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9. Volume 10, Section 16.6 of the handbook, the inside wild case, the fifth claim after Statement 16.6.4 (the exchanged field and the new state), without the truncation: the exchanged field and the new state: for a monomial chart of L, a state (L, T) with |T| <= 1, a in R with |d_i(a)| >= omega and |T^q - a| < omega^2, the exchange point (w_0, theta_0) with its primitive element c'' and l'' = F(w_0, theta_0) satisfy c'' in l'', l'' in L(T)^h, l'' a function field with the transcendence degree, rational rank and residue transcendence degree of L, and for every varpi in l'' with |z_i - w_0| < |varpi| the pair (l'', (z_i - w_0)/varpi) is a state with |U''| < 1 and L(T)^h = L(T)(c'')^h = l''(U'')^h.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
