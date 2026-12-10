@@ -5,6 +5,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ## Unreleased
 
 ### Added
+- Proposition 6.2.11(3), a step of the proof without Appendix A.2.3: for an immersion of X into Proj A, a closed set S of X and a point outside S, some homogeneous element of A vanishes on the image of S and not at the image of the point (`exists_homogeneous_mem_of_isPreimmersion`, `Scheme/ProjHypersurfaceAvoid.lean`).
 - Theorem 12.3.1 over F-finite fields of characteristic p with no hypotheses (`OneBlowup.strongResolutionOfGlobalR`, `GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), and Theorem 8.5.1 from Statement P alone (`oneBlowup_of_framePatching`, `Frames/ReductionMain.lean`).
 - Theorem 6.2.4, Step 5 of Stacks, Tag 0334: the local birational statement gives the birational case of the theorem of Nagata, so `CompleteLocalNagataOf n` implies `NagataBirationalN1 n` (`NagataBirationalLocalN1.nagataBirationalN1`, `NagataBirationalN1.of_completeLocalNagata`, `Algebra/NagataBirational.lean`).
 - Lemma 21.1.7(b) and (c) in the model, with Proposition 20.2.4 proved: for k of characteristic p and κ algebraically closed with transcendence degree over k larger than ℵ₀ and #k, generic flows extend and torus flows exist with no hypothesis IsLarge k κ, which isLarge_model fills (`IsGenericFlow.exists_extend_model`, `IsGenericFlow.exists_extend_fixing_model`, `exists_isTorusFlow_model`, `exists_isTorusFlow_of_isGaussTuple_model`, `Charts/ModelLarge.lean`).
