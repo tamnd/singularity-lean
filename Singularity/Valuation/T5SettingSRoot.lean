@@ -18,7 +18,7 @@ The field `Ω` is algebraically closed, and `Eʰ` is `Singularity.henselization 
 3. **Irreducibility** (part 3). The polynomial `g` is irreducible over `Eʰ` (`SettingS.irreducible_mapHenselization`), and `d ≥ 2` (`SettingS.two_le_natDegree`).
 4. **The roots are limits** (part 4). Some root of `g` is a limit, because otherwise the value of `g` along `c` is eventually constant. Conjugates over the henselian field `Eʰ` have the same distances to the elements of `Eʰ` (`valuation_sub_eq_of_isConjRoot`), so each root of `g` is a limit (`SettingS.isPseudoLimit_of_aeval_eq_zero`). Then `v(g(c n)) = v(t - c n) ^ d` (`SettingS.valuation_aeval_eq_pow`), `v(b - η) = v(t - b)` for `b ∈ Eʰ` (`SettingS.valuation_sub_eq_of_mem_henselization`), `v(g(b)) = v(t - b) ^ d` (`SettingS.valuation_aeval_of_mem_henselization`), and `v(g(t)) < v(g(b))` (`SettingS.valuation_aeval_lt`).
 5. **An immediate extension of degree `d`** (part 5). For each root `η` of `g`, the minimal polynomial of `η` over `Eʰ` is `g` (`SettingS.minpoly_eq`), so `[Eʰ(η) : Eʰ] = d` (`SettingS.finrank_adjoin`). For `f ∈ Eʰ[X]` nonzero of degree `< d` we have `v(f(η) - f(c n)) < v(f(c n))` for all large `n` (`SettingS.eventually_valuation_aeval_sub_lt`), so `Eʰ(η)/Eʰ` is immediate (`SettingS.isImmediateOver_adjoin`).
-6. **The defect** (part 6). The theorem of Ostrowski is not in Mathlib. It is the named hypothesis `OstrowskiImmediate`. With it, `d = p ^ e` with `e ≥ 1` (`SettingS.exists_eq_prime_pow`). So `Eʰ(η)/Eʰ` is immediate of degree `p ^ e`, and its defect is `d`.
+6. **The defect** (part 6). The theorem of Ostrowski is not in Mathlib. It is the named hypothesis `OstrowskiImmediate`, which holds when `Ω` is algebraically closed and `p` is the characteristic exponent of the residue field (`Singularity.T5SettingS.ostrowskiImmediate_holds` in `Singularity.Valuation.T5OstrowskiImmediate`). With it, `d = p ^ e` with `e ≥ 1` (`SettingS.exists_eq_prime_pow`). So `Eʰ(η)/Eʰ` is immediate of degree `p ^ e`, and its defect is `d`.
 
 ## Main results
 
@@ -31,7 +31,7 @@ The field `Ω` is algebraically closed, and `Eʰ` is `Singularity.henselization 
 
 ## What is not proved
 
-* The theorem of Ostrowski (Volume 3, Theorem 3.1.4, of the handbook, quoted from [Kuh-book]) is not proved. It is the hypothesis `OstrowskiImmediate`, and only part 6 uses it.
+* The theorem of Ostrowski (Volume 3, Theorem 3.1.4, of the handbook, quoted from [Kuh-book]) is not proved in this file. It is the hypothesis `OstrowskiImmediate`, and only part 6 uses it. The later file `Singularity.Valuation.T5OstrowskiImmediate` proves it (`ostrowskiImmediate_holds`).
 * The file does not define the defect. Part 6 gives the degree `p ^ e` and the immediate extension, and the defect `d / (e f) = d` is the definition of Volume 3, Definition 3.2.1.
 
 ## References
@@ -273,7 +273,7 @@ end Roots
 
 /-- **The theorem of Ostrowski for immediate extensions** (Volume 3, Theorem 3.1.4, of the handbook, quoted from [Kuh-book]). Let `H` be a henselian intermediate field of `Ω/K` and let `x` be integral over `H` with `H(x)/H` immediate. Then `[H(x) : H] = p ^ e` for some `e`, where `p` is the characteristic exponent of the residue field. The degree is the product of the defect, the ramification index and the residue degree, and the last two are 1.
 
-This is a hypothesis, not an axiom. The theorem is not in Mathlib or in this project. Only part 6 of Proposition 3.59.4 (`SettingS.exists_eq_prime_pow`) uses it. -/
+This is a hypothesis, not an axiom. The theorem is not in Mathlib. It holds when `Ω` is algebraically closed and `p` is the characteristic exponent of the residue field of `W` (`ostrowskiImmediate_holds` in `Singularity.Valuation.T5OstrowskiImmediate`, from Theorem 4.4.4 of Volume 10). Only part 6 of Proposition 3.59.4 (`SettingS.exists_eq_prime_pow`) uses it. -/
 structure OstrowskiImmediate (p : ℕ) (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     (W : ValuationSubring Ω) : Prop where
   /-- The degree of an immediate simple extension of a henselian field is a power of `p`. -/
