@@ -70,6 +70,10 @@ schemes of finite type over an F-finite field of characteristic `p`
   a regular monomial ideal at every point.
 * `Singularity.LogFanData.toricResolution`, `Singularity.LogFanData.logRegularResolution`: the
   conclusions of Theorems 12.1.3 and 6.5.6 from a log fan with regular exponents.
+* `Singularity.LogFanData.exists_isRegularMonomialIdealAt_holds`,
+  `Singularity.LogFanData.toricResolution_holds`, `Singularity.LogFanData.logRegularResolution_holds`:
+  the three results above for every log fan, with the regular exponents of
+  `ConeComplex.hasRegularExponents`.
 * `Singularity.isLogRegularAt_of_notMem_support`: a regular point off the support of `π` is log
   regular for `π`.
 * `Singularity.toricResolutionOfLogRegularCharP_of_logFanData`: `ToricResolutionOfLogRegularCharP p`
@@ -305,6 +309,42 @@ theorem LogFanData.logRegularResolution [IsIntegral W] [IsNoetherian W]
             IsSncDivisor E := by
   obtain ⟨𝔞, h⟩ := D.exists_isRegularMonomialIdealAt hE
   exact ⟨𝔞, logRegularResolution_of_isRegularMonomialIdealAt hN p hp h⟩
+
+/-- **A log fan gives a regular monomial ideal at every point**, with no hypothesis on the
+exponents. This is `LogFanData.exists_isRegularMonomialIdealAt` with the regular exponents of
+`ConeComplex.hasRegularExponents`. -/
+theorem LogFanData.exists_isRegularMonomialIdealAt_holds [IsNoetherian W] (D : LogFanData W π) :
+    ∃ 𝔞 : W.IdealSheafData, ∀ x, IsRegularMonomialIdealAt π 𝔞 x :=
+  D.exists_isRegularMonomialIdealAt D.K.hasRegularExponents
+
+/-- **Theorem 12.1.3 from a log fan.** This is `LogFanData.toricResolution` with the regular
+exponents of `ConeComplex.hasRegularExponents`: there is no hypothesis on the exponents. -/
+theorem LogFanData.toricResolution_holds [IsIntegral W] [IsNoetherian W]
+    (hN : LocallyUniversallyFiniteNormalization W) (p : ℕ) [Fact p.Prime]
+    (hp : ∀ x : W, CharP (W.presheaf.stalk x) p) (D : LogFanData W π) :
+    ∃ I' : W.IdealSheafData,
+      (∀ y : W, ∃ S : Set (W.presheaf.stalk y),
+          (∀ g ∈ S, stalkIdeal π y ≤ (Ideal.span {g}).radical) ∧ stalkIdeal I' y = Ideal.span S) ∧
+        (I'.support : Set W) ⊆ π.support ∧
+        ∃ (W' : Scheme.{u}) (f : W' ⟶ W), IsNormalizedBlowup f I' ∧ IsRegularScheme W' ∧
+          ∃ E : W'.IdealSheafData, (E.support : Set W') = f.base ⁻¹' (π.support : Set W) ∧
+            IsSncDivisor E :=
+  D.toricResolution hN p hp D.K.hasRegularExponents
+
+/-- **Theorem 6.5.6 from a log fan.** This is `LogFanData.logRegularResolution` with the regular
+exponents of `ConeComplex.hasRegularExponents`: there is no hypothesis on the exponents. -/
+theorem LogFanData.logRegularResolution_holds [IsIntegral W] [IsNoetherian W]
+    (hN : LocallyUniversallyFiniteNormalization W) (p : ℕ) [Fact p.Prime]
+    (hp : ∀ x : W, CharP (W.presheaf.stalk x) p) (D : LogFanData W π) :
+    ∃ J : W.IdealSheafData,
+      (∀ w : W, ∃ (C : LogChart (W.presheaf.stalk w) (stalkIdeal π w))
+          (S : Set (W.presheaf.stalk w)),
+          (∀ g ∈ S, ∃ (v : (W.presheaf.stalk w)ˣ) (a : C.monoid), g = v * C.mono a) ∧
+            stalkIdeal J w = Ideal.span S) ∧
+        ∃ (W' : Scheme.{u}) (f : W' ⟶ W), IsNormalizedBlowup f J ∧ IsRegularScheme W' ∧
+          ∃ E : W'.IdealSheafData, (E.support : Set W') = f.base ⁻¹' (π.support : Set W) ∧
+            IsSncDivisor E :=
+  D.logRegularResolution hN p hp D.K.hasRegularExponents
 
 /-! ### Theorem 12.1.3 over an F-finite field of characteristic `p` -/
 
