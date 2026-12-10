@@ -8,7 +8,7 @@ import Singularity.Scheme.NormalizedBlowupLocal
 /-!
 # Proposition 6.2.10 for a normal scheme that is not integral
 
-Proposition 6.2.10 of Volume 10 is stated for a normal quasi-excellent Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction. Let `X` be a Noetherian scheme whose local rings are integrally closed domains. Then `X` is covered by finitely many integral open sets `V` (`exists_finset_isIntegral_open`), and the hypotheses of the proposition restrict to each of them (`normalizedBlowupHypotheses_restrict`).
+Proposition 6.2.10 of Volume 10 is stated for a normal quasi-excellent Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction, and the quasi-excellent case is in `Singularity.Scheme.FiniteNormalizationNagata`. Let `X` be a Noetherian scheme whose local rings are integrally closed domains. Then `X` is covered by finitely many integral open sets `V` (`exists_finset_isIntegral_open`), and the hypotheses of the proposition restrict to each of them (`normalizedBlowupHypotheses_restrict`).
 
 The statements glue from the integral case as follows.
 
@@ -26,7 +26,6 @@ The statements glue from the integral case as follows.
 * `Singularity.IsNormalizedBlowup.exists_map_stalkIdeal_eq_pow_mul_of_isIntegral_open`: part 2 of Proposition 6.2.10, at a valuation of the function field of an integral open set.
 * `Singularity.IsNormalizedBlowup.comp_of_comap_eq_of_isDomain`: part 3 of Proposition 6.2.10.
 * `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isDomain`: parts 1 and 4 of Proposition 6.2.10 for `X` with universally finite normalizations locally.
-* `Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent`: Proposition 6.2.10 for quasi-excellent `X`, given Theorem 6.2.4.
 -/
 
 open AlgebraicGeometry CategoryTheory Topology TopologicalSpace Opposite
@@ -226,22 +225,5 @@ theorem IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isDomain [IsNoether
   refine isNormalizedBlowup_of_iSup_eq_top (fun x : t => V x.1) ht fun x => ?_
   rw [morphismRestrict_comp, comap_ι_compositeIdeal]
   exact (hd₁ x.1 d (hd' x)).2 _ _ (hq.morphismRestrict _)
-
-/-- **Proposition 6.2.10** of Volume 10 for a quasi-excellent scheme, given Theorem 6.2.4 (`FiniteNormalizationOverQuasiExcellent`). Let `X` be a Noetherian scheme covered by affine open sets with quasi-excellent rings of sections, whose local rings are integrally closed domains. Let `g : Z ⟶ X` be the normalized blowup along an ideal sheaf `J` with nowhere dense support, and let `J'` be an ideal sheaf on `Z` with nowhere dense support. There is `d₀` such that for each `d ≥ d₀` the ideal sheaf `J''_d = g_*((J 𝒪_Z)^d J')` on `X` (`compositeIdeal g J J' d`, a push forward by `IsNormalizedBlowup.map_compositeIdeal_ideal_of_isDomain`) has `J''_d 𝒪_{Z,z} = (J 𝒪_{Z,z})^d J'_z` at each point `z` of `Z` and `V(J''_d) ⊆ V(J) ∪ g(V(J'))`, and for each normalized blowup `q : Y' ⟶ Z` along `J'`, the composite `q ≫ g` is the normalized blowup of `X` along `J''_d`. -/
-theorem IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent [IsNoetherian X]
-    (h624 : FiniteNormalizationOverQuasiExcellent.{u})
-    (hQE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ Algebra.IsQuasiExcellent Γ(X, U))
-    (hD : ∀ x : X, IsDomain (X.presheaf.stalk x))
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
-    (hJ : IsNowhereDense (J.support : Set X)) {g : Z ⟶ X} (hg : IsNormalizedBlowup g J)
-    {J' : Z.IdealSheafData} (hJ' : IsNowhereDense (J'.support : Set Z)) :
-    ∃ d₀ : ℕ, ∀ d ≥ d₀,
-      (∀ z : Z, pullbackIdealAt g (compositeIdeal g J J' d) z =
-        pullbackIdealAt g J z ^ d * stalkIdeal J' z) ∧
-      ((compositeIdeal g J J' d).support : Set X) ⊆
-        (J.support : Set X) ∪ g '' (J'.support : Set Z) ∧
-      ∀ (Y' : Scheme.{u}) (q : Y' ⟶ Z), IsNormalizedBlowup q J' →
-        IsNormalizedBlowup (q ≫ g) (compositeIdeal g J J' d) :=
-  hg.exists_isNormalizedBlowup_comp_of_isDomain (.of_isQuasiExcellent h624 hQE) hD hX hJ hJ'
 
 end Singularity

@@ -1439,7 +1439,6 @@ import Singularity.Valuation.T0OpenInDim
 import Singularity.General
 import Singularity.Patching
 import Singularity.Scheme.FiniteNormalizationFFinite
-import Singularity.Scheme.FiniteNormalizationCharP
 import Singularity.Scheme.FiniteNormalizationNagata
 import Singularity.Scheme.NormalizedBlowupQuasiExcellent
 import Singularity.Scheme.StalkGeneralization

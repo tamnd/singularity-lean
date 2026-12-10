@@ -11,7 +11,7 @@ import Singularity.Scheme.NormalizedBlowupIntegralClosureNormal
 
 Handbook: Volume 10, Theorem 6.2.4, and Appendix A.1.7.
 
-This file proves Theorem 6.2.4 of Volume 10 for rings and schemes of finite type over an F-finite Noetherian ring, without the named statement `FiniteNormalizationOverQuasiExcellent`. Let `A` be an F-finite Noetherian ring of characteristic `p`. A domain `B` of finite type over `A` is F-finite (Proposition 3.4.2(c)) and Noetherian, so its integral closure in its field of fractions is a finite `B`-module (`Singularity.Algebra.finite_integralClosure_of_isFFinite`, the theorem of Kunz). So `A` has universally finite normalizations, and so has each scheme locally of finite type over `Spec A`.
+This file proves Theorem 6.2.4 of Volume 10 for rings and schemes of finite type over an F-finite Noetherian ring. Let `A` be an F-finite Noetherian ring of characteristic `p`. A domain `B` of finite type over `A` is F-finite (Proposition 3.4.2(c)) and Noetherian, so its integral closure in its field of fractions is a finite `B`-module (`Singularity.Algebra.finite_integralClosure_of_isFFinite`, the theorem of Kunz). So `A` has universally finite normalizations, and so has each scheme locally of finite type over `Spec A`.
 
 Then Propositions 6.2.9(3) and 6.2.10 hold for a Noetherian scheme locally of finite type over `Spec A` whose local rings are integrally closed domains, with no cited input.
 

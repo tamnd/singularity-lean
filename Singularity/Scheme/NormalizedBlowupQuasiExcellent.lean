@@ -96,8 +96,8 @@ theorem exists_isNormalizedBlowup_of_isQuasiExcellent [IsReduced X] [IsNoetheria
     ∃ (Y : Scheme.{u}) (ρ : Y ⟶ X), IsNormalizedBlowup ρ J ∧ IsNoetherian Y ∧ IsProper ρ ∧
       ∃ (B : Scheme.{u}) (b : B ⟶ X) (ν : Y ⟶ B), IsBlowup b J ∧ IsFinite ν ∧
         IsLocallyProjective b ∧ ν ≫ b = ρ := by
-  obtain ⟨Y, ρ, hρ⟩ := (LocallyUniversallyFiniteNormalization.of_isQuasiExcellent
-    finiteNormalizationOverQuasiExcellent hX).exists_isNormalizedBlowup_of_isReduced J
+  have hLU := LocallyUniversallyFiniteNormalization.of_isQuasiExcellent hX
+  obtain ⟨Y, ρ, hρ⟩ := hLU.exists_isNormalizedBlowup_of_isReduced J
   obtain ⟨hY, hp⟩ := hρ.isNoetherian_and_isProper
   obtain ⟨B, b, ν, hb, hν, rfl⟩ := hρ
   exact ⟨Y, ν ≫ b, ⟨B, b, ν, hb, hν, rfl⟩, hY, hp, B, b, ν, hb, hν.isFinite,

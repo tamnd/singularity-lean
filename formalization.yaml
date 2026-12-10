@@ -8590,7 +8590,7 @@ status:
     - name: Singularity.exists_integralClosurePow_succ_eq_of_isNowhereDense
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. On an integral Noetherian scheme with universally finite normalizations locally (quasi-excellent given Theorem 6.2.4, or locally of finite type over a field), with the support of J nowhere dense, one bound e gives the bounded generation of the integral closures of the powers of J on a cover by affine opens.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9, Step 3 of the handbook. On an integral Noetherian scheme with universally finite normalizations locally (quasi-excellent by Theorem 6.2.4, or locally of finite type over a field), with the support of J nowhere dense, one bound e gives the bounded generation of the integral closures of the powers of J on a cover by affine opens.'
     - name: Singularity.isIntegrallyClosed_stalk_of_isOpenImmersion
       kind: theorem
       status: proved
@@ -8606,7 +8606,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a quasi-excellent X: a Noetherian scheme covered by spectra of quasi-excellent rings whose local rings are integrally closed domains, not necessarily integral. There is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d and the inverse image of L is the d-th power of the inverse image of J. Rests on Theorem 6.2.4, cited by the book, as the hypothesis FiniteNormalizationOverQuasiExcellent.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) of the handbook for a quasi-excellent X: a Noetherian scheme covered by spectra of quasi-excellent rings whose local rings are integrally closed domains, not necessarily integral. There is e at least 1 such that for d at least e the normalized blowup along J is the blowup along the integral closure L of J^d and the inverse image of L is the d-th power of the inverse image of J. Uses Theorem 6.2.4, proved as finiteNormalizationOverQuasiExcellent.'
     - name: Singularity.IsBlowup.isIntegrallyClosed_stalk_of_integralClosurePow_le
       kind: theorem
       status: proved
@@ -8626,7 +8626,7 @@ status:
     - name: Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook, for X not necessarily integral. On a locally Noetherian scheme whose local rings are integrally closed domains, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J. The integral case over an integral open neighbourhood of each point, with the hypothesis passed to a basic open inside it. With exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent and comap_integralClosurePowSheaf_eq_pow, Proposition 6.2.9 rests only on Theorem 6.2.4.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(1), last claim, of the handbook, for X not necessarily integral. On a locally Noetherian scheme whose local rings are integrally closed domains, if J has nowhere dense support and all powers of J are integrally closed on a cover by affine opens, the blowup along J is normal, so it is the normalized blowup along J. The integral case over an integral open neighbourhood of each point, with the hypothesis passed to a basic open inside it. With exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent and comap_integralClosurePowSheaf_eq_pow, Proposition 6.2.9 rests only on Theorem 6.2.4, proved as finiteNormalizationOverQuasiExcellent.'
     - name: Singularity.IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow
       kind: theorem
       status: proved
@@ -8654,7 +8654,7 @@ status:
     - name: Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalization
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. An integral quasi-separated scheme with universally finite normalizations locally has a normalization. With Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent, this covers a scheme covered by spectra of quasi-excellent rings.'
+      note: 'Milestone M1, issue #1431. An integral quasi-separated scheme with universally finite normalizations locally has a normalization. By Theorem 6.2.4 (finiteNormalizationOverQuasiExcellent), this covers a scheme covered by spectra of quasi-excellent rings.'
     - name: Singularity.exists_isNormalization_of_locallyOfFiniteType
       kind: theorem
       status: proved
@@ -11915,7 +11915,7 @@ status:
     - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 as stated, for X Noetherian and normal, not necessarily integral, covered by spectra of quasi-excellent rings, given Theorem 6.2.4 as the named hypothesis FiniteNormalizationOverQuasiExcellent.'
+      note: 'Milestone M1, issue #1431. Proposition 6.2.10 of Volume 10 as stated, for X Noetherian and normal, not necessarily integral, covered by spectra of quasi-excellent rings. Uses Theorem 6.2.4, proved as finiteNormalizationOverQuasiExcellent.'
     - name: Singularity.isIso_c_of_iSup_eq_top
       kind: theorem
       status: proved
@@ -12095,11 +12095,11 @@ status:
     - name: Singularity.FiniteNormalizationOverQuasiExcellent
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.2.4 of Volume 10 for rings ([EGA4, Scholie 7.8.3], [Mat, Section 32]): a domain of finite type over a quasi-excellent ring has a finite normalization. The book cites it and does not prove it. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 of Volume 10 for rings ([EGA4, Scholie 7.8.3], [Mat, Section 32]): a domain of finite type over a quasi-excellent ring has a finite normalization. The book cites it and does not prove it. This is a definition of a proposition, proved as finiteNormalizationOverQuasiExcellent.'
     - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4: given FiniteNormalizationOverQuasiExcellent, a quasi-excellent ring has universally finite normalizations.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C): a quasi-excellent ring has universally finite normalizations, from finiteNormalizationOverQuasiExcellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LocallyUniversallyFiniteNormalization
       kind: definition
       status: proved
@@ -12119,7 +12119,7 @@ status:
     - name: Singularity.LocallyUniversallyFiniteNormalization.of_isQuasiExcellent
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4. Given FiniteNormalizationOverQuasiExcellent, a scheme covered by affine opens with quasi-excellent rings of sections has universally finite normalizations locally.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C): a scheme covered by affine opens with quasi-excellent rings of sections has universally finite normalizations locally, from finiteNormalizationOverQuasiExcellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.ReesValuationsMinimal
       kind: statement
       status: proved
@@ -89307,7 +89307,7 @@ status:
     - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isFFinite
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 over an F-finite ring, without FiniteNormalizationOverQuasiExcellent: an F-finite Noetherian ring of characteristic p has universally finite normalizations, by the theorem of Kunz (Appendix A.1.7).'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 over an F-finite ring: an F-finite Noetherian ring of characteristic p has universally finite normalizations, by the theorem of Kunz (Appendix A.1.7).'
     - name: Singularity.LocallyUniversallyFiniteNormalization.spec_isFFinite
       kind: theorem
       status: proved
@@ -90928,22 +90928,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.6 of the handbook (node SG0V100615), the conclusion for a regular monomial ideal: in the same setting, a regular monomial ideal for pi at every point satisfies the conclusion of Theorem 6.5.6. Its construction from a fan of log charts is still to come, and the general theorem stays cited.'
-    - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent_of_charP
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause in characteristic p, for rings: a quasi-excellent ring of characteristic p has universally finite normalizations, without the named statement FiniteNormalizationOverQuasiExcellent. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.LocallyUniversallyFiniteNormalization.of_isQuasiExcellent_of_charP
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause in characteristic p, for schemes: a scheme covered by spectra of quasi-excellent rings of characteristic p has universally finite normalizations locally. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent_of_charP
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.9(3) for a quasi-excellent scheme of characteristic p, without the named statement FiniteNormalizationOverQuasiExcellent: for d large the normalized blowup along J is the blowup along the integral closure of J^d. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.IsNormalizedBlowup.exists_isNormalizedBlowup_comp_of_isQuasiExcellent_of_charP
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 6.2.10 for a quasi-excellent scheme of characteristic p, without the named statement FiniteNormalizationOverQuasiExcellent: composites of normalized blowups are normalized blowups along the ideal sheaves J_d. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Toric.exists_eps_isSupportFunction
       kind: theorem
       status: proved
@@ -91540,10 +91524,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.3.5(1) (node SG0V10060Q) and Appendix A.3.1(a) of the handbook, the Cohen-Macaulay part in characteristic 0 (the theorem of Hochster, [Hoc72]): for a log chart with monoid Q and c extra parameters, a field K of characteristic 0, and a grading of Q x N^c that vanishes only at 0, K[Q x N^c] localized at the ideal of the monomials of positive degree is a Cohen-Macaulay local ring. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Algebra.nagataBirationalN1_of_prime
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Appendix A.1.19 and Volume 10, Theorem 6.2.4 (node SG0V10060C): the birational case of the theorem of Nagata in characteristic p (NagataBirationalN1 p, Step 5 of Stacks, Tag 0334), from completeLocalNagataOf_of_prime. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.finiteNormalizationOverQuasiExcellent
       kind: theorem
       status: proved

@@ -9,7 +9,7 @@ import Singularity.Scheme.NormalizedBlowupCompositeNormal
 /-!
 # Proposition 6.2.9 for a normal scheme that is not integral
 
-Proposition 6.2.9 of Volume 10 is stated for a normal Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction for part 3 and for the last claim of part 1, and gives part 3 for a quasi-excellent `X` given Theorem 6.2.4. Part 2 holds on any locally Noetherian `X` (`IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow`), and the rest of part 1 is affine local. So the whole proposition rests only on Theorem 6.2.4.
+Proposition 6.2.9 of Volume 10 is stated for a normal Noetherian scheme `X`, and its proof begins with "we may assume that `X` is integral". This file makes that reduction for part 3 and for the last claim of part 1, Part 2 holds on any locally Noetherian `X` (`IsNormalizedBlowup.comap_integralClosurePowSheaf_eq_pow`), and the rest of part 1 is affine local. Part 3 for a quasi-excellent `X` is in `Singularity.Scheme.FiniteNormalizationNagata`.
 
 Let `X` be a Noetherian scheme whose local rings are integrally closed domains. It is covered by finitely many integral open sets `V` (`exists_finset_isIntegral_open`), and the hypotheses restrict to each of them (`normalizedBlowupHypotheses_restrict`).
 
@@ -24,7 +24,6 @@ Let `X` be a Noetherian scheme whose local rings are integrally closed domains. 
 * `Singularity.comap_integralClosurePowSheaf`: the integral closure of a power commutes with restriction to an open set.
 * `Singularity.exists_integralClosurePow_succ_eq_of_isDomain`: Step 3 of the proof of Proposition 6.2.9, with a uniform bound.
 * `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain`: Proposition 6.2.9(3) for `X` with universally finite normalizations locally.
-* `Singularity.IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent`: Proposition 6.2.9(3) for a quasi-excellent `X`, given Theorem 6.2.4.
 * `Singularity.integralClosurePow_le_pow_affineBasicOpen`, `Singularity.integralClosurePow_le_pow_comap_ι`: integrally closed powers pass to basic opens and to open sets.
 * `Singularity.IsBlowup.isNormalizedBlowup_of_integralClosurePow_le_of_isDomain`: Proposition 6.2.9(1), the last claim, for `X` that need not be integral.
 -/
@@ -168,18 +167,6 @@ theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isDomain [
     ⟨isBlowup_of_iSup_eq_top (fun x : t => V x.1) ht fun x =>
       he x.1 d ((Finset.le_sup x.2).trans ((le_max_right _ _).trans hd)),
     hρ.comap_integralClosurePowSheaf_eq_pow hJ d⟩⟩
-
-/-- **Proposition 6.2.9(3) of Volume 10** for a quasi-excellent scheme. Let `X` be a Noetherian scheme covered by affine opens with quasi-excellent rings of sections, whose local rings are integrally closed domains, and let `J` be an ideal sheaf whose support is nowhere dense. Let `ρ : Y ⟶ X` be the normalized blowup along `J`. Given Theorem 6.2.4 (`FiniteNormalizationOverQuasiExcellent`), there is `e ≥ 1` such that for every `d ≥ e` the morphism `ρ` is the blowup along the integral closure of `J ^ d`, and the inverse image of this ideal sheaf on `Y` is the `d`-th power of the inverse image of `J`. -/
-theorem IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf_of_isQuasiExcellent
-    [IsNoetherian X] (h624 : FiniteNormalizationOverQuasiExcellent.{u})
-    (hQE : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ Algebra.IsQuasiExcellent Γ(X, U))
-    (hD : ∀ x : X, IsDomain (X.presheaf.stalk x))
-    (hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x)) {J : X.IdealSheafData}
-    (hJ : IsNowhereDense (J.support : Set X)) {Y : Scheme.{u}} {ρ : Y ⟶ X}
-    (hρ : IsNormalizedBlowup ρ J) :
-    ∃ e, 0 < e ∧ ∀ d ≥ e, IsBlowup ρ (integralClosurePowSheaf J d) ∧
-      (integralClosurePowSheaf J d).comap ρ = J.comap ρ ^ d :=
-  hρ.exists_isBlowup_integralClosurePowSheaf_of_isDomain (.of_isQuasiExcellent h624 hQE) hD hX hJ
 
 /-- Let `U` be an affine open of `X` on which the integral closure of every power of `J(U)` is that power. The same holds on each basic open `D(f)` of `U`, since `Γ(X, D(f))` is the localization `Γ(X, U)_f` and the integral closure commutes with localization (`Algebra.map_integralClosurePow`). -/
 theorem integralClosurePow_le_pow_affineBasicOpen {J : X.IdealSheafData} {U : X.affineOpens}
