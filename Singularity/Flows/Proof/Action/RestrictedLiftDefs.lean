@@ -70,7 +70,7 @@ end Defs
 
 section Props
 
-variable (p : ℕ)
+variable (p : ℕ) [Fact p.Prime]
 
 /-- **Step 1: a `p`-basis of an invariant localization.** Let `κ` be a field of characteristic
 `p` with a finite `p`-basis `u` (every element is `∑_I u^I c_I^p`), `R` a finitely generated
