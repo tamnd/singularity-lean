@@ -26,6 +26,7 @@ namespace Singularity
 
 variable {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
 
+omit [Fact p.Prime] [CharP k p] in
 /-- Theorem 11.2.4 for the class of the restated Statement `P_n(k)`. If `k` is F-finite, Statements `M_n(k)`, `F_n(k)`, `C_n(k)` hold and `𝒜` is a class as in `FramePatchingCodimOver`, then every frame of `𝒜` with `n(A) ≤ n` has global property (R). The proof is the triple induction on `(n(A), m, j(A))`. -/
 theorem hasGlobalR_of_framePatchingCodimOver {𝒜 : LinkFrame.{u} k → Prop}
     (hcod : ∀ A, 𝒜 A → ∃ m, A.CodimLE m)
