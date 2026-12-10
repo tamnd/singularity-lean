@@ -95493,3 +95493,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T2. Volume 10, Question 19.3.5 (overconvergence of approximate additive flows): if Phi is a contraction at Lambda, K is separable algebraic over k(T), and Phi(c) is overconvergent at Lambda for c in k and c in T, then Phi(g) is overconvergent at Lambda for every g in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.corank_eq_corank_K₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Lemma 20.2.9(a) and (c): with isometric generic flows, the corank cork(K(a)) of a configuration equals cork(K0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsPushOf
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3, Part 4, move 3: the push, new Gauss variables u and a k-embedding Q of K0 with K0 prime = Q(K0) inside K(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsPushOf.fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Proposition 20.4.3: the field K0 prime of a push is finitely generated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsPushOf.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Proposition 20.4.3: the field K0 prime of a push has the transcendence degree of K0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsPushOf.lm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Proposition 20.4.3: the field K0 prime of a push has LM at all embeddings. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PushStepK₀
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3, Part 4: the corank step as stated in the book, a push of smaller cork(K0) that is a configuration and whose conclusions give conclusions. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.pushStep_of_pushStepK₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3, Part 4: with isometric generic flows the corank step of the book gives the corank step on cork(K(a)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartPerfectInDim_of_pushStepK₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Definition 21.1.1 and Section 21.3: positive radii, conclusions in corank 0 and the corank step of the book give the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartFFiniteInDim_of_pushStepK₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3: positive radii, conclusions in corank 0 and the corank step of the book over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'

@@ -6,6 +6,7 @@ import Singularity.Charts.Proof.AdditivePolynomial
 import Singularity.Charts.Proof.Bridges
 import Singularity.Charts.Proof.Configuration
 import Singularity.Charts.Proof.CorankStep
+import Singularity.Charts.Proof.Push
 import Singularity.Charts.Proof.CorankZeroStable
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
@@ -23,6 +24,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.Bridges`: equivalent forms of the definitions of fullness, group laws and the ring `H(C, a)` of a chart.
 * `Singularity.Charts.Proof.Configuration`: configurations, the data of Statement C with formal flows in place of coordinate translations, their conclusions and their corank, the reduction of Statement C to configurations, and the strong induction on the corank.
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
+* `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) with hypothesis (H1) for it, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
