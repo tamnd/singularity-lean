@@ -207,8 +207,7 @@ theorem simultaneous_of_luIsoRankOneAbhyankar_of_isAbhyankarValuation
     (hA : ∀ V ∈ N₁, IsRankOneAbhyankar k V) (hN₂ : ∀ U ∈ N₂, ∃ V ∈ insert v₀ N₁, V ≤ U) :
     Simultaneous k (insert v₀ N₁ ∪ N₂) :=
   simultaneous_of_luIsoRankOneAbhyankar h38 hK
-    (hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
-      localUniformization_abhyankar_holds hK v₀ hv₀)
+    (hasLocalUniformization_of_isAbhyankarValuation_of_perfectField hK v₀ hv₀)
     hN₁ hA hN₂
 
 /-- **Theorem 3.10 of the note, the consequence for `Fund_4`.** Under the hypotheses of `simultaneous_of_luIsoRankOneAbhyankar`, `Fund_4(N₀)` holds for `N₀ = {v₀} ∪ N₁ ∪ N₂` and each pair of projective normal models (Theorem 3.3 of the research note on `Fund_4`, `T8FiniteFundamental.fundamentalOnProjective_of_simultaneous`). It holds for each smaller set too (`T8FiniteFundamental.FundamentalOnProjective.mono`). -/

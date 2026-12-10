@@ -23512,7 +23512,7 @@ status:
     - name: Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
       kind: theorem
       status: proved
-      note: 'Volume 5, Corollary 2.2.3 of the handbook, with the theorem of Knaf-Kuhlmann as an argument. The theorem is proved (localUniformization_abhyankar_holds), but its file depends on this one, so every caller passes localUniformization_abhyankar_holds.'
+      note: 'Volume 5, Corollary 2.2.3 of the handbook: over a perfect field, every Abhyankar valuation of a function field has local uniformization, by the theorem of Knaf-Kuhlmann (localUniformization_abhyankar_holds).'
     - name: Singularity.hasLocalUniformization_of_trdeg_eq_two_of_one_le
       kind: theorem
       status: proved

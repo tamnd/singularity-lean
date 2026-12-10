@@ -38,7 +38,7 @@ section Corollary
 
 variable {k K : Type u} [Field k] [PerfectField k] [Field K] [Algebra k K]
 
-/-- **Volume 5, Corollary 2.2.3 in characteristic `p`.** Let `k` be a perfect field of characteristic `p`. Then each Abhyankar valuation of a function field `K/k` has local uniformization. This is `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField` without the theorem of Knaf and Kuhlmann: it is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP`. -/
+/-- **Volume 5, Corollary 2.2.3 in characteristic `p`.** Let `k` be a perfect field of characteristic `p`. Then each Abhyankar valuation of a function field `K/k` has local uniformization. This is `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField` in characteristic `p`: it is `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP`. -/
 theorem hasLocalUniformization_of_isAbhyankarValuation_of_perfectField_of_charP {p : ℕ}
     [Fact p.Prime] [CharP k p] (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
     (hV : IsAbhyankarValuation k V) : HasLocalUniformization k V :=
