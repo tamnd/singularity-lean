@@ -126,15 +126,16 @@ theorem isGRingAt_polynomial_of_localization {A : Type u} [CommRing A]
   let : Algebra A[X] L[X] := Polynomial.algebra A L
   have : IsLocalization (p.primeCompl.map (C : A →+* A[X])) L[X] :=
     Polynomial.isLocalization p.primeCompl L
+  set M : Submonoid A[X] := p.primeCompl.map (C : A →+* A[X]) with hM
   have hd : Disjoint ((p.primeCompl.map (C : A →+* A[X]) : Submonoid A[X]) : Set A[X]) Q := by
     refine Set.disjoint_left.mpr fun x hx hxQ => ?_
     obtain ⟨a, ha, rfl⟩ := hx
     exact (Ideal.mem_primeCompl_iff.mp ha) (Ideal.mem_comap.mpr hxQ)
   have hP : (Q.map (algebraMap A[X] L[X])).IsPrime :=
-    IsLocalization.isPrime_of_isPrime_disjoint _ L[X] Q ‹_› hd
+    IsLocalization.isPrime_of_isPrime_disjoint M L[X] Q ‹_› hd
   have hQ : (Q.map (algebraMap A[X] L[X])).comap (algebraMap A[X] L[X]) = Q :=
-    IsLocalization.under_map_of_isPrime_disjoint _ L[X] ‹_› hd
-  refine IsGRingAt.of_isLocalization _ _ Q hQ (h _ ?_)
+    IsLocalization.under_map_of_isPrime_disjoint M L[X] ‹_› hd
+  refine IsGRingAt.of_isLocalization M _ Q hQ (h _ ?_)
   have hsq : (C : L →+* L[X]).comp (algebraMap A L) = (algebraMap A[X] L[X]).comp C :=
     RingHom.ext fun a => by simp [Polynomial.algebraMap_def]
   have hc : ((Q.map (algebraMap A[X] L[X])).comap (C : L →+* L[X])).under A = p := by
