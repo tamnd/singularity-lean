@@ -82615,7 +82615,7 @@ status:
     - name: Singularity.LipmanSurfaceResolution
       kind: statement
       status: known
-      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1, [Lip78], cited: every reduced excellent Noetherian scheme of dimension at most two has a resolution. Stated for varieties over a field, which are excellent. Used by Proposition 22.3.2. It gives LocalUniformizationTrdegTwo and LocalUniformizationTrdegTwoHard (localUniformizationTrdegTwo_of_lipmanSurfaceResolution), the hypotheses of Proposition 22.3.4 and Corollary 22.3.5. This is a definition of a proposition. The package does not prove it.'
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1, [Lip78], cited: every reduced excellent Noetherian scheme of dimension at most two has a resolution. Stated for varieties over a field, which are excellent. Used by Corollary 17.2.14. It gives LocalUniformizationTrdegTwo and LocalUniformizationTrdegTwoHard (localUniformizationTrdegTwo_of_lipmanSurfaceResolution), the hypotheses of Propositions 22.3.2 and 22.3.4 and Corollary 22.3.5. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.EmbeddedResolutionOfCurves
       kind: statement
       status: proved
@@ -83163,7 +83163,7 @@ status:
     - name: Singularity.rankOneMonomializationOver_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book states the form with rr(V) members of the system, which Steps 4 to 6 give: rankOneMonomializationRatRankOver_two. The proof uses no assumption on k, so the theorem is for every field k.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207) in the weak form of Section 8.3, Steps 1 to 3 of its proof: Statement M_2(k), with Laurent monomials in a whole regular system of parameters, from local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The book resolves Spec A by [Lip78] in Step 2; here local uniformization gives a regular affine model A0 containing A in V (exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo), and embedded resolution of curves is applied on Spec A0. The book states the form with rr(V) members of the system, which Steps 4 to 6 give: rankOneMonomializationRatRankOver_two. The proof uses no assumption on k, so the theorem is for every field k.'
     - name: Singularity.centerRing
       kind: definition
       status: proved
@@ -83315,7 +83315,7 @@ status:
     - name: Singularity.resolution_two_of_statements
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 for n = 2 (map node SG0V10010M), as Section 22.3 reads it after Proposition 22.3.2: over an F-finite field k of characteristic p, Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) is Proposition 22.3.2 (rankOneMonomializationOver_two), from [Lip78] and [CJS20, Theorem 0.3]. The inputs of Theorem 12.3.1 (OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 for n = 2 (map node SG0V10010M), as Section 22.3 reads it after Proposition 22.3.2: over an F-finite field k of characteristic p, Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) is Proposition 22.3.2 (rankOneMonomializationOver_two), from local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3]. The inputs of Theorem 12.3.1 (OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
     - name: Singularity.resolution_two_of_statements_charP
       kind: theorem
       status: proved
@@ -83323,7 +83323,7 @@ status:
     - name: Singularity.resolution_two_of_perfect
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 2 (map node SG0V102201), the remark after it: over a perfect field k of characteristic p, no hypothesis of Part IV remains, and Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3].'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 2 (map node SG0V102201), the remark after it: over a perfect field k of characteristic p, no hypothesis of Part IV remains, and Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) comes from Proposition 22.3.2, from local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3].'
     - name: Singularity.resolution_two_of_perfect_charP
       kind: theorem
       status: proved
@@ -83339,7 +83339,7 @@ status:
     - name: Singularity.resolution_of_finiteType_over_perfect_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 2 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, no hypothesis of Part IV remains, and Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_{n+r}(F) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3], in place of Theorem 17.5.1. Named input: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 2 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, no hypothesis of Part IV remains, and Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_{n+r}(F) comes from Proposition 22.3.2, from local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3], in place of Theorem 17.5.1. Named input: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
     - name: Singularity.resolution_of_finiteType_over_perfect_two_charP
       kind: theorem
       status: proved
@@ -83359,11 +83359,11 @@ status:
     - name: Singularity.rankOneMonomializationRatRankOver_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from [Lip78] (LipmanSurfaceResolution) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.2 (map node SG0V102207): Statement M_2(k) in the book''s form with rr(V) parameters, from local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves). The proof uses no assumption on k, so the theorem is for every field k.'
     - name: Singularity.questionMonomializationFFinite_of_le_two
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433. Volume 10, Question 25.2.4 for n at most 2, from Proposition 22.3.2 (rankOneMonomializationRatRankOver_two) with [Lip78] and [CJS20, Theorem 0.3].'
+      note: 'Milestone M3, issue #1433. Volume 10, Question 25.2.4 for n at most 2, from Proposition 22.3.2 (rankOneMonomializationRatRankOver_two) with local uniformization in transcendence degree two (LocalUniformizationTrdegTwo, Volume 5, Proposition 3.1.2, cited) and [CJS20, Theorem 0.3].'
     - name: Singularity.ThreefoldResolution
       kind: statement
       status: known

@@ -3,15 +3,16 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.LocalUniformization
+import Singularity.MainTheorem.SmallDimTwoChart
 import Singularity.MainTheorem.SmallDim
 import Singularity.Scheme.BlowupSequence
 
 /-!
 # Statement M in dimension two
 
-This file proves Steps 1 to 3 of the proof of Proposition 22.3.2 of Volume 10: the weak form of Statement `M_2(k)` of Section 8.3, with monomials in a whole regular system of parameters, from the resolution of excellent surfaces [Lip78] and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3]. These two theorems are inputs from Appendix A.7.1 and A.7.2(a) of the book. The first is cited. The second is proved in `Singularity.Surface.Embedded.Resolution` (`embeddedResolutionOfCurves`), which imports this file, so the theorems here take it as the hypothesis `hC`, and the files that build on them use the proof.
+This file proves Steps 1 to 3 of the proof of Proposition 22.3.2 of Volume 10: the weak form of Statement `M_2(k)` of Section 8.3, with monomials in a whole regular system of parameters, from local uniformization in transcendence degree two and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3]. The book uses the resolution of excellent surfaces [Lip78] (Appendix A.7.1) in place of local uniformization; the proof here needs only the weaker input `LocalUniformizationTrdegTwo` (Volume 5, Proposition 3.1.2), which is cited from [Lip78] and [Abh56]. Embedded resolution of curves is Appendix A.7.2(a). It is proved in `Singularity.Surface.Embedded.Resolution` (`embeddedResolutionOfCurves`), which imports this file, so the theorems here take it as the hypothesis `hC`, and the files that build on them use the proof.
 
-Let `A ⊆ V` be an affine model of `K/k` with `trdeg_k K = 2`, and let `h ∈ A` be a common multiple of the numerators and denominators of `Ψ`. Lipman's theorem gives a resolution `X₁ ⟶ Spec A`, and embedded resolution gives `X₂ ⟶ X₁` with `X₂` regular on which the preimage of `V(h)` is an snc divisor. At each point of `X₂` the image of `h` then divides a power of the product of a regular system of parameters, and `exists_monomial_of_isIso_over` (Step 3, shared with Corollary 22.2.5) finishes the proof.
+Let `A ⊆ V` be an affine model of `K/k` with `trdeg_k K = 2`. Local uniformization gives an affine model `A₀ ⊇ A` in `V` with `Spec A₀` regular (`exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo`). Let `h ∈ A₀` be a common multiple of the numerators and denominators of `Ψ`. Embedded resolution gives `X₂ ⟶ Spec A₀` with `X₂` regular on which the preimage of `V(h)` is an snc divisor. At each point of `X₂` the image of `h` then divides a power of the product of a regular system of parameters, and `exists_monomial_of_isIso_over` (Step 3, shared with Corollary 22.2.5) finishes the proof.
 
 ## Main definitions
 
@@ -30,6 +31,7 @@ Steps 4 to 6 of the proof of Proposition 22.3.2, the Euclidean algorithm by mono
 
 ## References
 
+* [Abh56] S. Abhyankar, *Local uniformization on algebraic surfaces over ground fields of characteristic p ≠ 0*, Ann. of Math. 63 (1956).
 * [Lip78] J. Lipman, *Desingularization of two-dimensional schemes*, Ann. of Math. 107 (1978) 151-207.
 * [CJS20] V. Cossart, U. Jannsen and S. Saito, *Desingularization: invariants and strategy*, Lecture Notes in Mathematics 2270, 2020, Theorem 0.3 and Corollary 0.4. arXiv:0905.2191.
 -/
@@ -90,85 +92,67 @@ theorem stalkIdeal_radical_le {Z : Scheme.{u}} (J : Z.IdealSheafData) (z : Z) :
     Scheme.IdealSheafData.radical_ideal]
   exact Ideal.map_radical_le _
 
-/-- **Proposition 22.3.2 of Volume 10, weak form.** Statement `M_2(k)`, from the resolution of excellent surfaces [Lip78] (`LipmanSurfaceResolution`) and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`).
+/-- **Proposition 22.3.2 of Volume 10, weak form.** Statement `M_2(k)`, from local uniformization in transcendence degree two (`LocalUniformizationTrdegTwo`, Volume 5, Proposition 3.1.2) and embedded resolution of curves on regular surfaces [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`).
 
 The book states Proposition 22.3.2 for an F-finite field `k` of characteristic `p > 0`, in the form of Section 8.3: the elements of `Ψ` become units times Laurent monomials in `rr(V)` members of a regular system of parameters. This theorem is the weak form, with Laurent monomials in a whole regular system of parameters (`RankOneMonomializationOver`), which Steps 1 to 3 of the book's proof give; Steps 4 to 6, which reduce the number of parameters to `rr(V)`, are `RankOneMonomializationOver.ratRank`, and the book's form is `rankOneMonomializationRatRankOver_two`. The proof uses no assumption on `k`, so `k` is any field.
 
-Step 1: in transcendence degree at most one this is Proposition 22.3.1 (`rankOneMonomializationOver_one`). Step 2: Lipman's theorem resolves `X₀ = Spec A` by an integral regular `X₁`, and embedded resolution makes the preimage of `V(h)` on a regular `X₂ ⟶ X₁` an snc divisor, where `h` is a common multiple of the numerators and denominators of `Ψ`. Step 3: at each point of `X₂` the image of `h` lies in the radical of the ideal of the snc divisor, so it divides a power of the product of a regular system of parameters, and `exists_monomial_of_isIso_over` gives the conclusion. -/
-theorem rankOneMonomializationOver_two (hL : LipmanSurfaceResolution.{u})
+Step 1: in transcendence degree at most one this is Proposition 22.3.1 (`rankOneMonomializationOver_one`). Step 2: the book resolves `Spec A` by Lipman's theorem [Lip78]. Here local uniformization gives an affine model `A₀ ⊇ A` in `V` with `X₀ = Spec A₀` regular (`exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo`), and embedded resolution makes the preimage of `V(h)` on a regular `X₂ ⟶ X₀` an snc divisor, where `h ∈ A₀` is a common multiple of the numerators and denominators of `Ψ`. Step 3: at each point of `X₂` the image of `h` lies in the radical of the ideal of the snc divisor, so it divides a power of the product of a regular system of parameters, and `exists_monomial_of_isIso_over` gives the conclusion for `A₀`, hence for `A`. -/
+theorem rankOneMonomializationOver_two (htwo : LocalUniformizationTrdegTwo.{u})
     (hC : EmbeddedResolutionOfCurves.{u}) (k : Type u) [Field k] :
     RankOneMonomializationOver k 2 := by
   intro K _ _ hKf hK V hV hkV A hA hAV Ψ hΨ
   -- Step 1: transcendence degree at most one is Proposition 22.3.1.
   by_cases h1 : Algebra.trdeg k K ≤ (1 : ℕ)
   · exact rankOneMonomializationOver_one k K hKf h1 V hV hkV A hA hAV Ψ hΨ
-  have := hA.2
-  have hft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).mp hA.1
-  obtain ⟨g, hg0, hΨg⟩ := exists_forall_eq_div_of_dvd (A := A) Ψ hΨ
-  -- Step 2: the variety `X₀ = Spec A` of dimension two.
-  let f : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
-  have : IsVariety (Spec (.of A)) f :=
+  obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 (hK.trans_lt Cardinal.natCast_lt_aleph0)
+  rw [hm] at hK h1
+  norm_cast at hK h1
+  obtain rfl : m = 2 := by omega
+  -- Step 2: a regular affine model `A₀ ⊇ A` in `V`, from local uniformization.
+  obtain ⟨A₀, hAA₀, hA₀, hA₀V, hreg₀⟩ :=
+    exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo htwo
+      (by rw [hm]; norm_cast) hA hAV
+  have := hA₀.2
+  have hft : Algebra.FiniteType k A₀ := (Subalgebra.fg_iff_finiteType A₀).mp hA₀.1
+  obtain ⟨g, hg0, hΨg⟩ := exists_forall_eq_div_of_dvd (A := A₀) Ψ hΨ
+  -- The regular variety `X₀ = Spec A₀` of dimension two.
+  let f : Spec (.of A₀) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A₀))
+  have : IsVariety (Spec (.of A₀)) f :=
     ⟨inferInstance, HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr hft),
       inferInstance, inferInstance⟩
-  have : LocallyOfFiniteType f := IsVariety.finiteType
-  have hX : topologicalKrullDim (Spec (.of A)) = 2 := by
-    obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 (hK.trans_lt Cardinal.natCast_lt_aleph0)
-    rw [hm] at hK h1
-    norm_cast at hK h1
-    rw [show topologicalKrullDim (Spec (.of A)) = ringKrullDim A from
-      PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A, ringKrullDim_eq_toENat_trdeg k A,
-      ← trdeg_eq_of_isFractionRing k A K, hm, show m = 2 by omega, Cardinal.toENat_nat]
+  have hX : topologicalKrullDim (Spec (.of A₀)) = 2 := by
+    rw [show topologicalKrullDim (Spec (.of A₀)) = ringKrullDim A₀ from
+      PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A₀, ringKrullDim_eq_toENat_trdeg k A₀,
+      ← trdeg_eq_of_isFractionRing k A₀ K, hm, Cardinal.toENat_nat]
     rfl
-  -- Lipman's theorem: a resolution `π₁ : X₁ ⟶ X₀`, with `X₁` integral of dimension two.
-  obtain ⟨X₁, π₁, h₁⟩ := hL k _ f hX.le
-  obtain ⟨U₁, hU₁, _⟩ := h₁.isIso_over
-  have := h₁.proper
-  have hd₁ : Dense (π₁.base ⁻¹' U₁) := hU₁ ▸ h₁.dense
-  have hU₁ne : (U₁ : Set (Spec (.of A))).Nonempty := by
-    have h := interior_compl_regularLocus_of_isReduced (Spec (.of A))
-    rw [interior_eq_empty_iff_dense_compl, compl_compl] at h
-    exact hU₁ ▸ h.nonempty
-  have : IsIntegral X₁ := isIntegral_of_isIso_over π₁ U₁ hU₁ne hd₁ h₁.regular
-  have : IsVariety X₁ (π₁ ≫ f) :=
-    ⟨isReduced_of_isRegularScheme h₁.regular, inferInstance, inferInstance, inferInstance⟩
-  have : LocallyOfFiniteType (π₁ ≫ f) := IsVariety.finiteType
-  have : Nonempty (π₁ ⁻¹ᵁ U₁) := hd₁.nonempty.to_subtype
-  have : Nonempty U₁ := hU₁ne.to_subtype
-  have hX₁ : topologicalKrullDim X₁ = 2 := by
-    rw [← topologicalKrullDim_opens_eq (π₁ ≫ f) (π₁ ⁻¹ᵁ U₁),
-      IsHomeomorph.topologicalKrullDim_eq _ (π₁ ∣_ U₁).homeomorph.isHomeomorph,
-      topologicalKrullDim_opens_eq f U₁, hX]
-  -- The ideal sheaf `I` of `h` on `X₀`; its preimage on `X₁` is not all of `X₁`.
-  let g' : Γ(Spec (.of A), ⊤) := (Scheme.ΓSpecIso (.of A)).inv g
+  -- The ideal sheaf `I` of `h` on `X₀`; its support is not all of `X₀`.
+  let g' : Γ(Spec (.of A₀), ⊤) := (Scheme.ΓSpecIso (.of A₀)).inv g
   have hg' : g' ≠ 0 := fun h0 => hg0 (by
-    rw [← Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of A)) g]
+    rw [← Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of A₀)) g]
     exact (congrArg _ h0).trans (map_zero _))
-  let I : (Spec (.of A)).IdealSheafData := .ofIdealTop (Ideal.span {g'})
-  have hD : ((I.comap π₁).support : Set X₁) ≠ Set.univ := by
-    obtain ⟨x, hxU, hxg⟩ := nonempty_preirreducible_inter U₁.isOpen
-      ((Spec (.of A)).basicOpen g').isOpen hU₁ne
-      ((TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 ((basicOpen_eq_bot_iff g').not.2 hg'))
-    obtain ⟨y, hy⟩ := (π₁ ∣_ U₁).homeomorph.surjective ⟨x, hxU⟩
+  let I : (Spec (.of A₀)).IdealSheafData := .ofIdealTop (Ideal.span {g'})
+  have hD : (I.support : Set (Spec (.of A₀))) ≠ Set.univ := by
+    obtain ⟨x, hx⟩ :=
+      (TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 ((basicOpen_eq_bot_iff g').not.2 hg')
     intro h
-    have hyD : y.1 ∈ ((I.comap π₁).support : Set X₁) := h ▸ Set.mem_univ _
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
-      Set.mem_preimage, Scheme.IdealSheafData.coe_support_ofIdealTop, Scheme.zeroLocus_span,
-      Scheme.zeroLocus_singleton, ← morphismRestrict_base_coe] at hyD
-    exact hyD (congrArg Subtype.val hy ▸ hxg)
-  -- Embedded resolution: `π₂ : X₂ ⟶ X₁` with `X₂` regular and the preimage of `V(h)` snc.
+    have hxD : x ∈ (I.support : Set (Spec (.of A₀))) := h ▸ Set.mem_univ _
+    rw [Scheme.IdealSheafData.coe_support_ofIdealTop, Scheme.zeroLocus_span,
+      Scheme.zeroLocus_singleton] at hxD
+    exact hxD hx
+  -- Embedded resolution: `π₂ : X₂ ⟶ X₀` with `X₂` regular and the preimage of `V(h)` snc.
   obtain ⟨X₂, π₂, -, -, -, hreg₂, _, ⟨U₂, hU₂, _, hd₂⟩, hsnc⟩ :=
-    hC k X₁ (π₁ ≫ f) h₁.regular hX₁ _ hD
+    hC k (Spec (.of A₀)) f hreg₀ hX _ hD
   have : IsIntegral X₂ := isIntegral_of_isIso_over π₂ U₂ hU₂ hd₂ hreg₂
-  obtain ⟨y, hy₂, hy₁⟩ := hd₁.inter_open_nonempty U₂ U₂.isOpen hU₂
-  obtain ⟨W, hW, _⟩ := exists_isIso_comp_restrict π₂ π₁ hy₂ hy₁
   -- Step 3: the image of `h` divides a monomial at each point of `X₂`.
-  refine exists_monomial_of_isIso_over V hA hAV hg0 hΨg (π₂ ≫ π₁) ⟨_, hW⟩ hreg₂ fun w => ?_
-  obtain ⟨s, hs, t, hts, ht⟩ := hsnc w
-  rw [← Scheme.IdealSheafData.support_comap, ← Scheme.IdealSheafData.comap_comp,
-    Scheme.IdealSheafData.vanishingIdeal_support] at ht
-  obtain ⟨N, hN⟩ := stalkIdeal_radical_le _ w (ht ▸ Ideal.mem_span_singleton_self (∏ x ∈ t, x))
-  rw [stalkIdeal_comap, pullbackIdealAt_ofIdealTop_span] at hN
-  exact ⟨s, N, hs, (Ideal.mem_span_singleton.1 hN).trans
-    (pow_dvd_pow_of_dvd (Finset.prod_dvd_prod_of_subset _ _ _ hts) N)⟩
+  obtain ⟨B, R, hA₀B, hB⟩ :=
+    exists_monomial_of_isIso_over V hA₀ hA₀V hg0 hΨg π₂ hU₂ hreg₂ fun w => by
+      obtain ⟨s, hs, t, hts, ht⟩ := hsnc w
+      rw [← Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.vanishingIdeal_support] at ht
+      obtain ⟨N, hN⟩ :=
+        stalkIdeal_radical_le _ w (ht ▸ Ideal.mem_span_singleton_self (∏ x ∈ t, x))
+      rw [stalkIdeal_comap, pullbackIdealAt_ofIdealTop_span] at hN
+      exact ⟨s, N, hs, (Ideal.mem_span_singleton.1 hN).trans
+        (pow_dvd_pow_of_dvd (Finset.prod_dvd_prod_of_subset _ _ _ hts) N)⟩
+  exact ⟨B, R, hAA₀.trans hA₀B, hB⟩
 
 end Singularity
