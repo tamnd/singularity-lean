@@ -46,7 +46,7 @@ theorem isIso_morphismRestrict_of_isPullback {Y' B' Y B : Scheme.{u}} {ν' : Y' 
   have e : ν' ⁻¹ᵁ u ⁻¹ᵁ U ≤ t ⁻¹ᵁ ν ⁻¹ᵁ U := by
     rw [← Scheme.Hom.comp_preimage, h.w, Scheme.Hom.comp_preimage]
   have s := (isPullback_morphismRestrict ν' (u ⁻¹ᵁ U)).paste_vert h
-  rw [← morphismRestrict_ι, ← t.resLE_comp_ι (ν ⁻¹ᵁ U) _ e] at s
+  rw [← morphismRestrict_ι, ← Scheme.Hom.resLE_comp_ι t e] at s
   have p : ν' ∣_ u ⁻¹ᵁ U ≫ u ∣_ U = t.resLE (ν ⁻¹ᵁ U) _ e ≫ ν ∣_ U := by
     rw [← cancel_mono U.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
       morphismRestrict_ι, morphismRestrict_ι_assoc, Scheme.Hom.resLE_comp_ι_assoc, h.w]
@@ -104,8 +104,8 @@ theorem isOpenMap_and_stalk_of_isPullback [Finite n] {W V Z : Scheme.{u}} {a : W
     (hI : ∀ y : V, IsIntegrallyClosed (V.presheaf.stalk y)) :
     IsOpenMap p ∧ (∀ w : W, IsDomain (W.presheaf.stalk w)) ∧
       ∀ w : W, IsIntegrallyClosed (W.presheaf.stalk w) := by
-  obtain ⟨e, he⟩ := exists_iso_affineSpace_of_isPullback h
-  refine ⟨he ▸ (AffineSpace.isOpenMap_over (n := n) (S := V)).comp e.hom.isOpenEmbedding.isOpenMap,
+  obtain ⟨e, rfl⟩ := exists_iso_affineSpace_of_isPullback h
+  refine ⟨(AffineSpace.isOpenMap_over (n := n) (S := V)).comp e.hom.isOpenEmbedding.isOpenMap,
     fun w => ?_, fun w => ?_⟩
   · have := isDomain_stalk_affineSpace hD (e.hom w)
     exact (asIso (e.hom.stalkMap w)).commRingCatIsoToRingEquiv.symm.toMulEquiv.isDomain _
@@ -120,8 +120,9 @@ theorem IsNormalization.of_isPullback_affineSpace [Finite n] {Y' B' Y B Z : Sche
   have := hν.isLocallyNoetherian
   obtain ⟨hY, hD, hI⟩ := isOpenMap_and_stalk_of_isPullback (h.paste_horiz hu) hν.isDomain
     hν.isIntegrallyClosed
-  have hB := (exists_iso_affineSpace_of_isPullback hu).elim fun e he =>
-    he ▸ (AffineSpace.isOpenMap_over (n := n) (S := B)).comp e.hom.isOpenEmbedding.isOpenMap
+  have hB : IsOpenMap u := by
+    obtain ⟨e, rfl⟩ := exists_iso_affineSpace_of_isPullback hu
+    exact (AffineSpace.isOpenMap_over (n := n) (S := B)).comp e.hom.isOpenEmbedding.isOpenMap
   exact hν.of_isPullback h hB hY hD hI
 
 /-- **The normalized blowup commutes with base change along a base change of `𝔸(n; Z) ⟶ Z`.** Let `f : Y ⟶ X` be the normalized blowup of `X` along `I`, and `u : X' ⟶ X` a base change of the projection `𝔸(n; Z) ⟶ Z`, with `X'` locally Noetherian. Then the projection `Y ×_X X' ⟶ X'` is the normalized blowup of `X'` along `I 𝒪_{X'}`. -/
@@ -168,8 +169,8 @@ theorem isPullback_restrictMap (C' : A.CubeFrame T) (C : A.CubeFrame S) (h : S �
   · refine AffineSpace.hom_ext ?_ fun v => ?_
     · simp [lift, sdiffCoords, AffineSpace.homOfVector_over, s.condition]
     · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, sdiffCoords,
-        AffineSpace.homOfVector_appTop_coord, lift, lift_appTop_coord,
-        dif_neg (Finset.mem_sdiff.1 v.down.2).2]
+        AffineSpace.homOfVector_appTop_coord]
+      simp [lift, (Finset.mem_sdiff.1 v.down.2).2]
   · refine C.hom_ext (by simp [lift, restrictMap]) fun v => ?_
     rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
     simp [lift, restrictMap, v.2]
@@ -189,6 +190,7 @@ theorem isNormalizedBlowup_pullback_snd {C' : A.CubeFrame T} {C : A.CubeFrame S}
   obtain ⟨h, hproj, hcoord, -⟩ := hq
   obtain rfl : q = restrictMap C' C h :=
     C.hom_ext (by simp [restrictMap, hproj]) fun v => by simp [restrictMap, hcoord]
+  have : LocallyOfFiniteType C'.frame.toBase := IsVariety.finiteType
   have : IsLocallyNoetherian C'.frame.X := LocallyOfFiniteType.isLocallyNoetherian C'.frame.toBase
   exact hf.pullback_snd (isPullback_restrictMap C' C h)
 
