@@ -72,11 +72,11 @@ noncomputable def derivationOfMinpoly (hf : derivative (minpoly K a) = 0)
       derivFunOfMinpoly_aeval hf, derivative_add, map_add]
   map_smul' c x := by
     obtain ⟨g, rfl⟩ := hs x
-    rw [RingHom.id_apply, ← map_smul, derivFunOfMinpoly_aeval hf, derivFunOfMinpoly_aeval hf,
+    rw [RingHom.id_apply, ← map_smul (aeval a) c g, derivFunOfMinpoly_aeval hf, derivFunOfMinpoly_aeval hf,
       derivative_smul, map_smul]
   map_one_eq_zero' := by
     change derivFunOfMinpoly hs 1 = 0
-    rw [← map_one (aeval a), derivFunOfMinpoly_aeval hf, derivative_one, map_zero]
+    rw [← map_one (aeval (R := K) a), derivFunOfMinpoly_aeval hf, derivative_one, map_zero]
   leibniz' x y := by
     obtain ⟨g, rfl⟩ := hs x
     obtain ⟨h, rfl⟩ := hs y
@@ -106,7 +106,7 @@ end Construction
 /-- In characteristic `p`, the `p`-th derivative of a polynomial is `0`. -/
 theorem iterate_derivative_charP {K : Type*} [CommRing K] (p : ℕ) [CharP K p] (hp : p.Prime)
     (g : K[X]) : derivative^[p] g = 0 := by
-  ext m
+  refine Polynomial.ext fun m => ?_
   rw [coeff_iterate_derivative, coeff_zero, nsmul_eq_mul,
     (CharP.cast_eq_zero_iff K p _).2
       ((Nat.dvd_factorial hp.pos le_rfl).trans (Nat.factorial_dvd_descFactorial _ _)), zero_mul]
@@ -189,10 +189,10 @@ theorem jacobsonDegreeP_holds (p : ℕ) : JacobsonDegreeP.{u} p := by
       have h2 := natDegree_derivative_le r
       omega
     have hc : r = C (r.coeff 0) := by
-      ext n
+      refine Polynomial.ext fun n => ?_
       rcases n with _ | m
-      · simp
-      · rw [coeff_C, if_neg (Nat.succ_ne_zero m)]
+      · rw [coeff_C_zero]
+      · rw [coeff_C_succ]
         by_cases hm : m + 1 < p
         · have h1 := congrArg (fun q => coeff q m) hr'
           simp only [coeff_derivative, coeff_zero] at h1
