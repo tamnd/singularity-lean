@@ -223,9 +223,6 @@ def plSubmodule : Submodule ℚ (G.L S → ℝ) where
     · exact ⟨const 0, funext fun z => by simp⟩
     · exact ⟨smul q hq ψ, funext fun z => by simp [Rat.smul_def]⟩
 
-theorem mem_plSubmodule {f : G.L S → ℝ} : f ∈ G.plSubmodule S ↔ ∃ ψ : G.PLFun S, ψ.eval = f :=
-  Iff.rfl
-
 /-- The PL functions are closed under maxima, through the presentation `PLFun.sup`. -/
 theorem max_mem_plSubmodule {f g : G.L S → ℝ} (hf : f ∈ G.plSubmodule S)
     (hg : g ∈ G.plSubmodule S) : (fun z => max (f z) (g z)) ∈ G.plSubmodule S := by

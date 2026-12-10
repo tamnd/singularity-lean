@@ -248,10 +248,6 @@ noncomputable def nodeBlowupChartVEquiv :
   (AlgEquiv.ofInjective _ (nodeBlowupChartVHom_injective c)).trans
     (Subalgebra.equivOfEq _ _ (nodeBlowupChartVHom_range c))
 
-theorem nodeBlowupChartVEquiv_apply (a : MvPolynomial NodeBlowupVVar R) :
-    (nodeBlowupChartVEquiv c a : NodeBlowupLocV c) = nodeBlowupChartVHom c a :=
-  rfl
-
 /-- In the chart `v` we have `u = v t₁' t₂' c`. -/
 theorem nodeBlowupChartVHom_u :
     nodeBlowupChartVHom c (X .v * X .s₁ * X .s₂ * C c) = algebraMap _ _ (nodeBlowupX c .u) := by
@@ -473,10 +469,6 @@ theorem nodeBlowupChartT₂Hom_range :
 noncomputable def nodeBlowupChartT₂Equiv : NodeBlowupQ c ≃ₐ[R] nodeBlowupChartT₂ c :=
   (AlgEquiv.ofInjective _ (nodeBlowupChartT₂Hom_injective c)).trans
     (Subalgebra.equivOfEq _ _ (nodeBlowupChartT₂Hom_range c))
-
-theorem nodeBlowupChartT₂Equiv_apply (q : NodeBlowupQ c) :
-    (nodeBlowupChartT₂Equiv c q : NodeBlowupLocT₂ c) = nodeBlowupChartT₂Hom c q :=
-  rfl
 
 /-- In the chart `t₂` we have `u = t₂ u'`. -/
 theorem nodeBlowupChartT₂Hom_u :

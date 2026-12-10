@@ -308,12 +308,6 @@ noncomputable def chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = 
     exact ⟨_, isInteriorElement_chartAtMonoid C q j 𝔮 h,
       hP'.trans (radical_map_eq_span_chartAtMono C q j 𝔮 h hP)⟩
 
-theorem chartAt_mono (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R)
-    (P' : Ideal (Localization.AtPrime 𝔮))
-    (hP' : P'.radical = (P.map (algebraMap R (Localization.AtPrime 𝔮))).radical)
-    (a : chartAtMonoid C q j 𝔮) : (chartAt C q j 𝔮 p h𝔮 P' hP').mono a = chartAtMono C q j 𝔮 a :=
-  rfl
-
 /-- **`R → (B_j)_𝔮` is a log refinement map** (Proposition 9.1.2(c)): `(B_j)_𝔮` is the localization of `B_j = R[e^c : c ∈ P_j]` at `𝔮`, and for `a ∈ Q'`, write `s(a) = c + l` with `c ∈ P_j` and `l ∈ L`; then `e^a = e^c e^l` with `e^l` a unit. -/
 theorem isLogRefinementMap_chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R)
     (P' : Ideal (Localization.AtPrime 𝔮))

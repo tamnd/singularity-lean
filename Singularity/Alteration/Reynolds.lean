@@ -47,9 +47,6 @@ def invariantSubring : Subring B where
 
 variable {G B}
 
-theorem mem_invariantSubring {b : B} : b ∈ invariantSubring G B ↔ ∀ g : G, g • b = b :=
-  Iff.rfl
-
 /-- The Reynolds operator `ρ(b) = |G|⁻¹ ∑_{g ∈ G} g • b`, for `|G|` a unit of `B`. -/
 noncomputable def reynolds (hG : IsUnit (Fintype.card G : B)) (b : B) : B :=
   (↑hG.unit⁻¹ : B) * ∑ g : G, g • b

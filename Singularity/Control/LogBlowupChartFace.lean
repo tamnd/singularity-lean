@@ -246,10 +246,6 @@ theorem chartAtProj_eq_zero_iff (m : Fin C.rank → ℤ) :
     chartAtProj C q j 𝔮 m = 0 ↔ m ∈ faceLattice C q j 𝔮 :=
   (exists_splitting_faceLattice C q j 𝔮).choose_spec.choose_spec.choose_spec.2.1 m
 
-theorem chartAtRank_add_finrank :
-    chartAtRank C q j 𝔮 + Module.finrank ℤ (faceLattice C q j 𝔮).toIntSubmodule = C.rank :=
-  (exists_splitting_faceLattice C q j 𝔮).choose_spec.choose_spec.choose_spec.2.2
-
 theorem sect_proj_sub_mem (m : Fin C.rank → ℤ) :
     chartAtSect C q j 𝔮 (chartAtProj C q j 𝔮 m) - m ∈ faceLattice C q j 𝔮 :=
   (chartAtProj_eq_zero_iff C q j 𝔮 _).1 (by rw [map_sub, chartAtProj_sect, sub_self])

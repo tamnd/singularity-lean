@@ -202,22 +202,11 @@ noncomputable def nodeChartTwoEquiv (g : MvPolynomial (Option σ) k) :
       | t₁ => simp [nodeChartTwoImage, nodeChartTwoOfSmall_mk, nodeChartTwoBack]
       | t i => simp [nodeChartTwoImage, nodeChartTwoOfSmall_mk, nodeChartTwoBack])
 
-theorem nodeChartTwoEquiv_u (g : MvPolynomial (Option σ) k) :
-    nodeChartTwoEquiv g (Ideal.Quotient.mk _ (X .u)) =
-      Ideal.Quotient.mk _ (X .t₁ * X .s) := by
-  simp [nodeChartTwoEquiv, nodeChartTwoToSmall_mk, nodeChartTwoImage]
-
 /-- The composite algebra map from `P[s]` to `C₂ = k[s, v, t₁, t] / (s v - g)`. It sends `u`
 to `t₁ s`. -/
 noncomputable def nodeChartTwoNodeMap (g : MvPolynomial (Option σ) k) :
     MvPolynomial (NodeChartVar σ) k ⧸ nodeChartNodeIdeal g →ₐ[k]
       MvPolynomial (NodeChartTwoSmallVar σ) k ⧸ nodeChartTwoSmallIdeal g :=
   (nodeChartTwoEquiv g).toAlgHom.comp (nodeChartTwoFromNode g)
-
-theorem nodeChartTwoNodeMap_u (g : MvPolynomial (Option σ) k) :
-    nodeChartTwoNodeMap g (Ideal.Quotient.mk _ (X .u)) =
-      Ideal.Quotient.mk _ (X .t₁ * X .s) := by
-  simp [nodeChartTwoNodeMap, nodeChartTwoFromNode, nodeChartTwoEquiv, nodeChartTwoToSmall_mk,
-    nodeChartTwoImage]
 
 end Singularity.Algebra
