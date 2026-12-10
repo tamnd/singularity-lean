@@ -35,7 +35,7 @@ open IsLocalRing RingTheory.Sequence
 
 namespace Singularity.Algebra
 
-universe u
+universe u v
 
 /-- **Colon ideals along a flat map.** Let `T` be a flat `R`-algebra, let `I` be the ideal of `R` spanned by `r_1, ..., r_n`, and let `a ∈ R` with `a ∈ I T`. Then `1 = Σ c_j y_j` in `T` for some `c_j ∈ R` with `c_j a ∈ I` and some `y_j ∈ T`. In other words `(I : a) T = T`. The proof applies the equational criterion for flatness to the relation `a · 1 - Σ r_i t_i = 0`. -/
 theorem exists_sum_eq_one_of_algebraMap_mem_map {R T : Type*} [CommRing R] [CommRing T]
@@ -70,7 +70,7 @@ theorem ofList_eq_span_range {R : Type*} [CommRing R] (rs : List R) :
   refine congrArg Ideal.span (Set.ext fun x => ?_)
   simp [List.mem_iff_get]
 
-variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
+variable {R : Type u} {T : Type v} [CommRing R] [CommRing T] [Algebra R T]
 
 /-- **The dimension along a flat local map with trivial closed fibre.** Let `R → T` be a flat local homomorphism of Noetherian local rings with `m_R T = m_T`. Then `dim T = dim R`. -/
 theorem ringKrullDim_eq_of_flat_of_map_maximalIdeal [IsLocalRing R] [IsNoetherianRing R]

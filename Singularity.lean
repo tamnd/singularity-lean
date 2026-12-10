@@ -468,6 +468,7 @@ import Singularity.Algebra.CohenMacaulayFlat
 import Singularity.Algebra.MonoidAlgebraCohenMacaulay
 import Singularity.Algebra.ColonCapturing
 import Singularity.Algebra.ToricCohenMacaulay
+import Singularity.Algebra.ToricCohenMacaulayCharZero
 import Singularity.Algebra.DedekindCatenary
 import Singularity.Algebra.DedekindJ2
 import Singularity.Algebra.CompleteUniversallyCatenary
