@@ -3315,6 +3315,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The p-th root chart of exists_pthRootChart over the algebraically closed field P of a large valued field of characteristic p, where P is perfect of characteristic p.'
+    - name: Singularity.LineFlows.IsLineFlow
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. A line flow for the frame beta in coordinate i with speed lambda: series phi in the space variables and a time variable X_none, with coefficients of norm at most 1 and no constant terms, restricting to the identity at X_none = 0, such that beta after phi is beta plus lambda X_none in coordinate i.'
+    - name: Singularity.LineFlows.line
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The line through the origin with direction a, parametrised by a series T: the substitution sending X_o to a_o T.'
+    - name: Singularity.LineFlows.orbit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The orbit of the origin under a flow phi along a series T: phi restricted to the time axis, with the space variables set to 0 and the time variable set to T.'
+    - name: Singularity.LineFlows.IsLineFlow.subst_zeroTime_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. A line flow restricts to the identity at time 0: substituting phi and then setting the time variable to 0 is the identity substitution.'
+    - name: Singularity.LineFlows.IsLineFlow.subst_line_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The frame beta after a line flow phi, restricted to a line through the origin with direction a, is beta on the line plus lambda a_none T in coordinate i.'
+    - name: Singularity.LineFlows.IsLineFlow.subst_orbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The frame beta along the orbit of the origin under a line flow is constant except in coordinate i, where it moves by lambda T.'
+    - name: Singularity.LineFlows.IsLineFlow.sum_coeff_mul_coeff_none
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The linear part of beta applied to the velocity of a line flow at the origin is lambda in coordinate i and 0 in the other coordinates.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
