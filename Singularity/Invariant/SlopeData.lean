@@ -273,10 +273,6 @@ def Data.divStep (D : Data σ) (k : σ) : Data σ :=
 noncomputable def dataOf (supp : Γ → Finset (Pt σ)) (E : Finset σ) : Data σ :=
   ⟨delta supp 1, fun l => delta supp (Pi.single l 1), E⟩
 
-theorem omega_dataOf (supp : Γ → Finset (Pt σ)) (E : Finset σ) :
-    (dataOf supp E).ω = omega supp E :=
-  rfl
-
 /-- Lemma 3.42.3 (3) of the handbook, as corrected by the referee check 112a: `ω' = ω` if
 `k ∈ E`, and `ω' = ω - μ_k` if `k ∉ E`. -/
 theorem Data.ω_divStep (D : Data σ) (k : σ) :

@@ -305,14 +305,6 @@ theorem isCriticalPoint_monomial_of_dvd [CommSemiring k] (p : ℕ) [CharP k p] {
     (ha : ∀ i, p ∣ a i) (c : k) (v : σ → k) : IsCriticalPoint (monomial a c) v := fun i => by
   rw [pderiv_monomial_eq_zero_of_dvd p ha, map_zero]
 
-/-- If the initial form of `g` for the weight `w` is a monomial `c x^a` with `a ∈ p ℕ^σ`, then each
-point is a critical point of the initial form. -/
-theorem isCriticalPoint_initialForm_of_eq_monomial [CommSemiring k] (p : ℕ) [CharP k p]
-    {w : σ → ℕ} {g : MvPolynomial σ k} {a : σ →₀ ℕ} {c : k} (hg : initialForm w g = monomial a c)
-    (ha : ∀ i, p ∣ a i) (v : σ → k) : IsCriticalPoint (initialForm w g) v := by
-  rw [hg]
-  exact isCriticalPoint_monomial_of_dvd p ha c v
-
 variable [CommRing k] [IsReduced k] (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
 
 /-- Cleaning is necessary (Corollary 3.3.5 of Volume 7 of the handbook). Let `k` be a

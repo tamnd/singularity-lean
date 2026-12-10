@@ -444,18 +444,6 @@ variable (K : Type*) [Field K]
 noncomputable def narasimhanCoeff : ℕ → MvPolynomial (Fin 3) K :=
   fun i => if i = 0 then X 0 * X 1 ^ 3 + X 1 * X 2 ^ 3 + X 0 ^ 7 * X 2 else 0
 
-/-- `zMonic 2 (narasimhanCoeff K)` is the polynomial `Singularity.Examples.narasimhanF` of Narasimhan, with `x = X 0` of `Fin 4` as the variable `z = X none`. -/
-theorem zMonic_narasimhanCoeff :
-    zMonic 2 (narasimhanCoeff K) = rename (finSuccEquiv 3) (Examples.narasimhanF K) := by
-  have h0 : finSuccEquiv 3 0 = none := rfl
-  have h1 : finSuccEquiv 3 1 = Option.some 0 := rfl
-  have h2 : finSuccEquiv 3 2 = Option.some 1 := rfl
-  have h3 : finSuccEquiv 3 3 = Option.some 2 := rfl
-  simp only [zMonic, narasimhanCoeff, Examples.narasimhanF, Finset.sum_range_succ,
-    Finset.sum_range_zero, map_add, map_mul, map_pow, rename_X, h0, h1, h2, h3]
-  try simp
-  try ring
-
 theorem two_le_ord_narasimhanCoeff : ∀ i < 2, ((2 - i : ℕ) : ℕ∞) ≤ ord (narasimhanCoeff K i) := by
   intro i hi
   interval_cases i

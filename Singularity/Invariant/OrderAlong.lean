@@ -74,10 +74,6 @@ theorem le_ordAlong {S : Finset σ} {f : MvPolynomial σ R} {n : ℕ∞}
   rw [weight_alongWeight] at hd
   exact absurd (h d (MvPolynomial.mem_support_iff.mpr hc)) (not_le.mpr hd)
 
-theorem le_ordAlong_iff {S : Finset σ} {f : MvPolynomial σ R} {n : ℕ∞} :
-    n ≤ ordAlong S f ↔ ∀ d ∈ f.support, n ≤ ((∑ i ∈ S, d i : ℕ) : ℕ∞) :=
-  ⟨fun h _ hd => h.trans (ordAlong_le (MvPolynomial.mem_support_iff.mp hd)), le_ordAlong⟩
-
 /-- The order along `Z` is the smallest degree in the variables of `S` of a monomial of `f`. -/
 theorem ordAlong_eq_iInf (S : Finset σ) (f : MvPolynomial σ R) :
     ordAlong S f = ⨅ d ∈ f.support, ((∑ i ∈ S, d i : ℕ) : ℕ∞) :=

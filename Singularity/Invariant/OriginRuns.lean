@@ -147,10 +147,6 @@ theorem posSum_sub_negSum (δ : ι → ℤ) : posSum δ - negSum δ = ∑ i, δ 
   rw [posSum, negSum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => max_sub_max_neg (δ i)
 
-theorem posSum_diffStep (j : ι) (δ : ι → ℤ) :
-    posSum (diffStep j δ) = posSum δ - max (δ j) 0 + max (∑ i, δ i) 0 :=
-  sum_comp_update (fun a => max a 0) δ j _
-
 theorem negSum_diffStep (j : ι) (δ : ι → ℤ) :
     negSum (diffStep j δ) = negSum δ - max (-δ j) 0 + max (-∑ i, δ i) 0 :=
   sum_comp_update (fun a => max (-a) 0) δ j _
@@ -756,12 +752,6 @@ theorem isClean_polySteps {p : ℕ} {l : List σ} {g : MvPolynomial σ k}
   | nil => exact hc
   | cons j l ih => exact ih h.2 (isClean_originTransform j h.1 hc)
 
-theorem polySteps_ne_zero {p : ℕ} {l : List σ} {g : MvPolynomial σ k}
-    (h : IsAdmissible p l g) (hg : g ≠ 0) : polySteps p l g ≠ 0 := by
-  induction l generalizing g with
-  | nil => exact hg
-  | cons j l ih => exact ih h.2 (originTransform_ne_zero j h.1 hg)
-
 /-! ### Theorem A -/
 
 /-- The polynomial `g` has a least exponent for the componentwise order. If `Δ` contains all
@@ -1154,16 +1144,6 @@ theorem rhoStep_originStep {p m : ℕ} [CharP k p] {Δ : Finset σ} {j : σ}
     RhoStep p m (Δ, g) (insert j Δ, originTransform p j g) := by
   obtain ⟨h1, h2⟩ := originStep p Δ j (degreeGe_of_le_ord hord) hc
   exact ⟨j, 0, originTransform p j g, hg, hc, hord, h1, h2, hρ, hρ'⟩
-
-/-- **Each step of an origin run is a blowup step at the origin of a chart**, with no
-cleaning. -/
-theorem runPoint_step {p : ℕ} {w : ℕ → σ} {g : MvPolynomial σ k} (Δ : Finset σ)
-    (hadm : ∀ m, DegreeGe p (runPoly p w g m)) (hc : IsClean p g) (m : ℕ) :
-    pointChart (w m) (0 : σ → k) (runPoly p w g m) = X (w m) ^ p * runPoly p w g (m + 1) ∧
-      ((runDivisor w Δ (m + 1), runPoly p w g (m + 1)) : Finset σ × MvPolynomial σ k) =
-        (blowupDivisor (runDivisor w Δ m) (w m) (0 : σ → k),
-          cleanPart p (runPoly p w g (m + 1))) :=
-  originStep p _ (w m) (hadm m) (isClean_runPoly hadm hc m)
 
 end Polynomials
 

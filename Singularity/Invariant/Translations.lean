@@ -242,9 +242,6 @@ theorem det_chartInv (b : Bool) : (chartInv b).det = 1 := by
 theorem chartMat_mul_chartInv (b : Bool) : chartMat b * chartInv b = 1 := by
   cases b <;> simp [chartMat, chartInv, one_fin_two]
 
-theorem chartInv_mul_chartMat (b : Bool) : chartInv b * chartMat b = 1 := by
-  cases b <;> simp [chartMat, chartInv, one_fin_two]
-
 /-- The exponent matrix of the point `P_m` of the word `ch`, with `P_0 = P_N`. The rows are the
 exponent vectors `u` and `w` of `y_m` and `z_m` in `y_N, z_N`. -/
 def expMat (ch : ℕ → Bool) : ℕ → Matrix (Fin 2) (Fin 2) ℤ
