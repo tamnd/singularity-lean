@@ -32,7 +32,7 @@ equation with coefficients in `k`.
   proved as `geometricallyConnected_of_connectedSpace_of_section`.
 * `exists_variableChange_of_isPullback`: Steps 3 and the first half of Step 4, the Weierstrass
   equation of `D` over `k` and the change of coordinates over `Ω`. It uses Appendix A.6.4, proved
-  as `krullDimBaseChangeField_holds`, and Appendix A.6.8(b), (c) and A.6.9(c) to (f), the named
+  as `krullDimBaseChangeField_holds`, and Appendix A.6.8(c) and A.6.9(c) to (f), the named
   inputs of `Singularity.AllFields.GenusOne`.
 * `exists_weierstrassModels_of_isPullback`: Steps 1 to 4. A model `X₀` over `k₀` of
   `W(J₁) ⊔ W(J₂)` gives Weierstrass equations over `k̄₀` whose base changes to `Ω` are changes of
@@ -166,16 +166,15 @@ over `k` with `D ×_k Ω ≅ W(E')` over `Ω`. Then there are a Weierstrass equa
 
 Step 3: `D` is smooth and proper over `k` by descent along `Spec Ω ⟶ Spec k`. It is integral of
 dimension `1`, since `W(E')` is (Appendix A.6.9(c), `hcurve`) and dimension is invariant under
-field extension (Appendix A.6.4, `krullDimBaseChangeField_holds`), so it is projective
-(Appendix A.6.8(b), `hproj`) and of genus `1` (Appendix A.6.8(c), `hgen`). A closed point is
-`k`-rational, so `D ≅ W(E)` for a Weierstrass equation `E` over `k` (Appendix A.6.9(d), `hmodel`).
+field extension (Appendix A.6.4, `krullDimBaseChangeField_holds`), and of genus `1` (Appendix
+A.6.8(c), `hgen`). A closed point is `k`-rational, so `D ≅ W(E)` for a Weierstrass equation `E`
+over `k` (Appendix A.6.8(b) and A.6.9(d), `hmodel`: the proper curve `D` is projective).
 
 Step 4: base change gives an isomorphism `χ : W(E') ≅ W(E)_Ω = W(E_Ω)` over `Ω`. A translation of
 `W(E_Ω)` (Appendix A.6.9(f), `htr`) moves the image of the point at infinity of `W(E')` to the
 point at infinity, and an isomorphism fixing the points at infinity is a change of coordinates
 (Appendix A.6.9(e), `hiso`). -/
-theorem exists_variableChange_of_isPullback (hproj : ProperDimOneIsProjective.{u})
-    (hgen : GenusBaseChange.{u})
+theorem exists_variableChange_of_isPullback (hgen : GenusBaseChange.{u})
     (hcurve : WeierstrassGenusOneCurve.{u}) (hmodel : GenusOneWeierstrassModel.{u})
     (hiso : WeierstrassIsoVariableChange.{u}) (htr : WeierstrassTranslation.{u})
     (E' : WeierstrassCurve Ω) [E'.IsElliptic] {D : Scheme.{u}} {fD : D ⟶ Spec (.of k)}
@@ -205,7 +204,7 @@ theorem exists_variableChange_of_isPullback (hproj : ProperDimOneIsProjective.{u
   have : Nonempty D := ⟨q (weierstrassInfinity E' (Classical.arbitrary _))⟩
   obtain ⟨x, -, hx⟩ := isClosed_univ.exists_closed_singleton (Set.univ_nonempty (α := D))
   obtain ⟨E, hE, φ, hφ, -⟩ := hmodel k D fD (pointOfClosedPoint fD x hx)
-    (pointOfClosedPoint_comp fD x hx) inferInstance (hproj k D fD inferInstance hdD)
+    (pointOfClosedPoint_comp fD x hx) inferInstance inferInstance
     inferInstance hdD hg
   -- Step 4: `W(E') ≅ W(E)_Ω`, then a translation and a change of coordinates
   have h1 : IsPullback (q ≫ φ.hom) (weierstrassToSpec E') (weierstrassToSpec E)
@@ -230,7 +229,7 @@ variable {K Ω : Type u} [Field K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] (k
 
 /-- One component in Steps 2 to 4: an open and closed `W(J) ⊆ X` gives a Weierstrass equation over
 `k̄` whose base change to `Ω` is a change of coordinates of `J_Ω`. -/
-private theorem exists_model_of_component (hproj : ProperDimOneIsProjective.{u})
+private theorem exists_model_of_component
     (hgen : GenusBaseChange.{u}) (hcurve : WeierstrassGenusOneCurve.{u})
     (hmodel : GenusOneWeierstrassModel.{u}) (hiso : WeierstrassIsoVariableChange.{u})
     (htr : WeierstrassTranslation.{u}) {Y XΩ X : Scheme.{u}} {fY : Y ⟶ Spec (.of kb)}
@@ -262,7 +261,7 @@ private theorem exists_model_of_component (hproj : ProperDimOneIsProjective.{u})
     (by rw [hr]; exact hcl.preimage fst.continuous)
   rw [hι₂] at hq
   obtain ⟨E, -, C, hC⟩ :=
-    exists_variableChange_of_isPullback kb hproj hgen hcurve hmodel hiso htr _ hq
+    exists_variableChange_of_isPullback kb hgen hcurve hmodel hiso htr _ hq
   exact ⟨E, C, hC⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -277,7 +276,6 @@ over `k̄` by descent along `Spec Ω ⟶ Spec k̄`. Steps 2 to 4 for each compon
 `exists_isPullback_of_isClosed_range` and `exists_variableChange_of_isPullback`, applied to
 `W(J_{i,Ω}) = W(J_i) ×_K Ω`, open and closed in `X ×_K Ω`. -/
 theorem exists_weierstrassModels_of_isPullback
-    (hproj : ProperDimOneIsProjective.{u})
     (hgen : GenusBaseChange.{u}) (hcurve : WeierstrassGenusOneCurve.{u})
     (hmodel : GenusOneWeierstrassModel.{u}) (hiso : WeierstrassIsoVariableChange.{u})
     (htr : WeierstrassTranslation.{u}) {k₀ : Type u} [Field k₀] [Algebra k₀ K] (φ : k₀ →+* kb)
@@ -340,9 +338,9 @@ theorem exists_weierstrassModels_of_isPullback
       (coprod.inr : weierstrassProj J₂ ⟶ weierstrassProj J₁ ⨿ weierstrassProj J₂)) := by
     rw [← (isCompl_range_inl_inr _ _).compl_eq]
     exact Scheme.Hom.isOpenEmbedding _ |>.isOpen_range.isClosed_compl
-  obtain ⟨E₁, C₁, h₁⟩ := exists_model_of_component kb hproj hgen hcurve hmodel hiso
+  obtain ⟨E₁, C₁, h₁⟩ := exists_model_of_component kb hgen hcurve hmodel hiso
     htr h hX J₁ coprod.inl (coprod.inl_desc _ _) hcl₁
-  obtain ⟨E₂, C₂, h₂⟩ := exists_model_of_component kb hproj hgen hcurve hmodel hiso
+  obtain ⟨E₂, C₂, h₂⟩ := exists_model_of_component kb hgen hcurve hmodel hiso
     htr h hX J₂ coprod.inr (coprod.inr_desc _ _) hcl₂
   exact ⟨E₁, E₂, C₁, C₂, h₁, h₂⟩
 
@@ -387,12 +385,11 @@ variable {p}
 
 Steps 1 to 4 are `exists_weierstrassModels_of_isPullback`, over the algebraic closure `k̄₀` of `k₀`
 in an algebraic closure `Ω` of `K`, and Steps 4 and 5 in coordinates are
-`InfLaurent.not_weierstrassModels`. The hypotheses are the cited results of Appendix A.6.8(b),
-(c) and A.6.9 that the proof uses, the named inputs of `Singularity.AllFields.GenusOne`. Appendix
+`InfLaurent.not_weierstrassModels`. The hypotheses are the cited results of Appendix A.6.8(b)
+and (c) and A.6.9 that the proof uses, the named inputs of `Singularity.AllFields.GenusOne`. Appendix
 A.6.4 is `krullDimBaseChangeField_holds`, and Appendix A.6.8(a) is
 `geometricallyConnected_of_connectedSpace_of_section`. -/
 theorem InfLaurent.not_descends_ellipticPair
-    (hproj : ProperDimOneIsProjective.{0})
     (hgen : GenusBaseChange.{0}) (hcurve : WeierstrassGenusOneCurve.{0})
     (hmodel : GenusOneWeierstrassModel.{0}) (hiso : WeierstrassIsoVariableChange.{0})
     (htr : WeierstrassTranslation.{0}) {k₀ : Subfield (InfLaurent p)}
@@ -404,8 +401,8 @@ theorem InfLaurent.not_descends_ellipticPair
   have := isElliptic_weierstrassJ (InfLaurent.a_zero_ne_zero (p := p)) InfLaurent.a_zero_ne_1728
   obtain ⟨kb, _, φ, hφ, halg⟩ := exists_algebraicClosure_subfield k₀
     ((algebraMap (InfLaurent p) (AlgebraicClosure (InfLaurent p))).comp (algebraMap k₀ _))
-  obtain ⟨E₁, E₂, C₁, C₂, h₁, h₂⟩ := exists_weierstrassModels_of_isPullback kb hproj
-    hgen hcurve hmodel hiso htr φ hφ _ _ hg
+  obtain ⟨E₁, E₂, C₁, C₂, h₁, h₂⟩ := exists_weierstrassModels_of_isPullback kb hgen
+    hcurve hmodel hiso htr φ hφ _ _ hg
   let := φ.toAlgebra
   have : Algebra.IsAlgebraic k₀ kb := halg
   exact InfLaurent.not_weierstrassModels hsep hF (algebraMap kb _) hφ E₁ E₂ C₁ C₂ ⟨h₁, h₂⟩

@@ -27,10 +27,9 @@ so these families are the global sections of `Ω¹_{D/k}`.
 * `genus f`: the genus `dim_k H⁰(D, Ω¹_{D/k})` of `f : D ⟶ Spec k`.
 * `weierstrassInfinity E`: the point at infinity `(0 : 1 : 0)` of `W(E)`, a section of
   `W(E) ⟶ Spec F`.
-* `ProperDimOneIsProjective`: Appendix A.6.8(b), cited.
 * `GenusBaseChange`: Appendix A.6.8(c), first equality, cited.
 * `WeierstrassGenusOneCurve`: Appendix A.6.9(c), cited.
-* `GenusOneWeierstrassModel`: Appendix A.6.9(d), cited.
+* `GenusOneWeierstrassModel`: Appendix A.6.8(b) and A.6.9(d), cited.
 * `WeierstrassIsoVariableChange`: Appendix A.6.9(e), cited.
 * `WeierstrassTranslation`: Appendix A.6.9(f), cited.
 
@@ -48,6 +47,10 @@ genus, A.6.8(c) and A.6.9(c) and (d), are stated with `H⁰(Ω¹)`, and each doc
 statement is true in that form. The proof of Proposition 23.3.5 reaches `H¹(𝒪)` only through
 A.6.8(d), to pass from `H⁰(Ω¹)` to the genus of A.6.9(d); with the genus as `H⁰(Ω¹)` that step
 is not needed.
+
+`GenusOneWeierstrassModel` takes a proper scheme where Appendix A.6.9(d) takes a projective curve.
+It packages Appendix A.6.8(b), proper curves are projective [Stacks, Tag 0A26], with A.6.9(d), so
+A.6.8(b) is not a separate input.
 
 A curve in Appendix A.6.9(c) is an integral projective scheme of dimension `1`, so it is connected.
 `WeierstrassGenusOneCurve` states integrality and dimension `1`, the parts the proof uses.
@@ -177,19 +180,6 @@ theorem weierstrassInfinity_comp : weierstrassInfinity E ≫ weierstrassToSpec E
 
 end Infinity
 
-/-- **Proper curves are projective** (Appendix A.6.8(b), [Stacks, Tag 0A26]), a cited result. A
-proper scheme of dimension `1` over an algebraically closed field `k̄` is projective over `k̄`: a
-closed immersion into `ℙⁿ_{k̄}` followed by the projection (`IsProjectiveHom`).
-
-True as stated: [Stacks, Tag 0A26] shows that a proper scheme of dimension at most `1` over any
-field `k` is H-projective, that is, has a closed immersion into `ℙⁿ_k` over `k`, and
-`projectiveSpace n (Spec k)` is `ℙⁿ_k`.
-
-This is a definition of a proposition. The library does not prove it. -/
-def ProperDimOneIsProjective : Prop :=
-  ∀ (k : Type u) [Field k] [IsAlgClosed k] (D : Scheme.{u}) (f : D ⟶ Spec (.of k)),
-    IsProper f → topologicalKrullDim D = 1 → IsProjectiveHom f
-
 /-- **The genus under field extension** (Appendix A.6.8(c), first equality, flat base change
 [Har, Proposition III.9.3]), a cited result. Let `D` be a proper scheme over an algebraically
 closed field `k̄`, `Ω / k̄` a field extension and `D_Ω = D ×_{k̄} Ω`. Then
@@ -224,21 +214,27 @@ def WeierstrassGenusOneCurve : Prop :=
     IsIntegral (weierstrassProj E) ∧ topologicalKrullDim (weierstrassProj E) = 1 ∧
       genus (weierstrassToSpec E) = 1
 
-/-- **Curves of genus one have Weierstrass equations** (Appendix A.6.9(d),
-[Sil09, Proposition III.3.1(a)]), a cited result. Let `D` be a nonsingular projective curve of
-genus `1` over an algebraically closed field `k̄`, and `O` a `k̄`-rational point of `D`. Then
-there is a Weierstrass equation `E` over `k̄` with `Δ ≠ 0` and an isomorphism `D ≅ W(E)` over `k̄`
-carrying `O` to the point at infinity.
+/-- **Curves of genus one have Weierstrass equations** (Appendix A.6.8(b) and A.6.9(d),
+[Stacks, Tag 0A26] and [Sil09, Proposition III.3.1(a)]), a cited result. Let `D` be a smooth
+proper integral scheme of dimension `1` and genus `1` over an algebraically closed field `k̄`, and
+`O` a `k̄`-rational point of `D`. Then there is a Weierstrass equation `E` over `k̄` with `Δ ≠ 0`
+and an isomorphism `D ≅ W(E)` over `k̄` carrying `O` to the point at infinity.
 
-True as stated with the genus `dim H⁰(Ω¹)` of `genus`: `D` is smooth, projective and integral of
-dimension `1` over `k̄`, a nonsingular projective curve in the sense of A.6.8(d), and for it
-`dim H⁰(D, Ω¹_{D/k̄}) = dim H¹(D, 𝒪_D)` by Serre duality, A.6.8(d). The Weierstrass equation of
-[Sil09, Proposition III.3.1(a)] defines a nonsingular cubic, so its discriminant is nonzero.
+This packages two cited results. First, `D` is projective over `k̄` by [Stacks, Tag 0A26]
+(Appendix A.6.8(b)): a proper scheme of dimension at most `1` over a field has a closed immersion
+into `ℙⁿ` over that field. So `D` is a nonsingular projective curve in the sense of A.6.8(d).
+Second, [Sil09, Proposition III.3.1(a)] gives the Weierstrass equation of such a curve of genus
+`1`.
+
+True as stated with the genus `dim H⁰(Ω¹)` of `genus`: for a nonsingular projective curve over
+`k̄`, `dim H⁰(D, Ω¹_{D/k̄}) = dim H¹(D, 𝒪_D)` by Serre duality, A.6.8(d). The Weierstrass
+equation of [Sil09, Proposition III.3.1(a)] defines a nonsingular cubic, so its discriminant is
+nonzero.
 
 This is a definition of a proposition. The library does not prove it. -/
 def GenusOneWeierstrassModel : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (D : Scheme.{u}) (f : D ⟶ Spec (.of k))
-    (O : Spec (.of k) ⟶ D), O ≫ f = 𝟙 _ → Smooth f → IsProjectiveHom f → IsIntegral D →
+    (O : Spec (.of k) ⟶ D), O ≫ f = 𝟙 _ → Smooth f → IsProper f → IsIntegral D →
     topologicalKrullDim D = 1 → genus f = 1 →
     ∃ E : WeierstrassCurve k, E.IsElliptic ∧ ∃ φ : D ≅ weierstrassProj E,
       φ.hom ≫ weierstrassToSpec E = f ∧ O ≫ φ.hom = weierstrassInfinity E
