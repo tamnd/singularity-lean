@@ -17,6 +17,7 @@ The main theorem over a perfect field now rests on a restated Statement P that p
 
 ### Added
 
+- New `Flows/Proof/Descent`, item F42 of the proof of Statement F, first half: the descent skeleton. The internal statement, and Statement F over perfect fields, follow from three inputs stated as propositions: an initial power series model at the top level, the step from level `j + 1` to level `j` without a separating flow, and no model at the last level (`Model.InitialModel`, `Model.ModelStep`, `Model.NoModelAtEnd`, `Model.existsPowerSeriesModel_of_le`, `Model.separatingFlowOver_of_descent`, `Model.approximateAdditiveFlowPerfectInDim_of_descent`).
 - Statement P: the restated form with the codimension at points of the link, used by a new parallel version of the main theorem, and the chain conditions on a link frame with trivial frames in the class (PC.1; #3124, #3136).
 - Statement F: the reduction over perfect fields to the internal statement, virtual coordinates and power series models, almost orthogonal p-bases and their Hasse derivative bounds, big extensions and polydisc hulls, triangular frames, and the p-th root chart for wound frames (F4, F16 to F18, F20a, F32 part 1, F35 part 1; #3118, #3123, #3126, #3128, #3131, #3134, #3135).
 - Statement C: extension and transport of formal flows, configurations and the reduction of Statement C to them, and the induction on the corank (SC4, SC7, SC9; #3116, #3117, #3121).
