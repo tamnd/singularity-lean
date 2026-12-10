@@ -7,6 +7,7 @@ import Singularity.Valuation.T7GoodRing
 import Singularity.Valuation.T2Proof
 import Singularity.Valuation.T5Perturb
 import Singularity.Valuation.T3Main
+import Singularity.Valuation.T7UnobstructedStep
 
 /-!
 # The cases of Target T7 that stay open
@@ -19,7 +20,7 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.LocalUniformizationNotCompleteFour p`: the kernel K3 for `n = 4`, in the form of the field `k3` of `Singularity.T6CellTableFour`. It is open.
 * `Singularity.GoodRingTowerBase p m`: Problem 11.9.8, a good ring of the field `K₀` of the tower. Solved by Theorem 7.14.1, part 1 (box C4).
 * `Singularity.GoodRingPthRootStepDefect p m`: Problem 11.9.9, a good ring across a step of case D for the wild fields. Solved by Theorem 7.14.1, part 1 (box C4).
-* `Singularity.PropertyMPthRootStepWild p m`: the form M of Target T7 for the wild fields. It is open.
+* `Singularity.PropertyMPthRootStepWild p m`: the form M of Target T7 for the wild fields. It is solved by Theorem 7.14.1, part 1 (`Singularity.T7OpenProblems.propertyMPthRootStepWild_holds`).
 
 ## Main results
 
@@ -30,8 +31,10 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`: given the rational case `Singularity.T3Assembly.RationalM`, Problem 11.9.9 is equivalent to the form M of Target T7 for the wild fields (Volume 9, Theorem 11.8.7).
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne`: the half of Target T3 on the property M gives Problem 11.9.9.
 * `Singularity.T7OpenProblems.goodRingTowerBase_holds` and `Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds`: Problems 11.9.8 and 11.9.9 hold for each prime `p`, with no hypothesis.
+* `Singularity.T7OpenProblems.hasPropertyM_of_pow_eq`: the field of a step `z ^ p = a` over a field of the class has the property M, with no hypothesis on `K` (Lemma 11.8.1, part 4, and Theorem 7.14.1, part 1).
+* `Singularity.T7OpenProblems.propertyMPthRootStep_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`, `Singularity.T7OpenProblems.propertyMPthRootStepWild_holds` and `Singularity.T7OpenProblems.propertyMObstructedStep_holds`: the form M of Target T7 (Definition 11.8.2), its case D (Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M), its form for the wild fields, and Problem 11.29.17 in the form M hold for each `p` and each `r`, with no hypothesis. They are solved by Theorem 7.14.1, part 1.
 
-The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. Problem 11.9.6, the kernel K3 and the form M of Target T7 for the wild fields stay open, and no theorem of this file proves them.
+The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. The form M of Target T7 and its cases are solved by Theorem 7.14.1, part 1, and the theorems of the last section prove them with no hypothesis.
 -/
 
 open IsLocalRing IntermediateField Module
@@ -83,7 +86,7 @@ def GoodRingPthRootStepDefect (p m : ℕ) : Prop :=
                     ∀ W : ValuationSubring L, W.comap (algebraMap K L) = V →
                       ∃ (A' : Subalgebra k L) (x' : Fin m → A') (t' : A'), IsGoodRing W A' x' t'
 
-/-- **The form M of Target T7 for the wild fields** (Volume 9, Definition 11.8.2 and Theorem 11.8.7 of the handbook). This is `Singularity.PropertyMPthRootStep p m` for the valuations `V` such that no `m` elements of the value group are independent modulo `p`. This is a definition of a proposition, not an axiom. It is open for `m ≥ 3` and `p` prime. -/
+/-- **The form M of Target T7 for the wild fields** (Volume 9, Definition 11.8.2 and Theorem 11.8.7 of the handbook). This is `Singularity.PropertyMPthRootStep p m` for the valuations `V` such that no `m` elements of the value group are independent modulo `p`. This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1, and proved in Lean for each `p` as `Singularity.T7OpenProblems.propertyMPthRootStepWild_holds`. -/
 def PropertyMPthRootStepWild (p m : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (m + 1 : ℕ) →
@@ -358,7 +361,7 @@ theorem goodRingTowerBase_of_propertyMWildCorankOne (h : PropertyMWildCorankOne.
     (T7ClassGeneral.rationalRank_comap_eq_of_finiteDimensional V).trans hr
   exact exists_goodRing_of_hasPropertyM hK hr₀ (hasPropertyM_of_propertyMWildCorankOne h hK hr₀)
 
-/-- **Problem 11.9.8 and the form M of Target T7 give the half of Target T3 on the property M** (Volume 9, Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`), the theorem of Temkin (cited) and the form M of Target T7 (`Singularity.PropertyMPthRootStep p m`, open). Then Problem 11.9.8 gives `Singularity.PropertyMWildCorankOne p m`. The tower of Temkin starts at a field `K₀` with a good ring. The good ring gives the property M of `K₀`, and the form M of Target T7 moves it up the tower to `F`. -/
+/-- **Problem 11.9.8 and the form M of Target T7 give the half of Target T3 on the property M** (Volume 9, Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case `Singularity.T3Assembly.RationalM p m` (proved in Lean, `Singularity.T3Main.t3Hypotheses_holds`), the theorem of Temkin (cited) and the form M of Target T7 (`Singularity.PropertyMPthRootStep p m`, proved in Lean, `Singularity.T7OpenProblems.propertyMPthRootStep_holds`). Then Problem 11.9.8 gives `Singularity.PropertyMWildCorankOne p m`. The tower of Temkin starts at a field `K₀` with a good ring. The good ring gives the property M of `K₀`, and the form M of Target T7 moves it up the tower to `F`. -/
 theorem propertyMWildCorankOne_of_goodRingTowerBase (hM : T3Assembly.RationalM.{u} p m)
     (htem : localUniformization_inseparable.{u}) (hstep : PropertyMPthRootStep.{u} p m)
     (h : GoodRingTowerBase.{u} p m) : PropertyMWildCorankOne.{u} p m := by
@@ -375,7 +378,7 @@ theorem propertyMWildCorankOne_of_goodRingTowerBase (hM : T3Assembly.RationalM.{
   exact hasPropertyM_of_propertyMPthRootStep hstep hVc hr
     ((exists_goodRing_iff_hasPropertyM hM hK hr₀).1 ⟨A, x, t, hA⟩)
 
-/-- **Problem 11.9.8 is the half of Target T3 on the property M** (Volume 9, Section 11.9 and Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case (proved in Lean), the theorem of Temkin (cited) and the form M of Target T7 (open). Then Problem 11.9.8 holds if and only if `Singularity.PropertyMWildCorankOne p m` holds. -/
+/-- **Problem 11.9.8 is the half of Target T3 on the property M** (Volume 9, Section 11.9 and Proposition 11.8.5, part 3, of the handbook). Let `p` be a prime. Assume the rational case (proved in Lean), the theorem of Temkin (cited) and the form M of Target T7 (proved in Lean, `Singularity.T7OpenProblems.propertyMPthRootStep_holds`). Then Problem 11.9.8 holds if and only if `Singularity.PropertyMWildCorankOne p m` holds. -/
 theorem goodRingTowerBase_iff (hM : T3Assembly.RationalM.{u} p m)
     (htem : localUniformization_inseparable.{u}) (hstep : PropertyMPthRootStep.{u} p m) :
     GoodRingTowerBase.{u} p m ↔ PropertyMWildCorankOne.{u} p m :=
@@ -448,6 +451,53 @@ theorem goodRingPthRootStepDefect_holds : GoodRingPthRootStepDefect.{u} p m :=
   goodRingPthRootStepDefect_of_propertyMWildCorankOne (T3Main.propertyMWildCorankOne_holds p m)
 
 end StepDefect
+
+/-! ### The form M of Target T7 -/
+
+section FormM
+
+/-- **The step field has the property M** (Volume 9, Lemma 11.8.1, part 4, and Theorem 7.14.1, part 1, of the handbook). Let `(K, V)` be in the class with rational rank `r`, let `a ∈ K` not be a `p`-th power, let `L = K[z]` with `z ^ p = a`, and let `W` be a valuation subring of `L` over `V`. Then `L` has the property M for `W`. There is no hypothesis on `p` and none on `K`. If `p` is a prime, then `(L, W)` is in the class with rational rank `r` (`isInT7Class_of_pthRoot`), and each field of the class has the property M: Target T3 for the property M (`Singularity.T3Main.propertyMWildCorankOne_holds`) if no `r` values are independent modulo `p`, and Target T2 for the property M (`Singularity.T2Proof.propertyMTameCorankOne_holds`) if not. If `p = 0`, then `z ^ 0 = a` gives `a = 1 = 1 ^ 0`, so there is no such `a`. -/
+theorem hasPropertyM_of_pow_eq {p r : ℕ} {k K L : Type u} [Field k] [IsAlgClosed k] [CharP k p]
+    [Field K] [Algebra k K] (hK : IsFunctionField k K) (htr : Algebra.trdeg k K = (r + 1 : ℕ))
+    {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K] (hV : ringKrullDim V = 1)
+    (hres : Function.Surjective (algebraMap k (ResidueField V))) (hr : rationalRank V = r)
+    {a : K} (ha : ∀ b : K, b ^ p ≠ a) [Field L] [Algebra K L] [Algebra k L]
+    [IsScalarTower k K L] {z : L} (hz : z ^ p = algebraMap K L a)
+    (hL : Algebra.adjoin K {z} = ⊤) {W : ValuationSubring L}
+    (hW : W.comap (algebraMap K L) = V) : HasPropertyM k W := by
+  rcases CharP.char_is_prime_or_zero k p with hp | rfl
+  · have : Fact p.Prime := ⟨hp⟩
+    let _ : Algebra k W :=
+      ((algebraMap k L).codRestrict W (algebraMap_mem_of_comap_eq hW)).toAlgebra
+    have : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    obtain ⟨hWc, hrW⟩ :=
+      isInT7Class_of_pthRoot (⟨hK, htr, hV, hres⟩ : IsInT7Class k (r + 1) V) hz hL hW
+    exact hasPropertyM_of_propertyMWildCorankOne (T3Main.propertyMWildCorankOne_holds p r) hWc
+      (hrW.trans hr)
+  · rw [pow_zero, eq_comm, map_eq_one_iff _ (algebraMap K L).injective] at hz
+    exact (ha 1 (by rw [pow_zero, hz])).elim
+
+/-- **The form M of Target T7 holds** (Volume 9, Definition 11.8.2 of the handbook, solved by Theorem 7.14.1, part 1). `Singularity.PropertyMPthRootStep p r` holds for each `p` and each `r`. The proof does not use that `K` has the property M (`hasPropertyM_of_pow_eq`). -/
+theorem propertyMPthRootStep_holds (p r : ℕ) : PropertyMPthRootStep.{u} p r := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha L _ _ _ _ z hz hL W hW
+  exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
+
+/-- **The form M of Target T7 in case D holds** (Volume 9, Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M, of the handbook, solved by Theorem 7.14.1, part 1). `Singularity.PropertyMPthRootStepDefect p r` holds for each `p` and each `r`. -/
+theorem propertyMPthRootStepDefect_holds (p r : ℕ) : PropertyMPthRootStepDefect.{u} p r := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha _ L _ _ _ _ z hz hL W hW
+  exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
+
+/-- **The form M of Target T7 for the wild fields holds** (Volume 9, Definition 11.8.2 and Theorem 11.8.7 of the handbook, solved by Theorem 7.14.1, part 1). `Singularity.PropertyMPthRootStepWild p m` holds for each `p` and each `m`. -/
+theorem propertyMPthRootStepWild_holds (p m : ℕ) : PropertyMPthRootStepWild.{u} p m := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ _ a ha L _ _ _ _ z hz hL W hW
+  exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
+
+/-- **Problem 11.29.17 holds in the form M** (Volume 9, Problem 11.29.17 of the handbook, solved by Theorem 7.14.1, part 1). Each obstructed step of case D keeps the property M: `Singularity.PropertyMObstructedStep p r` holds for each `p` and each `r`. The proof does not use that the step is obstructed, nor that `K` has the property M (`hasPropertyM_of_pow_eq`). By Proposition 3.50.7 the property M of `L` is the same as a good ring of `L` (`exists_goodRing_of_hasPropertyM`), the conclusion of the handbook. -/
+theorem propertyMObstructedStep_holds (p r : ℕ) : PropertyMObstructedStep.{u} p r := by
+  intro k K _ _ _ _ _ hK htr V _ _ hV hres hr _ a ha _ _ L _ _ _ _ z hz hL W hW
+  exact hasPropertyM_of_pow_eq hK htr hV hres hr ha hz hL hW
+
+end FormM
 
 end T7OpenProblems
 

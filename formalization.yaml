@@ -47255,16 +47255,16 @@ status:
       note: 'Target T7 in cell 3, issue #685. The same result as T7ClassClosure.localUniformizationPthRootStep_finitelyGeneratedCorankOne.'
     - name: Singularity.PropertyMPthRootStep
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7, Volume IX, Definition 11.8.2 of the handbook. Let K be a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, with a valuation V of rank 1, residue field k and rational rank r, and assume that K has the property M. Then K(z) with z^p = a, a not a p-th power, has the property M. A named statement, not an axiom. It is open for r at least 3 and p prime.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7, Volume IX, Definition 11.8.2 of the handbook. Let K be a function field of transcendence degree r + 1 over an algebraically closed field k of characteristic p, with a valuation V of rank 1, residue field k and rational rank r, and assume that K has the property M. Then K(z) with z^p = a, a not a p-th power, has the property M. A named statement, not an axiom. Solved by Theorem 7.14.1, part 1: Singularity.T7OpenProblems.propertyMPthRootStep_holds proves it for each p, with no named hypothesis, since each field of the class has the property M.'
     - name: Singularity.PropertyMPthRootStepRamified
       kind: statement
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case R, Volume IX, Proposition 11.8.3 of the handbook (Proposition 2.8.17, part 3) for the property M. It follows from PropertyMRamifiedRadicalStep. Proved with no hypothesis by T7RadicalStepM.propertyMPthRootStepRamified.'
     - name: Singularity.PropertyMPthRootStepDefect
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case D. This is Problem 2.8.19 of Volume IX of the handbook for the property M (Theorem 11.8.7, statement 2). A named statement, not an axiom. It is open when the value group is not finitely generated and r is at least 3.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7. The form M of Target T7 in case D. This is Problem 2.8.19 of Volume IX of the handbook for the property M (Theorem 11.8.7, statement 2). A named statement, not an axiom. Solved by Theorem 7.14.1, part 1: Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds proves it for each p, with no named hypothesis, since each field of the class has the property M.'
     - name: Singularity.PropertyMRamifiedRadicalStep
       kind: statement
       status: proved
@@ -47855,8 +47855,8 @@ status:
       note: 'Part of the work on Target T7 (issue #685). Volume IX, Proposition 3.50.7 of the handbook, statement 2 gives statement 1, for p prime, with no named hypothesis: Singularity.PropertyMOfGoodRing p m. It asserts the property M for no field, only for the fields with a good ring. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.PropertyMObstructedStep
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Problem 11.29.17 of the handbook in the form M, for each r: the obstructed steps of case D keep the property M. A named statement, not an axiom. It is open.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7, case D. Volume IX, Problem 11.29.17 of the handbook in the form M, for each r: the obstructed steps of case D keep the property M. A named statement, not an axiom. Solved by Theorem 7.14.1, part 1: Singularity.T7OpenProblems.propertyMObstructedStep_holds proves it for each p, with no named hypothesis, since each field of the class has the property M.'
     - name: Singularity.T7UnobstructedStep.propertyMPthRootStepDefect_of_obstructed
       kind: theorem
       status: proved
@@ -57864,8 +57864,8 @@ status:
       note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Problem 11.9.9: a wild field with a good ring keeps a good ring across a step of case D. Solved by Theorem 7.14.1, part 1. For p prime it is proved as Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds, from T3Main.propertyMWildCorankOne_holds.'
     - name: Singularity.PropertyMPthRootStepWild
       kind: statement
-      status: open
-      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Definition 11.8.2 and Theorem 11.8.7: the form M of Target T7 for the wild fields.'
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Definition 11.8.2 and Theorem 11.8.7: the form M of Target T7 for the wild fields. Solved by Theorem 7.14.1, part 1: Singularity.T7OpenProblems.propertyMPthRootStepWild_holds proves it for each p, with no named hypothesis, since each field of the class has the property M.'
     - name: Singularity.T7OpenProblems.exists_goodRing_of_hasPropertyM
       kind: theorem
       status: proved
@@ -57889,7 +57889,7 @@ status:
     - name: Singularity.T7OpenProblems.hasPropertyM_of_propertyMPthRootStep
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: the form M of Target T7 moves the property M up a finite purely inseparable tower in the class. Conditional on the open statement PropertyMPthRootStep.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: the form M of Target T7 moves the property M up a finite purely inseparable tower in the class. Conditional on the statement PropertyMPthRootStep, proved in Lean (T7OpenProblems.propertyMPthRootStep_holds).'
     - name: Singularity.T7OpenProblems.localUniformizationCellAlgClosed_of_regularCenterPthRootStepCellFive
       kind: theorem
       status: proved
@@ -57917,11 +57917,11 @@ status:
     - name: Singularity.T7OpenProblems.propertyMWildCorankOne_of_goodRingTowerBase
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: Problem 11.9.8 gives PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the open statement PropertyMPthRootStep and the cited theorem of Temkin.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Proposition 11.8.5, part 3: Problem 11.9.8 gives PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the statement PropertyMPthRootStep (proved in Lean, T7OpenProblems.propertyMPthRootStep_holds) and the cited theorem of Temkin.'
     - name: Singularity.T7OpenProblems.goodRingTowerBase_iff
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), box C4. Problem 11.9.8 is equivalent to PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the open statement PropertyMPthRootStep and the cited theorem of Temkin.'
+      note: 'Part of the work on Target T7 (issue #685), box C4. Problem 11.9.8 is equivalent to PropertyMWildCorankOne. Conditional on RationalM (proved in Lean, T3Main.t3Hypotheses_holds), the statement PropertyMPthRootStep (proved in Lean, T7OpenProblems.propertyMPthRootStep_holds) and the cited theorem of Temkin.'
     - name: Singularity.T7OpenProblems.propertyMPthRootStepWild_of_propertyMPthRootStep
       kind: theorem
       status: proved
@@ -57946,6 +57946,26 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Problem 11.9.9 of the handbook, solved by Theorem 7.14.1, part 1: for p prime, Singularity.GoodRingPthRootStepDefect p m, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7OpenProblems.hasPropertyM_of_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Lemma 11.8.1, part 4, and Theorem 7.14.1, part 1, of the handbook: the field L = K[z] with z^p = a over a field K of the class, with a not a p-th power, has the property M for each valuation over V, for each p. The step field is in the class, and each field of the class has the property M by Target T3 (T3Main.propertyMWildCorankOne_holds) or Target T2 (T2Proof.propertyMTameCorankOne_holds). For p = 0 there is no such a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7OpenProblems.propertyMPthRootStep_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Definition 11.8.2 of the handbook, the form M of Target T7, solved by Theorem 7.14.1, part 1: Singularity.PropertyMPthRootStep p r for each p and r, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Theorem 11.8.7, statement 2, and Problem 2.8.19 in the form M, solved by Theorem 7.14.1, part 1: Singularity.PropertyMPthRootStepDefect p r for each p and r, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7OpenProblems.propertyMPthRootStepWild_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Definition 11.8.2 and Theorem 11.8.7 for the wild fields, solved by Theorem 7.14.1, part 1: Singularity.PropertyMPthRootStepWild p m for each p and m, with no named hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7OpenProblems.propertyMObstructedStep_holds
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), box C4. Volume IX, Problem 11.29.17 of the handbook in the form M, solved by Theorem 7.14.1, part 1: Singularity.PropertyMObstructedStep p r for each p and r, with no named hypothesis. The proof does not use that the step is obstructed. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T8KernelOneCore.isInvertibleAt_of_isInvertibleAt_map
       kind: theorem
       status: proved
@@ -69053,7 +69073,7 @@ status:
     - name: Singularity.T7ValuationChoice.propertyMObstructedStep_iff_forall_at
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for the open part of the form M. PropertyMObstructedStep p r holds if and only if the obstructed step holds over each valuation of the class with rational rank r and the property M. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 1, for the obstructed part of the form M. PropertyMObstructedStep p r holds if and only if the obstructed step holds over each valuation of the class with rational rank r and the property M. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ValuationChoice.propertyMPthRootStep_iff_forall_at
       kind: theorem
       status: proved
@@ -69061,7 +69081,7 @@ status:
     - name: Singularity.T7ValuationChoice.forall_valuation_of_propertyMObstructedStep
       kind: theorem
       status: proved
-      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 2, for the open part of the form M. For a fixed field K and element a, the Prop gives the obstructed step for a over each valuation of the class. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.1, part 2, for the obstructed part of the form M. For a fixed field K and element a, the Prop gives the obstructed step for a over each valuation of the class. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7ValuationChoice.not_forall_of_exists
       kind: theorem
       status: proved

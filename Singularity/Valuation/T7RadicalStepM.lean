@@ -35,9 +35,9 @@ Let `S` be a finite set of nonzero elements of `L`. By Lemma 5.9.3 (`Singularity
 
 The proof does not use Proposition 3.50.5, Proposition 3.50.7 or Theorem 3.47.2. So it needs neither `RationalM` nor `LimitStepFactsRF`.
 
-## What stays open
+## Case D
 
-Case D of the step of Target T7 (`Singularity.PropertyMPthRootStepDefect`), that is the defect case, stays open. It is the core of Target T7.
+This file does not prove case D of the step of Target T7 (`Singularity.PropertyMPthRootStepDefect`), the defect case. It is solved by Theorem 7.14.1, part 1, and proved in Lean in `Singularity.Valuation.T7OpenProblems` (`Singularity.T7OpenProblems.propertyMPthRootStepDefect_holds`).
 
 ## References
 
