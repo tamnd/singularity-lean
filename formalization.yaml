@@ -63501,6 +63501,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5HR_of_sep_of_closureCoordinateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.99 and 9.112 of the handbook. Corollary 9.99.15, (b) implies (a), from (SEP), (SEP-NG) at tau = 2 and ClosureCoordinateIn: T5SepOpen.targetT5HR_of_sep_of_in with (SEP-NG) at tau = 1 discharged by separableNoGoodPairTauOne_holds. The hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.targetT5_of_sep_of_closureCoordinateIn
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.99 and 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), ClosureCoordinateIn, (SEP) and (SEP-NG) at tau = 2: T5SepOpen.targetT5_of_sep_of_in with (SEP-NG) at tau = 1 discharged by separableNoGoodPairTauOne_holds. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5PerfectDensity.exists_isHenselizationIn_of_isAlgebraic_holds
       kind: theorem
       status: proved
