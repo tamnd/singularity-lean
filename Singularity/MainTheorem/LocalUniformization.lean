@@ -18,6 +18,7 @@ This file proves Corollary 22.2.5 of Volume 10, local uniformization for valuati
 * `exists_monomial_of_isIso_over`: the conclusion of Statement M from a regular model on which a common multiple of the numerators and denominators divides a monomial at each point, Steps 4 and 5 of the proof of Corollary 22.2.5.
 * `pullbackIdealAt_ofIdealTop_span`: the inverse image at a point of the ideal sheaf on `Spec R` of one global section.
 * `ResolutionConclusionsOver.localUniformization`, `localUniformization_of_statements`: Corollary 22.2.5.
+* `localUniformization_of_statements_charP`: Corollary 22.2.5 in characteristic `p`, with no `hin`, from `OneBlowup.OneBlowupInputs.of_charP`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -214,5 +215,17 @@ theorem localUniformization_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u
       ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
         ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x :=
   (resolution_of_statements k hk h hin).localUniformization hK V A hA hAV Ψ hΨ
+
+/-- Corollary 22.2.5 in characteristic `p`: `localUniformization_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem localUniformization_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
+    {K : Type u} [Field K] [Algebra k K]
+    (hK : Algebra.trdeg k K ≤ n) (V : ValuationSubring K) (A : Subalgebra k K)
+    (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) (Ψ : Finset K) (hΨ : ∀ ψ ∈ Ψ, ψ ≠ 0) :
+    ∃ (B : Subalgebra k K) (R : Subring K), A ≤ B ∧ IsAffineModel B ∧ (∀ b ∈ B, b ∈ V) ∧
+      (R : Set K) = centerLocalRing V B ∧
+      ∃ (_ : IsRegularLocalRing R) (s : Finset R), IsRegularSystemOfParameters s ∧
+        ∀ ψ ∈ Ψ, ∃ (w : Rˣ) (e : R → ℤ), ψ = ((w : R) : K) * ∏ x ∈ s, (x : K) ^ e x :=
+  localUniformization_of_statements k hk h (.of_charP p) hK V A hA hAV Ψ hΨ
 
 end Singularity
