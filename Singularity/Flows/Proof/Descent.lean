@@ -12,7 +12,7 @@ This file is the first half of item F42 of the plan for Statement F (issue #1434
 
 Fix a function field `K` over `k` with a valuation `v` as in Statement F, and suppose that `(K, v)` has no separating flow (`Singularity.HasSeparatingFlow`).
 
-* `Singularity.Model.InitialModel k p`: there is a state frame `t, s` (`Singularity.Model.StateFrame`) with `s ≤ rr(v) + s(v)` and a power series model at the top level `n = trdeg_k K`.
+* `Singularity.Model.InitialModel k p`: over a perfect field `k` of prime characteristic `p`, there is a state frame `t, s` (`Singularity.Model.StateFrame`) with `s ≤ rr(v) + s(v)` and a power series model at the top level `n = trdeg_k K`.
 * `Singularity.Model.ModelStep k p`: for `s ≤ j < n`, a power series model at level `j + 1` gives one at level `j`.
 * `Singularity.Model.NoModelAtEnd k p`: if `s < n`, there is no power series model at level `s`.
 
@@ -41,10 +41,10 @@ namespace Model
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-/-- **The initial model**, the first input of the descent. Let `K` be a function field of characteristic `p` over `k`, with a nontrivial rank one valuation `v` whose valuation ring contains `k`, trivial on `k` and thick over `k`. Then there are a state frame `t : Fin n → K`, `s` (`Singularity.Model.StateFrame`) with `s ≤ rr(v) + s(v)` and a power series model at the top level `n`. -/
+/-- **The initial model**, the first input of the descent. Let `p` be a prime, `k` a perfect field of characteristic `p`, and `K` a function field over `k`, with a nontrivial rank one valuation `v` whose valuation ring contains `k`, trivial on `k` and thick over `k`. Then there are a state frame `t : Fin n → K`, `s` (`Singularity.Model.StateFrame`) with `s ≤ rr(v) + s(v)` and a power series model at the top level `n`. The hypotheses on `p` and `k` are needed: for `p = 0` there is no graded `p`-basis, and over an imperfect `k` a function field need not have a separating transcendence basis. -/
 def InitialModel : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
-    [Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K],
+  ∀ [Fact p.Prime] [CharP k p] [PerfectRing k p] (K : Type u) [Field K] [CharP K p] [Algebra k K]
+    (v : Valuation K ℝ≥0) [Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K],
     IsFunctionField k K → v.IsNontrivial → (∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) →
     IsThick k v →
     ∃ (n : ℕ) (t : Fin n → K) (s : ℕ), StateFrame k p v t s ∧
@@ -85,8 +85,9 @@ theorem existsPowerSeriesModel_of_le (hstep : ModelStep k p) {K : Type u} [Field
   have := key (n - j) (by omega)
   rwa [Nat.sub_sub_self hjn] at this
 
-/-- **The internal statement from the descent.** If the initial model, the step and the end of the descent hold over `k`, then the internal statement of the proof of Statement F holds over `k` in every dimension. The graded length `s` is at most `rr(v) + s(v) < trdeg_k K = n`. Without a separating flow, the step lowers the top model to level `s`, which the end excludes. -/
-theorem separatingFlowOver_of_descent [Fact p.Prime] (h0 : InitialModel k p)
+/-- **The internal statement from the descent.** If the initial model, the step and the end of the descent hold over the perfect field `k`, then the internal statement of the proof of Statement F holds over `k` in every dimension. The graded length `s` is at most `rr(v) + s(v) < trdeg_k K = n`. Without a separating flow, the step lowers the top model to level `s`, which the end excludes. -/
+theorem separatingFlowOver_of_descent [Fact p.Prime] [CharP k p] [PerfectRing k p]
+    (h0 : InitialModel k p)
     (hstep : ModelStep k p) (hend : NoModelAtEnd k p) (N : ℕ) : SeparatingFlowOver p k N := by
   intro K _ _ _ hK _ v hv _ _ hk hthick hrank
   obtain ⟨n, t, s, hfr, hs, hmod⟩ := h0 K v hK hv hk hthick
