@@ -206,7 +206,7 @@ end Face
 namespace LogChart
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P)
-  (𝔭 : Ideal R) [𝔭.IsPrime]
+  (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R] (𝔭 : Ideal R) [𝔭.IsPrime]
 
 /-- The ring `R / I_{Q \ F}` of the stratum of `𝔭` is a local ring. -/
 instance isLocalRing_stratum : IsLocalRing (R ⧸ C.stratumIdeal 𝔭) :=
@@ -224,8 +224,6 @@ theorem stratumIdeal_le_boundaryIdeal : C.stratumIdeal 𝔭 ≤ C.boundaryIdeal 
 theorem isToricMonoid_face :
     IsToricMonoid (Face.monoid (C.face 𝔭)) :=
   Face.isToricMonoid_monoid C.isToric (C.isFaceOf_face 𝔭)
-
-variable (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R]
 
 /-- `J_F R = I_{Q \ F}`. -/
 theorem map_monoIdeal_face :
@@ -309,7 +307,7 @@ theorem isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap [IsNoetherianRi
   have := C.isRegularLocalRing_quotient_boundaryIdeal
   have e := (DoubleQuot.quotQuotEquivQuotSup (C.stratumIdeal 𝔭) C.boundaryIdeal).trans
     (Ideal.quotEquivOfEq (sup_eq_right.2 (C.stratumIdeal_le_boundaryIdeal 𝔭)))
-  rw [← flatBoundaryIdeal_stratumMap] at e
+  rw [← C.flatBoundaryIdeal_stratumMap 𝕜 𝔭] at e
   exact IsRegularLocalRing.of_ringEquiv e.symm
 
 /-- An interior element `a₀` of the face `F`, chosen by `IsToricMonoid.exists_isInteriorElement`. -/
