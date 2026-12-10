@@ -27,9 +27,8 @@ so these families are the global sections of `Ω¹_{D/k}`.
 * `genus f`: the genus `dim_k H⁰(D, Ω¹_{D/k})` of `f : D ⟶ Spec k`.
 * `weierstrassInfinity E`: the point at infinity `(0 : 1 : 0)` of `W(E)`, a section of
   `W(E) ⟶ Spec F`.
-* `GenusBaseChange`: Appendix A.6.8(c), first equality, cited.
 * `WeierstrassGenusOneCurve`: Appendix A.6.9(c), cited.
-* `GenusOneWeierstrassModel`: Appendix A.6.8(b) and A.6.9(d), cited.
+* `GenusOneWeierstrassModel`: Appendix A.6.8(b), A.6.8(c) and A.6.9(d), cited.
 * `WeierstrassIsoVariableChange`: Appendix A.6.9(e), cited.
 * `WeierstrassTranslation`: Appendix A.6.9(f), cited.
 
@@ -43,14 +42,16 @@ The book defines the genus of a curve `D` over `k̄` as `dim H¹(D, 𝒪_D)` (Ap
 Here the genus is `dim H⁰(D, Ω¹_{D/k})`, the genus of [Sil09, Theorem II.5.4(a)], since Mathlib
 has no coherent cohomology. For a nonsingular projective curve over an algebraically closed field
 the two agree by Serre duality, Appendix A.6.8(d). The cited inputs below that mention the
-genus, A.6.8(c) and A.6.9(c) and (d), are stated with `H⁰(Ω¹)`, and each docstring says why the
+genus, A.6.9(c) and (d), are stated with `H⁰(Ω¹)`, and each docstring says why the
 statement is true in that form. The proof of Proposition 23.3.5 reaches `H¹(𝒪)` only through
 A.6.8(d), to pass from `H⁰(Ω¹)` to the genus of A.6.9(d); with the genus as `H⁰(Ω¹)` that step
 is not needed.
 
-`GenusOneWeierstrassModel` takes a proper scheme where Appendix A.6.9(d) takes a projective curve.
-It packages Appendix A.6.8(b), proper curves are projective [Stacks, Tag 0A26], with A.6.9(d), so
-A.6.8(b) is not a separate input.
+`GenusOneWeierstrassModel` takes a proper scheme where Appendix A.6.9(d) takes a projective curve,
+and it asks for genus `1` after a base change to a field extension `Ω` of `k̄`, not over `k̄`. It
+packages Appendix A.6.8(b), proper curves are projective [Stacks, Tag 0A26], and the first
+equality of A.6.8(c), the genus under field extension, with A.6.9(d). So A.6.8(b) and (c) are
+not separate inputs.
 
 A curve in Appendix A.6.9(c) is an integral projective scheme of dimension `1`, so it is connected.
 `WeierstrassGenusOneCurve` states integrality and dimension `1`, the parts the proof uses.
@@ -180,24 +181,6 @@ theorem weierstrassInfinity_comp : weierstrassInfinity E ≫ weierstrassToSpec E
 
 end Infinity
 
-/-- **The genus under field extension** (Appendix A.6.8(c), first equality, flat base change
-[Har, Proposition III.9.3]), a cited result. Let `D` be a proper scheme over an algebraically
-closed field `k̄`, `Ω / k̄` a field extension and `D_Ω = D ×_{k̄} Ω`. Then
-`dim_Ω H⁰(D_Ω, Ω¹_{D_Ω/Ω}) = dim_{k̄} H⁰(D, Ω¹_{D/k̄})`.
-
-True as stated with the genus `dim H⁰(Ω¹)` of `genus`, which is the quantity of A.6.8(c): the
-pullback of `Ω¹_{D/k̄}` to `D_Ω` is `Ω¹_{D_Ω/Ω}`, flat base change for the quasi-compact
-separated `D` gives `H⁰(D_Ω, Ω¹_{D_Ω/Ω}) = H⁰(D, Ω¹_{D/k̄}) ⊗_{k̄} Ω`, and both are finite
-dimensional since `D` is proper. The equality holds for every pullback square, so it also says
-that the genus is invariant under isomorphism over `k̄`, the case `Ω = k̄`.
-
-This is a definition of a proposition. The library does not prove it. -/
-def GenusBaseChange : Prop :=
-  ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [Field Ω] [Algebra k Ω] (D D' : Scheme.{u})
-    (f : D ⟶ Spec (.of k)) (f' : D' ⟶ Spec (.of Ω)) (q : D' ⟶ D),
-    IsProper f → IsPullback q f' f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) →
-      genus f' = genus f
-
 /-- **Nonsingular Weierstrass cubics are curves of genus one** (Appendix A.6.9(c),
 [Sil09, Proposition III.3.1(c) and Theorem II.5.4(a)]), a cited result. Let `E` be a Weierstrass
 equation with `Δ ≠ 0` over an algebraically closed field `F̄`. Then `W(E)` is integral of
@@ -214,28 +197,33 @@ def WeierstrassGenusOneCurve : Prop :=
     IsIntegral (weierstrassProj E) ∧ topologicalKrullDim (weierstrassProj E) = 1 ∧
       genus (weierstrassToSpec E) = 1
 
-/-- **Curves of genus one have Weierstrass equations** (Appendix A.6.8(b) and A.6.9(d),
-[Stacks, Tag 0A26] and [Sil09, Proposition III.3.1(a)]), a cited result. Let `D` be a smooth
-proper integral scheme of dimension `1` and genus `1` over an algebraically closed field `k̄`, and
-`O` a `k̄`-rational point of `D`. Then there is a Weierstrass equation `E` over `k̄` with `Δ ≠ 0`
-and an isomorphism `D ≅ W(E)` over `k̄` carrying `O` to the point at infinity.
+/-- **Curves of genus one have Weierstrass equations** (Appendix A.6.8(b), A.6.8(c) and A.6.9(d),
+[Stacks, Tag 0A26], [Har, Proposition III.9.3] and [Sil09, Proposition III.3.1(a)]), a cited
+result. Let `D` be a smooth proper integral scheme of dimension `1` over an algebraically closed
+field `k̄`, and `O` a `k̄`-rational point of `D`. Let `Ω / k̄` be a field extension such that
+`D_Ω = D ×_{k̄} Ω` has genus `1` over `Ω`. Then there is a Weierstrass equation `E` over `k̄` with
+`Δ ≠ 0` and an isomorphism `D ≅ W(E)` over `k̄` carrying `O` to the point at infinity.
 
-This packages two cited results. First, `D` is projective over `k̄` by [Stacks, Tag 0A26]
+This packages three cited results. First, `D` is projective over `k̄` by [Stacks, Tag 0A26]
 (Appendix A.6.8(b)): a proper scheme of dimension at most `1` over a field has a closed immersion
 into `ℙⁿ` over that field. So `D` is a nonsingular projective curve in the sense of A.6.8(d).
-Second, [Sil09, Proposition III.3.1(a)] gives the Weierstrass equation of such a curve of genus
-`1`.
+Second, `D` has genus `1` over `k̄` by the first equality of A.6.8(c), flat base change
+[Har, Proposition III.9.3]: the pullback of `Ω¹_{D/k̄}` to `D_Ω` is `Ω¹_{D_Ω/Ω}`, and flat base
+change for the quasi-compact separated `D` gives
+`H⁰(D_Ω, Ω¹_{D_Ω/Ω}) = H⁰(D, Ω¹_{D/k̄}) ⊗_{k̄} Ω`, both finite dimensional since `D` is proper.
+Third, [Sil09, Proposition III.3.1(a)] gives the Weierstrass equation of a curve of genus `1`.
 
 True as stated with the genus `dim H⁰(Ω¹)` of `genus`: for a nonsingular projective curve over
 `k̄`, `dim H⁰(D, Ω¹_{D/k̄}) = dim H¹(D, 𝒪_D)` by Serre duality, A.6.8(d). The Weierstrass
 equation of [Sil09, Proposition III.3.1(a)] defines a nonsingular cubic, so its discriminant is
-nonzero.
+nonzero. The case `Ω = k̄` is the statement with genus `1` over `k̄`.
 
 This is a definition of a proposition. The library does not prove it. -/
 def GenusOneWeierstrassModel : Prop :=
-  ∀ (k : Type u) [Field k] [IsAlgClosed k] (D : Scheme.{u}) (f : D ⟶ Spec (.of k))
-    (O : Spec (.of k) ⟶ D), O ≫ f = 𝟙 _ → Smooth f → IsProper f → IsIntegral D →
-    topologicalKrullDim D = 1 → genus f = 1 →
+  ∀ (k Ω : Type u) [Field k] [IsAlgClosed k] [Field Ω] [Algebra k Ω] (D D' : Scheme.{u})
+    (f : D ⟶ Spec (.of k)) (f' : D' ⟶ Spec (.of Ω)) (q : D' ⟶ D) (O : Spec (.of k) ⟶ D),
+    O ≫ f = 𝟙 _ → Smooth f → IsProper f → IsIntegral D → topologicalKrullDim D = 1 →
+    IsPullback q f' f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) → genus f' = 1 →
     ∃ E : WeierstrassCurve k, E.IsElliptic ∧ ∃ φ : D ≅ weierstrassProj E,
       φ.hom ≫ weierstrassToSpec E = f ∧ O ≫ φ.hom = weierstrassInfinity E
 
