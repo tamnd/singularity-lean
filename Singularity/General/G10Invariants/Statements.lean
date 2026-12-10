@@ -106,12 +106,6 @@ def ContainsMonomialAt [IsLocalRing R] (E J : Ideal R) : Prop :=
   ∃ s : Finset R, IsRegularSystemOfParameters s ∧ ∃ t ⊆ s, E = Ideal.span {∏ x ∈ t, x} ∧
     ∃ a : R → ℕ, ∏ x ∈ t, x ^ a x ∈ J
 
-/-- A principal monomial ideal contains a monomial. -/
-theorem IsPrincipalMonomialAt.containsMonomialAt [IsLocalRing R] {E J : Ideal R}
-    (h : IsPrincipalMonomialAt E J) : ContainsMonomialAt E J := by
-  obtain ⟨s, hs, t, hts, hE, a, hJ⟩ := h
-  exact ⟨s, hs, t, hts, hE, a, hJ ▸ Ideal.subset_span rfl⟩
-
 /-- The regular subscheme with ideal `J` has normal crossings with the divisor with ideal `I`, in the sense of note 03: there is a regular system of parameters `s`, a nonempty subset `a ⊆ s` that generates `J`, and a subset `b ⊆ s` whose product generates `I`. The sets `a` and `b` can meet. -/
 def HasNormalCrossingsCenterAt [IsLocalRing R] (J I : Ideal R) : Prop :=
   ∃ s : Finset R, IsRegularSystemOfParameters s ∧ ∃ a ⊆ s, a.Nonempty ∧ ∃ b ⊆ s,

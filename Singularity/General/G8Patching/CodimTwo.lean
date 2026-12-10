@@ -120,10 +120,6 @@ theorem div_mem_blowupChartSubring {R : Subring F} {I : Ideal R} (g : R) {a : R}
     (a : F) / g ∈ blowupChartSubring R I g :=
   Algebra.subset_adjoin ⟨a, ha, rfl⟩
 
-theorem le_blowupChartSubring (R : Subring F) (I : Ideal R) (g : R) :
-    R ≤ blowupChartSubring R I g :=
-  fun a ha => Subalgebra.algebraMap_mem _ (⟨a, ha⟩ : R)
-
 /-- The chart `R[I/g]` is in each subring `T ⊇ R` that contains the fractions `a/g`, `a ∈ I`. -/
 theorem blowupChartSubring_le {R T : Subring F} {I : Ideal R} {g : R} (hRT : R ≤ T)
     (h : ∀ a ∈ I, (a : F) / g ∈ T) : blowupChartSubring R I g ≤ T :=

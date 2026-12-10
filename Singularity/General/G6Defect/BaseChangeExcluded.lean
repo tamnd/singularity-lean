@@ -391,12 +391,6 @@ def IsAdmissibleGap (p : ℕ) (g : ℕ → ℝ) (gInf : ℝ) : Prop :=
       g (j + 1) - g j < 2 * Real.sqrt 3 / (p : ℝ) ^ j) ∧
     Tendsto g atTop (𝓝 gInf)
 
-/-- **Admissible data have an admissible `g`.** -/
-theorem IsTestCaseData.isAdmissibleGap {k : Type u} [Field k] {p : ℕ} {γ g b : ℕ → ℝ}
-    {gInf β M : ℝ} {η s ζ ψ : HahnSeries ℝ k} (hd : IsTestCaseData p γ g b gInf β M η s ζ ψ) :
-    IsAdmissibleGap p g gInf :=
-  ⟨hd.2.2.2.2.1, hd.2.2.2.2.2.1, hd.2.2.2.2.2.2.1, hd.2.2.2.2.2.2.2.1⟩
-
 /-- **`p^e Γ` is dense in `ℝ`.** Each open interval contains an element of `p^e Γ` other than a given point. -/
 theorem exists_pow_mul_mem_Gamma2_mem_Ioo (p e : ℕ) (hp : 0 < p) {a b : ℝ} (hab : a < b)
     (x : ℝ) : ∃ y, a < y ∧ y < b ∧ y ≠ x ∧ ∃ z ∈ Gamma2, y = (p : ℝ) ^ e * z := by

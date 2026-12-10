@@ -47,10 +47,6 @@ def projectiveLineGrading : ℕ → Submodule k (MvPolynomial (Fin 2) k) :=
 noncomputable instance : GradedAlgebra (projectiveLineGrading k) :=
   MvPolynomial.gradedAlgebra
 
-theorem mem_projectiveLineGrading_iff (n : ℕ) (p : MvPolynomial (Fin 2) k) :
-    p ∈ projectiveLineGrading k n ↔ p.IsHomogeneous n :=
-  Iff.rfl
-
 theorem X_mem_projectiveLineGrading (i : Fin 2) :
     (MvPolynomial.X i : MvPolynomial (Fin 2) k) ∈ projectiveLineGrading k 1 :=
   MvPolynomial.isHomogeneous_X k i
@@ -392,12 +388,6 @@ noncomputable def projectiveLineCover : (projectiveLine k).OpenCover :=
   (Proj.affineOpenCoverOfIrrelevantLESpan (projectiveLineGrading k)
     (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) k) (X_mem_projectiveLineGrading k)
     (fun _ => one_pos) (irrelevant_projectiveLineGrading_le k)).openCover
-
-theorem projectiveLineCover_f (i : Fin 2) :
-    (projectiveLineCover k).f i =
-      Proj.awayι (projectiveLineGrading k) (MvPolynomial.X i) (X_mem_projectiveLineGrading k i)
-        one_pos :=
-  rfl
 
 theorem spec_map_symm_comp_projectiveLineChart (i : Fin 2) :
     Spec.map (CommRingCat.ofHom (projectiveLineChartEquiv k i).symm.toRingHom) ≫

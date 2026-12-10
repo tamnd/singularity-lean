@@ -310,15 +310,6 @@ theorem charDelta_taylor (f : (MvPowerSeries σ k)[X]) {ψ : MvPowerSeries σ k}
     (hψ : MvPowerSeries.constantCoeff ψ = 0) : charDelta (taylor ψ f) = charDelta f := by
   rw [charDelta, charDelta, charPolyhedron_taylor f hψ]
 
-omit [Fintype σ] in
-/-- Two minimal coordinates have the same polyhedron, so the same `δ`. -/
-theorem projPolyhedron_taylor_eq_of_isMinimalCoord {f : (MvPowerSeries σ k)[X]}
-    {ψ : MvPowerSeries σ k} (h : IsMinimalCoord f) (h' : IsMinimalCoord (taylor ψ f)) :
-    projPolyhedron (taylor ψ f) = projPolyhedron f := by
-  refine subset_antisymm ?_ (h ψ)
-  have := h' (-ψ)
-  rwa [taylor_taylor, neg_add_cancel, taylor_zero] at this
-
 theorem bddBelow_linWeight_projPolyhedron (f : (MvPowerSeries σ k)[X]) {w : σ → ℝ}
     (hw : ∀ j, 0 ≤ w j) : BddBelow (linWeight w '' projPolyhedron f) :=
   ⟨0, by rintro _ ⟨x, hx, rfl⟩; exact linWeight_nonneg hw (projPolyhedron_subset_orthant f hx)⟩
@@ -667,14 +658,6 @@ noncomputable def ex411Exp2 : Fin 4 →₀ ℕ := Finsupp.single 2 1 + Finsupp.s
 noncomputable def ex411F : MvPowerSeries (Fin 4) k :=
   MvPowerSeries.monomial (ex411Exp1 p) 1 + MvPowerSeries.monomial (ex411Exp2 p) 1
 
-omit [Fact p.Prime] [CharP k p] in
-theorem ex411F_eq : ex411F (k := k) p =
-    MvPowerSeries.X 1 ^ p * MvPowerSeries.X 3 * MvPowerSeries.X 2 ^ p +
-      MvPowerSeries.X 2 * MvPowerSeries.X 0 ^ p := by
-  rw [ex411F, ex411Exp1, ex411Exp2]
-  simp only [MvPowerSeries.X_pow_eq]
-  simp only [MvPowerSeries.X_def, MvPowerSeries.monomial_mul_monomial, mul_one]
-
 /-- The equation `h = Z^p + f` of Example 4.1.1. -/
 noncomputable def ex411H : (MvPowerSeries (Fin 4) k)[X] := X ^ p + C (ex411F p)
 
@@ -812,14 +795,6 @@ noncomputable def ex411Exp2' : Fin 4 →₀ ℕ :=
 /-- The series `f_1 = u_2^(p+1) v_4 u_3'^p + u_2 u_3' u_1'^p` at the point `x_1`. -/
 noncomputable def ex411F' : MvPowerSeries (Fin 4) k :=
   MvPowerSeries.monomial (ex411Exp1' p) 1 + MvPowerSeries.monomial (ex411Exp2' p) 1
-
-omit [Fact p.Prime] [CharP k p] in
-theorem ex411F'_eq : ex411F' (k := k) p =
-    MvPowerSeries.X 1 ^ (p + 1) * MvPowerSeries.X 3 * MvPowerSeries.X 2 ^ p +
-      MvPowerSeries.X 1 * MvPowerSeries.X 2 * MvPowerSeries.X 0 ^ p := by
-  rw [ex411F', ex411Exp1', ex411Exp2']
-  simp only [MvPowerSeries.X_pow_eq]
-  simp only [MvPowerSeries.X_def, MvPowerSeries.monomial_mul_monomial, mul_one]
 
 /-- The strict transform `T_1^p + f_1` at the point `x_1`. -/
 noncomputable def ex411H' : (MvPowerSeries (Fin 4) k)[X] := X ^ p + C (ex411F' p)

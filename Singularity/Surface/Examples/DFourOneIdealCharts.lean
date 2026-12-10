@@ -174,16 +174,6 @@ theorem idealChartEquivOfInverse_eq_of_inv {S : Type*} [CommRing S] (β : R →+
   rw [← ht]
   exact idealChartEquivOfInverse_apply_inv β hf hI φ hφ hinv t
 
-/-- Under the hypotheses of `Singularity.DFourOneIdeal.idealChartEquivOfInverse`, if `S` is a
-regular ring, then so is the chart `R[I/f]`. -/
-theorem isRegularRing_idealChart_of_inverse {S : Type*} [CommRing S] [IsRegularRing S]
-    (β : R →+* S) (hf : β f ∈ nonZeroDivisors S) (hI : I.map β ≤ span {β f})
-    (φ : S →+* idealChart I f) (hφ : φ.comp β = algebraMap R (idealChart I f))
-    (hinv : ∀ ψ : idealChart I f →+* S, ψ.comp (algebraMap R (idealChart I f)) = β →
-      ψ.comp φ = RingHom.id S) :
-    IsRegularRing (idealChart I f) :=
-  IsRegularRing.of_ringEquiv (idealChartEquivOfInverse β hf hI φ hφ hinv).symm
-
 end Chart
 
 /-- An ideal with three generators that are multiples of `d` is contained in `(d)`. -/
