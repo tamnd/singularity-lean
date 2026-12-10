@@ -32,7 +32,7 @@ Proposition 23.3.5 of Volume 10 of the handbook, in part. For an element `j ≠ 
 
 ## Where the proposition is
 
-Proposition 23.3.5 itself, `InfLaurent.not_descends_ellipticPair`, is in `Singularity.AllFields.NoDescentSteps`, together with Steps 1 to 4 of its proof. Step 2 uses Appendix A.6.8(a), proved in `Singularity.AllFields.GeometricallyConnected`. Step 3 uses the cited results of Appendix A.6.8(b), (c) and A.6.9 on genus one curves as named inputs, stated in `Singularity.AllFields.GenusOne`.
+Proposition 23.3.5 itself, `InfLaurent.not_descends_ellipticPair`, is in `Singularity.AllFields.NoDescentSteps`, together with Steps 1 to 4 of its proof. Step 2 uses Appendix A.6.8(a), proved in `Singularity.AllFields.GeometricallyConnected`. Steps 3 and 4 use no cited input: they go through the `j`-invariant and isomorphisms of function fields (`exists_variableChange_of_functionField_algEquiv`). The cited results of Appendix A.6.8(b), (c) and A.6.9(c) to (f) on genus one curves are stated in `Singularity.AllFields.GenusOne`, and the proof does not use them.
 -/
 
 open Singularity.Algebra Singularity.Algebra.MacLaneCriterion
