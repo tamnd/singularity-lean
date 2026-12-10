@@ -999,6 +999,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 1 holds: the proof of Singularity.Arc.ExistsPBasisLocalizationOfGaAction p, from a slice of the action and a generic p-basis of the invariants.'
+    - name: Singularity.Arc.IsRestrictedSeriesLE.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. A product of restricted series bounded by c and d is restricted and bounded by c d.'
+    - name: Singularity.Arc.exists_lim_of_restrictedSeriesLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. Over a spherically complete field and a closed subfield N, restricted series whose consecutive differences are bounded by eps^(n + 1) have a limit at the same rate.'
+    - name: Singularity.Arc.eq_zero_of_restrictedSeriesLE_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. A family of series bounded by eps < 1 for which every bound delta improves to delta^p vanishes.'
+    - name: Singularity.Arc.coeffs
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The coordinates c_I in B of an element y = sum_I z^I c_I^p of a subring with a p-basis z.'
+    - name: Singularity.Arc.liftStep
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The Teichmueller step, sending psi to the map y to the sum over I of zs^I psi(c_I)^p, for the coordinates c_I of y.'
+    - name: Singularity.Arc.liftIter
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The iterates of the Teichmueller step from a map phi_1.'
+    - name: Singularity.Arc.IsLiftLimit
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. A limit of the iterates of the Teichmueller step on the unit ball of B, at the rate eps^(n + 1).'
+    - name: Singularity.Arc.LiftData
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The hypotheses of the Teichmueller lift apart from spherical completeness: a perfect field onto all values, a subring with an orthonormal p-basis in a closed subfield, and a ring map up to eps < 1.'
+    - name: Singularity.Arc.LiftData.exists_isLiftLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. Over a spherically complete field the iterates of the Teichmueller step converge on the unit ball.'
+    - name: Singularity.Arc.LiftData.limit_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The limit of the iterates is a fixed point of the Teichmueller step on the unit ball.'
+    - name: Singularity.Arc.LiftData.limit_repr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 1. The limit sends sum_I z^I d_I^p in the unit ball to sum_I zs^I Phi(d_I)^p for all d_I in B.'
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
