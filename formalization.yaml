@@ -28679,11 +28679,11 @@ status:
     - name: Singularity.LogChart.forall_exists_unit_mul_of_le_radical
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, in characteristic p, if the log ideal lies in the radical of g^a0 for an interior a0, every g^a of a multiplicative map from a toric monoid is a unit times a monomial of the chart.'
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, for R containing a field k (Z/p or Q), if the log ideal lies in the radical of g^a0 for an interior a0, every g^a of a multiplicative map from a toric monoid is a unit times a monomial of the chart.'
     - name: Singularity.LogChart.expHom
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, in characteristic p, the monoid map Q to Q'' of a multiplicative map a to g^a whose values are units times monomials, with g^a a unit times the monomial of its image.'
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, for R containing a field k (Z/p or Q), the monoid map Q to Q'' of a multiplicative map a to g^a whose values are units times monomials, with g^a a unit times the monomial of its image.'
     - name: Singularity.LogChart.exists_unit_mul_expHom
       kind: theorem
       status: proved
@@ -28807,7 +28807,7 @@ status:
     - name: Singularity.rank_add_rank_face_generizationPrime
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the rank of the chart at a generization plus the rank of the face it cuts out is the rank of the chart at the specialization, in characteristic p.'
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the rank of the chart at a generization plus the rank of the face it cuts out is the rank of the chart at the specialization, for local rings that are algebras over a base field k (Z/p or Q).'
     - name: Singularity.isLogStratumPoint_iff_generizationPrime
       kind: theorem
       status: proved
@@ -28831,11 +28831,15 @@ status:
     - name: Singularity.logFanComplex
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the cone complex of the generic points of the log strata with the face maps, in characteristic p.'
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the cone complex of the generic points of the log strata with the face maps, for local rings that are algebras over a base field k (Z/p or Q).'
     - name: Singularity.nonempty_logFanData_of_finite
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data from log charts and chart neighbourhoods with finitely many log strata, in characteristic p.'
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data from log charts and chart neighbourhoods with finitely many log strata, for local rings that are algebras over a base field k (Z/p or Q).'
+    - name: Singularity.nonempty_logFanData_of_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), log fan of a log regular scheme, the log fan data of a locally Noetherian quasi-compact log regular scheme whose local rings are algebras over a base field k (Z/p or Q), given a chart neighbourhood of every log chart, in any characteristic.'
     - name: Singularity.nonempty_logFanData
       kind: theorem
       status: proved
@@ -70612,6 +70616,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook, proof: for R containing a field k whose ring maps to any ring are unique (Z/p or Q, so R contains a field as in the book), a divisor g of a monomial e^b is a unit times a monomial, from the valuations v_l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.exists_eq_unit_mul_mono_of_field
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 9.1.8 of the handbook, as in the book: for R containing a field k whose ring maps to any ring are unique (Z/p or Q), a boundary section g, with V(g) inside V(P), is a unit times a monomial. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.exists_eq_unit_mul_mono
       kind: theorem
       status: proved
