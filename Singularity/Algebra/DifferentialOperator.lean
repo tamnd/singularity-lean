@@ -35,12 +35,6 @@ def IsDiffOp : ℕ → Module.End k A → Prop
   | 0, D => ∀ a b : A, D (a * b) = a * D b
   | n + 1, D => ∀ a : A, IsDiffOp n (diffComm D a)
 
-theorem isDiffOp_zero_iff {D : Module.End k A} :
-    IsDiffOp 0 D ↔ ∀ a b : A, D (a * b) = a * D b := Iff.rfl
-
-theorem isDiffOp_succ_iff {n : ℕ} {D : Module.End k A} :
-    IsDiffOp (n + 1) D ↔ ∀ a : A, IsDiffOp n (diffComm D a) := Iff.rfl
-
 theorem diffComm_add (D E : Module.End k A) (a : A) :
     diffComm (D + E) a = diffComm D a + diffComm E a := by
   unfold diffComm

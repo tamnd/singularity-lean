@@ -180,10 +180,6 @@ noncomputable def boxBasis {q : ℕ} (hq : 0 < q) :
     rw [← smul_eq_mul, ← Subalgebra.smul_def]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨α, rfl⟩)
 
-theorem boxBasis_apply {q : ℕ} (hq : 0 < q) (α : σ → Fin q) :
-    boxBasis σ K hq α = monomial (boxExp α) 1 :=
-  Module.Basis.mk_apply _ _ _
-
 variable (σ K) in
 /-- The ring `K[[x_1, ..., x_n]]` is a free module of rank `q^n` over `K[[x_1^q, ..., x_n^q]]`. -/
 theorem finrank_powSubalgebra [Nontrivial K] {q : ℕ} (hq : 0 < q) :

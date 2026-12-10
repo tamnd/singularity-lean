@@ -52,14 +52,6 @@ theorem derivation_mem_of_mul_mem_pow (D : Derivation R T T) (M : Ideal T) [M.Is
     simpa using this
   exact (Ideal.IsPrime.mem_or_mem ‹_› h1).resolve_left hs
 
-/-- Let `M` be a prime ideal of `T`, let `D` be a derivation of `T`, and let `p ≥ 2`. If
-`h ∈ M^p`, then `D h ∈ M`. -/
-theorem derivation_mem_of_mem_pow (D : Derivation R T T) (M : Ideal T) [M.IsPrime]
-    {p : ℕ} (hp : 2 ≤ p) {h : T} (hh : h ∈ M ^ p) : D h ∈ M :=
-  derivation_mem_of_mul_mem_pow D M hp (s := 1)
-    (M.ne_top_iff_one.mp ‹M.IsPrime›.ne_top)
-    (by simpa using hh)
-
 /-- If the image of `h` in the local ring `T_M` lies in the `p`-th power of the maximal
 ideal, then there is `s ∉ M` with `s * h ∈ M^p`. -/
 theorem exists_mul_mem_pow_of_algebraMap_mem (M : Ideal T) [M.IsPrime] (p : ℕ) {h : T}

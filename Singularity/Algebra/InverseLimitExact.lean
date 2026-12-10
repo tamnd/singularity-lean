@@ -38,12 +38,6 @@ def invLimMap (f : ∀ n, A n →+ B n) (x : ∀ n, A n) : ∀ n, B n :=
 variable {tA : ∀ n, A (n + 1) →+ A n} {tB : ∀ n, B (n + 1) →+ B n}
   {tC : ∀ n, C (n + 1) →+ C n}
 
-/-- A map of inverse systems sends the limit into the limit. -/
-theorem invLimMap_mem {f : ∀ n, A n →+ B n} (hf : ∀ n a, tB n (f (n + 1) a) = f n (tA n a))
-    {x : ∀ n, A n} (hx : x ∈ invLim tA) : invLimMap f x ∈ invLim tB := by
-  intro n
-  simp only [invLimMap, hf, hx n]
-
 /-- If each map `f n` is injective, then the map of limits is injective. -/
 theorem injOn_invLimMap {f : ∀ n, A n →+ B n} (hinj : ∀ n, Function.Injective (f n)) :
     Set.InjOn (invLimMap f) (invLim tA) := by

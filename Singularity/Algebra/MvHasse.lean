@@ -374,12 +374,6 @@ theorem hasseDeriv_comp (α β : σ →₀ ℕ) (f : MvPolynomial σ R) :
       Nat.cast_mul, mul_assoc]
   · rw [map_add, map_add, map_add, hp, hq, smul_add]
 
-/-- The composition rule for the linear maps. -/
-theorem hasseDeriv_comp' (α β : σ →₀ ℕ) :
-    (hasseDeriv α).comp (hasseDeriv β) =
-      choose (α + β) α • (hasseDeriv (α + β) : MvPolynomial σ R →ₗ[R] MvPolynomial σ R) :=
-  LinearMap.ext fun f => hasseDeriv_comp α β f
-
 /-! ### Coefficients and the order -/
 
 /-- The coefficient of `x^γ` in `D^α f` is `binom(γ + α, α)` times the coefficient of

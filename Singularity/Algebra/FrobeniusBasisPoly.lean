@@ -52,10 +52,6 @@ def powSubalgebraPoly (q : ℕ) : Subalgebra K (MvPolynomial σ K) where
 
 variable {σ K}
 
-theorem mem_powSubalgebraPoly {q : ℕ} {f : MvPolynomial σ K} :
-    f ∈ powSubalgebraPoly σ K q ↔ ∀ β : σ →₀ ℕ, (¬ ∀ i, q ∣ β i) → f.coeff β = 0 :=
-  Iff.rfl
-
 variable [Fintype σ] [DecidableEq σ]
 
 /-- The coefficient of `∑_α g_α x^α` at `m`, for polynomials. -/
@@ -163,10 +159,6 @@ noncomputable def boxBasisPoly {q : ℕ} (hq : 0 < q) :
     refine Submodule.sum_mem _ fun α _ => ?_
     rw [← smul_eq_mul, ← Subalgebra.smul_def]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨α, rfl⟩)
-
-theorem boxBasisPoly_apply {q : ℕ} (hq : 0 < q) (α : σ → Fin q) :
-    boxBasisPoly σ K hq α = monomial (boxExp α) 1 :=
-  Module.Basis.mk_apply _ _ _
 
 variable (σ K) in
 /-- The ring `K[x_1, ..., x_n]` is a free module of rank `q^n` over `K[x_1^q, ..., x_n^q]`. -/

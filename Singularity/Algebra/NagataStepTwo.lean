@@ -231,13 +231,6 @@ noncomputable def tensorProductAdicCompletionAlgEquivOfIsDiscreteValuationRing
   (Algebra.TensorProduct.comm R R' (AdicCompletion (maximalIdeal R) R)).trans
     (adicCompletionTensorProductAlgEquivOfIsDiscreteValuationRing R R' hinj)
 
-/-- Let `R → R'` be an injective finite map of discrete valuation rings, and let `R̂` be the completion of `R`. Then `R̂ ⊗_R R'` is a domain. -/
-theorem isDomain_adicCompletion_tensorProduct_of_isDiscreteValuationRing [Module.Finite R R']
-    (hinj : Function.Injective (algebraMap R R')) :
-    IsDomain (AdicCompletion (maximalIdeal R) R ⊗[R] R') :=
-  Function.Injective.isDomain _
-    (adicCompletionTensorProductAlgEquivOfIsDiscreteValuationRing R R' hinj).injective
-
 /-- Volume 1, Proposition 5.3.8 of the handbook, Step 2. Let `R → R'` be an injective finite map of discrete valuation rings, and let `R̂` be the completion of `R`. Then `R' ⊗_R R̂` is a domain, because it is isomorphic to the completion of `R'`, and this completion is a domain. -/
 theorem isDomain_tensorProduct_adicCompletion_of_isDiscreteValuationRing [Module.Finite R R']
     (hinj : Function.Injective (algebraMap R R')) :

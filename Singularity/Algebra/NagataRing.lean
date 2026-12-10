@@ -151,10 +151,6 @@ noncomputable def nagataRingUnion : Subring (PowerSeries k) where
     rw [map_neg]
     exact neg_mem (hf n)
 
-theorem mem_nagataRingUnion {f : PowerSeries k} : f ∈ nagataRingUnion k p ↔
-    ∃ s : Set k, s.Finite ∧ ∀ n, coeff n f ∈ Algebra.adjoin (nagataRingPowField k p) s :=
-  Iff.rfl
-
 theorem nagataRingBase_le : nagataRingBase k p ≤ nagataRing k p :=
   fun _ hf => Subring.subset_closure (Or.inl hf)
 

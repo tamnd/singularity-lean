@@ -25,10 +25,6 @@ namespace Singularity
 def artinSchreierMap {R : Type*} [CommRing R] (p : ℕ) (x : R) : R :=
   x ^ p - x
 
-theorem artinSchreierMap_def {R : Type*} [CommRing R] (p : ℕ) (x : R) :
-    artinSchreierMap p x = x ^ p - x :=
-  rfl
-
 /-- The equation `℘(θ) = a` is the equation `θ^p - θ - a = 0` used in `Singularity.Algebra.ArtinSchreierGalois`. -/
 theorem artinSchreierMap_eq_iff {R : Type*} [CommRing R] (p : ℕ) (x a : R) :
     artinSchreierMap p x = a ↔ x ^ p - x - a = 0 :=
@@ -53,11 +49,6 @@ theorem artinSchreierMap_natCast_mul (n : ℕ) (x : R) :
     artinSchreierMap p ((n : R) * x) = n * artinSchreierMap p x := by
   rw [artinSchreierMap, artinSchreierMap, mul_pow, natCast_pow_char p]
   ring
-
-/-- Translating by an element of the prime field does not change the value of the Artin-Schreier map. -/
-theorem artinSchreierMap_add_natCast (x : R) (n : ℕ) :
-    artinSchreierMap p (x + n) = artinSchreierMap p x := by
-  rw [artinSchreierMap_add, artinSchreierMap_natCast, add_zero]
 
 end CharP
 

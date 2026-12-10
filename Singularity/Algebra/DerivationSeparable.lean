@@ -72,11 +72,6 @@ theorem derivation_eq_zero_of_isSeparable (D : Derivation k L M) {x : L}
   derivation_eq_zero_of_aeval_eq_zero_of_isUnit D (minpoly.aeval k x)
     (hx.aeval_derivative_ne_zero (minpoly.aeval k x)).isUnit
 
-/-- A `k`-derivation of a separable field extension `L` of `k` is zero. -/
-theorem derivation_eq_zero_of_algebra_isSeparable [Algebra.IsSeparable k L]
-    (D : Derivation k L M) : D = 0 :=
-  Derivation.ext fun x => derivation_eq_zero_of_isSeparable D (Algebra.IsSeparable.isSeparable k x)
-
 end Field
 
 section Adic
@@ -106,12 +101,6 @@ theorem derivation_mem_pow_of_mem_pow_succ (D : Derivation R A A) (I : Ideal A) 
     {x : A} (hx : x ∈ I ^ (r + 1)) : D x ∈ I ^ r := by
   have := derivation_mem_pow_smul_top_of_mem_pow_succ D I r x hx
   rwa [smul_eq_mul, Ideal.mul_top] at this
-
-/-- A derivation of a local ring maps `𝔪^(r+1)` into `𝔪^r`. -/
-theorem derivation_mem_maximalIdeal_pow [IsLocalRing A] (D : Derivation R A A) (r : ℕ)
-    {x : A} (hx : x ∈ IsLocalRing.maximalIdeal A ^ (r + 1)) :
-    D x ∈ IsLocalRing.maximalIdeal A ^ r :=
-  derivation_mem_pow_of_mem_pow_succ D _ r hx
 
 /-- A derivation of `A` is continuous for the `I`-adic topology. -/
 theorem continuous_derivation_adic (D : Derivation R A A) (I : Ideal A) :
@@ -211,6 +200,5 @@ theorem MvPowerSeries.derivation_eq_pderiv {σ K : Type*} [CommRing K] [Fintype 
     simp_rw [hEmon, MvPowerSeries.coeff_monomial_mul, Finsupp.single_le_iff]
     simp
   exact sub_eq_zero.mp hE0
-
 
 end Singularity
