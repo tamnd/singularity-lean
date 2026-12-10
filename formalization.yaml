@@ -671,6 +671,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. Every polynomial over the residue field is the reduction of a polynomial with coefficients in the valuation ring.'
+    - name: Singularity.Polydisc.varsIn
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the power series that involve only the variables of a set S, as a subalgebra.'
+    - name: Singularity.Polydisc.restrictVars
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the restriction of a power series to the variables satisfying q, setting the other variables to 0.'
+    - name: Singularity.Polydisc.restrictVars_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the restriction keeps the variables that satisfy q.'
+    - name: Singularity.Polydisc.restrictVars_eq_C_of_mem_varsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the restriction of a series in the variables of S to variables outside S is its constant term.'
+    - name: Singularity.Model.IsVirtualCoordinates
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: virtual coordinates Phi from F to power series over P above eta: constant term eta(h), coefficients bounded by |eta(h)|, and every variable approximately a combination of the Phi(h) on the monomials with exponents below p to the N.'
+    - name: Singularity.Model.IsVirtualCoordinates.gaussNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the sup norm of Phi(h) on the closed unit polydisc is |eta(h)|.'
+    - name: Singularity.Model.IsVirtualCoordinates.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: virtual coordinates pass along an isometric embedding of P.'
+    - name: Singularity.Model.IsGradedPBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the first s members of a family form a graded p-basis: nonzero, with orthogonal monomials, and approximating every element.'
+    - name: Singularity.Model.IsGradedPBasis.valuation_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the value of a combination of the monomials of a graded p-basis is the largest value of its terms.'
+    - name: Singularity.Model.StateFrame
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the state frame of the descent: function field with a nontrivial valuation trivial on k, bounded derivations, a separating transcendence basis t, a graded p-basis among its first s members, and s at most n.'
+    - name: Singularity.Model.StateFrame.natCast_eq_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: the length n of a state frame is the transcendence degree of K over k.'
+    - name: Singularity.Model.PowerSeriesModel
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: a power series model at level j: a subfield M containing the p to the a powers and the base members, with virtual coordinates in n variables such that the base members involve only the base variables.'
+    - name: Singularity.Model.PowerSeriesModel.HasFibreCoordinates
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: fibre coordinates for a model: combinations of the fibre restrictions of the model series, with coefficients of absolute value at most 1, whose polynomial expressions dominate their coefficients.'
+    - name: Singularity.Model.PowerSeriesModel.restrictVars_Φ_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: on the fibre over the base point the model series of a base member is its constant term.'
+    - name: Singularity.Model.PowerSeriesModel.map
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: a power series model passes along an isometric embedding of P.'
+    - name: Singularity.Model.ExistsPowerSeriesModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F18: a large valued field with an isometric embedding of K and a power series model at level j with fibre coordinates exist.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
