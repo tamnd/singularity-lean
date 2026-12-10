@@ -84616,6 +84616,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for algebraically closed fields k in Omega, an element of Omega fixed by every automorphism of Omega over k lies in k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldX
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the class x of X in the function field F(W) of a Weierstrass curve W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldY
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the class y of Y in the function field F(W) of a Weierstrass curve W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.equation_functionFieldXY
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the point (x, y) of W over F(W) satisfies the Weierstrass equation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.functionFieldX_not_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the class x of X in F(W) is not a constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.genericPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the generic point G = (x, y) of an elliptic curve W over its function field F(W). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translatePoint
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the sum G + P of the generic point and the base change of a point P of W over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.evalAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the homomorphism F[W] -> L over F that sends X and Y to a solution (u, v) of the Weierstrass equation over L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.evalAlgHom_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the homomorphism X -> u, Y -> v of F[W] is injective when u is transcendental over F, since its kernel meets F[X] in zero and F[W] is finite over F[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translateFunctionField
+      kind: definition
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve W over an algebraically closed field F and a point P over F, the automorphism of F(W) over F that sends x and y to the coordinates of G + P: the pullback of functions along the translation by P, with inverse the translation by -P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translateFunctionField_functionFieldX
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the translation by P sends x to the x-coordinate of G + P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translateFunctionField_functionFieldY
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the translation by P sends y to the y-coordinate of G + P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_translateFunctionField_genericPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): the translation by P carries the generic point G to G + P. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved

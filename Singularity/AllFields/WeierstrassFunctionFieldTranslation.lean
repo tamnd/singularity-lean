@@ -56,8 +56,7 @@ theorem equation_functionFieldXY :
       0 := by
     rw [← map_zero (algebraMap W.CoordinateRing W.FunctionField)]
     exact congrArg _ AdjoinRoot.mk_self
-  simp only [Polynomial.C_sub, Polynomial.C_add, Polynomial.C_mul, Polynomial.C_pow, map_sub,
-    map_add, map_mul, map_pow, algebraMap_mk_C_C] at h
+  simp only [map_sub, map_add, map_mul, map_pow, algebraMap_mk_C_C] at h
   rw [equation_iff]
   simp only [functionFieldX, functionFieldY, WeierstrassCurve.baseChange, WeierstrassCurve.map_a₁,
     WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
@@ -70,7 +69,7 @@ theorem functionFieldX_not_mem_range :
   rintro ⟨c, hc⟩
   apply CoordinateRing.XClass_ne_zero (W' := W) c
   apply IsFractionRing.injective W.CoordinateRing W.FunctionField
-  simp only [CoordinateRing.XClass, Polynomial.C_sub, map_sub, map_zero, algebraMap_mk_C_C]
+  simp only [CoordinateRing.XClass, map_sub, map_zero, algebraMap_mk_C_C]
   rw [← functionFieldX, hc, sub_self]
 
 /-- An elliptic curve stays elliptic after a base change. -/

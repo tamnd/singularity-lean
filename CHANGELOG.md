@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Proposition 23.3.5, a second step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve W over an algebraically closed field F and a point P over F, the translation by P as an automorphism of the function field F(W) over F, sending x and y to the coordinates of G + P for the generic point G (`translateFunctionField`, `map_translateFunctionField_genericPoint`, `AllFields/WeierstrassFunctionFieldTranslation.lean`).
+
 ## 0.11.149 - 2026-12-10
 
 The first pieces of the proof that finitely generated algebras over a field of characteristic 0 are G-rings are in: derivations extend to localizations and adic completions, and the G-ring property follows from regular formal fibres of the polynomial rings. Corollary 9.41.5 of Volume 9 drops its last named hypothesis, Corollary 2.2.3 of Volume 5 moves next to the theorem of Knaf and Kuhlmann, and the first step of a proof of Proposition 23.3.5 without Appendix A.6.9 is proved.
