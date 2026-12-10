@@ -152,14 +152,14 @@ def TaylorValueEq (p : ℕ) (π I I' J : X.IdealSheafData) (w : BethPoint X) : P
         w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre)) =
           w₂.norm (taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J w₂.centre))
 
-/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook for given data: if `t ▷_w s` with `t` and `s` admissible, then `|Tc_{R₁}(J R₁)|_{w₁} ≤ |Tc_{R₂}(J R₂)|_{w₂}` for any normalized blowups along `t` and `s`, points over `w` and data at their centres. The remark itself (`taylorValueTransfer`, from `KatoChartNear p`) gives the bound at some point over `w` on some normalized blowup along `t`, and the value there does not depend on the choices (Proposition 9.2.2(2), `norm_taylorCoeffIdeal_eq_of_liesOver`). -/
+/-- The remark after Proposition 9.3.7 of Volume 10 of the handbook for given data: if `t ▷_w s` with `t` and `s` admissible, then `|Tc_{R₁}(J R₁)|_{w₁} ≤ |Tc_{R₂}(J R₂)|_{w₂}` for any normalized blowups along `t` and `s`, points over `w` and data at their centres. The remark itself (`taylorValueTransfer`, from `katoChartNear p`) gives the bound at some point over `w` on some normalized blowup along `t`, and the value there does not depend on the choices (Proposition 9.2.2(2), `norm_taylorCoeffIdeal_eq_of_liesOver`). -/
 theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsIntegral X]
     [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hCN : KatoChartNear.{u} p) {t s J : X.IdealSheafData}
+    {t s J : X.IdealSheafData}
     (ht : IsAdmissible π t) (hs : IsAdmissible π s) {w : LinkPoint X π}
     (hts : ControlsAt p π t s w.toBethPoint) {Y₁ Y₂ : Scheme.{u}} {f₁ : Y₁ ⟶ X} {f₂ : Y₂ ⟶ X}
     (hf₁ : IsNormalizedBlowup f₁ t) (hf₂ : IsNormalizedBlowup f₂ s) {w₁ : BethPoint Y₁}
@@ -181,7 +181,7 @@ theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsInteg
     w₁.norm (taylorCoeffIdeal τ₁ (pullbackIdealAt f₁ J w₁.centre)) ≤
       w₂.norm (taylorCoeffIdeal τ₂ (pullbackIdealAt f₂ J w₂.centre)) := by
   obtain ⟨Y, f, hf, w', hw', C', n', b', hb', τ', hτ', hle⟩ :=
-    taylorValueTransfer hnormal hπ k hk h hCN ht hs hts hf₂
+    taylorValueTransfer hnormal hπ k hk h ht hs hts hf₂
       ⟨w₂, hw₂, C₂, n₂, b₂, hb₂, τ₂, hτ₂, le_rfl⟩
   rw [norm_taylorCoeffIdeal_eq_of_liesOver (fun x => (hnormal x).2) k hk h hπ ht hf₁ hf hw₁ hw'
     C₁ hb₁ hτ₁ C' hb' hτ' J]
@@ -191,21 +191,21 @@ theorem norm_taylorCoeffIdeal_le_of_controlsAt {p : ℕ} [Fact p.Prime] [IsInteg
 `s ∼_w t` with `s` and `t` admissible, then `|Tc_s(J)|_w = |Tc_t(J)|_w` for every ideal sheaf `J`,
 for all normalized blowups along `s` and `t`, points over `w` and data at their centres. Both
 inequalities are the remark (`norm_taylorCoeffIdeal_le_of_controlsAt`). The inputs are those of
-`taylorValueTransfer`: Appendix A.3.2 as `KatoChartNear p`. -/
+`taylorValueTransfer`: Appendix A.3.2, proved as `katoChartNear p`. -/
 theorem taylorValueEq_of_isEquivalentAt {p : ℕ} [Fact p.Prime] [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hCN : KatoChartNear.{u} p) {s t : X.IdealSheafData}
+    {s t : X.IdealSheafData}
     (hs : IsAdmissible π s) (ht : IsAdmissible π t) {w : LinkPoint X π}
     (hst : IsEquivalentAt p π s t w.toBethPoint) (J : X.IdealSheafData) :
     TaylorValueEq p π s t J w.toBethPoint :=
   fun _ _ hf₁ _ hw₁ C₁ _ _ hb₁ _ hτ₁ _ _ hf₂ _ hw₂ C₂ _ _ hb₂ _ hτ₂ =>
     le_antisymm
-      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hCN hs ht hst.1 hf₁ hf₂ hw₁
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hs ht hst.1 hf₁ hf₂ hw₁
         hw₂ C₁ hb₁ hτ₁ C₂ hb₂ hτ₂)
-      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hCN ht hs hst.2 hf₂ hf₁ hw₂
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ ht hs hst.2 hf₂ hf₁ hw₂
         hw₁ C₂ hb₂ hτ₂ C₁ hb₁ hτ₁)
 
 /-- **Equivalent models have the same Gauss point** (the remark after Proposition 9.3.7 of
@@ -214,14 +214,14 @@ and `η_s(w) = η_t(w)` for the Gauss point `G` of Section 9.2. By the remark af
 in both directions (`taylorValueEq_of_isEquivalentAt`), `|Tc_s(J)|_w = |Tc_t(J)|_w` for every `J`,
 that is `|J|_{η_s(w)} = |J|_{η_t(w)}` by Proposition 9.2.2(4), and Theorem 7.3.7
 (`LinkPoint.eq_of_idealNorm_eq`) gives `η_s(w) = η_t(w)`. The inputs are those of
-`taylorValueTransfer`: Appendix A.3.2 as `KatoChartNear p`. -/
+`taylorValueTransfer`: Appendix A.3.2, proved as `katoChartNear p`. -/
 theorem GaussPointOnLink.point_eq_of_isEquivalentAt {p : ℕ} [Fact p.Prime] [IsIntegral X]
     [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     (k : Type u) [Field k] [CharP k p]
     (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] [QuasiCompact h]
     {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hCN : KatoChartNear.{u} p) (G : GaussPointOnLink p π)
+    (G : GaussPointOnLink p π)
     {s t : X.IdealSheafData} (hs : IsAdmissible π s) (ht : IsAdmissible π t) {w : LinkPoint X π}
     (hst : IsEquivalentAt p π s t w.toBethPoint) :
     G.point s w hs hst.1.isGoodAt = G.point t w ht hst.2.isGoodAt := by
@@ -230,17 +230,17 @@ theorem GaussPointOnLink.point_eq_of_isEquivalentAt {p : ℕ} [Fact p.Prime] [Is
   refine LinkPoint.eq_of_idealNorm_eq fun J _ => ?_
   rw [G.idealNorm_eq_norm_taylorCoeffIdeal s w hs _ J hgs hws Cs hbs hτs,
     G.idealNorm_eq_norm_taylorCoeffIdeal t w ht _ J hgt hwt Ct hbt hτt]
-  exact taylorValueEq_of_isEquivalentAt hnormal k hk h hπ hCN hs ht hst J Zs gs hgs ws hws Cs
+  exact taylorValueEq_of_isEquivalentAt hnormal k hk h hπ hs ht hst J Zs gs hgs ws hws Cs
     ns bs hbs τs hτs Zt gt hgt wt hwt Ct nt bt hbt τt hτt
 
 /-- The step along a finite family, from the proof of Proposition 9.3.8 of Volume 10 of the handbook. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, `s` an admissible ideal sheaf and `J_m` finitely many admissible ideal sheaves. There is an admissible log refinement `s'` of `s` such that every normalized blowup along `s'` has the property `IsStepAt` for `s` and each `J_m` at every point of the link.
 
-The construction is that of the book. Fix a normalized blowup `g₀ : Z₀ ⟶ X` along `s` and the Taylor ideal sheaves `𝔗_m` of the `J_m` on `Z₀` (Proposition 9.3.5(1)), and let `t` be given by Proposition 6.2.10(1) with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d ∏ 𝔗_m`. Then `s' = s t`. The property `IsStepAt` for `J_m` is `isStepAt_of_pullbackIdealAt_eq_mul` with the other factors as the further factor. A normalized blowup `g` along `s` is isomorphic to `g₀` over `X`, the normalized blowup `q` of `Z` along the inverse image of `∏ 𝔗_m` followed by `g` is a normalized blowup along `s'` (Proposition 6.2.10(3)), and over the log regular locus `U` of `Z` the stalks of `∏ 𝔗_m` are products of Taylor coefficient ideals, each generated by monomials (Lemma 9.1.6(3)), so they are generated by monomials, which are boundary sections. The input is Appendix A.3.2 (`KatoChartNear`); Lemma 9.1.8 is proved in characteristic `p`. -/
+The construction is that of the book. Fix a normalized blowup `g₀ : Z₀ ⟶ X` along `s` and the Taylor ideal sheaves `𝔗_m` of the `J_m` on `Z₀` (Proposition 9.3.5(1)), and let `t` be given by Proposition 6.2.10(1) with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d ∏ 𝔗_m`. Then `s' = s t`. The property `IsStepAt` for `J_m` is `isStepAt_of_pullbackIdealAt_eq_mul` with the other factors as the further factor. A normalized blowup `g` along `s` is isomorphic to `g₀` over `X`, the normalized blowup `q` of `Z` along the inverse image of `∏ 𝔗_m` followed by `g` is a normalized blowup along `s'` (Proposition 6.2.10(3)), and over the log regular locus `U` of `Z` the stalks of `∏ 𝔗_m` are products of Taylor coefficient ideals, each generated by monomials (Lemma 9.1.6(3)), so they are generated by monomials, which are boundary sections. Appendix A.3.2 (`katoChartNear`) and Lemma 9.1.8 are proved in characteristic `p`. -/
 theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π s : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     (hs : IsAdmissible π s) {ι : Type*} [Fintype ι] (J : ι → X.IdealSheafData)
-    (hJ : ∀ m, IsAdmissible π (J m)) (hCN : KatoChartNear.{u} p)
+    (hJ : ∀ m, IsAdmissible π (J m))
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ IsLogRefinement π s s' ∧
@@ -252,7 +252,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
   obtain ⟨Z₀, g₀, hg₀⟩ := exists_isNormalizedBlowup X h s hsN
   have := hg₀.isLocallyNoetherian
   choose T₀ hJT hTτ using fun m =>
-    taylorIdealSheaf_of_finiteType hCN k hk h π s (J m) Z₀ g₀ hg₀
+    taylorIdealSheaf_of_finiteType (katoChartNear p) k hk h π s (J m) Z₀ g₀ hg₀
   obtain ⟨P, hP⟩ : ∃ P : Z₀.IdealSheafData, P = ∏ m, T₀ m := ⟨_, rfl⟩
   have hTsupp : (P.support : Set Z₀) ⊆ g₀ ⁻¹' (π.support : Set X) := by
     rw [hP]
@@ -309,7 +309,7 @@ theorem exists_isLogRefinement_step_prod [IsIntegral X] [IsNoetherian X]
     obtain ⟨Y, q, hq⟩ := exists_isNormalizedBlowup Z (g ≫ h) (P.comap e.hom) hTN'
     have hf : IsNormalizedBlowup (q ≫ g) (s * t) :=
       hg.comp_of_comap_eq (.of_field h) hX hsN hTN' hteq htsupp' hq
-    obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus hCN k hk (g ≫ h)
+    obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus (katoChartNear p) k hk (g ≫ h)
       (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (π.comap g)
     refine ⟨Y, q ≫ g, q, hf, rfl, U, hU, (P.comap e.hom).comap U.ι, hq.morphismRestrict U,
       fun (z : U.toScheme) => ?_⟩
@@ -458,12 +458,11 @@ theorem exists_lift_nhds_of_pullbackIdealAt_eq_span [IsLocallyNoetherian X] {Y :
 * (a) for every normalized blowup `f : Y ⟶ X` along `s'_l` and every point `w'` of `Y` over `w`, the local ring `R'_l` at the centre of `w'` is log regular, and `s_l R'_l` and `s_m R'_l` are each generated by one boundary section `a`, that is `π R'_l ⊆ √(a R'_l)`, and on an open neighbourhood of the centre of `w'` the morphism `f` factors through every normalized blowup along `s_l` and through every normalized blowup along `s_m`;
 * (b) `|Tc_{s'_l}(J)|_w = |Tc_{s'_m}(J)|_w` for every admissible `J`, for all normalized blowups, points over `w` and data at their centres (`TaylorValueEq`), and for the Gauss point `G` of Section 9.2 the points `η_{s'_l}(w)`, `η_{s'_m}(w)`, `η_{s_l}(w)` and `η_{s_m}(w)` are defined and equal, so that the equality of Taylor values holds for every ideal sheaf `J`.
 
-Here `s'_l` is the step of `s_l` along the family `(s_m)` (`exists_isLogRefinement_step_prod`). The local ring `R'_l` is log regular because `s'_l ▷_w s_m` (Proposition 9.3.3) and the valid locus is the set of points with log regular centre (Proposition 9.2.5(4)). The generators come from Proposition 9.3.5(3) (`exists_eq_span_boundary_of_isStepAt`), with `s_l ▷_w s_l` by Proposition 9.3.7, and the factorization from Proposition 6.2.5(2) (`exists_lift_nhds_of_pullbackIdealAt_eq_span`). The Taylor values agree by the remark after Proposition 9.3.7 in both directions and Proposition 9.3.3, and the Gauss points agree by Proposition 9.2.2(4) and Theorem 7.3.7. The input is Appendix A.3.2 (`KatoChartNear`); Proposition 9.1.2(c) (`katoLogRefinement_of_field`) and Lemma 9.1.8 are proved in characteristic `p`. -/
+Here `s'_l` is the step of `s_l` along the family `(s_m)` (`exists_isLogRefinement_step_prod`). The local ring `R'_l` is log regular because `s'_l ▷_w s_m` (Proposition 9.3.3) and the valid locus is the set of points with log regular centre (Proposition 9.2.5(4)). The generators come from Proposition 9.3.5(3) (`exists_eq_span_boundary_of_isStepAt`), with `s_l ▷_w s_l` by Proposition 9.3.7, and the factorization from Proposition 6.2.5(2) (`exists_lift_nhds_of_pullbackIdealAt_eq_span`). The Taylor values agree by the remark after Proposition 9.3.7 in both directions and Proposition 9.3.3, and the Gauss points agree by Proposition 9.2.2(4) and Theorem 7.3.7. Appendix A.3.2 (`katoChartNear`), Proposition 9.1.2(c) (`katoLogRefinement_of_field`) and Lemma 9.1.8 are proved in characteristic `p`. -/
 theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     {ι : Type*} [Finite ι] (s : ι → X.IdealSheafData) (hs : ∀ l, IsAdmissible π (s l))
-    (hCN : KatoChartNear.{u} p)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k))
     [LocallyOfFiniteType h] [QuasiCompact h] :
     ∃ (s' : ι → X.IdealSheafData) (hadm : ∀ l, IsAdmissible π (s' l)),
@@ -491,11 +490,11 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
   have := Fintype.ofFinite ι
   have hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x) := fun x => (hnormal x).2
   choose s' hadm hlog hstep using fun l =>
-    exists_isLogRefinement_step_prod hnormal hπ (hs l) s hs hCN k hk h
+    exists_isLogRefinement_step_prod hnormal hπ (hs l) s hs k hk h
   refine ⟨s', hadm, hlog, fun w l m hlm => ?_⟩
   obtain ⟨hlm₁, hlm₂⟩ := hlm
   have hll : ControlsAt p π (s l) (s l) w.toBethPoint :=
-    controlsAt_trans_of_finiteType hnormal hπ k hk h hCN (hs l) (hs m) hlm₁ hlm₂
+    controlsAt_trans_of_finiteType hnormal hπ k hk h (hs l) (hs m) hlm₁ hlm₂
   have hl'm : ControlsAt p π (s' l) (s m) w.toBethPoint :=
     controlsAt_of_isLogRefinement k hk h hX (hs l) (hadm l) (hlog l) hlm₁
   have hm'l : ControlsAt p π (s' m) (s l) w.toBethPoint :=
@@ -507,9 +506,9 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
       wl.norm (taylorCoeffIdeal τl (pullbackIdealAt gl J wl.centre)) =
         wm.norm (taylorCoeffIdeal τm (pullbackIdealAt gm J wm.centre)) := fun J _ =>
     le_antisymm
-      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hCN (hs l) (hs m) hlm₁ hgl
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ (hs l) (hs m) hlm₁ hgl
         hgm hwl hwm Cl hbl hτl Cm hbm hτm)
-      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ hCN (hs m) (hs l) hlm₂ hgm
+      (norm_taylorCoeffIdeal_le_of_controlsAt hnormal k hk h hπ (hs m) (hs l) hlm₂ hgm
         hgl hwm hwl Cm hbm hτm Cl hbl hτl)
   refine ⟨fun Y f hf w' hw' => ?_, fun J hJ => ?_, fun G => ?_⟩
   · -- (a) The centre is log regular, `s_l` and `s_m` are generated by boundary sections, and
@@ -558,7 +557,7 @@ theorem exists_commonLogRefinement [IsIntegral X] [IsNoetherian X]
           G.idealNorm_eq_norm_taylorCoeffIdeal (s m) w (hs m) _ J hgm hwm Cm hbm hτm]
         exact (heqm J).1
     have e₃ : G.point (s l) w (hs l) hlm₁.isGoodAt = G.point (s m) w (hs m) hlm₂.isGoodAt :=
-      G.point_eq_of_isEquivalentAt hnormal k hk h hπ hCN (hs l) (hs m) ⟨hlm₁, hlm₂⟩
+      G.point_eq_of_isEquivalentAt hnormal k hk h hπ (hs l) (hs m) ⟨hlm₁, hlm₂⟩
     have e₁₂ := e₁.trans (e₃.trans e₂.symm)
     refine ⟨e₁₂, e₂.trans e₃.symm, e₃, ?_⟩
     intro J Y₁ f₁ hf₁ w₁ hw₁ C₁ n₁ b₁ hb₁ τ₁ hτ₁ Y₂ f₂ hf₂ w₂ hw₂ C₂ n₂ b₂ hb₂ τ₂ hτ₂

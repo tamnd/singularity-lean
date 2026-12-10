@@ -56,11 +56,11 @@ theorem IsBlowup.morphismRestrict {B : Scheme.{u}} {b : B ⟶ X} {D : X.IdealShe
 
 /-- **Proposition 9.3.5(1) and (2) of Volume 10** of the handbook, the step with its Taylor ideal. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideal sheaves. There is an admissible ideal sheaf `s'`, the step `step(s, J)`, such that every normalized blowup along `s'` has the property `IsStepAt` at every point of the link, and for every normalized blowup `g : Z ⟶ X` along `s` there are a normalized blowup `f : Y ⟶ X` along `s'` and `q : Y ⟶ Z` with `q ≫ g = f` such that, over the log regular locus `U` of `Z` for `π 𝒪_Z`, the morphism `q⁻¹(U) ⟶ U` is the normalized blowup along an ideal sheaf `𝔗` whose stalk at every point is the Taylor coefficient ideal of `J`, for every log chart, every choice of lifts of an absolute `p`-basis of the residue field and every log Taylor map.
 
-The step `s t` comes from one normalized blowup `g₀ : Z₀ ⟶ X` along `s` (`exists_step_of_isNormalizedBlowup`). The given `g` is isomorphic to `g₀` over `X`, and `𝔗` is the restriction to `U` of the inverse image on `Z` of the Taylor ideal sheaf `𝔗₀` on `Z₀`. Then `t 𝒪_Z = (s 𝒪_Z)^d 𝔗`, so the normalized blowup of `Z` along `𝔗` followed by `g` is the normalized blowup along `s t` (Proposition 6.2.10(3)). The input is Appendix A.3.2 (`KatoChartNear`); Lemma 9.1.8 is proved in characteristic `p`. -/
+The step `s t` comes from one normalized blowup `g₀ : Z₀ ⟶ X` along `s` (`exists_step_of_isNormalizedBlowup`). The given `g` is isomorphic to `g₀` over `X`, and `𝔗` is the restriction to `U` of the inverse image on `Z` of the Taylor ideal sheaf `𝔗₀` on `Z₀`. Then `t 𝒪_Z = (s 𝒪_Z)^d 𝔗`, so the normalized blowup of `Z` along `𝔗` followed by `g` is the normalized blowup along `s t` (Proposition 6.2.10(3)). Appendix A.3.2 (`katoChartNear`) and Lemma 9.1.8 are proved in characteristic `p`. -/
 theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hCN : KatoChartNear.{u} p)
+    (hs : IsAdmissible π s) (hJ : IsAdmissible π J)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧
@@ -80,7 +80,7 @@ theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
   have hX : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x) := fun x => (hnormal x).2
   have hsN : IsNowhereDense (s.support : Set X) := hπ.mono hs
   obtain ⟨Z₀, g₀, hg₀⟩ := exists_isNormalizedBlowup X h s hsN
-  obtain ⟨T₀, hJT, hTτ⟩ := taylorIdealSheaf_of_finiteType hCN k hk h π s J Z₀ g₀ hg₀
+  obtain ⟨T₀, hJT, hTτ⟩ := taylorIdealSheaf_of_finiteType (katoChartNear p) k hk h π s J Z₀ g₀ hg₀
   obtain ⟨t, d, ht, htsupp, hadm, hstep⟩ := exists_step_of_isNormalizedBlowup hnormal hπ hs hJ
     k h hg₀ hJT hTτ
   refine ⟨s * t, hadm, hstep, fun Z g hg => ?_⟩
@@ -122,7 +122,7 @@ theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
   obtain ⟨Y, q, hq⟩ := exists_isNormalizedBlowup Z (g ≫ h) (T₀.comap e.hom) hTN
   have hf : IsNormalizedBlowup (q ≫ g) (s * t) :=
     hg.comp_of_comap_eq (.of_field h) hX hsN hTN hteq htsupp' hq
-  obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus hCN k hk (g ≫ h)
+  obtain ⟨U, hU, -⟩ := exists_taylorIdeal_logRegularLocus (katoChartNear p) k hk (g ≫ h)
     (fun z => (hg.isNormal z).1) (fun z => (hg.isNormal z).2) (π.comap g) (J.comap g)
   refine ⟨Y, q ≫ g, q, hf, rfl, U, hU, (T₀.comap e.hom).comap U.ι, hq.morphismRestrict U,
     fun z C n b hb τ hτ => ?_⟩
@@ -131,17 +131,17 @@ theorem exists_step_taylorIdeal [IsIntegral X] [IsNoetherian X]
     (stalkIdeal_comap T₀ e.hom (U.ι z))).trans (pullbackIdealAt_comp U.ι e.hom T₀ z).symm)]
   exact stalkIdeal_map_eq_taylorCoeffIdeal (U.ι ≫ e.hom) hcomp hTτ z C n b hb τ hτ
 
-/-- **Proposition 9.3.5(2) of Volume 10** of the handbook. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideal sheaves. The step `s' = step(s, J)` is an admissible log refinement of `s` (Definition 9.3.2), and every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. The ideal sheaf `𝔗` on the log regular locus `U` of `exists_step_taylorIdeal` is generated at every point by the monomials of a log chart that it contains (Lemma 9.1.6(3), `stalkIdeal_eq_span_mono`), and monomials are boundary sections. The input is Appendix A.3.2 (`KatoChartNear`); Lemma 9.1.8 is proved in characteristic `p`. -/
+/-- **Proposition 9.3.5(2) of Volume 10** of the handbook. Let `X` be an integral normal Noetherian scheme of finite type over an F-finite field `k` of characteristic `p`, `π` an ideal sheaf whose support is nowhere dense, and `s` and `J` admissible ideal sheaves. The step `s' = step(s, J)` is an admissible log refinement of `s` (Definition 9.3.2), and every normalized blowup along `s'` has the property `IsStepAt` at every point of the link. The ideal sheaf `𝔗` on the log regular locus `U` of `exists_step_taylorIdeal` is generated at every point by the monomials of a log chart that it contains (Lemma 9.1.6(3), `stalkIdeal_eq_span_mono`), and monomials are boundary sections. Appendix A.3.2 (`katoChartNear`) and Lemma 9.1.8 are proved in characteristic `p`. -/
 theorem exists_isLogRefinement_step [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} [Fact p.Prime] {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
-    (hs : IsAdmissible π s) (hJ : IsAdmissible π J) (hCN : KatoChartNear.{u} p)
+    (hs : IsAdmissible π s) (hJ : IsAdmissible π J)
     (k : Type u) [Field k] [CharP k p] (hk : IsFFiniteField k p)
     (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] :
     ∃ s' : X.IdealSheafData, IsAdmissible π s' ∧ IsLogRefinement π s s' ∧
       ∀ (Y : Scheme.{u}) (f : Y ⟶ X), IsNormalizedBlowup f s' →
         ∀ w : LinkPoint X π, IsStepAt p f π s J w.toBethPoint := by
-  obtain ⟨s', hadm, hstep, hT⟩ := exists_step_taylorIdeal hnormal hπ hs hJ hCN k hk h
+  obtain ⟨s', hadm, hstep, hT⟩ := exists_step_taylorIdeal hnormal hπ hs hJ k hk h
   refine ⟨s', hadm, fun Z g hg => ?_, hstep⟩
   obtain ⟨Y, f, q, hf, hqf, U, hU, T, hqT, hTτ⟩ := hT Z g hg
   refine ⟨Y, f, q, hf, hqf, U, hU, T, hqT, fun (z : U.toScheme) => ?_⟩

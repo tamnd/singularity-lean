@@ -13,7 +13,7 @@ import Singularity.Control.LogChartNear
 
 Handbook: Volume 10, Theorem 12.1.3 (the toric step, item A.3.4 of Appendix A), the cone complex and charts of a log regular scheme in the proof in characteristic `p`, for schemes of finite type over an F-finite field of characteristic `p`. Kato's general A.3.4 stays cited outside that setting.
 
-Let `W` be a log regular scheme for an ideal sheaf `π`, of finite type over an F-finite field of characteristic `p`, with normal local rings. Pick a log chart `C x` and a chart neighbourhood `N x` at every point. The generic points of the log strata (`Singularity.IsLogStratumPoint`) are finite in number, and ordered by specialization they are the cells of a cone complex: the monoid of a cell `η` is the monoid of `C η`, and the map of `s ⤳ t` is the face map `Singularity.faceMap` (`Singularity.logFanComplex`). Every point `z` specializes from a unique generic point `η_z` of a log stratum whose prime in `𝒪_{W,z}` is the stratum ideal of the maximal ideal, the face map of `η_z ⤳ z` is bijective, and pulling the chart neighbourhood of `z` back along it gives the chart at `z` of the log fan data (`Singularity.exists_logFanData`).
+Let `W` be a log regular scheme for an ideal sheaf `π`, of finite type over an F-finite field of characteristic `p`, with normal local rings. Pick a log chart `C x` and a chart neighbourhood `N x` at every point. The generic points of the log strata (`Singularity.IsLogStratumPoint`) are finite in number, and ordered by specialization they are the cells of a cone complex: the monoid of a cell `η` is the monoid of `C η`, and the map of `s ⤳ t` is the face map `Singularity.faceMap` (`Singularity.logFanComplex`). Every point `z` specializes from a unique generic point `η_z` of a log stratum whose prime in `𝒪_{W,z}` is the stratum ideal of the maximal ideal, the face map of `η_z ⤳ z` is bijective, and pulling the chart neighbourhood of `z` back along it gives the chart at `z` of the log fan data (`Singularity.nonempty_logFanData`).
 
 ## The proof
 
@@ -26,8 +26,7 @@ Let `W` be a log regular scheme for an ideal sheaf `π`, of finite type over an 
 
 * `Singularity.logFanComplex`: the cone complex of the generic points of the log strata.
 * `Singularity.nonempty_logFanData_of_finite`: the log fan data from charts and chart neighbourhoods with finitely many log strata.
-* `Singularity.exists_logFanData`: the log fan data of a log regular scheme, given Appendix A.3.2 (`KatoChartNear`).
-* `Singularity.nonempty_logFanData`: the same with Appendix A.3.2 supplied by `Singularity.katoChartNear`.
+* `Singularity.nonempty_logFanData`: the log fan data of a log regular scheme, with Appendix A.3.2 supplied by `Singularity.katoChartNear`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing Topology
@@ -299,25 +298,17 @@ theorem nonempty_logFanData_of_finite (hfin : {η : W | IsLogStratumPoint π η}
 
 end Assembly
 
-/-- **The log fan data of a log regular scheme** (Volume 10, proof of Theorem 12.1.3, Kato [Kat94, (11.6)]), given Appendix A.3.2 (`KatoChartNear`), for a log regular scheme of finite type over an F-finite field of characteristic `p` with normal local rings. -/
-theorem exists_logFanData {p : ℕ} [Fact p.Prime] (hK : KatoChartNear.{u} p) (k : Type u) [Field k]
-    [CharP k p] (hk : IsFFiniteField k p) {W : Scheme.{u}} (f : W ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
+/-- **The log fan data of a log regular scheme** (Volume 10, proof of Theorem 12.1.3, Kato [Kat94, (11.6)]) of finite type over an F-finite field of characteristic `p` with normal local rings, with Appendix A.3.2 supplied by `katoChartNear`. -/
+theorem nonempty_logFanData {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
     (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData} (hπ : π ≠ ⊥)
     (hreg : ∀ x : W, IsLogRegularAt π x) : Nonempty (LogFanData W π) := by
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
   let C : ∀ x : W, LogChart (W.presheaf.stalk x) (stalkIdeal π x) :=
     fun x => Classical.choice (hreg x)
   exact nonempty_logFanData_of_finite (fun x => natCast_eq_zero_stalk k f x)
-    (fun x => (exists_chartNbhd hK k hk f hd hn hπ x (C x)).some)
-    (finite_setOf_isLogStratumPoint hK k hk f hd hn hπ hreg)
-
-/-- **The log fan data of a log regular scheme** of finite type over an F-finite field of characteristic `p` with normal local rings (Volume 10, proof of Theorem 12.1.3), with Appendix A.3.2 supplied by `katoChartNear`. -/
-theorem nonempty_logFanData {p : ℕ} [Fact p.Prime] (k : Type u) [Field k] [CharP k p]
-    (hk : IsFFiniteField k p) {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    [QuasiCompact f] (hd : ∀ x : W, IsDomain (W.presheaf.stalk x))
-    (hn : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x)) {π : W.IdealSheafData} (hπ : π ≠ ⊥)
-    (hreg : ∀ x : W, IsLogRegularAt π x) : Nonempty (LogFanData W π) :=
-  exists_logFanData (katoChartNear p) k hk f hd hn hπ hreg
+    (fun x => (exists_chartNbhd k hk f hd hn hπ x (C x)).some)
+    (finite_setOf_isLogStratumPoint k hk f hd hn hπ hreg)
 
 end Singularity
