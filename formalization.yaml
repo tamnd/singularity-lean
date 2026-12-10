@@ -96945,6 +96945,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): over a perfect field, given RescaledBaseCase and CorankZeroTight, every configuration of corank 0 with ground-fixing flows and polynomial models has a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.nearSubalgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): for a k-subalgebra R of Omega with |R| <= 1, a point Q : R -> Omega and delta <= 1, the k-subalgebra of the f in R with |Q f - f| <= delta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_map_sub_le_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): if |Q f - f| <= delta < 1 on a subalgebra T, then the same bound holds on the local ring R_T, since |Q s| = 1 when |s| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_map_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a1) a point Q of the ring R of a regular local chart with |Q f - f| < 1 on R and |Q xi_l - xi_l| <= delta on the coordinates has |Q f - f| <= delta on R, by the Newton method at the generator theta of the standard etale presentation (Lemma 13.3.3(c)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_map_sub_le_of_le_normalizer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a1) under the relative bound |Q xi_l - xi_l| <= delta |n_l| on the coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_map_sub_le_mul_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a2) under the relative bound with delta < 1, |Q f - f| <= delta |f| for every monomial f = e z^m of the chart that lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.algHom_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-lift, part (a)). Volume 10, Section 21.3, Part 2 and Definition 20.1.6 (map node SG0V10010K): (a3) two points of the ring of a regular local chart that are near the inclusion and agree on the coordinates are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.mem_range_map_iff
       kind: theorem
       status: proved
