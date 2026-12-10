@@ -18,11 +18,11 @@ Definition 23.2.1 and Theorem 23.2.2 of Volume 10 of the handbook, which are Def
 ## Main results
 
 * `resolution_of_FU`: Theorem 23.2.2(a). If `Res_n(k)` holds for every F-finite subfield `k` of a field `K` of class (FU) over which `K` is separable, then `Res_n(K)` holds.
-* `resolution_of_FU_of_statements`: Theorem 23.2.2(b). The same conclusion from the hypotheses of Theorem 22.1.1 for each such `k`.
+* `resolution_of_FU_charP`: Theorem 23.2.2(b), which is Theorem 1.6.6. The same conclusion from the hypotheses of Theorem 22.1.1 for each such `k`.
 
 ## The proof
 
-The proof of the book uses Proposition 23.1.3 and Theorem 23.1.4. Proposition 23.1.3 is `exists_model_over_subfield` and `isVariety_of_isPullback_specOfSubfield` of `Singularity/AllFields/FieldOfDefinition.lean`, which use the proved Appendices A.6.1, A.6.2 and A.6.4 (`schemeOverFilteredUnion_of_isSeparated`, `fpqcDescentSeparated_holds` and `krullDimBaseChangeField_holds`). Theorem 23.1.4 is `isVariety_baseChange_of_separable` and `strongResolution_baseChange_of_separable` of `Singularity/AllFields/SeparableDescent.lean`, which use the proved Appendices A.6.3 (`separableGeometricallyRegular_holds`), A.6.4 (`reducedBaseChangeSeparable_holds`) and A.6.5 (`blowupFlatBaseChange_holds`). Part (b) uses Theorem 22.1.1(2) in the conditional form `resolution_of_statements`, so it also takes the inputs of Theorem 12.3.1 as a hypothesis, as that theorem does.
+The proof of the book uses Proposition 23.1.3 and Theorem 23.1.4. Proposition 23.1.3 is `exists_model_over_subfield` and `isVariety_of_isPullback_specOfSubfield` of `Singularity/AllFields/FieldOfDefinition.lean`, which use the proved Appendices A.6.1, A.6.2 and A.6.4 (`schemeOverFilteredUnion_of_isSeparated`, `fpqcDescentSeparated_holds` and `krullDimBaseChangeField_holds`). Theorem 23.1.4 is `isVariety_baseChange_of_separable` and `strongResolution_baseChange_of_separable` of `Singularity/AllFields/SeparableDescent.lean`, which use the proved Appendices A.6.3 (`separableGeometricallyRegular_holds`), A.6.4 (`reducedBaseChangeSeparable_holds`) and A.6.5 (`blowupFlatBaseChange_holds`). Part (b) uses Theorem 22.1.1(2) in characteristic `p` (`resolution_charP`), so its only hypotheses are the open hypotheses of the book.
 -/
 
 open AlgebraicGeometry CategoryTheory Limits
@@ -50,14 +50,17 @@ theorem resolution_of_FU (hK : IsFU p K)
   exact ⟨_, _, _, strongResolution_baseChange_of_separable hK₀ hq hJ₀
     (IsPullback.of_hasPullback π₀ q)⟩
 
-/-- **Resolution over fields of class (FU)** (Theorem 23.2.2(b)). Let `K` be a field of characteristic `p` in class (FU). Assume the hypotheses of Theorem 22.1.1 for `n` and every F-finite subfield `k ⊆ K` such that `K / k` is separable: Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 (`MainInputsOver p n k`), and the inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs p`). Then every reduced separated scheme of finite type over `K` of dimension at most `n` has a strong resolution by one blowup. -/
-theorem resolution_of_FU_of_statements (hK : IsFU p K)
-    (h : ∀ k : Subfield K, IsFFiniteField k p → IsSeparablyPlaced p k → MainInputsOver p n k)
-    (hin : OneBlowup.OneBlowupInputs.{u} p) :
+/-- **Theorem 1.6.6** of Volume 10 (Theorem 23.2.2(b)) in characteristic `p`, resolution over fields of class (FU). Let `K` be a field of characteristic `p` in class (FU).
+
+Assume, for every F-finite subfield `k ⊆ K` with `K / k` separable, the open Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)` and a positive answer to Question 8.4.3 (a), (b) and (c) (`MainInputsOver p n k`). There is no other hypothesis, as in `resolution_charP`.
+
+Then every reduced separated scheme of finite type over `K` of dimension at most `n` has a strong resolution by one blowup. -/
+theorem resolution_of_FU_charP (hK : IsFU p K)
+    (h : ∀ k : Subfield K, IsFFiniteField k p → IsSeparablyPlaced p k → MainInputsOver p n k) :
     ResolutionOver n K := by
   refine resolution_of_FU hK fun k hF hk X f _ hX => ?_
   obtain ⟨W, π, J, -, hJ, -⟩ :=
-    (resolution_of_statements k hF (h k hF hk) hin).resolution X f hX
+    (resolution_charP k hF (h k hF hk)).resolution X f hX
   exact ⟨W, π, J, hJ⟩
 
 end Singularity
