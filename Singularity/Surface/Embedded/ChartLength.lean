@@ -157,9 +157,7 @@ theorem smul_chartCurve_mk {n : ℕ} {f : R} (hf : f ∈ maximalIdeal R ^ n) (r 
     r • (Ideal.Quotient.mk (span {quadraticStrictTransform x n hf}) b : chartCurve x n hf) =
       Ideal.Quotient.mk _ (algebraMap R (blowupChart R x) r * b) := by
   rw [← Algebra.smul_def]
-  first
-  | rfl
-  | exact (map_smul (Ideal.Quotient.mkₐ R (span {quadraticStrictTransform x n hf})) r b).symm
+  rfl
 
 theorem notMem_span_of_notMem_sup {f : R} {n : ℕ}
     (ht : f ∉ span {x} ⊔ maximalIdeal R ^ (n + 1)) : f ∉ span {x} :=
@@ -448,9 +446,7 @@ theorem length_chartCurve_quotient_range (hn : n ≠ 0) :
       LinearMap.range (Algebra.linearMap R (chartCurve x n hf))) = n.choose 2 := by
   have hR : ringKrullDim R = 2 := by
     rw [hd]
-    first
-    | rfl
-    | norm_num
+    rfl
   set O' := chartCurve x n hf
   set N := LinearMap.range (Algebra.linearMap R O')
   set L := x ^ (n - 1) • (⊤ : Submodule R O')
