@@ -131,38 +131,9 @@ theorem deg_congr {Q Q' : ℕ → K[X]} {j : ℕ} (h : ∀ i < j, ν (Q i) = ν 
     rw [deg_succ, deg_succ, idx_congr fun i hi => h i (Nat.lt_succ_of_le hi),
       ih fun i hi => h i (hi.trans j.lt_succ_self)]
 
-/-- Admissibility of length `l` depends only on `Q 0, ..., Q (l - 1)`. -/
-theorem isAdmissible_congr {Q Q' : ℕ → K[X]} {l : ℕ} (h : ∀ i < l, Q i = Q' i)
-    (hQ : IsAdmissible ν Q l) : IsAdmissible ν Q' l := by
-  have hdeg : ∀ j < l, deg ν Q j = deg ν Q' j := fun j hj =>
-    deg_congr fun i hi => by rw [h i (hi.trans hj)]
-  have hidx : ∀ j < l, idx ν Q j = idx ν Q' j := fun j hj =>
-    idx_congr fun i hi => by rw [h i (lt_of_le_of_lt hi hj)]
-  refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj => ?_, fun j hj => ?_⟩
-  · rw [← h j hj]
-    exact hQ.monic j hj
-  · rw [← h j hj, ← hdeg j hj]
-    exact hQ.natDegree_eq j hj
-  · intro g hg hgd
-    rw [← h j hj]
-    exact hQ.isLeast j hj g hg (by rw [hgd, hdeg j hj])
-  · rw [← hidx j hj]
-    exact hQ.idx_ne_zero j hj
-
 theorem isAdmissible_zero (Q : ℕ → K[X]) : IsAdmissible ν Q 0 :=
   ⟨fun j hj => absurd hj (Nat.not_lt_zero j), fun j hj => absurd hj (Nat.not_lt_zero j),
     fun j hj => absurd hj (Nat.not_lt_zero j), fun j hj => absurd hj (Nat.not_lt_zero j)⟩
-
-/-- An admissible sequence of length `l + 1` is an admissible sequence of length `l` with a next polynomial `Q l` of the largest value in `S(d_{l+1})` and a finite index `e_{l+1}`. -/
-theorem isAdmissible_succ_iff {Q : ℕ → K[X]} {l : ℕ} :
-    IsAdmissible ν Q (l + 1) ↔
-      IsAdmissible ν Q l ∧ IsMaxMonic ν (deg ν Q l) (Q l) ∧ idx ν Q l ≠ 0 := by
-  constructor
-  · intro h
-    exact ⟨h.mono l.le_succ, ⟨h.monic l l.lt_succ_self, h.natDegree_eq l l.lt_succ_self,
-      h.isLeast l l.lt_succ_self⟩, h.idx_ne_zero l l.lt_succ_self⟩
-  · rintro ⟨h, ⟨hm, hd, hl⟩, hi⟩
-    exact T3CaseAInfinite.IsAdmissible.succ h hm hd hl hi
 
 end Congr
 

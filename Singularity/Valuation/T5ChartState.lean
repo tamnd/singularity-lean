@@ -68,16 +68,6 @@ variable {E F : Type*} [Field E] [Field F] [Algebra E F]
 noncomputable def chartVar (t : F) (c μ : E) : F :=
   (t - algebraMap E F c) / algebraMap E F μ
 
-theorem chartVar_def (t : F) (c μ : E) :
-    chartVar t c μ = (t - algebraMap E F c) / algebraMap E F μ :=
-  rfl
-
-/-- The element `t` is `c + μ t'`. -/
-theorem eq_add_mul_chartVar (t : F) (c : E) {μ : E} (hμ : μ ≠ 0) :
-    t = algebraMap E F c + algebraMap E F μ * chartVar t c μ := by
-  have : algebraMap E F μ ≠ 0 := (_root_.map_ne_zero _).mpr hμ
-  rw [chartVar_def, mul_div_cancel₀ _ this, add_sub_cancel]
-
 variable {k : Type*} [Field k] [Algebra k E] [Algebra k F] [IsScalarTower k E F]
 
 /-- **The chart ring** (Volume 9, Lemma 3.45.17 of the handbook for one variable, Step 3 of the proof of Theorem 3.58.7, and the note q65, Lemma 3.1). Let `R` be a `k`-subalgebra of `E`, let `D` be a finite subset of `R`, and let `t' ∈ F`. The ring `R'` with the map `ι : R → R'` is the ring `R[t']` localized at `(𝔪, t')`:
@@ -434,10 +424,6 @@ variable {A : Type*} [CommRing A] {f : A[X]}
 /-- The polynomial `Σ_{i < N} X^i q_i(f)` for `q : Fin N → A[X]`. -/
 noncomputable def basisSum (f : A[X]) {N : ℕ} (q : Fin N → A[X]) : A[X] :=
   ∑ i : Fin N, X ^ (i : ℕ) * (q i).comp f
-
-theorem basisSum_def {N : ℕ} (q : Fin N → A[X]) :
-    basisSum f q = ∑ i : Fin N, X ^ (i : ℕ) * (q i).comp f :=
-  rfl
 
 /-- The sum for `q_i = a_i + X r_i` is the sum for `a` plus `f` times the sum for `r`. -/
 theorem basisSum_C_add_X_mul {N : ℕ} (a : Fin N → A) (r : Fin N → A[X]) :

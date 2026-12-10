@@ -307,10 +307,6 @@ def ladderField (S : Set F) (t : F) (n : ℕ) : IntermediateField k F :=
 
 variable {k p} {S : Set F} {t : F}
 
-/-- The rung `0` is `k(t, S)`, that is `F` itself. -/
-theorem ladderField_zero : ladderField k p S t 0 = IntermediateField.adjoin k (insert t S) := by
-  rw [ladderField, pow_zero, pow_one]
-
 /-- The element `t^{p^n}` lies in the rung `n`. -/
 theorem pow_mem_ladderField (n : ℕ) : t ^ p ^ n ∈ ladderField k p S t n :=
   IntermediateField.subset_adjoin k _ (Set.mem_insert _ _)
@@ -348,11 +344,6 @@ theorem restrictScalars_adjoin_ladderField_succ (n : ℕ) :
   · rw [ladderField, IntermediateField.adjoin_le_iff, Set.insert_subset_iff]
     refine ⟨IntermediateField.subset_adjoin k _ (Or.inr rfl), fun s hs => ?_⟩
     exact IntermediateField.subset_adjoin k _ (Or.inl (Set.mem_insert_of_mem _ hs))
-
-/-- The `p`-th power of the element of the step lies in the base: `(t^{p^n})^p ∈ P_{i, n+1}`. -/
-theorem pow_mem_ladderField_succ (n : ℕ) : (t ^ p ^ n) ^ p ∈ ladderField k p S t (n + 1) := by
-  rw [← pow_pow_succ]
-  exact pow_mem_ladderField (n + 1)
 
 end LadderField
 
@@ -476,11 +467,6 @@ theorem deficit_mem {m e : ℕ} (h1 : m ≤ e) (h2 : e < m + 2) :
     deficit m e = 1 ∨ deficit m e = 2 := by
   unfold deficit
   omega
-
-/-- **Equal degrees give equal deficits.** If `[Ĝ : Ĝ^p] = p^e = p^{e'} = [Ĝ' : Ĝ'^p]` with `p > 1`, then `δ(G) = δ(G')` for the same `m`. -/
-theorem deficit_eq_of_pow_eq {p m e e' : ℕ} (hp : 1 < p) (h : p ^ e = p ^ e') :
-    deficit m e = deficit m e' := by
-  rw [Nat.pow_right_injective hp h]
 
 variable (R : Type*) [Field R] (p : ℕ) [ExpChar R p]
 

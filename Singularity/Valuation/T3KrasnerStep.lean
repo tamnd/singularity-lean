@@ -152,12 +152,6 @@ theorem isApprox_iff_mem_closure {s : Set Ω} {y : Ω} :
 
 variable [IsAlgClosed Ω] {K : Type*} [Field K] [Algebra K Ω]
 
-/-- **The Krasner step over a henselian field, with the closure.** Let `E ≤ H` be intermediate fields of `Ω | K`, and let `H` be henselian. If `y` is separable over `E` and `y` lies in the closure of `H`, then `y ∈ H`. -/
-theorem mem_of_isHenselianIn_of_mem_closure {E H : IntermediateField K Ω}
-    (hH : IsHenselianIn (Valued.v : Valuation Ω ℝ≥0) H) (hEH : E ≤ H) {y : Ω}
-    (hsep : IsSeparable E y) (hy : y ∈ closure (H : Set Ω)) : y ∈ H :=
-  mem_of_isHenselianIn_of_isApprox _ hH hEH hsep (isApprox_iff_mem_closure.2 hy)
-
 /-- **The Krasner step, with the closure** (Volume 9, Lemma 3.45.11 of the handbook). If `y` is separable over `F` and lies in the closure of `F`, then `y ∈ h(F)`. -/
 theorem mem_henselization_of_mem_closure {F : IntermediateField K Ω} {y : Ω}
     (hsep : IsSeparable F y) (hy : y ∈ closure (F : Set Ω)) :

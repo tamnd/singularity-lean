@@ -61,9 +61,6 @@ theorem mem_pPow {p l : ℕ} {Γ₀ : AddSubgroup ℝ} {x : ℝ} :
     x ∈ pPow p l Γ₀ ↔ ∃ y ∈ Γ₀, (p : ℝ) ^ l * y = x := by
   simp [pPow]
 
-theorem pPow_zero (p : ℕ) (Γ₀ : AddSubgroup ℝ) : pPow p 0 Γ₀ = Γ₀ := by
-  ext x; simp [mem_pPow]
-
 theorem mul_mem_pPow_succ {p l : ℕ} {Γ₀ : AddSubgroup ℝ} {x : ℝ} (hx : x ∈ pPow p l Γ₀) :
     (p : ℝ) * x ∈ pPow p (l + 1) Γ₀ := by
   obtain ⟨y, hy, rfl⟩ := mem_pPow.1 hx
@@ -78,13 +75,6 @@ theorem pPow_succ_le (p l : ℕ) (Γ₀ : AddSubgroup ℝ) : pPow p (l + 1) Γ�
 
 theorem pPow_anti (p : ℕ) (Γ₀ : AddSubgroup ℝ) : Antitone fun l => pPow p l Γ₀ :=
   antitone_nat_of_succ_le fun l => pPow_succ_le p l Γ₀
-
-theorem pPow_le (p l : ℕ) (Γ₀ : AddSubgroup ℝ) : pPow p l Γ₀ ≤ Γ₀ := by
-  simpa [pPow_zero] using pPow_anti p Γ₀ (Nat.zero_le l)
-
-/-- For `p = 2` and `l = 1` the group `pPow 2 1 Γ₀` is the group `2Γ₀` of `T5TestTwoExponents`. -/
-theorem pPow_two_one (Γ₀ : AddSubgroup ℝ) : pPow 2 1 Γ₀ = T5TestTwoExponents.two Γ₀ := by
-  ext x; simp [mem_pPow, T5TestTwoExponents.mem_two]
 
 /-! ### Exponent sequences, recurring classes and (NR) -/
 
@@ -601,4 +591,3 @@ theorem dyadic_no_finite_basis {ι : Type*} [Finite ι] (b : Basis ι ℤ dyadic
 end Exercise7
 
 end Singularity.T5ConditionNR
-

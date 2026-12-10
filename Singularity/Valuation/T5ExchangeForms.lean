@@ -111,12 +111,6 @@ def IsFirstContinuous (p : ℕ) (V : ValuationSubring F) {m : ℕ} (x : Fin m �
     Prop :=
   HasFiniteDistance V (adjoin k (insert t₂ (insert (t₁ ^ p) (Set.range x)))) t₁
 
-/-- If neither derivation is discontinuous, then `∂₁` is continuous. -/
-theorem isFirstContinuous_of_not_isDiscontinuous {p : ℕ} {V : ValuationSubring F} {m : ℕ}
-    {x : Fin m → F} {t₁ t₂ : F} (h : ¬ T5HenselDescent.IsDiscontinuous k p V x t₁ t₂) :
-    IsFirstContinuous k p V x t₁ t₂ :=
-  not_not.1 fun h' => h (Or.inl h')
-
 end Words
 
 /-! ### The forms of exchange of Definition 9.71.1 -/

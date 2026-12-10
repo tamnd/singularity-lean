@@ -487,12 +487,6 @@ theorem propertyMSecondLevel_of_hypotheses (h : T5Hypotheses.{u} p)
     (propertyMSecondLevelTranscendental_of_hypotheses
       h.toT5DescentHypotheses.toT5TranscendentalHypotheses)
 
-/-- **The statement of Part T5-R in the transcendental case from all the hypotheses.** The same as `propertyMSecondLevelTranscendental_of_hypotheses`, from `T5Hypotheses p`. -/
-theorem propertyMSecondLevelTranscendental_of_t5Hypotheses (h : T5Hypotheses.{u} p) :
-    PropertyMSecondLevelTranscendental.{u} p :=
-  propertyMSecondLevelTranscendental_of_hypotheses
-    h.toT5DescentHypotheses.toT5TranscendentalHypotheses
-
 /-- **The second level exchange gives its weak form.** The weak form has more hypotheses and the same conclusion.
 
 vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/

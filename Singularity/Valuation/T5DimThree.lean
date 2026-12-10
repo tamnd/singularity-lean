@@ -233,12 +233,6 @@ def PropertyMSecondLevelDimThree (p : ℕ) : Prop :=
     (V : ValuationSubring F), (∀ a : k, algebraMap k F a ∈ V) → ringKrullDim V = 1 →
       ∀ (x : Fin 1 → F) (t₁ t₂ : F), IsRationalSecondLevel k V x t₁ t₂ → HasPropertyM k V
 
-/-- **Part T5-R gives Part T5-R for `m = 1`.** The statement for `m = 1` is a special case. -/
-theorem propertyMSecondLevelDimThree_of_propertyMSecondLevel (h : PropertyMSecondLevel.{u} p) :
-    PropertyMSecondLevelDimThree.{u} p := by
-  intro hp k F _ _ _ _ _ V hk hV x t₁ t₂ hd
-  exact h hp k F V hk hV 1 x t₁ t₂ hd
-
 /-- **Dimension three** (box A5, Part 9, Theorem 9.2.4, part 4, of the handbook). For each `p`, the statement `PropertyMDimThree p` holds. For `m = 1` the distance `λ₁` is infinite (`not_hasFiniteDistance_first`), so cell 1 gives M(`F`) (`hasPropertyM_of_not_hasFiniteDistance`). -/
 theorem propertyMDimThree_holds (p : ℕ) : PropertyMDimThree.{u} p := by
   intro hp k F _ _ _ _ _ V hk hV x t₁ t₂ h

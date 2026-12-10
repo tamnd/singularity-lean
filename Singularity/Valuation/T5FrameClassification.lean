@@ -73,14 +73,6 @@ theorem nsmul_le_coe_iff {p : ℕ} (hp : 0 < p) (x : WithTop ℝ) (r : ℝ) :
     rw [← coe_mul_eq_nsmul, WithTop.coe_le_coe, WithTop.coe_le_coe,
       le_div_iff₀ (Nat.cast_pos.2 hp), mul_comm]
 
-theorem nsmul_lt_coe_iff {p : ℕ} (hp : 0 < p) (x : WithTop ℝ) (r : ℝ) :
-    p • x < (r : WithTop ℝ) ↔ x < ((r / p : ℝ) : WithTop ℝ) := by
-  induction x using WithTop.recTopCoe with
-  | top => simp [nsmul_top_eq hp.ne']
-  | coe s =>
-    rw [← coe_mul_eq_nsmul, WithTop.coe_lt_coe, WithTop.coe_lt_coe,
-      lt_div_iff₀ (Nat.cast_pos.2 hp), mul_comm]
-
 theorem lt_of_nsmul_lt_nsmul {p : ℕ} {x y : WithTop ℝ} (h : p • x < p • y) : x < y :=
   lt_of_not_ge fun hyx => absurd (nsmul_le_nsmul_of_le hyx p) (not_le.2 h)
 

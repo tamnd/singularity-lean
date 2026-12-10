@@ -163,11 +163,6 @@ theorem subfieldValued_v (N : Subfield Ω) (x : N) :
   apply NNReal.eq
   exact norm_eq (x : Ω)
 
-/-- **The uniform structure of a subfield.** The uniform structure of `subfieldValued N` is the uniform structure of `N` as a subspace of `Ω`. -/
-theorem subfieldValued_uniformSpace (N : Subfield Ω) :
-    (subfieldValued N).toUniformSpace = instUniformSpaceSubtype :=
-  rfl
-
 /-- **The valuation of a subfield is not trivial.** If some `x ∈ N` has `v x ≠ 0` and `v x ≠ 1`, then the valuation of `subfieldValued N` is not trivial. -/
 theorem isNontrivial_subfieldValued {N : Subfield Ω}
     (h : ∃ x ∈ N, Valued.v x ≠ 0 ∧ Valued.v x ≠ 1) : ((subfieldValued N).v).IsNontrivial := by
