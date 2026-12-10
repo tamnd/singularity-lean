@@ -27659,6 +27659,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), face maps of the log fan, a log chart of a Noetherian local ring composed with an isomorphism from a toric monoid is a face chart along the trivial face.'
+    - name: Singularity.kerFace
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the elements of Q that a monoid map from Q sends to 0, as a submonoid of Z^r.'
+    - name: Singularity.mem_kerFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, membership in the kernel face of a monoid map.'
+    - name: Singularity.isFaceOf_kerFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the kernel of a monoid map to a sharp monoid is a face.'
+    - name: Singularity.linearExtend_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear extension of a surjective monoid map onto a monoid with full lattice is surjective.'
+    - name: Singularity.injective_of_surjective_of_rank_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, a surjective monoid map between monoids with full lattices of the same rank is injective.'
+    - name: Singularity.FaceMapComplex
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, a finite poset of sharp toric monoids with surjective monoid maps that compose, whose kernel faces have complementary ranks, realize every face and order the cells.'
+    - name: Singularity.FaceMapComplex.proj
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear map of the lattices extending the monoid map of a pair of cells.'
+    - name: Singularity.FaceMapComplex.proj_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear face map agrees with the monoid map on the monoid.'
+    - name: Singularity.FaceMapComplex.proj_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear face map is surjective.'
+    - name: Singularity.FaceMapComplex.proj_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear face map of a cell to itself is the identity.'
+    - name: Singularity.FaceMapComplex.proj_trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear face maps compose.'
+    - name: Singularity.FaceMapComplex.map_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the linear face map carries the monoid of the larger cell onto the monoid of the smaller one.'
+    - name: Singularity.FaceMapComplex.mem_closure_of_proj_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the kernel of a linear face map is spanned by the elements of the monoid it contains.'
+    - name: Singularity.FaceMapComplex.exists_proj_of_isFace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, every face of the monoid of a cell is the kernel face of a linear face map.'
+    - name: Singularity.FaceMapComplex.le_of_proj
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the cells under a cell are ordered like the kernels of their linear face maps.'
+    - name: Singularity.FaceMapComplex.toConeComplex
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the cone complex of a face map complex, with the linear extensions of the monoid maps as face maps.'
+    - name: Singularity.FaceMapComplex.cell_toConeComplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the cells of the cone complex are the cells of the face map complex.'
+    - name: Singularity.FaceMapComplex.rank_toConeComplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the ranks of the cone complex are the given ranks.'
+    - name: Singularity.FaceMapComplex.monoid_toConeComplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the monoids of the cone complex are the given monoids.'
+    - name: Singularity.FaceMapComplex.le_toConeComplex_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the order of the cone complex is the given order.'
+    - name: Singularity.FaceMapComplex.projMonoid_toConeComplex
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), cone complex of the log fan, the monoid face maps of the cone complex are the given monoid maps.'
     - name: Singularity.eSix_xChart_regular
       kind: theorem
       status: proved
