@@ -4,10 +4,12 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Large.Defs
 import Singularity.Flows.Proof.Large.Embedding
+import Singularity.Flows.Proof.Large.Gauss
 import Singularity.Flows.Proof.Large.Hahn
+import Singularity.Flows.Proof.Large.Residue
 
 /-!
 # Large valued fields
 
-The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), and the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`).
+The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`), and the first steps towards extending isometric embeddings into a large valued field: residues of elements of absolute value at most one (`Large/Residue.lean`) and the Gauss formulas with isometric extensions along algebraically independent tuples (`Large/Gauss.lean`).
 -/

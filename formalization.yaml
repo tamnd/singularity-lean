@@ -2559,6 +2559,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F12 of the plan for the proof of Statement F. In the setting of Statement F, a function field of characteristic p with a real absolute value whose valuation ring contains k embeds isometrically into a large valued field over k.'
+    - name: Singularity.LargeField.res
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. The residue of an element of absolute value at most one in the residue field of the valuation ring, and zero otherwise; it is additive and multiplicative on the valuation ring.'
+    - name: Singularity.LargeField.res_eq_res_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. Two elements of absolute value at most one have the same residue if and only if their difference has absolute value less than one.'
+    - name: Singularity.LargeField.isAlgClosed_residueField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. The residue field of an algebraically closed valued field is algebraically closed.'
+    - name: Singularity.LargeField.resSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. The residue field of a subfield S, as the subfield of residues of the elements of S of absolute value at most one.'
+    - name: Singularity.LargeField.mem_resSubfield_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. If S is an algebraically closed subfield, a residue algebraic over the residues of S is itself a residue of S.'
+    - name: Singularity.LargeField.exists_valuation_eq_of_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. If S is an algebraically closed subfield whose logarithmic values span the whole rational span, every nonzero element has the absolute value of an element of S.'
+    - name: Singularity.LargeField.valuation_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. A sum whose terms have pairwise distinct absolute values has the largest of them as its absolute value.'
+    - name: Singularity.LargeField.exists_extend_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. An embedding of a subfield M extends isometrically to M(a), sending a to a2, when a is algebraically independent over M and every polynomial over M has the same absolute value at a2 (after the embedding) as at a.'
+    - name: Singularity.LargeField.valuation_eval₂_eq_sup_of_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. The Gauss formula for a tuple of absolute value at most one whose residues are algebraically independent over the residues of the base: the absolute value of a polynomial is the largest absolute value of its coefficients.'
+    - name: Singularity.LargeField.valuation_eval₂_eq_sup_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F13 of the plan for the proof of Statement F. The Gauss formula for a tuple whose logarithmic values are rationally independent modulo those of the base: the absolute value of a polynomial is the largest absolute value of its terms.'
     - name: Singularity.RatFuncTranslation.derivY_algebraMap
       kind: theorem
       status: proved
