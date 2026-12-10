@@ -103,7 +103,8 @@ theorem le_flowNorm {g : K} (h : HasGaussNorm (fun a => (v a : ℝ)) ρ (θ.toRi
 /-- The absolute value `|g|` is at most the Gauss norm of a series with finite Gauss norm. -/
 theorem valuation_le_flowNorm {g : K}
     (h : HasGaussNorm (fun a => (v a : ℝ)) ρ (θ.toRingHom g)) : (v g : ℝ) ≤ flowNorm v θ ρ g := by
-  simpa using le_flowNorm h 0
+  have := le_flowNorm h 0
+  rwa [coeff_zero_apply, pow_zero, mul_one] at this
 
 /-- An element of index zero with a series of finite Gauss norm has Gauss norm `|g|`. -/
 theorem IsIndexZero.flowNorm_eq {g : K} (hg : IsIndexZero v θ ρ g)
@@ -112,7 +113,8 @@ theorem IsIndexZero.flowNorm_eq {g : K} (hg : IsIndexZero v θ ρ g)
   rw [flowNorm, PowerSeries.gaussNorm_eq]
   refine ciSup_le fun m => ?_
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · simp [← coeff_zero_eq_constantCoeff_apply]
+  · show ((v (θ.coeff 0 g) : ℝ)) * (ρ : ℝ) ^ 0 ≤ v g
+    rw [coeff_zero_apply, pow_zero, mul_one]
   · have := hg.2 m hm
     simp only [coeff_apply] at this
     exact_mod_cast this.le
