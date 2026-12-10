@@ -6,6 +6,7 @@ import Singularity.Flows.Terminal.BoundedSeries
 import Singularity.Flows.Terminal.Bridge
 import Singularity.Flows.Terminal.FlowContraction
 import Singularity.Flows.Terminal.HasseBound
+import Singularity.Flows.Terminal.Localization
 import Singularity.Flows.Terminal.Overconvergent
 import Singularity.Flows.Terminal.Ranks
 import Singularity.Flows.Terminal.StableFamily
@@ -21,6 +22,7 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.Bridge`: a function field `L` in `Ω` over a perfect field, with positive corank and bounded derivations, satisfies the hypotheses of Statement F, which then gives an approximate additive flow of `L` over `k`.
 * `Singularity.Flows.Terminal.Overconvergent`: every approximate additive flow over a perfect field is overconvergent, with a finitely generated subalgebra of `K` with fraction field `K` that is stable under the coefficients of the flow and on which the double coefficients `θ_m θ_l` are bounded at a radius larger than `Λ`; this answers Question 19.3.5 (`Singularity.questionOverconvergent`).
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
+* `Singularity.Flows.Terminal.Localization`: the inverse of an element of index zero, and the localization of a subalgebra at its elements of index zero, which keeps the convergence and the `θ`-stability of a stable family.
 * `Singularity.Flows.Terminal.Ranks`: a finite set of elements of a function field `L` whose approximations in a subfield `l ⊆ L^h` force `l` to have the rational rank and the residue transcendence degree of `L`.
 * `Singularity.Flows.Terminal.StableFamily`: the Gauss norm of the family `θ_m` at a radius `ρ`, elements of index zero, convergent stable families, and the choice of a radius outside the divisible hull of the value group.
 * `Singularity.Flows.Terminal.Weierstrass`: a convergent stable family in characteristic `p` has a Weierstrass divisor, whose dominant index is a power of `p`.
