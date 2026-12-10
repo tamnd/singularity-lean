@@ -871,6 +871,26 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: the existence of restricted series lifts over a spherically complete field, the hypothesis proved by item F37L.'
+    - name: Singularity.Arc.IsOrthonormalPBasisOf
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. An orthonormal p-basis of a subring B of a valued field: members in B of absolute value at most 1, every element of B is sum_I z^I c_I^p with c_I in B, and |c_J|^p is at most the absolute value of such a sum.'
+    - name: Singularity.Arc.ExistsPBasisLocalizationOfGaAction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 1: a finitely generated domain over a field with a finite p-basis, with an action of the additive group, has an invariant f and a p-independent family z with f^e y in R^p[z] for every y.'
+    - name: Singularity.Arc.ExistsOrthonormalPBasisOfLocalization
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 2: a ring with an affinoid presentation and a lift of an action has f with |f| = 1 and |D_m f| < 1 for m > 0 such that the closure of A[1/f] has an orthonormal p-basis in A.'
+    - name: Singularity.Arc.ExistsApproximateHomLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 3: a ring with an affinoid presentation and a lift D of an action has a map into restricted series lifting D that is a ring map up to a fixed eps < 1 and close to the constants on the subfield.'
+    - name: Singularity.Arc.ExistsTeichmullerLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F. Step 4: on a subring with an orthonormal p-basis, a map into restricted series that is a ring map up to eps < 1 and close to the constants on a perfect field onto all values is within eps of a ring map with restricted images of Gauss norm |y|.'
     - name: Singularity.Arc.CurveSetting
       kind: structure
       status: proved
