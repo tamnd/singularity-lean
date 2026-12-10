@@ -863,9 +863,6 @@ theorem Y_mem_BD (Δ : AddSubgroup ℝ) : Y k ∈ BD k Δ :=
 theorem KD_le_BD (Δ : AddSubgroup ℝ) : KD k Δ ≤ BD k Δ :=
   fun _ hx => Subfield.subset_closure (Set.mem_insert_of_mem _ hx)
 
-theorem Y_mem_polyD (Δ : AddSubgroup ℝ) : Y k ∈ polyD k Δ :=
-  Subring.subset_closure (Set.mem_insert _ _)
-
 theorem mem_polyD_of_mem_KD {Δ : AddSubgroup ℝ} {x : HahnSeries ℝ k} (hx : x ∈ KD k Δ) :
     x ∈ polyD k Δ :=
   Subring.subset_closure (Set.mem_insert_of_mem _ hx)
@@ -916,7 +913,6 @@ noncomputable def phi (x : HahnSeries ℝ k) : HahnSeries ℝ k := x ^ 2 + x
 
 theorem phi_mem {F : Subfield (HahnSeries ℝ k)} {x : HahnSeries ℝ k} (hx : x ∈ F) : phi x ∈ F :=
   add_mem (pow_mem hx 2) hx
-
 
 theorem two_eq_zero_hahn [CharP k 2] : (2 : HahnSeries ℝ k) = 0 := by
   have h : (2 : HahnSeries ℝ k) = C (2 : k) := by rw [map_ofNat]

@@ -279,14 +279,6 @@ theorem isAPT_of_le {A N : Subfield Ω} {s : Ω} (hAN : A ≤ N) (h : IsAPT ν N
     IsAPT ν A A s :=
   fun r ⟨f, hf, hf0, hfr⟩ => h r ⟨f, coeffs_mono hAN hf, hf0, hfr⟩
 
-/-- An element that passes the algebraic point test over `B` is transcendental over `B`. -/
-theorem not_isAlg_of_isAPT {A B : Subfield Ω} {s : Ω} (h : IsAPT ν B A s) :
-    ¬ ∃ f ∈ coeffs B, f ≠ 0 ∧ f.eval s = 0 := by
-  intro hs
-  obtain ⟨a, -, ha⟩ := h s hs
-  rw [sub_self, AddValuation.map_zero] at ha
-  exact not_top_lt ha
-
 /-- **The input of Lemma 9.28.39 from a frame and the condition (H).** Let `(N, L, s)` be a frame with `λ = dist(s, N)`, and let (H) `dist(s, A) = λ` hold. Then `s` passes the algebraic point test over `N` relative to `A`. -/
 theorem isAPT_of_isFrame {A N L : Subfield Ω} {s : Ω} {lam : ℝ} (hF : IsFrame ν N L s lam)
     (hH : IsLUB (valSet ν A s) (lam : WithTop ℝ)) : IsAPT ν N A s := fun r hr => by

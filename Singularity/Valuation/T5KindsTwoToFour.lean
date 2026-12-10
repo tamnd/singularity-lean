@@ -132,14 +132,6 @@ variable (k) in
 def IsKindFourB (W : ValuationSubring Ω) {m : ℕ} (x : Fin m → F) : Prop :=
   IsKindFour k W x ∧ ∃ t₁' t₂' : Ω, IsHenselianPresentation k W x t₁' t₂'
 
-/-- Kind (K4) is kind (K4a) or kind (K4b). -/
-theorem isKindFour_iff {W : ValuationSubring Ω} {m : ℕ} {x : Fin m → F} :
-    IsKindFour k W x ↔ IsKindFourA k W x ∨ IsKindFourB k W x := by
-  refine ⟨fun h => ?_, fun h => h.elim And.left And.left⟩
-  by_cases hP : ∃ t₁' t₂' : Ω, IsHenselianPresentation k W x t₁' t₂'
-  · exact Or.inr ⟨h, hP⟩
-  · exact Or.inl ⟨h, hP⟩
-
 end Words
 
 /-! ### The statements -/

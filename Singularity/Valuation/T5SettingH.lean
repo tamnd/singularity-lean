@@ -408,11 +408,6 @@ noncomputable def K0 : Subfield Ω := (KD k Γ).map S.emb
 /-- The henselization `h(K₀)`, taken inside `H`, as a subfield of `Ω`. -/
 noncomputable def hK0 : Subfield Ω := (T5RegimeANonempty.henselization (KD k Γ)).map S.emb
 
-theorem K0_le_H : S.K0 ≤ S.H := by
-  intro z hz
-  obtain ⟨y, hy, rfl⟩ := Subfield.mem_map.1 hz
-  exact Subfield.mem_map.2 ⟨y, KD_le_HD Γ hy, rfl⟩
-
 theorem K0_le_hK0 : S.K0 ≤ S.hK0 := by
   intro z hz
   obtain ⟨y, hy, rfl⟩ := Subfield.mem_map.1 hz

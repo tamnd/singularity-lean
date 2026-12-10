@@ -132,12 +132,6 @@ theorem natCast_mul_mem_iff_ord_dvd {lam : ℝ} {n : ℕ} : (n : ℝ) * lam ∈ 
   rw [ord, addOrderOf_dvd_iff_nsmul_eq_zero, ← QuotientAddGroup.mk_nsmul,
     QuotientAddGroup.eq_zero_iff, nsmul_eq_mul]
 
-/-- `ord(λ) = 1` exactly when `λ ∈ Γ`. -/
-theorem ord_eq_one_iff {lam : ℝ} : ord Γ lam = 1 ↔ lam ∈ Γ := by
-  have h := natCast_mul_mem_iff_ord_dvd (Γ := Γ) (lam := lam) (n := 1)
-  rw [Nat.cast_one, one_mul, Nat.dvd_one] at h
-  exact h.symm
-
 /-- `ord(λ) = ∞` (the value `0`) exactly when `λ ∉ ℚΓ`: no `n ≥ 1` has `n λ ∈ Γ`. -/
 theorem ord_eq_zero_iff {lam : ℝ} : ord Γ lam = 0 ↔ ∀ n : ℕ, 0 < n → (n : ℝ) * lam ∉ Γ := by
   constructor
@@ -522,11 +516,6 @@ theorem tCoordinateValues_of_neg {V : Ω} (hV : V ∈ asClass p L g) {lam' : ℝ
   have hc : asClass p L V = asClass p L g := asClass_eq_of_mem hV
   rw [frameSupSet_congr hc, isAttained_congr hc] at h
   exact h
-
-omit hp [CharP Ω p] in
-theorem eq_of_isLUB {D D' : ℝ} (hD : IsLUB (frameSupSet ν p B L g) (D : WithTop ℝ))
-    (hD' : IsLUB (frameSupSet ν p B L g) (D' : WithTop ℝ)) : D = D' :=
-  WithTop.coe_inj.1 (hD.unique hD')
 
 omit hp [CharP Ω p] in
 /-- **Theorem 9.75.2, from right to left, with "some polynomial maximizer"** (Volume 9 of the handbook). If (C-step) holds in the form with some polynomial maximizer, then the class contains a t-coordinate. At `D < 0` this is Corollary 9.68.2, and at `D = 0` it is Corollary 9.52.5. -/

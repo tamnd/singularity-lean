@@ -138,17 +138,10 @@ noncomputable def toIF (S : Subfield (HahnSeries ℝ k)) (hS : ∀ a : k, HahnSe
     rw [algebraMap_eq_C]
     exact hS a
 
-theorem mem_toIF {S : Subfield (HahnSeries ℝ k)} {hS : ∀ a : k, HahnSeries.C a ∈ S}
-    {x : HahnSeries ℝ k} :
-    x ∈ toIF S hS ↔ x ∈ S := Iff.rfl
-
 /-- The base `B = K₀(Y)` as an intermediate field over `k`. -/
 noncomputable def baseIF (Γ₀ : AddSubgroup ℝ) (Y : HahnSeries ℝ k) :
     IntermediateField k (HahnSeries ℝ k) :=
   toIF (baseField Γ₀ Y) fun a => KD_le_baseField (C_mem_KD a)
-
-theorem mem_baseIF {Γ₀ : AddSubgroup ℝ} {Y x : HahnSeries ℝ k} :
-    x ∈ baseIF Γ₀ Y ↔ x ∈ baseField Γ₀ Y := Iff.rfl
 
 end Valuation
 
