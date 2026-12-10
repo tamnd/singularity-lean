@@ -38,6 +38,32 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Removed
 - The cited input `FiniteIsProjectiveHom` (Appendix A.2.3), which no proof uses any more.
 
+## 0.11.148 - 2026-12-10
+
+Proposition 6.2.11(3) and Proposition 8.2.2 are proved without Appendix A.2.3, which is no longer an input of the library, Theorem 6.4.5 is one statement, several corollaries drop hypotheses that are now proved, and a fourth dead code sweep removes 33 unused declarations.
+
+### Added
+
+- `exists_homogeneous_mem_of_isPreimmersion`, `IsNormalization.exists_le_conductorSheaf` and `IsNormalization.isBlowup_restrict_map_comap`: the steps of a direct proof of Proposition 6.2.11(3) (#2963, with #2953 and #2956).
+- `Fan.subdivisionTheorem`: Theorem 6.4.5 as one statement (#2967).
+- `trivialFrame_isLocallyProjective`: the morphism of Proposition 8.2.2 is locally projective, through Proposition 6.2.9(3) (#2966).
+- `T5CompletionKrullDim.isRegularLocalRing_of_completionNormal'`: the regularity in the completion step of Theorem 9.87.5 from `CompletionNormal` alone (#2968).
+- `T3KernelTwo.localUniformizationPthRootStep_of_regularCenterCellFive`: Target T7 for n at least 4 from cell 5 of T7^rc alone; cell 5 stays open (#2972).
+- `hrWith_fieldFn_of_coordinate'`, `hrWith_of_condG'` and `hrWith_of_perturbation_tower'`: Theorem 7.4.19 and Proposition 7.4.25 without `PerturbationOfGenerators` (#2973).
+
+### Changed
+
+- `IsNormalization.exists_isBlowup` (Proposition 6.2.11(3)) no longer takes `FiniteIsProjectiveHom` (#2970).
+- `trivialFrame_pair` (Proposition 8.2.2) no longer takes `FiniteCompProjOver` (#2966).
+- The separable base change local step no longer takes `RegularAscent` (#2969).
+- `exists_isBlowup_of_starSubdivisions` and `isLocallyProjective_of_starSubdivisions` no longer take `StarSubdivisionIsNormalizedBlowup` (#2971).
+- The statements manifest is refreshed for G10Invariants (#2964).
+
+### Removed
+
+- `FiniteIsProjectiveHom` (Appendix A.2.3) and `Singularity/Scheme/NormalizedBlowupProjective.lean` (#2970, #2966).
+- 33 unused declarations from Singularity/Invariant (#2965).
+
 ## 0.11.147 - 2026-12-10
 
 Theorem 6.3.5(1) and Proposition 9.1.2(b) are proved in equal characteristic 0, Theorem 7.13.36 covers its last sentence, and a third dead code sweep removes 27 unused declarations.
