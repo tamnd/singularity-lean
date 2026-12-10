@@ -274,6 +274,7 @@ import Singularity.Algebra.RegularLocus
 import Singularity.Algebra.Jacobian
 import Singularity.Algebra.SmoothHypersurface
 import Singularity.Algebra.JacobianSeveral
+import Singularity.Algebra.JacobianHeight
 import Singularity.Algebra.SmoothRegular
 import Singularity.Algebra.RegularSmooth
 import Singularity.Algebra.CotangentHeight
