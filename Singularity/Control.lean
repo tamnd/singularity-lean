@@ -117,6 +117,7 @@ import Singularity.Control.StepE6Vertex
 import Singularity.Control.StepE6Second
 import Singularity.Control.StepE6SecondBlowup
 import Singularity.Control.StepE6SecondGlue
+import Singularity.Control.LogChartFaceLocalCharZero
 
 /-!
 # Control
@@ -208,4 +209,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `crossPoint`, `continuous_crossPoint`, `crossPoint_zero_notMem_interior_visibleSet`, `not_isOpen_visibleSet_sumSquareIdeal`: Example 9.4.6, the skeleton point `w_{1/2}` is not interior. The monomial points `w'_t` in `(x, z = x + y)` with `|x| = e^{-1/2}` and `|z| = e^{-1/2 - t}` lie in the link of `(𝔸², x y)`, depend continuously on `t`, are not visible for `t > 0`, and tend to `w'_0 = w_{1/2}`, so `Vis_𝒪(J)` is not open.
 * `planeValue_le_crossPoint_zero`, `mem_interior_setOf_planeValue`, `interior_visibleSet_sumSquareIdeal`: Example 9.4.6, the interior of `Vis_𝒪(J)` is `Vis_𝒪(J) ∖ {w_{1/2}}`. At a point `w ≠ w_{1/2}` with `|x + y|_w = e^{-1/2}`, some polynomial has a smaller value at `w` than at `w_{1/2}`, and its part of lowest degree in `(x, x + y)` cuts out an open neighbourhood of `w` in `Vis_𝒪(J)`.
 * `GaussPointOnLink.visibleSet_eq_of_idealNorm_eq`, `GaussPointOnLink.visibleSet_pow`, `GaussPointOnLink.visibleSet_eq_of_idealNorm_pow_eq`, `GaussPointOnLink.visibleSet_mul`, `GaussPointOnLink.visibleSet_inter_subset_sup`: Proposition 9.4.5, control depends only on the norm function `w ↦ |J|_w` on the link, and the visible sets of functions that follow it.
+* `LogChart.isFaceChart_localization_of_charZero`, `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero`: for a log chart of a Noetherian local ring that contains `ℚ`, the localizations at primes are face charts (Kato [Kat94, (7.1)] at the ring level), the input of Appendix A.3.2 in characteristic 0. The regularity off the boundary uses the G-ring theorem for finite type algebras in characteristic 0.
 -/
