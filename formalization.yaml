@@ -66505,6 +66505,46 @@ status:
       target: G6
       status: proved
       note: 'Target G6, Theorem A(2) of note 33, issue #1299, with Lemma 3.1 (NormalizedTraceValuationLe) as a hypothesis and with K^(1/p) henselian and [K''^(1/p) : K^(1/p)] prime to p as hypotheses. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.valuation_trace_le
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.1 of note 33, issue #1299. Over a henselian field K inside an algebraically closed field, the trace of a finite extension does not lower values: v(Tr z) <= v(z) in multiplicative notation. The roots of the minimal polynomial of z are conjugates of z, so they have the value of z (Singularity.valuation_eq_of_isConjRoot_of_henselian). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.valuation_normalizedTrace_le
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.1 of note 33 for p prime, issue #1299. This is NormalizedTraceValuationLe p for p prime and an algebraically closed Omega: if p does not divide n = [K'' : K], then n has value 1, so the normalized trace does not lower values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.hasValuationRetraction_of_prime
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.1 of note 33 for p prime, issue #1299. The normalized trace is a valuation retraction from K'' to K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.not_hasLimitIn_of_prime
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Lemma 3.2 of note 33 for p prime, issue #1299, without Lemma 3.1 as a hypothesis. A pseudo Cauchy sequence in K with no limit in K has no limit in K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.isWitness_map
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A(1) of note 33, issue #1299. A witness over K is a witness over K'' of the same degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.isDependent_iff_of_prime
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A(2) of note 33 for p prime, issue #1299, without Lemma 3.1 as a hypothesis and without hypotheses on K^(1/p). The p-th root of the normalized trace is a retraction from K''^(1/p) to K^(1/p). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.exists_lt_of_not_hasLimitIn
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A(3) of note 33, issue #1299. If c has no limit in K'' and t is a limit of c, then the values v(t - c n) are cofinal in v(t - K''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.General.G6Defect.primeToPKeepsKind_of_degree_le
+      kind: theorem
+      target: G6
+      status: proved
+      note: 'Target G6, Theorem A of note 33 for p prime and an algebraically closed Omega, issue #1299, given that each witness over K'' has degree at least p. That part of Theorem A(1) is open in Lean; the rest of PrimeToPKeepsKind is proved. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G6Defect.valuation_aeval_add_sub_lt
       kind: theorem
       target: G6
