@@ -2,10 +2,11 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Monomialization.Wild.PacketCount
 import Singularity.Monomialization.Wild.ToricUnit
 
 /-!
 # The wild cases of the one variable step
 
-Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the unit monomial in toric coordinates for the outside case (`Wild/ToricUnit.lean`).
+Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the unit monomial in toric coordinates for the outside case (`Wild/ToricUnit.lean`), and the packet count of zeros at the radius `σ^{1/q}` for the inside case (`Wild/PacketCount.lean`).
 -/
