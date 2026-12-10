@@ -12,7 +12,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
-- Statement F: the input F25 of the descent (`Model.FlatLevelOfFinitePairs`) is stated for level data of the kind `inv` instead of an arbitrary model, where it fails; the step of the descent is re-proved with it.
+- Statement F: the input F25 of the descent (`Model.FlatLevelOfFinitePairs`) is stated for level data of the kind `inv` instead of an arbitrary model, where it fails; the step of the descent is re-proved with it (#3184).
 
 ## 0.11.169 - 2026-12-11
 
