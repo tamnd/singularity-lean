@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Flows/Proof/Model/StateFrame`, item F19 of the proof of Statement F, part 1: step 1 of the initial model, a state frame from an initial-form p-basis with lifts of its residue part, extended to a p-basis that is a separating transcendence basis (`Model.existsInitialStateFrame`, `Model.isGradedPBasis_of_isInitialFormPBasis`, `Model.exists_isTranscendenceBasis_append`) (#3228)
+
 ## 0.11.172 - 2026-12-11
 
 Statement P gains the Gauss points over a slice and the stability of the cleared substitution in slice gluing, the product and sum lemmas of control, and P(a4), the base change of control between cube frames. Statement F gains the input on top coordinates, the assembly of the initial model from its steps, a generic p-basis for additive group actions, the almost additivity of flows near arcs, sections of characters of a unipotent tower, and the two large field steps of the uniform stabilisation as named inputs. Statement M gains the exact reduced factorization, resolving charts from one affine model with their descent along a Hensel root, and the exchanged state. Statement C gains the group law of realized flows and the first part of the lift near a chart.

@@ -6,9 +6,10 @@ import Singularity.Flows.Proof.Model.ChartCoordinates
 import Singularity.Flows.Proof.Model.Defs
 import Singularity.Flows.Proof.Model.Initial
 import Singularity.Flows.Proof.Model.InitialDefs
+import Singularity.Flows.Proof.Model.StateFrame
 
 /-!
 # Power series models
 
-Part E of the proof of Statement F: virtual coordinates, the state frame of the descent and power series models at a level (`Model/Defs.lean`), the steps of the initial model (`Model/InitialDefs.lean`), step 3 of it (`Model/ChartCoordinates.lean`), and the initial model from its steps (`Model/Initial.lean`).
+Part E of the proof of Statement F: virtual coordinates, the state frame of the descent and power series models at a level (`Model/Defs.lean`), the steps of the initial model (`Model/InitialDefs.lean`), step 1 of it (`Model/StateFrame.lean`), step 3 of it (`Model/ChartCoordinates.lean`), and the initial model from its steps (`Model/Initial.lean`).
 -/

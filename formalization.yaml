@@ -819,6 +819,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 6: steps 1, 2, 3 and 5 give the initial model: Taylor charts for every c, the limit of their transitions, and the model on the whole field at the top level.'
+    - name: Singularity.Model.prod_pow_eq_initialMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: a monomial in a family that lists the elements of an initial-form p-basis and lifts of its residue part is an initial monomial.'
+    - name: Singularity.Model.isGradedPBasis_of_isInitialFormPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: a family that lists an initial-form p-basis and lifts of its residue part, indexed by the first s variables, is a graded p-basis (Proposition 19.3.2 (b), (c) and (d)).'
+    - name: Singularity.Model.baseIndexEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: the first s indices of s + r variables are the indices below s.'
+    - name: Singularity.Model.range_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: the range of an appended family is the union of the ranges.'
+    - name: Singularity.Model.exists_isTranscendenceBasis_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: over a perfect field, a finite p-independent family extends to a p-basis, which is a separating transcendence basis (Proposition 3.2.5).'
+    - name: Singularity.Model.existsInitialStateFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F19 of the plan for the proof of Statement F. Part 1: step 1 of the initial model holds: an initial-form p-basis with lifts of its residue part, extended to a p-basis, is a state frame with s at most rr(v) + trdeg of the residue field.'
     - name: Singularity.Polydisc.HasValueAt
       kind: definition
       status: proved
