@@ -197,12 +197,6 @@ theorem hahnValue_eq_zero_iff {f : HahnSeries Γ' k} : hahnValue v x ε f = 0 �
   rw [hahnValue_of_ne hf, Valuation.zero_iff] at h
   exact addChar_ne_zero x _ h
 
-omit [IsOrderedAddMonoid Γ'] in
-/-- The value of the monomial `a t ^ (ε γ)` is the value of `x γ`. -/
-theorem hahnValue_single (γ : Γ) {a : k} (ha : a ≠ 0) :
-    hahnValue v x ε (HahnSeries.single (ε γ) a) = v (x γ) := by
-  rw [hahnValue_of_ne (by simpa using ha), HahnSeries.order_single ha, AddEquiv.symm_apply_apply]
-
 /-- The value of a product is the product of the values. -/
 theorem hahnValue_mul (f g : HahnSeries Γ' k) :
     hahnValue v x ε (f * g) = hahnValue v x ε f * hahnValue v x ε g := by
@@ -349,12 +343,6 @@ noncomputable def toHahnRepresentative (p : ℕ) [Fact p.Prime] [CharP k p]
     refine (E.finite_coeff b r hr).subset fun η hη => ⟨?_, hη.2⟩
     rw [← E.coeff_of_eq (y := algebraMap K L b) (algebraMap K D b) rfl]
     exact hη.1
-
-/-- The coefficients of the Hahn representative are the coefficients of the image. -/
-theorem toHahnRepresentative_coeff (p : ℕ) [Fact p.Prime] [CharP k p]
-    (hε : IsValueOrder v x ε) {y : L} (hy : y ∈ D) (η : Γ) :
-    (E.toHahnRepresentative p hε).coeff y η = (E.toRingHom ⟨y, hy⟩).coeff (ε η) :=
-  E.coeff_of_eq (y := y) ⟨y, hy⟩ rfl η
 
 end HahnEmbedding
 
@@ -1074,16 +1062,6 @@ noncomputable def extend (hε : IsValueOrder v x ε) (hL : ImmediateOver v w)
     finite_coeff := fun b r hr => by
       simp only [hgK]
       exact B.finite_coeff b r hr }
-
-/-- The extension sends `θ` to the limit series. -/
-theorem extend_θ (hε : IsValueOrder v x ε) (hL : ImmediateOver v w)
-    (hθ : ∀ a : K, θ ≠ algebraMap K L a) (hT : IsTranscendentalApproximationType v w θ) :
-    (B.extend hε hL hθ hT).toRingHom ⟨θ, ⟨X, aeval_X θ⟩⟩ =
-      B.limitSeries hε (fun a => w (θ - algebraMap K L a)) (valuation_sub_le_max hL) := by
-  have : (⟨θ, ⟨X, aeval_X θ⟩⟩ : (aeval (R := K) θ).range) = (aeval θ).rangeRestrict X :=
-    Subtype.ext (aeval_X θ).symm
-  rw [this]
-  exact (RingHom.liftOfSurjective_comp_apply _ _ _ X).trans (eval₂_X _ _)
 
 /-- **The Hahn representative of `K[θ]`.** Under the hypotheses of `Singularity.HahnBaseEmbedding.extend`, the `K`-algebra `K[θ]` has a Hahn representative in the sense of `Singularity.HahnRepresentative`. -/
 noncomputable def hahnRepresentative (p : ℕ) [Fact p.Prime] [CharP k p]

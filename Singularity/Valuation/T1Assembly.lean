@@ -156,11 +156,6 @@ structure T1Remaining (p r : ℕ) : Prop where
   /-- Lemma 4.5.10. -/
   swap : SwapCoordinate.{u} p r
 
-/-- **The descent from the remaining hypotheses.** For a prime `p`, `T1Remaining p r` gives `DescentHypotheses p r`. -/
-theorem T1Remaining.descentHypotheses [Fact p.Prime] (h : T1Remaining.{u} p r) :
-    DescentHypotheses.{u} p r :=
-  descentHypotheses_of_remaining h.atValue h.offValue h.conjugate h.swap
-
 /-- **Target T1 from the remaining hypotheses.** For a prime `p`, `T1Remaining p r` gives the statement of Target T1 for the rational rank `r`. This is not a proof of Target T1: the four hypotheses in `T1Remaining` are open. -/
 theorem T1Remaining.localUniformizationDefectOneFinitelyGenerated [Fact p.Prime]
     (h : T1Remaining.{u} p r) : LocalUniformizationDefectOneFinitelyGenerated.{u} p r :=

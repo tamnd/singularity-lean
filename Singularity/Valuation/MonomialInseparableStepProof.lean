@@ -285,11 +285,6 @@ def ToricChartRegularResidueAlgebraic : Prop :=
 
 variable {p n k}
 
-/-- The toric case for all valuations gives the toric case for the valuations with an algebraic residue field. -/
-theorem toricInseparableStepResidueAlgebraic_of_toricInseparableStep
-    (h : ToricInseparableStep.{u} p n k) : ToricInseparableStepResidueAlgebraic.{u} p n k :=
-  fun E E' _ _ _ _ _ _ htr hfin hpi W _ => h E E' htr hfin hpi W
-
 end Hypothesis
 
 section RamifiedType

@@ -308,11 +308,6 @@ theorem macLaneChain_succ_le (n : ℕ) (f : K[X]) :
   macLaneStep_le f
 
 omit hν in
-/-- The chain increases in additive notation: `μₙ ≤ μₘ` for `n ≤ m`. -/
-theorem macLaneChain_antitone (f : K[X]) : Antitone fun n => macLaneChain v ν n f :=
-  antitone_nat_of_succ_le fun n => macLaneChain_succ_le n f
-
-omit hν in
 /-- If the chain reaches `ν`, then it stays at `ν`. -/
 theorem macLaneChain_eq_of_le {n m : ℕ} (hnm : n ≤ m) (h : macLaneChain v ν n = ν) :
     macLaneChain v ν m = ν := by

@@ -868,13 +868,6 @@ theorem exists_isLevel_mem_monomialField {Ω : Type*} [Field Ω] {k : Type*} [Fi
       exact Set.mem_image_of_mem a (Finset.mem_coe.mpr ht)
     exact ⟨a t, AddSubgroup.subset_closure hat, hfa t ht⟩
 
-omit [Fintype ι] in
-/-- Each level field lies in the union field. -/
-theorem monomialField_le_of_isLevel {Ω : Type*} [Field Ω] {k : Type*} [Field k] [Algebra k Ω]
-    {γ : ι → M} {G H : AddSubgroup M} (f : M → Ω) (hH : IsLevel γ G H) :
-    monomialField k f H ≤ monomialField k f G :=
-  monomialField_mono f hH.2.1
-
 end Levels
 
 end UnionLevels

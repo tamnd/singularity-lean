@@ -118,10 +118,6 @@ def powSumSubfield (t : σ → R) : Subfield R where
       rw [he]
       exact h
 
-theorem mem_powSumSubfield {t : σ → R} {z : R} :
-    z ∈ powSumSubfield p t ↔ IsPowSum p (fun a : σ → Fin p => ∏ i, t i ^ (a i : ℕ)) z :=
-  Iff.rfl
-
 end PowSum
 
 /-! ### A decomposition in the value group -/

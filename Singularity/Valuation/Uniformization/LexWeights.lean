@@ -82,11 +82,6 @@ section Chain
 
 variable {h : ℕ} {Γs : ℕ → AddSubgroup Γ}
 
-omit [LinearOrder Γ] [IsOrderedAddMonoid Γ] in
-theorem not_mem_of_not_mem_of_le {i j : ℕ} {γ : Γ} (hc : Antitone Γs) (hij : i ≤ j)
-    (hγ : γ ∉ Γs i) : γ ∉ Γs j :=
-  fun h => hγ (hc hij h)
-
 omit [IsOrderedAddMonoid Γ] in
 theorem abs_mem_iff (H : AddSubgroup Γ) (γ : Γ) : |γ| ∈ H ↔ γ ∈ H := by
   rcases abs_choice γ with hγ | hγ <;> rw [hγ]

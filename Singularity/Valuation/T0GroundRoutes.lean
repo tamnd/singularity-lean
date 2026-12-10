@@ -89,10 +89,6 @@ def flatSections (E : Derivation R B B) (D : V →+ V)
   smul_mem' := fun c v (hv : D v = 0) => show D ((c : B) • v) = 0 by
     rw [hD, mem_constants.1 c.2, hv, zero_smul, smul_zero, add_zero]
 
-theorem mem_flatSections {E : Derivation R B B} {D : V →+ V}
-    {hD : ∀ (b : B) (v : V), D (b • v) = E b • v + b • D v} {v : V} :
-    v ∈ flatSections E D hD ↔ D v = 0 := Iff.rfl
-
 /-- The inverse of `i!` in `B`. It is `0` if `i!` is not a unit. -/
 noncomputable def invFact (B : Type*) [CommRing B] (i : ℕ) : B := Ring.inverse (i.factorial : B)
 

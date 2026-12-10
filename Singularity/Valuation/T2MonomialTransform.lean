@@ -221,10 +221,6 @@ def locSubalgebra : Subalgebra k F where
   algebraMap_mem' c :=
     ⟨algebraMap k F c, R.algebraMap_mem c, 1, R.one_mem, map_one _, (div_one _).symm⟩
 
-theorem mem_locSubalgebra {x : F} :
-    x ∈ locSubalgebra V R ↔ ∃ a ∈ R, ∃ b ∈ R, V.valuation b = 1 ∧ x = a / b :=
-  Iff.rfl
-
 theorem le_locSubalgebra : R ≤ locSubalgebra V R :=
   fun x hx => ⟨x, hx, 1, R.one_mem, map_one _, (div_one x).symm⟩
 

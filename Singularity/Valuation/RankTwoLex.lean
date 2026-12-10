@@ -455,11 +455,6 @@ theorem ordX_nonneg_of_v_nonneg {z : K k} (h : 0 ≤ v z) : 0 ≤ ordX z := by
   have := monotone_fstTop h
   rwa [show fstTop (0 : WithTop (ℤ ×ₗ ℤ)) = 0 from rfl] at this
 
-/-- The maximal ideal of the ring of `ord_x` lies in the maximal ideal of `v`. -/
-theorem v_pos_of_ordX_pos {z : K k} (h : 0 < ordX z) : 0 < v z := by
-  rw [← fstTop_v] at h
-  exact lt_of_fstTop_pos h
-
 /-- The first coordinate of `v(z)` is `ord_x(z)`. -/
 theorem ordX_eq_of_v_eq (z : K k) (a b : ℤ)
     (h : v z = ((toLex (a, b) : ℤ ×ₗ ℤ) : WithTop (ℤ ×ₗ ℤ))) : ordX z = a := by

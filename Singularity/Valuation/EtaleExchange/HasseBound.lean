@@ -245,10 +245,6 @@ noncomputable def KV (K : Subfield (HahnSeries ℝ k)) (V : HahnSeries ℝ k) :
     Subfield (HahnSeries ℝ k) :=
   Subfield.closure (insert V (K : Set (HahnSeries ℝ k)))
 
-theorem Lsub_eq (K : Subfield (HahnSeries ℝ k)) (V : HahnSeries ℝ k) :
-    Lsub K V = closureField (KV K V) :=
-  rfl
-
 theorem le_KV (K : Subfield (HahnSeries ℝ k)) (V : HahnSeries ℝ k) : K ≤ KV K V :=
   fun _ hc => Subfield.subset_closure (Set.mem_insert_of_mem _ hc)
 
