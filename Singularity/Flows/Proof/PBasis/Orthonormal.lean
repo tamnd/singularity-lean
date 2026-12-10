@@ -51,7 +51,7 @@ theorem exists_eq_sum_pow_mul_of_isSphericallyComplete [hp : Fact p.Prime] [Char
   have hSsub : ∀ a b, S (a - b) = S a - S b := fun a b => by
     simp only [hS, Pi.sub_apply, sub_pow_char, sub_mul, Finset.sum_sub_distrib]
   by_contra hf
-  push_neg at hf
+  push Not at hf
   -- The infimum `d` of the distances from `f` to the combinations.
   set D : Set ℝ≥0 := Set.range fun a => v (f - S a) with hD_def
   set d := sInf D with hd_def
@@ -98,7 +98,7 @@ theorem exists_eq_sum_pow_mul_of_isSphericallyComplete [hp : Fact p.Prime] [Char
       _ ≤ ρ n := v.map_sub_le (ha n).le h1
   have hle : v (f - S x) ≤ d := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt (tsub_pos_of_lt hlt)
     have := hw n
     simp only [hρ_def] at this
@@ -118,6 +118,7 @@ section Reindex
 variable {K : Type*} [Field K] {p : ℕ} [ExpChar K p] {v : Valuation K ℝ≥0} {σ σ' : Type*}
   [Fintype σ] [Fintype σ'] [DecidableEq σ']
 
+omit [ExpChar K p] [DecidableEq σ'] in
 /-- The monomials of `τ ∘ e` are the monomials of `τ`, reindexed by `α ↦ α ∘ e⁻¹`. -/
 theorem prod_comp_equiv_pow (τ : σ → K) (e : σ' ≃ σ) (α : σ' → Fin p) :
     ∏ s, (τ ∘ e) s ^ (α s : ℕ) = ∏ s, τ s ^ ((e.arrowCongr (Equiv.refl (Fin p)) α) s : ℕ) :=
