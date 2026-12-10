@@ -175,10 +175,6 @@ noncomputable def stepDerivation (h : IsPStep K L p) {θ : L}
       map_add, map_mul, map_mul, smul_eq_mul, smul_eq_mul]
     ring
 
-theorem stepDerivation_apply (h : IsPStep K L p) {θ : L} (hθ : θ ∉ Set.range (algebraMap K L))
-    (f : L) : stepDerivation h hθ f = stepLinearMap h hθ f :=
-  rfl
-
 theorem stepDerivation_aeval (h : IsPStep K L p) {θ : L} (hθ : θ ∉ Set.range (algebraMap K L))
     (P : K[X]) : stepDerivation h hθ (aeval θ P) = aeval θ (derivative P) :=
   stepLinearMap_aeval h hθ P
@@ -207,9 +203,6 @@ def kerField (D : Derivation K L L) : IntermediateField K L where
     change D x = 0 at hx
     change D x⁻¹ = 0
     rw [D.leibniz_inv, hx, smul_zero]
-
-theorem mem_kerField {D : Derivation K L L} {x : L} : x ∈ kerField D ↔ D x = 0 :=
-  Iff.rfl
 
 /-- **Lemma 6.7.1, part 2.** The kernel of `D_θ` is `K`. -/
 theorem stepDerivation_apply_eq_zero_iff (h : IsPStep K L p) {θ : L}

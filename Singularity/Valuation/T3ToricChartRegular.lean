@@ -205,10 +205,6 @@ def constSubalgebra {R : Type*} [CommRing R] [Algebra k R] (I : Ideal R) : Subal
   zero_mem' := ⟨0, by rw [map_zero, sub_self]; exact I.zero_mem⟩
   algebraMap_mem' c := ⟨c, by rw [sub_self]; exact I.zero_mem⟩
 
-theorem mem_constSubalgebra {R : Type*} [CommRing R] [Algebra k R] {I : Ideal R} {f : R} :
-    f ∈ constSubalgebra (k := k) I ↔ ∃ c : k, f - algebraMap k R c ∈ I :=
-  Iff.rfl
-
 /-- **The maximal ideal from the constants.** Let `R` be a local `k`-algebra and let `I` be an ideal in the maximal ideal. If each element of `R` is a constant modulo `I`, then `I` is the maximal ideal. -/
 theorem maximalIdeal_eq_of_forall_sub_mem {R : Type*} [CommRing R] [IsLocalRing R] [Algebra k R]
     {I : Ideal R} (hI : I ≤ maximalIdeal R) (hres : ∀ f : R, ∃ c : k, f - algebraMap k R c ∈ I) :

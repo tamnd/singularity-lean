@@ -142,13 +142,6 @@ def AlgebraicTypeTerminationClassOOneBiCont (p : ℕ) : Prop :=
 
 variable {p : ℕ}
 
-/-- (TERM)`_{(O),τ=1}` gives (TERM) on (O1-bi, cont). A field of (O1-bi, cont) is a field of (O) with bi-closed data, so `τ(F) = 1`. -/
-theorem algebraicTypeTerminationClassOOneBiCont_of_classOTauOne
-    (h : T5KindsTwoToFour.AlgebraicTypeTerminationClassOTauOne.{u} p) :
-    AlgebraicTypeTerminationClassOOneBiCont.{u} p :=
-  fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO =>
-    h hp k F Ω V W hW hk hV m x t₁ t₂ hO.1.1 hO.1.2.hasTauOne
-
 /-- **Theorem 9.73.11, part 1, the restriction** (Volume 9 of the handbook). (CT`_h`) gives (CT`_{bi}`). A field of (O1-bi, cont) is a field of (O) with `τ(F) = 1` and full `p`-degree. -/
 theorem continuousTemkinBiClosed_of_continuousTemkinHenselian
     (h : ContinuousTemkinHenselian.{u} p) : ContinuousTemkinBiClosed.{u} p :=

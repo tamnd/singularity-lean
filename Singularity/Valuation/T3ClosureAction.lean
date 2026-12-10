@@ -182,12 +182,6 @@ theorem mem_approxClosure {A : Subfield Ω} {y : Ω} :
 theorem le_approxClosure (A : Subfield Ω) : A ≤ approxClosure v A :=
   fun _ hy => isApprox_of_mem v hy
 
-theorem approxClosure_mono {A B : Subfield Ω} (h : A ≤ B) :
-    approxClosure v A ≤ approxClosure v B := by
-  intro y hy γ hγ
-  obtain ⟨y₀, h₀, l⟩ := hy γ hγ
-  exact ⟨y₀, h h₀, l⟩
-
 /-- **The closure is closed.** An element that the closure of `A` approximates lies in the closure of `A`. -/
 theorem mem_approxClosure_of_isApprox {A : Subfield Ω} {y : Ω}
     (hy : IsApprox v (approxClosure v A : Set Ω) y) : y ∈ approxClosure v A :=

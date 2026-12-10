@@ -79,10 +79,6 @@ theorem logv_zpow (g : Γ₀ˣ) (m : ℤ) : logv θ (g ^ m) = m * logv θ g := b
   simp only [logv, Units.val_zpow_eq_zpow_val, map_zpow₀, NNReal.coe_zpow, Real.log_zpow]
   ring
 
-theorem logv_div (g h : Γ₀ˣ) : logv θ (g / h) = logv θ g - logv θ h := by
-  rw [div_eq_mul_inv, logv_mul, ← zpow_neg_one, logv_zpow]
-  ring
-
 theorem logv_prod {α : Type*} (s : Finset α) (f : α → Γ₀ˣ) :
     logv θ (∏ i ∈ s, f i) = ∑ i ∈ s, logv θ (f i) := by
   classical

@@ -177,15 +177,6 @@ theorem artinSchreier_neg (c : Ω) : (-c) ^ p - (-c) = -(c ^ p - c) := by
   linear_combination h
 
 omit hp [CharP Ω p] in
-theorem valSet_sub (η : Ω) {b : Ω} (hb : b ∈ B) : valSet ν B (η - b) = valSet ν B η := by
-  ext γ
-  constructor
-  · rintro ⟨b', hb', rfl⟩
-    exact ⟨b + b', add_mem hb hb', by congr 1; ring⟩
-  · rintro ⟨b', hb', rfl⟩
-    exact ⟨b' - b, sub_mem hb' hb, by congr 1; ring⟩
-
-omit hp [CharP Ω p] in
 /-- If `dist(y, B) = μ < ν(x - y)`, then `x` and `y` have the same values over `B`. -/
 theorem valSet_eq_of_lt {x y : Ω} {μ : WithTop ℝ} (h : IsLUB (valSet ν B y) μ)
     (hlt : μ < ν (x - y)) : valSet ν B x = valSet ν B y := by

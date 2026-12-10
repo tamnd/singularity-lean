@@ -157,13 +157,6 @@ theorem valuationSubring_lt_iff {x y : Ω} :
       Valued.v x < Valued.v y :=
   (Valuation.isEquiv_valuation_valuationSubring (Valued.v : Valuation Ω ℝ≥0)).lt_iff_lt.symm
 
-/-- The valuation of the valuation ring of `v` has the same order as `v`. -/
-theorem valuationSubring_le_iff {x y : Ω} :
-    (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation x ≤
-        (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation y ↔
-      Valued.v x ≤ Valued.v y :=
-  (Valuation.isEquiv_valuation_valuationSubring (Valued.v : Valuation Ω ℝ≥0)).le_iff_le.symm
-
 variable [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial]
 
 /-- The points of `limitField A` are the points of the closure of `A`. -/

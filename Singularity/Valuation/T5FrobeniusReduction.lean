@@ -197,10 +197,6 @@ def frobeniusBase (N : IntermediateField k Ω) (e : ℕ) : IntermediateField k �
 
 variable {p}
 
-theorem mem_frobeniusBase {N : IntermediateField k Ω} {e : ℕ} {u : Ω} :
-    u ∈ frobeniusBase p N e ↔ u ^ p ^ e ∈ N :=
-  Iff.rfl
-
 /-- The field `N` is in its Frobenius base `N^{1/q}`. -/
 theorem le_frobeniusBase (N : IntermediateField k Ω) (e : ℕ) : N ≤ frobeniusBase p N e :=
   fun _ hu => pow_mem hu _

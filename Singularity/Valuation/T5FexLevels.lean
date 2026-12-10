@@ -319,10 +319,6 @@ theorem levelRoot_mem_Om {n : ℕ} (hn : 1 ≤ n) : S.levelRoot n ∈ S.Om :=
 noncomputable def levelExt (n : ℕ) : IntermediateField S.F S.Om :=
   adjoin S.F {z : S.Om | (z : HahnSeries ℝ k) = S.levelRoot n}
 
-theorem levelRoot_mem_levelExt {n : ℕ} (hn : 1 ≤ n) :
-    (⟨S.levelRoot n, S.levelRoot_mem_Om hn⟩ : S.Om) ∈ S.levelExt n :=
-  subset_adjoin S.F _ rfl
-
 /-! ### The group `Wₙ` of the roots of `Dₙ` -/
 
 /-- `Dₙ ≠ 0` for `n ≥ 1`, since `Dₙ(vₙ) = t₂ - aₙ ≠ 0`. -/

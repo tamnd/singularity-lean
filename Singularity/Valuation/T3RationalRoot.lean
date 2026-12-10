@@ -159,18 +159,6 @@ noncomputable def adjoinRootEquiv (φ : F ≃+* F) (s : F) [Fact (Irreducible (X
   rootEquiv φ (adjoinRoot_root_pow p s) (adjoinRoot_adjoin_eq_top p s)
     (adjoinRoot_root_pow p (φ s)) (adjoinRoot_adjoin_eq_top p (φ s))
 
-/-- **The model isomorphism maps the root to the root.** -/
-theorem adjoinRootEquiv_root (φ : F ≃+* F) (s : F) [Fact (Irreducible (X ^ p - C s))]
-    [Fact (Irreducible (X ^ p - C (φ s)))] :
-    adjoinRootEquiv φ s (AdjoinRoot.root _) = AdjoinRoot.root _ :=
-  rootEquiv_root φ _ _ _ _
-
-/-- **The model isomorphism extends `φ`.** -/
-theorem adjoinRootEquiv_of (φ : F ≃+* F) (s : F) [Fact (Irreducible (X ^ p - C s))]
-    [Fact (Irreducible (X ^ p - C (φ s)))] (a : F) :
-    adjoinRootEquiv φ s (AdjoinRoot.of _ a) = AdjoinRoot.of _ (φ a) :=
-  rootEquiv_algebraMap φ _ _ _ _ a
-
 end Algebra
 
 section Complete

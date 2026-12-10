@@ -352,8 +352,6 @@ theorem chi_mem_κ (χ : MulChar G Ω) (σ : G) : χ σ ∈ κ :=
 def chi (χ : MulChar G Ω) (σ : G) : Ml :=
   ⟨χ σ, B.M_le (B.κ_le_M (B.chi_mem_κ χ σ))⟩
 
-theorem coe_chi (χ : MulChar G Ω) (σ : G) : (B.chi χ σ : Ω) = χ σ := rfl
-
 theorem chi_ne_zero (χ : MulChar G Ω) (σ : G) : B.chi χ σ ≠ 0 := fun h =>
   MulChar.apply_ne_zero χ σ (congrArg Subtype.val h)
 
