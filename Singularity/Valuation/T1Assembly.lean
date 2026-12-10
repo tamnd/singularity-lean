@@ -134,10 +134,12 @@ section Chain
 
 open IntermediateField T1RationalChart T1LocalUniformization T1ChainTameDescent
 
-variable {p r : ℕ} {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K]
+variable (p : ℕ) {r : ℕ} {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K]
   [Algebra k K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
   [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
   {W : ValuationSubring Ω}
+
+include p
 
 /-- **The values of `K^h(y)` are monomials** (Volume 9, Lemma 4.5.4 and Lemma 4.5.5, part 1, of the handbook). This is `Singularity.T1ChainTameDescent.exists_valuation_eq_of_mem_sup` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
 theorem exists_valuation_eq_of_mem_sup_holds (hS : IsT1Setting r k K Ω V W) {x : Fin r → K}
