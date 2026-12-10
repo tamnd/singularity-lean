@@ -96417,10 +96417,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the rational function 0 is regular at every point.'
+    - name: Singularity.LinkFrame.IsScaledIntegral
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow theta is scaled integral at N when for every point x, every generator a of the boundary ideal at x, every germ f at x and every m, the function a^(N m) theta_m(f) is regular at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the flow i of the chain is integral of level N: its radius is exp(-N) and it is scaled integral at N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsScaledIntegral.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow scaled integral at N is scaled integral at every larger level. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.ChainConditions
       kind: structure
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the class of frames of the restated Statement P: a torus expansion exists and every flow of the chain is a group law coaction with c regular at every point, for instance zero. Item PC.3b relaxed c from a boundary monomial to a regular function, since the constant of a log translation is a coordinate of the chart; the codimension bounds use the torus expansion only.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the class of frames of the restated Statement P: a torus expansion exists and every flow of the chain is a group law coaction with c regular at every point, for instance zero. Item PC.3b relaxed c from a boundary monomial to a regular function, since the constant of a log translation is a coordinate of the chart; the codimension bounds use the torus expansion only. Item PC.1f added the integrality field: every flow i of the chain is integral of some level N, so its radius is exp(-N).'
     - name: Singularity.LinkFrame.isTorusExpansion_C
       kind: theorem
       status: proved
@@ -97140,7 +97152,7 @@ status:
     - name: Singularity.LinkFrame.ChainConditions.of_restrict
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields and the carried chain, has the chain conditions.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: a frame over a frame with the chain conditions, with an onto map of function fields and the carried chain, has the chain conditions. Item PC.1f added the integrality field, with the hypotheses that the stalk maps are onto, that the boundary ideals map onto each other and that the radii agree.'
     - name: Singularity.LinkFrame.surjective_of_isOpenImmersion
       kind: theorem
       status: proved
@@ -97148,7 +97160,7 @@ status:
     - name: Singularity.LinkFrame.ChainConditions.of_isOpenImmersion
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3a: the restriction of a frame with the chain conditions to an open subset has the chain conditions. Item PC.1f added the integrality field, with the hypotheses that the stalk maps are onto, that the boundary ideals map onto each other and that the radii agree.'
     - name: Singularity.LinkFrame.iterFlow_eq_lawFlow_of_eq_C_add_C_mul_X
       kind: theorem
       status: proved
@@ -97181,18 +97193,114 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a log translation flow that fixes its radius T is a coaction of the law X + Y + T X Y.'
+    - name: Singularity.LinkFrame.translationFlow_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: if the coordinates and the radius lie in the image of a ring R, the translation flow sends every coordinate to a power series with coefficients in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.logFlow_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: if the coordinates and the radius lie in the image of a ring R, the log translation flow sends every coordinate to a power series with coefficients in R. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.groupLaw_of_append
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: the group law field of the chain conditions for a chain carried along an onto map of function fields and followed by coactions with regular constants.'
+    - name: Singularity.LinkFrame.integral_of_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the integrality field of the chain conditions for a carried chain along maps with onto stalk maps followed by integral coactions. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.ChainConditions.of_append
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame whose chain is a carried chain of a frame with the chain conditions followed by coactions with regular constants has the chain conditions.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame whose chain is a carried chain of a frame with the chain conditions followed by coactions with regular constants has the chain conditions. Item PC.1f added the integrality field, with the hypotheses that the stalk maps are onto, that the boundary ideals map onto each other and that the radii agree.'
     - name: Singularity.LinkFrame.ChainConditions.of_ballFamily
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame on a chart whose chain is the carried chain of a frame with the chain conditions followed by a ball family of translations and log translations of radius a regular member of a p-basis has the chain conditions.'
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.3b: a frame on a chart whose chain is the carried chain of a frame with the chain conditions followed by a ball family of translations and log translations of radius a regular member of a p-basis has the chain conditions. Item PC.1f added the integrality field: the hypothesis that x is regular is replaced by the hypothesis that x lifts to a local p-basis at every point, and the radii of the new flows are of the form exp(-N).'
+    - name: Singularity.truncSubring
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the power series over K whose coefficients of degree below M lie in the image of a ring R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_truncSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: membership in the subring of power series with coefficients below degree M in the image of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.map_mem_truncSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the image of a power series over R lies in every truncated subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_mem_range_of_frobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: in characteristic p, if every element of R is a sum of p-th powers times monomials in y, a ring map theta from K to K[[T]] with constant term the identity that sends each y_i to a power series over R sends every element of R to a power series over R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.subring_eq_top_of_isLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a subring of a localization of R that contains R and the inverses of the units it contains is everything. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.subring_eq_top_of_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a subring of a stalk of a scheme isomorphic to an affine space over X that contains the image of the stalk of X, the coordinates and the inverses of its units is everything. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.scaledSubring
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the germs at x that the rescaling of a flow by a to the N sends to power series with coefficients germs at x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.mem_scaledSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: membership in the scaled subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.mem_scaledSubring_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a germ is in the scaled subring when its image has coefficients in the image of the stalk. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.inv_mem_scaledSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the scaled subring of a flow with constant term the identity contains the inverses of its units. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isScaledIntegral_of_scaledSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow whose scaled subrings are everything is scaled integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.algebraMap_germ_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the function of a global section is the function of its germ at any point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.mem_scaledSubring_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow carried along a morphism with onto stalk maps keeps the scaled subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isScaledIntegral_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a flow carried along a morphism with onto stalk maps and boundary ideals mapping onto the boundary ideals is scaled integral when the original flow is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.subring_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: on a cube frame, a subring of a stalk containing the base stalk, the coordinates and the inverses of its units is everything. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the integrality field of the chain conditions for a cube frame over a frame with the chain conditions: the new flows have radius exp(-N) with N the ceiling of the bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsLocalPBasis
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: a family x lifts at every point to germs y such that every germ is a sum of p-th powers of germs times monomials in y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsLocalPBasis.isRegularRatAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: each member of a local p-basis is regular at every point. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsLocalPBasis.isScaledIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: in characteristic p, a flow with constant term the identity that sends each member of a local p-basis to a power series over the stalk at every point is scaled integral at every level. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.withRadius
+      kind: def
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: the frame with the radii of the chain replaced by smaller radii. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.ChainConditions.withRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1f: shrinking each radius of a frame with the chain conditions to a radius exp(-N) keeps the chain conditions. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsApproximateAdditiveFlow.isSeriesContraction
       kind: theorem
       status: proved
