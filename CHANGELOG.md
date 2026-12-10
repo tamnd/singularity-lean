@@ -33,6 +33,23 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Corollary 8.5.2 no longer takes the inputs of Theorem 12.3.1: `oneBlowup_of_statements`, `exists_isStrongResolution_of_statements` and `linkPatchingInDim_of_statements` lose their argument `hin : OneBlowupInputs p`, which `OneBlowupInputs.of_charP p` fills. `oneBlowup_of_propertyRAt_of_inputs` is replaced by `oneBlowup_of_framePatching`.
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.147 - 2026-12-10
+
+Theorem 6.3.5(1) and Proposition 9.1.2(b) are proved in equal characteristic 0, Theorem 7.13.36 covers its last sentence, and a third dead code sweep removes 27 unused declarations.
+
+### Added
+
+- `IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay_of_charZero`: a log regular Noetherian local ring whose residue field has characteristic 0 is a normal Cohen-Macaulay domain, Theorem 6.3.5(1) and Proposition 9.1.2(b) in equal characteristic 0 (#2960).
+- `subset_closure_insert_of_algClosed` and `T3Main.typeFourSplitStatement_holds`: Theorem 7.13.36 with its last sentence, l = k when k is algebraically closed in K (#2958).
+
+### Changed
+
+- `KatoLogRegularNormal` is documented as open only in mixed characteristic (#2960).
+
+### Removed
+
+- 27 unused declarations from General, Scheme, Surface and Threefold (#2961).
+
 ## 0.11.146 - 2026-12-10
 
 Theorem 6.2.4 is proved: every quasi-excellent Noetherian ring has finite normalization, and the characteristic p forms of Theorems 6.2.4, 6.2.9(3) and 6.2.10 take no hypotheses. Hochster's theorem for toric monoid algebras is proved in characteristic 0, and the first two steps of a direct proof of Proposition 6.2.11(3) without Appendix A.2.3 are in.
