@@ -156,8 +156,10 @@ theorem smul_chartCurve_mk {n : ℕ} {f : R} (hf : f ∈ maximalIdeal R ^ n) (r 
     (b : blowupChart R x) :
     r • (Ideal.Quotient.mk (span {quadraticStrictTransform x n hf}) b : chartCurve x n hf) =
       Ideal.Quotient.mk _ (algebraMap R (blowupChart R x) r * b) := by
-  rw [← Algebra.smul_def, Submodule.Quotient.mk_smul]
-  rfl
+  rw [← Algebra.smul_def]
+  first
+  | rfl
+  | exact (map_smul (Ideal.Quotient.mkₐ R (span {quadraticStrictTransform x n hf})) r b).symm
 
 theorem notMem_span_of_notMem_sup {f : R} {n : ℕ}
     (ht : f ∉ span {x} ⊔ maximalIdeal R ^ (n + 1)) : f ∉ span {x} :=
@@ -374,7 +376,9 @@ theorem length_chartCurve_quotient_smul :
       obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective w
       rw [smul_chartCurve_mk hf, Ideal.Quotient.eq] at hw
       obtain ⟨d, hd'⟩ := Ideal.mem_span_singleton'.mp hw
-      exact Ideal.mem_span_pair.mpr ⟨c, -d, by rw [neg_mul, hd']; ring⟩
+      refine Ideal.mem_span_pair.mpr ⟨c, -d, ?_⟩
+      change c * _ + -d * quadraticStrictTransform x n hf = b
+      linear_combination -hd'
   have e := (Submodule.quotEquivOfEq _ _ hker.symm).trans
     (LinearMap.quotKerEquivOfSurjective _ hsurj)
   rw [e.length_eq]
