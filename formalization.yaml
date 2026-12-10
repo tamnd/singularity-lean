@@ -90424,10 +90424,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: under the hypotheses of Theorem 9.1.4, Step 1, with K[M] a G-ring, the completion of T is regular at each prime P whose contraction p to K[M] has K[M]_p regular.'
-    - name: Singularity.Algebra.isRegularLocalRing_localization_of_map_degIdeal_eq
-      kind: theorem
-      status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook, Kato (7.1) in characteristic p, ring level: the case of isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing for an F-finite field K of characteristic p.'
     - name: Singularity.Algebra.isAdicComplete_of_forall_smul_eq_zero
       kind: theorem
       status: proved
@@ -90560,10 +90556,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: for a flat map f: A -> B with A Noetherian and a prime P of B with B_P regular, A_p is regular for p the inverse image of P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field: a Noetherian local ring R that contains a field k, with a log chart, is regular at each prime that contains no monomial e^a, provided the monoid algebra of Q + N^c over the residue field of the completion of R is a G-ring. The proof lifts the prime to the completion of the completion of R, which is regular there by Step 1 of Theorem 9.1.4 and the regularity of k[Z^r x N^c], and regularity descends along flat maps. The mixed characteristic case of the book (Appendix A.3.1(b)) is not covered. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogChart.isRegularLocalRing_localization_of_forall_mono_notMem
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: an F-finite Noetherian local ring R of characteristic p with a log chart is regular at each prime that contains no monomial e^a. The proof lifts the prime to the completion of the completion of R, which is regular there by Step 1 of Theorem 9.1.4 and the regularity of k[Z^r x N^c], and regularity descends along flat maps. The general setting of the book (Appendix A.3.1(b)) is not covered. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(a) of the handbook (node SG0V100902), a step of the proof of Appendix A.3.2 (KatoChartNear) for schemes of finite type over a field of characteristic p: an F-finite Noetherian local ring R of characteristic p with a log chart is regular at each prime that contains no monomial e^a. The residue field of the completion is F-finite, so its monoid algebra is a G-ring and isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing applies. The general setting of the book (Appendix A.3.1(b)) is not covered. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LogBlowup.isIntegrallyClosed_localization
       kind: theorem
       status: proved

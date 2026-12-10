@@ -10,11 +10,11 @@ import Singularity.Scheme.ToricAffine
 /-!
 # A log regular local ring is regular off its boundary
 
-Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`: monoid `Q ⊆ ℤ^r`, monomials `e^a` and parameters `y_1, …, y_c`. Let `𝔭` be a prime of `R` that contains no monomial `e^a`. If `R` is F-finite, then `R_𝔭` is a regular local ring. This is a step of the proof of Appendix A.3.2 (`KatoChartNear`) of Volume 10 of the handbook, for schemes of finite type over a field of characteristic `p`: at a point where the boundary is empty, the log chart is the trivial one.
+Let `R` be a Noetherian local ring that contains a field, with a log chart `C`: monoid `Q ⊆ ℤ^r`, monomials `e^a` and parameters `y_1, …, y_c`. Let `𝔭` be a prime of `R` that contains no monomial `e^a`. If `κ[Q ⊕ ℕ^c]` is a G-ring for the residue field `κ` of `R̂`, for instance if `R` is F-finite of characteristic `p`, then `R_𝔭` is a regular local ring. This is a step of the proof of Appendix A.3.2 (`KatoChartNear`) of Volume 10 of the handbook, for schemes of finite type over a field: at a point where the boundary is empty, the log chart is the trivial one.
 
-The proof goes through the completion. Step 1 of Theorem 9.1.4 gives a map `θ : κ[M] → R̂`, `M = Q ⊕ ℕ^c`, with `e^(a, 0) ↦ e^a` (`LogChart.exists_extMap`). Lift `𝔭` to a prime `P` of the completion `T̂` of `R̂`; the maps `R → R̂ → T̂` are faithfully flat. Let `q` be the prime of `κ[M]` under `P`. It does not contain `e^(a₀, 0)` for an interior element `a₀` of `Q`, so `κ[M]_q` is a local ring of `κ[M][e^(-a₀, 0)] = κ[ℤ^r × ℕ^c]`, which is regular. So `T̂_P` is regular (`isRegularLocalRing_localization_of_map_degIdeal_eq`, for the F-finite field `κ`), and regularity descends along the flat local map `R_𝔭 → T̂_P`.
+The proof goes through the completion. Step 1 of Theorem 9.1.4 gives a map `θ : κ[M] → R̂`, `M = Q ⊕ ℕ^c`, with `e^(a, 0) ↦ e^a` (`LogChart.exists_extMap`). Lift `𝔭` to a prime `P` of the completion `T̂` of `R̂`; the maps `R → R̂ → T̂` are faithfully flat. Let `q` be the prime of `κ[M]` under `P`. It does not contain `e^(a₀, 0)` for an interior element `a₀` of `Q`, so `κ[M]_q` is a local ring of `κ[M][e^(-a₀, 0)] = κ[ℤ^r × ℕ^c]`, which is regular. So `T̂_P` is regular when `κ[M]` is a G-ring (`isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing`), and regularity descends along the flat local map `R_𝔭 → T̂_P`. The map `θ` exists whenever `R` contains a field. In characteristic `p` the G-ring property holds since `κ` is F-finite (Kunz).
 
-The general setting of the book, a log regular scheme with no hypothesis on the characteristic, is not covered here.
+The mixed characteristic case of the book is not covered here.
 
 ## Main results
 
@@ -23,7 +23,8 @@ The general setting of the book, a log regular scheme with no hypothesis on the 
 * `IsToricMonoid.exists_add_nsmul_mem`: for an interior element `a₀` of a toric monoid `Q ⊆ ℤ^r`, each `b ∈ ℤ^r` has `b + n a₀ ∈ Q` for some `n`.
 * `isRegularRing_torusMonoid`: `k[ℤ^r × ℕ^c]` is a regular ring.
 * `LogChart.isRegularLocalRing_localization_extMonoid`: `κ[Q ⊕ ℕ^c]_q` is regular when `q` does not contain `e^(a₀, 0)`.
-* `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem`: `R_𝔭` is regular when `𝔭` contains no monomial and `R` is F-finite of characteristic `p`.
+* `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing`: `R_𝔭` is regular when `𝔭` contains no monomial, `R` contains a field and `κ[Q ⊕ ℕ^c]` is a G-ring.
+* `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem`: the same when `R` is F-finite of characteristic `p`.
 -/
 
 open IsLocalRing AddMonoidAlgebra
@@ -200,17 +201,18 @@ namespace LogChart
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P)
 
-/-- **A log regular local ring is regular off its boundary** (a step of the proof of Appendix A.3.2 of Volume 10 of the handbook, in characteristic `p`). Let `R` be an F-finite Noetherian local ring of characteristic `p` with a log chart `C`, and `𝔭` a prime of `R` that contains no monomial `e^a`. Then `R_𝔭` is a regular local ring. -/
-theorem isRegularLocalRing_localization_of_forall_mono_notMem (p : ℕ) [Fact p.Prime] [CharP R p]
-    [IsNoetherianRing R] (hR : IsFFinite R p) (𝔭 : Ideal R) [𝔭.IsPrime]
-    (h𝔭 : ∀ a, C.mono a ∉ 𝔭) : IsRegularLocalRing (Localization.AtPrime 𝔭) := by
+/-- **A log regular local ring is regular off its boundary, given a G-ring** (a step of the proof of Appendix A.3.2 of Volume 10 of the handbook). Let `R` be a Noetherian local ring that contains a field `𝕜`, with a log chart `C`, and `𝔭` a prime of `R` that contains no monomial `e^a`. Let `κ` be the residue field of `R̂`, and suppose that `κ[Q ⊕ ℕ^c]` is a G-ring. Then `R_𝔭` is a regular local ring. -/
+theorem isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing (𝕜 : Type*) [Field 𝕜]
+    [Algebra 𝕜 R] [IsNoetherianRing R]
+    (hG : Singularity.Algebra.IsGRing
+      (AddMonoidAlgebra (ResidueField (AdicCompletion (maximalIdeal R) R)) C.ExtMonoid))
+    (𝔭 : Ideal R) [𝔭.IsPrime] (h𝔭 : ∀ a, C.mono a ∉ 𝔭) :
+    IsRegularLocalRing (Localization.AtPrime 𝔭) := by
   obtain ⟨a₀, h₀, -⟩ := C.radical_eq
   obtain ⟨ℓ, hℓ⟩ := C.exists_pos_dotProduct
-  let _ : Algebra (ZMod p) R := ZMod.algebra R p
-  obtain ⟨θ, hθ, hmap, hres, hdim⟩ := C.exists_extMap (ZMod p) hℓ
+  obtain ⟨θ, hθ, hmap, hres, hdim⟩ := C.exists_extMap 𝕜 hℓ
   let Rh := AdicCompletion (maximalIdeal R) R
   let Th := AdicCompletion (maximalIdeal Rh) Rh
-  let K := ResidueField Rh
   have := (Singularity.Algebra.faithfullyFlat_adicCompletion.{_, 0} R).1
   have := (Singularity.Algebra.faithfullyFlat_adicCompletion.{_, 0} Rh).1
   obtain ⟨P₁, _, _⟩ := Ideal.exists_isPrime_liesOver_of_faithfullyFlat (B := Rh) 𝔭
@@ -222,20 +224,35 @@ theorem isRegularLocalRing_localization_of_forall_mono_notMem (p : ℕ) [Fact p.
     rw [← Ideal.over_def Q P₁, ← Ideal.over_def P₁ 𝔭]
   have hf : f.Flat :=
     (RingHom.flat_algebraMap_iff.2 inferInstance).comp (RingHom.flat_algebraMap_iff.2 inferInstance)
-  -- The residue field `κ` of `R̂` is an F-finite field of characteristic `p`.
-  have : CharP K p := charP_of_injective_algebraMap (algebraMap (ZMod p) K).injective p
-  have hK : IsFFinite K p :=
-    hR.of_surjective ((ResidueField.map (algebraMap R Rh)).comp (residue R))
-      ((AdicCompletion.residueField_map_bijective R).2.comp residue_surjective)
   have : IsRegularLocalRing (Localization.AtPrime Q) := by
-    refine Singularity.Algebra.isRegularLocalRing_localization_of_map_degIdeal_eq (C.extDeg hℓ)
-      (C.eq_zero_of_extDeg_eq_zero hℓ) C.extEmb C.extEmb_injective θ hmap hres hdim hK Q ?_
+    refine Singularity.Algebra.isRegularLocalRing_localization_of_map_degIdeal_eq_of_isGRing
+      (C.extDeg hℓ) (C.eq_zero_of_extDeg_eq_zero hℓ) C.extEmb C.extEmb_injective θ hmap hres hdim
+      hG Q ?_
     refine C.isRegularLocalRing_localization_extMonoid h₀ _ fun h => h𝔭 ⟨a₀, h₀.1⟩ ?_
     rw [← hQf, Ideal.mem_comap]
     rwa [Ideal.mem_comap, RingHom.comp_apply, hθ] at h
   have := isRegularLocalRing_localization_comap_of_flat f hf Q
   subst hQf
   exact this
+
+/-- **A log regular local ring is regular off its boundary** (a step of the proof of Appendix A.3.2 of Volume 10 of the handbook, in characteristic `p`). Let `R` be an F-finite Noetherian local ring of characteristic `p` with a log chart `C`, and `𝔭` a prime of `R` that contains no monomial `e^a`. Then `R_𝔭` is a regular local ring: the residue field `κ` of `R̂` is F-finite, so `κ[Q ⊕ ℕ^c]` is F-finite, hence a G-ring. -/
+theorem isRegularLocalRing_localization_of_forall_mono_notMem (p : ℕ) [Fact p.Prime] [CharP R p]
+    [IsNoetherianRing R] (hR : IsFFinite R p) (𝔭 : Ideal R) [𝔭.IsPrime]
+    (h𝔭 : ∀ a, C.mono a ∉ 𝔭) : IsRegularLocalRing (Localization.AtPrime 𝔭) := by
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
+  let Rh := AdicCompletion (maximalIdeal R) R
+  let K := ResidueField Rh
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap (ZMod p) K).injective p
+  have hK : IsFFinite K p :=
+    hR.of_surjective ((ResidueField.map (algebraMap R Rh)).comp (residue R))
+      ((AdicCompletion.residueField_map_bijective R).2.comp residue_surjective)
+  have : IsNoetherianRing (AddMonoidAlgebra K C.ExtMonoid) :=
+    Algebra.FiniteType.isNoetherianRing K (AddMonoidAlgebra K C.ExtMonoid)
+  have : CharP (AddMonoidAlgebra K C.ExtMonoid) p :=
+    charP_of_injective_algebraMap (algebraMap K (AddMonoidAlgebra K C.ExtMonoid)).injective p
+  exact C.isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing (ZMod p)
+    (Singularity.Algebra.isGRing_of_isFFinite
+      (hK.of_finiteType (B := AddMonoidAlgebra K C.ExtMonoid))) 𝔭 h𝔭
 
 end LogChart
 
