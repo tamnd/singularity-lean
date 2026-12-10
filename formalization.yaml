@@ -16921,6 +16921,10 @@ status:
       kind: definition
       status: proved
       note: 'Part of the proof of Target T1. The valuation of K = B^h: chi of the order of the Hahn series.'
+    - name: Singularity.t1Valuation_t1Of
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 4.4.2 of the handbook. The valuation of B is the monomial valuation. The value of b ∈ B is χ of the order of rationalHahn b, and this order is the monomial valuation of b (Singularity.addVal_rationalHahn).'
     - name: Singularity.t1HahnBaseEmbedding
       kind: definition
       status: proved
@@ -17973,6 +17977,10 @@ status:
       kind: statement
       status: open
       note: Local uniformization in transcendence degree 4 over perfect fields of characteristic p gives it over all fields of characteristic p. This is an added hypothesis of resolutionDimFourCharP_of_problemW. The package does not prove it.
+    - name: Singularity.WeakLogMonomializationAlong.foliatedLogMonomializationAlong
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Definition 3.35.9 of the handbook. Weak log monomialization along V gives foliated log monomialization along V, for p ≥ 2. An element that is monomial modulo p-th powers is foliated monomial.'
     - name: Singularity.IsMonomialModPowUpTo
       kind: definition
       status: proved
@@ -17985,10 +17993,22 @@ status:
       kind: theorem
       status: proved
       note: Statement 5 of milestone LM5 gives Statement 6.
+    - name: Singularity.foliatedLogMonomializationAlong_of_weakLogMonomializationOneDependent
+      kind: theorem
+      status: proved
+      note: 'Statement 5 gives the conclusion of Problem W for each valuation of Statement 5 (Volume 9, Proposition 3.35.8 of the handbook), for p ≥ 2. An element that is monomial modulo p-th powers is foliated monomial.'
     - name: Singularity.foliatedLogMonomialization_of_problemW
       kind: theorem
       status: proved
       note: Problem W and foliated log monomialization outside the class of Problem W give FoliatedLogMonomialization. Both inputs are explicit hypotheses that the library does not prove.
+    - name: Singularity.problemW_of_foliatedLogMonomialization
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Conjecture 3.35.11 of the handbook. Foliated log monomialization gives Problem W. Problem W is the restriction of FoliatedLogMonomialization p n k to the valuations of Statement 3.'
+    - name: Singularity.weakLogMonomializationOneDependent_of_weakLogMonomialization
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Conjecture 3.35.11 of the handbook. Weak log monomialization gives Statement 5. Statement 5 is the restriction of WeakLogMonomialization p n k to the valuations of Statement 5.'
     - name: Singularity.IsOpenCaseValuation.not_isAbhyankarValuation
       kind: theorem
       status: proved
@@ -29091,6 +29111,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.40.3, Step 2. For a homogeneous initial form of degree D whose monomials have alpha_l >= i mu_l, the substituted form has a monomial of degree D with alpha_j >= i (mu_j + sum over K of mu_k). This is the bound theta_j(z) >= mu_j + sum over K of mu_k."
+    - name: Singularity.OneRise.sub_one_lt_of_rise
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.40.8 of the handbook. Lemma 3.40.8 of the handbook, the bound δ′ > δ - 1, from the window and M < δ.'
     - name: Singularity.OneRise.exists_int_iff_of_rise
       kind: theorem
       status: proved
@@ -29099,10 +29123,26 @@ status:
       kind: theorem
       status: proved
       note: "Proposition 112.5 (2) of note 112. The inequalities of Proposition 3.40.2 and theta > 0 are hypotheses. An integer new slope is at most 2 delta - 2, and M > 1."
+    - name: Singularity.OneRise.exampleF_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Example 3.40.10 of the handbook. The five monomials of F, each of degree 6.'
+    - name: Singularity.OneRise.exampleF_exponents_not_cube
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Example 3.40.10 of the handbook. No exponent of a monomial of F (see exampleF_eq_sum) is a multiple of 3 in each entry, so no monomial of F is a cube.'
     - name: Singularity.OneRise.exampleGerm_chart_lift
       kind: theorem
       status: proved
       note: "Volume 9, Example 3.40.10. In characteristic 3, the germ (z^3 + F)^2 + 2 x_0^7 x_1^14 x_2^39 in the chart of x_0 at (1, 1), with z = x_0 Z + x_0^2, is x_0^6 ((Z^3 + x_0^3 T)^2 + 2 x_0^54 u). The values of delta, mu and omega are not proved."
+    - name: Singularity.OneRise.exampleGerm_chart_lift_divisorial
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Example 3.40.10 of the handbook. The divisorial step V(Z, x_0) after the rise in Example 3.40.10 of the handbook. With Z = x_0 Z_1, the strict transform is (Z_1^3 + T)^2 + 2 x_0^48 u, in characteristic 3.'
+    - name: Singularity.OneRise.example_window
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.40.8 of the handbook. The numbers of Lemma 3.40.8 of the handbook in Example 3.40.10: δ = 2, δ′ = 2, θ_0(c) = 1, μ_0 = 1/3 and M = μ_0 + μ_1 + μ_2 = 4/3. The new slope lies in the window (5/3, 2], and n = 1 has μ_0 ≤ θ_0(c) ≤ n < M and δ′ = 2δ - 1 - n.'
     - name: Singularity.Algebra.spanFinrank_maximalIdeal_le_spanFinrank_maximalIdeal_quotient_add_spanFinrank
       kind: theorem
       status: proved
@@ -29187,6 +29227,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.42.3 (Lemma 112.3 of note 112, with the correction of note 112a), on supports. If the supports at the new point map to the supports at the old point by (i, beta) to (i, beta + i e_k) and z is prepared, then z' is prepared and the slope data of the new point are (delta - 1, mu with mu_k - 1, E with k)."
+    - name: Singularity.SlopeData.wt_single_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The weight of an exponent for the unit weight vector at k is the k-th entry of the exponent.'
+    - name: Singularity.SlopeData.divDown
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The inverse map (i, α) ↦ (i, α - i e_k), that is a_i′ = a_i / x_k^i.'
+    - name: Singularity.SlopeData.image_divDown_divLift
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The first step of the proof of Lemma 3.42.3 of the handbook: if μ_k ≥ 1, then x_k^i divides a_i for each i. On the support this says α_k ≥ i for each point (i, α), and so the support is the image under divLift k of the support S.image (divDown k) of the coefficients a_i′ = a_i / x_k^i.'
     - name: Singularity.SlopeData.Data.ω_divStep_of_notMem
       kind: theorem
       status: proved
@@ -29211,14 +29263,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.42.2. If the affine piece Phi(1, a + y) of a form Phi of degree d has order at least d, then it is a form of degree d and Phi(x) is that form at x - a x_j."
+    - name: Singularity.SlopeData.restrict_eq_X_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.2 of the handbook. If every monomial of Φ other than z^d contains x_k, and z^d has the coefficient 1, then Φ = z^d on the plane x_k = 0. In the handbook this is the consequence of μ_k > 0: each monomial x^α z^(2p-i) of Φ with i ≥ 1 has α_k ≥ i μ_k > 0.'
     - name: Singularity.SlopeData.not_orderGe_of_point_step
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.42.4 (1), the point case. If delta = 1, mu_k > 0 gives Phi = z^d on x_k = 0, lambda_k is not 0 and the vertex is not solvable, then the strict transform at the point of the chart of x_j has a monomial of degree less than d. The curve case is not proved."
+    - name: Singularity.SlopeData.sub_pow_two_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The identity (z - ν x_k)^(2p) = (z^p - ν^p x_k^p)^2 of the proof of Lemma 3.42.3 of the handbook, in each commutative ring of characteristic p.'
+    - name: Singularity.SlopeData.not_isPrepared_of_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The end of the case ν ≠ 0 in the proof of Lemma 3.42.3 of the handbook, on the supports. If the support of f in z has the point (p, p e_k) (the term -2ν^p x_k^p z^p), then φ_z(1, 1, 1) ≤ 1. If also φ_(z_1)(1, 1, 1) ≥ 2 for the coordinate z_1 = z - ν x_k, then z is not prepared for (1, 1, 1).'
     - name: Singularity.SlopeData.IsBranch
       kind: definition
       status: proved
       note: "Volume 9, Section 3.42. A model of a branch of rational points: the cited results (Lemma 3.42.1, Lemma 3.42.3, Proposition 3.38.3, Theorem 4.4.13 and Theorem 3.42.4 (1)) are fields of the structure."
+    - name: Singularity.SlopeData.IsBranch.δ_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.42.4 (2) of the handbook. Theorem 3.42.4 (2) of the handbook. On a branch with δ(ξ_0) = 1, if ω(ξ_m) > 0 for all m < n, then δ(ξ_n) = 1.'
+    - name: Singularity.SlopeData.IsBranch.ω_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.42.4 (2) of the handbook. Theorem 3.42.4 (2) of the handbook, the last claim: once ω = 0, it stays 0.'
     - name: Singularity.SlopeData.IsBranch.not_isRise_of_δ_eq_one
       kind: theorem
       status: proved
@@ -29275,6 +29347,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.44.6, the first solvable vertex. The part of level 2 of z_1 for (1, 1, 1) is (z_1 + y_0 y_1)^6 in characteristic 3. The slope 2 is phi_Nz."
+    - name: Singularity.TwoRises.phi_N₃z_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The slope of z′ over N_2 at v = 1 for (1, 1, 1), before the translation, is 2.'
+    - name: Singularity.TwoRises.phi_N₃z_two
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The slope of z′ over N_2 at v = 2 for (1, 1, 1), before the translation, is 2.'
     - name: Singularity.TwoRises.vertex_N₃z_one
       kind: theorem
       status: proved
@@ -29287,6 +29367,34 @@ status:
       kind: theorem
       status: proved
       note: "A finite check on natural numbers gives the value phi(w) = p / q of the slope on the support of a list of terms."
+    - name: Singularity.TwoRises.wellFormed_termsN₃zOne
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The list of terms termsN₃zOne is well formed, checked by the kernel.'
+    - name: Singularity.TwoRises.wellFormed_termsN₃zTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The list of terms termsN₃zTwo is well formed, checked by the kernel.'
+    - name: Singularity.TwoRises.germN₃z_eq_termsN₃zOne
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The expansion of the strict transform germN₃z at v = 1 + w_2, before the translation, with 189 terms.'
+    - name: Singularity.TwoRises.germN₃z_eq_termsN₃zTwo
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The expansion of the strict transform germN₃z at v = 2 + w_2, before the translation, with 189 terms.'
+    - name: Singularity.TwoRises.polyN₃z
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The strict transform over N_2 at the point v = λ′, before the translation, over ZMod 3.'
+    - name: Singularity.TwoRises.ptsOf_polyN₃z_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The support of polyN₃z 1 is the support of the term list termsN₃zOne.'
+    - name: Singularity.TwoRises.ptsOf_polyN₃z_two
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.44.6 of the handbook. The support of polyN₃z 2 is the support of the term list termsN₃zTwo.'
     - name: Singularity.TwoRises.zData_ξ₀
       kind: theorem
       status: proved
@@ -29339,6 +29447,10 @@ status:
       kind: theorem
       status: proved
       note: "Research note 114, Theorem 114.9. The translation z = Z - y_0 y_1 (c = 1) at N, in characteristic 3."
+    - name: Singularity.GermVRises.wellFormed_termsN₃z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The list of terms termsN₃z is well formed, checked by the kernel.'
     - name: Singularity.GermVRises.germN_divisorial
       kind: theorem
       status: proved
@@ -29375,6 +29487,10 @@ status:
       kind: theorem
       status: proved
       note: "Research note 114, Theorem 114.9. Before the translation at N, the part of level 2 for (1, 1, 1) is (z + y_0 y_1)^6 in characteristic 3."
+    - name: Singularity.GermVRises.phi_N₃z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The slope for (1, 1, 1) over N_2 in the chart of step (a), before the translation, is 2.'
     - name: Singularity.GermVRises.vertex_N₃z
       kind: theorem
       status: proved
@@ -29387,6 +29503,14 @@ status:
       kind: theorem
       status: proved
       note: "If the key of a term is not the key of a live term of a well formed list, then the coefficient of its monomial in the sextic of the list over ZMod 3 is 0."
+    - name: Singularity.GermVRises.polyN₃z
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The strict transform in the chart of step (a) over N_2, before the translation, over ZMod 3.'
+    - name: Singularity.GermVRises.ptsOf_polyN₃z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.42.3 of the handbook. The support of the polynomial polyN₃z is the support of the term list termsN₃z.'
     - name: Singularity.GermVRises.branchData_two_rises
       kind: theorem
       status: proved
@@ -29419,6 +29543,18 @@ status:
       kind: theorem
       status: proved
       note: "Research note 114, Theorem 114.9 and Lemma 114.6. The only live term at N_2 with (b + c)/i < 5/3 is the term y_0^7 y_1^4 y_2^5 of a_6."
+    - name: Singularity.GermVRises.coeff_N₂_breaker
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Definition 3.44.3 (4) of the handbook. The coefficient of the breaker y_0^7 y_1^4 y_2^5 in a_6 at N_2 is 1.'
+    - name: Singularity.GermVRises.coeff_N₃z_a₆
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Definition 3.44.3 (4) of the handbook. Before the translation at N_3, the coefficient of y_0^7 y_1^7 in a_6 is 0.'
+    - name: Singularity.GermVRises.coeff_N₃z_a₅
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Definition 3.44.3 (4) of the handbook. Before the translation at N_3, the coefficient of y_0^6 y_1^6 in a_5 is 1.'
     - name: Singularity.GermVRises.coeff_N₃_a₆
       kind: theorem
       status: proved
@@ -29427,6 +29563,10 @@ status:
       kind: theorem
       status: proved
       note: "Research note 114, Proposition 114.10 (3), in the coordinates of the note. At R the coefficient of the echo y_0^2 y_1^7 y_2^3 in a_6 is 1."
+    - name: Singularity.GermVRises.coeff_R_a₅
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Definition 3.44.3 (4) of the handbook. At R, the coefficient of y_0^2 y_1^6 y_2^3 in a_5 is 1.'
     - name: Singularity.GermVRises.rise_ξ₀_of_isPrepared
       kind: theorem
       status: proved
@@ -29471,6 +29611,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.61.1, the step from N_3 to N_4. The chart of y_0 with y_1 = y_0 y_1, y_2 = y_0 (lambda' + y_2) and z = y_0 (Z + lambda'^2 y_0 y_1) gives y_0^10 times the strict transform at N_4, for each lambda', in characteristic 5."
+    - name: Singularity.GermW5Rises.polyN₄z
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The strict transform over N_3 in the chart of step (a) at λ′, before the translation, over ZMod 5.'
+    - name: Singularity.GermW5Rises.ptsOf_polyN₄z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. For each l in the list lams, the support of the polynomial polyN₄z l is the support of the term list termsN₄z l.'
     - name: Singularity.GermW5Rises.germN₄_divisorial
       kind: theorem
       status: proved
@@ -29487,6 +29635,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.61.2. For a fixed i the exponent map of the steps (b) to (e) is injective on the exponents that satisfy the order conditions of the steps."
+    - name: Singularity.GermW5Rises.Term.exp_N₃_sum
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.61.2 of the handbook. The sum of the entries of the exponent at N_3 of Lemma 3.61.2 is 3|f| + 4 f_1 + 2 f_2 - 9i.'
     - name: Singularity.GermW5Rises.fReturn
       kind: theorem
       status: proved
@@ -29519,14 +29671,34 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.61.1. Before the translation at N, the part of level 2 for (1, 1, 1) is (z + y_0 y_1)^10 in characteristic 5."
+    - name: Singularity.GermW5Rises.phi_N₄z
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The slope for (1, 1, 1) over N_3 in the chart of step (a), before the translation, is 2, for each λ′ ∈ 𝔽_5^*.'
     - name: Singularity.GermW5Rises.vertex_N₄z
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.61.1. Before the translation at N_4, the part of level 2 for (1, 1, 1) is (z - lambda'^2 y_0 y_1)^10 in characteristic 5, for each lambda' in F_5^*."
+    - name: Singularity.GermW5Rises.zData_N₅_eq_divStep
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The data at N_5 are the divisorial step at the index 0 of the data at N_4.'
     - name: Singularity.GermW5Rises.branchData_two_rises
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.61.1. On the supports over ZMod 5, in the coordinates of the section, the values of omega on the eight points are 107/90, 6/5, 6/5, 17/15, 16/15, 16/15, 6/5 and 6/5, for each lambda'. The steps 0 and 5 are rises, and the other five steps are not."
+    - name: Singularity.GermW5Rises.shadowN₄
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The shadow of the strict transform at N_4: its restriction to y_2 = 0, over ZMod 5.'
+    - name: Singularity.GermW5Rises.shadowN₄_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The shadow polynomial shadowN₄ l is the polynomial of the shadow of the term list termsN₄ l.'
+    - name: Singularity.GermW5Rises.sigma_N₄
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 3.61.1 of the handbook. The slope of the shadow at N_4 for (1, 1, 1) in the coordinate Z: σ_z(N_4) = 11/5, for each λ′ ∈ 𝔽_5^*.'
     - name: Singularity.GermW5Rises.rise_ξ₀_N_eq
       kind: theorem
       status: proved
@@ -29539,6 +29711,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 3.61.5 (2). The term (30, 4, 0) of a_10 at N has the coefficient 1."
+    - name: Singularity.GermW5Rises.coeff_N₂_breaker
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.61.5 (2) of the handbook. The coefficient of the breaker y_0^14 y_1^4 y_2^8 in a_10 at N_2 is 1.'
+    - name: Singularity.GermW5Rises.coeff_N₃_breaker
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.61.5 (2) of the handbook. The coefficient of the breaker y_0^16 y_1^4 y_2^8 in a_10 at N_3 is 1.'
     - name: Singularity.GermW5Rises.delta₁₂_N₃
       kind: theorem
       status: proved
@@ -29727,6 +29907,14 @@ status:
       kind: theorem
       status: proved
       note: 'The case with no weights. If v (A i j) < 1 for all i and j, then v ((1 + A).det - 1) < 1.'
+    - name: Singularity.valuation_det_one_add_eq_one_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'The case with no weights. If v (A i j) < 1 for all i and j, then the determinant of 1 + A has value 1.'
+    - name: Singularity.det_one_add_ne_zero_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'The case with no weights. If v (A i j) < 1 for all i and j, then the determinant of 1 + A is not zero.'
     - name: Singularity.isUnit_one_add_of_valuation_lt_one
       kind: theorem
       status: proved
@@ -32996,6 +33184,10 @@ status:
       kind: definition
       status: proved
       note: A function N from a vector space V over a field K to the value group with zero of a valuation v of K is an ultrametric norm over v. N x = 0 only for x = 0, N (a x) = v a * N x, and N (x + y) <= max (N x) (N y).
+    - name: Singularity.ValuedNorm.map_add_eq_max
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9 of the handbook. ValuedNorm.map_add_eq_max. If N x ≠ N y, then N (x + y) = max (N x) (N y).'
     - name: Singularity.norm_sum_eq_sup'
       kind: theorem
       status: proved
@@ -33314,6 +33506,10 @@ status:
       kind: definition
       status: proved
       note: "If u ^ p is in F for each u in the extension L, the map u to u ^ p from L to F. It is an injective ring homomorphism."
+    - name: Singularity.T3StepCriterion.map_fieldRange_algebraMap_frobeniusToBase
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Section 6.11 of the handbook. F goes onto F^p. The map frobeniusToBase maps the image of F in L onto the field F^p.'
     - name: Singularity.T3StepCriterion.frobeniusAdjoinEquiv
       kind: definition
       status: proved
@@ -33674,6 +33870,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 7.5.17, part 2, of the handbook. A monic polynomial of degree d_{l+1} with a value outside Gamma_l has the largest value among these polynomials."
+    - name: Singularity.T3AdmissibleSequence.pow_idx_mem_grp
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 7.5.17, part 3 of the handbook. Lemma 7.5.17, part 3, first claim. e_l γ_l ∈ Γ_{l-1}. In Lean: ν(Q l)^{e} ∈ grp ν Q l with e = idx ν Q l.'
     - name: Singularity.T3AdmissibleSequence.exists_lt_pow_idx
       kind: theorem
       status: proved
@@ -33746,6 +33946,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Lemma 6.7.3, part 4, of the handbook. J_R(f D) = f J_R(D)."
+    - name: Singularity.T3LogDerivationModule.logLambda_smul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 6.7.3, part 4 of the handbook. Λ_{f D} = f Λ_D.'
     - name: Singularity.T3LogDerivationModule.exists_span_range_eq_span_singleton
       kind: theorem
       status: proved
@@ -36098,6 +36302,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.23, part 1 (Proposition 6.9.13), of the handbook. If [K : K^p] = p ^ (m + 1), V has rational rank m and K^p is in F with [K : F] = p, then F = K^p(z) for some z in F with free values, and z is admissible with each t not in F."
+    - name: Singularity.T3InseparableBase.closure_algebraMap_union_eq
+      kind: theorem
+      status: proved
+      note: 'The field k(z).K^p (Volume 9, Proposition 7.4.23, part 1, of the handbook, the last equality of the first claim). Let k be a field of constants of K in which each element is a p-th power, as for a perfect field. If F = K^p(z), then F is also the field k(z).K^p that k, K^p and z generate.'
     - name: Singularity.T3InseparableBase.exists_isAdmissibleWith
       kind: theorem
       status: proved
@@ -40605,10 +40813,34 @@ status:
       kind: theorem
       status: proved
       note: 'Research notes, stage T2.1, for Target T2. For a union base pair of r elements, G/p^E G has p^(E r) elements.'
+    - name: Singularity.IsUnionBasePair.comap_pow_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.2 of the handbook. Lemma 5.2.2, part 3, the first claim: p^{-E} G = p^{-E} Λ + G, where p^{-E} H is the set of x ∈ M with p^E • x ∈ H.'
+    - name: Singularity.IsUnionBasePair.comap_pow_inf_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.2 of the handbook. Lemma 5.2.2, part 3, the second claim: p^{-E} Λ ∩ G = Λ.'
+    - name: Singularity.IsUnionBasePair.eq_zero_of_forall_mem_pow_lattice
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.3, part 3 of the handbook. An element of the lattice in each p^n Λ is 0.'
+    - name: Singularity.IsUnionBasePair.eq_zero_of_forall_mem_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.2 of the handbook. Lemma 5.2.2, part 4: ⋂_n p^n G = 0. If x ∈ p^n G for each n, then x = 0.'
+    - name: Singularity.IsUnionBasePair.exists_eq_pow_nsmul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.2 of the handbook. Lemma 5.2.2, part 5, the existence: each ε ≠ 0 in G is p^n • δ with δ ∈ G and δ ∉ pG.'
     - name: Singularity.IsUnionBasePair.eq_of_pow_nsmul_eq
       kind: theorem
       status: proved
       note: 'Research notes, stage T2.1, parts 4 and 5, for Target T2. Each nonzero element of G is p^n delta with delta not in pG, and n and delta are unique.'
+    - name: Singularity.IsUnionBasePair.sup_zmultiples
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.2.3, part 3 of the handbook. Lemma 5.2.3, part 2: let λ ∈ M with d • λ ∈ G for some d prime to p. Then (γ, G + ℤ λ) is a union base pair.'
     - name: Singularity.IsUnionBasePair.comap_nsmul
       kind: theorem
       status: proved
@@ -40621,10 +40853,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.11 of the handbook, for Target T2. Over a henselian valuation ring with a separably closed residue field of characteristic p, a union base pair of the value group gives a homomorphism phi from the value group to the units of K with v(phi g) = g and phi(gamma_i) = x_i.'
+    - name: Singularity.CoherentMonomials.exists_monoidHom_of_isIndependentModP
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.55.11 of the handbook. Coherent monomials under the hypothesis of Target T2. Let A be a henselian valuation subring of K with a separably closed residue field of characteristic p, a prime, and with rational rank r (Singularity.rationalRank).'
+    - name: Singularity.CoherentMonomials.eq_one_of_pow_eq_one_of_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.55.10, part 3 of the handbook. A root of 1 of order prime to p with residue 1 is 1 (the research notes, stage T2.2, Lemma B1.2). Let A be a valuation subring of K and let d be a unit in A. If ζ ^ d = 1 and v (ζ - 1) < 1, then ζ = 1.'
     - name: Singularity.CoherentMonomials.mem_range_of_pow_eq_of_valuation_eq
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 3.55.10, part 3, of the handbook, in valued field form, for Target T2. Over a henselian valuation ring with a separably closed residue field, a d-th root y of a in K with d prime to p and v(a) = v(z)^d lies in K. This is the step on the monomials of kernel K1; K1 is not proved.'
+    - name: Singularity.CoherentMonomials.IsMonomialSection.exists_pow_div_eq_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.55.10, part 3 of the handbook. Two coherent systems differ by roots of 1 of order prime to p (the research notes, stage T2.2, Lemma B4.1). Let f and f′ be coherent systems on G that agree on Λ, where each element of G/Λ has an order prime to p. Then for each a ∈ G there is N prime to p with (f a / f′ a) ^ N = 1.'
+    - name: Singularity.CoherentMonomials.IsMonomialSection.eqOn_of_valuation_div_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 3.55.10, part 3 of the handbook. A coherent system is fixed by its values on Λ and the residues of the quotients (the research notes, stage T2.2, Lemma B4.1, and Lemma B1.2). Let A be a valuation subring of K with a residue field of characteristic p ≠ 1.'
     - name: Singularity.CoherentMonomials.exists_isMonomialSection_of_forall_nsmul_mem
       kind: theorem
       status: proved
@@ -40749,6 +40997,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Theorem 5.1.1 and Corollary 5.10.5 of the handbook, for Target T2. The named hypotheses and the statement of Target T1 give the local uniformization part of Target T2. The case split on a finitely generated value group is in the proof. For a prime p the hypotheses are proved, see Singularity.T2Proof, and for p = 0, see Singularity.T2CharZero.'
+    - name: Singularity.T2Assembly.localUniformizationTameCorankOne_of_descentHypotheses
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 5.1.1 of the handbook. The local uniformization of Target T2 from the hypotheses of Target T2 and Target T1. The fourteen named hypotheses T2Hypotheses p r and the eight named hypotheses Singularity.T1DescentAssembly.DescentHypotheses p r give Singularity.LocalUniformizationTameCorankOne p r.'
     - name: Singularity.T2Assembly.propertyMTameCorankOne_of_hypotheses
       kind: theorem
       status: proved
@@ -40873,6 +41125,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.5.6 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2ChainM.ChainCharts alone gives the hypothesis T2Assembly.ChainM. ChainCharts is not proved, and Target T2 is not proved.'
+    - name: Singularity.T2KeyChain.chainM_of_chainStates
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Lemma 5.5.6 of the handbook. The hypothesis B12 of Target T2 follows from the hypothesis Singularity.T2ChainM.ChainStates alone.'
     - name: Singularity.T2ChainCharts.exists_leadingTerm_of_mem_laurentRing
       kind: theorem
       status: proved
@@ -42106,6 +42362,10 @@ status:
       kind: definition
       status: proved
       note: 'Part of the work on Target T9 (issue #677), Level 2. The center c and the scale mu satisfy the conclusions of Volume IX, Lemma 3.58.6 of the handbook for a finite set Z of polynomials, with t'' = (t - c) / mu.'
+    - name: Singularity.T9TaylorBound.IsTaylorCenter.valuation_comap_term_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T9 (issue #677). Part of the formalization of Volume 9, Lemma 3.58.6 of the handbook. Part 3 for the restriction of the valuation to E. For g ∈ Z and i ≥ 1, the value of g_i(c) μ^i is less than the value of g(c) for the valuation subring W.comap (algebraMap E F) of E.'
     - name: Singularity.T9TaylorBound.aeval_eq_sum_mul_pow
       kind: theorem
       status: proved
@@ -42289,10 +42549,30 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box E5 (Volume 9, Theorem 12.7.13, part 2). With normal completions and RemovalStep, the condition (A^w)(N_0) gives Fund_4(N_0). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T8FundamentalRoute.weakPatchingCondition_of_isRegularModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Remark 12.7.14 of Volume 9, part 3. If the complete normal model V_2 is regular, then (A^w)(N₀) holds with Ũ = V_2.'
+    - name: Singularity.T8FundamentalRoute.isRegularModel_of_isCutkoskyData
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Remark 12.7.14 of Volume 9, part 3. If V_0 is regular, then V_2 is regular: a valuation with a center on V_2 has a center on V_0, so it has a regular center on V_0 and on V_2.'
+    - name: Singularity.T8FundamentalRoute.fundamentalOn_of_isRegularModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Remark 12.7.14 of Volume 9, part 3, and Exercise 2 of Section 12.7. If V_0 is regular, then Fund_4(N₀) holds for each set N₀, with RemovalStep.'
     - name: Singularity.T8FundamentalRoute.KernelTwo
       kind: statement
       status: open
       note: 'Target T8, issue #686. The kernel K2 (Volume 9, Conjecture 12.1.10) in the language of models. Open.'
+    - name: Singularity.T8FundamentalRoute.KernelTwoFinite
+      kind: definition
+      status: proved
+      note: 'Target T8, issue #686. The kernel K2 for finite sets of valuations (Definition 12.7.12 of Volume 9): for each pair of complete normal models V_0 and V_1 and each finite set N₀ of valuations, there are models V_2 and V_3 as in Construction 12.7.11 that satisfy (A^w)(N₀). This statement is open.'
+    - name: Singularity.T8FundamentalRoute.fundamentalOn_of_kernelTwoFinite
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Theorem 12.7.13 of Volume 9, part 2, for one function field: with normal completions and Step 5, the form of K2 for finite sets gives Fund_4(N₀) for each finite set N₀.'
     - name: Singularity.T8FundamentalRoute.PrincipalizationGivesRemoval
       kind: statement
       status: open
@@ -42701,10 +42981,18 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. The stalk of Spec A at the center of V is a regular local ring if and only if the localization of A at the center is a regular local ring.'
+    - name: Singularity.T8ModelScheme.isRegularLocalRing_stalk_centerPoint_iff_centerLocalSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Part of the formalization of Volume 9, Section 12.14 of the handbook. The stalk of Spec A at the center of V is a regular local ring if and only if the local ring of A at the center of V, as a subalgebra of K, is a regular local ring.'
     - name: Singularity.T8ModelScheme.exists_centerPoint_eq
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. Each point of Spec A is the center of a valuation subring of K that contains A.'
+    - name: Singularity.T8ModelScheme.isRegularScheme_spec_iff_isRegularModel
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Part of the formalization of Volume 9, Section 12.14 of the handbook. The scheme Spec A is regular if and only if the model {A} with one chart is regular in the sense of Singularity.T8Statements.IsRegularModel.'
     - name: Singularity.T8ModelScheme.isRegularScheme_spec_iff_forall_valuation
       kind: theorem
       status: proved
@@ -42733,6 +43021,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box S5b. If the charts A and B are finitely generated over k, then the overlap of A with B is open in Spec A.'
+    - name: Singularity.T8ModelGlue.overlapMap_eq_contraction
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Part of the formalization of Volume 9, Section 12.14 of the handbook. The map overlapMap sends P to its contraction to B, the inverse image in B of the maximal ideal of A_P.'
     - name: Singularity.T8ModelGlue.overlapHomeomorph
       kind: definition
       status: proved
@@ -43061,6 +43353,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, step B1 of the projective bridge. For g nonzero, the chart of the projective closure of F/g at t/g is the chart of F at t.'
+    - name: Singularity.T8BlowupModelScale.spanAt_subset_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Target T8, issue #686. Part of the formalization of Volume 9, Lemma 12.7.6 of the handbook. If each element of S is in the ideal that S′ generates, then the ideal that S generates is in the ideal that S′ generates.'
     - name: Singularity.T8BlowupModelScale.spanAt_eq_smul_iff
       kind: theorem
       status: proved
@@ -45629,6 +45925,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T0, issue #702, Volume 9, Section 14.24 of the handbook. Remark 14.24.2, the second identity: Q_2(U^2; U(1 + X_1)) = U^4 Q_1(U; X_1)((X_1 + 2)^2 + U), so E_2 = (X_1 + 2)^2 + U. This is an elementary step. It does not prove kernel K3, kernel G, kernel P or T0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T0KummerKeyPolynomials.reduction_two_eval
+      kind: theorem
+      status: proved
+      note: 'Target T0, issue #702. Part of the formalization of Volume 9, Remark 14.24.2 of the handbook. Remark 14.24.2: the constant terms of E_1 = 2 + X₁ and E_2 = (X₁ + 2) ^ 2 + U are 2 and 4.'
     - name: Singularity.T0KummerKeyPolynomials.exists_reduction_identity
       kind: theorem
       status: proved
@@ -46137,6 +46437,10 @@ status:
       kind: statement
       status: proved
       note: 'Part of the work on Target T9, issue #763. Volume IX, Theorem 3.58.7 of the handbook (Theorem 10.1.1). The statement of Target T9 for a pseudo Cauchy sequence indexed by any totally ordered set with no largest element. Proved by Singularity.T9Family.propertyMPseudoLimitStepFamily_holds.'
+    - name: Singularity.T9Family.isPseudoCauchyFamily_nat_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.58.7 of the handbook. For Λ = ℕ, a pseudo Cauchy family is a pseudo Cauchy sequence.'
     - name: Singularity.T9Family.exists_cofinal_nat
       kind: theorem
       status: proved
@@ -46521,6 +46825,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), item B3.1. A family of coordinates extends to each localization.'
+    - name: Singularity.derivLogJacobian_le_span_iff_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685). Proposition 2.8.9, part 1, for the polynomial ring (Volume 9 of the handbook), with no hypothesis on a family of coordinates. Over a perfect field k of characteristic p, J_∂(f) ⊆ x^α k[x] if and only if f = B^p + x^α v. Here ∂_i = ∂/∂x_i.'
+    - name: Singularity.derivLogJacobian_eq_span_iff_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685). Proposition 2.8.9, part 3, for the polynomial ring (Volume 9 of the handbook), with no hypothesis on a family of coordinates.'
     - name: Singularity.normalForm_localization_mvPolynomial
       kind: theorem
       status: proved
@@ -46773,6 +47085,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), box B6. Volume IX, Proposition 2.8.14 of the handbook for the local ring k[x]_(x) of the affine line at the origin over a perfect field k, with no hypothesis.'
+    - name: Singularity.hasMonomialLogJacobian_originLocalRing
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685). Part of the formalization of Volume 9, Proposition 2.8.14 of the handbook. The local ring of the affine line at the origin satisfies the conclusion of MJ. Each element of k[x]_{(x)} that is not a p-th power has a monomial log Jacobian ideal.'
     - name: Singularity.monomialJacobian_of_forall_exists_coordinate
       kind: theorem
       status: proved
@@ -46917,6 +47233,10 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3. Both are proved in Lean (T2Proof, T3Main), and T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds uses them. This is a result of this project, and no reader outside the project has checked it.'
+    - name: Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_t3Hypotheses
+      kind: theorem
+      status: proved
+      note: 'Target T6, issue #687. The hypotheses of Target T3 give the cell (r, 1) over an algebraically closed field. Let p be prime. The four named hypotheses Singularity.T3Assembly.T3Hypotheses p r give Target T3 (Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses), and Target T3 gives the cell.'
     - name: Singularity.IsInT7Class
       kind: definition
       status: proved
@@ -49188,6 +49508,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.5.19 (Proposition 3.46.11), of the handbook, for Target T3, box B2.2. Two admissible sequences of length l have the same values."
+    - name: Singularity.T3KeyPolynomials.not_isCaseV_of_isCaseA
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 7.5.19 of the handbook. Proposition 7.5.19, the cases exclude each other: (A) and (V).'
+    - name: Singularity.T3KeyPolynomials.not_isCaseP_of_isCaseA
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 7.5.19 of the handbook. Proposition 7.5.19, the cases exclude each other: (A) and (P).'
     - name: Singularity.T3KeyPolynomials.not_isCaseP_of_isCaseV
       kind: theorem
       status: proved
@@ -49212,6 +49540,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 3.46.15, case (V), of the handbook, for Target T3, box B2.2. The sum of Gamma_l and the group of gamma_{l+1} is direct."
+    - name: Singularity.T3KeyPolynomials.IsCaseA.grp_lt_grp_succ
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Proposition 7.5.19 of the handbook. Proposition 7.5.19, case (A): the groups increase strictly. In case (A), Γ_l ⊊ Γ_{l+1}.'
     - name: Singularity.T3KeyPolynomials.IsCaseP.valueGroup_eq
       kind: theorem
       status: proved
@@ -49784,6 +50116,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Lemmas 4.3.4 and 4.3.4A of the handbook at the second level. If L is immediate over N2, then L(y) is immediate over N2(y), and each defect step over L gives a defect step over L(y).'
+    - name: Singularity.T5TameSecondLevel.le_valuation_sub_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The distance of t₁ at the first level (Volume 9, Proposition 9.6.7, part 3 of the handbook). In the data of Part T5-R, let y_i ^ d = x_i with d > 0. A lower bound of the values v(t₁ - b) with b ∈ k(x) is a lower bound of the values v(t₁ - b′) with b′ ∈ k(y).'
     - name: Singularity.T5TameSecondLevel.isGLB_first
       kind: theorem
       status: proved
@@ -49796,6 +50132,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), box H1, Volume 9, Proposition 9.6.7, part 3 of the handbook. The distance of t2 from N1(y) is finite.'
+    - name: Singularity.T5TameSecondLevel.transcendental_first
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The first coordinate stays transcendental (Volume 9, Proposition 9.6.7, part 2 of the handbook). In the data of Part T5-R, let y_i ^ d = x_i with d > 0. Then t₁ is transcendental over k(y).'
     - name: Singularity.T5TameSecondLevel.transcendental_second
       kind: theorem
       status: proved
@@ -49840,6 +50180,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on Question 9.6.11 of Volume 9 of the handbook, Proposition Q.12, part 3. Let 0 < deg f < p. Then the index 1 is the only index where the weight of the Hasse derivatives along a sequence of transcendental type has its least value: M(f) = {1}.'
+    - name: Singularity.T5SecondLevelType.isLeast_one_of_natDegree_lt_henselOne
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Proposition Q.12, part 3, over N₁. In the data of Part T5-R with ringKrullDim V = 1, let the approximation type of t₂ over E₁ = k(x, t₁) be transcendental, and let T be the image of t₂. Let Λ be an upper bound of the numbers ev(v(T - a)) with a ∈ N₁, and let f ∈ N₁[X] with 0 < deg f < p.'
     - name: Singularity.T5SecondLevelType.isLeast_one_of_natDegree_lt_of_isAlgebraic
       kind: theorem
       status: proved
@@ -49988,6 +50332,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Theorem P.9, the main step. Under (H_odd) the class a1 + P(B) has no odd element. This generalizes Lemma X of Section 4.4 of the handbook from M(f) = {J} to (H_odd).'
+    - name: Singularity.T5OddClasses.OddDominantData.false_of_oddClasses
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Theorem P.9, part 2, in the abstract form. If B has (Odd), then no representative satisfies (H_odd): the data of sub_artinSchreier_not_mem cannot exist.'
     - name: Singularity.T5OddClasses.OddDominantData.isPowValue_of_oddRamifiedClasses
       kind: theorem
       status: proved
@@ -50016,18 +50364,42 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.5, with Lemma 3.54.10, parts 1 and 2, as the hypothesis. A henselian base whose elements are finite sums of monomials plus an element of value at most 1 has (Odd).'
+    - name: Singularity.T5OddClasses.hasseDeriv_artinSchreierPeel_pow_succ_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Lemma P.6, the index i = p ^ (b + 1). Let f_i(T) ≠ 0 have the weight μ, and let v(f_i(T) - δ ^ p) < v(f_i(T)). Then the Hasse derivative of order i of the new polynomial f_new = artinSchreierPeel p b δ f is 0 at T or has a weight > μ: the index i leaves the dominant set.'
     - name: Singularity.T5OddClasses.lt_ev_peel
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Lemma P.6, pointwise. Peeling the even index p^(b+1) gives a new term of weight mu / p > mu.'
+    - name: Singularity.T5OddClasses.valuation_hasseDeriv_artinSchreierPeel_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Lemma P.6, the index p ^ b in the dominant set. If f_{p^b}(T) ≠ 0 has the weight μ and δ has a weight > μ, then the value of the Hasse derivative of order p ^ b does not change: β_{p^b}(f_new) = β_{p^b}(f).'
+    - name: Singularity.T5OddClasses.hasseDeriv_artinSchreierPeel_pow_eval
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Lemma P.6, the index p ^ b outside the dominant set. If f_{p^b}(T) is 0 or has a weight > μ, and δ has a weight > μ, then the new Hasse derivative of order p ^ b is 0 at T or has a weight > μ: the index p ^ b does not enter the dominant set.'
     - name: Singularity.T5OddClasses.sup_adjoin_eq_henselization
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.12. If P(theta + c) = u T1 + v with u nonzero, u and v in h(E0) and c in h(E0(T1)), then N2(theta) = h(E0(theta + c)). No type hypothesis on T1 is used.'
+    - name: Singularity.T5OddClasses.transcendental_of_artinSchreier_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Proposition P.12, the transcendence. In the setting of sup_adjoin_eq_henselization, if T₁ is transcendental over E₀, then θ′ = θ + c is transcendental over E₀. In the second level application, x, θ′, t₂ are algebraically independent.'
+    - name: Singularity.T5OddClasses.pow_sub_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Proposition P.15, part 1, the root. Let θ ^ p - θ = g with g ∈ N, q = p ^ e, and ρ ^ q = θ. Then (ρ - θ) ^ q ∈ N: θ ^ (1/q) = θ + c₀ with c₀ ∈ N ^ (1/q).'
     - name: Singularity.T5OddClasses.exists_artinSchreier_iff
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, research note on the condition (P1) of Question 9.6.11 of Volume 9 of the handbook, Proposition P.15, part 1. The class of g over N^(1/q) is the inverse image of the class of g over N under u to u^q.'
+    - name: Singularity.T5OddClasses.eval_expand_map_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Proposition P.15, part 2, the value. F(r) = P(r) ^ q.'
     - name: Singularity.T5OddClasses.valuation_hasseDeriv_expand_map_iterateFrobenius
       kind: theorem
       status: proved
@@ -50348,6 +50720,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.19, part 2, the last claim: D_N(w_1 + w_2) >= min(D_N(w_1), D_N(w_2)), in the form of the approximations.'
+    - name: Singularity.T5SettingH.exists_le_val_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Lemma 9.35.19 of the handbook. Lemma 9.35.19, part 2, the approximation in Ω. If w has its support in pΓ and the support of w below r is finite, then some c ∈ K₀ has ν(w - c ^ p) ≥ r.'
     - name: Singularity.T5SettingH.nsmul_dist_eq_min_settingH
       kind: theorem
       status: proved
@@ -50432,6 +50808,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Level 9, Part T5-HR, line of box A4, Section 9.35 of the handbook, Setting H. Lemma 9.35.6: an attained obstruction with (Sm) makes [g] ramified.'
+    - name: Singularity.T5SettingHAttained.sm_of_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Lemma 9.28.39 and Section 9.35 of the handbook. (Sm) for a zero constant term. If a₀ = 0, then (Sm) holds for every finite δ, since ν(0) = ∞.'
     - name: Singularity.T5SettingHAttained.exists_dominant_of_lt
       kind: theorem
       status: proved
@@ -50596,6 +50976,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Setting of Section 9.21: s_n = 1 - lambda^n lies in 2 Gamma_0 if and only if n is even.'
+    - name: Singularity.T5TestTwoExponents.one_sub_lam_pow_sub_sqrt_two_mem_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. The setting of Section 9.21: for odd n, sₙ - √2 = 1 - λⁿ - √2 lies in 2Γ₀.'
     - name: Singularity.T5TestTwoExponents.lam_pow_ne_two_mul_lam_pow
       kind: theorem
       status: proved
@@ -50684,10 +51068,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 1: the bound s <= l lambda^(M+1).'
+    - name: Singularity.T5TestTwoExponents.weightedSum_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 9.31.2 of the handbook. Step 1 of the proof of Theorem 9.31.2: a nonempty sum ∑ₜ wₜ λ^{mₜ} with all wₜ ≥ 1 is positive.'
     - name: Singularity.T5TestTwoExponents.step_two_bound
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.31 of the handbook. Theorem 9.31.2, Step 2: h - s > lambda^(M+1) above the index i.'
+    - name: Singularity.T5TestTwoExponents.step_two_phi_pos
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 9.31.2 of the handbook. Step 2 of the proof of Theorem 9.31.2, second claim: if dμ′ < λ^{M+1}, j ≤ d and h′ > λ^{M+1}, then Φ′(j, h′) = h′ - jμ′ > 0.'
     - name: Singularity.T5TestTwoExponents.exists_target_index
       kind: theorem
       status: proved
@@ -52073,6 +52465,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Part T5-R, Section 9.37 of the handbook. Example 9.37.18: delta_n is in 3^n Gamma_0 and not in 3^(n+1) Gamma_0, since the unit 2 - sqrt 3 has norm 1.'
+    - name: Singularity.T5RegimeANonempty.seq3_eventually_mem_pPow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.37.18 of the handbook. Example 9.37.18: for every a, all but finitely many δₙ lie in 3ᵃΓ₀. So the depth of Proposition 9.33.42 is infinite.'
     - name: Singularity.T5RegimeANonempty.seq3_recurringEqZero
       kind: theorem
       status: proved
@@ -54277,6 +54673,10 @@ status:
       kind: statement
       status: known
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.65 of the handbook, coordinates, dense subfields and condition (C). The step (i) to (ii) of Corollary 9.65.4. Quoted literature: Theorem 4.1.2, part 1 ([Kuh10]), with Proposition 3.55.7, part 2. This is a definition of a proposition, not an axiom.'
+    - name: Singularity.T5ConditionC.isCompleteOverFirstLevel_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). The data in the form (iv) (Volume 9, Corollary 9.65.4 of the handbook). On the data of Part T5-R, (F, x, z) has the data of Target T4 if and only if K₀(z) is dense in F.'
     - name: Singularity.T5ConditionC.algebraicIndependent_of_isCoordinates
       kind: theorem
       status: proved
@@ -54289,6 +54689,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.65 of the handbook, coordinates, dense subfields and condition (C). Corollary 9.65.4, (iii) if and only if (iv). It uses no named statement.'
+    - name: Singularity.T5ConditionC.hasConditionCForCoordinates_of_conditionC
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). (iii) ⇒ (ii) of Corollary 9.65.4 (Volume 9, Corollary 9.65.4 of the handbook). On the data of Part T5-R, the images of x in Ω are coordinates of F. So (C) at t is the form (ii) with y = x.'
     - name: Singularity.T5ConditionC.conditionC_tfae
       kind: theorem
       status: proved
@@ -54685,6 +55089,10 @@ status:
       kind: statement
       status: known
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.72.13, part 1, on the ladder: a rung outside (O) has M. A named hypothesis, not an axiom. The package does not prove it.'
+    - name: Singularity.T5FrobeniusLadder.Ladder.tm_of_t
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Definition 9.78.1 of the handbook. (T) implies (T|M) (remark after Definition 9.78.1).'
     - name: Singularity.T5FrobeniusLadder.Ladder.exit_iff_not_stay
       kind: theorem
       status: proved
@@ -54793,6 +55201,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.78 of the handbook, the Frobenius ladder. Proposition 9.78.4, part 1. Powers of a separable element are separable.'
+    - name: Singularity.T5FrobeniusLadder.map_pow_ne_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Proposition 9.78.4 of the handbook. Proposition 9.78.4, part 1: conjugates. σ(a^p) ≠ a^p if and only if σ a ≠ a.'
     - name: Singularity.T5FrobeniusLadder.isKrasnerApproximant_pow
       kind: theorem
       status: proved
@@ -54909,6 +55321,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 1: (EX-cont) is equivalent to (N1'').'
+    - name: Singularity.T5ExchangeForms.classONOne_of_exchangeOnClassO'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Proposition 9.71.2, part 2, first claim (Volume 9 of the handbook, Corollary 9.66.14, part 1). (EX-O) implies (N1).'
     - name: Singularity.T5ExchangeForms.classOTauOneEmpty_of_exchangeOnClassO_of_termination
       kind: theorem
       status: proved
@@ -54933,6 +55349,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the forms of the exchange property. Proposition 9.71.2, part 5, from a field: a failure of exchange at (ι t₁, ι t₂) with τ = 1 makes (EX-un) false.'
+    - name: Singularity.T5ExchangeForms.not_exchangeAll_of_exchangeFailsAt
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Proposition 9.71.2, part 5, from a field (Volume 9 of the handbook). If some data of T5-R with τ(F) = 1 have a failure of exchange at (ι t₁, ι t₂), then (EX-all) is false.'
     - name: Singularity.T5ExchangeForms.exchangeFailsAt_of_not_isBiClosed
       kind: theorem
       status: proved
@@ -55853,6 +56273,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.75 of the handbook, the step criterion for (DEG-p) and its three failure modes. Theorem 9.75.3, part 4.'
+    - name: Singularity.T5StepCriterion.not_failU_and_failZero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 9.75.8 of the handbook. Theorem 9.75.8, the exclusion of (F-u) and (F-0).'
+    - name: Singularity.T5StepCriterion.not_failU_and_failP
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 9.75.8 of the handbook. Theorem 9.75.8, the exclusion of (F-u) and (F-P).'
     - name: Singularity.T5StepCriterion.not_cStep_iff
       kind: theorem
       status: proved
@@ -60002,6 +60430,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Theorem 3.58.7 of the handbook in chart form, for the proof of M(F_ex) in the note q65. Lemma 3.1 of the note q65 and repair R1: each parameter of the chart ring is the image of an element of D, so it lies in the base. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ChartState.IsChart.isTotallyOrdered_map
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 3.58.7 of the handbook. The total order goes to the chart. A finite set that is totally ordered by divisibility in R maps to a set that is totally ordered by divisibility in R′.'
     - name: Singularity.T5ChartState.IsChartStep
       kind: definition
       status: proved
@@ -60118,10 +60550,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Step 8 of the proof of Theorem 9.71.8: for n ≥ 1 there is v with ν(v) = θ_n + σ_(n+1) and D_n(v) = t_2 - a_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.orderTop_levelShift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. For n at least 1, the order of the level shift n is theta n plus sig q_1 epsilon (n + 1).'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelRoot
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the element r_n = s_n + v_n of Step 8 of the proof of Theorem 9.71.8.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.orderTop_levelRoot_sub
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. For n at least 1, the order of the level root r_n minus s_n is theta n plus sig q_1 epsilon (n + 1).'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_levelPoly_levelRoot
       kind: theorem
       status: proved
@@ -60130,10 +60570,22 @@ status:
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the point b_n = S_(n,0)(r_n) of the level n.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelPoint_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. The level point n is t_1 plus the value of the operator Bop n n at the level shift n.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.orderTop_t₁_sub_levelPoint
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. Theorem 9.71.8, part 6. ν(t₁ - bₙ) = n + θₙ + σₙ₊₁ for n ≥ 1.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelField
       kind: definition
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. Definition: the field V_n = K_0(r_n) inside HahnSeries ℝ k.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelPoint_mem_levelField
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. The level point n lies in the level field n.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.U_le_levelField
       kind: theorem
       status: proved
@@ -60142,6 +60594,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. r_n is algebraic over U = k(x, t_2) for n ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelRoot_mem_Om
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. For n at least 1, the level root r_n lies in the algebraic closure Omega.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.levelExt
       kind: definition
       status: proved
@@ -60154,10 +60610,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. w lies in W_n if and only if D_n(w) = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_levelPoly_add_root
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. Rₙ(rₙ + w) = t₂ for w ∈ Wₙ.'
     - name: Singularity.T5ExchangeFailureHahn.FexSetting.aeval_SP_add_root
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Sections 9.71 and 9.87 of the handbook, the levels V_n = K_0(r_n) of F_ex. P_n(r_n + w) = b_n + B_(n,n)(w), so P(w) is the difference of two conjugates of b_n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5ExchangeFailureHahn.FexSetting.t₂_sub_eq_addMap
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Sections 9.71 and 9.87 of the handbook. The identity of Lemma 9.92.2. t₂ - (Rₙ(0) + Dₙ(c)) = Dₙ(rₙ - c) for n ≥ 1.'
     - name: Singularity.T5ExchangeFailureHahn.IsLocalizedPolynomial
       kind: definition
       status: proved
@@ -61520,6 +61984,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Lagrange interpolation under a shift, for the note tstar (rational Krasner towers). Proposition 6.2, part 1: H(b + πY) has integral coefficients when H(β), d_b/d_β and π/(b - γ) are integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isIntegral_coeff_comp_shift
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Proposition 6.2, part 1, of the note "tstar", the coefficients. Under the hypotheses of comp_shift_mem_integralLifts, every coefficient of H(b + πY) is integral over R.'
     - name: Singularity.Algebra.isIntegral_aeval_of_isIntegral_aeval
       kind: theorem
       status: proved
@@ -62227,6 +62695,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.98 of the handbook, supported modification and M on the Krasner class for m = 2. Corollary 9.98.12, part 3 (Volume 9 of the handbook). (N1-K) and (N2-K) hold for cofinalKrasnerClass, from TheoremCP, TheoremCJS and CapturedRootDescentOfLiterature.'
+    - name: Singularity.T5SupportedModification.propertyMKrasner_of_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Corollary 9.98.12 for a subclass (Volume 9 of the handbook). M holds on each class of data inside cofinalKrasnerClass, such as the Krasner class 𝒦_i by Lemma 9.98.4.'
     - name: Singularity.T5SepNG.IsNGBase
       kind: definition
       status: proved
@@ -67062,14 +67534,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.2: the rank statement for an Abhyankar subfield of codimension one. The regular local rings of [KK05] enter as hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.eq_of_add_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Exercise 3, the sum is direct (Volume 9 of the handbook). If j δ ∉ A for each integer j ≠ 0, then a + j δ = a′ + j′ δ with a, a′ ∈ A gives j = j′ and a = a′. So A + ℤ δ = A ⊕ ℤ δ.'
     - name: Singularity.T7AbhyankarSubfield.not_pDivisible_of_adjoin_eq_top
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Exercise 3: if E = K(y) and the multiples of the value of y are not in the value group of K, then the value group of E is not p-divisible. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.dvd_of_isLeast
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. The least multiple (Volume 9 of the handbook, Section 11.54). Let d ≥ 1 be the least integer with d δ ∈ Γ. Then each integer j with j δ ∈ Γ is a multiple of d.'
+    - name: Singularity.T7AbhyankarSubfield.eq_add_smul_r0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Theorem 11.54.3, part 1, the index n_g (Volume 9 of the handbook). If g and c* have the same value, then g = c* + n_g r₀ with n_g = (g_y - c*_y) / d.'
+    - name: Singularity.T7AbhyankarSubfield.castVec_r0_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Theorem 11.54.3, part 4, r₀ modulo p (Volume 9 of the handbook). In characteristic p the vector r₀ is not 0.'
     - name: Singularity.T7AbhyankarSubfield.theorem3_part1
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Theorem 11.54.3, part 1: the set of exponents has an element of least value, and the minimal exponents form a finite set, by the lemma of Dickson. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.exists_nat_index
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Theorem 11.54.3, part 1, the indices (Volume 9 of the handbook). If g and c* have the same value and c*_y ≤ g_y, then g = c* + ν r₀ for a natural number ν. So for c* with the least last coordinate in T, the polynomial P lies in k[X].'
     - name: Singularity.T7AbhyankarSubfield.theorem3_part2_core
       kind: theorem
       status: proved
@@ -67098,14 +67590,34 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Exercise 5, part 2: two points of Z^2 lie on a line e + Z n with n primitive. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.det2_eq_zero_of_mem_line
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Exercise 5, part 2, three points (Volume 9 of the handbook). If three points lie on a line e₀ + ℤ n, then det(b - a, c - a) = 0.'
+    - name: Singularity.T7AbhyankarSubfield.b2_support_det
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Example 11.54.7 and Exercise 2, the support of b₂ (Volume 9 of the handbook). For the support {(p, 0), (0, p), (p, p)} the determinant is -p ^ 2. So for p ≠ 0 the support does not lie on a line.'
+    - name: Singularity.T7AbhyankarSubfield.b3_support_det
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Proposition 11.54.8, part 3, the support of b₃ (Volume 9 of the handbook). For the support {(0, 0), (3p, 0), (0, 3p)} the determinant is 9 p ^ 2. So for p ≠ 0 the support does not lie on a line.'
     - name: Singularity.T7AbhyankarSubfield.corollary5_part2
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Corollary 11.54.5, part 2: the regrouped Laurent monomials are distinct, so a nonzero Laurent polynomial stays nonzero. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.b1_forms
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Corollary 11.54.5, part 3, and Exercise 1, the two forms (Volume 9 of the handbook). With ξ = x₂ / x₃, b₁ = x₂ ^ p U W + x₃ ^ p V = x₃ ^ p (ξ ^ p U W + V) = x₂ ^ p (U W + ξ ^ (-p) V).'
     - name: Singularity.T7AbhyankarSubfield.proposition6
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Proposition 11.54.6: the ties on the line and the divisibility of the index. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.b2_identity_theta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Example 11.54.7, part 1, with θ (Volume 9 of the handbook). With θ = A / B and B ≠ 0, b₂ + (x₂ x₃ W) ^ p = B ^ p (U θ ^ p + V), and with θ′ = B / A and A ≠ 0, it is A ^ p (U + V θ′ ^ p).'
     - name: Singularity.T7AbhyankarSubfield.exercise1
       kind: theorem
       status: proved
@@ -67114,6 +67626,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.54. Example 11.54.7, part 3: b2 and U theta^p + V are not p-th powers, since a derivation does not kill them. The derivations are hypotheses. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7AbhyankarSubfield.theta_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Proposition 11.54.8, parts 1 and 3 (Volume 9 of the handbook). θ ^ p = x₂ ^ (3p) + x₃ ^ (3p) for θ = x₂ ^ 3 + x₃ ^ 3.'
     - name: Singularity.T7AbhyankarSubfield.b3_not_pow
       kind: theorem
       status: proved
@@ -68230,10 +68746,22 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.120 of the handbook, Lemma 9.120.1, part 2. The rational elements of Z + Z sqrt 2 are the integers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepCellTwoArithmetic.toR2_ne_add_half_of_odd
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Lemma 9.120.1 of the handbook. Lemma 9.120.1, part 2. For α ∈ Γ and an odd integer c, α + c/2 ∉ Γ. The cases c = 1 and c = p with p odd are the two claims of the handbook.'
     - name: Singularity.T5SepCellTwoArithmetic.mem_two_mul_iff
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.120 of the handbook, Lemma 9.120.1, part 3. u + v sqrt 2 lies in 2 Z[sqrt 2] if and only if u and v are even. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepCellTwoArithmetic.two_mul_ne_three
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Lemma 9.120.1 of the handbook. Lemma 9.120.1, part 3. 3 ∉ 2Γ.'
+    - name: Singularity.T5SepCellTwoArithmetic.two_mul_ne_five
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Lemma 9.120.1 of the handbook. Lemma 9.120.1, part 3. 5 ∉ 2Γ.'
     - name: Singularity.T5SepCellTwoArithmetic.eventually_const_of_tendsto_epsR_pow
       kind: theorem
       status: proved
@@ -68254,6 +68782,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.120 of the handbook, Step 3 of the proof of Theorem 9.120.5. For b > 1, only finitely many exponents e_k = -1 - eps^(k+1) have b + e_k < 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepCellTwoArithmetic.zeta_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.120.9 of the handbook. Example 9.120.9, part 1. ζ_1 = 0.'
+    - name: Singularity.T5SepCellTwoArithmetic.strictMono_zeta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.120.9 of the handbook. Example 9.120.9, part 1. The ζ_i increase strictly.'
     - name: Singularity.T5SepCellTwoArithmetic.tendsto_zeta
       kind: theorem
       status: proved
@@ -68262,6 +68798,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.120 of the handbook, Example 9.120.9, part 2. (2 alpha + 2) + e_(2i+1) = 2 (alpha + zeta_(i+1)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepCellTwoArithmetic.zetaG_one
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.120.9 of the handbook. Example 9.120.9, part 3. ζ_2 = -1 + √2.'
+    - name: Singularity.T5SepCellTwoArithmetic.zetaG_two
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.120.9 of the handbook. Example 9.120.9, part 3. ζ_3 = -8 + 6√2.'
+    - name: Singularity.T5SepCellTwoArithmetic.two_dvd_zetaG_even
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Example 9.120.9 of the handbook. Example 9.120.9, part 3, odd index. ζ_i ∈ 2Γ for odd i = 2k + 1.'
     - name: Singularity.T5SepCellTwoArithmetic.two_dvd_zetaG_odd_sub
       kind: theorem
       status: proved
@@ -68270,6 +68818,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.120 of the handbook, Remark 9.120.10. 3, 5 and 9 are not in 2 Z[sqrt 2], and 4 and 6 are. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepCellTwoArithmetic.four_mem_two_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Remark 9.120.10 of the handbook. Remark 9.120.10, part 1. 4 = 2 + 2 ∈ 2Γ.'
+    - name: Singularity.T5SepCellTwoArithmetic.six_mem_two_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Remark 9.120.10 of the handbook. Remark 9.120.10, part 1. 6 = 2 + 4 ∈ 2Γ.'
     - name: Singularity.T5SepNGTauTwo.MGTwo
       kind: statement
       status: open
@@ -68294,6 +68850,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.113 of the handbook, Theorem 9.113.9, part 3. An NG base with tau = 2 lies in (O2) or has M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5SepNGTauTwo.not_isClassOTwo_and_hasPropertyM
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9, Theorem 9.113.9 of the handbook. Theorem 9.113.9, part 3, the union is disjoint. A field of (O2) does not have M.'
     - name: Singularity.T5SepNGTauTwo.classXEmpty_of_mgTwo
       kind: theorem
       status: proved
@@ -68374,6 +68934,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Lemma 11.63.2, part 2. The twisted valuation ν ∘ φ agrees with ν on K, so ν_n(x_i) = ν(x_i). The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.comap_twist_X
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Part of the formalization of Volume 9, Lemma 11.63.2 of the handbook. Lemma 11.63.2, part 2. ν_c(t) = ν(c) ν(t). In additive notation this is ν_n(t) = w(n) + τ.'
     - name: Singularity.T7ValuationChoice.comap_monoTwist_X
       kind: theorem
       status: proved
@@ -68490,6 +69054,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Proposition 11.63.5, part 3, the criterion. For a local ring R, the module J is generated by one element if and only if Φ^p = ρ, (Φ^p - ρ)/Δ is in R, or Δ/(Φ^p - ρ) is in R. The step and the good ring are not in Lean. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.rho_monomial
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Part of the formalization of Volume 9, Proposition 11.63.5 of the handbook. Proposition 11.63.5, part 4, the monomial form of ρ. If δ_jU = u^κU w_Uj and δ_jV = u^κV w_Vj, then ρ = -(u^κU / u^κV) w_Uj / w_Vj.'
     - name: Singularity.T7ValuationChoice.prop_11_63_5_part4
       kind: theorem
       status: proved
@@ -68514,6 +69082,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Volume IX of the handbook, Section 11.63. Exercise 5, the module. If Δ = ε M with a unit ε of R, then (α, Δ)R = (α, M)R. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T7ValuationChoice.example_11_63_7_rho
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Part of the formalization of Volume 9, Example 11.63.7 of the handbook. Example 11.63.7. For U = u₁ and V = u₂ with j = 2, δ₂U = 0 and δ₂V = u₂, so ρ = 0.'
+    - name: Singularity.T7ValuationChoice.example_11_63_7_Delta
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T7 (issue #685), Level 7, box B7. Part of the formalization of Volume 9, Example 11.63.7 of the handbook. Example 11.63.7. With δ₁U = u₁ and δ₁V = 0, Δ = u₁ u₂ / u₂^2 = u₁ / u₂.'
     - name: Singularity.T7ValuationChoice.example_11_63_7_span
       kind: theorem
       status: proved
@@ -68578,6 +69154,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). If v(x - a n) is the gap at n for each n from some index on, then x is a pseudo limit. Used by Milestone M3, issue #1433. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.not_valEventuallyConst_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. A pseudo limit y gives a value v (a n - y) that is not eventually constant.'
+    - name: Singularity.Kaplansky.IsPseudoCauchy.not_isPseudoLimit_of_isTranscendentalType
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. A pseudo Cauchy sequence of transcendental type has no pseudo limit in K.'
     - name: Singularity.Kaplansky.IsTranscendentalType
       kind: definition
       status: proved
@@ -68618,6 +69202,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3. A pseudo Cauchy sequence of algebraic type with no pseudo limit in K gives a proper immediate finite extension K[X]/(q) in which the root of q is a pseudo limit. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.finrank_adjoinRoot
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. The degree of K[X] / (q) over K is deg q.'
     - name: Singularity.Kaplansky.exists_algHom_adjoinRoot
       kind: theorem
       status: proved
@@ -68630,6 +69218,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3. In an algebraically maximal valued field, each pseudo Cauchy sequence with no pseudo limit is of transcendental type. This is the input [Kap42, Thm 3] of QFChainChoices. QFChainChoices stays open. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.isPseudoCauchy_iff_isPseudoCauchySeq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. A pseudo Cauchy sequence for the valuation of a valuation subring is a pseudo Cauchy sequence in the sense of Singularity.Valuation.PropertyM.'
+    - name: Singularity.Kaplansky.isPseudoLimit_iff_isPseudoLimit
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. A pseudo limit for the valuation of a valuation subring is a limit in the sense of Singularity.Valuation.PropertyM.'
+    - name: Singularity.Kaplansky.isTranscendentalType_comap_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. The transcendental type of Singularity.Valuation.PropertyM, with values in the extension field F, is the transcendental type for the restriction of the valuation of W to E.'
     - name: Singularity.Kaplansky.IsAlgebraicallyMaximal.pseudoCauchyTranscendental
       kind: theorem
       status: proved
@@ -68638,6 +69238,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), [Kap42] I. Kaplansky, Maximal fields with valuations, Duke Math. J. 9 (1942). Theorem 3 inside an algebraically closed field Omega: if K is algebraically maximal in Omega (IsAlgebraicallyMaximalIn), each pseudo Cauchy sequence in K with no pseudo limit in K is of transcendental type. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Kaplansky.isTranscendentalType_of_isAlgebraicallyMaximalIn'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678). Part of the formalization of Volume 9 of the handbook. Theorem 3 of [Kap42], with the definitions of Singularity.Valuation.PropertyM. Let Ω be algebraically closed, let W be a valuation subring of Ω, and let K be algebraically maximal in Ω for W. Let c be a pseudo Cauchy sequence in K for the restricted valuation, with no pseudo limit in K. Then c is of transcendental type.'
     - name: Singularity.Kaplansky.pseudoCauchyTranscendental_of_isAlgebraicallyMaximalIn
       kind: theorem
       status: proved
@@ -89810,3 +90414,155 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the formalization of Volume 7, Example 3.15.18 and Section 3.16 of the handbook. n_m = M_m - (1, 1), that is N_m = M_m / (y_N z_N).'
+    - name: Singularity.EchoIdentities.cycInv
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. The inverse of the cycle map: (A, B, C) ↦ (2A - C + i, B, C - A - B + i).'
+    - name: Singularity.EchoIdentities.cycInv_cyc
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. The map cycInv is a left inverse of the coordinate change cyc on triples of integers.'
+    - name: Singularity.EchoIdentities.cyc_cycInv
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. The map cycInv is a right inverse of the coordinate change cyc on triples of integers.'
+    - name: Singularity.EchoIdentities.expCoord_injective
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. The exponent coordinate map expCoord is injective in the three exponents.'
+    - name: Singularity.EchoIdentities.sextic_translate_general
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. (65.1) over each commutative ring: the translation z = Z + t of z^6 + ∑ b_i z^(6-i) has the coefficients a_j = ∑_r binom(6 - j + r, r) b_(j-r) t^r.'
+    - name: Singularity.EchoIdentities.a6_sub_t_a5
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. (64.1): with the coefficients of (65.1) in characteristic 3, a_6 - t a_5 = b_6 - t^2 b_4 + t^3 b_3 - t^5 b_1 + t^6.'
+    - name: Singularity.EchoIdentities.translate_six
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. (G2) for j = 6, in each commutative ring: a_6 = ∑_r s^r b_(6-r) (y_0 y_1)^r.'
+    - name: Singularity.EchoIdentities.translate_one
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Sections 3.62 to 3.66 and Lemma 3.51.3 of the handbook. (G2) for j = 1 in characteristic 3.'
+    - name: Singularity.frobeniusDescentInDim_of_perfectField
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Section 3.71 of the handbook. The theorem of Temkin gives the Frobenius descent over a perfect field. This is Singularity.exists_intermediateField_hasRegularCenter_of_isPurelyInseparable applied to the field L of localUniformization_inseparable.'
+    - name: Singularity.regularModification_of_weakLocalUniformization_fundamental_four_of_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 9, Theorem 3.24.4 of the handbook. Theorem 3.24.4 gives its first half. The statement resolution_iff_weakLocalUniformization_fundamental_four has both halves of Theorem 3.24.4.'
+    - name: Singularity.T8KernelOneCharts.aeval_caseRBase
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The polynomial caseRBase evaluates to base.'
+    - name: Singularity.T8KernelOneCharts.aeval_caseRPoly
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The polynomial caseRPoly evaluates to full.'
+    - name: Singularity.T8KernelOneCharts.chart_mtwo_B
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 12.5 of the note, the m = 2 steps, the B side. In the same chart, with β ≥ 2i + 2, t^β t′^β′ = u_1^{2i} u_2^{2i+2} · u_1^{β-2i} u_2^{β-2i-2} u_3^β′.'
+    - name: Singularity.T8KernelOneCharts.chart_B1_t
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 12.7 of the note, state B1, the chart t = t_2 s. For x ≥ 1, A = v t^x + s^2 and B = t become s (v t_2^x s^{x-1} + s) and s · t_2. After the common factor s is removed, the pair is (v t_2^x s^{x-1} + s, t_2), and A restricted to {t_2 = 0} is s.'
+    - name: Singularity.T8KernelOneCharts.chart_B1_s
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 12.7 of the note, state B1, the chart s = t s′. For x ≥ 1, A = v t^x + s^2 and B = t become t (v t^{x-1} + t s′^2) and t · 1. After the common factor t is removed, the new B is a unit.'
+    - name: Singularity.T8KernelOneCharts.trinomial_det
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 13.2 of the note, the trinomial is non-degenerate.'
+    - name: Singularity.T8KernelOneCharts.one_add_pow_four
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 14.4 of the note, the binomial. (1 + β)^4 = 1 + 4β + 6β^2 + 4β^3 + β^4.'
+    - name: Singularity.T8KernelOneCharts.coeff_ne_zero_seven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 14.4 of the note, the coefficients. The coefficients 4, 6, 4, 1 of the monomials P3 β^k are not 0 mod 7.'
+    - name: Singularity.T8KernelOneCharts.pderiv_X_pow_seven
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Lemma 14.4 of the note, why the derivative in t is not used. In characteristic 7, ∂(t^7)/∂t = 0.'
+    - name: Singularity.T8KernelOneLevels.vf_level_zero
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The values of vf at the rays of level 0: E1_0 = (1, 1, 1), E2_0 = (1, 2, 1), E3_0 = (2, 3, 2), C_0 = (2, 2, 1), E7_0 = (2, 3, 1), E8_0 = (3, 4, 2) and E9_0 = (4, 6, 3). They are 4, 6, 12, 8, 12, 16, 24, so the A-exponents are N - 4, N - 6, 2N - 12, N - 8, N - 12, 2N - 16, 3N - 24.'
+    - name: Singularity.T8KernelOneLevels.G3_transition
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The example of the referee of Section 12 (item H4). For p = 43, the ray G_3 = (36, 54, 5) = (2 · 18, 3 · 18, 5) is a transition end with γ = 12 · 18 - 43 · 5 = 1, and β′ = 55.'
+    - name: Singularity.T8KernelOneLevels.red_add
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The reduction does not change if 2k is added to both entries.'
+    - name: Singularity.T8KernelOneLevels.prime_mod_fifteen
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The residue classes of Theorem 13.5 of the note. Every prime p ≥ 7 is in the class {1, 7, 8, 11, 13} mod 15 (Theorem 12.11) or in the class {2, 4, 14} mod 15 (Theorem 13.5).'
+    - name: Singularity.T8KernelOneLevels.twenty_nine_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). A prime p ≡ 14 mod 15 is at least 29.'
+    - name: Singularity.T8KernelOneLevels.fifty_nine_le
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Theorem 13.5 of the note, the bound for N14. A prime p ≡ 14 mod 15 with p ≥ 37 is at least 59.'
+    - name: Singularity.T8KernelOneLevels.band_good_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Theorem 13.5 of the note, the band of the good class. For -2 ≤ D ≤ 17, D mod 15 ∈ {1, 7, 8, 11, 13} if and only if D ∈ {-2, 1, 7, 8, 11, 13, 16}.'
+    - name: Singularity.T8KernelOneLevels.band_post_iff
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Theorem 13.5 of the note, the band of the class of the post-fixes. For -2 ≤ D ≤ 17, D mod 15 ∈ {2, 4, 14} if and only if D ∈ {-1, 2, 4, 14, 17}.'
+    - name: Singularity.T8KernelOneLevels.K_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The ray K_q = E1_q + μ_q + E2_q = (6q + 2, 9q + 3, 3) of the base plan for r = 5.'
+    - name: Singularity.T8KernelOneLevels.M_eq
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The ray M_q = K_q + E3_q = (10q + 4, 15q + 6, 5) of the base plan for r = 5.'
+    - name: Singularity.T8KernelOneLevels.ET
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The ray ET = (1, 0, 0) of the local fan.'
+    - name: Singularity.T8KernelOneTwoSided.valR'
+      kind: definition
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). The value val(w) = min(2 w_β, w_u + 2 w_t, w_x + 12 w_u + 3 w_t) of h_R′.'
+    - name: Singularity.T8KernelOneTwoSided.val_p_W'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 14.5 of the note, the rays p_j in W′. p_j = (1, j + 1, 0, j + 1) has val = 2(j + 1).'
+    - name: Singularity.T8KernelOneTwoSided.val_euclid_W0
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 14.5 of the note, the Euclid ray in W0. q = (2, 2m + 1, 2m + 1, 0) has val = 2(2m + 1).'
+    - name: Singularity.T8KernelOneTwoSided.val_euclid_W'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 14.5 of the note, the Euclid ray in W′. q = (2, 2m + 1, 0, 2m + 1) has val = 2(2m + 1).'
+    - name: Singularity.T8KernelOneTwoSided.b5_pair
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 15.5 of the note, the pair for b = 5 in W0. G = x^a y^5 with y^5 = u^10 (1 + β)^5, and D = F = u^12 (1 + β)^6 h_R0. After the common part u^10 (1 + β)^5 is removed, the pair is (x^a, u^2 (1 + β) h_R0).'
+    - name: Singularity.T8KernelOneTwoSided.b5_stageB1
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Stage B1 of Section 15.5 of the note. The coefficients 5 v(y) - v(H) of the steps 1 to 6 of Section 10, with (v(y), v(H)) = (1, 4), (1, 6), (2, 12), (2, 7), (3, 14), (4, 21), are 1, -1, -2, 3, 1, -1. The equality center E3 ∩ E4 has v(y) = 4 and v(H) = 20, so the coefficient 0.'
+    - name: Singularity.T8KernelOneTwoSided.b5_E1_chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 15.5 of the note, E3 against E1. On the ray lattice of (E1, E3) the coefficient is i - 2j. The rays (1, 1) and (2, 1) = (1, 0) + (1, 1) have the coefficients -1 and 0.'
+    - name: Singularity.T8KernelOneTwoSided.b5_Y_chain
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T8 (issue #686). Section 15.5 of the note, E3 against Y. On the ray lattice of (Y, E3) the coefficient is 5i - 2j. The chain rays (1, 1), (1, 2), (1, 3) and (2, 5) = (1, 2) + (1, 3) have the coefficients 3, 1, -1, 0.'
