@@ -85492,6 +85492,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): a finitely generated algebra over a field K of characteristic 0 is a G-ring if the formal fibres of the polynomial rings over K have regular local rings. The polynomial rings are then G-rings, and the algebra is a quotient of one of them.'
+    - name: Singularity.Algebra.isGRing_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a field K of characteristic 0 is a G-ring. The formal fibres of the local rings of K[x_1, ..., x_n] are regular by the Jacobian criterion with the partial derivatives extended to the completion, and the algebra is a quotient of such a polynomial ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a field of characteristic 0 is excellent, with no G-ring hypothesis. A field is excellent, and the algebra is a G-ring by isGRing_of_finiteType_of_charZero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isQuasiExcellent_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a field of characteristic 0 is quasi-excellent, with no G-ring hypothesis, from isExcellent_of_finiteType_of_charZero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_finiteType_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a finitely generated algebra over a field of characteristic 0 is excellent, since it is finitely generated over the field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isQuasiExcellent_of_finiteType_of_finiteType_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a finitely generated algebra over a field of characteristic 0 is quasi-excellent, since it is finitely generated over the field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
