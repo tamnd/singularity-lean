@@ -90970,3 +90970,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), first clause for rings: the named statement FiniteNormalizationOverQuasiExcellent (h624) is proved. A domain of finite type over a quasi-excellent ring has a finite normalization (EGA4, Scholie 7.8.3, Matsumura, Section 32), from completeLocalNagataOf_zero and the theorem of Nagata. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.isNoetherian_and_isProper
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), the consequence for normalized blowups, step: the source of a normalized blowup of a Noetherian scheme is Noetherian, and the normalized blowup is proper, a finite morphism followed by a blowup.'
+    - name: Singularity.LocallyUniversallyFiniteNormalization.exists_isNormalizedBlowup_of_isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), the consequence for normalized blowups, step: a reduced Noetherian scheme with universally finite normalizations locally has a normalized blowup along every ideal sheaf. The blowup is reduced and Noetherian, each of its irreducible components is integral and of finite type over X, so it has a normalization, and the disjoint union of these normalizes the blowup.'
+    - name: Singularity.exists_isNormalizedBlowup_of_isQuasiExcellent
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), the consequence for normalized blowups as the book records it: for X reduced, Noetherian and covered by spectra of quasi-excellent rings, the normalized blowup along an ideal sheaf J exists, its source is Noetherian, and it is proper, a finite morphism followed by the locally projective blowup. From the first clause (finiteNormalizationOverQuasiExcellent) only, with no use of the second clause; the hypothesis that V(J) is nowhere dense is not needed.'
