@@ -95081,3 +95081,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC8b). Volume 10, Section 21.2, the translated coordinate ξ_l has β(ξ_l) / ξ_l integral when v n_l / ξ_l lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsWeierstrassDivisor
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: W is a Weierstrass divisor in A at radius rho: W in A, a single dominant term of index q > 0, and every g in A is divisible by W up to a remainder of small Gauss norm or of index zero.'
+    - name: Singularity.IsConvergentStableFamily.exists_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: each nonzero g in A has a single dominant term at radius rho, of size the Gauss norm.'
+    - name: Singularity.IsConvergentStableFamily.dominant_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: if g in A has dominant index i and C(i, l) is a unit, then theta_l(g) has dominant index i - l.'
+    - name: Singularity.IsConvergentStableFamily.exists_pow_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the least positive dominant index of an element of A is a power of p.'
+    - name: Singularity.IsConvergentStableFamily.exists_mul_near_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: for W with a single dominant term of index q there is alpha in A with theta(W alpha) close to T^q.'
+    - name: Singularity.IsConvergentStableFamily.reduce
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the terms of index at least q of an element of A can be made small by subtracting a multiple of W.'
+    - name: Singularity.IsConvergentStableFamily.division_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: iterated division by W gives a remainder of Gauss norm at most c1^N times that of g, or of index zero.'
+    - name: Singularity.IsConvergentStableFamily.exists_isWeierstrassDivisor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a convergent stable family in characteristic p has a Weierstrass divisor.'
