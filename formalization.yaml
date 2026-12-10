@@ -62901,6 +62901,18 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678). The theorem Singularity.T5CoefficientCriterion.not_isInfiniteTrdeg_swap_of_isClassOTwo with HahnAlgClosed removed from the hypotheses, because HahnAlgClosed is proved. The proof uses no axiom other than propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5Unconditional.ExchangeFailure.criterion_first
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 9.58.2, part 1, with i = 1, Section 9.71 of the handbook, condition (C) for the field F_ex in a field of Hahn series, with no named hypothesis. This is T5ExchangeFailureHahn.FexSetting.criterion_first with CriterionPartThree discharged by T5ExchangeFailureHahn.criterionPartThree_holds and HahnAlgClosed by T5HahnAlgClosed.hahnAlgClosed."
+    - name: Singularity.T5Unconditional.ExchangeFailure.isExchangeFailureField
+      kind: theorem
+      status: proved
+      note: "Volume 9, Section 9.71 of the handbook: the field F_ex of a setting is a field where exchange fails, with no named hypothesis. This is T5ExchangeFailureHahn.FexSetting.isExchangeFailureField with FirstLevelImmediate, NoAlgebraicPointNear, SecondLevelImmediate, ReverseApproximation, TowerInHenselization and ClosureFormFails discharged by their proofs and HahnAlgClosed by T5HahnAlgClosed.hahnAlgClosed."
+    - name: Singularity.T5Unconditional.ExchangeFailure.hasPropertyM_baseField
+      kind: theorem
+      status: proved
+      note: "Box D1 of the plan of Target T5, with Volume 9, Theorem 3.47.2, part 3 of the handbook: in the data of Part T5-R the base field k(x, t1) has the property M, with no named hypothesis. This is T5Assembly.hasPropertyM_baseField with RationalFieldM discharged by T4Final.rationalFieldM_holds."
     - name: Singularity.T5CapturedRoot.isKrasnerApproximable_of_tower
       kind: theorem
       status: proved
@@ -63373,6 +63385,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.112 of the handbook. Target T5 from (O2) empty, (N1), (N2-disc), CompletionCoordinateIn, (SEP) and (SEP-NG) at tau = 2. This is not a proof of Target T5: the hypotheses are not proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5PerfectDensity.exists_isHenselizationIn_of_isAlgebraic_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 9.112.6 with i = 2, in the form of the proof of Theorem 9.112.9 of the handbook, with no named hypothesis. This is T5PerfectDescent.exists_isHenselizationIn_of_isAlgebraic with FirstLevelOfFiniteExtension (Proposition 9.24.26, part 2) discharged by T5FirstLevelExtension.firstLevelOfFiniteExtension_holds."
+    - name: Singularity.T5PerfectDensity.exists_isHenselizationIn_of_isInClosure_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 9.112.9 of the handbook for one order, the case F in cl(b), with no named hypothesis. This is T5PerfectDescent.exists_isHenselizationIn_of_isInClosure with PerfectDensityOfClosure and FirstLevelOfFiniteExtension discharged by their proofs."
     - name: Singularity.ChartZariskiMain.finite_quotient
       kind: theorem
       status: proved

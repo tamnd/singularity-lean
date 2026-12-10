@@ -19,6 +19,7 @@ Let `k` be an algebraically closed field of characteristic `p > 0`, let `(x, t�
 * `perfectDensityOfClosure_holds`: the statement `PerfectDensityOfClosure p` holds. Each `z ∈ N'` is a limit of elements `b ∈ Ω` with `b ^ (p ^ e) ∈ A` for some `e`.
 * `separableNoGoodPairTauOne_holds`: the statement `SeparableNoGoodPairTauOne p` holds.
 * `targetT5HR_of_sep_of_coordinateStep`, `targetT5_of_sep_of_coordinateStep`, `targetT5HR_of_sep_of_completion` and `targetT5_of_sep_of_completion`: the four top theorems of `Singularity.Valuation.T5FirstLevelExtension` without the hypothesis `PerfectDensityOfClosure`.
+* `exists_isHenselizationIn_of_isAlgebraic_holds` and `exists_isHenselizationIn_of_isInClosure_holds`: Theorem 9.112.6 with `i = 2` and Theorem 9.112.9 for one order, with no named hypothesis.
 
 ## The proof
 
@@ -297,6 +298,53 @@ theorem targetT5_of_sep_of_completion {p : ℕ}
     (perfectDensityOfClosure_holds p)
 
 end Top
+
+/-! ### The steps of Theorem 9.112.9 with no named hypothesis -/
+
+section SepNG
+
+open T5Assembly T5ClassO T5SepNG T5Termination T1CompleteCase T5PerfectDescent
+
+variable {p : ℕ} {k F Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+  [Field Ω] [IsAlgClosed Ω] [Algebra F Ω] [Algebra.IsAlgebraic F Ω] [Algebra k Ω]
+  [IsScalarTower k F Ω] {V : ValuationSubring F} {W : ValuationSubring Ω} {m : ℕ} {x : Fin m → F}
+
+/-- **The generator, with no named hypothesis** (Volume 9, Theorem 9.112.6 with `i = 2`, in the form of the proof of Theorem 9.112.9 of the handbook). This is `T5PerfectDescent.exists_isHenselizationIn_of_isAlgebraic` with Proposition 9.24.26, part 2, discharged by `T5FirstLevelExtension.firstLevelOfFiniteExtension_holds`. -/
+theorem exists_isHenselizationIn_of_isAlgebraic_holds (hp : p.Prime)
+    (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) {a b : F} (hd : IsRationalSecondLevel k V x b a)
+    (hfd : HasFiniteDistance V (adjoin k (Set.range x)) b) {β : Ω}
+    (hβ : IsAlgebraic (baseIn k Ω x b) β)
+    (hI : IsImmediateOver W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ⊔ adjoin k {β})) :
+    ∃ y ∈ henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ⊔ adjoin k {β},
+      IsHenselizationIn W.valuation
+        (adjoin k (insert (algebraMap F Ω a) (insert y (Set.range (algebraMap F Ω ∘ x)))))
+        (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ⊔ adjoin k {β}) :=
+  T5PerfectDescent.exists_isHenselizationIn_of_isAlgebraic
+    (T5FirstLevelExtension.firstLevelOfFiniteExtension_holds p) hp hW hk hV hd hfd hβ hI
+
+/-- **(SEP-NG) at `τ = 1` for one order, with no named hypothesis** (Volume 9, Theorem 9.112.9 of the handbook, the case `F ⊆ cl(b)`). This is `T5PerfectDescent.exists_isHenselizationIn_of_isInClosure` with `PerfectDensityOfClosure` discharged by `perfectDensityOfClosure_holds` and Proposition 9.24.26, part 2, discharged by `T5FirstLevelExtension.firstLevelOfFiniteExtension_holds`. -/
+theorem exists_isHenselizationIn_of_isInClosure_holds (hp : p.Prime)
+    (hW : W.comap (algebraMap F Ω) = V) (hk : ∀ a : k, algebraMap k F a ∈ V)
+    (hV : ringKrullDim V = 1) {a b : F} (hab : IsRationalSecondLevel k V x a b)
+    (hba : IsRationalSecondLevel k V x b a)
+    (hfd : HasFiniteDistance V (adjoin k (Set.range x)) b)
+    (hcl : IsInClosure k F W (baseIn k Ω x b)) {L : IntermediateField k Ω}
+    (hle : henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange ≤ L)
+    (hfin : FiniteDimensional ↥(henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      ↥(extendScalars hle))
+    (hsep : Algebra.IsSeparable ↥(henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      ↥(extendScalars hle))
+    (hI : IsImmediateOver W (henselization W.valuation (IsScalarTower.toAlgHom k F Ω).fieldRange)
+      L) :
+    ∃ t₁' ∈ L, ∃ t₂' ∈ L, IsHenselizationIn W.valuation
+      (adjoin k (insert t₂' (insert t₁' (Set.range (algebraMap F Ω ∘ x))))) L :=
+  T5PerfectDescent.exists_isHenselizationIn_of_isInClosure (perfectDensityOfClosure_holds p)
+    (T5FirstLevelExtension.firstLevelOfFiniteExtension_holds p) hp hW hk hV hab hba hfd hcl hle
+    hfin hsep hI
+
+end SepNG
 
 end T5PerfectDensity
 

@@ -63,6 +63,7 @@ The statements `SecondLevelExchange`, `AlgebraicTypeTermination` and `AlgebraicT
 * `propertyMSecondLevel_iff`: T5-R is equivalent to (O2) empty, (N1) and (N2-disc).
 * `propertyMSecondLevel_of_termination`, `henselianRationalSecondLevel_of_termination` and `targetT5_of_termination`: the two parts of Target T5 from the open statements.
 * `algebraicPartInfiniteSecond_holds`: Theorem 9.71.9, part 3, for `F_ex`, with no hypothesis.
+* `ExchangeFailure.criterion_first`, `ExchangeFailure.isExchangeFailureField` and `ExchangeFailure.hasPropertyM_baseField`: Theorem 9.58.2, part 1, with `i = 1`, the field `F_ex` of a setting, and the base field of box D1 (Theorem 3.47.2, part 3), with no named hypothesis.
 * `hasPropertyM_of_isKindOne` and `propertyMClassOG_iff`: Theorem 9.66.6, part 3, and Corollary 9.77.4, part 1, with (N1) and (N2-disc).
 * The results of `Singularity.T5HenselDescent`, `Singularity.T5ContinuousBiClosed`, `Singularity.T5ExchangeTauOne`, `Singularity.T5ExchangeForms`, `Singularity.T5KindsTwoToFour`, `Singularity.T5TauAlgebraic`, `Singularity.T5ExchangeFailure`, `Singularity.T5ExchangeCellFour`, `Singularity.T5FirstLevel`, `Singularity.T5FarFirstCoordinate`, `Singularity.T5FirstCoordinate` and `Singularity.T5CoefficientCriterion` with `TwoAgainstOne`, `ExchangeFailureFieldExists` and `HahnAlgClosed` removed, each in a namespace with the name of its file.
 
@@ -1359,6 +1360,55 @@ theorem not_isInfiniteTrdeg_swap_of_isClassOTwo [Algebra.IsAlgebraic F Ω] (hp :
 end
 
 end CoefficientCriterion
+
+/-! ### The base field and the field `F_ex` with no named hypothesis -/
+
+namespace ExchangeFailure
+
+open T5ExchangeFailureHahn T5ExchangeFailure T5CoefficientCriterion HahnSeries
+
+section
+
+variable {p : ℕ} {k : Type u} [Field k] [IsAlgClosed k] [CharP k p]
+
+/-- **Theorem 9.58.2, part 1, with `i = 1`, with no named hypothesis** (Volume 9, Section 9.71 of the handbook, condition (C) for the field `F_ex` in a field of Hahn series). This is `T5ExchangeFailureHahn.FexSetting.criterion_first` with Theorem 9.11.3, part 3, discharged by `T5ExchangeFailureHahn.criterionPartThree_holds`, and with no hypothesis on `HahnSeries ℝ k`, which is algebraically closed (`T5HahnAlgClosed.hahnAlgClosed`). -/
+theorem criterion_first (S : FexSetting p k) {V : HahnSeries ℝ k} (hV : V ∈ S.Fhat)
+    (hF : ∀ a : S.F, (a : HahnSeries ℝ k) ∈ Lu V)
+    (h1 : S.t₁ ∈ S.powAdjoin (insert S.t₂ (Set.range (xM k)))) :
+    S.t₂ ∉ S.powAdjoin (Set.range (xM k)) ∧
+      FiniteDimensional (Lu S.t₂) (adjoin (Lu S.t₂) (S.Fhat : Set (HahnSeries ℝ k))) ∧
+      (∀ y ∈ S.Fhat, IsSeparable (Lu S.t₂) y) ∧ IsAlgebraic (Lu S.t₂) S.t₁ :=
+  haveI : IsAlgClosed (HahnSeries ℝ k) := T5HahnAlgClosed.hahnAlgClosed k
+  S.criterion_first (criterionPartThree_holds p) hV hF h1
+
+/-- **The field of a setting is a field where exchange fails, with no named hypothesis** (Volume 9, Section 9.71 of the handbook, the field `F_ex` in a field of Hahn series). This is `T5ExchangeFailureHahn.FexSetting.isExchangeFailureField` with its six named statements discharged by their proofs, and with no hypothesis on `HahnSeries ℝ k`, which is algebraically closed (`T5HahnAlgClosed.hahnAlgClosed`). -/
+theorem isExchangeFailureField (S : FexSetting p k) :
+    IsExchangeFailureField k S.V S.W S.x S.u₁ S.u₂ :=
+  haveI : IsAlgClosed (HahnSeries ℝ k) := T5HahnAlgClosed.hahnAlgClosed k
+  S.isExchangeFailureField (firstLevelImmediate_holds p) (noAlgebraicPointNear_holds p)
+    (secondLevelImmediate_holds p) (reverseApproximation_holds p) (towerInHenselization_holds p)
+    (closureFormFails_holds p)
+
+end
+
+section
+
+open T5Bridge
+
+variable {p : ℕ}
+
+/-- **The base field, with no named hypothesis** (box D1 of the plan of Target T5, Volume 9, Theorem 3.47.2, part 3, of the handbook, Proposition 9.3.2 of Part 9). In the data of Part T5-R, the field `E₁ = k(x, t₁)` has the property M. This is `T5Assembly.hasPropertyM_baseField` with Theorem 3.47.2, part 3, discharged by `T4Final.rationalFieldM_holds`. -/
+theorem hasPropertyM_baseField (hp : p.Prime)
+    {k F : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F]
+    {V : ValuationSubring F} (hk : ∀ a : k, algebraMap k F a ∈ V) (hV : ringKrullDim V = 1)
+    {m : ℕ} {x : Fin m → F} {t₁ t₂ : F} (hd : IsRationalSecondLevel k V x t₁ t₂) :
+    HasPropertyM k (V.comap (algebraMap (adjoin k (insert t₁ (Set.range x))) F)) :=
+  T5Assembly.hasPropertyM_baseField (T4Final.rationalFieldM_holds p) hp hk hV hd
+
+end
+
+end ExchangeFailure
+
 end T5Unconditional
 
 end Singularity
