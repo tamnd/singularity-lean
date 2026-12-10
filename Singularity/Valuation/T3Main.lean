@@ -284,7 +284,7 @@ theorem hrWith_of_condG_holds
       (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
     {F : IntermediateField k Ω} (hFfg : F.FG)
     (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1))
-    {x : Fin m → Ω} {t : Ω} (hx : IsAdmissible k F x t) {n : ℕ} (hG : CondG p F x n) :
+    {x : Fin m → Ω} {t : Ω} (hx : T3HRCriterionSplit.IsAdmissible k F x t) {n : ℕ} (hG : T3HRCriterionSplit.CondG p F x n) :
     ∃ y : Fin m → Ω, ∃ T' ∈ F,
       HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y T' :=
   T3HRCriterionSplit.hrWith_of_condG_rankOne
@@ -419,7 +419,6 @@ variable {p r : ℕ} [hp : Fact p.Prime] {k K Ω : Type u} [Field k] [IsAlgClose
   [Algebra k Ω] [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V]
   [IsScalarTower k V K] {W : ValuationSubring Ω}
 
-omit [IsAlgClosed k] [CharP k p] in
 /-- **HR in the case `d ≤ r`, with no named hypothesis** (Volume 9, Theorem 7.3.12 of the handbook, which is Theorem 6.8.3, with Lemma 7.2.3 and fact (F6) of Section 7.2). This is `T3HRSmall.hasRationalHenselianSubfield_of_not_isAnalyticCompletion` with fact (F6) discharged by `T3CompletionRegime.completionIsAlgClosed`. -/
 theorem hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds
     (hS : IsT2Setting r k K Ω V W) (hnot : ¬ IsAnalyticCompletion p r V) :
