@@ -36,7 +36,6 @@ We take `m = 2`, `γ = (1, √2)`, `z = x₁` and so `ζ = 1`. The big field is 
 * `FexSetting.transcendental_u₂` and `FexSetting.hasFiniteDistance_u₂`: if `t₂ ∉ cl(t₁)` (Theorem 9.71.8, part 3), then `t₂` is transcendental over `E = k(x, t₁)` and its distance from `E` is finite.
 * `FexSetting.isInClosure`: if there are `bₙ` algebraic over `U = k(x, t₂)` with `ν(t₁ - bₙ) = n + θₙ + σₙ₊₁` (Theorem 9.71.8, part 6), then `F ⊆ cl(t₂)`.
 * `FexSetting.isExchangeFailureField`: the field of a setting has the properties `IsExchangeFailureField`, from the named statements below.
-* `exchangeFailureFieldExists_of`: for a prime `p`, `ExchangeFailureFieldExists p` follows from `HahnAlgClosed` ([Kap42]) and from the six named statements below. We take `k` to be an algebraic closure of `𝔽_p`.
 
 ## The named statements
 
@@ -1019,23 +1018,6 @@ theorem isExchangeFailureField (h1 : FirstLevelImmediate.{u} p) (h3 : NoAlgebrai
     S.isInClosure (h6 k S), h5 k S, hC k S⟩
 
 end FexSetting
-
-/-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]) and the named statements of Lemma 9.5.47, Theorem 9.71.8 and Theorem 9.71.9. -/
-theorem exchangeFailureFieldExists_of {p : ℕ} (hp : p.Prime) (hH : HahnAlgClosed.{u})
-    (h1 : FirstLevelImmediate.{u} p)
-    (h3 : NoAlgebraicPointNear.{u} p) (h4 : SecondLevelImmediate.{u} p)
-    (h6 : ReverseApproximation.{u} p) (h5 : TowerInHenselization.{u} p)
-    (hC : ClosureFormFails.{u} p) : ExchangeFailureFieldExists.{u} p := by
-  have : Fact p.Prime := ⟨hp⟩
-  let k := AlgebraicClosure (ULift.{u} (ZMod p))
-  have : IsAlgClosed (HahnSeries ℝ k) := hH k
-  obtain ⟨S⟩ := FexData.nonempty_fexSetting (k := k) hp
-  have : IsAlgClosed S.Om := IsAlgClosure.isAlgClosed S.F
-  exact ⟨k, S.F, S.Om, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S.V,
-    S.W, 2, S.x,
-    S.u₁, S.u₂, S.comap_W, S.algebraMap_mem_V, S.ringKrullDim_V,
-    S.isExchangeFailureField h1 h3 h4 h6 h5 hC⟩
 
 end T5ExchangeFailureHahn
 

@@ -24,7 +24,6 @@ This file states Moh's bound `d' ≤ d + p ^ (e - 1)` for one point blowup in ev
 
 * `mohBoundInDim_holds`: `MohBoundInDim p n` holds for each prime `p` and each `n`.
 * `mohBoundNotDvdInDim_holds`: `MohBoundNotDvdInDim p n` holds for each prime `p` and each `n`.
-* `moh_bound_of_mohBoundInDim`: `MohBoundInDim` for each prime `p` and each `n` gives the statement `Singularity.moh_bound` of `Singularity/Invariant/Residual.lean`.
 * `residualOrderAlong_pointChart_le_add_one_of_logJacobian`: the case `e = 1`, `d' ≤ d + 1`, by the log-Jacobian route of G10.2 (note 03, Theorem 3.12), a second proof that does not use the diagonal operators of the main proof.
 
 ## Notes
@@ -71,12 +70,6 @@ theorem mohBoundNotDvdInDim_holds {p : ℕ} (hp : p.Prime) (n : ℕ) :
   have := Fact.mk hp
   intro k _ _ _ e m Δ j t F F' hF hord hm hdvd hπ
   exact residualOrderAlong_pointChart_le_of_not_dvd p Δ j t hF hord hm hdvd hπ
-
-/-- `MohBoundInDim` for each prime `p` and each `n` gives `Singularity.moh_bound`. -/
-theorem moh_bound_of_mohBoundInDim (h : ∀ p n : ℕ, p.Prime → MohBoundInDim.{0} p n) :
-    moh_bound := by
-  intro k _ _ _ p hp _ e n Δ j t F F' _ hF hord hπ _
-  exact h p n hp.out k e Δ j t F F' hF hord hπ
 
 /-- **The case `e = 1` by the log-Jacobian route** (G10.2 and G10.8; note 03, Theorem 3.12 and Corollaries 3.14 and 3.15). For `q = p`, the residual order goes up by at most one. The proof uses the log-Jacobian order `ρ`: `d' ≤ ρ' + 1 ≤ ρ + 1 ≤ d + 1` (`Singularity.residualOrderAlong_pointChart_le_add_one`). -/
 theorem residualOrderAlong_pointChart_le_add_one_of_logJacobian {p n : ℕ} {k : Type u} [Field k]

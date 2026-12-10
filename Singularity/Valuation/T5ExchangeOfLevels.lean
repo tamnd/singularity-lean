@@ -30,7 +30,6 @@ The proof does not use that `k` is algebraically closed, that `p` is prime or th
 * `Singularity.T5ExchangeOfLevels.isCompleteOverFirstLevel_of_not_hasFiniteDistance`: in the data of Part T5-R with `λ₁ = ∞`, the data of Target T4 hold for `(x, t₂)`.
 * `Singularity.T5ExchangeOfLevels.exchangeOfLevels_holds`: the statement `Singularity.T5Assembly.ExchangeOfLevels p` holds for each `p`.
 * `Singularity.T5ExchangeOfLevels.hasPropertyM_of_not_hasFiniteDistance`: in the data of Part T5-R with `λ₁ = ∞`, the field `F` has the property M (cell 1 of the plan), with no hypothesis.
-* `Singularity.T5ExchangeOfLevels.propertyMSecondLevelAlgebraic_of_exchangeBase`: Corollaries P' and P'' and the second level exchange give Part T5-R in the case of algebraic type.
 
 ## What is not proved
 
@@ -159,14 +158,6 @@ theorem hasPropertyM_of_not_hasFiniteDistance (hp : p.Prime) {k F : Type u} [Fie
     (hlam : ¬ HasFiniteDistance V (adjoin k (Set.range x)) t₁) : HasPropertyM k V :=
   T5Transcendental.hasPropertyM_of_not_hasFiniteDistance (exchangeOfLevels_holds p) hp hk hV hd
     hlam
-
-/-- **The case of algebraic type from Corollaries P' and P''** (box A3 of the plan of Target T5 in a conditional form). Corollaries P' and P'' and the second level exchange give `Singularity.PropertyMSecondLevelAlgebraic p`. This is not a proof of the case of algebraic type: the two hypotheses are not proved.
-
-vacuous: the hypothesis is false (handbook Theorem 9.71.8). -/
-theorem propertyMSecondLevelAlgebraic_of_exchangeBase
-    (hB : T5Assembly.ExchangeBasePropertyM.{u} p) (hE : T5Assembly.SecondLevelExchange.{u} p) :
-    PropertyMSecondLevelAlgebraic.{u} p :=
-  T5Transcendental.propertyMSecondLevelAlgebraic_of_remaining ⟨exchangeOfLevels_holds p, hB⟩ hE
 
 end Consequences
 

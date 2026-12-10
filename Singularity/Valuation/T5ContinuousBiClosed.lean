@@ -29,7 +29,7 @@ Each of these statements is a definition of a proposition, not an axiom.
 * `continuousTemkinBiClosed_of_continuousTemkinHenselian`: Theorem 9.73.11, part 1, the direction from (CT`_h`) to (CT`_{bi}`).
 * `isBiClosedPresentation_of_hasExchange` and `continuousTemkinHenselian_of_exchangeOnClassO`: Theorem 9.73.11, part 2. (EX-O) and Theorem 9.8.4 give (CT`_h`).
 * `continuousTemkin_of_fullPDegreeTauOneEmpty` and `classOOneBiContEmpty_of_fullPDegreeTauOneEmpty`: Theorem 9.73.11, part 3.
-* `exists_not_isBiClosedPresentation_of_isClassO`, `classOOneBiContEmpty_of_continuousTemkinBiClosed` and `classONTwoCont_of_continuousTemkinBiClosed`: Theorem 9.73.11, part 4.
+* `exists_not_isBiClosedPresentation_of_isClassO` and `classOOneBiContEmpty_of_continuousTemkinBiClosed`: Theorem 9.73.11, part 4.
 * `classOTauOneFullEmpty_of_continuousTemkinHenselian`: Theorem 9.73.11, part 5, without the claims under FIN.
 * `continuousTemkinHenselian_iff`: Theorem 9.73.11, part 6, without the claims under FIN.
 * `isBiClosedPresentation_of_continuousTemkinBiClosed`: Theorem 9.73.11, part 7, the first sentence.
@@ -258,14 +258,6 @@ theorem classOOneBiContEmpty_of_continuousTemkinBiClosed
     obtain ⟨a, b, hab⟩ := hT hp k F Ω V W hW hk hV m x t₁ t₂ hO
     obtain ⟨hP, -, hnb⟩ := exists_not_isBiClosedPresentation_of_isClassO hp hW hk hV hO.1.1 hab
     exact hnb (h hp k F Ω V W hW hk hV m x t₁ t₂ hO a b hP)
-
-/-- **Theorem 9.73.11, part 4, (N2-cont)** (Volume 9 of the handbook). (CT`_{bi}`) and (TERM) at each field of (O1-bi, cont) give (N2-cont), because it has no instance. -/
-theorem classONTwoCont_of_continuousTemkinBiClosed
-    (hT : AlgebraicTypeTerminationClassOOneBiCont.{u} p) (h : ContinuousTemkinBiClosed.{u} p) :
-    ClassONTwoCont.{u} p :=
-  fun hp k F Ω _ _ _ _ _ _ _ _ _ _ _ V W hW hk hV m x t₁ t₂ hO =>
-    absurd hO (classOOneBiContEmpty_of_continuousTemkinBiClosed hT h hp k F Ω V W hW hk hV m x
-      t₁ t₂)
 
 /-- **Theorem 9.73.11, part 5** (Volume 9 of the handbook, without the claims under FIN). (CT`_h`) and (TERM)`_{(O),τ=1}` give that (O) has no field with `τ = 1` and full `p`-degree. -/
 theorem classOTauOneFullEmpty_of_continuousTemkinHenselian

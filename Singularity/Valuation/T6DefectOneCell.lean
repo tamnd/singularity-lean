@@ -22,7 +22,6 @@ Local uniformization in characteristic `p` and dimension 4 is open. This file do
 * `Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated`: for a prime `p`, the kernel K2 alone gives the cell `(r, 1)` over an algebraically closed field (box B9).
 * `Singularity.T6DefectOneCell.localUniformizationDefectOneNotFinitelyGenerated_of_tame_of_wild`: Target T2 and Target T3 give the kernel K2 (box B9).
 * `Singularity.T6DefectOneCell.localUniformizationDefectOneNotFinitelyGenerated_of_wild` and `Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_wild`: for a prime `p`, Target T3 alone gives K2 and the cell `(r, 1)` (box B9).
-* `Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_t3Hypotheses`: for a prime `p`, the four named hypotheses `Singularity.T3Assembly.T3Hypotheses p r` give the cell `(r, 1)`.
 
 ## The proof
 
@@ -100,12 +99,6 @@ theorem localUniformizationCellAlgClosed_defectOne_of_wild (hp : p.Prime)
     LocalUniformizationCellAlgClosed.{u} p r 1 :=
   localUniformizationCellAlgClosed_defectOne_of_notFinitelyGenerated hp
     (localUniformizationDefectOneNotFinitelyGenerated_of_wild hp hW)
-
-/-- **The hypotheses of Target T3 give the cell `(r, 1)` over an algebraically closed field.** Let `p` be prime. The four named hypotheses `Singularity.T3Assembly.T3Hypotheses p r` give Target T3 (`Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses`), and Target T3 gives the cell. The theorem does not prove the hypotheses. They are proved in Lean (`Singularity.T3Main.t3Hypotheses_holds`). -/
-theorem localUniformizationCellAlgClosed_defectOne_of_t3Hypotheses (hp : p.Prime)
-    (h : T3Assembly.T3Hypotheses.{u} p r) : LocalUniformizationCellAlgClosed.{u} p r 1 :=
-  localUniformizationCellAlgClosed_defectOne_of_wild hp
-    (T3Assembly.localUniformizationWildCorankOne_of_hypotheses h)
 
 end T6DefectOneCell
 

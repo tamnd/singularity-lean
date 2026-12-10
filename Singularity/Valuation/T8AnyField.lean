@@ -93,11 +93,6 @@ theorem kernelTwoFourProj_of_allFields {p : ℕ} (h : KernelTwoFourProjAllFields
     KernelTwoFourProj.{u} p :=
   fun k K _ _ _ _ _ hK htr => h k K hK htr
 
-/-- The theorem of Nagata over every field gives `NagataCompactificationFour p`. -/
-theorem nagataCompactificationFour_of_allFields {p : ℕ}
-    (h : NagataCompactificationFourAllFields.{u} p) : NagataCompactificationFour.{u} p :=
-  fun k K _ _ _ _ _ hK htr => h k K hK htr
-
 /-! ### Target T8 over every field and the box K5 -/
 
 /-- **Target T8 over every field (Corollary A+B of the research note k5).** K1 and K2 in the projective form over every field of characteristic `p`, and the theorem of Nagata over every field of characteristic `p`, give `PatchFour p`. The proof works over each field directly. It does not use the algebraic closure, so it does not need the box K5. -/

@@ -19,7 +19,6 @@ Put `U = k(x, t₂)` and `N(U) = h(U)`. Step 8 of the proof of Theorem 9.71.8 us
 * `FexSetting.lt_orderTop_of_stepEightD_eq_zero`: **Theorem 9.71.9, part 1.** Each root `w` of `Dₙ` has `ν(w) > μₙ = 1/Qₙ`.
 * `FexSetting.monic_GU` and `FexSetting.separable_GU`: the polynomial `Rₙ(X) - t₂` over `U` is monic and separable of degree `Qₙ/q₁`.
 * `FexSetting.secondLevelTowerDegree_of` and `secondLevelTowerDegree_holds`: **Theorem 9.71.9, part 2.** For `n ≥ 2`, `rₙ ∈ F^h`, `rₙ` is algebraic over `U`, and `[N(U)(rₙ) : N(U)] = Qₙ/q₁`. So the named statement `SecondLevelTowerDegree` holds.
-* `exchangeFailureFieldExists_of_criterionPartThree`: `ExchangeFailureFieldExists` from the named statement `CriterionPartThree` (Theorem 9.11.3, part 3) only.
 
 ## References
 
@@ -771,12 +770,6 @@ end FexSetting
 theorem secondLevelTowerDegree_holds (p : ℕ) : SecondLevelTowerDegree.{u} p := by
   intro k _ _ _ _ S n hn
   exact S.secondLevelTowerDegree_of n hn
-
-/-- **The field `F_ex` exists**, from the named statement `CriterionPartThree` (Theorem 9.11.3, part 3) only. The named statements `AlgebraicPartSeparable` (Theorem 9.16.2, part 1), `AlgebraicPartLinearDisjoint` (Theorem 9.16.2, part 3, first claim) and `SecondLevelTowerDegree` (Theorem 9.71.9, part 2) are proved. -/
-theorem exchangeFailureFieldExists_of_criterionPartThree {p : ℕ} (hp : p.Prime)
-    (h3 : CriterionPartThree.{u} p) : ExchangeFailureFieldExists.{u} p :=
-  exchangeFailureFieldExists_of_leaves hp h3 (algebraicPartSeparable_holds p)
-    (algebraicPartLinearDisjoint_holds p) (secondLevelTowerDegree_holds p)
 
 end T5ExchangeFailureHahn
 

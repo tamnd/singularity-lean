@@ -37,7 +37,6 @@ The argument has three parts.
 * `Singularity.localUniformizationPerfectInDim_four_of_problemW_rankOneReduction`: `LocalUniformizationPerfectInDim p 4` without `hout`.
 * `Singularity.hasLocalUniformization_of_outsideOpenCaseNonAbhyankar_of_rankOneReduction`: each valuation of a function field over a perfect field in the class of `hout` has local uniformization, without `hout`. The hypotheses of the class are not used.
 * `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction` and `Singularity.resolutionDimFourCharP_of_problemW_rankOneReduction_fund4`: the main reduction without `hout`, with `hpatch` or with the `Fund_4` form of `hpatch`.
-* `Singularity.rankOneReductionInDim_of_rankOneReductionOverField`: the form of this file gives the form `Singularity.RankOneReductionInDim` of `Singularity/Valuation/LocalUniformizationCells.lean`.
 
 ## What is not proved
 
@@ -444,21 +443,5 @@ example
     hperf htwo hthree hpatch
 
 end Reduction
-
-section Comparison
-
-/-- **The form of this file gives the form of `LocalUniformizationCells.lean`.** If `RankOneReductionOverField k n` holds for each field `k` of characteristic `p`, then `RankOneReductionInDim p n` holds. -/
-theorem rankOneReductionInDim_of_rankOneReductionOverField {p n : ℕ}
-    (h : ∀ (k : Type u) [Field k] [CharP k p], RankOneReductionOverField.{u} k n) :
-    RankOneReductionInDim.{u} p n := by
-  intro hrk k K _ _ _ _ hK htr V _ _
-  refine h k (fun K' _ _ hK' htr' V' _ _ h1 => ?_) K hK htr V
-  obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 (htr'.trans_lt Cardinal.natCast_lt_aleph0)
-  have hmn : m ≤ n := by
-    rw [hm] at htr'
-    exact_mod_cast htr'
-  exact hrk m hmn k K' hK' hm V' h1
-
-end Comparison
 
 end Singularity

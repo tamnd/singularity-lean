@@ -17,7 +17,6 @@ This file is part of the Lean plan of Target T5 (milestone S13, issue #678), Vol
 * `FexSetting.exists_lt_rho`: each `γ` algebraic over `E` has `ν(t₂ - γ) < ρₙ` for some `n`. This is Step 5 of the proof of Theorem 9.71.8.
 * `FexSetting.isImmediateOver_second` and `secondLevelImmediate_holds`: the named statement `SecondLevelImmediate` (Theorem 9.71.8, part 4).
 * `exchangeFailureFieldExists_of_closureFormFails`: `ExchangeFailureFieldExists p` for a prime `p`, from `HahnAlgClosed` and the named statement `ClosureFormFails` (Theorem 9.71.9, part 4) only.
-* `exchangeFailureFieldExists_of_threeClosureParts`: `ExchangeFailureFieldExists p` for a prime `p`, from `HahnAlgClosed` and the three named statements of `Singularity.Valuation.T5ClosureFormFails`: `FirstGeneratorInPowerField` (Theorem 9.71.9, part 7), `CriterionPartThree` (Theorem 9.11.3, part 3) and `FirstGeneratorTranscendental` (Theorem 9.71.9, part 4, first claim).
 
 ## The proof
 
@@ -33,7 +32,7 @@ This is Step 6 of the proof of Theorem 9.71.8. Let `Γ = ℤ + ℤ√2`, and let
 
 * Target T5 is not proved. No box of issue #678 is closed by this file alone.
 * The named statement `ClosureFormFails` (Theorem 9.71.9, part 4) is not proved in this file. `Singularity.T5ExchangeFailureHahn.closureFormFails_of` reduces it to `FirstGeneratorInPowerField`, `CriterionPartThree` and `FirstGeneratorTranscendental`, and these three are not proved.
-* `HahnAlgClosed` ([Kap42]) stays a hypothesis of `exchangeFailureFieldExists_of_closureFormFails` and `exchangeFailureFieldExists_of_threeClosureParts`. It is proved in `Singularity.T5HahnAlgClosed.hahnAlgClosed`.
+* `HahnAlgClosed` ([Kap42]) stays a hypothesis of `exchangeFailureFieldExists_of_closureFormFails`. It is proved in `Singularity.T5HahnAlgClosed.hahnAlgClosed`.
 
 ## References
 
@@ -330,13 +329,6 @@ theorem secondLevelImmediate_holds (p : ℕ) : SecondLevelImmediate.{u} p := by
 theorem exchangeFailureFieldExists_of_closureFormFails {p : ℕ} (hp : p.Prime)
     (hH : HahnAlgClosed.{u}) (hC : ClosureFormFails.{u} p) : ExchangeFailureFieldExists.{u} p :=
   exchangeFailureFieldExists_of_secondLevelImmediate hp hH (secondLevelImmediate_holds p) hC
-
-/-- **The field `F_ex` exists**, from `HahnAlgClosed` ([Kap42]) and three named statements: `FirstGeneratorInPowerField` (Theorem 9.71.9, part 7), `CriterionPartThree` (Theorem 9.11.3, part 3) and `FirstGeneratorTranscendental` (Theorem 9.71.9, part 4, first claim). Neither `SecondLevelImmediate` nor `ClosureFormFails` is a hypothesis. -/
-theorem exchangeFailureFieldExists_of_threeClosureParts {p : ℕ} (hp : p.Prime)
-    (hH : HahnAlgClosed.{u}) (h7 : FirstGeneratorInPowerField.{u} p)
-    (h3 : CriterionPartThree.{u} p) (hT : FirstGeneratorTranscendental.{u} p) :
-    ExchangeFailureFieldExists.{u} p :=
-  exchangeFailureFieldExists_of_closureFormParts hp hH (secondLevelImmediate_holds p) h7 h3 hT
 
 end T5ExchangeFailureHahn
 

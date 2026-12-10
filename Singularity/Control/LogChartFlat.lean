@@ -220,13 +220,6 @@ theorem ofFlat_monoid [IsNoetherianRing T] (hQ : IsToricMonoid Q) (hψ : ψ.Flat
     (ofFlat hne hQ hψ hreg P' hP').monoid = Q :=
   rfl
 
-theorem ofFlat_mono [IsNoetherianRing T] (hQ : IsToricMonoid Q) (hψ : ψ.Flat)
-    (hreg : IsRegularLocalRing (T ⧸ flatBoundaryIdeal ψ)) (P' : Ideal T)
-    (hP' : ∃ (a₀ : Fin d → ℤ) (h : IsInteriorElement Q a₀),
-      P'.radical = (Ideal.span {ψ (single ⟨a₀, h.1⟩ 1)}).radical) (a : Q) :
-    (ofFlat hne hQ hψ hreg P' hP').mono a = ψ (single a 1) :=
-  rfl
-
 end LogChart
 
 end Singularity

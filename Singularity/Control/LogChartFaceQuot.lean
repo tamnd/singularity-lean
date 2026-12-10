@@ -408,12 +408,6 @@ noncomputable def ofFace (hQ : IsToricMonoid Q) (h : IsFaceChart e F P) : LogCha
 
 variable (hQ : IsToricMonoid Q) (h : IsFaceChart e F P)
 
-theorem rank_ofFace : (ofFace hQ h).rank = Face.quotRank F :=
-  rfl
-
-theorem monoid_ofFace : (ofFace hQ h).monoid = Face.quotMonoid Q F :=
-  rfl
-
 /-- **`e^a` is `e^{φ(a)}` times a unit** in the chart `LogChart.ofFace hQ h`, for `a ∈ Q`. -/
 theorem ofFace_mono_eq_unit_mul (a : Q) : ∃ u : R, IsUnit u ∧
     e a = u * (ofFace hQ h).mono ⟨Face.quotProj F a, Face.proj_mem_quotMonoid a.2⟩ :=

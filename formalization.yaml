@@ -31413,10 +31413,6 @@ status:
       kind: theorem
       status: proved
       note: 'Cell 1 of the plan of Target T5. In the data of Part T5-R, if the distance of t1 from k(x) is infinite, then F has the property M. No hypothesis.'
-    - name: Singularity.T5ExchangeOfLevels.propertyMSecondLevelAlgebraic_of_exchangeBase
-      kind: theorem
-      status: proved
-      note: 'Box A3 of the plan of Target T5 in a conditional form. Corollaries P prime and P double prime and SLE give the statement of Part T5-R in the case of algebraic type. Target T5 is not proved. Vacuous: the hypothesis is false (handbook Theorem 9.71.8).'
     - name: Singularity.T5ExchangeBase.isImmediateOver_trans
       kind: theorem
       status: proved
@@ -35623,14 +35619,6 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: PropertyMWildCorankOne p r from TemkinSplitDiscOver p and StepByPthRootProblem p r."
-    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinOver
-      kind: theorem
-      status: proved
-      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook, for Target T3 (issue #673, box A4′): LocalUniformizationWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
-    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinOver
-      kind: theorem
-      status: proved
-      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook, for Target T3 (issue #673, box A4′): PropertyMWildCorankOne p r from the two named hypotheses TemkinSplitDiscOver p (Theorem 7.4.13, boxes K1 to K4) and NonFGStepDownAbsProblem p r (Theorem 7.12.7, part 1, box D12). Target T3 is not proved: the two hypotheses are not proved."
     - name: Singularity.T3Proof.localUniformization_of_pDegree_le_holds
       kind: theorem
       status: proved
@@ -35655,14 +35643,6 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorems 7.5.30, 7.3.12, 7.4.27, part 4, and 7.4.47, and Problem 6.11.13 of the handbook: the four fields of T3Assembly.T3Hypotheses p r from TemkinTypeFourSplit p alone (issue #673, box A4′)."
-    - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_temkinSplitDiscOver
-      kind: theorem
-      status: proved
-      note: "Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: LocalUniformizationWildCorankOne p r from TemkinSplitDiscOver p alone."
-    - name: Singularity.T3Proof.propertyMWildCorankOne_of_temkinSplitDiscOver
-      kind: theorem
-      status: proved
-      note: "Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook: PropertyMWildCorankOne p r from TemkinSplitDiscOver p alone."
     - name: Singularity.T3Proof.localUniformizationWildCorankOne_of_typeFour
       kind: theorem
       status: proved
@@ -41425,10 +41405,6 @@ status:
       kind: theorem
       status: proved
       note: 'Volume IX, Lemma 5.5.6 and Theorem 5.13.11, part 3 of the handbook, for Target T2 (issue #580, item B12). The hypothesis T2ChainM.ChainCharts alone gives the hypothesis T2Assembly.ChainM. ChainCharts holds for all p and r (T3RFChain.t2ChainCharts_of_chainCharts with T3RFChain.chainCharts_holds).'
-    - name: Singularity.T2KeyChain.chainM_of_chainStates
-      kind: theorem
-      status: proved
-      note: 'Part of the formalization of Volume 9, Lemma 5.5.6 of the handbook. The hypothesis B12 of Target T2 follows from the hypothesis Singularity.T2ChainM.ChainStates alone.'
     - name: Singularity.T2ChainCharts.exists_leadingTerm_of_mem_laurentRing
       kind: theorem
       status: proved
@@ -44341,10 +44317,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T8, issue #686, box K5. KernelTwoFourProjAllFields p gives KernelTwoFourProj p.'
-    - name: Singularity.T8AnyField.nagataCompactificationFour_of_allFields
-      kind: theorem
-      status: proved
-      note: 'Target T8, issue #686, box K5. NagataCompactificationFourAllFields p gives NagataCompactificationFour p.'
     - name: Singularity.T8AnyField.patchFour_of_kernelsProj_of_nagata_allFields
       kind: theorem
       status: proved
@@ -44554,10 +44526,6 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. The reduction to rank 1 over a field, RankOneReductionOverField k n (Novacoski and Spivakovsky [NS14, Theorem 1.1] in the affine form), holds for every field k and every n, from Theorem 13.5.2(a) of Volume 10 of the handbook (localUniformizationOverInDim_of_ringKrullDim_eq_one). It removes the hypothesis hNS from the theorems of OpenCaseRankOne.lean and T7MonomialJacobianStep.lean.'
-    - name: Singularity.rankOneReductionInDim_of_rankOneReductionOverField
-      kind: theorem
-      status: proved
-      note: 'Milestone M3, issue #1433. Part of the formalization of Volume 10 of the handbook. The form over a field gives the form used in LocalUniformizationCells.lean. If RankOneReductionOverField k n holds for each field k of characteristic p, then RankOneReductionInDim p n holds.'
     - name: Singularity.T6Proof.rankOneReductionOverField_of_lt
       kind: theorem
       status: proved
@@ -47533,10 +47501,6 @@ status:
       kind: theorem
       status: proved
       note: 'Target T6, issue #687, box B9. Target T2 (LocalUniformizationTameCorankOne) and Target T3 (LocalUniformizationWildCorankOne) give the kernel K2. The proof uses localUniformization_of_tame_of_wild. The theorem does not prove Target T2 or Target T3. Both are proved in Lean (T2Proof, T3Main), and T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds uses them. This is a result of this project, and no reader outside the project has checked it.'
-    - name: Singularity.T6DefectOneCell.localUniformizationCellAlgClosed_defectOne_of_t3Hypotheses
-      kind: theorem
-      status: proved
-      note: 'Target T6, issue #687. The hypotheses of Target T3 give the cell (r, 1) over an algebraically closed field. Let p be prime. The four named hypotheses Singularity.T3Assembly.T3Hypotheses p r give Target T3 (Singularity.T3Assembly.localUniformizationWildCorankOne_of_hypotheses), and Target T3 gives the cell.'
     - name: Singularity.IsInT7Class
       kind: definition
       status: proved
@@ -55267,10 +55231,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 4. (CT_{bi}) and (TERM) at each field of (O1-bi, cont) give that (O1-bi, cont) is empty. (TERM) gives a henselian presentation that is not bi-closed, and (CT_{bi}) forbids it.'
-    - name: Singularity.T5ContinuousBiClosed.classONTwoCont_of_continuousTemkinBiClosed
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.73 of the handbook, the continuous bi-closed part of (O1). Theorem 9.73.11, part 4, (N2-cont). (CT_{bi}) and (TERM) at each field of (O1-bi, cont) give (N2-cont), because it has no instance.'
     - name: Singularity.T5ContinuousBiClosed.classOTauOneFullEmpty_of_continuousTemkinHenselian
       kind: theorem
       status: proved
@@ -55775,10 +55735,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. The field of a setting has the properties IsExchangeFailureField, from the six named statements of this file.'
-    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and the six named statements of this file.'
     - name: Singularity.T5ExchangeFailureHahn.FirstLevelImmediate
       kind: statement
       status: proved
@@ -56047,10 +56003,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and one named statement: ClosureFormFails (Theorem 9.71.9, part 4). The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_threeClosureParts
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the second level of the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p, from HahnAlgClosed and three named statements: FirstGeneratorInPowerField (Theorem 9.71.9, part 7), CriterionPartThree (Theorem 9.11.3, part 3) and FirstGeneratorTranscendental (Theorem 9.71.9, part 4, first claim). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5ExchangeFailureHahn.single_one_pow
       kind: theorem
       status: proved
@@ -61706,10 +61658,6 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. Theorem 9.71.9, part 2: the named statement SecondLevelTowerDegree holds. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.T5ExchangeFailureHahn.exchangeFailureFieldExists_of_criterionPartThree
-      kind: theorem
-      status: proved
-      note: 'Part of the work on Target T5 (issue #678), Volume 9, Section 9.71 of the handbook, the degrees of A(U) over N(U) for the field F_ex in a field of Hahn series. ExchangeFailureFieldExists p for a prime p from the named statement CriterionPartThree (Theorem 9.11.3, part 3) only. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T5GoodPairPDegree.hasFiniteDistance_of_derivation
       kind: theorem
       status: proved
@@ -62546,11 +62494,6 @@ status:
       target: G10.8
       status: proved
       note: 'Sub-target G10.8 of the general target tree. The case where q does not divide the order, from Singularity.residualOrderAlong_pointChart_le_of_not_dvd. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.General.G10Invariants.moh_bound_of_mohBoundInDim
-      kind: theorem
-      target: G10.8
-      status: proved
-      note: 'Sub-target G10.8 of the general target tree. MohBoundInDim for each p and n gives Singularity.moh_bound. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.General.G10Invariants.residualOrderAlong_pointChart_le_add_one_of_logJacobian
       kind: theorem
       target: G10.8

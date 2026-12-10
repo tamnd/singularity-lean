@@ -20,14 +20,12 @@ The file puts together the results on main before #1065. Its main results have o
 ## Main results
 
 * `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour`: Target T3 from `TemkinTypeFourSplit p` alone. `Singularity.T3Main` uses them to prove Target T3 with no named hypothesis (#1065).
-* `localUniformizationWildCorankOne_of_temkinSplitDiscOver` and `propertyMWildCorankOne_of_temkinSplitDiscOver`: Target T3 from `TemkinSplitDiscOver p` alone.
 * `t3Hypotheses_of_typeFour`: the four fields of `T3Hypotheses p r` from `TemkinTypeFourSplit p` alone.
 * `localUniformization_rankOne_of_typeFour` and `propertyM_rankOne_of_typeFour`: Target T2 and Target T3 together for the cell `(r, 1)` and a prime `p`, from `TemkinTypeFourSplit p` alone.
 * `t3Hypotheses_of_temkinOver`: the four fields of `Singularity.T3Assembly.T3Hypotheses p r` from `TemkinSplitDiscOver p` and (UP_r) in the form `Singularity.StepByPthRootProblem p r`.
 * `stepByPthRootProblem_of_nonFG`: (UP_r) from Part I of Theorem A11.1 (`Singularity.NonFGStepDownAbsProblem p r`).
-* `localUniformizationWildCorankOne_of_temkinOver` and `propertyMWildCorankOne_of_temkinOver`: Target T3 from `TemkinSplitDiscOver p` and `NonFGStepDownAbsProblem p r`. These were the first forms of this file (#1039), before #1035 proved (UP_m).
-* `localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot` and `propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot`: the same with (UP_r) in place of `NonFGStepDownAbsProblem p r`.
-* `hrWild_of_temkinOver`: HR(`K`) for each field of the wild case, from the same two hypotheses.
+* `localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot` and `propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot`: Target T3 from `TemkinSplitDiscOver p` and (UP_r) in the form `Singularity.StepByPthRootProblem p r`.
+* `hrWild_of_temkinOver`: HR(`K`) for each field of the wild case, from `TemkinSplitDiscOver p` and `NonFGStepDownAbsProblem p r`.
 * `localUniformization_of_pDegree_le_holds`: Target T3 for the fields whose completion has the `p`-degree at most `p ^ r` (the case `d ≤ r`), with no hypothesis.
 * `localUniformization_rankOne_of_temkinOver` and `propertyM_rankOne_of_temkinOver`: Target T2 and Target T3 together. For a prime `p`, each valuation of rank 1 with residue field `k` and rational rank `r` has local uniformization and the property M, with the same two hypotheses.
 * `hasRationalHenselianSubfield_iff_exists_dense_holds` and `hasRationalHenselianSubfield_of_le_henselization_holds`: Theorem 7.4.2, part 3, and Corollary 7.2.16, part 2, for each value of `d`, with no hypothesis. These are the results of `Singularity.T3DenseRationalAll` with `Singularity.T3CompletionAlgClosed.completionIsAlgClosed_holds` in place of the hypothesis (F6).
@@ -114,19 +112,6 @@ theorem propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot {p r : ℕ}
     PropertyMWildCorankOne.{u} p r :=
   propertyMWildCorankOne_of_hypotheses (t3Hypotheses_of_temkinOver hT hUP)
 
-/-- **Target T3 for local uniformization** (Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). The corrected theorem of Temkin `TemkinSplitDiscOver p` (Theorem 7.4.13) and Part I of Theorem A11.1 for the rational rank `r` (`NonFGStepDownAbsProblem p r`, Theorem 7.12.7, part 1) give `Singularity.LocalUniformizationWildCorankOne p r`. The forms `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour` below remove the second hypothesis (#1035) and replace the first by `TemkinTypeFourSplit p` (#1038). -/
-theorem localUniformizationWildCorankOne_of_temkinOver {p r : ℕ}
-    (hT : TemkinSplitDiscOver.{u} p) (hPI : NonFGStepDownAbsProblem.{u} p r) :
-    LocalUniformizationWildCorankOne.{u} p r :=
-  localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot hT
-    (stepByPthRootProblem_of_nonFG hPI)
-
-/-- **Target T3 for the property M** (Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook). The corrected theorem of Temkin `TemkinSplitDiscOver p` (Theorem 7.4.13) and Part I of Theorem A11.1 for the rational rank `r` (`NonFGStepDownAbsProblem p r`, Theorem 7.12.7, part 1) give `Singularity.PropertyMWildCorankOne p r`. The forms `localUniformizationWildCorankOne_of_typeFour` and `propertyMWildCorankOne_of_typeFour` below remove the second hypothesis (#1035) and replace the first by `TemkinTypeFourSplit p` (#1038). -/
-theorem propertyMWildCorankOne_of_temkinOver {p r : ℕ}
-    (hT : TemkinSplitDiscOver.{u} p) (hPI : NonFGStepDownAbsProblem.{u} p r) :
-    PropertyMWildCorankOne.{u} p r :=
-  propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot hT (stepByPthRootProblem_of_nonFG hPI)
-
 /-- **Target T3 in the case `d ≤ r`, with no hypothesis** (Volume 9, Theorem 7.3.12, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). For each field of the wild case whose completion does not have the `p`-degree `p ^ (r + 1)`, `K` has the property M for `V`, and `V` has local uniformization. This case uses neither (UP) nor the theorem of Temkin. -/
 theorem localUniformization_of_pDegree_le_holds {p r : ℕ} :
     ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
@@ -169,18 +154,6 @@ theorem propertyM_rankOne_of_temkinOver (p r : ℕ) [Fact p.Prime]
 theorem t3Hypotheses_of_typeFour {p r : ℕ} (hT : TemkinTypeFourSplit.{u} p) :
     T3Hypotheses.{u} p r :=
   t3Hypotheses_of_temkinOver (T3SplitDiscOfTypeFour.temkinSplitDiscOver_of_typeFour hT)
-    (T3StepByPthRootProof.stepByPthRootProblem_holds p r)
-
-/-- **Target T3 for local uniformization from `TemkinSplitDiscOver`** (Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). The corrected theorem of Temkin `TemkinSplitDiscOver p` (Theorem 7.4.13) gives `Singularity.LocalUniformizationWildCorankOne p r`. (UP_r) is `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds`. -/
-theorem localUniformizationWildCorankOne_of_temkinSplitDiscOver {p r : ℕ}
-    (hT : TemkinSplitDiscOver.{u} p) : LocalUniformizationWildCorankOne.{u} p r :=
-  localUniformizationWildCorankOne_of_temkinOver_of_stepByPthRoot hT
-    (T3StepByPthRootProof.stepByPthRootProblem_holds p r)
-
-/-- **Target T3 for the property M from `TemkinSplitDiscOver`** (Volume 9, Problem 6.1.2 and Proposition 3.50.7 of the handbook). The corrected theorem of Temkin `TemkinSplitDiscOver p` (Theorem 7.4.13) gives `Singularity.PropertyMWildCorankOne p r`. (UP_r) is `Singularity.T3StepByPthRootProof.stepByPthRootProblem_holds`. -/
-theorem propertyMWildCorankOne_of_temkinSplitDiscOver {p r : ℕ}
-    (hT : TemkinSplitDiscOver.{u} p) : PropertyMWildCorankOne.{u} p r :=
-  propertyMWildCorankOne_of_temkinOver_of_stepByPthRoot hT
     (T3StepByPthRootProof.stepByPthRootProblem_holds p r)
 
 /-- **Target T3 for local uniformization** (Volume 9, Problem 6.1.2, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). The field form of the theorem of Temkin `TemkinTypeFourSplit p` (Theorem 7.13.36, [Tem13, Theorem 3.2.3]) gives `Singularity.LocalUniformizationWildCorankOne p r`. This is the only named hypothesis. Box K4 reduces it to the parts of Theorem B, and boxes K2 and K3 prove them. `Singularity.T3Main.temkinTypeFourSplit_holds` proves it (#1065), so `Singularity.T3Main` gives Target T3 with no named hypothesis. -/

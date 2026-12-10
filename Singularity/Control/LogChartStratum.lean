@@ -86,9 +86,6 @@ theorem coord_add {c d : Fin r → ℤ} (hc : c ∈ F) (hd : d ∈ F) :
   Subtype.ext (emb_injective F (by
     rw [emb_coord, AddSubmonoid.coe_add, map_add, emb_coord, emb_coord]))
 
-theorem coord_zero : coord (zero_mem F) = 0 :=
-  Subtype.ext (emb_injective F (by rw [emb_coord, ZeroMemClass.coe_zero, map_zero]))
-
 /-- The inclusion `F → Q` in the coordinates `Face.monoid F` of `F`. -/
 noncomputable def inclHom (hF : IsFaceOf F Q) : monoid F →+ Q where
   toFun x := ⟨emb F x, hF.le (mem_monoid.1 x.2)⟩
@@ -325,10 +322,6 @@ noncomputable def stratumChart [∀ (S : Type u) [CommRing S], Subsingleton (�
     (C.isToricMonoid_face 𝔭) (C.flat_stratumMap 𝕜 𝔭)
     (C.isRegularLocalRing_quotient_flatBoundaryIdeal_stratumMap 𝕜 𝔭) _
     ⟨_, (C.isToricMonoid_face 𝔭).exists_isInteriorElement.choose_spec, rfl⟩
-
-theorem stratumChart_monoid [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] :
-    (C.stratumChart 𝕜 𝔭).monoid = Face.monoid (C.face 𝔭) :=
-  rfl
 
 theorem stratumChart_mono [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] (x : Face.monoid (C.face 𝔭)) :
     (C.stratumChart 𝕜 𝔭).mono x =
