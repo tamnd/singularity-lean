@@ -3395,6 +3395,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input AnisotropicNormPreserving of the bound on wound transporters.'
+    - name: Singularity.Wound.coeff_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. In characteristic p the coefficient of the p^k-th power of a polynomial at n is the p^k-th power of its coefficient at n / p^k.'
+    - name: Singularity.Wound.coeff_additivePolyEval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The coefficients of an additive polynomial evaluated at polynomials without constant term in high degree come from its principal part.'
+    - name: Singularity.Wound.anisotropicKernelConstant
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input AnisotropicKernelConstant of the bound on wound transporters, by looking at a monomial of largest weighted degree.'
+    - name: Singularity.Wound.coeff_coboundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The coefficient of the coboundary of a polynomial in one variable at a monomial is its coefficient at the degree of the monomial times that of the coboundary of the power.'
+    - name: Singularity.Wound.cocycleIsCoboundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input CocycleIsCoboundary of the bound on wound transporters, by induction on a bound for the weighted degrees, removing the parts of top degree with anisotropy.'
     - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
       kind: theorem
       status: proved
