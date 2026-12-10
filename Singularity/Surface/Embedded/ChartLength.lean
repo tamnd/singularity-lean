@@ -125,6 +125,8 @@ theorem coeff_single_notMem_maximalIdeal {x : R} {y : Fin 1 → R} {a : ℕ} {f 
 
 end Dehomogenize
 
+variable [IsRegularLocalRing R]
+
 section Chart
 
 variable {x : R} {y : Fin 1 → R}
