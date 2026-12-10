@@ -14,7 +14,7 @@ This file completes the patching system `G(A)` of a link frame `A` (Definition 1
 
 A model `I` of `G(A)` on `L_S` is a stable ideal of the cube frame `A_S`. The book sets `Vis_I(q log |J|) = {z ∈ L_S | I ▷_z J}`. To make this a function of the log function and not of the pair `(q, J)`, this file reads control through the Gauss point: `Vis_I(f)` is the set of points `z` at which `I` is good and `f(η̃) = f(z)`, where `η̃ = η_I(ẑ)^(1 + c(z))` is the point of `L_S` of `Singularity.Frames.FrameGauss`. By Proposition 9.2.4, `z ∈ Vis_I(q log |J|)` if and only if `I ▷_z J` (`mem_frameVis_iff`), as in the book. The facts about the Gauss point are the structure `GaussPointOnLink` for each `(X_S, π_S)`, which `frameGaussPoints` constructs over an F-finite field.
 
-(V1) and (V2) follow from `|J|_z ≤ |J|_η̃`. (V3) is Proposition 9.3.7 on each `(X_S, π_S)` (`CubeFrame.controlsAt_trans`), proved in `Singularity.Control.TaylorValueTransfer` from the remark after it, with Kato's results `KatoLogRefinement` and `KatoChartNear` as inputs. (V4) holds because `η̃` lies on the level set of `α - β` through `z` when the model sees `α` and `β` at `z`. (V5), part (a) of Statement P, follows from the named statement `CubeControlBaseChange`, the base change of control between cube frames, which the book leaves open and discusses after Proposition 11.3.2 (`frameVis_res`). The radius relation is the stable chart relation (Definition 11.1.8).
+(V1) and (V2) follow from `|J|_z ≤ |J|_η̃`. (V3) is Proposition 9.3.7 on each `(X_S, π_S)` (`CubeFrame.controlsAt_trans`), proved in `Singularity.Control.TaylorValueTransfer` from the remark after it, with Kato's result `KatoChartNear` as input. (V4) holds because `η̃` lies on the level set of `α - β` through `z` when the model sees `α` and `β` at `z`. (V5), part (a) of Statement P, follows from the named statement `CubeControlBaseChange`, the base change of control between cube frames, which the book leaves open and discusses after Proposition 11.3.2 (`frameVis_res`). The radius relation is the stable chart relation (Definition 11.1.8).
 
 ## Main definitions
 
@@ -128,9 +128,9 @@ theorem frameVis_res (hB : A.CubeControlBaseChange p) {S T : Finset Patching.Var
   exact hB _ _ _ hr s.1 J s.2 hJ _ _ (stalkIdeal_comap s.1 _) hJ' z.1 (A.frameProj h z).1 z.2
     (z.1.toBethPoint.liesOver_comap _) ((mem_frameVis_iff G hq hJ).1 hz)
 
-/-- Proposition 9.3.7 of Volume 10 of the handbook (transitivity of control) on a cube `(X_S, π_S)` of a link frame over an F-finite field `k` of characteristic `p`: if `t ▷_w r` and `r ▷_w J`, then `t ▷_w J`. It is `controlsAt_trans_of_finiteType`: `X_S` is an integral normal variety over `k` and `π_S` is invertible, so its support is nowhere dense. The inputs are those of `taylorValueTransfer`, Kato's results `KatoLogRefinement` and `KatoChartNear`. -/
+/-- Proposition 9.3.7 of Volume 10 of the handbook (transitivity of control) on a cube `(X_S, π_S)` of a link frame over an F-finite field `k` of characteristic `p`: if `t ▷_w r` and `r ▷_w J`, then `t ▷_w J`. It is `controlsAt_trans_of_finiteType`: `X_S` is an integral normal variety over `k` and `π_S` is invertible, so its support is nowhere dense. The input is that of `taylorValueTransfer`, Kato's result `KatoChartNear`. -/
 theorem CubeFrame.controlsAt_trans [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p)
+    (hCN : KatoChartNear.{u} p)
     {S : Finset Patching.Var} (C : A.CubeFrame S) {t r J : C.frame.X.IdealSheafData}
     (ht : IsAdmissible C.cubeBoundary t) (hr : IsAdmissible C.cubeBoundary r)
     {w : LinkPoint C.frame.X C.cubeBoundary}
@@ -142,13 +142,13 @@ theorem CubeFrame.controlsAt_trans [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
   have : AlgebraicGeometry.IsNoetherian C.frame.X :=
     Reduction.isNoetherian_of_isVariety C.frame.toBase
   controlsAt_trans_of_finiteType (fun x => ⟨inferInstance, C.frame.isIntegrallyClosed x⟩)
-    (isNowhereDense_support_of_invertible C.cubeBoundary_invertible) k hk C.frame.toBase hR hCN
+    (isNowhereDense_support_of_invertible C.cubeBoundary_invertible) k hk C.frame.toBase hCN
     ht hr htr hrJ
 
 variable (A) in
-/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2) for any choice of Gauss points `GaussPointOnLink`, given the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). (V3) is Proposition 9.3.7 on each cube (`CubeFrame.controlsAt_trans`), from Kato's results `KatoLogRefinement` and `KatoChartNear`. -/
+/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2) for any choice of Gauss points `GaussPointOnLink`, given the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). (V3) is Proposition 9.3.7 on each cube (`CubeFrame.controlsAt_trans`), from Kato's result `KatoChartNear`. -/
 noncomputable def framePatchingSystemOf [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p)
+    (hCN : KatoChartNear.{u} p)
     (hB : A.CubeControlBaseChange p) : Patching.PatchingSystem.{u, u} where
   L := A.frameCube
   proj := A.frameProj
@@ -195,7 +195,7 @@ noncomputable def framePatchingSystemOf [Fact p.Prime] [CharP k p] (hk : IsFFini
     obtain ⟨q, J, hq, hJ, rfl⟩ := hf
     replace hts := (mem_frameVis_log_iff G (s := t) s.2).1 hts
     rw [mem_frameVis_iff G hq hJ] at hsf ⊢
-    exact (A.cubeFrame _).controlsAt_trans hk hR hCN
+    exact (A.cubeFrame _).controlsAt_trans hk hCN
       ((A.cubeFrame _).isAdmissible_cubeBoundary_of_isStable t.2)
       ((A.cubeFrame _).isAdmissible_cubeBoundary_of_isStable s.2)
       (w := (A.cubeFrame _).rescaleLink z) hts hsf
@@ -210,11 +210,11 @@ noncomputable def frameGaussPoints [Fact p.Prime] [CharP k p] (hk : IsFFiniteFie
   fun S => (A.cubeFrame S).gaussPointOnLink hk
 
 variable (A) in
-/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2), with the Gauss points `frameGaussPoints`, given Kato's results `KatoLogRefinement` and `KatoChartNear`, which give Proposition 9.3.7 on each cube `(X_S, π_S)`, and the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). -/
+/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2), with the Gauss points `frameGaussPoints`, given Kato's result `KatoChartNear`, which gives Proposition 9.3.7 on each cube `(X_S, π_S)`, and the base change of control between cube frames, `CubeControlBaseChange`, which gives (V5). -/
 noncomputable def framePatchingSystem [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p)
+    (hCN : KatoChartNear.{u} p)
     (hB : A.CubeControlBaseChange p) : Patching.PatchingSystem.{u, u} :=
-  A.framePatchingSystemOf (A.frameGaussPoints hk) hk hR hCN hB
+  A.framePatchingSystemOf (A.frameGaussPoints hk) hk hCN hB
 
 end LinkFrame
 

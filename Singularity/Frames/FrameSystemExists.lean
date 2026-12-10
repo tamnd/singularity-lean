@@ -54,11 +54,11 @@ theorem idealNorm_frameCubeEmptyHomeomorph_comap_inv (z : A.frameCube ∅)
     (congrArg (fun I => z.1.idealNorm I) (comap_inv_comap_hom _ J))
 
 variable (A) in
-/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2), for any choice of Gauss points, given Kato's results `KatoLogRefinement` and `KatoChartNear` and `CubeControlBaseChange`, is a `FrameSystem`: its level `S` is the cube of the cube frame `A_S = A.cubeFrame S`, and its level `∅` is the link of `A` through the isomorphism `X_∅ ≅ X`. -/
+/-- The patching system `G(A)` of a link frame `A` over an F-finite field `k` of characteristic `p` (Definition 11.3.1 and Proposition 11.3.2), for any choice of Gauss points, given Kato's result `KatoChartNear` and `CubeControlBaseChange`, is a `FrameSystem`: its level `S` is the cube of the cube frame `A_S = A.cubeFrame S`, and its level `∅` is the link of `A` through the isomorphism `X_∅ ≅ X`. -/
 noncomputable def frameSystemOf [Fact p.Prime] [CharP k p] (hk : IsFFiniteField k p)
-    (hR : KatoLogRefinement.{u}) (hCN : KatoChartNear.{u} p) (hB : A.CubeControlBaseChange p) :
+    (hCN : KatoChartNear.{u} p) (hB : A.CubeControlBaseChange p) :
     A.FrameSystem p where
-  sys := A.framePatchingSystemOf G hk hR hCN hB
+  sys := A.framePatchingSystemOf G hk hCN hB
   link := A.frameCubeEmptyHomeomorph
   ideal s := s.1.comap (CubeFrame.cubeIso (A.cubeFrame ∅) A.selfCube).inv
   isStable_ideal s := (CubeFrame.restricts_cubeIso A.selfCube (A.cubeFrame ∅)).isStable

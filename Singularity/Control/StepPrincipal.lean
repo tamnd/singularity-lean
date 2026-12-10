@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Control.BoundaryTaylor
+import Singularity.Control.LogBlowupRefinement
 
 /-!
 # Principality after the step gives control
@@ -15,7 +15,7 @@ Let `g : Z ⟶ X` be a normalized blowup along `s`, `T` an ideal sheaf on `Z` wh
 2. If `J R' = (a)`, then `a` is a boundary section of `R'` because `J` is admissible, so `Tc_{R'}(J R') = J R'` (Lemma 9.3.1(i), `taylorCoeffIdeal_span_singleton`).
 3. By Proposition 9.3.3, `Tc_{R'}(J R') = Tc_R(J) R'`, and the map `R → R'` preserves values, so `|Tc_R(J)|_w = |Tc_{R'}(J R')|_w = |J R'|_w = |J R|_w`, which is `s ▷_w J`.
 
-The inputs are the ones of `taylorValueTransfer`: Kato's result `KatoLogRefinement` (Proposition 9.1.2(c)); Theorem 9.1.4 (`hasLogLifting_comap`), Lemma 9.1.6(3) and Lemma 9.1.8 (in characteristic `p`) are proved.
+Proposition 9.1.2(c) is proved in characteristic `p` (`katoLogRefinement_of_field`), and so are Theorem 9.1.4 (`hasLogLifting_comap`), Lemma 9.1.6(3) and Lemma 9.1.8 (in characteristic `p`).
 
 ## Main results
 
@@ -34,7 +34,6 @@ variable {X : Scheme.{u}} {p : ℕ}
 theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h]
     [QuasiCompact h]
-    (hR : KatoLogRefinement.{u})
     {π s J : X.IdealSheafData} (hJ : IsAdmissible π J) {w : BethPoint X} {Z : Scheme.{u}}
     {g : Z ⟶ X} (hg : IsNormalizedBlowup g s) {T : Z.IdealSheafData}
     (hT : ∀ (z : Z) (C : LogChart (Z.presheaf.stalk z) (pullbackIdealAt g π z)) (n : ℕ)
@@ -62,7 +61,7 @@ theorem controlsAt_of_isPrincipal [Fact p.Prime] [IsNoetherian X] (k : Type u) [
   obtain ⟨τ, hτ, -⟩ := C.existsUnique_isLogTaylorMap hL (natCast_eq_zero_stalk k (g ≫ h) _)
   -- Step 1: `R → R'` is a log refinement map.
   have hTτ := hT _ C n b hb τ hτ
-  obtain ⟨C', hψ⟩ := hR Z hg.isNormal g π T Y ρ hρ w'.centre C
+  obtain ⟨C', hψ⟩ := katoLogRefinement_of_field (p := p) k Z (g ≫ h) hg.isNormal g π hρ w'.centre C
     {e | e ∈ taylorCoeffIdeal τ (pullbackIdealAt g J (ρ w'.centre)) ∧ ∃ a, C.mono a = e}
     (by rintro _ ⟨-, a, rfl⟩; exact C.le_radical_span_mono a)
     (by rw [hTτ]; exact taylorCoeffIdeal_eq_span_mono k hk (g ≫ h) hg.isNormal g π _ C b hb hτ _)
