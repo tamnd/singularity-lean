@@ -94041,3 +94041,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T1 (F implies T). The bridge to Statement F: over a perfect field k where Statement F holds in transcendence degree at most n, a function field L in Omega with trdeg_k L <= n, positive corank and bounded derivations carries an approximate additive flow that is a k-algebra map, for the absolute value of Omega restricted to L.'
+    - name: Singularity.LinkFrame.CodimLEAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.0: the codimension of a link frame at a point w of its link is at most m, measured by the algebraic independence of leading coefficients of boundary monomials at the Gauss point over w of the expansion along the torus and the chain. CodimLE asks it at every point of the link.'
+    - name: Singularity.LinkFrame.CodimLE
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.0: the codimension of a link frame is at most m at every point of its link.'
+    - name: Singularity.FramePatchingCodimOver
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. The restated Statement P_n(k) (node SG0V10110G), item PC.0: over an F-finite field with Statements M, F and C, a class of link frames containing the trivial frames, each with a codimension bound at points of the link, whose frames have a patching system with P1, P2, and P4 to P8 under the induction hypothesis of the triple induction on n, the codimension bound and j. This is a definition of a proposition.'
+    - name: Singularity.hasGlobalR_of_framePatchingCodimOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 11.2.4 for the class of the restated Statement P (node SG0V10110G), item PC.0, by the triple induction on n, the codimension bound at points of the link and j.'
+    - name: Singularity.globalRTrivialInDim_of_framePatchingCodimOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 11.2.4 for the trivial frames from the restated Statement P (node SG0V10110G), item PC.0: the hypothesis of Theorem 12.3.1.'
+    - name: Singularity.resolution_of_framePatchingCodimOver_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 22.1.1 from Statements M, F, C and the restated Statement P (node SG0V10110G), item PC.0, with no Question 8.4.3 hypothesis.'
+    - name: Singularity.resolution_of_perfect_of_codimPatching_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 22.1.3 over a perfect field from Statements O, X, T, F, C and the restated Statement P (node SG0V10110G), item PC.0: it replaces hP, hQa, hQb and hQc of resolution_of_perfect_of_statements_charP by one hypothesis.'
