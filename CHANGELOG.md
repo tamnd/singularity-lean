@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Complete local rings of characteristic p with an F-finite residue field are excellent (`Algebra/CompleteFFiniteExcellent.lean`): such a ring is F-finite by the theorem of Cohen (`isFFinite_of_isAdicComplete`), so it and every finitely generated algebra over it are excellent by the theorem of Kunz (`isExcellent_of_finiteType_of_isAdicComplete_of_isFFinite`), and the completion of a Noetherian local ring of characteristic p with an F-finite residue field is excellent (`isExcellent_adicCompletion_of_isFFinite`).
 - Finitely generated algebras over a complete local ring containing Q are G-rings (`Algebra/GRingCompleteFiniteType.lean`): Jacobian minors pass from a regular ring to its polynomial rings (`hasJacobianMinorsAt_polynomial`, `hasJacobianMinorsAt_mvPolynomial`), so a finitely generated algebra over a complete Noetherian local ring whose residue field has characteristic 0 is a G-ring (`isGRing_of_finiteType_of_isAdicComplete_of_charZero`); stage G5 of Matsumura 32.4 in characteristic 0, for complete local rings.
 
 ## 0.11.164 - 2026-12-10
