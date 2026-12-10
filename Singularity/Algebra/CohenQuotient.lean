@@ -15,8 +15,9 @@ let `K → R` be a field such that the map `K → κ` to the residue field is su
 `e = spanFinrank 𝔪` be the embedding dimension. Then `R` is a quotient of `K[[X_1, ..., X_e]]`
 and of `κ[[X_1, ..., X_e]]`.
 
-The handbook gets the coefficient field from the Cohen structure theorem. Mathlib does not have
-this theorem, so the field is a hypothesis here. The statement that `κ[[X_1, ..., X_e]]` is a
+The file `Singularity/Algebra/CohenStructure.lean` constructs a coefficient field for each
+complete local ring that contains a field, and proves the corollary with no hypothesis on a
+coefficient field (`Singularity.cohen_quotient`). The statement that `κ[[X_1, ..., X_e]]` is a
 regular local ring is not in this file.
 
 ## Main results
