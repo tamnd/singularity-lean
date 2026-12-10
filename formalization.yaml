@@ -11852,6 +11852,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: for an immersion of X into Proj A, a closed set S of X and a point outside S, some homogeneous element of A lies in the primes of the images of the points of S and not in the prime of the image of the point.'
+    - name: Singularity.IsQuasiProjectiveOverNoetherianRing.compactSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: a scheme quasi-projective over a Noetherian ring is quasi-compact.'
+    - name: Singularity.exists_pow_le_of_support_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: on a quasi-compact locally Noetherian scheme, if the support of I lies in the support of B, then some power of B lies in I.'
+    - name: Singularity.notMem_support_conductorSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: for a finite morphism that is an isomorphism over an open set U, the points of U are outside the support of the conductor.'
+    - name: Singularity.exists_chart_comap_homogeneousIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: the inverse image on X of the ideal sheaf of Proj A cut out by a homogeneous element Q is principal on affine charts, and its generator is a unit at a point exactly when Q does not vanish at the image of the point.'
+    - name: Singularity.mem_support_comap_homogeneousIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: the support of the inverse image on X of the ideal sheaf of Proj A cut out by Q is the set of points whose image lies on the hypersurface Q = 0.'
+    - name: Singularity.IsNormalization.exists_le_conductorSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. For Proposition 6.2.11(3) of Volume 10 without Appendix A.2.3: for the finite normalization of an integral scheme quasi-projective over a Noetherian ring, there is an ideal sheaf inside the conductor that is generated on an affine open cover by nonzero elements.'
     - name: Singularity.IsNormalization.exists_isBlowup
       kind: theorem
       status: proved
