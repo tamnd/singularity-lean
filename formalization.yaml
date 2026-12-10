@@ -20428,10 +20428,22 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 3.3.15 of the handbook, with the colon condition as a hypothesis.'
+    - name: Singularity.Algebra.mem_maximalIdeal_pow_of_mul_mem_of_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Proposition 3.3.15 of the handbook. The colon ideal for a regular parameter. Let S be a regular local ring and let f ∈ 𝔪 \ 𝔪². Then (𝔪^(N+1) : f) = 𝔪^N. This is the hypothesis hcolon for d = 1.'
+    - name: Singularity.Algebra.hilbertSamuel_and_samuelMultiplicity_of_notMem_sq
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Proposition 3.3.15 of the handbook. Proposition 3.3.15 for d = 1. Let S be a regular local ring of dimension n + 1 and let f ∈ 𝔪 \ 𝔪². Then χ_R(N + 1) = (N + 1 + n).choose (n + 1) - (N + n).choose (n + 1) and e_n(𝔪R, R) = 1, where R = S/(f).'
     - name: Singularity.Algebra.ringKrullDim_quotient_span_singleton_of_isRegularLocalRing
       kind: theorem
       status: proved
       note: 'Volume 1, Proposition 3.3.15 of the handbook, the dimension.'
+    - name: Singularity.Algebra.hilbertSamuel_hypersurface_ge
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Proposition 3.3.15 of the handbook. A lower bound for χ_R. Let S be a regular local ring of dimension n + 1, and let f ∈ 𝔪^d. Then (N + d + n).choose (n + 1) ≤ χ_R(N + d) + (N + n).choose (n + 1).'
     - name: Singularity.Examples.example_4_3_6_strictTransform
       archive: true
       kind: theorem
@@ -20534,14 +20546,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 2.2.6 of the handbook, the chain rule.'
+    - name: Singularity.chartSubst_eq_X_pow_mul_X_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 2.2.6 of the handbook. Lemma 2.2.6, the formula y_c^(-(m-1)) π f = y_c g, with m = n + 1.'
     - name: Singularity.chartSubst_pderiv_center
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 2.2.6 of the handbook, the derivative in the center variable.'
+    - name: Singularity.hasDivOrd_of_noetherian
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.3.7 of the handbook. Krull intersection. In a Noetherian domain, if t is not a unit and I ≠ 0, then there is a largest c with I ⊆ (t ^ c).'
     - name: Singularity.monoPart_mul_nonmonoPart
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 3.3.7 of the handbook, part 1 in the local form.'
+    - name: Singularity.nonmonoPart_span_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Volume 2, Lemma 3.3.7 (2), local form, for a coefficient g ≥ 0: N((t ^ g) * B) = N(B).'
     - name: Singularity.familyMonoPart_mul_familyNonmonoPart
       kind: theorem
       status: proved
@@ -20554,6 +20578,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 3.3.7 of the handbook, part 2 with integer coefficients for several components at once.'
+    - name: Singularity.le_familyNonmonoPart
+      kind: theorem
+      status: proved
+      note: 'Volume 2, Lemma 3.3.7 (3), for a family of components: B ⊆ N(B).'
     - name: Singularity.monomialStep_lt_mark
       kind: theorem
       status: proved
@@ -21874,10 +21902,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 2.2.4 of the handbook, part 2.'
+    - name: Singularity.markedTransform_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 2.2.4 of the handbook. Lemma 2.2.4 (2), inclusions: A ⊆ B gives an inclusion of the transforms.'
     - name: Singularity.markedTransform_le_of_mark_le
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 2.2.4 of the handbook, part 3.'
+    - name: Singularity.centerChartTransformIdeal_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.2.2 of the handbook. Lemma 2.2.4 (1), powers, in the center chart.'
+    - name: Singularity.centerChartTransformIdeal_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.2.2 of the handbook. Lemma 2.2.4 (2), sums, in the center chart.'
+    - name: Singularity.centerChartTransformIdeal_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.2.2 of the handbook. Lemma 2.2.4 (2), inclusions, in the center chart.'
+    - name: Singularity.centerChartTransformIdeal_of_mark_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.2.2 of the handbook. Lemma 2.2.4 (3), in the center chart: for a′ ≤ a and A ⊆ I_Z^a, the transform of (A, a′) is y_c^(a - a′) times the transform of (A, a).'
+    - name: Singularity.centerChartTransformIdeal_le_of_mark_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Lemma 3.2.2 of the handbook. Lemma 2.2.4 (3), the inclusion, in the center chart.'
     - name: Singularity.centerChartTransformIdeal_iSup_pow
       kind: theorem
       status: proved
@@ -21886,6 +21938,34 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Proposition 3.2.3 of the handbook, the step for one blowup.'
+    - name: Singularity.map_pointChart_le_span
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. If m ≤ ord I at the origin, then the image of I in the x_j-chart of the blowup of the origin lies in (x_j^m).'
+    - name: Singularity.chartTransformIdeal_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (1), products, in the x_j-chart of the blowup of the origin.'
+    - name: Singularity.chartTransformIdeal_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (1), powers, in the x_j-chart of the blowup of the origin.'
+    - name: Singularity.chartTransformIdeal_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (2), sums, in the x_j-chart of the blowup of the origin.'
+    - name: Singularity.chartTransformIdeal_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (2), inclusions, in the x_j-chart of the blowup of the origin.'
+    - name: Singularity.chartTransformIdeal_of_mark_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (3), in the x_j-chart of the blowup of the origin: for a′ ≤ a ≤ ord A, the transform of (A, a′) is x_j^(a - a′) times the transform of (A, a).'
+    - name: Singularity.chartTransformIdeal_le_of_mark_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Proposition 3.2.3 of the handbook. Lemma 2.2.4 (3), the inclusion, in the x_j-chart of the blowup of the origin.'
     - name: Singularity.DeJongSolution.of_isAlteration
       kind: theorem
       status: proved
@@ -22045,6 +22125,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 1.8.19 of the handbook, the ideal n is maximal for the field k(t).'
+    - name: Singularity.Algebra.not_isRegularLocalRing_quotient_sq_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook: let p ≥ 2 and let m = (x - a, y). Then S/(f) is not a regular local ring, where S is the local ring of K[x, y] at m and f = y^2 - (x - a)^p.'
+    - name: Singularity.Algebra.not_isRegularLocalRing_quotient_example_1_8_19_baseChange
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook: let K have characteristic p, let a ∈ K and let t = a^p. Let S be the local ring of K[x, y] at m = (x - a, y), and let f = y^2 - x^p + t. Then S/(f) is not a regular local ring.'
+    - name: Singularity.Algebra.isMaximal_map_example_1_8_19_baseChange
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Example 1.8.19 of the handbook: in characteristic p, if a^p = t, then the image of m = (x - a, y) in K[x, y]/(f) is a maximal ideal, for f = y^2 - x^p + t.'
     - name: Singularity.Algebra.mem_span_example_1_8_19
       kind: theorem
       status: proved
@@ -22065,6 +22157,14 @@ status:
       kind: definition
       status: proved
       note: 'Volume 1, Section 3.3 of the handbook, the surface A_m: the chart for z of the blowup of A_m is isomorphic to k[z, a, b]/(ab - z^(m-1)).'
+    - name: Singularity.Algebra.amChartHom_x
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Section 3.3 of the handbook. In the chart we have x = z a.'
+    - name: Singularity.Algebra.amChartHom_y
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Section 3.3 of the handbook. In the chart we have y = z b.'
     - name: Singularity.Algebra.amChartRel_mem_sq
       kind: theorem
       status: proved
@@ -22189,6 +22289,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Lemma 3.1.2 of the handbook, part 1.'
+    - name: Singularity.chartSubst_hyperplaneRestrict_eq
+      kind: theorem
+      status: proved
+      note: 'The remark after Lemma 3.1.2 of Volume 2 of the handbook, in a chart: if π φ = y_c^a g, then π_S(φ|_S) = y_c^a (g|_{S′}).'
     - name: Singularity.map_hyperplaneRestrict_centerChartTransformIdeal
       kind: theorem
       status: proved
@@ -22209,6 +22313,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 2, Definition 2.2.3 of the handbook, the pullback along a sequence of charts.'
+    - name: Singularity.map_chartSeqMap_le
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 2, Definition 2.2.3 of the handbook. Along a chart sequence of order at least m, the pullback Π^* I lies in the last transform. This is the inclusion Π_i^* I ⊆ I_i of the proof of Theorem 3.3.11.'
     - name: Singularity.le_idealOrd_iff_le_idealOrd_restrict_coefficientIdeal
       kind: theorem
       status: proved
@@ -22361,6 +22469,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Remark 3.3.14 of the handbook, the example is not regular.'
+    - name: Singularity.Algebra.ringKrullDim_quotient_span_singleton_of_mul_maximalIdeal_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Volume 1, Remark 3.3.14 of the handbook, the dimension. Let x 𝔪 = 0 with R/(x) nontrivial. Then x is nilpotent, thus dim R/(x) = dim R.'
     - name: Singularity.cpIota_cleanPart_pointChart
       kind: theorem
       status: proved
@@ -22457,6 +22569,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, for the residue field F_p.'
+    - name: Singularity.Algebra.ringHom_residueField_padicInt_subsingleton
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 4.4.9 of the handbook. There is at most one ring map from the residue field of the p-adic integers to a given semiring.'
     - name: Singularity.Algebra.maximalIdeal_wittVector_eq_span_p
       kind: theorem
       status: proved
@@ -22505,6 +22621,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a finitely generated field of characteristic p has a Cohen ring.'
+    - name: Singularity.Algebra.IsPUniformized.isLocalHom
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 4.4.9 of the handbook. A ring map from a p-uniformized ring to a ring in which p is not a unit is local.'
     - name: Singularity.Algebra.isDiscreteValuationRing_of_cover
       kind: theorem
       status: proved
@@ -22513,6 +22633,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 4.4.9 of the handbook, part 1: a directed union of discrete valuation rings with maximal ideal (p) is such a discrete valuation ring.'
+    - name: Singularity.Algebra.isLocalHom_of_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 4.4.9 of the handbook. Each ring map between discrete valuation rings with maximal ideal (p) is local.'
+    - name: Singularity.Algebra.injective_of_maximalIdeal_eq_span
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 4.4.9 of the handbook. Each ring map between discrete valuation rings with maximal ideal (p) is injective.'
     - name: Singularity.Algebra.exists_residueField_map_eq_of_cover
       kind: theorem
       status: proved
@@ -22813,6 +22941,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.8 of the handbook, part 1 for a Dedekind domain: a Dedekind domain whose field of fractions has characteristic 0 is a G-ring.'
+    - name: Singularity.Algebra.isGRing_of_isDedekindDomain_of_charZero_fractionRing
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 5.2.8 of the handbook. Let A be a Dedekind domain whose field of fractions FractionRing A has characteristic 0. Then A is a G-ring.'
     - name: Singularity.Algebra.isGRing_ringOfIntegers
       kind: theorem
       status: proved
@@ -22997,6 +23129,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Theorem 5.2.5 of the handbook: a localization of a Cohen-Macaulay local ring at a prime is Cohen-Macaulay.'
+    - name: Singularity.Algebra.IsCohenMacaulayLocalRing.of_isCohenMacaulayRing
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 1, Theorem 5.2.5 of the handbook. A local ring that is a Cohen-Macaulay ring is a Cohen-Macaulay local ring.'
     - name: Singularity.Algebra.IsCohenMacaulayRing.of_isMaximal
       kind: theorem
       status: proved
