@@ -93461,3 +93461,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Section 21.2, the fourth step of the corank 0 case (map node SG0V10210A): for a monomial chart with c = 0, a Gauss tuple a of radius 1 and finitely many isometric automorphisms that fix k and map the henselization of L(a) onto itself, there is a toric refinement of the chart at which all of them are stable. This does not change the status of Question 21.3.3, whose flows are generic flows with group laws. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.extendCoeffwise_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Section 18.2: applying a map coefficientwise commutes with a ring map that intertwines two maps.'
+    - name: Singularity.HasseSchmidtMap.HasLaw.map_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The law s + t + c s t of a Hasse-Schmidt map moves along a ring map that intertwines it with a second Hasse-Schmidt map.'
+    - name: Singularity.Charts.adjoinTupleEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. For a tuple a algebraically independent over L, the field L(a) is the field of rational functions over L.'
+    - name: Singularity.Charts.ringHom_ext_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Two ring maps on L(a), for a algebraically independent over L, agree if they agree on L and on a.'
+    - name: Singularity.Charts.FormalFlow.extendTuple
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension of a formal flow of L to L(a) that fixes an algebraically independent tuple a, as a formal flow with the same cap and law.'
+    - name: Singularity.Charts.FormalFlow.extendsTo_extendTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension to L(a) extends the flow.'
+    - name: Singularity.Charts.FormalFlow.extendTuple_fix
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. The extension to L(a) fixes each a_i.'
+    - name: Singularity.Charts.FormalFlow.eq_extendTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. A ring map of L(a) that agrees with the flow on L and fixes a is the extension.'
+    - name: Singularity.Charts.FormalFlow.existsUnique_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Statement C: the extension alpha prime of a translation to K(u) that fixes u exists and is unique.'
+    - name: Singularity.Charts.FormalFlow.radius_extendTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Lemma 21.1.8(a) for formal flows: along a Gauss tuple of positive radii the extension has the radius of the flow.'
+    - name: Singularity.Charts.FormalFlow.isTightAt_extendTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Lemma 21.1.8(a) for formal flows: along a Gauss tuple of positive radii the extension is tight wherever the flow is.'
+    - name: Singularity.Charts.FormalFlow.transport
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Section 21.3, Part 2: the transport of a formal flow along an isometric isomorphism of subfields over k.'
+    - name: Singularity.Charts.FormalFlow.radius_transport
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Section 21.3, Part 2: the transported flow has the same radius.'
+    - name: Singularity.Charts.FormalFlow.isTightAt_transport_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Statement C plan, checklist item SC4. Section 21.3, Part 2: the transported flow is tight exactly where the flow is.'
