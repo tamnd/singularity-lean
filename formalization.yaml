@@ -799,6 +799,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20a: the vectors of an orthonormal flag frame have absolute value 1.'
+    - name: Singularity.Polydisc.HasValueAt.sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: values of series at a point are additive over finite sums.'
+    - name: Singularity.Polydisc.hasValueAt_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: the variable X_l has the value z_l at the point z.'
+    - name: Singularity.Hull.IsTrivialOnGraded.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: automorphisms trivial on the graded ring are closed under composition.'
+    - name: Singularity.IsLargeValuedField.exists_uncountable_pairwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: a large valued field has uncountably many elements of absolute value 1 with pairwise differences of absolute value 1.'
+    - name: Singularity.Hull.PolydiscHull.unitNorm_ex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: the sup norm of ex(h) on the closed unit polydisc is |eta(h)|.'
+    - name: Singularity.Hull.PolydiscHull.exists_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: the values of a hull at a point of the closed unit polydisc are the images of eta under an automorphism trivial on the graded ring, which fixes eta(B0) and preserves the sup norms of combinations of the ex(h).'
+    - name: Singularity.Hull.PolydiscHull.exists_move
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: homogeneity of hulls: an automorphism trivial on the graded ring sends the values at one point of the closed unit polydisc to the values at any other point and preserves the sup norms of combinations of the ex(h).'
+    - name: Singularity.Hull.PolydiscHull.exists_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: each variable is a combination of the ex(h) whose orbit under automorphisms trivial on the graded ring is the closed unit disc.'
+    - name: Singularity.Hull.PolydiscHull.exists_uncountable_orbit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F20: each variable has an orbit with uncountably many residues under automorphisms trivial on the graded ring.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
