@@ -79437,6 +79437,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W3 (infinite k). Volume 10, Section 16.6 of the handbook, the third claim after Statement 16.6.4, separating polynomials: for k infinite, Q in Omega^2 and finitely many P with max_nu |P_nu - Q_nu| >= rho, some q in k[X_0, X_1] has |q(P) - q(Q)| >= rho for every P.'
+    - name: Singularity.Monomialization.absVal_coeff_C_mul_prod_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): the Gauss bound: for Q = c prod_i (X - x_i) and r >= 0, every coefficient has |Q_j| r^j <= |c| prod_i max(r, |x_i|).'
+    - name: Singularity.Monomialization.aeval_ne_zero_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): if z^p lies in E and z does not, a nonzero polynomial over E of degree less than p does not vanish at z.'
+    - name: Singularity.Monomialization.exists_absVal_sub_le_of_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): the choice of a centre: if z^p lies in E, s is a finite set of elements other than z, each of degree less than p over E, and mu > 1, some h in E has |z - h| <= mu |z - s| for every s in the set.'
+    - name: Singularity.Monomialization.exists_taylor_almostOrthogonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): almost orthogonal Taylor expansions at a p-th root: if z^p lies in E, for finitely many polynomials P over E of degree less than p and mu > 1 some centre h in E has |c_j| |z - h|^j <= mu^(deg P) |P(z)| for the coefficients c_j of the expansion of P at h.'
+    - name: Singularity.Monomialization.ambientField
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): the image in Omega of a field E between k l^p and l, as a field over k.'
+    - name: Singularity.Monomialization.exists_expansion_almostOrthogonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2 (part 1). Volume 10, Section 16.6 of the handbook, the inside case, with Corollary 15.3.6(b): almost orthogonal expansions in a degree p step: for E between k l^p and l, z in l, finitely many t in E(z) and mu > 1, one centre h in E gives expansions t = sum_(j < p) c_j (z - h)^j with c_j in E and |c_j| |z - h|^j <= mu^(p - 1) |t|.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
