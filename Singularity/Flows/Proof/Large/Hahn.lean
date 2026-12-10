@@ -148,13 +148,14 @@ theorem isLargeValuedField_absVal {k : Type u} [Field k] [Algebra k κ] [IsAlgCl
     · have h := mk_le_aleph0_iff.2 hc.to_subtype
       rw [mk_range_eq _ (hφ.comp Subtype.val_injective), hs.cardinalMk_eq_trdeg] at h
       exact not_le.2 hκ h
-    · have hmem : MvPolynomial.aeval (Subtype.val : Set.range (φ ∘ ((↑) : s → κ)) → _) G ∈
-          φ.range := by
-        refine Algebra.adjoin_le ?_ (Algebra.adjoin_range_eq_range_aeval k
-          (Subtype.val : Set.range (φ ∘ ((↑) : s → κ)) → _) ▸ ⟨G, rfl⟩)
+    · have h1 : MvPolynomial.aeval (Subtype.val : Set.range (φ ∘ ((↑) : s → κ)) → _) G ∈
+          Algebra.adjoin k (Set.range (Subtype.val : Set.range (φ ∘ ((↑) : s → κ)) → _)) := by
+        rw [Algebra.adjoin_range_eq_range_aeval]
+        exact (AlgHom.mem_range _).2 ⟨G, rfl⟩
+      have hmem := Algebra.adjoin_le (S := φ.range) (by
         rintro _ ⟨⟨_, ⟨i, rfl⟩⟩, rfl⟩
-        exact AlgHom.mem_range.2 ⟨i, rfl⟩
-      obtain ⟨a, ha⟩ := AlgHom.mem_range.1 hmem
+        exact (AlgHom.mem_range φ).2 ⟨i, rfl⟩) h1
+      obtain ⟨a, ha⟩ := (AlgHom.mem_range φ).1 hmem
       have hne : MvPolynomial.aeval (Subtype.val : Set.range (φ ∘ ((↑) : s → κ)) → _) G ≠ 0 :=
         fun h0 => hG (hind.eq_zero_of_aeval_eq_zero G h0)
       rw [← ha] at hne ⊢
