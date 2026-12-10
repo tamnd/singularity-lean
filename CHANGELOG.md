@@ -26,6 +26,22 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Changed
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.142 - 2026-12-10
+
+The characteristic p toric step of Theorem 12.1.3 is proved with no hypotheses, so OneBlowupInputs holds outright in characteristic p. Theorem 6.5.6 is proved outright over an F-finite field of characteristic p, Theorem 6.4.5(3) holds over any domain, the birational case of the theorem of Nagata (Stacks 0334, Step 5) is proved, and Proposition 20.2.4 is no longer a hypothesis of Lemma 21.1.7.
+
+### Added
+
+- `IsReesBlowupChart` and `Fan.isReesBlowup_orbitIdealSheaf_starSubdivision`: Theorem 6.4.5(3) over any domain, with no Noetherian hypothesis (#2934).
+- `logRegularResolutionCharP`: Theorem 6.5.6 over an F-finite field of characteristic p, with no hypotheses (#2936).
+- `NagataBirationalN1.of_completeLocalNagata`: the birational case of the theorem of Nagata, Stacks 0334 Step 5 (#2937).
+- `toricResolutionOfLogRegularCharP` and `OneBlowupInputs.of_charP`: Theorem 12.1.3 in characteristic p and the inputs of the one blowup step, with no hypotheses (#2938).
+
+### Changed
+
+- Lemma 21.1.7 in the model takes Proposition 20.2.4 from its proof `isLarge_model` instead of a hypothesis (#2939).
+- The unregistered book declarations of Volumes 7 to 10 are registered in formalization.yaml (#2932, #2933, #2935).
+
 ## 0.11.141 - 2026-12-10
 
 Kato rows 2 and 3 are complete in characteristic p. A log regular scheme of finite type over an F-finite field of characteristic p has a log fan, with no hypotheses, and KatoLogRefinement is no longer a hypothesis anywhere in characteristic p, so OneBlowupInputs.of_charP takes only the toric step. Proposition 6.4.4 is proved with the chart of the book and over a ring, Theorem 6.5.6 holds in characteristic p from log fans, and the excellent case of Theorem 1.1.6 no longer takes the Nagata hypothesis.
