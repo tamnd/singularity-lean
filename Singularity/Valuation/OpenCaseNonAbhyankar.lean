@@ -16,7 +16,7 @@ This file removes the Abhyankar valuations from the hypothesis. It replaces them
 
 The argument has two parts.
 
-1. Let `V` be an Abhyankar valuation of `K/k`, with `k` perfect. Then `V` has local uniformization directly, by the theorem of Knaf and Kuhlmann (`Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField` of `Singularity/Valuation/UniformizationCorollaries.lean`).
+1. Let `V` be an Abhyankar valuation of `K/k`, with `k` perfect. Then `V` has local uniformization directly, by the theorem of Knaf and Kuhlmann (`Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField` of `Singularity/Monomialization/Abhyankar/PerfectUniformization.lean`).
 2. Let `V` be a valuation that is not Abhyankar, with a residue field that is algebraic over `k`. Then the rational rank of `V` is less than `trdeg_k K` (`Singularity.IsBelowAbhyankar`). The route through the theorem of Temkin uses the restrictions of `V` to subfields `M` of `K` with `K/M` finite. The value group of a restriction is a subgroup of the value group of `V` (`Singularity.rationalRank_comap_le`), and `trdeg_k M = trdeg_k K`. So each restriction is also not Abhyankar (`Singularity.IsBelowAbhyankar.comap`). Thus foliated log monomialization is necessary only along valuations that are not Abhyankar.
 
 ## Main definitions
@@ -329,8 +329,7 @@ theorem localUniformizationPerfectInDim_four_of_problemW_nonAbhyankar (p : ℕ) 
   by_cases h0 : residueTrdeg k V = 0
   · have hVa : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).1 h0
     by_cases hA : IsAbhyankarValuation k V
-    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
-        localUniformization_abhyankar_holds hK V hA
+    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField hK V hA
     · exact hasLocalUniformization_of_regularCenterInseparableStepNonAbhyankar p 4 htem
         (regularCenterInseparableStepNonAbhyankar_of_foliated p 4
           (foliatedLogMonomializationNonAbhyankar_of_problemW (hW k) (hout k)) (hmono k))

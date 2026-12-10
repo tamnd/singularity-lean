@@ -328,8 +328,7 @@ theorem hasLocalUniformization_of_ringKrullDim_eq_one_of_problemW (p n : ℕ) [F
   by_cases h0 : residueTrdeg k V = 0
   · have hVa : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).1 h0
     by_cases hA : IsAbhyankarValuation k V
-    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField
-        localUniformization_abhyankar_holds hK V hA
+    · exact hasLocalUniformization_of_isAbhyankarValuation_of_perfectField hK V hA
     · exact hasLocalUniformization_of_regularCenterInseparableStepRankOne p n htem
         (regularCenterInseparableStepRankOne_of_foliated p n
           (foliatedLogMonomializationRankOne_of_problemW hW) hmono)

@@ -25,6 +25,7 @@ Theorem 4.3.3 of Volume 10 of the handbook (Knaf and Kuhlmann [KK05]) over a fie
 * `Singularity.IsAbhyankarValuation.hasLocalUniformization`: Theorem 4.3.3 over any field.
 * `Singularity.localUniformization_abhyankar_holds`: Theorem 4.3.3, the statement `Singularity.localUniformization_abhyankar`.
 * `Singularity.IsAbhyankarValuation.isSeparablyGenerated`: a function field with an Abhyankar valuation whose residue field is separably generated over `k` is separably generated over `k`.
+* `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_fg`, `Singularity.hasLocalUniformization_of_isAbhyankarValuation_of_perfectField`: Corollary 2.2.3 of Volume 5. Over a perfect field `k`, every Abhyankar valuation of a function field `K/k` has local uniformization.
 * `Singularity.Monomialization.hasLocalUniformization_of_isAbhyankarValuation_of_charP`: Theorem 4.3.3 over a perfect field of characteristic `p`, kept for the files that use it.
 
 ## The proof
@@ -486,3 +487,33 @@ theorem hasLocalUniformization_of_isAbhyankarValuation_of_charP {p : ℕ} [Fact 
 end Induction
 
 end Singularity.Monomialization
+
+namespace Singularity
+
+section Abhyankar
+
+variable {k K : Type u} [Field k] [Field K] [Algebra k K]
+
+/-- Volume 5, Corollary 2.2.3, when the residue field is known to be finitely generated. If `k`
+is perfect, then a finitely generated residue field is separably generated over `k`, so the
+theorem of Knaf-Kuhlmann (`localUniformization_abhyankar_holds`) applies. -/
+theorem hasLocalUniformization_of_isAbhyankarValuation_of_fg [PerfectField k]
+    (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
+    (hV : IsAbhyankarValuation k V) (hfg : (⊤ : IntermediateField k (ResidueField V)).FG) :
+    HasLocalUniformization k V := by
+  have : Algebra.EssFiniteType k (ResidueField V) := IntermediateField.fg_top_iff.mp hfg
+  exact localUniformization_abhyankar_holds k K hK V hV inferInstance
+
+/-- **Volume 5, Corollary 2.2.3 of the handbook.** Let `k` be a perfect field. Then each
+Abhyankar valuation of a function field `K/k` has local uniformization. The residue field is
+finitely generated over `k` by Volume 3, Corollary 2.2.4
+(`Singularity.IsAbhyankarValuation.fg_residueField`), so the theorem of Knaf-Kuhlmann
+(`localUniformization_abhyankar_holds`) applies. -/
+theorem hasLocalUniformization_of_isAbhyankarValuation_of_perfectField [PerfectField k]
+    (hK : IsFunctionField k K) (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
+    (hV : IsAbhyankarValuation k V) : HasLocalUniformization k V :=
+  hasLocalUniformization_of_isAbhyankarValuation_of_fg hK V hV (hV.fg_residueField hK)
+
+end Abhyankar
+
+end Singularity
