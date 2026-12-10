@@ -93981,3 +93981,63 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T7 of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a function field L in Omega, a finite set S of nonzero elements of L such that every function field l contained in the henselization of L which approximates each element of S has the rational rank and the residue transcendence degree of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.toAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). Volume 10, Lemma 18.2.3: a Hasse-Schmidt map of a field over a perfect field k of characteristic p, read as a k-algebra map.'
+    - name: Singularity.HasseSchmidtMap.toRingHom_toAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The ring map underlying the k-algebra map of a Hasse-Schmidt map is the Hasse-Schmidt map.'
+    - name: Singularity.Monomialization.charP_intermediateField
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). A subfield of an extension of a field k of characteristic p has characteristic p.'
+    - name: Singularity.Monomialization.absValIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The absolute value of the big field Omega restricted to a subfield L.'
+    - name: Singularity.Monomialization.absValIn_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The restricted absolute value of f in L is the absolute value of f in Omega.'
+    - name: Singularity.Monomialization.absValueIn
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The absolute value of Omega restricted to L, trivial on k.'
+    - name: Singularity.Monomialization.algebraValuationSubringIn
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The valuation ring of the restricted absolute value contains k.'
+    - name: Singularity.Monomialization.isScalarTowerValuationSubringIn
+      kind: instance
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The inclusions of k into the valuation ring of the restricted absolute value and into L are compatible.'
+    - name: Singularity.Monomialization.isFunctionField_of_isFunctionFieldIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). A function field in Omega (Definition 13.1.1) is a function field over k.'
+    - name: Singularity.Monomialization.isNontrivial_absValIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). On a function field in Omega the restricted absolute value is nontrivial.'
+    - name: Singularity.Monomialization.isAbsolutelyThick_of_hasBoundedDerivations
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). Over a perfect field k of characteristic p, a subfield of Omega with bounded derivations is absolutely thick (Definition 17.6.1).'
+    - name: Singularity.Monomialization.rank_valueGroup_absValIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The rational rank of the valuation ring of the restricted absolute value is the rational rank rr(L).'
+    - name: Singularity.Monomialization.trdeg_residueField_absValIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The residue field of the restricted absolute value has transcendence degree s(L) over k.'
+    - name: Singularity.Monomialization.rank_add_trdeg_lt_of_corank_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). For a function field L in Omega of positive corank, rr(v) + s(v) < trdeg_k L for the restricted absolute value v.'
+    - name: Singularity.Monomialization.exists_flow_of_approximateAdditiveFlowOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T1 (F implies T). The bridge to Statement F: over a perfect field k where Statement F holds in transcendence degree at most n, a function field L in Omega with trdeg_k L <= n, positive corank and bounded derivations carries an approximate additive flow that is a k-algebra map, for the absolute value of Omega restricted to L.'
