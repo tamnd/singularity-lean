@@ -4123,6 +4123,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Lemma 21.1.7(c), first assertion: for a Gauss tuple T over K0 and a Gauss tuple a of radius 1 over K0(T), some generic flow over (K0(T), a) is a torus flow with T_i mapped to T_i (1 + a_l).'
+    - name: Singularity.Charts.IsGenericFlow.exists_extend_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 21.1.7(b) in the model, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k: for a Gauss tuple a of radius 1 over F with trdeg at most aleph_0, a generic flow g over (F, a), a Gauss tuple b of positive radii over F(a) and units eps in the henselization of F(a), a is a Gauss tuple over F(b) and some generic flow over (F(b), a) agrees with g on the henselization of F(a) and sends b_i to eps_i b_i. Here IsLarge k kappa is filled by isLarge_model (Proposition 20.2.4, proved), so Lemma 21.1.7 no longer takes Proposition 20.2.4 as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsGenericFlow.exists_extend_fixing_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 21.1.7(c), second assertion, in the model, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k: a generic flow over (F, a) extends to a generic flow over (F(u), a) that fixes the Gauss tuple u. Here IsLarge k kappa is filled by isLarge_model (Proposition 20.2.4, proved), so Lemma 21.1.7 no longer takes Proposition 20.2.4 as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isTorusFlow_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 21.1.7(c), third assertion, in the model, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k: for a Gauss tuple b of positive radii over F(a), some generic flow over (F(b), a) is a torus flow with b_i mapped to b_i (1 + a_l). Here IsLarge k kappa is filled by isLarge_model (Proposition 20.2.4, proved), so Lemma 21.1.7 no longer takes Proposition 20.2.4 as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_isTorusFlow_of_isGaussTuple_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Lemma 21.1.7(c), first assertion, in the model, for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k: for a Gauss tuple T over K0 and a Gauss tuple a of radius 1 over K0(T), some generic flow over (K0(T), a) is a torus flow with T_i mapped to T_i (1 + a_l). Here IsLarge k kappa is filled by isLarge_model (Proposition 20.2.4, proved), so Lemma 21.1.7 no longer takes Proposition 20.2.4 as a hypothesis. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.image_chartHensel_subset_of_le_localRing
       kind: theorem
       status: proved
