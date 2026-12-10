@@ -55,6 +55,7 @@ import Singularity.Frames.CriticalRadius
 import Singularity.Frames.RoundFrame
 import Singularity.Frames.CubeInvariants
 import Singularity.Frames.ClosureFrame
+import Singularity.Frames.NonValuativePatching
 import Singularity.Frames.StableClosedSubset
 import Singularity.Frames.LocalBox
 import Singularity.Frames.Lex
