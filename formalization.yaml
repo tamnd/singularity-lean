@@ -84964,6 +84964,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism of F(E) and F(E2) over an algebraically closed field F that preserves the place at infinity comes from a change of coordinates C with C E = E2, for E and E2 elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translateFunctionField_some_functionFieldX
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve E over an algebraically closed field F and an affine point Q = (x1, y1) over F, the translation by Q sends x to l^2 + a1 l - a2 - x - x1 with l = (y - y1) / (x - x1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.translateFunctionField_functionFieldX_notMem_placeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve E over an algebraically closed field F and an affine point P = (x0, y0), the translation by -P sends x to a function with a pole at P, outside the place at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.comap_placeAt_eq_placeAtInfinity
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve E over an algebraically closed field F and an affine point P, the place at P pulled back along the translation by -P is the place at infinity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algEquiv_placeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): for an elliptic curve E over an algebraically closed field F and an affine point P, some automorphism t of F(E) over F has t f in the place at infinity if and only if f is in the place at P. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isPullback_weierstrassBaseChange_ringEquiv
       kind: theorem
       status: proved

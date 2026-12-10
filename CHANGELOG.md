@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve E over an algebraically closed field F and an affine point P of E, a translation of the function field F(E) carries the place at P onto the place at infinity (`exists_algEquiv_placeAt`, `AllFields/WeierstrassPlaceTranslation.lean`).
 - Proposition 23.3.5, a further step towards proving Steps 3 and 4 without Appendix A.6.9: the function field of the projective Weierstrass scheme W(E) is the function field F(E) of the affine curve, through the chart Z ≠ 0, so an isomorphism W(E) ≅ W(E') over F gives an F-algebra isomorphism F(E) ≃ F(E') (`weierstrassFunctionFieldEquiv`, `functionFieldAlgEquivOfIso`, `AllFields/WeierstrassProjFunctionField.lean`).
 
 ## 0.11.152 - 2026-12-10
