@@ -353,6 +353,7 @@ import Singularity.Charts.LargeKaplansky
 import Singularity.Charts.LargeClosure
 import Singularity.Charts.LargeExtension
 import Singularity.Charts.ModelLarge
+import Singularity.Charts.NearIdentity
 import Singularity.Charts.HahnResidue
 import Singularity.Charts.RadiusPos
 import Singularity.Charts.GaussRadius

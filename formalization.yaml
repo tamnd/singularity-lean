@@ -2939,6 +2939,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b), from Kaplansky uniqueness theorem (Appendix A.4.15, proved as kaplanskyUniqueness), with the conjugation theorem (Appendix A.4.8) proved: for k of characteristic p and kappa algebraically closed with trdeg_k kappa larger than aleph_0 and #k, the model is large over k. These are the kappa over which StableChartWith is quantified, so this discharges the IsLarge hypothesis of Lemma 21.1.7 there.'
+    - name: Singularity.Charts.IsModelField
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.1 (map node SG0V100508): the field kappa of the model, algebraically closed with trdeg_k kappa larger than aleph_0 and #k. The model is HahnSeries ℝ κ with absVal; subfields are IntermediateField k, isometric automorphisms are IsIsometric and isometric embeddings are IsIsometricEmbedding.'
+    - name: Singularity.Charts.IsModelField.isLarge
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Proposition 20.2.4(a) and (b) for the fields of Definition 20.2.1 (map node SG0V100508), from isLarge_model.'
+    - name: Singularity.Charts.IsModelField.isAlgClosed_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.1 with Proposition 20.2.2(a) (map node SG0V100508): over the field of the model, Omega is algebraically closed and perfect.'
+    - name: Singularity.Charts.stableChartWith_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.2.1 (map node SG0V100508): Statement C, StableChartWith, is quantified exactly over the fields kappa of the model, IsModelField k kappa.'
+    - name: Singularity.Charts.IsNearIdentityEmbedding
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6(a) (map node SG0V10200N): an isometric embedding sigma of a subfield F containing k is near the identity on k if some theta < 1 bounds |sigma(c) - c| for all c in k. For automorphisms it is IsNearIdentityOn, Definition 8.3.5(4), by isNearIdentityEmbedding_restrict_iff.'
+    - name: Singularity.Charts.coe_algebraMap_intermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6(a) (map node SG0V10200N): the image of c in k under F into Omega is the image of c in Omega.'
+    - name: Singularity.Charts.isNearIdentityEmbedding_restrict_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6(a) (map node SG0V10200N): the restriction of an automorphism g to a subfield F is near the identity on k exactly when IsNearIdentityOn k g, the condition of Definitions 8.3.5(4) and 20.2.7(a).'
+    - name: Singularity.Charts.isNearIdentityEmbedding_top_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6(a) (map node SG0V10200N): for F = Omega the definition is IsNearIdentityOn, Definition 20.2.7(a), as the book says.'
+    - name: Singularity.Charts.IsIsometric.isIsometricEmbedding_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6 (map node SG0V10200N): the restriction of an isometric automorphism to a subfield is an isometric embedding.'
+    - name: Singularity.Charts.isNearIdentityEmbedding_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Definition 20.3.6(b) (map node SG0V10200N): a k-embedding of a subfield is near the identity on k, with theta = 0.'
+    - name: Singularity.Charts.IsNearIdentityEmbedding.residue_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the remark after Definition 20.3.6 (map node SG0V10200N): an embedding near the identity on k induces the identity on k modulo the maximal ideal.'
+    - name: Singularity.Charts.IsLarge.exists_isNearIdentityOn_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the remark after Definition 20.3.6 (map node SG0V10200N), from Proposition 20.2.4(a): over a large model an isometric embedding near the identity on k of a subfield with trdeg at most aleph_0 extends to an isometric automorphism near the identity on k.'
+    - name: Singularity.Charts.IsModelField.exists_nearIdentityFlows_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, the remark after Definition 20.3.6 (map node SG0V10200N) for the model of Definition 20.2.1 in characteristic p: the extension lies in nearIdentityFlows.'
+    - name: Singularity.Charts.IsNearIdentityEmbedding.map_algebraMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.7(a) (map node SG0V10200P): over a perfect field k of characteristic p, an embedding near the identity on k fixes k.'
+    - name: Singularity.Charts.isNearIdentityEmbedding_iff_forall_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435. Volume 10, Lemma 20.3.7(a) (map node SG0V10200P): over a perfect field k of characteristic p, an embedding is near the identity on k exactly when it fixes k.'
     - name: Singularity.Charts.IsLarge.exists_isIsometric_of_isGaussTuple
       kind: theorem
       status: proved
