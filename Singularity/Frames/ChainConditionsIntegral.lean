@@ -55,7 +55,7 @@ def truncSubring (φ : R →+* K) (M : ℕ) : Subring (PowerSeries K) where
     intro P Q hP hQ m hm
     rw [PowerSeries.coeff_mul]
     refine Subring.sum_mem _ fun ij hij => Subring.mul_mem _ (hP _ ?_) (hQ _ ?_) <;>
-    · have := Finset.mem_antidiagonal.1 hij
+    · have := Finset.HasAntidiagonal.mem_antidiagonal.1 hij
       omega
   one_mem' := by
     intro m _
@@ -89,7 +89,7 @@ theorem map_mem_truncSubring (φ : R →+* K) (M : ℕ) {P : PowerSeries K}
 
 /-- **The coefficients of a flow on a local `p`-basis.** Let `φ : R → K` be a ring map to a field of characteristic `p`, and `y` a family in `R` such that every element of `R` is a sum `∑_c g_c^p y^c` (it lies in `frobeniusAdjoin p y`). Let `θ : K → K⟦T⟧` be a ring map with constant term the identity such that the series `θ(φ(y_i))` have coefficients in `φ(R)`. Then `θ(φ(f))` has coefficients in `φ(R)` for every `f ∈ R`. -/
 theorem coeff_mem_range_of_frobenius {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
-    (φ : R →+* K) {n : Type*} [Fintype n] (y : n → R)
+    (φ : R →+* K) {n : Type*} [Fintype n] [DecidableEq n] (y : n → R)
     (hy : ∀ f : R, ∃ g : (n → Fin p) → R,
       f = ∑ c, g c ^ p * taylorMonomial y fun l => (c l : ℕ))
     {θ : K →+* PowerSeries K} (hθ : ∀ f, PowerSeries.constantCoeff (θ f) = f)
@@ -128,7 +128,8 @@ theorem coeff_mem_range_of_frobenius {K : Type*} [Field K] {p : ℕ} [Fact p.Pri
         exact mem_truncSubring.1 (Subring.pow_mem _ hQ p) (m - p) (by omega)
       · exact Subring.zero_mem _
     intro f
-    obtain ⟨g, rfl⟩ := hy f
+    obtain ⟨g, hg⟩ := hy f
+    rw [hg]
     simp only [map_sum, map_mul, map_pow, taylorMonomial, map_prod]
     exact Subring.sum_mem _ fun c _ => Subring.mul_mem _ (hpow _)
       (Subring.prod_mem _ fun l _ => Subring.pow_mem _ (map_mem_truncSubring φ _ (hθy l)) _)
@@ -139,6 +140,7 @@ theorem subring_eq_top_of_isLocalization {L : Type*} [CommRing L] [Algebra R L]
     (h₂ : ∀ u : Lˣ, (u : L) ∈ S → ((u⁻¹ : Lˣ) : L) ∈ S) : S = ⊤ := by
   refine (Subring.eq_top_iff' S).2 fun f => ?_
   obtain ⟨⟨s, t⟩, rfl⟩ := IsLocalization.mk'_surjective M f
+  change IsLocalization.mk' L s t ∈ S
   have hst : IsLocalization.mk' L s t =
       algebraMap R L s * ↑(IsLocalization.map_units L t).unit⁻¹ := by
     rw [Units.eq_mul_inv_iff_mul_eq]
@@ -153,6 +155,10 @@ theorem subring_eq_top_of_affineSpace {n : Type u} {X Y : Scheme.{u}} (e : Y ⟶
     (h₂ : ∀ i, Y.presheaf.germ ⊤ z trivial (e.appTop (AffineSpace.coord X i)) ∈ R)
     (h₃ : ∀ u : (Y.presheaf.stalk z)ˣ, (u : Y.presheaf.stalk z) ∈ R →
       ((u⁻¹ : (Y.presheaf.stalk z)ˣ) : Y.presheaf.stalk z) ∈ R) : R = ⊤ := by
+  have key : ∀ r, (e.stalkMap z).hom (((𝔸(n; X) ↘ X).stalkMap (e z)).hom r) ∈ R := fun r => by
+    have h := h₁ r
+    rw [Scheme.Hom.stalkMap_comp] at h
+    exact h
   have hR : R.comap (e.stalkMap z).hom = ⊤ := by
     obtain ⟨U, hU, hzU, -⟩ := exists_isAffineOpen_mem_and_subset
       (x := (𝔸(n; X) ↘ X) (e z)) (U := ⊤) trivial
@@ -168,9 +174,8 @@ theorem subring_eq_top_of_affineSpace {n : Type u} {X Y : Scheme.{u}} (e : Y ⟶
       rw [Subring.mem_comap]
       change (e.stalkMap z).hom (𝔸(n; X).presheaf.germ _ (e z) hz
         (affineSpaceSections n U (MvPolynomial.C b))) ∈ R
-      have h := h₁ (X.presheaf.germ U _ hzU b)
-      rw [Scheme.Hom.stalkMap_comp, CommRingCat.hom_comp, RingHom.comp_apply,
-        Scheme.Hom.germ_stalkMap_apply] at h
+      have h := key (X.presheaf.germ U _ hzU b)
+      erw [Scheme.Hom.germ_stalkMap_apply] at h
       rw [affineSpaceSections, MvPolynomial.eval₂Hom_C]
       exact h
     | add P Q hP hQ =>
@@ -182,8 +187,8 @@ theorem subring_eq_top_of_affineSpace {n : Type u} {X Y : Scheme.{u}} (e : Y ⟶
       rw [Subring.mem_comap]
       change (e.stalkMap z).hom (𝔸(n; X).presheaf.germ _ (e z) hz
         (affineSpaceSections n U (MvPolynomial.X i))) ∈ R
-      rw [affineSpaceSections, MvPolynomial.eval₂Hom_X', TopCat.Presheaf.germ_res_apply,
-        Scheme.Hom.germ_stalkMap_apply]
+      rw [affineSpaceSections, MvPolynomial.eval₂Hom_X']
+      erw [TopCat.Presheaf.germ_res_apply, Scheme.Hom.germ_stalkMap_apply]
       exact h₂ i
   refine (Subring.eq_top_iff' R).2 fun f => ?_
   obtain ⟨g, rfl⟩ := (ConcreteCategory.bijective_of_isIso (e.stalkMap z)).2 f
@@ -238,10 +243,10 @@ theorem mem_scaledSubring_of_map {f : A.X.presheaf.stalk x}
 theorem inv_mem_scaledSubring (hθ : ∀ g, PowerSeries.constantCoeff (θ g) = g)
     (u : (A.X.presheaf.stalk x)ˣ) (hu : (u : A.X.presheaf.stalk x) ∈ A.scaledSubring θ x a N) :
     ((u⁻¹ : (A.X.presheaf.stalk x)ˣ) : A.X.presheaf.stalk x) ∈ A.scaledSubring θ x a N := by
-  set φ := algebraMap (A.X.presheaf.stalk x) A.X.functionField
-  set ψ := ((PowerSeries.rescale (φ a ^ N)).comp θ).comp φ with hψ
   rw [scaledSubring, Subring.mem_comap, RingHom.mem_range] at hu ⊢
   obtain ⟨P, hP⟩ := hu
+  set φ := algebraMap (A.X.presheaf.stalk x) A.X.functionField
+  set ψ := ((PowerSeries.rescale (φ a ^ N)).comp θ).comp φ with hψ
   have h0 := congrArg (PowerSeries.coeff 0) hP
   rw [PowerSeries.coeff_map, hψ, RingHom.comp_apply, RingHom.comp_apply,
     PowerSeries.coeff_rescale, pow_zero, one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
@@ -264,8 +269,9 @@ theorem isScaledIntegral_of_scaledSubring
 theorem algebraMap_germ_top (x : A.X) (s : Γ(A.X, ⊤)) :
     algebraMap _ A.X.functionField (A.X.presheaf.germ ⊤ x trivial s) =
       A.X.presheaf.germ ⊤ (genericPoint A.X) trivial s := by
-  change (A.X.presheaf.stalkSpecializes _).hom ((A.X.presheaf.germ ⊤ x trivial).hom s) = _
-  rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
+  have : Nonempty (⊤ : A.X.Opens) := ⟨⟨x, trivial⟩⟩
+  rw [Scheme.algebraMap_germ_eq_germToFunctionField]
+  rfl
 
 end Scaled
 
@@ -372,7 +378,7 @@ end Cube
 section Ball
 
 /-- The family `x` of rational functions is a local `p`-basis of the frame `B`: at every point `z` there are germs `y_i` at `z` with images `x_i` in `K` such that every germ at `z` lies in `frobeniusAdjoin p y`, that is, it is a sum `∑_c g_c^p y^c` over the exponents `0 ≤ c_l < p` (`Singularity.mem_frobeniusAdjoin`). -/
-def IsLocalPBasis (B : LinkFrame.{u} k) (p : ℕ) {n : Type*} [Fintype n]
+def IsLocalPBasis (B : LinkFrame.{u} k) (p : ℕ) {n : Type*} [Fintype n] [DecidableEq n]
     (x : n → B.X.functionField) : Prop :=
   ∀ z : B.X, ∃ y : n → B.X.presheaf.stalk z, (∀ i, algebraMap _ B.X.functionField (y i) = x i) ∧
     ∀ f, ∃ g : (n → Fin p) → B.X.presheaf.stalk z,
@@ -380,6 +386,7 @@ def IsLocalPBasis (B : LinkFrame.{u} k) (p : ℕ) {n : Type*} [Fintype n]
 
 /-- The members of a local `p`-basis are regular at every point. -/
 theorem IsLocalPBasis.isRegularRatAt {B : LinkFrame.{u} k} {p : ℕ} {n : Type*} [Fintype n]
+    [DecidableEq n]
     {x : n → B.X.functionField} (hloc : B.IsLocalPBasis p x) (z : B.X) (i : n) :
     B.IsRegularRatAt z (x i) := by
   obtain ⟨y, hy, -⟩ := hloc z
@@ -387,7 +394,8 @@ theorem IsLocalPBasis.isRegularRatAt {B : LinkFrame.{u} k} {p : ℕ} {n : Type*}
 
 /-- **Integrality of ball flows.** Let `x` be a local `p`-basis of `B` and `θ : K → K⟦T⟧` a ring map with constant term the identity such that for every point `z` and germs `y` lifting `x`, the series `θ(x_i)` have coefficients in `𝒪_{X,z}`. Then `θ` is integral of every level `N`. -/
 theorem IsLocalPBasis.isScaledIntegral {B : LinkFrame.{u} k} {p : ℕ} [Fact p.Prime]
-    [CharP B.X.functionField p] {n : Type*} [Fintype n] {x : n → B.X.functionField}
+    [CharP B.X.functionField p] {n : Type*} [Fintype n] [DecidableEq n]
+    {x : n → B.X.functionField}
     (hloc : B.IsLocalPBasis p x) {θ : B.X.functionField →+* PowerSeries B.X.functionField}
     (hθ : ∀ f, PowerSeries.constantCoeff (θ f) = f)
     (hθx : ∀ z (y : n → B.X.presheaf.stalk z), (∀ i, algebraMap _ B.X.functionField (y i) = x i) →
