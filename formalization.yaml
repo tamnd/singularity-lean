@@ -8230,15 +8230,43 @@ status:
     - name: Singularity.Fan.exists_logChart_boundary_orbitCone
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, over a field, for any fan: at a point x of X_Sigma, the local ring has a log chart for the boundary whose monoid has rank r - rank L = dim tau_x, where tau_x is the smallest cone whose chart contains x and L is the lattice of tau_x perp. The cone tau_x need not be regular.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, over a field, for any fan: at a point x of X_Sigma, the local ring has a log chart for the boundary whose monoid has rank r - rank L = dim tau_x, where tau_x is the smallest cone whose chart contains x and L is the lattice of tau_x perp, and whose monoid is free if and only if tau_x is regular. The cone tau_x need not be regular.'
+    - name: Singularity.Fan.exists_logChart_boundary_of_isCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, with the chart of the book: at a point of the chart U_tau in V(tau), for a complement M'''' of the lattice L of tau perp (M'''' = (N'''') perp), the map q -> chi^q on Q = S_tau cap M'''' is a log chart of the local ring of X_Sigma for the boundary, of rank dim tau, and Q is free if and only if tau is regular.'
+    - name: Singularity.LogChart.exists_mapEquiv_monomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: a log chart whose monoid is cut out of Z^r through a basis of a submodule, with given monomials, keeps this form after transport along a ring isomorphism.'
+    - name: Singularity.Fan.orbitIdeal_le_of_mem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: a point of the chart U_tau that lies in V(tau) lies in V(I_(tau,tau)).'
     - name: Singularity.Fan.toricBasicProperties
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X) over a field, as one statement: the seven parts for a cone sigma and a fan Sigma, bundled from the theorems of each part. The form over a ring A and the explicit chart q -> chi^q are not stated.'
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X) over a field, as one statement: the seven parts for a cone sigma and a fan Sigma, bundled from the theorems of each part, with part 7 stated as a log chart of rank dim tau_x whose monoid is free if and only if tau_x is regular.'
+    - name: Singularity.Fan.toricBasicProperties_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), parts 1 to 5 over a commutative ring A, as one statement: parts 1 and 2, part 3 (A[S_sigma] is Noetherian, a domain, integrally closed when A is), the isomorphism of part 4, and part 5.'
     - name: Singularity.Toric.exists_logChart_localization
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, in k[S_tau]: at a prime p containing I_tau, the monoid Q = S_tau / L of rank r - rank L with q -> chi^q is a log chart of k[S_tau]_p for any ideal with the radical of (chi^(m_0)), m_0 interior to the dual cone.'
+    - name: Singularity.Toric.exists_logChart_localization_of_isCompl
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, in k[S_tau] with the chart of the book: for a complement M'''' of the lattice L of tau perp, q -> chi^q on Q = S_tau cap M'''' is a log chart of k[S_tau]_p, of rank r - rank L, and Q is free when tau is regular.'
+    - name: Singularity.Toric.exists_isCompl_unitLattice
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: the lattice L = S_tau cap (-S_tau) of tau perp has a complement in Z^r.'
+    - name: Singularity.Toric.nonempty_comap_addEquiv_of_isRegular
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Proposition 6.4.4 (node SG0V10060X), part 7, step: for a regular cone tau and a splitting Z^r = L + Z^d, the monoid s^(-1)(S_tau) is isomorphic to N^d.'
     - name: Singularity.Toric.exists_splitting
       kind: theorem
       status: proved
