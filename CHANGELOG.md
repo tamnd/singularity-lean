@@ -4,14 +4,30 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.170 - 2026-12-11
+
+Statement F over perfect fields now follows from twelve named inputs at one level of the descent, and one of them is restated so that it holds. Statement P gains slice coefficient ideals and log regular stalks of affine spaces, and Statement T gains the double flow and the residue field of a Weierstrass slice.
+
 ### Added
+
+- Statement F: the twelve inputs of the descent at one level and the reduction of Statement F over perfect fields to them, towers and monic bases for the bound on wound stabilisers, finite orbits of wound stabilisers, hull homogeneity with the existence statement for hulls, points of a restricted series lift, and the Taylor shift of an arc (F20, F32b-A part 2, F32c part 3, F37 part 2a, F38 part 1, F42 part 2; #3173, #3174, #3175, #3176, #3177, #3185, #3186).
+- From Statement F to Statement T: the residue field of the slice of a Weierstrass divisor and the double flow as a translated flow (T4 part 3a, T6a; #3178, #3180).
+- Statement M: Newton's method gives an exchange point without thickness (W8 part 1; #3170).
+- Statement P: the group law constant of the chain conditions is a regular function, frames from ball families satisfy the chain conditions, invariant ideals decompose into slice coefficient ideals, and stalks of affine spaces over a log regular base are log regular (PC.3b, PC.5b part 1, PC.6 part 2; #3164, #3179, #3181).
+
+### Changed
+
+- Statement F: FlatLevelOfFinitePairs is stated for level data of the inverse kind with deck properties and preserved orthonormality, since the general form fails for base maps such as (x, y) to (x, y(x - c)) (#3184).
+
+### Fixed
+
+- A duplicate declaration of isIndexZero_one is removed (#3187).
+
+### Details
 
 - New `Flows/Proof/Action/LiftPoint`, item F37 of the proof of Statement F, part 2a: limits of series in one variable over a spherically complete field, the point of a restricted series lift at a point of the closed unit disc as a ring map bounded and close to the inclusion with the given value of the lifted action, Gauss points over a set, and the non-null arc of a lift (`Arc.IsSeriesLimit`, `Arc.liftPoint`, `Arc.IsGaussPointOver`, `Arc.CurveSetting.isNonNullArc_arc`) (#3173)
 - New `Flows/Proof/Inputs`, item F42 of the proof of Statement F, part 2: the eleven inputs of the descent at one level (`Model.ExistsTopCoordinates`, `Model.ExistsIsometricLevel`, `Model.ExistsOrthonormalFrame`, `Model.FlowOfNotWound`, `Model.DeckPropertiesAtLevels`, `Model.FlowOfInfiniteDecks`, `Model.InvLevelOfDeckFinite`, `Model.FiniteZeroPairsOfWound`, `Model.FlatLevelOfFinitePairs`, `Model.WoundDichotomy`, `Model.NotWoundAtEnd`), bundled with the initial model in `Model.DescentInputs`, which gives `Model.ModelStep`, `Model.NoModelAtEnd` and Statement F over perfect fields (`Model.approximateAdditiveFlowPerfectInDim_of_inputs`) (#3174).
 - New `Flows/Proof/Frame/Reduced`, item F29a of the proof of Statement F: the reduced relations of an orthonormal flag frame and wound frames (`Hull.OrthonormalFlagFrame.reducedRelations`, `Hull.OrthonormalFlagFrame.IsWound`) (#3174).
-
-### Changed
-
 - Statement F: the input F25 of the descent (`Model.FlatLevelOfFinitePairs`) is stated for level data of the kind `inv` instead of an arbitrary model, where it fails; the step of the descent is re-proved with it (#3184).
 
 ## 0.11.169 - 2026-12-11
