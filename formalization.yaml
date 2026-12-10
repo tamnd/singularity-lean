@@ -85484,6 +85484,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): let A be an algebra over a field of characteristic 0 and let B be a flat Noetherian A-algebra such that B_Q / q B_Q is a regular local ring for each prime Q of B, with q the prime of A under Q. Then B is a regular A-algebra: each fibre is a regular ring over a residue field of characteristic 0, so it is geometrically regular.'
+    - name: Singularity.Algebra.isNoetherianRing_tensorProduct_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: for a Noetherian k-algebra B and a finitely generated field extension K of k, the ring B tensor K is Noetherian, since it is essentially of finite type over B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularRing_tensorProduct_of_isTranscendentalSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: for a separable field extension K of k and a regular k-algebra B with B tensor K Noetherian, the ring B tensor K is regular, by separable base change at each prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularRing_tensorProduct_of_essFiniteType
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: for a separable and finitely generated field extension K of k and a regular k-algebra B, the ring B tensor K is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularRing_of_isRegularRing_tensorProduct
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: for a separable field extension K of k and a Noetherian k-algebra B with B tensor K regular, the ring B is regular, since B tensor K is faithfully flat over B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularRing_tensorProduct_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: for a separable and finitely generated field extension K of k and a Noetherian k-algebra B, the ring B tensor K is regular if and only if B is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGeometricallyRegular_iff_isRegularRing_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: over a field of characteristic 0, an algebra is geometrically regular if and only if it is a regular ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsGeometricallyRegular.tensorProduct_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: over a field k of characteristic 0, if B is geometrically regular over k and K is a finitely generated field extension of k, then K tensor B is geometrically regular over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsGeometricallyRegular.of_tensorProduct_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: over a field k of characteristic 0, a Noetherian k-algebra B is geometrically regular over k when K tensor B is geometrically regular over K, for any field extension K of k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGeometricallyRegular_tensorProduct_iff_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4, geometric regularity under a finitely generated field extension: over a field k of characteristic 0, for a finitely generated field extension K of k and a Noetherian k-algebra B, the ring K tensor B is geometrically regular over K if and only if B is geometrically regular over k. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isGRing_of_formalFibre_of_charZero
       kind: theorem
       status: proved
