@@ -97645,3 +97645,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a4) (node SG0V10110G), item PC.6: LinkFrame.CubeControlBaseChange holds for every link frame over an F-finite field of characteristic p. Control between cube frames is preserved by the base change X_T over X_S: the normalized blowup of X_T is the base change of that of X_S, its local rings are log regular by Statement P(a2), and Lemma 9.3.6 compares the Taylor coefficient ideals. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3 (hypothesis (H5'''')): (t, θ, P) is a polynomial model of the formal flow α of L: P monic over k[T], L = k(t, θ) separable over k(t), |t_i|, |θ| ≤ 1, P(t, θ) = 0, |∂_Y P(t, θ)| = 1, and each α(t_i) a polynomial in X over the local ring of k[t, θ]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.hasPolynomialModel_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3 (hypothesis (H5'''')): a formal flow has a polynomial model exactly when some (t, θ, P) is a polynomial model of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_monic_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3: a monic polynomial over Ω whose coefficients lie in k[t] is the image of a monic polynomial over k[T] under T ↦ t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.localRing_adjoin_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3: the local ring of k[S] lies in k(S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.eq_adjoin_of_ring_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3 and Definition 20.1.7: if the ring of a regular local chart of L is the local ring of k[S] with S in the ring, then L = k(S). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.hasPolynomialModel_of_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3 and Lemma 13.3.3(c): a formal flow of L whose images of the coordinates of a regular local chart of L are polynomials in X over its ring has a polynomial model, the coordinates with the element θ of Lemma 13.3.3(c) and a monic lift of its minimal polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.seriesCoeff_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Definition 20.1.7: the coefficients of the images of the coordinates under a coordinate translation along ξ_l: ξ_m in degree 0, n_l in degree 1 for m = l, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.seriesCoeff_coord_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Definition 20.1.7: the images of the coordinates under a coordinate translation are polynomials of degree at most 1 in X over the ring of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.hasPolynomialModels_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC7c). Volume 10, Section 21.3: the configuration of a datum of Statement C over an F-finite field has polynomial models (hypothesis (H5'''')). The axioms are propext, Classical.choice and Quot.sound.'
