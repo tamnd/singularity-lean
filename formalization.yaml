@@ -85753,6 +85753,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Theorem 3.4.5 of the handbook and Appendix A.1.2: the named input KunzExcellence p holds, so the excellence theorem of Kunz [Kunz76, Theorem 2.5] is proved. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isFFinite_of_isAdicComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic p with an F-finite residue field (Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]): a Noetherian local ring of characteristic p, complete for its maximal ideal, with an F-finite residue field is F-finite, since by the theorem of Cohen it is a quotient of a power series ring over its residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_isAdicComplete_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic p with an F-finite residue field (Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]): a Noetherian local ring of characteristic p, complete for its maximal ideal, with an F-finite residue field is excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_finiteType_of_isAdicComplete_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic p with an F-finite residue field (Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]): a finitely generated algebra over a Noetherian local ring of characteristic p, complete for its maximal ideal, with an F-finite residue field is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_of_finiteType_of_isAdicComplete_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic p with an F-finite residue field (Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]): a finitely generated algebra over a Noetherian local ring of characteristic p, complete for its maximal ideal, with an F-finite residue field is excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isExcellent_adicCompletion_of_isFFinite
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic p with an F-finite residue field (Volume 10, Theorem 3.4.5 of the handbook [Kunz76, Theorem 2.5]): the completion of a Noetherian local ring of characteristic p with an F-finite residue field is excellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.KunzExcellence
       kind: statement
       status: proved
