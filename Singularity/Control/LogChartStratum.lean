@@ -14,7 +14,7 @@ Let `C = (Q, e)` be a log chart of a Noetherian local ring `R` of characteristic
 * For a face `F` of `Q` and a ring `k`, `k[Q] / J_F ≅ k[F]`, where `J_F` is spanned by the monomials `t^a` with `a ∉ F` (`Face.algQuotEquiv`). The map `k[Q] → k[F]` sends `t^a` to `t^a` for `a ∈ F` and to `0` otherwise; it is a ring map because `a + b ∈ F` exactly when `a, b ∈ F`.
 * `R` is flat over `𝔽_p[Q]` (`LogChart.flat_monoMap`) and `J_F R = I`, so `S = R ⊗ 𝔽_p[Q] / J_F` is flat over `𝔽_p[F]` (`LogChart.flat_stratumMap`).
 * `S / I_F = R / I_Q` is regular, and `LogChart.ofFlat` gives the chart.
-* A toric monoid has an interior element, the sum of its generators (`IsToricMonoid.exists_isInteriorElement`).
+* A finitely generated monoid, in particular a toric monoid, has an interior element, the sum of its generators (`exists_isInteriorElement_of_fg`, `IsToricMonoid.exists_isInteriorElement`).
 
 ## Main definitions
 
@@ -36,13 +36,11 @@ open IsLocalRing AddMonoidAlgebra
 
 variable {r : ℕ}
 
-namespace IsToricMonoid
-
-/-- **A toric monoid has an interior element**: the sum `a₀` of a finite set of generators. Every element `b` is a sum of generators, and if each generator occurs at most `n` times, then `n a₀ - b ∈ Q`. -/
-theorem exists_isInteriorElement {Q : AddSubmonoid (Fin r → ℤ)} (hQ : IsToricMonoid Q) :
+/-- **A finitely generated monoid has an interior element**: the sum `a₀` of a finite set of generators. Every element `b` is a sum of generators, and if each generator occurs at most `n` times, then `n a₀ - b ∈ Q`. -/
+theorem exists_isInteriorElement_of_fg {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) :
     ∃ a, IsInteriorElement Q a := by
   classical
-  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.1 hQ.fg
+  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.1 hQ
   have hsum : ∀ t ⊆ s, ∑ x ∈ t, x ∈ Q := fun t ht => by
     rw [← hs]
     exact sum_mem fun x hx => AddSubmonoid.subset_closure (ht hx)
@@ -62,7 +60,10 @@ theorem exists_isInteriorElement {Q : AddSubmonoid (Fin r → ℤ)} (hQ : IsTori
     rw [add_smul]
     abel
 
-end IsToricMonoid
+/-- **A toric monoid has an interior element**, the sum of a finite set of generators. -/
+theorem IsToricMonoid.exists_isInteriorElement {Q : AddSubmonoid (Fin r → ℤ)}
+    (hQ : IsToricMonoid Q) : ∃ a, IsInteriorElement Q a :=
+  exists_isInteriorElement_of_fg hQ.fg
 
 namespace Face
 
