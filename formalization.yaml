@@ -35712,6 +35712,10 @@ status:
       kind: theorem
       status: proved
       note: "Target T7, issue #1087. For a prime p and n at least 4, the cell 5 of T7^rc alone gives RegularCenterPthRootStep p n. The cell 5 is open."
+    - name: Singularity.T3KernelTwo.localUniformizationPthRootStep_of_regularCenterCellFive
+      kind: theorem
+      status: proved
+      note: "Target T7, issue #1087. Volume 9, Exercise 11.1.2 of the handbook. For a prime p and n at least 4, the cell 5 of T7^rc alone gives LocalUniformizationPthRootStep p n: this is T7Proof.localUniformizationPthRootStep_of_four_le' with the cell 4 discharged by regularCenterPthRootStepCellFour_holds. The cell 5 is open. The axioms are propext, Classical.choice and Quot.sound."
     - name: Singularity.T3KernelTwo.hasLocalUniformization_of_cellFive
       kind: theorem
       status: proved
