@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Action
 import Singularity.Flows.Proof.Frame
 import Singularity.Flows.Proof.Large
 import Singularity.Flows.Proof.PBasis
@@ -11,5 +12,5 @@ import Singularity.Flows.Proof.RankBounds
 /-!
 # The proof of Statement F
 
-The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: large valued fields (`Proof/Large.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`), wound spaces of polynomials for the frames (`Proof/Frame.lean`), orthogonal and orthonormal `p`-bases of spherically complete fields (`Proof/PBasis.lean`), and the counting bounds for the two parts of a graded `p`-basis by the rational rank and the residue transcendence degree (`Proof/RankBounds.lean`).
+The proof of Statement F (`Singularity.ApproximateAdditiveFlowOver`), in progress under issue #1434: the Ax-Sen-Tate bound in the large field (`Proof/Action.lean`), large valued fields (`Proof/Large.lean`), the sup norm on polydiscs (`Proof/Polydisc.lean`), wound spaces of polynomials for the frames (`Proof/Frame.lean`), orthogonal and orthonormal `p`-bases of spherically complete fields (`Proof/PBasis.lean`), and the counting bounds for the two parts of a graded `p`-basis by the rational rank and the residue transcendence degree (`Proof/RankBounds.lean`).
 -/
