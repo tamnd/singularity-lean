@@ -38637,6 +38637,18 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook. The three statements are equivalent, with the named hypothesis KnafKuhlmannTrivialBase. PerturbationOfGenerators is discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3PerturbDischarged.hrWith_fieldFn_of_coordinate'
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the case d = m + 1 from the data of Proposition 7.4.15, with the named hypothesis KnafKuhlmannTrivialBase. This is T3BaseChangeHR.hrWith_fieldFn_of_coordinate with PerturbationOfGenerators discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3PerturbDischarged.hrWith_of_condG'
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, statement 2 gives statement 1, with the named hypothesis KnafKuhlmannTrivialBase. This is T3HRCriterionSplit.hrWith_of_condG with PerturbationOfGenerators discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3PerturbDischarged.hrWith_of_perturbation_tower'
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, the step from statement 2 to statement 1 after Proposition 7.4.18 with B = F, with no named hypothesis. This is T3HRCriterion.hrWith_of_perturbation_tower with PerturbationOfGenerators discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
     - name: Singularity.T3RankOneDim.ringKrullDim_valuationSubring_eq_one
       kind: theorem
       status: proved
