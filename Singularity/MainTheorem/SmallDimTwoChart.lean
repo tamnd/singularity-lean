@@ -108,8 +108,8 @@ theorem exists_isRegularScheme_affineModel_of_hasLocalUniformization
     exact hle
   have hcl : centerLocalRing W A₁ = centerLocalRing W A₀ :=
     (centerLocalRing_eq_of_le (le_sup_left : A₁ ≤ A₀) hsub).symm
-  have hregW : IsRegularLocalRing (Localization.AtPrime (valuationCenter W A₁ hW₁)) :=
-    Singularity.Algebra.mem_regularLocus.mp (hbG hQb)
+  have hregW := hbG hQb
+  rw [Singularity.Algebra.mem_regularLocus] at hregW
   exact isRegularLocalRing_of_centerLocalRing_eq hW₁ hW hcl hregW
 
 /-- **Step 2 of the proofs of Propositions 22.3.2 and 22.3.4 in transcendence degree two.** Let `trdeg_k K = 2`, let `V` be a valuation ring of `K` and `A ⊆ V` an affine model. Assume `LocalUniformizationTrdegTwo` (Volume 5, Proposition 3.1.2), which the library does not prove. Then there is an affine model `A₀ ⊇ A` in `V` with `Spec A₀` regular. The field `K` is a function field, since it has an affine model, and `V` contains `k`, since it contains `A`. -/
