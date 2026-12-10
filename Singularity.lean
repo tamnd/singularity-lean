@@ -479,6 +479,7 @@ import Singularity.Algebra.ToricCohenMacaulayCharZero
 import Singularity.Algebra.DedekindCatenary
 import Singularity.Algebra.ExcellentCharZero
 import Singularity.Algebra.GRingFiniteType
+import Singularity.Algebra.GRingJacobianMinors
 import Singularity.Algebra.RegularMapCharZero
 import Singularity.Algebra.RegularBaseChangeCharZero
 import Singularity.Algebra.DedekindJ2

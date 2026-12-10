@@ -85569,6 +85569,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then every finitely generated algebra over an excellent ring over R is excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.HasJacobianMinorsAt
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): an algebra R over k has Jacobian minors at a prime P if there are f_0, ..., f_(r-1) in P, an element s outside P with s P contained in (f_0, ..., f_(r-1)) and k-derivations d_0, ..., d_(r-1) of R such that the determinant of the matrix (d_l f_j) is not in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.derivation_mem_of_mul_mem_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): for a derivation D and a prime P, if y is in P, t is not in P and t y is in P squared, then D y is in P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.hasJacobianMinorsAt_of_height_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): let R be a Noetherian k-algebra with finitely many derivations D_i and let P be a prime with R_P regular. If the height of P is at most the rank over the residue field of P of the gradients (D_i x mod P)_i of the elements x of P, then R has Jacobian minors at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.residue_algebraMap_surjective_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the residue field of a power series ring K[[X]] over a field K is reached by the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.derivation_mvPowerSeries_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the chain rule: for a map of K-algebras phi from K[[Z_1, ..., Z_d]] to a Noetherian local K-algebra R with phi((Z)^j) inside the j-th power of the maximal ideal, every K-derivation D of R satisfies D(phi c) = sum over l of phi(dc/dZ_l) D(phi Z_l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_derivation_eval₂_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): for derivations D_i of R that satisfy the chain rule for phi from K[[Z]] to R, a polynomial q over K[[Z]] and x in R, there are a_l in R, independent of i, with D_i(q(x)) = q prime(x) D_i x + sum over l of a_l D_i(phi Z_l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.hasJacobianMinorsAt_mvPowerSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): over a field K of characteristic 0, the power series ring K[[X_1, ..., X_n]] has Jacobian minors, for the partial derivatives, at every prime. The proof uses a finite injective map K[[Z_1, ..., Z_d]] to R / P with d = dim R / P, the chain rule and separability of minimal polynomials in characteristic 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.map_comap_ne_top
       kind: theorem
       status: proved
