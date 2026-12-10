@@ -4,6 +4,21 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.154 - 2026-12-10
+
+Volume 1, Theorem 4.4.4 and Corollary 4.4.8 hold for each complete local ring that contains a field, the log chart lemmas work over a base field instead of the prime field 𝔽_p, and the small dimension, compactification and local uniformization theorems have characteristic p forms with no input of Theorem 12.3.1.
+
+### Added
+
+- `Singularity.exists_coefficientField` and `Singularity.cohen_quotient` in Algebra/CohenStructure.lean: a coefficient field in both characteristics, and each complete Noetherian local ring containing a field is a quotient of a power series ring over its residue field (Volume 1, Theorem 4.4.4 and Corollary 4.4.8, #3006).
+- `nonempty_chartNbhd_of_spread`, `exists_finite_chartNbhd_of_forall` and `finite_setOf_isLogStratumPoint_of_forall` in Control/LogFanLocal.lean: characteristic-free cores of the chart neighbourhoods of the toric step (#3008).
+- Ten `_charP` wrappers that fill hin with `OneBlowupInputs.of_charP p`: `resolution_two_of_statements_charP`, `resolution_two_of_perfect_charP`, `resolution_three_of_perfect_charP`, `resolution_of_finiteType_over_perfect_two_charP` and `_three_charP`, four compactification forms and `localUniformization_of_statements_charP` (#3010).
+
+### Changed
+
+- The log chart lemmas of Lemma 9.1.8 and Theorem 6.3.5(1) (LogCompletionFlat, ToricMonoidNormal, BoundaryValuation, BoundarySection, LogRegularCohenMacaulay) take a base field contained in R in place of ZMod p; `eq_of_unit_mul_mono_eq_of_charP` is renamed `eq_of_unit_mul_mono_eq_of_field` (#3007).
+- Two formalization.yaml notes now name the forms with no hypothesis from #3002 and #3003 (#3005).
+
 ## 0.11.153 - 2026-12-10
 
 The named hypothesis FiniteNormalizationOverQuasiExcellent is gone everywhere, two more steps of the route to Proposition 23.3.5 without Appendix A.6.9 are in, and Volume 8 Lemma 2.1.3 with Corollary 2.1.4 and the last sentence of Volume 4 Theorem 1.2.4 are proved.
