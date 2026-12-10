@@ -95833,6 +95833,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T5. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a convergent stable family in characteristic p has a Weierstrass divisor.'
+    - name: Singularity.familyGaussNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Gauss lemma: the Gauss norm of a family converging at r is multiplicative.'
+    - name: Singularity.sliceNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the quotient seminorm |g|_W, the infimum over x in A of the Gauss norm of g - W x, on the slice W = 0.'
+    - name: Singularity.IsConvergentStableFamily.absVal_le_familyGaussNorm_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: for gamma of index zero and x in A, |gamma| is at most the Gauss norm of gamma + W x at every radius r at most rho with |W| below the Gauss norm of W at r.'
+    - name: Singularity.IsConvergentStableFamily.exists_isIndexZero_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: an element g of A with |g|_W nonzero is gamma + W x with gamma in A of index zero and x in A.'
+    - name: Singularity.IsConvergentStableFamily.sliceNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the quotient seminorm of a Weierstrass divisor is multiplicative on A.'
+    - name: Singularity.IsConvergentStableFamily.sliceIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the ideal of A where the quotient seminorm |.|_W vanishes, the closure of W A.'
+    - name: Singularity.IsConvergentStableFamily.sliceIdeal_isMaximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the ideal of the slice W = 0 is maximal, so its quotient is a field.'
+    - name: Singularity.IsConvergentStableFamily.sliceValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the valuation of the residue field of the slice W = 0 induced by the quotient seminorm.'
+    - name: Singularity.IsConvergentStableFamily.exists_contracting_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T6a. Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a smaller radius r and a constant below 1 such that |W| stays below the Gauss norm of W at r and the Gauss norm at r of each g in the ideal of the slice is at most that constant times its Gauss norm at rho.'
     - name: Singularity.LinkFrame.groupLawPoly
       kind: definition
       status: proved
