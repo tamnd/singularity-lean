@@ -85516,6 +85516,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): Let R be a ring, and suppose that A[X]_Q to its completion is regular for every Noetherian local G-ring A over R and every prime Q of A[X] over the maximal ideal of A. Then every finitely generated algebra over an excellent ring over R is excellent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.map_comap_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a prime Q of B over the prime q of A, the ideal q B_Q is proper. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.isRegularLocalRing_quotient_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let B be a regular A-algebra with B Noetherian and Q a prime of B over the prime p of A. Then B_Q / p B_Q is a regular local ring, as a local ring of the regular fibre over p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.isRegularLocalRing_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let B be a regular A-algebra with B Noetherian and Q a prime of B. Then B_Q / q B_Q is a regular local ring, for the prime q of A under Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularAlgebra_iff_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): over a field of characteristic 0, a Noetherian A-algebra B is regular if and only if it is flat and B_Q / q B_Q is a regular local ring for each prime Q of B over q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isLocalRing_quotient_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a local homomorphism L to M and a proper ideal I of L, the ring M / I M is local. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isLocalHom_quotient_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a local homomorphism L to M and an ideal I of L, the map L / I to M / I M is local. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.map_maximalIdeal_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): the image of the maximal ideal of L / I in M / I M is the image of the closed fibre ideal of L to M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_map_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): flat ascent modulo an ideal ([Mat89, Theorem 23.7 (ii)]): for a flat local homomorphism L to M and a proper ideal I of L, if L / I and the closed fibre of L to M are regular, then M / I M is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_quotient_of_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): flat descent modulo an ideal ([Mat89, Theorem 23.7 (i)]): for a flat local homomorphism L to M with L Noetherian and a proper ideal I of L, if M / I M is regular, then so is L / I. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.trans_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): regular maps compose ([Mat89, Theorem 32.1 (i)]) for Noetherian rings over a field of characteristic 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.of_comp_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): regular maps descend along faithfully flat maps ([Mat89, Theorem 32.1 (ii)]) for Noetherian rings over a field of characteristic 0, when B is flat over A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.localization_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): over a field of characteristic 0, if C is a regular Noetherian B-algebra and R is a prime of C over the prime Q of B, then B_Q to C_R is regular. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
