@@ -22,8 +22,8 @@ The conditions are proved one field of `ChainConditions` at a time. The torus ex
 ## Main results
 
 * `LinkFrame.algebraMap_stalkSpecializes`: the map of a stalk to the function field factors through specialization.
-* `LinkFrame.ClosureFrame.exists_algebraMap_stalkMap_eq`: every rational function of `Ỹ` is the image of a germ at `ξ`.
-* `LinkFrame.ClosureFrame.isRegularRatAt_stalkMap`: the image of the germ at `ξ` of a function regular on `X` is regular on `Ỹ`.
+* `LinkFrame.ClosureFrame.exists_germMap_eq`: every rational function of `Ỹ` is the image of a germ at `ξ` (`LinkFrame.ClosureFrame.germMap`).
+* `LinkFrame.ClosureFrame.isRegularRatAt_germMap`: the image of the germ at `ξ` of a function regular on `X` is regular on `Ỹ`.
 * `LinkFrame.ClosureFrame.isGroupLawCoaction_flow`: the flows of `Z` are coactions of the laws carried from `A`.
 * `LinkFrame.ClosureFrame.chainConditions`: a closure frame of a frame with the chain conditions has the chain conditions.
 -/
@@ -56,10 +56,10 @@ theorem algebraMap_stalkSpecializes {X : Scheme.{u}} [IrreducibleSpace X] {x y :
     (X.presheaf.stalkSpecializes _).hom t
   rw [← RingHom.comp_apply, ← CommRingCat.hom_comp, TopCat.Presheaf.stalkSpecializes_comp]
 
-/-- On an irreducible scheme, the map of the stalk at the generic point to the function field is the identity. -/
-theorem algebraMap_stalk_genericPoint {X : Scheme.{u}} [IrreducibleSpace X]
-    (t : X.presheaf.stalk (genericPoint X)) :
-    algebraMap (X.presheaf.stalk (genericPoint X)) X.functionField t = t :=
+/-- Specialization from a point to itself is the identity on the stalk. -/
+theorem stalkSpecializes_refl_apply {X : Scheme.{u}} (x : X) (t : X.presheaf.stalk x) :
+    (X.presheaf.stalkSpecializes (specializes_refl x)).hom t = t := by
+  rw [TopCat.Presheaf.stalkSpecializes_refl]
   rfl
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
@@ -68,38 +68,47 @@ namespace ClosureFrame
 
 variable (C : A.ClosureFrame)
 
+/-- The map `𝒪_{X,y} → K(Ỹ)` for a point `z` of `Ỹ` over `y ∈ X`: the map of stalks followed by the map to the function field. -/
+noncomputable def germMap (z : C.frame.X) :
+    A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z) →+* C.frame.X.functionField :=
+  (algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField).comp
+    ((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom
+
+theorem germMap_apply (z : C.frame.X) (g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) z)) :
+    C.germMap z g = algebraMap (C.frame.X.presheaf.stalk z) C.frame.X.functionField
+      (((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom g) :=
+  rfl
+
 /-- Every rational function of `Ỹ` is the image of a germ of `X` at the image `ξ` of the generic point of `Ỹ`. -/
-theorem exists_algebraMap_stalkMap_eq (F : C.frame.X.functionField) :
-    ∃ g : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X)),
-      algebraMap _ C.frame.X.functionField
-        (((C.ν ≫ C.ideal.subschemeι).stalkMap (genericPoint C.frame.X)).hom g) = F := by
+theorem exists_germMap_eq (F : C.frame.X.functionField) :
+    ∃ g, C.germMap (genericPoint C.frame.X) g = F := by
   obtain ⟨g, hg⟩ := C.stalkMap_genericPoint_surjective F
-  exact ⟨g, (algebraMap_stalk_genericPoint _).trans hg⟩
+  exact ⟨g, (stalkSpecializes_refl_apply _ _).trans hg⟩
 
 /-- Let `c` be a rational function of `X` regular at every point, with germ `a` at the image `ξ` of the generic point of `Ỹ`. The image of `a` in `K(Ỹ)` is regular at every point `z` of `Ỹ`: it is the image of the germ of `c` at the image of `z`. -/
-theorem isRegularRatAt_stalkMap {c : A.X.functionField} (hc : ∀ x, A.IsRegularRatAt x c)
+theorem isRegularRatAt_germMap {c : A.X.functionField} (hc : ∀ x, A.IsRegularRatAt x c)
     (a : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X)))
     (ha : algebraMap _ A.X.functionField a = c) (z : C.frame.X) :
-    C.frame.IsRegularRatAt z (algebraMap _ C.frame.X.functionField
-      (((C.ν ≫ C.ideal.subschemeι).stalkMap (genericPoint C.frame.X)).hom a)) := by
+    C.frame.IsRegularRatAt z (C.germMap (genericPoint C.frame.X) a) := by
   obtain ⟨a', ha'⟩ := hc ((C.ν ≫ C.ideal.subschemeι) z)
   have hz : genericPoint C.frame.X ⤳ z := (genericPoint_spec C.frame.X).specializes trivial
   have key := Scheme.Hom.stalkSpecializes_stalkMap_apply (C.ν ≫ C.ideal.subschemeι)
     (genericPoint C.frame.X) z hz a'
   rw [IsFractionRing.injective (A.X.presheaf.stalk _) A.X.functionField
     ((algebraMap_stalkSpecializes _ a').trans (ha'.trans ha.symm))] at key
-  exact ⟨((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a', key.symm⟩
+  exact ⟨((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a',
+    key.symm.trans (stalkSpecializes_refl_apply _ _).symm⟩
 
 /-- **The flows of a closure frame are coactions.** Let the flow `θ_{i'}` of `A` that induces the flow `i` of `Z` be a coaction of `X + Y + c X Y`, and let `a` be a germ of `c` at the image `ξ` of the generic point of `Ỹ`. Then the flow `i` of `Z` is a coaction of `X + Y + c_Z X Y`, with `c_Z` the image of `a` in `K(Ỹ)`. -/
 theorem isGroupLawCoaction_flow (i : Fin C.frame.chainLength) {c : A.X.functionField}
     (hθ : IsGroupLawCoaction (A.flow (C.flowIndex i)) c)
     (a : A.X.presheaf.stalk ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X)))
     (ha : algebraMap _ A.X.functionField a = c) :
-    IsGroupLawCoaction (C.frame.flow i) (algebraMap _ C.frame.X.functionField
-      (((C.ν ≫ C.ideal.subschemeι).stalkMap (genericPoint C.frame.X)).hom a)) := by
+    IsGroupLawCoaction (C.frame.flow i) (C.germMap (genericPoint C.frame.X) a) := by
   subst ha
   intro F p q
-  obtain ⟨g, rfl⟩ := C.exists_algebraMap_stalkMap_eq F
+  obtain ⟨g, rfl⟩ := C.exists_germMap_eq F
+  simp only [germMap_apply]
   obtain ⟨hq, hq1, hq2⟩ := C.flow_stalkMap i _ g q
   obtain ⟨h', h'1, h'2⟩ := C.flow_stalkMap i _ hq p
   choose hm hm1 hm2 using C.flow_stalkMap i _ g
@@ -120,7 +129,7 @@ theorem chainConditions (hA : A.ChainConditions) : C.frame.ChainConditions := by
   refine ⟨C.frame.exists_isTorusExpansion, fun i => ?_⟩
   obtain ⟨c, hc, hθ⟩ := hA.groupLaw (C.flowIndex i)
   obtain ⟨a, ha⟩ := hc ((C.ν ≫ C.ideal.subschemeι) (genericPoint C.frame.X))
-  exact ⟨_, C.isRegularRatAt_stalkMap hc a ha, C.isGroupLawCoaction_flow i hθ a ha⟩
+  exact ⟨_, C.isRegularRatAt_germMap hc a ha, C.isGroupLawCoaction_flow i hθ a ha⟩
 
 end ClosureFrame
 
