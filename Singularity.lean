@@ -336,6 +336,7 @@ import Singularity.Algebra.ChartZariskiMain
 import Singularity.Algebra.QuadraticTransform
 import Singularity.Algebra.MvHasse
 import Singularity.Algebra.DerivationIdealPow
+import Singularity.Algebra.DerivationCompletion
 import Singularity.Algebra.DerivationLocalPow
 import Singularity.Algebra.DerivationSeparable
 import Singularity.Algebra.DerivationGradings
