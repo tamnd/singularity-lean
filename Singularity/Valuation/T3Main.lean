@@ -26,6 +26,10 @@ Target T3 is the wild case of corank one. Let `k` be an algebraically closed fie
 * `Singularity.T3Main.exists_isDenseCoordinates_holds`: Theorem 7.4.27, part 4, in a complete field, with no named hypothesis.
 * `Singularity.T3Main.hasRationalHenselianSubfield_of_isAnalyticCompletion_holds`: HR in the case `d = r + 1` (Theorem 7.4.27, part 4), with no named hypothesis.
 * `Singularity.T3Main.hasPropertyM_of_hasRationalHenselianSubfield_holds` and `Singularity.T3Main.hasLocalUniformization_of_hasRationalHenselianSubfield_holds`: HR gives M and local uniformization (Proposition 3.50.7), with no named hypothesis.
+* `Singularity.T3Main.exists_free_basis_henselization_holds`, `Singularity.T3Main.hrWith_of_le_henselization_holds`, `Singularity.T3Main.hrWith_fieldFn_of_coordinate_holds`, `Singularity.T3Main.hrWith_of_condG_holds` and `Singularity.T3Main.exists_splitDisc_over_holds`: Lemma 7.4.17, the steps of Theorem 7.4.19, Proposition 7.4.25 and Proposition 7.4.15, with no named hypothesis.
+* `Singularity.T3Main.exists_isDenseCoordinates_of_isClosed_holds`, `Singularity.T3Main.exists_isDenseCoordinates_closure_holds` and `Singularity.T3Main.exists_isDenseCoordinates_descent_holds`: Theorem 7.4.27, parts 2 and 4, with no named hypothesis.
+* `Singularity.T3Main.hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds`: HR in the case `d ≤ r` (Theorem 7.3.12), with no named hypothesis.
+* `Singularity.T3Main.hasRationalHenselianSubfield_stepFieldOver_holds`, `Singularity.T3Main.nonFGStepDownAbsStatement_holds` and `Singularity.T3Main.nonFGStepDownAbsProblem_holds`: HR for the step field and Part I of Theorem A11.1, with no named hypothesis.
 
 ## The proof
 
@@ -215,6 +219,249 @@ theorem hasLocalUniformization_of_hasRationalHenselianSubfield_holds (hp : p.Pri
     T3RankOneDefectless.rationalM_holds hp hS hfin hHR
 
 end HRM
+
+section Steps
+
+variable {Ω : Type u} [Field Ω] [Valued Ω ℝ≥0] [IsAlgClosed Ω] [CompleteSpace Ω]
+  [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {p : ℕ} [hp : Fact p.Prime] [CharP Ω p]
+  {k : Subfield Ω} [IsAlgClosed k] {m : ℕ}
+
+include hp in
+/-- **The perturbation step for HR(`L`) and HR(`φ_n(L)`), with no named hypothesis** (Volume 9, Theorem 7.4.19 of the handbook, which is Theorem 6.9.9, the case `d = m + 1` after Proposition 7.4.18). This is `T3BaseChangeHR.hrWith_of_le_henselization` with the perturbation of generators (Theorem 3.52.6) discharged by `T3PerturbGenerators.perturbationOfGenerators_holds`. -/
+theorem hrWith_of_le_henselization_holds
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    {L : IntermediateField k Ω} (hLv : ∃ a ∈ L, Valued.v a ≠ 0 ∧ Valued.v a ≠ 1)
+    (hd : T3CompletionDegree.pDegree L.toSubfield.topologicalClosure p = p ^ (m + 1)) {T' : Ω}
+    (hT' : T' ∈ L)
+    {y : Fin m → Ω} (hyL : ∀ i, y i ∈ henselization (Valued.v : Valuation Ω ℝ≥0) L)
+    (hy0 : ∀ i, y i ≠ 0) (hy : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring y)
+    (hind : AlgebraicIndependent k (Fin.cons T' y : Fin (m + 1) → Ω))
+    (hLH : L ≤ henselization (Valued.v : Valuation Ω ℝ≥0) (adjoin k (insert T' (Set.range y))))
+    (n : ℕ) :
+    ∃ y' : Fin m → Ω, (∀ i, y' i ∈ L) ∧
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring L.toSubfield y' T' ∧
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring
+        (L.toSubfield.map (iterateFrobenius Ω p n)) (fun i => y' i ^ p ^ n) (T' ^ p ^ n) :=
+  T3BaseChangeHR.hrWith_of_le_henselization T3PerturbGenerators.perturbationOfGenerators_holds hW
+    hm hLv hd hT' hyL hy0 hy hind hLH n
+
+include hp in
+/-- **HR(`F_n`) and HR(`E_n`) from a coordinate, with no named hypothesis** (Volume 9, Proposition 7.4.18 and Theorem 7.4.19 of the handbook, which is Theorem 6.9.9, the case `d = m + 1` from the data of Proposition 7.4.15). This is `T3BaseChangeHR.hrWith_fieldFn_of_coordinate_rankOne` with the theorem of Knaf and Kuhlmann in rank one (`T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds`) and the perturbation of generators (`T3PerturbGenerators.perturbationOfGenerators_holds`). -/
+theorem hrWith_fieldFn_of_coordinate_holds
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG) {x : Fin m → Ω} (hxF : ∀ i, x i ∈ F)
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues (Valued.v : Valuation Ω ℝ≥0).valuationSubring x)
+    {t : Ω} (htF : t ∈ F) (hind : AlgebraicIndependent k (pairFamily x t))
+    (hsep : ∀ z ∈ F, IsSeparable (adjoin k (insert t (Set.range x))) z)
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1)) (n : ℕ)
+    {u : Fin m → Ω} (hu : ∀ i, u i ^ p ^ n = x i) {Kc l : Subfield Ω}
+    (hKc : (Kc : Set Ω) = closure (adjoin k (Set.range u) : Set Ω)) {b : Ω}
+    (hb : IsSeparable Kc b) (hl : (l : Set Ω) = (Kc⟮b⟯ : Set Ω)) {T : Ω} {ρ : ℝ≥0}
+    (hρ0 : 0 < ρ) (hρ : ∀ c : Ω, IsAlgebraic l c → ρ ≤ Valued.v (T - c))
+    (hlT : closure (l⟮T⟯ : Set Ω) = closure (fieldFn k F u : Set Ω))
+    {B : IntermediateField k Ω} (hFB : F ≤ B) (hBF : B ≤ fieldFn k F u)
+    (hTB : T ∈ closure (B : Set Ω)) :
+    ∃ y : Fin m → Ω, ∃ T' ∈ B,
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldFn k F u).toSubfield y T' ∧
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring (fieldEn p F x n)
+        (fun i => y i ^ p ^ n) (T' ^ p ^ n) :=
+  T3BaseChangeHR.hrWith_fieldFn_of_coordinate_rankOne
+    T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds
+    T3PerturbGenerators.perturbationOfGenerators_holds hW hm hk hres hFfg hxF hx0 hx htF hind
+    hsep hd n hu hKc hb hl hρ0 hρ hlT hFB hBF hTB
+
+include hp in
+/-- **Statement 2 gives statement 1, with no named hypothesis** (Volume 9, Proposition 7.4.25 of the handbook, which is Proposition 6.9.14). This is `T3HRCriterionSplit.hrWith_of_condG_rankOne` with the theorem of Knaf and Kuhlmann in rank one (`T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds`) and the perturbation of generators (`T3PerturbGenerators.perturbationOfGenerators_holds`). -/
+theorem hrWith_of_condG_holds
+    (hW : ringKrullDim (Valued.v : Valuation Ω ℝ≥0).valuationSubring = 1) (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 →
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ (Valued.v : Valuation Ω ℝ≥0).valuationSubring, ∃ c : k,
+      (Valued.v : Valuation Ω ℝ≥0).valuationSubring.valuation (a - algebraMap k Ω c) < 1)
+    {F : IntermediateField k Ω} (hFfg : F.FG)
+    (hd : T3CompletionDegree.pDegree F.toSubfield.topologicalClosure p = p ^ (m + 1))
+    {x : Fin m → Ω} {t : Ω} (hx : T3HRCriterionSplit.IsAdmissible k F x t) {n : ℕ} (hG : T3HRCriterionSplit.CondG p F x n) :
+    ∃ y : Fin m → Ω, ∃ T' ∈ F,
+      HRWith k (Valued.v : Valuation Ω ℝ≥0).valuationSubring F.toSubfield y T' :=
+  T3HRCriterionSplit.hrWith_of_condG_rankOne
+    T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds
+    T3PerturbGenerators.perturbationOfGenerators_holds hW hm hk hres hFfg hd hx hG
+
+end Steps
+
+section Descent
+
+variable {Ω : Type u} [Field Ω] [Valued Ω ℝ≥0] [CompleteSpace Ω] [IsAlgClosed Ω]
+  [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {p : ℕ} [hp : Fact p.Prime] [CharP Ω p]
+  {k : Subfield Ω} [IsAlgClosed k] {m : ℕ} {K : Type*} [Field K] [CharP K p]
+
+/-- **The descent in the tower `E_n`, with no named hypothesis** (Volume 9, Theorem 7.4.27, part 4, of the handbook, the induction step, with Lemma 7.4.21 and Lemma 7.4.12, part 4). This is `T3HRLargeProof.exists_isDenseCoordinates_descent` with (UP`_m`) discharged by `T3StepByPthRootProof.stepByPthRootProblem_holds`. -/
+theorem exists_isDenseCoordinates_descent_holds (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 → Valued.v (c : Ω) = 1)
+    (hres : ∀ a : Ω, Valued.v a = 1 → ∃ c : k, Valued.v (a - c) < 1)
+    (hrank : ∀ e : Fin (m + 1) → Ω, (∀ i, e i ≠ 0) →
+      ∃ a : Fin (m + 1) → ℤ, a ≠ 0 ∧ ∏ i, Valued.v (e i) ^ a i = 1)
+    (φ : K →+* Ω) (hkφ : k ≤ φ.fieldRange) {z : Fin m → K} {t : K}
+    (hgen : Subfield.closure ((pthPowers K p : Set K) ∪ insert t (Set.range z)) = ⊤)
+    (hK : T3CompletionDegree.pDegree K p = p ^ (m + 1))
+    (hzv : Valued.v (φ (z ⟨0, hm⟩)) ≠ 0 ∧ Valued.v (φ (z ⟨0, hm⟩)) ≠ 1)
+    (hd : ∀ j, T3CompletionDegree.pDegree ((towerField p z j).map φ).topologicalClosure p =
+      p ^ (m + 1)) (N : ℕ)
+    {ζ : Fin (m + 1) → Ω}
+    (hζ : IsDenseCoordinates k ((towerField p z N).map φ).topologicalClosure ζ) :
+    ∃ ζ' : Fin (m + 1) → Ω, IsDenseCoordinates k φ.fieldRange.topologicalClosure ζ' :=
+  T3HRLargeProof.exists_isDenseCoordinates_descent
+    (T3StepByPthRootProof.stepByPthRootProblem_holds p m) hm hk hres hrank φ hkφ hgen hK hzv hd N
+    hζ
+
+end Descent
+
+section StepUp
+
+variable {Ω : Type u} [Field Ω] [Valued Ω ℝ≥0] [CompleteSpace Ω]
+  [(Valued.v : Valuation Ω ℝ≥0).IsNontrivial] {p : ℕ} [hp : Fact p.Prime] [CharP Ω p]
+  {k : Subfield Ω} [IsAlgClosed k] {m : ℕ}
+
+/-- **The step by a `p`-th root for a closed field, with no named hypothesis** (Volume 9, Theorem 7.4.27, part 2, of the handbook, for `C = L̂`). This is `T3StepUpLink.exists_isDenseCoordinates_of_isClosed` with (UP`_m`) discharged by `T3StepByPthRootProof.stepByPthRootProblem_holds`. -/
+theorem exists_isDenseCoordinates_of_isClosed_holds (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 → Valued.v (c : Ω) = 1)
+    (hres : ∀ a : Ω, Valued.v a = 1 → ∃ c : k, Valued.v (a - c) < 1)
+    (hrank : ∀ e : Fin (m + 1) → Ω, (∀ i, e i ≠ 0) →
+      ∃ a : Fin (m + 1) → ℤ, a ≠ 0 ∧ ∏ i, Valued.v (e i) ^ a i = 1)
+    {C : Subfield Ω} (hCc : IsClosed (C : Set Ω)) (hkC : k ≤ C)
+    (hC : T3CompletionDegree.pDegree C p = p ^ (m + 1))
+    {ζ : Fin (m + 1) → Ω} (hζ : IsDenseCoordinates k C ζ) {g : Ω} (hg : g ∈ C)
+    (hgp : ∀ b ∈ C, b ^ p ≠ g) :
+    ∃ ζ' : Fin (m + 1) → Ω,
+      IsDenseCoordinates k (Subfield.closure (insert g (C.map (frobenius Ω p) : Set Ω))) ζ' :=
+  T3StepUpLink.exists_isDenseCoordinates_of_isClosed
+    (T3StepByPthRootProof.stepByPthRootProblem_holds p m) hm hk hres hrank hCc hkC hC hζ hg hgp
+
+/-- **Theorem 7.4.27, part 2, with no named hypothesis** (Volume 9 of the handbook, in the form with the Frobenius map). This is `T3StepUpLink.exists_isDenseCoordinates_closure` with (UP`_m`) discharged by `T3StepByPthRootProof.stepByPthRootProblem_holds`. -/
+theorem exists_isDenseCoordinates_closure_holds (hm : 0 < m)
+    (hk : ∀ c : k, c ≠ 0 → Valued.v (c : Ω) = 1)
+    (hres : ∀ a : Ω, Valued.v a = 1 → ∃ c : k, Valued.v (a - c) < 1)
+    (hrank : ∀ e : Fin (m + 1) → Ω, (∀ i, e i ≠ 0) →
+      ∃ a : Fin (m + 1) → ℤ, a ≠ 0 ∧ ∏ i, Valued.v (e i) ^ a i = 1)
+    {L : Subfield Ω} (hkL : k ≤ L) (hLv : ∃ a ∈ L, Valued.v a ≠ 0 ∧ Valued.v a ≠ 1)
+    (hL : T3CompletionDegree.pDegree L p = p ^ (m + 1))
+    (hd : T3CompletionDegree.pDegree L.topologicalClosure p = p ^ (m + 1))
+    {ζ : Fin (m + 1) → Ω} (hζ : IsDenseCoordinates k L.topologicalClosure ζ) {g : Ω}
+    (hg : g ∈ L) (hgp : ∀ b ∈ L, b ^ p ≠ g) :
+    ∃ ζ' : Fin (m + 1) → Ω, IsDenseCoordinates k
+      (Subfield.closure (insert g (L.map (frobenius Ω p) : Set Ω))).topologicalClosure ζ' :=
+  T3StepUpLink.exists_isDenseCoordinates_closure
+    (T3StepByPthRootProof.stepByPthRootProblem_holds p m) hm hk hres hrank hkL hLv hL hd hζ hg hgp
+
+end StepUp
+
+section Abhyankar
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {m : ℕ} {u : Fin m → Ω}
+
+/-- **Abhyankar subfields in rank one, with no named hypothesis** (Volume 9, Lemma 7.4.17 of the handbook, which is Lemma 6.9.7). This is `T3AbhyankarSubfield.exists_free_basis_henselization_rankOne` with the theorem of Knaf and Kuhlmann in rank one discharged by `T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds`. -/
+theorem exists_free_basis_henselization_holds [IsAlgClosed k] [IsAlgClosed Ω]
+    (W : ValuationSubring Ω) [MulArchimedean W.ValueGroupˣ]
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1) {x : Fin m → Ω}
+    (hx0 : ∀ i, x i ≠ 0) (hx : HasFreeValues W x) {p : ℕ} (hp : p ≠ 0) (n : ℕ)
+    (hu : ∀ i, u i ^ p ^ n = x i) (l₀ : IntermediateField (adjoin k (Set.range u)) Ω)
+    [FiniteDimensional (adjoin k (Set.range u)) l₀] :
+    ∃ y : Fin m → Ω, (∀ i, y i ∈ l₀) ∧ AlgebraicIndependent k y ∧ (∀ i, y i ≠ 0) ∧
+      HasFreeValues W y ∧ ∀ a ∈ l₀, a ∈ henselization W.valuation (adjoin k (Set.range y)) :=
+  T3AbhyankarSubfield.exists_free_basis_henselization_rankOne
+    T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds W hk hres hx0 hx hp n hu l₀
+
+end Abhyankar
+
+section SplitDisc
+
+open T3SplitDisc
+
+/-- **The split disc over `k`, with no named hypothesis** (Volume 9, Proposition 7.4.15 of the handbook, which is Proposition 6.9.5). This is `T3SplitDisc.exists_splitDisc_over` with the corrected theorem of Temkin discharged by `temkinSplitDiscOver_holds`. -/
+theorem exists_splitDisc_over_holds {p : ℕ} (hp : p.Prime)
+    {k Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [IsAlgClosed Ω] [ExpChar Ω p]
+    [Algebra k Ω]
+    (W : ValuationSubring Ω) (hW : ringKrullDim W = 1) (hc : IsSeqComplete W)
+    (hk : ∀ c : k, c ≠ 0 → W.valuation (algebraMap k Ω c) = 1)
+    (hres : ∀ a ∈ W, ∃ c : k, W.valuation (a - algebraMap k Ω c) < 1)
+    {K Kc Fc : Subfield Ω} {F : IntermediateField K Ω} {t : Ω}
+    (hkK : ∀ c : k, algebraMap k Ω c ∈ K)
+    (hKKc : K ≤ Kc) (hKcFc : Kc ≤ Fc) (hFFc : ∀ a ∈ F, a ∈ Fc)
+    (hKd : ∀ y ∈ Kc, IsLimit W K y) (hFd : ∀ y ∈ Fc, IsLimit W F y)
+    (hKcl : IsClosedField W Kc) (hFcl : IsClosedField W Fc)
+    (hFfg : F.FG) (htF : t ∈ F) (ht : Transcendental K t) (hsep : ∀ a ∈ F, IsSeparable K⟮t⟯ a)
+    (htor : ∀ a ∈ Fc, a ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ b ∈ Kc, W.valuation (a ^ n) = W.valuation b)
+    (hFC : ∃ a ∈ F, ¬ IsLimit W {z | IsAlgebraic K z} a) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (B : Finset Ω) (T : Ω),
+      (∀ b ∈ B, b ∈ hatF Fc Kc p n ∧ IsSeparable (hatK Kc p n) b) ∧
+      Subfield.closure ((hatK Kc p n : Set Ω) ∪ B) ≤ hatF Fc Kc p n ∧
+      T ∈ hatF Fc Kc p n ∧
+      (∀ y ∈ hatF Fc Kc p n,
+        IsLimit W (Subfield.closure (insert T ((hatK Kc p n : Set Ω) ∪ B))) y) ∧
+      Transcendental (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) T ∧
+      ¬ IsLimit W {z | IsAlgebraic (Subfield.closure ((hatK Kc p n : Set Ω) ∪ B)) z} T :=
+  T3SplitDisc.exists_splitDisc_over (temkinSplitDiscOver_holds p) hp W hW hc hk hres hkK hKKc
+    hKcFc hFFc hKd hFd hKcl hFcl hFfg htF ht hsep htor hFC
+
+end SplitDisc
+
+section Small
+
+open T3HRSmall
+
+variable {p r : ℕ} [hp : Fact p.Prime] {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p]
+  [Field K] [Algebra k K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω]
+  [Algebra k Ω] [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V]
+  [IsScalarTower k V K] {W : ValuationSubring Ω}
+
+/-- **HR in the case `d ≤ r`, with no named hypothesis** (Volume 9, Theorem 7.3.12 of the handbook, which is Theorem 6.8.3, with Lemma 7.2.3 and fact (F6) of Section 7.2). This is `T3HRSmall.hasRationalHenselianSubfield_of_not_isAnalyticCompletion` with fact (F6) discharged by `T3CompletionRegime.completionIsAlgClosed`. -/
+theorem hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds
+    (hS : IsT2Setting r k K Ω V W) (hnot : ¬ IsAnalyticCompletion p r V) :
+    HasRationalHenselianSubfield r k K V W :=
+  T3HRSmall.hasRationalHenselianSubfield_of_not_isAnalyticCompletion
+    T3CompletionRegime.completionIsAlgClosed hS hnot
+
+end Small
+
+section NonFG
+
+open T3RationalComplete T3StepFieldOver T3CoordinateStep
+
+variable {p m : ℕ} {k G Ω : Type u} [Field k] [Field G] [Algebra k G] {v : Valuation G ℝ≥0}
+  {ζ : Fin (m + 1) → G} {w : Fin (m + 1) → G} {j : Fin (m + 1)}
+
+/-- **HR for the step field of `k(ζ)`, with no named hypothesis** (Volume 9, Theorem 6.7.4 in Setting RF, with Lemma 7.4.10, part 1, and links L2 to L8 of the research note A11). This is `T3CoordinateStep.hasRationalHenselianSubfield_stepFieldOver` with Lemma 7.5.21 discharged by `T3RankOneDefectless.limitStepFactsRF_holds`. -/
+theorem hasRationalHenselianSubfield_stepFieldOver_holds [hp : Fact p.Prime] [IsAlgClosed k]
+    [CharP k p]
+    (hG : IsRationalCompleteField k v m) (hζ : IsRationalCoordinateSystem k v ⊤ ζ)
+    (hnfg : ¬ (v : G →*₀ ℝ≥0).valueGroup.FG) [CharP G p] (hw : IsPBasisFamily p w)
+    (hwζ : ∀ i ≠ j, w i ∈ Algebra.adjoin k (Set.range ζ))
+    [DecidableEq (adjoin k (Set.range ζ))] {V : ValuationSubring (adjoin k (Set.range ζ))}
+    (hVK : (v.comap (algebraMap (adjoin k (Set.range ζ)) G)).IsEquiv V.valuation) [Field Ω]
+    [IsAlgClosed Ω] [Algebra (adjoin k (Set.range ζ)) Ω] [Algebra k Ω]
+    [IsScalarTower k (adjoin k (Set.range ζ)) Ω] {W : ValuationSubring Ω}
+    (hW : W.comap (algebraMap (adjoin k (Set.range ζ)) Ω) = V) :
+    HasRationalHenselianSubfield m k (stepFieldOver k p (stepCoord hwζ))
+      (V.comap (algebraMap (stepFieldOver k p (stepCoord hwζ)) (adjoin k (Set.range ζ)))) W :=
+  T3CoordinateStep.hasRationalHenselianSubfield_stepFieldOver
+    T3RankOneDefectless.limitStepFactsRF_holds hG hζ hnfg hw hwζ hVK hW
+
+/-- **Part I of Theorem A11.1 for one valued field, with no named hypothesis** (the research notes on Target T3, A11, Theorem A11.1, Part I). Let `k` be an algebraically closed field of characteristic `p` and let `G` be a valued field over `k`. Let `E` be an intermediate field with `G^p ⊆ E` and `[G : E] = p`. If `G` is a rational complete field of rational rank `m` in the analytic regime and the value group of `G` is not finitely generated, then `E` is a rational complete field of rational rank `m`. This is `T3NonFGAssembly.nonFGStepDownAbsStatement_holds` with Lemma 7.5.21 discharged by `T3RankOneDefectless.limitStepFactsRF_holds`. -/
+theorem nonFGStepDownAbsStatement_holds (hp : p.Prime)
+    {k G : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field G] [Algebra k G]
+    [Valued G ℝ≥0] : NonFGStepDownAbsStatement k G p m :=
+  T3NonFGAssembly.nonFGStepDownAbsStatement_holds T3RankOneDefectless.limitStepFactsRF_holds hp
+
+/-- **Part I of Theorem A11.1 for each valued field, with no named hypothesis.** This is `T3NonFGAssembly.nonFGStepDownAbsProblem_holds` with Lemma 7.5.21 discharged by `T3RankOneDefectless.limitStepFactsRF_holds`. -/
+theorem nonFGStepDownAbsProblem_holds (p m : ℕ) : NonFGStepDownAbsProblem.{u} p m :=
+  T3NonFGAssembly.nonFGStepDownAbsProblem_holds T3RankOneDefectless.limitStepFactsRF_holds p
+
+end NonFG
 
 end T3Main
 

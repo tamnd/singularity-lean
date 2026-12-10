@@ -35679,6 +35679,54 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: HR gives local uniformization in the setting of Target T2 with a value group that is not finitely generated, with no named hypothesis. This is T3Assembly.hasLocalUniformization_of_hasRationalHenselianSubfield with RationalM discharged by T3RankOneDefectless.rationalM_holds."
+    - name: Singularity.T3Main.hrWith_of_le_henselization_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.19 (Theorem 6.9.9) of the handbook, the perturbation step of the case d = m + 1, with no named hypothesis. This is T3BaseChangeHR.hrWith_of_le_henselization with PerturbationOfGenerators discharged by T3PerturbGenerators.perturbationOfGenerators_holds."
+    - name: Singularity.T3Main.hrWith_fieldFn_of_coordinate_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.18 and Theorem 7.4.19 of the handbook, HR(F_n) and HR(E_n) from a coordinate, with no named hypothesis. This is T3BaseChangeHR.hrWith_fieldFn_of_coordinate_rankOne with KnafKuhlmannTrivialBaseRankOne and PerturbationOfGenerators discharged by their proofs."
+    - name: Singularity.T3Main.hrWith_of_condG_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.25 (Proposition 6.9.14) of the handbook, statement 2 gives statement 1, with no named hypothesis. This is T3HRCriterionSplit.hrWith_of_condG_rankOne with KnafKuhlmannTrivialBaseRankOne and PerturbationOfGenerators discharged by their proofs."
+    - name: Singularity.T3Main.exists_isDenseCoordinates_descent_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 4, of the handbook, the induction step, with no named hypothesis. This is T3HRLargeProof.exists_isDenseCoordinates_descent with StepByPthRootProblem discharged by T3StepByPthRootProof.stepByPthRootProblem_holds."
+    - name: Singularity.T3Main.exists_isDenseCoordinates_of_isClosed_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 2, of the handbook, for a closed field, with no named hypothesis. This is T3StepUpLink.exists_isDenseCoordinates_of_isClosed with StepByPthRootProblem discharged by T3StepByPthRootProof.stepByPthRootProblem_holds."
+    - name: Singularity.T3Main.exists_isDenseCoordinates_closure_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.4.27, part 2, of the handbook, in the form with the Frobenius map, with no named hypothesis. This is T3StepUpLink.exists_isDenseCoordinates_closure with StepByPthRootProblem discharged by T3StepByPthRootProof.stepByPthRootProblem_holds."
+    - name: Singularity.T3Main.exists_free_basis_henselization_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Lemma 7.4.17 (Lemma 6.9.7) of the handbook, Abhyankar subfields in rank one, with no named hypothesis. This is T3AbhyankarSubfield.exists_free_basis_henselization_rankOne with KnafKuhlmannTrivialBaseRankOne discharged by T3RankOneDefectless.knafKuhlmannTrivialBaseRankOne_holds."
+    - name: Singularity.T3Main.exists_splitDisc_over_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 7.4.15 (Proposition 6.9.5) of the handbook, the split disc over k, with no named hypothesis. This is T3SplitDisc.exists_splitDisc_over with TemkinSplitDiscOver discharged by T3Main.temkinSplitDiscOver_holds."
+    - name: Singularity.T3Main.hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.3.12 (Theorem 6.8.3) and Lemma 7.2.3 of the handbook, HR in the case d at most r, with no named hypothesis. This is T3HRSmall.hasRationalHenselianSubfield_of_not_isAnalyticCompletion with fact (F6), CompletionIsAlgClosed, discharged by T3CompletionRegime.completionIsAlgClosed."
+    - name: Singularity.T3Main.hasRationalHenselianSubfield_stepFieldOver_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 6.7.4 in Setting RF with Lemma 7.4.10, part 1, of the handbook, research note A11, links L2 to L8: HR for the step field of k(zeta), with no named hypothesis. This is T3CoordinateStep.hasRationalHenselianSubfield_stepFieldOver with LimitStepFactsRF discharged by T3RankOneDefectless.limitStepFactsRF_holds."
+    - name: Singularity.T3Main.nonFGStepDownAbsStatement_holds
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for one valued field, box D12 of Target T3, with no named hypothesis. This is T3NonFGAssembly.nonFGStepDownAbsStatement_holds with LimitStepFactsRF (Lemma 7.5.21 of Volume 9) discharged by T3RankOneDefectless.limitStepFactsRF_holds."
+    - name: Singularity.T3Main.nonFGStepDownAbsProblem_holds
+      kind: theorem
+      status: proved
+      note: "Research notes A11, Theorem A11.1, Part I, for each valued field, with no named hypothesis. This is T3NonFGAssembly.nonFGStepDownAbsProblem_holds with LimitStepFactsRF (Lemma 7.5.21 of Volume 9) discharged by T3RankOneDefectless.limitStepFactsRF_holds."
     - name: Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds
       kind: theorem
       target: G4.1
