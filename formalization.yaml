@@ -4179,6 +4179,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Over a perfect field k, for K finitely generated with bounded derivations and a convergent arc over an isometric embedding in an algebraically closed field with coefficients near eta(K), there is a k-algebra map theta from K to K[[X]] that is a flow near the arc and is polynomial on a separating transcendence basis.'
+    - name: Singularity.Arc.HasValueAtPoint.isSeriesLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A value of a power series in one variable at a point is a limit of its partial sums.'
+    - name: Singularity.Arc.IsSeriesLimit.valuation_sub_partialSum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A limit of a series differs from its partial sum of length M by at most a bound of the terms of index at least M.'
+    - name: Singularity.Arc.sum_range_mul_add_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The binomial theorem for a truncated series: the sum of a_n (x + z)^n over n < N is the sum over m, l < N with m + l < N of binom(m + l, l) a_(m + l) x^m z^l.'
+    - name: Singularity.Arc.IsFlowNearArc.valuation_coeff_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The terms of a flow near a convergent arc satisfy |theta_l(g)| Lambda^l <= |g|.'
+    - name: Singularity.Arc.IsFlowNearArc.almostAdditive
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A flow theta near a convergent arc with the group law at a generic pair is almost additive: there is c0 < 1 with |theta_m(theta_l(g)) - binom(m + l, l) theta_(m + l)(g)| Lambda^(m + l) <= c0 |g|.'
+    - name: Singularity.Arc.hasSeparatingFlow_of_arc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Over a perfect field k, for K finitely generated with bounded derivations and a convergent, non-null arc with the group law at a generic pair over an isometric embedding in an algebraically closed field, with coefficients near eta(K), the valued field (K, v) has a separating flow.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
