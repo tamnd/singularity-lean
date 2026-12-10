@@ -196,7 +196,7 @@ theorem exists_isTranscendentalPseudoLimit_div (h : IsTranscendentalPseudoLimit 
   have hfR : ∀ a : K, Q.eval a ≠ 0 →
       f.eval (P.eval a / Q.eval a) * Q.eval a ^ f.natDegree = Pf.eval a := by
     intro a ha
-    rw [eval_eq_sum_range (p := f), Finset.sum_mul, hPf, eval_finset_sum]
+    rw [eval_eq_sum_range (p := f), Finset.sum_mul, hPf, eval_finsetSum]
     refine Finset.sum_congr rfl fun i hi => ?_
     have hi' : i ≤ f.natDegree := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
     simp only [eval_mul, eval_C, eval_pow]
