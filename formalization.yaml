@@ -88313,3 +88313,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Theorem 6.5.6 of the handbook (node SG0V100615), R3-6 step 2: in the same setting, a log fan whose cone complex has regular exponents gives the conclusion of Theorem 6.5.6. The general theorem stays cited.'
+    - name: Singularity.Toric.exists_pos_forall_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 3, a regular support function from a regular projective subdivision: a finite family of positive integers has a positive common multiple.'
+    - name: Singularity.Toric.exists_toReal_eq_smul_of_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 3, a regular support function from a regular projective subdivision: if D0 m is integral for a rational form m, then so is D m for every multiple D of D0.'
+    - name: Singularity.ConeComplex.Subdivision.hasRegularSupport
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), Kato row 3, R3-3 step 3, a regular support function from a regular projective subdivision: a subdivision of a complex of toric monoids into regular fans with compatible support functions phi_t gives a regular integral support function: for each cell t the forms D m, one for each cone of the fan of t, where m >= phi_t on sigma_t with equality exactly on that cone and D is a common denominator.'
