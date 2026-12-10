@@ -517,6 +517,7 @@ theorem exists_formIdeal_le_pow :
   rw [← Ideal.map_pow]
   exact Ideal.mem_map_of_mem _ (Algebra.degIdeal_le_pow deg hs.prop hdeg n (Algebra.single_mem_degIdeal deg ha' 1))
 
+omit [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] in
 /-- Every nonzero `g` has a level along a positive form `λ`: some `t ≥ 0` with `g ∈ J_λ(t)` and `g ∉ J_λ(t + 1)`, by the Krull intersection theorem. -/
 theorem exists_level {g : R} (hg : g ≠ 0) :
     ∃ t : ℕ, g ∈ C.formIdeal ℓ t ∧ g ∉ C.formIdeal ℓ (t + 1) := by
