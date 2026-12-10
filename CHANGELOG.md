@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Charts/Proof/Visibility`, item SC8c of the proof of Statement C: clause (3c) of a solution from a witness of tightness in the chart ring of absolute value `1` or among the coordinates `z_i` (`Charts.visible_of_hasChartTightWitness`), slack elements of a ring map with constant coefficient the identity (`Charts.IsSlackAt`), the reduction of any witness to these shapes for a monomial witness and for a monomial chart with `c = 0` (`Charts.IsRegularLocalChart.hasChartTightWitness_of_isMonomial`, `Charts.IsTightAt.hasChartTightWitness`), and tightness of the extension to `K(u)` with clause (3c) of a solution (`Charts.isTightAt_adjoinTuple`, `Charts.Datum.Solution.visible_of_isTightAt`).
+
 ## 0.11.168 - 2026-12-11
 
 The main theorem over a perfect field now rests on a restated Statement P that patches frames by the codimension at points of the link, so Question 8.4.3 is no longer an input. Statement F over a perfect field reduces to an internal statement about separating flows, and Statement C reduces to configurations with an induction on the corank. Work on Statement M continues with Newton's method, separating polynomials and the outside and inside wild cases.

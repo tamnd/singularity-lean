@@ -94557,3 +94557,91 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a subfield of Omega finitely generated over k has countably many absolute values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTightWitness
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): an element f witnesses tightness of α at ρ when |coeff_e α(f)| ρ^e = |f| for some e ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isTightAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): α is tight at ρ exactly when it is norm-nonincreasing at ρ and some nonzero f ∈ L is a witness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.HasChartTightWitness
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): a witness of tightness in the chart ring R of absolute value 1 or among the coordinates z_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.visible_of_hasChartTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): a witness of the two shapes at ρ = |v| gives an index e ≥ 1 with |v^e coeff_e α(f)| = 1 for some f ∈ R or |v^e coeff_e α(z_i) / z_i| = 1 for some i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): x ∈ L is slack for α at ρ when |coeff_e α(x)| ρ^e < |x| for every e ≥ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): a slack element is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSlackAt_iff_not_isTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): for α norm-nonincreasing at ρ, an element is slack exactly when it is not a witness. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isSlackAt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): 1 is slack for a ring map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): for a ring map norm-nonincreasing at ρ, products of slack elements are slack. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): for a ring map with constant coefficient the identity, norm-nonincreasing at ρ, inverses of slack elements are slack. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): powers of slack elements are slack. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.zpow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): integer powers of slack elements are slack. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsSlackAt.of_absVal_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): if x is slack and |y - x| < |x|, then y is slack. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.hasChartTightWitness_of_isMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): for a regular local chart, a monomial witness u z^m gives a witness in R of absolute value 1 or among the z_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.hasChartTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): for a monomial chart with c = 0, any nonzero witness in L gives a witness of the two shapes, through its leading monomial (Proposition 20.4.7(b), Step 1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTightAt.hasChartTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): tightness at ρ gives a witness of the two shapes for a monomial chart with c = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isTightAt_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): tightness at ρ passes to a ring map of K(u) that agrees with α on K and fixes a Gauss tuple u. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsTightWitness.adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): a witness in K stays a witness for the extension to K(u). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.constantCoeff_of_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): an extension to K(u) that fixes an algebraically independent tuple u has constant coefficient the identity when α does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.visible_of_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): tightness of α at c_b gives clause (3c) at the variable u_b for the extension to K(u), at a monomial chart of K(u) with c = 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.visible_of_isTightWitness
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): a witness in K of the two shapes at c_b gives clause (3c) at u_b for any chart of K(u) with nonzero coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.visible_of_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8c). Volume 10, Definition 21.1.2, clause (3c) (map node SG0V102109): the clause visible of a solution at l from tightness of the translation at the radius of S.ℓ l, for a monomial chart with c = 0. The axioms are propext, Classical.choice and Quot.sound.'
