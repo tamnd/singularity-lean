@@ -871,6 +871,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F37: the arc of a lift is a pre-arc once it is non-null, has the group law at a generic pair and satisfies the isometry bound.'
+    - name: Singularity.Polydisc.HasValuedSum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: a family has the sum y for a real valuation: its finite partial sums converge to y.'
+    - name: Singularity.Polydisc.valueAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the value of a series at a point, and 0 if there is none.'
+    - name: Singularity.Polydisc.HasValueAt.valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the value of a series with a value y at a point is y.'
+    - name: Singularity.Polydisc.comp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the composition of a series in j variables with a family of j series that may move the origin, coefficientwise as a convergent sum.'
+    - name: Singularity.Polydisc.IsQuotientPolydisc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: a quotient polydisc: integral series with constant terms 0 and a Jacobian of constant absolute value, over whose bounded series the bounded series form a free module with an orthonormal basis, and close to the p to the e powers.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: an Artin-Schreier tower: automorphisms of the closed unit polydisc fixing the origin composed with substitutions X to X^p - pi^(p-1) X.'
+    - name: Singularity.Model.QuotientKind
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the three kinds top, inv and flat of quotient coordinates.'
+    - name: Singularity.Model.PowerSeriesModel.baseMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the base map of a power series model: the series of the base members in the base variables.'
+    - name: Singularity.Model.PowerSeriesModel.SameBaseValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: two points of the open unit polydisc have the same base value.'
+    - name: Singularity.Model.PowerSeriesModel.HasSameFibreNorms
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: two points have the same base value and every combination of model series has the same sup norm on their fibres.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: a deck transformation of a power series model: a unit polydisc automorphism of the base that commutes with the base map and keeps the sup norms of combinations of model series with bounded coefficients in the base variables.'
+    - name: Singularity.Model.PowerSeriesModel.DeckTransformationsFinite
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: a power series model has finitely many deck transformations.'
+    - name: Singularity.Model.PowerSeriesModel.IsQuotientCoordinates
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: quotient coordinates of a kind: a quotient polydisc from an Artin-Schreier tower through which the base map factors and which separates points up to the relation of the kind, also over big extensions.'
+    - name: Singularity.Model.PowerSeriesModel.HasQuotientCoordinates
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: a power series model has quotient coordinates of a given kind.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the deck properties: points with the same fibre norms are related by a unique deck transformation, deck transformations compose, move by less than 1, are finite up to each displacement below 1, act homogeneously and commute with base change.'
+    - name: Singularity.Model.PowerSeriesModel.quotientRel_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F21a: the relations of the kinds top, inv and flat get coarser in this order.'
     - name: Singularity.HasSeparatingFlow
       kind: definition
       status: proved
