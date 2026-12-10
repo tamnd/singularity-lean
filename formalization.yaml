@@ -85641,6 +85641,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): a Noetherian local ring that is complete for the adic topology of its maximal ideal and whose residue field has characteristic 0 is a G-ring. It has a coefficient field K, and by the theorem of Cohen it is a quotient of a power series ring over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.derivationOfAlgEquiv
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the derivation e D e^(-1) of S, for a k-derivation D of R and an isomorphism e from R to S of k-algebras. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.derivationOfAlgEquiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the derivation e D e^(-1) sends e x to e (D x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.HasJacobianMinorsAt.of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): Jacobian minors are transported along an isomorphism e from R to S of k-algebras: if R has Jacobian minors at the preimage of a prime P of S, then S has Jacobian minors at P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.polynomialDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the derivation of R[X] that applies a k-derivation of R to the coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.polynomialDerivation_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the coefficients of the coefficientwise derivation of q are the images of the coefficients of q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.polynomialDerivation_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): the coefficientwise derivation of R[X] extends the derivation of R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.exists_derivative_notMem
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): let k be a field of characteristic 0, R a k-algebra, p a prime of R and Q a prime of R[X] over p with Q different from p R[X]. Then some g in Q has dg/dX outside Q: take g whose image in (R/p)[X] is nonzero of least degree. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.hasJacobianMinorsAt_polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): let k be a field of characteristic 0 and R a regular k-algebra with Jacobian minors at a prime p. Then R[X] has Jacobian minors at every prime Q over p, for the coefficientwise derivations and d/dX. Krull gives ht p at most r; ht Q is at most ht p if Q = p R[X] and at most ht p + 1 otherwise, and the height criterion applies. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.hasJacobianMinorsAt_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): let k be a field of characteristic 0 and R a regular k-algebra with Jacobian minors at every prime. Then R[X_1, ..., X_m] has Jacobian minors at every prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_mvPolynomial_mvPowerSeries_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): for a field K of characteristic 0, the ring K[[Y_1, ..., Y_n]][X_1, ..., X_m] is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_finiteType_of_isAdicComplete_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): a finitely generated algebra over a Noetherian local ring that is complete for the adic topology of its maximal ideal and whose residue field has characteristic 0 is a G-ring. This is the complete case; for a Noetherian local G-ring that is not complete, the statement reduces to it through the regular map to the completion, by stage G3. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.map_comap_ne_top
       kind: theorem
       status: proved
