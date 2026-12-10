@@ -24,7 +24,7 @@ Local uniformization in characteristic `p` and dimension 4 is open. This file do
 * `t6CellTableFour_of_kernelThree`: the table `Singularity.T6CellTableFour` from its three cited fields and the kernel K3. The field `k2` is proved.
 * `localUniformizationAlgClosedFour_of_kernelThree` and `localUniformizationFour_of_kernelThree`: the main theorems of `Singularity/Valuation/T6Proof.lean` with the cited theorems, K3 and the ground field statement as the only inputs.
 * `localUniformizationPthRootStepCellFour_holds` and `regularCenterPthRootStepCellFour_holds`: Target T7 and T7`^rc` in the cell 4, for a prime `p` and each `n`.
-* `t7Hypotheses_of_cellFive`, `t7RCHypotheses_of_cellFive`, `localUniformizationPthRootStep_of_cellFive`, `regularCenterPthRootStep_of_cellFive` and `hasLocalUniformization_of_cellFive`: the main theorems of Target T7 with the cell 5 as the only open input.
+* `t7Hypotheses_of_cellFive`, `t7RCHypotheses_of_cellFive`, `localUniformizationPthRootStep_of_cellFive`, `regularCenterPthRootStep_of_cellFive`, `localUniformizationPthRootStep_of_regularCenterCellFive` and `hasLocalUniformization_of_cellFive`: the main theorems of Target T7 with the cell 5 as the only open input.
 * `t0KernelsFourSharp_of_kernels` and `resolutionDimFourCharP_of_kernels`: the sharp kernels of Target T0 without the field `k2`.
 
 ## The proof
@@ -153,6 +153,12 @@ theorem localUniformizationPthRootStep_of_cellFive [Fact p.Prime] (hn : 4 ≤ n)
 theorem regularCenterPthRootStep_of_cellFive [Fact p.Prime] (hn : 4 ≤ n)
     (h5 : RegularCenterPthRootStepCellFive.{u} p n) : RegularCenterPthRootStep.{u} p n :=
   T7Proof.regularCenterPthRootStep_of_four_le hn (regularCenterPthRootStepCellFour_holds p n) h5
+
+/-- **Target T7 for `n ≥ 4` from the cell 5 of T7`^rc`** (Volume 9, Exercise 11.1.2 of the handbook). Let `p` be a prime and let `n ≥ 4`. T7`^rc` in the cell 5 (open) gives `Singularity.LocalUniformizationPthRootStep p n`. This is `Singularity.T7Proof.localUniformizationPthRootStep_of_four_le'` with the cell 4 proved. The theorem does not prove the cell 5. -/
+theorem localUniformizationPthRootStep_of_regularCenterCellFive [Fact p.Prime] (hn : 4 ≤ n)
+    (h5 : RegularCenterPthRootStepCellFive.{u} p n) : LocalUniformizationPthRootStep.{u} p n :=
+  T7Proof.localUniformizationPthRootStep_of_four_le' hn (regularCenterPthRootStepCellFour_holds p n)
+    h5
 
 /-- **The end theorem of Target T7 for `n ≥ 4` from the cell 5** (Volume 9, Theorem 11.1.8, part 1, of the handbook, box A6 of #685). Let `p` be a prime, let `k` be an algebraically closed field of characteristic `p`, let `n ≥ 4`, and let `(F, V)` be in the class `C(n, k)`. Assume the theorem of Temkin (`Singularity.localUniformization_inseparable`, cited) and T7`^rc` in the cell 5 (`Singularity.RegularCenterPthRootStepCellFive p n`, open). Then `V` has local uniformization over `k`. This is `Singularity.T7Proof.hasLocalUniformization_of_four_le` with the cell 4 proved. -/
 theorem hasLocalUniformization_of_cellFive [Fact p.Prime] {k F : Type u} [Field k] [IsAlgClosed k]
