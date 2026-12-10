@@ -58,15 +58,15 @@ theorem exists_isRegularScheme_affineModel_of_hasLocalUniformization
     hLU s fun x hx => hAV x (Algebra.subset_adjoin (Finset.mem_coe.mpr hx))
   -- A basic open set `D(b)` in the regular locus of `Spec A₁` that contains the center of `V`.
   let P : PrimeSpectrum A₁ := ⟨valuationCenter V A₁ h₁, inferInstance⟩
-  have hP : P ∈ Singularity.Algebra.regularLocus A₁ := hreg
+  have hP : P ∈ Singularity.Algebra.regularLocus A₁ :=
+    Singularity.Algebra.mem_regularLocus.mpr hreg
   obtain ⟨_, ⟨b, rfl⟩, hPb, hbG⟩ :=
     (PrimeSpectrum.isTopologicalBasis_basic_opens).isOpen_iff.mp
       (T8RegularLocus.isOpen_regularLocus_of_fg A₁ hA₁.1) P hP
+  have hPb' : b ∉ valuationCenter V A₁ h₁ := (PrimeSpectrum.mem_basicOpen _ _).mp hPb
   have hb1 : V.valuation (b : K) = 1 := by
     refine le_antisymm ((V.valuation_le_one_iff _).mpr (h₁ b)) (not_lt.mp fun hlt => ?_)
-    apply hPb
-    change b ∈ valuationCenter V A₁ h₁
-    rwa [mem_valuationCenter_iff']
+    exact hPb' (mem_valuationCenter_iff'.mpr hlt)
   have hb0 : (b : K) ≠ 0 := by
     intro h0
     rw [h0, map_zero] at hb1
@@ -98,12 +98,19 @@ theorem exists_isRegularScheme_affineModel_of_hasLocalUniformization
     have hunit : IsUnit (⟨b, hW₁ b⟩ : W) :=
       IsUnit.of_mul_eq_one ⟨(b : K)⁻¹, hbW⟩ (Subtype.ext (mul_inv_cancel₀ hb0))
     have hb1W : W.valuation (b : K) = 1 := (W.valuation_eq_one_iff _).mp hunit
-    change b ∉ valuationCenter W A₁ hW₁
-    rw [mem_valuationCenter_iff', hb1W]
-    exact lt_irrefl 1
-  exact isRegularLocalRing_of_centerLocalRing_eq hW₁ hW
-    (centerLocalRing_eq_of_le le_sup_left fun x hx =>
-      sup_adjoin_le_centerLocalSubalgebra hI hW hx).symm (hbG hQb)
+    refine (PrimeSpectrum.mem_basicOpen _ _).mpr fun hbW' => ?_
+    have hlt : W.valuation (b : K) < 1 := mem_valuationCenter_iff'.mp hbW'
+    rw [hb1W] at hlt
+    exact lt_irrefl _ hlt
+  have hle : A₀ ≤ centerLocalSubalgebra W A₁ := sup_adjoin_le_centerLocalSubalgebra hI hW
+  have hsub : (A₀ : Set K) ⊆ centerLocalRing W A₁ := by
+    rw [← coe_centerLocalSubalgebra]
+    exact hle
+  have hcl : centerLocalRing W A₁ = centerLocalRing W A₀ :=
+    (centerLocalRing_eq_of_le (le_sup_left : A₁ ≤ A₀) hsub).symm
+  have hregW : IsRegularLocalRing (Localization.AtPrime (valuationCenter W A₁ hW₁)) :=
+    Singularity.Algebra.mem_regularLocus.mp (hbG hQb)
+  exact isRegularLocalRing_of_centerLocalRing_eq hW₁ hW hcl hregW
 
 /-- **Step 2 of the proofs of Propositions 22.3.2 and 22.3.4 in transcendence degree two.** Let `trdeg_k K = 2`, let `V` be a valuation ring of `K` and `A ⊆ V` an affine model. Assume `LocalUniformizationTrdegTwo` (Volume 5, Proposition 3.1.2), which the library does not prove. Then there is an affine model `A₀ ⊇ A` in `V` with `Spec A₀` regular. The field `K` is a function field, since it has an affine model, and `V` contains `k`, since it contains `A`. -/
 theorem exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo
@@ -111,9 +118,9 @@ theorem exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo
     (hA : IsAffineModel A) (hAV : ∀ a ∈ A, a ∈ V) :
     ∃ A₀ : Subalgebra k K, A ≤ A₀ ∧ IsAffineModel A₀ ∧ (∀ a ∈ A₀, a ∈ V) ∧
       IsRegularScheme (Spec (.of A₀)) := by
-  letI : Algebra k V :=
+  let _ : Algebra k V :=
     ((algebraMap k K).codRestrict V.toSubring fun c => hAV _ (A.algebraMap_mem c)).toAlgebra
-  haveI : IsScalarTower k V K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower k V K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact exists_isRegularScheme_affineModel_of_hasLocalUniformization
     (H k K hA.isFunctionField htr V) hA hAV
 
