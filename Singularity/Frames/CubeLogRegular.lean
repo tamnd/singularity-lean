@@ -29,6 +29,7 @@ The chart comes from `LogChart.isLogRegular_localization_mvPolynomial`.
 
 * `Singularity.isLocalization_stalk_affineSpace`: the local ring of `𝔸(n; Y)` at `z` is a localization of `𝒪_{Y,y}[t]`.
 * `Singularity.isLogRegular_stalk_affineSpace`: it is log regular for `√(P 𝒪 · ∏_v t_v)` if `𝒪_{Y,y}` is log regular for `P`.
+* `Singularity.isLogRegular_stalk_of_iso`, `Singularity.isLogRegular_stalk_of_isPullback`: the same for a scheme isomorphic to `𝔸(n; Y)` over `Y`, such as a base change of `𝔸(n; Z) ⟶ Z`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -216,5 +217,74 @@ theorem isLogRegular_stalk_affineSpace [Fintype n] (z : 𝔸(n; Y))
       RingHom.ext fun x => affineSpaceStalkHom_C z x
     rw [h1, RingHom.algebraMap_toAlgebra, map_prod]
     simpa using hP'
+
+/-- Statement P(a2) along an isomorphism `e : W ≅ 𝔸(n; V)`, with the chart at the image of `e(w)` in `V`. The ring map `𝒪_{V,p(w)}[t] → 𝒪_{W,w}` is `affineSpaceStalkHom` followed by the isomorphism of local rings of `e`. -/
+private theorem isLogRegular_stalk_of_iso_aux [Fintype n] {W V : Scheme.{u}} (e : W ≅ 𝔸(n; V))
+    (w : W) [IsNoetherianRing (V.presheaf.stalk ((𝔸(n; V) ↘ V) (e.hom w)))] (𝕜 : Type*) [Field 𝕜]
+    [Algebra 𝕜 (V.presheaf.stalk ((𝔸(n; V) ↘ V) (e.hom w)))]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    {P : Ideal (V.presheaf.stalk ((𝔸(n; V) ↘ V) (e.hom w)))} (C : LogChart _ P)
+    (P' : Ideal (W.presheaf.stalk w))
+    (hP' : P'.radical = (P.map ((e.hom.stalkMap w).hom.comp ((𝔸(n; V) ↘ V).stalkMap (e.hom w)).hom) *
+      Ideal.span {∏ v, W.presheaf.germ ⊤ w trivial (e.hom.appTop (AffineSpace.coord V v))}).radical) :
+    IsLogRegular (W.presheaf.stalk w) P' := by
+  let ψ := (e.hom.stalkMap w).hom.comp (affineSpaceStalkHom (e.hom w))
+  let := ψ.toAlgebra
+  have : IsLocalization.AtPrime (W.presheaf.stalk w) ((maximalIdeal _).comap ψ) := by
+    refine isLocalization_atPrime_of_ringEquiv (RingEquiv.refl _)
+      (asIso (e.hom.stalkMap w)).commRingCatIsoToRingEquiv.symm ψ (affineSpaceStalkHom (e.hom w))
+      (fun a => ?_) (isLocalization_stalk_affineSpace (e.hom w))
+    rw [RingEquiv.symm_apply_eq]
+    rfl
+  have hC (x) : ψ (MvPolynomial.C x) = e.hom.stalkMap w (((𝔸(n; V) ↘ V).stalkMap (e.hom w)) x) := by
+    simp only [ψ, RingHom.comp_apply, affineSpaceStalkHom_C]
+  have hX (v : n) : ψ (MvPolynomial.X v) =
+      W.presheaf.germ ⊤ w trivial (e.hom.appTop (AffineSpace.coord V v)) := by
+    simp only [ψ, RingHom.comp_apply, affineSpaceStalkHom_X]
+    exact Scheme.Hom.germ_stalkMap_apply e.hom ⊤ w trivial _
+  refine C.isLogRegular_localization_mvPolynomial 𝕜 (𝔓 := (maximalIdeal _).comap ψ)
+    (fun x hx => ?_) P' ?_
+  · rw [Ideal.mem_comap, hC]
+    exact map_nonunit _ _ (map_nonunit _ x hx)
+  · have h1 : (algebraMap (MvPolynomial n _) (W.presheaf.stalk w)).comp MvPolynomial.C =
+        (e.hom.stalkMap w).hom.comp ((𝔸(n; V) ↘ V).stalkMap (e.hom w)).hom :=
+      RingHom.ext fun x => hC x
+    rw [h1, RingHom.algebraMap_toAlgebra, map_prod]
+    simpa only [hX] using hP'
+
+/-- **Statement P(a2) along an isomorphism with an affine space.** Let `e : W ≅ 𝔸(n; V)` be an isomorphism, `p : W ⟶ V` its composite with the projection and `w ∈ W`, with `𝒪_{V,p(w)}` Noetherian, log regular for an ideal `P` and containing a field `𝕜` with only one ring map to each ring. Then the local ring of `W` at `w` is log regular for every ideal `P'` with `√P' = √(P 𝒪 · ∏_v t_v)`, where `t_v` is the pullback along `e` of the coordinate `t_v`. The ring map `𝒪_{V,p(w)}[t] → 𝒪_{W,w}` is `affineSpaceStalkHom` followed by the isomorphism of local rings of `e`, so the local ring of `W` is a localization of `𝒪_{V,p(w)}[t]` as in `isLocalization_stalk_affineSpace`. -/
+theorem isLogRegular_stalk_of_iso [Fintype n] {W V : Scheme.{u}} (e : W ≅ 𝔸(n; V)) {p : W ⟶ V}
+    (hp : e.hom ≫ 𝔸(n; V) ↘ V = p) (w : W) [IsNoetherianRing (V.presheaf.stalk (p w))]
+    (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 (V.presheaf.stalk (p w))]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    {P : Ideal (V.presheaf.stalk (p w))} (C : LogChart _ P) (P' : Ideal (W.presheaf.stalk w))
+    (hP' : P'.radical = (P.map (p.stalkMap w).hom *
+      Ideal.span {∏ v, W.presheaf.germ ⊤ w trivial (e.hom.appTop (AffineSpace.coord V v))}).radical) :
+    IsLogRegular (W.presheaf.stalk w) P' := by
+  subst hp
+  have : IsNoetherianRing (V.presheaf.stalk ((𝔸(n; V) ↘ V) (e.hom w))) :=
+    ‹IsNoetherianRing (V.presheaf.stalk ((e.hom ≫ 𝔸(n; V) ↘ V) w))›
+  let : Algebra 𝕜 (V.presheaf.stalk ((𝔸(n; V) ↘ V) (e.hom w))) :=
+    ‹Algebra 𝕜 (V.presheaf.stalk ((e.hom ≫ 𝔸(n; V) ↘ V) w))›
+  refine isLogRegular_stalk_of_iso_aux e w 𝕜 C P' ?_
+  rw [Scheme.Hom.stalkMap_comp] at hP'
+  exact hP'
+
+/-- **Statement P(a2) for a base change of an affine space.** Let `p : W ⟶ V` be a base change of the projection `𝔸(n; Z) ⟶ Z` along `g : V ⟶ Z`, with `a : W ⟶ 𝔸(n; Z)` the other projection, and `w ∈ W`, with `𝒪_{V,p(w)}` Noetherian, log regular for an ideal `P` and containing a field `𝕜` with only one ring map to each ring. Then the local ring of `W` at `w` is log regular for every ideal `P'` with `√P' = √(P 𝒪 · ∏_v t_v)`, where `t_v` is the pullback along `a` of the coordinate `t_v`. This is `isLogRegular_stalk_of_iso` for the isomorphism of `W` with `𝔸(n; V)` over `V`. -/
+theorem isLogRegular_stalk_of_isPullback [Fintype n] {W V Z : Scheme.{u}} {a : W ⟶ 𝔸(n; Z)}
+    {p : W ⟶ V} {g : V ⟶ Z} (h : IsPullback a p (𝔸(n; Z) ↘ Z) g) (w : W)
+    [IsNoetherianRing (V.presheaf.stalk (p w))] (𝕜 : Type*) [Field 𝕜]
+    [Algebra 𝕜 (V.presheaf.stalk (p w))] [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    {P : Ideal (V.presheaf.stalk (p w))} (C : LogChart _ P) (P' : Ideal (W.presheaf.stalk w))
+    (hP' : P'.radical = (P.map (p.stalkMap w).hom *
+      Ideal.span {∏ v, W.presheaf.germ ⊤ w trivial (a.appTop (AffineSpace.coord Z v))}).radical) :
+    IsLogRegular (W.presheaf.stalk w) P' := by
+  refine isLogRegular_stalk_of_iso (h.isoIsPullback _ _ (AffineSpace.isPullback_map g))
+    (h.isoIsPullback_hom_snd _ _ _) w 𝕜 C P' ?_
+  have hc (v : n) : (h.isoIsPullback _ _ (AffineSpace.isPullback_map g)).hom.appTop
+      (AffineSpace.coord V v) = a.appTop (AffineSpace.coord Z v) := by
+    rw [← AffineSpace.map_appTop_coord g v, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+      h.isoIsPullback_hom_fst]
+  simpa only [hc] using hP'
 
 end Singularity
