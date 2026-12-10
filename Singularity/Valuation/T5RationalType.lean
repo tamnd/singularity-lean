@@ -185,7 +185,7 @@ theorem exists_isTranscendentalPseudoLimit_div (h : IsTranscendentalPseudoLimit 
   have hanti : StrictAnti fun n => W.valuation (aeval t P / aeval t Q -
       algebraMap K F (P.eval (c (n + N)) / Q.eval (c (n + N)))) := by
     refine strictAnti_nat_of_succ_lt fun n => ?_
-    refine lt_of_mul_lt_mul_right' (b := W.valuation (aeval t Q) * W.valuation (aeval t Q)) ?_
+    refine lt_of_mul_lt_mul_right' (a := W.valuation (aeval t Q) * W.valuation (aeval t Q)) ?_
     rw [hval (n + 1 + N) (by omega), hval (n + N) (by omega)]
     exact mul_pow_lt_mul_pow hβk (by omega) (h.strictAnti (show n + N < n + 1 + N by omega))
   refine ⟨N, fun n hn => hQaK n (le_trans hN₁N hn),
