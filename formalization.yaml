@@ -92217,3 +92217,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), the consequence for normalized blowups as the book records it: for X reduced, Noetherian and covered by spectra of quasi-excellent rings, the normalized blowup along an ideal sheaf J exists, its source is Noetherian, and it is proper, a finite morphism followed by the locally projective blowup. From the first clause (finiteNormalizationOverQuasiExcellent) only, with no use of the second clause; the hypothesis that V(J) is nowhere dense is not needed.'
+    - name: Singularity.TVariety
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): a T-variety over k, a normal integral variety with an action of the split torus T = Spec k[Z^r], recorded as the weight decomposition K_l of the function field and a cover by affine open sets U_x whose rings of sections are graded by the K_l, as for link frames.'
+    - name: Singularity.TVariety.n
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): the effective dimension n(X) = trdeg_k K^T of a T-variety.'
+    - name: Singularity.TVariety.j
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): the torus rank j(X) = rk M_X of a T-variety.'
+    - name: Singularity.GradedPair
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): a graded pair (X, pi), a T-variety X with a nonzero torus stable ideal sheaf pi such that X is regular off the support of pi. Unlike the boundary of a link frame, pi need not be invertible.'
+    - name: Singularity.LinkFrame.toGradedPair
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): the graded pair (X, pi) of a link frame A = (X, pi, c), with the same n and j as A (LinkFrame.n_toGradedPair, LinkFrame.j_toGradedPair). Its boundary is not zero since it is invertible (LinkFrame.boundary_ne_bot).'
