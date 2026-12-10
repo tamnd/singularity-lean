@@ -82615,7 +82615,7 @@ status:
     - name: Singularity.LipmanSurfaceResolution
       kind: statement
       status: known
-      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1, [Lip78], cited: every reduced excellent Noetherian scheme of dimension at most two has a resolution. Stated for varieties over a field, which are excellent. Used by Proposition 22.3.2. This is a definition of a proposition. The package does not prove it.'
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1, [Lip78], cited: every reduced excellent Noetherian scheme of dimension at most two has a resolution. Stated for varieties over a field, which are excellent. Used by Proposition 22.3.2. It gives LocalUniformizationTrdegTwo and LocalUniformizationTrdegTwoHard (localUniformizationTrdegTwo_of_lipmanSurfaceResolution), the hypotheses of Proposition 22.3.4 and Corollary 22.3.5. This is a definition of a proposition. The package does not prove it.'
     - name: Singularity.EmbeddedResolutionOfCurves
       kind: statement
       status: proved
@@ -83192,6 +83192,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 2 of its proof (map node SG0V102208): if trdeg_k K = 2, every affine model A in a valuation ring V of K lies in an affine model A0 in V with Spec A0 regular, from [Lip78] (LipmanSurfaceResolution) and the center of V on the resolution.'
+    - name: Singularity.IsAffineModel.isFunctionField
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 2 of its proof (map node SG0V102208): a field K with an affine model over k is a function field over k, since each element of K is a quotient of two elements of the model.'
+    - name: Singularity.exists_isRegularScheme_affineModel_of_hasLocalUniformization
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 2 of its proof (map node SG0V102208), from local uniformization in place of [Lip78]: if V has local uniformization, every affine model A in V lies in an affine model A0 in V with Spec A0 regular. Local uniformization gives A1 containing A with a regular local ring at the center of V; the regular locus of Spec A1 is open (isOpen_regularLocus_of_fg), so it contains a basic open set D(b) around the center, and A0 = A1[1/b].'
+    - name: Singularity.exists_isRegularScheme_affineModel_of_localUniformizationTrdegTwo
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4, Step 2 of its proof (map node SG0V102208): if trdeg_k K = 2, every affine model A in a valuation ring V of K lies in an affine model A0 in V with Spec A0 regular, from the hypothesis LocalUniformizationTrdegTwo (Volume 5, Proposition 3.1.2) in place of [Lip78].'
+    - name: Singularity.localUniformizationTrdegTwo_of_lipmanSurfaceResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1 and Volume 5, Proposition 3.1.2: the resolution of surfaces [Lip78] (LipmanSurfaceResolution) gives LocalUniformizationTrdegTwo, through Step 2 of the proof of Proposition 22.3.4 (exists_isRegularScheme_affineModel).'
+    - name: Singularity.localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Volume 10, Appendix A.7.1 and Volume 5, Proposition 3.1.2: LipmanSurfaceResolution gives the weaker hypothesis LocalUniformizationTrdegTwoHard, which Proposition 22.3.4 and Corollary 22.3.5 take.'
     - name: Singularity.exists_unitsMulZPowers_of_isRegularScheme
       kind: theorem
       status: proved
@@ -83227,7 +83247,7 @@ status:
     - name: Singularity.Monomialization.lmInDim_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from [Lip78] (LipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.3.7 (henselizationInvariance) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (mem_henselizationIn_gaussTower). The second sentence of the Proposition, for fields outside Omega (Step 9), is exists_hasLM_of_trdeg_le_two.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 22.3.4 (map node SG0V102208): LM_2(Omega) over a perfect field k, from local uniformization in transcendence degree two for the hard rest of the valuations (LocalUniformizationTrdegTwoHard, an explicit hypothesis that [Lip78] gives by localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution), [CJS20, Theorem 0.3] (EmbeddedResolutionOfCurves) and Theorem 13.4.5 (lm_of_corank_eq_zero), which uses Theorem 13.3.7 (henselizationInvariance) and the proved case of Theorem 13.4.3 [Kuh10, Theorem 1.1] (mem_henselizationIn_gaussTower). The second sentence of the Proposition, for fields outside Omega (Step 9), is exists_hasLM_of_trdeg_le_two.'
     - name: Singularity.Monomialization.resolvingChartsExist_of_trdeg_eq_one
       kind: theorem
       status: proved
@@ -83279,7 +83299,7 @@ status:
     - name: Singularity.Monomialization.hasLMAtAllEmbeddings_of_trdeg_le_two
       kind: theorem
       status: proved
-      note: 'Milestone M6, issue #1436. Volume 10, Proposition 20.4.5 for n = 2 with no open hypothesis, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field k, every subfield of Omega finitely generated over k of transcendence degree at most two has LM at all embeddings, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two). It uses [Lip78] and [CJS20, Theorem 0.3], and no Statement O, X or T.'
+      note: 'Milestone M6, issue #1436. Volume 10, Proposition 20.4.5 for n = 2 with no open hypothesis, the remark after Corollary 22.3.5 (map node SG0V102209): over a perfect field k, every subfield of Omega finitely generated over k of transcendence degree at most two has LM at all embeddings, from Corollary 14.4.3 (lmInDim_one) and Proposition 22.3.4 (lmInDim_two). It uses LocalUniformizationTrdegTwoHard, which [Lip78] gives, and [CJS20, Theorem 0.3], and no Statement O, X or T.'
     - name: Singularity.Monomialization.exists_hasLM_of_trdeg_le_two
       kind: theorem
       status: proved

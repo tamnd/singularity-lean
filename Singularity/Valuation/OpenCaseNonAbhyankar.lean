@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Abhyankar.PerfectUniformization
 import Singularity.Valuation.CompositeValuation
 import Singularity.Valuation.OpenCaseResidueAlgebraic
+import Singularity.Valuation.Uniformization.TrdegTwoSplit
 import Singularity.Valuation.UniformizationCorollaries
 
 /-!
@@ -21,14 +22,13 @@ The argument has two parts.
 
 ## Main definitions
 
-* `Singularity.IsBelowAbhyankar`: the rational rank of `V` is less than the transcendence degree of `E` over `k`. The definition does not use an algebra structure on `V`. For a residue field that is algebraic over `k`, it is the negation of `IsAbhyankarValuation`.
+* `Singularity.IsBelowAbhyankar` (defined in `Singularity/Valuation/Uniformization/TrdegTwoSplit.lean`): the rational rank of `V` is less than the transcendence degree of `E` over `k`. The definition does not use an algebra structure on `V`. For a residue field that is algebraic over `k`, it is the negation of `IsAbhyankarValuation` (`Singularity.isBelowAbhyankar_iff_not_isAbhyankarValuation`, in the same file).
 * `Singularity.FoliatedLogMonomializationOutsideOpenCaseNonAbhyankar`: `FoliatedLogMonomializationOutsideOpenCaseAlgebraic` for valuations that are not Abhyankar only. This is a hypothesis.
 * `Singularity.FoliatedLogMonomializationNonAbhyankar` and `Singularity.RegularCenterInseparableStepNonAbhyankar`: foliated log monomialization and the step of degree `p` for these valuations only.
 
 ## Main results
 
 * `Singularity.rationalRank_comap_le`: the rational rank of the restriction of a valuation to a subfield is at most the rational rank of the valuation.
-* `Singularity.isBelowAbhyankar_iff_not_isAbhyankarValuation`: for a residue field that is algebraic over `k`, `IsBelowAbhyankar` is the negation of `IsAbhyankarValuation`.
 * `Singularity.IsBelowAbhyankar.comap`: the property passes to a subfield with the same transcendence degree.
 * `Singularity.ringKrullDim_ne_one_of_outsideOpenCaseNonAbhyankar`: each valuation of the new hypothesis has a rank that is not 1.
 * `Singularity.foliatedLogMonomializationOutsideOpenCaseNonAbhyankar_of_outsideOpenCaseAlgebraic`: the new hypothesis is weaker than the old one.
@@ -95,24 +95,7 @@ end RationalRank
 
 section Below
 
-variable (k : Type*) [Field k] {E : Type*} [Field E] [Algebra k E]
-
-/-- **The rational rank is less than the transcendence degree.** The rational rank of the valuation subring `V` of `E` is less than `trdeg_k E`. The definition does not use an algebra structure on `V`, so it applies to the restriction of `V` to each subfield. For a residue field that is algebraic over `k`, it says that `V` is not an Abhyankar valuation (`Singularity.isBelowAbhyankar_iff_not_isAbhyankarValuation`). -/
-def IsBelowAbhyankar (V : ValuationSubring E) : Prop :=
-  rationalRank V < Algebra.trdeg k E
-
-variable {k}
-
-/-- **A valuation with an algebraic residue field is Abhyankar if and only if its rational rank is the transcendence degree.** Let `V` be a valuation of `E/k` with a residue field that is algebraic over `k`. Then `IsBelowAbhyankar k V` holds if and only if `V` is not an Abhyankar valuation. The direction from right to left uses the inequality of Abhyankar (`Singularity.abhyankar_inequality`). -/
-theorem isBelowAbhyankar_iff_not_isAbhyankarValuation (V : ValuationSubring E) [Algebra k V]
-    [IsScalarTower k V E] (hV : Algebra.IsAlgebraic k (ResidueField V)) :
-    IsBelowAbhyankar k V ↔ ¬ IsAbhyankarValuation k V := by
-  have h0 : Algebra.trdeg k (ResidueField V) = 0 := trdeg_eq_zero_iff.2 hV
-  have hle : rationalRank V ≤ Algebra.trdeg k E := by
-    have h := abhyankar_inequality V (k := k)
-    rwa [h0, add_zero] at h
-  rw [IsAbhyankarValuation, h0, add_zero]
-  exact ⟨fun h => h.ne, fun h => lt_of_le_of_ne hle h⟩
+variable {k : Type*} [Field k]
 
 /-- **The property passes to a subfield with the same transcendence degree.** Let `E → E'` be a map of extensions of `k` with `trdeg_k E' = trdeg_k E`, for example a finite extension. If the rational rank of `W` is less than `trdeg_k E'`, then the rational rank of `W ∩ E` is less than `trdeg_k E`. -/
 theorem IsBelowAbhyankar.comap {E E' : Type u} [Field E] [Field E'] [Algebra k E] [Algebra k E']

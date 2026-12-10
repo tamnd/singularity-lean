@@ -13,6 +13,7 @@ import Singularity.Valuation.Uniformization.PerronMatrix
 import Singularity.Valuation.Uniformization.PerronMonomial
 import Singularity.Valuation.Uniformization.Cores
 import Singularity.Valuation.Uniformization.TrdegTwoHard
+import Singularity.Valuation.Uniformization.TrdegTwoSplit
 import Singularity.Valuation.Uniformization.ValueSemigroupBasis
 import Singularity.Valuation.Uniformization.ParametersPrescribedValues
 import Singularity.Valuation.Uniformization.PerronTie
@@ -42,6 +43,7 @@ Some files of the topic stay in `Singularity/Valuation` for now, because files o
 * `Singularity.Valuation.Uniformization.PerronMonomial`: the monomialization of a polynomial by the Perron algorithm (Volume 5, Section 2.3).
 * `Singularity.Valuation.Uniformization.Cores`: the algebraic and numerical cores of results of Volume 5, Chapters 1 to 4.
 * `Singularity.Valuation.Uniformization.TrdegTwoHard`: the reduction of local uniformization in transcendence degree 2 to the hard rest of the valuations with an algebraic residue field (Volume 5, Proposition 3.1.2).
+* `Singularity.Valuation.Uniformization.TrdegTwoSplit`: the hypothesis `LocalUniformizationTrdegTwoHard` for this hard rest and the case split that reduces `LocalUniformizationTrdegTwo` to it. The main line imports this file (Volume 5, Proposition 3.1.2).
 * `Singularity.Valuation.Uniformization.ValueSemigroupBasis`: the value semigroup of a ring with fraction field `K` contains a basis of a value group of rank at least 2 (Lemma 3.1 of the research note on `LU^reg`, Volume 9, Section 12.18, Target T8).
 * `Singularity.Valuation.Uniformization.ParametersPrescribedValues`: a noetherian local ring dominated by a valuation of rank 1 has a system of parameters with prescribed values (Lemma 3.2 of the research note on `LU^reg`, Volume 9, Section 12.18, Target T8).
 * `Singularity.Valuation.Uniformization.PerronTie`: the toric step in at most 3 variables. The measure `‖γ‖ = ∑ |D i|` drops at each monoidal transform with a center `(t_i, t_j)`, so the descent ends (Lemma 3.3 of the research note on (MON), Volume 9, Section 12.18, Target T8).
