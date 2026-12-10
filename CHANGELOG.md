@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Jacobian minors at the primes of a power series ring (`Algebra/GRingJacobianMinors.lean`): `K[[X_1, ..., X_n]]` over a field of characteristic 0 has Jacobian minors for the partial derivatives at every prime (`hasJacobianMinorsAt_mvPowerSeries`), from a general height criterion and the chain rule for power series maps; stage G5 of Matsumura 32.4 in characteristic 0.
+- Complete local rings containing Q are G-rings (`Algebra/GRingJacobianCompletion.lean`): a regular algebra over a field of characteristic 0 with Jacobian minors at every prime is a G-ring (`isGRing_of_hasJacobianMinorsAt`), so `K[[X_1, ..., X_n]]` is a G-ring (`isGRing_mvPowerSeries_of_charZero`), and so is every complete Noetherian local ring whose residue field has characteristic 0 (`isGRing_of_isAdicComplete_of_charZero`); stage G5 of Matsumura 32.4 in characteristic 0.
 
 ## 0.11.163 - 2026-12-10
 

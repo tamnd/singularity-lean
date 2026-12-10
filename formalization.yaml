@@ -85597,6 +85597,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): over a field K of characteristic 0, the power series ring K[[X_1, ..., X_n]] has Jacobian minors, for the partial derivatives, at every prime. The proof uses a finite injective map K[[Z_1, ..., Z_d]] to R / P with d = dim R / P, the chain rule and separability of minimal polynomials in characteristic 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isRegularLocalRing_formalFibre_of_hasJacobianMinorsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): let A be a regular k-algebra with Jacobian minors at every prime, let P be a prime of A, L = A_P and L^ its completion. For each prime Q of L^ over the prime p of L, the ring L^_Q / p L^_Q is a regular local ring. The derivations extend to L^, and the Jacobian criterion applies in the regular local ring L^_Q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_hasJacobianMinorsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): a regular algebra over a field of characteristic 0 with Jacobian minors at every prime is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_mvPowerSeries_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): over a field K of characteristic 0, the power series ring K[[X_1, ..., X_n]] is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.isGRing_of_isAdicComplete_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G5 of [Mat89, Theorem 32.4] in characteristic 0 (Volume 1, Theorem 5.1.7, part 2): a Noetherian local ring that is complete for the adic topology of its maximal ideal and whose residue field has characteristic 0 is a G-ring. It has a coefficient field K, and by the theorem of Cohen it is a quotient of a power series ring over K. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.map_comap_ne_top
       kind: theorem
       status: proved
