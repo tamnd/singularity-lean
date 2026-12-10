@@ -42,9 +42,9 @@ namespace LinkFrame
 def IsGroupLawCoaction {K : Type*} [CommRing K] (θ : K →+* PowerSeries K) (c : K) : Prop :=
   ∀ f (a b : ℕ), PowerSeries.coeff a (θ (PowerSeries.coeff b (θ f))) =
     ∑ m ∈ Finset.range (a + b + 1), PowerSeries.coeff m (θ f) *
-      MvPolynomial.coeff (Finsupp.single 0 a + Finsupp.single 1 b)
-        ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c * MvPolynomial.X 0 *
-          MvPolynomial.X 1 : MvPolynomial (Fin 2) K) ^ m)
+      ((MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.C c * MvPolynomial.X 0 *
+          MvPolynomial.X 1 : MvPolynomial (Fin 2) K) ^ m).coeff
+        (Finsupp.single 0 a + Finsupp.single 1 b)
 
 variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
 
@@ -60,7 +60,7 @@ structure ChainConditions : Prop where
 
 /-- For a frame of torus rank `0` the constant map `f ↦ f` is the torus expansion. -/
 theorem isTorusExpansion_C (h : A.rank = 0) : A.IsTorusExpansion MvPowerSeries.C := by
-  haveI : IsEmpty (Fin A.rank) := by rw [h]; infer_instance
+  have : IsEmpty (Fin A.rank) := by rw [h]; infer_instance
   intro ℓ f _
   simp [Finset.univ_eq_empty]
 
@@ -70,7 +70,7 @@ theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.semi
   have hzero : ∀ c : ℝ, c / ∏ i, A.radius i ^
       (Finsupp.sumFinsuppEquivProdFinsupp (0 : Fin A.rank ⊕ Fin A.chainLength →₀ ℕ)).2 i = c := by
     intro c
-    simp [Finsupp.snd_sumFinsuppEquivProdFinsupp]
+    simp
   simp only [IsGaussOne, GaussLE, BethPoint.NormLE]
   refine ⟨fun d => ?_, fun c hc h => ?_⟩
   · by_cases hd : d = 0
@@ -78,7 +78,8 @@ theorem isGaussOne_C (w : A.Link) (a : A.X.presheaf.stalk w.centre) (ha : w.semi
       rw [MvPowerSeries.coeff_zero_C, hzero]
       exact ⟨a, 1, by rw [map_one]; exact one_pos, by rw [map_one, mul_one], by
         rw [map_one, mul_one]; exact w.le_one a⟩
-    · rw [MvPowerSeries.coeff_C, if_neg hd]
+    · rw [MvPowerSeries.coeff_C]
+      simp only [hd, ↓reduceIte]
       have hpos : 0 < 1 / ∏ i, A.radius i ^ (Finsupp.sumFinsuppEquivProdFinsupp d).2 i :=
         one_div_pos.mpr (Finset.prod_pos fun i _ => pow_pos (A.radius_pos i) _)
       exact ⟨0, 1, by rw [map_one]; exact one_pos, by rw [zero_mul, map_zero], by
@@ -96,7 +97,7 @@ theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A
     A.CodimLE (letI := A.algebraFunctionField; (Algebra.trdeg k A.X.functionField).toNat) := by
   intro w
   simp only [CodimLEAt]
-  refine ⟨τ, hτ, 0, Fin.elim0, Fin.elim0, Fin.elim0, Fin.elim0, by simp, Fin.elim0, Fin.elim0,
+  refine ⟨τ, hτ, 0, Fin.elim0, Fin.elim0, Fin.elim0, Fin.elim0, by simp, fun i => i.elim0, fun i => i.elim0,
     fun D q ⟨α, hα⟩ _ => ?_⟩
   have hα0 : α = 0 := Subsingleton.elim _ _
   subst hα0
@@ -107,7 +108,7 @@ theorem codimLE_trdeg {τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A
 
 /-- The trivial frames satisfy the chain conditions: the torus expansion is the constant map, and the chain is empty. -/
 theorem chainConditions_of_isTrivial (h : A.IsTrivial) : A.ChainConditions := by
-  haveI : IsEmpty (Fin A.chainLength) := by rw [h.2]; infer_instance
+  have : IsEmpty (Fin A.chainLength) := by rw [h.2]; infer_instance
   exact ⟨⟨_, A.isTorusExpansion_C h.1⟩, isEmptyElim⟩
 
 /-- Every frame with the chain conditions has codimension at most some `m` at every point of its link, namely `m = trdeg_k K` (`codimLE_trdeg`). -/

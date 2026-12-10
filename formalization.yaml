@@ -94357,3 +94357,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T3. Volume 10, Question 25.2.2, from Statement F to Statement T: a function field L in Omega with bounded derivations over a perfect k has for every c > 1 an almost orthogonal p-basis that is a separating transcendence basis, with the Hasse bound v(D^(I) g) v(tau)^I <= c^(2|I|) v(g) on its Taylor map.'
+    - name: Singularity.LinkFrame.IsGroupLawCoaction
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the flow is a coaction of the formal group law X + Y + c X Y, stated coefficientwise as a finite sum.'
+    - name: Singularity.LinkFrame.IsBoundaryMonomialRatAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a rational function is the image of a boundary monomial at the point.'
+    - name: Singularity.LinkFrame.ChainConditions
+      kind: structure
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the class of frames of the restated Statement P: a torus expansion exists and every flow of the chain is a group law coaction with c zero or a boundary monomial at every point.'
+    - name: Singularity.LinkFrame.isTorusExpansion_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: for torus rank 0 the constant map is the torus expansion.'
+    - name: Singularity.LinkFrame.isGaussOne_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a germ of norm 1 at the centre has Gauss norm 1.'
+    - name: Singularity.LinkFrame.codimLE_trdeg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: a frame with a torus expansion has codimension at most trdeg_k K at every point of its link.'
+    - name: Singularity.LinkFrame.chainConditions_of_isTrivial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: the trivial frames satisfy the chain conditions.'
+    - name: Singularity.LinkFrame.ChainConditions.exists_codimLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: every frame with the chain conditions has a codimension bound.'
