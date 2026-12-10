@@ -28,7 +28,7 @@ The conditions are proved one field of `ChainConditions` at a time. The torus ex
 * `LinkFrame.ClosureFrame.chainConditions`: a closure frame of a frame with the chain conditions has the chain conditions.
 -/
 
-open AlgebraicGeometry
+open AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -59,11 +59,8 @@ theorem algebraMap_stalkSpecializes {X : Scheme.{u}} [IrreducibleSpace X] {x y :
 /-- On an irreducible scheme, the map of the stalk at the generic point to the function field is the identity. -/
 theorem algebraMap_stalk_genericPoint {X : Scheme.{u}} [IrreducibleSpace X]
     (t : X.presheaf.stalk (genericPoint X)) :
-    algebraMap (X.presheaf.stalk (genericPoint X)) X.functionField t = t := by
-  have hid : (X.presheaf.stalkSpecializes (specializes_refl (genericPoint X))).hom t = t := by
-    rw [TopCat.Presheaf.stalkSpecializes_refl]
-    rfl
-  exact hid
+    algebraMap (X.presheaf.stalk (genericPoint X)) X.functionField t = t :=
+  rfl
 
 variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
 
@@ -91,9 +88,7 @@ theorem isRegularRatAt_stalkMap {c : A.X.functionField} (hc : ∀ x, A.IsRegular
     (genericPoint C.frame.X) z hz a'
   rw [IsFractionRing.injective (A.X.presheaf.stalk _) A.X.functionField
     ((algebraMap_stalkSpecializes _ a').trans (ha'.trans ha.symm))] at key
-  refine ⟨((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a', ?_⟩
-  rw [algebraMap_stalk_genericPoint]
-  exact key.symm
+  exact ⟨((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom a', key.symm⟩
 
 /-- **The flows of a closure frame are coactions.** Let the flow `θ_{i'}` of `A` that induces the flow `i` of `Z` be a coaction of `X + Y + c X Y`, and let `a` be a germ of `c` at the image `ξ` of the generic point of `Ỹ`. Then the flow `i` of `Z` is a coaction of `X + Y + c_Z X Y`, with `c_Z` the image of `a` in `K(Ỹ)`. -/
 theorem isGroupLawCoaction_flow (i : Fin C.frame.chainLength) {c : A.X.functionField}
