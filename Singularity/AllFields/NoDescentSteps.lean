@@ -181,15 +181,20 @@ theorem exists_variableChange_of_isPullback (E' : WeierstrassCurve Ω) [E'.IsEll
     ∃ E : WeierstrassCurve k, E.IsElliptic ∧
       ∃ C : WeierstrassCurve.VariableChange Ω, C • E.map (algebraMap k Ω) = E' := by
   classical
+  have hjeq {W W' : WeierstrassCurve Ω} [W.IsElliptic] [W'.IsElliptic] (h : W = W') :
+      W.j = W'.j := by
+    subst h
+    rfl
   have hj (σ : Ω ≃ₐ[k] Ω) : σ E'.j = E'.j := by
     obtain ⟨e, he⟩ := exists_iso_weierstrassProj_map_of_isPullback k E' hq σ
     obtain ⟨C, hC⟩ :=
       exists_variableChange_of_functionField_algEquiv (functionFieldAlgEquivOfIso e he)
-    have h := congrArg WeierstrassCurve.j hC
+    have h := hjeq hC
     rw [WeierstrassCurve.variableChange_j, WeierstrassCurve.map_j] at h
     exact h
   obtain ⟨j₀, hj₀⟩ := mem_range_of_forall_algEquiv_apply_eq hj
   exact ⟨WeierstrassCurve.ofJ j₀, inferInstance, WeierstrassCurve.exists_variableChange_of_j_eq
+    ((WeierstrassCurve.ofJ j₀).map (algebraMap k Ω)) E'
     (by rw [WeierstrassCurve.map_j, WeierstrassCurve.ofJ_j, hj₀])⟩
 
 end Step34
