@@ -96753,3 +96753,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): over a perfect field, given RescaledBaseCase and CorankZeroTight, every configuration of corank 0 with ground-fixing flows and polynomial models has a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.mem_range_map_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: a power series over K lies in the image of B[[T]] exactly when all its coefficients lie in the image of B.'
+    - name: Singularity.mem_range_of_isIntegralElem_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: for a normal domain D and an injective map f from D to a domain E, an element x of E integral over D with f(Q) x = f(P) and Q nonzero lies in the image of f.'
+    - name: Singularity.valuation_coeff_le_one_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: for a discrete valuation v of K with v at most 1 on S, a ring map theta from K to K[[T]] with theta(A) in S[[T]], and e in S integral over A with b e = a for a, b in A and b nonzero, every coefficient of theta(e) has value at most 1, since V[[T]] is regular and so normal for the valuation ring V. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.flow_mem_range_map_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: the integral closure lemma for flows: for a normal Noetherian local domain S with fraction field K and theta(A) in S[[T]], theta(e) lies in S[[T]] for every e in S integral over A and in the fraction field of the image of A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.flow_mem_range_map_of_unit
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: if s u = e with u a unit of S, theta has constant term the identity and theta(e), theta(u) lie in S[[T]], then theta(s) lies in S[[T]].'
+    - name: Singularity.flow_mem_range_map_of_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: the lift at a chart: if theta(R) lies in S[[T]], the coefficients of positive degree of theta(z_i) are integral over (z_i), z_j w_i = z_i, and every element of S is e / u with e, u integral over R[w_i] and u a unit, then theta(S) lies in S[[T]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.flow_mem_range_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: the lift to the stalks of a normalized blowup along an ideal a: if theta maps the local ring at x into the power series over the local ring at a point y over x, and the coefficients of positive degree of theta(f), f in a_x, are integral over a_x, then theta maps the local ring at y into its power series ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkPoint.normLE_of_isIntegralOverIdeal_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: at a point w of the link with pi = (g) at the centre, if g^(N m) q lies in the local ring and is integral over J, then |q|_w e^(-N m) <= |J|_w, the norm form of stability at radius e^(-N). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkPoint.normLE_coeff_of_mem_range_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: (C2) for an integral flow: if the rescaled series sum g^(N m) theta_m(f) T^m has coefficients in the local ring at the centre, then |theta_m(f)|_w e^(-N m) <= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkPoint.normLE_coeff_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1c, the lift of integral flows to a normalized blowup: (C3) for an integral flow: if g^(N m) theta_m(g) lies in (g), then |theta_m(g)|_w e^(-N m) <= |pi|_w. The axioms are propext, Classical.choice and Quot.sound.'

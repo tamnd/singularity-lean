@@ -127,6 +127,7 @@ import Singularity.Frames.ChainConditions
 import Singularity.Frames.TorusExpansion
 import Singularity.Frames.ChainConditionsOpen
 import Singularity.Frames.StableMonomial
+import Singularity.Frames.StableLift
 import Singularity.Frames.ChainConditionsRound
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
