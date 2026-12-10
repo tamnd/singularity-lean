@@ -24,6 +24,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Changed
 - Proposition 9.1.2(c) is no longer a hypothesis in characteristic p: the named statement KatoLogRefinement is filled with katoLogRefinement_of_field at its four uses (the remark after Proposition 9.3.7, Proposition 9.3.3, Proposition 9.3.5(3) and Proposition 9.1.2(c) on a model in Theorem 12.3.1), and the hypothesis is dropped from Propositions 9.3.3, 9.3.7 and 9.3.8, Proposition 11.3.2, Lemma 12.3.2 and Theorem 12.3.1. OneBlowupInputs loses its field katoLogRefinement. OneBlowupInputs.of_charP loses its arguments hKR and hCN: it fills the field katoChartNear with katoChartNear p, so it takes only the toric step hT.
 
+## 0.11.141 - 2026-12-10
+
+Kato rows 2 and 3 are complete in characteristic p. A log regular scheme of finite type over an F-finite field of characteristic p has a log fan, with no hypotheses, and KatoLogRefinement is no longer a hypothesis anywhere in characteristic p, so OneBlowupInputs.of_charP takes only the toric step. Proposition 6.4.4 is proved with the chart of the book and over a ring, Theorem 6.5.6 holds in characteristic p from log fans, and the excellent case of Theorem 1.1.6 no longer takes the Nagata hypothesis.
+
+### Added
+
+- `LogChartLocalRank`: the rank count of a log chart at a localization (#2920).
+- `LogRegularResolutionCharP` and `logRegularResolutionCharP_of_logFanData`: Theorem 6.5.6 in characteristic p from log fans (#2921).
+- `generizationPrime`, `isLocalization_stalkSpecializes` and `generizationEquiv`: generizations and the primes of a local ring (#2922).
+- `logFanComplex`, `exists_logFanData` and `nonempty_logFanData`: the log fan of a log regular scheme of finite type over an F-finite field of characteristic p, with no hypotheses (#2926).
+- `Toric.exists_logChart_localization_of_isCompl`: Proposition 6.4.4 with the chart q -> chi^q of the book and over a ring (#2930).
+
+### Changed
+
+- The excellent case of Theorem 1.1.6 in Archive/Singularity/Curves/Excellent.lean uses `excellentIsNagataRing` instead of a hypothesis (#2919).
+- KatoLogRefinement is no longer a hypothesis in characteristic p, and `OneBlowupInputs.of_charP` takes only the toric step (#2927).
+- Six slow `AlgebraicIndependent.comp` calls in the T1 and T2 valuation files give the injection explicitly, cutting each file from about 150 seconds to under 80 (#2923).
+- 6 more unused imports are removed, cutting rebuild cascades (#2913).
+- Dead code sweep 1 removes 29 unused declarations from Singularity/Algebra (#2928).
+- The unregistered book declarations of Volumes 1 to 6 are registered in formalization.yaml (#2924, #2925, #2929).
+
 ## 0.11.140 - 2026-12-10
 
 Charts of log regular schemes spread out in characteristic p: KatoChartNear and the openness of the log regular locus (Theorem 6.3.5(2)) are now proved for schemes of finite type over an F-finite field of characteristic p, so Kato row 1 is complete. Kato row 3 gains canonical monoid maps between log charts, face maps at a specialization and a cone complex from surjective monoid maps, and the non Noetherian case of Theorem 6.4.5(3) gains the Rees blowup.
