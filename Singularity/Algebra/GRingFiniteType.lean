@@ -33,10 +33,12 @@ characteristic `0`, through Dedekind domains. It does not give the step for a lo
 
 ## Main results
 
-* `Singularity.Algebra.isRegularAlgebra_adicCompletion_of_isLocalization`,
+* `Singularity.Algebra.IsGRingAt`, `Singularity.Algebra.isGRing_iff`: the G-ring condition at a
+  prime `Q`, that `A_Q → (A_Q)^` is regular.
+* `Singularity.Algebra.IsGRingAt.of_isLocalization`,
   `Singularity.Algebra.isGRing_of_forall_isLocalization`: the formal fibres at a prime `Q` are
   those of a localization at a submonoid missing `Q`.
-* `Singularity.Algebra.isRegularAlgebra_adicCompletion_polynomial_of_localization`,
+* `Singularity.Algebra.isGRingAt_polynomial_of_localization`,
   `Singularity.Algebra.isGRing_polynomial_of_forall_localization`: the formal fibres of `A[X]` at
   `Q` are those of `A_p[X]` at a prime over the maximal ideal of `A_p`, with `p = Q ∩ A`.
 * `Singularity.Algebra.isGRing_polynomial_of_isLocalRing`,
@@ -65,17 +67,26 @@ namespace Singularity.Algebra
 
 open IsLocalRing Polynomial
 
+/-- The formal fibres of `A` at a prime `Q` are geometrically regular: the map `A_Q → (A_Q)^` is
+regular. A ring is a G-ring if this holds at every prime (`Singularity.Algebra.isGRing_iff`). -/
+def IsGRingAt {A : Type u} [CommRing A] (Q : Ideal A) [Q.IsPrime] : Prop :=
+  IsRegularAlgebra (Localization.AtPrime Q)
+    (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q))
+
+/-- A ring is a G-ring if and only if its formal fibres at every prime are geometrically
+regular. -/
+theorem isGRing_iff {A : Type u} [CommRing A] :
+    IsGRing A ↔ ∀ (Q : Ideal A) [Q.IsPrime], IsGRingAt Q :=
+  Iff.rfl
+
 /-- Let `S` be a localization of `A` at a submonoid `M`, let `P` be a prime of `S` and let `Q` be
 the prime of `A` under `P`. If `S_P → (S_P)^` is regular, then `A_Q → (A_Q)^` is regular. The ring
 `S_P` is a localization of `A` at `Q`. -/
-theorem isRegularAlgebra_adicCompletion_of_isLocalization {A S : Type u} [CommRing A] [CommRing S]
+theorem IsGRingAt.of_isLocalization {A S : Type u} [CommRing A] [CommRing S]
     [Algebra A S] (M : Submonoid A) [IsLocalization M S] (P : Ideal S) [P.IsPrime] (Q : Ideal A)
     [Q.IsPrime] (hQ : P.comap (algebraMap A S) = Q)
-    (h : IsRegularAlgebra (Localization.AtPrime P)
-      (AdicCompletion (maximalIdeal (Localization.AtPrime P)) (Localization.AtPrime P))) :
-    IsRegularAlgebra (Localization.AtPrime Q)
-      (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)) := by
-  haveI : IsScalarTower A S (Localization.AtPrime P) := IsScalarTower.of_algebraMap_eq' rfl
+    (h : IsGRingAt P) : IsGRingAt Q := by
+  have : IsScalarTower A S (Localization.AtPrime P) := IsScalarTower.of_algebraMap_eq' rfl
   have hm : (P.comap (algebraMap A S)).primeCompl = Q.primeCompl :=
     Submonoid.ext fun x => by rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, hQ]
   have hl : IsLocalization (P.comap (algebraMap A S)).primeCompl (Localization.AtPrime P) :=
@@ -95,37 +106,35 @@ theorem isGRing_of_forall_isLocalization {A : Type u} [CommRing A]
     IsGRing A := by
   intro Q hQ
   obtain ⟨M, S, _, _, _, hd, hS⟩ := h Q hQ
-  haveI : (Q.map (algebraMap A S)).IsPrime :=
+  have : (Q.map (algebraMap A S)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint M S Q hQ hd
-  exact isRegularAlgebra_adicCompletion_of_isLocalization M (Q.map (algebraMap A S)) Q
+  exact IsGRingAt.of_isLocalization M (Q.map (algebraMap A S)) Q
     (IsLocalization.under_map_of_isPrime_disjoint M S hQ hd) (hS _)
 
 /-- Let `A` be a ring, let `Q` be a prime of `A[X]` and let `p = Q ∩ A`. Suppose that for each
 prime `Q'` of `A_p[X]` over the maximal ideal of `A_p`, the map `A_p[X]_Q' → (A_p[X]_Q')^` is
 regular. Then `A[X]_Q → (A[X]_Q)^` is regular. The ring `A_p[X]` is the localization of `A[X]` at
 the image of `A \ p`, which misses `Q`, and `Q A_p[X]` lies over the maximal ideal of `A_p`. -/
-theorem isRegularAlgebra_adicCompletion_polynomial_of_localization {A : Type u} [CommRing A]
+theorem isGRingAt_polynomial_of_localization {A : Type u} [CommRing A]
     (Q : Ideal A[X]) [Q.IsPrime]
     (h : ∀ (Q' : Ideal (Localization.AtPrime (Q.comap (C : A →+* A[X])))[X]) [Q'.IsPrime],
       Q'.comap C = maximalIdeal (Localization.AtPrime (Q.comap (C : A →+* A[X]))) →
-      IsRegularAlgebra (Localization.AtPrime Q')
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q')) (Localization.AtPrime Q'))) :
-    IsRegularAlgebra (Localization.AtPrime Q)
-      (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)) := by
+        IsGRingAt Q') :
+    IsGRingAt Q := by
   set p : Ideal A := Q.comap (C : A →+* A[X]) with hp
   let L := Localization.AtPrime p
-  letI : Algebra A[X] L[X] := Polynomial.algebra A L
-  haveI : IsLocalization (p.primeCompl.map (C : A →+* A[X])) L[X] :=
+  let : Algebra A[X] L[X] := Polynomial.algebra A L
+  have : IsLocalization (p.primeCompl.map (C : A →+* A[X])) L[X] :=
     Polynomial.isLocalization p.primeCompl L
   have hd : Disjoint ((p.primeCompl.map (C : A →+* A[X]) : Submonoid A[X]) : Set A[X]) Q := by
     refine Set.disjoint_left.mpr fun x hx hxQ => ?_
     obtain ⟨a, ha, rfl⟩ := hx
     exact (Ideal.mem_primeCompl_iff.mp ha) (Ideal.mem_comap.mpr hxQ)
-  haveI hP : (Q.map (algebraMap A[X] L[X])).IsPrime :=
+  have hP : (Q.map (algebraMap A[X] L[X])).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint _ L[X] Q ‹_› hd
   have hQ : (Q.map (algebraMap A[X] L[X])).comap (algebraMap A[X] L[X]) = Q :=
     IsLocalization.under_map_of_isPrime_disjoint _ L[X] ‹_› hd
-  refine isRegularAlgebra_adicCompletion_of_isLocalization _ _ Q hQ (h _ ?_)
+  refine IsGRingAt.of_isLocalization _ _ Q hQ (h _ ?_)
   have hsq : (C : L →+* L[X]).comp (algebraMap A L) = (algebraMap A[X] L[X]).comp C :=
     RingHom.ext fun a => by simp [Polynomial.algebraMap_def]
   have hc : ((Q.map (algebraMap A[X] L[X])).comap (C : L →+* L[X])).under A = p := by
@@ -137,11 +146,9 @@ theorem isRegularAlgebra_adicCompletion_polynomial_of_localization {A : Type u} 
 every prime `Q'` of `A_p[X]` over the maximal ideal of `A_p`, then `A[X]` is a G-ring. -/
 theorem isGRing_polynomial_of_forall_localization {A : Type u} [CommRing A]
     (h : ∀ (p : Ideal A) [p.IsPrime] (Q' : Ideal (Localization.AtPrime p)[X]) [Q'.IsPrime],
-      Q'.comap C = maximalIdeal (Localization.AtPrime p) →
-      IsRegularAlgebra (Localization.AtPrime Q')
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q')) (Localization.AtPrime Q'))) :
+      Q'.comap C = maximalIdeal (Localization.AtPrime p) → IsGRingAt Q') :
     IsGRing A[X] := fun Q _ =>
-  isRegularAlgebra_adicCompletion_polynomial_of_localization Q fun Q' _ hQ' => h _ Q' hQ'
+  isGRingAt_polynomial_of_localization Q fun Q' _ hQ' => h _ Q' hQ'
 
 /-- Let `R` be a ring. Suppose that for every Noetherian local G-ring `A` over `R` and every prime
 `Q` of `A[X]` over the maximal ideal of `A`, the map `A[X]_Q → (A[X]_Q)^` is regular. Then `A[X]`
@@ -149,9 +156,7 @@ is a G-ring for every Noetherian G-ring `A` over `R`. The ring `A_p` is a Noethe
 over `R` for every prime `p` of `A`. -/
 theorem isGRing_polynomial_of_isLocalRing (R : Type v) [CommRing R]
     (hpoly : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra R A],
-      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A →
-      IsRegularAlgebra (Localization.AtPrime Q)
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)))
+      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A → IsGRingAt Q)
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra R A] (hA : IsGRing A) :
     IsGRing A[X] :=
   isGRing_polynomial_of_forall_localization fun p _ =>
@@ -162,9 +167,7 @@ theorem isGRing_polynomial_of_isLocalRing (R : Type v) [CommRing R]
 `A[X_1, ..., X_n]` is a G-ring for every Noetherian G-ring `A` over `R`. -/
 theorem isGRing_mvPolynomial_of_isLocalRing (R : Type v) [CommRing R]
     (hpoly : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra R A],
-      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A →
-      IsRegularAlgebra (Localization.AtPrime Q)
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)))
+      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A → IsGRingAt Q)
     {A : Type u} [CommRing A] [IsNoetherianRing A] [Algebra R A] (hA : IsGRing A) (n : ℕ) :
     IsGRing (MvPolynomial (Fin n) A) := by
   induction n with
@@ -180,9 +183,7 @@ G-ring (Theorem 5.1.7, part 2, given the step). The ring `B` is a quotient of
 `A[X_1, ..., X_n]`. -/
 theorem isGRing_of_finiteType_of_isLocalRing (R : Type v) [CommRing R]
     (hpoly : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra R A],
-      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A →
-      IsRegularAlgebra (Localization.AtPrime Q)
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)))
+      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A → IsGRingAt Q)
     {A B : Type u} [CommRing A] [IsNoetherianRing A] [Algebra R A] [CommRing B] [Algebra A B]
     [Algebra.FiniteType A B] (hA : IsGRing A) : IsGRing B := by
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp ‹Algebra.FiniteType A B›
@@ -194,9 +195,7 @@ a quasi-excellent ring over `R`, and let `B` be a finitely generated `A`-algebra
 quasi-excellent (Theorem 5.2.8, part 2, given the step). -/
 theorem IsQuasiExcellent.of_finiteType_of_isLocalRing (R : Type v) [CommRing R]
     (hpoly : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra R A],
-      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A →
-      IsRegularAlgebra (Localization.AtPrime Q)
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)))
+      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A → IsGRingAt Q)
     {A : Type u} [CommRing A] [Algebra R A] (h : IsQuasiExcellent A) (B : Type u) [CommRing B]
     [Algebra A B] [Algebra.FiniteType A B] : IsQuasiExcellent B :=
   haveI := h.isNoetherianRing
@@ -208,9 +207,7 @@ an excellent ring over `R`, and let `B` be a finitely generated `A`-algebra. The
 excellent (Theorem 5.2.8, part 2, given the step). -/
 theorem IsExcellent.of_finiteType_of_isLocalRing (R : Type v) [CommRing R]
     (hpoly : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra R A],
-      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A →
-      IsRegularAlgebra (Localization.AtPrime Q)
-        (AdicCompletion (maximalIdeal (Localization.AtPrime Q)) (Localization.AtPrime Q)))
+      IsGRing A → ∀ (Q : Ideal A[X]) [Q.IsPrime], Q.comap C = maximalIdeal A → IsGRingAt Q)
     {A : Type u} [CommRing A] [Algebra R A] (h : IsExcellent A) (B : Type u) [CommRing B]
     [Algebra A B] [Algebra.FiniteType A B] : IsExcellent B :=
   haveI := h.isQuasiExcellent.isNoetherianRing

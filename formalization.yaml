@@ -85512,7 +85512,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, over a field of characteristic 0 ([Mat89, Theorem 32.4]): a finitely generated algebra over a finitely generated algebra over a field of characteristic 0 is quasi-excellent, since it is finitely generated over the field. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_of_isLocalization
+    - name: Singularity.Algebra.IsGRingAt
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): the G-ring condition at a prime Q of A, that A_Q to its completion is regular (Definition 5.1.5 at one prime).'
+    - name: Singularity.Algebra.isGRing_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): a ring is a G-ring if and only if the G-ring condition holds at every prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsGRingAt.of_isLocalization
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let S be a localization of A at a submonoid, let P be a prime of S and let Q be the prime of A under P. If S_P to its completion is regular, then so is A_Q to its completion, since S_P is a localization of A at Q. The axioms are propext, Classical.choice and Quot.sound.'
@@ -85520,7 +85528,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): a ring is a G-ring if each prime Q misses a submonoid M such that a localization at M is a G-ring. The axioms are propext, Classical.choice and Quot.sound.'
-    - name: Singularity.Algebra.isRegularAlgebra_adicCompletion_polynomial_of_localization
+    - name: Singularity.Algebra.isGRingAt_polynomial_of_localization
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G6 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): let Q be a prime of A[X] and p = Q ∩ A. If A_p[X]_Q'' to its completion is regular for every prime Q'' of A_p[X] over the maximal ideal of A_p, then A[X]_Q to its completion is regular, since A_p[X] is the localization of A[X] at the image of the complement of p. The axioms are propext, Classical.choice and Quot.sound.'
