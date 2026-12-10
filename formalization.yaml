@@ -96193,6 +96193,74 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a c-near-orthogonal p-basis tau, c >= 1, and small translations epsilon_i (bounded by xi |tau_i| at rho, c^2 xi <= 1) with the double flow equal to Phi_epsilon on tau, the defect satisfies |theta_m theta_l g - C(m + l, l) theta_(m + l) g| rho^(m + l) <= c^2 xi times the Gauss norm of theta g at rho, the bound almostAdditive of a convergent stable family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeffDeriv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the derivation D of K applied to each coefficient of a power series, as an additive map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_coeffDeriv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the coefficient of X^e in coeffDeriv D F is D applied to the coefficient of X^e in F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeffDeriv_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Leibniz rule D(F G) = F D(G) + D(F) G for coefficientwise derivatives. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeffDeriv_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the coefficientwise derivative of a constant series C a is C (D a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeffDeriv_subst_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: coefficientwise derivatives commute with the substitution u -> s + t. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.eq_zero_of_twisted
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: an additive map E : K -> R with E(a b) = phi(a) E(b) + phi(b) E(a) for a ring map phi vanishes on K if it vanishes on a p-basis, since it kills p-th powers and monomials in the basis. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.coeffDeriv_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the chain rule D phi(g) = sum_k phi(d_k g) D phi(tau_k) for a ring map phi : K -> K[[X]] and a derivation D applied coefficientwise, where d_k are the derivations of the p-basis tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.pderiv
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the derivation d_j of a finite p-basis as an absolute derivation of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.pderiv_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the absolute derivation d_j of a p-basis is derivFun j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.flowJacobian
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Jacobian of a ring map theta : K -> K[[X]] along a p-basis tau, the matrix d_j theta(tau_i) with d_j applied to each coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.constantCoeff_flowJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if theta has constant term the identity, its Jacobian along tau has constant term the identity matrix. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.constantCoeff_det_flowJacobian
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if theta has constant term the identity, the determinant of its Jacobian along tau has constant term 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.coeff_extendCoeffwise_mul_sumFlatten_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the coefficient of X^I Y^J in theta^(Y)(F) G(Y) is the coefficient of Y^J in theta(F_I) G. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.flowJacobian_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Jacobian of the iterated flow theta_2^(Y) o theta_1 is theta_2^(Y)(J_theta_1) times J_theta_2(Y), by the chain rule. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.det_flowJacobian_doubleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the determinant of the Jacobian of the double flow theta^(t) o theta^(s) is theta^(t)(d) d(t), where d is the determinant of the Jacobian of theta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.valuation_derivFun_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the Hasse bound |d_j a| |tau_j| <= c^2 |a| for the derivations of a c-near-orthogonal p-basis, c >= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.seriesBdd_coeffDeriv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if a power series F is bounded by B at a radius rho, then tau_j d_j F, with d_j applied to each coefficient, is bounded by c^2 B at rho. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
