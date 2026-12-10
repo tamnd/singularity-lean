@@ -33001,6 +33001,22 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), block (a) of box G8, Volume IX, Corollary 9.5.59, part 1, of the handbook. IsExchange.stops with hT replaced by the algebraic maximality of the henselization of K_0 and the hypothesis that F^h is immediate over K_0.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_valuation_eval_eq_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume IX, Lemma 9.4.7 of the handbook, the case where eta is not dense, in the form of sequences. Let t be a limit of a pCs c in K of transcendental type, and let g be a nonzero polynomial over F with g(t) = 0. Then from some index on the value of g(c n) is the value of the k-th Hasse derivative of g at t times the k-th power of the value of t - c n, for one k at least 1.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_isTranscendentalPseudoLimit_div
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume IX, Lemma 9.4.7 of the handbook, the case where eta is not dense, in the form of sequences. Let t be a limit of a pCs c in K of transcendental type, and let P and Q be polynomials over K with Q nonzero and P not a constant multiple of Q. Then a tail of the sequence P(c n)/Q(c n) is a pCs in K of transcendental type with the limit P(t)/Q(t).'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_isTranscendentalPseudoLimit_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume IX, Lemma 9.4.7 of the handbook, the case where eta is not dense, in the form of sequences. Let t be a limit of a pCs in K of transcendental type, and let y lie in K(t) and not in K. Then y is a limit of a pCs in K of transcendental type.'
+    - name: Singularity.IsTranscendentalPseudoLimit.exists_isTranscendentalPseudoLimit_of_mem_sup
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), Volume IX, Lemma 9.4.7 of the handbook, the case where eta is not dense, in the form of sequences. Let B be an intermediate field of F over k, let t be a limit of a pCs in B of transcendental type, and let y lie in the compositum of B and k(t) and not in B. Then y is a limit of a pCs in B of transcendental type. This is the input of Theorem 9.4.10, part A3.'
     - name: Singularity.T5Data.isAlgebraicallyMaximalIn_henselization_baseField
       kind: theorem
       status: proved
