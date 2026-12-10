@@ -28,6 +28,7 @@ import Singularity.Control.LogChartStratum
 import Singularity.Control.LogStratumPrime
 import Singularity.Control.LogConeComplex
 import Singularity.Control.LogFanFace
+import Singularity.Control.LogRegularResolutionCharP
 import Singularity.Control.LogFanLocal
 import Singularity.Control.LogChartCanonical
 import Singularity.Control.FaceMapComplex
