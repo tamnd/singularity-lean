@@ -14,6 +14,7 @@ import Singularity.Flows.Terminal.Ranks
 import Singularity.Flows.Terminal.SliceDensity
 import Singularity.Flows.Terminal.SliceResidue
 import Singularity.Flows.Terminal.StableFamily
+import Singularity.Flows.Terminal.TeichmullerSection
 import Singularity.Flows.Terminal.Weierstrass
 
 /-!
@@ -33,5 +34,6 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.SliceDensity`: a subfield `M` of `L^h` whose limits contain a finitely generated `L` with bounded derivations has `L` separable over it, so `l(W)^h = L^h` and `trdeg l + 1 = trdeg L` for the coefficient field `l` of a slice and its variable `W`.
 * `Singularity.Flows.Terminal.SliceResidue`: the slice `W = 0` of a Weierstrass divisor: the quotient seminorm, the maximal ideal of the slice, the valuation of its residue field, the Gauss lemma for the family, and a smaller radius that contracts the ideal of the slice.
 * `Singularity.Flows.Terminal.StableFamily`: the Gauss norm of the family `θ_m` at a radius `ρ`, elements of index zero, convergent stable families, and the choice of a radius outside the divisible hull of the value group.
+* `Singularity.Flows.Terminal.TeichmullerSection`: the Teichmueller section along an almost orthogonal `p`-basis: the iterates of the Teichmueller step converge to a ring map into a complete valued field that sends the `p`-basis to the given lifts.
 * `Singularity.Flows.Terminal.Weierstrass`: a convergent stable family in characteristic `p` has a Weierstrass divisor, whose dominant index is a power of `p`.
 -/
