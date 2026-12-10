@@ -88769,3 +88769,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Appendix A.3.2 of the handbook (map node SG0V10A302), charts spread out [Kat94, (7.1), (11.6)], step 7 of the row 1 plan for schemes of finite type over a field of characteristic p: Theorem 6.3.5(2) (node SG0V10060Q) in characteristic p, item A.3.1(b) of Appendix A: the named statement KatoLogRegularLocusOpen p holds, from katoChartNear and katoLogRegularLocusOpen_of_katoChartNear. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsReesBlowupChart
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 1, the blowup glued from Proj of Rees algebras: over an open chart j : Spec A -> X on which the ideal sheaf D is the ideal sheaf of an ideal I of A, the morphism f is isomorphic to the affine blowup Proj of the Rees algebra of I over Spec A [Stacks, Tag 0805].'
+    - name: Singularity.IsReesBlowup
+      kind: definition
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 1, the blowup glued from Proj of Rees algebras: f : Y -> X is the blowup of X along D if every point of X lies in such a chart [Stacks, Tag 0806]. This needs no Noetherian hypothesis, unlike Singularity.IsBlowup, which is the universal property among locally Noetherian schemes.'
+    - name: Singularity.IsReesBlowupChart.isBlowup_morphismRestrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 1, the blowup glued from Proj of Rees algebras: on a locally Noetherian X, over the image of a chart, f is the blowup by the universal property.'
+    - name: Singularity.IsReesBlowup.isBlowup
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 1, the blowup glued from Proj of Rees algebras: on a locally Noetherian X, the blowup glued from Proj of Rees algebras is the blowup by the universal property, so the two forms agree where both apply.'
