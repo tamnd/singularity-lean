@@ -79757,6 +79757,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W3 (finite k). Volume 10, Section 16.6 of the handbook, the third claim after Statement 16.6.4, separating polynomials over a finite field: for k finite, Q in Omega^2 with |Q_nu| <= 1, 0 < rho <= 1 and finitely many P with max_nu |P_nu - Q_nu| >= rho and |P_1 - Q_1| <= |P_0 - Q_0| whenever both differences are less than 1, some q in k[X_0, X_1] has |q(P) - q(Q)| >= rho for every P. The proof uses B. H. Neumanns lemma on coverings by finitely many cosets.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.absVal_coordIn_le_normalizerIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2. Volume 10, Theorem 16.4.6 of the handbook (first inequality, with constant 1 and no thickness), with Lemma 13.3.6: the coordinates of a regular local chart satisfy |z_j| <= |nu_j|.'
+    - name: Singularity.Monomialization.exists_pIndependent_derivation_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2. Volume 10, Theorem 16.4.6 of the handbook (first inequality, with constant 1 and no thickness), with Lemma 13.3.6: the tower: for 0 < rho <= dist(a, l^p), mu > 1 and a finite set S in l, there is a finite Y with {a} and Y p-independent and generating the same field over k l^p as {a} and S, such that every k-derivation D of l with D(a) = 1 and D(Y) = 0 has |D(t)| rho <= mu^((p - 1)(|S| + 1)) |t| for t in a given finite subset.'
+    - name: Singularity.Monomialization.pPowerDistance_le_sup_logDual
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W2. Volume 10, Theorem 16.4.6 of the handbook (first inequality, with constant 1 and no thickness), with Lemma 13.3.6: log-dual derivations detect p-th powers: over a perfect field k of characteristic p, for a regular local chart of l (for instance a monomial chart) with log-dual derivations d_j, dist(a, l^p) <= max_j |d_j(a)| for every a in l.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
