@@ -93213,3 +93213,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC5). Volume 10, Lemma 21.1.8(a) for formal flows (map node SG0V102106): an extension of a formal flow to L(u) that fixes a Gauss tuple u is tight wherever the flow is. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsHenselClosed.mem_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Definition 20.2.5 (map node SG0V10200D): Newton lemma over a Hensel closed ring S: if P has coefficients in S ∩ O, c ∈ S ∩ O, d is the derivative of P at c, P(c)/d^2 ∈ S and |P(c)| < |d|^2, then every root x of P with |x - c| < |d| lies in S. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_finset_of_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Definition 20.2.5 (map node SG0V10200D): every element of absolute value at most 1 of the henselization of F lies in every Hensel closed ring that contains a certain finite subset of F of elements of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hensClosure_inf_integer
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Definition 20.2.5 (map node SG0V10200D): the Hensel closure of F ∩ O equals F^h ∩ O. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.isToricRefinement_toricChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Definition 20.3.2 (map node SG0V10210A): the chart produced by the toric refinement step of Theorem 20.4.1 is a toric refinement with an exponent matrix of determinant ±1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_isToricRefinement_isStableAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8a). Volume 10, Section 21.2, the fourth step of the corank 0 case (map node SG0V10210A): for a monomial chart with c = 0, a Gauss tuple a of radius 1 and finitely many isometric automorphisms that fix k and map the henselization of L(a) onto itself, there is a toric refinement of the chart at which all of them are stable. This does not change the status of Question 21.3.3, whose flows are generic flows with group laws. The axioms are propext, Classical.choice and Quot.sound.'
