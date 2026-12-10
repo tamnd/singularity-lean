@@ -463,6 +463,7 @@ import Singularity.Algebra.NagataRingGenericFibre
 import Singularity.Algebra.GRingPermanence
 import Singularity.Algebra.GRingQuotient
 import Singularity.Algebra.GRingCharZeroFiniteType
+import Singularity.Algebra.GeomRegularBaseChange
 import Singularity.Algebra.GRingCharZeroJacobian
 import Singularity.Algebra.GRingCharZero
 import Singularity.Algebra.ExcellentPermanence

@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Geometric regularity under a finitely generated field extension (`Algebra/GeomRegularBaseChange.lean`): a separable base change `B ⊗_k K` of a regular ring is regular when it is Noetherian, regularity descends along it, and over a field of characteristic 0 the ring `K ⊗_k B` is geometrically regular over a finitely generated extension `K` if and only if `B` is geometrically regular over `k` (`IsGeometricallyRegular.tensorProduct_of_charZero`).
+
 ## 0.11.159 - 2026-12-10
 
 Finitely generated algebras over a field of characteristic 0 are excellent with no G-ring hypothesis, schemes locally of finite type over such a field get a quasi-excellent affine cover, and Matsumura 32.4 is reduced to one polynomial step over a local G-ring.
