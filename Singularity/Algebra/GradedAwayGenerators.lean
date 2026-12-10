@@ -242,11 +242,6 @@ theorem val_mapId_away_mk {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) {P : Submonoid A
     (mapId 𝒜 h (Away.mk 𝒜 hf n a ha)).val = Localization.mk a ⟨f ^ n, h ⟨n, rfl⟩⟩ :=
   rfl
 
-/-- The map `A_(f) → A_(P)` sends `a / 1` to `a / 1` for `a` of degree zero. -/
-theorem mapId_fromZeroRingHom {P P' : Submonoid A} (h : P ≤ P') (a : 𝒜 0) :
-    mapId 𝒜 h (fromZeroRingHom 𝒜 P a) = fromZeroRingHom 𝒜 P' a :=
-  rfl
-
 /-- A fraction `a / b` with `a` outside a prime `P` is a unit of the localization at `P`. -/
 theorem isUnit_localization_mk {P : Ideal A} [P.IsPrime] {a : A} (ha : a ∈ P.primeCompl)
     (b : P.primeCompl) : IsUnit (Localization.mk a b : Localization P.primeCompl) := by

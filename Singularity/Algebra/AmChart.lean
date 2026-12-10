@@ -146,14 +146,6 @@ theorem isRegular_amX_z : IsRegular (amX k m .z) :=
 /-- The localization `A_z`. -/
 abbrev AmLoc := Localization.Away (amX k m .z)
 
-/-- The localization map `A → A_z` is injective. -/
-theorem amLoc_algebraMap_injective : Function.Injective (algebraMap (AmRing k m) (AmLoc k m)) := by
-  rw [injective_iff_map_eq_zero]
-  intro a ha
-  obtain ⟨⟨u, n, rfl⟩, hu⟩ := (IsLocalization.map_eq_zero_iff
-    (Submonoid.powers (amX k m .z)) _ a).mp ha
-  exact ((isRegular_amX_z k m).pow n).left.mul_left_eq_zero_iff.mp (by simpa using hu)
-
 /-- The fraction `p/z` in `A_z`. -/
 noncomputable def amDiv (p : AmRing k m) : AmLoc k m :=
   algebraMap _ _ p * IsLocalization.Away.invSelf (amX k m .z)
@@ -370,25 +362,6 @@ theorem amChartHom_range (hm : 1 ≤ m) : (amChartHom k m hm).range = amChart k 
 noncomputable def amChartEquiv (hm : 2 ≤ m) : AmChartRing k m ≃ₐ[k] amChart k m :=
   (AlgEquiv.ofInjective _ (amChartHom_injective k m hm)).trans
     (Subalgebra.equivOfEq _ _ (amChartHom_range k m (by omega)))
-
-theorem amChartEquiv_apply (hm : 2 ≤ m) (q : AmChartRing k m) :
-    (amChartEquiv k m hm q : AmLoc k m) = amChartHom k m (by omega) q :=
-  rfl
-
-/-- The isomorphism `B ≅ A[x/z, y/z]` maps `z` to `z`. -/
-theorem amChartEquiv_z (hm : 2 ≤ m) :
-    (amChartEquiv k m hm (amChartX k m .z) : AmLoc k m) = algebraMap _ _ (amX k m .z) :=
-  (amChartEquiv_apply k m hm _).trans (amChartHom_X k m _ _)
-
-/-- The isomorphism `B ≅ A[x/z, y/z]` maps `a` to `x/z`. -/
-theorem amChartEquiv_a (hm : 2 ≤ m) :
-    (amChartEquiv k m hm (amChartX k m .a) : AmLoc k m) = amDiv k m (amX k m .x) :=
-  (amChartEquiv_apply k m hm _).trans (amChartHom_X k m _ _)
-
-/-- The isomorphism `B ≅ A[x/z, y/z]` maps `b` to `y/z`. -/
-theorem amChartEquiv_b (hm : 2 ≤ m) :
-    (amChartEquiv k m hm (amChartX k m .b) : AmLoc k m) = amDiv k m (amX k m .y) :=
-  (amChartEquiv_apply k m hm _).trans (amChartHom_X k m _ _)
 
 /-- In the chart we have `x = z a`. -/
 theorem amChartHom_x (hm : 1 ≤ m) :

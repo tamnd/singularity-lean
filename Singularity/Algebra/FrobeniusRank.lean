@@ -25,7 +25,6 @@ attribute [local instance] charP_mvPowerSeries
 
 variable [Fact p.Prime]
 
-
 noncomputable instance (e : ℕ) : AddCommGroup (FrobeniusPush σ K p e) :=
   inferInstanceAs (AddCommGroup (MvPowerSeries σ K))
 
@@ -33,11 +32,6 @@ noncomputable instance (e : ℕ) : Module (MvPowerSeries σ K) (FrobeniusPush σ
   letI : Module (MvPowerSeries σ K) (FrobeniusPush σ K p e) :=
     inferInstanceAs (Module (MvPowerSeries σ K) (MvPowerSeries σ K))
   Module.compHom _ (iterateFrobenius (MvPowerSeries σ K) p e)
-
-/-- The action on `F^e_* S` is `c • f = c ^ p ^ e * f`. -/
-theorem frobeniusPush_smul_def (e : ℕ) (c : MvPowerSeries σ K) (f : FrobeniusPush σ K p e) :
-    (show MvPowerSeries σ K from c • f) = c ^ p ^ e * (show MvPowerSeries σ K from f) :=
-  rfl
 
 /-- The ring isomorphism `S ≃+* S_e` given by `f ↦ f ^ p ^ e`. -/
 noncomputable def frobeniusPowEquiv [PerfectRing K p] (e : ℕ) :
@@ -66,13 +60,6 @@ noncomputable def frobeniusPushBasis [PerfectRing K p] (e : ℕ) :
     exact congrArg (fun y : powSubalgebra σ K (p ^ e) =>
       (y : MvPowerSeries σ K) * (show MvPowerSeries σ K from x))
       ((frobeniusPowEquiv σ K p e).apply_symm_apply c)
-
-theorem frobeniusPushBasis_apply [PerfectRing K p] (e : ℕ) (α : σ → Fin (p ^ e)) :
-    frobeniusPushBasis σ K p e α =
-      (show FrobeniusPush σ K p e from (monomial (boxExp α) 1 : MvPowerSeries σ K)) := by
-  let := frobeniusPushPowModule σ K p e
-  unfold frobeniusPushBasis
-  exact (Module.Basis.mapCoeffs_apply _ _ _ α).trans (boxBasis_apply _ α)
 
 /-- Corollary 6.1.6 (rank part): `F^e_* S` is free over `S` of rank `q ^ n`, `q = p ^ e`. -/
 theorem free_and_finrank_frobeniusPush [PerfectRing K p] (e : ℕ) :

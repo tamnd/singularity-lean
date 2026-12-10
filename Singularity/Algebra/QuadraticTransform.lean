@@ -321,11 +321,6 @@ noncomputable def quadraticChartQuotientEquiv (h : blowupChart R x) :
       mem_span_pair_iff_quadraticChartResidue hd hg])).trans
     (RingHom.quotientKerEquivOfSurjective hs)
 
-theorem quadraticChartQuotientEquiv_mk (h b : blowupChart R x) :
-    quadraticChartQuotientEquiv hd hg h (Ideal.Quotient.mk _ b) =
-      Ideal.Quotient.mk _ (quadraticChartResidue hd hg b) :=
-  rfl
-
 end Setup
 
 section StrictTransform
@@ -357,11 +352,6 @@ theorem quadraticStrictTransform_mul (x : R) {a b : ℕ} {f g : R} (hf : f ∈ m
       (algebraMap R (Localization.Away x) g * IsLocalization.Away.invSelf x ^ b)
   rw [map_mul, pow_add]
   ring
-
-theorem mul_mem_maximalIdeal_pow_add {a b : ℕ} {f g : R} (hf : f ∈ maximalIdeal R ^ a)
-    (hg : g ∈ maximalIdeal R ^ b) : f * g ∈ maximalIdeal R ^ (a + b) := by
-  rw [pow_add]
-  exact Ideal.mul_mem_mul hf hg
 
 /-- The polynomial `F(1, Y)` for a polynomial `P` in two variables over `R`, with `F` the image
 of `P` over the residue field. -/

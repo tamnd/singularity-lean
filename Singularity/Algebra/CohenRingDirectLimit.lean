@@ -419,16 +419,6 @@ theorem evalLoc_algebraMap (S : Set K) (q : MvPolynomial S ℤ) :
     evalLoc S (algebraMap (MvPolynomial S ℤ) (Loc S) q) = evalPoly S q :=
   IsLocalization.lift_eq _ q
 
-/-- The evaluation maps are compatible with the maps `Loc S → Loc T`. -/
-theorem evalLoc_locMap {S T : Set K} (h : S ⊆ T) (x : Loc S) :
-    evalLoc T (locMap h x) = evalLoc S x := by
-  have : (evalLoc T).comp (locMap h) = evalLoc S := by
-    apply IsLocalization.ringHom_ext (RingHom.ker (evalPoly S)).primeCompl
-    refine RingHom.ext fun q => ?_
-    simp only [RingHom.comp_apply]
-    rw [locMap_algebraMap, evalLoc_algebraMap, evalLoc_algebraMap, evalPoly_rename]
-  exact RingHom.congr_fun this x
-
 /-- An element of `Loc S` with nonzero value in `K` is a unit. -/
 theorem isUnit_of_evalLoc_ne_zero {S : Set K} {x : Loc S} (hx : evalLoc S x ≠ 0) : IsUnit x :=
   isUnit_of_map_ne_zero_atPrime (RingHom.ker (evalPoly S)) (evalLoc S)
@@ -505,10 +495,6 @@ theorem isUnit_of_ev_ne_zero (o : Obj p K) {y : Loc o.S ⧸ o.J} (hy : o.ev y �
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   rw [ev_mk] at hy
   exact (isUnit_of_evalLoc_ne_zero hy).map _
-
-/-- The evaluation map of a stage is a local ring map. -/
-theorem isLocalHom_ev (o : Obj p K) : IsLocalHom o.ev :=
-  ⟨fun _ hy => o.isUnit_of_ev_ne_zero hy.ne_zero⟩
 
 end Obj
 
