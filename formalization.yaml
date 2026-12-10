@@ -9563,7 +9563,7 @@ status:
     - name: Singularity.KatoLogRegularNormal
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it in general. For log regular local rings of characteristic p all three parts are proved: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it in general. For log regular local rings of characteristic p all three parts are proved: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. No theorem of the package takes it as a hypothesis; it stays cited for the general case, including mixed characteristic. This is a definition of a proposition.'
     - name: Singularity.KatoLogRegularLocusOpen
       kind: statement
       status: known
