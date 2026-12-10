@@ -552,6 +552,10 @@ theorem hasPropertyM_of_isUnobstructedStep {p r : ℕ} [hp : Fact p.Prime] {k K 
     (T7ClassClosure.surjective_algebraMap_residueField_of_pow_mem hq hW hres)
     ((T7ClassClosure.rationalRank_eq_of_pow_mem hq hW).trans hr) A' x' t' hA'
 
+/-- **A good ring gives the property M, with no hypothesis** (Volume 9, Proposition 3.50.7 of the handbook, statement 2 gives statement 1). For a prime `p`, the implication `Singularity.PropertyMOfGoodRing p m` holds: in the Setting, a field with a good ring has the property M. It is `Singularity.T7GoodRing.propertyMOfGoodRing` with `Singularity.T3RankOneDefectless.rationalM_holds`. It asserts the property M for no field: a field without a good ring gets nothing from it. -/
+theorem propertyMOfGoodRing_holds (p m : ℕ) [Fact p.Prime] : PropertyMOfGoodRing.{u} p m :=
+  T7GoodRing.propertyMOfGoodRing p m T3RankOneDefectless.rationalM_holds
+
 end T7UnobstructedStep
 
 section Statements

@@ -125,7 +125,7 @@ def GoodRingMonomialOfPropertyM (p m : ℕ) : Prop :=
                 z = (w : K) * laurentMonomial (fun i => (x i : K)) a ∧
                   (V.valuation z ≤ 1 → ∀ i, 0 ≤ a i)
 
-/-- **A good ring gives the property M** (Volume 9, Proposition 3.50.7 of the handbook, statement 2 gives statement 1). In the setting of `Singularity.GoodRingMonomialOfPropertyM`, if `K` has a good ring for `V`, then `K` has the property M for `V`. The handbook proves it with Proposition 3.50.5 (a good ring lies over a rational base), Theorem 3.47.2 and Lemma 3.45.8. This is a definition of a proposition, not an axiom. It is a result of the handbook with cited input, and it is open in Lean. -/
+/-- **A good ring gives the property M** (Volume 9, Proposition 3.50.7 of the handbook, statement 2 gives statement 1). In the setting of `Singularity.GoodRingMonomialOfPropertyM`, if `K` has a good ring for `V`, then `K` has the property M for `V`. The handbook proves it with Proposition 3.50.5 (a good ring lies over a rational base), Theorem 3.47.2 and Lemma 3.45.8. This is a definition of a proposition, not an axiom. It is an implication: it asserts the property M for no field, only for the fields with a good ring. For a prime `p` it is proved in Lean as `Singularity.T7UnobstructedStep.propertyMOfGoodRing_holds`. -/
 def PropertyMOfGoodRing (p m : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (m + 1 : ℕ) →

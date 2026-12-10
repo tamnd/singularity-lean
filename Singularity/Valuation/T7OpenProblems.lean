@@ -6,18 +6,19 @@ import Singularity.Valuation.T7Proof
 import Singularity.Valuation.T7GoodRing
 import Singularity.Valuation.T2Proof
 import Singularity.Valuation.T5Perturb
+import Singularity.Valuation.T3Main
 
 /-!
 # The cases of Target T7 that stay open
 
-This file is part of the Lean work on Target T7 (milestone S14, issue #685). It serves the boxes C1 and C4 of #685. It states three open problems of Volume 9, Section 11.9 of the handbook, and it proves the relations between them and the statements that are already in Lean.
+This file is part of the Lean work on Target T7 (milestone S14, issue #685). It serves the boxes C1 and C4 of #685. It states five statements of Volume 9, Section 11.9 of the handbook, and it proves the relations between them and the statements that are already in Lean. Problems 11.9.8 and 11.9.9 are solved by Theorem 7.14.1, part 1, and Lean proves them with no hypothesis.
 
 ## Main definitions
 
 * `Singularity.RegularCenterPthRootStepCellFiveFour p`: Problem 11.9.6, T7`^rc` in the cell 5 for `n = 4`. It is open (box C1).
 * `Singularity.LocalUniformizationNotCompleteFour p`: the kernel K3 for `n = 4`, in the form of the field `k3` of `Singularity.T6CellTableFour`. It is open.
-* `Singularity.GoodRingTowerBase p m`: Problem 11.9.8, a good ring of the field `K₀` of the tower. It is open (box C4).
-* `Singularity.GoodRingPthRootStepDefect p m`: Problem 11.9.9, a good ring across a step of case D for the wild fields. It is open (box C4).
+* `Singularity.GoodRingTowerBase p m`: Problem 11.9.8, a good ring of the field `K₀` of the tower. Solved by Theorem 7.14.1, part 1 (box C4).
+* `Singularity.GoodRingPthRootStepDefect p m`: Problem 11.9.9, a good ring across a step of case D for the wild fields. Solved by Theorem 7.14.1, part 1 (box C4).
 * `Singularity.PropertyMPthRootStepWild p m`: the form M of Target T7 for the wild fields. It is open.
 
 ## Main results
@@ -28,8 +29,9 @@ This file is part of the Lean work on Target T7 (milestone S14, issue #685). It 
 * `Singularity.T7OpenProblems.goodRingTowerBase_iff`: given the rational case, the theorem of Temkin and the form M of Target T7, Problem 11.9.8 is equivalent to the half of Target T3 on the property M (Volume 9, Proposition 11.8.5, part 3).
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`: given the rational case `Singularity.T3Assembly.RationalM`, Problem 11.9.9 is equivalent to the form M of Target T7 for the wild fields (Volume 9, Theorem 11.8.7).
 * `Singularity.T7OpenProblems.goodRingPthRootStepDefect_of_propertyMWildCorankOne`: the half of Target T3 on the property M gives Problem 11.9.9.
+* `Singularity.T7OpenProblems.goodRingTowerBase_holds` and `Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds`: Problems 11.9.8 and 11.9.9 hold for each prime `p`, with no hypothesis.
 
-The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. No theorem of this file proves an open problem.
+The theorem of Temkin (`Singularity.localUniformization_inseparable`) and the complete case (`Singularity.LocalUniformizationCompleteCase`) are cited. The rational case (`Singularity.T3Assembly.RationalM`) and the half of Target T3 on the property M (`Singularity.PropertyMWildCorankOne`) are explicit hypotheses here. Both are proved in Lean in `Singularity/Valuation/T3Main.lean` (`Singularity.T3Main.t3Hypotheses_holds` and `Singularity.T3Main.propertyMWildCorankOne_holds`). This is a result of this project, and no reader outside the project has checked it. Problem 11.9.6, the kernel K3 and the form M of Target T7 for the wild fields stay open, and no theorem of this file proves them.
 -/
 
 open IsLocalRing IntermediateField Module
@@ -51,7 +53,7 @@ def RegularCenterPthRootStepCellFiveFour (p : ℕ) : Prop :=
 open scoped Classical in
 /-- **Problem 11.9.8 (a good ring of `K₀`)** (Volume 9 of the handbook). Let `k` be an algebraically closed field with `CharP k p`, let `F` be a function field over `k` of transcendence degree `m + 1`, and let `V` be a valuation of `F/k` of rank 1 with residue field `k` and rational rank `m`. Let `V` be wild: no `m` elements of the value group are independent modulo `p`. Let `s ⊆ V` be finite. Let `K₀` be a field between `k` and `F` with `y ^ q ∈ K₀` for each `y ∈ F`, where `q = p ^ N`, and let `V ∩ K₀` have a regular center on an affine model of `K₀/k` that contains the elements `y ^ q` for `y ∈ s`. Then `K₀` has a good ring for `V ∩ K₀`.
 
-The handbook takes `K₀ = L ^ q` for the field `L` of the theorem of Temkin (Proposition 11.1.6). The field `K₀` of `Singularity.IsInT7Class.exists_pthRoot_tower` has the properties above. The statement here asks the conclusion for each such field `K₀`. This is a little stronger than the handbook, which asks it only for the field that the tower gives. The handbook problem is the case `m ≥ 3`. This is a definition of a proposition, not an axiom. It is open (box C4 of #685). -/
+The handbook takes `K₀ = L ^ q` for the field `L` of the theorem of Temkin (Proposition 11.1.6). The field `K₀` of `Singularity.IsInT7Class.exists_pthRoot_tower` has the properties above. The statement here asks the conclusion for each such field `K₀`. This is a little stronger than the handbook, which asks it only for the field that the tower gives. The handbook problem is the case `m ≥ 3`. This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1, and Lean proves it for each prime `p` as `Singularity.T7OpenProblems.goodRingTowerBase_holds` (box C4 of #685). -/
 def GoodRingTowerBase (p m : ℕ) : Prop :=
   ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field F] [Algebra k F],
     IsFunctionField k F → Algebra.trdeg k F = (m + 1 : ℕ) →
@@ -67,7 +69,7 @@ def GoodRingTowerBase (p m : ℕ) : Prop :=
 
 /-- **Problem 11.9.9 (the step of case D with a good ring below)** (Volume 9 of the handbook). Let `k` be an algebraically closed field with `CharP k p`, let `K` be a function field over `k` of transcendence degree `m + 1`, and let `V` be a valuation of `K/k` of rank 1 with residue field `k` and rational rank `m`. Let `V` be wild: no `m` elements of the value group are independent modulo `p`. Let `K` have a good ring for `V`. Let `a ∈ K` not be a `p`-th power, and let the step be in case D: `A(a)` has no largest element (`Singularity.HasBestPthPowerApproximation`). Let `L = K[z]` with `z ^ p = a`, and let `W` be a valuation subring of `L` over `V`. Then `L` has a good ring for `W`.
 
-The handbook problem is the case `m ≥ 3`. By Theorem 11.8.7 it is the form M of Target T7 for the wild fields (`Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`). This is a definition of a proposition, not an axiom. It is open (box C4 of #685). -/
+The handbook problem is the case `m ≥ 3`. By Theorem 11.8.7 it is the form M of Target T7 for the wild fields (`Singularity.T7OpenProblems.goodRingPthRootStepDefect_iff`). This is a definition of a proposition, not an axiom. It is solved by Theorem 7.14.1, part 1, and Lean proves it for each prime `p` as `Singularity.T7OpenProblems.goodRingPthRootStepDefect_holds` (box C4 of #685). -/
 def GoodRingPthRootStepDefect (p m : ℕ) : Prop :=
   ∀ (k K : Type u) [Field k] [IsAlgClosed k] [CharP k p] [Field K] [Algebra k K],
     IsFunctionField k K → Algebra.trdeg k K = (m + 1 : ℕ) →
@@ -436,6 +438,14 @@ theorem goodRingPthRootStepDefect_of_propertyMWildCorankOne (h : PropertyMWildCo
   obtain ⟨hWc, hrW⟩ := isInT7Class_of_pthRoot (⟨hK, htr, hV, hres⟩ : IsInT7Class k (m + 1) V) hz hL hW
   exact exists_goodRing_of_hasPropertyM hWc (hrW.trans hr)
     (hasPropertyM_of_propertyMWildCorankOne h hWc (hrW.trans hr))
+
+/-- **Problem 11.9.8 holds** (Volume 9, Problem 11.9.8 of the handbook, solved by Theorem 7.14.1, part 1). Let `p` be a prime. Each field `K₀` of Problem 11.9.8 has a good ring. This is `goodRingTowerBase_of_propertyMWildCorankOne` with `Singularity.T3Main.propertyMWildCorankOne_holds`. -/
+theorem goodRingTowerBase_holds : GoodRingTowerBase.{u} p m :=
+  goodRingTowerBase_of_propertyMWildCorankOne (T3Main.propertyMWildCorankOne_holds p m)
+
+/-- **Problem 11.9.9 holds** (Volume 9, Problem 11.9.9 of the handbook, solved by Theorem 7.14.1, part 1). Let `p` be a prime. A wild field with a good ring keeps a good ring across a step of case D. This is `goodRingPthRootStepDefect_of_propertyMWildCorankOne` with `Singularity.T3Main.propertyMWildCorankOne_holds`. -/
+theorem goodRingPthRootStepDefect_holds : GoodRingPthRootStepDefect.{u} p m :=
+  goodRingPthRootStepDefect_of_propertyMWildCorankOne (T3Main.propertyMWildCorankOne_holds p m)
 
 end StepDefect
 
