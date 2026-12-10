@@ -97,7 +97,7 @@ theorem adicCompletionRingHom_bijective {R S : Type*} [CommRing R] [CommRing S] 
     simp only [e, RingEquiv.ofBijective_apply, Ideal.quotientMap_mk, Ideal.Quotient.factorPow,
       Ideal.Quotient.factor_mk]
   refine ⟨fun x y hxy => AdicCompletion.ext_evalₐ fun n => (h n).1 ?_, fun y => ?_⟩
-  · rw [← evalₐ_adicCompletionRingHom, ← evalₐ_adicCompletionRingHom, hxy]
+  · rw [← evalₐ_adicCompletionRingHom I J f hf, ← evalₐ_adicCompletionRingHom I J f hf, hxy]
   · have hG : ∀ {m n : ℕ} (hle : m ≤ n), (Ideal.Quotient.factorPow I hle).comp
         ((e n).symm.toRingHom.comp (AdicCompletion.evalₐ J n).toRingHom) =
           (e m).symm.toRingHom.comp (AdicCompletion.evalₐ J m).toRingHom := by
@@ -164,6 +164,8 @@ theorem exists_sub_mem_map_polynomial (Q : Ideal A[X]) (hQ : Q.comap C = maximal
 
 variable (Q : Ideal A[X]) [Q.IsPrime] (Q' : Ideal (AdicCompletion (maximalIdeal A) A)[X])
 
+omit [IsNoetherianRing A] [Q.IsPrime] in
+/-- The prime `Q` is the contraction of a prime `Q'` over it. -/
 theorem comap_eq_of_liesOver [Q'.LiesOver Q] : Q'.comap (algebraMap A[X] _) = Q :=
   (Ideal.LiesOver.over (P := Q') (p := Q)).symm
 
@@ -213,9 +215,9 @@ theorem exists_sub_algebraMap_mem_maximalIdeal_localization (hQ : Q.comap C = ma
     (c : Localization.AtPrime Q') :
     ∃ b : Localization.AtPrime Q,
       c - algebraMap _ (Localization.AtPrime Q') b ∈ maximalIdeal (Localization.AtPrime Q') := by
-  obtain ⟨g, s, rfl⟩ := IsLocalization.mk'_surjective Q'.primeCompl c
+  obtain ⟨g, s, rfl⟩ := IsLocalization.exists_mk'_eq Q'.primeCompl c
   obtain ⟨h, hh⟩ := exists_sub_mem_map_polynomial Q hQ g
-  obtain ⟨t, ht⟩ := exists_sub_mem_map_polynomial Q hQ (s : (AdicCompletion (maximalIdeal A) A)[X])
+  obtain ⟨t, ht⟩ := exists_sub_mem_map_polynomial Q hQ s.1
   have hle := (map_eq_of_liesOver Q Q' hQ).le
   have htQ' : algebraMap A[X] _ t ∉ Q' := fun h' => s.2 (by
     have := add_mem (hle ht) h'
@@ -284,7 +286,9 @@ theorem adicCompletionLocalizationPolynomialRingEquiv_algebraMap
       algebraMap (Localization.AtPrime Q') _
         (algebraMap (Localization.AtPrime Q) (Localization.AtPrime Q') b) :=
   have := faithfullyFlat_localization_polynomial_adicCompletion Q Q'
-  adicCompletionRingEquivOfFaithfullyFlat_algebraMap _ _ b
+  adicCompletionRingEquivOfFaithfullyFlat_algebraMap
+    (map_maximalIdeal_localization_polynomial_adicCompletion Q Q' hQ)
+    (exists_sub_algebraMap_mem_maximalIdeal_localization Q Q' hQ) b
 
 end Polynomial
 
@@ -309,7 +313,7 @@ theorem IsGRing.isGRingAt_polynomial_of_adicCompletion (hA : IsGRing A)
       (Localization.AtPrime Q')) := isNoetherianRing_adicCompletion _
   have : IsScalarTower (Localization.AtPrime Q) (Localization.AtPrime Q')
       (AdicCompletion (maximalIdeal (Localization.AtPrime Q')) (Localization.AtPrime Q')) :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
+    inferInstance
   have hBC := hA.isRegularAlgebra_localization_polynomial_adicCompletion k Q Q'
   have hC : IsGRingAt Q' := h Q' (comap_C_eq_maximalIdeal_of_liesOver Q Q' hQ)
   refine (hBC.trans_of_charZero k hC).of_ringEquiv (RingEquiv.refl _)
