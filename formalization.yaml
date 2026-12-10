@@ -81253,6 +81253,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the monomial step: given the exact reduced factorization with R in R_D, zeta a unit of R_D, P and psi''(zeta) monomials and each x_i an adapted monomial with |x_i| < 1, psi(U) is a monomial of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isResolvingChart_of_oneModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: one model suffices for resolving charts, Lemma 13.2.5 for Definition 15.2.1: if for every finite Psi in l(U)^x some monomial chart of l(U) with monomial denominators over one affine model A_0 of l(U) makes Psi, psi(U), U (when |U| < 1) and some beta with |beta| < epsilon and g / beta in R_C monomials, then for every affine model A of l and every finite Psi in l^x there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
