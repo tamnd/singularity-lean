@@ -250,7 +250,7 @@ theorem inv_mem_scaledSubring (hθ : ∀ g, PowerSeries.constantCoeff (θ g) = g
   have h0 := congrArg (PowerSeries.coeff 0) hP
   rw [PowerSeries.coeff_map, hψ, RingHom.comp_apply, RingHom.comp_apply,
     PowerSeries.coeff_rescale, pow_zero, one_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-    hθ, PowerSeries.coeff_zero_eq_constantCoeff_apply] at h0
+    PowerSeries.coeff_zero_eq_constantCoeff_apply, hθ] at h0
   have hc : PowerSeries.constantCoeff P = u := IsFractionRing.injective _ A.X.functionField h0
   obtain ⟨v, hv⟩ : IsUnit P := PowerSeries.isUnit_iff_constantCoeff.2 (hc ▸ u.isUnit)
   refine ⟨↑v⁻¹, ?_⟩
@@ -270,8 +270,7 @@ theorem algebraMap_germ_top (x : A.X) (s : Γ(A.X, ⊤)) :
     algebraMap _ A.X.functionField (A.X.presheaf.germ ⊤ x trivial s) =
       A.X.presheaf.germ ⊤ (genericPoint A.X) trivial s := by
   have : Nonempty (⊤ : A.X.Opens) := ⟨⟨x, trivial⟩⟩
-  rw [Scheme.algebraMap_germ_eq_germToFunctionField]
-  rfl
+  exact Scheme.algebraMap_germ_eq_germToFunctionField (X := A.X) (U := ⊤) (x := x) trivial s
 
 end Scaled
 
@@ -369,9 +368,9 @@ theorem CubeFrame.integral (C : A.CubeFrame S) (hA : A.ChainConditions)
       rw [hcoord, hu]
       by_cases huv : u = v
       · refine ⟨PowerSeries.C (C.frame.X.presheaf.germ ⊤ z trivial (C.coord u)) + PowerSeries.X, ?_⟩
-        rw [if_pos huv, map_add, PowerSeries.map_C, PowerSeries.map_X, hcoord]
+        simp only [huv, ↓reduceIte, map_add, PowerSeries.map_C, PowerSeries.map_X, hcoord]
       · refine ⟨PowerSeries.C (C.frame.X.presheaf.germ ⊤ z trivial (C.coord u)), ?_⟩
-        rw [if_neg huv, add_zero, PowerSeries.map_C, hcoord]
+        simp only [huv, ↓reduceIte, add_zero, PowerSeries.map_C, hcoord]
 
 end Cube
 
