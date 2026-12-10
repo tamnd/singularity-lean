@@ -35,6 +35,7 @@ The chart comes from `LogChart.ofFlat`.
 * `LogChart.flat_cubeMonoMap`: `R[X_W][X_1, …, X_m]` is flat over `𝕜[Q × ℕ^m]`.
 * `LogChart.isRegularLocalRing_cubeQuotient`: the boundary quotient of `R'` is a regular local ring.
 * `LogChart.cubeChart_mono_inl`: the chart of `R'` has the monomials `e^a` of `C` on `Q × 0`.
+* `LogChart.isLogRegular_localization_mvPolynomial`: the localization of `R[X_v : v ∈ n]`, `n` finite, at a prime over the maximal ideal of `R` is log regular for every ideal with the radical of `P R' · ∏_v X_v`. The variables in the prime are the `X_1, …, X_m` of `LogChart.cubeChart`, and the others are units.
 -/
 
 namespace Singularity
@@ -471,6 +472,67 @@ theorem cubeChart_mono_inr (b : Fin m →₀ ℕ) :
     (C.cubeChart 𝕜 hX h𝔪 P' hP').mono (prodOrthantEquiv.symm (b, 0)) =
       algebraMap (MvPolynomial (Fin m) (MvPolynomial W R)) R' (MvPolynomial.monomial b 1) := by
   rw [cubeChart_mono, AddEquiv.apply_symm_apply, C.mono_zero, map_one]
+
+end LogChart
+
+namespace LogChart
+
+variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R}
+  (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R] {n : Type*} [Fintype n] {R' : Type*} [CommRing R']
+  [IsLocalRing R'] [Algebra (MvPolynomial n R) R'] {𝔓 : Ideal (MvPolynomial n R)} [𝔓.IsPrime]
+  [IsLocalization.AtPrime R' 𝔓]
+
+/-- **Log regularity of a local ring of a polynomial ring.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` is log regular for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)`. The variables `X_v` in `𝔓` join the monoid of the chart as `ℕ^m`, and the others are units of `R'`, so they drop out of the radical (`LogChart.cubeChart`). -/
+theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    (h𝔪 : ∀ x ∈ maximalIdeal R, MvPolynomial.C x ∈ 𝔓) (P' : Ideal R')
+    (hP' : P'.radical = (P.map ((algebraMap (MvPolynomial n R) R').comp MvPolynomial.C) *
+      Ideal.span {algebraMap (MvPolynomial n R) R' (∏ v, MvPolynomial.X v)}).radical) :
+    IsLogRegular R' P' := by
+  classical
+  have : IsNoetherianRing R' := IsLocalization.isNoetherianRing 𝔓.primeCompl R' inferInstance
+  let V := {v : n // MvPolynomial.X v ∈ 𝔓}
+  let W := {v : n // MvPolynomial.X v ∉ 𝔓}
+  let e := Fintype.equivFin V
+  let Φ : MvPolynomial n R ≃+* MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R) :=
+    ((MvPolynomial.renameEquiv R (Equiv.sumCompl fun v : n => MvPolynomial.X v ∈ 𝔓).symm).trans
+      (MvPolynomial.sumAlgEquiv R V W)).toRingEquiv.trans
+        (MvPolynomial.renameEquiv (MvPolynomial W R) e).toRingEquiv
+  have hC (x : R) : Φ.symm (MvPolynomial.C (MvPolynomial.C x)) = MvPolynomial.C x :=
+    Φ.symm_apply_eq.2 (by simp [Φ])
+  have hX (j : Fin (Fintype.card V)) : Φ.symm (MvPolynomial.X j) = MvPolynomial.X (e.symm j).1 :=
+    Φ.symm_apply_eq.2 (by simp [Φ])
+  let : Algebra (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R' :=
+    ((algebraMap (MvPolynomial n R) R').comp Φ.symm.toRingHom).toAlgebra
+  have hloc := IsLocalization.isLocalization_of_base_ringEquiv 𝔓.primeCompl R' Φ
+  have h𝔓 : 𝔓.primeCompl.map Φ = (𝔓.comap Φ.symm.toRingHom).primeCompl := by
+    ext x
+    refine ⟨?_, fun hx => ⟨Φ.symm x, hx, Φ.apply_symm_apply x⟩⟩
+    rintro ⟨y, hy, rfl⟩
+    simpa [Ideal.mem_comap] using hy
+  have : IsLocalization.AtPrime R' (𝔓.comap Φ.symm.toRingHom) := by
+    rw [IsLocalization.AtPrime, ← h𝔓]
+    exact hloc
+  have hunit : IsUnit (algebraMap (MvPolynomial n R) R' (∏ w : W, MvPolynomial.X w.1)) :=
+    IsLocalization.map_units R' (⟨_, Submonoid.prod_mem 𝔓.primeCompl fun w _ => w.2⟩ :
+      𝔓.primeCompl)
+  refine ⟨C.cubeChart 𝕜 (W := W) (m := Fintype.card V) (𝔓 := 𝔓.comap Φ.symm.toRingHom)
+    (fun j => ?_) (fun x hx => ?_) P' ?_⟩
+  · rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hX]
+    exact (e.symm j).2
+  · rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hC]
+    exact h𝔪 x hx
+  · have h1 : (algebraMap (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R').comp
+        (MvPolynomial.C.comp MvPolynomial.C) =
+          (algebraMap (MvPolynomial n R) R').comp MvPolynomial.C :=
+      RingHom.ext fun x => by simp [RingHom.algebraMap_toAlgebra, hC]
+    have h2 : algebraMap (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R'
+        (∏ j, MvPolynomial.X j) = algebraMap (MvPolynomial n R) R' (∏ v : V, MvPolynomial.X v.1) := by
+      rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, map_prod]
+      simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hX]
+      exact congrArg _ (Equiv.prod_comp e.symm fun v : V => MvPolynomial.X v.1)
+    rw [h1, h2, hP', ← Fintype.prod_subtype_mul_prod_subtype (fun v => MvPolynomial.X v ∈ 𝔓),
+      map_mul, Ideal.span_singleton_mul_right_unit hunit]
 
 end LogChart
 

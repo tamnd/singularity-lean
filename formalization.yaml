@@ -96365,3 +96365,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: in the model, for b a Gauss element of radius ρ > 0 over L with trdeg L ≤ ℵ₀, the realization extends to an isometric automorphism of Ω that fixes k and b (via Proposition 20.2.4(c)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LogChart.isLogRegular_localization_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, algebraic core: the localization of R[X_v : v in n], n finite, at a prime over the maximal ideal of R is log regular for every ideal with the radical of the product of P and all the X_v, when R is Noetherian and log regular for P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.affineSpaceStalkHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, stalks of an affine space: the ring map from O_{Y,y}[t_v : v in n] to the local ring of the affine space A(n; Y) at a point z over y, by the map of local rings of the projection and t_v to t_v.'
+    - name: Singularity.isLocalization_stalk_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, stalks of an affine space: the local ring of A(n; Y) at z is the localization of O_{Y,y}[t_v : v in n] at the inverse image of its maximal ideal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isLogRegular_stalk_affineSpace
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, stalks of an affine space: the local ring of A(n; Y) at z, n finite, is log regular for every ideal with the radical of the product of P O and all the t_v, when O_{Y,y} is Noetherian, contains a prime field and is log regular for P. The axioms are propext, Classical.choice and Quot.sound.'
