@@ -1440,5 +1440,6 @@ import Singularity.General
 import Singularity.Patching
 import Singularity.Scheme.FiniteNormalizationFFinite
 import Singularity.Scheme.FiniteNormalizationNagata
+import Singularity.Scheme.QuasiExcellentCover
 import Singularity.Scheme.NormalizedBlowupQuasiExcellent
 import Singularity.Scheme.StalkGeneralization

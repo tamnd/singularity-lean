@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Theorem 6.2.4, second clause, on schemes: a scheme locally of finite type over a field over which every algebra of finite type is a G-ring, as in characteristic 0, is covered by spectra of excellent rings, and over any field its rings of sections on affine opens are J-2 and universally catenary (`exists_isQuasiExcellent_sections_of_field`, `isExcellent_sections_of_field`, `isUniversallyCatenary_sections_of_field`, `Scheme/QuasiExcellentCover.lean`).
+
 ## 0.11.157 - 2026-12-10
 
 Proposition 23.3.5 is proved with no cited input, the theorem of Ostrowski holds for each henselian valued field, and Chapter 9 results lose KatoChartNear in characteristic p.
