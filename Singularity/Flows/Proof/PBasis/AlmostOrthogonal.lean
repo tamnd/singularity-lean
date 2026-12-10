@@ -81,7 +81,7 @@ theorem valuation_coeff_prod_X_sub_C_mul_pow_le (s : L) (b : L → ℝ≥0) (S :
           ≤ max (w (P.coeff j)) (w (P.coeff (j + 1) * a)) * w s ^ (j + 1) :=
             _root_.mul_le_mul_left (w.map_sub _ _) _
         _ = max (w (P.coeff j) * w s ^ j * w s) (w (P.coeff (j + 1)) * w s ^ (j + 1) * w a) := by
-            rw [max_mul_of_nonneg _ _ (zero_le _), map_mul, pow_succ]
+            rw [max_mul_of_nonneg _ _ zero_le, map_mul, pow_succ]
             congr 1 <;> ring
         _ ≤ (S.map b).prod * b a :=
             max_le (mul_le_mul' (ih' j) ha.1) (mul_le_mul' (ih' (j + 1)) ha.2)
@@ -155,9 +155,10 @@ theorem le_valuation_sub_of_isRoot (E : Subfield L) {t r : L} (htp : t ^ p ∈ E
     rw [separable_iff_derivative_ne_zero (minpoly.irreducible hint)]
     intro h
     have h1 := congrArg (fun P => P.coeff (m - 1)) h
-    have h2 : ((m - 1 : ℕ) : H) + 1 = m := by rw [← Nat.cast_succ, Nat.sub_add_cancel hm0]
+    have h2 : ((m - 1 : ℕ) : H) + 1 = m := by
+      rw [← Nat.cast_add_one, Nat.sub_add_cancel (show 1 ≤ m from hm0)]
     simp only [coeff_derivative, coeff_zero] at h1
-    rw [Nat.sub_add_cancel hm0, hqm.coeff_natDegree, one_mul, h2] at h1
+    rw [Nat.sub_add_cancel (show 1 ≤ m from hm0), hqm.coeff_natDegree, one_mul, h2] at h1
     exact hmH h1
   have hsp : (q.map (algebraMap H L)).Splits := IsAlgClosed.splits _
   set s := (q.map (algebraMap H L)).roots with hs
@@ -175,7 +176,7 @@ theorem le_valuation_sub_of_isRoot (E : Subfield L) {t r : L} (htp : t ^ p ∈ E
     simp only [map_sub, map_pow, aeval_X, aeval_C, IntermediateField.algebraMap_apply] at h1
     rw [← sub_pow_char, ← sub_pow_char, map_pow, map_pow] at h1
     rw [w.map_sub_swap, w.map_sub_swap t r]
-    exact (pow_left_inj₀ (zero_le _) (zero_le _) (Fact.out : p.Prime).ne_zero).1 h1
+    exact (pow_left_inj₀ zero_le zero_le (Fact.out : p.Prime).ne_zero).1 h1
   -- The mean of the roots.
   have hsum : (q.map (algebraMap H L)).nextCoeff = -s.sum := by
     conv_lhs => rw [← prod_multiset_X_sub_C_of_monic_of_roots_card_eq (hqm.map _) hcard]
@@ -187,7 +188,6 @@ theorem le_valuation_sub_of_isRoot (E : Subfield L) {t r : L} (htp : t ^ p ∈ E
     simp only [h₀, map_div₀, map_neg, map_natCast]
     rw [← nextCoeff_map (algebraMap H L).injective, hsum]
     field_simp
-    ring
   have hle : ∀ S : Multiset L, (∀ x ∈ S, w (t - x) = w (t - r)) →
       w ((S.map fun x => t - x).sum) ≤ w (t - r) := by
     intro S
@@ -221,7 +221,7 @@ theorem valuation_coeff_mul_pow_le_of_pow_mem (E : Subfield L) {s : L} (hsp : s 
     refine ⟨h1, ?_⟩
     calc w r = w (s - (s - r)) := by rw [sub_sub_cancel]
       _ ≤ max (w s) (w (s - r)) := w.map_sub _ _
-      _ ≤ c * w (s - r) := max_le h1 (le_mul_of_one_le_left (zero_le _) hc)
+      _ ≤ c * w (s - r) := max_le h1 (le_mul_of_one_le_left zero_le hc)
   have hcard : Multiset.card G.roots = G.natDegree := IsAlgClosed.card_roots_eq_natDegree
   have hfac := C_leadingCoeff_mul_prod_multiset_X_sub_C hcard
   have hb := valuation_coeff_prod_X_sub_C_mul_pow_le w s (fun r => c * w (s - r)) G.roots hroot j
@@ -260,6 +260,7 @@ theorem valuation_pow_mul_prod_le_of_tower (τ : ℕ → K) (E : ℕ → Subfiel
   | zero =>
     intro _ a α
     rw [Fintype.sum_unique, Subsingleton.elim α default, pow_zero, one_mul]
+    exact le_rfl
   | succ i ih =>
     intro hi a α
     have hiN : i < N := hi
@@ -319,12 +320,15 @@ def pBasisLevel {n : ℕ} (σ : Fin n → K) (i : ℕ) : Subfield K :=
 
 variable {n : ℕ} {σ : Fin n → K}
 
+omit [Fact p.Prime] [CharP K p] in
 theorem pow_mem_pBasisLevel (i : ℕ) (x : K) : x ^ p ∈ pBasisLevel p σ i :=
   Subfield.subset_closure (Or.inl ⟨x, rfl⟩)
 
+omit [Fact p.Prime] [CharP K p] in
 theorem mem_pBasisLevel {i : ℕ} {j : Fin n} (h : (j : ℕ) < i) : σ j ∈ pBasisLevel p σ i :=
   Subfield.subset_closure (Or.inr ⟨j, h, rfl⟩)
 
+omit [Fact p.Prime] [CharP K p] in
 theorem pBasisLevel_mono {i i' : ℕ} (h : i ≤ i') : pBasisLevel p σ i ≤ pBasisLevel p σ i' :=
   Subfield.closure_mono (Set.union_subset_union_right _ fun _ ⟨j, hj, hx⟩ => ⟨j, hj.trans_le h, hx⟩)
 
@@ -428,8 +432,8 @@ theorem IsAbsolutePBasis.exists_isNearOrthogonalPBasis_sub_mem (hv : IsAbsolutel
       have h := valuation_coeff_mul_pow_le_of_pow_mem w ((pBasisLevel p σ i).map f)
         (s := f (τ ⟨i, hi⟩)) (δ := ρ ⟨i, hi⟩) (c := c')
         (by rw [← map_pow]; exact Subfield.mem_map.2 ⟨_, hτp ⟨i, hi⟩, rfl⟩)
-        (fun e he => by
-          obtain ⟨e, he, rfl⟩ := Subfield.mem_map.1 he
+        (fun x hx => by
+          obtain ⟨e, he, rfl⟩ := Subfield.mem_map.1 hx
           rw [← map_sub, hf]
           exact hρle ⟨i, hi⟩ e he)
         (by rw [hf]; exact hτρ ⟨i, hi⟩) hc'1.le (G := G.map f)
