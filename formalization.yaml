@@ -4043,6 +4043,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Under the hypotheses of valuation_coeff_sub_le with C eps < 1, if the terms |phi_m(g)| Lambda^m and |psi_m(x_i) - phi_m(x_i)| Lambda^m tend to 0, then so do the terms |psi_m(g) - phi_m(g)| Lambda^m.'
+    - name: Singularity.Arc.HasValueAtPoint.valuation_sub_coeff_zero_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The value of a series at a point |b| <= Lambda differs from its constant term by at most a bound of the terms |f_m| Lambda^m with m > 0.'
+    - name: Singularity.Arc.polyFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The Taylor shift of the constant map from K to K[[X]] along a p-basis x by the series A_i - x_i, for polynomials A_i with constant terms x_i; it sends x_i to A_i.'
+    - name: Singularity.Arc.IsConvergentArc.exists_polynomial_near
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. If the coefficients phi_m(g), m > 0, of a convergent arc lie within c |eta(g)| / Lambda^m of eta(K), then there is a polynomial A over K with constant term g and |eta(A_m) - phi_m(g)| Lambda^m <= c |eta(g)| for all m.'
+    - name: Singularity.Arc.IsFlowNearArc
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A ring map theta from K to K[[X]] is a flow near the arc phi over eta: constant terms the identity, |eta(theta_m(g)) - phi_m(g)| Lambda^m <= delta |g| for some delta < 1, and the terms of the difference tend to 0.'
+    - name: Singularity.Arc.IsFlowNearArc.sharp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The radius Lambda of a flow near a convergent non-null arc is sharp: for every Lambda_1 > Lambda there are g != 0 and m > 0 with |g| <= |theta_m(g)| Lambda_1^m.'
+    - name: Singularity.Arc.IsFlowNearArc.isApproximateFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A flow near a convergent non-null arc that is almost additive is an approximate flow of radius Lambda.'
+    - name: Singularity.Arc.exists_isFlowNearArc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Over a perfect field k, for K finitely generated with bounded derivations and a convergent arc over an isometric embedding in an algebraically closed field with coefficients near eta(K), there is a k-algebra map theta from K to K[[X]] that is a flow near the arc and is polynomial on a separating transcendence basis.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
