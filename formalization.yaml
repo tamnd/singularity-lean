@@ -96577,6 +96577,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3c-1) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if a power series F is bounded by B at a radius rho, then tau_j d_j F, with d_j applied to each coefficient, is bounded by c^2 B at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.units_zsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a bound on a power series at a radius is kept by multiplication with a unit of the integers. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.prod_sub_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: two finite products of power series bounded by beta >= 1, whose factors differ by at most epsilon, differ by at most beta^|s| epsilon. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.det
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the determinant of an n by n matrix of power series with entries bounded by beta is bounded by beta^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.adjugate
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the entries of the adjugate of a matrix of power series with entries bounded by beta >= 1 are bounded by beta^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.det_sub_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: two matrices of power series with entries bounded by beta >= 1 and differing entrywise by at most epsilon have determinants differing by at most beta^n epsilon. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesBdd_inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a power series d with constant term 1 and |d - 1|_rho <= 1 has |d^(-1)|_rho <= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_coeff_mul_pow_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the dominance lemma: if |theta_m g| Lambda^m < |g| for m > 0, d has constant term 1 with |d_m| Lambda^m tending to 0, and the t^M coefficient of theta(d_M) d is within Lambda^(-2M) of C(2M, M) d_(2M) for every M, then |d_m| Lambda^m < 1 for every m > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
