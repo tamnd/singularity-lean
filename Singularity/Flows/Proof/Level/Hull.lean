@@ -2,12 +2,12 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Flows.Proof.Level.HullDefs
+import Singularity.Flows.Proof.Level.LevelData
 
 /-!
 # Homogeneity of polydisc hulls
 
-This file is the first part of item F20 of the plan for Statement F (issue #1434). It proves the
+This file is item F20 of the plan for Statement F (issue #1434). It proves the
 properties of a polydisc hull `ex : M → P[[X_0, ..., X_{m-1}]]` of a subfield `M` of `K` over `B₀`
 (`Singularity.Hull.PolydiscHull`) that follow from its definition: hulls are homogeneous under
 automorphisms trivial on the graded ring, and each hull variable has an orbit with uncountably
@@ -29,8 +29,17 @@ many residues. As in `Level/HullDefs.lean`, absolute values are given by real va
   of absolute value `1` with pairwise differences of absolute value `1`, so this orbit has
   uncountably many residues.
 
-The existence of hulls is the second part of item F20. It needs hypotheses: with `M = B₀` and
-`m ≥ 1`, every `ex(h)` is a constant, so no variable lies in their span and there is no hull.
+* Existence. `Singularity.Model.ExistsHullOfModel` is the existence of hulls for a model with
+  fibre coordinates over a large field, for its subfield and for `K` over the base field, lying
+  over the restriction of the model to the fibre. It is an input of the descent until it is
+  proved. Existence needs hypotheses: with `M = B₀` and `m ≥ 1`, every `ex(h)` is a constant, so
+  no variable lies in their span and there is no hull. In no variables the constant expansion is
+  a hull (`Singularity.Hull.PolydiscHull.const`), which settles the levels `j ≥ n`.
+
+## Main definitions
+
+* `Singularity.Hull.PolydiscHull.const`: the constant hull in no variables.
+* `Singularity.Model.ExistsHullOfModel`: hulls of models with fibre coordinates exist.
 
 ## Main results
 
@@ -48,6 +57,7 @@ The existence of hulls is the second part of item F20. It needs hypotheses: with
   as combinations of the `ex(h)`, and the orbits of these combinations.
 * `Singularity.Hull.PolydiscHull.exists_uncountable_orbit`: each variable has an orbit with
   uncountably many residues.
+* `Singularity.Model.exists_hull_of_le`: hulls of models exist at the levels `j ≥ n`.
 -/
 
 open MvPowerSeries NNReal
@@ -336,6 +346,113 @@ theorem PolydiscHull.exists_uncountable_orbit (l : Fin m) :
 
 end Hull
 
+section Constant
+
+variable {k K P : Type u} [Field k] [Field K] [Field P] [Algebra k K] [Algebra k P]
+  {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {M B₀ : IntermediateField k K} {m : ℕ}
+
+/-- The sup norm of a constant on the closed unit polydisc is its absolute value. -/
+theorem unitNorm_C {Q σ : Type*} [Field Q] (v : Valuation Q ℝ≥0) (x : Q) :
+    unitNorm v (C x : MvPowerSeries σ Q) = v x := by
+  unfold unitNorm
+  rw [gaussNorm_C (r := 1) fun _ => one_pos]
+  rfl
+
+variable (η M m) in
+/-- The constant expansion `h ↦ η(h)` of the elements of `M` in `m` variables. -/
+def constEx : M →ₐ[k] MvPowerSeries (Fin m) P where
+  toRingHom := (C : P →+* MvPowerSeries (Fin m) P).comp (η.comp M.val).toRingHom
+  commutes' c := by simp [MvPowerSeries.algebraMap_apply]
+
+theorem constEx_apply (h : M) : constEx η M m h = C (η h) :=
+  rfl
+
+/-- In no variables, the constant expansion is a polydisc hull of every subfield over every
+subfield: the automorphism of the only point is the identity. -/
+def PolydiscHull.const [IsEmpty (Fin m)] : PolydiscHull w η M B₀ m where
+  ex := constEx η M m
+  isUnitRestricted h := by
+    have := isGaussRestricted_coe (v := seminormOfValuation w (RingHom.id P)) (r := 1)
+      (MvPolynomial.C (η h) : MvPolynomial (Fin m) P)
+    rwa [MvPolynomial.coe_C] at this
+  constantCoeff_ex h := by rw [constEx_apply, constantCoeff_C]
+  valuation_coeff_lt _ _ u hu := absurd (Subsingleton.elim u 0) hu
+  ex_of_mem _ _ := rfl
+  X_mem_span l := isEmptyElim l
+  exists_equiv E z _ := ⟨AlgEquiv.refl, isTrivialOnGraded_refl,
+    fun h => by simpa [constEx_apply] using hasValueAt_C (w := E.val) z (E.i (η h)),
+    fun _ _ _ => rfl⟩
+  unitNorm_invariant E g hg r c h := by
+    have key : ∀ d : Fin r → E.Q,
+        ∑ s, d s • MvPowerSeries.map (E.i : P →+* E.Q) (constEx η M m (h s)) =
+          C (∑ s, d s * E.i (η (h s))) := fun d => by
+      rw [map_sum]
+      refine Finset.sum_congr rfl fun s _ => ?_
+      rw [constEx_apply, MvPowerSeries.map_C, smul_eq_C_mul, map_mul]
+      rfl
+    rw [key, key, unitNorm_C, unitNorm_C]
+    have hfix : ∀ s, g (E.i (η (h s))) = E.i (η (h s)) := fun s => hg.2 _ ⟨h s, rfl⟩
+    have : ∑ s, g (c s) * E.i (η (h s)) = g (∑ s, c s * E.i (η (h s))) := by
+      simp only [map_sum, map_mul, hfix]
+    rw [this, hg.1]
+
+end Constant
+
 end Hull
+
+namespace Model
+
+open Hull PowerSeriesModel
+
+variable (k : Type u) [Field k] (p : ℕ)
+
+/-- **Hulls of a model** (item F20, part 2). Over a large field, a model `S` at level `j` with
+fibre coordinates has a polydisc hull of its subfield `M` over the base field
+`k(t_0, ..., t_{j-1})` in `n - j` variables, which lies over the restriction of the virtual
+coordinates `Φ` of `S` to the fibre over the origin (`Singularity.Hull.IsHullOver`), and a
+polydisc hull of `K` over the base field in `n - j` variables extending it.
+
+The hypotheses matter: with `M = B₀` and `m ≥ 1`, every `ex(h)` is a constant, so no variable is
+in their span and `M` has no hull over `B₀` in `m` variables. Here `M` contains `t_j, ..., t_{n-1}`,
+which are algebraically independent over the base field. For `j ≥ n` there are no fibre variables
+and the constant hulls work (`Singularity.Model.exists_hull_of_le`). -/
+def ExistsHullOfModel : Prop :=
+  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
+    (t : Fin n → K) (s j : ℕ), StateFrame k p v t s → s ≤ j →
+    ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
+      IsLargeValuedField k w → (∀ g, w (η g) = v g) →
+      ∀ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates →
+        ∃ (H : PolydiscHull w η S.M (baseField k t j) (n - j))
+          (HK : PolydiscHull w η ⊤ (baseField k t j) (n - j)),
+          (∃ (e : Fin (n - j) ≃ FibreIndex n j)
+            (Ψ : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P), IsHullOver w H Ψ ∧
+              ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S.Φ h)) ∧
+          ∀ h : S.M, HK.ex ⟨h, trivial⟩ = H.ex h
+
+variable {k p}
+
+/-- At a level `j ≥ n` there are no fibre variables, and the constant expansions are hulls of the
+model and of `K` over the base field, over the restriction of the virtual coordinates of the
+model to the fibre. -/
+theorem exists_hull_of_le {K P : Type u} [Field K] [Field P] [Algebra k K] [Algebra k P]
+    {w : Valuation P ℝ≥0} {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K} (hj : n ≤ j)
+    (S : PowerSeriesModel p w η t j) :
+    ∃ (H : PolydiscHull w η S.M (baseField k t j) (n - j))
+      (HK : PolydiscHull w η ⊤ (baseField k t j) (n - j)),
+      (∃ (e : Fin (n - j) ≃ FibreIndex n j)
+        (Ψ : S.M →ₐ[k] MvPowerSeries (Fin (n - j)) P), IsHullOver w H Ψ ∧
+          ∀ h I, coeff I (Ψ h) = coeff (Finsupp.mapDomain (fun l => (e l).1) I) (S.Φ h)) ∧
+      ∀ h : S.M, HK.ex ⟨h, trivial⟩ = H.ex h := by
+  haveI : IsEmpty (Fin (n - j)) := ⟨fun l => by have := l.2; omega⟩
+  haveI : IsEmpty (FibreIndex n j) := ⟨fun l => by have := l.1.2; have := l.2; omega⟩
+  refine ⟨PolydiscHull.const, PolydiscHull.const, ⟨Equiv.equivOfIsEmpty _ _,
+    constEx η S.M (n - j), ⟨X, ⟨fun a => isEmptyElim a, fun a => isEmptyElim a, ?_⟩,
+      fun l => isEmptyElim l, fun h => congrFun subst_self _⟩, fun h I => ?_⟩, fun h => rfl⟩
+  · rw [Matrix.det_isEmpty, map_one]
+  · obtain rfl : I = 0 := Subsingleton.elim _ _
+    rw [Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply,
+      coeff_zero_eq_constantCoeff_apply, constEx_apply, constantCoeff_C, S.constantCoeff_Φ]
+
+end Model
 
 end Singularity
