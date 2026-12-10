@@ -48,7 +48,7 @@ theorem hasGlobalR_of_framePatchingCodimOver {𝒜 : LinkFrame.{u} k → Prop}
     · exact ih ⟨(B, m - 1), hB, heq.le.trans hn, hcB⟩
         (by simp only [Prod.Lex.toLex_lt_toLex]; exact Or.inr ⟨heq, Or.inl (by omega)⟩)
     · exact ih ⟨(B, m), hB, heq.le.trans hn, hcB⟩
-        (by simp only [Prod.Lex.toLex_lt_toLex]; exact Or.inr ⟨heq, Or.inr ⟨rfl, hj⟩⟩)
+        (by simp [Prod.Lex.toLex_lt_toLex, heq, hj])
   obtain ⟨G, hglue, hslice, hcl⟩ := hP A hA hn
   obtain ⟨hext, hthick, hfam, hpt⟩ := hcl m hm hsm
   exact G.hasGlobalR
