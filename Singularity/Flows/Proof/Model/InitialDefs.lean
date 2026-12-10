@@ -108,23 +108,24 @@ section Props
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-/-- **Step 1: the state frame.** Under the hypotheses of `Singularity.Model.InitialModel`, there
-is a state frame `t`, `s` with `s ≤ rr(v) + trdeg_k(κ_v)`. -/
+/-- **Step 1: the state frame.** Under the hypotheses of `Singularity.Model.InitialModel`, `p`
+prime and `k` perfect among them, there is a state frame `t`, `s` with
+`s ≤ rr(v) + trdeg_k(κ_v)`. -/
 def ExistsInitialStateFrame : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
-    [Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K],
+  ∀ [Fact p.Prime] [CharP k p] [PerfectRing k p] (K : Type u) [Field K] [CharP K p] [Algebra k K]
+    (v : Valuation K ℝ≥0) [Algebra k v.valuationSubring] [IsScalarTower k v.valuationSubring K],
     IsFunctionField k K → v.IsNontrivial → (∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) →
     IsThick k v →
     ∃ (n : ℕ) (t : Fin n → K) (s : ℕ), StateFrame k p v t s ∧
       (s : Cardinal) ≤ Module.rank ℚ (ℚ ⊗[ℤ] Additive v.valuationSubring.ValueGroupˣ) +
         Algebra.trdeg k (IsLocalRing.ResidueField v.valuationSubring)
 
-/-- **Step 2: Taylor charts.** For a state frame `t : Fin n → K`, an isometric embedding
-`η : K → P` into a valued field and `c > 1`, there is a `c`-chart `Θ : K → P[[X_0, ..., X_{n-1}]]`
-over `η`. -/
+/-- **Step 2: Taylor charts.** Let `p` be a prime and `k` a perfect field of characteristic `p`.
+For a state frame `t : Fin n → K`, an isometric embedding `η : K → P` into a valued field and
+`c > 1`, there is a `c`-chart `Θ : K → P[[X_0, ..., X_{n-1}]]` over `η`. -/
 def ExistsTaylorCharts : Prop :=
-  ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
-    (t : Fin n → K) (s : ℕ), StateFrame k p v t s →
+  ∀ [Fact p.Prime] [CharP k p] [PerfectRing k p] (K : Type u) [Field K] [CharP K p] [Algebra k K]
+    (v : Valuation K ℝ≥0) {n : ℕ} (t : Fin n → K) (s : ℕ), StateFrame k p v t s →
     ∀ (P : Type u) [Field P] [Algebra k P] (w : Valuation P ℝ≥0) (η : K →ₐ[k] P),
       (∀ g, w (η g) = v g) → ∀ c : ℝ≥0, 1 < c →
         ∃ (τ : Fin n → K) (Θ : K →ₐ[k] MvPowerSeries (Fin n) P), IsTaylorChart w η c τ Θ
