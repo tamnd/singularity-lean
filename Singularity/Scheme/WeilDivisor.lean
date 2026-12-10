@@ -88,10 +88,6 @@ noncomputable def ordIdeal (I : Ideal R) : ℕ∞ :=
 theorem le_ordIdeal {I : Ideal R} {n : ℕ} (h : I ≤ maximalIdeal R ^ n) : (n : ℕ∞) ≤ ordIdeal I :=
   le_iSup₂_of_le n h le_rfl
 
-/-- A smaller ideal has a larger order. -/
-theorem ordIdeal_anti {I J : Ideal R} (h : I ≤ J) : ordIdeal J ≤ ordIdeal I :=
-  iSup₂_le fun _ hn => le_ordIdeal (h.trans hn)
-
 @[simp]
 theorem ordIdeal_bot : ordIdeal (⊥ : Ideal R) = ⊤ := by
   refine top_le_iff.mp (ENat.iSup_natCast ▸ iSup_le fun n => le_ordIdeal bot_le)

@@ -157,10 +157,6 @@ def awaySaturation (𝔞 : Ideal B) (g : B) : Ideal B where
     rw [smul_eq_mul, mul_left_comm]
     exact 𝔞.mul_mem_left _ hk
 
-theorem mem_awaySaturation {𝔞 : Ideal B} {g b : B} :
-    b ∈ awaySaturation 𝔞 g ↔ ∃ k : ℕ, g ^ k * b ∈ 𝔞 :=
-  Iff.rfl
-
 /-- The saturation `(𝔞 : g^∞)` is the kernel of `B → (B/𝔞)_g`. So `Spec (B / (𝔞 : g^∞))` is the
 scheme theoretic closure of `D(g) ∩ V(𝔞)` (Volume 4, Definition 1.1.4 of the handbook). -/
 theorem mem_awaySaturation_iff_algebraMap_eq_zero {𝔞 : Ideal B} {g b : B} :

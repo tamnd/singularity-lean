@@ -39,9 +39,6 @@ noncomputable def shift (a : σ → R) : MvPolynomial σ R →ₐ[R] MvPolynomia
 theorem shift_X (a : σ → R) (i : σ) : shift a (X i) = X i + C (a i) := by
   simp [shift]
 
-theorem shift_C (a : σ → R) (r : R) : shift a (C r) = C r := by
-  simp [shift]
-
 /-- A translation does not create new variables. -/
 theorem vars_shift_subset [Nontrivial R] [DecidableEq σ] (a : σ → R) (f : MvPolynomial σ R) :
     (shift a f).vars ⊆ f.vars := by
@@ -121,18 +118,6 @@ theorem ord_X_pow_add_of_notMem_vars {z : σ} {G : MvPolynomial σ R} (hG : z �
     ord (X z ^ p + G) = min (p : ℕ∞) (ord G) :=
   haveI := CharP.nontrivial_of_char_ne_one (R := R) (Fact.out : p.Prime).ne_one
   ord_X_pow_add_of_notMem_vars' (Fact.out : p.Prime).ne_zero hG
-
-/-- The order of `z^p + G` is at most `p`. -/
-theorem ord_X_pow_add_le {z : σ} {G : MvPolynomial σ R} (hG : z ∉ G.vars) :
-    ord (X z ^ p + G) ≤ p := by
-  rw [ord_X_pow_add_of_notMem_vars p hG]
-  exact min_le_left _ _
-
-/-- The order of `z^p + G` is at least `p` if and only if the order of `G` is. -/
-theorem le_ord_X_pow_add_iff {z : σ} {G : MvPolynomial σ R} (hG : z ∉ G.vars) :
-    (p : ℕ∞) ≤ ord (X z ^ p + G) ↔ (p : ℕ∞) ≤ ord G := by
-  rw [ord_X_pow_add_of_notMem_vars p hG, le_min_iff]
-  exact and_iff_right le_rfl
 
 /-- **Volume 6, Lemma 2.3.2, the order at a point.** Let `G` not involve `z`. The order of
 `h = z^p + G` at the point `a` is `min(p, ord (G(x + a) + a_z^p))`. -/

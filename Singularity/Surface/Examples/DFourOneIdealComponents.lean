@@ -434,11 +434,6 @@ theorem mem_apply_primeE (hjs : js ≫ w = Spec.map (CommRingCat.ofHom ψ)) (hψ
     x ∈ PrimeSpectrum.asIdeal (w (js (primeE k))) :=
   (mem_apply_iff hjs hψ _).2 sX_mem_primeE
 
-omit [IsOpenImmersion js] in
-theorem mem_apply_primeF (hjs : js ≫ w = Spec.map (CommRingCat.ofHom ψ)) (hψ : ψ x = sX k)
-    (hω : ω ^ 2 + ω + 1 = 0) (i : Fin 3) : x ∈ PrimeSpectrum.asIdeal (w (js (primeF hω i))) :=
-  (mem_apply_iff hjs hψ _).2 (sX_mem_primeF hω i)
-
 /-- A generization of `η_Ẽ` lying over a prime that contains `x` is `η_Ẽ`. -/
 theorem eq_primeE_of_specializes (hjs : js ≫ w = Spec.map (CommRingCat.ofHom ψ))
     (hψ : ψ x = sX k) (hω : ω ^ 2 + ω + 1 = 0) {y : W} (hy : y ⤳ js (primeE k))

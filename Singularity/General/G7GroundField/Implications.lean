@@ -40,13 +40,6 @@ open T0Statements T0OpenInDim
 
 variable {p m : ℕ}
 
-/-- **Local uniformization in transcendence degree `m` is local uniformization over each field.** `Singularity.LocalUniformizationInDim p m` holds if and only if `LocalUniformizationAtFieldInDim k m` holds for each field `k` of characteristic `p`. -/
-theorem localUniformizationInDim_iff_atField :
-    LocalUniformizationInDim.{u} p m ↔
-      ∀ (k : Type u) [Field k] [CharP k p], LocalUniformizationAtFieldInDim k m :=
-  ⟨fun h k _ _ K _ _ hK htr V _ _ => h k K hK htr V,
-    fun h k K _ _ _ _ hK htr V _ _ => h k K hK htr V⟩
-
 /-- **The pointwise form implies the global form.** If `GroundFieldAtField k m` holds for each field `k` of characteristic `p`, then `GroundFieldInDim p m` holds. The algebraic closure of `k` is an algebraically closed field of characteristic `p`. -/
 theorem groundFieldInDim_of_pointwise (h : GroundFieldPointwiseInDim.{u} p m) :
     GroundFieldInDim.{u} p m := fun hac k K _ _ _ _ hK htr V _ _ =>
@@ -117,12 +110,6 @@ theorem groundFieldInDim_le_three_of_cited (hp : p.Prime) (htwo : LocalUniformiz
   groundFieldInDim_of_localUniformizationInDim
     (T0Induction.localUniformizationInDim_le_three hp htwo hthree m hm)
 
-/-- **The pointwise form for `m ≤ 3` from the known inputs of the assembly.** Local uniformization in transcendence degree `m ≤ 3` holds over each field of characteristic `p`, so it holds over `k`. -/
-theorem groundFieldPointwiseInDim_le_three (h2 : LocalUniformizationInDim.{u} p 2)
-    (h3 : LocalUniformizationInDim.{u} p 3) (hm : m ≤ 3) : GroundFieldPointwiseInDim.{u} p m :=
-  fun k _ _ _ => localUniformizationInDim_iff_atField.1
-    (T0Induction.localUniformizationInDim_lt_four_of h2 h3 m (by omega)) k
-
 /-- **The two descents for `m ≤ 3` from the known inputs of the assembly** (Volume 9, Definition 14.10.2, status paragraph). -/
 theorem descentInsInDim_and_descentGalInDim_le_three (h2 : LocalUniformizationInDim.{u} p 2)
     (h3 : LocalUniformizationInDim.{u} p 3) (hm : m ≤ 3) :
@@ -144,11 +131,6 @@ theorem g7_iff_ground (htwo : LocalUniformizationTrdegTwo.{u})
     · exact groundFieldInDim_le_three_of_cited hp htwo hthree (by omega)
     · exact h p m hp m hm le_rfl⟩
 
-/-- **The field `ground` of the assembly is `GF_m(p)`.** For each `m` with `4 ≤ m ≤ n`, the field `ground` of `Singularity.T0OpenInDim.T0OpenKernelsInDim p n` is `GroundFieldInDim p m`. -/
-theorem groundFieldInDim_of_t0OpenKernelsInDim {n : ℕ} (h : T0OpenKernelsInDim.{u} p n)
-    (hm4 : 4 ≤ m) (hmn : m ≤ n) : GroundFieldInDim.{u} p m :=
-  h.ground m hm4 hmn
-
 /-- **G7 fills the field `ground` of the assembly.** For a prime `p`, G7 and the other four fields give `Singularity.T0OpenInDim.T0OpenKernelsInDim p n`. -/
 theorem t0OpenKernelsInDim_of_g7 {n : ℕ} (h : G7.{u}) (hp : p.Prime)
     (h2 : LocalUniformizationInDim.{u} p 2) (h3 : LocalUniformizationInDim.{u} p 3)
@@ -160,15 +142,5 @@ theorem t0OpenKernelsInDim_of_g7 {n : ℕ} (h : G7.{u}) (hp : p.Prime)
   cell := hcell
   ground m _ _ := h p m hp
   patch := hpatch
-
-/-- **The kernel G in transcendence degree 4 is `GF_4(p)` for each prime.** `Singularity.LocalUniformizationOfAlgClosedFour` is `GroundFieldInDim p 4` for each prime `p`. -/
-theorem localUniformizationOfAlgClosedFour_iff :
-    LocalUniformizationOfAlgClosedFour.{u} ↔ ∀ p : ℕ, p.Prime → GroundFieldInDim.{u} p 4 :=
-  Iff.rfl
-
-/-- **The reduction to perfect fields in transcendence degree 4 is the second layer.** `Singularity.LocalUniformizationOfPerfectFour` is `GroundFieldPerfAllInDim p 4` for each prime `p`. -/
-theorem localUniformizationOfPerfectFour_iff :
-    LocalUniformizationOfPerfectFour.{u} ↔ ∀ p : ℕ, p.Prime → GroundFieldPerfAllInDim.{u} p 4 :=
-  Iff.rfl
 
 end Singularity.General.G7GroundField

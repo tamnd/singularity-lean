@@ -86,10 +86,6 @@ def saturate (N : Submodule R (Derivation k R R)) : Submodule R (Derivation k R 
     rintro a E ⟨c, hc, h⟩
     exact ⟨c, hc, by rw [smul_comm]; exact N.smul_mem a h⟩
 
-theorem mem_saturate {N : Submodule R (Derivation k R R)} {E : Derivation k R R} :
-    E ∈ saturate N ↔ ∃ c : R, c ≠ 0 ∧ c • E ∈ N :=
-  Iff.rfl
-
 theorem le_saturate (N : Submodule R (Derivation k R R)) : N ≤ saturate N :=
   fun E hE => ⟨1, one_ne_zero, by rwa [one_smul]⟩
 
@@ -104,10 +100,6 @@ end Saturate
 section Saturation
 
 variable {k M : Type*} [Field k] [Field M] [Algebra k M]
-
-theorem mem_saturation {F : Submodule M (Derivation k M M)} {R : Subalgebra k M}
-    {E : Derivation k R R} : E ∈ saturation F R ↔ ∃ G ∈ F, ∀ r : R, G r = (E r : M) :=
-  Iff.rfl
 
 theorem saturation_mono {F F' : Submodule M (Derivation k M M)} (h : F ≤ F') (R : Subalgebra k M) :
     saturation F R ≤ saturation F' R :=

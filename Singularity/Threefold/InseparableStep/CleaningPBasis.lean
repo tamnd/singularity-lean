@@ -102,32 +102,10 @@ theorem isSeriesPClean_seriesPCleanPart (P : FrobeniusProjection k p e) (g : MvP
   intro d hd
   rw [coeff_seriesPCleanPart, if_pos hd, map_sub, P.proj_proj, sub_self]
 
-theorem seriesPCleanPart_eq_self {P : FrobeniusProjection k p e} {g : MvPowerSeries σ k}
-    (hg : IsSeriesPClean P g) : seriesPCleanPart P g = g := by
-  ext d
-  rw [coeff_seriesPCleanPart]
-  by_cases hd : ∀ i, p ^ e ∣ d i
-  · rw [if_pos hd, hg d hd, sub_zero]
-  · rw [if_neg hd]
-
-theorem isSeriesPClean_iff_seriesPCleanPart_eq {P : FrobeniusProjection k p e}
-    {g : MvPowerSeries σ k} : IsSeriesPClean P g ↔ seriesPCleanPart P g = g := by
-  constructor
-  · exact seriesPCleanPart_eq_self
-  · intro h
-    rw [← h]
-    exact isSeriesPClean_seriesPCleanPart P g
-
 theorem isSeriesPClean_zero (P : FrobeniusProjection k p e) :
     IsSeriesPClean P (0 : MvPowerSeries σ k) := by
   intro d _
   simp only [map_zero]
-
-/-- A series that is clean in the strong sense of `Singularity.IsSeriesClean` is clean for each Frobenius projection. -/
-theorem IsSeriesClean.isSeriesPClean {g : MvPowerSeries σ k} (hg : IsSeriesClean (p ^ e) g)
-    (P : FrobeniusProjection k p e) : IsSeriesPClean P g := by
-  intro d hd
-  rw [hg d hd, map_zero]
 
 end Clean
 
@@ -246,14 +224,6 @@ theorem order_add_pow_le_of_isSeriesPClean (P : FrobeniusProjection k p e) {g : 
   · rw [map_add, coeff_series_pow_eq_zero_of_not_dvd p e h hdv, add_zero]
     exact hd
 
-/-- The clean part of `g` has order at least the order of `g`. -/
-theorem order_le_order_seriesPCleanPart (P : FrobeniusProjection k p e) (g : MvPowerSeries σ k) :
-    g.order ≤ (seriesPCleanPart P g).order := by
-  apply MvPowerSeries.le_order
-  intro d hd
-  have h0 : coeff d g = 0 := MvPowerSeries.coeff_of_lt_order hd
-  rw [coeff_seriesPCleanPart, h0, map_zero, sub_zero, ite_self]
-
 /-- For each `h`, the order of `g + h ^ (p ^ e)` is at most the order of the clean part of `g`. -/
 theorem order_add_pow_le_order_seriesPCleanPart (P : FrobeniusProjection k p e)
     (g h : MvPowerSeries σ k) : (g + h ^ p ^ e).order ≤ (seriesPCleanPart P g).order := by
@@ -368,14 +338,6 @@ theorem pSubring_le_frobenius_range (hk : ∀ a : k, ∃ b : K, b ^ p = algebraM
   · obtain ⟨b, hb⟩ := hk a
     exact RingHom.mem_range.mpr ⟨b, hb⟩
   · exact RingHom.mem_range.mpr ⟨a, rfl⟩
-
-/-- Over a perfect subfield `k`, each element of `k` is a `p`-th power in `K`. -/
-theorem exists_pow_eq_algebraMap_of_perfectRing [ExpChar k p] [PerfectRing k p] (a : k) :
-    ∃ b : K, b ^ p = algebraMap k K a :=
-  ⟨algebraMap k K ((frobeniusEquiv k p).symm a), by
-    rw [← map_pow]
-    congr 1
-    exact (frobeniusEquiv k p).apply_symm_apply a⟩
 
 /-- The Frobenius projection of a finite `p`-basis `B` of `K` over `k`, where each element of `k` is a `p`-th power in `K`: the coordinate on the monomial `1` in the basis of the `p`-monomials of `K` over `K ^ p`. -/
 noncomputable def FrobeniusProjection.ofPBasis {B : Finset K} (hB : IsPBasis k p B)
