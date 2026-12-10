@@ -13,7 +13,7 @@ This file proves Theorem 12.3.1 of Volume 10 over F-finite fields of characteris
 
 Corollary 8.5.2 is Proposition 8.4.3, Theorem 8.5.1 and Corollary 8.1.6, and as in the book it assumes the statements for the field `k` alone. Proposition 8.4.3 enters as parts (a), (b) and (c) of Question 8.4.3, Theorem 8.5.1 as Theorem 11.2.4 over `k` (`hasGlobalR_of_hasPropertyRAt_over`) with Statement `P_n(k)`, and Theorem 12.3.1 over `k` (`GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`). Corollary 8.1.6 is `OneBlowupInDim.exists_resolution` of `Singularity/Reduction/OneBlowupResolution.lean`, applied to `OB_n(k)` of Definition 8.1.3, which the monomial form of Theorem 8.5.1 contains (`OneBlowupMonomialInDim.oneBlowupInDim`).
 
-The inputs of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`) are A.3.2 and Theorem 12.1.3 in characteristic `p`, both proved (`katoChartNear`, `toricResolutionOfLogRegularCharP`), and Proposition 9.1.2(c) is proved in characteristic `p` (`katoLogRefinement_of_field`). So `OneBlowup.OneBlowupInputs.of_charP` fills them, and Theorem 12.3.1 over F-finite fields of characteristic `p`, Theorem 8.5.1 and Corollary 8.5.2 take none of them.
+The input of Theorem 12.3.1 (`OneBlowup.OneBlowupInputs`) is Theorem 12.1.3 in characteristic `p`, which is proved (`toricResolutionOfLogRegularCharP`), and A.3.2 and Proposition 9.1.2(c) are proved in characteristic `p` (`katoChartNear`, `katoLogRefinement_of_field`). So `OneBlowup.OneBlowupInputs.of_charP` fills it, and Theorem 12.3.1 over F-finite fields of characteristic `p`, Theorem 8.5.1 and Corollary 8.5.2 take none of them.
 
 ## Main results
 

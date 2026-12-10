@@ -7690,11 +7690,11 @@ status:
     - name: Singularity.OneBlowup.OneBlowupInputs
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. The inputs of the proof of Theorem 12.3.1 in characteristic p, as a structure with two fields: katoChartNear (KatoChartNear, A.3.2, cited, and proved in characteristic p as katoChartNear p), the input of Proposition 9.3.5(1); and toricResolution (ToricResolutionOfLogRegularCharP p, Theorem 12.1.3 and A.3.4 for integral schemes of finite type over an F-finite field of characteristic p, cited). It replaces OneBlowupInputsOver and OneBlowupInputsFFiniteInDim. Proposition 9.1.2(c) (A.3.3), the input of Step 3, is no longer a field: it is proved in characteristic p (katoLogRefinement_of_field).'
+      note: 'Milestone M2, issue #1432. The input of the proof of Theorem 12.3.1 in characteristic p, as a structure with one field: toricResolution (ToricResolutionOfLogRegularCharP p, Theorem 12.1.3 and A.3.4 for integral schemes of finite type over an F-finite field of characteristic p, cited). It replaces OneBlowupInputsOver and OneBlowupInputsFFiniteInDim. Proposition 9.1.2(c) (A.3.3), the input of Step 3, is no longer a field: it is proved in characteristic p (katoLogRefinement_of_field). Nor is A.3.2, the input of Proposition 9.3.5(1): it is proved in characteristic p (katoChartNear) and used directly.'
     - name: Singularity.OneBlowup.OneBlowupInputs.of_charP
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.3.1 of the handbook: the inputs of its proof in characteristic p (OneBlowupInputs) with no hypotheses. The field katoChartNear is filled by katoChartNear p (A.3.2 in characteristic p, Control/LogChartNear.lean), and the field toricResolution by toricResolutionOfLogRegularCharP p (Theorem 12.1.3 over F-finite fields of characteristic p, Control/LogFanResolution.lean), and Proposition 9.1.2(c) is no longer a field, since it is proved in characteristic p (katoLogRefinement_of_field). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 12.3.1 of the handbook: the inputs of its proof in characteristic p (OneBlowupInputs) with no hypotheses. The field toricResolution is filled by toricResolutionOfLogRegularCharP p (Theorem 12.1.3 over F-finite fields of characteristic p, Control/LogFanResolution.lean). A.3.2 and Proposition 9.1.2(c) are no longer fields, since they are proved in characteristic p (katoChartNear, katoLogRefinement_of_field). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.OneBlowup.OneBlowupInputs.oneBlowupMonomialInDim
       kind: theorem
       status: proved
