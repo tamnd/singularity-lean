@@ -51,7 +51,7 @@ theorem exists_algEquiv_apply_ne {x : Ω} (hx : x ∉ Set.range (algebraMap k Ω
   obtain ⟨t, hxt, ht⟩ := exists_isTranscendenceBasis_superset hind
   let i₀ : t := ⟨x, hxt rfl⟩
   let A := Algebra.adjoin k (Set.range ((↑) : t → Ω))
-  letI := IsAlgClosed.isAlgClosure_of_transcendence_basis _ ht
+  let := IsAlgClosed.isAlgClosure_of_transcendence_basis _ ht
   let e : A ≃ₐ[k] A := ht.1.aevalEquiv.symm.trans ((mvPolynomialShift i₀).trans ht.1.aevalEquiv)
   let σ₀ : Ω ≃+* Ω := IsAlgClosure.equivOfEquiv Ω Ω e.toRingEquiv
   have hσ₀ (a : A) : σ₀ (algebraMap A Ω a) = algebraMap A Ω (e a) :=
