@@ -6269,8 +6269,8 @@ status:
       note: 'Milestone M1, issue #1431. ToricResolutionOfLogRegular gives ToricResolutionOfLogRegularCharP p, since a scheme locally of finite type and quasi-compact over a field is Noetherian.'
     - name: Singularity.StrongResolutionOfGlobalRFFiniteInDim
       kind: statement
-      status: open
-      note: 'Milestone M2, issue #1432. Theorem 12.3.1 over F-finite fields: if every trivial link frame of dimension at most n has global property (R), then for a variety X of dimension at most n, a boundary B containing the singular locus and an ideal J supported on B, one blowup along an ideal with the support of B makes X regular, the preimage of B a divisor with simple normal crossings, and J monomial along it. The hypothesis is over all trivial frames, not only those of (X, B). This is a definition of a proposition.'
+      status: proved
+      note: 'Milestone M2, issue #1432. Theorem 12.3.1 over F-finite fields: if every trivial link frame of dimension at most n has global property (R), then for a variety X of dimension at most n, a boundary B containing the singular locus and an ideal J supported on B, one blowup along an ideal with the support of B makes X regular, the preimage of B a divisor with simple normal crossings, and J monomial along it. The hypothesis is over all trivial frames, not only those of (X, B). This is a definition of a proposition. Proved as OneBlowup.strongResolutionOfGlobalR, for every prime p and every n, with no hypothesis.'
     - name: Singularity.StrongResolutionOfGlobalRFFiniteInDim.isStrongResolution
       kind: theorem
       status: proved
@@ -12106,8 +12106,8 @@ status:
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 over a field: a domain of finite type over a field has a finite normalization (Emmy Noether, from finite_integralClosure).'
     - name: Singularity.FiniteNormalizationOverQuasiExcellent
       kind: statement
-      status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.2.4 of Volume 10 for rings ([EGA4, Scholie 7.8.3], [Mat, Section 32]): a domain of finite type over a quasi-excellent ring has a finite normalization. The book cites it and does not prove it. This is a definition of a proposition, proved as finiteNormalizationOverQuasiExcellent.'
+      status: proved
+      note: 'Milestone M1, issue #1431. Theorem 6.2.4 of Volume 10 for rings ([EGA4, Scholie 7.8.3], [Mat, Section 32]): a domain of finite type over a quasi-excellent ring has a finite normalization. The book cites it and does not prove it. This is a definition of a proposition, proved as finiteNormalizationOverQuasiExcellent. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.UniversallyFiniteNormalization.of_isQuasiExcellent
       kind: theorem
       status: proved
@@ -17943,8 +17943,8 @@ status:
       note: Weak log monomialization along a valuation, for extensions of transcendence degree n. An element of the model that is not a p-th power becomes monomial modulo p-th powers in the local ring at the centre of a larger model. This is a definition of a proposition. The package does not prove it. It is open for n at least 4.
     - name: Singularity.MonomialInseparableStep
       kind: statement
-      status: known
-      note: The monomial step of degree p. A p-th root of an element that is monomial modulo p-th powers has a regular centre. Volume 5, Chapter 4 of the handbook gives the proof by a toric argument. This is a definition of a proposition. The package proves it for each prime p and each field k of characteristic p (Singularity.monomialInseparableStep_of_prime).
+      status: proved
+      note: The monomial step of degree p. A p-th root of an element that is monomial modulo p-th powers has a regular centre. Volume 5, Chapter 4 of the handbook gives the proof by a toric argument. This is a definition of a proposition. The package proves it for each prime p and each field k of characteristic p (Singularity.monomialInseparableStep_of_prime). This is every case of the book, where p is the characteristic of k.
     - name: Singularity.regularCenterInseparableStep_of_weakLogMonomialization
       kind: theorem
       status: proved
@@ -19423,8 +19423,8 @@ status:
       note: Proposition 3.11.1 of Volume 7, Section 3.11 of the handbook. Let P_0, ..., P_m be a sequence of steps that keep rho, with P_1, ..., P_(m-1) of case B. Then tau_rho(P_0) <= tau~(P_m).
     - name: Singularity.KangarooPathConjecture
       kind: statement
-      status: open
-      note: Conjecture 3.11.3 of Volume 7, Section 3.11 of the handbook. On a kangaroo path with P_0 and P_m of case A and m >= 2, tau_rho(P_0) <= tau_rho(P_m). This is a definition of a proposition. The statement is false, since Example 3.11.6 of the handbook is a counterexample with p = 2 and three variables. It holds if tau_rho(P_0) <= 1 (Singularity.kangarooPath_of_codim_le_one). The negation for p = 2, three variables and ZMod 2 is Singularity.KangarooCounterexample.not_kangarooPathConjecture.
+      status: refuted
+      note: Conjecture 3.11.3 of Volume 7, Section 3.11 of the handbook. On a kangaroo path with P_0 and P_m of case A and m >= 2, tau_rho(P_0) <= tau_rho(P_m). This is a definition of a proposition. The statement is false, since Example 3.11.6 of the handbook is a counterexample with p = 2 and three variables. It holds if tau_rho(P_0) <= 1 (Singularity.kangarooPath_of_codim_le_one). The negation for p = 2, three variables and ZMod 2 is Singularity.KangarooCounterexample.not_kangarooPathConjecture. Refuted as stated.
     - name: Singularity.KangarooCounterexample.not_kangarooPathConjecture
       kind: theorem
       status: proved
@@ -40016,7 +40016,7 @@ status:
     - name: Singularity.T1LocalUniformization.T1Descent
       kind: statement
       status: open
-      note: 'The output of the descent of Target T1 (Levels 2 to 5 of the plan): a dense subfield E = k(x, t) of K with K/E finite and separable and rational chart data. This is a definition of a proposition, not an axiom. It is not proved.'
+      note: 'The output of the descent of Target T1 (Levels 2 to 5 of the plan): a dense subfield E = k(x, t) of K with K/E finite and separable and rational chart data. This is a definition of a proposition, not an axiom. It is proved for every prime p as T1DescentAssembly.t1Descent_of_hypotheses applied to T1PropertyM.descentHypotheses_holds p r; the case p = 0 is not proved.'
     - name: Singularity.T1LocalUniformization.localUniformizationDefectOneFinitelyGenerated_of_descent
       kind: theorem
       status: proved
@@ -40696,8 +40696,8 @@ status:
       note: 'Part of the proof of Target T1, Volume IX, Theorem 4.4.4 of the handbook. If the values w(theta_0 - b) have no greatest lower bound in the value group, the dichotomy of Case 1 and algebraic maximality give the dominant index 1 in point form. Case 2 does not occur.'
     - name: Singularity.T1DominanceOffValue.BaseAlgebraicallyMaximal
       kind: statement
-      status: open
-      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. A named hypothesis. It is proved by Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds.'
+      status: proved
+      note: 'Volume V, Corollary 4.5.6 of the handbook. The henselian monomial base B = k(z)^h is algebraically maximal in Omega. A named hypothesis. Proved as Singularity.T1DominanceOffCases.baseAlgebraicallyMaximal_holds, for all p and r.'
     - name: Singularity.T1DominanceOffValue.CaseOneDichotomy
       kind: statement
       status: open
@@ -65848,7 +65848,7 @@ status:
       kind: statement
       target: G6
       status: open
-      note: 'Target G6, Lemma 3.1 of note 33, issue #1299. Over a henselian field the normalized trace of an extension of degree prime to p does not lower values. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean.'
+      note: 'Target G6, Lemma 3.1 of note 33, issue #1299. Over a henselian field the normalized trace of an extension of degree prime to p does not lower values. This is a definition of a proposition, not an axiom. It is proved on paper, not in Lean. It is false as stated for p = 0, since CharP Omega 0 allows mixed characteristic: over the 2-adic field with z a primitive cube root of unity and [K(z) : K] = 2, the normalized trace of z is -1/2, of value 2, while z has value 1. It is meant for p prime.'
     - name: Singularity.General.G6Defect.PrimeToPKeepsKind
       kind: statement
       target: G6
