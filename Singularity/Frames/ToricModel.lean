@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Control.LogFanResolution
 import Singularity.Control.ValueTransfer
 import Singularity.Frames.Integral
 import Singularity.Frames.LogRegularModel
@@ -12,19 +13,25 @@ import Singularity.Statements.ToricStep
 /-!
 # One regular normalized blowup of the normalization
 
-This file proves Proposition 12.1.4 of Volume 10. Let `(X, B)` be a pair over a field `k` whose trivial frames have global property (R) (`HasGlobalRTrivialFrames`), where `B` contains the singular locus and has empty interior. Then there is an ideal sheaf `J` on the normalization `X̃` with support in that of `π = B 𝒪_X̃` such that the normalized blowup `W` of `X̃` along `J` is regular, `W ⟶ X̃` factors through the normalized blowup `X₁` of `X̃` along `π`, and the preimage of the support of `π` in `W` is the support of an snc divisor. The input is the cited Theorem 12.1.3 (`ToricResolutionOfLogRegular`, A.3.4); Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`). The book states the proposition over an F-finite field, but the proof does not use this.
+This file proves Proposition 12.1.4 of Volume 10. Let `(X, B)` be a pair over a field `k` whose trivial frames have global property (R) (`HasGlobalRTrivialFrames`), where `B` contains the singular locus and has empty interior. Then there is an ideal sheaf `J` on the normalization `X̃` with support in that of `π = B 𝒪_X̃` such that the normalized blowup `W` of `X̃` along `J` is regular, `W ⟶ X̃` factors through the normalized blowup `X₁` of `X̃` along `π`, and the preimage of the support of `π` in `W` is the support of an snc divisor. The input is Theorem 12.1.3 over `k` (`ToricResolutionOver k`, A.3.4); Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`). Over any field it comes from the cited `ToricResolutionOfLogRegular`. Over an F-finite field of characteristic `p`, the setting of the book, it is proved (`toricResolutionOfLogRegularCharP`), so the proposition holds there with no cited input; Kato's general A.3.4 stays cited outside that setting.
 
 The proof follows the book, on each irreducible component `Z` of `X` in turn, since the normalization `X̃` is the disjoint union of the normalizations `Y_Z` of the components (`exists_isNormalization_sigmaDesc`).
 
-1. Let `X₁ ⟶ Y_Z` be the normalized blowup along `π` (`exists_normalizedBlowup_model`). Proposition 12.1.2 (`LinkFrame.exists_logRegular_model_of_trivialFrame`) for the trivial frame on `X₁` gives `I` such that `Y = X_{1,I}` is log regular for `π` over the support of `π` and regular elsewhere. The inverse image of `π` on `Y` is invertible, since a normalized blowup maps generic points to generic points, and `Y` is Noetherian, since it is proper over `X₁`. Theorem 12.1.3 then gives `I'` with `Y' = Bl^ν_{I'} Y` regular with an snc boundary (`LinkFrame.exists_toric_model_of_trivialFrame`).
+1. Let `X₁ ⟶ Y_Z` be the normalized blowup along `π` (`exists_normalizedBlowup_model`). Proposition 12.1.2 (`LinkFrame.exists_logRegular_model_of_trivialFrame`) for the trivial frame on `X₁` gives `I` such that `Y = X_{1,I}` is log regular for `π` over the support of `π` and regular elsewhere. The inverse image of `π` on `Y` is invertible, since a normalized blowup maps generic points to generic points, and `Y` is integral and of finite type over `k`, since it is a normalized blowup of `X₁` along an ideal with nowhere dense support. Theorem 12.1.3 then gives `I'` with `Y' = Bl^ν_{I'} Y` regular with an snc boundary (`LinkFrame.exists_toric_model_of_trivialFrame`).
 2. Proposition 6.2.10, applied twice (`IsNormalizedBlowup.exists_comp_of_support_subset`), makes `Y' ⟶ Y_Z` the normalized blowup along an ideal `K_Z` with support in that of `π`.
 3. The book takes `W` to be the union of the `Y'`. To glue them over `X̃` the proof first makes `Y' ⟶ Y_Z` an honest blowup along an ideal `L_Z` with the support of `K_Z` (Proposition 6.2.9(3), `IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`). The `L_Z` glue to an ideal `J` on `X̃`, whose blowup `W` is the disjoint union of the `Y'` (`exists_isBlowup_sigma`). So `W` is regular, the inverse image of `π` on `W` is invertible, and the snc divisors glue. A blowup with regular source is a normalized blowup (`IsBlowup.isNormalizedBlowup`), and by the universal property of normalized blowups (Proposition 6.2.5(2), `IsNormalizedBlowup.exists_lift`) the map `W ⟶ X̃` factors through `X₁`.
+
+## Main definitions
+
+* `Singularity.ToricResolutionOver`: Theorem 12.1.3 over a field `k`, for integral schemes of finite type over `k`, with `ToricResolutionOfLogRegular.over` and `ToricResolutionOfLogRegularCharP.over`.
 
 ## Main results
 
 * `Singularity.LinkFrame.exists_toric_model_of_trivialFrame`: Step 1 of the proof of Proposition 12.1.4 on one component.
 * `Singularity.TrivialFramesHaveGlobalR.exists_isBlowup_toric`: Steps 1 and 2 on one component, with the blowup of Step 3.
-* `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular`: Proposition 12.1.4.
+* `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_of_over`: Proposition 12.1.4 from `ToricResolutionOver k`.
+* `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular`: Proposition 12.1.4 from the cited `ToricResolutionOfLogRegular`.
+* `Singularity.HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP`: Proposition 12.1.4 over an F-finite field of characteristic `p`, with no cited input.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
@@ -35,9 +42,39 @@ universe u
 
 namespace Singularity
 
-/-- Step 1 of the proof of **Proposition 12.1.4** of Volume 10 on one component. Let `Y` be a normal integral variety over `k`, with an ideal sheaf `π` whose stalks are generated by non-zero-divisors, such that `Y` is regular off the support of `π`. If the trivial frame on `(Y, π)` has global property (R), there is an ideal sheaf `I` whose support lies in the support of `π` such that for every normalized blowup `g : Y₁ ⟶ Y` along `I` there are an ideal sheaf `I'` on `Y₁` with support over the support of `π` and a normalized blowup `g' : Y' ⟶ Y₁` along `I'` such that `Y'` is regular and the preimage of the support of `π` in `Y'` is the support of an snc divisor. The inputs are Proposition 12.1.2 and Theorem 12.1.3 (`ToricResolutionOfLogRegular`). -/
+/-- Theorem 12.1.3 of Volume 10 (A.3.4, the toric step) over a field `k`, for the schemes that the proof of Proposition 12.1.4 applies it to. Let `Y` be an integral scheme locally of finite type and quasi-compact over `k`, and `π` an ideal sheaf whose stalks are generated by nonzerodivisors, such that `Y` is log regular for `π` at each point of the support of `π` and regular at each other point. Then there is an ideal sheaf `I'` whose stalks are generated by boundary sections and whose support lies in the support of `π`, such that the normalized blowup `f : Y' ⟶ Y` along `I'` has `Y'` regular and the preimage of the support of `π` is the support of a divisor with simple normal crossings. It follows from the cited `ToricResolutionOfLogRegular` over every field (`ToricResolutionOfLogRegular.over`), and from `ToricResolutionOfLogRegularCharP p` over an F-finite field of characteristic `p` (`ToricResolutionOfLogRegularCharP.over`), which is proved. -/
+def ToricResolutionOver (k : Type u) [Field k] : Prop :=
+  ∀ (Y : Scheme.{u}) [IsIntegral Y] (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    [QuasiCompact f] (π : Y.IdealSheafData),
+    (∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a}) →
+    (∀ y ∈ (π.support : Set Y), IsLogRegular (Y.presheaf.stalk y) (stalkIdeal π y)) →
+    (∀ y ∉ (π.support : Set Y), IsRegularLocalRing (Y.presheaf.stalk y)) →
+      ∃ I' : Y.IdealSheafData,
+        (∀ y : Y, ∃ S : Set (Y.presheaf.stalk y),
+          (∀ g ∈ S, stalkIdeal π y ≤ (Ideal.span {g}).radical) ∧ stalkIdeal I' y = Ideal.span S) ∧
+        (I'.support : Set Y) ⊆ π.support ∧
+        ∃ (Y' : Scheme.{u}) (f : Y' ⟶ Y), IsNormalizedBlowup f I' ∧ IsRegularScheme Y' ∧
+          ∃ E : Y'.IdealSheafData, (E.support : Set Y') = f.base ⁻¹' (π.support : Set Y) ∧
+            IsSncDivisor E
+
+/-- The cited `ToricResolutionOfLogRegular` gives `ToricResolutionOver k` for every field `k`: a scheme locally of finite type and quasi-compact over a field is Noetherian. -/
+theorem ToricResolutionOfLogRegular.over (hT : ToricResolutionOfLogRegular.{u}) (k : Type u)
+    [Field k] : ToricResolutionOver.{u} k :=
+  fun Y _ f _ _ π => by
+    have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
+    have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace f
+    have : IsNoetherian Y := {}
+    exact hT Y π
+
+/-- `ToricResolutionOfLogRegularCharP p` gives `ToricResolutionOver k` for an F-finite field `k` of characteristic `p`. -/
+theorem ToricResolutionOfLogRegularCharP.over {p : ℕ} [Fact p.Prime]
+    (hT : ToricResolutionOfLogRegularCharP.{u} p) {k : Type u} [Field k] [CharP k p]
+    (hk : IsFFiniteField k p) : ToricResolutionOver.{u} k :=
+  fun Y _ f _ _ π => hT k hk Y f π
+
+/-- Step 1 of the proof of **Proposition 12.1.4** of Volume 10 on one component. Let `Y` be a normal integral variety over `k`, with an ideal sheaf `π` whose stalks are generated by non-zero-divisors, such that `Y` is regular off the support of `π`. If the trivial frame on `(Y, π)` has global property (R), there is an ideal sheaf `I` whose support lies in the support of `π` such that for every normalized blowup `g : Y₁ ⟶ Y` along `I` there are an ideal sheaf `I'` on `Y₁` with support over the support of `π` and a normalized blowup `g' : Y' ⟶ Y₁` along `I'` such that `Y'` is regular and the preimage of the support of `π` in `Y'` is the support of an snc divisor. The inputs are Proposition 12.1.2 and Theorem 12.1.3 over `k` (`ToricResolutionOver k`), which applies since a normalized blowup of `Y` along an ideal with nowhere dense support is integral and proper over `Y`. -/
 theorem LinkFrame.exists_toric_model_of_trivialFrame {p : ℕ} {k : Type u} [Field k]
-    (hT : ToricResolutionOfLogRegular.{u}) {Y : Scheme.{u}}
+    (hT : ToricResolutionOver.{u} k) {Y : Scheme.{u}}
     {f : Y ⟶ Spec (.of k)} [IsVariety Y f] [IsIntegral Y]
     {hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)} {π : Y.IdealSheafData}
     {hπ : ∀ y : Y, ∃ a ∈ nonZeroDivisors (Y.presheaf.stalk y), stalkIdeal π y = Ideal.span {a}}
@@ -50,16 +87,19 @@ theorem LinkFrame.exists_toric_model_of_trivialFrame {p : ℕ} {k : Type u} [Fie
             ∃ E : Y'.IdealSheafData, (E.support : Set Y') = (g' ≫ g).base ⁻¹' π.support ∧
               IsSncDivisor E := by
   have : IsNoetherian Y := Reduction.isNoetherian_of_isVariety f
+  have := IsVariety.finiteType (f := f)
+  have := IsVariety.quasiCompact (f := f)
   obtain ⟨I, hIπ, hI⟩ := exists_logRegular_model_of_trivialFrame hA
   refine ⟨I, hIπ, fun Y₁ g hg => ?_⟩
-  have : IsNoetherian Y₁ := hg.isNoetherian
+  have := hg.isProper
+  have : IsIntegral Y₁ := hg.isIntegral hY ((isNowhereDense_support_of_invertible hπ).mono hIπ)
   obtain ⟨hlog, hreg₁⟩ := hI Y₁ g hg
   have hdom : ∀ y : Y₁, IsDomain (Y₁.presheaf.stalk y) := fun y => (hg.isNormal y).1
   have hinv : IsInvertibleInverseImage g π :=
     hg.preservesGenericPoints.isInvertibleInverseImage_of_comp hdom
       (isNowhereDense_support_of_invertible hπ) (isInvertibleInverseImage_id hπ) g
       (Category.comp_id g)
-  obtain ⟨I', -, hI'π, Y', g', hg', hY', E, hE, hsnc⟩ := hT Y₁ (π.comap g)
+  obtain ⟨I', -, hI'π, Y', g', hg', hY', E, hE, hsnc⟩ := hT Y₁ (g ≫ f) (π.comap g)
     (fun y => by rw [stalkIdeal_comap]; exact hinv y)
     (fun y hy => by
       rw [stalkIdeal_comap]
@@ -70,13 +110,13 @@ theorem LinkFrame.exists_toric_model_of_trivialFrame {p : ℕ} {k : Type u} [Fie
   ext y
   exact mem_support_comap g π (g' y)
 
-/-- Steps 1 and 2 of the proof of **Proposition 12.1.4** of Volume 10 on one component, with the blowup of Step 3. Let `Y` be a normal integral variety over `k` (a component of the normalization), and `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`). Assume that the trivial frames over `(Y, D)` have global property (R) (`TrivialFramesHaveGlobalR`), and the cited result `ToricResolutionOfLogRegular`. Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse image of `D` on `W` is invertible.
+/-- Steps 1 and 2 of the proof of **Proposition 12.1.4** of Volume 10 on one component, with the blowup of Step 3. Let `Y` be a normal integral variety over `k` (a component of the normalization), and `D` an ideal sheaf on `Y` with nowhere dense support off which `Y` is regular (the ideal `π`). Assume that the trivial frames over `(Y, D)` have global property (R) (`TrivialFramesHaveGlobalR`), and Theorem 12.1.3 over `k` (`ToricResolutionOver k`). Then there is a blowup `h : W ⟶ Y` along an ideal sheaf `L` with support in that of `D`, such that `W` is regular, the preimage of the support of `D` is the support of an snc divisor, and the inverse image of `D` on `W` is invertible.
 
 The normalized blowup `p₁ : X₁ ⟶ Y` along `D` is `exists_normalizedBlowup_model`. Step 1 (`LinkFrame.exists_toric_model_of_trivialFrame`) gives the normalized blowups `g` along `I` (Theorem 6.2.4) and `g'` along `I'`, and Step 2 makes `g' ≫ g ≫ p₁` the normalized blowup along an ideal `K` over the support of `D`. By Proposition 6.2.9(3) it is the blowup along the integral closure of a power of `K`, which has the support of `K`. -/
 theorem TrivialFramesHaveGlobalR.exists_isBlowup_toric {p : ℕ} {k : Type u} [Field k]
     {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)} [IsVariety Y f] [IsIntegral Y]
     {D : Y.IdealSheafData} (hR : TrivialFramesHaveGlobalR p f D)
-    (hT : ToricResolutionOfLogRegular.{u}) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    (hT : ToricResolutionOver.{u} k) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
     (hDn : IsNowhereDense (D.support : Set Y)) (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) :
     ∃ (W : Scheme.{u}) (h : W ⟶ Y) (L : Y.IdealSheafData), IsBlowup h L ∧
       (L.support : Set Y) ⊆ D.support ∧ IsRegularScheme W ∧
@@ -111,13 +151,13 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_toric {p : ℕ} {k : Type u} [F
     ext w
     exact mem_support_comap p₁ D (g (g' w))
 
-/-- **Proposition 12.1.4** of Volume 10 (one normalized blowup of the normalization). Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`), and assume the cited result `ToricResolutionOfLogRegular` (Theorem 12.1.3, A.3.4). Let `π = B 𝒪_X̃` on the normalization `ν : X̃ ⟶ X`. Then there is an ideal sheaf `J` on `X̃` with support in that of `π` such that the normalized blowup `b : W ⟶ X̃` along `J` has `W` regular, the preimage of the support of `π` in `W` is the support of an snc divisor, and `b` factors through every normalized blowup `X₁ ⟶ X̃` along `π`. The book takes `k` F-finite, which the proof does not use.
+/-- **Proposition 12.1.4** of Volume 10 (one normalized blowup of the normalization), from Theorem 12.1.3 over `k` (`ToricResolutionOver k`). Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Let `π = B 𝒪_X̃` on the normalization `ν : X̃ ⟶ X`. Then there is an ideal sheaf `J` on `X̃` with support in that of `π` such that the normalized blowup `b : W ⟶ X̃` along `J` has `W` regular, the preimage of the support of `π` in `W` is the support of an snc divisor, and `b` factors through every normalized blowup `X₁ ⟶ X̃` along `π`. The book takes `k` F-finite, which the proof does not use.
 
 Steps 1 and 2 on each component `Y_Z` of `X̃` are `TrivialFramesHaveGlobalR.exists_isBlowup_toric`. The blowups glue to the blowup `b` along `J` (`exists_isBlowup_sigma`), which is a normalized blowup since `W` is regular (`IsBlowup.isNormalizedBlowup`). The inverse image of `π` on `W` is invertible, so `b` factors through `X₁` (`IsNormalizedBlowup.exists_lift`). -/
-theorem HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular {p : ℕ} {k : Type u}
+theorem HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_of_over {p : ℕ} {k : Type u}
     [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
     {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B)
-    (hT : ToricResolutionOfLogRegular.{u}) (hB : (regularLocus X)ᶜ ⊆ B.support)
+    (hT : ToricResolutionOver.{u} k) (hB : (regularLocus X)ᶜ ⊆ B.support)
     (hint : interior (B.support : Set X) = ∅) :
     ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (b : W ⟶ X') (J : X'.IdealSheafData),
       IsNormalization ν ∧ (J.support : Set X') ⊆ (B.comap ν).support ∧
@@ -168,5 +208,36 @@ theorem HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular {p : ℕ} {k :
   refine ⟨∐ Y, W', ν, b, J, hν, hJπ, hbn, hW', hE', fun X₁ p₁ hp₁ =>
     hp₁.exists_lift hπn (fun w => (hbn.isNormal w).1) (fun w => (hbn.isNormal w).2)
       hbn.preservesGenericPoints hbπ⟩
+
+/-- **Proposition 12.1.4** of Volume 10 (one normalized blowup of the normalization), from the cited result `ToricResolutionOfLogRegular` (Theorem 12.1.3, A.3.4). Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Let `π = B 𝒪_X̃` on the normalization `ν : X̃ ⟶ X`. Then there is an ideal sheaf `J` on `X̃` with support in that of `π` such that the normalized blowup `b : W ⟶ X̃` along `J` has `W` regular, the preimage of the support of `π` in `W` is the support of an snc divisor, and `b` factors through every normalized blowup `X₁ ⟶ X̃` along `π`. The book takes `k` F-finite, which the proof does not use. Over an F-finite field of characteristic `p` the cited result is not needed (`HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP`). -/
+theorem HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular {p : ℕ} {k : Type u}
+    [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
+    {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B)
+    (hT : ToricResolutionOfLogRegular.{u}) (hB : (regularLocus X)ᶜ ⊆ B.support)
+    (hint : interior (B.support : Set X) = ∅) :
+    ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (b : W ⟶ X') (J : X'.IdealSheafData),
+      IsNormalization ν ∧ (J.support : Set X') ⊆ (B.comap ν).support ∧
+      IsNormalizedBlowup b J ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData, (E.support : Set W) = b.base ⁻¹' (B.comap ν).support ∧
+        IsSncDivisor E) ∧
+      ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ X'), IsNormalizedBlowup p₁ (B.comap ν) →
+        ∃ q : W ⟶ X₁, q ≫ p₁ = b :=
+  hR.exists_isNormalizedBlowup_regular_of_over (hT.over k) hB hint
+
+/-- **Proposition 12.1.4** of Volume 10 over an F-finite field `k` of characteristic `p`, the setting of the book, with no cited input. Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Let `π = B 𝒪_X̃` on the normalization `ν : X̃ ⟶ X`. Then there is an ideal sheaf `J` on `X̃` with support in that of `π` such that the normalized blowup `b : W ⟶ X̃` along `J` has `W` regular, the preimage of the support of `π` in `W` is the support of an snc divisor, and `b` factors through every normalized blowup `X₁ ⟶ X̃` along `π`. Theorem 12.1.3 for integral schemes of finite type over `k` is `toricResolutionOfLogRegularCharP`; Kato's general A.3.4 stays cited outside that setting. -/
+theorem HasGlobalRTrivialFrames.exists_isNormalizedBlowup_regular_charP {p : ℕ} [Fact p.Prime]
+    {k : Type u} [Field k] [CharP k p] (hk : IsFFiniteField k p) {X : Scheme.{u}}
+    {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X] {B : X.IdealSheafData}
+    (hR : HasGlobalRTrivialFrames p f B) (hB : (regularLocus X)ᶜ ⊆ B.support)
+    (hint : interior (B.support : Set X) = ∅) :
+    ∃ (X' W : Scheme.{u}) (ν : X' ⟶ X) (b : W ⟶ X') (J : X'.IdealSheafData),
+      IsNormalization ν ∧ (J.support : Set X') ⊆ (B.comap ν).support ∧
+      IsNormalizedBlowup b J ∧ IsRegularScheme W ∧
+      (∃ E : W.IdealSheafData, (E.support : Set W) = b.base ⁻¹' (B.comap ν).support ∧
+        IsSncDivisor E) ∧
+      ∀ (X₁ : Scheme.{u}) (p₁ : X₁ ⟶ X'), IsNormalizedBlowup p₁ (B.comap ν) →
+        ∃ q : W ⟶ X₁, q ≫ p₁ = b :=
+  hR.exists_isNormalizedBlowup_regular_of_over ((toricResolutionOfLogRegularCharP p).over hk) hB
+    hint
 
 end Singularity
