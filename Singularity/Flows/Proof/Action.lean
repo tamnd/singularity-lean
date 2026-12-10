@@ -4,13 +4,16 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Action.ArcFlow
 import Singularity.Flows.Proof.Action.AxSenTate
+import Singularity.Flows.Proof.Action.Closeness
 import Singularity.Flows.Proof.Action.Fibre
+import Singularity.Flows.Proof.Action.GroupLaw
 import Singularity.Flows.Proof.Action.LiftPoint
+import Singularity.Flows.Proof.Action.PreArc
 import Singularity.Flows.Proof.Action.RestrictedLiftDefs
 import Singularity.Flows.Proof.Action.TaylorArc
 
 /-!
 # From a polynomial action to a flow
 
-Part I of the proof of Statement F: the bound of Ax, Sen and Tate in the large field (`Action/AxSenTate.lean`), curve settings, restricted series lifts and the arc of a lift (`Action/Fibre.lean`), the points of a lift and the non-null arc (`Action/LiftPoint.lean`), the steps of the existence of restricted series lifts (`Action/RestrictedLiftDefs.lean`), the Taylor perturbation bound for ring maps into power series along a p-basis (`Action/TaylorArc.lean`), and the flow near an arc with coefficients near the field (`Action/ArcFlow.lean`).
+Part I of the proof of Statement F: the bound of Ax, Sen and Tate in the large field (`Action/AxSenTate.lean`), curve settings, restricted series lifts and the arc of a lift (`Action/Fibre.lean`), the points of a lift and the non-null arc (`Action/LiftPoint.lean`), closeness of points and composition of flows (`Action/Closeness.lean`), the group law of the arc of a lift (`Action/GroupLaw.lean`), the isometry bound and the pre-arc of a curve setting (`Action/PreArc.lean`), the steps of the existence of restricted series lifts (`Action/RestrictedLiftDefs.lean`), the Taylor perturbation bound for ring maps into power series along a p-basis (`Action/TaylorArc.lean`), and the flow near an arc with coefficients near the field (`Action/ArcFlow.lean`).
 -/
