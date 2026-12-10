@@ -27,6 +27,7 @@ An element of `K` of valuation at most `1` has residue in `k`, since its leading
 * `Singularity.CorankOne.exists_int_add_mul_mem`: every element of `G` is an integer plus an element of `pG`.
 * `Singularity.CorankOne.natCast_mul_ne_one`: `1 ∉ pG`.
 * `Singularity.CorankOne.finrank_modN_eq_one`: a group embedded in `ℝ` with image `G` has `dim_{𝔽_p} Γ/pΓ = 1`.
+* `Singularity.CorankOne.exists_addMonoidHom_valueGroup`: Example 19.2.8, the value group `Γ_v` embeds in `ℝ` with image `G`.
 * `Singularity.CorankOne.frobeniusValueNumber_eq_one`: Example 19.2.8, `e'(v) = 1`.
 * `Singularity.CorankOne.bijective_residue_constHom`: the residue field of `v` is `k`.
 * `Singularity.CorankOne.pDegree_residueField`: `pdeg κ_v = pdeg k`.
@@ -154,12 +155,13 @@ theorem neg_log_valuation {g : RatFunc (RatFunc k)} (hg : g ≠ 0) :
   rw [pointValuation, Valuation.comap_apply, absVal_of_ne_zero ((_root_.map_ne_zero _).2 hg),
     Real.coe_toNNReal _ (Real.exp_pos _).le, Real.log_exp, neg_neg]
 
-variable [IsAlgClosed κ] {p : ℕ} [Fact p.Prime] [CharP k p] (hchar : ∀ m, (ℓ m : k) ≠ 0)
+variable [IsAlgClosed κ] (hchar : ∀ m, (ℓ m : k) ≠ 0)
 include hchar
 
-/-- Example 19.2.8, `e'(v) = 1`: the value group `Γ_v ≅ G` has `dim_{𝔽_p} Γ_v/pΓ_v = 1`. The map `γ ↦ -log γ` embeds `Γ_v` in `ℝ` with image `G` (`Singularity.CorankOne.values_eq`). -/
-theorem frobeniusValueNumber_eq_one :
-    frobeniusValueNumber p (pointValuation κ k hℓ hprime).valuationSubring = 1 := by
+/-- Example 19.2.8, `Γ_v ≅ G`: the map `γ ↦ -log γ` embeds the value group `Γ_v` in `ℝ` with image `G` (`Singularity.CorankOne.values_eq`). -/
+theorem exists_addMonoidHom_valueGroup :
+    ∃ f : Additive (pointValuation κ k hℓ hprime).valuationSubring.ValueGroupˣ →+ ℝ,
+      Function.Injective f ∧ ∀ r, r ∈ valueGroup ℓ ↔ ∃ a, f a = r := by
   set v := pointValuation κ k hℓ hprime
   obtain ⟨e⟩ := Monomialization.nonempty_mulEquiv_valueGroup_valuationSubring v
   have hpos : ∀ u : (v : RatFunc (RatFunc k) →*₀ ℝ≥0).valueGroup, (0 : ℝ) < ((u : ℝ≥0ˣ) : ℝ≥0) :=
@@ -176,10 +178,8 @@ theorem frobeniusValueNumber_eq_one :
     obtain ⟨⟨g, hg⟩, h0⟩ := (MonoidWithZeroHom.valueGroup_eq_range
       (v : RatFunc (RatFunc k) →*₀ ℝ≥0)).subset ⟨u, u.2, rfl⟩
     exact ⟨g, fun h => h0 (by rw [← hg, h]; exact map_zero _), hg⟩
-  refine finrank_modN_eq_one hprime
-    (fun m h => hchar m ((CharP.cast_eq_zero_iff k p (ℓ m)).2 h)) f ?_ fun r => ?_
-  · intro a b h
-    exact e.injective (Subtype.ext (Units.ext (NNReal.coe_injective
+  refine ⟨f, fun a b h => ?_, fun r => ?_⟩
+  · exact e.injective (Subtype.ext (Units.ext (NNReal.coe_injective
       (Real.log_injOn_pos (hpos _) (hpos _) (neg_inj.1 h)))))
   · rw [← values_eq (κ := κ) hℓ hprime hchar]
     constructor
@@ -194,6 +194,15 @@ theorem frobeniusValueNumber_eq_one :
     · rintro ⟨a, rfl⟩
       obtain ⟨g, hg, hgu⟩ := hval (e a.toMul)
       exact ⟨g, hg, by rw [← neg_log_valuation hℓ hprime hg]; exact congrArg (fun z : ℝ≥0 => -Real.log z) hgu⟩
+
+variable {p : ℕ} [Fact p.Prime] [CharP k p]
+
+/-- Example 19.2.8, `e'(v) = 1`: the value group `Γ_v ≅ G` has `dim_{𝔽_p} Γ_v/pΓ_v = 1`. The map `γ ↦ -log γ` embeds `Γ_v` in `ℝ` with image `G` (`Singularity.CorankOne.exists_addMonoidHom_valueGroup`). -/
+theorem frobeniusValueNumber_eq_one :
+    frobeniusValueNumber p (pointValuation κ k hℓ hprime).valuationSubring = 1 := by
+  obtain ⟨f, hf, hr⟩ := exists_addMonoidHom_valueGroup (κ := κ) hℓ hprime hchar
+  exact finrank_modN_eq_one hprime
+    (fun m h => hchar m ((CharP.cast_eq_zero_iff k p (ℓ m)).2 h)) f hf hr
 
 end Valuation
 
