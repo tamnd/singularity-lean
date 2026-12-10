@@ -90566,3 +90566,27 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T8 (issue #686). Section 15.5 of the note, E3 against Y. On the ray lattice of (Y, E3) the coefficient is 5i - 2j. The chain rays (1, 1), (1, 2), (1, 3) and (2, 5) = (1, 2) + (1, 3) have the coefficients 3, 1, -1, 0.'
+    - name: Singularity.Toric.exists_iso_blowupScheme_monomialIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: Proposition 6.4.6(2) on one chart over any ring: if every power of the monomial ideal I of k[S_sigma] is integrally closed, the toric variety of the normal fan of I is isomorphic over U_sigma to Proj of the Rees algebra of I.'
+    - name: Singularity.Toric.exists_iso_blowupScheme_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: on a chart U_sigma with v not in sigma, over any ring, the toric variety of the cones of the star subdivision inside sigma is isomorphic over U_sigma to the blowup along the unit ideal.'
+    - name: Singularity.Toric.exists_iso_blowupScheme_orbitIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: on a regular chart U_sigma with tau in sigma, over any domain, the toric variety of the cones of the star subdivision inside sigma is isomorphic over U_sigma to Proj of the Rees algebra of the orbit ideal I_{tau,sigma}.'
+    - name: Singularity.Fan.isReesBlowupChart_ι
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: the chart U_sigma of X_Sigma is a chart of the blowup glued from Proj of Rees algebras (Singularity.IsReesBlowupChart) if the toric variety of the cones of the subdivision inside sigma is isomorphic over U_sigma to Proj of the Rees algebra of the restricted ideal.'
+    - name: Singularity.Fan.isReesBlowupChart_ι_orbitIdealSheaf
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: over any domain, every chart U_sigma of X_Sigma is a chart of the blowup of X_Sigma along I_tau by the star subdivision at the sum of the primitive generators of tau.'
+    - name: Singularity.Fan.isReesBlowup_orbitIdealSheaf_starSubdivision
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.4.5(3) of the handbook (node SG0V10060Y), over a domain that is not Noetherian, step 2: Theorem 6.4.5(3) over any domain k: the toric morphism of the star subdivision at the sum of the primitive generators of tau is the blowup of X_Sigma along I_tau, glued from Proj of Rees algebras (Singularity.IsReesBlowup), when every cone containing tau is regular. Over a Noetherian domain Singularity.IsReesBlowup.isBlowup gives back the universal property.'
