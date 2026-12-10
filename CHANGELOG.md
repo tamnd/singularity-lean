@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- New `Flows/Proof/Polydisc/SupNorm`, item F5 of the proof of Statement F: the sup norm of power series in several variables on a polydisc, the ring of bounded series, and the Gauss lemma `|fg|_r = |f|_r |g|_r` for bounded series in finitely many variables (`Polydisc.gaussNorm_mul_of_isGaussBounded`).
+- New `Flows/Proof/Polydisc/SupNorm`, item F5 of the proof of Statement F: the sup norm of power series in several variables on a polydisc, the ring of bounded series, and the Gauss lemma `|fg|_r = |f|_r |g|_r` for bounded series in finitely many variables (`Polydisc.gaussNorm_mul_of_isGaussBounded`) (#3092).
 
 ## 0.11.166 - 2026-12-10
 
