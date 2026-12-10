@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - New `Charts/Proof/FormalFlowExtension`, item SC4 of the proof of Statement C: a formal flow of `L` has exactly one extension to `L(a)` that fixes an algebraically independent tuple `a`, with the same cap and law; along a Gauss tuple of positive radii it keeps the radius and tightness (Lemma 21.1.8(a)); and a formal flow moves along an isometric isomorphism of subfields with the same radius (`Charts.FormalFlow.existsUnique_extension`, `Charts.FormalFlow.extendTuple`, `Charts.FormalFlow.radius_extendTuple`, `Charts.FormalFlow.transport`, `Charts.FormalFlow.radius_transport`). The entries of formalization.yaml for item SC2 (`Charts/Proof/FormalFlow`), which #3084 did not add, are added here.
+- New `Flows/Proof/Model/Defs`, item F18 of the proof of Statement F: virtual coordinates, the state frame of the descent (field, thickness, separability, grading, level) and power series models at level `j` with fibre coordinates (`Model.IsVirtualCoordinates`, `Model.StateFrame`, `Model.PowerSeriesModel`, `Model.ExistsPowerSeriesModel`) (#3118).
 
 ## 0.11.167 - 2026-12-10
 
