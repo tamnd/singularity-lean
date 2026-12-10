@@ -14424,6 +14424,10 @@ status:
       kind: theorem
       status: proved
       note: The matrix of a run of the Perron algorithm acts on exponents as the run (Volume 5, Proposition 2.3.10 of the handbook).
+    - name: Singularity.Perron.runMatrix_append
+      kind: theorem
+      status: proved
+      note: 'The matrix of a concatenated run (Volume 5, Proposition 2.3.10 of the handbook).'
     - name: Singularity.Perron.det_runMatrix
       kind: theorem
       status: proved
@@ -14436,10 +14440,18 @@ status:
       kind: theorem
       status: proved
       note: A run of the Perron algorithm does not change the Laurent monomials, when the coordinates and the exponents change together (Volume 5, Corollary 2.3.11 of the handbook).
+    - name: Singularity.Perron.valuation_laurentMonomial_runCoord_le_one_iff
+      kind: theorem
+      status: proved
+      note: 'The values after a run (Volume 5, Corollary 2.3.11 of the handbook). Assume that v(x^a) ≤ 1 if and only if a · γ ≥ 0. For a strictly monotone homomorphism φ from the value group to ℝ≥0, the weight γ_i = -log φ(v(x_i)) has this property.'
     - name: Singularity.Perron.exists_isValidRun_forall_mem_adjoin_runCoord
       kind: theorem
       status: proved
       note: The algebraic part of Volume 5, Corollary 2.3.11 of the handbook. For a monomial valuation with positive weights, a finite subset of the valuation ring lies in the local ring of one chart of a valid run. The blowups as schemes are not in Lean.
+    - name: Singularity.Perron.exists_isValidRun_forall_mem_adjoin_runCoord_of_rankOne
+      kind: theorem
+      status: proved
+      note: 'Monomial charts by blowups, in rank 1 (Volume 5, Corollary 2.3.11 of the handbook). Let V be a monomial valuation in x with v(x_i) < 1 for each i, and let φ be a strictly monotone homomorphism from the value group to ℝ≥0.'
     - name: Singularity.latticeLemma
       kind: theorem
       status: proved
@@ -20034,6 +20046,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 1, Example 1.8.26 of the handbook. Over F_p(t) there is a regular ring of finite type of dimension 1 that is not smooth. This is map node SG0000000C.'
+    - name: Singularity.zShift_X_none_eq_maximalContactCoord
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Proposition 1.2.5 of the handbook. The coordinate z′ is the image of z under the change z ↦ z + a_{m-1}/m. So V(z′) is the image of the hyperplane z = 0 under an automorphism of R[z, x], and it is a regular hypersurface.'
     - name: Singularity.maximalContact_small_multiplicity
       kind: theorem
       status: proved
@@ -20390,6 +20406,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Proposition 1.1.3 of the handbook, the local rings of the chart.'
+    - name: Singularity.Algebra.quadraticChartQuotientEquiv
+      kind: definition
+      status: proved
+      note: 'Part of the formalization of Volume 5, Proposition 1.1.3 of the handbook. Case 2 of Proposition 1.1.3: the quotient B/𝔫 is κ[Y]/(h).'
     - name: Singularity.Algebra.le_of_quadraticStrictTransform_mem_maximalIdeal_pow
       kind: theorem
       status: proved
@@ -20428,6 +20448,10 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Lemma 2.3.3 of the handbook, the algebraic part.'
+    - name: Singularity.mem_comap_of_derivation_eq
+      kind: theorem
+      status: proved
+      note: 'Volume 6, Lemma 2.3.3 of the handbook: let φ : S → T be a ring map, let M be a prime ideal of T, let D be a derivation of T, and let p ≥ 2. Suppose that the image of h in T_M lies in (M T_M)^p and that D h = φ f′. Then f′ lies in the contraction of M to S.'
     - name: Singularity.exists_etale_away_algebraMap_iff_isSeparable
       kind: theorem
       status: proved
@@ -20658,6 +20682,58 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Proposition 3.2.9 of the handbook, the bound in the proof.'
+    - name: Singularity.Examples.example_3_2_13_isClean
+      kind: theorem
+      status: proved
+      note: 'f = u_1^2 u_2^2 u_3 is clean for 3. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_residualFactor
+      kind: theorem
+      status: proved
+      note: 'G = 1 for f = u_1^2 u_2^2 u_3 and E = div(u_1 u_2 u_3), so ε = 0. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_cpOmega
+      kind: theorem
+      status: proved
+      note: 'ω = 0 for f = u_1^2 u_2^2 u_3 and E = div(u_1 u_2 u_3). Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_not_minimal_univ
+      kind: theorem
+      status: proved
+      note: 'The set {1, 2, 3} has R = 5 ≥ 3, but it is not minimal. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart12
+      kind: theorem
+      status: proved
+      note: 'The u_1-chart at t_2 of the blowup along V(Z, u_1, u_2): u_2 = u_1 (v_2 + t_2), and f = u_1^3 f′ with f′ = u_1 (v_2 + t_2)^2 u_3. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart12_zero
+      kind: theorem
+      status: proved
+      note: 'At t_2 = 0, f′ = u_1 v_2^2 u_3 is clean, ord f′ = 4 = 5 - 1, and ι(x′) = (3, 0, 1) for the new divisor div(u_1 v_2 u_3). Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart12_ne
+      kind: theorem
+      status: proved
+      note: 'At t_2 ≠ 0, f′ = u_1 (v_2 + t_2)^2 u_3 has order 2 < 3. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart12_u2
+      kind: theorem
+      status: proved
+      note: 'The origin of the u_2-chart of the blowup along V(Z, u_1, u_2): u_1 = u_2 v_1, f = u_2^3 f′ with f′ = v_1^2 u_2 u_3, and ord f′ = 4. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart13
+      kind: theorem
+      status: proved
+      note: 'The u_1-chart at t_3 of the blowup along V(Z, u_1, u_3): u_3 = u_1 (v_3 + t_3), and f = u_1^3 f′ with f′ = u_2^2 (v_3 + t_3). Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart13_zero
+      kind: theorem
+      status: proved
+      note: 'At t_3 = 0, f′ = u_2^2 v_3 has order 3. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart13_ne
+      kind: theorem
+      status: proved
+      note: 'At t_3 ≠ 0, f′ = u_2^2 (v_3 + t_3) has order 2. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_chart13_u3
+      kind: theorem
+      status: proved
+      note: 'The origin of the u_3-chart of the blowup along V(Z, u_1, u_3): u_1 = u_3 v_1, f = u_3^3 f′ with f′ = v_1^2 u_2^2, and ord f′ = 4. Volume 6, Example 3.2.13 of the handbook.'
+    - name: Singularity.Examples.example_3_2_13_pointChart
+      kind: theorem
+      status: proved
+      note: 'The point blowup at the origin of the u_3-chart: u_1 = u_3 v_1, u_2 = u_3 v_2, and f = u_3^3 f′ with f′ = v_1^2 v_2^2 u_3^2. Volume 6, Example 3.2.13 of the handbook.'
     - name: Singularity.Examples.example_3_2_13_pointChart_invariants
       kind: theorem
       status: proved
@@ -21958,6 +22034,18 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 3, Proposition 3.1.6 of the handbook.'
+    - name: Singularity.linWeight_expToReal_add
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Definition 3.1.3 of the handbook. The linear weight of a sum of exponents is the sum of the linear weights.'
+    - name: Singularity.weightPart_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Definition 3.1.3 of the handbook. The product rule for the weighted part. If every monomial of g has weight at least c and every monomial of g′ has weight at least d, then [g g′]_(c + d) = [g]_c [g′]_d.'
+    - name: Singularity.initialFormAt_isHomogeneous
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Definition 3.1.3 of the handbook. The initial form is homogeneous of degree m δ if z has degree δ: each monomial x^a z^d with d < m has |a|_w + d δ = m δ.'
     - name: Singularity.coeff_weightInitialForm_of_isUniqueMinimizer
       kind: theorem
       status: proved
@@ -21986,10 +22074,50 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 6, Proposition 3.2.2 of the handbook, part 3.'
+    - name: Singularity.one_le_polyDelta_iff_order
+      kind: theorem
+      status: proved
+      note: 'The algebraic core of Volume 6, Proposition 3.2.2 (3). We have δ_1 ≥ 1 if and only if each monomial x^a z^d of f has total degree |a| + d ≥ m, that is, f has order at least m at the point (m_S, z).'
+    - name: Singularity.ex411_clean
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. No exponent in the support of the series of Example 4.1.1 has all entries divisible by p.'
+    - name: Singularity.ex411_isMinimalCoord
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: the series f is clean, so the coordinates (u; Z) are minimal.'
+    - name: Singularity.ex411_charPolyhedron
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: (u; Z) attains the characteristic polyhedron.'
+    - name: Singularity.ex411_one_le_delta
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: δ(x) ≥ 1, so the multiplicity is p.'
     - name: Singularity.ex411_epsilon
       kind: theorem
       status: proved
       note: 'Volume 6, Example 4.1.1 of the handbook, epsilon at x.'
+    - name: Singularity.ex411_pderiv
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: the derivative of the initial form U_1^p U_3 in U_3 is U_1^p ≠ 0. So ω(x) = ε(x) - 1 = p.'
+    - name: Singularity.ex411_clean'
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. No exponent in the support of the second series of Example 4.1.1 has all entries divisible by p.'
+    - name: Singularity.ex411_isMinimalCoord'
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: the coordinates at x_1 are minimal.'
+    - name: Singularity.ex411_initialForm'
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: the initial form at x_1 is U_1^p U_2 U_3.'
+    - name: Singularity.ex411_pderiv'
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Example 4.1.1 of the handbook. Example 4.1.1: the derivative of U_1^p U_2 U_3 in U_3 is U_1^p U_2 ≠ 0. So ω(x_1) = p.'
     - name: Singularity.ex127_singular_iff_char3
       kind: theorem
       status: proved
@@ -22465,6 +22593,26 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Lemma 4.3.12 of the handbook, Steps 1 to 3.'
+    - name: Singularity.toric_sum_pos_of_prod_mem
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Lemma 4.3.12 of the handbook. Step 6, the bound δ_i ≥ 1. Let Q be a prime ideal, and let Y_j ∉ Q for j ∉ J. If ∏_j Y_j^{c_j} ∈ Q, then ∑_{j ∈ J} c_j ≥ 1.'
+    - name: Singularity.toricExample_mul
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Example 4.3.13 of the handbook. The basis u_1 = 3 e_z - e_2, u_2 = e_2 - 2 e_z of Example 4.3.13 and its inverse.'
+    - name: Singularity.toricExample_mul'
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Example 4.3.13 of the handbook. The other product for the basis of Example 4.3.13: the integer matrices with rows (1, 1), (2, 3) and (3, -1), (-2, 1) are inverse to each other.'
+    - name: Singularity.toricExample_coords
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Example 4.3.13 of the handbook. The coordinates of Example 4.3.13: e_z = u_1 + u_2, e_1 = u_1, e_2 = 2 u_1 + 3 u_2.'
+    - name: Singularity.toricExample_monomials
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Example 4.3.13 of the handbook. The monomials of Example 4.3.13: if z^3 = x_1 x_2, then U_1 = x_1 and U_2 = x_2 / z^2 satisfy z = U_1 U_2 and x_2 = U_1^2 U_2^3.'
     - name: Singularity.IsFoliatedMonomialPoly.exists_derivationIdeal_eq_span
       kind: theorem
       status: proved
@@ -22513,6 +22661,14 @@ status:
       kind: theorem
       status: proved
       note: 'Volume 5, Lemma 4.4.3 of the handbook, part 4 in the polynomial model.'
+    - name: Singularity.tangentDerivations_mono
+      kind: theorem
+      status: proved
+      note: 'A larger set gives fewer tangent derivations (Volume V, Lemma 4.4.4, part 3).'
+    - name: Singularity.derivationIdeal_mono
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Lemma 4.4.4 of the handbook. The ideal generated by the derivatives of f is monotone in the module of derivations.'
     - name: Singularity.derivationIdeal_add_pow
       kind: theorem
       status: proved
@@ -24118,6 +24274,10 @@ status:
       kind: theorem
       status: proved
       note: "A finite sum whose nonzero terms have pairwise different values has the value of its largest term."
+    - name: Singularity.exists_valuation_eq_pow_valuation_sub_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5 of the handbook. The p-th power of t = w(θ - h) is the value of a nonzero element of K, namely f - h^p. So p · t ∈ v(K^×) in additive notation.'
     - name: Singularity.valuation_sub_algebraMap_pow_ne_of_isLeast
       kind: theorem
       status: proved
@@ -24142,6 +24302,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Section 4.6, Theorem 4.6.6, the case where delta(f) is a maximum, the residue field in an elementary form. Each y in K[theta] with w(y) <= 1 has r in K with v(r) <= 1 and w(y - r) < 1."
+    - name: Singularity.valueGroup_le_valueGroup_comap
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Section 4.6 of the handbook. The value group of v is a subgroup of the value group of the restriction of w to a subalgebra S of L, if w extends v. The value groups are subgroups of Γ₀ˣ.'
     - name: Singularity.exists_pow_eq_algebraMap_of_mem_adjoin
       kind: theorem
       status: proved
@@ -24406,6 +24570,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 5, Chapter 4 of the handbook, the Artin-Schreier step. In characteristic p, the Hasse derivative of order p^a j of r^(p^a) is the p^a-th power of the Hasse derivative of order j of r."
+    - name: Singularity.hasseDeriv_pow_char_sub_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5 of the handbook. The Hasse derivatives of ℘(r) = r^p - r of order prime to p: if p ∤ k, then ℘(r)_k = -r_k.'
     - name: Singularity.artinSchreierInvariant
       kind: definition
       status: proved
@@ -25298,6 +25466,14 @@ status:
       kind: theorem
       status: proved
       note: Volume 6, Example 3.1.9 of the handbook. The identity (z + 6)^3 - 54 = z^3 + 18 z^2 + 108 z + 162 in Z[z].
+    - name: Singularity.example_3_1_9_orders
+      kind: theorem
+      status: proved
+      note: 'The 3-adic orders of 54, 18, 108, 162, 9, 27, 81 are 3, 2, 3, 4, 2, 3, 4. Volume 6, Example 3.1.9 of the handbook.'
+    - name: Singularity.example_3_1_9_min
+      kind: theorem
+      status: proved
+      note: 'The points 2/1, 3/2, 4/3 of Example 3.1.9 have the minimum 4/3. Volume 6, Example 3.1.9 of the handbook.'
     - name: Singularity.example_3_1_11
       kind: theorem
       status: proved
@@ -26000,10 +26176,18 @@ status:
       kind: theorem
       status: proved
       note: Volume 5, Lemma 1.4.2 of the handbook, the last claim. If the residues of the y_i form a transcendence basis of the residue field over k, then the residue field is algebraic over the image of k(y). Thus V is zero-dimensional over k(y).
+    - name: Singularity.cpOmegaAt_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Definition 3.2.5 of the handbook. If m(x) < p, then ω(x) = 0.'
     - name: Singularity.cpKappa_eq_one_iff
       kind: theorem
       status: proved
       note: Volume 6, Definition 3.2.5 of the handbook. kappa(x) = 1 if and only if omega(x) = 0, for kappa with only the values 1 and at least 2.
+    - name: Singularity.cpKappa_of_lt
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 6, Definition 3.2.5 of the handbook. If m(x) < p, then κ(x) = 1.'
     - name: Singularity.cpIota_le_of_cpOmega_le
       kind: theorem
       status: proved
@@ -29195,6 +29379,10 @@ status:
       kind: theorem
       status: proved
       note: 'Under the same hypotheses and for L finite dimensional over K, p is at most the degree of L over K.'
+    - name: Singularity.exists_eq_sum_smul_pow_of_artinSchreier
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Section 4.7 of the handbook. Under the hypotheses of linearIndependent_pow_of_artinSchreier, if [L : K] = p, then each element of L is a combination ∑ i, a i • θ ^ i with a : Fin p → K.'
     - name: Singularity.valuation_sum_smul_pow_eq_sup'_of_artinSchreier
       kind: theorem
       status: proved
@@ -89230,3 +89418,7 @@ status:
       kind: theorem
       status: proved
       note: 'Kato row 3, Volume 10, Theorem 12.1.3 of the handbook (node SG0V101203), generizations and the primes of a local ring: generizationEquiv h sends the image of g in the localization to the image of g under the specialization map.'
+    - name: Singularity.toricInseparableStep_of_monomialInseparableStep
+      kind: theorem
+      status: proved
+      note: 'Part of the formalization of Volume 5, Theorem 4.3.14 of the handbook. The toric case from the monomial step. For a prime p, the monomial step MonomialInseparableStep p n k gives the toric case ToricInseparableStep p n k. Put θ = z and f = x₀ * ∏ x ∈ s \ {x₀}, x ^ r x, which is monomial modulo p-th powers by Singularity.isMonomialModPow_mul_prod.'
