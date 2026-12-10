@@ -36,6 +36,10 @@ The file proves the chart facts of Lemma 3.1.7 from the chart lemmas, with no hy
 * `Singularity.Algebra.pow_smul_top_chartCurve_eq_map`: part 3, `u^(m-1) O' = 𝔪^(m-1) O`.
 * `Singularity.Algebra.length_chartCurve_quotient_range`: part 3, `ℓ(O'/O) = m(m-1)/2`.
 * `Singularity.Algebra.length_quotient_map_chartCurve`: part 5, in a module form.
+* `Singularity.Algebra.blowupCurve_chart_lengths`: part 3 as the book states it, for `𝔪 = (u, v)`
+  and `dim R = 2`: `ℓ(O'/uO') = m`, the kernel of `R → O'` is `(f)` and `ℓ(O'/O) = m(m-1)/2`.
+* `Singularity.Algebra.blowupCurve_chart_length_eq_choose_add`: part 5, in a module form, for
+  `𝔪 = (u, v)` and `dim R = 2`.
 
 ## What is not proved
 
@@ -52,7 +56,7 @@ namespace Singularity.Algebra
 open IsLocalRing Ideal
 open scoped Pointwise
 
-variable {R : Type u} [CommRing R] [IsRegularLocalRing R]
+variable {R : Type u} [CommRing R]
 
 section Dehomogenize
 
@@ -81,18 +85,19 @@ theorem natDegree_chartPolynomial_le {a : ℕ} {P : MvPolynomial (Fin (1 + 1)) R
 
 theorem coeff_chartPolynomial_self {a : ℕ} {P : MvPolynomial (Fin (1 + 1)) R}
     (hP : P.IsHomogeneous a) : (chartPolynomial P).coeff a = P.coeff (Finsupp.single 1 a) := by
-  rw [chartPolynomial, Polynomial.finset_sum_coeff]
+  rw [chartPolynomial, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single (Finsupp.single 1 a)]
   · simp
   · intro s hs hne
-    rw [if_neg]
+    rw [ite_eq_right_iff]
     intro has
-    apply hne
     have := sum_eq_of_mem_support hP hs
-    exact eq_single_of_eq_zero this (by omega)
+    exact absurd (eq_single_of_eq_zero this (by omega)) hne
   · intro hnot
     rw [MvPolynomial.notMem_support_iff.mp hnot, ite_self]
+
+variable [IsRegularLocalRing R]
 
 /-- If `f = P(u, v)` with `P` homogeneous of degree `a` and `f ∉ (u) + 𝔪^(a+1)`, then the
 coefficient `a_0a` of `v^a` in `P` is a unit. -/
@@ -124,7 +129,6 @@ section Chart
 
 variable {x : R} {y : Fin 1 → R}
 
-omit [IsRegularLocalRing R] in
 theorem algebraMap_x_mul_quadraticChartY
     (hg : maximalIdeal R = span (Set.range (Fin.cons x y : Fin (1 + 1) → R))) :
     algebraMap R (blowupChart R x) x * quadraticChartY hg =
@@ -145,12 +149,18 @@ theorem algebraMap_chartCurve_apply {n : ℕ} {f : R} (hf : f ∈ maximalIdeal R
     algebraMap R (chartCurve x n hf) r =
       Ideal.Quotient.mk _ (algebraMap R (blowupChart R x) r) := rfl
 
-omit [IsRegularLocalRing R] in
+/-- The action of `r ∈ R` on `O'` is the multiplication by the image of `r` in `B`. -/
+theorem smul_chartCurve_mk {n : ℕ} {f : R} (hf : f ∈ maximalIdeal R ^ n) (r : R)
+    (b : blowupChart R x) :
+    r • (Ideal.Quotient.mk (span {quadraticStrictTransform x n hf}) b : chartCurve x n hf) =
+      Ideal.Quotient.mk _ (algebraMap R (blowupChart R x) r * b) := by
+  rw [← Algebra.smul_def, Submodule.Quotient.mk_smul]
+  rfl
+
 theorem notMem_span_of_notMem_sup {f : R} {n : ℕ}
     (ht : f ∉ span {x} ⊔ maximalIdeal R ^ (n + 1)) : f ∉ span {x} :=
   fun h => ht (Ideal.mem_sup_left h)
 
-omit [IsRegularLocalRing R] in
 theorem notMem_pow_of_notMem_sup {f : R} {n : ℕ}
     (ht : f ∉ span {x} ⊔ maximalIdeal R ^ (n + 1)) : f ∉ maximalIdeal R ^ (n + 1) :=
   fun h => ht (Ideal.mem_sup_right h)
@@ -205,10 +215,10 @@ theorem chartCurve_span_pow_eq_top (hn : n ≠ 0) :
   have hmem : ∀ i < n, π (t ^ i) ∈ S := fun i hi =>
     Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
   have htn : π (t ^ n) ∈ S := by
-    have h0 : π (quadraticStrictTransform x n hf) = 0 := by
-      rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+    have h0 : π (Polynomial.aeval t G) = 0 := by
+      rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, ← hG]
       exact Ideal.mem_span_singleton_self _
-    rw [hG, Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le hGdeg), Finset.sum_range_succ,
+    rw [Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le hGdeg), Finset.sum_range_succ,
       map_add, map_sum, map_smul] at h0
     have h1 : G.coeff n • π (t ^ n) ∈ S := by
       rw [← neg_eq_of_add_eq_zero_right h0]
@@ -243,7 +253,9 @@ theorem chartCurve_span_pow_eq_top (hn : n ≠ 0) :
   intro z _
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mkₐ_surjective R _ z
   obtain ⟨F, rfl⟩ := blowupChartAeval_surjective hg b
-  refine MvPolynomial.induction_on F (fun r => ?_) (fun p q hp hq => ?_) (fun p i hp => ?_)
+  refine MvPolynomial.induction_on
+    (motive := fun F => π (blowupChartAeval x (mem_maximalIdeal_of_span_fin_cons hg) F) ∈ S) F
+    (fun r => ?_) (fun p q hp hq => ?_) (fun p i hp => ?_)
   · rw [MvPolynomial.algHom_C, AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
     have h1 := hmem 0 (Nat.pos_of_ne_zero hn)
     rw [pow_zero, map_one] at h1
@@ -296,9 +308,11 @@ theorem isSMulRegular_chartCurve : IsSMulRegular (chartCurve x n hf) x := by
   intro z₁ z₂ h
   obtain ⟨b₁, rfl⟩ := Ideal.Quotient.mk_surjective z₁
   obtain ⟨b₂, rfl⟩ := Ideal.Quotient.mk_surjective z₂
-  simp only [Algebra.smul_def, algebraMap_chartCurve_apply hf, ← map_mul] at h
-  rw [Ideal.Quotient.eq] at h ⊢
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp h
+  have h' : x • (Ideal.Quotient.mk (span {quadraticStrictTransform x n hf}) b₁ :
+      chartCurve x n hf) = x • Ideal.Quotient.mk _ b₂ := h
+  rw [smul_chartCurve_mk hf, smul_chartCurve_mk hf, Ideal.Quotient.eq] at h'
+  rw [Ideal.Quotient.eq]
+  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp h'
   have hcx : c * quadraticStrictTransform x n hf ∈ span {algebraMap R (blowupChart R x) x} :=
     hc ▸ Ideal.mem_span_singleton'.mpr ⟨b₁ - b₂, by ring⟩
   obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.mp
@@ -352,11 +366,11 @@ theorem length_chartCurve_quotient_smul :
     · intro hb
       obtain ⟨c, d, rfl⟩ := Ideal.mem_span_pair.mp hb
       refine ⟨Ideal.Quotient.mk _ c, Submodule.mem_top, ?_⟩
-      rw [Algebra.smul_def, algebraMap_chartCurve_apply hf, ← map_mul, Ideal.Quotient.eq]
+      rw [smul_chartCurve_mk hf, Ideal.Quotient.eq]
       exact Ideal.mem_span_singleton'.mpr ⟨-d, by ring⟩
     · rintro ⟨w, -, hw⟩
       obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective w
-      rw [Algebra.smul_def, algebraMap_chartCurve_apply hf, ← map_mul, Ideal.Quotient.eq] at hw
+      rw [smul_chartCurve_mk hf, Ideal.Quotient.eq] at hw
       obtain ⟨d, hd'⟩ := Ideal.mem_span_singleton'.mp hw
       exact Ideal.mem_span_pair.mpr ⟨c, -d, by rw [neg_mul, hd']; ring⟩
   have e := (Submodule.quotEquivOfEq _ _ hker.symm).trans
@@ -390,8 +404,9 @@ theorem pow_smul_top_chartCurve_eq_map (hn : n ≠ 0) :
             algebraMap R (blowupChart R x) (x ^ (n - 1)) * quadraticChartY hg ^ (i : ℕ) := by
           rw [map_mul, map_pow, map_pow, map_pow, ← algebraMap_x_mul_quadraticChartY hg, mul_pow,
             ← mul_assoc, ← pow_add, show n - 1 - i + i = n - 1 by omega]
-        rw [Algebra.linearMap_apply, Algebra.smul_def, ← AlgHom.commutes π, ← AlgHom.commutes π,
-          ← map_mul, hB]
+        change algebraMap R (chartCurve x n hf) _ = x ^ (n - 1) •
+          Ideal.Quotient.mk (span {quadraticStrictTransform x n hf}) (quadraticChartY hg ^ (i : ℕ))
+        rw [smul_chartCurve_mk hf, algebraMap_chartCurve_apply hf, hB]
     · rw [smul_zero]
       exact T.zero_mem
     · rw [smul_add]
@@ -401,8 +416,7 @@ theorem pow_smul_top_chartCurve_eq_map (hn : n ≠ 0) :
   · rintro z ⟨r, hr, rfl⟩
     rw [Submodule.mem_smul_pointwise_iff_exists]
     refine ⟨Ideal.Quotient.mk _ (quadraticStrictTransform x (n - 1) hr), Submodule.mem_top, ?_⟩
-    rw [Algebra.linearMap_apply, Algebra.smul_def, algebraMap_chartCurve_apply hf,
-      algebraMap_chartCurve_apply hf, ← map_mul, map_pow,
+    rw [Algebra.linearMap_apply, smul_chartCurve_mk hf, algebraMap_chartCurve_apply hf, map_pow,
       ← algebraMap_eq_pow_mul_quadraticStrictTransform x (n - 1) hr]
 
 /-- The image of `r ∈ R` lies in `u^(m-1) O'` if and only if `r ∈ 𝔪^(m-1)`. -/
@@ -434,9 +448,8 @@ theorem length_chartCurve_quotient_range (hn : n ≠ 0) :
   set O' := chartCurve x n hf
   set N := LinearMap.range (Algebra.linearMap R O')
   set L := x ^ (n - 1) • (⊤ : Submodule R O')
-  have hN : L ≤ N := by
-    rw [pow_smul_top_chartCurve_eq_map hd hg hf ht hn]
-    exact Submodule.map_le_range
+  have hN : L ≤ N :=
+    (pow_smul_top_chartCurve_eq_map hd hg hf ht hn).trans_le LinearMap.map_le_range
   let π₂ : R →ₗ[R] N ⧸ L.comap N.subtype :=
     (L.comap N.subtype).mkQ ∘ₗ (Algebra.linearMap R O').rangeRestrict
   have hs : Function.Surjective π₂ :=
@@ -463,7 +476,7 @@ theorem length_quotient_map_chartCurve (hn : n ≠ 0) {M : Type*} [AddCommGroup 
       n.choose 2 + Module.length R (M ⧸ LinearMap.range ι) := by
   set N := LinearMap.range (Algebra.linearMap R (chartCurve x n hf))
   rw [length_quotient_eq_add_length_quotient_of_le
-    (Submodule.map_le_range : N.map ι ≤ LinearMap.range ι)]
+    (LinearMap.map_le_range : N.map ι ≤ LinearMap.range ι)]
   congr 1
   rw [← length_chartCurve_quotient_range hd hg hf ht hn]
   refine (Submodule.Quotient.equiv N _ (LinearEquiv.ofInjective ι hι) ?_).length_eq.symm
@@ -494,9 +507,7 @@ theorem blowupCurve_chart_lengths (hn : n ≠ 0) :
         LinearMap.range (Algebra.linearMap R (chartCurve x n hf))) = n.choose 2 := by
   have hd' : ringKrullDim R = (1 + 1 : ℕ) := by
     rw [hd]
-    first
-    | rfl
-    | norm_num
+    rfl
   have hg' := maximalIdeal_eq_span_range_cons hg
   refine ⟨length_chartCurve_quotient_smul hd' hg' hf ht, ?_,
     length_chartCurve_quotient_range hd' hg' hf ht hn⟩
@@ -513,9 +524,7 @@ theorem blowupCurve_chart_length_eq_choose_add (hn : n ≠ 0) {M : Type*} [AddCo
       n.choose 2 + Module.length R (M ⧸ LinearMap.range ι) := by
   have hd' : ringKrullDim R = (1 + 1 : ℕ) := by
     rw [hd]
-    first
-    | rfl
-    | norm_num
+    rfl
   exact length_quotient_map_chartCurve hd' (maximalIdeal_eq_span_range_cons hg) hf ht hn ι hι
 
 end Book

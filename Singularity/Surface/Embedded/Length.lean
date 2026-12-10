@@ -27,7 +27,7 @@ The proof follows the handbook. The ring `O'/uO'` is `k[T]/(g)` with `g = f_m(1,
 
 ## What is not proved
 
-The scheme statements of Lemma 3.1.7 are not proved. The identification `O'/uO' = k[T]/(g)`, the fact that `u` is a nonzerodivisor on `O'` and the equality `u^(m-1) O' = 𝔪^(m-1) O` are hypotheses of the theorems here. Parts 4 and 5 are not proved, except for the additivity of length that part 5 uses.
+The scheme statements of Lemma 3.1.7 are not proved. The identification `O'/uO' = k[T]/(g)`, the fact that `u` is a nonzerodivisor on `O'` and the equality `u^(m-1) O' = 𝔪^(m-1) O` are hypotheses of the theorems here. They are proved on the chart `R[𝔪/x]/(f')` in `Singularity/Surface/Embedded/ChartLength.lean`, which applies the theorems here with no named hypothesis. Parts 4 and 5 are not proved, except for the additivity of length that part 5 uses.
 
 ## References
 

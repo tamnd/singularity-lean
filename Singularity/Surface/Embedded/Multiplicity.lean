@@ -29,7 +29,7 @@ The proof of Theorem 3.1.8, part 2, measures the contact of two components with 
 
 ## What is not proved
 
-The scheme statements are not proved. In part 4 of Lemma 3.1.7, the decomposition `O'/uO' ≅ ∏_Q 𝒪_{S',Q}/(u, f')` over the points `Q` of `C'` over `P`, the fact that `𝒪_{S',Q}/(u)` is a discrete valuation ring and the length `ℓ(O'/uO') = m` (proved in `Singularity/Surface/Embedded/Length.lean` from the chart facts) are hypotheses. In part 2 of Theorem 3.1.8, the identification `B/(t) ≅ R/(v)` of Step 3, the fact that `b ∈ (v) + 𝔪^2` when `ℓ_Q ≥ 2`, the behaviour of the other pairs of components and the facts that each blowup lowers `τ` or the number of triple points are hypotheses. The conclusion that the reduced total transform has simple normal crossings in the sense of Definition 3.1.2 is not proved.
+The scheme statements are not proved. In part 4 of Lemma 3.1.7, the decomposition `O'/uO' ≅ ∏_Q 𝒪_{S',Q}/(u, f')` over the points `Q` of `C'` over `P`, the fact that `𝒪_{S',Q}/(u)` is a discrete valuation ring and the length `ℓ(O'/uO') = m` (proved on the chart in `Singularity/Surface/Embedded/ChartLength.lean`) are hypotheses. In part 2 of Theorem 3.1.8, the identification `B/(t) ≅ R/(v)` of Step 3, the fact that `b ∈ (v) + 𝔪^2` when `ℓ_Q ≥ 2`, the behaviour of the other pairs of components and the facts that each blowup lowers `τ` or the number of triple points are hypotheses. The conclusion that the reduced total transform has simple normal crossings in the sense of Definition 3.1.2 is not proved.
 
 ## References
 
