@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.161 - 2026-12-10
+
+No characteristic p theorem binds KatoChartNear any more, Volume 9 Corollary 9.99.15 drops (SEP-NG) at tau = 1, and a seventh dead code sweep.
+
+### Added
+
+- `exists_affineOpen_taylorCoeffIdeal_charP`, `exists_taylorIdeal_of_forall_isLogRegularAt_charP` and `taylorIdealSheaf_of_finiteType_charP`: the remaining forms of Proposition 9.3.5(1) in characteristic p with no KatoChartNear hypothesis (#3048).
+- `T5PerfectDensity.targetT5HR_of_sep_of_closureCoordinateIn` and `targetT5_of_sep_of_closureCoordinateIn`: Volume 9, Corollary 9.99.15 with (SEP-NG) at tau = 1 discharged by Theorem 9.112.9 (#3049).
+
+### Removed
+
+- 16 unused declarations from the remaining T5 files of Singularity/Valuation (#3047).
+
 ## 0.11.160 - 2026-12-10
 
 Example 18.4.8 is proved in full, OneBlowupInputs is gone so each characteristic p main theorem has one name, charts spread out over any base field from face charts, and stages G1 and G2 of Matsumura 32.4 are done in characteristic 0.
