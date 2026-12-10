@@ -15,9 +15,9 @@ curves comes from a change of coordinates `C • E = E'`. Step 4 of the proof us
 
 The isomorphism pulls the place at infinity of `E'` back to a place of `F(E)` over `F`, which is
 the place at infinity of `E` or the place of an affine point `P`
-(`eq_placeAtInfinity_or_eq_placeAt`). In the second case the translation by `P` moves the place of `P` to the place at infinity
-(`exists_algEquiv_placeAt`). An isomorphism of function fields that matches the places at infinity
-is a change of coordinates (`exists_variableChange_of_algEquiv`).
+(`eq_placeAtInfinity_or_eq_placeAt`). In the second case a translation moves the place of `P` to
+the place at infinity (`exists_algEquiv_placeAt`). An isomorphism of function fields that matches
+the places at infinity is a change of coordinates (`exists_variableChange_of_algEquiv`).
 
 ## Main results
 

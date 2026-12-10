@@ -8,12 +8,14 @@ import Singularity.AllFields.WeierstrassProj
 import Singularity.Scheme.NormalizationIsBlowup
 
 /-!
-# Curves of genus one: the cited inputs of Proposition 23.3.5
+# Curves of genus one: Appendix A.6.8 and A.6.9
 
 Steps 2 to 4 of the proof of Proposition 23.3.5 in Section 23.3 of Volume 10 of the handbook use
 facts on curves over an algebraically closed field (Appendix A.6.8) and on Weierstrass equations
 (Appendix A.6.9). This file defines the genus and the point at infinity of a Weierstrass cubic,
-and states the cited facts the proof uses as named inputs. The library proves none of them.
+and states the cited facts of A.6.9 as named statements. The library proves none of them, and
+the proof of Proposition 23.3.5 in `Singularity.AllFields.NoDescentSteps` no longer uses them:
+Steps 3 and 4 go through the `j`-invariant and isomorphisms of function fields instead.
 
 The genus of a scheme `D` over a field `k` is `dim_k H⁰(D, Ω¹_{D/k})`. Mathlib has no sheaf of
 differentials on a scheme, so `oneForms f` is the space of its global sections, written out: a
@@ -43,9 +45,7 @@ Here the genus is `dim H⁰(D, Ω¹_{D/k})`, the genus of [Sil09, Theorem II.5.4
 has no coherent cohomology. For a nonsingular projective curve over an algebraically closed field
 the two agree by Serre duality, Appendix A.6.8(d). The cited inputs below that mention the
 genus, A.6.9(c) and (d), are stated with `H⁰(Ω¹)`, and each docstring says why the
-statement is true in that form. The proof of Proposition 23.3.5 reaches `H¹(𝒪)` only through
-A.6.8(d), to pass from `H⁰(Ω¹)` to the genus of A.6.9(d); with the genus as `H⁰(Ω¹)` that step
-is not needed.
+statement is true in that form.
 
 `GenusOneWeierstrassModel` takes a proper scheme where Appendix A.6.9(d) takes a projective curve,
 and it asks for genus `1` after a base change to a field extension `Ω` of `k̄`, not over `k̄`. It
@@ -54,12 +54,12 @@ equality of A.6.8(c), the genus under field extension, with A.6.9(d). So A.6.8(b
 not separate inputs.
 
 A curve in Appendix A.6.9(c) is an integral projective scheme of dimension `1`, so it is connected.
-`WeierstrassGenusOneCurve` states integrality and dimension `1`, the parts the proof uses.
+`WeierstrassGenusOneCurve` states integrality and dimension `1`.
 
 The point `O` of Appendix A.6.9(d) and the points of A.6.9(f) are `k`-rational points, written as
-sections `Spec k ⟶ D` of the structure morphism. A translation in A.6.9(f) is used only to move a
-rational point `P` to the point at infinity, so `WeierstrassTranslation` states the existence of an
-automorphism over `F` carrying `P` to the point at infinity: the translation by `-P`.
+sections `Spec k ⟶ D` of the structure morphism. `WeierstrassTranslation` states A.6.9(f) in the
+form that some automorphism over `F` carries a rational point `P` to the point at infinity: the
+translation by `-P`.
 -/
 
 universe u
@@ -245,9 +245,9 @@ def WeierstrassIsoVariableChange : Prop :=
     ∃ C : WeierstrassCurve.VariableChange F, C • E = E'
 
 /-- **Translations are automorphisms** (Appendix A.6.9(f), [Sil09, Example III.4.7]), a cited
-result, in the form the proof uses. Let `E` be a Weierstrass equation with `Δ ≠ 0` over a field
-`F` and `P` an `F`-rational point of `W(E)`. Then some automorphism of `W(E)` over `F` carries `P`
-to the point at infinity.
+result, in the form of a point moved to infinity. Let `E` be a Weierstrass equation with `Δ ≠ 0`
+over a field `F` and `P` an `F`-rational point of `W(E)`. Then some automorphism of `W(E)` over
+`F` carries `P` to the point at infinity.
 
 True as stated: the translation by `-P` is a morphism `W(E) ⟶ W(E)` over `F`, given by the
 addition formulas with coefficients in `F`, with inverse the translation by `P`, and it carries
