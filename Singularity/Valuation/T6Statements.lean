@@ -250,14 +250,6 @@ theorem localUniformizationCellAlgClosed_abhyankar_of_completeCase
   exact hc k K hK V (isCompleteCase_of_isAbhyankarValuation V
     ((isAbhyankarValuation_iff_of_cell htr V h0 hr).mpr rfl))
 
-/-- **The theorem of Knaf and Kuhlmann gives the Abhyankar cell `(n, 0)` over an algebraically closed field.** The residue field of a valuation of the cell is algebraic over `k`. The field `k` is perfect, so the residue field is separable over `k` and it is separably generated. The theorem does not prove `localUniformization_abhyankar`. -/
-theorem localUniformizationCellAlgClosed_abhyankar_of_localUniformization_abhyankar
-    (h : localUniformization_abhyankar.{u}) : LocalUniformizationCellAlgClosed.{u} p n 0 := by
-  intro k K _ _ _ _ _ hK htr V _ _ _ h0 hr
-  have : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).mp h0
-  have : Algebra.IsSeparable k (ResidueField V) := Algebra.IsAlgebraic.isSeparable_of_perfectField
-  exact h k K hK V ((isAbhyankarValuation_iff_of_cell htr V h0 hr).mpr rfl) inferInstance
-
 /-- **The theorem of Cutkosky gives the theorem of Knaf and Kuhlmann.** The statement `Singularity.LocalUniformizationAbhyankarInseparable` is `localUniformization_abhyankar` without the condition on the residue field. -/
 theorem localUniformization_abhyankar_of_abhyankarInseparable
     (h : LocalUniformizationAbhyankarInseparable.{u}) : localUniformization_abhyankar.{u} :=

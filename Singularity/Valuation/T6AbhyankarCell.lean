@@ -15,7 +15,7 @@ This file is part of the Lean work on Target T6 of milestone S15 (#687). It serv
 
 * `Singularity.T6AbhyankarCell.le_henselization_adjoin`: let `x` be a value basis of `V` with `K/k(x)` algebraic, and let the henselization of `k(x)` be algebraically maximal. Then `K` is in the henselization of `k(x)` (box B6.3).
 * `Singularity.T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed`: a valuation of rank 1 in the Abhyankar cell `(n, 0)` over an algebraically closed field of characteristic `p > 0` has local uniformization (box B6.4).
-* `Singularity.localUniformizationCellAlgClosed_abhyankar_holds`: the statement `Singularity.LocalUniformizationCellAlgClosed p n 0` holds for each prime `p` (box A3).
+* `Singularity.localUniformizationCellAlgClosed_abhyankar_holds`: the statement `Singularity.LocalUniformizationCellAlgClosed p n 0` holds for each `p`, so in characteristic 0 too (box A3). For a prime `p` the proof is box B6.4. For `p` not prime the field has characteristic 0, and the theorem of Knaf and Kuhlmann (`Singularity.localUniformization_abhyankar_holds`) gives it.
 
 ## The proof
 
@@ -154,10 +154,16 @@ theorem hasLocalUniformization_abhyankar_algClosed (p : ℕ) [Fact p.Prime] {n :
 
 end T6AbhyankarCell
 
-/-- **The Abhyankar cell `(n, 0)` over an algebraically closed field** (Volume 9, Theorem 13.7.5 of the handbook). For each prime `p` and each `n`, the statement `Singularity.LocalUniformizationCellAlgClosed p n 0` holds, with no hypothesis. This is `Singularity.T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed` for each valuation of the cell. -/
-theorem localUniformizationCellAlgClosed_abhyankar_holds (p n : ℕ) [Fact p.Prime] :
+/-- **The Abhyankar cell `(n, 0)` over an algebraically closed field** (Volume 9, Theorem 13.7.5 of the handbook). For each `p` and each `n`, the statement `Singularity.LocalUniformizationCellAlgClosed p n 0` holds, with no hypothesis. For a prime `p` this is `Singularity.T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed` for each valuation of the cell. Otherwise the field `k` has characteristic 0. The residue field of a valuation of the cell is algebraic over the perfect field `k`, so it is separable over `k`, and the theorem of Knaf and Kuhlmann (`Singularity.localUniformization_abhyankar_holds`) gives local uniformization. -/
+theorem localUniformizationCellAlgClosed_abhyankar_holds (p n : ℕ) :
     LocalUniformizationCellAlgClosed.{u} p n 0 := by
   intro k K _ _ _ _ _ hK htr V _ _ hdim h0 hr
-  exact T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed p hK htr V hdim h0 hr
+  by_cases hp : p.Prime
+  · have : Fact p.Prime := ⟨hp⟩
+    exact T6AbhyankarCell.hasLocalUniformization_abhyankar_algClosed p hK htr V hdim h0 hr
+  · have : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).mp h0
+    have : Algebra.IsSeparable k (ResidueField V) := Algebra.IsAlgebraic.isSeparable_of_perfectField
+    exact localUniformization_abhyankar_holds k K hK V
+      ((isAbhyankarValuation_iff_of_cell htr V h0 hr).mpr rfl) inferInstance
 
 end Singularity
