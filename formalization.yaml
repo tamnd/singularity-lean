@@ -84944,6 +84944,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (polynomial rings over such a field are G-rings): the partial derivative with respect to x_i on the completion of the local ring of k[x] at P extends the partial derivative of polynomials.'
+    - name: Singularity.Algebra.isGeometricallyRegular_of_isRegularRing_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): a regular ring B over a field K of characteristic 0 is geometrically regular over K. For a finite extension k'' of K, the ring B tensor k'' is Noetherian, and it is regular since k'' is separable over K.'
+    - name: Singularity.Algebra.isNoetherianRing_fiber
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): the fibre of a Noetherian A-algebra B at a prime p of A is Noetherian, since it is a quotient of a localization of B.'
+    - name: Singularity.Algebra.isRegularRing_fiber_of_isRegularLocalRing_quotient
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): the fibre of a Noetherian A-algebra B at a prime p of A is a regular ring if B_Q / p B_Q is a regular local ring for each prime Q of B over p. These rings are the local rings of the fibre.'
+    - name: Singularity.Algebra.isRegularAlgebra_of_isRegularLocalRing_quotient_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): let A be an algebra over a field of characteristic 0 and let B be a flat Noetherian A-algebra such that B_Q / q B_Q is a regular local ring for each prime Q of B, with q the prime of A under Q. Then B is a regular A-algebra: each fibre is a regular ring over a residue field of characteristic 0, so it is geometrically regular.'
+    - name: Singularity.Algebra.isGRing_of_formalFibre_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): a Noetherian algebra A over a field of characteristic 0 is a G-ring if, for each prime P of A and each prime of the completion of A_P, the local ring of the formal fibre through it is regular.'
+    - name: Singularity.Algebra.isGRing_of_finiteType_of_formalFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. For Matsumura, Theorem 32.4 over a field of characteristic 0 (finitely generated algebras over such a field are G-rings): a finitely generated algebra over a field K of characteristic 0 is a G-ring if the formal fibres of the polynomial rings over K have regular local rings. The polynomial rings are then G-rings, and the algebra is a quotient of one of them.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
