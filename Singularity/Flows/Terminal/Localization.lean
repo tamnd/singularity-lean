@@ -36,7 +36,7 @@ theorem tendsto_zero_of_forall_eventually_le {f : ℕ → ℝ≥0}
   exact (h (ε / 2) (half_pos hε)).mono fun m hm => hm.trans_lt (half_lt_self hε)
 
 /-- A sum of terms with `|f i| r ≤ B` has `|∑ f i| r ≤ B`. -/
-theorem valuation_sum_mul_le {ι : Type*} (s : Finset ι) (f : ι → K) {r B : ℝ≥0}
+theorem valuation_sum_mul_radius_le {ι : Type*} (s : Finset ι) (f : ι → K) {r B : ℝ≥0}
     (h : ∀ i ∈ s, v (f i) * r ≤ B) : v (∑ i ∈ s, f i) * r ≤ B := by
   rcases eq_or_ne r 0 with rfl | hr
   · rw [mul_zero]
@@ -77,7 +77,7 @@ theorem coeff_succ_inv_le {g : K} (h0 : constantCoeff (θ g) = g) (hg : g ≠ 0)
     v (coeff (n + 1) (θ g⁻¹)) * ρ ^ (n + 1) ≤ B * v g⁻¹ := by
   have key : v g * (v (coeff (n + 1) (θ g⁻¹)) * ρ ^ (n + 1)) ≤ B := by
     rw [← mul_assoc (v g), ← v.map_mul, mul_coeff_succ_inv h0, Valuation.map_neg]
-    refine valuation_sum_mul_le _ _ fun p hp => ?_
+    refine valuation_sum_mul_radius_le _ _ fun p hp => ?_
     have hpn : p.1 + 1 + p.2 = n + 1 := by
       have := Finset.HasAntidiagonal.mem_antidiagonal.1 hp
       omega
@@ -205,7 +205,7 @@ theorem tendsto_mul_of_tendsto {f h : K}
   obtain ⟨J, hJ⟩ := eventually_atTop.1 (hh'.eventually (gt_mem_nhds hε))
   refine eventually_atTop.2 ⟨I + J, fun m hm => ?_⟩
   rw [map_mul θ, coeff_mul]
-  refine valuation_sum_mul_le _ _ fun p hp => ?_
+  refine valuation_sum_mul_radius_le _ _ fun p hp => ?_
   have hpm : p.1 + p.2 = m := Finset.HasAntidiagonal.mem_antidiagonal.1 hp
   rw [map_mul, ← hpm, pow_add]
   have hfB := hBf ⟨p.1, rfl⟩

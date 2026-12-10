@@ -95221,7 +95221,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: terms in NNReal that are eventually below every positive epsilon tend to 0.'
-    - name: Singularity.valuation_sum_mul_le
+    - name: Singularity.valuation_sum_mul_radius_le
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 2) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if |f i| r <= B for every i in a finite set, then |sum f i| r <= B.'
