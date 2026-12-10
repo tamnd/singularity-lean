@@ -127,7 +127,7 @@ def TameKummerDescentStatement (p : ℕ) : Prop :=
     ∀ M, IsKummerField p k M → ∀ Y ∈ K ⊔ M, K ⊔ M = adjoinClosure M Y →
       ∃ T ∈ K, K = adjoinClosure k T
 
-/-- **Theorem C** (Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report). Let `k` be closed and perfect, with a valuation that is not trivial on `k` and an algebraically closed residue field. Let `K` be closed and one-dimensional of type 4 over `k`. Then there are a finite set `B ⊆ K` of elements that are algebraic over `k` and an element `T ∈ K` such that `K` is the closure of `k(B)(T)`.
+/-- **Theorem C** (Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report). Let `k` be closed and perfect, with a valuation that is not trivial on `k` and an algebraically closed residue field. Let `K` be closed and one-dimensional of type 4 over `k`. Then there are a finite set `B ⊆ K` of elements that are algebraic over `k` and an element `T ∈ K` such that `K` is the closure of `k(B)(T)`. If `k` is algebraically closed in `K`, we can take `B` empty: there is `T ∈ K` such that `K` is the closure of `k(T)`. These are the two sentences of the conclusion of the handbook, with `l = k(B)`.
 
 This is `T3QuotedInputs.TemkinTypeFourSplit` for a valued field `Ω` with values in `ℝ≥0`. -/
 def TypeFourSplitStatement (p : ℕ) : Prop :=
@@ -137,8 +137,10 @@ def TypeFourSplitStatement (p : ℕ) : Prop :=
     (∃ a ∈ k, Valued.v a ≠ 0 ∧ Valued.v a ≠ 1) →
     ResidueAlgClosed (Valued.v : Valuation Ω ℝ≥0).valuationSubring k → IsClosed (K : Set Ω) →
     IsOneDimTypeFour (Valued.v : Valuation Ω ℝ≥0).valuationSubring k K →
-    ∃ (B : Finset Ω) (T : Ω), (∀ b ∈ B, b ∈ K ∧ IsAlgebraic k b) ∧ T ∈ K ∧
-      (K : Set Ω) ⊆ closure (Subfield.closure (insert T ((k : Set Ω) ∪ B)) : Set Ω)
+    (∃ (B : Finset Ω) (T : Ω), (∀ b ∈ B, b ∈ K ∧ IsAlgebraic k b) ∧ T ∈ K ∧
+      (K : Set Ω) ⊆ closure (Subfield.closure (insert T ((k : Set Ω) ∪ B)) : Set Ω)) ∧
+    ((∀ x ∈ K, IsAlgebraic k x → x ∈ k) →
+      ∃ T ∈ K, (K : Set Ω) ⊆ closure (Subfield.closure (insert T (k : Set Ω)) : Set Ω))
 
 end Statements
 
@@ -483,6 +485,16 @@ end Stabilise
 
 section TheoremC
 
+/-- **The last sentence of Theorem C from the first** (Volume 9, Theorem 7.13.36 of the handbook). If the elements of `B ⊆ K` are algebraic over `k` and `k` is algebraically closed in `K`, then `B ⊆ k`, so `k(B)(T) = k(T)`. -/
+theorem subset_closure_insert_of_algClosed {Ω : Type*} [Field Ω] [TopologicalSpace Ω]
+    {k K : Subfield Ω} {B : Finset Ω} {T : Ω} (hB : ∀ b ∈ B, b ∈ K ∧ IsAlgebraic k b)
+    (halg : ∀ x ∈ K, IsAlgebraic k x → x ∈ k)
+    (hKT : (K : Set Ω) ⊆ closure (Subfield.closure (insert T ((k : Set Ω) ∪ B)) : Set Ω)) :
+    (K : Set Ω) ⊆ closure (Subfield.closure (insert T (k : Set Ω)) : Set Ω) := by
+  have hBk : ((k : Set Ω) ∪ (B : Set Ω)) = k :=
+    Set.union_eq_left.2 fun b hb => halg b (hB b hb).1 (hB b hb).2
+  rwa [hBk] at hKT
+
 /-- **Theorem C** (Volume 9, Theorem 7.13.36 of the handbook) from the five named parts of Theorem B (Theorem 7.13.35).
 
 Step 2: let `L` be the closure of `A = K ∩ k^a`. Then `L` satisfies the hypotheses of Theorem B, and `L` is algebraically closed in `K`. Step 1 over `L`: Theorem B (`T3TameClosureDescent.exists_generator`) gives `T ∈ K` with `K = cl L(T)`. Then `K` is the closure of `A(T)`, because `L` is the closure of `A`. Step 3: the stabilisation `exists_finset_of_subset_closure` gives a finite set `B ⊆ A` with `K = cl k(B)(T)`. -/
@@ -529,8 +541,10 @@ theorem typeFourSplitStatement_of_parts {p : ℕ} (hreg : KummerRegularStatement
     exact closure_minimal hle (Subfield.isClosed_topologicalClosure _) hy'
   -- Step 3: the stabilisation.
   obtain ⟨B', hB'A, hKB'⟩ := exists_finset_of_subset_closure hkv hKc hT inf_le_right hTK hK'
-  exact ⟨B', T, fun b hb => ⟨(Subfield.mem_inf.1 (hB'A hb)).2,
-    mem_algebraicClosure_iff.1 (Subfield.mem_inf.1 (hB'A hb)).1⟩, hTK, hKB'⟩
+  have hB' : ∀ b ∈ B', b ∈ K ∧ IsAlgebraic k b := fun b hb => ⟨(Subfield.mem_inf.1 (hB'A hb)).2,
+    mem_algebraicClosure_iff.1 (Subfield.mem_inf.1 (hB'A hb)).1⟩
+  exact ⟨⟨B', T, hB', hTK, hKB'⟩, fun halg =>
+    ⟨T, hTK, subset_closure_insert_of_algClosed hB' halg hKB'⟩⟩
 
 end TheoremC
 
@@ -589,8 +603,8 @@ theorem temkinTypeFourSplit_of_typeFourSplit {p : ℕ} (hC : TypeFourSplitStatem
     obtain ⟨c, hc0, hcε⟩ := T3DistanceBound.exists_ne_zero_valuation_le (Ω := Ω) hε
     obtain ⟨N, hN⟩ := hy c hc0
     exact ⟨N, fun i hi => (valuationSubring_lt_iff.1 (hN i hi)).trans_le hcε⟩
-  obtain ⟨B, T, hB, hTK, hKT⟩ := hC hp Ω k K (T3BaseChangeHR.isClosedField_iff.1 hkc) hk
-    ⟨a, hak, hv0, hv1⟩ hres (T3BaseChangeHR.isClosedField_iff.1 hKc) hT
+  obtain ⟨B, T, hB, hTK, hKT⟩ := (hC hp Ω k K (T3BaseChangeHR.isClosedField_iff.1 hkc) hk
+    ⟨a, hak, hv0, hv1⟩ hres (T3BaseChangeHR.isClosedField_iff.1 hKc) hT).1
   exact ⟨B, T, hB, hTK, fun y hy => T3BaseChangeHR.isLimit_iff_mem_closure.2 (hKT hy)⟩
 
 /-- **The theorem of Temkin on fields of type 4 from the parts of Theorem B** (Volume 9, Theorem 7.13.36 of the handbook, [Tem13, Theorem 3.2.3] with an algebraically closed residue field). The five named hypotheses are the hypotheses of `T3TameClosureDescent.exists_generator`, for each base and each field:

@@ -35619,6 +35619,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 5.1.1 and Problem 6.1.2 of the handbook: for a prime p, the property M for the cell (r, 1) with residue field k from TemkinTypeFourSplit p alone, with Target T2."
+    - name: Singularity.T3Main.typeFourSplitStatement_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report. T3TypeFourSplit.TypeFourSplitStatement p, with both sentences of the conclusion, holds for each p, from T3TypeFourSplit.typeFourSplitStatement_of_parts and the five proved parts of Theorem B."
     - name: Singularity.T3Main.temkinTypeFourSplit_holds
       kind: theorem
       status: proved
@@ -37840,8 +37844,8 @@ status:
       note: "Volume 9, Theorem 7.4.41, part 1, of the handbook, in the Kummer case (Step 4 of Theorem 7.13.35). If K sup M is the closure of M(Y) for a Kummer field M over k, then K is the closure of k(T) for some T in K. The hypothesis hdesc of exists_generator. It is a definition, not an axiom."
     - name: Singularity.T3TypeFourSplit.TypeFourSplitStatement
       kind: statement
-      status: known
-      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, for a complete valued field Omega with values in the nonnegative reals. It is a definition, not an axiom."
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, Theorem C of the route C report, for a complete valued field Omega with values in the nonnegative reals, with both sentences of the conclusion: K is the closure of k(B)(T) for a finite set B of elements of K algebraic over k, and B can be empty when k is algebraically closed in K. It is a definition, not an axiom. T3Main.typeFourSplitStatement_holds proves it for each p."
     - name: Singularity.T3TypeFourSplit.perfectField_of_forall
       kind: theorem
       status: proved
@@ -37874,6 +37878,10 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.13.36, Step 3, of the handbook, the stabilisation of the degrees, with Lemmas 7.13.27 and 7.13.28 and without [Tem3, Corollary 6.3.4]. If K is the closure of A(T) with A <= K, then K is the closure of k(B)(T) for a finite set B in A."
+    - name: Singularity.T3TypeFourSplit.subset_closure_insert_of_algClosed
+      kind: theorem
+      status: proved
+      note: "Volume 9, Theorem 7.13.36 of the handbook, the last sentence from the first: if the elements of B are in K and algebraic over k, and k is algebraically closed in K, then the closure of k(B)(T) is the closure of k(T)."
     - name: Singularity.T3TypeFourSplit.typeFourSplitStatement_of_parts
       kind: theorem
       status: proved
