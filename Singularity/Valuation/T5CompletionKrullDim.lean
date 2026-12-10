@@ -26,7 +26,7 @@ The proof has two parts.
 * `adicMap_surjective`: the map `Â → B̂` is surjective if `B` is local, `I B = m_B` and the residue field of `B` is the image of `A`.
 * `isNoetherianRing_adicCompletion`: the completion of a Noetherian local ring is Noetherian.
 * `ringKrullDim_adicCompletion`, `completionKrullDim`: **the named statement `CompletionKrullDim`.**
-* `completionFlatness_of_completionNormal'`, `isolationCriterion_of_completionNormal'`: `CompletionNormal` alone gives `CompletionFlatness` and Theorem 9.87.5 (the isolation criterion), with the repair R2 (b).
+* `completionFlatness_of_completionNormal'`, `isolationCriterion_of_completionNormal'`, `isRegularLocalRing_of_completionNormal'`: `CompletionNormal` alone gives `CompletionFlatness`, Theorem 9.87.5 (the isolation criterion), with the repair R2 (b), and the regularity of `S` in the completion step.
 
 ## References
 
@@ -191,6 +191,17 @@ theorem isolationCriterion_of_completionNormal' {k : Type w} {F : Type u} {Ω : 
     [IsScalarTower k F Ω] (h5 : CompletionNormal.{u, w} k) (W : ValuationSubring Ω) :
     IsolationCriterion k F W :=
   isolationCriterion_of_completionNormal h5 completionKrullDim completionKrullDim W
+
+/-- **Regularity in the completion step, from `CompletionNormal` alone.** Under the hypotheses of `CompletionFlatness`, the named statement `CompletionNormal` gives that `S` is a regular local ring. This is `isRegularLocalRing_of_completionNormal` with `completionKrullDim` for `S` and for `T`. -/
+theorem isRegularLocalRing_of_completionNormal' {k : Type w} [Field k]
+    (h5 : CompletionNormal.{u, w} k) (S : Type u) (T : Type v) [CommRing S] [IsDomain S]
+    [IsIntegrallyClosed S] [IsLocalRing S] [CommRing T] [IsRegularLocalRing T] [Algebra k S]
+    [Algebra k T] [Algebra S T] [IsScalarTower k S T] (hS : Algebra.EssFiniteType k S)
+    (hres : ∀ a : T, ∃ c : k, a - algebraMap k T c ∈ maximalIdeal T)
+    (hmap : (maximalIdeal S).map (algebraMap S T) = maximalIdeal T)
+    (hdim : ringKrullDim S = ringKrullDim T) : IsRegularLocalRing S :=
+  isRegularLocalRing_of_completionNormal h5 completionKrullDim completionKrullDim S T hS hres hmap
+    hdim
 
 end T5CompletionKrullDim
 

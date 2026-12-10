@@ -67750,6 +67750,10 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the work on Target T5 (issue #678), Theorem 9.87.5 of the handbook with the repair R2 (b). CompletionNormal alone gives IsolationCriterion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.T5CompletionKrullDim.isRegularLocalRing_of_completionNormal'
+      kind: theorem
+      status: proved
+      note: 'Part of the work on Target T5 (issue #678), the proof of Theorem 9.87.5 of the handbook ("Hence the completion of S_1 is regular, and so S_1 is regular"). CompletionNormal alone gives that S is a regular local ring, with CompletionKrullDim discharged by completionKrullDim. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.T7AbhyankarSubfield.theorem2_part1
       kind: theorem
       status: proved
