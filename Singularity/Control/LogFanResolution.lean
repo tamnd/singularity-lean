@@ -395,8 +395,8 @@ theorem toricResolution_of_logFanData (𝕜 : Type*) [Field 𝕜]
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace f
   have : IsNoetherian Y := {}
   let _ : ∀ y : Y, Algebra 𝕜 (Y.presheaf.stalk y) := fun y =>
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom.comp
-      (algebraMap 𝕜 k)).toAlgebra
+    ((Y.presheaf.germ ⊤ y trivial).hom.comp (f.appTop.hom.comp
+      ((Scheme.ΓSpecIso (.of k)).inv.hom.comp (algebraMap 𝕜 k)))).toAlgebra
   have hlog' : ∀ y : Y, IsLogRegularAt π y := fun y => by
     by_cases hy : y ∈ (π.support : Set Y)
     · exact hlog y hy
@@ -436,8 +436,8 @@ theorem toricResolution_of_chartNbhd (𝕜 : Type*) [Field 𝕜]
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace f
   let _ : ∀ y : Y, Algebra 𝕜 (Y.presheaf.stalk y) := fun y =>
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom.comp
-      (algebraMap 𝕜 k)).toAlgebra
+    ((Y.presheaf.germ ⊤ y trivial).hom.comp (f.appTop.hom.comp
+      ((Scheme.ΓSpecIso (.of k)).inv.hom.comp (algebraMap 𝕜 k)))).toAlgebra
   exact toricResolution_of_logFanData 𝕜 k f hπ hlog hreg fun hd hn hπ0 hlog' =>
     nonempty_logFanData_of_forall 𝕜 (hN hd hn hπ0) hlog'
 

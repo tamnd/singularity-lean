@@ -106,8 +106,8 @@ theorem logRegularResolution_of_logFanData (𝕜 : Type*) [Field 𝕜]
   have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
   have : IsNoetherian W := {}
   let _ : ∀ w : W, Algebra 𝕜 (W.presheaf.stalk w) := fun w =>
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ w trivial).hom.comp
-      (algebraMap 𝕜 k)).toAlgebra
+    ((W.presheaf.germ ⊤ w trivial).hom.comp (f.appTop.hom.comp
+      ((Scheme.ΓSpecIso (.of k)).inv.hom.comp (algebraMap 𝕜 k)))).toAlgebra
   have hπ0 : π ≠ ⊥ := by
     rintro rfl
     exact (hlog (genericPoint W)).some.ne_bot (stalkIdeal_bot _)
@@ -140,8 +140,8 @@ theorem logRegularResolution_of_chartNbhd (𝕜 : Type*) [Field 𝕜]
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
   let _ : ∀ w : W, Algebra 𝕜 (W.presheaf.stalk w) := fun w =>
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ W.presheaf.germ ⊤ w trivial).hom.comp
-      (algebraMap 𝕜 k)).toAlgebra
+    ((W.presheaf.germ ⊤ w trivial).hom.comp (f.appTop.hom.comp
+      ((Scheme.ΓSpecIso (.of k)).inv.hom.comp (algebraMap 𝕜 k)))).toAlgebra
   exact logRegularResolution_of_logFanData 𝕜 k f hlog fun hd hn hπ0 =>
     nonempty_logFanData_of_forall 𝕜 (hN hd hn hπ0) hlog
 
