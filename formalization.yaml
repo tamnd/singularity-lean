@@ -81085,6 +81085,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the second and third claims together for the residue section theta_1 of the first claim: l'' has the invariants of l, zeta is transcendental over l'', l(U)^h = l''(zeta)^h, and every psi with monomial coefficients of psi(Y + c_0) has a reduced polynomial psi'' over l'' with p pot(l'', zeta, psi'') <= pot(l, U, psi). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isState_sub_of_henselizationIn_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O5. Volume 10, Section 16.5 of the handbook, good charts for the new state of the outside case, the fourth claim after Statement 16.5.6: if (l, U) is a state, l'' a function field with the rational rank and residue transcendence degree of l, zeta transcendental over l'' with |zeta| = 1 and l(U)^h = l''(zeta)^h, then (l'', zeta - c'') is a state for some c'' in l'' with c'' = 0 (a unit start) or |zeta - c''| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.resolvingChartsExist_sub_of_pot_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O5. Volume 10, Section 16.5 of the handbook, good charts for the new state of the outside case, the fourth claim after Statement 16.5.6: the hypothesis on charts of Statement 16.5.6 gives RC(l'', zeta - c'', psi''(Y + c'')) for a state (l'', zeta - c'') of transcendence degree d when p pot(l'', zeta, psi'') <= pot(l, U, psi). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_outsideNewState
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O5. Volume 10, Section 16.5 of the handbook, good charts for the new state of the outside case, the fourth claim after Statement 16.5.6: on the second and third claims, for the exchanged field l'' and new coordinate zeta of a monomial chart: l(U)^h = l''(zeta)^h, and every psi with monomial coefficients of psi(Y + c_0) has a reduced polynomial psi'' and some c'' in l'' with (l'', zeta - c'') a state of transcendence degree d and RC(l'', zeta - c'', psi''(Y + c'')). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
