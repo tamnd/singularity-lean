@@ -3915,6 +3915,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The obstruction of not_exists_pow_sub_C_mul_eq for the Taylor expansion of H at e0: ArtinSchreierSplitsOn fails when a term of the Taylor expansion in a degree prime to p is greater than |pi|^p and dominates the terms in positive degrees.'
+    - name: Singularity.IsRingPBasis.ringHom_powerSeries_ext
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Two ring maps from K to P[[X]], with P of characteristic p, that agree on the constant terms and on a p-basis of K are equal.'
+    - name: Singularity.Arc.taylorShift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The Taylor shift of a ring map phi from K to P[[X]] by series d_i without constant terms: g goes to the sum over I of phi(D^(I) g) d^I, where D^(I) g are the Taylor coefficients of the p-basis x.'
+    - name: Singularity.Arc.eq_taylorShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. A ring map psi from K to P[[X]] with the same constant terms as phi is the Taylor shift of phi by the differences psi(x_i) - phi(x_i).'
+    - name: Singularity.Arc.valuation_coeff_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. The Taylor perturbation bound: if |phi_m(g)| Lambda^m <= |g|, the Taylor coefficients of the p-basis satisfy |D^(I) g| prod |x_i|^(I_i) <= C^|I| |g|, |psi_m(x_i) - phi_m(x_i)| Lambda^m <= eps |x_i| and C eps <= 1, then |psi_m(g) - phi_m(g)| Lambda^m <= C eps |g| for all g and m.'
+    - name: Singularity.Arc.tendsto_coeff_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F38 of the plan for the proof of Statement F. Under the hypotheses of valuation_coeff_sub_le with C eps < 1, if the terms |phi_m(g)| Lambda^m and |psi_m(x_i) - phi_m(x_i)| Lambda^m tend to 0, then so do the terms |psi_m(g) - phi_m(g)| Lambda^m.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
