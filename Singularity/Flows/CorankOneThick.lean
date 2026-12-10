@@ -763,11 +763,12 @@ noncomputable def pointZariskiRiemann : ZariskiRiemann k (RatFunc (RatFunc k)) :
     rw [IsScalarTower.algebraMap_apply k (RatFunc k) (RatFunc (RatFunc k))]
     exact (constHom κ k hℓ hprime a).2
 
+omit [IsAlgClosed κ] in
 /-- Example 18.3.9, `s(v) = 0`: the residue field of `v` is `k` (`Singularity.CorankOne.bijective_residue_constHom`), which has transcendence degree `0` over `k`. -/
 theorem valuationResidueTrdeg_pointZariskiRiemann :
     Monomialization.valuationResidueTrdeg (pointZariskiRiemann κ k hℓ hprime) = 0 := by
-  let _ : Algebra k (pointValuation κ k hℓ hprime).valuationSubring :=
-    (constHom κ k hℓ hprime).toAlgebra
+  let _ : Algebra k (pointZariskiRiemann κ k hℓ hprime).toValuationSubring :=
+    RingHom.toAlgebra (constHom κ k hℓ hprime)
   have : IsScalarTower k (pointZariskiRiemann κ k hℓ hprime).toValuationSubring
       (RatFunc (RatFunc k)) :=
     IsScalarTower.of_algebraMap_eq fun a =>
@@ -795,7 +796,7 @@ theorem valuationRationalRank_pointValuation :
         ha₁, zsmul_eq_mul, zsmul_eq_mul, mul_one, mul_one] at h
       exact_mod_cast h
     have h := LinearMap.lift_rank_le_of_injective _ hinj
-    rwa [rank_self, Cardinal.lift_one, Cardinal.lift_uzero] at h
+    rwa [Module.rank_self, Cardinal.lift_one, Cardinal.lift_uzero] at h
 
 /-- Example 18.3.9, `cork(v) = 1`: `cork(v) = trdeg_k K - rr(v) - s(v) = 2 - 1 - 0`. -/
 theorem valuationCorank_pointZariskiRiemann :
