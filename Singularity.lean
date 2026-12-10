@@ -442,6 +442,8 @@ import Singularity.Algebra.TateNagata
 import Singularity.Algebra.NagataQuasiExcellent
 import Singularity.Algebra.JapaneseCompleteCharP
 import Singularity.Algebra.CompleteNagataCharP
+import Singularity.Algebra.CompleteNagataMixed
+import Singularity.Algebra.CompleteNagata
 import Singularity.Algebra.JapanesePolynomial
 import Singularity.Algebra.NagataLocalN1
 import Singularity.Algebra.NagataMonogenic
