@@ -95741,3 +95741,147 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: stability of an ideal sheaf J of a link frame as integral closure: J is stable exactly when it is invariant, V(J) lies in V(pi), and theta_{i,m}(f)^b g^a lies in the local ring and is integral over J_x^b g^c for every x in V(pi) with pi_x = (g), f in J_x, m >= 1, b > 0 and -b m log Lambda_i <= a - c.'
+    - name: Singularity.Charts.AbsValTendsToZero
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a sequence of Hahn series whose absolute values tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absValTendsToZero_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a sequence bounded by C q^e with q < 1 has absolute values tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsValTendsToZero.eventually_coeff_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: for a sequence with absolute values tending to 0, below each exponent only finitely many terms have a nonzero coefficient there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsValTendsToZero.family
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a sequence of Hahn series with absolute values tending to 0 as a summable family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.AbsValTendsToZero.family_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the terms of the summable family of a sequence with absolute values tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_hsum_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the sum of a summable family of Hahn series has absolute value at most any bound of its terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.hsum_eq_of_antidiagonal
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a summable family indexed by pairs and a family indexed by n with the antidiagonal sums as terms have the same sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the term coeff_e α(f) b^e of the realization of a formal flow at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization Q_b(f) = Σ_e coeff_e α(f) b^e of a formal flow at b, and 0 when the terms do not tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization is the sum of its terms when they tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsBallRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a radius ρ of the ball of realization: ρ is at most the cap and below the radius of Definition 18.3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isBallRadius_of_lt_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: every ρ below the radius of a formal flow is a radius of the ball of realization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isBallRadius_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the cap is a radius of the ball of realization when it is below the radius of Definition 18.3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsBallRadius.le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: a radius of the ball of realization is at most the radius of the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsBallRadius.exists_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: above a radius of the ball of realization there is a radius at which the flow is norm-nonincreasing. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: at a radius t at which the flow is norm-nonincreasing, |coeff_e α(f)| t^e ≤ |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realizeTerm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: for |b| ≤ ρ ≤ t the terms of the realization have absolute value at most |f| (ρ/t)^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absValTendsToZero_realizeTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball the terms of the realization tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeTerm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the term of degree 0 of the realization of f is f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_of_map_eq_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization fixes the elements that the flow maps to constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization maps 0 to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization maps 1 to 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization fixes k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_lawConst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization fixes the constant of the law of the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball the realization is additive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeTerm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the term of degree e of the realization of fg is the antidiagonal sum of products of terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball the realization is multiplicative, by the Cauchy product. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the realization on the ball as a k-algebra map L → Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coe_realizeAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: the k-algebra map of the realization is the realization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realize_algHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball the realization is a k-algebra map L → Ω. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realize_sub_le_of_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: for |b| ≤ ρ ≤ t with the flow norm-nonincreasing at t, |Q_b(f) - f| ≤ (ρ/t) |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realize_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball |Q_b(f) - f| ≤ (ρ / radius) |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realize_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball |Q_b(f)| ≤ |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: on the ball the realization is isometric, |Q_b(f)| = |f|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_eval₂_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: for b a Gauss element of radius ρ over L, b is a Gauss element of radius ρ over Q_b(L). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.exists_flow_realize
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC6). Volume 10, Section 21.3, Part 1: in the model, for b a Gauss element of radius ρ > 0 over L with trdeg L ≤ ℵ₀, the realization extends to an isometric automorphism of Ω that fixes k and b (via Proposition 20.2.4(c)). The axioms are propext, Classical.choice and Quot.sound.'
