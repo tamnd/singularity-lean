@@ -95601,3 +95601,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC10a). Volume 10, Section 21.3: positive radii, conclusions in corank 0 and the corank step of the book over F-finite fields give Statement C over F-finite fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_isIntegralOverIdeal_of_forall_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: the dominating valuative criterion for elements of the fraction field of a normal Noetherian local domain: if v(z) >= v(I) for every discrete valuation v dominating R, with I nonzero, then z lies in R and is integral over I.'
+    - name: Singularity.BethPoint.normLE_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: at a point w with |g|_w = e^(-1), if q^b g^a lies in the local ring and is integral over J^b g^c whenever b > 0 and b gamma <= a - c, then |q|_w <= e^gamma |J|_w.'
+    - name: Singularity.BethPoint.isIntegralOverIdeal_of_normLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: at a point x of V(pi) with normal local ring, pi_x = (g) with g nonzero and J_x nonzero, if |q|_w <= e^gamma |J|_w at every point of the link centred at x, then q^b g^a lies in the local ring and is integral over J_x^b g^c whenever b gamma <= a - c.'
+    - name: Singularity.BethPoint.normLE_iff_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: step 2: at such a point x, the bound |q|_w <= e^gamma |J|_w at the points of the link centred at x is equivalent to the integral closure memberships of q^b g^a over J_x^b g^c for b > 0 and b gamma <= a - c.'
+    - name: Singularity.BethPoint.exists_algebraMap_eq_mul_pow_of_normLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: step 1: a rational function q with |q|_w <= C at the points of the link centred at x has q g^a in the local ring at x for every natural a >= log C.'
+    - name: Singularity.LinkFrame.isStable_iff_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.1: stability of an ideal sheaf J of a link frame as integral closure: J is stable exactly when it is invariant, V(J) lies in V(pi), and theta_{i,m}(f)^b g^a lies in the local ring and is integral over J_x^b g^c for every x in V(pi) with pi_x = (g), f in J_x, m >= 1, b > 0 and -b m log Lambda_i <= a - c.'
