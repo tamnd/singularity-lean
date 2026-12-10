@@ -4,7 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.165 - 2026-12-10
+
+Theorems 12.1.3 and 6.5.6 hold over a field of characteristic 0, finitely generated algebras over complete local rings are G-rings in characteristic 0 and excellent in characteristic p with an F-finite residue field, the chart facts of Lemma 3.1.7 are proved, and the Jacobson correspondence in degree p is proved.
+
 ### Added
+
+- `exists_chartNbhd_of_charZero`, `toricResolution_of_charZero` and `logRegularResolution_of_charZero`: Appendix A.3.2 and Theorems 12.1.3 and 6.5.6 for integral schemes of finite type over a field of characteristic 0 (#3067).
+- `isGRing_of_finiteType_of_isAdicComplete_of_charZero`: a finitely generated algebra over a complete Noetherian local ring whose residue field has characteristic 0 is a G-ring (#3065).
+- `isFFinite_of_isAdicComplete` and `isExcellent_of_finiteType_of_isAdicComplete_of_isFFinite`: a complete Noetherian local ring of characteristic p with an F-finite residue field is F-finite, so it and its finitely generated algebras are excellent (#3066).
+- New `Surface/Embedded/ChartLength` with `blowupCurve_chart_lengths` and related lemmas: Lemma 3.1.7 of Volume 4, parts 2, 3 and 5, with no named hypothesis (#3068).
+- `jacobsonDegreeP_holds`: JacobsonDegreeP for every p; `insDesc_of_valFol_of_quotients` no longer needs it as a hypothesis (#3069).
+
+### Details
 
 - Complete local rings of characteristic p with an F-finite residue field are excellent (`Algebra/CompleteFFiniteExcellent.lean`): such a ring is F-finite by the theorem of Cohen (`isFFinite_of_isAdicComplete`), so it and every finitely generated algebra over it are excellent by the theorem of Kunz (`isExcellent_of_finiteType_of_isAdicComplete_of_isFFinite`), and the completion of a Noetherian local ring of characteristic p with an F-finite residue field is excellent (`isExcellent_adicCompletion_of_isFFinite`).
 - Finitely generated algebras over a complete local ring containing Q are G-rings (`Algebra/GRingCompleteFiniteType.lean`): Jacobian minors pass from a regular ring to its polynomial rings (`hasJacobianMinorsAt_polynomial`, `hasJacobianMinorsAt_mvPolynomial`), so a finitely generated algebra over a complete Noetherian local ring whose residue field has characteristic 0 is a G-ring (`isGRing_of_finiteType_of_isAdicComplete_of_charZero`); stage G5 of Matsumura 32.4 in characteristic 0, for complete local rings.
