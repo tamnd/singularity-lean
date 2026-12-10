@@ -92353,3 +92353,55 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Definition 11.1.1 (node SG0V101101): the graded pair (X, pi) of a link frame A = (X, pi, c), with the same n and j as A (LinkFrame.n_toGradedPair, LinkFrame.j_toGradedPair). Its boundary is not zero since it is invertible (LinkFrame.boundary_ne_bot).'
+    - name: Singularity.subspacePoly
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): the polynomial P_W, the product of T - w over a finite additive subgroup W of a field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eval_subspacePoly_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): the roots of P_W in the field are exactly the elements of W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eq_subspacePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): P_W is the only monic polynomial of degree |W| that vanishes on W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.existsUnique_subspacePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): in characteristic p every finite additive subgroup W of a field is the root set of exactly one monic separable p-polynomial of degree |W|, namely P_W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.existsUnique_subspacePoly_of_isAlgClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): over an algebraically closed field of characteristic p every finite additive subgroup is the root set of exactly one monic separable p-polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.evalAddHom
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): a p-polynomial as an additive map of the field, whose kernel is its root set. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.natCard_ker
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): the root subgroup of a separable split p-polynomial has deg A elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.eq_C_mul_subspacePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.2 of Ore (map node SG0V10050N): a separable split p-polynomial is its leading coefficient times P_W for its root subgroup W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.surjective_eval
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, Theorem 5.4.4 (map node SG0V10050Q): over an algebraically closed field a nonzero p-polynomial is surjective, and its fibres are the cosets of its root subgroup (IsPPolynomial.eval_eq_eval_iff). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_coeff_one_subspacePoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): for any valuation v, v(a_1) of P_W is the product of v(w) over the nonzero w in W. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_eval_subspacePoly_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): if v(x) exceeds v(w) for every w in W then v(P_W(x)) = v(x)^|W|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.valuation_eval_subspacePoly_of_gt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): if v(x) is below v(w) for every nonzero w in W then v(P_W(x)) = v(a_1) v(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsPPolynomial.exists_valuation_eq_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): the absolute value of a nonzero root x of a nonzero p-polynomial is a break radius, two of the terms v(a_i) v(x)^(p^i) attain their maximum. The axioms are propext, Classical.choice and Quot.sound.'
