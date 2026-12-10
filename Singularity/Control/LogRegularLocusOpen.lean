@@ -187,7 +187,7 @@ theorem katoLogRegularLocusOpen_of_katoChartNear {p : ℕ} [Fact p.Prime]
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian f
   have : CharP (W.presheaf.stalk x) p :=
     (CharP.charP_iff_prime_eq_zero Fact.out).mpr (natCast_eq_zero_stalk k f x)
-  letI := ZMod.algebra (W.presheaf.stalk x) p
+  let _ := ZMod.algebra (W.presheaf.stalk x) p
   have : IsDomain (W.presheaf.stalk x) := C.isDomain (ZMod p)
   have : IsIntegrallyClosed (W.presheaf.stalk x) := C.isIntegrallyClosed (ZMod p)
   obtain ⟨U, hU, hxU, hUn⟩ := exists_isAffineOpen_forall_isDomain_isIntegrallyClosed f x

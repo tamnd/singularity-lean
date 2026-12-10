@@ -165,7 +165,7 @@ theorem IsNormalizedBlowup.isRegularScheme_and_isSncDivisor [IsIntegral W] [IsNo
     IsRegularScheme W' ∧ IsSncDivisor (π.comap ρ).radical := by
   have hW : ∀ x : W, IsIntegrallyClosed (W.presheaf.stalk x) := fun x => by
     have := hp x
-    letI := ZMod.algebra (W.presheaf.stalk x) p
+    let _ := ZMod.algebra (W.presheaf.stalk x) p
     exact (h x).choose.isIntegrallyClosed (ZMod p)
   have h𝔞 := (isNowhereDense_support_of_isRegularMonomialIdealAt h).mono
     (support_subset_of_isRegularMonomialIdealAt h)
