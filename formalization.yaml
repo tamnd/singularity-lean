@@ -94485,3 +94485,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.1: every frame with the chain conditions has a codimension bound.'
+    - name: Singularity.HasseSchmidtMap.flowNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Gauss norm of theta(g) at radius rho, sup_m |theta_m g| rho^m.'
+    - name: Singularity.HasseSchmidtMap.IsIndexZero
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: an element g of index zero at radius rho: g is nonzero and |theta_m g| rho^m < |g| for m > 0.'
+    - name: Singularity.HasseSchmidtMap.IsConvergentStableFamily
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a convergent stable family at an irrational radius rho on a subalgebra A: convergence on A, stability under the theta_m, inverses of index zero elements, and the group law up to c times the Gauss norm.'
+    - name: Singularity.HasseSchmidtMap.HasBoundedDualDerivations
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: bounded dual derivations on A: A essentially of finite type with fraction field K, and the coordinates of the universal derivation on a finite family bounded for the Gauss norm at rho.'
+    - name: Singularity.HasseSchmidtMap.IsWeierstrassDivisor
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: a Weierstrass divisor W in A: one dominant term of positive index, and division of every element of A by W up to a small remainder or a remainder of index zero.'
+    - name: Singularity.HasseSchmidtMap.IsIndexZero.flowNorm_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: an element of index zero with a convergent series has Gauss norm |g|.'
+    - name: Singularity.HasseSchmidtMap.IsConvergentStableFamily.flowNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 1). Volume 10, Question 25.2.2 of the handbook, from Statement F to Statement T: the Gauss norm at rho is multiplicative on a convergent stable family.'

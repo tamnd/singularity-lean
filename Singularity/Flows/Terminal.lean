@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Terminal.Bridge
 import Singularity.Flows.Terminal.HasseBound
 import Singularity.Flows.Terminal.Ranks
+import Singularity.Flows.Terminal.StableFamily
 
 /-!
 # From Statement F to Statement T
@@ -14,4 +15,5 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.Bridge`: a function field `L` in `Ω` over a perfect field, with positive corank and bounded derivations, satisfies the hypotheses of Statement F, which then gives an approximate additive flow of `L` over `k`.
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
 * `Singularity.Flows.Terminal.Ranks`: a finite set of elements of a function field `L` whose approximations in a subfield `l ⊆ L^h` force `l` to have the rational rank and the residue transcendence degree of `L`.
+* `Singularity.Flows.Terminal.StableFamily`: convergent stable families at an irrational radius, the Gauss norm of the flow series, elements of index zero, bounded dual derivations and Weierstrass divisors.
 -/
