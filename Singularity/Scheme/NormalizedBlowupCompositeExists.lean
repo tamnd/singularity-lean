@@ -16,7 +16,7 @@ Proposition 6.2.10 of Volume 10 says the following. Let `X` be an integral quasi
 3. the normalized blowup along `J'` of `Z` is the normalized blowup of `X` along `J J''_{d-1}`,
 4. it is also the normalized blowup of `X` along `J''_d`.
 
-The proofs here assume that `X` has universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`). This holds when `X` is locally of finite type over a field, and, given Theorem 6.2.4 as the named hypothesis `FiniteNormalizationOverQuasiExcellent`, when `X` is covered by spectra of quasi-excellent rings. The reduction to an integral `X` and the quasi-excellent case are in `Singularity.Scheme.NormalizedBlowupCompositeNormal`.
+The proofs here assume that `X` has universally finite normalizations locally (`LocallyUniversallyFiniteNormalization`). This holds when `X` is locally of finite type over a field, and, by Theorem 6.2.4 (`finiteNormalizationOverQuasiExcellent`), when `X` is covered by spectra of quasi-excellent rings. The reduction to an integral `X` and the quasi-excellent case are in `Singularity.Scheme.NormalizedBlowupCompositeNormal`.
 
 This file only combines parts that are proved elsewhere. Part 1 is `Singularity.normalizedBlowupComposition`, from Proposition 6.2.9(3) and the case of a blowup along a power. Part 3 is `IsNormalizedBlowup.comp_of_comap_eq`. Part 4 is the new step here: the ideal sheaves `J J''_{d-1}` and `J''_d` have the same inverse image `(J 𝒪_Z)^d J'` on `Z`, so they have the same values on the valuations that dominate `X` (part 2, `hasSameValuations_of_pullbackIdealAt_eq`), and by Corollary 6.2.7 their normalized blowups agree (`IsNormalizedBlowup.of_comap_eq`).
 

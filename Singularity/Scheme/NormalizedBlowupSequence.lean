@@ -25,7 +25,7 @@ universe u
 
 namespace Singularity
 
-/-- Let `π : Y ⟶ X` be a composite of blowups whose centers have image in `S`, and let `ρ : Z ⟶ Y` be the normalized blowup of `Y` along `J`. Assume that `Y` is an integral Noetherian scheme with universally finite normalizations locally (for example locally of finite type over a field, or quasi-excellent given Theorem 6.2.4), whose local rings are integrally closed, and that the support of `J` is nowhere dense and has image in `S`. Then `ρ ≫ π` is again a composite of blowups whose centers have image in `S`: by Proposition 6.2.9(3), `ρ` is the blowup along the integral closure of a power of `J`, whose support is the support of `J`. -/
+/-- Let `π : Y ⟶ X` be a composite of blowups whose centers have image in `S`, and let `ρ : Z ⟶ Y` be the normalized blowup of `Y` along `J`. Assume that `Y` is an integral Noetherian scheme with universally finite normalizations locally (for example locally of finite type over a field, or quasi-excellent by Theorem 6.2.4), whose local rings are integrally closed, and that the support of `J` is nowhere dense and has image in `S`. Then `ρ ≫ π` is again a composite of blowups whose centers have image in `S`: by Proposition 6.2.9(3), `ρ` is the blowup along the integral closure of a power of `J`, whose support is the support of `J`. -/
 theorem IsBlowupSequenceIn.comp_isNormalizedBlowup {X : Scheme.{u}} {S : Set X} {Y : Scheme.{u}}
     {π : Y ⟶ X} (h : IsBlowupSequenceIn S π) [IsIntegral Y] [IsNoetherian Y]
     (hN : LocallyUniversallyFiniteNormalization Y)
