@@ -92,7 +92,8 @@ noncomputable def polyMonoidEquiv : polyMonoid Q m ≃+ (Fin m →₀ ℕ) × Q 
 
 @[simp]
 theorem polyMonoidEquiv_symm_apply_coe (x : (Fin m →₀ ℕ) × Q) :
-    ((polyMonoidEquiv Q m).symm x : Fin (d + m) → ℤ) = Fin.append (x.2 : Fin d → ℤ) fun j => (x.1 j : ℤ) :=
+    ((polyMonoidEquiv Q m).symm x : Fin (d + m) → ℤ) =
+      Fin.append (x.2 : Fin d → ℤ) fun j => (x.1 j : ℤ) :=
   rfl
 
 theorem polyMonoidEquiv_symm_ne_zero {x : (Fin m →₀ ℕ) × Q} (hx : x ≠ 0) :
@@ -116,7 +117,8 @@ theorem isToricMonoid_polyMonoid (hQ : IsToricMonoid Q) : IsToricMonoid (polyMon
     have h2 := key ((appendHom d m).comp (AddMonoidHom.inr _ _)) (orthantMonoid m)
       (by rintro _ ⟨b, hb, rfl⟩; exact ⟨by simp [appendHom_apply]; exact Q.zero_mem, fun j => by
         simpa [appendHom_apply] using hb j⟩)
-      (fun j => w (Fin.natAdd d j)) (by rw [(isToricMonoid_orthantMonoid m).closure_eq_top]; trivial)
+      (fun j => w (Fin.natAdd d j))
+      (by rw [(isToricMonoid_orthantMonoid m).closure_eq_top]; trivial)
     have hw : w = (appendHom d m).comp (AddMonoidHom.inl _ _) (fun i => w (Fin.castAdd m i)) +
         (appendHom d m).comp (AddMonoidHom.inr _ _) (fun j => w (Fin.natAdd d j)) :=
       funext fun k => Fin.addCases (fun i => by simp [appendHom_apply])
@@ -152,7 +154,7 @@ theorem isInteriorElement_polyMonoid {a₀ : Fin d → ℤ} (h : IsInteriorEleme
         (Finset.mem_univ j)
     have h1 : b (Fin.natAdd d j) ≤ (b (Fin.natAdd d j)).toNat := by omega
     have h2 : ((b (Fin.natAdd d j)).toNat : ℤ) ≤ M := by exact_mod_cast hle
-    show 0 ≤ ((M + n) • Fin.append a₀ (fun _ => (1 : ℤ)) - b) (Fin.natAdd d j)
+    show 0 ≤ ((M + n) • Fin.append a₀ (fun _ => (1 : ℤ)) - b : Fin (d + m) → ℤ) (Fin.natAdd d j)
     rw [Pi.sub_apply, Pi.smul_apply, Fin.append_right, nsmul_eq_mul, mul_one]
     push_cast
     omega
@@ -188,7 +190,8 @@ theorem flat_polyMap [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)
   let _ := MvPolynomial.algebraMvPolynomial (σ := Fin m) (R := AddMonoidAlgebra 𝕜 C.monoid) (S := R)
   have : Module.Flat (AddMonoidAlgebra 𝕜 C.monoid) R :=
     RingHom.flat_algebraMap_iff.mp (C.flat_monoMap 𝕜)
-  have : Module.Flat (MvPolynomial (Fin m) (AddMonoidAlgebra 𝕜 C.monoid)) (MvPolynomial (Fin m) R) :=
+  have : Module.Flat (MvPolynomial (Fin m) (AddMonoidAlgebra 𝕜 C.monoid))
+      (MvPolynomial (Fin m) R) :=
     Module.Flat.isBaseChange (R := AddMonoidAlgebra 𝕜 C.monoid)
       (S := MvPolynomial (Fin m) (AddMonoidAlgebra 𝕜 C.monoid)) (M := R)
       (MvPolynomial (Fin m) R) Algebra.IsPushout.out
@@ -217,7 +220,7 @@ theorem flatBoundaryIdeal_polyMap : flatBoundaryIdeal (C.polyMap 𝕜 φ) =
       obtain ⟨i, hi⟩ := Finsupp.ne_iff.1 hv
       have hmon : (MvPolynomial.monomial v (1 : R)) =
           MvPolynomial.X i * MvPolynomial.monomial (v - Finsupp.single i 1) 1 := by
-        rw [MvPolynomial.X, MvPolynomial.monomial_mul, one_mul, add_tsub_cancel_of_le]
+        rw [MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul, add_tsub_cancel_of_le]
         exact Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hi)
       refine Ideal.mem_sup_right (Ideal.mul_mem_left _ _ ?_)
       rw [hmon, map_mul]
@@ -293,7 +296,8 @@ theorem exists_polyMap_radical (P' : Ideal R')
 variable (C 𝕜 φ)
 
 /-- **The log chart after adjoining boundary variables.** Let `R` be a Noetherian local ring that contains a field `𝕜` with only one ring map to each ring (`𝔽_p` or `ℚ`), with a log chart `C = (Q, e)` for `P`. Let `φ : R[t_1, …, t_m] → R'` be a flat map to a Noetherian local ring that sends the maximal ideal of `R` and the `t_i` into the maximal ideal of `R'`, with `R' / (I_Q R' + (t))` regular. Then `R'` has the log chart with monoid `Q × ℕ^m` and monomials `φ(e^a t^v)` for every ideal `P'` with `√P' = √(P R' · ∏ t_i)`. -/
-noncomputable def polyChart [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R]
+noncomputable def polyChart [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    [IsNoetherianRing R]
     [IsLocalRing R'] [IsNoetherianRing R'] (hφ : φ.Flat)
     (hC : ∀ r ∈ maximalIdeal R, φ (MvPolynomial.C r) ∈ maximalIdeal R')
     (hX : ∀ i, φ (MvPolynomial.X i) ∈ maximalIdeal R')
