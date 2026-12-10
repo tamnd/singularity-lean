@@ -4,14 +4,31 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.171 - 2026-12-11
+
+Statement C now has its corank 0 case for configurations whose flows have polynomial models, and the false form without that hypothesis is gone. Statement F gains the pre-arc theorem from restricted series lifts, the inputs of the bound on wound transporters, and the step statements of the initial model and of the existence of lifts; three of its inputs are restated so that they hold. Statement M gains the exchanged field, reduced polynomials and the new state of the outside case.
+
 ### Added
+
+- Statement C: the corank 0 case under polynomial models of the formal flows, with the open inputs CorankZeroTight and RescaledBaseCase (SC7b, SC8d; #3182).
+- Statement F: a pre-arc with large residue field from a curve setting and a restricted series lift, the flow near an arc, the kernel, cocycle and normal form inputs of the bound on wound transporters, and the step statements of the existence of lifts and of the initial model (F19 part 0, F32b-B parts 2 and 3, F37 parts 2b and 3, F37L part 0, F38 part 2; #3190, #3191, #3195, #3198, #3201, #3203).
+- From Statement F to Statement T: the defect bound, the Teichmuller section, and density of the slice coefficient field (T4 part 3b, T6b part 1, T6c; #3188, #3193, #3199, #3200).
+- Statement M: the exchanged field, reduced polynomials with the drop of the potential, and the new state of the outside case (W8 part 2, O3, O5; #3192, #3194, #3206).
+- Statement P: Proposition 9.3.3 at a point with its converse at good points, and flows lifted to the stalks of a normalized blowup (PC.4 part 1, PC.4s.1c; #3183, #3196).
+
+### Changed
+
+- Statement F: ExistsHullOfModel asks for a hull only after base change to a big isometric extension and no longer for a hull of K (#3197); InitialModel and its step statements assume p prime and k perfect of characteristic p (#3204).
+
+### Fixed
+
+- The step statements of the existence of restricted series lifts assume p prime, which restores the build (#3202).
+
+### Details
 
 - New `Flows/Proof/Action/Closeness`, `Flows/Proof/Action/GroupLaw` and `Flows/Proof/Action/PreArc`, items F37 parts 2b and 3 of the proof of Statement F: uniform closeness of points of a curve and the composition of flows, the group law of the arc of a restricted series lift at a generic pair, the isometry bound, and the pre-arc with large residue field of a curve setting given restricted series lifts (`Arc.hasResidueFlowAt_comp`, `Arc.CurveSetting.hasGroupLawAtGenericPair_arc`, `Arc.CurveSetting.arcCoeffsMovedLe_arc`, `Arc.preArcWithLargeResidueField_of_curveSetting`) (#3198)
 - New `Charts/Proof/CorankZeroCase`, item SC8d of the proof of Statement C: the corank `0` case of the induction on the corank, every configuration of corank `0` with ground-fixing flows and polynomial models has a conclusion (`Charts.conclusionsUpToCorank_zero`), with the polynomial model hypothesis (H5'') of item SC7b (`Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`, `Charts.PolynomialConclusionsUpToCorank`), given the named open hypotheses `Charts.RescaledBaseCase` (integrality of the rescaled coefficients of the chart generators) and `Charts.CorankZeroTight` (tightness in corank `0`), and the change of model of a monomial chart with the same local ring (`Charts.IsAffineModelIn.of_localRing_eq`, `Charts.IsMonomialChart.withModel`).
 - New `Control/LogRefinementControl` and `Control/NormalizedBlowupLocalIso`, part of item PC.4 of the proof of Statement P: the converse of Proposition 9.3.3 at a good point, Proposition 9.3.3 at a point over `w` with local data, and normalized blowups along locally principal ideals (`controlsAt_iff_of_isLogRefinement`, `exists_liesOver_norm_taylorCoeffIdeal_eq_of_nhds`, `IsNormalizedBlowup.isIso_restrict_of_isInvertibleInverseImage`) (#3183)
-
-### Changed
-
 - Statement F: the existence of hulls of a model (`Model.ExistsHullOfModel`) now gives the hull after base change to a big isometric extension and no longer claims a hull of K extending it, which need not hold for models on proper subfields; the levels at least n are re-proved (`Model.exists_hull_baseChange_of_le`, `Model.PowerSeriesModel.isBaseChange_map`) (#3197).
 
 ## 0.11.170 - 2026-12-11
