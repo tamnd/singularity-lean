@@ -127,7 +127,7 @@ theorem logResolution_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) [Fie
               IsSncDivisor D :=
   (resolution_of_statements k hk h hin).logResolution X f hX E hE
 
-/-- Corollary 22.2.1 in characteristic `p`: `logResolution_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+/-- Corollary 22.2.1 in characteristic `p`: `logResolution_of_statements` with no `hin`. Over a field of characteristic `p` the input of Theorem 12.3.1 is `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
 theorem logResolution_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k) (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n)
@@ -162,7 +162,7 @@ theorem monomialPrincipalization_of_statements {p n : ℕ} [Fact p.Prime] (k : T
                 IsSncDivisor D ∧ ∀ w : W, IsMonomialIn (stalkIdeal D w) (pullbackIdealAt σ I w) :=
   (resolution_of_statements k hk h hin).monomialPrincipalization X f hX I hI E hE
 
-/-- Corollary 22.2.2 in characteristic `p`: `monomialPrincipalization_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+/-- Corollary 22.2.2 in characteristic `p`: `monomialPrincipalization_of_statements` with no `hin`. Over a field of characteristic `p` the input of Theorem 12.3.1 is `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
 theorem monomialPrincipalization_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
     [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k) (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [IsVariety X f] (hX : topologicalKrullDim X ≤ n) (I : X.IdealSheafData)
