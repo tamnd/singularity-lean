@@ -3523,6 +3523,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input CocycleIsCoboundary of the bound on wound transporters, by induction on a bound for the weighted degrees, removing the parts of top degree with anisotropy.'
+    - name: Singularity.Wound.add_pow_char_pow_of_algebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. In an algebra over a field of characteristic p, the p^k-th power map is additive.'
+    - name: Singularity.Wound.IsAddChange.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Invertible changes of variables by additive polynomials compose.'
+    - name: Singularity.Wound.reduces_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. The reduction step of Tits: if the principal part of a diagonal additive form vanishes at a point, a triangular additive substitution lowers the degree of a variable of largest degree among those where the point is not zero.'
+    - name: Singularity.Wound.exists_reduces_isReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Every diagonal additive form with a live variable reduces, by an invertible additive change of variables, to a form whose principal part is anisotropic on its live variables, by induction on the weight of the live variables.'
+    - name: Singularity.Wound.additiveNormalForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F32b-B of the plan for the proof of Statement F. Proves the input AdditiveNormalForm of the bound on wound transporters, putting the live variables of a reduced form first.'
     - name: Singularity.Wound.exists_ultrafilter_mem_cofinite_le
       kind: theorem
       status: proved
