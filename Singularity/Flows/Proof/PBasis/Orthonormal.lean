@@ -288,7 +288,7 @@ theorem isOrthonormalPBasis_of_isSphericallyComplete [hp : Fact p.Prime] [CharP 
       exact fun h0 => zero_notMem_of_isPIndependent hT.1 (h0 ▸ y.2)
     have hle : v (ℓ y : K) ≤ 1 := (v.mem_valuationSubring_iff _).1 (ℓ y).2
     refine le_antisymm hle (not_lt.1 fun hlt => hy ?_)
-    exact (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff v).2 hlt)
+    exact (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff (v := v)).2 hlt)
 
 /-- **Existence of orthonormal `p`-bases in a spherically complete field.** If `(K, v)` is spherically complete with `v` of rank one, every value is a `p`-th power and the residue field has a finite `p`-basis, then `K` has an orthonormal `p`-basis. -/
 theorem exists_isOrthonormalPBasis_of_isSphericallyComplete [hp : Fact p.Prime] [CharP K p]
