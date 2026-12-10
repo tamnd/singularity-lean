@@ -5,6 +5,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ## Unreleased
 
 ### Added
+- Proposition 6.2.11(3), a second step of the proof without Appendix A.2.3: for the finite normalization of an integral scheme quasi-projective over a Noetherian ring, an ideal sheaf inside the conductor that is generated on an affine open cover by nonzero elements (`IsNormalization.exists_le_conductorSheaf`, `Scheme/NormalizationConductorHypersurface.lean`).
 - Proposition 6.2.11(3), a step of the proof without Appendix A.2.3: for an immersion of X into Proj A, a closed set S of X and a point outside S, some homogeneous element of A vanishes on the image of S and not at the image of the point (`exists_homogeneous_mem_of_isPreimmersion`, `Scheme/ProjHypersurfaceAvoid.lean`).
 - Theorem 12.3.1 over F-finite fields of characteristic p with no hypotheses (`OneBlowup.strongResolutionOfGlobalR`, `GlobalRTrivialInDim.oneBlowupMonomialInDim_of_charP`), and Theorem 8.5.1 from Statement P alone (`oneBlowup_of_framePatching`, `Frames/ReductionMain.lean`).
 - Theorem 6.2.4, Step 5 of Stacks, Tag 0334: the local birational statement gives the birational case of the theorem of Nagata, so `CompleteLocalNagataOf n` implies `NagataBirationalN1 n` (`NagataBirationalLocalN1.nagataBirationalN1`, `NagataBirationalN1.of_completeLocalNagata`, `Algebra/NagataBirational.lean`).
