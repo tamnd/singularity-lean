@@ -78073,6 +78073,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435. Volume 10, Proposition 13.2.4 of the handbook keeping a property of the charts that toric refinements keep and that the charts of both cases built on charts of F from a and from its inverse have, as used for property (P) of Theorem 20.4.1.'
+    - name: Singularity.Monomialization.IsFunctionFieldIn.bot_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: a function field in the big field is strictly larger than k.'
+    - name: Singularity.Monomialization.IsTower
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: a tower k < l < L in the big field, with l and L function fields and trdeg_k L = trdeg_k l + 1.'
+    - name: Singularity.Monomialization.IsTowerOver
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: a tower k < l < L lying over a function field K, that is with L^h = K^h.'
+    - name: Singularity.Monomialization.IsTower.bot_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: the inclusion k < l of a tower is strict.'
+    - name: Singularity.Monomialization.IsTower.lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: the inclusion l < L of a tower is strict.'
+    - name: Singularity.Monomialization.IsTower.trdeg_left_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: the base l of a tower has positive transcendence degree.'
+    - name: Singularity.Monomialization.IsTowerOver.trdeg_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: for a tower k < l < L lying over K, trdeg_k L = trdeg_k K.'
+    - name: Singularity.Monomialization.IsTowerOver.trdeg_add_one_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definition 14.1.5 of the handbook: for a tower k < l < L lying over K, trdeg_k K = trdeg_k l + 1.'
+    - name: Singularity.Monomialization.IsTerminalPair.isTowerOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definitions 14.1.5 and 14.2.1 of the handbook: a terminal pair (l, T) for K gives the tower k < l < l(T) lying over K.'
+    - name: Singularity.Monomialization.isTerminalPair_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433. Volume 10, Definitions 14.1.5 and 14.2.1 of the handbook: (l, T) is a terminal pair for K if and only if k < l < l(T) is a tower lying over K and l has the rational rank and the residue transcendence degree of K.'
     - name: Singularity.Monomialization.IsTerminalPair
       kind: definition
       status: proved
