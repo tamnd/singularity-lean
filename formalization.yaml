@@ -90007,7 +90007,7 @@ status:
     - name: Singularity.LogBlowup.isRegularLocalRing_quotient_chartAtBoundaryIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: in characteristic p, if q lies over the maximal ideal of R, then (B_j)_q / I_{Q''} is a regular local ring.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: if R contains a field k with at most one ring map to any ring (for example F_p or Q) and q lies over the maximal ideal of R, then (B_j)_q / I_{Q''} is a regular local ring.'
     - name: Singularity.IsToricMonoid.height_add_ringKrullDim_quotient
       kind: theorem
       status: proved
@@ -90023,15 +90023,15 @@ status:
     - name: Singularity.LogBlowup.chartAtMonoMap
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), the ring map from F_p[Q''] to (B_j)_q sending the basis element of a to the monomial e^a.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), the ring map from k[Q''] to (B_j)_q sending the basis element of a to the monomial e^a, for a field k in R.'
     - name: Singularity.LogBlowup.flat_chartAtMonoMap
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: in characteristic p, for R Noetherian, the map F_p[Q''] to (B_j)_q is flat, since F_p[Q'' x L] is flat over F_p[Q''], B'' is flat over F_p[P_j + L] and (B_j)_q is a localization of B''.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: for R Noetherian and for a field k in R with at most one ring map to any ring (for example F_p or Q), the map k[Q''] to (B_j)_q is flat, since k[Q'' x L] is flat over k[Q''], B'' is flat over k[P_j + L] and (B_j)_q is a localization of B''.'
     - name: Singularity.LogBlowup.isMaximal_chartAtMonoIdeal
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: the preimage in F_p[Q''] of the maximal ideal of (B_j)_q is the maximal ideal of the non-units of Q''.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: for a field k in R, the preimage in k[Q''] of the maximal ideal of (B_j)_q is the maximal ideal of the non-units of Q''.'
     - name: Singularity.LogBlowup.map_chartAtMonoIdeal
       kind: theorem
       status: proved
@@ -90039,11 +90039,11 @@ status:
     - name: Singularity.LogBlowup.ringKrullDim_eq_chartAt
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: the dimension count dim (B_j)_q = c + d with c = dim (B_j)_q / I_{Q''} and d the rank of Q'', from going down along the flat map F_p[Q''] to (B_j)_q.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), step: the dimension count dim (B_j)_q = c + d with c = dim (B_j)_q / I_{Q''} and d the rank of Q'', from going down along the flat map k[Q''] to (B_j)_q, for a field k in R with at most one ring map to any ring (for example F_p or Q).'
     - name: Singularity.LogBlowup.chartAt
       kind: definition
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), the log chart of (B_j)_q: for R a Noetherian local domain of characteristic p with a log chart for P and q a prime of B_j over the maximal ideal of R, the toric monoid Q'' with monomials e^a is a log chart of (B_j)_q for any ideal with the radical of P (B_j)_q.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(c) of the handbook (node SG0V100902), the log chart of (B_j)_q: for R a Noetherian local domain with a log chart for P that contains a field k with at most one ring map to any ring (for example F_p or Q) and q a prime of B_j over the maximal ideal of R, the toric monoid Q'' with monomials e^a is a log chart of (B_j)_q for any ideal with the radical of P (B_j)_q.'
     - name: Singularity.LogBlowup.isLogRefinementMap_chartAt
       kind: theorem
       status: proved

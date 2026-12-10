@@ -10,21 +10,23 @@ import Singularity.Control.ToricMonoidNormal
 /-!
 # The log chart of a local ring of the log blowup
 
-Let `R` be a Noetherian local domain of characteristic `p` with a log chart `C`, a toric monoid `Q ⊆ ℤ^r` and monomials `e^a`, let `B_j = R[e^c : c ∈ P_j]` be a chart of the normalized log blowup of `R` (`LogBlowup.chartAlg`), and let `𝔮` be a prime of `B_j` over the maximal ideal of `R`. With the face `F` of `P_j`, the lattice `L = F - F`, the splitting `ℤ^r = L ⊕ ℤ^d`, the ring `B' = R[e^c : c ∈ P_j + L]` and the toric monoid `Q' ⊆ ℤ^d` of `Singularity.Control.LogBlowupChartFace`, this file builds the log chart of `(B_j)_𝔮` with monoid `Q'` and monomials `e^a = e^{s(a)}`, and shows that `R → (B_j)_𝔮` is a log refinement map. This is Proposition 9.1.2(c) of Volume 10 of the handbook (Kato [Kat94, (10.3)], Nizioł [Niz06, 4.3]) at the level of rings.
+Let `R` be a Noetherian local domain that contains a field `𝕜` with at most one ring map to any ring (for example `𝔽_p` or `ℚ`), let `C` be a log chart of `R`, with a toric monoid `Q ⊆ ℤ^r` and monomials `e^a`, let `B_j = R[e^c : c ∈ P_j]` be a chart of the normalized log blowup of `R` (`LogBlowup.chartAlg`), and let `𝔮` be a prime of `B_j` over the maximal ideal of `R`. With the face `F` of `P_j`, the lattice `L = F - F`, the splitting `ℤ^r = L ⊕ ℤ^d`, the ring `B' = R[e^c : c ∈ P_j + L]` and the toric monoid `Q' ⊆ ℤ^d` of `Singularity.Control.LogBlowupChartFace`, this file builds the log chart of `(B_j)_𝔮` with monoid `Q'` and monomials `e^a = e^{s(a)}`, and shows that `R → (B_j)_𝔮` is a log refinement map. This is Proposition 9.1.2(c) of Volume 10 of the handbook (Kato [Kat94, (10.3)], Nizioł [Niz06, 4.3]) at the level of rings.
 
-* The dimension count `dim (B_j)_𝔮 = dim (B_j)_𝔮 / I_{Q'} + d`. The map `ψ : 𝔽_p[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`, is flat: it is `𝔽_p[Q'] → 𝔽_p[Q' × L] ≅ 𝔽_p[P_j + L] → B' → (B_j)_𝔮` (`LogBlowup.flat_chartAtMonoMap`). The preimage `𝔪` of the maximal ideal is the maximal ideal of the monomials `t^a`, `a ≠ 0`, so it has height `d` by the dimension formula for the affine domain `𝔽_p[Q']`, and it generates `I_{Q'}`. Going down along the flat map `ψ` gives `ht 𝔪_{(B_j)_𝔮} = ht 𝔪 + dim (B_j)_𝔮 / I_{Q'}` (`LogBlowup.ringKrullDim_eq_chartAt`).
+* The dimension count `dim (B_j)_𝔮 = dim (B_j)_𝔮 / I_{Q'} + d`. The map `ψ : 𝕜[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`, is flat: it is `𝕜[Q'] → 𝕜[Q' × L] ≅ 𝕜[P_j + L] → B' → (B_j)_𝔮` (`LogBlowup.flat_chartAtMonoMap`). The preimage `𝔪` of the maximal ideal is the maximal ideal of the monomials `t^a`, `a ≠ 0`, so it has height `d` by the dimension formula for the affine domain `𝕜[Q']`, and it generates `I_{Q'}`. Going down along the flat map `ψ` gives `ht 𝔪_{(B_j)_𝔮} = ht 𝔪 + dim (B_j)_𝔮 / I_{Q'}` (`LogBlowup.ringKrullDim_eq_chartAt`).
 * The quotient `(B_j)_𝔮 / I_{Q'}` is regular (`LogBlowup.isRegularLocalRing_quotient_chartAtBoundaryIdeal`), so lifts of a regular system of parameters complete the chart.
 
 ## Main definitions
 
-* `LogBlowup.chartAtMonoMap C q j 𝔮 p`: the map `𝔽_p[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`.
-* `LogBlowup.chartAt C q j 𝔮 p h𝔮 P' hP'`: the log chart of `(B_j)_𝔮` for an ideal `P'` with `√P' = √(P (B_j)_𝔮)`.
+* `LogBlowup.chartAtMonoMap C q j 𝔮 𝕜`: the map `𝕜[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`.
+* `LogBlowup.chartAt C q j 𝔮 𝕜 h𝔮 P' hP'`: the log chart of `(B_j)_𝔮` for an ideal `P'` with `√P' = √(P (B_j)_𝔮)`.
 
 ## Main results
 
 * `LogBlowup.ringKrullDim_eq_chartAt`: `dim (B_j)_𝔮 = dim (B_j)_𝔮 / I_{Q'} + d`.
 * `LogBlowup.isLogRefinementMap_chartAt`: `R → (B_j)_𝔮` is a log refinement map for `C` and the chart of `(B_j)_𝔮`.
 -/
+
+universe u
 
 namespace Singularity
 
@@ -56,10 +58,10 @@ namespace LogBlowup
 
 open LogChart IsLocalRing AddMonoidAlgebra
 
-variable {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P) {n : ℕ}
+variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P) {n : ℕ}
   (q : Fin n → C.monoid) (j : Fin n) (𝔮 : Ideal (chartAlg C q j)) [𝔮.IsPrime]
 
-/-! ### The map `𝔽_p[Q'] → (B_j)_𝔮` -/
+/-! ### The map `𝕜[Q'] → (B_j)_𝔮` -/
 
 /-- The isomorphism `Q' × L ≅ P_j + L`, `(a, l) ↦ s(a) + l`. -/
 noncomputable def faceLocMonoidEquiv :
@@ -86,47 +88,39 @@ noncomputable def faceLocMonoidEquiv :
     rw [map_add]
     abel)
 
-variable (p : ℕ) [CharP R p]
+section BaseRing
 
-/-- The map `ψ : 𝔽_p[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`: the composite `𝔽_p[Q'] → 𝔽_p[Q' × L] ≅ 𝔽_p[P_j + L] → B' → (B_j)_𝔮`. -/
+variable (𝕜 : Type*) [CommRing 𝕜] [Algebra 𝕜 R]
+
+/-- The map `ψ : 𝕜[Q'] → (B_j)_𝔮`, `t^a ↦ e^a`: the composite `𝕜[Q'] → 𝕜[Q' × L] ≅ 𝕜[P_j + L] → B' → (B_j)_𝔮`. -/
 noncomputable def chartAtMonoMap :
-    AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮) →+* Localization.AtPrime 𝔮 :=
+    AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮) →+* Localization.AtPrime 𝔮 :=
   (algebraMap (faceLocAlg C q j 𝔮) (Localization.AtPrime 𝔮)).comp
-    ((C.monoAlgMap p (faceLocMonoid C q j 𝔮)).comp
-      ((mapDomainRingEquiv (ZMod p) (faceLocMonoidEquiv C q j 𝔮)).toRingHom.comp
-        (Algebra.prodInclAlgHom (ZMod p) (ZMod p) (chartAtMonoid C q j 𝔮)
+    ((C.monoAlgMap 𝕜 (faceLocMonoid C q j 𝔮)).comp
+      ((mapDomainRingEquiv 𝕜 (faceLocMonoidEquiv C q j 𝔮)).toRingHom.comp
+        (Algebra.prodInclAlgHom 𝕜 𝕜 (chartAtMonoid C q j 𝔮)
           (faceLattice C q j 𝔮)).toRingHom))
 
 theorem chartAtMonoMap_single (a : chartAtMonoid C q j 𝔮) :
-    chartAtMonoMap C q j 𝔮 p (single a 1) = chartAtMono C q j 𝔮 a := by
-  have h1 : Algebra.prodInclAlgHom (ZMod p) (ZMod p) (chartAtMonoid C q j 𝔮)
+    chartAtMonoMap C q j 𝔮 𝕜 (single a 1) = chartAtMono C q j 𝔮 a := by
+  have h1 : Algebra.prodInclAlgHom 𝕜 𝕜 (chartAtMonoid C q j 𝔮)
       (faceLattice C q j 𝔮) (single a 1) = single (a, 0) 1 := by
     rw [Algebra.prodInclAlgHom_single, map_one]
-  have h2 : mapDomainRingEquiv (ZMod p) (faceLocMonoidEquiv C q j 𝔮) (single (a, 0) (1 : ZMod p)) =
+  have h2 : mapDomainRingEquiv 𝕜 (faceLocMonoidEquiv C q j 𝔮) (single (a, 0) (1 : 𝕜)) =
       single ⟨chartAtSect C q j 𝔮 a, sect_mem a⟩ 1 := by
     rw [mapDomainRingEquiv_single]
     congr 1
     exact Subtype.ext (add_zero _)
-  have h3 : C.monoAlgMap p (faceLocMonoid C q j 𝔮) (single ⟨chartAtSect C q j 𝔮 a, sect_mem a⟩ 1) =
+  have h3 : C.monoAlgMap 𝕜 (faceLocMonoid C q j 𝔮) (single ⟨chartAtSect C q j 𝔮 a, sect_mem a⟩ 1) =
       faceLocMono (sect_mem a) := by
     apply Subtype.ext
     rw [coe_monoAlgMap, mapDomain_single, laurentMap_single, map_one, map_one, one_mul]
     rfl
-  change algebraMap (faceLocAlg C q j 𝔮) (Localization.AtPrime 𝔮) (C.monoAlgMap p _
-    (mapDomainRingEquiv (ZMod p) (faceLocMonoidEquiv C q j 𝔮) (Algebra.prodInclAlgHom (ZMod p)
-      (ZMod p) (chartAtMonoid C q j 𝔮) (faceLattice C q j 𝔮) (single a 1)))) = _
+  change algebraMap (faceLocAlg C q j 𝔮) (Localization.AtPrime 𝔮) (C.monoAlgMap 𝕜 _
+    (mapDomainRingEquiv 𝕜 (faceLocMonoidEquiv C q j 𝔮) (Algebra.prodInclAlgHom 𝕜
+      𝕜 (chartAtMonoid C q j 𝔮) (faceLattice C q j 𝔮) (single a 1)))) = _
   rw [h1, h2, h3]
   rfl
-
-/-- **`ψ : 𝔽_p[Q'] → (B_j)_𝔮` is flat**: `𝔽_p[Q' × L]` is flat over `𝔽_p[Q']`, `B'` is flat over `𝔽_p[P_j + L]` and `(B_j)_𝔮` is a localization of `B'`. -/
-theorem flat_chartAtMonoMap [Fact p.Prime] [IsNoetherianRing R] :
-    (chartAtMonoMap C q j 𝔮 p).Flat :=
-  RingHom.Flat.comp (RingHom.Flat.comp (RingHom.Flat.comp
-    (Algebra.flat_prodInclAlgHom (ZMod p) (ZMod p) _ _)
-    (RingHom.Flat.of_bijective (mapDomainRingEquiv (ZMod p) (faceLocMonoidEquiv C q j 𝔮)).bijective))
-    (C.flat_monoAlgMap p (monoid_le_faceLocMonoid C q j 𝔮)))
-    (RingHom.flat_algebraMap_iff.mpr
-      (IsLocalization.flat (Localization.AtPrime 𝔮) (faceLocPrime C q j 𝔮).primeCompl))
 
 /-! ### The dimension count -/
 
@@ -138,8 +132,8 @@ theorem chartAtBoundaryIdeal_le_maximalIdeal :
   exact (mem_maximalIdeal _).2 (not_isUnit_chartAtMono C q j 𝔮 a a.2)
 
 /-- `ψ(x)` is `ψ` of the constant coefficient of `x` modulo `I_{Q'}`. -/
-theorem chartAtMonoMap_sub_mem (x : AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) :
-    chartAtMonoMap C q j 𝔮 p x - chartAtMonoMap C q j 𝔮 p (single 0 (x.coeff 0)) ∈
+theorem chartAtMonoMap_sub_mem (x : AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) :
+    chartAtMonoMap C q j 𝔮 𝕜 x - chartAtMonoMap C q j 𝔮 𝕜 (single 0 (x.coeff 0)) ∈
       chartAtBoundaryIdeal C q j 𝔮 := by
   induction x using AddMonoidAlgebra.induction_linear with
   | zero => rw [coeff_zero, Finsupp.zero_apply, single_zero, map_zero, sub_zero]; exact zero_mem _
@@ -152,92 +146,103 @@ theorem chartAtMonoMap_sub_mem (x : AddMonoidAlgebra (ZMod p) (chartAtMonoid C q
     · rw [ha, sub_self]
       exact zero_mem _
     · rw [single_zero, map_zero, sub_zero,
-        show single a r = single 0 r * single a (1 : ZMod p) by
+        show single a r = single 0 r * single a (1 : 𝕜) by
           rw [single_mul_single, zero_add, mul_one],
         map_mul, chartAtMonoMap_single]
       exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨⟨a, ha⟩, rfl⟩)
 
 /-- The preimage under `ψ` of the maximal ideal of `(B_j)_𝔮`. -/
-noncomputable def chartAtMonoIdeal : Ideal (AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) :=
-  (maximalIdeal (Localization.AtPrime 𝔮)).comap (chartAtMonoMap C q j 𝔮 p)
+noncomputable def chartAtMonoIdeal : Ideal (AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) :=
+  (maximalIdeal (Localization.AtPrime 𝔮)).comap (chartAtMonoMap C q j 𝔮 𝕜)
 
-variable [Fact p.Prime]
+end BaseRing
 
-omit [CharP R p] in
-theorem isUnit_single_zero {c : ZMod p} (hc : c ≠ 0) :
-    IsUnit (single 0 c : AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) :=
+variable (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R]
+
+omit [Algebra 𝕜 R] in
+theorem isUnit_single_zero {c : 𝕜} (hc : c ≠ 0) :
+    IsUnit (single 0 c : AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) :=
   isUnit_iff_exists_inv.2 ⟨single 0 c⁻¹, by
     rw [single_mul_single, add_zero, mul_inv_cancel₀ hc]
     exact one_def.symm⟩
 
 /-- `x ∈ 𝔪` if and only if its constant coefficient vanishes, and then `ψ(x) ∈ I_{Q'}`. -/
 theorem coeff_zero_eq_zero_of_mem_chartAtMonoIdeal
-    {x : AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)} (hx : x ∈ chartAtMonoIdeal C q j 𝔮 p) :
+    {x : AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)} (hx : x ∈ chartAtMonoIdeal C q j 𝔮 𝕜) :
     x.coeff 0 = 0 := by
   by_contra hc
-  have hx' : chartAtMonoMap C q j 𝔮 p x ∈ maximalIdeal (Localization.AtPrime 𝔮) := hx
+  have hx' : chartAtMonoMap C q j 𝔮 𝕜 x ∈ maximalIdeal (Localization.AtPrime 𝔮) := hx
   have h := Ideal.sub_mem _ hx'
-    (chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮 (chartAtMonoMap_sub_mem C q j 𝔮 p x))
+    (chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮 (chartAtMonoMap_sub_mem C q j 𝔮 𝕜 x))
   rw [sub_sub_cancel] at h
-  exact (mem_maximalIdeal _).1 h ((isUnit_single_zero C q j 𝔮 p hc).map _)
+  exact (mem_maximalIdeal _).1 h ((isUnit_single_zero C q j 𝔮 𝕜 hc).map _)
 
-/-- **`𝔪` is a maximal ideal of `𝔽_p[Q']`.** -/
-theorem isMaximal_chartAtMonoIdeal : (chartAtMonoIdeal C q j 𝔮 p).IsMaximal := by
+/-- **`𝔪` is a maximal ideal of `𝕜[Q']`.** -/
+theorem isMaximal_chartAtMonoIdeal : (chartAtMonoIdeal C q j 𝔮 𝕜).IsMaximal := by
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h => ?_, fun J x hle hx hxJ => ?_⟩
   · rw [chartAtMonoIdeal, Ideal.mem_comap, map_one] at h
     exact (mem_maximalIdeal _).1 h isUnit_one
   · have hc : x.coeff 0 ≠ 0 := fun h0 => hx (by
-      have h := chartAtMonoMap_sub_mem C q j 𝔮 p x
+      have h := chartAtMonoMap_sub_mem C q j 𝔮 𝕜 x
       rw [h0, single_zero, map_zero, sub_zero] at h
       exact chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮 h)
     have h1 : x - single 0 (x.coeff 0) ∈ J := hle (by
       rw [chartAtMonoIdeal, Ideal.mem_comap, map_sub]
-      exact chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮 (chartAtMonoMap_sub_mem C q j 𝔮 p x))
+      exact chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮 (chartAtMonoMap_sub_mem C q j 𝔮 𝕜 x))
     have h2 := J.sub_mem hxJ h1
     rw [sub_sub_cancel] at h2
     exact (Ideal.eq_top_iff_one J).1 (Ideal.eq_top_of_isUnit_mem J h2
-      (isUnit_single_zero C q j 𝔮 p hc))
+      (isUnit_single_zero C q j 𝔮 𝕜 hc))
 
 /-- **`𝔪` generates `I_{Q'}`.** -/
 theorem map_chartAtMonoIdeal :
-    (chartAtMonoIdeal C q j 𝔮 p).map (chartAtMonoMap C q j 𝔮 p) = chartAtBoundaryIdeal C q j 𝔮 := by
+    (chartAtMonoIdeal C q j 𝔮 𝕜).map (chartAtMonoMap C q j 𝔮 𝕜) = chartAtBoundaryIdeal C q j 𝔮 := by
   refine le_antisymm (Ideal.map_le_iff_le_comap.2 fun x hx => ?_) (Ideal.span_le.2 ?_)
-  · have h := chartAtMonoMap_sub_mem C q j 𝔮 p x
-    rw [coeff_zero_eq_zero_of_mem_chartAtMonoIdeal C q j 𝔮 p hx, single_zero, map_zero,
+  · have h := chartAtMonoMap_sub_mem C q j 𝔮 𝕜 x
+    rw [coeff_zero_eq_zero_of_mem_chartAtMonoIdeal C q j 𝔮 𝕜 hx, single_zero, map_zero,
       sub_zero] at h
     exact h
   · rintro _ ⟨a, rfl⟩
     change chartAtMono C q j 𝔮 a.1 ∈ _
-    rw [← chartAtMonoMap_single C q j 𝔮 p]
+    rw [← chartAtMonoMap_single C q j 𝔮 𝕜]
     refine Ideal.mem_map_of_mem _ ?_
     rw [chartAtMonoIdeal, Ideal.mem_comap, chartAtMonoMap_single, mem_maximalIdeal]
     exact not_isUnit_chartAtMono C q j 𝔮 a a.2
 
-variable [IsNoetherianRing R]
+variable [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R]
 
-include p in
-/-- **The dimension count** `dim (B_j)_𝔮 = c + d`, for `c = dim (B_j)_𝔮 / I_{Q'}`. The map `ψ : 𝔽_p[Q'] → (B_j)_𝔮` is flat, so it has going down; the maximal ideal lies over `𝔪`, which has height `d` and generates `I_{Q'}`. -/
+/-- **`ψ : 𝕜[Q'] → (B_j)_𝔮` is flat**: `𝕜[Q' × L]` is flat over `𝕜[Q']`, `B'` is flat over `𝕜[P_j + L]` and `(B_j)_𝔮` is a localization of `B'`. -/
+theorem flat_chartAtMonoMap : (chartAtMonoMap C q j 𝔮 𝕜).Flat :=
+  RingHom.Flat.comp (RingHom.Flat.comp (RingHom.Flat.comp
+    (Algebra.flat_prodInclAlgHom 𝕜 𝕜 _ _)
+    (RingHom.Flat.of_bijective (mapDomainRingEquiv 𝕜 (faceLocMonoidEquiv C q j 𝔮)).bijective))
+    (C.flat_monoAlgMap 𝕜 (monoid_le_faceLocMonoid C q j 𝔮)))
+    (RingHom.flat_algebraMap_iff.mpr
+      (IsLocalization.flat (Localization.AtPrime 𝔮) (faceLocPrime C q j 𝔮).primeCompl))
+
+include 𝕜 in
+/-- **The dimension count** `dim (B_j)_𝔮 = c + d`, for `c = dim (B_j)_𝔮 / I_{Q'}`. The map `ψ : 𝕜[Q'] → (B_j)_𝔮` is flat, so it has going down; the maximal ideal lies over `𝔪`, which has height `d` and generates `I_{Q'}`. -/
 theorem ringKrullDim_eq_chartAt (c : ℕ)
     (hc : ringKrullDim (Localization.AtPrime 𝔮 ⧸ chartAtBoundaryIdeal C q j 𝔮) = c) :
     ((c + chartAtRank C q j 𝔮 : ℕ) : WithBot ℕ∞) = ringKrullDim (Localization.AtPrime 𝔮) := by
-  let _ : Algebra (AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) (Localization.AtPrime 𝔮) :=
-    (chartAtMonoMap C q j 𝔮 p).toAlgebra
-  have : Module.Flat (AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮))
+  let _ : Algebra (AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) (Localization.AtPrime 𝔮) :=
+    (chartAtMonoMap C q j 𝔮 𝕜).toAlgebra
+  have : Module.Flat (AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮))
       (Localization.AtPrime 𝔮) :=
-    RingHom.flat_algebraMap_iff.mp (flat_chartAtMonoMap C q j 𝔮 p)
+    RingHom.flat_algebraMap_iff.mp (flat_chartAtMonoMap C q j 𝔮 𝕜)
   have : AddMonoid.FG (chartAtMonoid C q j 𝔮) :=
     (AddMonoid.fg_iff_addSubmonoid_fg _).2 (isToricMonoid_chartAtMonoid C q j 𝔮).fg
-  have : IsNoetherianRing (AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) :=
-    Algebra.FiniteType.isNoetherianRing (ZMod p) _
-  have := isMaximal_chartAtMonoIdeal C q j 𝔮 p
-  have : (maximalIdeal (Localization.AtPrime 𝔮)).LiesOver (chartAtMonoIdeal C q j 𝔮 p) := ⟨rfl⟩
-  have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (chartAtMonoIdeal C q j 𝔮 p)
+  have : IsNoetherianRing (AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) :=
+    Algebra.FiniteType.isNoetherianRing 𝕜 _
+  have := isMaximal_chartAtMonoIdeal C q j 𝔮 𝕜
+  have : (maximalIdeal (Localization.AtPrime 𝔮)).LiesOver (chartAtMonoIdeal C q j 𝔮 𝕜) := ⟨rfl⟩
+  have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (chartAtMonoIdeal C q j 𝔮 𝕜)
     (maximalIdeal (Localization.AtPrime 𝔮))
-  have hmap : (chartAtMonoIdeal C q j 𝔮 p).map (algebraMap
-      (AddMonoidAlgebra (ZMod p) (chartAtMonoid C q j 𝔮)) (Localization.AtPrime 𝔮)) =
+  have hmap : (chartAtMonoIdeal C q j 𝔮 𝕜).map (algebraMap
+      (AddMonoidAlgebra 𝕜 (chartAtMonoid C q j 𝔮)) (Localization.AtPrime 𝔮)) =
       chartAtBoundaryIdeal C q j 𝔮 :=
-    map_chartAtMonoIdeal C q j 𝔮 p
+    map_chartAtMonoIdeal C q j 𝔮 𝕜
   rw [hmap] at h
   have hle := chartAtBoundaryIdeal_le_maximalIdeal C q j 𝔮
   have : Nontrivial (Localization.AtPrime 𝔮 ⧸ chartAtBoundaryIdeal C q j 𝔮) :=
@@ -259,8 +264,8 @@ theorem ringKrullDim_eq_chartAt (c : ℕ)
       (R := Localization.AtPrime 𝔮 ⧸ chartAtBoundaryIdeal C q j 𝔮)
     rw [hc] at h'
     exact_mod_cast h'
-  have hm := (isToricMonoid_chartAtMonoid C q j 𝔮).height_eq_of_isMaximal (ZMod p)
-    (chartAtMonoIdeal C q j 𝔮 p)
+  have hm := (isToricMonoid_chartAtMonoid C q j 𝔮).height_eq_of_isMaximal 𝕜
+    (chartAtMonoIdeal C q j 𝔮 𝕜)
   have e : (maximalIdeal (Localization.AtPrime 𝔮)).height =
       ((c + chartAtRank C q j 𝔮 : ℕ) : ℕ∞) := by
     rw [h, hm, hq]
@@ -271,20 +276,20 @@ theorem ringKrullDim_eq_chartAt (c : ℕ)
 
 /-! ### The chart -/
 
-include p in
+include 𝕜 in
 /-- Lifts of a regular system of parameters of `(B_j)_𝔮 / I_{Q'}`. -/
 theorem exists_chartAtParam (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R) :
     ∃ (c : ℕ) (y : Fin c → Localization.AtPrime 𝔮),
       maximalIdeal (Localization.AtPrime 𝔮) =
         chartAtBoundaryIdeal C q j 𝔮 ⊔ Ideal.span (Set.range y) ∧
       ringKrullDim (Localization.AtPrime 𝔮 ⧸ chartAtBoundaryIdeal C q j 𝔮) = c := by
-  have := isRegularLocalRing_quotient_chartAtBoundaryIdeal C q j 𝔮 p h𝔮
+  have := isRegularLocalRing_quotient_chartAtBoundaryIdeal C q j 𝔮 𝕜 h𝔮
   exact exists_param_of_isRegularLocalRing_quotient _
 
 variable [IsDomain R]
 
-include p in
-/-- **The log chart of `(B_j)_𝔮`** (Proposition 9.1.2(c)). Let `R` be a Noetherian local domain of characteristic `p` with a log chart `C` for `P`, and let `𝔮` be a prime of the chart `B_j` of the normalized log blowup over the maximal ideal of `R`. For an ideal `P'` of `(B_j)_𝔮` with `√P' = √(P (B_j)_𝔮)`, the toric monoid `Q' ⊆ ℤ^d` with monomials `e^a = e^{s(a)}` is a log chart of `(B_j)_𝔮` for `P'`. -/
+include 𝕜 in
+/-- **The log chart of `(B_j)_𝔮`** (Proposition 9.1.2(c)). Let `R` be a Noetherian local domain that contains a field `𝕜` with at most one ring map to any ring (for example `𝔽_p` or `ℚ`), with a log chart `C` for `P`, and let `𝔮` be a prime of the chart `B_j` of the normalized log blowup over the maximal ideal of `R`. For an ideal `P'` of `(B_j)_𝔮` with `√P' = √(P (B_j)_𝔮)`, the toric monoid `Q' ⊆ ℤ^d` with monomials `e^a = e^{s(a)}` is a log chart of `(B_j)_𝔮` for `P'`. -/
 noncomputable def chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R)
     (P' : Ideal (Localization.AtPrime 𝔮))
     (hP' : P'.radical = (P.map (algebraMap R (Localization.AtPrime 𝔮))).radical) :
@@ -297,12 +302,12 @@ noncomputable def chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = 
   mono_add := chartAtMono_add C q j 𝔮
   mono_mem := chartAtMono_mem_nonZeroDivisors C q j 𝔮
   not_isUnit := not_isUnit_chartAtMono C q j 𝔮
-  dim := (exists_chartAtParam C q j 𝔮 p h𝔮).choose
-  param := (exists_chartAtParam C q j 𝔮 p h𝔮).choose_spec.choose
-  maximalIdeal_eq := (exists_chartAtParam C q j 𝔮 p h𝔮).choose_spec.choose_spec.1
-  ringKrullDim_quotient := (exists_chartAtParam C q j 𝔮 p h𝔮).choose_spec.choose_spec.2
-  ringKrullDim_eq := ringKrullDim_eq_chartAt C q j 𝔮 p _
-    (exists_chartAtParam C q j 𝔮 p h𝔮).choose_spec.choose_spec.2
+  dim := (exists_chartAtParam C q j 𝔮 𝕜 h𝔮).choose
+  param := (exists_chartAtParam C q j 𝔮 𝕜 h𝔮).choose_spec.choose
+  maximalIdeal_eq := (exists_chartAtParam C q j 𝔮 𝕜 h𝔮).choose_spec.choose_spec.1
+  ringKrullDim_quotient := (exists_chartAtParam C q j 𝔮 𝕜 h𝔮).choose_spec.choose_spec.2
+  ringKrullDim_eq := ringKrullDim_eq_chartAt C q j 𝔮 𝕜 _
+    (exists_chartAtParam C q j 𝔮 𝕜 h𝔮).choose_spec.choose_spec.2
   radical_eq := by
     obtain ⟨a₀, h, hP⟩ := C.radical_eq
     exact ⟨_, isInteriorElement_chartAtMonoid C q j 𝔮 h,
@@ -312,7 +317,7 @@ noncomputable def chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = 
 theorem isLogRefinementMap_chartAt (h𝔮 : 𝔮.comap (algebraMap R (chartAlg C q j)) = maximalIdeal R)
     (P' : Ideal (Localization.AtPrime 𝔮))
     (hP' : P'.radical = (P.map (algebraMap R (Localization.AtPrime 𝔮))).radical) :
-    IsLogRefinementMap C (chartAt C q j 𝔮 p h𝔮 P' hP')
+    IsLogRefinementMap C (chartAt C q j 𝔮 𝕜 h𝔮 P' hP')
       (algebraMap R (Localization.AtPrime 𝔮)) := by
   refine ⟨chartAlg C q j, algebraMap (chartAlg C q j) (Localization.AtPrime 𝔮),
     C.monoAlg_le_adjoin_isLocMono _, ?_, (IsScalarTower.algebraMap_eq _ _ _).symm, fun a => ?_⟩
