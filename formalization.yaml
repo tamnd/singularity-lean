@@ -82552,6 +82552,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Corollary 22.2.5 of Volume 10, local uniformization, from Statements M_n(k), F_n(k), C_n(k), P_n(k) and Question 8.4.3 for k of characteristic p. Parts (1) and (2) are combined; (1) is the case Psi empty. K is a function field and k is in V because A is an affine model in V. B is an affine model containing A, which is the same as a finitely generated A-algebra with fraction field K. The monomials are in the whole regular system of parameters, the weaker form of Section 8.3. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
+    - name: Singularity.localUniformization_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 22.2.5 of Volume 10 over an F-finite field of characteristic p, as localUniformization_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.isAffineModel_integralClosureModel
       kind: theorem
       status: proved
@@ -83292,22 +83296,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 for n = 2 (map node SG0V10010M), as Section 22.3 reads it after Proposition 22.3.2: over an F-finite field k of characteristic p, Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) is Proposition 22.3.2 (rankOneMonomializationOver_two), from [Lip78] and [CJS20, Theorem 0.3]. The inputs of Theorem 12.3.1 (OneBlowupInputs) are a named hypothesis, as in resolution_of_statements.'
+    - name: Singularity.resolution_two_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.1 of Volume 10 for n = 2 over an F-finite field of characteristic p, as resolution_two_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.resolution_two_of_perfect
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 2 (map node SG0V102201), the remark after it: over a perfect field k of characteristic p, no hypothesis of Part IV remains, and Statements F_2(k), C_2(k) and P_2(k) and a positive answer to Question 8.4.3 for k and n = 2 give conclusions (1) to (3). Statement M_2(k) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3].'
+    - name: Singularity.resolution_two_of_perfect_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 2 over a perfect field of characteristic p, as resolution_two_of_perfect with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.resolution_three_of_perfect
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 (map node SG0V102201), the remark after it and the remark after Corollary 22.3.5: over a perfect field k of characteristic p > 0, Statements O and X in transcendence degree two, Statements F_3(k), C_3(k) and P_3(k) and a positive answer to Question 8.4.3 for k and n = 3 give conclusions (1) to (3). Statement M_3(k) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
+    - name: Singularity.resolution_three_of_perfect_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.3 of Volume 10 for n = 3 over a perfect field of characteristic p, as resolution_three_of_perfect with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.resolution_of_finiteType_over_perfect_two
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 2 (map node SG0V102202): for a perfect field F of characteristic p and a field k finitely generated over F with trdeg_F k = r, no hypothesis of Part IV remains, and Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_{n+r}(F) comes from Proposition 22.3.2, from [Lip78] and [CJS20, Theorem 0.3], in place of Theorem 17.5.1. Named input: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
+    - name: Singularity.resolution_of_finiteType_over_perfect_two_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 2 over a perfect field F of characteristic p, as resolution_of_finiteType_over_perfect_two with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.resolution_of_finiteType_over_perfect_three
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 3 (map node SG0V102202): for a perfect field F of characteristic p > 0 and a field k finitely generated over F with trdeg_F k = r, Statements O and X in transcendence degree two over F, Statements F_{n+r}(F), C_n(k) and P_n(k) and a positive answer to Question 8.4.3 for k and n give conclusions (1) to (3) of Theorem 22.1.1 over k. Statement M_3(F) is monomialization_three_of_statementO_two, with O and X in transcendence degree one from Corollary 22.3.5 and T_3 from Corollary 17.2.14(b) ([CP08, CP09] and [CJS20, Corollary 0.4]). Named inputs: the inputs of Theorem 12.3.1 (OneBlowupInputs).'
+    - name: Singularity.resolution_of_finiteType_over_perfect_three_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Theorem 22.1.4 of Volume 10 for n + r <= 3 over a perfect field F of characteristic p, as resolution_of_finiteType_over_perfect_three with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.RankOneMonomializationOver.ratRank
       kind: theorem
       status: proved
@@ -83432,10 +83456,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.1 (map node SG0V102501), regular compactification: under the hypotheses of Theorem 22.1.1, a regular separated scheme U of finite type over k with dim U <= n has an open immersion over k into a regular scheme W proper over k, with U dense and W minus U an snc divisor, and W smooth over k if k is perfect. Nagata''s compactification theorem (Appendix A.2.7) is proved for regular schemes (exists_compactification_of_isRegularScheme) and is not a hypothesis. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+    - name: Singularity.regularCompactification_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 25.1.1 of Volume 10 over an F-finite field of characteristic p, as regularCompactification_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.smoothCompactification_of_statements
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(b) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, a smooth separated scheme U of finite type over k with dim U <= n is a dense open subscheme of a smooth proper scheme W over k with W minus U an snc divisor. Same named hypothesis as Corollary 25.1.1, the inputs of Theorem 12.3.1.'
+    - name: Singularity.smoothCompactification_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 25.1.2(b) of Volume 10 over a perfect field of characteristic p, as smoothCompactification_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.NagataScheme.chartMap
       kind: definition
       status: proved
@@ -83492,6 +83524,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth proper model, an integral scheme smooth and proper over k with function field K. The book asks for a projective model; Mathlib has no projective morphisms, so the model is proper, and Nagata''s theorem for a regular scheme (Appendix A.2.7, exists_compactification_of_isRegularScheme) replaces the projective closure. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis.'
+    - name: Singularity.smoothProperModel_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 25.1.2(a) of Volume 10, with a proper model, over a perfect field of characteristic p, as smoothProperModel_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.ResolutionConclusionsOver.regularProjectiveModel
       kind: theorem
       status: proved
@@ -83500,6 +83536,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M6, issue #1436. Volume 10, Corollary 25.1.2(a) (map node SG0V102502): over a perfect field k, under the hypotheses of Theorem 22.1.1, every function field K/k with trdeg <= n has a smooth projective model, an integral scheme smooth over k and Proj over k (IsProjOver) with function field K. The inputs of Theorem 12.3.1 (OneBlowup.OneBlowupInputs) are a named hypothesis. No compactification theorem is used.'
+    - name: Singularity.smoothProjectiveModel_of_statements_charP
+      kind: theorem
+      status: proved
+      note: 'Milestone M6, issue #1436. Corollary 25.1.2(a) of Volume 10 over a perfect field of characteristic p, as smoothProjectiveModel_of_statements with no input of Theorem 12.3.1: OneBlowup.OneBlowupInputs.of_charP p fills hin with no hypotheses.'
     - name: Singularity.isSeparablyPlaced_iff
       kind: theorem
       status: proved

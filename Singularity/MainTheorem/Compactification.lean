@@ -25,14 +25,14 @@ Let `U` be a regular separated scheme of finite type over `k`. Nagata's theorem 
 * `isIso_sigmaDesc_irreducibleComponentι`: a reduced Noetherian scheme whose local rings are domains is the disjoint union of its irreducible components.
 * `exists_compactification_of_isRegularScheme`: Nagata's compactification theorem for a regular scheme.
 * `isReduced_image`: the scheme-theoretic image of a quasi-compact morphism from a reduced scheme is reduced.
-* `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`: Corollary 25.1.1.
-* `smoothCompactification_of_statements`: Corollary 25.1.2(b).
-* `ResolutionConclusionsOver.regularProjectiveModel`, `smoothProjectiveModel_of_statements`: Corollary 25.1.2(a).
-* `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`: Corollary 25.1.2(a) with a proper model, by Corollary 25.1.1.
+* `ResolutionConclusionsOver.regularCompactification`, `regularCompactification_of_statements`, `regularCompactification_of_statements_charP`: Corollary 25.1.1.
+* `smoothCompactification_of_statements`, `smoothCompactification_of_statements_charP`: Corollary 25.1.2(b).
+* `ResolutionConclusionsOver.regularProjectiveModel`, `smoothProjectiveModel_of_statements`, `smoothProjectiveModel_of_statements_charP`: Corollary 25.1.2(a).
+* `ResolutionConclusionsOver.regularProperModel`, `smoothProperModel_of_statements`, `smoothProperModel_of_statements_charP`: Corollary 25.1.2(a) with a proper model, by Corollary 25.1.1.
 
 ## The choices
 
-The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 are a named hypothesis.
+The open immersion `U ⊆ W` of the book is an open immersion `j : U ⟶ W` over `k`, and the snc divisor `W ∖ U` is an ideal sheaf on `W` with support the complement of the range of `j`. As in `resolution_of_statements`, the inputs of Theorem 12.3.1 are a named hypothesis. Over a field of characteristic `p` they are proved (`OneBlowup.OneBlowupInputs.of_charP`), and each corollary has a form with the suffix `_charP` that takes no `hin`.
 
 Corollary 25.1.2(a) asks for a projective model of a function field. Mathlib has no projective morphisms, and a projective model is a scheme `Proj` over `k` of a graded `k`-algebra generated in degree `1` by finitely many elements (`IsProjOver`). As in the book, the proof takes the closure of an affine model in a projective space (`exists_isProjOver_isOpenImmersion`) and the strong resolution of conclusion (2) of Theorem 22.1.1, a blowup, which is `Proj` over `k` (`IsUniversalBlowup.isProjOver_comp`). The earlier form with a proper model (`smoothProperModel_of_statements`) compactifies the regular locus of an affine model by Corollary 25.1.1 instead.
 
@@ -205,6 +205,18 @@ theorem regularCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Ty
           (PerfectField k → Smooth g) :=
   (resolution_of_statements k hk h hin).regularCompactification U f hU hdim
 
+/-- Corollary 25.1.1 in characteristic `p`: `regularCompactification_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem regularCompactification_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [CharP k p] (hk : IsFFiniteField k p) (h : MainInputsOver p n k)
+    (U : Scheme.{u}) (f : U ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (hU : IsRegularScheme U)
+    (hdim : topologicalKrullDim U ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
+      IsProper g ∧ IsRegularScheme W ∧ Dense (Set.range j) ∧
+        (∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D) ∧
+          (PerfectField k → Smooth g) :=
+  regularCompactification_of_statements k hk h (.of_charP p) U f hU hdim
+
 /-- Corollary 25.1.2(b), smooth compactification over perfect fields. Let `k` be a perfect field of characteristic `p > 0` and `n ≥ 0`. Assume Statements `M_n(k)`, `F_n(k)`, `C_n(k)` and `P_n(k)`, and assume that Question 8.4.3 has a positive answer for `k` and `n`. Then every smooth separated scheme `U` of finite type over `k` with `dim U ≤ n` is a dense open subscheme of a smooth proper scheme `W` over `k` such that `W ∖ U` is an snc divisor.
 
 A smooth scheme over a field is regular (`regularLocus_eq_univ_of_smooth`), so Corollary 25.1.1 applies. The hypotheses are those of `regularCompactification_of_statements`. -/
@@ -219,6 +231,16 @@ theorem smoothCompactification_of_statements {p n : ℕ} [Fact p.Prime] (k : Typ
   obtain ⟨W, g, j, hj, hjg, hg, -, hd, hD, hsm⟩ := regularCompactification_of_statements k
     (isFFiniteField_of_perfectRing k p) h hin U f ((regularLocus_eq_univ_iff U).1 (regularLocus_eq_univ_of_smooth U f)) hdim
   exact ⟨W, g, j, hj, hjg, hg, hsm ‹_›, hd, hD⟩
+
+/-- Corollary 25.1.2(b) in characteristic `p`: `smoothCompactification_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem smoothCompactification_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    (U : Scheme.{u}) (f : U ⟶ Spec (.of k)) [Smooth f]
+    [QuasiCompact f] [IsSeparated f] (hdim : topologicalKrullDim U ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (j : U ⟶ W), IsOpenImmersion j ∧ j ≫ g = f ∧
+      IsProper g ∧ Smooth g ∧ Dense (Set.range j) ∧
+        ∃ D : W.IdealSheafData, (D.support : Set W) = (Set.range j)ᶜ ∧ IsSncDivisor D :=
+  smoothCompactification_of_statements k h (.of_charP p) U f hdim
 
 /-- A function field `K/k` has an affine model: if `K = k(a_1, ..., a_m)`, then `k[a_1, ..., a_m]` is finitely generated over `k` with fraction field `K`. -/
 theorem IsFunctionField.exists_isAffineModel {k K : Type*} [Field k] [Field K] [Algebra k K]
@@ -346,6 +368,16 @@ theorem smoothProperModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type u) 
       hK htr
   exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
 
+/-- Corollary 25.1.2(a) with a proper model, in characteristic `p`: `smoothProperModel_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem smoothProperModel_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u) [Field k]
+    [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProper g ∧
+      letI := functionFieldAlgebra g
+      Nonempty (W.functionField ≃ₐ[k] K) :=
+  smoothProperModel_of_statements k h (.of_charP p) hK htr
+
 /-- Corollary 25.1.2(a) from the conclusions of Theorem 22.1.1 over `k`, in a form over any field. Let `K/k` be a function field with `trdeg_k K ≤ n`. Then there is an integral regular scheme `W`, `Proj` over `k` (`IsProjOver`), with function field `K`, and `W` is smooth over `k` if `k` is perfect.
 
 This is the proof of the book. Let `A` be an affine model of `K` and `X` the closure of `Spec A` in a projective space (`exists_isProjOver_isOpenImmersion`). It is integral and `Proj` over `k`, and contains `Spec A` as a dense open subscheme, so `dim X ≤ trdeg_k K` (`topologicalKrullDim_le_of_dense`). Conclusion (2) gives a strong resolution `σ : W = Bl_J X ⟶ X` of `X`, an isomorphism over the regular locus `U` of `X`, with `σ⁻¹(U)` dense. The blowup of a scheme `Proj` over `k` along an ideal of finite type is `Proj` over `k` (`IsUniversalBlowup.isProjOver_comp`). The scheme `W` is regular, so reduced, and irreducible as the closure of `σ⁻¹(U) ≅ U`, so it is integral. The open immersions `σ⁻¹(U) ⟶ W`, `σ⁻¹(U) ≅ U ⟶ X` and `Spec A ⟶ X` identify the function fields of `W`, `X` and `Spec A` with `K`. -/
@@ -430,5 +462,15 @@ theorem smoothProjectiveModel_of_statements {p n : ℕ} [Fact p.Prime] (k : Type
     (resolution_of_statements k (isFFiniteField_of_perfectRing k p) h hin).regularProjectiveModel
       hK htr
   exact ⟨W, g, hi, hsm ‹_›, hg, he⟩
+
+/-- Corollary 25.1.2(a) in characteristic `p`: `smoothProjectiveModel_of_statements` with no `hin`. Over a field of characteristic `p` the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, which takes no hypotheses. -/
+theorem smoothProjectiveModel_of_statements_charP {p n : ℕ} [Fact p.Prime] (k : Type u)
+    [Field k] [PerfectField k] [CharP k p] (h : MainInputsOver p n k)
+    {K : Type u} [Field K] [Algebra k K]
+    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K ≤ n) :
+    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of k)) (_ : IsIntegral W), Smooth g ∧ IsProjOver g ∧
+      letI := functionFieldAlgebra g
+      Nonempty (W.functionField ≃ₐ[k] K) :=
+  smoothProjectiveModel_of_statements k h (.of_charP p) hK htr
 
 end Singularity
