@@ -4,17 +4,27 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.151 - 2026-12-10
+
+Theorem 6.2.4 now gives the normalized blowup of a reduced quasi-excellent scheme, KatoChartNear is no longer a hypothesis of 22 declarations in characteristic p, and four more steps of the route to Proposition 23.3.5 without Appendix A.6.9 are in: places of the function field of a Weierstrass curve, integrality of the projective Weierstrass scheme, function field isomorphisms fixing the point at infinity, and twists by an automorphism over a subfield.
+
 ### Added
 
-- Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for fields k ⊆ Ω, a Weierstrass equation E' over Ω whose cubic W(E') is the base change of a scheme over k, and an automorphism σ of Ω over k, the cubic W(σ E') of the twisted equation is isomorphic to W(E') over Ω (`exists_iso_weierstrassProj_map_of_isPullback`, `AllFields/WeierstrassSigmaTwist.lean`).
-- Proposition 23.3.5, a third step towards proving Steps 3 and 4 without Appendix A.6.9: for a Weierstrass equation E over a field F, the homogeneous Weierstrass cubic generates a prime ideal of F[X, Y, Z], so the projective Weierstrass scheme W(E) is integral (`isPrime_weierstrassIdeal`, `isIntegral_weierstrassProj`, `AllFields/WeierstrassIntegral.lean`).
+- `exists_isNormalizedBlowup_of_isQuasiExcellent` in Scheme/NormalizedBlowupQuasiExcellent.lean: for X reduced, Noetherian and covered by spectra of quasi-excellent rings, the normalized blowup along an ideal sheaf exists, is Noetherian and is proper (Theorem 6.2.4, #2988).
+- `placeAtInfinity`, `placeAt` and `eq_placeAtInfinity_or_eq_placeAt` in AllFields/WeierstrassPlaces.lean: every nontrivial place of F(E) over F is the place at infinity or at an affine point (#2987).
+- `isPrime_weierstrassIdeal` and the instance `isIntegral_weierstrassProj` in AllFields/WeierstrassIntegral.lean (#2989).
+- `exists_variableChange_of_algEquiv` in AllFields/WeierstrassCoordinateRingIso.lean: an isomorphism of function fields of elliptic curves fixing the place at infinity comes from a change of coordinates (#2991).
+- `exists_iso_weierstrassProj_map_of_isPullback` in AllFields/WeierstrassSigmaTwist.lean: W(σ E') is isomorphic to W(E') over Ω when E' is defined over a subfield fixed by σ (#2992).
 
 ### Changed
 
+- 22 declarations in Control and Frames, among them `exists_commonLogRefinement`, `taylorValueTransfer`, `framePatchingSystem`, `exists_chartNbhd` and `exists_regular_model`, no longer take KatoChartNear in characteristic p over an F-finite field; `exists_logFanData` is merged into `nonempty_logFanData` (#2990).
+
+### Details
+
+- Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for fields k ⊆ Ω, a Weierstrass equation E' over Ω whose cubic W(E') is the base change of a scheme over k, and an automorphism σ of Ω over k, the cubic W(σ E') of the twisted equation is isomorphic to W(E') over Ω (`exists_iso_weierstrassProj_map_of_isPullback`, `AllFields/WeierstrassSigmaTwist.lean`).
+- Proposition 23.3.5, a third step towards proving Steps 3 and 4 without Appendix A.6.9: for a Weierstrass equation E over a field F, the homogeneous Weierstrass cubic generates a prime ideal of F[X, Y, Z], so the projective Weierstrass scheme W(E) is integral (`isPrime_weierstrassIdeal`, `isIntegral_weierstrassProj`, `AllFields/WeierstrassIntegral.lean`).
 - The theorems of Volume 10, Chapters 9 to 12, over an F-finite field of characteristic p no longer take `KatoChartNear p`: they use the proved `katoChartNear p` (Appendix A.3.2). This covers `exists_step_taylorIdeal`, `exists_isLogRefinement_step`, `exists_isLogRefinement_step_prod`, `exists_commonLogRefinement`, `taylorValueTransfer`, `controlsAt_trans_of_finiteType`, `CubeFrame.controlsAt_trans`, `framePatchingSystemOf`, `framePatchingSystem`, `frameSystemOf`, `exists_chartNbhd`, `exists_finite_chartNbhd`, `finite_setOf_isLogStratumPoint`, `exists_step_principalization`, `exists_regular_model`, `HasGlobalRTrivialFrames.oneBlowupMonomial` and `GlobalRTrivialInDim.oneBlowupMonomialInDim`.
-
-### Removed
-
 - `exists_logFanData`, merged into `nonempty_logFanData`, which now carries the proof.
 
 ## 0.11.150 - 2026-12-10
