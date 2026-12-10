@@ -439,6 +439,78 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F7: over a complete ultrametric field, f(g)(x) = f(g(x)) for restricted f and g_i with zero constant terms and |g_i| <= r_i, at every point x of the polydisc of radii rho.'
+    - name: Singularity.Polydisc.isDomain_gaussRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. If A is a domain and v(a) = 0 only for a = 0, the restricted power series on a polydisc form a domain (the Tate algebra is a domain), from the Gauss lemma.'
+    - name: Singularity.Polydisc.isNonarchimedean_seminormOfValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The seminorm a -> v(a) of a real valuation is ultrametric.'
+    - name: Singularity.Polydisc.gaussTerm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. On the unit polydisc the term of exponent t of a power series is the value of its coefficient.'
+    - name: Singularity.Polydisc.unitRestricted
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The restricted power series on the closed unit polydisc with coefficients in the valuation ring, the elements of norm at most 1 of the Tate algebra, as a subring.'
+    - name: Singularity.Polydisc.isGaussRestricted_of_mem_unitRestricted
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. A series of unitRestricted v is restricted on the unit polydisc.'
+    - name: Singularity.Polydisc.valuation_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficients of a series of unitRestricted v lie in the valuation ring.'
+    - name: Singularity.Polydisc.coeffInt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficient of a series of unitRestricted v as an element of the valuation ring.'
+    - name: Singularity.Polydisc.coe_coeffInt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficient in the valuation ring maps to the coefficient in K.'
+    - name: Singularity.Polydisc.residue_eq_zero_iff_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. An element of the valuation ring has residue 0 exactly when its value is less than 1.'
+    - name: Singularity.Polydisc.finite_residue_coeffInt_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. Only finitely many coefficients of a series of unitRestricted v have a nonzero residue.'
+    - name: Singularity.Polydisc.reductionFun
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The reduction of a series of unitRestricted v, the polynomial over the residue field of the residues of its coefficients.'
+    - name: Singularity.Polydisc.coeff_reductionFun
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficients of the reduction are the residues of the coefficients.'
+    - name: Singularity.Polydisc.coeffInt_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficient of a product in unitRestricted v is the sum of products of coefficients in the valuation ring.'
+    - name: Singularity.Polydisc.reduction
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. Reduction of the restricted series of norm at most 1 on the unit polydisc to polynomials over the residue field, as a ring map.'
+    - name: Singularity.Polydisc.coeff_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. The coefficients of the reduction are the residues of the coefficients.'
+    - name: Singularity.Polydisc.reduction_eq_zero_iff_forall
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. A series reduces to 0 if and only if all its coefficients have value less than 1.'
+    - name: Singularity.Polydisc.reduction_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. A series reduces to 0 if and only if its Gauss norm on the unit polydisc is less than 1.'
+    - name: Singularity.Polydisc.reduction_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F9 of the plan for the proof of Statement F. Every polynomial over the residue field is the reduction of a polynomial with coefficients in the valuation ring.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
