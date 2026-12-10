@@ -22836,7 +22836,7 @@ status:
     - name: Singularity.mul_eq_of_eq_pow_mul
       kind: theorem
       status: proved
-      note: 'Volume 3, Corollary 3.2.2 of the handbook, with Theorem 3.1.4 as a hypothesis.'
+      note: 'Volume 3, Corollary 3.2.2 of the handbook, with Theorem 3.1.4 as a hypothesis. The form for each henselian valued field, with no such hypothesis, is Singularity.ramificationIndex_mul_inertiaDegree_eq_finrank_of_not_dvd.'
     - name: Singularity.exists_forall_valuation_sub_le_of_eq_pow_mul
       kind: theorem
       status: proved
@@ -23569,6 +23569,14 @@ status:
       kind: theorem
       status: proved
       note: 'Part of the formalization of Volume 3, Theorem 3.1.4 of the handbook. Theorem 3.1.4 over a Dedekind domain when S is local, for example a discrete valuation ring: e * f = [L : K] for the maximal ideal of S over a maximal ideal p of R.'
+    - name: Singularity.finrank_eq_pow_mul_ramificationIndex_mul_inertiaDegree
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Theorem 3.1.4 of the handbook, the theorem of Ostrowski, for each henselian valued field: [L : K] = p ^ nu * e * f, where p is the characteristic exponent of the residue field. From Theorem 4.4.4 of Volume 10 (Singularity.Monomialization.exists_defect_eq_pow_of_isHenselian).'
+    - name: Singularity.ramificationIndex_mul_inertiaDegree_eq_finrank_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Volume 3, Corollary 3.2.2 of the handbook for each henselian valued field: if p = 1, or p does not divide [L : K], then e * f = [L : K], so the extension has no defect.'
     - name: Singularity.abhyankar_local_of_isDiscreteValuationRing
       kind: theorem
       status: proved
