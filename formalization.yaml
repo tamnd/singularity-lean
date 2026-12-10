@@ -799,6 +799,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F20a: the vectors of an orthonormal flag frame have absolute value 1.'
+    - name: Singularity.HasSeparatingFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The conclusion of the internal statement for one valued field (K, v) over k: a k-algebra approximate flow that tends to 0 and is polynomial on a separating transcendence basis.'
+    - name: Singularity.SeparatingFlowOver
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over k: for a function field K over k with trdeg at most n and a nontrivial rank one valuation trivial on k, thick over k, with rr(v) + s(v) < trdeg_k K, there is a k-algebra approximate flow that tends to 0 and is polynomial on a separating transcendence basis.'
+    - name: Singularity.SeparatingFlowPerfectInDim
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over every perfect field of characteristic p.'
+    - name: Singularity.approximateAdditiveFlowOver_of_separatingFlowOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. Over a perfect field k, the internal statement implies Statement F over k (ApproximateAdditiveFlowOver p k n).'
+    - name: Singularity.approximateAdditiveFlowPerfectInDim_of_separatingFlowPerfectInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F4 of the plan for the proof of Statement F. The internal statement over every perfect field implies Statement F over every perfect field.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
