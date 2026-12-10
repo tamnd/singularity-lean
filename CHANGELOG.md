@@ -4,7 +4,26 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.153 - 2026-12-10
+
+The named hypothesis FiniteNormalizationOverQuasiExcellent is gone everywhere, two more steps of the route to Proposition 23.3.5 without Appendix A.6.9 are in, and Volume 8 Lemma 2.1.3 with Corollary 2.1.4 and the last sentence of Volume 4 Theorem 1.2.4 are proved.
+
 ### Added
+
+- `weierstrassFunctionFieldEquiv` and `functionFieldAlgEquivOfIso` in AllFields/WeierstrassProjFunctionField.lean: an isomorphism W(E) ≅ W(E') over F gives an F-algebra isomorphism F(E) ≃ F(E') (#3000).
+- `comap_placeAt_eq_placeAtInfinity` and `exists_algEquiv_placeAt` in AllFields/WeierstrassPlaceTranslation.lean: some automorphism of F(E) carries the place at an affine point to the place at infinity (#3001).
+- `isRegularLocalRing_quotient_X_mul_X_sub_C_iff_of_isRegularLocalRing` and its monomial companion: Volume 8, Lemma 2.1.3 and Corollary 2.1.4 with no hypothesis on A[[u, v]] (#3002).
+- `regularLocus_isOpen_of_isExcellentScheme` and `finite_isClosed_compl_regularLocus_of_isExcellentScheme`: the last sentence of Volume 4, Theorem 1.2.4, for each normal excellent surface (#3003).
+
+### Changed
+
+- FiniteNormalizationOverQuasiExcellent is no longer a hypothesis anywhere: `UniversallyFiniteNormalization.of_isQuasiExcellent`, the quasi-excellent forms of Propositions 6.2.9(3) and 6.2.10, and `exists_isNormalizedBlowup_of_isQuasiExcellent` use `finiteNormalizationOverQuasiExcellent` and live in Scheme/FiniteNormalizationNagata.lean (#2959).
+
+### Removed
+
+- Scheme/FiniteNormalizationCharP.lean and its characteristic p wrappers, now special cases (#2959).
+
+### Details
 
 - Proposition 23.3.5, a step towards proving Steps 3 and 4 without Appendix A.6.9: for an elliptic curve E over an algebraically closed field F and an affine point P of E, a translation of the function field F(E) carries the place at P onto the place at infinity (`exists_algEquiv_placeAt`, `AllFields/WeierstrassPlaceTranslation.lean`).
 - Proposition 23.3.5, a further step towards proving Steps 3 and 4 without Appendix A.6.9: the function field of the projective Weierstrass scheme W(E) is the function field F(E) of the affine curve, through the chart Z ≠ 0, so an isomorphism W(E) ≅ W(E') over F gives an F-algebra isomorphism F(E) ≃ F(E') (`weierstrassFunctionFieldEquiv`, `functionFieldAlgEquivOfIso`, `AllFields/WeierstrassProjFunctionField.lean`).
