@@ -4,6 +4,19 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.163 - 2026-12-10
+
+The characteristic 0 torus theorem now covers local rings whose residue field has characteristic 0, regular maps are stable under base change of finite type in characteristic 0 (stage G3 of the Matsumura 32.4 plan), and Theorem 9.4.10 part A4 is credited to the handbook.
+
+### Added
+
+- `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero_residueField` and `LogChart.isFaceChart_localization_of_charZero_residueField`: Kato (7.1) for a Noetherian local ring whose residue field has characteristic 0 (#3054).
+- `IsRegularAlgebra.baseChange_of_charZero`, `IsRegularAlgebra.polynomial_of_charZero` and `IsGRing.isRegularAlgebra_localization_polynomial_adicCompletion`: over a field of characteristic 0, regular maps are stable under base change of finite type and under adjoining a variable, and A[X]_Q to Ahat[X]_Q' is regular for a Noetherian local G-ring A (#3055).
+
+### Changed
+
+- Docstrings and formalization.yaml notes credit HenselizationRelAlgClosed (Theorem 9.4.10, part A4) to the handbook itself, not to the literature; no statement or proof changed (#3056).
+
 ## 0.11.162 - 2026-12-10
 
 The theorem of Ostrowski for immediate simple extensions is proved, face charts of the localizations of a log chart exist in characteristic 0, and the yaml records the proved and refuted Volume 9 hypotheses.
