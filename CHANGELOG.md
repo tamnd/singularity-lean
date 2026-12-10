@@ -4,6 +4,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.152 - 2026-12-10
+
+Corollaries of the Volume 9 Targets T1, T3, T5 and T7 now hold with no named hypothesis, and Theorems 12.1.3 and 6.5.6 from a log fan no longer assume regular exponents.
+
+### Added
+
+- Twelve Target T3 step corollaries in T3Main with no named hypothesis, among them `hrWith_of_condG_holds` (Proposition 7.4.25), `exists_isDenseCoordinates_closure_holds` (Theorem 7.4.27) and `hasRationalHenselianSubfield_of_not_isAnalyticCompletion_holds` (Theorem 7.3.12) (#2994).
+- Five Target T5 corollaries with no named hypothesis: `exists_isHenselizationIn_of_isAlgebraic_holds`, `exists_isHenselizationIn_of_isInClosure_holds`, `ExchangeFailure.criterion_first`, `isExchangeFailureField` (Section 9.41) and `hasPropertyM_baseField` (#2995).
+- Six Target T7 corollaries in T7OpenProblems with RationalM and the M hypothesis discharged, among them `exists_goodRing_iff_hasPropertyM_holds` (Proposition 3.50.7) and `propertyMPthRootStep_iff_defect_holds` (Theorem 11.8.7) (#2996).
+- Seven Target T1 corollaries in T1Assembly with HenselizationDense (Lemma 4.5.1) and MonomialBaseMaximal discharged, among them `chainTower_holds_of_prime` and `chainExists_holds_of_prime` (Proposition 4.5.14) (#2997).
+- `LogFanData.exists_isRegularMonomialIdealAt_holds`, `toricResolution_holds` and `logRegularResolution_holds`: Theorems 12.1.3 and 6.5.6 from a log fan with HasRegularExponents discharged by `ConeComplex.hasRegularExponents` (#2998).
+
 ## 0.11.151 - 2026-12-10
 
 Theorem 6.2.4 now gives the normalized blowup of a reduced quasi-excellent scheme, KatoChartNear is no longer a hypothesis of 22 declarations in characteristic p, and four more steps of the route to Proposition 23.3.5 without Appendix A.6.9 are in: places of the function field of a Weierstrass curve, integrality of the projective Weierstrass scheme, function field isomorphisms fixing the point at infinity, and twists by an automorphism over a subfield.
