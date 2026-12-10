@@ -13,7 +13,7 @@ import Singularity.Frames.TrivialFrames
 /-!
 # Steps 1 to 5 of the proof of Theorem 12.3.1 over the components
 
-This file proves Theorem 12.3.1 of Volume 10 for a pair `(X, B)` over a field `k` from global property (R) of the trivial frames of `(X, B)` (`HasGlobalRTrivialFrames`), and so `OneBlowupMonomialInDim` from that of all trivial frames of bounded dimension, Kato's results `KatoChartNear` and `KatoLogRefinement` and the cited result `ToricResolutionOfLogRegular` (A.3.4). Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`).
+This file proves Theorem 12.3.1 of Volume 10 for a pair `(X, B)` over a field `k` from global property (R) of the trivial frames of `(X, B)` (`HasGlobalRTrivialFrames`), and so `OneBlowupMonomialInDim` from that of all trivial frames of bounded dimension, Kato's results `KatoChartNear` and `KatoLogRefinement` and the cited result `ToricResolutionOfLogRegularCharP` (A.3.4). Appendix A.1.16 is proved (`exists_dominating_isDiscreteValuationRing`).
 
 The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the irreducible components `Z` of `X` (`exists_isNormalization_sigmaDesc`). Each `Y_Z` is a normal integral variety, regular off the support of `π 𝒪_{Y_Z}`, which is nowhere dense, where `π = B 𝒪_X̃`. On `Y_Z`, Steps 1 to 5 give a normalized blowup `W_Z ⟶ Y_Z` along an ideal over the support of `π` (`exists_regular_model` and `IsNormalizedBlowup.exists_oneNormalizedBlowup`), which factors as in Theorem 12.3.1(3), and the scheme form of Lemma 12.2.2, which is Proposition 6.2.9(3) (`IsNormalizedBlowup.exists_isBlowup_integralClosurePowSheaf`), makes it a blowup along an ideal `L_Z` with the same support. The ideals `L_Z` glue to an ideal `J` on `X̃`, since the `Y_Z` are open and closed in `X̃`. Over `Y_Z` the blowup of `X̃` along `J` is the blowup of `Y_Z` along `L_Z`, so it is isomorphic to `W_Z`. So the blowup `W ⟶ X̃` along `J` is regular, the inverse images of `π` and `𝒥` on it are invertible, and the snc divisors on the `W_Z` glue to an snc divisor on `W` with support the preimage of the support of `π`. Proposition 12.2.6 and Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finish the proof. The blowup `W` is the disjoint union of the open pieces `W_Z`, so the factorizations on the `W_Z` give part (3) for `W`.
 
@@ -21,7 +21,7 @@ The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `
 
 * `Singularity.IsStableFactorization`: the factorization of Theorem 12.3.1(3) on one component.
 * `Singularity.HasGlobalRTrivialFrames`: global property (R) of the trivial frames of a pair `(X, B)` (Definition 12.1.1), the hypothesis of Theorem 12.3.1.
-* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p` that the library does not prove: `KatoChartNear` for Proposition 9.3.5(1), `KatoLogRefinement` for Step 3, and `ToricResolutionOfLogRegular`.
+* `Singularity.OneBlowup.OneBlowupInputs`: the inputs of the proof of Theorem 12.3.1 in characteristic `p` that the library does not prove: `KatoChartNear` for Proposition 9.3.5(1), `KatoLogRefinement` for Step 3, and `ToricResolutionOfLogRegularCharP`, Theorem 12.1.3 for integral schemes of finite type over an F-finite field of characteristic `p`. `OneBlowup.OneBlowupInputs.of_charP` builds them from these results.
 
 ## Main results
 
@@ -60,7 +60,7 @@ theorem TrivialFramesHaveGlobalR.exists_isBlowup_of_isIntegral {p : ℕ} [Fact p
     {k : Type u} [Field k] [CharP k p] {Y : Scheme.{u}} {f : Y ⟶ Spec (.of k)} [IsVariety Y f]
     [IsIntegral Y] {D : Y.IdealSheafData} (hR : TrivialFramesHaveGlobalR p f D)
     (hk : IsFFiniteField k p) (hCN : KatoChartNear.{u} p) (hKR : KatoLogRefinement.{u})
-    (hT : ToricResolutionOfLogRegular.{u}) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    (hT : ToricResolutionOfLogRegularCharP.{u} p) (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
     (hDn : IsNowhereDense (D.support : Set Y))
     (hreg : (D.support : Set Y)ᶜ ⊆ regularLocus Y) {𝒥 : Y.IdealSheafData}
     (h𝒥 : (𝒥.support : Set Y) ⊆ D.support) :
@@ -132,7 +132,7 @@ theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prim
     [Field k] [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
     {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
     (hCN : KatoChartNear.{u} p)
-    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegular.{u})
+    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegularCharP.{u} p)
     (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
     {𝒥 : X.IdealSheafData} (h𝒥B : (𝒥.support : Set X) ⊆ B.support)
     {Y : irreducibleComponents X → Scheme.{u}}
@@ -164,14 +164,14 @@ theorem HasGlobalRTrivialFrames.exists_isBlowup_component {p : ℕ} [Fact p.Prim
     (hνc Z).isIntegrallyClosed hDn hregZ fun y hy =>
       (mem_support_comap _ B y).2 (h𝒥B ((mem_support_comap _ 𝒥 y).1 hy))
 
-/-- **Theorem 12.3.1** of Volume 10 for one pair. Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Assume Kato's results `KatoChartNear` and `KatoLogRefinement`, with `k` F-finite of characteristic `p`, and the cited result `ToricResolutionOfLogRegular`. Then for an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup `σ : W ⟶ X` along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it. Moreover (part (3)) `σ = b ≫ ν` for the normalization `ν : ∐ Y ⟶ X`, the disjoint union of the normalizations `Y Z` of the components of `X`, and `W` is the disjoint union of the open pieces `W Z = b⁻¹(Y Z)`, on each of which `b` factors as in `IsStableFactorization` for the inverse images of `B` and `𝒥`. These factorizations make up the factorization `W ⟶ X_{1,I} ⟶ X₁ ⟶ X̃ ⟶ X` of the book, whose `X₁` is the disjoint union of the normalized blowups of the `Y Z`.
+/-- **Theorem 12.3.1** of Volume 10 for one pair. Let `X` be a variety over `k` and `B` a boundary that contains the singular locus and has empty interior, such that every trivial frame of `(X, B)` has global property (R) (`HasGlobalRTrivialFrames`). Assume Kato's results `KatoChartNear` and `KatoLogRefinement`, with `k` F-finite of characteristic `p`, and the cited result `ToricResolutionOfLogRegularCharP`. Then for an ideal sheaf `𝒥` with `V(𝒥) ⊆ B`, one blowup `σ : W ⟶ X` along an ideal sheaf with the support of `B` makes `X` regular, the preimage of `B` an snc divisor and `𝒥` monomial along it. Moreover (part (3)) `σ = b ≫ ν` for the normalization `ν : ∐ Y ⟶ X`, the disjoint union of the normalizations `Y Z` of the components of `X`, and `W` is the disjoint union of the open pieces `W Z = b⁻¹(Y Z)`, on each of which `b` factors as in `IsStableFactorization` for the inverse images of `B` and `𝒥`. These factorizations make up the factorization `W ⟶ X_{1,I} ⟶ X₁ ⟶ X̃ ⟶ X` of the book, whose `X₁` is the disjoint union of the normalized blowups of the `Y Z`.
 
 The normalization `ν : X̃ ⟶ X` is the disjoint union of the normalizations `Y_Z` of the components of `X`. On each `Y_Z`, `HasGlobalRTrivialFrames.exists_isBlowup_component` gives a blowup `W_Z ⟶ Y_Z` along an ideal `L_Z`. The `L_Z` glue to an ideal `J` on `X̃` (`exists_comap_eq_of_isOpenImmersion`), and over `Y_Z` the blowup `W ⟶ X̃` along `J` is isomorphic to `W_Z` (`IsBlowup.isBlowupOver_comp`). The properties of the `W_Z` and the snc divisors on them pass to `W`, and Proposition 12.2.6 with Lemma 12.3.3 (`OneBlowup.strongResolution_of_hasGlobalR`) finishes the proof. -/
 theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : Type u} [Field k]
     [CharP k p] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsVariety X f] [IsNoetherian X]
     {B : X.IdealSheafData} (hR : HasGlobalRTrivialFrames p f B) (hk : IsFFiniteField k p)
     (hCN : KatoChartNear.{u} p)
-    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegular.{u})
+    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegularCharP.{u} p)
     (hB : (regularLocus X)ᶜ ⊆ B.support) (hint : interior (B.support : Set X) = ∅)
     {𝒥 : X.IdealSheafData}
     (h𝒥B : (𝒥.support : Set X) ⊆ B.support) :
@@ -226,7 +226,7 @@ theorem HasGlobalRTrivialFrames.oneBlowupMonomial {p : ℕ} [Fact p.Prime] {k : 
 theorem GlobalRTrivialInDim.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] {k : Type u} [Field k]
     [CharP k p] (hk : IsFFiniteField k p) (hR : GlobalRTrivialInDim p n k)
     (hCN : KatoChartNear.{u} p)
-    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegular.{u}) :
+    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegularCharP.{u} p) :
     OneBlowupMonomialInDim.{u} n k := by
   intro X f _ hX B hB hint 𝒥 h𝒥B
   have : IsNoetherian X := isNoetherian_of_isVariety f
@@ -243,8 +243,14 @@ structure OneBlowupInputs (p : ℕ) [Fact p.Prime] : Prop where
   katoChartNear : KatoChartNear.{u} p
   /-- Proposition 9.1.2(c) of Volume 10 (Kato, [Kat94, (10.3)]; A.3.3 of Appendix A): a normalized blowup of a log regular scheme along an ideal generated by boundary sections is log regular, by a log refinement map. The book cites it. -/
   katoLogRefinement : KatoLogRefinement.{u}
-  /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme. The book cites it. -/
-  toricResolution : ToricResolutionOfLogRegular.{u}
+  /-- Theorem 12.1.3 of Volume 10 (A.3.4 of Appendix A, Kato and Nizioł): the toric resolution of a log regular scheme, for an integral scheme of finite type over an F-finite field of characteristic `p`, the case Step 4 uses. The book cites it. -/
+  toricResolution : ToricResolutionOfLogRegularCharP.{u} p
+
+/-- The inputs of the proof of **Theorem 12.3.1** of Volume 10 in characteristic `p` (`OneBlowupInputs`), from A.3.2 (`KatoChartNear`), Proposition 9.1.2(c) (`KatoLogRefinement`) and Theorem 12.1.3 over F-finite fields of characteristic `p` (`ToricResolutionOfLogRegularCharP`). These are the results that the main theorems use in characteristic `p`. -/
+theorem OneBlowupInputs.of_charP {p : ℕ} [Fact p.Prime] (hCN : KatoChartNear.{u} p)
+    (hKR : KatoLogRefinement.{u}) (hT : ToricResolutionOfLogRegularCharP.{u} p) :
+    OneBlowupInputs.{u} p :=
+  ⟨hCN, hKR, hT⟩
 
 /-- **Theorem 12.3.1** of Volume 10 over an F-finite field `k` of characteristic `p` from its inputs (`OneBlowupInputs`): global property (R) of the trivial link frames over `k` in dimension at most `n` gives `OneBlowupMonomialInDim n k`. -/
 theorem OneBlowupInputs.oneBlowupMonomialInDim {p n : ℕ} [Fact p.Prime] (h : OneBlowupInputs.{u} p)
