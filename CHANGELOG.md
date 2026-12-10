@@ -4,6 +4,28 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## 0.11.156 - 2026-12-10
+
+Propositions 22.3.2 and 22.3.4 and Corollary 22.3.5 no longer take the resolution of surfaces, Corollary 17.2.14(b) drops it as well, and the stratum charts and log fan layer of the Kato chain now work over any base field.
+
+### Added
+
+- `MainTheorem/SmallDimTwoChart`: a model with a regular local ring at the center of a valuation gives a regular affine model in it; Step 2 of 22.3.2 and 22.3.4 follows from local uniformization (#3017).
+- `LogChartTorus.isRegularLocalRing_localization_of_forall_mono_notMem_of_isGRing`, the G-ring core of the regularity off the boundary (#3016).
+- `LogChart.exists_eq_unit_mul_mono_of_field` (Lemma 9.1.8 over a base field) and `nonempty_logFanData_of_forall` (#3020).
+
+### Changed
+
+- LogChartFlat, LogChartStratum, LogStratumPrime, LogChartLocalize and LogChartLocalRank take a base field k in place of `ZMod p`; the char p forms are unchanged (#3016).
+- LogChartCanonical, LogFanFace and the LogFanComplex assembly take a base field k; `nonempty_logFanData` keeps its statement (#3020).
+- Proposition 22.3.4 and Corollary 22.3.5 take `LocalUniformizationTrdegTwoHard` in place of `LipmanSurfaceResolution` (#3017).
+- Proposition 22.3.2 (`rankOneMonomializationOver_two`), its RatRank form, `questionMonomializationFFinite_of_le_two` and the n = 2 forms of Theorems 22.1.1, 22.1.3 and 22.1.4 (with their `_charP` forms) take `LocalUniformizationTrdegTwo` in place of `LipmanSurfaceResolution` (#3019).
+- `resolvesIntegralAffine_three`, `exists_isTerminalPair_of_trdeg_le_three` and `statementT_three` (Corollary 17.2.14(b)) take only A.7.2(b) and A.7.3 (#3021).
+
+### Removed
+
+- The `LipmanSurfaceResolution` hypothesis from the theorems listed above (#3017, #3019, #3021).
+
 ## 0.11.155 - 2026-12-10
 
 The one-blowup inputs lose their unused KatoChartNear field, and the dead code sweep removes 25 more unused declarations.
