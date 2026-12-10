@@ -79349,6 +79349,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433. Volume 10, Proposition 14.1.4 (H6) of the handbook, the henselization: if the coefficients of the G_i and the a_j lie in l, the common zero theta with |theta - a| < |J(a)| has every theta_j in the henselization l^h, from (H1).'
+    - name: Singularity.Monomialization.absVal_det_jacAt_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W4. Volume 10, Proposition 14.1.4 (H6) of the handbook, as used in the inside case (Section 16.6): the Jacobian keeps its absolute value on the Newton box: if |a| <= 1 and |theta - a| < |J(a)|, then |J(theta)| = |J(a)|.'
+    - name: Singularity.Monomialization.newton_mem_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W4. Volume 10, Proposition 14.1.4 (H6) of the handbook, as used in the inside case (Section 16.6): if F is henselian in Omega, the coefficients of the G_i and the a_j lie in F, |a| <= 1 and |G(a)| < |J(a)|^2, the common zero theta with |theta - a| < |J(a)| lies in F^m.'
+    - name: Singularity.Monomialization.existsUnique_newton_of_isHenselianIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W4. Volume 10, Proposition 14.1.4 (H6) of the handbook, as used in the inside case (Section 16.6): Newton''s method for a square system over a henselian field F: there is a common zero theta with |J(a)| |theta - a| <= |G(a)|, theta in F^m and |J(theta)| = |J(a)|, and it is the only common zero with |theta - a| < |J(a)|.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
