@@ -26,6 +26,7 @@ import Singularity.Control.LogChartFlat
 import Singularity.Control.LogChartStratum
 import Singularity.Control.LogStratumPrime
 import Singularity.Control.LogConeComplex
+import Singularity.Control.LogFanLocal
 import Singularity.Control.LogBlowupChartCone
 import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.LogChartOpen
