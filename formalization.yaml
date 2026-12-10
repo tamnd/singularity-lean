@@ -85617,6 +85617,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G1 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): over a field of characteristic 0, if C is a regular Noetherian B-algebra and R is a prime of C over the prime Q of B, then B_Q to C_R is regular. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.baseChange_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G3 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): over a field of characteristic 0, if A to B is regular and A'' is an A-algebra of finite type, then A'' to A'' tensor_A B is regular. The fibre at a prime P of A'' over p is kappa(P) tensor over kappa(p) of the fibre at p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsRegularAlgebra.polynomial_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G3 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): over a field of characteristic 0, if A to B is regular, then so is A[X] to B[X]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Algebra.IsGRing.isRegularAlgebra_localization_polynomial_adicCompletion
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Theorem 6.2.4 (node SG0V10060C), clause 2, step G3 of [Mat89, Theorem 32.4] (Volume 1, Theorem 5.1.7, part 2): for a Noetherian local G-ring A over a field of characteristic 0, with completion A^, and a prime Q'' of A^[X] over the prime Q of A[X], the map A[X]_Q to A^[X]_Q'' is regular. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Algebra.isExcellent_of_isFFinite
       kind: theorem
       status: proved
