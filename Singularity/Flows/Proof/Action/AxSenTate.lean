@@ -73,6 +73,7 @@ theorem distance_le_of_forall_isConjRoot {M E : IntermediateField k (HahnSeries 
   obtain ⟨q, hq⟩ := minpoly.dvd E x hfE
   rw [← aeval_map_inclusion hME, hq, map_mul, hy, zero_mul]
 
+omit [IsAlgClosed (HahnSeries ℝ κ)] in
 /-- The perfect closure `M^perf` of a subfield `M` in `Ω` contains `M` and is closed under `p`-th roots in `Ω`. -/
 theorem mem_perfectClosure_of_pow_mem (M : IntermediateField k (HahnSeries ℝ κ))
     (y : HahnSeries ℝ κ) :
@@ -85,6 +86,7 @@ theorem mem_perfectClosure_of_pow_mem (M : IntermediateField k (HahnSeries ℝ �
   obtain ⟨n, hn⟩ := hy
   exact ⟨n + 1, by rwa [pow_succ', pow_mul]⟩
 
+include p in
 /-- **Ax's bound in characteristic `p`.** Let `M` be a subfield of `Ω` and `x` integral over `M`. If every conjugate of `x` over `M` is within `r` of `x`, then `x` is within `r` of the perfect closure: `dist(x, M^perf) ≤ r`. The constant is `1`, whatever the degree of `x`. -/
 theorem distance_perfectClosure_le_of_forall_isConjRoot {M : IntermediateField k (HahnSeries ℝ κ)}
     {x : HahnSeries ℝ κ} (hx : IsIntegral M x) {r : ℝ≥0}
@@ -102,7 +104,7 @@ section Model
 variable (p : ℕ) [Fact p.Prime] [CharP k p] {M : IntermediateField k (HahnSeries ℝ κ)}
   (hM : Algebra.trdeg k M ≤ ℵ₀)
 
-include hM
+include p hM
 
 /-- **Theorem 5.3.7 for a family of elements** (Ax, Sen and Tate in characteristic `p`). Let `κ` be a field of Definition 20.2.1 and `M` a subfield of `Ω = κ((t^ℝ))` with `trdeg_k M ≤ ℵ₀`. If every isometric automorphism of `Ω` that fixes `M` pointwise moves each element of `T` by at most `r`, then each element of `T` is within `r` of the perfect closure `M^perf`. -/
 theorem IsModelField.forall_distance_perfectClosure_le (hκ : IsModelField k κ)
@@ -110,8 +112,8 @@ theorem IsModelField.forall_distance_perfectClosure_le (hκ : IsModelField k κ)
     (h : ∀ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsIsometric g → (∀ m ∈ M, g m = m) →
       ∀ τ ∈ T, absVal (g τ - τ) ≤ r) :
     ∀ τ ∈ T, distance ((perfectClosure M (HahnSeries ℝ κ)).restrictScalars k) τ ≤ r := by
-  haveI := hκ.isAlgClosed
-  haveI : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
+  have := hκ.isAlgClosed
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
   intro τ hτ
   exact distance_perfectClosure_le hκ.aleph0_lt_trdeg hκ.card_lt_trdeg hM p
     fun g hg hgM => h g hg hgM τ hτ
@@ -122,8 +124,8 @@ theorem IsModelField.distance_perfectClosure_eq_sSup (hκ : IsModelField k κ)
     distance ((perfectClosure M (HahnSeries ℝ κ)).restrictScalars k) τ =
       sSup {s | ∃ g : HahnSeries ℝ κ ≃+* HahnSeries ℝ κ, IsIsometric g ∧ (∀ m ∈ M, g m = m) ∧
         s = absVal (g τ - τ)} := by
-  haveI := hκ.isAlgClosed
-  haveI : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
+  have := hκ.isAlgClosed
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
   refine ((isLUB_distance_perfectClosure hκ.aleph0_lt_trdeg hκ.card_lt_trdeg hM
     (τ := τ) p).csSup_eq ⟨_, RingEquiv.refl _, fun _ => rfl, fun _ _ => rfl, rfl⟩).symm
 
