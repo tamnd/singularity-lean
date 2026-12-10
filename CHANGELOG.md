@@ -18,6 +18,24 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Theorem 3.4.5, the G-ring part: an F-finite Noetherian ring of characteristic p is a G-ring and quasi-excellent (`isGRing_of_isFFinite`, `isQuasiExcellent_of_isFFinite`, `Algebra/FFiniteGRing.lean`) (#2827).
 - Theorem 3.4.5, the Frobenius of the completion: for an F-finite Noetherian ring of characteristic p, the relative Frobenius of its I-adic completion is bijective (`bijective_adicCompletion_tensorProduct_frobeniusPushforward`, `Algebra/FrobeniusCompletion.lean`). This is the main step of the G-ring part of Theorem 3.4.5 (#2823).
 
+## 0.11.140 - 2026-12-10
+
+Charts of log regular schemes spread out in characteristic p: KatoChartNear and the openness of the log regular locus (Theorem 6.3.5(2)) are now proved for schemes of finite type over an F-finite field of characteristic p, so Kato row 1 is complete. Kato row 3 gains canonical monoid maps between log charts, face maps at a specialization and a cone complex from surjective monoid maps, and the non Noetherian case of Theorem 6.4.5(3) gains the Rees blowup.
+
+### Added
+
+- `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem`: an F-finite log regular local ring of characteristic p is regular at every prime that contains no monomial (#2907).
+- `LogChart.expHom`, `linearExtend` and `LogChart.isFaceChart_bot_of_addEquiv`: canonical monoid maps between log charts in characteristic p (#2912).
+- `faceMap`, `faceMap_trans`, `faceMap_eq_zero_iff` and `faceMap_surjective`: face maps of the log fan at a specialization (#2914).
+- `FaceMapComplex` and `FaceMapComplex.toConeComplex`: a finite system of sharp toric monoids with compatible surjective maps is a cone complex (#2915).
+- `IsReesBlowup` and `IsReesBlowup.isBlowup`: the blowup glued from Proj of Rees algebras, which is a blowup over a locally Noetherian base (#2916).
+- `katoChartNear`, `katoLogRegularLocusOpen` and `LogChart.isFaceChart_localization`: KatoChartNear p and Theorem 6.3.5(2) in characteristic p, and Kato (7.1) at the ring level (#2917).
+
+### Changed
+
+- `taylorValueTransfer` and `controlsAt_trans_of_finiteType` move unchanged into Control/TaylorValueTransfer.lean, after the charts of the log blowup (#2911).
+- `LogCompletionFlat` takes its map from `LogChart.exists_extMap`, and 10 Kunz and F-finite modules join the main line (#2907).
+
 ## 0.11.139 - 2026-12-10
 
 The characteristic p toric step of Theorem 12.1.3 now rests on one statement, the existence of a log fan, and Kato row 3 gains regular subdivisions of toric complexes with no hypotheses, chart neighbourhoods, a finite cover and finitely many log stratum points. Log regular local rings of characteristic p are Cohen-Macaulay downstream, and the log chart passes to localizations.
