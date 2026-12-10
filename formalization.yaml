@@ -3471,6 +3471,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The linear part of beta applied to the velocity of a line flow at the origin is lambda in coordinate i and 0 in the other coordinates.'
+    - name: Singularity.LineFlows.taylorExpansionAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The Taylor expansion H(e0 + T) of a power series H at a point e0 of a normed field: its coefficient at T^m is the sum over l of C(l + m, m) H_(l+m) e0^l.'
+    - name: Singularity.LineFlows.ArtinSchreierSplitsOn
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The Artin-Schreier equation y^p - pi^(p-1) y = H(e0 + T) splits on the disc of radius r: it has a power series solution y with |y_m| r^m tending to 0.'
+    - name: Singularity.LineFlows.ArtinSchreierSplitsOn.mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. Splitting of the Artin-Schreier equation on a disc implies splitting on every smaller disc.'
+    - name: Singularity.LineFlows.artinSchreierSeries_sub_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. In characteristic p, for a power series G without constant term the series S, the sum of the G^(p^k), satisfies S - S^p = G.'
+    - name: Singularity.LineFlows.exists_pow_sub_eq_of_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. Over an algebraically closed ultrametric normed field of characteristic p, if |F_n| r^n tends to 0 and is less than 1 for n at least 1, then z^p - z = F has a power series solution z with |z_m| r^m tending to 0.'
+    - name: Singularity.LineFlows.exists_pow_sub_C_mul_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The splitting criterion: over an algebraically closed ultrametric normed field of characteristic p, if pi is nonzero, |F_n| r^n tends to 0 and |F_n| r^n is less than |pi|^p for n at least 1, then y^p - pi^(p-1) y = F has a power series solution y with |y_m| r^m tending to 0.'
+    - name: Singularity.LineFlows.not_exists_pow_sub_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The obstruction: over an ultrametric normed field of characteristic p, if p does not divide m, |F_m| r^m is greater than |pi|^p and is the largest of the |F_n| r^n with n at least 1, then y^p - pi^(p-1) y = F has no power series solution y with |y_m| r^m tending to 0.'
+    - name: Singularity.LineFlows.artinSchreierSplitsOn_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The splitting criterion of exists_pow_sub_C_mul_eq_of_lt for the Taylor expansion of H at e0: ArtinSchreierSplitsOn holds when the terms of the Taylor expansion tend to 0 and are less than |pi|^p in positive degrees.'
+    - name: Singularity.LineFlows.not_artinSchreierSplitsOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The obstruction of not_exists_pow_sub_C_mul_eq for the Taylor expansion of H at e0: ArtinSchreierSplitsOn fails when a term of the Taylor expansion in a degree prime to p is greater than |pi|^p and dominates the terms in positive degrees.'
     - name: Singularity.IsInitialFormPBasis.card_eq
       kind: theorem
       status: proved
