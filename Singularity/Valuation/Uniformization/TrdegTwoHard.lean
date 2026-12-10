@@ -3,7 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Valuation.OpenCaseNonAbhyankar
-import Singularity.Valuation.UniformizationCorollaries
+import Singularity.Valuation.Uniformization.TrdegTwoSplit
 import Singularity.Valuation.ValuationRingProperties
 
 /-!
@@ -21,15 +21,13 @@ The weak hypothesis `Singularity.LocalUniformizationTrdegTwoHard` asks for local
 
 ## Main definitions
 
-* `Singularity.LocalUniformizationTrdegTwoHard`: `LocalUniformizationTrdegTwo` for the hard rest only. This is a hypothesis.
+The hypothesis `Singularity.LocalUniformizationTrdegTwoHard` (`LocalUniformizationTrdegTwo` for the hard rest only) and the predicate `Singularity.IsBelowAbhyankar` are defined in `Singularity/Valuation/Uniformization/TrdegTwoSplit.lean`, together with the case split `Singularity.hasLocalUniformization_of_trdeg_eq_two` and the two directions `Singularity.localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo` and `Singularity.localUniformizationTrdegTwo_of_hard`. That file imports only files of the main line, so the files of Propositions 22.3.4 and 22.3.5 can use the weak hypothesis.
 
 ## Main results
 
 * `Singularity.rationalRank_ne_zero_of_isAlgebraic_residueField`: a valuation with an algebraic residue field of a field that is not algebraic over `k` has a rational rank that is not 0.
 * `Singularity.rationalRank_eq_one_of_trdeg_eq_two`: in transcendence degree 2, a valuation with an algebraic residue field that is not Abhyankar has rational rank 1.
-* `Singularity.hasLocalUniformization_of_trdeg_eq_two`: the case split for one valuation.
 * `Singularity.hasLocalUniformization_of_trdeg_eq_two_of_perfectField`: over a perfect field, only rational rank 1 with an algebraic residue field stays.
-* `Singularity.localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo` and `Singularity.localUniformizationTrdegTwo_of_hard`: the two directions. The old and the new hypothesis are equivalent (`Singularity.localUniformizationTrdegTwo_iff_hard`).
 * `Singularity.resolutionDimFourCharP_of_problemW_trdegTwoHard`: the main reduction with the weak hypothesis.
 
 ## What is not proved
@@ -120,40 +118,7 @@ end RationalRank
 
 section Split
 
-/-- **Local uniformization in transcendence degree 2, for the hard rest only.** Let `k` be a field of any characteristic, let `K/k` be a function field with `trdeg_k K = 2`, and let `V` be a valuation of `K/k` with a residue field that is algebraic over `k`. Assume that the rational rank of `V` is less than 2 (`IsBelowAbhyankar k V`), or that the residue field is not separable over `k`. Then `V` has local uniformization.
-
-This is a hypothesis. The library does not prove it. It is weaker than `LocalUniformizationTrdegTwo` (`Singularity.localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo`). The valuations of the first kind have rational rank 1 (`Singularity.rationalRank_eq_one_of_trdeg_eq_two`). The valuations of the second kind are Abhyankar valuations over an imperfect field `k`. Over a perfect field only the first kind occurs (`Singularity.isBelowAbhyankar_or_not_isSeparable_iff_of_perfectField`). -/
-def LocalUniformizationTrdegTwoHard : Prop :=
-  ∀ (k K : Type u) [Field k] [Field K] [Algebra k K], IsFunctionField k K →
-    Algebra.trdeg k K = 2 → ∀ (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K],
-      Algebra.IsAlgebraic k (ResidueField V) →
-        (IsBelowAbhyankar k V ∨ ¬ Algebra.IsSeparable k (ResidueField V)) →
-          HasLocalUniformization k V
-
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
-
-/-- **The case split in transcendence degree 2.** Let `K/k` be a function field with `trdeg_k K = 2`, and let `V` be a valuation of `K/k`. Assume local uniformization of `V` in the case where the residue field is algebraic over `k` and the rational rank is less than 2 or the residue field is not separable over `k`. Then `V` has local uniformization.
-
-If the residue field is not algebraic over `k`, then `Singularity.hasLocalUniformization_of_trdeg_eq_two_of_one_le` gives it. If it is algebraic, separable over `k` and the rational rank is 2, then `V` is an Abhyankar valuation, the residue field is separably generated over `k`, and `localUniformization_abhyankar` gives it. The library proves that theorem (`Singularity.localUniformization_abhyankar_holds`). -/
-theorem hasLocalUniformization_of_trdeg_eq_two
-    (hK : IsFunctionField k K) (htr : Algebra.trdeg k K = 2)
-    (V : ValuationSubring K) [Algebra k V] [IsScalarTower k V K]
-    (hhard : Algebra.IsAlgebraic k (ResidueField V) →
-      (IsBelowAbhyankar k V ∨ ¬ Algebra.IsSeparable k (ResidueField V)) →
-        HasLocalUniformization k V) :
-    HasLocalUniformization k V := by
-  by_cases h0 : residueTrdeg k V = 0
-  · have hVa : Algebra.IsAlgebraic k (ResidueField V) := (residueTrdeg_eq_zero_iff V).1 h0
-    by_cases hB : IsBelowAbhyankar k V
-    · exact hhard hVa (Or.inl hB)
-    by_cases hs : Algebra.IsSeparable k (ResidueField V)
-    · have hA : IsAbhyankarValuation k V := by
-        by_contra hA
-        exact hB ((isBelowAbhyankar_iff_not_isAbhyankarValuation V hVa).2 hA)
-      exact localUniformization_abhyankar_holds k K hK V hA inferInstance
-    · exact hhard hVa (Or.inr hs)
-  · exact hasLocalUniformization_of_trdeg_eq_two_of_one_le hK htr V
-      (Cardinal.one_le_iff_ne_zero.mpr h0)
 
 /-- **The case split over a perfect field.** Let `k` be a perfect field, let `K/k` be a function field with `trdeg_k K = 2`, and let `V` be a valuation of `K/k`. Assume local uniformization of `V` in the case where the residue field is algebraic over `k` and the rational rank is 1. Then `V` has local uniformization. -/
 theorem hasLocalUniformization_of_trdeg_eq_two_of_perfectField [PerfectField k]
@@ -164,22 +129,6 @@ theorem hasLocalUniformization_of_trdeg_eq_two_of_perfectField [PerfectField k]
     HasLocalUniformization k V :=
   hasLocalUniformization_of_trdeg_eq_two hK htr V fun hVa h =>
     hhard hVa ((isBelowAbhyankar_or_not_isSeparable_iff_of_perfectField htr V hVa).1 h)
-
-/-- **The new hypothesis is weaker.** `LocalUniformizationTrdegTwo` gives `LocalUniformizationTrdegTwoHard`. -/
-theorem localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo
-    (H : LocalUniformizationTrdegTwo.{u}) : LocalUniformizationTrdegTwoHard.{u} :=
-  fun k K _ _ _ hK htr V _ _ _ _ => H k K hK htr V
-
-/-- **The new hypothesis gives the old hypothesis.** `LocalUniformizationTrdegTwoHard` gives `LocalUniformizationTrdegTwo`, over each field. The proof uses the theorem of Knaf and Kuhlmann, which is proved (`Singularity.localUniformization_abhyankar_holds`). -/
-theorem localUniformizationTrdegTwo_of_hard
-    (H : LocalUniformizationTrdegTwoHard.{u}) : LocalUniformizationTrdegTwo.{u} :=
-  fun k K _ _ _ hK htr V _ _ => hasLocalUniformization_of_trdeg_eq_two hK htr V (H k K hK htr V)
-
-/-- **The two hypotheses are equivalent.** The proof uses the theorem of Knaf and Kuhlmann, which is proved (`Singularity.localUniformization_abhyankar_holds`). -/
-theorem localUniformizationTrdegTwo_iff_hard :
-    LocalUniformizationTrdegTwo.{u} ↔ LocalUniformizationTrdegTwoHard.{u} :=
-  ⟨localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo,
-    localUniformizationTrdegTwo_of_hard⟩
 
 end Split
 

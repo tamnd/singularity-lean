@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.MainTheorem.CenterBlowups
+import Singularity.MainTheorem.SmallDimTwoChart
 import Singularity.MainTheorem.SmallDimTwoRatRank
 
 /-!
@@ -12,7 +13,8 @@ This file proves Steps 3 to 6 and the bookkeeping of Step 8 of the proof of Prop
 
 ## Main results
 
-* `exists_isRegularScheme_affineModel`: Step 2 of the proof of Proposition 22.3.4, an affine model in `V` with regular spectrum.
+* `exists_isRegularScheme_affineModel`: Step 2 of the proof of Proposition 22.3.4, an affine model in `V` with regular spectrum, from the resolution of surfaces [Lip78]. The file `Singularity.MainTheorem.SmallDimTwoChart` proves Step 2 from local uniformization instead.
+* `localUniformizationTrdegTwo_of_lipmanSurfaceResolution`, `localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution`: the resolution of surfaces [Lip78] gives the hypotheses `LocalUniformizationTrdegTwo` and `LocalUniformizationTrdegTwoHard`.
 * `HasDenominatorsIn.mono_of_mem`: denominators from `P` are denominators from `Q` if the elements of `E` in `P` lie in `Q`.
 * `exists_unitsMulZPowers_of_isRegularScheme`: Steps 3 to 6 and the bookkeeping of Step 8 of the proof of Proposition 22.3.4.
 
@@ -83,6 +85,23 @@ theorem exists_isRegularScheme_affineModel (hL : LipmanSurfaceResolution.{u})
   refine ⟨B, hAB, hB, hBV, fun x => ?_⟩
   have := hπ.regular (j x)
   exact IsRegularLocalRing.of_ringEquiv (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv
+
+/-- **Lipman's theorem gives local uniformization in transcendence degree two.** The resolution of surfaces [Lip78] (`LipmanSurfaceResolution`) gives `LocalUniformizationTrdegTwo` (Volume 5, Proposition 3.1.2). For a finite set `s ⊆ V`, take an affine model `A ⊆ V` that contains `s` (`exists_isAffineModel_subset_valuationSubring`) and the affine model `A₀ ⊇ A` in `V` with `Spec A₀` regular of Step 2 (`exists_isRegularScheme_affineModel`). Its local ring at the center of `V` is regular. So the theorems that take `LocalUniformizationTrdegTwo` or the weaker `LocalUniformizationTrdegTwoHard` also hold under `LipmanSurfaceResolution`. -/
+theorem localUniformizationTrdegTwo_of_lipmanSurfaceResolution
+    (hL : LipmanSurfaceResolution.{u}) : LocalUniformizationTrdegTwo.{u} := by
+  intro k K _ _ _ hK htr V _ _ s hs
+  obtain ⟨A, hAV, hA, hsA⟩ := exists_isAffineModel_subset_valuationSubring hK V s hs
+  obtain ⟨A₀, hAA₀, hA₀, hA₀V, hreg⟩ :=
+    exists_isRegularScheme_affineModel hL htr hA fun a ha => hAV ⟨a, ha⟩
+  have hA₀V' : ∀ a : A₀, (a : K) ∈ V := fun a => hA₀V a a.2
+  exact ⟨A₀, hA₀V', hA₀, fun x hx => hAA₀ (hsA hx),
+    (T8ModelScheme.isRegularScheme_spec_iff_forall_valuation A₀).1 hreg V hA₀V'⟩
+
+/-- **Lipman's theorem gives the hard rest in transcendence degree two.** `LipmanSurfaceResolution` gives `LocalUniformizationTrdegTwoHard`. -/
+theorem localUniformizationTrdegTwoHard_of_lipmanSurfaceResolution
+    (hL : LipmanSurfaceResolution.{u}) : LocalUniformizationTrdegTwoHard.{u} :=
+  localUniformizationTrdegTwoHard_of_localUniformizationTrdegTwo
+    (localUniformizationTrdegTwo_of_lipmanSurfaceResolution hL)
 
 /-- **Steps 3 to 6 of the proof of Proposition 22.3.4**, with the bookkeeping of Step 8. Let `trdeg_k K = 2`, let `V ≠ K` be a valuation ring of `K` of rational rank one, in the form that any two values in `(0, 1)` have a common power (`exists_pow_eq_pow_of_rank_le_one`), let `A₀ ⊆ V` be an affine model with `Spec A₀` regular, and let `Ψ ⊆ Kˣ` be finite. Then there are an affine model `B ⊇ A₀` in `V` and a member `z` of a regular system of parameters of the local ring `R` of `B` at the center of `V` such that each `ψ ∈ Ψ` is a unit of `R` times an integer power of `z`, and each element of `B` has a denominator in `A₀` of the same form. The proof uses embedded resolution of curves [CJS20, Theorem 0.3] (`EmbeddedResolutionOfCurves`). -/
 theorem exists_unitsMulZPowers_of_isRegularScheme (htr : Algebra.trdeg k K = 2) (hV : V ≠ ⊤)
