@@ -399,6 +399,7 @@ import Singularity.AllFields.WeierstrassProj
 import Singularity.AllFields.WeierstrassBaseChange
 import Singularity.AllFields.WeierstrassFunctionFieldTranslation
 import Singularity.AllFields.WeierstrassPlaces
+import Singularity.AllFields.WeierstrassIntegral
 import Singularity.AllFields.OutsideFU
 import Singularity.AllFields.PowerSeriesHull
 import Singularity.AllFields.PClosure
