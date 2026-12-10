@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- New `Flows/Proof/Action/LiftPoint`, item F37 of the proof of Statement F, part 2a: limits of series in one variable over a spherically complete field, the point of a restricted series lift at a point of the closed unit disc as a ring map bounded and close to the inclusion with the given value of the lifted action, Gauss points over a set, and the non-null arc of a lift (`Arc.IsSeriesLimit`, `Arc.liftPoint`, `Arc.IsGaussPointOver`, `Arc.CurveSetting.isNonNullArc_arc`) (#PR)
+- New `Flows/Proof/Action/LiftPoint`, item F37 of the proof of Statement F, part 2a: limits of series in one variable over a spherically complete field, the point of a restricted series lift at a point of the closed unit disc as a ring map bounded and close to the inclusion with the given value of the lifted action, Gauss points over a set, and the non-null arc of a lift (`Arc.IsSeriesLimit`, `Arc.liftPoint`, `Arc.IsGaussPointOver`, `Arc.CurveSetting.isNonNullArc_arc`) (#3173)
 
 ## 0.11.169 - 2026-12-11
 
