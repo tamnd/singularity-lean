@@ -74,8 +74,8 @@ theorem flat_quotientMap_pow_adicCompletionRingHom [Module.Flat B C] (n : ℕ) :
       (adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le)
       Ideal.le_comap_map).Flat := by
   set φ := adicCompletionRingHom (maximalIdeal B) (maximalIdeal C) (algebraMap B C) h.le
-  have := (faithfullyFlat_adicCompletion B).1
-  have := (faithfullyFlat_adicCompletion C).1
+  have := (faithfullyFlat_adicCompletion.{_, 0} B).1
+  have := (faithfullyFlat_adicCompletion.{_, 0} C).1
   have hB := quotientMap_pow_bijective (AdicCompletion.maximalIdeal_eq_map (R := B)).symm
     (exists_sub_algebraMap_mem_maximalIdeal_adicCompletion B) n
   have hC := quotientMap_pow_bijective (AdicCompletion.maximalIdeal_eq_map (R := C)).symm
