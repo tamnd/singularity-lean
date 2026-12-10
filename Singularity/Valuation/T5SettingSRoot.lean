@@ -257,14 +257,6 @@ theorem aeval_map_inclusion {E F : IntermediateField K Ω} (h : E ≤ F) (p : E[
     RingHom.ext fun _ => rfl
   rw [aeval_def, eval₂_map, hcomp, aeval_def]
 
-omit [IsAlgClosed Ω] in
-/-- **The roots over a smaller field.** For `E ≤ F` and `p ∈ E[X]`, the image of `p` in `F[X]` has the same roots in `Ω`. -/
-theorem map_map_inclusion {E F : IntermediateField K Ω} (h : E ≤ F) (p : E[X]) :
-    (p.map (inclusion h).toRingHom).map (algebraMap F Ω) = p.map (algebraMap E Ω) := by
-  have hcomp : (algebraMap F Ω).comp (inclusion h).toRingHom = algebraMap E Ω :=
-    RingHom.ext fun _ => rfl
-  rw [Polynomial.map_map, hcomp]
-
 /-- **The polynomial `g` over the henselization.** The image of `g ∈ E[X]` in `Eʰ[X]`. -/
 noncomputable abbrev mapHenselization {E : IntermediateField K Ω} (g : E[X]) :
     (henselization W.valuation E)[X] :=

@@ -97,11 +97,6 @@ theorem lam_pow_le_lam_pow {m n : ℕ} (h : m ≤ n) : lam ^ n ≤ lam ^ m :=
 theorem lam_pow_injective : Function.Injective (fun n : ℕ => lam ^ n) :=
   pow_right_injective₀ lam_pos lam_ne_one
 
-theorem lam_pow_lt_lam_pow_iff {m n : ℕ} : lam ^ n < lam ^ m ↔ m < n :=
-  ⟨fun h => by
-    by_contra h'
-    exact absurd h (not_lt.2 (lam_pow_le_lam_pow (not_lt.1 h'))), lam_pow_lt_lam_pow⟩
-
 /-- For each `ε > 0` the powers `λⁿ` are below `ε` from some `n` on. -/
 theorem exists_lam_pow_lt {ε : ℝ} (hε : 0 < ε) : ∃ K : ℕ, ∀ n, K ≤ n → lam ^ n < ε := by
   obtain ⟨K, hK⟩ := exists_pow_lt_of_lt_one hε lam_lt_one
@@ -502,10 +497,6 @@ def powSumAll (m' : ℕ) : Set ℝ := Set.range fun n : Fin m' → ℕ => ∑ l,
 theorem powSum_subset (m' : ℕ) : powSum m' ⊆ powSumAll m' := by
   rintro x ⟨n, -, rfl⟩
   exact ⟨n, rfl⟩
-
-theorem powSumLE_subset (m' N : ℕ) : powSumLE m' N ⊆ powSum m' := by
-  rintro x ⟨n, hn, rfl⟩
-  exact ⟨n, fun l => (hn l).1, rfl⟩
 
 /-- In the order dual of `ℝ`, the set of sums of `m'` powers of `λ` is partially well ordered. So it has no strictly increasing sequence in `ℝ`. -/
 theorem isPWO_powSumAll (m' : ℕ) : (OrderDual.toDual '' powSumAll m').IsPWO := by

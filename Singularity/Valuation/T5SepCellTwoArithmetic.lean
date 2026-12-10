@@ -305,26 +305,6 @@ theorem expo_zero : expo 0 = -√2 := by
   rw [expo, zero_add, pow_one, epsR]
   ring
 
-/-- Each `e_j` lies in `Γ`. -/
-theorem toR2_expo (j : ℕ) : toR2 (-1 - eps ^ (j + 1)) = expo j := by
-  rw [map_sub, map_neg, map_one, map_pow, toR2_eps, expo]
-
-/-- The exponents `e_j` increase strictly. -/
-theorem strictMono_expo : StrictMono expo := fun i j hij => by
-  have := pow_lt_pow_right_of_lt_one₀ epsR_pos epsR_lt_one (show i + 1 < j + 1 by omega)
-  rw [expo, expo]
-  linarith
-
-/-- The exponents `e_j` tend to `-1`. -/
-theorem tendsto_expo : Tendsto expo atTop (𝓝 (-1)) := by
-  have h := (tendsto_pow_atTop_nhds_zero_of_lt_one epsR_pos.le epsR_lt_one).comp
-    (tendsto_add_atTop_nat 1)
-  have h2 : Tendsto (fun j : ℕ => (-1 : ℝ) - epsR ^ (j + 1)) atTop (𝓝 (-1 - 0)) :=
-    tendsto_const_nhds.sub h
-  rw [sub_zero] at h2
-  exact h2
-
-
 /-- **The counting step of Lemma 9.120.3 (b) and Lemma 9.120.4, part 3, with `c ≠ 0`.** For `x, y > 0` and `c ≠ 0`, the equation `x ε^j = y ε^k + c` has only finitely many solutions `(j, k)`. For large `j` and `k` both sides differ by less than `|c|`, and for a fixed `j` or a fixed `k` the other index is unique. -/
 theorem finite_solutions_of_ne_zero {x y c : ℝ} (hx : 0 < x) (hy : 0 < y) (hc : c ≠ 0) :
     {jk : ℕ × ℕ | x * epsR ^ jk.1 = y * epsR ^ jk.2 + c}.Finite := by

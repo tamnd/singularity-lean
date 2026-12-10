@@ -204,12 +204,6 @@ theorem addPoly_zero : addPoly p E κ 0 = 0 :=
 variable {k : Type*} [Field k] [Algebra k Ω]
 
 omit [Fact p.Prime] [CharP Ω p] in
-/-- `Φ(u) ∈ B` for `u ∈ B` if the coefficients are in `B`. -/
-theorem addPoly_mem {B : IntermediateField k Ω} (hκ : ∀ e ∈ E, κ e ∈ B) {u : Ω} (hu : u ∈ B) :
-    addPoly p E κ u ∈ B :=
-  sum_mem fun e he => mul_mem (hκ e he) (pow_mem hu _)
-
-omit [Fact p.Prime] [CharP Ω p] in
 /-- **`Φ(u)` is odd** (Section 2 of the research note). Let the coefficients be odd, and let the odd elements be stable under the multiplication by `p`-th powers of elements of `B`. Then `Φ(u)` is odd for `u ∈ B`, because `κ_e u ^ (p ^ (e + 1)) = κ_e (u ^ (p ^ e)) ^ p`. -/
 theorem addPoly_mem_odd {B : IntermediateField k Ω} {O : AddSubgroup Ω}
     (hO : ∀ a ∈ O, ∀ u ∈ B, a * u ^ p ∈ O) (hκ : ∀ e ∈ E, κ e ∈ O) {u : Ω} (hu : u ∈ B) :

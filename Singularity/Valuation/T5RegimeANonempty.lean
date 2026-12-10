@@ -78,9 +78,6 @@ theorem Y_mem_baseField : Y ∈ baseField Γ₀ Y :=
 theorem KD_le_baseField : KD k Γ₀ ≤ baseField Γ₀ Y :=
   fun _ hx => Subfield.subset_closure (Set.mem_insert_of_mem _ hx)
 
-theorem Y_mem_polyRing : Y ∈ polyRing Γ₀ Y :=
-  Subring.subset_closure (Set.mem_insert _ _)
-
 theorem mem_polyRing_of_mem_KD {x : HahnSeries ℝ k} (hx : x ∈ KD k Γ₀) : x ∈ polyRing Γ₀ Y :=
   Subring.subset_closure (Set.mem_insert_of_mem _ hx)
 
