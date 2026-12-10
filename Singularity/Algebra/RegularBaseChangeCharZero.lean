@@ -44,8 +44,8 @@ section BaseChange
 variable (k : Type u) {A A' B : Type u} [Field k] [CharZero k] [CommRing A] [CommRing A']
   [CommRing B] [Algebra k A] [Algebra A A'] [Algebra A B]
 
-/-- **Base change of a regular map, in characteristic `0`.** Let `k` be a field of characteristic `0`, let `A` be a `k`-algebra, let `A → B` be a regular map and let `A'` be an `A`-algebra of finite type. Then `A' → A' ⊗_A B` is regular. The fibre at a prime `P` of `A'` over the prime `p` of `A` is `κ(P) ⊗_κ(p) (κ(p) ⊗_A B)`, and `κ(P)` is a finitely generated field extension of `κ(p)`. -/
 include k in
+/-- **Base change of a regular map, in characteristic `0`.** Let `k` be a field of characteristic `0`, let `A` be a `k`-algebra, let `A → B` be a regular map and let `A'` be an `A`-algebra of finite type. Then `A' → A' ⊗_A B` is regular. The fibre at a prime `P` of `A'` over the prime `p` of `A` is `κ(P) ⊗_κ(p) (κ(p) ⊗_A B)`, and `κ(P)` is a finitely generated field extension of `κ(p)`. -/
 theorem IsRegularAlgebra.baseChange_of_charZero [Algebra.FiniteType A A']
     (h : IsRegularAlgebra A B) : IsRegularAlgebra A' (A' ⊗[A] B) := by
   have := h.1
@@ -60,8 +60,8 @@ theorem IsRegularAlgebra.baseChange_of_charZero [Algebra.FiniteType A A']
     ((cancelBaseChange A p.ResidueField P.ResidueField P.ResidueField B).trans
       (cancelBaseChange A A' P.ResidueField P.ResidueField B).symm)
 
-/-- **Regular maps and polynomial rings, in characteristic `0`.** Let `k` be a field of characteristic `0`, let `A` be a `k`-algebra and let `A → B` be a regular map. Then `A[X] → B[X]` is regular, since `B[X]` is the base change `A[X] ⊗_A B`. -/
 include k in
+/-- **Regular maps and polynomial rings, in characteristic `0`.** Let `k` be a field of characteristic `0`, let `A` be a `k`-algebra and let `A → B` be a regular map. Then `A[X] → B[X]` is regular, since `B[X]` is the base change `A[X] ⊗_A B`. -/
 theorem IsRegularAlgebra.polynomial_of_charZero (h : IsRegularAlgebra A B) :
     IsRegularAlgebra A[X] B[X] :=
   (h.baseChange_of_charZero k (A' := A[X])).of_ringEquiv (RingEquiv.refl _)
@@ -75,8 +75,8 @@ section Completion
 variable (k : Type u) {A : Type u} [Field k] [CharZero k] [CommRing A] [Algebra k A]
   [IsLocalRing A] [IsNoetherianRing A]
 
-/-- **The polynomial ring over a local G-ring and over its completion.** Let `k` be a field of characteristic `0` and let `A` be a Noetherian local G-ring containing `k`, with completion `Â`. Let `Q` be a prime of `A[X]` and let `Q'` be a prime of `Â[X]` over `Q`. Then `A[X]_Q → Â[X]_Q'` is regular. The map `A → Â` is regular, hence so is `A[X] → Â[X]`, and regular maps pass to local rings. -/
 include k in
+/-- **The polynomial ring over a local G-ring and over its completion.** Let `k` be a field of characteristic `0` and let `A` be a Noetherian local G-ring containing `k`, with completion `Â`. Let `Q` be a prime of `A[X]` and let `Q'` be a prime of `Â[X]` over `Q`. Then `A[X]_Q → Â[X]_Q'` is regular. The map `A → Â` is regular, hence so is `A[X] → Â[X]`, and regular maps pass to local rings. -/
 theorem IsGRing.isRegularAlgebra_localization_polynomial_adicCompletion (hA : IsGRing A)
     (Q : Ideal A[X]) [Q.IsPrime] (Q' : Ideal (AdicCompletion (maximalIdeal A) A)[X]) [Q'.IsPrime]
     [Q'.LiesOver Q] :
