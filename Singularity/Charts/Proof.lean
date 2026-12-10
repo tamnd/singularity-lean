@@ -8,6 +8,7 @@ import Singularity.Charts.Proof.Configuration
 import Singularity.Charts.Proof.CorankStep
 import Singularity.Charts.Proof.Push
 import Singularity.Charts.Proof.CorankZeroStable
+import Singularity.Charts.Proof.FlowFamily
 import Singularity.Charts.Proof.FormalFlow
 import Singularity.Charts.Proof.FormalFlowExtension
 import Singularity.Charts.Proof.HenselRoots
@@ -26,6 +27,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.CorankStep`: the corank step `Charts.PushStep` as a named hypothesis, the induction on the corank from it, its split into existence of pushes and descent, and the perfect and F-finite forms of Statement C from positive radii, corank `0` and the step.
 * `Singularity.Charts.Proof.Push`: the push of move 3 (`K₀' = Q(K₀) ⊆ K(u)`) with hypothesis (H1) for it, the corank of a configuration as `cork(K₀)`, and the corank step `Charts.PushStepK₀` in the form of the book, which gives `Charts.PushStep`.
 * `Singularity.Charts.Proof.CorankZeroStable`: the fourth step of the corank `0` case. For a monomial chart with `c = 0`, a Gauss tuple of radius `1` and finitely many isometric automorphisms that fix `k` and preserve the henselization of `L(a)`, a toric refinement of the chart at which all of them are stable.
+* `Singularity.Charts.Proof.FlowFamily`: formal flows realized on a ball. For `|b| ≤ ρ` with `ρ` at most the cap and below the radius of Definition 18.3.2, the realization `Q_b(f) = Σ_e coeff_e α(f) b^e` is an isometric `k`-algebra map `L → Ω` with `|Q_b(f) - f| ≤ (ρ / radius) |f|`, and in the model, for `b` a Gauss element over `L`, it extends to an isometric automorphism of `Ω` that fixes `k` and `b`.
 * `Singularity.Charts.Proof.FormalFlow`: formal flows, the class of maps `L → L⟦X⟧` that the induction carries in place of coordinate translations, and their radius.
 * `Singularity.Charts.Proof.FormalFlowExtension`: the unique extension of a formal flow of `L` to `L(a)` that fixes an algebraically independent tuple `a`, with the radius of the flow along a Gauss tuple, and the transport of formal flows along isometric isomorphisms.
 * `Singularity.Charts.Proof.HenselRoots`: Hensel closed rings contain the roots of absolute value at most `1` of polynomials with a simple root over them, each element of the henselization of a field `F` lies in the Hensel closure of finitely many elements of `F ∩ O`, and the Hensel closure of `F ∩ O` is `F^h ∩ O`.
