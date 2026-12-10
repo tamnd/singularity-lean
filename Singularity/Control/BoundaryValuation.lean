@@ -481,7 +481,7 @@ theorem mul_notMem_formIdeal {f g : R} {s t : ℤ} (hf : f ∈ C.formIdeal ℓ s
   · exact hf' (by simpa using add_mem hfF (hlift hF h0))
   · exact hg' (by simpa using add_mem hgG (hlift hG h0))
 
-omit [IsNoetherianRing R] in
+omit [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)] [IsNoetherianRing R] in
 /-- For a positive form `λ` there is `L` with `J_λ(nL) ⊆ 𝔪^n` for every `n`. -/
 theorem exists_formIdeal_le_pow :
     ∃ L : ℕ, ∀ n : ℕ, C.formIdeal ℓ ((n * L : ℕ) : ℤ) ≤ maximalIdeal R ^ n := by

@@ -116,7 +116,7 @@ include hp
 theorem exists_eq_unit_mul_mono {g : R} (hP : P ≤ (Ideal.span {g}).radical) :
     ∃ (u : Rˣ) (a : C.monoid), g = u * C.mono a := by
   have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
   obtain ⟨a₀, h₀, he⟩ := C.radical_eq
   have h1 : C.mono ⟨a₀, h₀.1⟩ ∈ P.radical :=
     he ▸ Ideal.le_radical (Ideal.mem_span_singleton_self _)
@@ -130,7 +130,7 @@ theorem exists_eq_unit_mul_mono {g : R} (hP : P ≤ (Ideal.span {g}).radical) :
 theorem eq_of_unit_mul_mono_eq {u u' : Rˣ} {a b : C.monoid}
     (h : (u : R) * C.mono a = u' * C.mono b) : a = b :=
   have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
   C.eq_of_unit_mul_mono_eq_of_field (ZMod p) h
 
 /-- A `g` with `V(g) ⊆ V(P)` generates the same ideal as a monomial `e^a`. -/
@@ -168,7 +168,7 @@ theorem exists_span_eq_span_range_mono {G : Set R} (hG : ∀ g ∈ G, P ≤ (Ide
 theorem exists_add_eq_of_dvd {a b : C.monoid} (h : C.mono a ∣ C.mono b) :
     ∃ c : C.monoid, b = a + c := by
   have : CharP R p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hp
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
+  let _ : Algebra (ZMod p) R := ZMod.algebra R p
   obtain ⟨r, hr⟩ := h
   obtain ⟨u, c, rfl⟩ := C.exists_eq_unit_mul_mono_of_mul_eq (ZMod p) (h := C.mono a) (b := b)
     (by rw [hr, mul_comm])
