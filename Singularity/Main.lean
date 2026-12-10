@@ -123,6 +123,7 @@ import Singularity.Frames.ReductionLex
 import Singularity.Frames.ReductionCodim
 import Singularity.Frames.ChainConditions
 import Singularity.Frames.TorusExpansion
+import Singularity.Frames.ChainConditionsOpen
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
