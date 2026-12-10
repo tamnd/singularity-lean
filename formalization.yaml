@@ -74520,7 +74520,7 @@ status:
     - name: Singularity.IsFU
       kind: definition
       status: proved
-      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.2.1 of the handbook: K is in class (FU), every finite subset of K lies in an F-finite subfield K_0 with K/K_0 separable.'
+      note: 'Milestone M7, issue #1437. Volume 10, Definition 23.2.1 of the handbook, which is Definition 1.6.2 (map node SG0V10010G): K is in class (FU), every finite subset of K lies in an F-finite subfield K_0 with K/K_0 separable.'
     - name: Singularity.resolution_of_FU
       kind: theorem
       status: proved
