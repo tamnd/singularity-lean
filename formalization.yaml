@@ -7683,6 +7683,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432, checklist item P.b2 (Question 11.3.4). For stable a, b of A_S with |a| = exp(d (psi - c)) |b| and models s, t there is M such that for M <= N d eps the stable ideal r = s b^N + t a^N is a model with |r| = max(|s| |b|^N, |t| |a|^N), equal to |s| |b|^N where psi <= c - eps and to |t| |a|^N where psi >= c + eps. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sliceIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The cleared substitution r = sum over i <= K of Xi_i^N a^(M i) b^(M (K - i)): the image of (sum Xi_i t^i)^N under t^N -> a^M / b^M, multiplied by b^(M K). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sup'_comp_of_monotoneOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). A function monotone on the nonnegative reals commutes with a finite maximum of nonnegative reals. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sup'_substitution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). If rho^N beta^M = alpha^M, then max_i x_i^N alpha^(M i) beta^(M (K - i)) = beta^(M K) (max_i x_i rho^i)^N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_sup'
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The norm of a finite nonempty sum of ideal sheaves is the maximum of the norms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.BethPoint.idealNorm_sliceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The norm of the cleared substitution is max_i |Xi_i|^N |a|^(M i) |b|^(M (K - i)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_sliceIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The cleared substitution is stable if Xi_0, ..., Xi_K, a and b are stable (Proposition 11.1.5(3)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.reesIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The ideal Xi = sum over i <= K of Xi_i O t_v^i on a cube frame, for ideal sheaves Xi_i on X_S pulled back along X_(S + v) -> X_S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_reesIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). |Xi|_u = max_i |Xi_i|_w |t_v|_u^i at a point u over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.idealNorm_sliceIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). The substitution t_v^N -> a^M / b^M on norms: on the slice |t_v|_u^N |b|_w^M = |a|_w^M, |r|_w = |b|_w^(M K) |Xi|_u^N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.coordNorm_pow_mul_eq_of_logCoord
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). N log |t_v| = M (log alpha - log beta) gives |t_v|^N beta^M = alpha^M for positive norms. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.idealNorm_sliceIdeal_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432, checklist item PC.5a (P.c1, Question 11.3.5). On the slice N l_v = M (log |a| - log |b|) of L_(S + v) over w in L_S, |r|_w = |b|_w^(M K) |Xi|_z^N for Xi = sum Xi_i O t_v^i. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.BethPoint.eq_of_forall_mem_basicOpen_iff
       kind: theorem
       status: proved
