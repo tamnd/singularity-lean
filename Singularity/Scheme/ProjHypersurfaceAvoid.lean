@@ -9,9 +9,9 @@ import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
 # Hypersurfaces through a closed set and avoiding a point
 
 This file is a step of the proof of Proposition 6.2.11(3) of Volume 10 that does not go through
-Appendix A.2.3 (`FiniteIsProjectiveHom`). For a point `η` of `Proj A` outside the closure of a set
-`t`, some homogeneous element of `A` lies in every prime of `t` but not in `η`. For a scheme `X`
-with an immersion `ι` into `Proj A`, a closed set `S` of `X` and a point `ξ ∉ S`, this gives a
+Appendix A.2.3 (a finite morphism is projective). For a point `η` of `Proj A` outside the closure of
+a set `t`, some homogeneous element of `A` lies in every prime of `t` but not in `η`. For a scheme
+`X` with an immersion `ι` into `Proj A`, a closed set `S` of `X` and a point `ξ ∉ S`, this gives a
 hypersurface of `Proj A` that contains `ι(S)` but not `ι(ξ)`.
 
 The proof is the usual one: the closure of `t` is the zero locus of the ideal of elements vanishing

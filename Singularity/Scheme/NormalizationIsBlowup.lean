@@ -6,19 +6,23 @@ import Singularity.Frames.NormalModel
 import Singularity.Scheme.Projective
 
 /-!
-# Projective morphisms and the inputs of Proposition 6.2.11(3)
+# Projective morphisms and Proposition 6.1.9
 
-This file states the two results that the proof of Proposition 6.2.11(3) of Volume 10 of the
-handbook cites: Proposition 6.1.9 (Appendix A.2.2, [Liu, Section 8.1], [Har, Theorem II.7.17]), that
-a projective birational morphism onto an integral scheme quasi-projective over a Noetherian ring is a
-blowup, and the first sentence of Appendix A.2.3 ([EGA II, (6.1.11)]), that a finite morphism is
-projective. Both are stated as definitions of propositions. The library proves the first, as
-`Singularity.projectiveBirationalIsBlowup` in `Singularity/Scheme/ProjectiveBirationalGlobal.lean`,
-which also proves Proposition 6.2.11(3) from the second, which stays cited.
+This file states Proposition 6.1.9 of Volume 10 of the handbook (Appendix A.2.2, [Liu, Section
+8.1], [Har, Theorem II.7.17]), that a projective birational morphism onto an integral scheme
+quasi-projective over a Noetherian ring is a blowup, as a definition of a proposition. The library
+proves it as `Singularity.projectiveBirationalIsBlowup` in
+`Singularity/Scheme/ProjectiveBirationalGlobal.lean`.
+
+The book proves Proposition 6.2.11(3) from Proposition 6.1.9 and the first sentence of Appendix
+A.2.3 ([EGA II, (6.1.11)]), that a finite morphism is projective. The library proves Proposition
+6.2.11(3) without Appendix A.2.3, as `Singularity.IsNormalization.exists_isBlowup` in
+`Singularity/Scheme/NormalizationBlowupAffine.lean`, from Proposition 6.2.11(1) on an affine open
+cover.
 
 Parts (1) and (2) of Proposition 6.2.11 are in `Singularity/Scheme/FiniteBirationalBlowup.lean`.
 
-The cited inputs need projective morphisms in the global sense. `IsLocallyProjective` of
+Proposition 6.1.9 needs projective morphisms in the global sense. `IsLocallyProjective` of
 `Singularity/Scheme/Projective.lean` asks only that the morphism be `Proj` over each affine open set
 of the target, and Proposition 6.1.9 is false for it: Hironaka's example [Har, Appendix B] is a
 proper birational morphism onto a smooth projective threefold that is projective over each affine
@@ -29,13 +33,6 @@ Noetherian ring (`IsQuasiProjectiveOverNoetherianRing`) if it has an immersion i
 Noetherian ring `R`. A morphism `f` between integral schemes is birational if it is an isomorphism
 over a dense open set whose inverse image is dense; this is the form of `IsNormalization`.
 
-EGA calls `f` projective if it is a closed immersion into `ℙ(ℰ)` for a quasi-coherent
-`𝒪_X`-module `ℰ` of finite type. In that sense a finite morphism is projective with no hypothesis
-on `X` [EGA II, (6.1.11)]. In the sense of `ℙⁿ_X` used here one needs an ample invertible sheaf
-on `X`, to make a twist of `ℰ` a quotient of `𝒪_X^{n+1}`. A scheme quasi-projective over a
-Noetherian ring has one, so `FiniteIsProjectiveHom` asks that `X` be quasi-projective over a
-Noetherian ring. This is the case of Proposition 6.2.11(3).
-
 ## Main definitions
 
 * `Singularity.projectiveSpace n S`: the projective space `ℙⁿ_S`.
@@ -44,8 +41,6 @@ Noetherian ring. This is the case of Proposition 6.2.11(3).
 * `Singularity.IsQuasiProjectiveOverNoetherianRing X`: `X` has an immersion into `ℙⁿ_R` for a
   Noetherian ring `R`.
 * `Singularity.ProjectiveBirationalIsBlowup`: Proposition 6.1.9 and Appendix A.2.2.
-* `Singularity.FiniteIsProjectiveHom`: Appendix A.2.3, first sentence, cited, over a base
-  quasi-projective over a Noetherian ring.
 
 ## References
 
@@ -97,17 +92,5 @@ def ProjectiveBirationalIsBlowup : Prop :=
     IsQuasiProjectiveOverNoetherianRing X → IsProjectiveHom f →
     (∃ U : X.Opens, Dense (U : Set X) ∧ Dense ((f ⁻¹ᵁ U : Y.Opens) : Set Y) ∧ IsIso (f ∣_ U)) →
       ∃ J : X.IdealSheafData, J ≠ ⊥ ∧ IsBlowup f J
-
-/-- **Appendix A.2.3 of Volume 10, first sentence, cited ([EGA II, (6.1.11)]): a finite morphism is
-projective.** Here projective means a closed immersion into `ℙⁿ_X` followed by the projection
-(`IsProjectiveHom`), and the base `X` is quasi-projective over a Noetherian ring, as in
-Proposition 6.2.11(3). EGA proves that a finite morphism is a closed immersion into `ℙ(ℰ)` for a
-quasi-coherent module `ℰ` of finite type, and on such an `X` a twist of `ℰ` by an ample invertible
-sheaf is a quotient of `𝒪_X^{n+1}`, which embeds `ℙ(ℰ)` into `ℙⁿ_X`.
-
-This is a definition of a proposition. The library does not prove it. -/
-def FiniteIsProjectiveHom : Prop :=
-  ∀ (X Y : Scheme.{u}) (f : Y ⟶ X),
-    IsQuasiProjectiveOverNoetherianRing X → IsFinite f → IsProjectiveHom f
 
 end Singularity
