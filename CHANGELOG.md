@@ -77,6 +77,7 @@ Theorem 6.2.4 now gives the normalized blowup of a reduced quasi-excellent schem
 - Proposition 23.3.5, a third step towards proving Steps 3 and 4 without Appendix A.6.9: for a Weierstrass equation E over a field F, the homogeneous Weierstrass cubic generates a prime ideal of F[X, Y, Z], so the projective Weierstrass scheme W(E) is integral (`isPrime_weierstrassIdeal`, `isIntegral_weierstrassProj`, `AllFields/WeierstrassIntegral.lean`).
 - The theorems of Volume 10, Chapters 9 to 12, over an F-finite field of characteristic p no longer take `KatoChartNear p`: they use the proved `katoChartNear p` (Appendix A.3.2). This covers `exists_step_taylorIdeal`, `exists_isLogRefinement_step`, `exists_isLogRefinement_step_prod`, `exists_commonLogRefinement`, `taylorValueTransfer`, `controlsAt_trans_of_finiteType`, `CubeFrame.controlsAt_trans`, `framePatchingSystemOf`, `framePatchingSystem`, `frameSystemOf`, `exists_chartNbhd`, `exists_finite_chartNbhd`, `finite_setOf_isLogStratumPoint`, `exists_step_principalization`, `exists_regular_model`, `HasGlobalRTrivialFrames.oneBlowupMonomial` and `GlobalRTrivialInDim.oneBlowupMonomialInDim`.
 - `exists_logFanData`, merged into `nonempty_logFanData`, which now carries the proof.
+- The field `OneBlowupInputs.katoChartNear`, which no proof read: A.3.2 is proved in characteristic p (`katoChartNear`), so `OneBlowupInputs.of_charP` fills only the toric step.
 
 ## 0.11.150 - 2026-12-10
 
