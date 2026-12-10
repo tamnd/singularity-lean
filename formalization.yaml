@@ -84760,6 +84760,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): over an algebraically closed field F, every valuation subring of F(E) other than F(E) that contains F is the place at infinity or the place at a nonsingular affine point, for E elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algebraMap_eq_of_forall_mem_placeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): over an algebraically closed field F, an element of F(E) in the place at every nonsingular affine point lies in the coordinate ring F[x, y], for E elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algebraMap_eq_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism of F(E) and F(E2) over an algebraically closed field F that preserves the place at infinity maps the coordinate ring of E into the coordinate ring of E2, for E and E2 elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_algEquiv_mk_C_X_Y
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism of F(E) and F(E2) over an algebraically closed field F that preserves the place at infinity sends x to b x2 + a with b nonzero and y to c y2 + e x2 + d, for E and E2 elliptic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_variableChange_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M7, issue #1437. Volume 10, Section 23.3 of the handbook, for Proposition 23.3.5 (map node SG0V10230H): an isomorphism of F(E) and F(E2) over an algebraically closed field F that preserves the place at infinity comes from a change of coordinates C with C E = E2, for E and E2 elliptic. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.coeffDerivation
       kind: definition
       status: proved
