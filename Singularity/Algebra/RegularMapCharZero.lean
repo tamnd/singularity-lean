@@ -69,8 +69,9 @@ theorem IsRegularAlgebra.isRegularLocalRing_quotient_of_liesOver [IsNoetherianRi
   let _ := Localization.AtPrime.algebraOfLiesOver p
     (q.asIdeal.comap (includeRight (R := A) (A := p.ResidueField) (B := B)))
   have := hreg q.asIdeal
-  exact IsRegularLocalRing.of_ringEquiv
+  have e : Localization.AtPrime q.asIdeal ≃+* _ :=
     (Ideal.Fiber.localizationAlgEquivQuotient p q.asIdeal).toRingEquiv
+  exact IsRegularLocalRing.of_ringEquiv (R := Localization.AtPrime q.asIdeal) e
 
 /-- **The local rings of the fibres of a regular map.** Let `B` be a regular `A`-algebra with `B` Noetherian and let `Q` be a prime of `B` over the prime `q` of `A`. Then `B_Q ⧸ q B_Q` is a regular local ring. -/
 theorem IsRegularAlgebra.isRegularLocalRing_quotient [IsNoetherianRing B]
@@ -119,14 +120,13 @@ theorem isLocalHom_quotient_map [IsLocalRing (M ⧸ I.map (algebraMap L M))] :
     rw [map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective] at h
     exact absurd hx ((mem_maximalIdeal _).1 h)
 
+omit [IsLocalRing M] [IsLocalHom (algebraMap L M)] in
 /-- The image of the maximal ideal of `L ⧸ I` in `M ⧸ I M` is the image of `𝔪_L M`. -/
 theorem map_maximalIdeal_quotient [IsLocalRing (L ⧸ I)] :
     (maximalIdeal (L ⧸ I)).map (algebraMap (L ⧸ I) (M ⧸ I.map (algebraMap L M))) =
       ((maximalIdeal L).map (algebraMap L M)).map (Ideal.Quotient.mk (I.map (algebraMap L M))) := by
   rw [← map_maximalIdeal_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective,
     Ideal.map_map, Ideal.map_map]
-  congr 1
-  exact RingHom.ext fun _ => Ideal.Quotient.algebraMap_quotient_map_quotient _
 
 variable [IsNoetherianRing M] [Module.Flat L M]
 
@@ -146,6 +146,7 @@ theorem isRegularLocalRing_quotient_map_of_flat (hI : I ≠ ⊤) [IsRegularLocal
       (DoubleQuot.quotQuotEquivQuotSup _ _).symm)
   exact isRegularLocalRing_of_flat_of_closedFibre (A := L ⧸ I)
 
+omit [IsNoetherianRing M] in
 /-- **Flat descent modulo an ideal.** Let `L → M` be a flat local homomorphism of local rings, with `L` Noetherian, and let `I` be a proper ideal of `L`. If `M ⧸ I M` is a regular local ring, then so is `L ⧸ I`. The map `L ⧸ I → M ⧸ I M` is flat and local, so flat descent applies (`isRegularLocalRing_of_flat`). -/
 theorem isRegularLocalRing_quotient_of_flat [IsNoetherianRing L] (hI : I ≠ ⊤)
     [IsRegularLocalRing (M ⧸ I.map (algebraMap L M))] : IsRegularLocalRing (L ⧸ I) := by
