@@ -93397,6 +93397,134 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC1). Volume 10, the remark after Theorem 5.4.4 (map node SG0V10050Q): the absolute value of a nonzero root x of a nonzero p-polynomial is a break radius, two of the terms v(a_i) v(x)^(p^i) attain their maximum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.HasLaw
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c) and Section 21.3, Part 2: the law theta^(t) o theta^(s) = theta^(s + t + c s t) of a Hasse-Schmidt map with constant c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.hasLaw_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 18.2.2: the law with constant 0 is iterativity. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.isIsometricAt_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 18.3.2: every Hasse-Schmidt map satisfies the isometry condition at radius 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: a formal flow of a subfield L of the model, a k-algebra map L -> L[[X]] with constant term the identity, a cap in (0, 1), and the law s + t + c s t for a constant c with |c| <= 1 that the map fixes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.toHasseSchmidtMap
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 18.2.1: a formal flow is a Hasse-Schmidt map of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.hasLaw'
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the law of a formal flow, as a law of its Hasse-Schmidt map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isIsometricAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 18.3.2 and Remark 21.1.6(a): norm-nonincreasing at rho is the isometry condition of the Hasse-Schmidt map of the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.hsRadius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 18.3.2: the radius of the Hasse-Schmidt map of a formal flow, in [0, infinity]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.min_cap_hsRadius_ne_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the radius cut at the cap, min(cap, r), is finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the radius of a formal flow, min(cap, r) with r the radius of Definition 18.3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coe_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the radius of a formal flow, as an element of [0, infinity], is min(cap, r). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_le_cap
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the radius of a formal flow is at most its cap. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: the radius of a formal flow is less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isNormNonincreasingAt_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Remark 21.1.6(a): a formal flow is norm-nonincreasing at 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isNormNonincreasingAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Remark 21.1.6(a): for rho at most the cap, a formal flow is norm-nonincreasing at rho exactly when rho is at most its radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isNormNonincreasingAt_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Remark 21.1.6(a): a formal flow is norm-nonincreasing at its radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.isNormNonincreasingAt_of_le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Remark 21.1.6(a): a formal flow is norm-nonincreasing at every rho at most its radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.min_cap_le_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Remark 21.1.6(a): if a formal flow is norm-nonincreasing at rho, then min(cap, rho) is at most its radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_lt_of_not_isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Statement C, conclusion (3)(a): if a formal flow is not norm-nonincreasing at s, its radius is less than s. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.radius_eq_of_isTightAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 20.1.7(d): a formal flow that is tight at some rho at most the cap has radius rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coe_radius_eq_hsRadius
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: a radius below the cap is the radius of Definition 18.3.2. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: a formal flow of a larger field extends a formal flow of L, with the same cap and the same coefficients on L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo.isNormNonincreasingAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: if an extension of a formal flow is norm-nonincreasing at rho, so is the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo.radius_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: an extension of a formal flow to a larger field has at most the same radius. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.extendsTo_refl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: every formal flow extends itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.ExtendsTo.trans
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Section 21.3, Part 2: extensions of formal flows compose. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.lawConst
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of the translation along a coordinate, 1 along a monomial coordinate and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.map_lawConst
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of a translation is fixed by every k-algebra map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Chart.absVal_lawConst_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c): the law constant of a translation has absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.hasLaw
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Lemma 20.1.8(c) over an F-finite field: a coordinate translation has the law s + t + c s t with c its law constant. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.toFormalFlow
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 20.1.7 and Section 21.3, Part 2: over an F-finite field a coordinate translation of a regular local chart with a cap in (0, 1) is a formal flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsCoordinateTranslation.coe_radius_toFormalFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC2). Volume 10, Definition 20.1.7 and Section 21.3, Part 2: the radius of a coordinate translation with a cap, as a formal flow, is min(cap, r(alpha)). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.FormalFlow.isGreatest_radius
       kind: theorem
       status: proved
