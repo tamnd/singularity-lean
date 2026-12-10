@@ -26,6 +26,8 @@ This file does not prove Target T1. The hypotheses are open.
 * `Singularity.T1Assembly.monomialBaseMaximal_holds`: for a prime `p`, the hypothesis `MonomialBaseMaximal p r` of `Singularity/Valuation/T1Perturbation.lean` holds (Volume 9, Section 3.55, fact (M1), in the form of Volume 5, Corollary 4.5.6).
 * `Singularity.T1Assembly.perturbation_holds_of_prime`: for a prime `p`, `Perturbation p r` holds (Volume 9, Lemma 4.5.18).
 * `Singularity.T1Assembly.taylorPoints_holds_of_prime`: for a prime `p`, `TaylorPoints p r` holds (Volume 9, Lemma 4.6.12).
+* `Singularity.T1Assembly.chainTower_holds_of_prime`, `Singularity.T1Assembly.chainExists_holds_of_prime`, `Singularity.T1Assembly.completeCase_holds_of_prime` and `Singularity.T1Assembly.perturbationSeparable_holds_of_prime`: for a prime `p`, `ChainTower p r`, `ChainExists p r`, `CompleteCase p r` and `PerturbationSeparable p r` hold, with no named hypothesis (Volume 9, Propositions 4.5.14 and 3.55.3, part 2, and Lemma 4.5.18).
+* `Singularity.T1Assembly.exists_valuation_eq_of_mem_sup_holds`, `Singularity.T1Assembly.isCoordinate_initial_holds` and `Singularity.T1Assembly.isCoordinate_of_component_holds`: the steps of the chain and of the tame descent with `HenselizationDense` put in (Volume 9, Lemmas 4.5.4 and 4.5.5 and Propositions 4.5.14, 4.6.2 and 4.6.4).
 * `Singularity.T1Assembly.descentHypotheses_of_remaining`: for a prime `p`, the four remaining hypotheses give `DescentHypotheses p r`.
 * `Singularity.T1Assembly.localUniformizationDefectOneFinitelyGenerated_of_remaining`: for a prime `p`, the four remaining hypotheses give the statement of Target T1.
 * `Singularity.T1Assembly.T1Remaining`: the four remaining hypotheses in one structure.
@@ -105,7 +107,71 @@ theorem taylorPoints_holds_of_prime (p r : ℕ) [Fact p.Prime] : TaylorPoints.{u
   T1Perturbation.taylorPoints_holds (T1HenselizationDense.henselizationDense_holds p r)
     (monomialBaseMaximal_holds p r)
 
+/-- **The tower of the chain** (Volume 9, Proposition 4.5.14 of the handbook). For a prime `p`, `Singularity.T1ChainTameDescent.ChainTower p r` holds. This is `Singularity.T1ChainTower.chainTower_holds` with `HenselizationDense`, proved in Lean as `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem chainTower_holds_of_prime (p r : ℕ) [Fact p.Prime] :
+    T1ChainTameDescent.ChainTower.{u} p r :=
+  T1ChainTower.chainTower_holds (T1HenselizationDense.henselizationDense_holds p r)
+
+/-- **The chain** (Volume 9, Proposition 4.5.14, parts 2 and 3, of the handbook). For a prime `p`, `ChainExists p r` holds. This is `Singularity.T1ChainTower.chainExists_of_henselizationDense` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem chainExists_holds_of_prime (p r : ℕ) [Fact p.Prime] : ChainExists.{u} p r :=
+  T1ChainTower.chainExists_of_henselizationDense (T1HenselizationDense.henselizationDense_holds p r)
+
+/-- **The complete case** (Volume 9, Proposition 3.55.3, part 2, of the handbook). For a prime `p`, `CompleteCase p r` holds. This is `Singularity.completeCase_of_henselizationDense` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem completeCase_holds_of_prime (p r : ℕ) [Fact p.Prime] : CompleteCase.{u} p r :=
+  completeCase_of_henselizationDense (T1HenselizationDense.henselizationDense_holds p r)
+
+/-- **Perturbation, the separable case** (Volume 9, Lemma 4.5.18 of the handbook). For a prime `p`, `Singularity.T1Perturbation.PerturbationSeparable p r` holds. This is `Singularity.T1PerturbationSeparable.perturbationSeparable_holds` with `Singularity.T1HenselizationDense.henselizationDense_holds` and `monomialBaseMaximal_holds`. There is no named hypothesis. -/
+theorem perturbationSeparable_holds_of_prime (p r : ℕ) [Fact p.Prime] :
+    T1Perturbation.PerturbationSeparable.{u} p r :=
+  T1PerturbationSeparable.perturbationSeparable_holds
+    (T1HenselizationDense.henselizationDense_holds p r) (monomialBaseMaximal_holds p r)
+
 end Prime
+
+/-! ### The steps of the chain with no named hypothesis -/
+
+section Chain
+
+open IntermediateField T1RationalChart T1LocalUniformization T1ChainTameDescent
+
+variable {p r : ℕ} {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K]
+  [Algebra k K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
+  [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+  {W : ValuationSubring Ω}
+
+/-- **The values of `K^h(y)` are monomials** (Volume 9, Lemma 4.5.4 and Lemma 4.5.5, part 1, of the handbook). This is `Singularity.T1ChainTameDescent.exists_valuation_eq_of_mem_sup` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem exists_valuation_eq_of_mem_sup_holds (hS : IsT1Setting r k K Ω V W) {x : Fin r → K}
+    (hx : IsValueBasis V x) {n₀ : ℕ} (hn₀ : 0 < n₀) {y : Fin r → Ω}
+    (hy : ∀ i, y i ^ n₀ = algebraMap K Ω (x i)) {u : Ω}
+    (hu : u ∈ henselization W.valuation (IsScalarTower.toAlgHom k K Ω).fieldRange ⊔
+      adjoin k (Set.range y)) (hu0 : u ≠ 0) :
+    ∃ a : Fin r → ℤ, W.valuation u = W.valuation (laurentMonomial y a) :=
+  exists_valuation_eq_of_mem_sup (T1HenselizationDense.henselizationDense_holds p r) hS hx hn₀
+    hy hu hu0
+
+/-- **The first coordinate of the chain** (Volume 9, Proposition 4.5.14, step (d) and part 3, of the handbook). This is `Singularity.T1ChainTameDescent.isCoordinate_initial` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem isCoordinate_initial_holds (hS : IsT1Setting r k K Ω V W) {x : Fin r → K}
+    (hx : IsValueBasis V x) {t : K}
+    (hind : AlgebraicIndependent k (fun o : Option (Fin r) => o.elim t x))
+    (hdist : ∃ y : K, y ≠ 0 ∧ ∀ c ∈ adjoin k (Set.range x), V.valuation y ≤ V.valuation (t - c))
+    {n₀ : ℕ} (hn₀ : 0 < n₀) {y : Fin r → Ω} (hy : ∀ i, y i ^ n₀ = algebraMap K Ω (x i)) :
+    IsCoordinate k W y (henselization W.valuation
+      ((adjoin k (insert t (Set.range x))).map (IsScalarTower.toAlgHom k K Ω)) ⊔
+        adjoin k (Set.range y)) (algebraMap K Ω t) :=
+  isCoordinate_initial (T1HenselizationDense.henselizationDense_holds p r) hS hx hind hdist hn₀ hy
+
+/-- **The coordinate of a component** (Volume 9, Proposition 4.6.2, Steps 4 and 5, and Proposition 4.6.4, parts 1 and 2, of the handbook). This is `Singularity.T1ChainTameDescent.isCoordinate_of_component` with `Singularity.T1HenselizationDense.henselizationDense_holds`. There is no named hypothesis. -/
+theorem isCoordinate_of_component_holds (hS : IsT1Setting r k K Ω V W) {x : Fin r → K}
+    (hx : IsValueBasis V x) {n₀ : ℕ} (hn₀ : 0 < n₀) {y : Fin r → Ω}
+    (hy : ∀ i, y i ^ n₀ = algebraMap K Ω (x i)) {a : Fin r → ℕ} {s : Ω}
+    (hs : s ∈ henselization W.valuation (IsScalarTower.toAlgHom k K Ω).fieldRange)
+    (hT : IsCoordinate k W y (henselization W.valuation (IsScalarTower.toAlgHom k K Ω).fieldRange ⊔
+      adjoin k (Set.range y)) ((∏ i, y i ^ a i) * s)) :
+    IsCoordinate k W (fun i => algebraMap K Ω (x i))
+      (henselization W.valuation (IsScalarTower.toAlgHom k K Ω).fieldRange) s :=
+  isCoordinate_of_component (T1HenselizationDense.henselizationDense_holds p r) hS hx hn₀ hy hs hT
+
+end Chain
 
 /-! ### The remaining hypotheses -/
 
