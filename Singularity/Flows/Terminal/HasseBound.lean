@@ -49,7 +49,7 @@ theorem IsAbsolutePBasis.isPBasis_image [DecidableEq K] (hτ : IsAbsolutePBasis 
   have h := hτ.comp_equiv e.symm
   rw [show τ ∘ e.symm = ((↑) : Finset.univ.image τ → K) from
     funext fun b => by rw [Function.comp_apply, ← he, e.apply_symm_apply]] at h
-  exact (isAbsolutePBasis_iff_isPBasis _).1 h
+  exact (isAbsolutePBasis_iff_isPBasis p _).1 h
 
 variable [PerfectField k] [Algebra.EssFiniteType k K]
 
@@ -66,12 +66,14 @@ theorem IsAbsolutePBasis.isSeparable_adjoin (hτ : IsAbsolutePBasis p τ) :
     Algebra.IsSeparable (IntermediateField.adjoin k (Set.range τ)) K := by
   classical
   have := isSeparable_of_isPBasis (k := k) hτ.isPBasis_image
-  exact isSeparable_adjoin_of_eq (by simp)
+  exact isSeparable_adjoin_of_eq (S := ((Finset.univ.image τ : Finset K) : Set K)) (by simp)
 
 /-- Over a perfect field `k`, a finite `p`-basis of a finitely generated field `K / k` has `trdeg_k K` members. -/
 theorem IsAbsolutePBasis.trdeg_eq_card (hτ : IsAbsolutePBasis p τ) :
     Algebra.trdeg k K = Fintype.card ι := by
-  rw [← (hτ.isTranscendenceBasis (k := k)).cardinalMk_eq_trdeg, Cardinal.mk_fintype]
+  have h := (hτ.isTranscendenceBasis (k := k)).lift_cardinalMk_eq_trdeg
+  rw [Cardinal.mk_fintype, Cardinal.lift_natCast] at h
+  exact Cardinal.lift_eq_nat_iff.1 h.symm
 
 end PBasis
 
@@ -117,7 +119,7 @@ theorem IsThick.exists_isNearOrthogonalPBasis_isTranscendenceBasis (hv : IsThick
   have hv' : IsAbsolutelyThick v := (Monomialization.isThick_iff_isAbsolutelyThick k p v).1 hv
   obtain ⟨B, hB, -⟩ := exists_isPBasis_card_eq_trdeg (k := k) (L := K) (p := p)
   have hσ : IsAbsolutePBasis p (((↑) : B → K) ∘ B.equivFin.symm) :=
-    ((isAbsolutePBasis_iff_isPBasis B).2 hB).comp_equiv _
+    ((isAbsolutePBasis_iff_isPBasis p B).2 hB).comp_equiv _
   obtain ⟨τ, hτ, -⟩ := hσ.exists_isNearOrthogonalPBasis_sub_mem hv' w f hf hc
   refine ⟨B.card, τ, hτ, ?_, hτ.1.isTranscendenceBasis, hτ.1.isSeparable_adjoin,
     fun g I => hτ.taylor_bound_le hc.le g I⟩
@@ -142,7 +144,7 @@ theorem HasBoundedDerivations.exists_hasseBound [PerfectField k] [IsAlgClosed (H
       Algebra.trdeg k L = n ∧ IsTranscendenceBasis k τ ∧
         Algebra.IsSeparable (IntermediateField.adjoin k (Set.range τ)) L ∧
         ∀ (g : L) (I : Fin n →₀ ℕ),
-          absVal (coeff I (hτ.1.isRingPBasis.taylor g) : HahnSeries ℝ κ) *
+          absVal ((coeff I (hτ.1.isRingPBasis.taylor g) : L) : HahnSeries ℝ κ) *
               ∏ i, absVal (τ i : HahnSeries ℝ κ) ^ I i ≤
             c ^ (2 * I.degree) * absVal (g : HahnSeries ℝ κ) := by
   have : Algebra.EssFiniteType k L := IntermediateField.essFiniteType_iff.2 hL.1
