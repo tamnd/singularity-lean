@@ -6,6 +6,7 @@ import Singularity.MainTheorem.CenterBlowups
 import Singularity.MainTheorem.CenterChart
 import Singularity.MainTheorem.CenterLift
 import Singularity.MainTheorem.CenterRing
+import Singularity.MainTheorem.CharP
 import Singularity.MainTheorem.Compactification
 import Singularity.MainTheorem.Conditional
 import Singularity.MainTheorem.Corollaries
@@ -44,6 +45,7 @@ This folder holds Chapters 22 and 25 of Volume 10: the main theorem over F-finit
 * `resolution_of_finiteType_over_perfect`: Theorem 22.1.4, over fields finitely generated over a perfect field.
 * `logResolution_of_statements`, `monomialPrincipalization_of_statements`: Corollaries 22.2.1 and 22.2.2.
 * `resolution_of_perfect`: Corollary 22.2.3.
+* `resolution_charP`, `resolution_of_perfect_charP`, `resolution_of_perfect_of_statements_charP`, `resolution_of_finiteType_over_perfect_charP`, `resolution_of_FU_charP`: Theorems 1.6.4 and 1.6.6, Corollary 1.6.5 and Theorem 22.1.4 in characteristic `p`. Their only hypotheses are the open Statements and Question 8.4.3: the inputs of Theorem 12.3.1 are `OneBlowup.OneBlowupInputs.of_charP p`, with no hypotheses.
 * `exists_valuationSubring_lift_spec`: the center of a valuation of any rank on a modification of `Spec A`, Step 4 of the proof of Corollary 22.2.5.
 * `exists_stalk_equiv_centerLocalRing`: the stalk at the center is the local ring of an affine model `B ⊆ V` at the center of `V`, Step 4 of the proof of Corollary 22.2.5.
 * `IsBlowupSequence.exists_affineOpen_dvdPow`: along blowups of closed points, the sections near the center of `V` have denominators that divide powers of a given element, Step 4 of the proof of Proposition 22.3.4.
