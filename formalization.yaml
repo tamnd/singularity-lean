@@ -80885,6 +80885,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O4. Volume 10, Section 16.5 of the handbook, the exchanged field, the third claim after Statement 16.5.6: for a state (l, U), a monomial chart of l, c_0 in l and the residue section theta_1 of the first claim, l'' is a function field in Omega with the transcendence degree, rational rank and residue transcendence degree of l, zeta is transcendental over l'', and l(U)^h = l''(zeta)^h. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangedExp
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the exponent t = a B - A beta_m of zeta in the exchanged coordinates, with u^a x^beta = M zeta^t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangedMonomial
+      kind: def
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the Laurent monomial M in x'', x_2, ..., x_r with u^a x^beta = M zeta^t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjMonomial_eq_exchangedMonomial_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: if A g_m + B e = 1, then u^a x^beta = M zeta^t, where zeta = u^e x^(-g) and M is a Laurent monomial in the exchanged coordinates x'', x_2, ..., x_r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangedMonomial_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the exchanged monomial M lies in l''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangedExp_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the exponent of zeta in zeta^j = u^(j e) x^(-j g) is j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.coeff_sum_monomial_toNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the coefficients of the polynomial Z^L times a Laurent polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.eval_sum_monomial_toNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the value at zeta of the polynomial Z^L times a Laurent polynomial is zeta^L times the value of the Laurent polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.le_add_sup_toNat
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the shift L clears the negative exponents of a Laurent polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_prod_z_pow_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: |x^alpha| <= 1 for a monomial chart and alpha in N^r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_prod_z_pow_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: |x^alpha| < 1 for a monomial chart and alpha non-zero in N^r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.prod_z_pow_eq_zMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: x^alpha as a monomial with integer exponents. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.residue_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the residue of c(x) is that of the constant coefficient of c, when the coefficients of c have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.pot_le_card_roots_filter
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: when |zeta| = 1, pot(L, zeta, psi) is at most the number of zeros tau of psi with |tau - zeta| < 1, since 0 lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: for phi(Y) = psi(Y + c_0) with monomial coefficients, u = U - c_0 and a residue section theta_1, and every epsilon > 0, a non-zero psi'' over l'' and L >= 0 with coefficients of absolute value at most 1, reduction Z^L times the residual polynomial, phi(u) zeta^L = phi_(n_0) u^(n_0) psi''(zeta) (1 + E) with |E| < epsilon, and the zeros of psi'' near zeta counted by the multiplicity of the residue of zeta. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: there is a non-zero psi'' over l'' = l''_0(theta_1) whose reduction is Z^L times the residual polynomial, with psi(U) a monomial times psi''(zeta) up to a factor 1 + E with |E| as small as wanted, p^i times the number of zeros of psi'' near zeta equal to pot(l, U, psi), and p pot(l'', zeta, psi'') <= pot(l, U, psi). The book asks for an exact factorization over S_0[x'']; here the factor is 1 + E. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_reducedPoly_exchangedFieldOut
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O3. Volume 10, Section 16.5 of the handbook, the reduced polynomial, the second claim after Statement 16.5.6: the second and third claims together for the residue section theta_1 of the first claim: l'' has the invariants of l, zeta is transcendental over l'', l(U)^h = l''(zeta)^h, and every psi with monomial coefficients of psi(Y + c_0) has a reduced polynomial psi'' over l'' with p pot(l'', zeta, psi'') <= pot(l, U, psi). Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
