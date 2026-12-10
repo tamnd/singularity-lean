@@ -116,7 +116,7 @@ end Span
 section Reindex
 
 variable {K : Type*} [Field K] {p : ℕ} [ExpChar K p] {v : Valuation K ℝ≥0} {σ σ' : Type*}
-  [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq σ']
+  [Fintype σ] [Fintype σ'] [DecidableEq σ']
 
 /-- The monomials of `τ ∘ e` are the monomials of `τ`, reindexed by `α ↦ α ∘ e⁻¹`. -/
 theorem prod_comp_equiv_pow (τ : σ → K) (e : σ' ≃ σ) (α : σ' → Fin p) :
@@ -124,7 +124,7 @@ theorem prod_comp_equiv_pow (τ : σ → K) (e : σ' ≃ σ) (α : σ' → Fin p
   Fintype.prod_equiv e _ _ fun s => by simp
 
 /-- An orthogonal `p`-basis stays orthogonal after reindexing. -/
-theorem IsOrthogonalPBasis.comp_equiv {τ : σ → K} (h : IsOrthogonalPBasis p v τ) (e : σ' ≃ σ) :
+theorem IsOrthogonalPBasis.comp_equiv {_ : DecidableEq σ} {τ : σ → K} (h : IsOrthogonalPBasis p v τ) (e : σ' ≃ σ) :
     IsOrthogonalPBasis p v (τ ∘ e) := by
   set E := e.arrowCongr (Equiv.refl (Fin p)) with hE
   have hmon : (fun α : σ' → Fin p => ∏ s, (τ ∘ e) s ^ (α s : ℕ)) =
@@ -225,7 +225,7 @@ theorem exists_isOrthogonalPBasis_of_isSphericallyComplete [hp : Fact p.Prime] [
     ⟨fun y => (residue_surjective y).choose, fun y => (residue_surjective y).choose_spec⟩
   have h : IsInitialFormPBasis v p τ T :=
     ⟨hτ0, by simpa only [hτ] using b.linearIndependent, by simpa only [hτ] using b.span_eq, hT⟩
-  exact ⟨_, inferInstance, inferInstance, _, h.isOrthogonalPBasis_of_isSphericallyComplete hsc hℓ⟩
+  exact ⟨_, _, _, _, h.isOrthogonalPBasis_of_isSphericallyComplete hsc hℓ⟩
 
 end Orthogonal
 
@@ -280,13 +280,15 @@ theorem isOrthonormalPBasis_of_isSphericallyComplete [hp : Fact p.Prime] [CharP 
     (Equiv.emptySum Empty T).symm
   refine ⟨?_, fun y => ?_⟩
   · convert ho using 1
+    funext y
+    rfl
   · -- The lifts are units, since `0 ∉ T`.
     have hy : residue v.valuationSubring (ℓ y) ≠ 0 := by
       rw [hℓ]
       exact fun h0 => zero_notMem_of_isPIndependent hT.1 (h0 ▸ y.2)
     have hle : v (ℓ y : K) ≤ 1 := (v.mem_valuationSubring_iff _).1 (ℓ y).2
     refine le_antisymm hle (not_lt.1 fun hlt => hy ?_)
-    exact (residue_eq_zero_iff _).2 (Valuation.mem_maximalIdeal_iff.2 hlt)
+    exact (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff v).2 hlt)
 
 /-- **Existence of orthonormal `p`-bases in a spherically complete field.** If `(K, v)` is spherically complete with `v` of rank one, every value is a `p`-th power and the residue field has a finite `p`-basis, then `K` has an orthonormal `p`-basis. -/
 theorem exists_isOrthonormalPBasis_of_isSphericallyComplete [hp : Fact p.Prime] [CharP K p]
