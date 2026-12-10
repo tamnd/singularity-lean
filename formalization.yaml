@@ -9651,7 +9651,7 @@ status:
     - name: Singularity.KatoLogRegularNormal
       kind: statement
       status: known
-      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it in general. For log regular local rings of characteristic p all three parts are proved: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. No theorem of the package takes it as a hypothesis; it stays cited for the general case, including mixed characteristic. This is a definition of a proposition.'
+      note: 'Milestone M1, issue #1431. Theorem 6.3.5 (node SG0V10060Q), part 1, and item A.3.1(a) of Appendix A: a Noetherian local ring that is log regular for an ideal is an integrally closed Cohen-Macaulay domain (Kato, Toric singularities, Theorem 4.1). This is cited. The package does not prove it in general. For log regular local rings of characteristic p all three parts are proved: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay. They are also proved when the residue field has characteristic 0: IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay_of_charZero. So it is open only in mixed characteristic. No theorem of the package takes it as a hypothesis; it stays cited for the general case. This is a definition of a proposition.'
     - name: Singularity.KatoLogRegularLocusOpen
       kind: statement
       status: proved
@@ -71013,7 +71013,11 @@ status:
     - name: Singularity.IsLogRegular.isDomain_isIntegrallyClosed_of_charZero
       kind: theorem
       status: proved
-      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) and Theorem 6.3.5(1) of the handbook (nodes SG0V100902 and SG0V10060Q) in equal characteristic 0, domain and normality: a Noetherian local ring whose residue field has characteristic 0 and that is log regular is a normal domain. The Cohen-Macaulay part in this case still needs Hochster for k[Q + N^c] in characteristic 0.'
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) and Theorem 6.3.5(1) of the handbook (nodes SG0V100902 and SG0V10060Q) in equal characteristic 0, domain and normality: a Noetherian local ring whose residue field has characteristic 0 and that is log regular is a normal domain. The Cohen-Macaulay part is IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay_of_charZero.'
+    - name: Singularity.IsLogRegular.isDomain_isIntegrallyClosed_isCohenMacaulay_of_charZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.1.2(b) and Theorem 6.3.5(1) of the handbook (nodes SG0V100902 and SG0V10060Q) in equal characteristic 0: a Noetherian local ring whose residue field has characteristic 0 and that is log regular is a normal Cohen-Macaulay domain. The Cohen-Macaulay part comes from the flat map from the localized monoid algebra to the completion and Hochster in characteristic 0 (LogChart.isCohenMacaulayLocalRing_localization_degIdeal_of_charZero). With the characteristic p theorem, Kato part 1 is open only in mixed characteristic.'
     - name: Singularity.nonneg_dotProduct_of_mem_closure
       kind: theorem
       status: proved
