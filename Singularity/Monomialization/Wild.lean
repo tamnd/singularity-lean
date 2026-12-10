@@ -5,10 +5,11 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Monomialization.Wild.NewtonSquare
 import Singularity.Monomialization.Wild.PacketCount
 import Singularity.Monomialization.Wild.PacketDegree
+import Singularity.Monomialization.Wild.SeparatingPoly
 import Singularity.Monomialization.Wild.ToricUnit
 
 /-!
 # The wild cases of the one variable step
 
-Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the unit monomial in toric coordinates for the outside case (`Wild/ToricUnit.lean`), and the packet count of zeros at the radius `σ^{1/q}` for the inside case (`Wild/PacketCount.lean`), with its degree under a ring map into power series (`Wild/PacketDegree.lean`), and Newton's method for a square system over a henselian field (`Wild/NewtonSquare.lean`).
+Steps towards Statements O and X of Sections 16.5 and 16.6 of Volume 10 of the handbook in every transcendence degree over a perfect field: the unit monomial in toric coordinates for the outside case (`Wild/ToricUnit.lean`), and the packet count of zeros at the radius `σ^{1/q}` for the inside case (`Wild/PacketCount.lean`), with its degree under a ring map into power series (`Wild/PacketDegree.lean`), Newton's method for a square system over a henselian field (`Wild/NewtonSquare.lean`), and separating polynomials over an infinite field (`Wild/SeparatingPoly.lean`).
 -/
