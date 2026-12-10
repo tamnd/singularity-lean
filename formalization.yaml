@@ -35675,6 +35675,14 @@ status:
       kind: theorem
       status: proved
       note: "Volume 9, Theorem 7.4.27, part 4 (Theorem 6.11.10, part 4), of the handbook, with Theorem 7.4.19 and Lemma 7.2.3: HR in the case d = r + 1, with no named hypothesis. This is T3HRLargeProof.hasRationalHenselianSubfield_of_isAnalyticCompletion_rankOne with TemkinSplitDiscOver, KnafKuhlmannTrivialBaseRankOne and StepByPthRootProblem discharged by their proofs."
+    - name: Singularity.T3Main.hasPropertyM_of_hasRationalHenselianSubfield_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.50.7 (Theorem 7.5.36) of the handbook: HR gives M in the setting of Target T2 with a value group that is not finitely generated, with no named hypothesis. This is T3Assembly.hasPropertyM_of_hasRationalHenselianSubfield with RationalM discharged by T3RankOneDefectless.rationalM_holds."
+    - name: Singularity.T3Main.hasLocalUniformization_of_hasRationalHenselianSubfield_holds
+      kind: theorem
+      status: proved
+      note: "Volume 9, Proposition 3.50.7 and Lemma 3.45.6 of the handbook: HR gives local uniformization in the setting of Target T2 with a value group that is not finitely generated, with no named hypothesis. This is T3Assembly.hasLocalUniformization_of_hasRationalHenselianSubfield with RationalM discharged by T3RankOneDefectless.rationalM_holds."
     - name: Singularity.T3KernelTwo.localUniformizationDefectOneNotFinitelyGenerated_holds
       kind: theorem
       target: G4.1

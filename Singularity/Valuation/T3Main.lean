@@ -25,6 +25,7 @@ Target T3 is the wild case of corank one. Let `k` be an algebraically closed fie
 * `Singularity.T3Main.hrWith_fieldFn_holds`: Theorem 7.4.19, the case `d = m + 1`, with no named hypothesis.
 * `Singularity.T3Main.exists_isDenseCoordinates_holds`: Theorem 7.4.27, part 4, in a complete field, with no named hypothesis.
 * `Singularity.T3Main.hasRationalHenselianSubfield_of_isAnalyticCompletion_holds`: HR in the case `d = r + 1` (Theorem 7.4.27, part 4), with no named hypothesis.
+* `Singularity.T3Main.hasPropertyM_of_hasRationalHenselianSubfield_holds` and `Singularity.T3Main.hasLocalUniformization_of_hasRationalHenselianSubfield_holds`: HR gives M and local uniformization (Proposition 3.50.7), with no named hypothesis.
 
 ## The proof
 
@@ -191,6 +192,29 @@ theorem hasRationalHenselianSubfield_of_isAnalyticCompletion_holds (hr : 0 < r)
     (T3StepByPthRootProof.stepByPthRootProblem_holds p r) hr hS hL
 
 end HR
+
+section HRM
+
+variable {p r : ℕ} {k K Ω : Type u} [Field k] [IsAlgClosed k] [CharP k p] [Field K]
+  [Algebra k K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra.IsAlgebraic K Ω] [Algebra k Ω]
+  [IsScalarTower k K Ω] {V : ValuationSubring K} [Algebra k V] [IsScalarTower k V K]
+  {W : ValuationSubring Ω}
+
+/-- **HR gives M, with no named hypothesis** (Volume 9, Proposition 3.50.7 of the handbook, the step from part 3 to part 1, which is Theorem 7.5.36). Let `p` be a prime. In the setting of Target T2, let the value group of `V` not be finitely generated, and let HR(`K`) hold. Then `K` has the property M for `V`. This is `T3Assembly.hasPropertyM_of_hasRationalHenselianSubfield` with Theorem 7.5.30 (`T3RankOneDefectless.rationalM_holds`). -/
+theorem hasPropertyM_of_hasRationalHenselianSubfield_holds (hp : p.Prime)
+    (hS : IsT2Setting r k K Ω V W) (hfin : ¬ Module.Finite ℤ (Additive V.ValueGroupˣ))
+    (hHR : HasRationalHenselianSubfield r k K V W) : HasPropertyM k V :=
+  T3Assembly.hasPropertyM_of_hasRationalHenselianSubfield T3RankOneDefectless.rationalM_holds hp hS
+    hfin hHR
+
+/-- **HR gives local uniformization, with no named hypothesis** (Volume 9, Proposition 3.50.7 and Lemma 3.45.6 of the handbook). Let `p` be a prime. In the setting of Target T2, let the value group of `V` not be finitely generated, and let HR(`K`) hold. Then `V` has local uniformization. This is `T3Assembly.hasLocalUniformization_of_hasRationalHenselianSubfield` with Theorem 7.5.30 (`T3RankOneDefectless.rationalM_holds`). -/
+theorem hasLocalUniformization_of_hasRationalHenselianSubfield_holds (hp : p.Prime)
+    (hS : IsT2Setting r k K Ω V W) (hfin : ¬ Module.Finite ℤ (Additive V.ValueGroupˣ))
+    (hHR : HasRationalHenselianSubfield r k K V W) : HasLocalUniformization k V :=
+  T3Assembly.hasLocalUniformization_of_hasRationalHenselianSubfield
+    T3RankOneDefectless.rationalM_holds hp hS hfin hHR
+
+end HRM
 
 end T3Main
 
