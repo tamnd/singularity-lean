@@ -8,26 +8,28 @@ import Singularity.Control.LogBlowupChart
 /-!
 # The charts of the log blowup as base changes
 
-Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C`, a toric monoid `Q ⊆ ℤ^r` and monomials `e^a`. For a submonoid `N` of `ℤ^r` that contains `Q`, the subalgebra `R[e^c : c ∈ N]` of the localization `A` of `R` at the monomials is the base change `R ⊗_{𝔽_p[Q]} 𝔽_p[N]` (`LogChart.monoAlgEquiv`). This is the identification `B_j = R ⊗_{𝔽_p[Q]} 𝔽_p[P_j]` used in the proof of Proposition 9.1.2(c) of Volume 10 of the handbook (Kato [Kat94, (10.3)], Nizioł [Niz06, 4.3]). In particular `R[e^c : c ∈ N]` is flat over `𝔽_p[N]` (`LogChart.flat_monoAlgMap`).
+Let `R` be a Noetherian local ring that contains a field `𝕜` with at most one ring map to any ring (for example `𝔽_p` or `ℚ`), and let `C` be a log chart of `R`, with a toric monoid `Q ⊆ ℤ^r` and monomials `e^a`. For a submonoid `N` of `ℤ^r` that contains `Q`, the subalgebra `R[e^c : c ∈ N]` of the localization `A` of `R` at the monomials is the base change `R ⊗_{𝕜[Q]} 𝕜[N]` (`LogChart.monoAlgEquiv`). This is the identification `B_j = R ⊗_{𝕜[Q]} 𝕜[P_j]` used in the proof of Proposition 9.1.2(c) of Volume 10 of the handbook (Kato [Kat94, (10.3)], Nizioł [Niz06, 4.3]). In particular `R[e^c : c ∈ N]` is flat over `𝕜[N]` (`LogChart.flat_monoAlgMap`).
 
 ## The proof
 
 * If `S ⊆ G` generates the group `G`, then `k[G]` is the localization of `k[S]` at its monomials: a monomial `t^g`, `g = s₁ - s₂`, is `t^{s₁} / t^{s₂}` (`isLocalization_mapDomain`).
-* So `R ⊗_{𝔽_p[Q]} 𝔽_p[ℤ^r]` is the localization of `R` at the images `e^a` of the monomials of `𝔽_p[Q]`, that is `A`, and the map `r ⊗ t^c ↦ r e^c` to `A` is an isomorphism, being an `R`-algebra map between two localizations of `R` at the same monoid.
-* `R` is flat over `𝔽_p[Q]` (`LogChart.flat_monoMap`), so `R ⊗ 𝔽_p[N] → R ⊗ 𝔽_p[ℤ^r]` is injective. Hence `R ⊗ 𝔽_p[N] → A` is injective, with image `R[e^c : c ∈ N]`.
+* So `R ⊗_{𝕜[Q]} 𝕜[ℤ^r]` is the localization of `R` at the images `e^a` of the monomials of `𝕜[Q]`, that is `A`, and the map `r ⊗ t^c ↦ r e^c` to `A` is an isomorphism, being an `R`-algebra map between two localizations of `R` at the same monoid.
+* `R` is flat over `𝕜[Q]` (`LogChart.flat_monoMap`), so `R ⊗ 𝕜[N] → R ⊗ 𝕜[ℤ^r]` is injective. Hence `R ⊗ 𝕜[N] → A` is injective, with image `R[e^c : c ∈ N]`.
 
 ## Main definitions
 
-* `LogChart.laurentMap C p`: the ring map `𝔽_p[ℤ^r] → A`, `t^c ↦ e^c`.
-* `LogChart.monoAlgMap C p N`: the ring map `𝔽_p[N] → R[e^c : c ∈ N]`, `t^c ↦ e^c`.
-* `LogChart.monoAlgEquiv C p hN`: the isomorphism `R ⊗_{𝔽_p[Q]} 𝔽_p[N] ≅ R[e^c : c ∈ N]`.
+* `LogChart.laurentMap C 𝕜`: the ring map `𝕜[ℤ^r] → A`, `t^c ↦ e^c`.
+* `LogChart.monoAlgMap C 𝕜 N`: the ring map `𝕜[N] → R[e^c : c ∈ N]`, `t^c ↦ e^c`.
+* `LogChart.monoAlgEquiv C 𝕜 hN`: the isomorphism `R ⊗_{𝕜[Q]} 𝕜[N] ≅ R[e^c : c ∈ N]`.
 
 ## Main results
 
 * `isLocalization_mapDomain`: `k[G]` is the localization of `k[S]` at its monomials when `S` generates `G`.
-* `LogChart.flat_monoAlgMap`: `R[e^c : c ∈ N]` is flat over `𝔽_p[N]`.
-* The instances `IsNoetherianRing` and `CharP p` on the chart `B_j` (`LogBlowup.chartAlg`) and on its local rings `(B_j)_𝔮` (the first from Mathlib's instance for localizations).
+* `LogChart.flat_monoAlgMap`: `R[e^c : c ∈ N]` is flat over `𝕜[N]`.
+* The instances `IsNoetherianRing` and, in characteristic `p`, `CharP p` on the chart `B_j` (`LogBlowup.chartAlg`) and on its local rings `(B_j)_𝔮` (the first from Mathlib's instance for localizations).
 -/
+
+universe u
 
 namespace Singularity
 
@@ -87,7 +89,7 @@ end MapDomain
 
 namespace LogChart
 
-variable {R : Type*} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P)
+variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R} (C : LogChart R P)
 
 /-- The monomials `c ↦ e^c` of the localization of `R` at the monomials, as a multiplicative map. -/
 noncomputable def locMonoHom : Multiplicative (Fin C.rank → ℤ) →* Localization C.monoSubmonoid where
@@ -95,36 +97,34 @@ noncomputable def locMonoHom : Multiplicative (Fin C.rank → ℤ) →* Localiza
   map_one' := C.locMono_zero
   map_mul' _ _ := C.locMono_add _ _
 
-section CharP
+section BaseRing
 
-variable (p : ℕ) [CharP R p]
+variable (𝕜 : Type*) [CommRing 𝕜] [Algebra 𝕜 R]
 
-attribute [local instance 10] ZMod.algebra
-
-/-- The ring map `𝔽_p[ℤ^r] → A`, `t^c ↦ e^c`, to the localization `A` of `R` at the monomials. -/
+/-- The ring map `𝕜[ℤ^r] → A`, `t^c ↦ e^c`, to the localization `A` of `R` at the monomials. -/
 noncomputable def laurentMap :
-    AddMonoidAlgebra (ZMod p) (Fin C.rank → ℤ) →+* Localization C.monoSubmonoid :=
-  liftNCRingHom ((algebraMap R _).comp (algebraMap (ZMod p) R)) C.locMonoHom
+    AddMonoidAlgebra 𝕜 (Fin C.rank → ℤ) →+* Localization C.monoSubmonoid :=
+  liftNCRingHom ((algebraMap R _).comp (algebraMap 𝕜 R)) C.locMonoHom
     fun _ _ => Commute.all _ _
 
-theorem laurentMap_single (c : Fin C.rank → ℤ) (a : ZMod p) :
-    C.laurentMap p (single c a) = algebraMap R _ (algebraMap (ZMod p) R a) * C.locMono c := by
+theorem laurentMap_single (c : Fin C.rank → ℤ) (a : 𝕜) :
+    C.laurentMap 𝕜 (single c a) = algebraMap R _ (algebraMap 𝕜 R a) * C.locMono c := by
   simp [laurentMap, locMonoHom]
 
-/-- On `𝔽_p[Q]` the map `t^c ↦ e^c` is the map `𝔽_p[Q] → R` followed by the localization. -/
+/-- On `𝕜[Q]` the map `t^c ↦ e^c` is the map `𝕜[Q] → R` followed by the localization. -/
 theorem laurentMap_comp_mapDomainRingHom :
-    (C.laurentMap p).comp (mapDomainRingHom (ZMod p) C.monoid.subtype) =
-      (algebraMap R _).comp (C.monoMap (ZMod p)) := by
+    (C.laurentMap 𝕜).comp (mapDomainRingHom 𝕜 C.monoid.subtype) =
+      (algebraMap R _).comp (C.monoMap 𝕜) := by
   refine AddMonoidAlgebra.ringHom_ext (fun a => ?_) (fun a => ?_)
   · simp [laurentMap_single, monoMap_single, C.mono_zero]
   · simp [laurentMap_single, monoMap_single, locMono_coe]
 
-/-- The images of the monomials of `𝔽_p[Q]` in `R` are the monomials of `R`. -/
+/-- The images of the monomials of `𝕜[Q]` in `R` are the monomials of `R`. -/
 theorem algebraMapSubmonoid_eq :
-    letI := (C.monoMap (ZMod p)).toAlgebra
-    Algebra.algebraMapSubmonoid R (MonoidHom.mrange (AddMonoidAlgebra.of (ZMod p) C.monoid)) =
+    letI := (C.monoMap 𝕜).toAlgebra
+    Algebra.algebraMapSubmonoid R (MonoidHom.mrange (AddMonoidAlgebra.of 𝕜 C.monoid)) =
       C.monoSubmonoid := by
-  let _ := (C.monoMap (ZMod p)).toAlgebra
+  let _ := (C.monoMap 𝕜).toAlgebra
   ext x
   simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map, MonoidHom.mem_mrange]
   constructor
@@ -134,10 +134,10 @@ theorem algebraMapSubmonoid_eq :
     exact ⟨_, ⟨Multiplicative.ofAdd a, rfl⟩,
       by simp [RingHom.algebraMap_toAlgebra, of_apply, monoMap_single_one]⟩
 
-/-- The ring map `𝔽_p[N] → R[e^c : c ∈ N]`, `t^c ↦ e^c`. -/
+/-- The ring map `𝕜[N] → R[e^c : c ∈ N]`, `t^c ↦ e^c`. -/
 noncomputable def monoAlgMap (N : AddSubmonoid (Fin C.rank → ℤ)) :
-    AddMonoidAlgebra (ZMod p) N →+* C.monoAlg N :=
-  ((C.laurentMap p).comp (mapDomainRingHom (ZMod p) N.subtype)).codRestrict (C.monoAlg N).toSubring
+    AddMonoidAlgebra 𝕜 N →+* C.monoAlg N :=
+  ((C.laurentMap 𝕜).comp (mapDomainRingHom 𝕜 N.subtype)).codRestrict (C.monoAlg N).toSubring
     fun t => by
       induction t using AddMonoidAlgebra.induction_linear with
       | zero => simp
@@ -150,60 +150,60 @@ noncomputable def monoAlgMap (N : AddSubmonoid (Fin C.rank → ℤ)) :
         exact mul_mem (Subalgebra.algebraMap_mem _ _) (locMono_mem_monoAlg c.2)
 
 @[simp]
-theorem coe_monoAlgMap (N : AddSubmonoid (Fin C.rank → ℤ)) (t : AddMonoidAlgebra (ZMod p) N) :
-    (C.monoAlgMap p N t : Localization C.monoSubmonoid) =
-      C.laurentMap p (mapDomain N.subtype t) :=
+theorem coe_monoAlgMap (N : AddSubmonoid (Fin C.rank → ℤ)) (t : AddMonoidAlgebra 𝕜 N) :
+    (C.monoAlgMap 𝕜 N t : Localization C.monoSubmonoid) =
+      C.laurentMap 𝕜 (mapDomain N.subtype t) :=
   rfl
 
-omit [CharP R p] in
-/-- `𝔽_p[Q] → 𝔽_p[N] → 𝔽_p[ℤ^r]` is the map `𝔽_p[Q] → 𝔽_p[ℤ^r]`. -/
+omit [Algebra 𝕜 R] in
+/-- `𝕜[Q] → 𝕜[N] → 𝕜[ℤ^r]` is the map `𝕜[Q] → 𝕜[ℤ^r]`. -/
 theorem mapDomainRingHom_subtype_comp_inclusion {N : AddSubmonoid (Fin C.rank → ℤ)}
     (hN : C.monoid ≤ N) :
-    (mapDomainRingHom (ZMod p) N.subtype).comp
-        (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)) =
-      mapDomainRingHom (ZMod p) C.monoid.subtype := by
+    (mapDomainRingHom 𝕜 N.subtype).comp
+        (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)) =
+      mapDomainRingHom 𝕜 C.monoid.subtype := by
   rw [← mapDomainRingHom_comp]
   rfl
 
-/-- The `R`-algebra map `R ⊗_{𝔽_p[Q]} 𝔽_p[N] → A`, `r ⊗ t^c ↦ r e^c`. -/
+/-- The `R`-algebra map `R ⊗_{𝕜[Q]} 𝕜[N] → A`, `r ⊗ t^c ↦ r e^c`. -/
 noncomputable def tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) :
-    letI := (C.monoMap (ZMod p)).toAlgebra
-    letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-    R ⊗[AddMonoidAlgebra (ZMod p) C.monoid] AddMonoidAlgebra (ZMod p) N →ₐ[R]
+    letI := (C.monoMap 𝕜).toAlgebra
+    letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+    R ⊗[AddMonoidAlgebra 𝕜 C.monoid] AddMonoidAlgebra 𝕜 N →ₐ[R]
       Localization C.monoSubmonoid :=
-  letI := (C.monoMap (ZMod p)).toAlgebra
-  letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-  Algebra.TensorProduct.lift (S := R) (A := R) (B := AddMonoidAlgebra (ZMod p) N)
+  letI := (C.monoMap 𝕜).toAlgebra
+  letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+  Algebra.TensorProduct.lift (S := R) (A := R) (B := AddMonoidAlgebra 𝕜 N)
     (Algebra.ofId R _)
-    { (C.laurentMap p).comp (mapDomainRingHom (ZMod p) N.subtype) with
+    { (C.laurentMap 𝕜).comp (mapDomainRingHom 𝕜 N.subtype) with
       commutes' := fun t => by
-        rw [IsScalarTower.algebraMap_apply (AddMonoidAlgebra (ZMod p) C.monoid) R
+        rw [IsScalarTower.algebraMap_apply (AddMonoidAlgebra 𝕜 C.monoid) R
           (Localization C.monoSubmonoid) t]
-        change C.laurentMap p (mapDomainRingHom (ZMod p) N.subtype
-          (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN) t)) =
-            algebraMap R _ (C.monoMap (ZMod p) t)
-        rw [← RingHom.comp_apply (mapDomainRingHom (ZMod p) N.subtype),
+        change C.laurentMap 𝕜 (mapDomainRingHom 𝕜 N.subtype
+          (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN) t)) =
+            algebraMap R _ (C.monoMap 𝕜 t)
+        rw [← RingHom.comp_apply (mapDomainRingHom 𝕜 N.subtype),
           mapDomainRingHom_subtype_comp_inclusion, ← RingHom.comp_apply,
           laurentMap_comp_mapDomainRingHom, RingHom.comp_apply] }
     fun _ _ => Commute.all _ _
 
 theorem tensorMonoAlgHom_tmul {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) (x : R)
-    (t : AddMonoidAlgebra (ZMod p) N) :
-    letI := (C.monoMap (ZMod p)).toAlgebra
-    letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-    C.tensorMonoAlgHom p hN (x ⊗ₜ t) = algebraMap R _ x * C.monoAlgMap p N t :=
+    (t : AddMonoidAlgebra 𝕜 N) :
+    letI := (C.monoMap 𝕜).toAlgebra
+    letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+    C.tensorMonoAlgHom 𝕜 hN (x ⊗ₜ t) = algebraMap R _ x * C.monoAlgMap 𝕜 N t :=
   rfl
 
 theorem range_tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) :
-    (C.tensorMonoAlgHom p hN).range = C.monoAlg N := by
-  let _ := (C.monoMap (ZMod p)).toAlgebra
-  let _ := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
+    (C.tensorMonoAlgHom 𝕜 hN).range = C.monoAlg N := by
+  let _ := (C.monoMap 𝕜).toAlgebra
+  let _ := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
   refine le_antisymm ?_ (Algebra.adjoin_le ?_)
   · rintro _ ⟨x, rfl⟩
     induction x using TensorProduct.inductionOn with
     | tmul x t =>
       rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, tensorMonoAlgHom_tmul]
-      exact mul_mem (Subalgebra.algebraMap_mem _ _) (C.monoAlgMap p N t).2
+      exact mul_mem (Subalgebra.algebraMap_mem _ _) (C.monoAlgMap 𝕜 N t).2
     | add x y hx hy =>
       rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_add]
       exact add_mem hx hy
@@ -213,40 +213,45 @@ theorem range_tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.m
       mapDomain_single, laurentMap_single]
     simp
 
-variable [Fact p.Prime] [IsNoetherianRing R]
+end BaseRing
+
+section BaseField
+
+variable (𝕜 : Type*) [Field 𝕜] [Algebra 𝕜 R] [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+  [IsNoetherianRing R]
 
 theorem injective_tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) :
-    Function.Injective (C.tensorMonoAlgHom p hN) := by
-  let T := AddMonoidAlgebra (ZMod p) C.monoid
-  let TG := AddMonoidAlgebra (ZMod p) (Fin C.rank → ℤ)
+    Function.Injective (C.tensorMonoAlgHom 𝕜 hN) := by
+  let T := AddMonoidAlgebra 𝕜 C.monoid
+  let TG := AddMonoidAlgebra 𝕜 (Fin C.rank → ℤ)
   let A := Localization C.monoSubmonoid
-  let _ : Algebra T R := (C.monoMap (ZMod p)).toAlgebra
-  let _ : Algebra T (AddMonoidAlgebra (ZMod p) N) :=
-    (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-  let _ : Algebra T TG := (mapDomainRingHom (ZMod p) C.monoid.subtype).toAlgebra
-  have : Module.Flat T R := C.flat_monoMap (ZMod p)
-  -- The inclusion `𝔽_p[N] → 𝔽_p[ℤ^r]` over `𝔽_p[Q]`.
-  let ι : AddMonoidAlgebra (ZMod p) N →ₐ[T] TG :=
-    { mapDomainRingHom (ZMod p) N.subtype with
+  let _ : Algebra T R := (C.monoMap 𝕜).toAlgebra
+  let _ : Algebra T (AddMonoidAlgebra 𝕜 N) :=
+    (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+  let _ : Algebra T TG := (mapDomainRingHom 𝕜 C.monoid.subtype).toAlgebra
+  have : Module.Flat T R := C.flat_monoMap 𝕜
+  -- The inclusion `𝕜[N] → 𝕜[ℤ^r]` over `𝕜[Q]`.
+  let ι : AddMonoidAlgebra 𝕜 N →ₐ[T] TG :=
+    { mapDomainRingHom 𝕜 N.subtype with
       commutes' := fun t => by
-        change mapDomainRingHom (ZMod p) N.subtype
-          (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN) t) =
-            mapDomainRingHom (ZMod p) C.monoid.subtype t
+        change mapDomainRingHom 𝕜 N.subtype
+          (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN) t) =
+            mapDomainRingHom 𝕜 C.monoid.subtype t
         rw [← RingHom.comp_apply, mapDomainRingHom_subtype_comp_inclusion] }
-  have hι : Function.Injective ι := mapDomain_injective (R := ZMod p) N.subtype_injective
-  -- `R ⊗ 𝔽_p[ℤ^r]` is the localization of `R` at the monomials.
-  have hG : IsLocalization (MonoidHom.mrange (AddMonoidAlgebra.of (ZMod p) C.monoid)) TG :=
-    isLocalization_mapDomain (ZMod p) C.monoid C.isToric.closure_eq_top
+  have hι : Function.Injective ι := mapDomain_injective (R := 𝕜) N.subtype_injective
+  -- `R ⊗ 𝕜[ℤ^r]` is the localization of `R` at the monomials.
+  have hG : IsLocalization (MonoidHom.mrange (AddMonoidAlgebra.of 𝕜 C.monoid)) TG :=
+    isLocalization_mapDomain 𝕜 C.monoid C.isToric.closure_eq_top
   have hloc : IsLocalization C.monoSubmonoid (R ⊗[T] TG) := by
-    rw [← C.algebraMapSubmonoid_eq p]
+    rw [← C.algebraMapSubmonoid_eq 𝕜]
     infer_instance
   let φ : R ⊗[T] TG →ₐ[R] A := Algebra.TensorProduct.lift (S := R) (A := R) (B := TG)
     (Algebra.ofId R A)
-    { C.laurentMap p with
+    { C.laurentMap 𝕜 with
       commutes' := fun t => by
         rw [IsScalarTower.algebraMap_apply T R A t]
-        change C.laurentMap p (mapDomainRingHom (ZMod p) C.monoid.subtype t) =
-          algebraMap R A (C.monoMap (ZMod p) t)
+        change C.laurentMap 𝕜 (mapDomainRingHom 𝕜 C.monoid.subtype t) =
+          algebraMap R A (C.monoMap 𝕜 t)
         rw [← RingHom.comp_apply, laurentMap_comp_mapDomainRingHom, RingHom.comp_apply] }
     fun _ _ => Commute.all _ _
   have hφ : Function.Injective φ := by
@@ -256,7 +261,7 @@ theorem injective_tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN :
     exact (IsLocalization.algEquiv C.monoSubmonoid (R ⊗[T] TG) A).injective
   have hl : Function.Injective (LinearMap.lTensor R ι.toLinearMap) :=
     Module.Flat.lTensor_preserves_injective_linearMap _ hι
-  have heq : ⇑(C.tensorMonoAlgHom p hN) = φ ∘ LinearMap.lTensor R ι.toLinearMap := by
+  have heq : ⇑(C.tensorMonoAlgHom 𝕜 hN) = φ ∘ LinearMap.lTensor R ι.toLinearMap := by
     ext x
     induction x using TensorProduct.inductionOn with
     | tmul x t => rfl
@@ -264,45 +269,45 @@ theorem injective_tensorMonoAlgHom {N : AddSubmonoid (Fin C.rank → ℤ)} (hN :
   rw [heq]
   exact hφ.comp hl
 
-/-- **The chart `R[e^c : c ∈ N]` as a base change.** Let `R` be a Noetherian local ring of characteristic `p` with a log chart `C` and let `N` be a submonoid of `ℤ^r` that contains `Q`. Then `R ⊗_{𝔽_p[Q]} 𝔽_p[N] ≅ R[e^c : c ∈ N]` by `r ⊗ t^c ↦ r e^c`. -/
+/-- **The chart `R[e^c : c ∈ N]` as a base change.** Let `R` be a Noetherian local ring that contains a field `𝕜` with at most one ring map to any ring, with a log chart `C`, and let `N` be a submonoid of `ℤ^r` that contains `Q`. Then `R ⊗_{𝕜[Q]} 𝕜[N] ≅ R[e^c : c ∈ N]` by `r ⊗ t^c ↦ r e^c`. -/
 noncomputable def monoAlgEquiv {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) :
-    letI := (C.monoMap (ZMod p)).toAlgebra
-    letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-    R ⊗[AddMonoidAlgebra (ZMod p) C.monoid] AddMonoidAlgebra (ZMod p) N ≃ₐ[R] C.monoAlg N :=
-  letI := (C.monoMap (ZMod p)).toAlgebra
-  letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-  (AlgEquiv.ofInjective _ (C.injective_tensorMonoAlgHom p hN)).trans
-    (Subalgebra.equivOfEq _ _ (C.range_tensorMonoAlgHom p hN))
+    letI := (C.monoMap 𝕜).toAlgebra
+    letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+    R ⊗[AddMonoidAlgebra 𝕜 C.monoid] AddMonoidAlgebra 𝕜 N ≃ₐ[R] C.monoAlg N :=
+  letI := (C.monoMap 𝕜).toAlgebra
+  letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+  (AlgEquiv.ofInjective _ (C.injective_tensorMonoAlgHom 𝕜 hN)).trans
+    (Subalgebra.equivOfEq _ _ (C.range_tensorMonoAlgHom 𝕜 hN))
 
 theorem coe_monoAlgEquiv_tmul {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) (x : R)
-    (t : AddMonoidAlgebra (ZMod p) N) :
-    letI := (C.monoMap (ZMod p)).toAlgebra
-    letI := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
-    (C.monoAlgEquiv p hN (x ⊗ₜ t) : Localization C.monoSubmonoid) =
-      algebraMap R _ x * C.monoAlgMap p N t :=
+    (t : AddMonoidAlgebra 𝕜 N) :
+    letI := (C.monoMap 𝕜).toAlgebra
+    letI := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
+    (C.monoAlgEquiv 𝕜 hN (x ⊗ₜ t) : Localization C.monoSubmonoid) =
+      algebraMap R _ x * C.monoAlgMap 𝕜 N t :=
   rfl
 
-/-- **`R[e^c : c ∈ N]` is flat over `𝔽_p[N]`**, as the base change of the flat map `𝔽_p[Q] → R`. -/
+/-- **`R[e^c : c ∈ N]` is flat over `𝕜[N]`**, as the base change of the flat map `𝕜[Q] → R`. -/
 theorem flat_monoAlgMap {N : AddSubmonoid (Fin C.rank → ℤ)} (hN : C.monoid ≤ N) :
-    (C.monoAlgMap p N).Flat := by
-  let T := AddMonoidAlgebra (ZMod p) C.monoid
-  let TN := AddMonoidAlgebra (ZMod p) N
-  let _ : Algebra T R := (C.monoMap (ZMod p)).toAlgebra
-  let _ : Algebra T TN := (mapDomainRingHom (ZMod p) (AddSubmonoid.inclusion hN)).toAlgebra
+    (C.monoAlgMap 𝕜 N).Flat := by
+  let T := AddMonoidAlgebra 𝕜 C.monoid
+  let TN := AddMonoidAlgebra 𝕜 N
+  let _ : Algebra T R := (C.monoMap 𝕜).toAlgebra
+  let _ : Algebra T TN := (mapDomainRingHom 𝕜 (AddSubmonoid.inclusion hN)).toAlgebra
   let _ : Algebra TN (R ⊗[T] TN) := Algebra.TensorProduct.rightAlgebra
-  have : Module.Flat T R := C.flat_monoMap (ZMod p)
+  have : Module.Flat T R := C.flat_monoMap 𝕜
   have hflat : (algebraMap TN (R ⊗[T] TN)).Flat := by
     rw [RingHom.flat_algebraMap_iff]
     exact Module.Flat.isBaseChange T TN R (R ⊗[T] TN)
       (Algebra.IsPushout.out (R := T) (S := TN) (R' := R) (S' := R ⊗[T] TN))
-  have h : C.monoAlgMap p N = (C.monoAlgEquiv p hN).toRingHom.comp (algebraMap TN _) := by
+  have h : C.monoAlgMap 𝕜 N = (C.monoAlgEquiv 𝕜 hN).toRingHom.comp (algebraMap TN _) := by
     refine RingHom.ext fun t => Subtype.ext ?_
-    change _ = ((C.monoAlgEquiv p hN (1 ⊗ₜ t) : C.monoAlg N) : Localization C.monoSubmonoid)
+    change _ = ((C.monoAlgEquiv 𝕜 hN (1 ⊗ₜ t) : C.monoAlg N) : Localization C.monoSubmonoid)
     rw [coe_monoAlgEquiv_tmul, map_one, one_mul]
   rw [h]
-  exact RingHom.Flat.comp hflat (.of_bijective (C.monoAlgEquiv p hN).bijective)
+  exact RingHom.Flat.comp hflat (.of_bijective (C.monoAlgEquiv 𝕜 hN).bijective)
 
-end CharP
+end BaseField
 
 end LogChart
 

@@ -177,8 +177,10 @@ theorem IsNormalizedBlowup.isRegularScheme_and_isSncDivisor [IsIntegral W] [IsNo
       IsSncAt (stalkIdeal (π.comap ρ).radical x') := fun x' => by
     have := hp (ρ x')
     obtain ⟨C, n, q, σ, -, hσ, hQ, hreg, hq⟩ := h (ρ x')
+    let _ := ZMod.algebra (W.presheaf.stalk (ρ x')) p
     rw [Fan.stalkIdeal_radical, stalkIdeal_comap]
-    exact hρ.isRegularLocalRing_and_isSncAt_stalk_of_isRegular hN hW h𝔞 x' C p q hq hσ hQ hreg
+    exact hρ.isRegularLocalRing_and_isSncAt_stalk_of_isRegular hN hW h𝔞 x' C (ZMod p) q hq hσ hQ
+      hreg
   exact ⟨fun x' => (key x').1, fun x' => (key x').2⟩
 
 /-- Under the hypotheses of `IsNormalizedBlowup.isRegularScheme_and_isSncDivisor`, a normalized
