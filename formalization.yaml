@@ -96489,3 +96489,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Smooth base change of log regularity, Statement P(a2) (node SG0V10110G), item PC.6, stalks of an affine space: the local ring of A(n; Y) at z, n finite, is log regular for every ideal with the radical of the product of P O and all the t_v, when O_{Y,y} is Noetherian, contains a prime field and is log regular for P. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsAffineModelIn.of_localRing_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): a finitely generated k-subalgebra with the same local ring as an affine model of L is an affine model of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.withModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): replacing the model of a monomial chart by an affine model with the same local ring gives a monomial chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.HasPolynomialModel
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): hypothesis (H5'''') of item SC7b, K = k(t, θ) with θ a unit-derivative root of a monic polynomial over k[t], separable over k(t), and each α(t_i) a polynomial in X over the local ring of k[t, θ]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.Configuration.HasPolynomialModels
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): every formal flow of a configuration has a polynomial model (H5''''). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.PolynomialConclusionsUpToCorank
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): every configuration of corank at most c with polynomial models has a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ConclusionsUpToCorank.polynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): conclusions up to a corank for all configurations give them for configurations with polynomial models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.CorankZeroTight
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3, Part 2 (map node SG0V10010K): the open claim that in corank 0, for configurations with polynomial models, each formal flow has radius equal to its cap or is tight at its radius (item SC5b). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.RescaledBaseCase
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3, Part 2 and Definition 21.1.2, clause (3b) (map node SG0V10010K): the open claim that at a chart of the shape of corankZero_model_etale, some toric refinement makes the rescaled coefficients of the coordinates and of the new monomials integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.conclusionsUpToCorank_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC8d). Volume 10, Section 21.3 (map node SG0V10010K): over a perfect field, given RescaledBaseCase and CorankZeroTight, every configuration of corank 0 with ground-fixing flows and polynomial models has a conclusion. The axioms are propext, Classical.choice and Quot.sound.'

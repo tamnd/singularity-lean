@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- New `Charts/Proof/CorankZeroCase`, item SC8d of the proof of Statement C: the corank `0` case of the induction on the corank, every configuration of corank `0` with ground-fixing flows and polynomial models has a conclusion (`Charts.conclusionsUpToCorank_zero`), with the polynomial model hypothesis (H5'') of item SC7b (`Charts.FormalFlow.HasPolynomialModel`, `Charts.Configuration.HasPolynomialModels`, `Charts.PolynomialConclusionsUpToCorank`), given the named open hypotheses `Charts.RescaledBaseCase` (integrality of the rescaled coefficients of the chart generators) and `Charts.CorankZeroTight` (tightness in corank `0`), and the change of model of a monomial chart with the same local ring (`Charts.IsAffineModelIn.of_localRing_eq`, `Charts.IsMonomialChart.withModel`).
 - New `Control/LogRefinementControl` and `Control/NormalizedBlowupLocalIso`, part of item PC.4 of the proof of Statement P: the converse of Proposition 9.3.3 at a good point, Proposition 9.3.3 at a point over `w` with local data, and normalized blowups along locally principal ideals (`controlsAt_iff_of_isLogRefinement`, `exists_liesOver_norm_taylorCoeffIdeal_eq_of_nhds`, `IsNormalizedBlowup.isIso_restrict_of_isInvertibleInverseImage`) (#3183)
 
 ## 0.11.170 - 2026-12-11
