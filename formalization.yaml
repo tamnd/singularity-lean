@@ -82045,6 +82045,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W6 (second part). Volume 10, the inside wild case of the one variable step: the packet degree under a ring map H from A[X] into power series, A a subring of F containing a and the coefficients of psi: if H(G) has norm sigma and degree e > 0 at r, every non-zero n_{k,i} has norm |n_{k,i}| and degree 0 under H, and every H(P_k) converges at r, then H(psi) has degree e m at r and its norm N has N^q = V_m. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.absVal_pow_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: for a minimal power approximation (a, j) of U over F at radius dist(U, F), every zero tau of a non-zero polynomial over F of degree less than q has |U^q - a| < |U - tau|^q (Proposition 15.3.7(1)). Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.exists_mem_absVal_sub_pow_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: the choice of the centre: if 0 < delta = dist(U, F) and sigma_0 < delta^q, some c in F has c = 0 or |U - c| < |U|, delta <= |U - c| and sigma_0 |U - c|^q < delta^(2q).'
+    - name: Singularity.Monomialization.normalizedGap_lt_sq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: property (2), sigma < omega^2 for omega = (delta/|b|)^q when sigma_0 |b|^q < delta^(2q).'
+    - name: Singularity.Monomialization.absVal_normalizedApprox_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: property (1), the normalized approximant has absolute value at most 1.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.normalizedGap_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: property (4), every zero tau of a non-zero polynomial over F of degree less than q has sigma < |T - tau|^q, the hypothesis of the packet count. Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.card_roots_comp_filter_le_pot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: property (5), psi(bY + c) has at most pot(F, U, psi) zeros tau with |tau - T|^q <= sigma.'
+    - name: Singularity.Monomialization.IsMinimalPowerApproximation.exists_normalized
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4: in case W-in there are c, b in F with R = |b| = |U - c| >= delta, c = 0 or |U - c| < |U|, and sigma_0 R^q < delta^(2q), such that T = (U - c)/b and the normalized approximant satisfy properties (1) to (5). Assumes Omega algebraically closed.'
+    - name: Singularity.Monomialization.IsKrasnerPair.distance_adjoinOne
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, Definition 15.4.2 (K3): for a Krasner pair (a, j) of a state (l, U) with j >= 1, dist(U, l(a)) = dist(U, l).'
+    - name: Singularity.Monomialization.IsKrasnerPair.exists_normalized
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W7. Volume 10, the normalization of the inside wild case, the first claim after Statement 16.6.4, for a Krasner pair (a, j) of a state (l, U) in case W-in: with F = l(a), delta = dist(U, l), q = p^j and sigma_0 = |U^q - a| there are c, b in F with R = |b| = |U - c| >= delta, c = 0 or |U - c| < |U|, sigma_0 R^q < delta^(2q), and for T = (U - c)/b, a'' = (a - c^q)/b^q, omega = (delta/R)^q, sigma = sigma_0/R^q: |T| = 1, |a''| <= 1, F(T) = F(U), sigma < omega^2, |a'' - g^p| >= omega for g in F, the root separation hypothesis of the packet count, and at most pot(F, U, psi) zeros of psi(bY + c) with |tau - T|^q <= sigma. Assumes Omega algebraically closed.'
     - name: Singularity.Monomialization.absVal_adjMonomial_eq_absVal_toricZMonomial
       kind: theorem
       status: proved
