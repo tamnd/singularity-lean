@@ -660,7 +660,7 @@ theorem exists_radicalComponent_sub_lt {k Ω : Type*} [Field k] [IsAlgClosed k] 
   have hB : GradedPBasis (W.valuation.comap (algebraMap B Ω)) p
       fun a : Fin r → Fin p => ∏ i, zB i ^ (a i : ℕ) :=
     gradedPBasis_henselization hBdef hz hz0
-      (hC.algebraicIndependent.comp _ (Option.some_injective _)) h1 (fun _ => rfl) _
+      (hC.algebraicIndependent.comp some (Option.some_injective _)) h1 (fun _ => rfl) _
       fun _ _ => Iff.rfl
   have hx : ∀ a : Fin r → Fin p, ∃ d : Fin r → ℕ, ∏ i, zB i ^ (a i : ℕ) = ∏ j, zB j ^ d j :=
     fun a => ⟨fun j => a j, rfl⟩

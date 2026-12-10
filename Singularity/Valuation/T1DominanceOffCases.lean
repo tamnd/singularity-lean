@@ -142,7 +142,7 @@ theorem false_of_le_one {k Ω : Type*} [Field k] [IsAlgClosed k] {p : ℕ} [Char
   -- The graded `p`-basis of `B` and the immediate extension `L/B`.
   have hB : GradedPBasis v p fun a : Fin r → Fin p => ∏ i, zB i ^ (a i : ℕ) :=
     gradedPBasis_henselization hBdef hz hz0
-      (hC.algebraicIndependent.comp _ (Option.some_injective _)) h1 (fun _ => rfl) v
+      (hC.algebraicIndependent.comp some (Option.some_injective _)) h1 (fun _ => rfl) v
       fun _ _ => Iff.rfl
   have hL : ImmediateOver v wN := by
     refine immediateOver_of_values wN (fun _ _ => Iff.rfl) (fun u hu => ?_) fun u hu => ?_

@@ -136,7 +136,7 @@ theorem frobeniusDescentRational_holds (p r : ℕ) : FrobeniusDescentRational.{u
   have : CharP B p := charP_of_injective_algebraMap (algebraMap k B).injective p
   have hz0 : ∀ i, z i ≠ 0 := fun i => hC.algebraicIndependent.ne_zero (some i)
   have hind : AlgebraicIndependent k z :=
-    hC.algebraicIndependent.comp _ (Option.some_injective _)
+    hC.algebraicIndependent.comp some (Option.some_injective _)
   have hzB : ∀ i, z i ∈ B := fun i => mem_base i
   have h1 := baseValues_holds p r k K Ω V W hS z L θ₀ θ hz hC hD
   obtain ⟨cs, hcs⟩ := transcendentalLimit_holds p r k K Ω V W hS z L θ₀ θ hz hC hD

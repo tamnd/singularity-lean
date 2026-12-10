@@ -405,7 +405,7 @@ theorem exists_isCutLinearlyDominant_of_goodCentre {k Ω : Type*} [Field k] [IsA
       W.valuation (algebraMap B Ω a) ≤ W.valuation (algebraMap B Ω b) := fun _ _ => Iff.rfl
   have hB : GradedPBasis v p fun a : Fin r → Fin p => ∏ i, zB i ^ (a i : ℕ) :=
     gradedPBasis_henselization hBdef hz hz0
-      (hC.algebraicIndependent.comp _ (Option.some_injective _)) h1 (fun _ => rfl) v hvB
+      (hC.algebraicIndependent.comp some (Option.some_injective _)) h1 (fun _ => rfl) v hvB
   have hx : ∀ a : Fin r → Fin p, ∃ d : Fin r → ℕ, ∏ i, zB i ^ (a i : ℕ) = ∏ j, zB j ^ d j :=
     fun a => ⟨fun j => a j, rfl⟩
   have hKbox : ∀ b : B, IsBoxSum (p ^ n) zB b := isBoxSum_of_gradedPBasis hB hx n
