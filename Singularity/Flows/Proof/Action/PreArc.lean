@@ -10,9 +10,10 @@ import Singularity.Flows.Proof.Action.RestrictedLift
 
 This file is part 3 of item F37 of the plan for Statement F (issue #1434). It proves the
 isometry bound for the arc of a restricted series lift, and assembles the pre-arc: a curve
-setting for `(K, v)` gives a pre-arc with large residue field
-(`Singularity.Arc.preArcWithLargeResidueField_of_curveSetting`). The existence of restricted
-series lifts comes from item F37L (`Singularity.Arc.existsRestrictedSeriesLift`).
+setting for `(K, v)` with a restricted series lift that is not uniformly small on `η(K)` gives a
+pre-arc with large residue field (`Singularity.Arc.preArcWithLargeResidueField_of_lift`). The
+existence of restricted series lifts in general comes from item F37L
+(`Singularity.Arc.existsRestrictedSeriesLift`).
 
 The isometry bound (`Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc`). Let `h` be an
 isometric automorphism of `P` over `k` fixing `η(K)`, and put `ρ = h(λ) / λ`. Choose a Gauss
@@ -28,7 +29,7 @@ bound `|h(φ_m(g)) - φ_m(g)| |λ|^m ≤ c |η(g)|`.
 ## Main results
 
 * `Singularity.Arc.CurveSetting.arcCoeffsMovedLe_arc`.
-* `Singularity.Arc.preArcWithLargeResidueField_of_curveSetting`.
+* `Singularity.Arc.preArcWithLargeResidueField_of_lift`.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology
@@ -155,15 +156,15 @@ theorem arcCoeffsMovedLe_arc (h : S.P ≃ₐ[k] S.P)
 
 end CurveSetting
 
-/-- Statement F, item F37: a curve setting for `(K, v)` gives a pre-arc with large residue field.
-The restricted series lift comes from `Singularity.Arc.existsRestrictedSeriesLift` (item F37L). -/
-theorem preArcWithLargeResidueField_of_curveSetting {k : Type u} [Field k] {p : ℕ} [Fact p.Prime]
-    {K : Type u} [Field K] [Algebra k K] {v : Valuation K ℝ≥0}
-    (hS : Nonempty (CurveSetting k p v)) :
-    PreArcWithLargeResidueField k p v := by
-  obtain ⟨S⟩ := hS
-  obtain ⟨φ₀, hφ₀⟩ := S.exists_lift (existsRestrictedSeriesLift p)
-  exact CurveSetting.preArcWithLargeResidueField_of_arc hφ₀ (CurveSetting.isNonNullArc_arc hφ₀)
+/-- Statement F, item F37: a curve setting for `(K, v)` with a restricted series lift that is not
+uniformly small on `η(K)` gives a pre-arc with large residue field. -/
+theorem preArcWithLargeResidueField_of_lift {k : Type u} [Field k] {p : ℕ} [Fact p.Prime]
+    {K : Type u} [Field K] [Algebra k K] {v : Valuation K ℝ≥0} (S : CurveSetting k p v)
+    {φ₀ : S.A →+* PowerSeries S.P} (hφ₀ : IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀)
+    (hnu : S.LiftNotUniformlySmall φ₀) :
+    PreArcWithLargeResidueField k p v :=
+  CurveSetting.preArcWithLargeResidueField_of_arc hφ₀
+    (CurveSetting.isNonNullArc_arc_of_not_uniform hφ₀ hnu)
     (CurveSetting.hasGroupLawAtGenericPair_arc hφ₀) (CurveSetting.arcCoeffsMovedLe_arc hφ₀)
 
 end Arc

@@ -234,16 +234,6 @@ def HasGaussPoints (N : Set P) : Prop :=
 
 variable {K : Type*} [Field K] [Algebra k K]
 
-/-- Null arcs of `A` have constant residue: a ring map `φ : A → P[[X]]` with restricted images of
-constant terms the identity, whose higher coefficients are uniformly small on `Kb` and on `η(K)`,
-has small higher coefficients on the whole unit ball. -/
-def NullArcsHaveConstantResidue (η : K →ₐ[k] P) (Kb : Set P) (A : Subring P) : Prop :=
-  ∀ φ : A →+* PowerSeries P, (∀ y : A, IsRestrictedSeriesLE w ⊤ (w y) (φ y) ∧ coeff 0 (φ y) = y) →
-    (∃ c : ℝ≥0, c < 1 ∧ ∀ y : A, (y : P) ∈ Kb → ∀ m, 0 < m → w (coeff m (φ y)) ≤ c * w y) →
-    (∃ c : ℝ≥0, c < 1 ∧ ∀ y : A, (y : P) ∈ Set.range η → ∀ m, 0 < m →
-      w (coeff m (φ y)) ≤ c * w y) →
-    ∀ y : A, w y ≤ 1 → ∀ m, 0 < m → w (coeff m (φ y)) < 1
-
 end Defs
 
 section Arcs
@@ -331,8 +321,7 @@ variable {K : Type u} [Field K] [Algebra k K] (v : Valuation K ℝ≥0)
 * Action. `λ ∈ P₀` is nonzero. For every isometry `h` of `P` fixing `η(K)` and every point `x`
   of the curve bounded and close to the inclusion at which `D` has the value `t`, `|t| ≤ 1`,
   there is another such point `x'` agreeing with `h ∘ x` on `η(K)` at which `D` has the value
-  `h(λ t) / λ`.
-* Null arcs of `A` have constant residue. -/
+  `h(λ t) / λ`. -/
 structure CurveSetting where
   /-- The large field. -/
   P : Type u
@@ -390,7 +379,6 @@ structure CurveSetting where
       ∃ x' : A →+* P, IsBoundedCloseToInclusion w K' A x' ∧
         (∀ g, x' ⟨η g, mem_A g⟩ = h (x ⟨η g, mem_A g⟩)) ∧
           HasResidueFlowAt w D (h (lam * t) / lam) x'
-  nn : NullArcsHaveConstantResidue w η (K' : Set P) A
 
 attribute [instance] CurveSetting.instField CurveSetting.instAlgebra CurveSetting.instCharP
 

@@ -52,7 +52,8 @@ a curve setting is non-null. All statements are written with a real valuation `w
   coefficients of a lift are bounded by the distance of its point to the inclusion.
 * `Singularity.Arc.CurveSetting.hasValueAtPoint_arc`: the value of the arc of a lift at `λ t` is
   the point of the lift at `t`.
-* `Singularity.Arc.CurveSetting.isNonNullArc_arc`: the arc of a lift is non-null.
+* `Singularity.Arc.CurveSetting.isNonNullArc_arc_of_not_uniform`: the arc of a lift that is not
+  uniformly small on `η(K)` (`Singularity.Arc.CurveSetting.LiftNotUniformlySmall`) is non-null.
 -/
 
 open PowerSeries NNReal Cardinal Filter Topology
@@ -484,6 +485,12 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] 
 theorem exists_isGaussPointOver_N : ∃ u, IsGaussPointOver (k := k) S.w (S.N : Set S.P) u :=
   exists_isGaussPointOver S.hasGaussPoints le_self_add
 
+/-- A ring map `φ₀ : A → P[[X]]` is not uniformly small on `η(K)`: for every `c < 1` some
+higher coefficient of `φ₀(η(g))`, `g ∈ K`, has absolute value more than `c |η(g)|`. -/
+def LiftNotUniformlySmall (φ₀ : S.A →+* PowerSeries S.P) : Prop :=
+  ∀ c : ℝ≥0, c < 1 → ∃ (g : K) (m : ℕ), 0 < m ∧
+    c * S.w (S.η g) < S.w (coeff m (φ₀ ⟨S.η g, S.mem_A g⟩))
+
 variable {S} {φ₀ : S.A →+* PowerSeries S.P}
   (hφ₀ : IsRestrictedSeriesLift S.w S.K' S.N S.A S.D φ₀)
 
@@ -507,25 +514,18 @@ theorem hasValueAtPoint_arc {t : S.P} (ht : S.w t ≤ 1) (g : K) :
   · obtain ⟨M, hM⟩ := isSeriesLimit_liftPoint S.isLarge.isSphericallyComplete hφ₀ ht _ ε hε
     exact ⟨M, fun M' hM' => by rw [partialSum_arc]; exact hM M' hM'⟩
 
-/-- The arc of a restricted series lift is non-null: its values at `λ u`, for a Gauss point `u`
-over `N`, are not close to `η`. -/
-theorem isNonNullArc_arc : IsNonNullArc S.w S.η (S.arc hφ₀) (S.w S.lam) := by
+/-- The arc of a restricted series lift that is not uniformly small on `η(K)` is non-null: its
+values at `λ u`, for a Gauss point `u` over `N`, are not close to `η`. -/
+theorem isNonNullArc_arc_of_not_uniform (hnu : S.LiftNotUniformlySmall φ₀) :
+    IsNonNullArc S.w S.η (S.arc hφ₀) (S.w S.lam) := by
   obtain ⟨u, hu⟩ := S.exists_isGaussPointOver_N
   refine ⟨S.lam * u, by rw [map_mul, hu.1, mul_one],
     fun g => liftPoint S.isLarge.isSphericallyComplete hφ₀ hu.1.le ⟨S.η g, S.mem_A g⟩,
     hasValueAtPoint_arc hφ₀ hu.1.le, ?_⟩
   rintro ⟨c, hc1, hc⟩
-  obtain ⟨m, y, hm, hy1, hDy⟩ := S.ga.ne
-  have H := S.nn φ₀ (fun y => ⟨⟨fun m => ⟨Subfield.mem_top _, ((hφ₀.1 y).1.1 m).2⟩,
-    (hφ₀.1 y).1.2⟩, (hφ₀.1 y).2⟩) hφ₀.2.2 ⟨c, hc1, ?_⟩ y hy1 m hm
-  · have h2 := hφ₀.2.1 y hy1 m
-    have hlt : S.w (S.D m y : S.P) < 1 := by
-      rw [show (S.D m y : S.P) = coeff m (φ₀ y) - (coeff m (φ₀ y) - S.D m y) by ring]
-      exact Valuation.map_sub_lt _ H h2
-    exact hlt.ne hDy
-  · rintro y' ⟨g, hg⟩ m' hm'
-    obtain rfl : y' = ⟨S.η g, S.mem_A g⟩ := Subtype.ext hg.symm
-    exact (valuation_coeff_le_liftPoint_sub _ hφ₀ S.A_le hu _ hm').trans (hc g)
+  obtain ⟨g, m, hm, hlt⟩ := hnu c hc1
+  exact absurd hlt (not_lt.2 ((valuation_coeff_le_liftPoint_sub _ hφ₀ S.A_le hu
+    ⟨S.η g, S.mem_A g⟩ hm).trans (hc g)))
 
 end CurveSetting
 
