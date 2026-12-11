@@ -86745,6 +86745,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9b, step 8a. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the assembly: for N in F(T) finitely generated and integrally closed with field of fractions F(T), |a| <= 1 on N and every element of N a quotient x / m with x, m in the local ring of k[T, S] and m a lifted monomial, and a root Y of a square system over N with |Y_j| < 1 and unit Jacobian determinant such that the lifted ring is the local ring at the centre of N[Y], the inside descent datum holds with B = N for some H and Z, given the ascent data of the theorem on the charts up and down, generators of absolute value less than 1 of the centre ideal of A'''' in P, and the fields T_mem, model_le, P_mem, Q_small and coord. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_mem_of_forall_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the value of a polynomial at a point with coordinates in a subalgebra B, whose coefficients map into B, lies in B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_aeval_sub_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the Taylor expansion of first order: f(v) - f(u) = sum of c_l (v_l - u_l) with c_l in B and c_l - d_l f(u) in any class M that contains 0, is closed under addition and multiplication by B, and contains the differences v_l - u_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_sub_aeval_mem_of_closed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: for such a class M, f(v) - f(u) lies in M. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_aeval_sub_sub_sum_eq_sq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the Taylor expansion of second order: if v - u = d tau with tau in B, then f(v) - f(u) - sum of d_l f(u) (v_l - u_l) = d^2 rho with rho in B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exchangeJac_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the Jacobian determinant of the exchange system at a point lies in every subalgebra that contains t and the values of all polynomials at the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_exchangeJac_sub_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: if the values of all polynomials at two points differ by multiples d r with r in B, then so do the Jacobian determinants of the exchange system. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.map_jacobianAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the image of the Jacobian matrix at a point of R in an R-algebra is the Jacobian matrix at the image of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.transcendental_of_subset
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: an element transcendental over a subfield is transcendental over every subalgebra of it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegral_of_subalgebra_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: an element integral over a subalgebra A is integral over every subalgebra containing A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: the local ring at the centre of an integrally closed subalgebra with |a| <= 1 is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_of_isIntegral_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: an element of the field generated by an integrally closed subalgebra R that is integral over R lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.adjoinOne_le_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: if every element of F is a quotient of elements of A, A lies in R and T lies in R, then F(T) lies in the field generated by R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isAffineModelIn_adjoin_union
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: an affine model of K with finitely many elements of K of absolute value at most 1 adjoined is an affine model of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isLiftedMonomial_mul_pow_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: a unit of R_0 times a power of an element of P is a lifted monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isInsideDescentDatum_of_exchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: for a regular local chart S of F, T transcendental over F with |T| <= 1, a root theta in R_S of G = g(x; Y) with g monic and |G_Y| = 1 such that R_S is the local ring of k[x, theta], a = P / Q, and the exchange point (w_0, theta_0) of the system (G, P - T^q Q) with x_i = w_0 + a_1 U'', |Q| = 1 and Jacobian determinant -a_1 Q G_Y there, A_0 = k[T, w_0, theta_0, a_1, x_j : j != i] an affine model of l'', U'' transcendental over l'' with |U''| < 1, and the inside remainder T^q - a = -a_1^2 U'' (1 + U'' s_1) over the lifted ring, the inside descent datum holds over the normalization A'''' of A_0 for some B, H and Z, given a_1 in P, generators of absolute value less than 1 of the centre ideal of A'''' in P, and the fields P_mem, Q_small and coord. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
