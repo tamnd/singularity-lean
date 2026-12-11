@@ -42,9 +42,6 @@ import Singularity.Charts.Proof.RadiusPositive
 import Singularity.Charts.Proof.BallLifting
 import Singularity.Charts.Proof.TypeCriterionHensel
 import Singularity.Charts.Proof.FarDistance
-import Singularity.Charts.Proof.StableGenerators
-import Singularity.Charts.Proof.ChartExchange
-import Singularity.Charts.Proof.PushHenselization
 
 /-!
 # The proof of Statement C
@@ -91,7 +88,4 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.BallLifting`: ball lifting, an isometric automorphism of `Ω` that fixes `M^h` and moves a Gauss tuple over `M` to a Gauss tuple of the same radii over a larger `M'`, and the transport of a conclusion of a configuration along an isometric automorphism that fixes `K(a)^h`.
 * `Singularity.Charts.Proof.TypeCriterionHensel`: the formal core of Criterion R inside the henselization (item SC-R-h). If `R` is generated over `A` by `α` and two ring maps `φ, ψ : R → Ω` with `|φ| = |ψ|` on `A` admit elements `a ∈ A` close to `α` for both maps at once, then `|φ| = |ψ|` on `R`. It also proves SC-ext: an isometric `k`-isomorphism `σ : M ≃ M'` of intermediate fields of `Ω` extends to exactly one isometric `k`-isomorphism of their henselizations.
 * `Singularity.Charts.Proof.FarDistance`: the Gauss step and Lemma O. If `Y` is a Gauss tuple over a field `M ⊇ F` that contains `ω`, every `φ` algebraic over `F(Y)` is at least as far from `ω` as some `ψ` algebraic over `F`. So for a centre `a` in `M` algebraic over `F` with `|x_i - a_i| ≤ c_i` and a Gauss tuple `P` of radii `c` over `M`, the distance of `x_0` to the elements algebraic over `F(x_{≥1} + P)` is its distance to `F^alg`, attained if and only if it is attained over `F`.
-* `Singularity.Charts.Proof.StableGenerators`: Lemma 21.1.7(d) in generator form. An isometric automorphism that fixes `k` and `a` is stable at a chart with affine model `k[S ∪ Θ]` when it and its inverse map `S` into `H(C, a)`, each `θ ∈ Θ` is a Hensel root over `k[S]` whose images are near `H(C, a)`, and the ratios `g(z_j) / z_j` lie in `H(C, a)`; and adapted quotients `g(c / b) ∈ H(C, a)` when `g(c) = b P(σ)` and `g(b) = b Q(σ)` with `σ ∈ H(C, a)` and `P`, `Q` over `R` (item SC-S).
-* `Singularity.Charts.Proof.ChartExchange`: the toric part of Lemma V, the value case of the descent step (item SC15). For `N ord u = Σ ν_i ord z′_i` with `gcd(N, ν) = 1` and `ϖ = u^N / z′^ν`, a positive basis `ζ` of `Λ′ + ℤ ord u` as Laurent monomials in `z′` and `u`, with every `z′_i` and `u` a power of `ϖ` times a monomial in `ζ`; the vocabulary of the exchanged chart and the exchange data with `w♮ = w′` when the residue of `ϖ` is separable.
-* `Singularity.Charts.Proof.PushHenselization`: the push keeps the henselization. For a polynomial model of a formal flow, a Gauss element `u` of radius `c < 1` and an embedding `Q` that agrees with the push on the local ring of the model, each `t_i` is a polynomial in `-u / (1 + γ u)` with coefficients in `Q(L)`, and `L(u)` and `Q(L)(u)` have the same henselization, also after adjoining any tuple `a` (item SC-hens).
 -/

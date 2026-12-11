@@ -55,6 +55,7 @@ import Singularity.Frames.TorusLift
 import Singularity.Frames.TorusInvariance
 import Singularity.Frames.StableDescent
 import Singularity.Frames.CubeFlowSaturation
+import Singularity.Frames.CubeClosureFlows
 import Singularity.Frames.FrameVis
 import Singularity.Frames.CubeGraded
 import Singularity.Frames.CubeWeight
