@@ -10,8 +10,9 @@ import Singularity.Flows.Proof.Level.Hull
 
 This file is part 0 of item F26 of the plan for Statement F (issue #1434). It splits the input
 `Singularity.Model.ExistsIsometricLevel` of the descent into steps and states each step as a
-proposition. The input follows from the steps and `Singularity.Model.ExistsHullOfModel`
-(`Singularity.Model.existsIsometricLevel_of_steps`, in `Level/Isometric/LevelSteps.lean`).
+proposition. The input follows from the steps (`Singularity.Model.existsIsometricLevel_of_steps`,
+in `Level/Isometric/LevelSteps.lean`), with `Singularity.Model.ExistsHullOfModel` proved as
+`Singularity.Model.existsHullOfModel` in `Level/HullOfModel.lean`.
 
 Throughout, `S` is a model at level `j` over an isometric embedding `η : K → P` into a large valued
 field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind `κ`
@@ -650,14 +651,14 @@ The proved steps are not fields: `TaylorDataAutomorphismLift`
 (`Singularity.Model.taylorDataHenselApproximation`), `ExistsSmoothModelHull`
 (`Singularity.Model.existsSmoothModelHull`), `BaseFieldTranscendence`
 (`Singularity.Model.baseFieldTranscendence`), `ExistsSmallBaseChange`
-(`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`)
-and `LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`). -/
+(`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
+`FullHullIndependentCoordinates` (`Singularity.Model.fullHullIndependentCoordinates`) and
+`LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`). -/
 structure IsometricLevelSteps : Prop where
   existsLevelTower : ExistsLevelTower k p
   taylorDataPreservesState : TaylorDataPreservesState k p
   taylorDataProjectionSurjective : TaylorDataProjectionSurjective k p
   existsCountableFullHull : ExistsCountableFullHull k p
-  fullHullIndependentCoordinates : FullHullIndependentCoordinates k p
   taylorDataOrthonormalPreserved : TaylorDataOrthonormalPreserved k p
 
 namespace LevelTower
