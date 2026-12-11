@@ -134,6 +134,9 @@ import Singularity.Frames.ChainConditionsRound
 import Singularity.Frames.ChainConditionsClosure
 import Singularity.Frames.StableLiftFrame
 import Singularity.Frames.FlowDivisibility
+import Singularity.Frames.FlowSaturation
+import Singularity.Frames.TorusCoefficients
+import Singularity.Frames.TorusLift
 import Singularity.Frames.FramePatching
 import Singularity.Frames.RationalRank
 import Singularity.Frames.GradedPair
@@ -454,6 +457,7 @@ import Singularity.Frames.FrameSliceStable
 import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 import Singularity.Frames.FrameSliceTaylor
+import Singularity.Frames.CubeProductControl
 
 /-!
 # The main line
