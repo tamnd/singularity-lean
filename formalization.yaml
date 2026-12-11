@@ -99617,3 +99617,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: the push of x in B has absolute value at least |x|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.TendsToZero.exists_hasValuedSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. Over a spherically complete field, a family whose terms tend to 0 has a sum: the partial sums over the finite sets of terms of absolute value at least epsilon are centres of nested balls of radius epsilon, and a common point is the sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValuedSum.fibres
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. The sum of a family tending to 0 is the sum of its sums over the fibres of any map, by the strong triangle inequality. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. Over a spherically complete field, a bounded series in finitely many variables has a value at every point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.valuation_le_unitNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. A value of a bounded series at a point of the closed unit polydisc is at most its sup norm. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. The value of a product of bounded series at a point of the open unit polydisc is the product of the values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. For a family g of series with integral coefficients and constant terms 0 with values b at a point z of the open unit polydisc, the value of f(g) at z is the value of the bounded series f at b. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.unitNorm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9a of the plan for the proof of Statement F. An isometric embedding of fields keeps sup norms of series, and maps values to values (HasValueAt.map). The axioms are propext, Classical.choice and Quot.sound.'
