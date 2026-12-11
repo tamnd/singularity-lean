@@ -36,7 +36,7 @@ written with the real valuation `w`.
   level `j`: a perfect subfield `P₀` of `P` onto all values, a spherically complete field `K'`
   with an orthonormal `p`-basis `u_0, ..., u_{j-1}`, a closed small field `KK` containing `η(K)`
   with an orthonormal `p`-basis `ε` of length `n + n'`, Taylor maps `KK → P[[X]]` in `n + n'`
-  variables, virtual coordinates `Φ` of `K` and the Taylor series of the base coordinates `u_i`.
+  variables, an expansion `Φ` of `K` and the Taylor series of the base coordinates `u_i`.
   The base series preserve sup norms, reach every point of the open unit polydisc, and
   isometries fixing `η(K)` act on them by unit polydisc automorphisms.
 * Hull settings. `Singularity.Hull.HullSetting p η n n' j m` adds a polydisc hull of `K` over
@@ -313,8 +313,8 @@ directions and `n'` further directions of the tangent polydisc.
   `p`-basis of `KK` of length `n + n'`.
 * Taylor maps. `taylor : KK → P[[X]]` in the `n + n'` variables is a ring map with constant terms
   the identity, coefficients bounded by the absolute value, and `taylor(ε_m) = ε_m + X_m`. On
-  `η(K)` it is the expansion of virtual coordinates `Φ` of `K`
-  (`Singularity.Model.IsVirtualCoordinates`) in the first `n` variables.
+  `η(K)` it is the expansion of a map `Φ` of `K` in the first `n` variables, with constant terms
+  `η` and coefficients bounded by `|η(h)|`.
 * Base series. `base i = taylor(u_i) - u_i`. Substituting them into a bounded series in `j`
   variables preserves its sup norm, and their values reach every point of the open unit polydisc
   of a big extension at a point of the open unit polydisc.
@@ -355,9 +355,10 @@ structure TangentSetting (η : K →ₐ[k] P) (n n' j : ℕ) where
   constantCoeff_taylor : ∀ x, constantCoeff (taylor x) = x
   taylor_ε : ∀ m, taylor (ε m) = C (ε m : P) + X m
   valuation_coeff_taylor_le : ∀ x u, w (coeff u (taylor x)) ≤ w x
-  /-- Virtual coordinates of `K`. -/
+  /-- The expansion of `K` in the first `n` tangent variables. -/
   Φ : K →ₐ[k] MvPowerSeries (Fin n) P
-  isVirtualCoordinates : Model.IsVirtualCoordinates p w η Φ
+  constantCoeff_Φ : ∀ h, constantCoeff (Φ h) = η h
+  valuation_coeff_Φ_le : ∀ h u, w (coeff u (Φ h)) ≤ w (η h)
   taylor_map : ∀ h, taylor ⟨η h, map_mem_KK h⟩ = subst (fun m => X (Sum.inl m)) (Φ h)
   /-- The Taylor series of the base coordinates, without their constant terms. -/
   base : Fin j → MvPowerSeries (Fin n ⊕ Fin n') P
@@ -424,12 +425,14 @@ end TangentSetting
 * `lift` sends the tangent variables to series in the `m` hull variables, with coefficients of
   absolute value at most `1` and constant term `0`. Substitution along `lift` sends the Taylor
   series of `η(h)` to `ex(h)` and the base series to `0`.
-* Some combinations `y_l` over `K'` of the nonconstant parts `ex(h) - η(h)`, with coefficients of
+* Some combinations `y_l` over `P` of the nonconstant parts `ex(h) - η(h)`, with coefficients of
   absolute value at most `1`, are independent on the unit polydisc: each coefficient of a
   polynomial `G` is bounded by the sup norm of `G(y)`. The constant parts are left out: the
   combinations `∑_s c_s ex(h_s)` with `c_s ∈ K'` are `subst lift (taylor z)` for
   `z = ∑_s c_s η(h_s)`, whose nonconstant coefficients may all be below `|z|`, and then
-  `G = X_0 - z_0` breaks the bound. -/
+  `G = X_0 - z_0` breaks the bound. Without constant parts the `y_l` have constant term `0`, so
+  scalars from all of `P` are allowed: a hull that is not contracted gets its combinations from
+  virtual coordinates of the next level, whose scalars lie in `P`. -/
 structure HullSetting (η : K →ₐ[k] P) (n n' j m : ℕ) extends TangentSetting p w η n n' j where
   isLarge : IsLargeValuedField k w
   trdeg_le : Algebra.trdeg B₀ K ≤ m
@@ -445,7 +448,7 @@ structure HullSetting (η : K →ₐ[k] P) (n n' j m : ℕ) extends TangentSetti
   subst_lift_taylor : ∀ h : K, subst lift (taylor ⟨η h, map_mem_KK h⟩) = H.ex ⟨h, trivial⟩
   subst_lift_base : ∀ i, subst lift (base i) = (0 : MvPowerSeries (Fin m) P)
   exists_independent : ∃ y : Fin m → MvPowerSeries (Fin m) P,
-    (∀ l, y l ∈ Submodule.span K'
+    (∀ l, y l ∈ Submodule.span P
         (Set.range fun h : (⊤ : IntermediateField k K) => H.ex h - C (η h)) ∧
       ∀ u, w (coeff u (y l)) ≤ 1) ∧
       ∀ (G : MvPolynomial (Fin m) P) (u : Fin m →₀ ℕ),
