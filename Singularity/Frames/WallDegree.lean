@@ -186,7 +186,7 @@ theorem mem_unitDegrees_of_map (hD : IsGraded D) (hp : (p : A) = 0) (C_A : LogCh
   obtain ⟨μ, hμ⟩ := exists_dotProduct_eq_of_closure_eq_top C_A.isToric.closure_eq_top
     { toFun := fun a => ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ)
       map_zero' := by
-        simp only [map_zero, ZeroMemClass.coe_zero, AddSubmonoid.coe_zero, dotProduct_zero]
+        simp only [map_zero, ZeroMemClass.coe_zero, dotProduct_zero]
       map_add' := fun a b => by simp only [map_add, AddSubmonoid.coe_add, dotProduct_add] }
   have hμ' : ∀ a : C_A.monoid, μ ⬝ᵥ (a : Fin C_A.rank → ℤ) = ℓ ⬝ᵥ (h a : Fin C_B.rank → ℤ) := hμ
   have hμpos : ∀ a : C_A.monoid, a ≠ 0 → 0 < μ ⬝ᵥ (a : Fin C_A.rank → ℤ) := fun a ha => by
@@ -293,9 +293,9 @@ theorem dz_mem_unitDegrees (hp : ∀ x : X, (p : X.presheaf.stalk x) = 0)
         g ∉ c₂.chart.formIdeal μ (t + 1) ∧
         ∀ a ∈ S, ∀ b ∈ T, deg a = deg b + dz k) :
     ∀ k, dz k ∈ unitDegrees D y := fun k => by
-  haveI := c₁.isNormalizedBlowup.isLocallyNoetherian
-  haveI := c₂.isNormalizedBlowup.isLocallyNoetherian
-  haveI := hφ.1
+  have := c₁.isNormalizedBlowup.isLocallyNoetherian
+  have := c₂.isNormalizedBlowup.isLocallyNoetherian
+  have := hφ.1
   have hp₂ : (p : c₂.Y.presheaf.stalk c₂.point.centre) = 0 := by
     rw [← map_natCast (c₂.f.stalkMap c₂.point.centre).hom, hp, map_zero]
   exact mem_unitDegrees_of_map hD hp₂ c₂.chart c₁.chart φ ((hφ.2.2 π).le.trans Ideal.le_radical)
