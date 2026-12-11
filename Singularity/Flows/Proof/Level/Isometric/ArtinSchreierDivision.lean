@@ -32,6 +32,10 @@ Artin-Schreier substitution `AS : X_a ↦ X_a^p - π^(p-1) X_a` with `|π| < 1`,
 * `Singularity.Polydisc.exists_eq_subst_artinSchreierSubst`: over a large valued field of
   characteristic `p`, a bounded series whose values are invariant under the translations
   `x ↦ x + π c e_a` is `H(AS)` for a bounded series `H` with sup norm at most that of `G`.
+* `Singularity.Polydisc.IsArtinSchreierTower.exists_eq_subst`: over a large valued field of
+  characteristic `p`, a bounded series `f` whose values agree at points where the values of an
+  Artin-Schreier tower `W` agree is `h(W)` for a bounded series `h` with sup norm at most that of
+  `f`.
 
 ## Proof
 
@@ -49,6 +53,12 @@ For a series `G` invariant under the translations, write `G = ∑_r X_a^r H_r(AS
 `Q = ∑_r h_r Z^r` of degree below `p`, with `h_r` the value of `H_r` at `AS(x)`. The invariance
 gives `p` distinct roots of `Q - Q(x_a)`, so `h_r = 0` for `r ≥ 1`. Since `AS` maps the open unit
 polydisc onto itself, `H_r` vanishes there, so `H_r = 0` for `r ≥ 1` and `G = H_0(AS)`.
+
+For a tower, induct on its construction. For an automorphism `V`, take `h = f(V⁻¹)`. For a member
+`V(AS(W))`, the series `f` is constant on the fibres of `W`, so `f = g(W)` by induction. Two points
+`z` and `z + π c e_a` have the same value under `AS`, and since `W` maps the open unit polydisc
+onto itself they are values of `W` at points where `V(AS(W))` has the same value, so `g` has the
+same value at both. So `g = H(AS)`, and `h = H(V⁻¹)` gives `f = h(V(AS(W)))`.
 -/
 
 open MvPowerSeries NNReal
@@ -398,6 +408,44 @@ section Invariance
 
 variable {k P : Type*} [Field k] [Field P] [Algebra k P] {w : Valuation P ℝ≥0} {j p : ℕ}
 
+/-- The translates `x + π c e_a` of a point `x` of the open unit polydisc, for `|π| < 1` and `c` in
+`ℕ`, lie in the open unit polydisc. -/
+theorem InOpenUnitPolydisc.update_add_mul_natCast {x : Fin j → P} (hx : InOpenUnitPolydisc w x)
+    {π : P} (hπ : w π < 1) (a : Fin j) (c : ℕ) :
+    InOpenUnitPolydisc w (Function.update x a (x a + π * c)) := by
+  have hnat : ∀ n : ℕ, w (n : P) ≤ 1 := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.cast_succ]
+      exact (w.map_add _ _).trans (max_le ih w.map_one.le)
+  intro m
+  by_cases hm : m = a
+  · rw [hm, Function.update_self]
+    refine (w.map_add _ _).trans_lt (max_lt (hx a) ?_)
+    rw [map_mul]
+    exact (mul_le_of_le_one_right zero_le (hnat c)).trans_lt hπ
+  · rw [Function.update_of_ne hm]
+    exact hx m
+
+/-- In characteristic `p`, the Artin-Schreier substitution `X_a ↦ X_a^p - π^(p-1) X_a` has the
+same value at a point `x` of the open unit polydisc and at its translates `x + π c e_a`, for `c` in
+`ℕ`. -/
+theorem hasValueAt_artinSchreierSubst_update [hp : Fact p.Prime] [CharP P p]
+    (hsc : IsSphericallyComplete w) {x : Fin j → P} (hx : InOpenUnitPolydisc w x) {π : P}
+    (hπ : w π < 1) (a : Fin j) (c : ℕ) (m : Fin j) :
+    HasValueAt w (Function.update x a (x a + π * c)) (artinSchreierSubst p a π m)
+      (if m = a then x a ^ p - π ^ (p - 1) * x a else x m) := by
+  convert hasValueAt_artinSchreierSubst (p := p) hsc a π (hx.update_add_mul_natCast hπ a c) m
+    using 1
+  by_cases hm : m = a
+  · simp only [hm, ite_true, Function.update_self]
+    have hc : (c : P) ^ p = c := by rw [← frobenius_def, map_natCast]
+    have hπp : π ^ (p - 1) * π = π ^ p := pow_sub_one_mul hp.out.ne_zero π
+    rw [add_pow_char, mul_pow, hc]
+    linear_combination (c : P) * hπp
+  · simp [hm]
+
 /-- **Series invariant under the Artin-Schreier translations.** Over a large valued field of
 characteristic `p`, let `π ≠ 0` with `|π| < 1`, and let `G` be a bounded series whose values are
 invariant under the translations `x ↦ x + π c e_a` of the open unit polydisc, for `c` in `ℕ`. Then
@@ -422,39 +470,17 @@ theorem exists_eq_subst_artinSchreierSubst [hp : Fact p.Prime] [CharP P p]
     constantCoeff_artinSchreierSubst hp0 a π
   have hX : HasIntegralCoeffs w (X a : MvPowerSeries (Fin j) P) := fun u =>
     LineFlows.valuation_coeff_X_le_one w a u
-  have hnat : ∀ n : ℕ, w (n : P) ≤ 1 := fun n => by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [Nat.cast_succ]
-      exact (w.map_add _ _).trans (max_le ih w.map_one.le)
   have hzero : ∀ r : Fin p, (r : ℕ) ≠ 0 → H r = 0 := by
     intro r hr
     refine eq_zero_of_forall_hasValueAt hP (hHb r).1 fun z hz => ?_
     obtain ⟨x, hx, hxz⟩ := isOpenSurjective_artinSchreierSubst hp.out hsc a hπ z hz
     choose h hh using fun s => exists_hasValueAt hsc (hHb s).1 hz
     let xc : ℕ → Fin j → P := fun c => Function.update x a (x a + π * c)
-    have hxc : ∀ c, InOpenUnitPolydisc w (xc c) := by
-      intro c m
-      by_cases hm : m = a
-      · rw [hm]
-        simp only [xc, Function.update_self]
-        refine (w.map_add _ _).trans_lt (max_lt (hx a) ?_)
-        rw [map_mul]
-        exact (mul_le_of_le_one_right zero_le (hnat c)).trans_lt hπ
-      · simpa [xc, Function.update_of_ne hm] using hx m
+    have hxc : ∀ c, InOpenUnitPolydisc w (xc c) := fun c => hx.update_add_mul_natCast hπ a c
     have hAS : ∀ c m, HasValueAt w (xc c) (artinSchreierSubst p a π m) (z m) := by
       intro c m
-      have h1 := hasValueAt_artinSchreierSubst (p := p) hsc a π (hxc c) m
       rw [(hxz m).unique (hasValueAt_artinSchreierSubst (p := p) hsc a π hx m)]
-      convert h1 using 1
-      by_cases hm : m = a
-      · simp only [hm, ite_true, xc, Function.update_self]
-        have hc : (c : P) ^ p = c := by rw [← frobenius_def, map_natCast]
-        have hπp : π ^ (p - 1) * π = π ^ p := pow_sub_one_mul hp0 π
-        rw [add_pow_char, mul_pow, hc]
-        linear_combination (c : P) * hπp
-      · simp [hm, xc]
+      exact hasValueAt_artinSchreierSubst_update hsc hx hπ a c m
     have hval : ∀ c, HasValueAt w (xc c) G (∑ s : Fin p, (x a + π * c) ^ (s : ℕ) * h s) := by
       intro c
       rw [hGH]
@@ -502,6 +528,98 @@ theorem exists_eq_subst_artinSchreierSubst [hp : Fact p.Prime] [CharP P p]
   · intro r _ hr
     rw [hzero r fun h0' => hr (Fin.ext (by simpa using h0')), h0, mul_zero]
   · simp
+
+/-- **Series constant on the fibres of an Artin-Schreier tower.** Over a large valued field of
+characteristic `p`, let `W` be an Artin-Schreier tower and `f` a bounded series whose values at two
+points of the open unit polydisc agree whenever the values of `W` there agree. Then `f = h(W)` for
+a bounded series `h` with sup norm at most that of `f`. -/
+theorem IsArtinSchreierTower.exists_eq_subst [hp : Fact p.Prime] [CharP P p]
+    (hP : IsLargeValuedField k w) {r : ℕ} {W : Fin j → MvPowerSeries (Fin j) P}
+    (hW : IsArtinSchreierTower w p r W) {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f)
+    (hfib : ∀ x x' b : Fin j → P, InOpenUnitPolydisc w x → InOpenUnitPolydisc w x' →
+      (∀ m, HasValueAt w x (W m) (b m)) → (∀ m, HasValueAt w x' (W m) (b m)) →
+      ∀ y, HasValueAt w x f y → HasValueAt w x' f y) :
+    ∃ h, IsUnitBounded w h ∧ unitNorm w h ≤ unitNorm w f ∧ f = subst W h := by
+  classical
+  have hsc := hP.isSphericallyComplete
+  have := hP.isAlgClosed
+  have hp0 : p ≠ 0 := hp.out.ne_zero
+  induction hW generalizing f with
+  | base V hV hV0 =>
+    obtain ⟨c, hci, hc0, -, hVc⟩ := hV.exists_inverse hV0
+    have hs := unitNorm_subst_le (fun m => ⟨hci m, hc0 m⟩) hf
+    refine ⟨subst c f, hs.1, hs.2, ?_⟩
+    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hc0)
+      (hasSubst_of_constantCoeff_zero hV0), show (fun m => subst V (c m)) = X from funext hVc,
+      subst_self, id_eq]
+  | step r W a π V hW hπ0 hπ hV hV0 ih =>
+    have hWi := hW.hasIntegralCoeffs hp0
+    have hW0 := hW.constantCoeff_eq_zero hp0
+    have hASi : ∀ m, HasIntegralCoeffs w (artinSchreierSubst p a π m) :=
+      hasIntegralCoeffs_artinSchreierSubst a hπ.le
+    have hAS0 : ∀ m, constantCoeff (artinSchreierSubst p a π m) = 0 :=
+      constantCoeff_artinSchreierSubst hp0 a π
+    have hASs := hasSubst_of_constantCoeff_zero hAS0
+    have hVb : ∀ m, IsUnitBounded w (V m) := fun m => HasIntegralCoeffs.isUnitBounded (hV.1 m)
+    have hUb : ∀ m, IsUnitBounded w (subst (artinSchreierSubst p a π) (V m)) := fun m =>
+      (unitNorm_subst_le (fun l => ⟨hASi l, hAS0 l⟩) (hVb m)).1
+    -- `f` is constant on the fibres of `W`, so `f = g(W)`
+    obtain ⟨g, hgb, hgn, hfg⟩ := ih hf fun x x' b hx hx' hxb hx'b => by
+      obtain ⟨t, ht, hxt⟩ := hx.exists_le
+      have hb : InOpenUnitPolydisc w b := fun m =>
+        (HasValueAt.valuation_le_of_constantCoeff_eq_zero (hWi m) (hW0 m) ht.le hxt
+          (hxb m)).trans_lt ht
+      choose u hu using fun m => exists_hasValueAt hsc (hUb m) hb
+      exact hfib x x' u hx hx' (fun m => HasValueAt.subst hsc hWi hW0 (hUb m) hx hxb (hu m))
+        fun m => HasValueAt.subst hsc hWi hW0 (hUb m) hx' hx'b (hu m)
+    -- `g` is invariant under the translations `z ↦ z + π c e_a`
+    have hinv : ∀ z, InOpenUnitPolydisc w z → ∀ (c : ℕ) y, HasValueAt w z g y →
+        HasValueAt w (Function.update z a (z a + π * c)) g y := by
+      intro z hz c y hy
+      have hzc := hz.update_add_mul_natCast hπ a c
+      let s : Fin j → P := fun m => if m = a then z a ^ p - π ^ (p - 1) * z a else z m
+      have hsz : ∀ m, HasValueAt w z (artinSchreierSubst p a π m) (s m) := fun m =>
+        hasValueAt_artinSchreierSubst hsc a π hz m
+      have hszc : ∀ m, HasValueAt w (Function.update z a (z a + π * c))
+          (artinSchreierSubst p a π m) (s m) := hasValueAt_artinSchreierSubst_update hsc hz hπ a c
+      have hs : InOpenUnitPolydisc w s := by
+        obtain ⟨t, ht, hzt⟩ := hz.exists_le
+        exact fun m => (HasValueAt.valuation_le_of_constantCoeff_eq_zero (hASi m) (hAS0 m) ht.le
+          hzt (hsz m)).trans_lt ht
+      choose v hv using fun m => exists_hasValueAt hsc (hVb m) hs
+      obtain ⟨x, hx, hxz⟩ := hW.isOpenSurjective hsc z hz
+      obtain ⟨x', hx', hxz'⟩ := hW.isOpenSurjective hsc _ hzc
+      obtain ⟨y', hy'⟩ := exists_hasValueAt hsc hgb hzc
+      have hfx : HasValueAt w x f y := by
+        rw [hfg]
+        exact HasValueAt.subst hsc hWi hW0 hgb hx hxz hy
+      have hfx' : HasValueAt w x' f y' := by
+        rw [hfg]
+        exact HasValueAt.subst hsc hWi hW0 hgb hx' hxz' hy'
+      have h := hfib x x' v hx hx'
+        (fun m => HasValueAt.subst hsc hWi hW0 (hUb m) hx hxz
+          (HasValueAt.subst hsc hASi hAS0 (hVb m) hz hsz (hv m)))
+        (fun m => HasValueAt.subst hsc hWi hW0 (hUb m) hx' hxz'
+          (HasValueAt.subst hsc hASi hAS0 (hVb m) hzc hszc (hv m))) y hfx
+      rw [h.unique hfx']
+      exact hy'
+    -- so `g = H(AS)`, and `f = (H ∘ V⁻¹)(V ∘ AS ∘ W)`
+    obtain ⟨H, hHb, hHn, hgH⟩ := exists_eq_subst_artinSchreierSubst hP hπ0 hπ a hgb hinv
+    obtain ⟨c, hci, hc0, -, hVc⟩ := hV.exists_inverse hV0
+    have hcs := hasSubst_of_constantCoeff_zero hc0
+    have hVs := hasSubst_of_constantCoeff_zero hV0
+    have hs := unitNorm_subst_le (fun m => ⟨hci m, hc0 m⟩) hHb
+    refine ⟨subst c H, hs.1, hs.2.trans (hHn.trans hgn), ?_⟩
+    have hH : subst V (subst c H) = H := by
+      rw [subst_comp_subst_apply hcs hVs, show (fun m => subst V (c m)) = X from funext hVc,
+        subst_self, id_eq]
+    have hUs : HasSubst fun m => subst (artinSchreierSubst p a π) (V m) :=
+      hasSubst_of_constantCoeff_zero fun m => constantCoeff_subst_eq_zero hASs hAS0 (hV0 m)
+    calc f = subst W (subst (artinSchreierSubst p a π) (subst V (subst c H))) := by
+          rw [hH, hfg, hgH]
+      _ = _ := by
+          rw [subst_comp_subst_apply hVs hASs,
+            subst_comp_subst_apply hUs (hasSubst_of_constantCoeff_zero hW0)]
 
 end Invariance
 

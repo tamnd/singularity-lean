@@ -2567,6 +2567,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii, lemma F2: over a large valued field, the sup norm of the restriction of a bounded series F to the fibre over a point a of the open unit polydisc is at most N exactly when every value of F at a point (a, y) of the open unit polydisc has absolute value at most N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: an automorphism of the closed unit polydisc fixing the origin has a two-sided compositional inverse with integral coefficients and constant terms 0.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.isOpenSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a spherically complete algebraically closed field, the members of an Artin-Schreier tower map the open unit polydisc onto itself.'
+    - name: Singularity.Polydisc.InOpenUnitPolydisc.update_add_mul_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: the translates x + pi c e_a of a point x of the open unit polydisc, for |pi| < 1 and c a natural number, lie in the open unit polydisc.'
+    - name: Singularity.Polydisc.hasValueAt_artinSchreierSubst_update
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: in characteristic p, the Artin-Schreier substitution has the same value at a point x of the open unit polydisc and at its translates x + pi c e_a.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_eq_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a large valued field of characteristic p, a bounded series f whose values agree at points of the open unit polydisc where the values of an Artin-Schreier tower W agree is h(W) for a bounded series h of sup norm at most that of f.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
