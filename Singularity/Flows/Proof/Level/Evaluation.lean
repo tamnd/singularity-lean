@@ -22,6 +22,8 @@ open unit polydisc in finitely many variables, because its terms tend to `0`.
 
 * `Singularity.Polydisc.TendsToZero w g`: the family `g` tends to `0`.
 * `Singularity.Polydisc.pointMonomial z u`: the value `z^u` of the monomial of exponent `u`.
+* `Singularity.Polydisc.valueRingHom`: the values at a point of the open unit polydisc after a
+  ring map into bounded series, as a ring map (part F26-9f).
 
 ## Main results
 
@@ -35,6 +37,9 @@ open unit polydisc in finitely many variables, because its terms tend to `0`.
   polydisc is at most the sup norm.
 * `Singularity.Polydisc.HasValueAt.mul`: the value of a product of bounded series is the product
   of the values.
+* `Singularity.Polydisc.HasValueAt.valuation_sub_constantCoeff_le`: a value at a point of the
+  polydisc of radius `r ≤ 1` is within `B r` of the constant term, for coefficients bounded by `B`
+  (part F26-9f).
 * `Singularity.Polydisc.HasValueAt.subst`: the value of `f(g)` at `z` is the value of `f` at the
   values of `g` at `z`, for integral `g` with constant terms `0`.
 * `Singularity.Polydisc.valueAt_comp`: the value of the composition `f ∘ δ` at `a` is the value of
@@ -723,6 +728,80 @@ theorem HasValueAt.subst [Fintype σ] [Fintype σ'] (hsc : IsSphericallyComplete
     rw [coeff_finsuppProd_eq_zero hg0 _ _ (hF v hvF), smul_zero]
 
 end Value
+
+section ValueRingHom
+
+variable {R P σ : Type*} [CommRing R] [Field P] {w : Valuation P ℝ≥0}
+
+/-- A value at a point of the polydisc of radius `r ≤ 1` of a series with coefficients bounded by
+`B` is within `B r` of the constant term. -/
+theorem HasValueAt.valuation_sub_constantCoeff_le {f : MvPowerSeries σ P} {B r : ℝ≥0}
+    (hf : ∀ u, w (coeff u f) ≤ B) (hr : r ≤ 1) {z : σ → P} (hz : ∀ i, w (z i) ≤ r) {y : P}
+    (h : HasValueAt w z f y) : w (y - constantCoeff f) ≤ B * r := by
+  classical
+  have h' : HasValuedSum w (fun u => coeff u (f + C (-constantCoeff f)) * pointMonomial z u)
+      (y - constantCoeff f) := by
+    rw [sub_eq_add_neg]
+    exact ((hasValueAt_iff_hasValuedSum.1 h).add
+      (hasValueAt_iff_hasValuedSum.1 (hasValueAt_C z (-constantCoeff f)))).congr
+        fun u => by rw [map_add, add_mul]
+  refine h'.valuation_le fun u => ?_
+  by_cases hu : u = 0
+  · subst hu
+    simp [coeff_zero_eq_constantCoeff_apply]
+  simp only [map_add, coeff_C, hu, ↓reduceIte, add_zero, map_mul]
+  have hdeg : 1 ≤ u.degree := by
+    by_contra h0
+    exact hu ((Finsupp.degree_eq_zero_iff u).1 (by omega))
+  calc w (coeff u f) * w (pointMonomial z u) ≤ B * r ^ u.degree :=
+        mul_le_mul (hf u) (valuation_pointMonomial_le hz u) zero_le zero_le
+    _ ≤ B * r :=
+        mul_le_mul_of_nonneg_left (by simpa using pow_le_pow_of_le_one zero_le hr hdeg) zero_le
+
+variable [Fintype σ]
+
+/-- The values `valueAt w z (T b)` at a point `z` of the open unit polydisc of a spherically
+complete field, after a ring map `T` into bounded series, form a ring map. -/
+def valueRingHom (hsc : IsSphericallyComplete w) (T : R →+* MvPowerSeries σ P)
+    (hT : ∀ b, IsUnitBounded w (T b)) {z : σ → P} (hz : InOpenUnitPolydisc w z) : R →+* P where
+  toFun b := valueAt w z (T b)
+  map_one' := by
+    show valueAt w z (T 1) = 1
+    rw [map_one]
+    simpa using valueAt_C (w := w) z (1 : P)
+  map_mul' a b := by
+    show valueAt w z (T (a * b)) = valueAt w z (T a) * valueAt w z (T b)
+    obtain ⟨y, hy⟩ := exists_hasValueAt hsc (hT a) hz
+    obtain ⟨y', hy'⟩ := exists_hasValueAt hsc (hT b) hz
+    rw [map_mul, (HasValueAt.mul hsc (hT a) (hT b) hz hy hy').valueAt_eq, hy.valueAt_eq,
+      hy'.valueAt_eq]
+  map_zero' := by
+    show valueAt w z (T 0) = 0
+    rw [map_zero]
+    simpa using valueAt_C (w := w) z (0 : P)
+  map_add' a b := by
+    show valueAt w z (T (a + b)) = valueAt w z (T a) + valueAt w z (T b)
+    obtain ⟨y, hy⟩ := exists_hasValueAt hsc (hT a) hz
+    obtain ⟨y', hy'⟩ := exists_hasValueAt hsc (hT b) hz
+    have hs : HasValueAt w z (T (a + b)) (y + y') :=
+      hasValueAt_iff_hasValuedSum.2 (((hasValueAt_iff_hasValuedSum.1 hy).add
+        (hasValueAt_iff_hasValuedSum.1 hy')).congr fun u => by rw [map_add, map_add, add_mul])
+    rw [hs.valueAt_eq, hy.valueAt_eq, hy'.valueAt_eq]
+
+theorem valueRingHom_apply (hsc : IsSphericallyComplete w) (T : R →+* MvPowerSeries σ P)
+    (hT : ∀ b, IsUnitBounded w (T b)) {z : σ → P} (hz : InOpenUnitPolydisc w z) (b : R) :
+    valueRingHom hsc T hT hz b = valueAt w z (T b) :=
+  rfl
+
+/-- `valueRingHom` gives the values of the series. -/
+theorem hasValueAt_valueRingHom (hsc : IsSphericallyComplete w) (T : R →+* MvPowerSeries σ P)
+    (hT : ∀ b, IsUnitBounded w (T b)) {z : σ → P} (hz : InOpenUnitPolydisc w z) (b : R) :
+    HasValueAt w z (T b) (valueRingHom hsc T hT hz b) := by
+  obtain ⟨y, hy⟩ := exists_hasValueAt hsc (hT b) hz
+  rw [valueRingHom_apply, hy.valueAt_eq]
+  exact hy
+
+end ValueRingHom
 
 section Comp
 
