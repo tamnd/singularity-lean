@@ -45,6 +45,7 @@ import Singularity.Charts.Proof.FarDistance
 import Singularity.Charts.Proof.StableGenerators
 import Singularity.Charts.Proof.ChartExchange
 import Singularity.Charts.Proof.PushHenselization
+import Singularity.Charts.Proof.ResidueExchange
 
 /-!
 # The proof of Statement C
@@ -94,4 +95,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.StableGenerators`: Lemma 21.1.7(d) in generator form. An isometric automorphism that fixes `k` and `a` is stable at a chart with affine model `k[S ∪ Θ]` when it and its inverse map `S` into `H(C, a)`, each `θ ∈ Θ` is a Hensel root over `k[S]` whose images are near `H(C, a)`, and the ratios `g(z_j) / z_j` lie in `H(C, a)`; and adapted quotients `g(c / b) ∈ H(C, a)` when `g(c) = b P(σ)` and `g(b) = b Q(σ)` with `σ ∈ H(C, a)` and `P`, `Q` over `R` (item SC-S).
 * `Singularity.Charts.Proof.ChartExchange`: the toric part of Lemma V, the value case of the descent step (item SC15). For `N ord u = Σ ν_i ord z′_i` with `gcd(N, ν) = 1` and `ϖ = u^N / z′^ν`, a positive basis `ζ` of `Λ′ + ℤ ord u` as Laurent monomials in `z′` and `u`, with every `z′_i` and `u` a power of `ϖ` times a monomial in `ζ`; the vocabulary of the exchanged chart and the exchange data with `w♮ = w′` when the residue of `ϖ` is separable.
 * `Singularity.Charts.Proof.PushHenselization`: the push keeps the henselization. For a polynomial model of a formal flow, a Gauss element `u` of radius `c < 1` and an embedding `Q` that agrees with the push on the local ring of the model, each `t_i` is a polynomial in `-u / (1 + γ u)` with coefficients in `Q(L)`, and `L(u)` and `Q(L)(u)` have the same henselization, also after adjoining any tuple `a` (item SC-hens).
+* `Singularity.Charts.Proof.ResidueExchange`: the residue part of Lemma V in the inseparable case (item SC15). Over a perfect field `k`, an element `λ` algebraic over `k(ρ)` for algebraically independent `ρ` can replace one member of `ρ` so that the new family `w♮` is algebraically independent, `λ` is separable over `k(w♮)` and each element separable over `k(ρ)` stays separable over `k(w♮)`; also the form for a subfield separable over `k(ρ)`.
 -/

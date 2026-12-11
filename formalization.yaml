@@ -99101,6 +99101,14 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step (comment 7627622979), toric part: h is a monic lift to R[T] of the minimal polynomial of the residue of varpi, stated without residue fields. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_residueExchange
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V of the value case of the descent step, residue part in the inseparable case (comment 7629049511): over a perfect field k of characteristic p, for rho algebraically independent over k and lambda algebraic over k(rho), some member of rho can be replaced by lambda so that the new family w-natural is algebraically independent, lambda is separable over k(w-natural) and each element separable over k(rho) is separable over k(w-natural). The proof uses the exchange of a separating transcendence basis from Mathlib. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_residueExchange_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, Lemma V, residue part in the inseparable case (comment 7629049511), the form for a subfield: if every element of E is separable over k(rho) and lambda is algebraic over E, then for some exchange w-natural every element of k(E, lambda) is separable over k(w-natural). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isStableAt_gaussChart
       kind: theorem
       status: proved
