@@ -25,6 +25,7 @@ import Singularity.Charts.Proof.CorankDrop
 import Singularity.Charts.Proof.LMField
 import Singularity.Charts.Proof.CorankZeroTight
 import Singularity.Charts.Proof.PolynomialPush
+import Singularity.Charts.Proof.LogJacBound
 
 /-!
 # The proof of Statement C
@@ -52,6 +53,7 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.NearLiftPoint`: the presentation of a regular local chart by a root `θ` of a polynomial `G` over `k` with `|∂_Y G| = 1`, and the point of the chart ring given by a zero of `G` near `(ξ, θ)` (first half of part (b) of plan item SC-lift).
 * `Singularity.Charts.Proof.CorankDrop`: the corank drop of Section 21.3, Part 6. A formal flow with a polynomial model whose radius is below its cap and which is not tight at its radius pushes `L`, along a Gauss element of a suitable radius just above the radius of the flow, to a field of smaller corank.
 * `Singularity.Charts.Proof.LMField`: the field `K = K₀(T)` of a datum or of a configuration has local monomialization when the allowed automorphisms are isometric, since the torus flows make `T` a Gauss tuple over `K₀` and local monomialization ascends along Gauss extensions.
+* `Singularity.Charts.Proof.LogJacBound`: a regular local chart `σ` of a full field with local monomialization has a uniform bound `ε ∈ (0, 1]` with `ε ≤ |logJac(σ, C')|` for monomial charts `C'` that dominate `σ` and have any given finite set among their adapted monomials, since logarithmic Jacobian matrices compose.
 * `Singularity.Charts.Proof.CorankZeroTight`: tightness in corank `0`. In a configuration of corank `0` with polynomial models, each formal flow has radius equal to its cap or is tight at its radius, by the corank drop, so with the base integrality the corank `0` case holds outright.
 * `Singularity.Charts.Proof.PolynomialPush`: the moves keep polynomial models. A polynomial model transports along an embedding and extends to a Gauss extension, so the corank step can be stated for configurations with polynomial models through Hensel pushes, and with the corank `0` case it gives conclusions in every corank.
 -/
