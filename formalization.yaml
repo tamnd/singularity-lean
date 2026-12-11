@@ -101305,10 +101305,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: over an F-finite field, positive radii and conclusions for configurations with polynomial models in every corank give Statement C, since the configuration of a datum has polynomial models. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartWith_of_polynomialConclusions_nearIdentity
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: over an F-finite field, conclusions for configurations with polynomial models in every corank give Statement C for near-identity flows, whose translations have positive radius. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.stableChartPerfectInDim_of_polynomialPushStep
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: over every perfect field, positive radii and the corank step with polynomial models for ground-fixing flows give the perfect form of Statement C. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: over every perfect field, the corank step with polynomial models for ground-fixing flows gives the perfect form of Statement C, since the translations of data have positive radius for ground-fixing flows. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.unitNorm_subst_of_isQuotientPolydisc
       kind: theorem
       status: proved
