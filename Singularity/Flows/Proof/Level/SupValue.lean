@@ -25,6 +25,8 @@ this to compare the sup norms of `g` and of `g` composed with the base series.
   there is a value at a point of the open unit polydisc.
 * `Singularity.Polydisc.unitNorm_le_of_forall_hasValueAt`: the sup norm is at most every bound of
   the values on the open unit polydisc.
+* `Singularity.Polydisc.eq_zero_of_forall_hasValueAt`: a bounded series with the value `0` at every
+  point of the open unit polydisc is `0`.
 
 ## Proof
 
@@ -262,6 +264,17 @@ theorem unitNorm_le_of_forall_hasValueAt [Fintype σ] (hP : IsLargeValuedField k
   by_contra hlt
   obtain ⟨z, hz, y, hy, hNy⟩ := exists_lt_valuation_hasValueAt hP hf (not_le.1 hlt)
   exact absurd (hN z hz y hy) (not_le.2 hNy)
+
+/-- **Series vanishing on the open unit polydisc.** Over a large valued field, a bounded series in
+finitely many variables with the value `0` at every point of the open unit polydisc is `0`. -/
+theorem eq_zero_of_forall_hasValueAt [Fintype σ] (hP : IsLargeValuedField k w)
+    {f : MvPowerSeries σ P} (hf : IsUnitBounded w f)
+    (h0 : ∀ z, InOpenUnitPolydisc w z → HasValueAt w z f 0) : f = 0 := by
+  have hN : unitNorm w f ≤ 0 := unitNorm_le_of_forall_hasValueAt hP hf fun z hz y hy => by
+    rw [← (h0 z hz).unique hy, map_zero, NNReal.coe_zero]
+  ext u
+  rw [map_zero, ← Valuation.zero_iff w]
+  exact le_antisymm (by exact_mod_cast (hf.valuation_coeff_le u).trans hN) zero_le
 
 end Polydisc
 
