@@ -103493,3 +103493,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4a) of the plan for P2, the graded chart ring of the class blowup: the ring form of (DS): for the class product generators, at every prime Q over the maximal ideal with homogeneous contraction y'' to D'', the localization of D'' at y'' has a homogeneous chart for pi with every free degree in H_(y''). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.cardinalMk_le_of_isImmediateSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-1e2 of the plan for the proof of Statement F (node F26). If F <= L are subfields of a field E with a valuation v of rank at most one and L is immediate over F, then #L <= (#F + aleph0) ^ aleph0. Each x in L is reached at a countable stage by transfinite approximations s_alpha in L, with steps in F at successors and a fixed choice in an intersection of balls at limits, and the countable family of steps determines x. No spherical completeness is needed. This bounds the size of the spherically complete immediate field K'' of a level tower. The axioms are propext, Classical.choice and Quot.sound.'
