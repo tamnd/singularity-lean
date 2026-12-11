@@ -2351,6 +2351,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: base descent implies the automorphism lifting property of the Taylor data.'
+    - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the linear parts of the Taylor series of eta''(t_m) form an invertible n by n matrix, a reindexing of the linear part of delta, which is invertible by step F26-8.'
+    - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero_of_isLevelModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the linear parts of the Taylor series of eta''(t_m) form an invertible matrix, for a model at a level.'
+    - name: Singularity.Model.LevelTower.TaylorData.chartF
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the chart map of the full hull: base_i for the first j tangent variables and delta_m = taylor(eta''(t_m)) - eta''(t_m) for the others.'
+    - name: Singularity.Model.LevelTower.TaylorData.det_linF_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the linear part of the chart map is invertible: for m < j the linear part of delta_m is a combination of the linear parts of the base series, by the Taylor map of K'' substituted into the base series, so a vector killed by the linear part of the chart map is killed by the linear part of delta.'
+    - name: Singularity.Model.LevelTower.TaylorData.det_linF_ne_zero_of_isLevelModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the linear part of the chart map is invertible, for a model at a level.'
+    - name: Singularity.Model.LevelTower.TaylorData.linearIndependent_linBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the linear parts of the base series base_i are linearly independent, so the base rows have rank j.'
+    - name: Singularity.Model.LevelTower.TaylorData.linearIndependent_linBase_of_isLevelModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the base rows have rank j, for a model at a level.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
