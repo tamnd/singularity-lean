@@ -1927,6 +1927,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-13. An element of KKj within one delta below 1 of a p to the N power of an element of KKj, for every N, is within less than 1 of an element of Kj.'
+    - name: Singularity.Model.LevelTower.relativeCoreSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4) of the plan for the proof of Statement F. The relative core of KKj in sum form: an element of KKj that, for every N, is within one delta below 1 of a sum over exponents e with entries below p to the N of uj to the e times A_e to the p to the N, with A_e in KKj, is within less than 1 of an element of Kj. The regular case over Kj of the orthonormality step uses it.'
+    - name: Singularity.Model.LevelTower.exists_sub_Kj_lt_one_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4). An element of KKj that, for every N, is within one delta below 1 of a quotient of evaluations of two bounded fibre series supported on exponents divisible by p to the N is within less than 1 of an element of Kj.'
+    - name: Singularity.Model.LevelTower.exists_ζHom_div_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4). A finite sum of constants of Kj times p to the N powers of quotients of evaluations of bounded fibre series is itself such a quotient, with both series supported on exponents divisible by p to the N.'
+    - name: Singularity.Polydisc.IsPowSupported
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (part 7d-4). A power series is q-supported when its coefficients vanish at exponents with an entry not divisible by q. Constants and q-th powers in exponential characteristic p, for q a power of p, are q-supported, and so are sums and products of q-supported series.'
     - name: Singularity.Polydisc.slice
       kind: definition
       status: proved

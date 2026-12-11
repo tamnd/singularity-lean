@@ -174,9 +174,12 @@ def IsPowSupported (q : ℕ) (A : MvPowerSeries σ R) : Prop :=
 
 theorem isPowSupported_C (q : ℕ) (c : R) : IsPowSupported q (C c : MvPowerSeries σ R) :=
   fun m s hs => by
-    rw [coeff_C, if_neg]
-    rintro rfl
-    exact hs (by rw [Finsupp.zero_apply]; exact dvd_zero q)
+    classical
+    rw [coeff_C]
+    split_ifs with h
+    · subst h
+      exact absurd (dvd_zero q) hs
+    · rfl
 
 theorem isPowSupported_zero (q : ℕ) : IsPowSupported q (0 : MvPowerSeries σ R) :=
   fun m _ _ => map_zero (coeff m)
@@ -194,7 +197,7 @@ theorem IsPowSupported.mul {q : ℕ} {A B : MvPowerSeries σ R} (hA : IsPowSuppo
   classical
   rw [coeff_mul]
   refine Finset.sum_eq_zero fun x hx => ?_
-  rw [Finset.mem_antidiagonal] at hx
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   by_cases h1 : q ∣ x.1 s
   · have h2 : ¬q ∣ x.2 s := fun h2 => hs (by rw [← hx, Finsupp.add_apply]; exact dvd_add h1 h2)
     rw [hB _ s h2, mul_zero]
@@ -538,6 +541,7 @@ theorem exists_sub_Kj_lt_one_of_approx {z : E.Q} (hz : z ∈ L.KKj) {δ : ℝ≥
 
 /-- **Sums of `q`-th powers of quotients.** A finite sum `∑_e c_e (ζ(a_e)/ζ(b_e))^(p^N)` with
 constants `c_e` of `Kj` is a quotient `ζ(A)/ζ(B)` with `A` and `B` both `p^N`-supported. -/
+omit hp in
 theorem exists_ζHom_div_eq_sum {ι : Type*} (s : Finset ι) (N : ℕ) (c : ι → L.Kj)
     (a b : ι → unitBoundedSubring (FibreIndex n j) (E.val.comap L.Kj.subtype))
     (hb : ∀ e, L.ζHom (b e) ≠ 0) :
@@ -589,12 +593,13 @@ theorem relativeCoreSum :
     ⟨fun e => ∏ i, L.uj i ^ (e i : ℕ), fun e => by push_cast; rfl⟩
   obtain ⟨A', B', hA', hB', hB0, hAB⟩ := L.exists_ζHom_div_eq_sum Finset.univ N c a b hb
   refine ⟨A', B', hA', hB', hB0, ?_⟩
+  have hu : ∀ i, E.val (L.uj i : E.Q) = 1 := fun i => L.isOrthonormalPBasis_uj.2 i
   have hsum : E.val (∑ e, (∏ i, (L.uj i : E.Q) ^ (e i : ℕ)) * A e ^ p ^ N -
       L.ζHom A' / L.ζHom B') ≤ 1 / 2 := by
     rw [hAB, ← Finset.sum_sub_distrib]
     refine E.val.map_sum_le fun e _ => ?_
     rw [← hc e, ← mul_sub, map_mul, hc e, map_prod,
-      Finset.prod_eq_one fun i _ => by rw [map_pow, L.valuation_uj, one_pow], one_mul,
+      Finset.prod_eq_one fun i _ => by rw [map_pow, hu i, one_pow], one_mul,
       ← sub_pow_expChar_pow, map_pow]
     exact (pow_le_of_le_one zero_le ((hab e).le.trans hhalf.le)
       (pow_ne_zero _ hp.out.ne_zero)).trans (hab e).le
