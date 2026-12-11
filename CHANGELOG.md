@@ -11,7 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Changed
 
-- Statement F: step 5 of the initial model, ExistsLimitSubstitution, is restated in a lossy form, with G = D_c'(U) for some 1 < c' ≤ c and a c-automorphism U, since c-automorphisms are not closed under composition and the old route through decreasing sets fails; initialModel_of_steps is proved again from the new form (#PRNUM).
+- Statement F: step 5 of the initial model, ExistsLimitSubstitution, is restated in a lossy form, with G = D_c'(U) for some 1 < c' ≤ c and a c-automorphism U, since c-automorphisms are not closed under composition and the old route through decreasing sets fails; initialModel_of_steps is proved again from the new form (#3234).
 
 ## 0.11.172 - 2026-12-11
 
