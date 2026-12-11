@@ -100393,6 +100393,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.2) of the plan for P2, class ideals and their local form: under the same hypotheses, the extension to D_y of the class product is the product over the nonzero classes j mod N of the spans of the chart monomials of class j mod e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.maximalIdeal_quotient_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: for an ideal J inside the maximal ideal of a local ring R, the maximal ideal of R/J is the image of the maximal ideal of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.exists_param_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: if the maximal ideal of a Noetherian local ring with a log chart is the monomial ideal plus the span of a set S, then the parameters of the chart can be taken in S, by a basis of the cotangent space of the quotient by the monomial ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LogChart.withParam
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: the log chart with the same monomials and new parameters z, when the maximal ideal is the monomial ideal plus the span of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_homChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3a) of the plan for P2, homogeneous parameters: a log chart of D_y whose monomials are homogeneous fractions is a homogeneous chart whose free parameters are taken among any set of homogeneous fractions that generates the maximal ideal together with the monomials. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
