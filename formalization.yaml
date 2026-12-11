@@ -1243,6 +1243,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F37L-4 of the plan for the proof of Statement F, part 2. Step 4 holds: the Teichmueller lift, a ring map from B to restricted series bounded by |y| with constant terms y, within eps of the approximate ring map on the unit ball.'
+    - name: Singularity.Arc.existsApproximateHomLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F37L of the plan for the proof of Statement F, part 3b. Step 3 holds: a ring with an affinoid presentation and a lift D of an action has a map into restricted series, built from truncations of the presentation and Tate division, that lifts D, is a ring map up to a fixed eps < 1 and is close to the constants on the subfield.'
     - name: Singularity.Arc.valuedClosureSubring
       kind: definition
       status: proved
