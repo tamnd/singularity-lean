@@ -117,7 +117,7 @@ theorem ChainConditions.flow_lift (hA : A.ChainConditions)
               (θ (algebraMap _ Z.functionField F)) ∈
             (PowerSeries.map (algebraMap (Z.presheaf.stalk z) Z.functionField)).range := by
   obtain ⟨N, hN⟩ := hA.integral i
-  exact ⟨N, hN, fun hs hρ z hg ι hι θ hθ hθ0 F =>
+  exact ⟨N, hN, fun {_} hs {_} _ {_} hρ z {_} hg ι hι θ hθ hθ0 F =>
     hN.flow_lift hnorm hs hρ z hg ι hι θ hθ hθ0 F⟩
 
 /-- **(C2) for the lifted flow** (item PC.4s.1d). In the setting of `IsIntegralFlow.flow_lift`, let `w` be a point of the link of `Z` for a boundary `π_Z` with `π_Z = (g)` at the centre `z` of `w`. Then `|θ^Z_m(F)|_w e^(-N m) ≤ 1` for every germ `F` at `z` and every `m`. -/
