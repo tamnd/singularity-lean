@@ -2483,6 +2483,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: if substituting a family rho without constant terms into a family with invertible linear part gives series in the base variables only, then each rho_m involves only the base variables.'
+    - name: Singularity.Model.eq_extendVars_frameCoeff_of_mem_varsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: a power series in n variables that involves only the first j variables is extendVars of its part frameCoeff hj f 0 in those variables.'
+    - name: Singularity.Model.subst_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: substituting a family rho into extendVars hj f is substituting its first j members into f.'
+    - name: Singularity.Model.PowerSeriesModel.Φ_base_eq_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: for m < j the expansion Phi(t_m) of a power series model is extendVars of its base map baseMap m.'
+    - name: Singularity.Model.LevelTower.TaylorData.extendVars_frameCoeff_of_subst_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a state frame, if a family rho without constant terms turns phi(Phi''(h)) into psi(Phi''(h)) for the model S'' of Taylor data, then each rho_m with m < j involves only the base variables, since the linear part of phi of the base map of S'' is phi of the transpose of its base Jacobian, which is invertible.'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_frameCoeff_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: under the same hypotheses, the parts sigma_m = frameCoeff hj rho_m 0 in the base variables turn phi(baseMap m) into psi(baseMap m).'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_extendVars_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: under the same hypotheses, substituting rho into extendVars hj f is extendVars hj of substituting sigma into f.'
     - name: Singularity.Model.LevelTower.TaylorData.det_coeff_taylor_η't_ne_zero
       kind: theorem
       status: proved
