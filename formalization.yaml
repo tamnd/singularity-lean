@@ -82393,6 +82393,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l with monomial denominators over A and B in R_S: if a monomial chart D of l(U)(Z) with monomial denominators over (k[S] + A + B)[U, Z] makes Psi, the coordinates of S, psi(U) and some beta in l(U) with |beta| < epsilon and g / beta in R_D monomials, makes U a monomial or U = v (1 + w) with monomials v, w and |w| < 1 when |U| < 1, and H(0) is a combination with coefficients in R_D of monomials of D of absolute value less than 1, then there are a resolving chart for (l, U, psi; A, Psi) and such a beta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isResolvingChart_of_henselDescent_of_chart_small
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the descent of resolving charts along a Hensel root over a given monomial chart S of l, as in exists_isResolvingChart_of_henselDescent_of_chart, when g / beta_0 is only small for the chart D of l(U)(Z): if D has at least one monomial coordinate and beta_0 in l(U) is a monomial of D with |beta_0| <= epsilon and (g / beta_0) / (z_1 ... z_r) in R_D, then there are a resolving chart C for (l, U, psi; A, Psi) and the monomial beta = beta_0 x_1 ... x_r of C, with x the monomial coordinates of C, such that |beta| < epsilon and g / beta in R_C. Smallness passes to the toric refinement and descends by Proposition 13.3.4(b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_eval_sub_eq_pow_mul_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: clearing the powers of zeta^(-1): every f in k[zeta, zeta^(-1), T] has zeta^N f = h(zeta - c) for some N and a polynomial h with coefficients in any k-algebra R containing c and T. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_sub_eq_mul_of_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: replacing theta by theta_1: every P in k[theta, s] is P_1 + (theta - theta_1) Q with P_1 in k[theta_1, s] and Q in k[theta, theta_1, s]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_eq_eval_zero_mul_of_isUnitHenselDatumRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the root Z in R_A of a unit Hensel datum H over B, with |A| <= 1 and B in R_A, is H(0) s with s in R_A, since H(X) = H(0) + X K(X) and K(Z) is a unit of R_A by Lemma 13.1.8(b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.zpow_mul_prod_pow_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: a monomial zeta^m w^a with zeta a unit of R, |zeta| = 1, w_j in R, w_j / M in R and |zeta^m w^a| < 1 is a multiple of M in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isSmallIntegral_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6 (O6beta, smallness form). Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the small integral polynomial of O6beta: for v, alpha in the local ring of k[theta, s] with |v zeta^n - alpha| < 1, s in k[zeta, zeta^(-1), T], T and theta_1 in l prime, |theta - theta_1| < 1 and |zeta| = 1, there is h in l prime[X], small integral at zeta - c prime, such that in every k-algebra R containing that local ring, theta_1, zeta and zeta^(-1), v zeta^n - alpha is a multiple of any M of which theta - theta_1 and h(zeta - c prime) are multiples. With RC(l prime, zeta - c prime, psi prime) this makes gamma / beta_0 small for rootChart C prime (theta - theta_1). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.ResolvingChartsExistMonomial
       kind: definition
       status: proved
