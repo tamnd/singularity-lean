@@ -19,9 +19,9 @@ The proof follows Step 1 of the book. The orders of the `x_i` are linearly indep
 
 ## Main results
 
-* `exists_zsmul_order_eq`: `N ord(U) = ∑_i γ_i ord(x_i)` for some `N ≠ 0` and `γ ∈ ℤ^r`.
+* `exists_zsmul_order_eq`: `N ord(U) = ∑_i γ_i ord(x_i)` for some `N ≠ 0` and `γ ∈ ℤ^r`, and `exists_zsmul_order_eq_of_mem` for `U` in any field `L ⊇ l` with `rr(L) = rr(l)`.
 * `one_le_r_of_ratRank_eq`: `r ≥ 1`.
-* `exists_ker_adjOrder`: Proposition 13.2.3(a), the kernel of `adjOrder C U` is `ℤν` with `ν_0 > 0`.
+* `exists_ker_adjOrder`: Proposition 13.2.3(a), the kernel of `adjOrder C U` is `ℤν` with `ν_0 > 0`, and `exists_ker_adjOrder_of_zsmul_order_eq` from any relation `N ord(U) = ∑_i γ_i ord(x_i)` with `N ≠ 0`.
 * `absVal_adjMonomial_eq_one_iff`: `|(U, x)^a| = 1` exactly when `a` lies in the kernel of `adjOrder C U`.
 * `isAlgebraic_residue_adjMonomial`: Proposition 13.2.3(b), the residue of `ζ = (U, x)^ν` is algebraic over `k(W̄) ⊆ κ(R_C)`.
 * `exists_adjBasis`: Step 3 of the proof of Proposition 13.2.3(c), a basis `ν, b_1, …, b_r` of `ℤ × ℤ^r` with `|(U, x)^{b_j}| < 1` in which a given finite set of positive exponents has coordinates at least `1` along the `b_j`, from the lattice statement `exists_basis_option_one_le_repr`.
@@ -108,10 +108,10 @@ theorem adjMonomial_basis (hU : U ≠ 0) (hz : ∀ i, C.z i ≠ 0) {ι : Type*} 
 
 variable {l : IntermediateField k (HahnSeries ℝ κ)}
 
-/-- Proof of Proposition 13.2.3, Step 1: if `rr(l(U)) = rr(l)`, then `N ord(U) = ∑_i γ_i ord(x_i)` for some integer `N ≠ 0` and some `γ ∈ ℤ^r`, so `|U|^N = |x^γ|`. -/
-theorem exists_zsmul_order_eq (hC : IsMonomialChart l C) (hU : U ≠ 0)
-    (hrr : ratRank (adjoinOne l U) = ratRank l) :
-    ∃ N : ℤ, N ≠ 0 ∧ ∃ γ : Fin C.r → ℤ, N • U.order = zOrder C γ := by
+/-- Proof of Proposition 13.2.3, Step 1, for any field `L ⊇ l` with `rr(L) = rr(l)`: every `U ≠ 0` of `L` has `N ord(U) = ∑_i γ_i ord(x_i)` for some integer `N ≠ 0` and some `γ ∈ ℤ^r`, so `|U|^N = |x^γ|`. -/
+theorem exists_zsmul_order_eq_of_mem {L : IntermediateField k (HahnSeries ℝ κ)}
+    (hC : IsMonomialChart l C) (hlL : l ≤ L) (hrr : ratRank L = ratRank l) (hUL : U ∈ L)
+    (hU : U ≠ 0) : ∃ N : ℤ, N ≠ 0 ∧ ∃ γ : Fin C.r → ℤ, N • U.order = zOrder C γ := by
   set v : Fin C.r → ℝ := fun i => (C.z i).order
   have hv : LinearIndependent ℚ v :=
     (LinearIndependent.iff_fractionRing ℤ ℚ).1 hC.order_linearIndependent
@@ -120,18 +120,17 @@ theorem exists_zsmul_order_eq (hC : IsMonomialChart l C) (hU : U ≠ 0)
     have hli := linearIndependent_option'.2 ⟨hv, h⟩
     have hle : Submodule.span ℚ
         (Set.range (fun o => Option.casesOn' o U.order v : Option (Fin C.r) → ℝ)) ≤
-        Submodule.span ℚ {x : ℝ | ∃ f ∈ adjoinOne l U, f ≠ 0 ∧ f.order = x} := by
+        Submodule.span ℚ {x : ℝ | ∃ f ∈ L, f ≠ 0 ∧ f.order = x} := by
       refine Submodule.span_mono ?_
       rintro _ ⟨o, rfl⟩
       cases o with
-      | none => exact ⟨U, IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩), hU, rfl⟩
+      | none => exact ⟨U, hUL, hU, rfl⟩
       | some i =>
-        exact ⟨C.z i, IntermediateField.subset_adjoin k _
-          (Or.inl (hC.model.localRing_subset (hC.z_mem i))), hC.z_ne_zero i, rfl⟩
+        exact ⟨C.z i, hlL (hC.model.localRing_subset (hC.z_mem i)), hC.z_ne_zero i, rfl⟩
     have hrank := Submodule.rank_mono hle
     rw [rank_span hli, Cardinal.mk_range_eq _ hli.injective, Cardinal.mk_option,
       Cardinal.mk_fin] at hrank
-    change _ ≤ ratRank (adjoinOne l U) at hrank
+    change _ ≤ ratRank L at hrank
     rw [hrr, ← hC.r_eq] at hrank
     have : C.r + 1 ≤ C.r := by exact_mod_cast hrank
     omega
@@ -149,6 +148,13 @@ theorem exists_zsmul_order_eq (hC : IsMonomialChart l C) (hU : U ≠ 0)
   push_cast
   rfl
 
+/-- Proof of Proposition 13.2.3, Step 1: if `rr(l(U)) = rr(l)`, then `N ord(U) = ∑_i γ_i ord(x_i)` for some integer `N ≠ 0` and some `γ ∈ ℤ^r`, so `|U|^N = |x^γ|`. -/
+theorem exists_zsmul_order_eq (hC : IsMonomialChart l C) (hU : U ≠ 0)
+    (hrr : ratRank (adjoinOne l U) = ratRank l) :
+    ∃ N : ℤ, N ≠ 0 ∧ ∃ γ : Fin C.r → ℤ, N • U.order = zOrder C γ :=
+  exists_zsmul_order_eq_of_mem hC (fun _ hf => IntermediateField.subset_adjoin k _ (Or.inl hf)) hrr
+    (IntermediateField.subset_adjoin k _ (Or.inr ⟨(), rfl⟩)) hU
+
 /-- Proposition 13.2.3, Step 1: if `|U| < 1` and `rr(l(U)) = rr(l)`, then the chart has at least one monomial coordinate. -/
 theorem one_le_r_of_ratRank_eq (hC : IsMonomialChart l C) (hU : U ≠ 0) (hU1 : absVal U < 1)
     (hrr : ratRank (adjoinOne l U) = ratRank l) : 1 ≤ C.r := by
@@ -164,12 +170,11 @@ theorem one_le_r_of_ratRank_eq (hC : IsMonomialChart l C) (hU : U ≠ 0) (hU1 : 
   · rw [absVal_of_ne_zero hU, hγ] at hU1
     simp at hU1
 
-/-- Proposition 13.2.3(a): if `|U| < 1` and `rr(l(U)) = rr(l)`, then the kernel of `a ↦ |(U, x)^a|`, that is of `ω = adjOrder C U`, on `ℤ × ℤ^r` is `ℤν` for a vector `ν` with `ν_0 > 0`. -/
-theorem exists_ker_adjOrder (hC : IsMonomialChart l C) (hU : U ≠ 0)
-    (hrr : ratRank (adjoinOne l U) = ratRank l) :
+/-- Proof of Proposition 13.2.3(a): if `N ord(U) = ∑_i γ_i ord(x_i)` for some integer `N ≠ 0`, then the kernel of `ω = adjOrder C U` on `ℤ × ℤ^r` is `ℤν` for a vector `ν` with `ν_0 > 0`. -/
+theorem exists_ker_adjOrder_of_zsmul_order_eq (hC : IsMonomialChart l C) {N : ℤ} (hN : N ≠ 0)
+    {γ : Fin C.r → ℤ} (hγ : N • U.order = zOrder C γ) :
     ∃ ν : ℤ × (Fin C.r → ℤ), 0 < ν.1 ∧ ∀ a, adjOrder C U a = 0 ↔ ∃ t : ℤ, a = t • ν := by
   classical
-  obtain ⟨N, hN, γ, hγ⟩ := exists_zsmul_order_eq hC hU hrr
   have hinj := zOrder_injective hC.order_linearIndependent
   have huniq : ∀ a a' : ℤ × (Fin C.r → ℤ), adjOrder C U a = 0 → adjOrder C U a' = 0 →
       a.1 = a'.1 → a = a' := by
@@ -205,6 +210,13 @@ theorem exists_ker_adjOrder (hC : IsMonomialChart l C) (hU : U ≠ 0)
     rfl
   · rintro ⟨t, rfl⟩
     rw [map_zsmul, hν, smul_zero]
+
+/-- Proposition 13.2.3(a): if `|U| < 1` and `rr(l(U)) = rr(l)`, then the kernel of `a ↦ |(U, x)^a|`, that is of `ω = adjOrder C U`, on `ℤ × ℤ^r` is `ℤν` for a vector `ν` with `ν_0 > 0`. -/
+theorem exists_ker_adjOrder (hC : IsMonomialChart l C) (hU : U ≠ 0)
+    (hrr : ratRank (adjoinOne l U) = ratRank l) :
+    ∃ ν : ℤ × (Fin C.r → ℤ), 0 < ν.1 ∧ ∀ a, adjOrder C U a = 0 ↔ ∃ t : ℤ, a = t • ν := by
+  obtain ⟨N, hN, γ, hγ⟩ := exists_zsmul_order_eq hC hU hrr
+  exact exists_ker_adjOrder_of_zsmul_order_eq hC hN hγ
 
 /-- The monomial `(U, x)^a` lies in `l(U)`. -/
 theorem adjMonomial_mem (hC : IsMonomialChart l C) (a : ℤ × (Fin C.r → ℤ)) :

@@ -9,9 +9,13 @@ import Singularity.Monomialization.Wild.ChartTransferOut
 
 Part of the fourth claim after Statement 16.5.6 of Volume 10 of the handbook, the charts up and
 down of the outside case. Let `S` be a monomial chart of `l` with coordinates `x_1, …, x_r`, let
-`u = U - c_0`, and let `e > 0` be least with `|u|^e = |x|^g`. The exchange of one coordinate
-`x_m` by a Bezout pair for `(g_m, e)` need not exist: over every refinement of `S` all the `g_m`
-can share a prime factor with `e`. The exchange here is by a basis `B` of the lattice
+`u = U - c_0`, and let `e > 0` be least with `|u|^e = |x|^g`. In an adapted chart, where
+`a_0` is a monomial of `S`, some `g_m` is prime to `e = p^i` (Lemma 16.5.2,
+`exists_unitMonomial`), so a Bezout pair for `(g_m, e)` exists. But the exchange of the one
+coordinate `x_m` by it can fail the sign conditions: the coordinates of `u` and the `x_i` along
+the new variables need not be nonnegative, and `|x'| < 1` can fail. An example is `e = 2`,
+`g = (1, 1, -1)`. Without the adapted hypothesis, all the `g_m` can also share a prime factor
+with `e`. The exchange here is by a basis `B` of the lattice
 `ℤ × ℤ^r` of exponents of the Laurent monomials `u^a x^β`, indexed by `Option (Fin r)`, with
 `B none = (e, -g)`. The new variables are `w_o = (u, x)^{B o}`, so `w_none = ζ = u^e x^{-g}`,
 and the matrix `A` of the exchange is `a ↦ B.repr a`: `(u, x)^a = ∏_o w_o^{(B.repr a) o}`
