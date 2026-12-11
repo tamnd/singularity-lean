@@ -81705,6 +81705,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the ascent along the etale generator: if R_S is the local ring of k[x, y, W, theta] with theta a root of G over k[x, y, W] and |dG/dX(theta)| = 1, |theta - theta_1| < 1, and E is a monomial chart of a field F whose ring contains theta_1 and the coordinates of S, then rootChart E (theta - theta_1) is a monomial chart of F(theta) by Proposition 13.3.4(a), its ring contains R_E, R_S and the expansion ring k[x, y, W, theta, theta_1]_loc, monomials of E and of S (when the x_i are monomials of E) are monomials of it, adapted monomials of F are the same, and monomial denominators over A pass to A[theta - theta_1]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegral_of_monic_of_coeff_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: a root of a monic polynomial whose coefficients come from R is integral over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.natDegree_minpoly_comp_X_add_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: for U transcendental over F, theta in F and theta_1 integral over F, m(X + theta) with m the minimal polynomial of theta_1 over F has degree [K(theta_1 - theta) : K] with K = F(U). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the ring of a regular local chart is integrally closed, since it is a regular local ring (Lemma 13.1.8(a)) and so factorial by the theorem of Auslander and Buchsbaum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.minpoly_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: for a integral over the ring R of a regular local chart of F, the minimal polynomial of a over F is its minimal polynomial over R, as R is integrally closed with field of fractions F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.coeff_minpoly_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the coefficients of the minimal polynomial over F of an element integral over the ring R of a regular local chart of F lie in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_isUnitHenselDatumRoot_minpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: the unit Hensel datum of the descent: if theta_1 is a root of a monic G with coefficients in the ring R of a regular local chart of F and |dG/dX(theta_1)| = 1, and theta in R has |theta_1 - theta| < 1, then m(X + theta), with m the minimal polynomial of theta_1 over F, is a unit Hensel datum with root theta_1 - theta over a finitely generated subalgebra of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.natDegree_minpoly_comp_eq_relfinrank
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item O6. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6: in the same situation, for U transcendental over F, m(X + theta) has degree [K(theta_1 - theta) : K] with K = F(U). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNorm
       kind: definition
       status: proved
