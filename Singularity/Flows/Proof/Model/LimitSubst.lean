@@ -227,13 +227,13 @@ theorem valuation_coeff_subst_le_mul {θ ρ K : ℝ≥0} (hθ : 0 < θ)
   rw [gaussTerm_const, inv_pow, mul_inv_le_iff₀ (pow_pos hθ' _)] at h2
   exact_mod_cast h2
 
-theorem IsWeightBounded.mono {a b : ℝ≥0} {f : Fin n → MvPowerSeries (Fin n) P}
+theorem IsWeightBounded.of_le {a b : ℝ≥0} {f : Fin n → MvPowerSeries (Fin n) P}
     (h : IsWeightBounded w a f) (hab : a ≤ b) : IsWeightBounded w b f :=
   ⟨h.1, fun i u => (h.2 i u).trans (pow_le_pow_left₀ zero_le hab _)⟩
 
-theorem IsAlmostAutomorphism.mono {a b : ℝ≥0} {f : Fin n → MvPowerSeries (Fin n) P}
+theorem IsAlmostAutomorphism.of_le {a b : ℝ≥0} {f : Fin n → MvPowerSeries (Fin n) P}
     (h : IsAlmostAutomorphism w a f) (hab : a ≤ b) : IsAlmostAutomorphism w b f :=
-  ⟨h.1.mono hab, h.2.imp fun _ hV => ⟨hV.1.mono hab, hV.2⟩⟩
+  ⟨h.1.of_le hab, h.2.imp fun _ hV => ⟨hV.1.of_le hab, hV.2⟩⟩
 
 /-- A tuple bounded with weight `a` composed with a tuple bounded with weight `b` is bounded with
 weight `ab`. -/
@@ -302,7 +302,7 @@ theorem IsAlmostAutomorphism.comp {a b : ℝ≥0} (ha : 1 ≤ a) (hb : 1 ≤ b)
   have e2 : substComp g' g = X := funext hgg'
   have e3 : substComp f f' = X := funext hf'f
   have e4 : substComp g g' = X := funext hg'g
-  refine ⟨hfb.comp ha hb hgb, substComp g' f', (hg'b.comp hb ha hf'b).mono (mul_comm b a).le,
+  refine ⟨hfb.comp ha hb hgb, substComp g' f', (hg'b.comp hb ha hf'b).of_le (mul_comm b a).le,
     fun i => ?_, fun i => ?_⟩
   · change substComp (substComp g' f') (substComp f g) i = X i
     rw [substComp_assoc g' hf'b.1 (constantCoeff_substComp hfb.1 hgb.1),
@@ -608,7 +608,7 @@ theorem existsLimitSubstitution_of_linearPart (h : ExistsLimitLinearPart.{u}) :
         have h1 := ((isWeightBounded_linearSubst (hN c' hc' hc'c₀)).comp hc'.le hc.le hT'b).comp
           (one_le_mul hc'.le hc.le) hc.le (isWeightBounded_linearSubst (hM c hc hcc).1)
         rw [substComp_assoc _ hT'b.1 (hz (M c))] at h1
-        refine h1.mono ?_
+        refine h1.of_le ?_
         calc c' * c * c ≤ c * c * c := by gcongr
           _ = c ^ 3 := by ring
       have hEc0 := hE0 c hc hcc
@@ -655,7 +655,7 @@ theorem existsLimitSubstitution_of_linearPart (h : ExistsLimitLinearPart.{u}) :
       NNReal.rpow_inv_natCast_pow c (by norm_num)⟩
   have hc₁c : c₁ ≤ c := h7 ▸ le_self_pow₀ hc₁.le (by norm_num)
   obtain ⟨U, hU, hGU⟩ := hmain c₁ hc₁ (hc₁c.trans hcc)
-  exact ⟨c₁, hc₁, hc₁c, U, hU.mono (le_of_eq (by rw [← h7]; ring)),
+  exact ⟨c₁, hc₁, hc₁c, U, hU.of_le (le_of_eq (by rw [← h7]; ring)),
     fun i => (congrFun hGU i).symm⟩
 
 end Model
