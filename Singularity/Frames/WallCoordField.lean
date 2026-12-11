@@ -108,7 +108,8 @@ theorem coordGerm_ne_zero (C : A.CubeFrame T) (v : T) :
   have h1 : C.coord v = 0 :=
     Scheme.germToFunctionField_injective C.frame.X ⊤ (h.trans (map_zero _).symm)
   have h2 : AffineSpace.coord A.X (⟨v⟩ : ULift.{u} T) = 0 := by
-    apply (ConcreteCategory.bijective_of_isIso C.toAffineSpace.appTop).1
+    refine (ConcreteCategory.bijective_of_isIso (C.toAffineSpace.app ⊤)).1 ?_
+    change C.toAffineSpace.appTop _ = C.toAffineSpace.appTop _
     rw [toAffineSpace_appTop_coord, h1, map_zero]
   have h3 : affineSpaceVar (ULift.{u} T) A.X ⟨v⟩ = 0 := by
     rw [affineSpaceVar, h2, map_zero]
@@ -201,14 +202,15 @@ theorem prod_eq_mul_prod_of_insert {M : Type*} [CommMonoid M] (hST : S ⊆ T) {v
   let G : Patching.Var → M := fun u => if h : u ∈ T then F ⟨u, h⟩ else 1
   have h1 : ∏ u, F u = ∏ u ∈ T, G u := by
     rw [← Finset.prod_coe_sort T G]
-    exact Finset.prod_congr rfl fun u _ => (dif_pos u.2).symm
+    exact Finset.prod_congr rfl fun u _ => by simp [G]
   have h2 : ∏ w : S, F ⟨w, hST w.2⟩ = ∏ w ∈ S, G w := by
     rw [← Finset.prod_coe_sort S G]
-    exact Finset.prod_congr rfl fun w _ => (dif_pos (hST w.2)).symm
+    exact Finset.prod_congr rfl fun w _ => by simp [G, hST w.2]
   have h3 : ∏ u ∈ T, G u = ∏ u ∈ insert (v : Patching.Var) S, G u :=
     congrArg (fun s => Finset.prod s G) hT
   rw [h1, h2, h3, Finset.prod_insert hv]
-  exact congrArg (· * _) (dif_pos v.2)
+  congr 1
+  simp [G]
 
 /-- `X_T` is the affine line over `X_S` with the coordinate `t_v`: the inverse of the map given by `q` and `t_v` is given by the projection of the affine line to `X`, the coordinates `t_u` of `X_S` for `u ∈ S` and the coordinate of the affine line for `v`. -/
 theorem Restricts.isIso_homOfVector (hq : C.Restricts C₀ q) {v : T}
@@ -222,7 +224,7 @@ theorem Restricts.isIso_homOfVector (hq : C.Restricts C₀ q) {v : T}
     classical
     exact ⟨fun w => if hw : (w : Patching.Var) ∈ S then
       (𝔸(PUnit.{u + 1}; C₀.frame.X) ↘ C₀.frame.X).appTop (C₀.coord ⟨w, hw⟩) else
-        AffineSpace.coord C₀.frame.X PUnit.unit, fun w hw => dif_pos hw, dif_neg hv⟩
+        AffineSpace.coord C₀.frame.X PUnit.unit, fun w hw => by simp [hw], by simp [hv]⟩
   obtain ⟨ψ, hψ₁, hψ₂⟩ : ∃ ψ : 𝔸(PUnit.{u + 1}; C₀.frame.X) ⟶ C.frame.X,
       ψ ≫ C.proj = (𝔸(PUnit.{u + 1}; C₀.frame.X) ↘ C₀.frame.X) ≫ C₀.proj ∧
         ∀ w, ψ.appTop (C.coord w) = t w :=
@@ -325,6 +327,7 @@ theorem sectionsToFunctionField_eval₂_appLE
       Polynomial.coe_mapRingHom, Polynomial.map_X, Polynomial.toLaurent_X, laurentMap_T, zpow_one]
     simp only [sectionsToFunctionField, RingHom.comp_apply]
     rw [TopCat.Presheaf.germ_res_apply]
+    have : Nonempty (⊤ : C.frame.X.Opens) := ⟨⟨x, trivial⟩⟩
     exact Scheme.algebraMap_germ_eq_germToFunctionField _ _ _
 
 /-- The map from the sections on the torus stable affine open set `U_x` to the function field is injective. -/
@@ -400,7 +403,7 @@ theorem Restricts.isFractionRing_laurentMap (hq : C.Restricts C₀ q)
     {v : T} (hv : (v : Patching.Var) ∉ S) (hT : T = insert (v : Patching.Var) S) :
     letI := (laurentMap κ v).toAlgebra
     IsFractionRing C₀.frame.X.functionField[T;T⁻¹] C.frame.X.functionField := by
-  letI := (laurentMap κ v).toAlgebra
+  let := (laurentMap κ v).toAlgebra
   have : FaithfulSMul C₀.frame.X.functionField[T;T⁻¹] C.frame.X.functionField :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (hq.injective_laurentMap hκ hv hT)
   refine IsFractionRing.of_field _ _ fun z => ?_
