@@ -1859,6 +1859,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model at a level of the descent to a big extension has fibre coordinates and the mapped quotient coordinates of the same kind.'
+    - name: Singularity.Polydisc.HasValuedSum.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. An isometric embedding maps a sum of a family to a sum of the image family.'
+    - name: Singularity.Polydisc.HasValuedSum.exists_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, a family whose image under an isometric embedding has a sum has a sum.'
+    - name: Singularity.Polydisc.valuedSum_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, sums commute with an isometric embedding.'
+    - name: Singularity.Polydisc.comp_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, composition of series commutes with an isometric embedding.'
+    - name: Singularity.Polydisc.compFamily_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, composition of families of series commutes with an isometric embedding.'
+    - name: Singularity.Polydisc.displacementNorm_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. An isometric embedding keeps displacement norms.'
+    - name: Singularity.Polydisc.map_family_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Mapping the coefficients of families of series along a ring map of fields is injective.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.isDeckTransformation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The deck transformations of a base change of a model with the deck properties are the images of its deck transformations.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.deckSet_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The deck transformations of a base change with displacement at most a bound are the images of those of the model.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.of_isBaseChange_of_hasSameFibreNorms
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model with the deck properties over a large field has the deck properties, given that its deck transformations keep fibre norms.'
+    - name: Singularity.Model.PowerSeriesModel.deckTransformationsFinite_of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a base change of a model with the deck properties has finitely many deck transformations, so does the model.'
+    - name: Singularity.Polydisc.coeff_finsuppProd_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The coefficients of a monomial written as a product of powers of the variables.'
+    - name: Singularity.Polydisc.comp_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Composition with the identity family of variables is the identity.'
+    - name: Singularity.Model.PowerSeriesModel.isDeckTransformation_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The identity family is a deck transformation.'
+    - name: Singularity.Model.PowerSeriesModel.inOpenUnitPolydisc_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The origin lies in the open unit polydisc.'
+    - name: Singularity.Model.PowerSeriesModel.valueAt_compFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, the value of a composition of deck transformations at a point of the open unit polydisc is the value of the outer one at the value of the inner one.'
+    - name: Singularity.Model.PowerSeriesModel.IsDeckTransformation.inOpenUnitPolydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, a deck transformation moves a point of the open unit polydisc to a point of the open unit polydisc.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.exists_comp_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field, every deck transformation of a model with the deck properties has a deck transformation as a left inverse.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.eq_of_valueAt_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Two deck transformations of a model with the deck properties over a large field whose images take the same value at a point of the open unit polydisc of a base change are equal.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.hasSameFibreNorms_of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The deck transformations of a base change of a model with the deck properties over a large field keep fibre norms.'
+    - name: Singularity.Model.PowerSeriesModel.DeckProperties.of_isBaseChange
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A base change of a model with the deck properties over a large field to a big isometric extension has the deck properties.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
@@ -99869,3 +99953,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item O6h. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case: every regular local chart has an etale generator and a residue section in the form used by the assembly, from the residue section of the first claim after Statement 16.5.6. Assumes Omega algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Weighted coefficient bounds of the form |a_u| s^|u| <= A multiply.'
+    - name: Singularity.Polydisc.valuation_coeff_one_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The weighted coefficient bound of the series 1.'
+    - name: Singularity.Polydisc.valuation_coeff_prod_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The weighted coefficient bounds of a finite product of series.'
+    - name: Singularity.Polydisc.valuation_coeff_finsuppProd_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If a family g has the weighted coefficient bound s, the monomial g^v has the weighted coefficient bound s^|v|.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_pow_le_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. A series with integral coefficients and constant term of absolute value at most s <= 1 has the weighted coefficient bound s.'
+    - name: Singularity.Polydisc.HasValueAt.comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. For a family of series with integral coefficients and constant terms in the open unit disc with values b at a point a of the open unit polydisc, the value of the composition f o delta at a is the value of the bounded series f at b, over a spherically complete field. Unlike HasValueAt.subst, the constant terms need not vanish.'
+    - name: Singularity.Polydisc.inOpenUnitPolydisc_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The values at a point of the open unit polydisc of a family with integral coefficients and constant terms in the open unit disc form a point of the open unit polydisc.'
+    - name: Singularity.Polydisc.valueAt_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. The value of a composition of series at a point of the open unit polydisc is the value of the outer series at the values of the inner family, over a spherically complete field.'
