@@ -2,8 +2,8 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.MvPowerSeries.Rename
 import Singularity.Flows.Proof.Level.DeckDefs
+import Singularity.Flows.Proof.Level.Isometric.SupField
 import Singularity.Flows.Proof.PBasis.Orthonormal
 import Singularity.Flows.Proof.Unwind.Truncated
 import Singularity.Flows.Proof.Wound.PthRootChart
@@ -31,11 +31,6 @@ field `P` of characteristic `p`, every bounded series is `∑ g_α^p X^α` with 
 sup norm of such a sum is the largest `|g_α|^p`. So the base variables `uj = ξ(X)` form an
 orthonormal `p`-basis of `Kj`.
 
-## Main definitions
-
-* `Singularity.Model.LevelBase`: the first stage of a level tower.
-* `Singularity.Model.LevelBase.Kj` and `Singularity.Model.LevelBase.uj`.
-
 ## Main results
 
 * `Singularity.Model.LevelBase.exists_basis`: `Kj` has an orthonormal basis over `K'` whose
@@ -57,102 +52,21 @@ open Polydisc LineFlows
 
 section Series
 
-variable {P : Type*} [Field P] (w : Valuation P ℝ≥0)
-
-/-- The subring of the series in the variables `σ` bounded on the closed unit polydisc. -/
-abbrev unitBoundedSeries (σ : Type*) : Subring (MvPowerSeries σ P) :=
-  gaussBounded (seminormOfValuation w (RingHom.id P)) (isNonarchimedean_seminormOfValuation w) 1
-    fun _ => one_pos
-
-variable {w} {σ : Type*}
-
-/-- The sup norm on the closed unit polydisc is nonnegative. -/
-theorem unitNorm_nonneg' (f : MvPowerSeries σ P) : 0 ≤ unitNorm w f :=
-  gaussNorm_nonneg _ _ _ fun a => apply_nonneg _ a
-
-/-- A bound `M` on the values of the coefficients bounds the series and its sup norm. -/
-theorem isUnitBounded_of_coeff_le {f : MvPowerSeries σ P} {M : ℝ} (hM : 0 ≤ M)
-    (h : ∀ u, (w (coeff u f) : ℝ) ≤ M) : IsUnitBounded w f ∧ unitNorm w f ≤ M := by
-  have h' : ∀ u, gaussTerm (seminormOfValuation w (RingHom.id P)) 1 f u ≤ M := fun u => by
-    rw [gaussTerm_one]; exact h u
-  exact ⟨⟨M, h'⟩, gaussNorm_le_of_forall_le hM h'⟩
-
-/-- Each coefficient of a bounded series is bounded by its sup norm. -/
-theorem coeff_le_unitNorm {f : MvPowerSeries σ P} (hf : IsUnitBounded w f) (u : σ →₀ ℕ) :
-    (w (coeff u f) : ℝ) ≤ unitNorm w f :=
-  coeff_le_gaussNorm w hf u
+variable {P : Type*} [Field P] {w : Valuation P ℝ≥0} {σ : Type*}
 
 /-- A series with integral coefficients is bounded, with sup norm at most `1`. -/
 theorem isUnitBounded_of_integral {f : MvPowerSeries σ P} (hf : HasIntegralCoeffs w f) :
     IsUnitBounded w f ∧ unitNorm w f ≤ 1 :=
-  isUnitBounded_of_coeff_le zero_le_one fun u => by exact_mod_cast hf u
-
-/-- The variables are bounded. -/
-theorem isUnitBounded_X (i : σ) : IsUnitBounded w (X i : MvPowerSeries σ P) := by
-  classical
-  exact (isUnitBounded_of_coeff_le zero_le_one fun u => by
-    exact_mod_cast valuation_coeff_X_le_one w i u).1
+  ⟨isUnitBounded_of_forall fun u => by exact_mod_cast hf u,
+    unitNorm_le_of_forall zero_le_one fun u => by exact_mod_cast hf u⟩
 
 variable {n j : ℕ} (hj : j ≤ n)
 
-/-- Extending the variables is renaming them along `Fin.castLE`. -/
-theorem extendVars_eq_rename (f : MvPowerSeries (Fin j) P) :
-    extendVars hj f = rename (Fin.castLEEmb hj) f := by
-  rw [rename_eq_subst]
-  rfl
-
-/-- The coefficients of a series with extended variables. -/
-theorem coeff_embDomain_extendVars (f : MvPowerSeries (Fin j) P) (x : Fin j →₀ ℕ) :
-    coeff (Finsupp.embDomain (Fin.castLEEmb hj) x) (extendVars hj f) = coeff x f := by
-  rw [extendVars_eq_rename, coeff_embDomain_rename]
-
-/-- Every coefficient of a series with extended variables is a coefficient of the series or `0`. -/
-theorem coeff_extendVars (f : MvPowerSeries (Fin j) P) (u : Fin n →₀ ℕ) :
-    (∃ x, coeff u (extendVars hj f) = coeff x f) ∨ coeff u (extendVars hj f) = 0 := by
-  by_cases hu : u ∈ Set.range (Finsupp.mapDomain (Fin.castLEEmb hj))
-  · obtain ⟨x, rfl⟩ := hu
-    exact Or.inl ⟨x, by rw [← Finsupp.embDomain_eq_mapDomain, coeff_embDomain_extendVars]⟩
-  · rw [extendVars_eq_rename]
-    exact Or.inr (coeff_rename_eq_zero _ _ hu)
-
 /-- A series is bounded if and only if it is bounded with extended variables. -/
 theorem isUnitBounded_extendVars_iff {f : MvPowerSeries (Fin j) P} :
-    IsUnitBounded w (extendVars hj f) ↔ IsUnitBounded w f := by
-  have h0 := unitNorm_nonneg' (w := w) (extendVars hj f)
-  have h1 := unitNorm_nonneg' (w := w) f
-  refine ⟨fun h => (isUnitBounded_of_coeff_le h0 fun x => ?_).1,
-    fun h => (isUnitBounded_of_coeff_le h1 fun u => ?_).1⟩
-  · rw [← coeff_embDomain_extendVars hj]
-    exact coeff_le_unitNorm h _
-  · rcases coeff_extendVars hj f u with ⟨x, hx⟩ | hx
-    · rw [hx]; exact coeff_le_unitNorm h x
-    · simp [hx, unitNorm_nonneg']
-
-/-- Extending the variables keeps the sup norm of a bounded series. -/
-theorem unitNorm_extendVars {f : MvPowerSeries (Fin j) P} (hf : IsUnitBounded w f) :
-    unitNorm w (extendVars hj f) = unitNorm w f := by
-  refine le_antisymm (isUnitBounded_of_coeff_le (unitNorm_nonneg' (w := w) f) fun u => ?_).2
-    (isUnitBounded_of_coeff_le (unitNorm_nonneg' (w := w) (extendVars hj f)) fun x => ?_).2
-  · rcases coeff_extendVars hj f u with ⟨x, hx⟩ | hx
-    · rw [hx]; exact coeff_le_unitNorm hf x
-    · simp [hx, unitNorm_nonneg']
-  · rw [← coeff_embDomain_extendVars hj]
-    exact coeff_le_unitNorm ((isUnitBounded_extendVars_iff hj).2 hf) _
-
-/-- Substituting integral series without constant terms keeps a series bounded and does not
-increase its sup norm. -/
-theorem isUnitBounded_subst {W : Fin j → MvPowerSeries (Fin j) P}
-    (hW : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) {g : MvPowerSeries (Fin j) P}
-    (hg : IsUnitBounded w g) :
-    IsUnitBounded w (subst W g) ∧ unitNorm w (subst W g) ≤ unitNorm w g := by
-  have hb := fun m => isUnitBounded_of_integral (hW m).1
-  have hle : ∀ m, gaussNorm (seminormOfValuation w (RingHom.id P)) 1 (W m) ≤ (1 : Fin j → ℝ) m :=
-    fun m => (hb m).2
-  have hs := hasSubst_of_constantCoeff_zero fun m => (hW m).2
-  exact ⟨IsGaussBounded.subst (r := 1) (ρ := 1) (isNonarchimedean_seminormOfValuation w)
-      (fun _ => one_pos) hs (fun m => (hb m).1) hle hg,
-    gaussNorm_subst_le (r := 1) (ρ := 1) (isNonarchimedean_seminormOfValuation w)
-      (fun _ => one_pos) hs (fun m => (hb m).1) hle hg⟩
+    IsUnitBounded w (extendVars hj f) ↔ IsUnitBounded w f :=
+  ⟨fun h => isUnitBounded_of_forall fun x => by
+    rw [← coeff_extendVars hj]; exact h.coeff_le _, fun h => (unitNorm_extendVars hj h).1⟩
 
 section Frobenius
 
@@ -205,35 +119,27 @@ theorem coeff_sum_digit [DecidableEq σ] (G : (σ → Fin p) → MvPowerSeries �
 
 variable [hp : Fact p.Prime] [CharP P p]
 
-omit [Fintype σ] in
-/-- In characteristic `p`, the `p`-th power of a series vanishes at the exponents not divisible
-by `p`. -/
-theorem coeff_pow_of_not_dvd (F : MvPowerSeries σ P) {J : σ →₀ ℕ} {m : σ} (hm : ¬ p ∣ J m) :
-    coeff J (F ^ p) = 0 := by
-  rw [← map_frobenius_expand p hp.out.ne_zero (f := F), coeff_map,
-    coeff_expand_of_not_dvd _ _ _ hm, map_zero]
-
 /-- **The sup norm of a `p`-th power decomposition.** `|F_α|^p ≤ |∑_β F_β^p X^β|`. -/
 theorem unitNorm_pow_le_sum [DecidableEq σ] (F : (σ → Fin p) → MvPowerSeries σ P)
     (hF : ∀ α, IsUnitBounded w (F α)) (α : σ → Fin p) :
     unitNorm w (F α) ^ p ≤ unitNorm w (∑ β, F β ^ p * ∏ i, X i ^ (β i : ℕ)) := by
   have hS : IsUnitBounded w (∑ β, F β ^ p * ∏ i, X i ^ (β i : ℕ)) :=
-    (unitBoundedSeries w σ).sum_mem fun β _ => (unitBoundedSeries w σ).mul_mem
-      ((unitBoundedSeries w σ).pow_mem (hF β) p)
-      ((unitBoundedSeries w σ).prod_mem fun i _ =>
-        (unitBoundedSeries w σ).pow_mem (isUnitBounded_X i) _)
+    (unitBounded σ w).sum_mem fun β _ => (unitBounded σ w).mul_mem
+      ((unitBounded σ w).pow_mem (hF β) p)
+      ((unitBounded σ w).prod_mem fun i _ =>
+        (unitBounded σ w).pow_mem (isUnitBounded_X i) _)
   rw [unitNorm, ← gaussNorm_pow_of_isGaussBounded (r := 1) (isNonarchimedean_seminormOfValuation w)
     (fun _ => one_pos) (hF α)]
-  refine gaussNorm_le_of_forall_le (unitNorm_nonneg' _) fun t => ?_
+  refine gaussNorm_le_of_forall_le (unitNorm_nonneg _) fun t => ?_
   rw [gaussTerm_one]
   by_cases ht : ∀ m, p ∣ t m
   · obtain ⟨q, rfl⟩ := exists_eq_smul_of_forall_dvd ht
     rw [← coeff_sum_digit (fun β => F β ^ p) (fun β J m hm => coeff_pow_of_not_dvd _ hm) q α]
-    exact coeff_le_unitNorm hS _
+    exact hS.coeff_le _
   · push Not at ht
     obtain ⟨m, hm⟩ := ht
     rw [coeff_pow_of_not_dvd _ hm, map_zero, NNReal.coe_zero]
-    exact unitNorm_nonneg' _
+    exact unitNorm_nonneg _
 
 variable [PerfectRing P p]
 
@@ -349,19 +255,19 @@ variable {w p W}
 
 /-- Substitution of the integral series `W` without constant terms, on the bounded series. -/
 def substBounded (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) :
-    unitBoundedSeries w (Fin j) →+* unitBoundedSeries w (Fin j) :=
+    unitBounded (Fin j) w →+* unitBounded (Fin j) w :=
   ((substAlgHom (hasSubst_of_constantCoeff_zero fun m => (hW0 m).2)).toRingHom.comp
-    (unitBoundedSeries w (Fin j)).subtype).codRestrict _ fun g =>
-      show IsUnitBounded w _ by simpa [coe_substAlgHom] using (isUnitBounded_subst hW0 g.2).1
+    (unitBounded (Fin j) w).subtype).codRestrict _ fun g =>
+      show IsUnitBounded w _ by simpa [coe_substAlgHom] using (unitNorm_subst_le hW0 g.2).1
 
 theorem coe_substBounded (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0)
-    (g : unitBoundedSeries w (Fin j)) :
+    (g : unitBounded (Fin j) w) :
     (substBounded hW0 g : MvPowerSeries (Fin j) P) = subst W g.1 := by
   simp [substBounded, coe_substAlgHom]
 
 /-- An integral family as bounded series. -/
 def basisBdd {d : ℕ} {b : Fin d → MvPowerSeries (Fin j) P} (hb : ∀ i, HasIntegralCoeffs w (b i))
-    (i : Fin d) : unitBoundedSeries w (Fin j) :=
+    (i : Fin d) : unitBounded (Fin j) w :=
   ⟨b i, (isUnitBounded_of_integral (hb i)).1⟩
 
 namespace LevelBase
@@ -373,11 +279,6 @@ def Kj : Subfield Q :=
   B.K' ⊔ Subfield.closure
     {x | ∃ (f : {f // IsUnitBounded w f}) (g : MvPowerSeries (Fin j) P),
       f.1 = extendVars hj g ∧ x = B.ξ f}
-
-theorem Kj_eq : B.Kj = B.K' ⊔ Subfield.closure
-    {x | ∃ (f : {f // IsUnitBounded w f}) (g : MvPowerSeries (Fin j) P),
-      f.1 = extendVars hj g ∧ x = B.ξ f} :=
-  rfl
 
 theorem K'_le_Kj : B.K' ≤ B.Kj :=
   le_sup_left
@@ -398,7 +299,7 @@ theorem ξ_zero {f : {f : MvPowerSeries (Fin n) P // IsUnitBounded w f}} (hf : f
   simpa using h
 
 /-- The evaluation `g ↦ ξ(g)` of the bounded series in the base variables, a ring map. -/
-def evalBase : unitBoundedSeries w (Fin j) →+* Q where
+def evalBase : unitBounded (Fin j) w →+* Q where
   toFun g := B.ξ ⟨extendVars hj g.1, (isUnitBounded_extendVars_iff hj).2 g.2⟩
   map_one' := B.ξ_one (by simp [extendVars_eq_rename])
   map_mul' f g := B.ξ_mul _ _ _ (by simp [extendVars_eq_rename])
@@ -410,11 +311,11 @@ theorem ξ_eq_evalBase {f : {f : MvPowerSeries (Fin n) P // IsUnitBounded w f}}
     B.ξ f = B.evalBase ⟨g, hg⟩ :=
   congrArg B.ξ (Subtype.ext h)
 
-theorem valuation_evalBase (g : unitBoundedSeries w (Fin j)) :
+theorem valuation_evalBase (g : unitBounded (Fin j) w) :
     (v (B.evalBase g) : ℝ) = unitNorm w (g : MvPowerSeries (Fin j) P) :=
-  (B.valuation_ξ _).trans (unitNorm_extendVars hj g.2)
+  (B.valuation_ξ _).trans (unitNorm_extendVars hj g.2).2
 
-theorem evalBase_mem_Kj (g : unitBoundedSeries w (Fin j)) : B.evalBase g ∈ B.Kj :=
+theorem evalBase_mem_Kj (g : unitBounded (Fin j) w) : B.evalBase g ∈ B.Kj :=
   (le_sup_right : _ ≤ B.Kj) (Subfield.subset_closure ⟨_, g.1, rfl, rfl⟩)
 
 /-- The base variables in `Kj`. -/
@@ -436,21 +337,21 @@ section Basis
 variable (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0)
 
 /-- The evaluation `g ↦ ξ(g(W))` of the bounded series in the quotient coordinates. -/
-def evalQuot : unitBoundedSeries w (Fin j) →+* Q :=
+def evalQuot : unitBounded (Fin j) w →+* Q :=
   B.evalBase.comp (substBounded hW0)
 
 theorem evalQuot_mk {g : MvPowerSeries (Fin j) P} (hg : IsUnitBounded w g) :
-    B.evalQuot hW0 ⟨g, hg⟩ = B.evalBase ⟨subst W g, (isUnitBounded_subst hW0 hg).1⟩ :=
+    B.evalQuot hW0 ⟨g, hg⟩ = B.evalBase ⟨subst W g, (unitNorm_subst_le hW0 hg).1⟩ :=
   congrArg B.evalBase (Subtype.ext (coe_substBounded hW0 _))
 
-theorem evalQuot_mem (g : unitBoundedSeries w (Fin j)) : B.evalQuot hW0 g ∈ B.K' :=
+theorem evalQuot_mem (g : unitBounded (Fin j) w) : B.evalQuot hW0 g ∈ B.K' :=
   B.ξ_mem_K' _ g.1 g.2 (congrArg (extendVars hj) (coe_substBounded hW0 g))
 
-theorem valuation_evalQuot_le (g : unitBoundedSeries w (Fin j)) :
+theorem valuation_evalQuot_le (g : unitBounded (Fin j) w) :
     (v (B.evalQuot hW0 g) : ℝ) ≤ unitNorm w g.1 := by
   have h := B.valuation_evalBase (substBounded hW0 g)
   rw [coe_substBounded] at h
-  exact h.trans_le (isUnitBounded_subst hW0 g.2).2
+  exact h.trans_le (unitNorm_subst_le hW0 g.2).2
 
 /-- `K'` is immediate over the quotients of the `ξ(g(W))`. -/
 theorem exists_evalQuot_approx {x : Q} (hx : x ∈ B.K') (hx0 : x ≠ 0) :
@@ -480,8 +381,8 @@ variable (hfree : ∀ f, IsUnitBounded w f → ∃ c : Fin d → MvPowerSeries (
 
 include hfree in
 /-- Every `ξ(g)` is `∑ ξ(c_i(W)) ξ(b_i)`. -/
-theorem evalBase_eq_sum (g : unitBoundedSeries w (Fin j)) :
-    ∃ c : Fin d → unitBoundedSeries w (Fin j),
+theorem evalBase_eq_sum (g : unitBounded (Fin j) w) :
+    ∃ c : Fin d → unitBounded (Fin j) w,
       B.evalBase g = ∑ i, B.evalQuot hW0 (c i) * B.basisVal hb i := by
   obtain ⟨c, hc, hg⟩ := hfree g.1 g.2
   refine ⟨fun i => ⟨c i, hc i⟩, ?_⟩
@@ -494,7 +395,7 @@ theorem evalBase_eq_sum (g : unitBoundedSeries w (Fin j)) :
   rfl
 
 include hW0 hfree in
-theorem evalBase_mem_span (g : unitBoundedSeries w (Fin j)) :
+theorem evalBase_mem_span (g : unitBounded (Fin j) w) :
     B.evalBase g ∈ Submodule.span B.K' (Set.range (B.basisVal hb)) := by
   obtain ⟨c, hc⟩ := B.evalBase_eq_sum hW0 hb hfree g
   rw [hc]
@@ -542,7 +443,7 @@ variable (horth : ∀ c : Fin d → MvPowerSeries (Fin j) P, (∀ i, IsUnitBound
   ∀ i, unitNorm w (c i) ≤ unitNorm w (∑ i', subst W (c i') * b i'))
 
 include horth in
-theorem valuation_evalQuot_le_sum (c : Fin d → unitBoundedSeries w (Fin j)) (i : Fin d) :
+theorem valuation_evalQuot_le_sum (c : Fin d → unitBounded (Fin j) w) (i : Fin d) :
     v (B.evalQuot hW0 (c i)) ≤ v (∑ i', B.evalQuot hW0 (c i') * B.basisVal hb i') := by
   have h2 : ∑ i', B.evalQuot hW0 (c i') * B.basisVal hb i' =
       B.evalBase (∑ i', substBounded hW0 (c i') * basisBdd hb i') := by
@@ -703,11 +604,11 @@ theorem isPCombination_sum {ι : Type*} (s : Finset ι) (x : ι → Q)
     (h : ∀ i ∈ s, B.IsPCombination (x i)) : B.IsPCombination (∑ i ∈ s, x i) :=
   Finset.sum_induction _ _ (fun _ _ => B.isPCombination_add) B.isPCombination_zero h
 
-theorem isPCombination_evalBase (g : unitBoundedSeries w (Fin j)) :
+theorem isPCombination_evalBase (g : unitBounded (Fin j) w) :
     B.IsPCombination (B.evalBase g) := by
   have hg : g = ∑ α : Fin j → Fin p, (⟨pthRootSeries p (digitSlice α g.1),
-      isUnitBounded_pthRootSeries_digitSlice g.2 α⟩ : unitBoundedSeries w (Fin j)) ^ p *
-        ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBoundedSeries w (Fin j)) ^ (α i : ℕ) := by
+      isUnitBounded_pthRootSeries_digitSlice g.2 α⟩ : unitBounded (Fin j) w) ^ p *
+        ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBounded (Fin j) w) ^ (α i : ℕ) := by
     apply Subtype.ext
     simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
       SubmonoidClass.coe_finsetProd]
@@ -734,7 +635,7 @@ theorem exists_u_expansion (c : B.K') : ∃ a : (Fin j → Fin p) → Q, (∀ α
 
 theorem isPCombination_mul_evalBase
     (hW0 : ∀ m, HasIntegralCoeffs w (W m) ∧ constantCoeff (W m) = 0) {c : Q} (hc : c ∈ B.K')
-    (g : unitBoundedSeries w (Fin j)) : B.IsPCombination (c * B.evalBase g) := by
+    (g : unitBounded (Fin j) w) : B.IsPCombination (c * B.evalBase g) := by
   obtain ⟨a, ha, h⟩ := B.exists_u_expansion ⟨c, hc⟩
   have hu : ∀ i, (B.u i : Q) = B.evalBase ⟨W i, (isUnitBounded_of_integral (hW0 i).1).1⟩ :=
     fun i => B.u_eq i _ rfl
@@ -744,7 +645,7 @@ theorem isPCombination_mul_evalBase
   rw [mul_assoc]
   refine B.isPCombination_pow_mul (B.K'_le_Kj (ha α)) ?_
   have := B.isPCombination_evalBase
-    ((∏ i, (⟨W i, (isUnitBounded_of_integral (hW0 i).1).1⟩ : unitBoundedSeries w (Fin j)) ^
+    ((∏ i, (⟨W i, (isUnitBounded_of_integral (hW0 i).1).1⟩ : unitBounded (Fin j) w) ^
       (α i : ℕ)) * g)
   simpa only [map_mul, map_prod, map_pow] using this
 
@@ -782,11 +683,11 @@ theorem valuation_le_pCombination (a : (Fin j → Fin p) → Q) (ha : ∀ α, a 
   have hkey : v (a α0) ^ p ≤ v (∑ β, y β ^ p * ∏ i, (B.uj i : Q) ^ (β i : ℕ)) := by
     have h1 : B.evalBase s ^ p * ∑ β, y β ^ p * ∏ i, (B.uj i : Q) ^ (β i : ℕ) =
         B.evalBase (∑ β, m β ^ p *
-          ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBoundedSeries w (Fin j)) ^ (β i : ℕ)) := by
+          ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBounded (Fin j) w) ^ (β i : ℕ)) := by
       simp only [map_sum, map_mul, map_pow, map_prod, Finset.mul_sum, ← hm, mul_pow]
       exact Finset.sum_congr rfl fun β _ => by rw [mul_assoc]; rfl
     have hA : v (B.evalBase (m α0)) ^ p ≤ v (B.evalBase (∑ β, m β ^ p *
-        ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBoundedSeries w (Fin j)) ^ (β i : ℕ))) := by
+        ∏ i, (⟨X i, isUnitBounded_X i⟩ : unitBounded (Fin j) w) ^ (β i : ℕ))) := by
       rw [← NNReal.coe_le_coe, NNReal.coe_pow, B.valuation_evalBase, B.valuation_evalBase]
       exact (unitNorm_pow_le_sum (fun β => (m β : MvPowerSeries (Fin j) P)) (fun β => (m β).2)
         α0).trans_eq (by simp)
