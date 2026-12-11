@@ -2471,6 +2471,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-3 of the plan for the proof of Statement F. Part a: the base rows have rank j, for a model at a level.'
+    - name: Singularity.Polydisc.eq_zero_of_forall_hasValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a large valued field, a bounded series in finitely many variables with the value 0 at every point of the open unit polydisc is 0.'
+    - name: Singularity.Polydisc.valuation_coeff_subst_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: substituting two integral families without constant terms which differ by coefficients of absolute value at most c into a series with coefficients at most B gives series which differ by coefficients at most B c.'
+    - name: Singularity.Polydisc.eq_sum_X_pow_mul_subst_powSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: every series is the sum over r < p of X_a^r times its residue part G_r substituted into X_a -> X_a^p.'
+    - name: Singularity.Polydisc.valuation_coeff_sub_sum_subst_artinSchreierSubst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: the remainder of the division of G by an Artin-Schreier substitution has coefficients at most |pi|^(p-1) times every bound of the coefficients of G.'
+    - name: Singularity.Polydisc.exists_eq_sum_X_pow_mul_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c-ii: over a spherically complete field, every bounded series G is the sum over r < p of X_a^r H_r(AS) for the Artin-Schreier substitution AS with |pi| < 1 and bounded H_r of sup norm at most that of G.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
