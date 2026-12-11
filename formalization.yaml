@@ -87009,6 +87009,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9b, step 8b. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the exchange point: for a regular local chart S of F, T transcendental over F with |T| <= 1, a root theta in R_S of G = g(x; Y) with g monic and |G_Y| = 1 such that R_S is the local ring of k[x, theta], a = P / Q, and the exchange point (w_0, theta_0) of the system (G, P - T^q Q) with x_i = w_0 + a_1 U'', |Q| = 1 and Jacobian determinant -a_1 Q G_Y there, A_0 = k[T, w_0, theta_0, a_1, x_j : j != i] an affine model of l'', U'' transcendental over l'' with |U''| < 1, and the inside remainder T^q - a = -a_1^2 U'' (1 + U'' s_1) over the lifted ring, the inside descent datum holds over the normalization A'''' of A_0 for some B, H and Z, given a_1 in P, generators of absolute value less than 1 of the centre ideal of A'''' in P, and the fields P_mem, Q_small and coord. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_isLiftedMonomial_coord
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W12-in. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the factors and small elements: for a regular local chart S of L with x_i = w_0 + a_1 U'' and |w_0 - x_i| < |n_i|, where w_0, a_1 and the coordinates x_j for j != i lie in l'' and w_0, a_1 are nonzero, and a finite set P_0 of nonzero elements of l'', there are finite sets P containing a_1 and P_0 of nonzero elements of l'' and Q of lifted monomials over P of absolute value less than 1 such that every monomial coordinate z_j of S is a lifted monomial over P and Q. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
