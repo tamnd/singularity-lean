@@ -101509,6 +101509,82 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3c) of the plan for P2, the ring-level class zero split of the chart of D''_{y''}: with exponents q_i sums of class generators, a boundary monomial t of class 1 and e in H_y, D''_{y''} has a log chart for every P'''' with the radical of pi D''_{y''}, with homogeneous monomials, and homogeneous fractions z''_k of weights in H_{y''}, such that the monomial ideal of the blowup chart is the monomial ideal of the new chart plus (z''_1, ..., z''_m). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.toField
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: the map from D_y to the fraction field of F[t, t^-1] extending the inclusion of D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.toField_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: the map from D_y to the fraction field of F[t, t^-1] is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsGoodFrac
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: a homogeneous fraction kappa t^d of D_y is good for an ideal I if it lies in I or d lies in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.goodSubring
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: the subring of D_y of the elements whose image in F(t) is a Laurent polynomial with good homogeneous components. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: if kappa t^d is a homogeneous fraction with d not in H_y, and kappa t^d sigma = b for good elements sigma and b with sigma a unit, then kappa t^d lies in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.IsHomogeneousPrime
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: an ideal y of D is homogeneous if the homogeneous components of its elements that lie in D lie in y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.residueSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: the homogeneous fractions of the maximal ideal of D_y with weight in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.maximalIdeal_le_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the graded saturation: for D graded and y homogeneous, if every homogeneous fraction of the maximal ideal of D_y with weight outside H_y lies in J, then the maximal ideal lies in J plus the ideal of the homogeneous fractions of the maximal ideal with weight in H_y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_mul_mem_of_eq_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: clearing denominators along an adjoin B = R[S]: if the elements of R and of S become good after multiplying by g s with s in U, so does every element of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_mul_eq_of_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: every element w of a ring isomorphic to B_q satisfies w sigma = b with b in B and sigma in B outside q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.frac_mem_of_mul_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: the graded saturation with two cleared factors: if a, a'', a'' sigma and a b are good, a'' sigma and a are units and kappa t^d sigma = b with d outside H_y, then kappa t^d lies in I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_chartMono_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: for c in P_j, the monomial e^c of the blowup chart B_j is a homogeneous fraction of weight deg c in D''_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.chartMono_mem_chartAtBoundaryIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: for c in P_j off the face F of the prime q, the monomial e^c lies in the monomial ideal I_{Q''} of (B_j)_q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.algebraMap_mem_chartAtBoundaryIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: if the monomial ideal of the chart of D_y is its maximal ideal, then the maximal ideal of D_y maps into I_{Q''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_mul_mem_goodSubring
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: for z in B_j there is s in D outside y with s z good in D''_{y''} for I_{Q''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.frac_mem_of_notMem_unitDegrees
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: (K), a homogeneous fraction of D''_{y''} with weight outside H_{y''} lies in I_{Q''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.maximalIdeal_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: (R), for D'' graded and y'' homogeneous, the maximal ideal of D''_{y''} is I_{Q''} plus the homogeneous fractions of the maximal ideal with weight in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.span_blowupChart_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: the monomial ideal of the blowup chart of D''_{y''} is I_{Q''}. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.HomChart.exists_homChart_blowupChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110G), item PC.5c, (DS.3d) of the plan for P2, the residue directions of the chart of D''_{y''}: in the setting of the class zero split (DS.3c), with D and D'' graded and y'' homogeneous, D''_{y''} has a homogeneous chart for P'''' all of whose free parameters have weight in H_{y''}. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LogChart.sum_mem_boundaryIdeal_of_weight
       kind: theorem
       status: proved
