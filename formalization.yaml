@@ -103713,3 +103713,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (A''.3) of the plan for P2, the Taylor comparison of the wall descent: (T2) of the paper proof of (A''): Tc_(D_y)(J D_y) = Tc_(B_0)(J) D_y for every ideal J of B_0, for the chart zeroChart of B_0 and the homogeneous chart of D_y, when B_0 has characteristic p and the lifting property and the lifts of a p-basis of D_y are the images of those of B_0 and the unit upsilon t^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.henselization_eq_of_le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens). Volume 10, Section 21.3 (map node SG0V10010K): two subfields of Omega, each contained in the henselization of the other, have the same henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.coe_eq_sum_map_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H1). Volume 10, Section 21.3 (map node SG0V10010K): if alpha(f) is a polynomial of degree at most N and Q agrees with the realization at u on its coefficients, then f = sum_{e <= N} Q(coeff_e alpha(f)) (-u / (1 + gamma u))^e, by the law of the flow with constant gamma. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.map_lawConst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens). Volume 10, Section 21.3 (map node SG0V10010K): an embedding Q that agrees with the push Q_u on the local ring of a polynomial model fixes the law constant of the flow. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.eq_sum_push_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H1, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): for a polynomial model (t, theta, P) of a formal flow alpha with law constant gamma, a Gauss element u of radius c < 1 over L and an embedding Q that agrees with the push Q_u on the local ring of k[t, theta], each t_i equals sum_{e <= N} Q(coeff_e alpha(t_i)) (-u / (1 + gamma u))^e. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.fieldRange_le_henselizationField
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H2). Volume 10, Section 21.3 (map node SG0V10010K): for a polynomial model and an embedding Q that agrees with the push Q_u on the local ring of k[t, theta] and moves it by at most c < 1, Q(L) lies in the henselization of L(u): each Q(t_i) is a polynomial in u over L, and Q(theta) is a Hensel root near theta. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.le_henselizationField_push
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H2). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L lies in the henselization of Q(L)(u): each t_i lies in Q(L)(u) by the inverse push, and theta is a Hensel root near Q(theta). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.henselization_push_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H2, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L(u) and Q(L)(u) have the same henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.henselization_adjoin_push_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-hens, H2, with the single push variable u). Volume 10, Section 21.3 (map node SG0V10010K): under the hypotheses of eq_sum_push_inverse, L(a)(u) and Q(L)(a)(u) have the same henselization for every finite tuple a. The axioms are propext, Classical.choice and Quot.sound.'
