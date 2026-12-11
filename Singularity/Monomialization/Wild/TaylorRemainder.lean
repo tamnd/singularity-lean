@@ -422,8 +422,179 @@ theorem exists_sub_truncEval_eq_mul (hz : ∀ j, absVal (C.coord j) ≤ 1) (hθ 
   rw [← hF, truncEval]
   exact e.symm.trans (mul_comm _ _)
 
+/-- The linear coefficient of `f(v)` for power series `v_o` of which only `v_{some i}` and
+`v_none` have a linear term: `∂_i f(v(0)) v_{some i,1} + ∂_Y f(v(0)) v_{none,1}`. -/
+theorem coeff_one_aeval_powerSeries {ι S : Type*} [CommRing S] [Algebra k S] (i : ι)
+    (v : Option ι → PowerSeries S)
+    (hv : ∀ j, j ≠ i → PowerSeries.coeff 1 (v (some j)) = 0) (f : MvPolynomial (Option ι) k) :
+    PowerSeries.coeff 1 (MvPolynomial.aeval v f) =
+      MvPolynomial.aeval (fun o => PowerSeries.constantCoeff (v o))
+          (MvPolynomial.pderiv (some i) f) * PowerSeries.coeff 1 (v (some i)) +
+        MvPolynomial.aeval (fun o => PowerSeries.constantCoeff (v o))
+          (MvPolynomial.pderiv none f) * PowerSeries.coeff 1 (v none) := by
+  classical
+  let cc : PowerSeries S →ₐ[k] S :=
+    { (PowerSeries.constantCoeff : PowerSeries S →+* S) with
+      commutes' := fun c => by
+        rw [PowerSeries.algebraMap_apply]
+        exact PowerSeries.constantCoeff_C _ }
+  have hcc : ∀ p : MvPolynomial (Option ι) k, PowerSeries.constantCoeff (MvPolynomial.aeval v p) =
+      MvPolynomial.aeval (fun o => PowerSeries.constantCoeff (v o)) p := fun p =>
+    DFunLike.congr_fun (MvPolynomial.comp_aeval (f := v) cc) p
+  have h1 : ∀ φ ψ : PowerSeries S, PowerSeries.coeff 1 (φ * ψ) =
+      PowerSeries.constantCoeff φ * PowerSeries.coeff 1 ψ +
+        PowerSeries.coeff 1 φ * PowerSeries.constantCoeff ψ := fun φ ψ => by
+    rw [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ, Finset.sum_cons,
+      Finset.Nat.antidiagonal_zero, Finset.sum_map, Finset.sum_singleton]
+    simp [PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  induction f using MvPolynomial.induction_on with
+  | C r =>
+    rw [MvPolynomial.aeval_C, PowerSeries.algebraMap_apply, PowerSeries.coeff_C]
+    simp
+  | add p q hp hq => simp only [map_add, hp, hq]; ring
+  | mul_X p o hp =>
+    rw [map_mul, MvPolynomial.aeval_X, h1, hp, hcc, Derivation.leibniz, Derivation.leibniz]
+    simp only [smul_eq_mul, map_add, map_mul, MvPolynomial.aeval_X, MvPolynomial.pderiv_X]
+    rcases o with _ | j
+    · simp
+      ring
+    · by_cases hj : j = i
+      · subst hj
+        simp
+        ring
+      · simp [hj, hv j hj]
+        ring
+
+/-- **The Jacobian determinant at the exchange point.** For the Taylor map `Θ` of
+`exists_taylorMap`, `a_1` the linear coefficient of `Θ(a)` and `x_q` the exchange point, the
+Jacobian determinant of `(G, P - T^q Q)` at `x_q` is `-a_1 Q(x_q) G_Y(x_q)`: the linear
+coefficients of `Θ(G) = 0` and `Θ(P) = Θ(a) Θ(Q)` are `∂_i G + θ_1 ∂_Y G = 0` and
+`∂_i P + θ_1 ∂_Y P = T^q (∂_i Q + θ_1 ∂_Y Q) + a_1 Q`. -/
+theorem exchangeJac_taylorMap
+    (Θ : localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) →ₐ[k]
+        PowerSeries (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))))
+    (hΘj : ∀ j, j ≠ i → ∀ (f : localRing (Algebra.adjoin k (insert θ (Set.range C.coord))))
+        (b : localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))),
+        (f : HahnSeries ℝ κ) = C.coord j → (b : HahnSeries ℝ κ) = C.coord j →
+          Θ f = PowerSeries.C b)
+    (hΘi : ∀ (f : localRing (Algebra.adjoin k (insert θ (Set.range C.coord))))
+        (b : localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))),
+        (f : HahnSeries ℝ κ) = C.coord i → (b : HahnSeries ℝ κ) = w₀ →
+          Θ f = PowerSeries.C b + PowerSeries.X)
+    (hΘθ : ∀ f : localRing (Algebra.adjoin k (insert θ (Set.range C.coord))),
+        (f : HahnSeries ℝ κ) = θ →
+          ((PowerSeries.constantCoeff (Θ f) : localRing (Algebra.adjoin k
+            ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) : HahnSeries ℝ κ) = θ₀)
+    (a : localRing (Algebra.adjoin k (insert θ (Set.range C.coord))))
+    {G P Q : MvPolynomial (Option C.Idx) k} {q : ℕ}
+    (hG : MvPolynomial.aeval (etalePoint C θ) G = 0)
+    (hPQ : MvPolynomial.aeval (etalePoint C θ) P =
+      (a : HahnSeries ℝ κ) * MvPolynomial.aeval (etalePoint C θ) Q)
+    (hPQ₀ : MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) P =
+      T ^ q * MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) Q)
+    (hQ₀ : MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) Q ≠ 0) :
+    exchangeJac i (exchangePt i (etalePoint C θ) ![w₀, θ₀]) (T ^ q) G P Q =
+      -((↑(PowerSeries.coeff 1 (Θ a)) : HahnSeries ℝ κ) *
+        MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) Q *
+          MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀])
+            (MvPolynomial.pderiv none G)) := by
+  classical
+  have hmemB : ∀ s ∈ ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ : Set (HahnSeries ℝ κ)),
+      s ∈ localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)) :=
+    fun s hs => mem_localRing_of_mem (Algebra.subset_adjoin hs)
+  have hwB := hmemB w₀ (Or.inl (Or.inr (Or.inl rfl)))
+  have hzB : ∀ j, j ≠ i →
+      C.coord j ∈ localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)) :=
+    fun j hj => hmemB _ (Or.inr ⟨j, hj, rfl⟩)
+  have hmemR : ∀ o,
+      etalePoint C θ o ∈ localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) := by
+    rintro (_ | j)
+    · exact mem_localRing_of_mem (Algebra.subset_adjoin (Set.mem_insert _ _))
+    · exact mem_localRing_of_mem (Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨j, rfl⟩))
+  let yR : Option C.Idx → localRing (Algebra.adjoin k (insert θ (Set.range C.coord))) :=
+    fun o => ⟨etalePoint C θ o, hmemR o⟩
+  have hyR : ∀ p, (↑(MvPolynomial.aeval yR p) : HahnSeries ℝ κ) =
+      MvPolynomial.aeval (etalePoint C θ) p := fun p =>
+    DFunLike.congr_fun (MvPolynomial.comp_aeval (f := yR)
+      (localRing (Algebra.adjoin k (insert θ (Set.range C.coord)))).val) p
+  -- the power series `v_o = Θ(x_o)` and their constant terms `c_o`
+  let v : Option C.Idx → PowerSeries (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) :=
+    fun o => Θ (yR o)
+  have hΘv : ∀ p, Θ (MvPolynomial.aeval yR p) = MvPolynomial.aeval v p := fun p =>
+    DFunLike.congr_fun (MvPolynomial.comp_aeval (f := yR) Θ) p
+  have hvi : v (some i) = PowerSeries.C ⟨w₀, hwB⟩ + PowerSeries.X := hΘi (yR (some i)) _ rfl rfl
+  have hvj : ∀ j (hj : j ≠ i), v (some j) = PowerSeries.C ⟨C.coord j, hzB j hj⟩ := fun j hj =>
+    hΘj j hj (yR (some j)) _ rfl rfl
+  have hv1 : ∀ j, j ≠ i → PowerSeries.coeff 1 (v (some j)) = 0 := fun j hj => by
+    rw [hvj j hj, PowerSeries.coeff_C]
+    rfl
+  have hvi1 : PowerSeries.coeff 1 (v (some i)) = 1 := by
+    rw [hvi, map_add, PowerSeries.coeff_C, PowerSeries.coeff_one_X]
+    simp
+  have hfun : (fun o => ((PowerSeries.constantCoeff (v o) :
+      localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) : HahnSeries ℝ κ)) =
+      exchangePt i (etalePoint C θ) ![w₀, θ₀] := by
+    funext o
+    rcases o with _ | j
+    · exact hΘθ _ rfl
+    · by_cases hj : j = i
+      · subst hj
+        rw [hvi, map_add, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, add_zero]
+        simp [exchangePt]
+      · rw [hvj j hj, PowerSeries.constantCoeff_C]
+        simp [exchangePt, etalePoint, hj]
+  have hval : ∀ p, (↑(MvPolynomial.aeval (fun o => PowerSeries.constantCoeff (v o)) p) :
+      HahnSeries ℝ κ) = MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) p :=
+    fun p => by
+      rw [← hfun]
+      exact DFunLike.congr_fun (MvPolynomial.comp_aeval
+        (f := fun o => PowerSeries.constantCoeff (v o))
+        (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))).val) p
+  let cc : PowerSeries (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) →ₐ[k]
+      localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)) :=
+    { (PowerSeries.constantCoeff :
+        PowerSeries (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) →+*
+          localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) with
+      commutes' := fun c => by
+        rw [PowerSeries.algebraMap_apply]
+        exact PowerSeries.constantCoeff_C _ }
+  have hcc : ∀ p, PowerSeries.constantCoeff (MvPolynomial.aeval v p) =
+      MvPolynomial.aeval (fun o => PowerSeries.constantCoeff (v o)) p := fun p =>
+    DFunLike.congr_fun (MvPolynomial.comp_aeval (f := v) cc) p
+  -- the equations `G(x) = 0` and `P(x) = a Q(x)` in `R`
+  have hGR : MvPolynomial.aeval yR G = 0 := Subtype.ext (by rw [hyR]; exact hG)
+  have hPQR : MvPolynomial.aeval yR P = a * MvPolynomial.aeval yR Q :=
+    Subtype.ext (by rw [hyR, MulMemClass.coe_mul, hyR]; exact hPQ)
+  -- the constant term of `Θ(a)` is `T^q`
+  have h0 := congrArg (fun f => ((PowerSeries.constantCoeff (Θ f) :
+    localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) : HahnSeries ℝ κ)) hPQR
+  simp only [map_mul, hΘv, hcc, MulMemClass.coe_mul, hval, hPQ₀] at h0
+  have ha0 : (↑(PowerSeries.constantCoeff (Θ a)) : HahnSeries ℝ κ) = T ^ q :=
+    (mul_right_cancel₀ hQ₀ h0).symm
+  -- the linear terms
+  have h1G := congrArg (fun f => ((PowerSeries.coeff 1 (Θ f) :
+    localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) : HahnSeries ℝ κ)) hGR
+  have h1P := congrArg (fun f => ((PowerSeries.coeff 1 (Θ f) :
+    localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))) : HahnSeries ℝ κ)) hPQR
+  have hmul : ∀ φ ψ : PowerSeries (localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ))),
+      PowerSeries.coeff 1 (φ * ψ) = PowerSeries.constantCoeff φ * PowerSeries.coeff 1 ψ +
+        PowerSeries.coeff 1 φ * PowerSeries.constantCoeff ψ := fun φ ψ => by
+    rw [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ, Finset.sum_cons,
+      Finset.Nat.antidiagonal_zero, Finset.sum_map, Finset.sum_singleton]
+    simp [PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  simp only [hΘv, map_zero, coeff_one_aeval_powerSeries i v hv1, hvi1] at h1G h1P
+  simp only [map_mul, hΘv, hmul, coeff_one_aeval_powerSeries i v hv1, hvi1, hcc] at h1P
+  simp only [Subalgebra.coe_one, Subalgebra.coe_zero, hval, ha0, MulMemClass.coe_mul,
+    AddMemClass.coe_add] at h1G h1P
+  unfold exchangeJac
+  linear_combination (MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀])
+      (MvPolynomial.pderiv none P) - T ^ q * MvPolynomial.aeval
+        (exchangePt i (etalePoint C θ) ![w₀, θ₀]) (MvPolynomial.pderiv none Q)) * h1G -
+    MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) (MvPolynomial.pderiv none G) * h1P
+
 /-- **The linear term of `T^q - a`.** In the setting of `isGaussDominant_taylorMap`, let
-`a_1 ∈ B` be the linear coefficient of `Θ(a)`. Then `|a_1| |x| = σ` and
+`a_1 ∈ B` be the linear coefficient of `Θ(a)`. Then `|a_1| |x| = σ`, the Jacobian determinant
+of `(G, P - T^q Q)` at the exchange point `x_q` is `-a_1 Q(x_q) G_Y(x_q)` and
 `T^q - a = -a_1 x - x^2 r_2` with `r_2 ∈ R''`, where `x = z_i - w_0`. -/
 theorem exists_sub_eq_linear (hz : ∀ j, absVal (C.coord j) ≤ 1) (hθ : absVal θ ≤ 1)
     (hT : absVal T ≤ 1) (hw : absVal (w₀ - C.coord i) < 1) (hθ₀ : absVal (θ₀ - θ) < 1)
@@ -460,13 +631,18 @@ theorem exists_sub_eq_linear (hz : ∀ j, absVal (C.coord j) ≤ 1) (hθ : absVa
     (hb : ω * absVal (C.coord i - w₀) ≤ absVal (T ^ q - (a : HahnSeries ℝ κ))) :
     ∃ a₁ ∈ localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)),
       absVal a₁ * absVal (C.coord i - w₀) = absVal (T ^ q - (a : HahnSeries ℝ κ)) ∧
+      exchangeJac i (exchangePt i (etalePoint C θ) ![w₀, θ₀]) (T ^ q) (polyOption g) P Q =
+        -(a₁ * MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀]) Q *
+          MvPolynomial.aeval (exchangePt i (etalePoint C θ) ![w₀, θ₀])
+            (MvPolynomial.pderiv none (polyOption g))) ∧
       ∃ r ∈ taylorRing C θ T w₀ θ₀,
         T ^ q - (a : HahnSeries ℝ κ) = -(a₁ * (C.coord i - w₀)) - (C.coord i - w₀) ^ 2 * r := by
   have hTB : T ∈ localRing (Algebra.adjoin k ({T, w₀, θ₀} ∪ C.coord '' {i}ᶜ)) :=
     mem_localRing_of_mem (Algebra.subset_adjoin (Or.inl (Set.mem_insert _ _)))
   obtain ⟨hc, hD⟩ := isGaussDominant_taylorMap hz hθ hT hw hθ₀ Θ hΘj hΘi hΘθ hΘ a hPQ hPQ₀ hQ₀
     (⟨T, hTB⟩ ^ q) (SubmonoidClass.coe_pow _ _) hσ hσ0 hb
-  refine ⟨(↑(PowerSeries.coeff 1 (Θ a)) : HahnSeries ℝ κ), (PowerSeries.coeff 1 (Θ a)).2, ?_, ?_⟩
+  refine ⟨(↑(PowerSeries.coeff 1 (Θ a)) : HahnSeries ℝ κ), (PowerSeries.coeff 1 (Θ a)).2, ?_,
+    exchangeJac_taylorMap Θ hΘj hΘi hΘθ a hG hPQ hPQ₀ fun h0 => by simp [h0] at hQ₀, ?_⟩
   · have h := hD.eq
     have hco : PowerSeries.coeff 1 (PowerSeries.C (⟨T, hTB⟩ ^ q) - Θ a) =
         -PowerSeries.coeff 1 (Θ a) := by
