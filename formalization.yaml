@@ -102353,6 +102353,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3c, the uniqueness lemma of the polydisc hull: for K separable algebraic over k(t), two k-algebra maps from K to power series over a field with the same constant terms that agree on t are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: the chart of step F26-3b, series lift in the n - j hull variables without constant terms and with small coefficients, which kill the base series and send the Taylor series of t_(j+m) to eta''(t_(j+m)) + lambda X_m with lambda nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.ex
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: the hull series ex(h) = taylor(eta''(h))(lift) of the elements h of K, as a k-algebra map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.constantCoeff_ex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: the constant term of ex(h) is eta''(h). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.isUnitRestricted_ex
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: the hull series are restricted on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.valuation_coeff_ex_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: the nonconstant coefficients of ex(h) have absolute value below that of eta''(h) when h is nonzero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.ex_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: on the base field the hull series are the constants eta''(h). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.X_mem_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: every hull variable is a linear combination of hull series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.X_mem_span_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: every hull variable is a linear combination of the nonconstant parts ex(h) - eta''(h) of the hull series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.unitNorm_invariant
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: an isometry of a big extension fixing the image of K keeps the sup norm of every linear combination of hull series. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.map_taylor
       kind: theorem
       status: proved
