@@ -6,7 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- `Charts/Proof/TwistBounds`, item SC-isom-tight (Lemma B) of the proof of Statement C: when the coefficients of a formal action compose along disjoint multi-indices, it is norm-nonincreasing at `ρ`, axis `a` is strict and the pure terms of `Θ(h)` are at most `B > 0`, the mixed terms through axis `a` and the pure terms along `a` of unit degree are strictly below `B` (`Charts.FormalAction.coeff_lt_of_strictAxis`, `Charts.FormalAction.coeff_single_lt_of_strictAxis`) (SC-isom-tight Lemma B; #PR)
+- `Charts/Proof/TwistBounds`, item SC-isom-tight (Lemma B) of the proof of Statement C: when the coefficients of a formal action compose along disjoint multi-indices, it is norm-nonincreasing at `ρ`, axis `a` is strict and the pure terms of `Θ(h)` are at most `B > 0`, the mixed terms through axis `a` and the pure terms along `a` of unit degree are strictly below `B` (`Charts.FormalAction.coeff_lt_of_strictAxis`, `Charts.FormalAction.coeff_single_lt_of_strictAxis`) (SC-isom-tight Lemma B; #3324)
 
 ## 0.11.175 - 2026-12-11
 
