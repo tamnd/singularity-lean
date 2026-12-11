@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Algebra.IntegralClosurePow
 import Singularity.Control.ChartEquiv
 import Singularity.Control.NormalizedBlowupComposition
 import Singularity.Control.Step
@@ -26,6 +27,8 @@ Proposition 6.2.5(1) and (2) is proved (`IsNormalizedBlowup.universalProperty`),
 * `BethPoint.LiesOver.comp`: lying over is compatible with composition.
 * `PreservesGenericPoints.isNowhereDense_preimage`: the inverse image of a closed nowhere dense set under a morphism to an irreducible scheme that preserves generic points is nowhere dense.
 * `stalkIdeal_map_eq_taylorCoeffIdeal`: the Taylor ideal sheaf on one normalized blowup gives the Taylor coefficient ideals on an isomorphic one, and on an open subscheme of it.
+* `stalkIdeal_map_mem_Icc_taylorCoeffIdeal`: the same transport for an ideal sheaf between the Taylor coefficient ideals and their integral closures.
+* `isStepAt_of_pullbackIdealAt_eq_mul_of_le`: Proposition 9.3.5(2) with a further factor, for a factor between the Taylor ideal and its integral closure at the log regular points.
 * `isStepAt_of_pullbackIdealAt_eq_mul`: Proposition 9.3.5(2) when `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀ 𝔗'` at the log regular points, with a further factor `𝔗'`, as in the proof of Proposition 9.3.8.
 * `isStepAt_of_pullbackIdealAt_eq`: Proposition 9.3.5(2), a normalized blowup along `s t` has the property `IsStepAt` at every point of the link.
 * `exists_step_of_isNormalizedBlowup`: Proposition 9.3.5(1) and (2) over a given normalized blowup along `s` and a given Taylor ideal on it.
@@ -143,8 +146,64 @@ theorem stalkIdeal_map_eq_taylorCoeffIdeal {Z₀ : Scheme.{u}} {p : ℕ} {π J :
   rw [h.trans h₂]
   exact Ideal.map_of_equiv e.symm
 
-/-- Proposition 9.3.5(2) of Volume 10 of the handbook with a further factor, the form used in the proof of Proposition 9.3.8. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf and `s` and `J` ideal sheaves with `s` admissible. Let `g₀ : Z₀ ⟶ X` be a normalized blowup along `s`, `𝔗₀` an ideal sheaf on `Z₀` whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}` (Proposition 9.3.5(1)), `𝔗'` any ideal sheaf on `Z₀`, and `t` an ideal sheaf on `X` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀ 𝔗'` at the log regular points of `Z₀`. If the support of `s t` lies in that of `π`, then every normalized blowup along `s t` has the property `IsStepAt` at every point of the link `L(X, π)`. The proof is that of Proposition 9.3.5(2): the inverse image of `s t` is invertible, so each of its factors is invertible by fact (b) of the proof of Proposition 6.1.6. Only the stalks at the centres of points over the link matter, and these are log regular, since `IsStepAt` asks for a log chart there. -/
-theorem isStepAt_of_pullbackIdealAt_eq_mul [IsIntegral X] [IsNoetherian X]
+/-- The form of `stalkIdeal_map_eq_taylorCoeffIdeal` for an ideal sheaf between the Taylor coefficient ideals and their integral closures. Let `k : Z ⟶ Z₀` be an open immersion with `k ≫ g₀ = g`, and let `𝔓` be an ideal sheaf on `Z₀` whose stalk at every log regular point lies between the Taylor coefficient ideal `T` of `J 𝒪_{Z₀}` and its integral closure. Then the stalk of `𝔓 𝒪_Z` at a log regular point `z` of `Z` lies between the Taylor coefficient ideal of `J 𝒪_Z` at `z` and its integral closure. -/
+theorem stalkIdeal_map_mem_Icc_taylorCoeffIdeal {Z₀ : Scheme.{u}} {p : ℕ}
+    {π J : X.IdealSheafData} {g : Z ⟶ X} {g₀ : Z₀ ⟶ X} (k : Z ⟶ Z₀) [IsOpenImmersion k]
+    (hk : k ≫ g₀ = g) {T : Z₀.IdealSheafData}
+    (hT : ∀ (z : Z₀) (C : LogChart (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z)) (n : ℕ)
+      (b : Fin n → Z₀.presheaf.stalk z),
+      (∃ _ : ExpChar (ResidueField (Z₀.presheaf.stalk z)) p,
+        IsAbsolutePBasis p (fun m => residue _ (b m))) →
+      ∀ τ, IsLogTaylorMap C b τ → taylorCoeffIdeal τ (pullbackIdealAt g₀ J z) ≤ stalkIdeal T z ∧
+        stalkIdeal T z ≤ Algebra.integralClosurePow (taylorCoeffIdeal τ (pullbackIdealAt g₀ J z)) 1)
+    (z : Z) (C : LogChart (Z.presheaf.stalk z) (pullbackIdealAt g π z)) (n : ℕ)
+    (b : Fin n → Z.presheaf.stalk z)
+    (hb : ∃ _ : ExpChar (ResidueField (Z.presheaf.stalk z)) p,
+      IsAbsolutePBasis p (fun m => residue _ (b m)))
+    (τ : Z.presheaf.stalk z →+*
+      MvPowerSeries (Fin C.rank ⊕ Fin C.dim ⊕ Fin n) (Z.presheaf.stalk z))
+    (hτ : IsLogTaylorMap C b τ) :
+    taylorCoeffIdeal τ (pullbackIdealAt g J z) ≤ (stalkIdeal T (k z)).map (k.stalkMap z).hom ∧
+      (stalkIdeal T (k z)).map (k.stalkMap z).hom ≤
+        Algebra.integralClosurePow (taylorCoeffIdeal τ (pullbackIdealAt g J z)) 1 := by
+  let e := (asIso (k.stalkMap z)).commRingCatIsoToRingEquiv
+  have hpb : ∀ I : X.IdealSheafData,
+      pullbackIdealAt g I z = (pullbackIdealAt g₀ I (k z)).map (k.stalkMap z).hom := fun I => by
+    rw [← hk]
+    exact pullbackIdealAt_comp k g₀ I z
+  have hψ : ∀ I : X.IdealSheafData,
+      (pullbackIdealAt g I z).map e.symm = pullbackIdealAt g₀ I (k z) := fun I => by
+    rw [hpb]
+    exact Ideal.map_of_equiv e
+  have h := hT (k z) (C.mapEquiv e.symm (hψ π)) n (fun m => e.symm (b m))
+    (exists_isAbsolutePBasis_mapEquiv e.symm hb) (taylorMapEquiv e.symm τ)
+    (hτ.mapEquiv e.symm (hψ π))
+  have h₂ : taylorCoeffIdeal (taylorMapEquiv e.symm τ) ((pullbackIdealAt g J z).map e.symm) =
+      (taylorCoeffIdeal τ (pullbackIdealAt g J z)).map e.symm :=
+    taylorCoeffIdeal_mapEquiv e.symm τ _
+  rw [← hψ J] at h
+  have h1 : (taylorCoeffIdeal τ (pullbackIdealAt g J z)).map e.symm ≤ stalkIdeal T (k z) :=
+    h₂.symm.le.trans h.1
+  have h2 : stalkIdeal T (k z) ≤
+      Algebra.integralClosurePow ((taylorCoeffIdeal τ (pullbackIdealAt g J z)).map e.symm) 1 :=
+    h.2.trans (Algebra.integralClosurePow_mono h₂.le 1)
+  have hback : ((taylorCoeffIdeal τ (pullbackIdealAt g J z)).map e.symm).map
+      (k.stalkMap z).hom = taylorCoeffIdeal τ (pullbackIdealAt g J z) :=
+    Ideal.map_of_equiv e.symm
+  refine ⟨?_, ?_⟩
+  · calc taylorCoeffIdeal τ (pullbackIdealAt g J z)
+        = ((taylorCoeffIdeal τ (pullbackIdealAt g J z)).map e.symm).map (k.stalkMap z).hom :=
+          hback.symm
+      _ ≤ (stalkIdeal T (k z)).map (k.stalkMap z).hom := Ideal.map_mono h1
+  · refine (Ideal.map_mono h2).trans ?_
+    rw [Ideal.map_le_iff_le_comap]
+    intro x hx
+    have hx' := Algebra.map_mem_integralClosurePow (k.stalkMap z).hom hx
+    rw [hback] at hx'
+    exact hx'
+
+/-- Proposition 9.3.5(2) of Volume 10 of the handbook with a further factor, for a factor between the Taylor coefficient ideal and its integral closure. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf and `s` and `J` ideal sheaves with `s` admissible. Let `g₀ : Z₀ ⟶ X` be a normalized blowup along `s`, `𝔓` an ideal sheaf on `Z₀` whose stalk at every log regular point lies between the Taylor coefficient ideal `T` of `J 𝒪_{Z₀}` and its integral closure, `𝔗'` any ideal sheaf on `Z₀`, and `t` an ideal sheaf on `X` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔓 𝔗'` at the log regular points of `Z₀`. If the support of `s t` lies in that of `π`, then every normalized blowup along `s t` has the property `IsStepAt` at every point of the link `L(X, π)`. The inverse image of `s t` is invertible, so the inverse image `(x)` of `𝔓` is invertible by fact (b) of the proof of Proposition 6.1.6. The ideal `T R'` lies in `(x)`, and `x` is integral over `T R'`, so `T R' = (x)` by property (g) of Definition 6.2.1. -/
+theorem isStepAt_of_pullbackIdealAt_eq_mul_of_le [IsIntegral X] [IsNoetherian X]
     (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
     {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
     (hs : IsAdmissible π s) {Z₀ : Scheme.{u}} {g₀ : Z₀ ⟶ X} (hg₀ : IsNormalizedBlowup g₀ s)
@@ -153,7 +212,8 @@ theorem isStepAt_of_pullbackIdealAt_eq_mul [IsIntegral X] [IsNoetherian X]
       (b : Fin n → Z₀.presheaf.stalk z),
       (∃ _ : ExpChar (ResidueField (Z₀.presheaf.stalk z)) p,
         IsAbsolutePBasis p (fun m => residue _ (b m))) →
-      ∀ τ, IsLogTaylorMap C b τ → stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt g₀ J z))
+      ∀ τ, IsLogTaylorMap C b τ → taylorCoeffIdeal τ (pullbackIdealAt g₀ J z) ≤ stalkIdeal T z ∧
+        stalkIdeal T z ≤ Algebra.integralClosurePow (taylorCoeffIdeal τ (pullbackIdealAt g₀ J z)) 1)
     {T' : Z₀.IdealSheafData} {t : X.IdealSheafData} {d : ℕ}
     (ht : ∀ z : Z₀, IsLogRegular (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z) →
       pullbackIdealAt g₀ t z = pullbackIdealAt g₀ s z ^ d * (stalkIdeal T z * stalkIdeal T' z))
@@ -208,7 +268,7 @@ theorem isStepAt_of_pullbackIdealAt_eq_mul [IsIntegral X] [IsNoetherian X]
     rw [← hk]
     exact pullbackIdealAt_comp k g₀ I x
   refine ⟨(q.stalkMap w'.centre).hom, fun x => rfl, (hpbq J).symm, ?_⟩
-  have hTk := stalkIdeal_map_eq_taylorCoeffIdeal k hk hTτ (q w'.centre) C n b hb τ hτ
+  have hTk := stalkIdeal_map_mem_Icc_taylorCoeffIdeal k hk hTτ (q w'.centre) C n b hb τ hτ
   obtain ⟨a, ha, h⟩ := hinvf w'.centre
   have h' : pullbackIdealAt f (s * t) w'.centre = Ideal.span {a} := h
   have hlog : IsLogRegular (Z₀.presheaf.stalk (k (q w'.centre)))
@@ -221,11 +281,51 @@ theorem isStepAt_of_pullbackIdealAt_eq_mul [IsIntegral X] [IsNoetherian X]
     exact ⟨C.mapEquiv e.symm hψ⟩
   rw [pullbackIdealAt_mul, hpbq t, hpbk t, ht _ hlog] at h'
   simp only [Ideal.map_mul, Ideal.map_pow] at h'
-  rw [← hpbk s, hTk, ← hpbq s] at h'
+  rw [← hpbk s, ← hpbq s] at h'
   obtain ⟨x₁, hx₁, h₁⟩ := exists_eq_span_singleton_of_mul_eq_span_singleton' ha h'
   obtain ⟨x₂, hx₂, h₂⟩ := exists_eq_span_singleton_of_mul_eq_span_singleton' hx₁ h₁
-  obtain ⟨x₃, -, h₃⟩ := exists_eq_span_singleton_of_mul_eq_span_singleton hx₂ h₂
-  exact ⟨x₃, h₃.trans Ideal.submodule_span_eq.symm⟩
+  obtain ⟨x₃, hx₃, h₃⟩ := exists_eq_span_singleton_of_mul_eq_span_singleton hx₂ h₂
+  -- `Tc_R(J) R'` lies in the invertible ideal `(x₃)`, and `x₃` is integral over it
+  obtain ⟨B, b', ν, -, hν, -⟩ := hf
+  have := hν.isDomain w'.centre
+  have hle : (taylorCoeffIdeal τ (pullbackIdealAt g J (q w'.centre))).map
+      (q.stalkMap w'.centre).hom ^ 1 ≤ Ideal.span {x₃} := by
+    rw [pow_one, ← h₃]
+    exact Ideal.map_mono hTk.1
+  have hmem : x₃ ∈ Algebra.integralClosurePow ((taylorCoeffIdeal τ
+      (pullbackIdealAt g J (q w'.centre))).map (q.stalkMap w'.centre).hom) 1 := by
+    have hx : x₃ ∈ ((stalkIdeal T (k (q w'.centre))).map (k.stalkMap (q w'.centre)).hom).map
+        (q.stalkMap w'.centre).hom := by
+      rw [h₃]
+      exact Ideal.mem_span_singleton_self x₃
+    refine (Ideal.map_le_iff_le_comap.2 fun y hy => ?_) ((Ideal.map_mono hTk.2) hx)
+    exact Algebra.map_mem_integralClosurePow (q.stalkMap w'.centre).hom hy
+  exact ⟨x₃, ((pow_one _).symm.trans (Algebra.pow_eq_span_singleton_of_mem_integralClosurePow
+    (nonZeroDivisors.ne_zero hx₃) hle hmem)).trans Ideal.submodule_span_eq.symm⟩
+
+
+
+/-- Proposition 9.3.5(2) of Volume 10 of the handbook with a further factor, the form used in the proof of Proposition 9.3.8. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf and `s` and `J` ideal sheaves with `s` admissible. Let `g₀ : Z₀ ⟶ X` be a normalized blowup along `s`, `𝔗₀` an ideal sheaf on `Z₀` whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}` (Proposition 9.3.5(1)), `𝔗'` any ideal sheaf on `Z₀`, and `t` an ideal sheaf on `X` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀ 𝔗'` at the log regular points of `Z₀`. If the support of `s t` lies in that of `π`, then every normalized blowup along `s t` has the property `IsStepAt` at every point of the link `L(X, π)`. This is `isStepAt_of_pullbackIdealAt_eq_mul_of_le` with `𝔓 = 𝔗₀`. -/
+theorem isStepAt_of_pullbackIdealAt_eq_mul [IsIntegral X] [IsNoetherian X]
+    (hnormal : ∀ x : X, IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x))
+    {p : ℕ} {π s J : X.IdealSheafData} (hπ : IsNowhereDense (π.support : Set X))
+    (hs : IsAdmissible π s) {Z₀ : Scheme.{u}} {g₀ : Z₀ ⟶ X} (hg₀ : IsNormalizedBlowup g₀ s)
+    {T : Z₀.IdealSheafData}
+    (hTτ : ∀ (z : Z₀) (C : LogChart (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z)) (n : ℕ)
+      (b : Fin n → Z₀.presheaf.stalk z),
+      (∃ _ : ExpChar (ResidueField (Z₀.presheaf.stalk z)) p,
+        IsAbsolutePBasis p (fun m => residue _ (b m))) →
+      ∀ τ, IsLogTaylorMap C b τ → stalkIdeal T z = taylorCoeffIdeal τ (pullbackIdealAt g₀ J z))
+    {T' : Z₀.IdealSheafData} {t : X.IdealSheafData} {d : ℕ}
+    (ht : ∀ z : Z₀, IsLogRegular (Z₀.presheaf.stalk z) (pullbackIdealAt g₀ π z) →
+      pullbackIdealAt g₀ t z = pullbackIdealAt g₀ s z ^ d * (stalkIdeal T z * stalkIdeal T' z))
+    (hadm : IsAdmissible π (s * t)) (Y : Scheme.{u}) (f : Y ⟶ X)
+    (hf : IsNormalizedBlowup f (s * t)) (w : LinkPoint X π) :
+    IsStepAt p f π s J w.toBethPoint :=
+  isStepAt_of_pullbackIdealAt_eq_mul_of_le hnormal hπ hs hg₀
+    (fun z C n b hb τ hτ => by
+      rw [hTτ z C n b hb τ hτ]
+      exact ⟨le_rfl, Algebra.le_integralClosurePow_one _⟩) ht hadm Y f hf w
 
 /-- Proposition 9.3.5(2) of Volume 10 of the handbook, the property of the step `s t`. Let `X` be an integral normal Noetherian scheme, `π` an ideal sheaf and `s` and `J` ideal sheaves with `s` admissible. Let `g₀ : Z₀ ⟶ X` be a normalized blowup along `s`, `𝔗₀` an ideal sheaf on `Z₀` whose stalk at every log regular point is the Taylor coefficient ideal of `J 𝒪_{Z₀}` (Proposition 9.3.5(1)), and `t` an ideal sheaf on `X` with `t 𝒪_{Z₀} = (s 𝒪_{Z₀})^d 𝔗₀` (Proposition 6.2.10(1)). If the support of `s t` lies in that of `π`, then every normalized blowup along `s t` has the property `IsStepAt` at every point of the link `L(X, π)`. This is `isStepAt_of_pullbackIdealAt_eq_mul` with the unit ideal as the further factor. -/
 theorem isStepAt_of_pullbackIdealAt_eq [IsIntegral X] [IsNoetherian X]

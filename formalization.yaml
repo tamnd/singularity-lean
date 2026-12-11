@@ -76361,6 +76361,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. Volume 10, Proposition 9.3.5 of the handbook: the Taylor ideal sheaf on one normalized blowup gives the Taylor coefficient ideals on an isomorphic one, and on an open subscheme of it, by transport of the data along the isomorphism of local rings of an open immersion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.stalkIdeal_map_mem_Icc_taylorCoeffIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 4, the factor between the Taylor ideal and its integral closure: an ideal sheaf on one normalized blowup whose stalks at the log regular points lie between the Taylor coefficient ideals and their integral closures has the same property on an isomorphic one, and on an open subscheme of it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isStepAt_of_pullbackIdealAt_eq_mul_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3c part 4, the factor between the Taylor ideal and its integral closure: Proposition 9.3.5(2) with a further factor holds when the factor on the model of s lies between the Taylor ideal and its integral closure at the log regular points. The inverse image of the factor is invertible, the Taylor coefficient ideal lies in it, and its generator is integral over the Taylor coefficient ideal, so the two agree by property (g) of Definition 6.2.1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.isStepAt_of_pullbackIdealAt_eq_mul
       kind: theorem
       status: proved
