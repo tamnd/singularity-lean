@@ -86069,6 +86069,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W9b, step 7. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the centre of the lifted ring: for |U''| < 1, P generating the centre ideal of A'', and theta a root of G over A''[U''] with |G''(theta)| = 1 and |theta - theta0| < 1 for some theta0 in A'', every x of absolute value less than 1 in the local ring R0 of A''[U'', theta] is a combination of U'' and P with coefficients in R0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.minpoly_map_eq_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 5. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the minimal polynomial as a unit Hensel datum: for N in Omega integrally closed with field of fractions K and Z integral over N, the minimal polynomial of Z over K is its minimal polynomial over N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isUnitHenselDatumRoot_minpoly_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 5. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), the minimal polynomial as a unit Hensel datum: for N integrally closed with |a| <= 1 on N and field of fractions K, and Z a root of a monic f over N with |f''(Z)| = 1 and |Z| < 1, the minimal polynomial H of Z over K is monic, is a unit Hensel datum over N with root Z, has |H''(Z)| = 1 and has degree [K(Z) : K]. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
