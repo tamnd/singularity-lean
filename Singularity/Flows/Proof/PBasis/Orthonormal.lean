@@ -257,13 +257,14 @@ theorem IsOrthonormalPBasis.valuation_sum {τ : σ → K} (h : IsOrthonormalPBas
 theorem IsOrthonormalPBasis.valuation_sum_pow {τ : σ → K} (h : IsOrthonormalPBasis p v τ) (N : ℕ)
     (z : (σ → Fin (p ^ N)) → K) :
     v (∑ f, z f ^ p ^ N * ∏ i, τ i ^ (f i : ℕ)) = Finset.univ.sup fun f => v (z f) ^ p ^ N := by
-  induction N generalizing z with
+  induction N with
   | zero =>
     have h0 : ∀ f : σ → Fin (p ^ 0), f = fun _ => ⟨0, by simp⟩ := fun f => funext fun i =>
       Fin.ext (by have := (f i).2; simp only [pow_zero, Nat.lt_one_iff] at this; exact this)
     have hu : (Finset.univ : Finset (σ → Fin (p ^ 0))) = {fun _ => ⟨0, by simp⟩} :=
       Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_univ _, fun f _ => h0 f⟩
-    simp [hu]
+    rw [hu, Finset.sum_singleton, Finset.sup_singleton]
+    simp
   | succ N ih =>
     -- Split each exponent `F_i` below `p^(N+1)` as `α_i + p g_i` with `α_i < p` and `g_i < p^N`.
     let e : (σ → Fin (p ^ N)) × (σ → Fin p) ≃ (σ → Fin (p ^ (N + 1))) :=
@@ -288,7 +289,7 @@ theorem IsOrthonormalPBasis.valuation_sum_pow {τ : σ → K} (h : IsOrthonormal
     simp only [ha, ih]
     refine le_antisymm (Finset.sup_le fun α _ => ?_) (Finset.sup_le fun F _ => ?_)
     · have hp0 : p ≠ 0 := (expChar_pos K p).ne'
-      rw [Finset.comp_sup_eq_sup_comp_of_is_total (fun x : ℝ≥0 => x ^ p) (pow_left_mono p)
+      rw [Finset.apply_sup_eq_sup_comp_of_linearOrder (fun x : ℝ≥0 => x ^ p) (pow_left_mono p)
         (zero_pow hp0)]
       refine Finset.sup_le fun g _ => ?_
       simp only [Function.comp_apply, ← pow_mul, ← pow_succ]
