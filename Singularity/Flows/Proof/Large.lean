@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Large.Close
 import Singularity.Flows.Proof.Large.Defs
 import Singularity.Flows.Proof.Large.Embedding
 import Singularity.Flows.Proof.Large.Extension
@@ -15,5 +16,5 @@ import Singularity.Flows.Proof.Large.Ultra
 /-!
 # Large valued fields
 
-The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`), and the extension of isometric embeddings of small subfields to isometric automorphisms of a large valued field (`Large/Extension.lean`). The extension uses residues of elements of absolute value at most one (`Large/Residue.lean`), the Gauss formulas with isometric extensions along algebraically independent tuples (`Large/Gauss.lean`) and Kaplansky's uniqueness of maximal immediate extensions (`Large/Kaplansky.lean`). The ultrapower of a valued field along an ultrafilter on `ℕ` (`Large/Ultra.lean`) and the isometric realization of countable data of an algebraically closed valued field in a large valued field (`Large/Realize.lean`) give the limit isometry of the uniform stabilisation.
+The big valued field in which the proof of Statement F takes place: the definitions of spherical completeness and of a large valued field (`Large/Defs.lean`), the Hahn field `κ((t^ℝ))` as a large valued field (`Large/Hahn.lean`), the isometric embedding of a valued function field into a large valued field (`Large/Embedding.lean`), and the extension of isometric embeddings of small subfields to isometric automorphisms of a large valued field (`Large/Extension.lean`). The extension uses residues of elements of absolute value at most one (`Large/Residue.lean`), the Gauss formulas with isometric extensions along algebraically independent tuples (`Large/Gauss.lean`) and Kaplansky's uniqueness of maximal immediate extensions (`Large/Kaplansky.lean`). For the homogeneity of `P`, maps of small subfields that move every nonzero element by less than its absolute value extend to simple extensions along the Gauss formulas (`Large/Close.lean`). The ultrapower of a valued field along an ultrafilter on `ℕ` (`Large/Ultra.lean`) and the isometric realization of countable data of an algebraically closed valued field in a large valued field (`Large/Realize.lean`) give the limit isometry of the uniform stabilisation.
 -/
