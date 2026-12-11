@@ -5,9 +5,10 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Flows.Proof.Level.Isometric.Immediate
 import Singularity.Flows.Proof.Level.Isometric.SupField
 import Singularity.Flows.Proof.Level.Isometric.TaylorMap
+import Singularity.Flows.Proof.Level.Isometric.Transcendence
 
 /-!
 # Isometric level data
 
-The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`), maximal immediate subfields of a spherically complete algebraically closed field, which are spherically complete and keep orthonormal `p`-bases (`Isometric/Immediate.lean`), and sup norms of bounded series, which quotient coordinates keep, and orthonormal `p`-bases of the field of fractions of the bounded series and of its closures (`Isometric/SupField.lean`).
+The proofs of the steps of isometric level data stated in `Level/IsometricDefs.lean`: Taylor maps of subfields with values in power series over a big extension, their uniqueness, their coordinate changes and their coefficient bounds (`Isometric/TaylorMap.lean`), maximal immediate subfields of a spherically complete algebraically closed field, which are spherically complete and keep orthonormal `p`-bases (`Isometric/Immediate.lean`), sup norms of bounded series, which quotient coordinates keep, and orthonormal `p`-bases of the field of fractions of the bounded series and of its closures (`Isometric/SupField.lean`), and the transcendence facts of the base field `k(t_0, ..., t_{j-1})` of a level (`Isometric/Transcendence.lean`).
 -/

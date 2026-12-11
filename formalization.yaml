@@ -1607,6 +1607,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-1b of the plan for the proof of Statement F. An orthonormal p-basis of F stays an orthonormal p-basis of a spherically complete subfield immediate over F.'
+    - name: Singularity.Model.algebraicIndependent_baseField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: for a family t algebraically independent over k, the elements t_j, ..., t_(n-1) are algebraically independent over the base field k(t_0, ..., t_(j-1)).'
+    - name: Singularity.Model.restrictScalars_adjoin_baseField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1) is k(t).'
+    - name: Singularity.Model.isTranscendenceBasis_baseField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: for a transcendence basis t of K over k with K separable over k(t), the elements t_j, ..., t_(n-1) are a transcendence basis of K over k(t_0, ..., t_(j-1)).'
+    - name: Singularity.Model.baseFieldTranscendence
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-12: the step BaseFieldTranscendence holds: K has transcendence degree n - j over k(t_0, ..., t_(j-1)), n is the transcendence degree of K over k, and K is separable over the field generated over k(t_0, ..., t_(j-1)) by t_j, ..., t_(n-1).'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
