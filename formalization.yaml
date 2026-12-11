@@ -103897,6 +103897,70 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the coordinate field and the graded sections: under the same hypotheses, for an invariant ideal sheaf J on X_T, if the Laurent map sends f to the image of a section of J on U_x, it sends each homogeneous component of f to the image of a section of J on U_x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isIntegrallyClosed_laurent
+      kind: instance
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: the ring F[t, t^-1] of Laurent polynomials over a field F is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.T_natCast_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: a subring of F[t, t^-1] containing t contains t^n for every natural number n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.toLaurent_map_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: a subring of F[t, t^-1] containing t and the constants coming from a ring R contains every polynomial over R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_toLaurent_natCast
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: the coefficient of degree i of a polynomial seen as a Laurent polynomial is its coefficient of degree i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.coeff_toLaurent_of_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: a polynomial seen as a Laurent polynomial has no coefficient of negative degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_mul_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: every Laurent polynomial times some nonzero element of a subring B of F[t, t^-1] lies in B, if B contains t and the constants from a ring R with fraction field F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isIntegral_map_of_forall_mem_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: if a ring map f : R -> K factors through an injective map S -> K and a is integral over R, its image is integral over S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.liftOfMemRange
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: the lift of a ring map f : R -> K through an injective ring map i : S -> K whose image contains the image of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.liftOfMemRange_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: the lift composed with i is f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isNoetherianRing_integralClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: the integral closure in F[t, t^-1] of a Noetherian subring B with universally finite normalizations and with the same fraction field as F[t, t^-1] is Noetherian. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.exists_ringEquiv_localization
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for an injective map Lambda of F[t, t^-1] into a field K which is its fraction field, a subring B mapping into an integrally closed local ring S with fraction field K, and a subalgebra E of S of quotients of elements of B with unit denominators such that every element of S is a quotient of elements integral over E by a unit, S is the localization of the integral closure of B at the preimage of the maximal ideal, compatibly with Lambda. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.WallQuotient.isHomogeneousPrime_comap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for a map phi of a subring B of F[t, t^-1] to a local ring S with a seminorm w whose values below 1 are the non units, if each homogeneous component of an element of a set P has value at most that of the element, some monomial mu of B has positive value and every element of B times a power of mu lies in P, then the preimage of the maximal ideal is homogeneous. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCoordGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: a point u of the link of X_T is graded in the coordinate t_v over X_S when the value of each term of a polynomial in t_v over the stalk of X_S is at most the value of the polynomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.IsCoordGraded.germ_eval₂_monomial_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for such a point u and a polynomial P over the sections of X_S on U_0, the value of the germ of each monomial of P evaluated at t_v is at most the value of the germ of P evaluated at t_v. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_homogeneous_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for X_T restricting to X_S with one more variable, an invariant ideal sheaf J is generated on the stable affine open set U_x by finitely many sections whose images in K_T are images of monomials c T^n under the Laurent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeFrame.Restricts.exists_gradedModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, (DS.4b1) of the plan for P2, the graded model of a stalk: for X_T restricting to X_S with T = S + {v}, a stable ideal Xi of X_T with normalized blowup rho : Z -> X_T and a point z of Z, there are a graded Noetherian subring D of K_S[T, T^-1] and a prime y of D with the stalk of Z at z isomorphic to D_y, compatibly with the Laurent map, and y is homogeneous whenever a point u of the link graded in t_v has its rescaled point under a point of Z with centre z. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.WallQuotient.isLocalization_comap_of_exists_mul
       kind: theorem
       status: proved
