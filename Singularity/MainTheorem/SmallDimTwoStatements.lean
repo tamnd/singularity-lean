@@ -190,7 +190,7 @@ theorem lmInDim_le_three_of_statementOIn_two {p : ℕ} [Fact p.Prime] [CharP k p
     (hκ : IsBigFieldConstants k κ) (hX : StatementXIn k κ p 2) :
     ∀ m, 1 ≤ m → m ≤ 3 → LMInDim k κ m := by
   haveI := hκ.1
-  haveI := hκ.isAlgClosed
+  have := hκ.isAlgClosed
   haveI : ExpChar k p := ExpChar.prime Fact.out
   have hp : p.Prime := Fact.out
   refine lm_of_statements hp.two_le (fun d hd hd' => ?_) (statementT_three p hCP hE κ hκ)
