@@ -204,14 +204,18 @@ theorem stalkIdeal_map_integralClosurePowSheaf {U : Scheme.{u}} (j : U ⟶ Z) [I
     stalkIdeal ((integralClosurePowSheaf T d).map j) (j v) =
       Algebra.integralClosurePow (stalkIdeal (T.map j) (j v)) d := by
   let e := (asIso (j.stalkMap v)).commRingCatIsoToRingEquiv
-  have h1 : (stalkIdeal ((integralClosurePowSheaf T d).map j) (j v)).map e.toRingHom =
-      (Algebra.integralClosurePow (stalkIdeal (T.map j) (j v)) d).map e.toRingHom := by
-    rw [← Algebra.integralClosurePow_map_equiv]
-    exact (stalkIdeal_map_of_isOpenImmersion j _ v).symm.trans
+  have h1 : (stalkIdeal ((integralClosurePowSheaf T d).map j) (j v)).map e =
+      (Algebra.integralClosurePow (stalkIdeal (T.map j) (j v)) d).map e :=
+    (stalkIdeal_map_of_isOpenImmersion j _ v).symm.trans
       ((stalkIdeal_integralClosurePowSheaf T d v).trans
-        congr(Algebra.integralClosurePow $(stalkIdeal_map_of_isOpenImmersion j T v) d))
-  have h2 := congrArg (Ideal.map e.symm.toRingHom) h1
-  rwa [Ideal.map_of_equiv, Ideal.map_of_equiv] at h2
+        ((congr(Algebra.integralClosurePow $(stalkIdeal_map_of_isOpenImmersion j T v) d)).trans
+          (Algebra.integralClosurePow_map_equiv e _ d)))
+  calc stalkIdeal ((integralClosurePowSheaf T d).map j) (j v)
+      = ((stalkIdeal ((integralClosurePowSheaf T d).map j) (j v)).map e).map e.symm :=
+        (Ideal.map_of_equiv e).symm
+    _ = ((Algebra.integralClosurePow (stalkIdeal (T.map j) (j v)) d).map e).map e.symm := by
+        rw [h1]
+    _ = Algebra.integralClosurePow (stalkIdeal (T.map j) (j v)) d := Ideal.map_of_equiv e
 
 end Saturation
 
