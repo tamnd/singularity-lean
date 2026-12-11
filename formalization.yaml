@@ -97796,7 +97796,7 @@ status:
     - name: Singularity.HasBoundedDualDerivations
       kind: definition
       status: proved
-      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a k-subalgebra A of K has bounded dual derivations at rho when there are nonzero tau_1, ..., tau_n in A and derivations D_i of K that kill k, keep A, satisfy D_i tau_j = delta_ij and D g = sum_i D_i(g) D(tau_i) for every derivation D, and |theta_m(D_i g)| rho^m |tau_i| <= C ||theta g||_rho for g in A. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a k-subalgebra A of K has bounded dual derivations at rho when there are nonzero tau_1, ..., tau_n in A and derivations D_i of K that kill k, keep A, satisfy D_i tau_j = delta_ij and D g = sum_i D_i(g) D(tau_i) for every derivation D, give dg = sum_i D_i(g) dtau_i in Omega_{A/k} for g in A (added in part 4), and |theta_m(D_i g)| rho^m |tau_i| <= C ||theta g||_rho for g in A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsRingPBasis.derivation_eq_sum
       kind: theorem
       status: proved
@@ -97816,7 +97816,7 @@ status:
     - name: Singularity.IsRingPBasis.hasBoundedDualDerivations
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: over a perfect field, a p-basis of nonzero elements of A whose derivations keep A and satisfy |theta_m(d_i g)| rho^m |tau_i| <= C ||theta g||_rho on A gives bounded dual derivations of A at rho. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: over a perfect field, a p-basis of nonzero elements of A whose derivations keep A and satisfy |theta_m(d_i g)| rho^m |tau_i| <= C ||theta g||_rho on A and every g in A has dg = sum_i d_i(g) dtau_i in Omega_{A/k} gives bounded dual derivations of A at rho (part 4 adds the Kaehler hypothesis). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.eventually_tendsto_of_isOverconvergent
       kind: theorem
       status: proved
@@ -97844,7 +97844,43 @@ status:
     - name: Singularity.IsApproximateAdditiveFlow.exists_convergentStableFamily
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: item T4: let k be perfect of characteristic p, K / k a function field with a valuation v that has bounded derivations, countably many values and an isometric embedding in an algebraically closed valued field, and theta an approximate additive flow of radius Lambda; for every finite set S of nonzero elements there are rho > Lambda, c and a finitely generated k-subalgebra A_0 whose localization A at its elements of index zero is a convergent stable family at rho with constant c, has bounded dual derivations at rho and fraction field K, and contains S, whose elements have index zero at rho. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: item T4: let k be perfect of characteristic p, K / k a function field with a valuation v that has bounded derivations, countably many values and an isometric embedding in an algebraically closed valued field, and theta an approximate additive flow of radius Lambda; for every finite set S of nonzero elements there are rho > Lambda, c and a finitely generated k-subalgebra A_0 whose localization A at its elements of index zero is a convergent stable family at rho with constant c, has bounded dual derivations at rho and fraction field K, and contains S, whose elements have index zero at rho. Part 4: the bounded dual derivations include the Kaehler expansion dg = sum_i d_i(g) dtau_i in Omega_{A/k}, from elements of index zero killing the torsion classes of the generators of A_0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the expansion dg = sum_i D_i(g) dtau_i of a differential in Omega_{A/k}, for the lifts to A of D_i(g) and tau_i; Proposition 7.10(d) needs it to make a derivation of a quotient of A determined by the images of the tau_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_smul_kaehler_sub_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if K is the fraction field of B and every derivation of K is D g = sum_i D_i(g) D(tau_i), then the class dy - sum_i D_i(y) dtau_i in Omega_{B/k} is killed by a nonzero element of B, since Omega_{K/k} is the localization of Omega_{B/k}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion.of_smul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if B <= A and an element of B that is a unit of A kills dy - sum_i D_i(y) dtau_i in Omega_{B/k}, then y has the expansion in Omega_{A/k}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_forall_hasKaehlerExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a killing element s != 0 of B such that y has the expansion in every subalgebra A containing B and s^{-1}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion.mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the expansion is stable under products, by the Leibniz rule. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion.add
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the expansion is stable under sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasKaehlerExpansion.inv
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the expansion is stable under inverses in A, by the quotient rule. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasKaehlerExpansion_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the elements of k have the expansion when the D_i kill k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasKaehlerExpansion_of_mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 4) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if A is the localization of k[T] at its elements of index zero, the D_i keep A and kill k, and the elements of T have the expansion, then every element of A has it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
