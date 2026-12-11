@@ -45,6 +45,7 @@ import Singularity.Control.ClassFan
 import Singularity.Control.LogChartSplit
 import Singularity.Control.LogBlowupChartSplit
 import Singularity.Control.MonomialCompare
+import Singularity.Control.GaussCompare
 import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.LogChartOpen
 import Singularity.Control.LogBlowupChartSnc
@@ -234,4 +235,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.level_map_eq_of_level_map_eq`: item (G.2) of the plan for P2 on issue #1432, Lemma V at ring level. For an injective map `φ : A → B` of Noetherian local rings of characteristic `p` with log charts and `φ(x^a) = ε_a y^{h(a)}`, equality `v_ℓ(φ f) = v_{ℓ ∘ h}(f)` at one positive integral weight gives it at every positive integral weight, through the comparison condition `LogChart.IsLeadingInjective`.
 * `LogChart.isLeadingInjective_of_taylorGaussSeminorm_eq`, `LogChart.level_map_eq_of_taylorGaussSeminorm_eq`: item (G.3a) of the plan for P2 on issue #1432. An equality `η_B ∘ φ = η_A` of Gauss points gives the comparison condition, through the monomial property of the Gauss point (Lemma 9.1.6(3)) and independence of the leading terms for a real weight (`LogChart.sum_mem_boundaryIdeal_of_weight`), and with (G.2) equal monomial points at every positive integral weight.
 * `LogChart.exists_map_eq_of_mul_map_eq`, `LogChart.exists_map_mono_eq_unit_mul`: item (G.3b) of the plan for P2 on issue #1432, the degree step at ring level. Under the comparison condition, `z ∉ I_{Q_B}` and `z φ(g) = φ(f)` give monomials `a` and `b` in the leading parts of `f` and `g` with `h(a) = h(b)`, so `φ(x^a)` is a unit times `φ(x^b)`; `LogChart.param_notMem_boundaryIdeal` supplies `z = y_l`.
+* `GaussChoice.map_centre_eq`, `GaussChoice.stalkHom`, `GaussChoice.stalkHom_spec`: item (G.3c) part 2 of the plan for P2 on issue #1432, the map of local rings of Proposition 9.3.8(a). For choices of data for the Gauss points of admissible `I₁` and `I₂` at a point of the link, with normalized blowups `f : Y ⟶ X` and `g : Z ⟶ X` and `k : W ⟶ Z` on an open set `W ∋ y` with `k ≫ g = W.ι ≫ f`, `k(y) = x`, and `k` gives a local injective map `φ : 𝒪_{Z,x} → 𝒪_{Y,y}` with `J 𝒪_{Y,y} = φ(J 𝒪_{Z,x}) 𝒪_{Y,y}` for every ideal sheaf `J` of `X`.
 -/

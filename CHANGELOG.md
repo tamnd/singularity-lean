@@ -8,6 +8,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - New `Charts/Proof/TypeCriterionHensel`, the formal core of item SC-R-h of the proof of Statement C: if `R` is generated over `A` by `α` and two ring maps `φ, ψ : R → Ω` agree in absolute value on `A` and admit elements of `A` close to `α` for both maps at once, they agree in absolute value on `R` (`Charts.absVal_eq_of_approx`)
 
+- Statement P: the map of local rings of Proposition 9.3.8(a) for two choices of data for Gauss points: a local factorization `k` of one normalized blowup through another near the centre maps the centre to the centre and gives a local injective map of local rings, compatible with the inverse images of ideal sheaves ((G.3c) part 2)
+
 ### Changed
 
 - Statement C: Lemma HW' (`Charts.FormalAction.exists_hensel_window`) now asks only `c ≤ κ' ρ` of the radii of the Gauss tuple, not `ρ < c ≤ κ' ρ`, so it holds at mixed radii that are tight on some axes. The proof never used `ρ < c`.
