@@ -2051,6 +2051,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 6: the base series taylorKK(u_i) - u_i are the images of W''_i under the substitution of the coordinate change c from the Taylor map of KKj to the Taylor map of KK.'
+    - name: Singularity.Model.LevelTower.taylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 7: the Taylor data of a level tower, from the Taylor maps of KK, KKj and K'', the expansion Phi of K over the generic embedding, the model S'' with its quotient coordinates W'' and beta'', and the coordinate changes c and base.'
+    - name: Singularity.Model.existsTaylorData
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 7: the step ExistsTaylorData: every level tower has Taylor data. The exponent p is prime and the large field P is perfect, being algebraically closed of characteristic p.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved
