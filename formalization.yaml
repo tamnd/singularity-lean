@@ -4623,6 +4623,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F35 of the plan for the proof of Statement F. The obstruction of not_exists_pow_sub_C_mul_eq for the Taylor expansion of H at e0: ArtinSchreierSplitsOn fails when a term of the Taylor expansion in a degree prime to p is greater than |pi|^p and dominates the terms in positive degrees.'
+    - name: Singularity.LineFlows.IsPReduced
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. A power series F is p-reduced when its coefficients at the positive multiples of p vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.norm_coeff_mul_pow_lt_of_isPReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. Over a normed field of characteristic p, if F is p-reduced, pi is nonzero and y^p - pi^(p-1) y = F with |y_m| r^m tending to 0, then |y_d| r^d is less than |pi| for every d at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.exists_pow_sub_C_mul_eq_iff_of_isPReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. The exact splitting criterion: over an algebraically closed ultrametric normed field of characteristic p, with pi nonzero and F p-reduced, y^p - pi^(p-1) y = F has a solution with |y_m| r^m tending to 0 if and only if |F_n| r^n tends to 0 and |F_n| r^n is less than |pi|^p for every n at least 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.artinSchreierSplitsOn_iff_of_isPReduced
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. The exact splitting criterion of exists_pow_sub_C_mul_eq_iff_of_isPReduced for ArtinSchreierSplitsOn, when the Taylor expansion of H at e0 is p-reduced. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.exists_pow_sub_C_mul_eq_iff_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. The substitution y to y + g, for a series g with |g_m| r^m tending to 0, does not change the splitting: y^p - pi^(p-1) y = F has a solution convergent on the disc of radius r if and only if y^p - pi^(p-1) y = F - (g^p - pi^(p-1) g) has one. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LineFlows.ordConnected_setOf_artinSchreierSplitsOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F35d (a) of the plan for the proof of Statement F. The radii r at least 0 on which ArtinSchreierSplitsOn holds form an interval (an order connected set). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.IsRingPBasis.ringHom_powerSeries_ext
       kind: theorem
       status: proved
