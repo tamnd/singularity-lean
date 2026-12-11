@@ -3,6 +3,7 @@ Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Control.BoundarySection
+import Singularity.Control.LogRegular
 
 /-!
 # Monomials go to monomials
@@ -20,12 +21,11 @@ units `ε_a` of `B`, and `h(a) ≠ 0` for `a ≠ 0`.
 
 ## The proof
 
-Let `a₀` be the interior element of `Q_A` with `√P_A = √(x^{a₀})`. Some `n a₀ - a` lies in `Q_A`,
-so `x^a` divides `x^{n a₀}` and `P_A ⊆ √(x^a)`. Hence `P_B ⊆ √(φ(x^a))`, and Lemma 9.1.8 of
-Volume 10 of the handbook (`LogChart.exists_eq_unit_mul_mono`) writes `φ(x^a)` as a unit times a
-monomial. The exponent is unique (`LogChart.eq_of_unit_mul_mono_eq`), which makes `h` additive.
-If `h(a) = 0`, then `φ(x^a)` is a unit, so `x^a` is a unit since `φ` is local, which is false for
-`a ≠ 0`.
+Every monomial satisfies `P_A ⊆ √(x^a)` (`LogChart.le_radical_span_mono`). Hence
+`P_B ⊆ √(φ(x^a))`, and Lemma 9.1.8 of Volume 10 of the handbook
+(`LogChart.exists_eq_unit_mul_mono`) writes `φ(x^a)` as a unit times a monomial. The exponent is
+unique (`LogChart.eq_of_unit_mul_mono_eq`), which makes `h` additive. If `h(a) = 0`, then
+`φ(x^a)` is a unit, so `x^a` is a unit since `φ` is local, which is false for `a ≠ 0`.
 -/
 
 universe u
@@ -36,23 +36,6 @@ namespace LogChart
 
 variable {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
   [IsNoetherianRing B] {P_A : Ideal A} {P_B : Ideal B}
-
-/-- A monomial `x^a` of a log chart contains the boundary in its radical: `P ⊆ √(x^a)`. -/
-theorem le_radical_span_mono (C : LogChart A P_A) (a : C.monoid) :
-    P_A ≤ (Ideal.span {C.mono a}).radical := by
-  obtain ⟨a₀, h₀, he⟩ := C.radical_eq
-  obtain ⟨n, hn⟩ := h₀.2 a a.2
-  have hmono : C.mono ⟨a₀, h₀.1⟩ ^ n = C.mono a * C.mono ⟨_, hn⟩ := by
-    rw [← C.mono_nsmul, ← C.mono_add]
-    congr 1
-    ext1
-    simp
-  have h1 : Ideal.span {C.mono ⟨a₀, h₀.1⟩} ≤ (Ideal.span {C.mono a}).radical := by
-    rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact ⟨n, Ideal.mem_span_singleton.mpr ⟨_, hmono⟩⟩
-  calc P_A ≤ P_A.radical := Ideal.le_radical
-    _ = (Ideal.span {C.mono ⟨a₀, h₀.1⟩}).radical := he
-    _ ≤ (Ideal.span {C.mono a}).radical := Ideal.radical_le_radical_iff.mpr h1
 
 variable {p : ℕ} [Fact p.Prime] (hp : (p : B) = 0)
 include hp
@@ -69,7 +52,7 @@ theorem exists_map_mono_eq (C_A : LogChart A P_A) (C_B : LogChart B P_B) (φ : A
   have hrad : ∀ a : C_A.monoid, P_B ≤ (Ideal.span {φ (C_A.mono a)}).radical := fun a => by
     have h1 : P_A.map φ ≤ (Ideal.span {φ (C_A.mono a)}).radical := by
       calc P_A.map φ ≤ ((Ideal.span {C_A.mono a}).radical).map φ :=
-            Ideal.map_mono (le_radical_span_mono C_A a)
+            Ideal.map_mono (C_A.le_radical_span_mono a)
         _ ≤ ((Ideal.span {C_A.mono a}).map φ).radical := Ideal.map_radical_le φ
         _ = (Ideal.span {φ (C_A.mono a)}).radical := by
             rw [Ideal.map_span, Set.image_singleton]
