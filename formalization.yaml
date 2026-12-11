@@ -2207,6 +2207,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d-1 of the plan for the proof of Statement F. The reduction to tayj: OrthonormalStar gives OrthonormalPreserved for the tangent setting of the Taylor data. The proof raises the sum to the power q with the Frobenius reduction, uses that the sup norm is multiplicative and kept by the coordinate change c, and takes q-th roots.'
+    - name: Singularity.Polydisc.TowerStep
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. A step of a tower on the polydisc in j variables: an Artin-Schreier step X_a -> X_a^p - pi^(p-1) X_a, or a substitution by a family V. A step is admissible when |pi| < 1 (pi = 0 allowed), or when V is a unit polydisc automorphism with zero constant terms.'
+    - name: Singularity.Polydisc.towerSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. The composite Omega of a tower, given as a list of steps with the last step at the head.'
+    - name: Singularity.Polydisc.towerMonomial
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. The monomials beta_rho of a tower, for rho with values below p indexed by its Artin-Schreier steps: the product over the Artin-Schreier steps k of (Z^(k-1)_(a_k))^(rho_k), with Z^(k-1) the composite of the steps before k.'
+    - name: Singularity.Polydisc.IsAdmissibleTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. A tower all of whose steps are admissible.'
+    - name: Singularity.Polydisc.unitNorm_le_unitNorm_sum_X_pow_mul_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. For |pi| < 1 and bounded series H_r, the series sum_(r < p) X_a^r H_r(AS) is bounded with sup norm at least the sup norm of each H_r. No spherical completeness is needed.'
+    - name: Singularity.Polydisc.unitNorm_subst_artinSchreierSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. (W''1) for one Artin-Schreier step: for |pi| < 1, substituting the Artin-Schreier substitution keeps the sup norm of a bounded series.'
+    - name: Singularity.Polydisc.unitNorm_subst_of_isUnitPolydiscAutomorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. (W''1) for one automorphism step: substituting a unit polydisc automorphism with zero constant terms keeps the sup norm of a bounded series.'
+    - name: Singularity.Polydisc.unitNorm_subst_towerSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. (W''1) of Lemma W'' for an abstract tower: for an admissible tower with composite Omega, the sup norm of g(Omega) is the sup norm of g, for every bounded series g.'
+    - name: Singularity.Polydisc.exists_eq_sum_towerMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. (W''2) of Lemma W'' for an abstract tower, the division: over a spherically complete field, every bounded series h is sum_rho g_rho(Omega) beta_rho with bounded series g_rho.'
+    - name: Singularity.Polydisc.unitNorm_sum_towerMonomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. (W''2) of Lemma W'' for an abstract tower, the sup norm: for bounded series g_rho, the series sum_rho g_rho(Omega) beta_rho is bounded with sup norm the supremum of the sup norms of the g_rho.'
+    - name: Singularity.Polydisc.IsArtinSchreierTower.exists_towerSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. An Artin-Schreier tower of height r is the composite of an admissible tower with r Artin-Schreier steps, so (W''1) and (W''2) apply to it.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved

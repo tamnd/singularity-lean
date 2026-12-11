@@ -51,6 +51,7 @@ import Singularity.Flows.Proof.Level.Isometric.TaylorModel
 import Singularity.Flows.Proof.Level.Isometric.TaylorSum
 import Singularity.Flows.Proof.Level.Isometric.TaylorVirtual
 import Singularity.Flows.Proof.Level.Isometric.TowerBase
+import Singularity.Flows.Proof.Level.Isometric.TowerDivision
 import Singularity.Flows.Proof.Level.Isometric.TowerFibre
 import Singularity.Flows.Proof.Level.Isometric.TowerMap
 import Singularity.Flows.Proof.Level.Isometric.TowerTop
