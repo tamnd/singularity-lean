@@ -4,6 +4,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- New `Charts/Proof/TypeCriterionHensel`, the formal core of item SC-R-h of the proof of Statement C: if `R` is generated over `A` by `α` and two ring maps `φ, ψ : R → Ω` agree in absolute value on `A` and admit elements of `A` close to `α` for both maps at once, they agree in absolute value on `R` (`Charts.absVal_eq_of_approx`)
+
+### Changed
+
+- Statement C: Lemma HW' (`Charts.FormalAction.exists_hensel_window`) now asks only `c ≤ κ' ρ` of the radii of the Gauss tuple, not `ρ < c ≤ κ' ρ`, so it holds at mixed radii that are tight on some axes. The proof never used `ρ < c`.
+
 ## 0.11.177 - 2026-12-11
 
 Statement O is now proved over every perfect field, and the main theorem over perfect fields no longer takes it as a hypothesis. The remaining hypotheses are Statements X, F, C and the codimension form of P. Statement C gains Lemma Fib, the polydisc twist, positive radius without the LM hypothesis, and a new flat form C♭ that keeps only the clauses its consumers use. Statement F gains the linear part of the state frame's Taylor series, the automorphism lift as a unit polydisc automorphism, and a hypothesis that replaces a condition shown false in general. Statement P gains the assembly of (G) and the first parts of (DS.3c), and Statement M gains step 4 of the inside descent datum and pointwise resolving charts for Statement X.

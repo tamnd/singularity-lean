@@ -102124,7 +102124,7 @@ status:
     - name: Singularity.Charts.FormalAction.exists_hensel_window
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Lemma HW'' (the Hensel window): for a formal action polynomial and norm-nonincreasing at radii rho on a subalgebra B generating L, and L <= L_1 <= L^h with L_1 finite over L, some kappa'' > 1 gives, for every Gauss tuple P of radii rho < c <= kappa'' rho, an extension Q_1 : L_1 -> Omega of the push Q_P with Q_1(L_1) in the henselization of Q_P(L). The window depends on L_1. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M5, issue #1435 (item SC-hwin-lean). Volume 10, Section 21.3: Lemma HW'' (the Hensel window): for a formal action polynomial and norm-nonincreasing at radii rho on a subalgebra B generating L, and L <= L_1 <= L^h with L_1 finite over L, some kappa'' > 1 gives, for every Gauss tuple P of radii c <= kappa'' rho, an extension Q_1 : L_1 -> Omega of the push Q_P with Q_1(L_1) in the henselization of Q_P(L). The window depends on L_1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.exists_zsmul_order_eq_of_mem
       kind: theorem
       status: proved
@@ -102197,3 +102197,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). Volume 10, Section 21.3: the transport of a conclusion of a configuration along an isometric automorphism that fixes K(a)^h, when the class G is stable under the conjugation, is again a conclusion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_eval_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R-h). Volume 10, Section 21.3: evaluation of a polynomial P over Omega is continuous: for A > 0 there is epsilon > 0 with |P(u'') - P(u)| < A whenever |u'' - u| < epsilon. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.map_aeval_eq_eval_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R-h). Volume 10, Section 21.3: a ring map chi : R -> Omega sends p(alpha), for p a polynomial over A, to the polynomial p mapped along chi evaluated at chi(alpha). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eq_of_approx_of_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R-h). Volume 10, Section 21.3: one half of the formal core of SC-R-h: under the hypotheses of absVal_eq_of_approx, |phi(p(alpha))| > 0 gives |psi(p(alpha))| = |phi(p(alpha))|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.absVal_eq_of_approx
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC-R-h). Volume 10, Section 21.3: the formal core of SC-R-h (Criterion R inside the henselization): if R is generated over A by alpha, phi and psi : R -> Omega are ring maps with |phi(a)| = |psi(a)| on A, and for every epsilon > 0 some a in A has |phi(a) - phi(alpha)| < epsilon and |psi(a) - psi(alpha)| < epsilon, then |phi| = |psi| on R. The axioms are propext, Classical.choice and Quot.sound.'
