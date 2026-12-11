@@ -2127,6 +2127,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7c of the plan for the proof of Statement F. The conclusion of the orthonormality step over the base for constant series c_b = l_b: the sup norm of sum_b c_b(base) T(y_b) is at least the sup norm of each c_s.'
+    - name: Singularity.Model.LevelTower.TaylorData.false_of_coeff_sum_C_mul_le_of_core
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The inductive step of the orthonormality for constant coefficients over a subfield K0 of E with a perfect core, meaning that every g in KK with |g| <= 1 and every coefficient of T(g) - g at most some delta < 1 is within less than 1 of K0. The proof is that of false_of_coeff_sum_C_mul_le with K0 in place of K''.'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_le_of_coeff_sum_C_mul_le_of_core
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Orthonormality for constant coefficients over a subfield K0 of E with a perfect core: if y_b in KK with |y_b| <= 1 are orthonormal over K0 and every coefficient of sum_b l_b T(y_b) over a big extension is at most delta, then |l_s| <= delta for every s. For K0 = K'' with the core exists_sub_K''_lt_one_of_coeff_le this is valuation_le_of_coeff_sum_C_mul_le.'
+    - name: Singularity.Model.LevelTower.TaylorData.valuation_sum_pow_le_tay'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. The box lemma for the Taylor map tay'' of K'' in the base variables: if y_b = sum_f z_(b,f)^(p^N) u^f in K'' and every coefficient of sum_b l_b phi(tay''(y_b)) is at most delta, then |sum_b l_b phi(z_(b,f))^(p^N)| <= delta for every f.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_sub_pow_lt_one_of_coeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d (groundwork, Theorem P) of the plan for the proof of Statement F. Lemma A, the perfect core of K''^(p^N): if g in KK has |g| <= 1 and every coefficient of T(g) - g is at most delta < 1, then for every N there is z in K'' with |g - z^(p^N)| < 1. The proof uses the projection surjectivity of the base series and the box lemma for tay''.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
