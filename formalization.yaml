@@ -103248,7 +103248,7 @@ status:
     - name: Singularity.Model.LevelTower.TaylorData.CoordinateChangeSurjective
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. Over every big extension, the first j components of the coordinate change c of Taylor data map the open unit polydisc onto the open unit polydisc. This is an open input whose truth is unknown (#1434 comments 7612876691, 7614324430): the fields of Taylor data allow a component of c all of whose coefficients have absolute value below 1. It is being checked against the example of #1434 comment 7614240019, and no other step uses it until then. The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. Over every big extension, the first j components of the coordinate change c of Taylor data map the open unit polydisc onto the open unit polydisc. It holds for all Taylor data (#1434 comments 7612876691, 7614324430, 7616284408): the fields of Taylor data alone allow a component of c all of whose coefficients have absolute value below 1, but c comes from Taylor expansions along the orthonormal p-basis, and part F26-9f proves the hypothesis (coordinateChangeSurjective, taylorDataCoordinateChangeSurjective). The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.LevelTower.TaylorData.tayj_comp_ξHomKKj
       kind: theorem
       status: proved
@@ -103276,11 +103276,47 @@ status:
     - name: Singularity.Model.TaylorDataCoordinateChangeSurjective
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. CoordinateChangeSurjective holds for all Taylor data of level towers, the hypothesis of taylorDataProjectionSurjective. This is an open input whose truth is unknown (#1434 comments 7612876691, 7614324430): the fields of Taylor data allow a component of c all of whose coefficients have absolute value below 1. It is being checked against the example of #1434 comment 7614240019, and no other step uses it until then. The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. CoordinateChangeSurjective holds for all Taylor data of level towers, the hypothesis of taylorDataProjectionSurjective. It holds for all Taylor data (#1434 comments 7612876691, 7614324430, 7616284408): the fields of Taylor data alone allow a component of c all of whose coefficients have absolute value below 1, but c comes from Taylor expansions along the orthonormal p-basis, and part F26-9f proves the hypothesis (coordinateChangeSurjective, taylorDataCoordinateChangeSurjective). The route through an integral right inverse (step F26-15) is dropped, since that step is false in general. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.taylorDataProjectionSurjective
       kind: theorem
       status: proved
-      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The step TaylorDataProjectionSurjective of the proof of Statement F holds under the open hypothesis TaylorDataCoordinateChangeSurjective. The step itself stays open: the hypothesis is an open input whose truth is unknown, being checked against the example of #1434 comment 7614240019 (#1434 comment 7614324430). The axioms are propext, Classical.choice and Quot.sound.'
+      note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The step TaylorDataProjectionSurjective of the proof of Statement F holds under the hypothesis TaylorDataCoordinateChangeSurjective (#1434 comment 7614324430). Part F26-9f proves the hypothesis, and taylorDataProjectionSurjective_holds gives the step without it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValueAt.valuation_sub_constantCoeff_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. A value at a point of the polydisc of radius r at most 1 of a series with coefficients bounded by B is within B r of the constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueRingHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. The values valueAt w z (T b) at a point z of the open unit polydisc of a spherically complete field, after a ring map T into unit bounded series, form a ring map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueRingHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. The ring map valueRingHom sends b to valueAt w z (T b), by definition. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValueAt_valueRingHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. The ring map valueRingHom gives the values of the series T b at z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.ringHom_eq_of_valuation_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. Two ring maps from a field with an orthonormal p-basis that agree on the basis, send it into the closed unit disc and differ on every b by at most delta |b|^q for some delta below 1 are equal: a bound d on the coefficients of the p-th powers gives the bound delta d^p, and iterating forces the difference to vanish. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.isOpenSurjective_c
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. Over every big extension, the coordinate change c of Taylor data maps the open unit polydisc onto itself. For z in the polydisc, the values sigma of the Taylor map tayj at z give q-th roots s of sigma(eps^q), the point x = s - eps lies in the polydisc, the values tau of the Taylor map at x agree with sigma on KKj by ringHom_eq_of_valuation_sub_le, and so the value of c at x is z. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.coordinateChangeSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. Taylor data satisfy CoordinateChangeSurjective, the hypothesis of F26-9e: the first j components of c are open surjective, by isOpenSurjective_c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.taylorDataCoordinateChangeSurjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. The hypothesis TaylorDataCoordinateChangeSurjective of F26-9e holds (#1434 comment 7616284408). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.taylorDataProjectionSurjective_holds
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-9f of the plan for the proof of Statement F. The step TaylorDataProjectionSurjective of the proof of Statement F holds: the base series of Taylor data keep sup norms and reach every point of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Hull.TangentSetting.IsGramSchmidtFlag
       kind: definition
       status: proved

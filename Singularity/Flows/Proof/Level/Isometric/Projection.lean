@@ -9,18 +9,19 @@ import Singularity.Flows.Proof.Level.Isometric.OpenSurjective
 # The base series of Taylor data
 
 This file proves the step `Singularity.Model.TaylorDataProjectionSurjective` of item F26 of the
-plan for Statement F (issue #1434), as part e of step F26-9, under one open hypothesis. The base
+plan for Statement F (issue #1434), as part e of step F26-9, from one hypothesis. The base
 series of Taylor data keep sup norms and reach every point of the open unit polydisc of a big
 extension at a point of the open unit polydisc, provided the first `j` components of the
 coordinate change `c` of the Taylor data do so (`TaylorData.CoordinateChangeSurjective`).
 
-This hypothesis is an open input whose truth is unknown (#1434 comments 7612876691, 7614324430).
-The fields of Taylor data bound the coefficients of `c` by `1` and give them constant terms `0`,
-but they do not exclude a component `c_m` all of whose coefficients have absolute value below `1`,
-whose values then miss part of the open unit disc. It is being checked against the example of
-#1434 comment 7614240019, and nothing downstream uses it until that check is done. The route
-through an integral right inverse of the linear part of `c` (step F26-15) is dropped, since that
-step is false in general (#1434 comment 7614240019).
+This hypothesis (#1434 comments 7612876691, 7614324430) holds for all Taylor data: part f of step
+F26-9 proves it in `Singularity/Flows/Proof/Level/Isometric/CoordinateChange.lean`
+(`Singularity.Model.taylorDataCoordinateChangeSurjective`, #1434 comment 7616284408), and
+`Singularity.Model.taylorDataProjectionSurjective_holds` there gives the step without it. The
+fields of Taylor data alone allow a component `c_m` all of whose coefficients have absolute value
+below `1`; the proof uses that `c` comes from Taylor expansions along the orthonormal `p`-basis `ε`.
+The route through an integral right inverse of the linear part of `c` (step F26-15) is dropped,
+since that step is false in general (#1434 comment 7614240019).
 
 ## Main definitions
 
@@ -30,7 +31,7 @@ step is false in general (#1434 comment 7614240019).
 * `Singularity.Model.LevelTower.TaylorData.CoordinateChangeSurjective`: over every big extension,
   the first `j` components of the coordinate change `c` are open surjective.
 * `Singularity.Model.TaylorDataCoordinateChangeSurjective`: this holds for all Taylor data of level
-  towers, the open hypothesis of `taylorDataProjectionSurjective`.
+  towers, the hypothesis of `taylorDataProjectionSurjective`, proved in `CoordinateChange.lean`.
 
 ## Main results
 
@@ -147,11 +148,13 @@ namespace TaylorData
 
 variable {L} (Y : L.TaylorData)
 
-/-- **The open hypothesis of F26-9e** (#1434 comments 7612876691, 7614324430). Over every big
+/-- **The hypothesis of F26-9e** (#1434 comments 7612876691, 7614324430). Over every big
 extension, the first `j` components of the coordinate change `c` map the open unit polydisc onto
-the open unit polydisc. This is an open input whose truth is unknown: the fields of Taylor data
-do not seem to give it, since they allow a component `c_m` all of whose coefficients have absolute
-value below `1`. It is being checked against the example of #1434 comment 7614240019. -/
+the open unit polydisc. The fields of Taylor data alone do not give it, since they allow a
+component `c_m` all of whose coefficients have absolute value below `1`; it holds since `c` comes
+from Taylor expansions along the orthonormal `p`-basis `ε`, which is
+`Singularity.Model.LevelTower.TaylorData.coordinateChangeSurjective` (F26-9f, #1434 comment
+7616284408). -/
 def CoordinateChangeSurjective : Prop :=
   ∀ E' : BigIsometricExtension k E.val, IsOpenSurjective E'.val fun m : Fin j =>
     MvPowerSeries.map (E'.i : E.Q →+* E'.Q) (Y.c (Fin.castLE hj m))
@@ -295,12 +298,12 @@ end TaylorData
 
 end LevelTower
 
-/-- **The open hypothesis of F26-9e**, for all Taylor data of level towers (#1434 comments
+/-- **The hypothesis of F26-9e**, for all Taylor data of level towers (#1434 comments
 7612876691, 7614324430): over every big extension, the first `j` components of the coordinate
 change `c` are open surjective
-(`Singularity.Model.LevelTower.TaylorData.CoordinateChangeSurjective`). This is an open input
-whose truth is unknown; it is being checked against the example of #1434 comment 7614240019, and
-no other step uses it. -/
+(`Singularity.Model.LevelTower.TaylorData.CoordinateChangeSurjective`). It holds:
+`Singularity.Model.taylorDataCoordinateChangeSurjective` proves it (F26-9f, #1434 comment
+7616284408). -/
 def TaylorDataCoordinateChangeSurjective (k : Type u) [Field k] (p : ℕ) : Prop :=
   ∀ (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0) {n : ℕ}
     (t : Fin n → K) (s j : ℕ) (hj : j ≤ n) (P : Type u) [Field P] [Algebra k P]
@@ -309,9 +312,10 @@ def TaylorDataCoordinateChangeSurjective (k : Type u) [Field k] (p : ℕ) : Prop
     ∀ (E : BigIsometricExtension k w) [ExpChar E.Q p] (L : LevelTower S hj W E)
       (Y : L.TaylorData), Y.CoordinateChangeSurjective
 
-/-- **Projections** (step of item F26), under the open hypothesis
+/-- **Projections** (step of item F26), from the hypothesis
 `TaylorDataCoordinateChangeSurjective`. The base series of Taylor data keep sup norms and reach
-every point of the open unit polydisc. -/
+every point of the open unit polydisc. The hypothesis is proved in `CoordinateChange.lean`, and
+`Singularity.Model.taylorDataProjectionSurjective_holds` gives the step without it. -/
 theorem taylorDataProjectionSurjective (k : Type u) [Field k] (p : ℕ)
     (hc : TaylorDataCoordinateChangeSurjective k p) : TaylorDataProjectionSurjective k p := by
   intro K _ _ _ v n t s j hj P _ _ w η κ S W β hL E _ L Y
