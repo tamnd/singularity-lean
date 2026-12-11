@@ -35,6 +35,7 @@ The chart comes from `LogChart.ofFlat`.
 * `LogChart.flat_cubeMonoMap`: `R[X_W][X_1, …, X_m]` is flat over `𝕜[Q × ℕ^m]`.
 * `LogChart.isRegularLocalRing_cubeQuotient`: the boundary quotient of `R'` is a regular local ring.
 * `LogChart.cubeChart_mono_inl`: the chart of `R'` has the monomials `e^a` of `C` on `Q × 0`.
+* `LogChart.exists_logChart_localization_mvPolynomial`: such a localization has a log chart whose monomials are the images of the products `e^c G` of a monomial of `C` and a monomial `G` in the `X_v`.
 * `LogChart.isLogRegular_localization_mvPolynomial`: the localization of `R[X_v : v ∈ n]`, `n` finite, at a prime over the maximal ideal of `R` is log regular for every ideal with the radical of `P R' · ∏_v X_v`. The variables in the prime are the `X_1, …, X_m` of `LogChart.cubeChart`, and the others are units.
 -/
 
@@ -482,13 +483,15 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] {P : Ideal R}
   [IsLocalRing R'] [Algebra (MvPolynomial n R) R'] {𝔓 : Ideal (MvPolynomial n R)} [𝔓.IsPrime]
   [IsLocalization.AtPrime R' 𝔓]
 
-/-- **Log regularity of a local ring of a polynomial ring.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` is log regular for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)`. The variables `X_v` in `𝔓` join the monoid of the chart as `ℕ^m`, and the others are units of `R'`, so they drop out of the radical (`LogChart.cubeChart`). -/
-theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
+/-- **A log chart of a local ring of a polynomial ring, with its monomials.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` has a log chart for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` whose monomials are the images of the products `e^c G` of a monomial `e^c` of `C` and a monomial `G` in the `X_v`. The variables `X_v` in `𝔓` join the monoid of the chart as `ℕ^m`, and the others are units of `R'`, so they drop out of the radical (`LogChart.cubeChart`). -/
+theorem exists_logChart_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
     [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
     (h𝔪 : ∀ x ∈ maximalIdeal R, MvPolynomial.C x ∈ 𝔓) (P' : Ideal R')
     (hP' : P'.radical = (P.map ((algebraMap (MvPolynomial n R) R').comp MvPolynomial.C) *
       Ideal.span {algebraMap (MvPolynomial n R) R' (∏ v, MvPolynomial.X v)}).radical) :
-    IsLogRegular R' P' := by
+    ∃ C' : LogChart R' P', ∀ a' : C'.monoid, ∃ (c : C.monoid) (G : MvPolynomial n R),
+      G ∈ Submonoid.closure (Set.range MvPolynomial.X) ∧
+        C'.mono a' = algebraMap (MvPolynomial n R) R' (MvPolynomial.C (C.mono c) * G) := by
   classical
   have : IsNoetherianRing R' := IsLocalization.isNoetherianRing 𝔓.primeCompl R' inferInstance
   let V := {v : n // MvPolynomial.X v ∈ 𝔓}
@@ -516,13 +519,18 @@ theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianR
   have hunit : IsUnit (algebraMap (MvPolynomial n R) R' (∏ w : W, MvPolynomial.X w.1)) :=
     IsLocalization.map_units R' (⟨_, Submonoid.prod_mem 𝔓.primeCompl fun w _ => w.2⟩ :
       𝔓.primeCompl)
-  refine ⟨C.cubeChart 𝕜 (W := W) (m := Fintype.card V) (𝔓 := 𝔓.comap Φ.symm.toRingHom)
-    (fun j => ?_) (fun x hx => ?_) P' ?_⟩
-  · rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hX]
+  have hX𝔓 (j : Fin (Fintype.card V)) : MvPolynomial.X j ∈ 𝔓.comap Φ.symm.toRingHom := by
+    rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hX]
     exact (e.symm j).2
-  · rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hC]
+  have h𝔪' (x : R) (hx : x ∈ maximalIdeal R) :
+      MvPolynomial.C (MvPolynomial.C x) ∈ 𝔓.comap Φ.symm.toRingHom := by
+    rw [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hC]
     exact h𝔪 x hx
-  · have h1 : (algebraMap (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R').comp
+  have hP'' : P'.radical = (P.map ((algebraMap (MvPolynomial (Fin (Fintype.card V))
+      (MvPolynomial W R)) R').comp (MvPolynomial.C.comp MvPolynomial.C)) *
+      Ideal.span {(algebraMap (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R'
+        (∏ j, MvPolynomial.X j))}).radical := by
+    have h1 : (algebraMap (MvPolynomial (Fin (Fintype.card V)) (MvPolynomial W R)) R').comp
         (MvPolynomial.C.comp MvPolynomial.C) =
           (algebraMap (MvPolynomial n R) R').comp MvPolynomial.C :=
       RingHom.ext fun x => by simp [RingHom.algebraMap_toAlgebra, hC]
@@ -533,6 +541,25 @@ theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianR
       exact congrArg _ (Equiv.prod_comp e.symm fun v : V => MvPolynomial.X v.1)
     rw [h1, h2, hP', ← Fintype.prod_subtype_mul_prod_subtype (fun v => MvPolynomial.X v ∈ 𝔓),
       map_mul, Ideal.span_singleton_mul_right_unit hunit]
+  refine ⟨C.cubeChart 𝕜 (W := W) (m := Fintype.card V) (𝔓 := 𝔓.comap Φ.symm.toRingHom)
+    hX𝔓 h𝔪' P' hP'', fun a' => ?_⟩
+  refine ⟨(prodOrthantEquiv a').2,
+    ∏ j, MvPolynomial.X (e.symm j).1 ^ (prodOrthantEquiv a').1 j,
+    Submonoid.prod_mem _ fun j _ => Submonoid.pow_mem _
+      (Submonoid.subset_closure (Set.mem_range_self _)) _, ?_⟩
+  refine (cubeChart_mono ..).trans ?_
+  rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, MvPolynomial.monomial_eq,
+    Finsupp.prod_fintype _ _ fun _ => pow_zero _]
+  simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, map_mul, map_prod, map_pow, hC, hX]
+
+/-- **Log regularity of a local ring of a polynomial ring.** Let `R'` be the localization of `R[X_v : v ∈ n]` at a prime `𝔓` that lies over the maximal ideal of `R`. Then `R'` is log regular for every ideal `P'` with `√P' = √(P R' · ∏_v X_v)` (`LogChart.exists_logChart_localization_mvPolynomial`). -/
+theorem isLogRegular_localization_mvPolynomial (C : LogChart R P) [IsNoetherianRing R]
+    [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    (h𝔪 : ∀ x ∈ maximalIdeal R, MvPolynomial.C x ∈ 𝔓) (P' : Ideal R')
+    (hP' : P'.radical = (P.map ((algebraMap (MvPolynomial n R) R').comp MvPolynomial.C) *
+      Ideal.span {algebraMap (MvPolynomial n R) R' (∏ v, MvPolynomial.X v)}).radical) :
+    IsLogRegular R' P' :=
+  (C.exists_logChart_localization_mvPolynomial 𝕜 h𝔪 P' hP').elim fun C' _ => ⟨C'⟩
 
 end LogChart
 

@@ -24,12 +24,14 @@ The chart comes from `LogChart.isLogRegular_localization_mvPolynomial`.
 ## Main definitions
 
 * `Singularity.affineSpaceStalkHom z`: the ring map `𝒪_{Y,y}[t] → 𝒪_{𝔸(n; Y), z}`.
+* `Singularity.pullbackStalkHom a p w`: the ring map `𝒪_{V,p(w)}[t] → 𝒪_{W,w}` for maps `a : W ⟶ 𝔸(n; Z)` and `p : W ⟶ V`.
 
 ## Main results
 
 * `Singularity.isLocalization_stalk_affineSpace`: the local ring of `𝔸(n; Y)` at `z` is a localization of `𝒪_{Y,y}[t]`.
 * `Singularity.isLogRegular_stalk_affineSpace`: it is log regular for `√(P 𝒪 · ∏_v t_v)` if `𝒪_{Y,y}` is log regular for `P`.
 * `Singularity.isLogRegular_stalk_of_iso`, `Singularity.isLogRegular_stalk_of_isPullback`: the same for a scheme isomorphic to `𝔸(n; Y)` over `Y`, such as a base change of `𝔸(n; Z) ⟶ Z`.
+* `Singularity.isLocalization_stalk_of_isPullback`, `Singularity.exists_logChart_stalk_of_isPullback`: for a base change `W` of `𝔸(n; Z) ⟶ Z` along `V ⟶ Z`, the local ring of `W` is a localization of `𝒪_{V,p(w)}[t]`, and it has a log chart whose monomials are the images of the `e^c t^k`.
 -/
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
@@ -286,5 +288,97 @@ theorem isLogRegular_stalk_of_isPullback [Fintype n] {W V Z : Scheme.{u}} {a : W
     rw [← AffineSpace.map_appTop_coord g v, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
       h.isoIsPullback_hom_fst]
   simpa only [hc] using hP'
+
+/-- The ring map `𝒪_{V,p(w)}[t_v : v ∈ n] → 𝒪_{W,w}` for maps `a : W ⟶ 𝔸(n; Z)` and `p : W ⟶ V`: the map of local rings of `p`, and `t_v ↦ a^* t_v`. -/
+noncomputable def pullbackStalkHom {W V Z : Scheme.{u}} (a : W ⟶ 𝔸(n; Z)) (p : W ⟶ V) (w : W) :
+    MvPolynomial n (V.presheaf.stalk (p w)) →+* W.presheaf.stalk w :=
+  MvPolynomial.eval₂Hom (p.stalkMap w).hom
+    fun v => W.presheaf.germ ⊤ w trivial (a.appTop (AffineSpace.coord Z v))
+
+@[simp]
+theorem pullbackStalkHom_C {W V Z : Scheme.{u}} (a : W ⟶ 𝔸(n; Z)) (p : W ⟶ V) (w : W)
+    (x : V.presheaf.stalk (p w)) :
+    pullbackStalkHom a p w (MvPolynomial.C x) = (p.stalkMap w).hom x :=
+  MvPolynomial.eval₂Hom_C _ _ _
+
+@[simp]
+theorem pullbackStalkHom_X {W V Z : Scheme.{u}} (a : W ⟶ 𝔸(n; Z)) (p : W ⟶ V) (w : W) (v : n) :
+    pullbackStalkHom a p w (MvPolynomial.X v) =
+      W.presheaf.germ ⊤ w trivial (a.appTop (AffineSpace.coord Z v)) :=
+  MvPolynomial.eval₂Hom_X' _ _ _
+
+/-- The local ring of `W` at `w` along an isomorphism `e : W ≅ 𝔸(n; V)` over `V` is the localization of `𝒪_{V,p(w)}[t]` at the inverse image of its maximal ideal. -/
+private theorem isLocalization_stalk_of_iso {W V : Scheme.{u}} (e : W ≅ 𝔸(n; V)) {p : W ⟶ V}
+    (hp : e.hom ≫ 𝔸(n; V) ↘ V = p) (w : W) :
+    letI := (pullbackStalkHom e.hom p w).toAlgebra
+    IsLocalization.AtPrime (W.presheaf.stalk w)
+      ((maximalIdeal _).comap (pullbackStalkHom e.hom p w)) := by
+  subst hp
+  have h (a : MvPolynomial n (V.presheaf.stalk ((e.hom ≫ 𝔸(n; V) ↘ V) w))) :
+      pullbackStalkHom e.hom (e.hom ≫ 𝔸(n; V) ↘ V) w a =
+        (e.hom.stalkMap w).hom (affineSpaceStalkHom (e.hom w) a) := by
+    induction a using MvPolynomial.induction_on with
+    | C x =>
+      refine (pullbackStalkHom_C _ _ _ x).trans ?_
+      refine (DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
+        (Scheme.Hom.stalkMap_comp e.hom (𝔸(n; V) ↘ V) w)) x).trans ?_
+      exact congrArg (e.hom.stalkMap w).hom (affineSpaceStalkHom_C (e.hom w) x).symm
+    | add f g hf hg =>
+      exact ((map_add _ f g).trans (congrArg₂ (· + ·) hf hg)).trans
+        ((congrArg (e.hom.stalkMap w).hom (map_add (affineSpaceStalkHom (e.hom w)) f g)).trans
+          (map_add _ _ _)).symm
+    | mul_X f v hf =>
+      refine ((map_mul _ f (MvPolynomial.X v)).trans (congrArg₂ (· * ·) hf
+        ((pullbackStalkHom_X _ _ _ v).trans ?_))).trans
+        ((congrArg (e.hom.stalkMap w).hom (map_mul (affineSpaceStalkHom (e.hom w)) f
+          (MvPolynomial.X v))).trans (map_mul _ _ _)).symm
+      refine (Scheme.Hom.germ_stalkMap_apply e.hom ⊤ w trivial _).symm.trans ?_
+      exact congrArg (e.hom.stalkMap w).hom (affineSpaceStalkHom_X (e.hom w) v).symm
+  refine isLocalization_atPrime_of_ringEquiv (RingEquiv.refl _)
+    (asIso (e.hom.stalkMap w)).commRingCatIsoToRingEquiv.symm _ (affineSpaceStalkHom (e.hom w))
+    (fun a => ?_) (isLocalization_stalk_affineSpace (e.hom w))
+  exact (RingEquiv.symm_apply_eq _).2 (h a)
+
+/-- **The local rings of a base change of an affine space.** Let `p : W ⟶ V` be a base change of the projection `𝔸(n; Z) ⟶ Z` along `g : V ⟶ Z`, with `a : W ⟶ 𝔸(n; Z)` the other projection. Then the local ring of `W` at `w` is the localization of `𝒪_{V,p(w)}[t_v : v ∈ n]` at the inverse image of its maximal ideal, by the ring map `pullbackStalkHom a p w`. -/
+theorem isLocalization_stalk_of_isPullback {W V Z : Scheme.{u}} {a : W ⟶ 𝔸(n; Z)}
+    {p : W ⟶ V} {g : V ⟶ Z} (h : IsPullback a p (𝔸(n; Z) ↘ Z) g) (w : W) :
+    letI := (pullbackStalkHom a p w).toAlgebra
+    IsLocalization.AtPrime (W.presheaf.stalk w)
+      ((maximalIdeal _).comap (pullbackStalkHom a p w)) := by
+  have hc (v : n) : (h.isoIsPullback _ _ (AffineSpace.isPullback_map g)).hom.appTop
+      (AffineSpace.coord V v) = a.appTop (AffineSpace.coord Z v) := by
+    rw [← AffineSpace.map_appTop_coord g v, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+      h.isoIsPullback_hom_fst]
+  have he : pullbackStalkHom a p w =
+      pullbackStalkHom (h.isoIsPullback _ _ (AffineSpace.isPullback_map g)).hom p w :=
+    MvPolynomial.ringHom_ext
+      (fun x => (pullbackStalkHom_C _ _ _ x).trans (pullbackStalkHom_C _ _ _ x).symm) fun v => by
+      rw [pullbackStalkHom_X, pullbackStalkHom_X, hc]
+  rw [he]
+  exact isLocalization_stalk_of_iso _ (h.isoIsPullback_hom_snd _ _ _) w
+
+/-- **Statement P(a2) for a base change of an affine space, with the monomials of the chart.** In the setting of `isLogRegular_stalk_of_isPullback`, the local ring of `W` at `w` has a log chart for `P'` whose monomials are the images under `pullbackStalkHom a p w` of the products `e^c G` of a monomial `e^c` of `C` and a monomial `G` in the `t_v`. -/
+theorem exists_logChart_stalk_of_isPullback [Fintype n] {W V Z : Scheme.{u}} {a : W ⟶ 𝔸(n; Z)}
+    {p : W ⟶ V} {g : V ⟶ Z} (h : IsPullback a p (𝔸(n; Z) ↘ Z) g) (w : W)
+    [IsNoetherianRing (V.presheaf.stalk (p w))] (𝕜 : Type*) [Field 𝕜]
+    [Algebra 𝕜 (V.presheaf.stalk (p w))] [∀ (S : Type u) [CommRing S], Subsingleton (𝕜 →+* S)]
+    {P : Ideal (V.presheaf.stalk (p w))} (C : LogChart _ P) (P' : Ideal (W.presheaf.stalk w))
+    (hP' : P'.radical = (P.map (p.stalkMap w).hom *
+      Ideal.span {∏ v, W.presheaf.germ ⊤ w trivial (a.appTop (AffineSpace.coord Z v))}).radical) :
+    ∃ C' : LogChart (W.presheaf.stalk w) P', ∀ a' : C'.monoid,
+      ∃ (c : C.monoid) (G : MvPolynomial n (V.presheaf.stalk (p w))),
+        G ∈ Submonoid.closure (Set.range MvPolynomial.X) ∧
+          C'.mono a' = pullbackStalkHom a p w (MvPolynomial.C (C.mono c) * G) := by
+  let := (pullbackStalkHom a p w).toAlgebra
+  have := isLocalization_stalk_of_isPullback h w
+  refine C.exists_logChart_localization_mvPolynomial 𝕜
+    (𝔓 := (maximalIdeal _).comap (pullbackStalkHom a p w)) (fun x hx => ?_) P' ?_
+  · rw [Ideal.mem_comap, pullbackStalkHom_C]
+    exact map_nonunit _ x hx
+  · have h1 : (algebraMap (MvPolynomial n _) (W.presheaf.stalk w)).comp MvPolynomial.C =
+        (p.stalkMap w).hom :=
+      RingHom.ext fun x => pullbackStalkHom_C a p w x
+    rw [h1, RingHom.algebraMap_toAlgebra, map_prod]
+    simpa using hP'
 
 end Singularity
