@@ -461,6 +461,7 @@ import Singularity.Frames.FrameSliceControl
 import Singularity.Frames.FrameSliceGluing
 import Singularity.Frames.FrameSliceTaylor
 import Singularity.Frames.WallChart
+import Singularity.Frames.WallDescent
 import Singularity.Frames.WallDimension
 import Singularity.Frames.WallQuotient
 import Singularity.Frames.CubeProductControl
