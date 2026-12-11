@@ -2251,6 +2251,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-7d-2a of the plan for the proof of Statement F. An Artin-Schreier tower of height r is the composite of an admissible tower with r Artin-Schreier steps, so (W''1) and (W''2) apply to it.'
+    - name: Singularity.Polydisc.boxGroup
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. For a subfield K of a field of characteristic p with a family u in K, the additive group K^(p^N)(u) of the sums of u^e A_e^(p^N) over the exponents e with entries below p^N and A_e in K.'
+    - name: Singularity.Polydisc.mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. Membership in the group K^(p^N)(u) unfolds to a sum of u^e A_e^(p^N) with A_e in K.'
+    - name: Singularity.Polydisc.prod_pow_mul_pow_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. Every product u^e a^(p^N) with a in K, for any exponent e, lies in the group K^(p^N)(u).'
+    - name: Singularity.Polydisc.mul_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) is closed under multiplication.'
+    - name: Singularity.Polydisc.one_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) contains 1.'
+    - name: Singularity.Polydisc.pow_mul_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) is closed under multiplication by a^(p^N) with a in K.'
+    - name: Singularity.Polydisc.mem_of_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) lies in K.'
+    - name: Singularity.Polydisc.inv_mem_boxGroup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) is closed under inverses, since x^(-1) = x^(p^N - 1) (x^(-1))^(p^N).'
+    - name: Singularity.Polydisc.boxGroup_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The groups K^(p^N)(u) decrease with N.'
+    - name: Singularity.Polydisc.boxField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The group K^(p^N)(u) as a subfield.'
+    - name: Singularity.Polydisc.valuation_coeff_mul_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. A bound on the coefficients of f and g at the exponents below a bounds the coefficient of f g at a by the product.'
+    - name: Singularity.Polydisc.coeff_add_mul_of_split
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. If P involves only the first j variables, a involves only the others, c only the first j, and G vanishes below a + c off the first j variables, then the coefficient of G P at a + c is the coefficient of G at a times that of P at c.'
+    - name: Singularity.Model.coeff_extendVars_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The coefficients of a series in the base variables, extended to all variables, vanish at exponents that involve a fibre variable.'
+    - name: Singularity.Model.LevelTower.RelativeCoreSum
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The residue core of a level in sum form, taken as a hypothesis: an element z of KKj that is within delta < 1 of a sum of u^e A_e^(p^N) with A_e in KKj for every N is within less than 1 of Kj.'
+    - name: Singularity.Model.LevelTower.boxField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The subfield KKj^(p^N)(u) of a level tower, for the orthonormal p-basis u of Kj.'
+    - name: Singularity.Model.LevelTower.mem_boxField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. Membership in KKj^(p^N)(u) unfolds to a sum of u^e A_e^(p^N) with A_e in KKj.'
+    - name: Singularity.Model.LevelTower.boxField_le_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The subfield KKj^(p^N)(u) lies in KKj.'
+    - name: Singularity.Model.LevelTower.boxField_anti
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The subfields KKj^(p^N)(u) decrease with N.'
+    - name: Singularity.Model.LevelTower.exists_boxField_decomp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. Every element of KKj is a sum of v_f eps^f over the exponents f below p^N in the fibre variables, with v_f in KKj^(p^N)(u), from the orthonormal p-basis of KKj.'
+    - name: Singularity.Model.LevelTower.exists_frc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. Given the residue core in sum form, for w_l in KKj of absolute value 1 and orthonormal over Kj and every rho < 1, there is M with rho |c_k| <= |sum_l c_l w_l| for all c_l in KKj^(p^M)(u).'
+    - name: Singularity.Model.LevelTower.TaylorData.coeff_extendVars_mul_tayj_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. For x in KKj^(p^N)(u) and a series g in the base variables, the coefficients of g T(x) at exponents below p^N vanish when they involve a fibre variable.'
+    - name: Singularity.Model.LevelTower.TaylorData.unitNorm_le_sum_tayj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-7d of the plan for the proof of Statement F. The orthonormality step over Kj for bounded series, given the residue core in sum form: for w_l in KKj of absolute value 1 and orthonormal over Kj and bounded series h_l in the base variables over a big extension, the sup norm of sum_l h_l T(w_l) is at least the sup norm of each h_k.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
