@@ -97229,6 +97229,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3c-2b) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: under the same hypotheses, for every radius rho > Lambda close enough to Lambda the Jacobian J has a two-sided inverse G with |G_ij|_rho <= kappa^(2n) |tau_i| / |tau_j|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.quadPart
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the part of F in K[[u, X_i]] of degree at least 2 in the variables X_i, the remainder of the expansion of the translated flow to first order. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.subst_translationSubst_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for eps_i without constant terms, F(s + t, eps) = Q(s + t, eps) + F_0(s + t) + sum_k F_k(s + t) eps_k, where F_0 is the part of F without the X_i, F_k the coefficient of X_k and Q the part of degree at least 2 in the X_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasOrd_prod_pow_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if x_j - y_j has order at least w_j + M and x_j, y_j have order at least w_j, then prod x_j^(k_j) - prod y_j^(k_j) has order at least sum k_j w_j + M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.hasOrd_subst_quadPart_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: the remainder contracts the order: if two tuples eps, eta without constant terms differ by series of order at least N, then Q(s + t, eps) - Q(s + t, eta) has order at least N + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.SeriesBdd.subst_translationSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if each eps_i is bounded by r_i at the radius rho and |F_d| rho^(d_u) prod r_i^(d_i) <= B for every exponent d, then F(s + t, eps) is bounded by B at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.seriesBdd_subst_quadPart_extendCoeffwise
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: under the Hasse bound for T, with eps_i bounded by xi |tau_i| at rho and c^2 xi <= 1, the remainder of T(theta(g)) at u = s + t, X = eps is bounded by (c^2 xi)^2 sup_m |theta_m g| rho^m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.subst_translationSubst_taylor
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a finite p-basis tau, the translated flow is Phi_eps(tau_j) = theta(tau_j)(s + t) + sum_k J_jk(s + t) eps_k + Q_j(eps), with J the Jacobian of theta along tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_fixedPoint_of_hasOrd
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a map on tuples of power series that keeps a coefficientwise property P, true for 0, and raises the order of differences by one has a fixed point with P, the coefficientwise limit of its iterates from 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.exists_translation
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: at a radius rho where the Jacobian J of theta along a kappa-near-orthogonal p-basis tau with n members has a right inverse G with |G_ij|_rho <= kappa^(2n) |tau_i| / |tau_j|, the double flow minus theta(tau_j)(s + t) is bounded by c_1 |tau_j| and theta(tau_j) by |tau_j|, and kappa^(4n + 4) c_1 <= 1, there are eps_i without constant terms bounded by kappa^(2n) c_1 |tau_i| at rho with Theta(tau_i) = Phi_eps(tau_i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.eventually_almostAdditive
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: let theta be an approximate additive flow of radius Lambda with defect at most c_0 |g| at Lambda, tau a kappa-near-orthogonal p-basis with n members, kappa >= 1, theta(tau_i) and Theta(tau_i) overconvergent, c_0 < c_1 and kappa^(4n + 4) c_1 <= 1; then for every rho > Lambda close enough to Lambda the defect |theta_m theta_l g - C(m + l, l) theta_(m + l) g| rho^(m + l) is at most kappa^(2n + 2) c_1 ||theta g||_rho for every g with ||theta g||_rho finite. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved

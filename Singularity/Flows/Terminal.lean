@@ -19,6 +19,8 @@ import Singularity.Flows.Terminal.SliceDensity
 import Singularity.Flows.Terminal.SliceResidue
 import Singularity.Flows.Terminal.StableFamily
 import Singularity.Flows.Terminal.TeichmullerSection
+import Singularity.Flows.Terminal.TranslationExpansion
+import Singularity.Flows.Terminal.TranslationFixedPoint
 import Singularity.Flows.Terminal.Weierstrass
 
 /-!
@@ -43,5 +45,7 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.SliceResidue`: the slice `W = 0` of a Weierstrass divisor: the quotient seminorm, the maximal ideal of the slice, the valuation of its residue field, the Gauss lemma for the family, and a smaller radius that contracts the ideal of the slice.
 * `Singularity.Flows.Terminal.StableFamily`: the Gauss norm of the family `θ_m` at a radius `ρ`, elements of index zero, convergent stable families, and the choice of a radius outside the divisible hull of the value group.
 * `Singularity.Flows.Terminal.TeichmullerSection`: the Teichmueller section along an almost orthogonal `p`-basis: the iterates of the Teichmueller step converge to a ring map into a complete valued field that sends the `p`-basis to the given lifts.
+* `Singularity.Flows.Terminal.TranslationExpansion`: the expansion `Φ_ε(τ_j) = θ(τ_j)(s + t) + ∑_k J_{jk}(s + t) ε_k + Q_j(ε)` of the translated flow to first order, the order contraction of the remainder `Q` and its bound at a radius `ρ`.
+* `Singularity.Flows.Terminal.TranslationFixedPoint`: the translation `ε` with `Θ(τ_i) = Φ_ε(τ_i)` as the fixed point of `ε ↦ G(δ - Q(ε))`, bounded by `κ^{2n} c₁ |τ_i|`, and the defect bound `κ^{2n+2} c₁ ‖θ g‖_ρ` of the flow at every radius slightly above `Λ`.
 * `Singularity.Flows.Terminal.Weierstrass`: a convergent stable family in characteristic `p` has a Weierstrass divisor, whose dominant index is a power of `p`.
 -/
