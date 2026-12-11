@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 The singularity authors. All rights reserved.
-Released under the Apache 2.0 licence as described in the file LICENSE.
+Released under the Apache 2.0 licence as described in the file LICENSE, and a large minor of a family of functions that is isometric up to a constant `κ`, a determinant of absolute value at least `κ^m` (`Isometric/LargeMinor.lean`).
 -/
 import Singularity.Flows.Proof.Level.Isometric.ArtinSchreierDivision
 import Singularity.Flows.Proof.Level.Isometric.Automorphism
@@ -16,6 +16,7 @@ import Singularity.Flows.Proof.Level.Isometric.GenericTranslate
 import Singularity.Flows.Proof.Level.Isometric.Hensel
 import Singularity.Flows.Proof.Level.Isometric.Immediate
 import Singularity.Flows.Proof.Level.Isometric.Independent
+import Singularity.Flows.Proof.Level.Isometric.LargeMinor
 import Singularity.Flows.Proof.Level.Isometric.LevelSteps
 import Singularity.Flows.Proof.Level.Isometric.MaxModulus
 import Singularity.Flows.Proof.Level.Isometric.OpenSurjective
