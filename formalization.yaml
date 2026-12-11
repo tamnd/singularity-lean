@@ -97493,6 +97493,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item T4 (part 3c-3) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: let theta be an approximate additive flow of radius Lambda with defect at most c_0 |g| at Lambda, tau a kappa-near-orthogonal p-basis with n members, kappa >= 1, theta(tau_i) and Theta(tau_i) overconvergent, c_0 < c_1 and kappa^(4n + 4) c_1 <= 1; then for every rho > Lambda close enough to Lambda the defect |theta_m theta_l g - C(m + l, l) theta_(m + l) g| rho^(m + l) is at most kappa^(2n + 2) c_1 ||theta g||_rho for every g with ||theta g||_rho finite. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasBoundedDualDerivations
+      kind: definition
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: a k-subalgebra A of K has bounded dual derivations at rho when there are nonzero tau_1, ..., tau_n in A and derivations D_i of K that kill k, keep A, satisfy D_i tau_j = delta_ij and D g = sum_i D_i(g) D(tau_i) for every derivation D, and |theta_m(D_i g)| rho^m |tau_i| <= C ||theta g||_rho for g in A. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.derivation_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for a finite p-basis tau, every derivation of K is D g = sum_i d_i(g) D(tau_i). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.derivFun_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: over a perfect field k, the derivations of a p-basis kill k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.derivFun_mem_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if d_i maps a set T into a subalgebra B containing T, it maps k[T] into B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.derivFun_mem_indexZeroLocalization
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if d_i maps a subalgebra A into its localization at the elements of index zero, it keeps the localization, by the quotient rule. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsRingPBasis.hasBoundedDualDerivations
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: over a perfect field, a p-basis of nonzero elements of A whose derivations keep A and satisfy |theta_m(d_i g)| rho^m |tau_i| <= C ||theta g||_rho on A gives bounded dual derivations of A at rho. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.eventually_tendsto_of_isOverconvergent
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: if theta(g) is bounded at a radius rho_1 > Lambda, then for rho close enough to Lambda the terms |theta_m g| rho^m tend to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateAdditiveFlow.eventually_isIndexZero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: near its radius Lambda, an approximate additive flow gives index zero to every g != 0 with theta(g) overconvergent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsNearOrthogonalPBasis.eventually_dualDerivation_bound
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: let theta be an approximate additive flow of radius Lambda with defect at most c_0 |g| at Lambda, tau a kappa-near-orthogonal p-basis with n members, kappa >= 1, kappa^(2n + 2) c_0 < 1 and theta(tau_i) overconvergent; then for every rho > Lambda close enough to Lambda and every g with ||theta g||_rho finite, |theta_m(d_i g)| rho^m |tau_i| <= kappa^(2n + 2) ||theta g||_rho, by the chain rule, the inverse of the Jacobian and the Hasse bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateAdditiveFlow.isOverconvergent_flow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for an approximate additive flow on a function field over a perfect field, theta(g) is overconvergent for every g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateAdditiveFlow.isOverconvergent_doubleFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for an approximate additive flow on a function field over a perfect field, the double flow of every g is overconvergent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.exists_one_lt_pow_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: for c < 1 and every N there is kappa > 1 with kappa^N c <= 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsApproximateAdditiveFlow.exists_convergentStableFamily
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item T4 (part 3d) of the route from Statement F to Statement T. Volume 10, Question 25.2.2 (map node SG0V102503), Section 19.3: item T4: let k be perfect of characteristic p, K / k a function field with a valuation v that has bounded derivations, countably many values and an isometric embedding in an algebraically closed valued field, and theta an approximate additive flow of radius Lambda; for every finite set S of nonzero elements there are rho > Lambda, c and a finitely generated k-subalgebra A_0 whose localization A at its elements of index zero is a convergent stable family at rho with constant c, has bounded dual derivations at rho and fraction field K, and contains S, whose elements have index zero at rho. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.IsTightWitness
       kind: definition
       status: proved
