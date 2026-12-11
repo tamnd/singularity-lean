@@ -2223,6 +2223,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-11, part b2b: the step TaylorDataHenselApproximation holds, so every level tower over a level model has Hensel approximation, which completes F26-11.'
+    - name: Singularity.congrSubfield
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: the members on which two ring maps of a field agree modulo an ideal form a subfield.'
+    - name: Singularity.pow_mem_congrSubfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: if two ring maps into power series agree on x up to order n at least 1, they agree on x^p up to order n + 1.'
+    - name: Singularity.directionHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: the restriction of a power series to the line through the origin in a direction d, the substitution X_b to d_b T.'
+    - name: Singularity.directionHom_sub_C_mem_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: the restriction of a series to the line in the direction d is constant up to order 2 if and only if the derivative of the series along d vanishes.'
+    - name: Singularity.Model.mem_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: a subring of K containing k, a p-basis t of K over k and all p-th powers is K.'
+    - name: Singularity.Model.ringHom_ext_of_isPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part a1: two ring maps from K to power series with the same constant terms that agree on k and on a p-basis of K over k are equal, for a field k that need not be perfect.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved

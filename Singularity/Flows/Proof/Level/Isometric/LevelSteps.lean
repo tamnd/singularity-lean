@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Level.Isometric.OrderCongruence
 import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
