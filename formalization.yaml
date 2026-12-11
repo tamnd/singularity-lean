@@ -2315,6 +2315,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part b: an isometric automorphism of a big extension fixing eta''(K) is undone on the Taylor series of eta''(K) by a unit polydisc automorphism fixing the origin.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_subst_lift_rho
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: the lift substituted into phi(c) is psi(c) substituted into an integral family rho without constant terms, with rho turning phi of the virtual coordinates at level j+1 into their psi image.'
+    - name: Singularity.Model.map_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: mapping coefficients commutes with extending series to more variables.'
+    - name: Singularity.Model.extendVars_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: extending to more variables commutes with substitution.'
+    - name: Singularity.Model.extendVars_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: extending series to more variables is injective.'
+    - name: Singularity.Model.subst_injective_of_isQuotientPolydisc
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: substitution of a quotient polydisc map into series with integral coefficients is injective.'
+    - name: Singularity.Model.LevelTower.TaylorData.BaseDescent
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: the base descent property: every integral family rho without constant terms relating phi and psi of the virtual coordinates at level j+1 turns phi(W'') into psi(W'') composed with integral base series sigma without constant terms.'
+    - name: Singularity.Model.LevelTower.TaylorData.subst_lift_base_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: given such sigma, the lift turns phi of the base series into psi of the base series composed with sigma.'
+    - name: Singularity.Model.LevelTower.TaylorData.exists_base_automorphism
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: under base descent, sigma is a unit polydisc automorphism fixing the origin, by applying base descent to the inverse automorphism as well.'
+    - name: Singularity.Model.LevelTower.TaylorData.automorphismLift_of_baseDescent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-8, part c: base descent implies the automorphism lifting property of the Taylor data.'
     - name: Singularity.Hull.BigIsometricExtension.trans
       kind: definition
       status: proved
