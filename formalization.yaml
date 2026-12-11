@@ -102425,3 +102425,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-9e of the plan for the proof of Statement F. The step TaylorDataProjectionSurjective of the proof of Statement F holds under the open hypothesis TaylorDataCoordinateChangeSurjective. The step itself stays open: the hypothesis is an open input whose truth is unknown, being checked against the example of #1434 comment 7614240019 (#1434 comment 7614324430). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.IsGramSchmidtFlag
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. A Gram-Schmidt flag of a tangent setting: a lower triangular matrix A over K'' with nonzero diagonal in P0 such that the vectors x_a = sum_l A_al eta(h_l) satisfy |sum_a c_a x_a| = max_a |c_a| for c_a in K''.'
+    - name: Singularity.Hull.TangentSetting.isGramSchmidtFlag_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. The empty family is a Gram-Schmidt flag. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.exists_extend_flag
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. One step of the Gram-Schmidt process over the spherically complete field K'': a flag extends to one whose span also contains eta(y), by the best approximation of eta(y) and a rescaling by an element of P0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.TangentSetting.exists_flag
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F28-1 of the plan for the proof of Statement F. Gram-Schmidt flags: for h_0 = 1, ..., h_r in K there are a subfamily h'' with h''_0 = 1 and a lower triangular matrix A over K'' with nonzero diagonal in P0 whose vectors x_a = sum_l A_al eta(h''_l) have absolute value 1, are orthonormal over K'' and span every eta(h_l) over K''. The axioms are propext, Classical.choice and Quot.sound.'
