@@ -667,7 +667,7 @@ theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.m
       · rfl
       · exact absurd h1 h2
       · exact absurd h2 h1
-      · exact mul_zero z
+      · exact (mul_zero z).symm
     · intro a ha
       split_ifs with h1
       · exact absurd h1 (hne a ha b₀ hb₀G)
