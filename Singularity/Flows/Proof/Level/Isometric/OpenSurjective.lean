@@ -23,6 +23,8 @@ of an Artin-Schreier tower at a contractive point are open surjective.
 
 ## Main results
 
+* `Singularity.Polydisc.IsUnitPolydiscAutomorphism.exists_inverse`: an automorphism of the closed
+  unit polydisc fixing the origin has a compositional inverse with integral coefficients.
 * `Singularity.Polydisc.IsUnitPolydiscAutomorphism.isOpenSurjective`: over a spherically complete
   field, an automorphism of the closed unit polydisc fixing the origin is open surjective.
 * `Singularity.Polydisc.isOpenSurjective_artinSchreierSubst`: over a spherically complete
@@ -32,6 +34,8 @@ of an Artin-Schreier tower at a contractive point are open surjective.
 * `Singularity.Polydisc.unitNorm_subst_of_isOpenSurjective`: over a large valued field,
   substitution of an open surjective family with integral coefficients and constant terms `0`
   keeps sup norms.
+* `Singularity.Polydisc.IsArtinSchreierTower.isOpenSurjective`: over a spherically complete
+  algebraically closed field, the members of an Artin-Schreier tower are open surjective.
 * `Singularity.Polydisc.IsArtinSchreierTower.isOpenSurjective_translateFamily`: the translates of
   an Artin-Schreier tower at a contractive point with values in a spherically complete
   algebraically closed field are open surjective.
@@ -45,8 +49,9 @@ inverse. The value of `F` at the value `h(z)` is `z`, because the value of `X = 
 `z`. For an Artin-Schreier substitution the point is a root `T` of `T^p - π^(p-1) T - z_a`, and
 `|T| < 1` because `|T^p|` would otherwise exceed the other two terms. For the sup norm, a value of
 `g` at a point `z` is a value of `g(F)` at a point `a` with `F(a) = z`, and the sup norm of `g` is
-the supremum of its values (`Singularity.Polydisc.unitNorm_le_of_forall_hasValueAt`). For a
-tower, the chain rule (`Singularity.Polydisc.translateFamily_substBounded`) writes the translates
+the supremum of its values (`Singularity.Polydisc.unitNorm_le_of_forall_hasValueAt`). A member
+`V(AS(W))` of a tower is open surjective as a composition of open surjective families. For the
+translates of a tower, the chain rule (`Singularity.Polydisc.translateFamily_substBounded`) writes the translates
 of `V(AS(W))` as the translates of `W`, followed by an Artin-Schreier substitution and the
 translates of the automorphism `V` at contractive points, whose linear part has a unit
 determinant.
@@ -121,11 +126,13 @@ theorem valuation_inv_apply_le_one {M : Matrix σ σ P} (hM : ∀ l k, w (M l k)
     hdet, inv_one, one_mul, hadj]
   exact (Valuation.mem_valuationSubring_iff w _).1 (M'.adjugate l k).2
 
-/-- **Automorphisms are open surjective.** Over a spherically complete field, an automorphism of
-the closed unit polydisc fixing the origin maps the open unit polydisc onto itself. -/
-theorem IsUnitPolydiscAutomorphism.isOpenSurjective (hsc : IsSphericallyComplete w)
-    {F : σ → MvPowerSeries σ P} (hF : IsUnitPolydiscAutomorphism w F)
-    (hF0 : ∀ m, constantCoeff (F m) = 0) : IsOpenSurjective w F := by
+/-- **The inverse of an automorphism.** An automorphism of the closed unit polydisc fixing the
+origin has a two-sided compositional inverse with integral coefficients fixing the origin. -/
+theorem IsUnitPolydiscAutomorphism.exists_inverse {F : σ → MvPowerSeries σ P}
+    (hF : IsUnitPolydiscAutomorphism w F) (hF0 : ∀ m, constantCoeff (F m) = 0) :
+    ∃ c : σ → MvPowerSeries σ P, (∀ m, HasIntegralCoeffs w (c m)) ∧
+      (∀ m, constantCoeff (c m) = 0) ∧ (∀ m, subst c (F m) = X m) ∧
+      ∀ m, subst F (c m) = X m := by
   obtain ⟨hFi, -, hdet⟩ := hF
   set M : Matrix σ σ P := Matrix.of fun l k => coeff (Finsupp.single k 1) (F l) with hM_def
   have hdet' : w M.det = 1 := hdet
@@ -142,7 +149,7 @@ theorem IsUnitPolydiscAutomorphism.isOpenSurjective (hsc : IsSphericallyComplete
     rwa [hF0, map_zero, sub_zero] at h2
   -- the inverse `c` of `F`
   set c := inverseLinear N F with hc_def
-  obtain ⟨hc0, hcF, -⟩ := inverseLinear_spec hMN hNM hg
+  obtain ⟨hc0, hcF, hFc⟩ := inverseLinear_spec hMN hNM hg
   have hlin : ∀ l u, w (coeff u (linearSubst N l)) ≤ 1 := fun l u => by
     rw [linearSubst, map_sum]
     refine w.map_sum_le fun j _ => ?_
@@ -167,8 +174,16 @@ theorem IsUnitPolydiscAutomorphism.isOpenSurjective (hsc : IsSphericallyComplete
     have h2 : (w (coeff u (inverse e j)) : ℝ) ≤ 1 :=
       (LineFlows.coeff_le_gaussNorm w h.1 u).trans h.2
     exact_mod_cast h2
-  have hci : ∀ m, HasIntegralCoeffs w (c m) := fun m u =>
-    LineFlows.coeff_subst_le w (constantCoeff_inverse he) hinv (hlin m) u
+  exact ⟨c, fun m u => LineFlows.coeff_subst_le w (constantCoeff_inverse he) hinv (hlin m) u,
+    hc0, hcF, hFc⟩
+
+/-- **Automorphisms are open surjective.** Over a spherically complete field, an automorphism of
+the closed unit polydisc fixing the origin maps the open unit polydisc onto itself. -/
+theorem IsUnitPolydiscAutomorphism.isOpenSurjective (hsc : IsSphericallyComplete w)
+    {F : σ → MvPowerSeries σ P} (hF : IsUnitPolydiscAutomorphism w F)
+    (hF0 : ∀ m, constantCoeff (F m) = 0) : IsOpenSurjective w F := by
+  obtain ⟨c, hci, hc0, hcF, -⟩ := hF.exists_inverse hF0
+  have hFi := hF.1
   -- the point `c(z)`
   intro z hz
   obtain ⟨r, hr, hzr⟩ := hz.exists_le
@@ -300,6 +315,24 @@ theorem IsArtinSchreierTower.hasIntegralCoeffs (hp : p ≠ 0) {r : ℕ}
     exact LineFlows.coeff_subst_le w (hW.constantCoeff_eq_zero hp) ih
       (LineFlows.coeff_subst_le w (constantCoeff_artinSchreierSubst hp a π)
         (hasIntegralCoeffs_artinSchreierSubst a hπ.le) (hV.1 m)) u
+
+/-- **Artin-Schreier towers are open surjective.** Over a spherically complete algebraically
+closed field, the members of an Artin-Schreier tower map the open unit polydisc onto itself. -/
+theorem IsArtinSchreierTower.isOpenSurjective [hp : Fact p.Prime] [IsAlgClosed P]
+    (hsc : IsSphericallyComplete w) {r : ℕ} {W : Fin j → MvPowerSeries (Fin j) P}
+    (h : IsArtinSchreierTower w p r W) : IsOpenSurjective w W := by
+  induction h with
+  | base V hV hV0 => exact hV.isOpenSurjective hsc hV0
+  | step r W a π V hW _ hπ hV hV0 ih =>
+    have hp0 := hp.out.ne_zero
+    have hAS := (hV.isOpenSurjective hsc hV0).subst hsc
+      (fun m => HasIntegralCoeffs.isUnitBounded (hV.1 m))
+      (isOpenSurjective_artinSchreierSubst hp.out hsc a hπ)
+      (hasIntegralCoeffs_artinSchreierSubst a hπ.le) (constantCoeff_artinSchreierSubst hp0 a π)
+    exact hAS.subst hsc (fun m => HasIntegralCoeffs.isUnitBounded fun u =>
+        LineFlows.coeff_subst_le w (constantCoeff_artinSchreierSubst hp0 a π)
+          (hasIntegralCoeffs_artinSchreierSubst a hπ.le) (hV.1 m) u)
+      ih (hW.hasIntegralCoeffs hp0) (hW.constantCoeff_eq_zero hp0)
 
 variable [Field Q] {v : Valuation Q ℝ≥0}
 
