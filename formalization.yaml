@@ -1787,6 +1787,90 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-13. The cross bound: under an isometric ring map, a quotient of bounded series close to a quotient of series supported on multiples of q bounds the cross products of coefficients at exponents below q.'
+    - name: Singularity.Model.boundedTerms
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The terms a Phi(h) with |a| |eta(h)| at most c.'
+    - name: Singularity.Model.boundedCombinations
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The finite sums of terms a Phi(h) with |a| |eta(h)| at most c.'
+    - name: Singularity.Model.term_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A term a Phi(h) with |a| |eta(h)| at most c is a combination with bound c.'
+    - name: Singularity.Model.boundedCombinations_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The combinations with bound c grow with c.'
+    - name: Singularity.Model.sum_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A finite sum of terms a_s Phi(h_s) with |a_s| |eta(h_s)| at most c is a combination with bound c.'
+    - name: Singularity.Model.smul_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A multiple b F of a combination F with bound c is a combination with bound |b| c.'
+    - name: Singularity.Model.mul_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The product of combinations with bounds c and c2 is a combination with bound c c2.'
+    - name: Singularity.Model.one_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The series 1 is a combination with bound 1.'
+    - name: Singularity.Model.pow_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The d-th power of a combination with bound c is a combination with bound c to the d.'
+    - name: Singularity.Model.prod_pow_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A monomial in combinations with bound theta is a combination with bound theta to the total degree.'
+    - name: Singularity.Model.valuation_coeff_le_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The coefficients of a combination with bound c are at most c, if the coefficients of each Phi(h) are at most |eta(h)|.'
+    - name: Singularity.Model.sub_C_mem_boundedCombinations
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. Removing the constant term keeps a combination with bound c, if the constant term of each Phi(h) is eta(h).'
+    - name: Singularity.Model.exists_eq_sum_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A combination with bound c is a sum indexed by Fin r.'
+    - name: Singularity.Model.valuation_det_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A determinant of size m with entries at most c is at most c to the m.'
+    - name: Singularity.Model.valuation_adjugate_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The entries of the adjugate of a matrix of size m with entries at most c, with c at least 1, are at most c to the m.'
+    - name: Singularity.Model.valuation_inv_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The entries of the inverse of a matrix of size m with entries at most c, with c at least 1, and determinant at least 1 are at most c to the m.'
+    - name: Singularity.Model.eq_single_of_degree_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. An exponent of degree 1 is a unit exponent.'
+    - name: Singularity.Model.exists_sum_of_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. For a ring map Phi with constant terms eta and coefficients at most |eta|, if for every c above 1 some combinations with bound c have linear part with determinant at least 1, then exists_sum holds for every N, m and bound above 1, by the formal inverse function theorem with bounds and a truncation.'
+    - name: Singularity.Model.isVirtualCoordinates_of_linear
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A ring map with constant terms eta and coefficients at most |eta| is a system of virtual coordinates, if for every c above 1 some combinations with bound c have linear part with determinant at least 1.'
+    - name: Singularity.Model.LevelTower.eq_translate_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. A series whose coefficient at I is xi of the divided derivative of order I of Phi(h) is the translate of Phi(h) at the generic point.'
+    - name: Singularity.Model.LevelTower.isVirtualCoordinates_of_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26-14 of the plan for the proof of Statement F. The Taylor coordinates of a level tower, with coefficient at I equal to xi of the divided derivative of order I of Phi(h), are virtual coordinates over the generic embedding, with exists_sum for every bound above 1. The proof uses only exists_sum for S at N = 1.'
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
