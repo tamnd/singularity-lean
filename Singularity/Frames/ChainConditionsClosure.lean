@@ -164,9 +164,8 @@ theorem algebraMap_stalkMap_eq_germMap (z : C.frame.X)
           ((genericPoint_spec C.frame.X).specializes trivial)) t) := by
   have key := Scheme.Hom.stalkSpecializes_stalkMap_apply (C.ν ≫ C.ideal.subschemeι)
     (genericPoint C.frame.X) z ((genericPoint_spec C.frame.X).specializes trivial) t
-  rw [germMap_apply]
-  exact ((congrArg (algebraMap _ C.frame.X.functionField) key).trans
-    (algebraMap_stalkSpecializes _ _)).symm
+  rw [germMap_apply, key]
+  exact (algebraMap_stalkSpecializes _ _).symm
 
 /-- Every rational function `F` of `Ỹ` is a quotient of images of germs of `X` at the image of a point `z` of `Ỹ`, with nonzero denominator. Write `F` as the image of a germ at the image `ξ` of the generic point, and that germ as a quotient of sections over an affine open set containing the image of `z`, hence `ξ`. -/
 theorem exists_mul_eq_algebraMap (z : C.frame.X) (F : C.frame.X.functionField) :
@@ -175,7 +174,7 @@ theorem exists_mul_eq_algebraMap (z : C.frame.X) (F : C.frame.X.functionField) :
       algebraMap _ C.frame.X.functionField (((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom Q) * F =
         algebraMap _ C.frame.X.functionField (((C.ν ≫ C.ideal.subschemeι).stalkMap z).hom P) := by
   have hξ := (C.ν ≫ C.ideal.subschemeι).base.hom.map_specializes
-    ((genericPoint_spec C.frame.X).specializes (trivial : z ∈ (⊤ : Set C.frame.X)))
+    ((genericPoint_spec C.frame.X).specializes (Set.mem_univ z))
   obtain ⟨U, hU, hzU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (x := (C.ν ≫ C.ideal.subschemeι) z) (U := ⊤) trivial
   have hξU := hξ.mem_open U.isOpen hzU
