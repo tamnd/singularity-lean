@@ -1014,7 +1014,7 @@ status:
     - name: Singularity.Hull.TangentSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20a: the tangent data at a level: fields P0, K prime and KK with orthonormal p-bases, Taylor maps, virtual coordinates and the base series with their norm, surjectivity and equivariance properties.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: the tangent data at a level: fields P0, K prime and KK with orthonormal p-bases, Taylor maps, an expansion Phi of K with constant terms eta and coefficients at most |eta(h)|, and the base series with their norm, surjectivity and equivariance properties. Virtual coordinates are not asked here: their sums with coefficients at most 1 fail below the top level, and the bound for every c > 1 is unused.'
     - name: Singularity.Hull.TangentSetting.OrthonormalPreserved
       kind: definition
       status: proved
@@ -1022,7 +1022,7 @@ status:
     - name: Singularity.Hull.HullSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F20a: a tangent setting with a polydisc hull of K over B0 and the cartesian square from the tangent polydisc to the hull polydisc. The independence of the coordinates is taken over the span of the differences ex(h) - eta(h), since the hull coordinates themselves need not be independent.'
+      note: 'Milestone M4, issue #1434. Statement F, item F20a: a tangent setting with a polydisc hull of K over B0 and the cartesian square from the tangent polydisc to the hull polydisc. The independence of the coordinates is taken over the P-span of the differences ex(h) - eta(h), since the hull coordinates themselves need not be independent, and a hull that is not contracted gets its combinations from virtual coordinates of the next level, whose scalars lie in P.'
     - name: Singularity.Hull.HullSetting.HasCountableHullParametrization
       kind: definition
       status: proved
@@ -1714,7 +1714,11 @@ status:
     - name: Singularity.Model.LevelTower.TaylorData.FullHull.IsNonContracted
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. A full hull is not contracted when integral polynomials in combinations over K'' of the nonconstant parts of the hull series give every hull variable up to coefficients below 1. Without it, an integral linear map that is not invertible over the integers keeps a full hull while removing its independent coordinates.'
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. A full hull is not contracted when integral polynomials in combinations over the big field E.Q of the nonconstant parts of the hull series give every hull variable up to coefficients below 1. Without it, an integral linear map that is not invertible over the integers keeps a full hull while removing its independent coordinates.'
+    - name: Singularity.Model.LevelTower.TaylorData.FullHull.HasIndependentCoordinates
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, restatement of the level inputs of the plan for the proof of Statement F. Integral combinations over the big field E.Q of the nonconstant parts ex(h) - eta(h) of the hull series that are independent coordinates of the hull. The scalars lie in E.Q, as in the virtual coordinates of the Taylor model that supply them.'
     - name: Singularity.Model.LevelTower.ResiduePerfectCore
       kind: definition
       status: proved
@@ -1754,7 +1758,7 @@ status:
     - name: Singularity.Model.LevelTower.TaylorData
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the Taylor data of a level tower: the Taylor maps of KK, KKj and the base field, virtual coordinates of K over the generic embedding, the model S over the generic embedding with its quotient coordinates, and the coordinate changes between the Taylor maps.'
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the Taylor data of a level tower: the Taylor maps of KK, KKj and the base field, an expansion of K over the generic embedding with coefficients bounded by the absolute value, the model S over the generic embedding with its quotient coordinates, and the coordinate changes between the Taylor maps.'
     - name: Singularity.Model.LevelTower.TaylorData.toTangentSetting
       kind: definition
       status: proved
