@@ -102721,6 +102721,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, first part, the hull series of a chart: an isometry of a big extension fixing the image of K keeps the sup norm of every linear combination of hull series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.exists_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: for a point z of the closed unit polydisc of a big extension, the values of the hull series at z are g(eta''(h)) for an automorphism g trivial on the graded ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.map_map_expand_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: applying g to the coefficients of a hull series is the affine change X to z + uX with u = g(lambda) / lambda, by the uniqueness lemma of step F26-3c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.unitNorm_sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: applying g to the coefficients of a linear combination of hull series keeps its sup norm on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.isHomogeneousExpansion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the hull series of a chart are homogeneous, for K of characteristic p. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.fullHull
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the hull series of a chart form a polydisc hull of K over the base field, and with the lift of the chart a full hull. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.ex_fullHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the hull series of the full hull of a chart are the substitutions of its lift into the Taylor series of eta''(h). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.lift_fullHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the lift of the full hull of a chart is the lift of the chart. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelTower.TaylorData.HullChart.isNonContracted_fullHull
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-3d, third part, the full hull of a chart: the full hull of a chart is not contracted, since every hull variable X_m is lambda^(-1) (ex(t_(j+m)) - eta''(t_(j+m))). The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.map_taylor
       kind: theorem
       status: proved
