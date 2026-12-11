@@ -24,8 +24,8 @@ field `(P, w)`, with fibre coordinates and quotient coordinates `W` of the kind 
   `p`-bases, an isometric evaluation `ξ` of the bounded series over `P` in `n` variables, sending
   `Φ(h)` to `η'(h)`, and an isometric evaluation `ζ` of the bounded series over `Kj` in the fibre
   variables.
-* `Singularity.Model.LevelTower.TaylorData L`: the Taylor maps of the level, virtual coordinates
-  of `K` over `η'`, the model `S'` over `η'` whose coefficients are `ξ` of the divided derivatives
+* `Singularity.Model.LevelTower.TaylorData L`: the Taylor maps of the level, the expansion of
+  `K` over `η'`, the model `S'` over `η'` whose coefficients are `ξ` of the divided derivatives
   of `Φ`, and the coordinate changes relating the Taylor maps.
 * `TaylorData.ProjectionSurjective`, `TaylorData.AutomorphismLift` and
   `LevelTower.HenselApproximation`: the remaining fields of a tangent setting, which assemble
@@ -234,15 +234,14 @@ def ResiduePerfectCore (L : LevelTower S hj W E) : Prop :=
 
 * `taylor : KK → E[[X]]` in `n` variables is a ring map with constant terms the identity,
   coefficients bounded by the absolute value and `taylor(ε_m) = ε_m + X_m` for an orthonormal
-  `p`-basis `ε` of `KK`. On `η'(K)` it is the expansion of virtual coordinates `Φ` of `K`.
+  `p`-basis `ε` of `KK`. On `η'(K)` it is the expansion of a map `Φ` of `K`, with constant terms
+  `η'` and coefficients bounded by `|η'(h)|`. Virtual coordinates are asked of `S'` only.
 * `base i = taylor(u_i) - u_i` are the base series.
 * `S'` is a model at level `j` over `η'`, expanding the same subfield as `S`, whose coefficient of
   `Φ'(h)` at `I` is `ξ` of the divided derivative of order `I` of `Φ(h)`. The base map of `S'`
   factors through `W'` by bounded series `β'`.
 * `tayj` is a Taylor map of `KKj` with `tayj(εj_m) = εj_m + X_m`, and `taylor` is `tayj` followed
-  by the substitution of the integral series `c` with constant terms `0`. Over every big extension
-  every point of the open unit polydisc is a value of `c` at a point of the open unit polydisc.
-  The base series are the images of `W'` under this substitution. The series `c` are not asked to
+  by the substitution of the integral series `c` with constant terms `0`. The base series are the images of `W'` under this substitution. The series `c` are not asked to
   form a quotient polydisc: Taylor maps are unique, so `c_m = taylor(εj_m) - εj_m`, and the
   constant term of the Jacobian of `c` is the determinant of the derivatives of the `εj_a` along
   `ε`. This determinant is `0` whenever `KK ≠ KKj`, since otherwise the `εj_a` would be a
@@ -258,9 +257,10 @@ structure TaylorData (L : LevelTower S hj W E) where
   constantCoeff_taylor : ∀ x, constantCoeff (taylor x) = x
   taylor_ε : ∀ m, taylor (ε m) = C (ε m : E.Q) + X m
   valuation_coeff_taylor_le : ∀ x u, E.val (coeff u (taylor x)) ≤ E.val x
-  /-- Virtual coordinates of `K` over `η'`. -/
+  /-- The expansion of `K` over `η'` in the first `n` tangent variables. -/
   Φ : K →ₐ[k] MvPowerSeries (Fin n) E.Q
-  isVirtualCoordinates : IsVirtualCoordinates p E.val L.η' Φ
+  constantCoeff_Φ : ∀ h, constantCoeff (Φ h) = L.η' h
+  valuation_coeff_Φ_le : ∀ h u, E.val (coeff u (Φ h)) ≤ E.val (L.η' h)
   taylor_map : ∀ h, taylor ⟨L.η' h, L.map_mem_KK h⟩ = subst (fun m => X (Sum.inl m)) (Φ h)
   /-- The Taylor series of the base coordinates, without their constant terms. -/
   base : Fin j → MvPowerSeries (Fin n ⊕ Fin 0) E.Q
@@ -280,9 +280,6 @@ structure TaylorData (L : LevelTower S hj W E) where
   valuation_coeff_c_le : ∀ m u, E.val (coeff u (c m)) ≤ 1
   constantCoeff_c : ∀ m, constantCoeff (c m) = 0
   taylor_eq : ∀ (x : L.KKj) (hx : (x : E.Q) ∈ L.KK), taylor ⟨x, hx⟩ = subst c (tayj x)
-  exists_hasValueAt_c : ∀ (E' : BigIsometricExtension k E.val) (z : Fin n → E'.Q),
-    (∀ m, E'.val (z m) < 1) → ∃ a : Fin n ⊕ Fin 0 → E'.Q, (∀ m, E'.val (a m) < 1) ∧
-      ∀ m, HasValueAt E'.val a (MvPowerSeries.map (E'.i : E.Q →+* E'.Q) (c m)) (z m)
   /-- The quotient coordinates of `S'`. -/
   W' : Fin j → MvPowerSeries (Fin j) E.Q
   /-- The factorisation of the base map of `S'`. -/
@@ -364,7 +361,8 @@ def toTangentSetting (hP : IsLargeValuedField k w) (hs : Y.ProjectionSurjective)
   taylor_ε := Y.taylor_ε
   valuation_coeff_taylor_le := Y.valuation_coeff_taylor_le
   Φ := Y.Φ
-  isVirtualCoordinates := Y.isVirtualCoordinates
+  constantCoeff_Φ := Y.constantCoeff_Φ
+  valuation_coeff_Φ_le := Y.valuation_coeff_Φ_le
   taylor_map := Y.taylor_map
   base := Y.base
   base_eq := Y.base_eq
@@ -401,28 +399,30 @@ structure FullHull where
 
 variable {Y}
 
-/-- Some combinations over `K'` of the nonconstant parts `ex(h) - η'(h)` of the hull series, with
-integral coefficients, are independent on the unit polydisc (compare
+/-- Some combinations over `E.Q` of the nonconstant parts `ex(h) - η'(h)` of the hull series,
+with integral coefficients, are independent on the unit polydisc (compare
 `Singularity.Hull.HullSetting.exists_independent`). -/
 def FullHull.HasIndependentCoordinates (Z : Y.FullHull) : Prop :=
   ∃ y : Fin (n - j) → MvPowerSeries (Fin (n - j)) E.Q,
-    (∀ l, y l ∈ Submodule.span L.K'
+    (∀ l, y l ∈ Submodule.span E.Q
         (Set.range fun h : (⊤ : IntermediateField k K) => Z.H.ex h - C (L.η' (h : K))) ∧
       ∀ u, E.val (coeff u (y l)) ≤ 1) ∧
       ∀ (G : MvPolynomial (Fin (n - j)) E.Q) (u : Fin (n - j) →₀ ℕ),
         (E.val (G.coeff u) : ℝ) ≤ unitNorm E.val (MvPolynomial.aeval y G)
 
-/-- The full hull is not contracted: some combinations `v_s` over `K'` of the nonconstant parts
+/-- The full hull is not contracted: some combinations `v_s` over `E.Q` of the nonconstant parts
 `ex(h) - η'(h)` of the hull series, with integral coefficients, give every hull variable `X_l` as
 an integral polynomial in the `v_s` up to coefficients of absolute value below `1`. Hull series
 composed with an integral linear map that is not invertible over the integers, such as
 `X_1 ↦ λ X_0 + μ X_1` with `|μ| < 1` and a residue of `λ` transcendental over the residues of the
 coefficients, keep the fields of a full hull and, for a small radius, countable covering, while
-the reductions of all combinations over `K'` then lie in the residue field polynomials in `X_0`
-alone. -/
+the reductions of all integral combinations then lie in the residue field polynomials in `X_0`
+alone. The scalars range over `E.Q`, as in the virtual coordinates of `S'`, which supply these
+combinations: their linear parts are exact and, after shrinking the lift, their other
+coefficients are below `1`. -/
 def FullHull.IsNonContracted (Z : Y.FullHull) : Prop :=
   ∃ (r : ℕ) (v : Fin r → MvPowerSeries (Fin (n - j)) E.Q),
-    (∀ s, v s ∈ Submodule.span L.K'
+    (∀ s, v s ∈ Submodule.span E.Q
         (Set.range fun h : (⊤ : IntermediateField k K) => Z.H.ex h - C (L.η' (h : K))) ∧
       ∀ u, E.val (coeff u (v s)) ≤ 1) ∧
       ∀ l, ∃ G : MvPolynomial (Fin r) E.Q, (∀ u, E.val (G.coeff u) ≤ 1) ∧
