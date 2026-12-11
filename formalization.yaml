@@ -85849,6 +85849,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M3, issue #1433, item W11. Volume 10, Section 16.6 of the handbook, the inside wild case, charts up and down (the sixth claim after Statement 16.6.4, restated with |T| = 1, a chart S of F and the named inputs W10c and W9b): for a monomial chart S of F with monomial denominators over A and Psi monomial in S, |T| = 1, |U''| < 1, the ascent data (G, theta, theta_0) over an affine model A'''' of l'', the truncation psi(T) = psi''(U'') + U''^N s with |U''|^N < |psi''(U'')|, W10c and W9b, every resolving chart for (l'', U'', psi'') over A'''' and {mu} together with P gives a resolving chart for (F, T, psi) over A and Psi in which T^q - a'' is a monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_le_one_of_eval_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: a root of a monic polynomial over Omega whose coefficients have absolute value at most 1 has absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.exists_monic_eval_mul_eq_zero_of_isIntegral_localRing
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: if y is integral over the local ring at the centre of T, then s y is a root of a monic polynomial over T for some s in T with |s| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_of_forall_div_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: a subalgebra R of Omega is integrally closed when every quotient a/b of elements of R that is integral over R lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_adjoin_simple_of_mem_algebraAdjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: A[theta] lies in L(theta) when A lies in L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.absVal_aeval_derivative_minpoly_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and theta a root of a monic G over A with |G''(theta)| = 1, the minimal polynomial m of theta over A has |m''(theta)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.aeval_derivative_minpoly_mul_mem_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with field of fractions L, theta integral over A with m''(theta) nonzero and z in L(theta) integral over A, m''(theta) z lies in A[theta], since z lies in the trace dual of A[theta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.mem_localRing_adjoin_insert_of_isIntegral
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and field of fractions L, and theta a root of a monic G over A with |G''(theta)| = 1, every element of L(theta) integral over the local ring R at the centre of A[theta] lies in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.isIntegrallyClosed_localRing_adjoin_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M3, issue #1433, item W9b, step 1. Volume 10, Section 16.6 of the handbook, the inside wild case, the descent datum of the charts up and down (the sixth claim after Statement 16.6.4), etale ascent of normality: for A integrally closed with |a| <= 1 on A and field of fractions L, and theta a root of a monic G over A with |G''(theta)| = 1, the local ring at the centre of A[theta] is integrally closed. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.residueSectionCoord
       kind: def
       status: proved
