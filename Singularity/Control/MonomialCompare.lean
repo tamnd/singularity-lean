@@ -529,8 +529,9 @@ theorem param_notMem_boundaryIdeal (k : Fin C.dim) : C.param k ∉ C.boundaryIde
     rw [← Finset.coe_image, Set.ncard_coe_finset]
     refine Finset.card_image_le.trans ?_
     simp [hs, Finset.card_erase_of_mem]
+  have hdim : ringKrullDim (R ⧸ C.boundaryIdeal) = C.dim := C.ringKrullDim_quotient
   have h1 := ringKrullDim_le_spanFinrank_maximalIdeal (R ⧸ C.boundaryIdeal)
-  rw [hmax, hspan, C.ringKrullDim_quotient] at h1
+  rw [hmax, hspan, hdim] at h1
   have h2 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R ⧸ C.boundaryIdeal)
     (Set.toFinite (y '' (s : Set (Fin C.dim))))
   have h3 : (C.dim : WithBot ℕ∞) ≤ ((C.dim - 1 : ℕ) : WithBot ℕ∞) :=
@@ -594,7 +595,10 @@ theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.m
     exact Submodule.mem_top
   have hz1 : z ∉ C_B.formIdeal ℓ (0 + 1) := by
     intro h1
-    refine hz (monoIdeal_ne_zero_le (monoIdeal_mono (fun a ha h0 => ?_) h1))
+    refine hz (monoIdeal_ne_zero_le (monoIdeal_mono ?_ h1))
+    intro a ha
+    change a ≠ 0
+    intro h0
     change (0 : ℤ) + 1 ≤ ℓ ⬝ᵥ (a : Fin C_B.rank → ℤ) at ha
     rw [h0] at ha
     simp at ha
@@ -655,7 +659,9 @@ theorem exists_map_eq_of_mul_map_eq (hφ : ∀ a, φ (C_A.mono a) = ε a * C_B.m
         exact hF a (Finset.inr_mem_disjSum.mp hx)) hW (h b₀)
   rw [Finset.sum_filter, Finset.sum_disjSum] at key
   simp only [Sum.elim_inl, Sum.elim_inr] at key
-  rw [Finset.sum_eq_zero (s := F) (fun a ha => if_neg (hne a ha b₀ hb₀G)), add_zero] at key
+  rw [Finset.sum_eq_zero (s := F)
+    (f := fun a => if h a = h b₀ then -((ε a : B) * φ (c a)) else 0)
+    (fun a ha => by simp [hne a ha b₀ hb₀G]), add_zero] at key
   have hzX : z * ∑ b ∈ G with h b = h b₀, (ε b : B) * φ (d b) ∈ C_B.boundaryIdeal := by
     convert key using 1
     rw [Finset.sum_filter, Finset.mul_sum]
