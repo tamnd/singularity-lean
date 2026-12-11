@@ -82124,7 +82124,7 @@ status:
     - name: Singularity.Monomialization.eq_zero_of_absVal_mul_zpow_eq_one
       kind: theorem
       status: proved
-      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |u| lies in the value group of l and u is non-zero, then no g u^n with g in l and n non-zero has absolute value 1 (Case 1 of Proposition 13.2.4). Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M3, issue #1433, item O6v. Volume 10, Section 16.5 of the handbook, charts up and down for the outside case, the fourth claim after Statement 16.5.6, the value transcendental branch: if no positive power of |u| lies in the value group of l, then no g u^n with g in l and n non-zero has absolute value 1 (Case 1 of Proposition 13.2.4). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.hasMonomialDenominators_adjoin_insert_add
       kind: theorem
       status: proved

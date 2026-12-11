@@ -94,7 +94,7 @@ theorem isGaussTuple_of_pow_notMem_valueSet {l : IntermediateField k (HahnSeries
 /-- Case 1 of Proposition 13.2.4: if no positive power of `|u|` lies in `|l^×|`, then no `g u^n`
 with `g ∈ l` and `n ≠ 0` has absolute value `1`. -/
 theorem eq_zero_of_absVal_mul_zpow_eq_one {l : IntermediateField k (HahnSeries ℝ κ)}
-    {u : HahnSeries ℝ κ} (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) (hu : u ≠ 0) :
+    {u : HahnSeries ℝ κ} (hv : ∀ e : ℕ, 0 < e → absVal u ^ e ∉ valueSet l) :
     ∀ g ∈ l, ∀ n : ℤ, absVal (g * u ^ n) = 1 → n = 0 := by
   intro g hg n h
   have hg0 : g ≠ 0 := by rintro rfl; simp at h
@@ -250,7 +250,7 @@ theorem exists_isResolvingChart_of_valueTranscendental {l : IntermediateField k 
     refine lt_of_le_of_ne ((Valuation.map_sub _ _ _).trans (max_le hU1 hc₀1)) fun h => ?_
     exact hv 1 one_pos ⟨1, one_mem _, one_ne_zero, by rw [pow_one, h, map_one]⟩
   have hG := isGaussTuple_of_pow_notMem_valueSet hv hu0
-  have h1 := eq_zero_of_absVal_mul_zpow_eq_one hv hu0
+  have h1 := eq_zero_of_absVal_mul_zpow_eq_one hv
   have hUeq : adjoinOne l u = adjoinOne l U := adjoinOne_sub_eq hc₀l
   have hU : U = u + c₀ := by rw [hudef, sub_add_cancel]
   -- the polynomial `Y + c₀` with `U = (Y + c₀)(u)`
