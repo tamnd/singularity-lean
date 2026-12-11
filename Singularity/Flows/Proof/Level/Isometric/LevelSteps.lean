@@ -12,6 +12,7 @@ import Singularity.Flows.Proof.Level.Isometric.PerfectCore
 import Singularity.Flows.Proof.Level.Isometric.SimpleRoot
 import Singularity.Flows.Proof.Level.Isometric.SmallBaseChange
 import Singularity.Flows.Proof.Level.Isometric.TaylorModel
+import Singularity.Flows.Proof.Level.Isometric.Tower
 import Singularity.Flows.Proof.Level.Isometric.Transcendence
 
 /-!
@@ -29,8 +30,9 @@ no longer fields of the steps: `TaylorDataAutomorphismLift`
 (`Singularity.Model.existsSmallBaseChange`), `ExistsTaylorData` (`Singularity.Model.existsTaylorData`),
 `ExistsCountableFullHull` (`Singularity.Model.existsCountableFullHull`),
 `LevelTowerResiduePerfectCore` (`Singularity.Model.levelTowerResiduePerfectCore`),
-`TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`) and
-`BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`).
+`TaylorDataProjectionSurjective` (`Singularity.Model.taylorDataProjectionSurjective_holds`),
+`BaseFieldTranscendence` (`Singularity.Model.baseFieldTranscendence`) and `ExistsLevelTower`
+(`Singularity.Model.existsLevelTower`).
 
 ## Main results
 
@@ -53,8 +55,8 @@ variable {k : Type u} [Field k] {p : ℕ}
 The proved steps `TaylorDataAutomorphismLift`, `TaylorDataHenselApproximation`,
 `ExistsSmoothModelHull`, `FullHullIndependentCoordinates`, `ExistsSmallBaseChange`,
 `ExistsTaylorData`, `ExistsCountableFullHull`, `LevelTowerResiduePerfectCore`,
-`TaylorDataProjectionSurjective` and `BaseFieldTranscendence` are not fields of the steps: they are
-used directly as theorems.
+`TaylorDataProjectionSurjective`, `BaseFieldTranscendence` and `ExistsLevelTower` are not fields of
+the steps: they are used directly as theorems.
 
 The model is first base changed to a big extension `E₀` in which `η(K)` is small; this model
 `S₀` is the model of the level data over its second large field. The full hull step gives a big
@@ -79,7 +81,7 @@ theorem existsIsometricLevel_of_steps (h : IsometricLevelSteps k p) :
     existsCountableFullHull k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀
       (BigIsometricExtension.self E₀.isLarge)
   obtain ⟨E, _, e₂, he₂, hc₂, ⟨L⟩⟩ :=
-    h.existsLevelTower K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂
+    existsLevelTower k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ hsmall E₂
   obtain ⟨Y⟩ := existsTaylorData k p K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀ W₀ β₀ hS₀ E L
   obtain ⟨hF', -⟩ := h.taylorDataPreservesState K v t s j hj E₀.Q E₀.val (E₀.i.comp η) κ S₀
     W₀ β₀ hS₀ hD' E L Y
