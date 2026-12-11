@@ -1735,6 +1735,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 2: the Taylor formula at the generic point: the coefficient of X^I in the Taylor expansion of the value of a bounded series f is the value of the divided derivative of order I of f.'
+    - name: Singularity.pDegree_eq_of_comp_eq_iterateFrobenius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: if ring maps f from an F-finite field A to B and g from B to A compose to x to x^(p^a), then B and A have the same p-degree.'
+    - name: Singularity.pDegree_residueField_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: if f keeps absolute values, g raises them to the power p^a and g(f(x)) = x^(p^a), the residue fields have the same p-degree when the smaller one is F-finite.'
+    - name: Singularity.IsOrthonormalPBasis.isAbsolutePBasis_residue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the residues of an orthonormal p-basis form a p-basis of the residue field.'
+    - name: Singularity.isOrthonormalPBasis_of_finrank_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: lifts of p-independent residues T form an orthonormal p-basis of K when [K : K^p] = p^|T|.'
+    - name: Singularity.Model.LevelTower.pow_mem_KKj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the p^a-th powers of the closed field KK of a level tower lie in KKj, for the exponent a of the model.'
+    - name: Singularity.Model.LevelTower.pDegree_KK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the closed field KK of a level tower has p-degree n.'
+    - name: Singularity.Model.LevelTower.pDegree_residueField_KK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the residue field of the closed field KK of a level tower has p-degree n.'
+    - name: Singularity.Model.LevelTower.exists_isOrthonormalPBasis_KK
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the closed field KK of a level tower has an orthonormal p-basis with n members.'
+    - name: Singularity.Model.LevelTower.taylorKK
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Step F26-2, part 3: the Taylor map of the closed field KK of a level tower for its orthonormal p-basis, with values in power series over the big extension.'
     - name: Singularity.IsImmediateSubfield
       kind: definition
       status: proved

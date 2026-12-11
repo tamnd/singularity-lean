@@ -235,7 +235,11 @@ theorem isOrthonormalPBasis_of_finrank_eq [CharP K p] {T : Finset (ResidueField 
       rw [prod_sumElim_pow, Function.comp_apply, Equiv.symm_apply_apply]
     rw [Fintype.sum_equiv e (fun α => a α ^ p *
         ∏ s, Sum.elim τ (fun y : T => (ℓ y : K)) s ^ (α s : ℕ))
-      (fun j => (a ∘ e.symm) j ^ p * initialMonomial τ ℓ j) hterm, hsum]
+      (fun j => (a ∘ e.symm) j ^ p * initialMonomial τ ℓ j) hterm]
+    have hb : v (∑ j, (a ∘ e.symm) j ^ p * initialMonomial τ ℓ j) =
+        Finset.univ.sup fun j => v ((a ∘ e.symm) j ^ p * initialMonomial τ ℓ j) := by
+      convert hsum (a ∘ e.symm)
+    rw [hb]
     refine le_antisymm (Finset.sup_le fun j _ => ?_) (Finset.sup_le fun α _ => ?_)
     · rw [← e.apply_symm_apply j, ← hterm]
       exact Finset.le_sup (f := fun α => v (a α ^ p *
@@ -245,6 +249,8 @@ theorem isOrthonormalPBasis_of_finrank_eq [CharP K p] {T : Finset (ResidueField 
         (Finset.mem_univ _)
   refine ⟨?_, fun y => ?_⟩
   · convert ho.comp_equiv (Equiv.emptySum Empty T).symm using 1
+    funext y
+    rfl
   · -- The lifts are units, since `0 ∉ T`.
     have hy : residue v.valuationSubring (ℓ y) ≠ 0 := by
       rw [hℓ]
