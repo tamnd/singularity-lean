@@ -13,6 +13,7 @@ This file answers Question 19.3.5 of Volume 10 (overconvergence) in the affirmat
 
 ## Main results
 
+* `Singularity.IsApproximateAdditiveFlow.isOverconvergent_flow` and `Singularity.IsApproximateAdditiveFlow.isOverconvergent_doubleFlow`: `θ(g)` and `Θ(g)` are overconvergent for every `g`.
 * `Singularity.IsApproximateAdditiveFlow.exists_overconvergent`: the radius `Λ'` and the subalgebra `A`.
 * `Singularity.questionOverconvergent`: the answer to Question 19.3.5, `QuestionOverconvergent p`.
 
@@ -164,6 +165,41 @@ theorem mem_coeffSubring_powerSeries {S : Subring K} {f : PowerSeries K} :
 variable {k : Type*} [Field k] [Algebra k K] {p : ℕ} [Fact p.Prime] [CharP k p] [CharP K p]
   [PerfectRing k p] {Λ : ℝ≥0}
 
+/-- Over a perfect field `k`, an approximate additive flow `θ` of radius `Λ` on a function field `K / k` is overconvergent: `θ(g)` is bounded at some radius larger than `Λ`, for every `g`. -/
+theorem IsApproximateAdditiveFlow.isOverconvergent_flow (hK : IsFunctionField k K)
+    (hθ : IsApproximateAdditiveFlow p v θ Λ) (g : K) :
+    IsOverconvergent v Λ ((θ g : PowerSeries K) : MvPowerSeries Unit K) := by
+  have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hK
+  have : PerfectField k := PerfectRing.toPerfectField k p
+  have hθk : ∀ c : k, θ (algebraMap k K c) = PowerSeries.C (algebraMap k K c) := fun c =>
+    HasseSchmidtMap.map_algebraMap p hθ.toIsApproximateFlow.toHasseSchmidtMap c
+  obtain ⟨d, τ, hτ, hP⟩ := hθ.polynomial
+  choose P hP using hP
+  have := hτ.isSeparable_adjoin (k := k)
+  exact hθ.isSeriesContraction.isOverconvergent_of_isSeparable (Set.range τ)
+    (fun c => ⟨Λ + 1, lt_add_one Λ, _, seriesBdd_of_map_eq_C (hθk c) _⟩)
+    (by
+      rintro _ ⟨i, rfl⟩
+      exact (hP i).symm ▸ isOverconvergent_polynomial (P i) Λ) g
+
+/-- Over a perfect field `k`, the double flow `Θ` of an approximate additive flow `θ` of radius `Λ` on a function field `K / k` is overconvergent: `Θ(g)` is bounded at some radius larger than `Λ`, for every `g`. -/
+theorem IsApproximateAdditiveFlow.isOverconvergent_doubleFlow (hK : IsFunctionField k K)
+    (hθ : IsApproximateAdditiveFlow p v θ Λ) (g : K) :
+    IsOverconvergent v Λ (doubleFlow θ g) := by
+  have : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hK
+  have : PerfectField k := PerfectRing.toPerfectField k p
+  have hθk : ∀ c : k, θ (algebraMap k K c) = PowerSeries.C (algebraMap k K c) := fun c =>
+    HasseSchmidtMap.map_algebraMap p hθ.toIsApproximateFlow.toHasseSchmidtMap c
+  obtain ⟨d, τ, hτ, hP⟩ := hθ.polynomial
+  choose P hP using hP
+  have := hτ.isSeparable_adjoin (k := k)
+  exact hθ.isSeriesContraction_doubleFlow.isOverconvergent_of_isSeparable (Set.range τ)
+    (fun c => ⟨Λ + 1, lt_add_one Λ, _, seriesBdd_doubleFlow_of_map_eq_C (hθk c) _⟩)
+    (by
+      rintro _ ⟨i, rfl⟩
+      exact isOverconvergent_doubleFlow_of_polynomial (hP i) fun j =>
+        hθ.isOverconvergent_flow hK _) g
+
 /-- **Question 19.3.5, overconvergence.** Over a perfect field `k`, an approximate additive flow `θ` of radius `Λ` on a function field `K / k` has a radius `Λ' > Λ` and a finitely generated `k`-subalgebra `A ⊆ K` with fraction field `K`, stable under the coefficients `θ_m`, such that for each `g ∈ A` the terms `|θ_m θ_l g| Λ'^{m + l}` are bounded. -/
 theorem IsApproximateAdditiveFlow.exists_overconvergent (hK : IsFunctionField k K)
     (hθ : IsApproximateAdditiveFlow p v θ Λ) :
@@ -179,19 +215,7 @@ theorem IsApproximateAdditiveFlow.exists_overconvergent (hK : IsFunctionField k 
   obtain ⟨d, τ, hτ, hP⟩ := hθ.polynomial
   choose P hP using hP
   have := hτ.isSeparable_adjoin (k := k)
-  -- overconvergence of `θ` and of `Θ` on all of `K`
-  have hover : ∀ g, IsOverconvergent v Λ ((θ g : PowerSeries K) : MvPowerSeries Unit K) :=
-    hθ.isSeriesContraction.isOverconvergent_of_isSeparable (Set.range τ)
-      (fun c => ⟨Λ + 1, lt_add_one Λ, _, seriesBdd_of_map_eq_C (hθk c) _⟩)
-      (by
-        rintro _ ⟨i, rfl⟩
-        exact (hP i).symm ▸ isOverconvergent_polynomial (P i) Λ)
-  have hover2 : ∀ g, IsOverconvergent v Λ (doubleFlow θ g) :=
-    hθ.isSeriesContraction_doubleFlow.isOverconvergent_of_isSeparable (Set.range τ)
-      (fun c => ⟨Λ + 1, lt_add_one Λ, _, seriesBdd_doubleFlow_of_map_eq_C (hθk c) _⟩)
-      (by
-        rintro _ ⟨i, rfl⟩
-        exact isOverconvergent_doubleFlow_of_polynomial (hP i) fun j => hover _)
+  have hover2 : ∀ g, IsOverconvergent v Λ (doubleFlow θ g) := hθ.isOverconvergent_doubleFlow hK
   -- the generators of `A`
   obtain ⟨t, ht⟩ := hK
   choose F hF hF' hFc using fun s => exists_eval_eq_zero_of_isSeparable (k := k) (Set.range τ) s

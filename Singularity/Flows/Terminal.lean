@@ -6,9 +6,11 @@ import Singularity.Flows.Terminal.BoundedSeries
 import Singularity.Flows.Terminal.Bridge
 import Singularity.Flows.Terminal.CoefficientField
 import Singularity.Flows.Terminal.CoefficientSubfield
+import Singularity.Flows.Terminal.ConvergentFamily
 import Singularity.Flows.Terminal.DefectBound
 import Singularity.Flows.Terminal.DetBound
 import Singularity.Flows.Terminal.DoubleFlow
+import Singularity.Flows.Terminal.DualDerivations
 import Singularity.Flows.Terminal.FlowContraction
 import Singularity.Flows.Terminal.HasseBound
 import Singularity.Flows.Terminal.Jacobian
@@ -33,8 +35,10 @@ The files of `Singularity/Flows/Terminal/` work towards Question 25.2.2 of Volum
 * `Singularity.Flows.Terminal.FlowContraction`: an approximate additive flow `θ` and its iterate `θ^{(t)} ∘ θ^{(s)}` are contractions at the radius, so Newton's method applies to them, and every element of a field separable over `k(s)` is a simple root of a polynomial with coefficients in `k[s]`.
 * `Singularity.Flows.Terminal.CoefficientField`: the coefficient field of the slice of a Weierstrass divisor: a `k`-algebra map from the residue field of the slice into a complete valued field that keeps the values and lifts the reduction, built as a Teichmueller section along an almost orthogonal `p`-basis.
 * `Singularity.Flows.Terminal.CoefficientSubfield`: the image `l` of the coefficient field of the slice of a Weierstrass divisor `W` is a finitely generated subfield of `L^h` over which `W` is transcendental, with `l(W)^h = L^h`, `trdeg l + 1 = trdeg L` and approximations of the elements of index zero.
+* `Singularity.Flows.Terminal.ConvergentFamily`: item T4: for an approximate additive flow on a function field over a perfect field, a generic radius `ρ > Λ` and a finitely generated algebra whose localization at its elements of index zero is a convergent stable family at `ρ` with bounded dual derivations and fraction field `K`, containing a given finite set of elements of index zero.
 * `Singularity.Flows.Terminal.DefectBound`: when the double flow is a translated flow whose translation is small at a radius `ρ`, the Hasse bound gives the bound `|θ_m θ_l g - C(m + l, l) θ_{m + l} g| ρ^{m + l} ≤ c^2 ξ ‖θ g‖_ρ` on the defect of additivity.
 * `Singularity.Flows.Terminal.DoubleFlow`: the double flow `θ^{(t)} ∘ θ^{(s)}` as the flow at `s + t` followed by a translation of a `p`-basis, so that the defect of additivity is a coefficient of the difference of two translated flows.
+* `Singularity.Flows.Terminal.DualDerivations`: bounded dual derivations of a subalgebra at a radius, the bound `|θ_m(∂_i g)| ρ^m |τ_i| ≤ κ^{2n + 2} ‖θ g‖_ρ` slightly above the radius of an approximate additive flow, and index zero near the radius.
 * `Singularity.Flows.Terminal.Bridge`: a function field `L` in `Ω` over a perfect field, with positive corank and bounded derivations, satisfies the hypotheses of Statement F, which then gives an approximate additive flow of `L` over `k`.
 * `Singularity.Flows.Terminal.Overconvergent`: every approximate additive flow over a perfect field is overconvergent, with a finitely generated subalgebra of `K` with fraction field `K` that is stable under the coefficients of the flow and on which the double coefficients `θ_m θ_l` are bounded at a radius larger than `Λ`; this answers Question 19.3.5 (`Singularity.questionOverconvergent`).
 * `Singularity.Flows.Terminal.HasseBound`: a function field with bounded derivations over a perfect field has, for every `c > 1`, a `c`-near-orthogonal `p`-basis that is a separating transcendence basis, with the Hasse bound on its Taylor map.
