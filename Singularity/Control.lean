@@ -42,6 +42,7 @@ import Singularity.Control.LogChartTorus
 import Singularity.Control.LogChartLocalRank
 import Singularity.Control.LogBlowupChartCone
 import Singularity.Control.ClassFan
+import Singularity.Control.MonomialCompare
 import Singularity.Control.LogBlowupRefinement
 import Singularity.Control.LogChartOpen
 import Singularity.Control.LogBlowupChartSnc
@@ -227,4 +228,5 @@ Chapter 9 of Volume 10 of the handbook: log regular points, log Taylor maps, Tay
 * `LogChart.isFaceChart_localization_of_charZero`, `LogChart.isRegularLocalRing_localization_of_forall_mono_notMem_of_charZero`: for a log chart of a Noetherian local ring that contains `ℚ`, the localizations at primes are face charts (Kato [Kat94, (7.1)] at the ring level), the input of Appendix A.3.2 in characteristic 0. The regularity off the boundary uses the G-ring theorem for finite type algebras in characteristic 0.
 * `coeff_mul_mem_taylorCoeffIdeal`: on the localization `R'` of `R[X]` at a prime, with a log chart whose monomials are monomials of `R` times monomials in the `X_v`, `x G ∈ J` gives `τ(x)_m G ∈ Tc_{R'}(J)` for `x ∈ R` and a monomial `G`, the Taylor coefficient input of (C) in the plan for P2 (#1432).
 * `IsFreeFactor`, `IsClassGenerators`, `exists_classZero_split`: item (DS.1) of the plan for P2 on issue #1432, the toric split. On each cone of the normal fan of the product `∏_{c ≠ 0} I^{(c)}` of the class ideals of a monoid `S_σ` graded by a class map to `ℤ/e`, the free rays split off, with free coordinates of class `0`.
+* `LogChart.exists_map_mono_eq`: item (G.1) of the plan for P2 on issue #1432, monomials go to monomials. A local map `φ : A → B` of log regular local rings of characteristic `p` with `P_B ⊆ √(P_A B)` sends `x^a` to `ε_a y^{h(a)}` for a monoid map `h` with `h(a) ≠ 0` for `a ≠ 0` and units `ε_a`, from Lemma 9.1.8.
 -/
