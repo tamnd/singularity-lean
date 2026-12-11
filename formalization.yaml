@@ -1427,6 +1427,34 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F26: a model with fibre coordinates and quotient coordinates of the kind kappa gives isometric level data of the kind kappa preserving orthonormality; deck properties pass to S0 and finiteness of deck transformations comes back.'
+    - name: Singularity.Model.IsLevelModel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the hypotheses at a level of the descent: a state frame with s at most j, a large field, an isometric embedding, and a model with fibre coordinates and quotient coordinates of the kind kappa.'
+    - name: Singularity.Model.LevelTower
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the generic point of a level inside a big extension E: an isometric embedding of K, the fields K, KK, Kj and KKj of E with orthonormal p-bases, and the isometric evaluations xi and zeta of bounded series.'
+    - name: Singularity.Model.LevelTower.TaylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the Taylor data of a level tower: the Taylor maps of KK, KKj and the base field, virtual coordinates of K over the generic embedding, the model S over the generic embedding with its quotient coordinates, and the coordinate changes between the Taylor maps.'
+    - name: Singularity.Model.LevelTower.TaylorData.toTangentSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the tangent setting of Taylor data, with perfect field the image of P and constants the base field k(t_0, ..., t_(j-1)).'
+    - name: Singularity.Model.LevelTower.TaylorData.toLevelData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the level data of a level tower with Taylor data, a hull of the model, a full hull and the remaining properties; the model over the second large field is the original model.'
+    - name: Singularity.Model.IsometricLevelSteps
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the twelve steps of the input ExistsIsometricLevel: the base field transcendence, a small base change, level towers, Taylor data and its state, projections, automorphism lifts, Hensel approximation, the hull of the model, the full hull, independent coordinates and orthonormality over the base.'
+    - name: Singularity.Model.existsIsometricLevel_of_steps
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F26 part 0: the input ExistsIsometricLevel of the descent follows from the twelve steps of IsometricLevelSteps and ExistsHullOfModel.'
     - name: Singularity.Model.ExistsOrthonormalFrame
       kind: definition
       status: proved
