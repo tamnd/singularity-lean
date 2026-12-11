@@ -61,7 +61,8 @@ theorem exists_basis_shift {Λ : Type*} [AddCommGroup Λ] {ι : Type*} [Fintype 
   let B' := Module.Basis.ofEquivFun (B.equivFun.trans φ)
   have hB' : ∀ a o, B'.repr a o = B.repr a o + (t * ∑ j, B.repr a (some j)) * (Pi.single none (1 : ℤ) : Option ι → ℤ) o := by
     intro a o
-    rw [← Module.Basis.equivFun_apply, Module.Basis.ofEquivFun_equivFun]
+    have hE : B'.equivFun = B.equivFun.trans φ := Module.Basis.ofEquivFun_equivFun _
+    rw [← Module.Basis.equivFun_apply, hE]
     simp only [LinearEquiv.trans_apply, φ, LinearEquiv.ofLinear_apply, hf, hs, Pi.add_apply,
       Pi.smul_apply, smul_eq_mul, Module.Basis.equivFun_apply]
   refine ⟨B', fun a j => ?_, fun a => ?_⟩
@@ -146,8 +147,8 @@ theorem exists_unimodularExchange (hC : IsMonomialChart l C) (hu0 : u ≠ 0) (hu
     refine B'.repr.injective (Finsupp.ext fun o => ?_)
     rw [B'.repr_self]
     cases o with
-    | none => rw [hB'none, ← hBν, B.repr_self]; try simp
-    | some j => rw [hB'some, ← hBν, B.repr_self]; try simp
+    | none => rw [hB'none, ← hBν, B.repr_self]; simp
+    | some j => rw [hB'some, ← hBν, B.repr_self]
   have hB'pos : ∀ j, 0 < adjOrder C u (B' (some j)) := by
     intro j
     rw [hω]
